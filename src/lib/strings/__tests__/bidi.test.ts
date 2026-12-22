@@ -1,7 +1,7 @@
 import {describe, expect, it, jest} from '@jest/globals'
 
 /*
- * bidi.ts reads IS_WEB at call time, so a getter lets each test pick the
+ * bidi reads IS_WEB at call time, so a getter lets each test pick the
  * platform. The mock-prefixed name is required by jest's factory scope rule.
  */
 let mockIsWeb = false

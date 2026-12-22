@@ -1,7 +1,7 @@
 import {type $Typed} from '@atproto/lex'
 import {moderateProfile, type ModerationOpts} from '@bsky/sdk/moderation'
 
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {app, place, site, social} from '#/lexicons'
 import * as bsky from '#/types/bsky'

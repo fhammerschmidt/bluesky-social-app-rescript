@@ -1,6 +1,6 @@
 import {type StyleProp, type TextStyle} from 'react-native'
 
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useFeedSourceInfoQuery} from '#/state/queries/feed'
 import {atoms as a, platform} from '#/alf'
 import {WebOnlyInlineLinkText} from '#/components/Link'

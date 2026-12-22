@@ -1,7 +1,7 @@
 import {type StyleProp, type TextStyle} from 'react-native'
 
 import {makeProfileLink} from '#/lib/routes/links'
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {STALE} from '#/state/queries'
 import {useProfileQuery} from '#/state/queries/profile'

@@ -9,7 +9,7 @@ import {
   type ModerationUI,
 } from '@bsky/sdk/moderation'
 
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {type AppModerationCause} from '#/components/Pills'
 import {type app, type com} from '#/lexicons'
