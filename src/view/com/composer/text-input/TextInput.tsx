@@ -18,7 +18,7 @@ import {useLingui} from '@lingui/react/macro'
 import {IMAGE_SIZE_CONFIG_POSTS} from '#/lib/constants'
 import {downloadAndResize} from '#/lib/media/manip'
 import {isUriImage} from '#/lib/media/util'
-import {getMentionAt, insertMentionAt} from '#/lib/strings/mention-manip'
+import {getMentionAt, insertMentionAt} from '#/lib/strings/mentionManip'
 import {useTheme} from '#/lib/ThemeContext'
 import {
   type LinkFacetMatch,

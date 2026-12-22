@@ -1,0 +1,1 @@
+let topicKey: string => string

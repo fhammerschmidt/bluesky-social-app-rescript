@@ -14,17 +14,20 @@ try {
   await writeFile(
     entry,
     `import {isRTLText} from '#/lib/strings/textDirection'
+import {getMentionAt, insertMentionAt} from '#/lib/strings/mentionManip'
+import {topicKey} from '#/lib/strings/topics'
+globalThis.composerSmoke = [getMentionAt('🦋 @', 4), insertMentionAt('🦋 @', 4, 'alice.com'), topicKey('E\u0301cole')]
 globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), isRTLText('🦋 123'), isRTLText('𞤀 English')]
 `,
   )
 
   for (const platform of ['android', 'ios', 'web']) {
     const variant = platform === 'web' ? 'web' : 'native'
-    const expectedFile = path.join(
-      root,
-      'src/lib/strings',
+    const expectedFiles = [
       `textDirection.${variant}.res.js`,
-    )
+      'mentionManip.res.js',
+      'topics.res.js',
+    ].map(file => path.join(root, 'src/lib/strings', file))
     const resolved = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
@@ -37,7 +40,7 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
           useWatchman: false,
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
-            if (name.endsWith('/textDirection')) {
+            if (/\/(textDirection|mentionManip|topics)$/.test(name)) {
               assert.equal(result.type, 'sourceFile')
               resolved.add(result.filePath)
             }
@@ -54,7 +57,7 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
         sourceMapUrl: 'bundle.js.map',
       },
     )
-    assert.deepEqual([...resolved], [expectedFile])
+    assert.deepEqual([...resolved].sort(), expectedFiles.slice().sort())
     const context = {console, setTimeout, clearTimeout}
     runInNewContext(bundle.code, context)
     assert.deepEqual(
@@ -63,13 +66,24 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
         ? [false, false, false, false]
         : [true, false, false, true],
     )
-    const sourceMap = JSON.parse(await readFile(expectedFile + '.map', 'utf8'))
-    assert.ok(
-      sourceMap.sources.some(source =>
-        source.endsWith(`textDirection.${variant}.res`),
-      ),
+    assert.deepEqual(JSON.parse(JSON.stringify(context.composerSmoke)), [
+      {value: '', index: 3},
+      '🦋 @alice.com ',
+      'école',
+    ])
+    for (const expectedFile of expectedFiles) {
+      const sourceMap = JSON.parse(
+        await readFile(expectedFile + '.map', 'utf8'),
+      )
+      assert.ok(
+        sourceMap.sources.some(source =>
+          source.endsWith(path.basename(expectedFile, '.js')),
+        ),
+      )
+    }
+    console.log(
+      `${platform}: ${expectedFiles.map(file => path.relative(root, file)).join(', ')}`,
     )
-    console.log(`${platform}: ${path.relative(root, expectedFile)}`)
   }
 } finally {
   await rm(temporary, {recursive: true, force: true})
