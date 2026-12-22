@@ -1,0 +1,1 @@
+let clamp = (v, min, max) => Math.min(max, Math.max(min, v))

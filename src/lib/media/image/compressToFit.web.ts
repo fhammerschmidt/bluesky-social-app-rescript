@@ -1,4 +1,4 @@
-import {QualitySearch} from '#/lib/media/image/qualitySearch'
+import {createQualitySearch} from '#/lib/media/image/qualitySearch'
 import {type PickerImage} from '#/lib/media/picker.shared'
 import {type ImageMeta} from '#/state/gallery'
 
@@ -147,7 +147,7 @@ function createCanvas(width: number, height: number) {
 }
 
 async function findEncoding(canvas: HTMLCanvasElement, maxBytes: number) {
-  const search = new QualitySearch<Blob>(maxBytes)
+  const search = createQualitySearch<Blob>(maxBytes)
   for (
     let quality = search.nextQuality();
     quality !== null;

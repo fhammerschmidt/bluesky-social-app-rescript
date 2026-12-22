@@ -45,3 +45,22 @@ describe('planParts', () => {
     ])
   })
 })
+
+it('preserves byte offsets larger than signed 32-bit integers', () => {
+  const size = 2 ** 32 + 3
+  const parts = planParts(size, 2 ** 31)
+  expect(parts).toEqual([
+    {partNumber: 1, offset: 0, size: 2 ** 31},
+    {partNumber: 2, offset: 2 ** 31, size: 2 ** 31},
+    {partNumber: 3, offset: 2 ** 32, size: 3},
+  ])
+  expect(getMissingParts(parts, [2, 2])).toEqual([parts[0], parts[2]])
+})
+
+it('preserves the original error and fractional-size behavior', () => {
+  expect(() => planParts(1, -0)).toThrow('partSize must be positive')
+  expect(planParts(2.5, 1.25)).toEqual([
+    {partNumber: 1, offset: 0, size: 1.25},
+    {partNumber: 2, offset: 1.25, size: 1.25},
+  ])
+})
