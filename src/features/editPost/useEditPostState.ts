@@ -4,8 +4,8 @@ import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {IS_DEV} from '#/env'
 import {type app} from '#/lexicons'
+import {getAccountEditEligibility, getEditTimeRemaining} from './editPostUtil'
 import {useIsEditUnconfirmed} from './unconfirmedEdits'
-import {getAccountEditEligibility, getEditTimeRemaining} from './util'
 
 export type EditPostState =
   | {status: 'unavailable'}

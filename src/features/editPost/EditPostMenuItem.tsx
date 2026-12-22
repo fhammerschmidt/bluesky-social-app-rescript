@@ -4,8 +4,8 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {atoms as a, native, useTheme} from '#/alf'
 import * as Menu from '#/components/Menu'
 import {Text} from '#/components/Typography'
+import {formatTimeRemaining} from './editPostUtil'
 import {type EditPostState} from './useEditPostState'
-import {formatTimeRemaining} from './util'
 
 export {Pencil_Stroke2_Corner2_Rounded as EditPostIcon} from '#/components/icons/Pencil'
 

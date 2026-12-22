@@ -3,15 +3,17 @@ import {describe, expect, it} from '@jest/globals'
 import {type app} from '#/lexicons'
 import {
   canAddSelfLabels,
-  EDIT_WINDOW_MS,
+  editWindowMs as EDIT_WINDOW_MS,
   formatTimeRemaining,
   getAccountEditEligibility,
+  getEditableImages,
   getEditableText,
   getEditTimeRemaining,
   getSelfLabels,
   withAddedSelfLabels,
   withImageAltText,
-} from './util'
+  withViewImageAltText,
+} from './editPostUtil'
 
 const NOW = new Date('2026-11-26T12:00:00.000Z').getTime()
 
@@ -217,5 +219,85 @@ describe('self-labels', () => {
     const original = record(['porn'])
     expect(withAddedSelfLabels(original, ['porn'])).toBe(original.labels)
     expect(withAddedSelfLabels(record(), [])).toBeUndefined()
+  })
+})
+
+describe('open media compatibility', () => {
+  it('preserves unknown enumerable properties and untouched gallery item identity', () => {
+    const future = Symbol('future')
+    const first = {
+      $type: 'app.bsky.embed.gallery#image',
+      alt: 'one',
+      futureField: {keep: true},
+      [future]: 'keep',
+    }
+    const unknown = {$type: 'app.bsky.embed.gallery#future', value: 'unchanged'}
+    const untouched = {$type: 'app.bsky.embed.gallery#image', alt: 'two'}
+    const embed = {
+      $type: 'app.bsky.embed.gallery',
+      items: [first, unknown, untouched],
+      futureField: 'keep',
+      [future]: 1,
+    }
+    const updated = withImageAltText(
+      embed as unknown as app.bsky.feed.post.Main['embed'],
+      ['updated'],
+    ) as unknown as typeof embed
+    expect(updated).toStrictEqual({
+      ...embed,
+      items: [{...first, alt: 'updated'}, unknown, untouched],
+    })
+    expect(updated.items[1]).toBe(unknown)
+    expect(updated.items[2]).toBe(untouched)
+    expect(first.alt).toBe('one')
+  })
+
+  it('uses gallery thumbnails and defaults missing aspect dimensions', () => {
+    const record = {
+      embed: {
+        $type: 'app.bsky.embed.gallery',
+        items: [{alt: 'one'}, {future: 'unknown'}, {alt: 'two'}],
+      },
+    } as unknown as app.bsky.feed.post.Main
+    const post = {
+      embed: {
+        $type: 'app.bsky.embed.gallery#view',
+        items: [
+          {
+            $type: 'app.bsky.embed.gallery#viewImage',
+            thumbnail: 'https://example.com/thumb',
+            aspectRatio: {width: 3, height: 2},
+          },
+          {$type: 'app.bsky.embed.gallery#future'},
+          {$type: 'app.bsky.embed.gallery#viewImage'},
+        ],
+      },
+    } as unknown as app.bsky.feed.defs.PostView
+    expect(getEditableImages(post, record)).toEqual([
+      {alt: 'one', thumb: 'https://example.com/thumb', width: 3, height: 2},
+      {alt: 'two', thumb: '', width: 1, height: 1},
+    ])
+  })
+
+  it('copies view alt text without modifying unknown gallery items', () => {
+    const first = {
+      $type: 'app.bsky.embed.gallery#viewImage',
+      alt: 'old',
+      thumbnail: 'https://example.com/thumb',
+    }
+    const unknown = {$type: 'app.bsky.embed.gallery#future', data: 'keep'}
+    const embed = {
+      $type: 'app.bsky.embed.gallery#view',
+      items: [first, unknown],
+    }
+    const updated = withViewImageAltText(
+      embed as unknown as app.bsky.feed.defs.PostView['embed'],
+      ['new'],
+    ) as unknown as typeof embed
+    expect(updated).toEqual({
+      ...embed,
+      items: [{...first, alt: 'new'}, unknown],
+    })
+    expect(updated.items[1]).toBe(unknown)
   })
 })

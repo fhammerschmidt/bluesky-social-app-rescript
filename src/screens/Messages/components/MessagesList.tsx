@@ -29,7 +29,7 @@ import {RichText} from '@bsky/sdk/richtext'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {mergeRefs} from '#/lib/merge-refs'
 import {ScrollProvider} from '#/lib/ScrollContext'
-import {shortenLinks, stripInvalidMentions} from '#/lib/strings/rich-text-manip'
+import {shortenLinks, stripInvalidMentions} from '#/lib/strings/richTextManip'
 import {
   convertBskyAppUrlIfNeeded,
   getChatInviteCodeFromUrl,

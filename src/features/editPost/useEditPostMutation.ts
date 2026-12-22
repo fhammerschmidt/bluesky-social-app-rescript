@@ -10,12 +10,12 @@ import {updatePostShadow} from '#/state/cache/post-shadow'
 import {useAppviewClient, usePdsClient} from '#/state/session'
 import {app, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {markEditUnconfirmed} from './unconfirmedEdits'
 import {
   withAddedSelfLabels,
   withImageAltText,
   withViewImageAltText,
-} from './util'
+} from './editPostUtil'
+import {markEditUnconfirmed} from './unconfirmedEdits'
 
 export class PostChangedError extends Error {
   constructor() {

@@ -7,8 +7,8 @@ import {Plural, Trans} from '@lingui/react/macro'
 
 import {cleanError} from '#/lib/strings/errors'
 import {isOverMaxGraphemeCount} from '#/lib/strings/helpers'
-import {richTextToString} from '#/lib/strings/rich-text-helpers'
-import {shortenLinks, stripInvalidMentions} from '#/lib/strings/rich-text-manip'
+import {richTextToString} from '#/lib/strings/richTextHelpers'
+import {shortenLinks, stripInvalidMentions} from '#/lib/strings/richTextManip'
 import {logger} from '#/logger'
 import {type ImageMeta} from '#/state/gallery'
 import {

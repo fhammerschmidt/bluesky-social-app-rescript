@@ -16,7 +16,7 @@ import {RichText} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {MAX_GRAPHEME_LENGTH} from '#/lib/constants'
-import {shortenLinks} from '#/lib/strings/rich-text-manip'
+import {shortenLinks} from '#/lib/strings/richTextManip'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {toPostLanguages} from '#/state/preferences/languages'
 import {useProfileQuery} from '#/state/queries/profile'
@@ -48,12 +48,6 @@ import {IS_ANDROID, IS_IOS, IS_IPAD, IS_LIQUID_GLASS, IS_NATIVE} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {EditInteractionSettingsBtn} from './EditInteractionSettingsBtn'
-import {Hourglass} from './Hourglass'
-import {
-  EditNotConfirmedError,
-  PostChangedError,
-  useEditPostMutation,
-} from './useEditPostMutation'
 import {
   canAddSelfLabels,
   type EditableImage,
@@ -62,7 +56,13 @@ import {
   getEditableText,
   getEditTimeRemaining,
   getSelfLabels,
-} from './util'
+} from './editPostUtil'
+import {Hourglass} from './Hourglass'
+import {
+  EditNotConfirmedError,
+  PostChangedError,
+  useEditPostMutation,
+} from './useEditPostMutation'
 
 const IMAGE_GAP = 8
 

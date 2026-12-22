@@ -1,0 +1,23 @@
+// SDK instances keep their native identity and methods.
+type t
+type unicodeString
+type feature
+type segment
+type index = {mutable byteStart: float, mutable byteEnd: float}
+type facet = {index: index, features: array<feature>}
+type props = {text: string, facets: option<array<facet>>}
+@module("@bsky/sdk/richtext") @new external make: props => t = "RichText"
+@get external text: t => string = "text"
+@get external facets: t => Nullable.t<array<facet>> = "facets"
+@set external setFacets: (t, array<facet>) => unit = "facets"
+@get external unicodeText: t => unicodeString = "unicodeText"
+@send external clone: t => t = "clone"
+@send external segments: t => Iterable.t<segment> = "segments"
+@get external segmentText: segment => string = "text"
+@get external segmentLink: segment => Nullable.t<feature> = "link"
+@send external insert: (t, float, string) => t = "insert"
+@send external delete: (t, float, float) => t = "delete"
+@module("@bsky/sdk/richtext") @new external unicode: string => unicodeString = "UnicodeString"
+@get external utf16: unicodeString => string = "utf16"
+@get external length: unicodeString => float = "length"
+@send external slice: (unicodeString, float, float) => string = "slice"

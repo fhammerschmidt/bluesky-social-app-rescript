@@ -1,0 +1,79 @@
+// The app's generated lexicons and the existing validators. A typed schema
+// controls the only narrowing boundary; a successful predicate is required.
+type schema<'a>
+@module("#/types/bsky") external isType: (schema<'a>, 'b) => bool = "isType"
+@module("#/types/bsky") external matches: (schema<'a>, 'b) => bool = "matches"
+external narrowed: 'a => 'b = "%identity"
+
+let asType = (schema: schema<'a>, value): Nullable.t<'a> =>
+  isType(schema, value) ? Nullable.make(narrowed(value)) : Nullable.undefined
+
+let asMatch = (schema: schema<'a>, value): Nullable.t<'a> =>
+  matches(schema, value) ? Nullable.make(narrowed(value)) : Nullable.undefined
+
+@send external findRaw: (array<'b>, 'b => bool) => Nullable.t<'b> = "find"
+
+let findType = (schema: schema<'a>, values): Nullable.t<'a> =>
+  switch values->findRaw(value => isType(schema, value)) {
+  | Nullable.Value(value) => Nullable.make(narrowed(value))
+  | _ => Nullable.undefined
+  }
+
+type facetLink = {uri: RescriptAtproto.Identifiers.uriString}
+type facetMention = {did: option<string>}
+
+@module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
+external link: schema<facetLink> = "link"
+
+@module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
+external mention: schema<facetMention> = "mention"
+
+// Open lexicon unions: keep the original object when not matched, and preserve
+// unknown fields with native record spread when transforming matched media.
+type recordEmbed
+type viewEmbed
+type labelSet
+type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}
+
+type mediaItem = {
+  alt: option<string>,
+  thumb: Nullable.t<string>,
+  thumbnail: Nullable.t<string>,
+  aspectRatio: Nullable.t<webAspectRatio>,
+}
+
+type imagesMedia = {images: array<mediaItem>}
+type galleryMedia = {items: array<mediaItem>}
+type recordWithMedia = {media: Nullable.t<recordEmbed>}
+type viewWithMedia = {media: Nullable.t<viewEmbed>}
+type label = {val: string}
+type selfLabels = {@as("$type") tag?: string, values: array<label>}
+
+@module("#/lexicons") @scope(("app", "bsky", "embed"))
+external images: schema<imagesMedia> = "images"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "images"))
+external imagesView: schema<imagesMedia> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed"))
+external gallery: schema<galleryMedia> = "gallery"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "gallery"))
+external galleryView: schema<galleryMedia> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "gallery"))
+external galleryViewImage: schema<mediaItem> = "viewImage"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed"))
+external recordWithMedia: schema<recordWithMedia> = "recordWithMedia"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "recordWithMedia"))
+external recordWithMediaView: schema<viewWithMedia> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed")) external video: schema<recordEmbed> = "video"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed"))
+external externalEmbed: schema<recordEmbed> = "external"
+
+@module("#/lexicons") @scope(("com", "atproto", "label", "defs"))
+external selfLabels: schema<selfLabels> = "selfLabels"

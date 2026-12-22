@@ -9,7 +9,7 @@ import * as Dialog from '#/components/Dialog'
 import {useNuxDialogContext} from '#/components/dialogs/nuxs'
 import {Text} from '#/components/Typography'
 import {IS_E2E} from '#/env'
-import {getAccountEditEligibility} from '#/features/editPost/util'
+import {getAccountEditEligibility} from '#/features/editPost/editPostUtil'
 import {createIsEnabledCheck, isExistingUserAsOf} from './utils'
 
 /*
