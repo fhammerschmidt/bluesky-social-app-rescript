@@ -1,0 +1,8 @@
+{
+  "name": "rescript-atproto",
+  "namespace": "RescriptAtproto",
+  "sources": ["src"],
+  "package-specs": {"module": "esmodule", "in-source": true},
+  "suffix": ".res.js",
+  "sourceMap": {"enabled": "always", "mode": "linked", "sourcesContent": true}
+}

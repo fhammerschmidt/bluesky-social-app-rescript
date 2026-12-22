@@ -1,4 +1,3 @@
-@module("tlds") external tlds: array<string> = "default"
 @module("#/lib/constants") external bskyService: string = "BSKY_SERVICE"
 @module("#/lib/strings/handles") external isInvalidHandle: string => bool = "isInvalidHandle"
 @val external isDev: bool = "__DEV__"
@@ -30,14 +29,14 @@ let trustedRegex = RegExp.fromString(
 
 let canParseUrl = (url, base) =>
   try {
-    UrlBindings.makeInputWithBase(url, base)->ignore
+    Bindings.Url.makeInputWithBase(url, base)->ignore
     true
   } catch {
   | _ => false
   }
 
 let isValidDomain = str =>
-  switch tlds->Array.find(tld => {
+  switch Bindings.Tlds.values->Array.find(tld => {
     let i = str->String.lastIndexOf(tld)
     i != -1 && str->String.charAt(i - 1) == "." && i == str->String.length - tld->String.length
   }) {
@@ -46,17 +45,17 @@ let isValidDomain = str =>
   }
 
 let makeRecordUri = (didOrName, collection, rkey) => {
-  let urip = UrlBindings.atUri("at://placeholder.placeholder/")
-  urip->UrlBindings.setAtUriHost(didOrName)
-  urip->UrlBindings.setCollection(collection)
-  urip->UrlBindings.setRkey(rkey)
-  urip->UrlBindings.atUriToString
+  let urip = RescriptAtproto.AtUri.make("at://placeholder.placeholder/")
+  urip->RescriptAtproto.AtUri.setHost(didOrName)
+  urip->RescriptAtproto.AtUri.setCollection(collection)
+  urip->RescriptAtproto.AtUri.setRkey(rkey)
+  urip->RescriptAtproto.AtUri.toString
 }
 
 let toNiceDomain = url =>
   try {
-    let urlp = UrlBindings.make(url)
-    let host = urlp->UrlBindings.host
+    let urlp = Bindings.Url.make(url)
+    let host = urlp->Bindings.Url.host
     if `https://${host}` == bskyService {
       "Bluesky Social"
     } else if host != "" {
@@ -70,24 +69,24 @@ let toNiceDomain = url =>
 
 let toShortUrl = url =>
   try {
-    let urlp = UrlBindings.make(url)
-    let protocol = urlp->UrlBindings.protocol
+    let urlp = Bindings.Url.make(url)
+    let protocol = urlp->Bindings.Url.protocol
     if protocol != "http:" && protocol != "https:" {
       url
     } else {
-      let pathname = urlp->UrlBindings.pathname
+      let pathname = urlp->Bindings.Url.pathname
       let path =
         if pathname == "/" {
           ""
         } else {
           pathname
         } ++
-        urlp->UrlBindings.search ++
-        urlp->UrlBindings.hash
+        urlp->Bindings.Url.search ++
+        urlp->Bindings.Url.hash
       if path->String.length > 15 {
-        urlp->UrlBindings.host ++ path->String.slice(~start=0, ~end=13) ++ "..."
+        urlp->Bindings.Url.host ++ path->String.slice(~start=0, ~end=13) ++ "..."
       } else {
-        urlp->UrlBindings.host ++ path
+        urlp->Bindings.Url.host ++ path
       }
     }
   } catch {
@@ -96,19 +95,19 @@ let toShortUrl = url =>
 
 let toShareUrl = url =>
   if !(url->String.startsWith("https")) {
-    let urlp = UrlBindings.make("https://bsky.app")
-    urlp->UrlBindings.setPathname(url)
-    urlp->UrlBindings.urlToString
+    let urlp = Bindings.Url.make("https://bsky.app")
+    urlp->Bindings.Url.setPathname(url)
+    urlp->Bindings.Url.toString
   } else {
     url
   }
 
-let toBskyAppUrl = url => UrlBindings.makeWithBase(url, bskyAppHost)->UrlBindings.urlToString
+let toBskyAppUrl = url => Bindings.Url.makeWithBase(url, bskyAppHost)->Bindings.Url.toString
 
 let toNiceHostingUrl = url =>
   try {
-    let urlp = UrlBindings.make(url)
-    let host = urlp->UrlBindings.host
+    let urlp = Bindings.Url.make(url)
+    let host = urlp->Bindings.Url.host
     if host->String.endsWith(bskyHostingEndswith) {
       "Bluesky"
     } else {
@@ -121,8 +120,8 @@ let toNiceHostingUrl = url =>
 /** True for the Bluesky-operated PDS host or hosted PDS subdomains. */
 let isBlueskyHostedUrl = url =>
   try {
-    let host = UrlBindings.make(url)->UrlBindings.host
-    host == UrlBindings.make(bskyService)->UrlBindings.host ||
+    let host = Bindings.Url.make(url)->Bindings.Url.host
+    host == Bindings.Url.make(bskyService)->Bindings.Url.host ||
       host->String.endsWith(bskyHostingEndswith)
   } catch {
   | _ => false
@@ -144,7 +143,7 @@ let isBskyPostUrl = url =>
   if isBskyAppUrl(url) {
     try {
       /profile\/(?<name>[^/]+)\/post\/(?<rkey>[^/]+)/i->RegExp.test(
-        UrlBindings.make(url)->UrlBindings.pathname,
+        Bindings.Url.make(url)->Bindings.Url.pathname,
       )
     } catch {
     | _ => false
@@ -157,7 +156,7 @@ let isBskyCustomFeedUrl = url =>
   if isBskyAppUrl(url) {
     try {
       /profile\/(?<name>[^/]+)\/feed\/(?<rkey>[^/]+)/i->RegExp.test(
-        UrlBindings.make(url)->UrlBindings.pathname,
+        Bindings.Url.make(url)->Bindings.Url.pathname,
       )
     } catch {
     | _ => false
@@ -170,7 +169,7 @@ let isBskyListUrl = url =>
   if isBskyAppUrl(url) {
     try {
       /profile\/(?<name>[^/]+)\/lists\/(?<rkey>[^/]+)/i->RegExp.test(
-        UrlBindings.make(url)->UrlBindings.pathname,
+        Bindings.Url.make(url)->Bindings.Url.pathname,
       )
     } catch {
     | _ =>
@@ -185,7 +184,7 @@ let isBskyStartUrl = url =>
   if isBskyAppUrl(url) {
     try {
       /start\/(?<name>[^/]+)\/(?<rkey>[^/]+)/i->RegExp.test(
-        UrlBindings.make(url)->UrlBindings.pathname,
+        Bindings.Url.make(url)->Bindings.Url.pathname,
       )
     } catch {
     | _ =>
@@ -200,7 +199,7 @@ let isBskyStarterPackUrl = url =>
   if isBskyAppUrl(url) {
     try {
       /starter-pack\/(?<name>[^/]+)\/(?<rkey>[^/]+)/i->RegExp.test(
-        UrlBindings.make(url)->UrlBindings.pathname,
+        Bindings.Url.make(url)->Bindings.Url.pathname,
       )
     } catch {
     | _ =>
@@ -216,7 +215,7 @@ let chatInviteCodeRegex = /^\/chat\/([a-zA-Z0-9]{7,10})$/
 
 let getChatInviteCodeFromUrl = url => {
   let pathname = if isBskyAppUrl(url) {
-    try Some(UrlBindings.make(url)->UrlBindings.pathname) catch {
+    try Some(Bindings.Url.make(url)->Bindings.Url.pathname) catch {
     | _ => None
     }
   } else if url->String.startsWith("/") {
@@ -248,9 +247,9 @@ let isShortLink = url => url->String.startsWith("https://go.bsky.app/")
 
 let shortLinkToHref = url =>
   try {
-    let urlp = UrlBindings.make(url)
+    let urlp = Bindings.Url.make(url)
     // Only Starter Packs are supported for now.
-    let parts = urlp->UrlBindings.pathname->String.split("/")->Array.filter(part => part != "")
+    let parts = urlp->Bindings.Url.pathname->String.split("/")->Array.filter(part => part != "")
     switch parts {
     | [part] => `/starter-pack-short/${part}`
     | _ => url
@@ -265,11 +264,11 @@ let shortLinkToHref = url =>
 let convertBskyAppUrlIfNeeded = url =>
   if isBskyAppUrl(url) {
     try {
-      let urlp = UrlBindings.make(url)
+      let urlp = Bindings.Url.make(url)
       if isBskyStartUrl(url) {
-        urlp->UrlBindings.pathname->StarterPack.startUriToStarterPackUri
+        urlp->Bindings.Url.pathname->StarterPack.startUriToStarterPackUri
       } else {
-        urlp->UrlBindings.pathname ++ urlp->UrlBindings.search
+        urlp->Bindings.Url.pathname ++ urlp->Bindings.Url.search
       }
     } catch {
     | JsExn(error) =>
@@ -286,9 +285,9 @@ let convertBskyAppUrlIfNeeded = url =>
 
 let listUriToHref = url =>
   try {
-    let atUri = UrlBindings.atUri(url)
-    let hostname = atUri->UrlBindings.hostname
-    let rkey = atUri->UrlBindings.rkey
+    let atUri = RescriptAtproto.AtUri.make(url)
+    let hostname = atUri->RescriptAtproto.AtUri.hostname
+    let rkey = atUri->RescriptAtproto.AtUri.rkey
     `/profile/${hostname}/lists/${rkey}`
   } catch {
   | _ => ""
@@ -296,9 +295,9 @@ let listUriToHref = url =>
 
 let feedUriToHref = url =>
   try {
-    let atUri = UrlBindings.atUri(url)
-    let hostname = atUri->UrlBindings.hostname
-    let rkey = atUri->UrlBindings.rkey
+    let atUri = RescriptAtproto.AtUri.make(url)
+    let hostname = atUri->RescriptAtproto.AtUri.hostname
+    let rkey = atUri->RescriptAtproto.AtUri.rkey
     `/profile/${hostname}/feed/${rkey}`
   } catch {
   | _ => ""
@@ -309,11 +308,14 @@ let parsePostAtUri = uri =>
   switch uri {
   | Nullable.Value(uri) if uri != "" =>
     try {
-      let urip = UrlBindings.atUri(uri)
-      if urip->UrlBindings.collection != "app.bsky.feed.post" || urip->UrlBindings.rkey == "" {
+      let urip = RescriptAtproto.AtUri.make(uri)
+      if (
+        urip->RescriptAtproto.AtUri.collection != "app.bsky.feed.post" ||
+          urip->RescriptAtproto.AtUri.rkey == ""
+      ) {
         None
       } else {
-        Some(urip->UrlBindings.atUriToString)
+        Some(urip->RescriptAtproto.AtUri.toString)
       }
     } catch {
     | _ => None
@@ -325,9 +327,9 @@ type postOptions = {handle: Nullable.t<string>}
 
 let postUriToRelativePath = (uri, options: Nullable.t<postOptions>) =>
   try {
-    let urip = UrlBindings.atUri(uri)
-    let hostname = urip->UrlBindings.hostname
-    let rkey = urip->UrlBindings.rkey
+    let urip = RescriptAtproto.AtUri.make(uri)
+    let hostname = urip->RescriptAtproto.AtUri.hostname
+    let rkey = urip->RescriptAtproto.AtUri.rkey
     let handleOrDid = switch options {
     | Value(options) =>
       switch options.handle {
@@ -347,11 +349,11 @@ let labelToDomain = label =>
     None
   } else {
     try {
-      Some(UrlBindings.make(label)->UrlBindings.urlHostname->String.toLowerCase)
+      Some(Bindings.Url.make(label)->Bindings.Url.hostname->String.toLowerCase)
     } catch {
     | _ =>
       try Some(
-        UrlBindings.make("https://" ++ label)->UrlBindings.urlHostname->String.toLowerCase,
+        Bindings.Url.make("https://" ++ label)->Bindings.Url.hostname->String.toLowerCase,
       ) catch {
       | _ => None
       }
@@ -379,12 +381,12 @@ let linkRequiresWarning = (uri, label) => {
   if isRelativeUrl(uri) || uri == "#" {
     false
   } else {
-    switch try Some(UrlBindings.make(uri)) catch {
+    switch try Some(Bindings.Url.make(uri)) catch {
     | _ => None
     } {
     | None => true
     | Some(urip) =>
-      let host = urip->UrlBindings.urlHostname->String.toLowerCase
+      let host = urip->Bindings.Url.hostname->String.toLowerCase
       if isTrustedUrl(uri) {
         switch labelDomain {
         | Some(domain) => domain != "" && domain != host && isPossiblyAUrl(domain)
@@ -400,18 +402,6 @@ let linkRequiresWarning = (uri, label) => {
   }
 }
 
-type tldts
-type tldtsOptions = {allowPrivateDomains: bool}
-
-type tldtsResult = {
-  domain: Nullable.t<string>,
-  subdomain: Nullable.t<string>,
-  isIcann: Nullable.t<bool>,
-  isPrivate: Nullable.t<bool>,
-}
-
-@send external parseDomain: (tldts, string, tldtsOptions) => tldtsResult = "parse"
-
 let flag = (value: Nullable.t<bool>) =>
   switch value {
   | Value(true) => true
@@ -420,7 +410,7 @@ let flag = (value: Nullable.t<bool>) =>
 
 /** Uses the lazy-injected tldts module to split registrable domain/subdomain. */
 let splitApexDomain = (hostname, dynamicTldts) => {
-  let parsed = dynamicTldts->parseDomain(hostname, {allowPrivateDomains: true})
+  let parsed = dynamicTldts->Bindings.Tldts.parseWithOptions(hostname, {allowPrivateDomains: true})
   switch parsed.domain {
   | Value(domain) if domain != "" && (flag(parsed.isIcann) || flag(parsed.isPrivate)) =>
     let subdomain = switch parsed.subdomain {
@@ -438,11 +428,11 @@ let createBskyAppAbsoluteUrl = path => {
 }
 
 let createProxiedUrl = url =>
-  switch try Some(UrlBindings.make(url)) catch {
+  switch try Some(Bindings.Url.make(url)) catch {
   | _ => None
   } {
   | Some(u) =>
-    let protocol = u->UrlBindings.protocol
+    let protocol = u->Bindings.Url.protocol
     if protocol != "http:" && protocol != "https:" {
       url
     } else {
@@ -452,7 +442,7 @@ let createProxiedUrl = url =>
   }
 
 let getHostnameFromUrl = url =>
-  try Null.make(UrlBindings.makeInput(url)->UrlBindings.urlHostname) catch {
+  try Null.make(Bindings.Url.makeInput(url)->Bindings.Url.hostname) catch {
   | _ => Null.null
   }
 
@@ -474,13 +464,13 @@ let definitelyUrl = maybeUrl =>
       } else {
         maybeUrl
       }
-      let url = UrlBindings.make(maybeUrl)
-      let labels = url->UrlBindings.urlHostname->String.split(".")
+      let url = Bindings.Url.make(maybeUrl)
+      let labels = url->Bindings.Url.hostname->String.split(".")
       if labels->Array.length < 2 {
         Null.null
       } else {
         switch labels->Array.get(labels->Array.length - 1) {
-        | Some(tld) if /^[a-z]{2,}$/i->RegExp.test(tld) => Null.make(url->UrlBindings.urlToString)
+        | Some(tld) if /^[a-z]{2,}$/i->RegExp.test(tld) => Null.make(url->Bindings.Url.toString)
         | _ => Null.null
         }
       }

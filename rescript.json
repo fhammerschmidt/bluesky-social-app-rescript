@@ -1,5 +1,6 @@
 {
   "name": "bsky.app",
+  "dependencies": ["rescript-atproto", "bindings"],
   "sources": [{"dir": "src", "subdirs": true}],
   "package-specs": {"module": "esmodule", "in-source": true},
   "suffix": ".res.js",
