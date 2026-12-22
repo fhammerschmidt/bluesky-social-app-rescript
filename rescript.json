@@ -1,0 +1,8 @@
+{
+  "name": "bsky.app",
+  "sources": [{"dir": "src", "subdirs": true}],
+  "package-specs": {"module": "esmodule", "in-source": true},
+  "suffix": ".res.js",
+  "module-variants": ["android", "ios", "native", "web"],
+  "sourceMap": {"enabled": "always", "mode": "linked", "sourcesContent": true}
+}

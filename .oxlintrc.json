@@ -49,6 +49,7 @@
     }
   },
   "ignorePatterns": [
+    "**/*.res.js",
     "**/__mocks__/*.ts",
     "ios/**",
     "android/**",

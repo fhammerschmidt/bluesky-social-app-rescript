@@ -146,3 +146,8 @@ docs/superpowers/
 .pnpm-store/
 
 .argent
+
+# ReScript generated artifacts
+/lib/rescript/
+*.res.js
+*.res.js.map

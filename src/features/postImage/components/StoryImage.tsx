@@ -15,7 +15,7 @@ import {
   parseEmbedPlayerFromUrl,
 } from '#/lib/strings/embed-player'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {isRTLText} from '#/lib/strings/text-direction'
+import {isRTLText} from '#/lib/strings/textDirection'
 import {toNiceDomain, toShortUrl} from '#/lib/strings/url-helpers'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {formatCount} from '#/view/com/util/numeric/format'

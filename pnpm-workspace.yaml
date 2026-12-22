@@ -14,6 +14,14 @@ trustPolicy: 'no-downgrade' # default: off
 trustPolicyIgnoreAfter: 10080 # 7 days, default: undefined
 pmOnFail: download # run the pnpm version pinned in devEngines; package.json keeps onFail: warn because npm/npx read it too
 overrides:
+  # Preview-only: pin compiler/runtime/platform artifacts explicitly in package.json.
+  # The redundant URL-valued nested deps are blocked by pnpm supply-chain policy.
+  # Remove these scoped overrides when switching to a registry ReScript release.
+  'rescript>@rescript/darwin-arm64': '-'
+  'rescript>@rescript/linux-arm64': '-'
+  'rescript>@rescript/linux-x64': '-'
+  'rescript>@rescript/win32-x64': '-'
+  'rescript>@rescript/runtime': '-'
   '@react-native/babel-preset': '0.88.1'
   '@react-native/normalize-colors': '0.88.1'
   '@expo/image-utils': '0.12.6'

@@ -1,0 +1,1 @@
+let isRTLText: string => bool
