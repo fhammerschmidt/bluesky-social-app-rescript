@@ -5,7 +5,7 @@ import {
   parseWidgetExploreClick,
   parseWidgetTopicClick,
   stripWidgetTopicParams,
-} from './links'
+} from './trendingWidgetLinks'
 
 describe('createWidgetTopicUrl', () => {
   it('tags a relative topic link', () => {
@@ -109,4 +109,30 @@ describe('stripWidgetTopicParams', () => {
       '/profile/alice.bsky.social',
     )
   })
+})
+
+it('retains the original JS Number parsing and undefined property shape', () => {
+  const url = new URL('https://bsky.app/search?ref_src=widget&ref_rank=0x10')
+  const result = parseWidgetTopicClick(url)
+  expect(result).toStrictEqual({path: '/search', rank: 16, recId: undefined})
+  expect(
+    parseWidgetExploreClick(new URL('https://bsky.app/search?ref_src=widget')),
+  ).toStrictEqual({
+    size: undefined,
+  })
+})
+
+it('reads topic rank before recommendation ID', () => {
+  const reads: string[] = []
+  createWidgetTopicUrl('/search', {
+    get rank() {
+      reads.push('rank')
+      return 1
+    },
+    get recId() {
+      reads.push('recId')
+      return 'abc'
+    },
+  })
+  expect(reads).toEqual(['rank', 'recId'])
 })

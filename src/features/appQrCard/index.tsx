@@ -17,7 +17,7 @@ import {TimesLarge_Stroke2_Corner0_Rounded as CloseIcon} from '#/components/icon
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {device, useStorage} from '#/storage'
-import {type AppQrContext, getAppQrContext, getAppQrUrl} from './urls'
+import {type AppQrContext, getAppQrContext, getAppQrUrl} from './appQrUrls'
 
 /** How long the card stays hidden after being dismissed. */
 const DISMISS_DURATION_MS = 30 * 24 * 60 * 60 * 1000

@@ -2,7 +2,7 @@ import {useEffect, useEffectEvent} from 'react'
 
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
-import {getAppQrOpenType} from './urls'
+import {getAppQrOpenType} from './appQrUrls'
 
 /**
  * Logs `appQrCard:open` when the app is opened, via a universal/app link, from

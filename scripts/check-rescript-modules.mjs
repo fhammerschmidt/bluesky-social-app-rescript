@@ -16,6 +16,17 @@ try {
     `import {isRTLText} from '#/lib/strings/textDirection'
 import {getMentionAt, insertMentionAt} from '#/lib/strings/mentionManip'
 import {topicKey} from '#/lib/strings/topics'
+import {parseLinkingUrl} from '#/lib/parseLinkingUrl'
+import {getAppQrContext, getAppQrUrl} from '#/features/appQrCard/appQrUrls'
+import {getInviteShareUrl} from '#/features/inviteFriends/inviteFriendsUrls'
+import {createWidgetTopicUrl, parseWidgetTopicClick} from '#/features/trendingWidget/trendingWidgetLinks'
+import {getProfileTabIndex} from '#/lib/routes/profileTabs'
+import {makeActivityListLink, parseActivityListUris} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
+import {parseStarterPackUri} from '#/lib/strings/starterPack'
+const qr = getAppQrContext('Profile', {name:'alice.test'})
+const widget = new URL(createWidgetTopicUrl('/search', {rank: 2}))
+const activity = makeActivityListLink(['at://alice.test/app.bsky.feed.post/3abc', 'nope'])
+globalThis.routingSmoke = [parseLinkingUrl('bluesky://intent/x').href, getAppQrUrl(qr), getInviteShareUrl('@alice.test'), parseWidgetTopicClick(widget), getProfileTabIndex('posts', Object.create({posts:1}), 4), parseActivityListUris(activity.split('?uris=')[1]), parseStarterPackUri('at://alice.test/app.bsky.graph.starterpack/3abc')]
 import {clamp} from '#/lib/numbers'
 import {formatTime} from '#/lib/media/video/formatTime'
 import {planParts} from '#/lib/media/video/multipart/planParts'
@@ -57,6 +68,17 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
           'media/image/qualitySearch.res.js',
         ].map(file => path.join(root, 'src/lib', file)),
       )
+      .concat(
+        [
+          'lib/parseLinkingUrl.res.js',
+          'features/appQrCard/appQrUrls.res.js',
+          'features/inviteFriends/inviteFriendsUrls.res.js',
+          'features/trendingWidget/trendingWidgetLinks.res.js',
+          'lib/routes/profileTabs.res.js',
+          'screens/Atmosphere/ActivityTab/data/activityListLinks.res.js',
+          'lib/strings/starterPack.res.js',
+        ].map(file => path.join(root, 'src', file)),
+      )
     const resolved = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
@@ -70,7 +92,7 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
             if (
-              /\/(textDirection|mentionManip|topics|email|password|displayNames|numbers|formatTime|planParts|aggregateProgress|qualitySearch)$/.test(
+              /\/(textDirection|mentionManip|topics|email|password|displayNames|numbers|formatTime|planParts|aggregateProgress|qualitySearch|parseLinkingUrl|appQrUrls|inviteFriendsUrls|trendingWidgetLinks|profileTabs|activityListLinks|starterPack)$/.test(
                 name,
               )
             ) {
@@ -91,7 +113,15 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
       },
     )
     assert.deepEqual([...resolved].sort(), expectedFiles.slice().sort())
-    const context = {console, setTimeout, clearTimeout}
+    const context = {
+      console,
+      setTimeout,
+      clearTimeout,
+      URL,
+      URLSearchParams,
+      TextEncoder,
+      TextDecoder,
+    }
     runInNewContext(bundle.code, context)
     assert.deepEqual(
       Array.from(context.textDirectionSmoke),
@@ -121,6 +151,15 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
       {quality: 90, size: 950, payload: 'payload'},
       null,
       'partSize must be positive',
+    ])
+    assert.deepEqual(JSON.parse(JSON.stringify(context.routingSmoke)), [
+      'bluesky:///intent/x',
+      'https://bsky.app/profile/alice.test?ref=web_qr',
+      'https://bsky.app/profile/alice.test',
+      {path: '/search', rank: 2},
+      4,
+      ['at://alice.test/app.bsky.feed.post/3abc'],
+      {name: 'alice.test', rkey: '3abc'},
     ])
     for (const expectedFile of expectedFiles) {
       const sourceMap = JSON.parse(

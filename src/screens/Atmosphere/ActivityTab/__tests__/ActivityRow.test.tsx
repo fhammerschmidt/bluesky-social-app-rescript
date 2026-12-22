@@ -22,7 +22,7 @@ import {
   subjectGroup,
 } from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {ActivityRow} from '#/screens/Atmosphere/ActivityTab/components/ActivityRow'
-import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/links'
+import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {
   type ActivityRow as ActivityRowModel,
   type TimelineEntry,

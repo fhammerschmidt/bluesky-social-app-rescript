@@ -19,7 +19,7 @@ import {IS_IOS, IS_NATIVE} from '#/env'
 import {
   parseWidgetExploreClick,
   parseWidgetTopicClick,
-} from '#/features/trendingWidget/links'
+} from '#/features/trendingWidget/trendingWidgetLinks'
 import {useApplyPullRequestOTAUpdate} from './useOTAUpdates'
 
 type IntentType = 'compose' | 'verify-email' | 'age-assurance' | 'apply-ota'

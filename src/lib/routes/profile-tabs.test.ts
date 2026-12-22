@@ -1,5 +1,5 @@
 import {router} from '#/routes'
-import {getProfileTabIndex} from './profile-tabs'
+import {getProfileTabIndex} from './profileTabs'
 
 describe('getProfileTabIndex', () => {
   const indexes = {
@@ -50,4 +50,15 @@ describe('getProfileTabIndex', () => {
       {name: 'alice.test', tab},
     ])
   })
+})
+
+it('does not access inherited getter properties', () => {
+  const indexes = Object.create({
+    get posts() {
+      throw new Error('inherited getter must not run')
+    },
+  })
+  expect(getProfileTabIndex('posts', indexes, 10)).toBe(10)
+  Object.defineProperty(indexes, 'posts', {value: 0})
+  expect(getProfileTabIndex('posts', indexes, 10)).toBe(0)
 })

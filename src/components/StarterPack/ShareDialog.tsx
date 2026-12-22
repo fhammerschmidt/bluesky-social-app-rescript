@@ -6,7 +6,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {useSaveImageToMediaLibrary} from '#/lib/media/save-image'
 import {shareUrl} from '#/lib/sharing'
-import {getStarterPackOgCard} from '#/lib/strings/starter-pack'
+import {getStarterPackOgCard} from '#/lib/strings/starterPack'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'

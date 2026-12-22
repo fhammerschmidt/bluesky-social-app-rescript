@@ -1,5 +1,5 @@
 import {type Client} from '@atproto/lex'
-import {AtUri, type AtUriString, type HandleString} from '@atproto/syntax'
+import {AtUri, type HandleString} from '@atproto/syntax'
 
 import {IMAGE_SIZE_CONFIG_2K_1MB} from '#/lib/constants'
 import {getLinkMeta, type LinkMeta} from '#/lib/link-meta/link-meta'
@@ -9,7 +9,7 @@ import {downloadAndResize} from '#/lib/media/manip'
 import {
   createStarterPackUri,
   parseStarterPackUri,
-} from '#/lib/strings/starter-pack'
+} from '#/lib/strings/starterPack'
 import {
   convertBskyAppUrlIfNeeded,
   getChatInviteCodeFromUrl,
@@ -189,7 +189,7 @@ export async function resolveLink(
     const did = await fetchDid(parsed.name)
     const starterPack = createStarterPackUri({did, rkey: parsed.rkey})
     const data = await appviewClient.call(app.bsky.graph.getStarterPack, {
-      starterPack: starterPack as AtUriString,
+      starterPack,
     })
     return {
       type: 'record',

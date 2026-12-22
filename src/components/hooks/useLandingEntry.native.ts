@@ -6,7 +6,7 @@ import {parseLinkingUrl} from '#/lib/parseLinkingUrl'
 import {
   createStarterPackLinkFromAndroidReferrer,
   httpStarterPackUriToAtUri,
-} from '#/lib/strings/starter-pack'
+} from '#/lib/strings/starterPack'
 import {CHAT_INVITE_CODE_REGEX} from '#/lib/strings/url-helpers'
 import {useHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
 import {
@@ -15,7 +15,7 @@ import {
 } from '#/state/shell/landing'
 import {useAnalyticsBase} from '#/analytics'
 import {IS_ANDROID} from '#/env'
-import {getAppQrInstallType} from '#/features/appQrCard/urls'
+import {getAppQrInstallType} from '#/features/appQrCard/appQrUrls'
 import {device} from '#/storage'
 
 export function useLandingEntry() {

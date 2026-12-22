@@ -1,6 +1,6 @@
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
 
-import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/links'
+import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {type ActivityCardRow} from '#/screens/Atmosphere/ActivityTab/data/rows'
 import {atoms as a, useTheme} from '#/alf'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
