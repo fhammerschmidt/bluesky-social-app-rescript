@@ -45,6 +45,19 @@ import {combinedDisplayName} from '#/lib/strings/displayNames'
 globalThis.accountSmoke = [isEmailMaybeInvalid('a@gnail.com', {parse: () => ({isIcann: true})}), checkAndFormatResetCode('abcdef1234'), checkAndFormatResetCode('---'), combinedDisplayName({handle:'a.test', displayName:'✅Alice'})]
 globalThis.composerSmoke = [getMentionAt('🦋 @', 4), insertMentionAt('🦋 @', 4, 'alice.com'), topicKey('E\u0301cole')]
 globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), isRTLText('🦋 123'), isRTLText('𞤀 English')]
+import {timeout} from '#/lib/async/timeout'
+import {wait} from '#/lib/async/wait'
+import {createLimit} from '#/lib/async/limit'
+import {accumulate} from '#/lib/async/accumulate'
+globalThis.asyncSmoke = (async () => {
+  const limit = createLimit(1)
+  const started = []
+  const first = limit(async () => {started.push('a'); await timeout(1); return 42})
+  const second = limit(async () => {started.push('b'); return 7})
+  const value = await wait(1, Promise.all([first, second]))
+  const pages = await accumulate(async cursor => cursor ? {items:[2]} : {cursor:'next',items:[1]})
+  return [started, value, pages]
+})()
 `,
   )
 
@@ -62,6 +75,10 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
       .concat(
         [
           'numbers.res.js',
+          'async/timeout.res.js',
+          'async/wait.res.js',
+          'async/limit.res.js',
+          'async/accumulate.res.js',
           'media/video/formatTime.res.js',
           'media/video/multipart/planParts.res.js',
           'media/video/multipart/aggregateProgress.res.js',
@@ -92,7 +109,7 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
             if (
-              /\/(textDirection|mentionManip|topics|email|password|displayNames|numbers|formatTime|planParts|aggregateProgress|qualitySearch|parseLinkingUrl|appQrUrls|inviteFriendsUrls|trendingWidgetLinks|profileTabs|activityListLinks|starterPack)$/.test(
+              /\/(textDirection|mentionManip|topics|email|password|displayNames|numbers|formatTime|planParts|aggregateProgress|qualitySearch|parseLinkingUrl|appQrUrls|inviteFriendsUrls|trendingWidgetLinks|profileTabs|activityListLinks|starterPack|timeout|wait|limit|accumulate)$/.test(
                 name,
               )
             ) {
@@ -160,6 +177,11 @@ globalThis.textDirectionSmoke = [isRTLText('עברית'), isRTLText('English'), 
       4,
       ['at://alice.test/app.bsky.feed.post/3abc'],
       {name: 'alice.test', rkey: '3abc'},
+    ])
+    assert.deepEqual(JSON.parse(JSON.stringify(await context.asyncSmoke)), [
+      ['a', 'b'],
+      [42, 7],
+      [1, 2],
     ])
     for (const expectedFile of expectedFiles) {
       const sourceMap = JSON.parse(
