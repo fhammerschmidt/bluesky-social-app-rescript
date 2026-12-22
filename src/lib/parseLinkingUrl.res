@@ -5,5 +5,5 @@ let parseLinkingUrl = url => {
   } else {
     url
   }
-  UrlBindings.make(url)
+  Bindings.Url.make(url)
 }

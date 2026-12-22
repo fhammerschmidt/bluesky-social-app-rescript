@@ -1,3 +1,1 @@
-type tldts
-
-let isEmailMaybeInvalid: (string, tldts) => bool
+let isEmailMaybeInvalid: (string, Bindings.Tldts.t) => bool

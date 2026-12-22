@@ -1,0 +1,14 @@
+{
+  "name": "bindings",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "res:build": "rescript build",
+    "res:format": "rescript format"
+  },
+  "dependencies": {
+    "bidi-js": "1.0.3",
+    "tlds": "1.261.0",
+    "tldts": "6.1.86"
+  }
+}

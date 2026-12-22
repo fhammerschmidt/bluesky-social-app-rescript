@@ -24,41 +24,41 @@ let optionOfNull = (value: Null.t<string>) =>
 let createWidgetTopicUrl = (link, input: topicInput) => {
   let rank = input.rank
   let recId = input.recId
-  let url = UrlBindings.makeWithBase(link, "https://bsky.app")
-  let params = url->UrlBindings.searchParams
-  params->UrlBindings.set(src, refSrc)
-  params->UrlBindings.set(rankParam, String.make(rank))
+  let url = Bindings.Url.makeWithBase(link, "https://bsky.app")
+  let params = url->Bindings.Url.searchParams
+  params->Bindings.Url.set(src, refSrc)
+  params->Bindings.Url.set(rankParam, String.make(rank))
   switch recId {
-  | Value(recId) if recId != "" => params->UrlBindings.set(recIdParam, recId)
+  | Value(recId) if recId != "" => params->Bindings.Url.set(recIdParam, recId)
   | _ => ()
   }
-  url->UrlBindings.urlToString
+  url->Bindings.Url.toString
 }
 
 let parseWidgetTopicClick = url => {
-  let params = url->UrlBindings.searchParams
-  if params->UrlBindings.get(src) != Null.make(refSrc) {
+  let params = url->Bindings.Url.searchParams
+  if params->Bindings.Url.get(src) != Null.make(refSrc) {
     None
   } else {
-    let rank = params->UrlBindings.get(rankParam)->number
+    let rank = params->Bindings.Url.get(rankParam)->number
     if !isInteger(rank) || rank < 1. {
       None
     } else {
       Some({
-        path: url->UrlBindings.pathname,
+        path: url->Bindings.Url.pathname,
         rank,
-        recId: params->UrlBindings.get(recIdParam)->optionOfNull,
+        recId: params->Bindings.Url.get(recIdParam)->optionOfNull,
       })
     }
   }
 }
 
 let parseWidgetExploreClick = url => {
-  let params = url->UrlBindings.searchParams
-  if params->UrlBindings.get(src) != Null.make(refSrc) || params->UrlBindings.has(rankParam) {
+  let params = url->Bindings.Url.searchParams
+  if params->Bindings.Url.get(src) != Null.make(refSrc) || params->Bindings.Url.has(rankParam) {
     None
   } else {
-    Some({size: params->UrlBindings.get(sizeParam)->optionOfNull})
+    Some({size: params->Bindings.Url.get(sizeParam)->optionOfNull})
   }
 }
 
@@ -67,14 +67,14 @@ let stripWidgetTopicParams = path => {
   if queryStart == -1 {
     path
   } else {
-    let params = path->String.slice(~start=queryStart + 1)->UrlBindings.params
-    if params->UrlBindings.get(src) != Null.make(refSrc) {
+    let params = path->String.slice(~start=queryStart + 1)->Bindings.Url.params
+    if params->Bindings.Url.get(src) != Null.make(refSrc) {
       path
     } else {
       [src, rankParam, recIdParam, sizeParam]->Array.forEach(param =>
-        params->UrlBindings.delete(param)
+        params->Bindings.Url.delete(param)
       )
-      let query = params->UrlBindings.paramsToString
+      let query = params->Bindings.Url.paramsToString
       path->String.slice(~start=0, ~end=queryStart) ++ if query == "" {
           ""
         } else {

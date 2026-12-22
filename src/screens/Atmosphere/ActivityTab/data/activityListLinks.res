@@ -8,7 +8,7 @@ let makeActivityListLink = uris => {
 
 let parseActivityListUris = uris =>
   try {
-    uris->decodeURIComponent->String.split(",")->Array.filter(UrlBindings.isValidAtUri)
+    uris->decodeURIComponent->String.split(",")->Array.filter(RescriptAtproto.AtUri.isValid)
   } catch {
   | _ => []
   }

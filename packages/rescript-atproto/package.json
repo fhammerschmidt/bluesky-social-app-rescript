@@ -1,0 +1,12 @@
+{
+  "name": "rescript-atproto",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "res:build": "rescript build",
+    "res:format": "rescript format"
+  },
+  "dependencies": {
+    "@atproto/syntax": "0.7.5"
+  }
+}

@@ -416,6 +416,9 @@ importers:
       bidi-js:
         specifier: ^1.0.3
         version: 1.0.3
+      bindings:
+        specifier: workspace:*
+        version: link:packages/bindings
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
@@ -707,6 +710,9 @@ importers:
       react-textarea-autosize:
         specifier: ^8.5.3
         version: 8.5.9(@types/react@19.3.0)(react@19.3.0)
+      rescript-atproto:
+        specifier: workspace:*
+        version: link:packages/rescript-atproto
       setimmediate:
         specifier: ^1.0.5
         version: 1.0.5
@@ -883,6 +889,24 @@ importers:
       '@rescript/win32-x64':
         specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4
         version: https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4
+
+  packages/bindings:
+    dependencies:
+      bidi-js:
+        specifier: 1.0.3
+        version: 1.0.3
+      tlds:
+        specifier: 1.261.0
+        version: 1.261.0
+      tldts:
+        specifier: 6.1.86
+        version: 6.1.86
+
+  packages/rescript-atproto:
+    dependencies:
+      '@atproto/syntax':
+        specifier: 0.7.5
+        version: 0.7.5
 
 packages:
 
