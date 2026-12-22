@@ -40,8 +40,8 @@ import {
 import {useSettleScrollHandlers} from '#/features/followingV2/home/useSettleScrollHandlers'
 import {app} from '#/lexicons'
 import {
-  FOLLOWING_SNAPSHOT_VERSION,
   type FollowingSnapshot,
+  followingSnapshotVersion as FOLLOWING_SNAPSHOT_VERSION,
   isFollowingSnapshotQuery,
   loadFollowingSnapshot,
   readFollowingSnapshot,

@@ -1,6 +1,7 @@
 import {jsonToLex} from '@atproto/lex'
 import {createAsyncStoragePersister} from '@tanstack/query-async-storage-persister'
 import {
+  dehydrate,
   type DehydrateOptions,
   hashKey,
   QueryClient,
@@ -15,10 +16,10 @@ import {isQueryPersisted} from '#/state/queries/util'
 import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/home'
 import {type app} from '#/lexicons'
 import {
-  FOLLOWING_SNAPSHOT_MAX_BYTES,
-  FOLLOWING_SNAPSHOT_QUERY_KEY,
-  FOLLOWING_SNAPSHOT_VERSION,
   type FollowingSnapshot,
+  followingSnapshotMaxBytes as FOLLOWING_SNAPSHOT_MAX_BYTES,
+  followingSnapshotQueryKey as FOLLOWING_SNAPSHOT_QUERY_KEY,
+  followingSnapshotVersion as FOLLOWING_SNAPSHOT_VERSION,
   isFollowingSnapshotQuery,
   loadFollowingSnapshot,
   readFollowingSnapshot,
@@ -600,6 +601,53 @@ describe('through the persister', () => {
     // Selected from a copy: the live cache still has all its pages.
     expect(queryClient.getQueryData(FOLLOWING_SNAPSHOT_QUERY_KEY)).toBe(data)
     expect(data.pages).toHaveLength(4)
+  })
+
+  it('copies open cache records without discarding additional properties', () => {
+    const queryClient = createQueryClient()
+    const data = following(2)
+    queryClient.setQueryData(FOLLOWING_SNAPSHOT_QUERY_KEY, data)
+    const state = dehydrate(queryClient)
+    const key = hashKey(FOLLOWING_SNAPSHOT_QUERY_KEY)
+    const query = state.queries.find(q => q.queryHash === key)!
+    const other = state.queries.find(q => q.queryHash !== key)!
+    const client = {
+      timestamp: NOW,
+      buster: 'test',
+      extension: 'client',
+      clientState: {
+        ...state,
+        extension: 'cache',
+        queries: [
+          other,
+          {
+            ...query,
+            extension: 'query',
+            state: {...query.state, extension: 'state'},
+          },
+        ],
+      },
+    }
+    const saved = saveFollowingSnapshot(client)
+    expect(saved).toMatchObject({
+      extension: 'client',
+      clientState: {
+        extension: 'cache',
+        queries: [other, {extension: 'query', state: {extension: 'state'}}],
+      },
+    })
+    expect(saved.clientState.queries[0]).toBe(other)
+    expect(query.state.data).toBe(data)
+    const loaded = loadFollowingSnapshot(saved)
+    expect(loaded).toMatchObject({
+      extension: 'client',
+      clientState: {
+        extension: 'cache',
+        queries: [other, {extension: 'query', state: {extension: 'state'}}],
+      },
+    })
+    expect(loaded.clientState.queries[0]).toBe(other)
+    expect(loaded.clientState.queries[1].state.data).toEqual(data)
   })
 
   it('leaves the Following query out when none of it can be kept', async () => {
