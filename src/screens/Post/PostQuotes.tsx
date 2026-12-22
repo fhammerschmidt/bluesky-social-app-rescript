@@ -8,7 +8,7 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {makeRecordUri} from '#/lib/strings/url-helpers'
+import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {usePostQuery} from '#/state/queries/post'
 import {type QuotesSort} from '#/state/queries/post-quotes'
 import {Pager} from '#/view/com/pager/Pager'

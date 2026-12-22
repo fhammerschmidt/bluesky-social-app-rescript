@@ -8,7 +8,7 @@ import {useRequestNotificationsPermission} from '#/lib/notifications/notificatio
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {createFullHandle} from '#/lib/strings/handles'
 import {checkAndFormatResetCode} from '#/lib/strings/password'
-import {isBlueskyHostedUrl, toNiceHostingUrl} from '#/lib/strings/url-helpers'
+import {isBlueskyHostedUrl, toNiceHostingUrl} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {useSetHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
 import {

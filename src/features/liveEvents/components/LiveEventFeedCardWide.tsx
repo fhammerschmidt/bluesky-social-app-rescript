@@ -7,7 +7,7 @@ import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
 import {useCallOnce} from '#/lib/once'
-import {isBskyCustomFeedUrl} from '#/lib/strings/url-helpers'
+import {isBskyCustomFeedUrl} from '#/lib/strings/urlHelpers'
 import {atoms as a, useBreakpoints, utils} from '#/alf'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'

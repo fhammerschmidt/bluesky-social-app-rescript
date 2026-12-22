@@ -1,7 +1,7 @@
 import {createContext, useContext, useMemo} from 'react'
 
 import {BSKY_SERVICE} from '#/lib/constants'
-import {getHostnameFromUrl} from '#/lib/strings/url-helpers'
+import {getHostnameFromUrl} from '#/lib/strings/urlHelpers'
 import {STALE} from '#/state/queries'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useCheckEmailConfirmed} from '#/state/service-config'

@@ -3,7 +3,7 @@ import {View} from 'react-native'
 import {AtUri} from '@atproto/syntax'
 import {Trans} from '@lingui/react/macro'
 
-import {toNiceDomain} from '#/lib/strings/url-helpers'
+import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {atoms as a, useTheme} from '#/alf'
 import {
   matchStandardSiteHostByPublication,

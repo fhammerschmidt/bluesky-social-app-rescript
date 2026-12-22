@@ -13,7 +13,7 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {getEmbedCreator} from '#/lib/at-card'
 import {makeProfileLink} from '#/lib/routes/links'
-import {getChatInviteCodeFromUrl} from '#/lib/strings/url-helpers'
+import {getChatInviteCodeFromUrl} from '#/lib/strings/urlHelpers'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {unstableCacheProfileView} from '#/state/queries/profile'
 import {useSession} from '#/state/session'

@@ -6,7 +6,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
 import {useCallOnce} from '#/lib/once'
-import {isBskyCustomFeedUrl} from '#/lib/strings/url-helpers'
+import {isBskyCustomFeedUrl} from '#/lib/strings/urlHelpers'
 import {atoms as a, utils} from '#/alf'
 import {Live_Stroke2_Corner0_Rounded as LiveIcon} from '#/components/icons/Live'
 import {Link} from '#/components/Link'

@@ -8,7 +8,7 @@ import {
   convertBskyAppUrlIfNeeded,
   isBskyCustomFeedUrl,
   makeRecordUri,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {IS_DEV, LIVE_EVENTS_URL} from '#/env'
 import {useLiveEventPreferences} from '#/features/liveEvents/preferences'

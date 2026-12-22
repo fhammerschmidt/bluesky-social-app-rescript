@@ -4,7 +4,7 @@ import {Image} from 'expo-image'
 import {Trans} from '@lingui/react/macro'
 
 import {type LinkMeta} from '#/lib/link-meta/link-meta'
-import {toNiceDomain} from '#/lib/strings/url-helpers'
+import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {LoadingPlaceholder} from '#/view/com/util/LoadingPlaceholder'
 import {atoms as a, useTheme} from '#/alf'
 import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'

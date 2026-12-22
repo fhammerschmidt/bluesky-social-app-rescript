@@ -9,7 +9,7 @@ import {
   type RouteParams,
   type State,
 } from '#/lib/routes/types'
-import {CHAT_INVITE_CODE_REGEX} from '#/lib/strings/url-helpers'
+import {chatInviteCodeRegex as CHAT_INVITE_CODE_REGEX} from '#/lib/strings/urlHelpers'
 import {IS_NATIVE} from '#/env'
 import {stripWidgetTopicParams} from '#/features/trendingWidget/trendingWidgetLinks'
 import {router} from '#/routes'

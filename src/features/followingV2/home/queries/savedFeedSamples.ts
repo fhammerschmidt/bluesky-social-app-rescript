@@ -5,7 +5,7 @@ import {useInfiniteQuery} from '@tanstack/react-query'
 
 import {aggregateUserInterests} from '#/lib/api/feed/utils'
 import {FeedTuner} from '#/lib/api/feed-manip'
-import {feedUriToHref} from '#/lib/strings/url-helpers'
+import {feedUriToHref} from '#/lib/strings/urlHelpers'
 import {useFeedTuners} from '#/state/preferences/feed-tuners'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {STALE} from '#/state/queries'

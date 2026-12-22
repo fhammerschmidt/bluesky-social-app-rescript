@@ -6,7 +6,7 @@ import {
 } from '@atproto/lex-password-session'
 
 import {PUBLIC_BSKY_SERVICE} from '#/lib/constants'
-import {canParseUrl} from '#/lib/strings/url-helpers'
+import {canParseUrl} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {prefetchAgeAssuranceServerData} from '#/ageAssurance/data'
 import {features} from '#/analytics'

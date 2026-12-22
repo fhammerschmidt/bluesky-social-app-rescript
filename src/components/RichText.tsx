@@ -3,7 +3,7 @@ import {type StyleProp, type TextStyle} from 'react-native'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 
 import {isRTLText} from '#/lib/strings/textDirection'
-import {toShortUrl} from '#/lib/strings/url-helpers'
+import {toShortUrl} from '#/lib/strings/urlHelpers'
 import {android, atoms as a, flatten, type TextStyleProp} from '#/alf'
 import {isOnlyEmoji} from '#/alf/typography'
 import {InlineLinkText, type LinkProps} from '#/components/Link'

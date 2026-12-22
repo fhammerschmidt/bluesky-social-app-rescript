@@ -5,7 +5,7 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {makeRecordUri} from '#/lib/strings/url-helpers'
+import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {ViewHeader} from '#/view/com/util/ViewHeader'
 import * as Layout from '#/components/Layout'
 import {LikedByList} from '#/components/LikedByList'

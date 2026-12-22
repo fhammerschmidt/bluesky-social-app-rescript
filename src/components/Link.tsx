@@ -26,7 +26,7 @@ import {
   isBskyDownloadUrl,
   isExternalUrl,
   linkRequiresWarning,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {useInAppBrowser} from '#/state/preferences/in-app-browser'
 import {atoms as a, flatten, type TextStyleProp, useTheme, web} from '#/alf'
 import {Button, type ButtonProps} from '#/components/Button'

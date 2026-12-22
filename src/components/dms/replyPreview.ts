@@ -1,6 +1,9 @@
 import {useLingui} from '@lingui/react/macro'
 
-import {BSKY_APP_HOST, toShortUrl} from '#/lib/strings/url-helpers'
+import {
+  bskyAppHost as BSKY_APP_HOST,
+  toShortUrl,
+} from '#/lib/strings/urlHelpers'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

@@ -6,7 +6,10 @@ import {Referrer} from '@bsky.app/expo-bluesky-swiss-army'
 
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {parseLinkingUrl} from '#/lib/parseLinkingUrl'
-import {CHAT_INVITE_CODE_REGEX, parsePostAtUri} from '#/lib/strings/url-helpers'
+import {
+  chatInviteCodeRegex as CHAT_INVITE_CODE_REGEX,
+  parsePostAtUri,
+} from '#/lib/strings/urlHelpers'
 import {usePrefetchJoinLinkPreviews} from '#/state/queries/join-links'
 import {useSession} from '#/state/session'
 import {useSetActiveLanding} from '#/state/shell/landing'

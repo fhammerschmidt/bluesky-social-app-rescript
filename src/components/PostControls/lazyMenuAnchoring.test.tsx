@@ -101,7 +101,7 @@ jest.mock('#/features/feedFeedback', () => ({
 }))
 jest.mock('#/lib/routes/links', () => ({makeProfileLink: jest.fn()}))
 jest.mock('#/lib/sharing', () => ({shareUrl: jest.fn()}))
-jest.mock('#/lib/strings/url-helpers', () => ({toShareUrl: jest.fn()}))
+jest.mock('#/lib/strings/urlHelpers', () => ({toShareUrl: jest.fn()}))
 jest.mock('#/alf', () => ({
   native: (callback: () => void) => callback,
   useBreakpoints: () => ({gtMobile: false}),

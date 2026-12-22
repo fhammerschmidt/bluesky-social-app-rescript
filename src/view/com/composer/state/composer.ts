@@ -17,7 +17,7 @@ import {
   isShortLink,
   postUriToRelativePath,
   toBskyAppUrl,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {type ComposerImage, createInitialImages} from '#/state/gallery'
 import {createPostgateRecord} from '#/state/queries/postgate/util'

@@ -25,7 +25,7 @@ import {
   getChatInviteCodeFromUrl,
   isExternalUrl,
   linkRequiresWarning,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {type TypographyVariant} from '#/lib/ThemeContext'
 import {emitSoftReset} from '#/state/events'
 import {WebAuxClickWrapper} from '#/view/com/util/WebAuxClickWrapper'
