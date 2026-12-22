@@ -5,7 +5,7 @@ import {plural} from '@lingui/core/macro'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {createHitslop} from '#/lib/constants'
-import {isRTLText} from '#/lib/strings/text-direction'
+import {isRTLText} from '#/lib/strings/textDirection'
 import {useTickEveryMinute} from '#/state/shell'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {atoms as a, useTheme} from '#/alf'

@@ -26,3 +26,5 @@ bskyweb/static
 coverage
 web-build
 dist
+# ReScript generated artifacts
+**/*.res.js

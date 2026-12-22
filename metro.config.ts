@@ -83,6 +83,7 @@ let config = getSentryExpoConfig(import.meta.dirname, {
     }
 
     config.resolver.assetExts = [...config.resolver.assetExts, 'woff2']
+    config.resolver.sourceExts.push('res.js')
 
     if (config.resolver.resolveRequest) {
       throw Error('Update this override because it is conflicting now.')

@@ -163,6 +163,11 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  rescript>@rescript/darwin-arm64: '-'
+  rescript>@rescript/linux-arm64: '-'
+  rescript>@rescript/linux-x64: '-'
+  rescript>@rescript/win32-x64: '-'
+  rescript>@rescript/runtime: '-'
   '@react-native/babel-preset': 0.88.1
   '@react-native/normalize-colors': 0.88.1
   '@expo/image-utils': 0.12.6
@@ -333,6 +338,9 @@ importers:
       '@react-navigation/native-stack':
         specifier: ^7.14.4
         version: 7.15.0(1cffd4db001ed2a270536dc908f881de)
+      '@rescript/runtime':
+        specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4
+        version: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4
       '@sentry/browser':
         specifier: 10.78.0
         version: 10.78.0
@@ -847,6 +855,9 @@ importers:
       react-test-renderer:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      rescript:
+        specifier: https://pkg.pr.new/rescript-lang/rescript@105c0b4040c01305419822e797e4dd294bcf3695
+        version: https://pkg.pr.new/rescript-lang/rescript@105c0b4040c01305419822e797e4dd294bcf3695
       sharp:
         specifier: ^0.35.4
         version: 0.35.4(@types/node@24.12.4)
@@ -859,6 +870,19 @@ importers:
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
+    optionalDependencies:
+      '@rescript/darwin-arm64':
+        specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/darwin-arm64@105c0b4
+        version: https://pkg.pr.new/rescript-lang/rescript/@rescript/darwin-arm64@105c0b4
+      '@rescript/linux-arm64':
+        specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-arm64@105c0b4
+        version: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-arm64@105c0b4
+      '@rescript/linux-x64':
+        specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4
+        version: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4
+      '@rescript/win32-x64':
+        specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4
+        version: https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4
 
 packages:
 
@@ -3972,6 +3996,38 @@ packages:
 
   '@remirror/core-constants@3.0.0':
     resolution: {integrity: sha512-42aWfPrimMfDKDi4YegyS7x+/0tlzaqwPQCULLanv3DMIlu96KTJR0fM5isWX2UViOqlGnX6YFgqWepcX+XMNg==}
+
+  '@rescript/darwin-arm64@https://pkg.pr.new/rescript-lang/rescript/@rescript/darwin-arm64@105c0b4':
+    resolution: {integrity: sha512-pBPGNtaoOgU+AykIqyucdgCzyVMV2XlDuPUEyXUnroHgbOWPvOQ507mEV2yEKwGydG/Ea4pu+YyxI/VuVZLnQA==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/darwin-arm64@105c0b4}
+    version: 13.0.0-alpha.8
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rescript/linux-arm64@https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-arm64@105c0b4':
+    resolution: {integrity: sha512-jEQ28iPkdvpkkI0yNJqfljagg85s+aHVtZr3ipdqlUbcYhLuCsfkR5Oj/J4sgQ0RtGgvTXUAJGa0+FiCdCKmpg==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-arm64@105c0b4}
+    version: 13.0.0-alpha.8
+    engines: {node: '>=22'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@rescript/linux-x64@https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4':
+    resolution: {integrity: sha512-qmRioKslP5i/wlZHxwtGgmwp/A5z5Bpvna8I2fWnx0BGDvFFTgQR4u6WLx4scDHlbwHd+Rk96n8+VSQvAxCqxw==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4}
+    version: 13.0.0-alpha.8
+    engines: {node: '>=22'}
+    cpu: [x64]
+    os: [linux]
+
+  '@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4':
+    resolution: {integrity: sha512-Lfeunsd1jqGSSMv52hcAAXHWxmsFZG4Y00fKZ9q8DcYdMFbW2CwpeeYJFMI1h3+BxTUMPGtZxoV4NFS7DYYZSA==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4}
+    version: 13.0.0-alpha.8
+
+  '@rescript/win32-x64@https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4':
+    resolution: {integrity: sha512-LYr7LQZKGPgF+fSlS9/gbMvtQPl5y/cdoIfDgcBB7jt7baunhnvzCj2W4vl9HVMUKTjnryUKuLQyAgYOTpqNaw==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4}
+    version: 13.0.0-alpha.8
+    engines: {node: '>=22'}
+    cpu: [x64, arm64]
+    os: [win32]
 
   '@sentry/browser-utils@10.78.0':
     resolution: {integrity: sha512-zlIrDub15KsHb0CacqDSnXevV0Z67IvfhB/5zb6I/DavIfMHJC4urvIXMkLzSktfAbLB3m7cQpMoqQBhhoB1kQ==}
@@ -8748,6 +8804,12 @@ packages:
 
   require-main-filename@2.0.0:
     resolution: {integrity: sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg==}
+
+  rescript@https://pkg.pr.new/rescript-lang/rescript@105c0b4040c01305419822e797e4dd294bcf3695:
+    resolution: {integrity: sha512-7hibZ6qD3U7W7Wts+FnwIrzVSlqUzTAGqVQ5xR4sldHoJpFI+M/anoNcFxWXZIEoaGF7FBHINJAuxRTaNzvCwg==, tarball: https://pkg.pr.new/rescript-lang/rescript@105c0b4040c01305419822e797e4dd294bcf3695}
+    version: 13.0.0-alpha.8
+    engines: {node: '>=22'}
+    hasBin: true
 
   reselect@4.1.8:
     resolution: {integrity: sha512-ab9EmR80F/zQTMNeneUr4cv+jSwPJgIlvEmVwLerwrWVbpLlBuls9XHzIeTFy4cegU2NHBp3va0LKOzU5qFEYQ==}
@@ -13569,6 +13631,20 @@ snapshots:
       nanoid: 3.3.12
 
   '@remirror/core-constants@3.0.0': {}
+
+  '@rescript/darwin-arm64@https://pkg.pr.new/rescript-lang/rescript/@rescript/darwin-arm64@105c0b4':
+    optional: true
+
+  '@rescript/linux-arm64@https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-arm64@105c0b4':
+    optional: true
+
+  '@rescript/linux-x64@https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4':
+    optional: true
+
+  '@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4': {}
+
+  '@rescript/win32-x64@https://pkg.pr.new/rescript-lang/rescript/@rescript/win32-x64@105c0b4':
+    optional: true
 
   '@sentry/browser-utils@10.78.0':
     dependencies:
@@ -18875,6 +18951,8 @@ snapshots:
   require-from-string@2.0.2: {}
 
   require-main-filename@2.0.0: {}
+
+  rescript@https://pkg.pr.new/rescript-lang/rescript@105c0b4040c01305419822e797e4dd294bcf3695: {}
 
   reselect@4.1.8: {}
 
