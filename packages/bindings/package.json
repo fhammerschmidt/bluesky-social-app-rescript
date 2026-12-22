@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@bsky/sdk": "1.8.0",
+    "@tanstack/react-query": "5.100.10",
     "bidi-js": "1.0.3",
     "react-native": "0.88.1",
     "rescript-atproto": "workspace:*",
