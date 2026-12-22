@@ -10,7 +10,7 @@ import kotlin.math.roundToInt
  * result to use, or null if nothing fit.
  *
  * Kept in sync with QualitySearch.swift and
- * src/lib/media/image/qualitySearch.ts, which has the tests. See the README
+ * src/lib/media/image/qualitySearch.res, which has the tests. See the README
  * for the strategy.
  */
 internal class QualitySearch<Payload>(

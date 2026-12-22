@@ -35,3 +35,13 @@ describe('createProgressAggregator', () => {
     expect(progress).toEqual([0])
   })
 })
+
+it('keeps large-byte progress, Map key semantics and an undefined return', () => {
+  const progress: number[] = []
+  const report = createProgressAggregator(2 ** 40, p => progress.push(p))
+  expect(report(NaN, 2 ** 38)).toBeUndefined()
+  report(NaN, 2 ** 39)
+  report(-0, 2 ** 38)
+  report(0, 2 ** 39)
+  expect(progress).toEqual([0.25, 0.5, 0.75, 1])
+})

@@ -1,12 +1,12 @@
 import {describe, expect, it} from '@jest/globals'
 
-import {QualitySearch} from '#/lib/media/image/qualitySearch'
+import {createQualitySearch} from '#/lib/media/image/qualitySearch'
 
 const MAX_BYTES = 2_000_000
 
 /** Runs a search against a fake encoder and returns what it tried. */
 function run(sizeAt: (quality: number) => number, maxBytes = MAX_BYTES) {
-  const search = new QualitySearch<number>(maxBytes)
+  const search = createQualitySearch<number>(maxBytes)
   const tried: number[] = []
   for (
     let quality = search.nextQuality();
@@ -89,4 +89,16 @@ describe('QualitySearch', () => {
       }
     }
   })
+})
+
+it('returns the original payload and does not share state across searches', () => {
+  const payload = {blob: 'original'}
+  const a = createQualitySearch<typeof payload>(2 ** 40)
+  const b = createQualitySearch<typeof payload>(2 ** 40)
+  expect(a.nextQuality()).toBe(90)
+  expect(a.record(90, 2 ** 40 * 0.95, payload)).toBeUndefined()
+  expect(a.best?.payload).toBe(payload)
+  expect(a.nextQuality()).toBeNull()
+  expect(b.nextQuality()).toBe(90)
+  expect(b.best).toBeNull()
 })

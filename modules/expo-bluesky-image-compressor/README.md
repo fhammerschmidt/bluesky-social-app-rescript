@@ -39,8 +39,8 @@ image. So some trial and error is unavoidable, but it can be cheap:
 3. **Shrink and retry.** If nothing fits, the long side shrinks by 20% and it
    starts again, up to 4 sizes in total.
 
-`QualitySearch` is duplicated in Swift, Kotlin and TypeScript
-(`src/lib/media/image/qualitySearch.ts`, which has the tests). Keep them in
+`QualitySearch` is duplicated in Swift, Kotlin and ReScript
+(`src/lib/media/image/qualitySearch.res`, which has the tests). Keep them in
 sync.
 
 Output has no metadata (so no location) but keeps the color profile, and

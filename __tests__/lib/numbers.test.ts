@@ -22,3 +22,9 @@ describe('clamp', () => {
     }
   })
 })
+
+it('preserves JavaScript numeric edge cases', () => {
+  expect(Object.is(clamp(-0, -1, 1), -0)).toBe(true)
+  expect(clamp(NaN, 0, 1)).toBeNaN()
+  expect(clamp(2 ** 40 + 0.5, 0, Infinity)).toBe(2 ** 40 + 0.5)
+})
