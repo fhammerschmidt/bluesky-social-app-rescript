@@ -1,6 +1,6 @@
 {
   "name": "bindings",
-  "dependencies": ["rescript-atproto"],
+  "dependencies": ["rescript-atproto", "@rescript/react"],
   "namespace": "Bindings",
   "sources": ["src"],
   "package-specs": {"module": "esmodule", "in-source": true},

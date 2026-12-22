@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react-native'
 
 import {type app} from '#/lexicons'
-import {PublicationIcon} from '../PublicationIcon'
+import {publicationIcon as PublicationIcon} from '../PublicationIcon'
 
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: () => ({})}),

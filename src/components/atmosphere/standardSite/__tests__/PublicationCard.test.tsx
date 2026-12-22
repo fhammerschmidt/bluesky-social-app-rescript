@@ -77,7 +77,7 @@ jest.mock(
   }),
 )
 jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  PublicationIcon: () => null,
+  publicationIcon: () => null,
 }))
 jest.mock('expo-image', () => ({Image: () => null}))
 jest.mock('#/components/Menu', () => ({}))
