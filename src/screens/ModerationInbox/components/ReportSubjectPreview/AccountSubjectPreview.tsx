@@ -1,6 +1,6 @@
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {useSubjectPreviewProfile} from '#/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile'

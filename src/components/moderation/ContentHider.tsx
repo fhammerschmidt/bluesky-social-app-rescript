@@ -12,7 +12,7 @@ import {
 import {useGlobalLabelStrings} from '#/lib/moderation/useGlobalLabelStrings'
 import {getDefinition, getLabelStrings} from '#/lib/moderation/useLabelInfo'
 import {useModerationCauseDescription} from '#/lib/moderation/useModerationCauseDescription'
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useLabelDefinitions} from '#/state/preferences'
 import {atoms as a, native, useBreakpoints, useTheme, web} from '#/alf'
 import {Button} from '#/components/Button'

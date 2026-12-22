@@ -1,0 +1,1 @@
+let forceLTR: string => string

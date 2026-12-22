@@ -2,7 +2,7 @@ import {type AtUri} from '@atproto/syntax'
 import {moderateFeedGenerator} from '@bsky/sdk/moderation'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useFeedSourceInfoQuery} from '#/state/queries/feed'
 import {useSubjectPreviewProfile} from '#/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile'
 import {atoms as a} from '#/alf'

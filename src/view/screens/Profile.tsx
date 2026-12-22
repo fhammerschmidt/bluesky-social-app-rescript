@@ -19,7 +19,7 @@ import {
   type NativeStackScreenProps,
   type NavigationProp,
 } from '#/lib/routes/types'
-import {combinedDisplayName} from '#/lib/strings/display-names'
+import {combinedDisplayName} from '#/lib/strings/displayNames'
 import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
 import {colors} from '#/lib/styles'

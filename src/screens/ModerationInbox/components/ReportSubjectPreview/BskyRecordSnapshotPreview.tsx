@@ -6,7 +6,7 @@ import {
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {moderateExternalView} from '#/lib/moderation/moderateExternalView'
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useSubjectPreviewProfile} from '#/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile'
 import {atoms as a} from '#/alf'
 import {Text} from '#/components/Typography'

@@ -8,7 +8,7 @@ import {
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {DISCOVER_FEED_URI} from '#/lib/constants'
-import {sanitizeDisplayName} from '#/lib/strings/display-names'
+import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {useSession} from '#/state/session'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
