@@ -6,6 +6,7 @@ type uriString
 @module("@atproto/syntax") external isValid: string => bool = "isValidAtUri"
 @get external collection: t => string = "collection"
 @get external hostname: t => string = "hostname"
+@get external host: t => string = "host"
 @get external rkey: t => string = "rkey"
 @send external toString: t => uriString = "toString"
 @set external setHost: (t, string) => unit = "host"

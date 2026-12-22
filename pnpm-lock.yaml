@@ -338,6 +338,9 @@ importers:
       '@react-navigation/native-stack':
         specifier: ^7.14.4
         version: 7.15.0(1cffd4db001ed2a270536dc908f881de)
+      '@rescript/react':
+        specifier: 0.16.0-beta.1
+        version: 0.16.0-beta.1(@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@rescript/runtime':
         specifier: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4
         version: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4
@@ -4062,6 +4065,14 @@ packages:
     engines: {node: '>=22'}
     cpu: [x64]
     os: [linux]
+
+  '@rescript/react@0.16.0-beta.1':
+    resolution: {integrity: sha512-f93uFZb+PjtG4Ux7rc+Jin07uFuKsvmQbCe3YLEpKrKVMTJ1+um/v3yLMq5NKdq2b4Kz/2rXa6MPSqUo2RIDPg==}
+    version: 0.16.0-beta.1
+    peerDependencies:
+      '@rescript/runtime': '>=13.0.0-alpha.5'
+      react: '>=19.2.0'
+      react-dom: '>=19.2.0'
 
   '@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4':
     resolution: {integrity: sha512-Lfeunsd1jqGSSMv52hcAAXHWxmsFZG4Y00fKZ9q8DcYdMFbW2CwpeeYJFMI1h3+BxTUMPGtZxoV4NFS7DYYZSA==, tarball: https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4}
@@ -13685,6 +13696,12 @@ snapshots:
 
   '@rescript/linux-x64@https://pkg.pr.new/rescript-lang/rescript/@rescript/linux-x64@105c0b4':
     optional: true
+
+  '@rescript/react@0.16.0-beta.1(@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      '@rescript/runtime': https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
 
   '@rescript/runtime@https://pkg.pr.new/rescript-lang/rescript/@rescript/runtime@105c0b4': {}
 

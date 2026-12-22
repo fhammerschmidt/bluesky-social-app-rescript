@@ -1,3 +1,4 @@
+import {createElement, type PropsWithChildren, StrictMode} from 'react'
 import {afterEach, beforeEach, describe, expect, it, jest} from '@jest/globals'
 import {renderHook} from '@testing-library/react-native'
 
@@ -75,6 +76,30 @@ describe('usePostSource', () => {
 
     expect(first.result.current).toBe(stashed)
     expect(second.result.current).toBeUndefined()
+  })
+
+  it('retains the first mount source without consuming a newer navigation in Strict Mode', () => {
+    const stashed = source()
+    const uri = threadUri(stashed, HANDLE)
+    function StrictWrapper({children}: PropsWithChildren) {
+      return createElement(StrictMode, null, children)
+    }
+    stashPostSource(stashed)
+    const first = renderHook(
+      ({route}: {route: string}) => usePostSource(route),
+      {
+        initialProps: {route: uri},
+        wrapper: StrictWrapper,
+      },
+    )
+    const newer = {...stashed}
+    stashPostSource(newer)
+    first.rerender({route: uri + '-new'})
+    expect(first.result.current).toBe(stashed)
+    const second = renderHook(() => usePostSource(uri), {
+      wrapper: StrictWrapper,
+    })
+    expect(second.result.current).toBe(newer)
   })
 
   it('drops a source that no screen took in time', () => {
