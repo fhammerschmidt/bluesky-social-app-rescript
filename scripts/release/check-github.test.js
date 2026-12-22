@@ -241,46 +241,20 @@ test('a missing or changed build workflow blocks all proposed operations', () =>
   })
 })
 
-test('planned build inputs match the actual dispatch definitions and no live option exists', () => {
+test('the migration fork has no upstream deployment workflows or live release option', () => {
   const result = spawnSync(
     process.execPath,
     [
       '--input-type=module',
       '-e',
       `
-    import {readFileSync} from 'node:fs'
-    import {createRequire} from 'node:module'
+    import {existsSync} from 'node:fs'
     import assert from 'node:assert/strict'
     import {buildWorkflows,workflowHashes} from ${JSON.stringify(plannerUrl)}
-    const yaml = createRequire(import.meta.url)('js-yaml')
     for (const build of buildWorkflows) {
-      const workflow = yaml.load(readFileSync('.github/workflows/' + build.file,'utf8'))
-      assert('workflow_dispatch' in workflow.on)
-      const definitions = workflow.on.workflow_dispatch?.inputs ?? {}
-      const inputs = {...build.inputs,sourceRef:'candidate'}
-      for (const [key,value] of Object.entries(inputs)) {
-        assert(definitions[key], key)
-        if (definitions[key].type === 'boolean') assert.equal(typeof value,'boolean')
-        if (definitions[key].options) assert(definitions[key].options.includes(value))
-      }
-      for (const [key,definition] of Object.entries(definitions)) if (definition.required && definition.default === undefined) assert(key in inputs)
-      assert.match(workflowHashes()[build.file], /^[a-f0-9]{40}$/)
-      const job = workflow.jobs.build ?? workflow.jobs['bskyweb-container-aws']
-      const checkout = job.steps.find(step => step.uses?.startsWith('actions/checkout@'))
-      assert.equal(checkout.with.ref, '${'$'}{{ inputs.sourceRef || github.sha }}')
-      assert.equal(job.outputs['source-sha'], '${'$'}{{ steps.source.outputs.sha }}')
-      if (build.platform !== 'web') {
-        assert.equal(workflow.on.workflow_call.inputs.sourceRef.default, '')
-        assert.equal(workflow.on.workflow_call.inputs.submit.default, true)
-        assert.equal(workflow.jobs.submit.if, '${'$'}{{ inputs.submit != false }}')
-        assert.equal(workflow.jobs.submit.steps.find(step => step.uses?.startsWith('actions/checkout@')).with.ref, '${'$'}{{ needs.build.outputs.source-sha }}')
-      } else {
-        const metadata = job.steps.find(step => step.uses?.startsWith('docker/metadata-action@'))
-        assert(metadata.with.tags.includes('${'$'}{{ steps.source.outputs.sha }}'))
-        assert(metadata.with.labels.includes('${'$'}{{ steps.source.outputs.sha }}'))
-      }
-
+      assert.equal(existsSync('.github/workflows/' + build.file), false, build.file)
     }
+    assert.throws(workflowHashes, {code:'ENOENT'})
   `,
     ],
     {encoding: 'utf8'},

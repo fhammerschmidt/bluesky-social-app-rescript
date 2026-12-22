@@ -2,6 +2,12 @@ name: Lockfile
 
 on:
   pull_request:
+    paths:
+      - '**/package.json'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'patches/**'
+      - '.github/workflows/verify-pnpm-lock.yml'
 concurrency:
   group: "${{ github.workflow }}-${{ github.head_ref || github.ref }}"
   cancel-in-progress: true

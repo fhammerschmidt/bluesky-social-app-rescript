@@ -1,7 +1,7 @@
 import {
   getMentionAt,
   insertMentionAt,
-} from '../../../src/lib/strings/mention-manip'
+} from '../../../src/lib/strings/mentionManip'
 
 describe('getMentionAt', () => {
   type Case = [string, number, string | undefined]
@@ -83,4 +83,28 @@ describe('insertMentionAt', () => {
       expect(output).toEqual(expected)
     },
   )
+})
+
+describe('mention boundaries', () => {
+  it('uses UTF-16 indices and matches an empty handle', () => {
+    expect(getMentionAt('🦋 @', 4)).toEqual({value: '', index: 3})
+    expect(insertMentionAt('🦋 @', 4, 'alice.com')).toBe('🦋 @alice.com ')
+  })
+
+  it('preserves case, dots, and hyphens and scans multiple mentions', () => {
+    expect(getMentionAt('@First @Second.Example-com', 10)).toEqual({
+      value: 'Second.Example-com',
+      index: 7,
+    })
+  })
+
+  it('recognizes JavaScript Unicode whitespace without consuming it', () => {
+    expect(getMentionAt('x\u00a0@second', 3)).toEqual({
+      value: 'second',
+      index: 2,
+    })
+    expect(insertMentionAt('x\u00a0@second', 3, 'alice.com')).toBe(
+      'x\u00a0@alice.com ',
+    )
+  })
 })

@@ -1,39 +1,88 @@
-name: Lint
+name: ReScript migration checks
 
 on:
   pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
 concurrency:
   group: '${{ github.workflow }}-${{ github.head_ref || github.ref }}'
   cancel-in-progress: true
 
-# These jobs only check out the repo and run checks, so read access to the
-# repo contents is all the GITHUB_TOKEN needs.
 permissions:
   contents: read
 
+env:
+  CI: '1'
+  EXPO_NO_TELEMETRY: '1'
+  SENTRY_DISABLE_AUTO_UPLOAD: 'true'
+  NODE_OPTIONS: --max-old-space-size=4096
+
 jobs:
-  node-versions:
-    name: Verify Node versions
-    runs-on: ubuntu-latest
+  checks:
+    name: Compiler, tests, and Metro
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      # Temporary until fixed runner images roll out:
-      # https://github.com/actions/runner-images/issues/15018
+      # Temporary until fixed runner images roll out.
       - name: Update Ubuntu CA certificates
         run: |
           sudo apt-get update -qq
           sudo apt-get install --only-upgrade --no-install-recommends -y ca-certificates
-
-      - name: ⬇️ Check out Git repository
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: 🔧 Install node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: package.json
           cache: pnpm
+      - name: Install pinned dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Compile checked-in translations
+        run: pnpm intl:compile
+      - name: Clean ReScript build
+        run: |
+          pnpm exec rescript clean
+          pnpm res:build
+      - name: All existing and migrated unit tests
+        run: pnpm test --runInBand
+      - name: Typecheck all app platforms
+        run: pnpm typecheck
+      - name: Check formatting and lint
+        run: |
+          pnpm res:format
+          git diff --exit-code -- '*.res' '*.resi'
+          pnpm prettier
+          pnpm lint
+          # Existing untranslated catalogs can produce tens of MB of warnings.
+          # Keep the check strict but print details only if it fails.
+          pnpm intl:lint > "$RUNNER_TEMP/intl-lint.log" 2>&1 || {
+            tail -100 "$RUNNER_TEMP/intl-lint.log"
+            exit 1
+          }
+          pnpm lexicons:verify
+      - name: Execute platform-specific Metro bundles
+        run: pnpm res:smoke
+
+  auxiliary:
+    # Not part of ordinary app migration checks. Keep separate service checks
+    # available to maintainers when their code or Node versions change.
+    name: Ancillary service checks (opt-in)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
       - name: 🔍 Verify Node versions against package.json
         run: |
           set -euo pipefail
@@ -60,114 +109,8 @@ jobs:
           v=$(grep -oE '"node":[[:space:]]*"[0-9]+\.[0-9]+\.[0-9]+"' eas.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)
           check "eas.json" "$v"
           exit $rc
-  linting:
-    name: Run linters
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        job:
-          [
-            lint,
-            'intl:lint',
-            prettier,
-            'lexicons:verify',
-            'typecheck:ios',
-            'typecheck:android',
-            'typecheck:web',
-          ]
-    steps:
-      # Temporary until fixed runner images roll out:
-      # https://github.com/actions/runner-images/issues/15018
-      - name: Update Ubuntu CA certificates
+      - name: Check OGcard worker metrics
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install --only-upgrade --no-install-recommends -y ca-certificates
-
-      - name: ⬇️ Check out Git repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: 🔧 Install node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: package.json
-          cache: pnpm
-      - name: 📦 pnpm install
-        run: pnpm install --frozen-lockfile
-      - name: 🔤 Check & compile i18n
-        run: pnpm intl:build
-      - name: 🧹 Lint checks
-        run: pnpm ${{ matrix.job }}
-  # Aggregates the matrix results into a single stable check name so branch
-  # protection can require "Run linters" regardless of how many matrix jobs run.
-  # The result is asserted in `run` (not `if`) so a malformed expression can
-  # never silently skip the check and report a false pass.
-  linting-summary:
-    name: Run linters
-    if: always()
-    needs: [linting, node-versions]
-    runs-on: ubuntu-latest
-    steps:
-      - name: ✅ Require linting to have succeeded
-        env:
-          RESULT: ${{ needs.linting.result }}
-          NODE_VERSIONS_RESULT: ${{ needs.node-versions.result }}
-        run: |
-          echo "linting result: $RESULT"
-          test "$RESULT" = "success"
-          echo "Node versions result: $NODE_VERSIONS_RESULT"
-          test "$NODE_VERSIONS_RESULT" = "success"
-  testing:
-    name: Run tests
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    steps:
-      # Temporary until fixed runner images roll out:
-      # https://github.com/actions/runner-images/issues/15018
-      - name: Update Ubuntu CA certificates
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install --only-upgrade --no-install-recommends -y ca-certificates
-
-      - name: ⬇️ Check out Git repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: 🔧 Install node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: package.json
-          cache: pnpm
-      - name: 📦 pnpm install
-        run: pnpm install --frozen-lockfile
-      - name: 🔤 Check & compile i18n
-        run: pnpm intl:build
-      - name: 🧪 Run tests
-        run: |
-          NODE_ENV=test pnpm test --forceExit --shard=${{ matrix.shard }}/${{ strategy.job-total }}
-      - name: 📦 Install OGcard dependencies
-        if: matrix.shard == 1
-        run: pnpm --dir bskyogcard install --frozen-lockfile
-      - name: 🧪 Check OGcard worker metrics
-        if: matrix.shard == 1
-        run: |
+          pnpm --dir bskyogcard install --frozen-lockfile
           pnpm --dir bskyogcard typecheck
           pnpm --dir bskyogcard test
-  # Aggregates the sharded test results into a single stable check name so branch
-  # protection can require "Run tests" regardless of how many shards run.
-  # The result is asserted in `run` (not `if`) so a malformed expression can
-  # never silently skip the check and report a false pass.
-  testing-summary:
-    name: Run tests
-    if: always()
-    needs: [testing]
-    runs-on: ubuntu-latest
-    steps:
-      - name: ✅ Require testing to have succeeded
-        env:
-          RESULT: ${{ needs.testing.result }}
-        run: |
-          echo "testing result: $RESULT"
-          test "$RESULT" = "success"

@@ -2,9 +2,12 @@ name: golang
 
 on:
   pull_request:
+    paths: ['bskyweb/**', '.github/workflows/golang-test-lint.yml']
   push:
     branches:
       - main
+    paths: ['bskyweb/**', '.github/workflows/golang-test-lint.yml']
+  workflow_dispatch:
 
 concurrency:
   group: "${{ github.workflow }}-${{ github.head_ref || github.ref }}"
