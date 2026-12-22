@@ -3,7 +3,7 @@ import {
   getAppQrInstallType,
   getAppQrOpenType,
   getAppQrUrl,
-} from './urls'
+} from './appQrUrls'
 
 describe('getAppQrContext', () => {
   it('maps a post thread route', () => {
@@ -83,4 +83,26 @@ describe('getAppQrInstallType', () => {
     ).toBeNull()
     expect(getAppQrInstallType('')).toBeNull()
   })
+})
+
+it('does not turn malformed route params into QR contexts', () => {
+  expect(getAppQrContext('Profile', {name: 42})).toBeNull()
+  expect(
+    getAppQrContext('PostThread', {name: 'alice.test', rkey: []}),
+  ).toBeNull()
+
+  const reads: string[] = []
+  expect(
+    getAppQrContext('Profile', {
+      get name() {
+        reads.push('name')
+        return 'alice.test'
+      },
+      get rkey() {
+        reads.push('rkey')
+        return undefined
+      },
+    }),
+  ).toEqual({type: 'profile', name: 'alice.test'})
+  expect(reads).toEqual(['name', 'rkey'])
 })

@@ -26,8 +26,8 @@ import {ActionButtons} from './components/ActionButtons'
 import {ThemedQrCard} from './components/ThemedQrCard'
 import {ThemePicker} from './components/ThemePicker'
 import {useInviteThemeKey} from './hooks/useInviteThemeKey'
+import {getInviteDisplayUrl, getInviteShareUrl} from './inviteFriendsUrls'
 import {getInviteTheme, type InviteThemeKey} from './themes'
-import {getInviteDisplayUrl, getInviteShareUrl} from './urls'
 
 export function InviteFriendsDialogInner({
   control,

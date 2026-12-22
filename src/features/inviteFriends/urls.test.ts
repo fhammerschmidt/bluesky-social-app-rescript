@@ -1,6 +1,6 @@
 import {describe, expect, it} from '@jest/globals'
 
-import {getInviteDisplayUrl, getInviteShareUrl} from './urls'
+import {getInviteDisplayUrl, getInviteShareUrl} from './inviteFriendsUrls'
 
 describe('invite URLs', () => {
   describe('getInviteShareUrl', () => {

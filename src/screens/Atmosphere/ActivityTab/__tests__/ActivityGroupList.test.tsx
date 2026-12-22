@@ -13,8 +13,8 @@ import {
   publication,
 } from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {ActivityGroupList} from '#/screens/Atmosphere/ActivityTab/components/ActivityGroupList'
+import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {getActivityGroupLayout} from '#/screens/Atmosphere/ActivityTab/data/groupLayout'
-import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/links'
 import {
   type TimelineEntry,
   toActivityRows,

@@ -4,7 +4,7 @@ import type * as tldts from 'tldts'
 
 import {BSKY_SERVICE} from '#/lib/constants'
 import {isInvalidHandle} from '#/lib/strings/handles'
-import {startUriToStarterPackUri} from '#/lib/strings/starter-pack'
+import {startUriToStarterPackUri} from '#/lib/strings/starterPack'
 import {logger} from '#/logger'
 
 export const BSKY_APP_HOST = 'https://bsky.app'

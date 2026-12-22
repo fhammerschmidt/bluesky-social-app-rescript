@@ -1,5 +1,5 @@
-import {createWidgetTopicUrl} from '#/features/trendingWidget/links'
 import TrendingTopicsWidget from '#/features/trendingWidget/TrendingTopicsWidget'
+import {createWidgetTopicUrl} from '#/features/trendingWidget/trendingWidgetLinks'
 import {type app} from '#/lexicons'
 
 export type TrendingWidgetCopy = {

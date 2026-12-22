@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 
-import {httpStarterPackUriToAtUri} from '#/lib/strings/starter-pack'
+import {httpStarterPackUriToAtUri} from '#/lib/strings/starterPack'
 import {useSetActiveStarterPack} from '#/state/shell/landing'
 
 export function useLandingEntry() {

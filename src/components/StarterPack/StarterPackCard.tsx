@@ -6,7 +6,7 @@ import {Plural, Trans, useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {getStarterPackOgCard} from '#/lib/strings/starter-pack'
+import {getStarterPackOgCard} from '#/lib/strings/starterPack'
 import {precacheResolvedUri} from '#/state/queries/resolve-uri'
 import {precacheStarterPack} from '#/state/queries/starter-packs'
 import {useSession} from '#/state/session'

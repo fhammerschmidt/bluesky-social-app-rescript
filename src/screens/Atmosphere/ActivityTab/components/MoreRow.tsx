@@ -4,11 +4,11 @@ import {plural} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react/macro'
 
 import {useHaptics} from '#/lib/haptics'
+import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {
   getMoreRowImages,
   type MoreRowImage,
 } from '#/screens/Atmosphere/ActivityTab/data/groupLayout'
-import {makeActivityListLink} from '#/screens/Atmosphere/ActivityTab/data/links'
 import {
   type ActivityCardRow,
   type ActivityGroupItem,

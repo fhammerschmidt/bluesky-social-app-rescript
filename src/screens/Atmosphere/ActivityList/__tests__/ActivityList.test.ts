@@ -3,9 +3,9 @@ import {type AtUriString} from '@atproto/syntax'
 
 import {
   makeActivityListLink,
-  MAX_ACTIVITY_LIST_URIS,
+  maxActivityListUris as MAX_ACTIVITY_LIST_URIS,
   parseActivityListUris,
-} from '#/screens/Atmosphere/ActivityTab/data/links'
+} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {fetchActivityListPage} from '../useActivityListQuery'
 
 jest.mock('#/state/session', () => ({}))

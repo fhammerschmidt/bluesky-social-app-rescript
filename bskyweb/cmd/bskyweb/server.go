@@ -560,7 +560,7 @@ func (srv *Server) Download(c echo.Context) error {
 }
 
 // Value of the `ref` query param on links encoded in the web app's logged-out
-// QR card. Must match APP_QR_REF in src/features/appQrCard/urls.ts.
+// QR card. Must match appQrRef in src/features/appQrCard/appQrUrls.res.
 const appQrRef = "web_qr"
 
 // App Store campaign link. `pt` is our provider token and `ct` the campaign,

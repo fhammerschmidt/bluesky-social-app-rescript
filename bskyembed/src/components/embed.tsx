@@ -538,7 +538,7 @@ function StarterPackEmbed({
   )
 }
 
-// from #/lib/strings/starter-pack.ts
+// from #/lib/strings/starterPack.res
 function getStarterPackImage(
   starterPack: app.bsky.graph.defs.StarterPackViewBasic,
 ) {

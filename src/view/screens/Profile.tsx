@@ -13,7 +13,7 @@ import {useQueryClient} from '@tanstack/react-query'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {useRequireEmailVerification} from '#/lib/hooks/useRequireEmailVerification'
 import {useSetTitle} from '#/lib/hooks/useSetTitle'
-import {getProfileTabIndex} from '#/lib/routes/profile-tabs'
+import {getProfileTabIndex} from '#/lib/routes/profileTabs'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
