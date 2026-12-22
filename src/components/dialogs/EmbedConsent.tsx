@@ -8,7 +8,7 @@ import {
   type EmbedPlayerSource,
   embedPlayerSources,
   externalEmbedLabels,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {useSetExternalEmbedPref} from '#/state/preferences'
 import {atoms as a, web} from '#/alf'
 import {Admonition} from '#/components/Admonition'

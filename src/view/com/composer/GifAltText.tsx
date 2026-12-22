@@ -10,7 +10,7 @@ import {isIMEComposing} from '#/lib/ime'
 import {
   type EmbedPlayerParams,
   parseEmbedPlayerFromUrl,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {enforceLen} from '#/lib/strings/helpers'
 import {useResolveGifQuery} from '#/state/queries/resolve-link'
 import {AltTextCounterWrapper} from '#/view/com/composer/AltTextCounterWrapper'

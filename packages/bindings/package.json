@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "bidi-js": "1.0.3",
+    "react-native": "0.88.1",
     "tlds": "1.261.0",
     "tldts": "6.1.86"
   }

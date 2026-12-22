@@ -10,7 +10,7 @@ import {
   type EmbedPlayerSource,
   exemptExternalEmbedSources,
   externalEmbedLabels,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {
   useExternalEmbedsPrefs,
   useSetExternalEmbedPref,

@@ -5,7 +5,7 @@ import {type GifViewStateChangeEvent} from '@bsky.app/expo-bluesky-gif-view/src/
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {type EmbedPlayerParams} from '#/lib/strings/embed-player'
+import {type EmbedPlayerParams} from '#/lib/strings/embedPlayer'
 import {useAutoplayDisabled} from '#/state/preferences'
 import {atoms as a, useTheme} from '#/alf'
 import {Fill} from '#/components/Fill'

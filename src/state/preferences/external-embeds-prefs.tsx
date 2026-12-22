@@ -6,7 +6,7 @@ import {
   useState,
 } from 'react'
 
-import {type EmbedPlayerSource} from '#/lib/strings/embed-player'
+import {type EmbedPlayerSource} from '#/lib/strings/embedPlayer'
 import * as persisted from '#/state/persisted'
 
 type StateContext = persisted.Schema['externalEmbeds']

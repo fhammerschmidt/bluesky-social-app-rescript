@@ -15,7 +15,7 @@ import {
   gifVideoSources,
   parseKlipyGif,
   parseTenorGif,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 
 const KLIPY =
   'https://static.klipy.com/ii/abc123/73/ac/someFile.gif?hh=200&ww=300&mp4=slugMp4&webm=slugWebm'

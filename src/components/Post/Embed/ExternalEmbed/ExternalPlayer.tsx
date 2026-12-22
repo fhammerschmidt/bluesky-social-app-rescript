@@ -24,7 +24,7 @@ import {
   type EmbedPlayerParams,
   getEmbedPlayerMediaType,
   getPlayerAspect,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {useExternalEmbedsPrefs} from '#/state/preferences'
 import {EventStopper} from '#/view/com/util/EventStopper'
 import {atoms as a, useTheme} from '#/alf'
