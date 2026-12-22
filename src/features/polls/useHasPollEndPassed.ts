@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 
-import {hasPollEndPassed, type PollEnd} from '#/features/polls/state'
+import {hasPollEndPassed, type PollEnd} from '#/features/polls/pollState'
 
 /** Longest delay setTimeout supports, about 24.8 days. */
 const MAX_TIMEOUT = 2 ** 31 - 1

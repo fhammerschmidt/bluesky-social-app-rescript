@@ -5,7 +5,7 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {H3, Text} from '#/components/Typography'
 import {PollCard} from '#/features/polls/PollCard'
-import {POLL_THEMES} from '#/features/polls/themes'
+import {pollThemes as POLL_THEMES} from '#/features/polls/pollThemes'
 import {type PollView} from '#/features/polls/types'
 
 const HOUR = 60 * 60 * 1000

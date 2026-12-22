@@ -17,9 +17,9 @@ import {
   compositeColor,
   getPollThemeColors,
   getPollThemeShades,
-} from '#/features/polls/themes'
+} from '#/features/polls/pollThemes'
+import {getVotePercents} from '#/features/polls/pollVotePercentages'
 import {type PollView} from '#/features/polls/types'
-import {getVotePercents} from '#/features/polls/util'
 
 /**
  * 48pt of content plus the 1pt border on each side, as in the design. The same
