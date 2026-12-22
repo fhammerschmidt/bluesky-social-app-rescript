@@ -1,4 +1,4 @@
-import {type VideoWatchMode} from '#/lib/media/video/feedFeedback'
+import {type VideoWatchMode} from '#/lib/media/video/videoFeedFeedback'
 import {type app} from '#/lexicons'
 
 export type VideoEmbedInnerWebProps = {

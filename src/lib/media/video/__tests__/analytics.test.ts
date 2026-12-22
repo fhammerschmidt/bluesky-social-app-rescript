@@ -1,9 +1,9 @@
 import {
   createPlaybackDurationTracker,
   hasPlaybackStarted,
-  LOOP_SEAM_WINDOW_MS,
+  loopSeamWindowMs as LOOP_SEAM_WINDOW_MS,
   type PlaybackDurationSegment,
-} from '../analytics'
+} from '../videoAnalytics'
 
 describe('hasPlaybackStarted', () => {
   it.each([
@@ -13,6 +13,7 @@ describe('hasPlaybackStarted', () => {
     [1, true],
     [Number.NaN, false],
     [Number.POSITIVE_INFINITY, false],
+    ['0.5' as unknown as number, false], // JS callbacks must not coerce strings
   ])('returns %s for %s seconds', (seconds, expected) => {
     expect(hasPlaybackStarted(seconds)).toBe(expected)
   })

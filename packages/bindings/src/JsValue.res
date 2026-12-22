@@ -3,3 +3,6 @@
 @val external toNumber: string => float = "Number"
 // A representation-preserving widening; no assumption about the JS value.
 external toUnknown: 'a => unknown = "%identity"
+
+// Unlike global isFinite, Number.isFinite never coerces non-number values.
+@val @scope("Number") external isFiniteNumber: float => bool = "isFinite"

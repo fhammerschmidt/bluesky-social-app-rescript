@@ -23,7 +23,7 @@ import {
   type VideoWatchBinding,
   type VideoWatchInteraction,
   type VideoWatchPayload,
-} from '#/lib/media/video/feedFeedback'
+} from '#/lib/media/video/videoFeedFeedback'
 import {type FeedSourceInfo, isFeedSourceFeedInfo} from '#/state/queries/feed'
 import {
   type FeedDescriptor,

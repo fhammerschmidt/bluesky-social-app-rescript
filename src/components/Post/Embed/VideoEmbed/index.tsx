@@ -7,14 +7,14 @@ import {Trans} from '@lingui/react/macro'
 
 import {getCurrentState, useOnAppStateChange} from '#/lib/appState'
 import {
-  createBoundPlaybackDurationTracker,
-  getVideoMediaKey,
-  sendVideoWatchSegment,
-} from '#/lib/media/video/feedFeedback'
-import {
   createPlaybackTelemetry,
   type PlaybackTelemetry,
 } from '#/lib/media/video/playbackTelemetry'
+import {
+  createBoundPlaybackDurationTracker,
+  getVideoMediaKey,
+  sendVideoWatchSegment,
+} from '#/lib/media/video/videoFeedFeedback'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, platform} from '#/alf'
 import {Button} from '#/components/Button'

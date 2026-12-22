@@ -5,7 +5,7 @@ import {createLexClient} from '#/lib/lexClient'
 import {
   buildVideoWatchInteraction,
   type VideoWatchInteraction,
-} from '#/lib/media/video/feedFeedback'
+} from '#/lib/media/video/videoFeedFeedback'
 import {type FeedSourceInfo} from '#/state/queries/feed'
 import {useFeedFeedback} from '#/features/feedFeedback'
 
