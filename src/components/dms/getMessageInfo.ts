@@ -7,7 +7,7 @@ import {
   postUriToRelativePath,
   toBskyAppUrl,
   toShortUrl,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

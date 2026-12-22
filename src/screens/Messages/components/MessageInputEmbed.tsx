@@ -18,7 +18,7 @@ import {
   isBskyChatInviteUrl,
   isBskyPostUrl,
   makeRecordUri,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {usePostQuery} from '#/state/queries/post'
 import {PostMeta} from '#/view/com/util/PostMeta'

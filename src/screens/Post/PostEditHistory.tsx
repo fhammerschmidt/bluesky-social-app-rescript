@@ -12,7 +12,7 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {makeRecordUri} from '#/lib/strings/url-helpers'
+import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {usePostVersionsQuery} from '#/state/queries/post-versions'

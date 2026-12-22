@@ -2,13 +2,16 @@ import {describe, expect, it} from '@jest/globals'
 import * as tldts from 'tldts'
 
 import {
+  canParseUrl,
   getChatInviteCodeFromUrl,
+  isBlueskyHostedUrl,
+  labelToDomain,
   isPossiblyAUrl,
   isTrustedUrl,
   linkRequiresWarning,
   parsePostAtUri,
   splitApexDomain,
-} from '../../../src/lib/strings/url-helpers'
+} from '../../../src/lib/strings/urlHelpers'
 
 describe('linkRequiresWarning', () => {
   type Case = [string, string, boolean]
@@ -262,5 +265,36 @@ describe('parsePostAtUri', () => {
 
   it.each(cases)('given input %p, returns %p', (input, expected) => {
     expect(parsePostAtUri(input)).toEqual(expected)
+  })
+})
+
+describe('URL boundary regression controls', () => {
+  it.each([
+    ['https://example.com@evil.test/', 'example.com', true],
+    ['https://user:password@evil.test/', 'evil.test', false],
+    ['https://bücher.example/', 'xn--bcher-kva.example', false],
+    ['https://bücher.example/', 'different.example', true],
+    ['https://%zz', 'example.com', true],
+    ['//evil.test/path', 'External link', true],
+    ['mailto:alice@example.com', 'Mail Alice', true],
+    ['https://example.com/%E0%A4%A', 'example.com', false],
+    ['https://example.com:8443/', 'example.com', false],
+  ])('keeps warning behavior for %p labeled %p', (url, label, expected) => {
+    expect(linkRequiresWarning(url, label)).toBe(expected)
+  })
+
+  it('uses the parsed hostname for PDS detection and URL labels', () => {
+    expect(isBlueskyHostedUrl('https://bsky.social/')).toBe(true)
+    expect(isBlueskyHostedUrl('https://example.com/')).toBe(false)
+    expect(isTrustedUrl('https://evil.test/')).toBe(false)
+    expect(labelToDomain('https://BÜCHER.example/')).toBe(
+      'xn--bcher-kva.example',
+    )
+  })
+
+  it('accepts native URL instances and rejects malformed inputs', () => {
+    expect(canParseUrl(new URL('https://example.com/'))).toBe(true)
+    expect(canParseUrl('/path', new URL('https://example.com/'))).toBe(true)
+    expect(canParseUrl('https://[')).toBe(false)
   })
 })

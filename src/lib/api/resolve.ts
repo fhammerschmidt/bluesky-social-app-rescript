@@ -20,7 +20,7 @@ import {
   isBskyStartUrl,
   isShortLink,
   makeRecordUri,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {type ComposerImage} from '#/state/gallery'
 import {createComposerImage} from '#/state/gallery'
 import {type ChatInvitePreview} from '#/state/queries/join-links'

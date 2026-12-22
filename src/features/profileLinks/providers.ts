@@ -1,4 +1,4 @@
-import {definitelyUrl} from '#/lib/strings/url-helpers'
+import {definitelyUrl} from '#/lib/strings/urlHelpers'
 
 /**
  * A generated icon in `#/components/icons/community`. Kept as a name so this

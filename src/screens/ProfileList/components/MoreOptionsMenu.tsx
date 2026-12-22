@@ -6,7 +6,7 @@ import {useNavigation} from '@react-navigation/native'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
 import {shareUrl} from '#/lib/sharing'
-import {toShareUrl} from '#/lib/strings/url-helpers'
+import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {
   useListBlockMutation,

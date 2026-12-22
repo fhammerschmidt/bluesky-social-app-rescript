@@ -4,7 +4,7 @@ import shuffle from 'lodash.shuffle'
 
 import {bundleAsync} from '#/lib/async/bundle'
 import {timeout} from '#/lib/async/timeout'
-import {feedUriToHref} from '#/lib/strings/url-helpers'
+import {feedUriToHref} from '#/lib/strings/urlHelpers'
 import {getContentLanguages} from '#/state/preferences/languages'
 import {type FeedParams} from '#/state/queries/post-feed'
 import {app} from '#/lexicons'

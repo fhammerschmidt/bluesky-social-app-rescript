@@ -4,7 +4,7 @@ import {AppLink} from '@bsky.app/expo-bluesky-swiss-army'
 import {act, renderHook} from '@testing-library/react-native'
 
 import {useOpenLink} from '#/lib/hooks/useOpenLink'
-import {createProxiedUrl} from '#/lib/strings/url-helpers'
+import {createProxiedUrl} from '#/lib/strings/urlHelpers'
 import {useInAppBrowser} from '#/state/preferences/in-app-browser'
 
 const mockMetric = jest.fn()

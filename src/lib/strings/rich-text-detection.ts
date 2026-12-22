@@ -1,4 +1,4 @@
-import {isValidDomain} from './url-helpers'
+import {isValidDomain} from './urlHelpers'
 
 interface DetectedLink {
   link: string

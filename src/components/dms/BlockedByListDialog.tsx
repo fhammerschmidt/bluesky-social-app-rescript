@@ -4,7 +4,7 @@ import {type ModerationCause} from '@bsky/sdk/moderation'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {listUriToHref} from '#/lib/strings/url-helpers'
+import {listUriToHref} from '#/lib/strings/urlHelpers'
 import {atoms as a, useTheme} from '#/alf'
 import * as Dialog from '#/components/Dialog'
 import {type DialogControlProps} from '#/components/Dialog'

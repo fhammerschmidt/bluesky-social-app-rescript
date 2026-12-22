@@ -2,7 +2,7 @@ import {LINK_META_PROXY} from '#/lib/constants'
 import {getGiphyMetaUri} from '#/lib/strings/embed-player'
 import {parseStarterPackUri} from '#/lib/strings/starterPack'
 import {type app} from '#/lexicons'
-import {isBskyAppUrl} from '../strings/url-helpers'
+import {isBskyAppUrl} from '../strings/urlHelpers'
 
 export enum LikelyType {
   HTML,

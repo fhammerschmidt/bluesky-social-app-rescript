@@ -2,7 +2,7 @@ import {type RichText, UnicodeString} from '@bsky/sdk/richtext'
 
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {toShortUrl} from './url-helpers'
+import {toShortUrl} from './urlHelpers'
 
 export function shortenLinks(rt: RichText): RichText {
   if (!rt.facets?.length) {

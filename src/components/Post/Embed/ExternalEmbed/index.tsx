@@ -11,7 +11,7 @@ import {
   exemptExternalEmbedSources,
   parseEmbedPlayerFromUrl,
 } from '#/lib/strings/embed-player'
-import {toNiceDomain} from '#/lib/strings/url-helpers'
+import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {useExternalEmbedsPrefs} from '#/state/preferences'
 import {atoms as a, useTheme} from '#/alf'
 import {Divider} from '#/components/Divider'

@@ -7,7 +7,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {EMBED_SCRIPT} from '#/lib/constants'
 import {niceDate} from '#/lib/strings/time'
-import {toShareUrl} from '#/lib/strings/url-helpers'
+import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'

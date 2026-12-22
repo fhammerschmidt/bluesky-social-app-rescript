@@ -27,7 +27,7 @@ import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
-import {isBskyChatInviteUrl, isBskyPostUrl} from '#/lib/strings/url-helpers'
+import {isBskyChatInviteUrl, isBskyPostUrl} from '#/lib/strings/urlHelpers'
 import {useEmail} from '#/state/email-verification'
 import {
   useMessageDraft,

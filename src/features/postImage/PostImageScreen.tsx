@@ -16,7 +16,7 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {makeRecordUri} from '#/lib/strings/url-helpers'
+import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {usePostQuery} from '#/state/queries/post'
 import {type ThreadItemPostNumbering} from '#/screens/PostThread/components/ThreadItemPostNumber'

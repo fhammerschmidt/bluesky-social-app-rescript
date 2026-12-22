@@ -6,7 +6,7 @@ import {useQueryClient} from '@tanstack/react-query'
 import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
 import {shareUrl, simpleShareText} from '#/lib/sharing'
-import {toShareUrl} from '#/lib/strings/url-helpers'
+import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {type Shadow} from '#/state/cache/types'
 import {
   RQKEY as profileQueryKey,

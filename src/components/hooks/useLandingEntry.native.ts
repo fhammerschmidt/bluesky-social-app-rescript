@@ -7,7 +7,7 @@ import {
   createStarterPackLinkFromAndroidReferrer,
   httpStarterPackUriToAtUri,
 } from '#/lib/strings/starterPack'
-import {CHAT_INVITE_CODE_REGEX} from '#/lib/strings/url-helpers'
+import {chatInviteCodeRegex as CHAT_INVITE_CODE_REGEX} from '#/lib/strings/urlHelpers'
 import {useHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
 import {
   useSetActiveLanding,

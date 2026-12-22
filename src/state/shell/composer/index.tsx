@@ -12,7 +12,7 @@ import {useLingui} from '@lingui/react'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {postUriToRelativePath, toBskyAppUrl} from '#/lib/strings/url-helpers'
+import {postUriToRelativePath, toBskyAppUrl} from '#/lib/strings/urlHelpers'
 import {purgeTemporaryImageFiles} from '#/state/gallery'
 import {
   precacheResolveLinkQuery,

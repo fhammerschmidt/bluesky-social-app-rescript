@@ -34,7 +34,7 @@ import {
   convertBskyAppUrlIfNeeded,
   getChatInviteCodeFromUrl,
   isBskyPostUrl,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {
   type ActiveConvoStates,

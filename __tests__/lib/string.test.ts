@@ -19,7 +19,7 @@ import {
   toNiceDomain,
   toShareUrl,
   toShortUrl,
-} from '../../src/lib/strings/url-helpers'
+} from '../../src/lib/strings/urlHelpers'
 
 describe('detectLinkables', () => {
   const inputs = [

@@ -10,7 +10,7 @@ import {
   isBskyRSSUrl,
   isRelativeUrl,
   toNiceDomain,
-} from '#/lib/strings/url-helpers'
+} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {useInAppBrowser} from '#/state/preferences/in-app-browser'
 import {useTheme} from '#/alf'
