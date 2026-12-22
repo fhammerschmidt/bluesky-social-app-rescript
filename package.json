@@ -114,6 +114,7 @@
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
     "prettier": "prettier --check .",
     "res:build": "rescript build",
+    "res:smoke": "pnpm res:build && node scripts/check-rescript-text-direction.mjs",
     "res:watch": "rescript watch",
     "res:format": "rescript format"
   },
