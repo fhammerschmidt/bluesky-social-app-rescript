@@ -1,0 +1,38 @@
+type schema<'a>
+let isType: (schema<'a>, 'b) => bool
+let matches: (schema<'a>, 'b) => bool
+let asType: (schema<'a>, 'b) => Nullable.t<'a>
+let asMatch: (schema<'a>, 'b) => Nullable.t<'a>
+let findType: (schema<'a>, array<'b>) => Nullable.t<'a>
+type facetLink = {uri: RescriptAtproto.Identifiers.uriString}
+type facetMention = {did: option<string>}
+let link: schema<facetLink>
+let mention: schema<facetMention>
+type recordEmbed
+type viewEmbed
+type labelSet
+type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}
+
+type mediaItem = {
+  alt: option<string>,
+  thumb: Nullable.t<string>,
+  thumbnail: Nullable.t<string>,
+  aspectRatio: Nullable.t<webAspectRatio>,
+}
+
+type imagesMedia = {images: array<mediaItem>}
+type galleryMedia = {items: array<mediaItem>}
+type recordWithMedia = {media: Nullable.t<recordEmbed>}
+type viewWithMedia = {media: Nullable.t<viewEmbed>}
+type label = {val: string}
+type selfLabels = {@as("$type") tag?: string, values: array<label>}
+let images: schema<imagesMedia>
+let imagesView: schema<imagesMedia>
+let gallery: schema<galleryMedia>
+let galleryView: schema<galleryMedia>
+let galleryViewImage: schema<mediaItem>
+let recordWithMedia: schema<recordWithMedia>
+let recordWithMediaView: schema<viewWithMedia>
+let video: schema<recordEmbed>
+let externalEmbed: schema<recordEmbed>
+let selfLabels: schema<selfLabels>

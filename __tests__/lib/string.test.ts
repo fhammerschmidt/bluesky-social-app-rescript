@@ -12,8 +12,11 @@ import {klipyUrlToBskyGifUrl} from '#/features/gifPicker/utils'
 import {cleanError} from '../../src/lib/strings/errors'
 import {createFullHandle, makeValidHandle} from '../../src/lib/strings/handles'
 import {enforceLen} from '../../src/lib/strings/helpers'
-import {detectLinkables} from '../../src/lib/strings/rich-text-detection'
-import {shortenLinks} from '../../src/lib/strings/rich-text-manip'
+import {detectLinkables} from '../../src/lib/strings/richTextDetection'
+import {
+  shortenLinks,
+  stripInvalidMentions,
+} from '../../src/lib/strings/richTextManip'
 import {
   makeRecordUri,
   toNiceDomain,
@@ -1137,5 +1140,37 @@ describe('klipyUrlToBskyGifUrl', () => {
 
   it('returns empty string for invalid URLs', () => {
     expect(klipyUrlToBskyGifUrl('not-a-url')).toEqual('')
+  })
+})
+
+describe('stripInvalidMentions', () => {
+  it('retains the original SDK value when there are no facets', () => {
+    const rt = new RichText({text: 'plain text'})
+    expect(stripInvalidMentions(rt)).toBe(rt)
+  })
+
+  it('removes only unresolved mention facets without changing text or the original', () => {
+    const text = '🦋 @bad.test @good.test'
+    const rt = new RichText({
+      text,
+      facets: [
+        {
+          index: {byteStart: 5, byteEnd: 14},
+          features: [{$type: 'app.bsky.richtext.facet#mention', did: ''}],
+        },
+        {
+          index: {byteStart: 15, byteEnd: 25},
+          features: [
+            {$type: 'app.bsky.richtext.facet#mention', did: 'did:plc:good'},
+          ],
+        },
+      ] as unknown as NonNullable<RichText['facets']>,
+    })
+    const filtered = stripInvalidMentions(rt)
+    expect(filtered).not.toBe(rt)
+    expect(filtered.text).toBe(text)
+    expect(filtered.facets).toHaveLength(1)
+    expect(filtered.facets?.[0].index).toEqual({byteStart: 15, byteEnd: 25})
+    expect(rt.facets).toHaveLength(2)
   })
 })

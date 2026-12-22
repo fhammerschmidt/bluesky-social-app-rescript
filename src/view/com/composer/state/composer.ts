@@ -7,7 +7,7 @@ import {nanoid} from 'nanoid/non-secure'
 import {type VideoTelemetry} from '#/lib/media/video/telemetry'
 import {type SelfLabel} from '#/lib/moderation'
 import {insertMentionAt} from '#/lib/strings/mentionManip'
-import {shortenLinks} from '#/lib/strings/rich-text-manip'
+import {shortenLinks} from '#/lib/strings/richTextManip'
 import {
   isBskyCustomFeedUrl,
   isBskyListUrl,
