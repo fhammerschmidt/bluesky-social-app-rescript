@@ -1,9 +1,10 @@
 import {
   contrastRatio,
-  POLL_THEME_COLORS,
-  POLL_THEMES,
+  getPollThemeColors,
+  pollThemeColors as POLL_THEME_COLORS,
+  pollThemes as POLL_THEMES,
   withContrast,
-} from '#/features/polls/themes'
+} from '#/features/polls/pollThemes'
 
 describe('withContrast', () => {
   it('keeps a color that already passes', () => {
@@ -23,4 +24,19 @@ describe('withContrast', () => {
       }
     },
   )
+})
+
+it('falls back for unknown themes, even inherited object property names', () => {
+  for (const theme of [
+    undefined,
+    '',
+    'default',
+    'future',
+    'constructor',
+    'toString',
+    '__proto__',
+  ]) {
+    expect(getPollThemeColors(theme)).toBeUndefined()
+  }
+  expect(getPollThemeColors('red')).toBe(POLL_THEME_COLORS.red)
 })

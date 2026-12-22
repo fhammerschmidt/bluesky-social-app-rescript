@@ -1,10 +1,15 @@
 import {
-  DAY,
+  addPollOption,
+  createPollDraft,
+  day as DAY,
   hasPollEndPassed,
   isPollValid,
-  POLL_DEFAULT_DURATION,
+  pollDefaultDuration as POLL_DEFAULT_DURATION,
   type PollDraft,
-} from '#/features/polls/state'
+  removePollOption,
+  reorderPollOptions,
+  updatePollOption,
+} from '#/features/polls/pollState'
 
 function poll(...texts: string[]): PollDraft {
   return {
@@ -46,5 +51,38 @@ describe('hasPollEndPassed', () => {
     expect(hasPollEndPassed({endsAt: '2026-12-15T11:59:00Z'}, now)).toBe(true)
     expect(hasPollEndPassed({endsAt: '2026-12-15T12:00:00Z'}, now)).toBe(true)
     expect(hasPollEndPassed({endsAt: '2026-12-15T12:01:00Z'}, now)).toBe(false)
+  })
+})
+
+describe('poll draft changes', () => {
+  it('creates independent default options and respects size limits', () => {
+    const draft = createPollDraft()
+    expect(draft.options).toHaveLength(2)
+    expect(draft.options[0]).not.toBe(draft.options[1])
+    expect(draft.end).toEqual({duration: POLL_DEFAULT_DURATION})
+    expect(draft.theme).toBe('default')
+    expect(removePollOption(draft, draft.options[0].id)).toBe(draft)
+    const expanded = addPollOption(draft)
+    expect(expanded.options).toHaveLength(3)
+    expect(expanded.options[0]).toBe(draft.options[0])
+    const max = poll('a', 'b', 'c', 'd', 'e', 'f')
+    expect(addPollOption(max)).toBe(max)
+  })
+
+  it('keeps unlisted drag options at the end and preserves unaffected identities', () => {
+    const draft = poll('A', 'B', 'C', 'D')
+    const reordered = reorderPollOptions(draft, ['2', 'missing', '0'])
+    expect(reordered.options.map(option => option.id)).toEqual([
+      '2',
+      '0',
+      '1',
+      '3',
+    ])
+    expect(reordered.options[0]).toBe(draft.options[2])
+    const updated = updatePollOption(reordered, '0', 'new')
+    expect(updated.options[1].text).toBe('new')
+    expect(updated.options[0]).toBe(reordered.options[0])
+    expect(draft.options[0].text).toBe('A')
+    expect(updated.end).toBe(draft.end)
   })
 })

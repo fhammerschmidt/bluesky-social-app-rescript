@@ -5,10 +5,10 @@ import {useHaptics} from '#/lib/haptics'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {
   getPollThemeShades,
-  POLL_THEME_COLORS,
-  POLL_THEMES,
   type PollTheme,
-} from '#/features/polls/themes'
+  pollThemeColors as POLL_THEME_COLORS,
+  pollThemes as POLL_THEMES,
+} from '#/features/polls/pollThemes'
 
 const SWATCH_SIZE = 28
 const RING_GAP = 2

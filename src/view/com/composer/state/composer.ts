@@ -37,8 +37,8 @@ import {
   removePollOption,
   reorderPollOptions,
   updatePollOption,
-} from '#/features/polls/state'
-import {type PollTheme} from '#/features/polls/themes'
+} from '#/features/polls/pollState'
+import {type PollTheme} from '#/features/polls/pollThemes'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {

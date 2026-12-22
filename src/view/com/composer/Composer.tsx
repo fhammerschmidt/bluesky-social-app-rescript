@@ -153,7 +153,7 @@ import {
   hasPollEndPassed,
   hasVisibleText,
   isPollValid,
-} from '#/features/polls/state'
+} from '#/features/polls/pollState'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'

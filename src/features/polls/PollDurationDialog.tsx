@@ -11,13 +11,13 @@ import * as Toggle from '#/components/forms/Toggle'
 import {Text} from '#/components/Typography'
 import {EndDatePicker} from '#/features/polls/EndDatePicker'
 import {
-  DAY,
-  HOUR,
-  MINUTE,
-  POLL_DEFAULT_DURATION,
-  POLL_DURATIONS,
+  day as DAY,
+  hour as HOUR,
+  minute as MINUTE,
+  pollDefaultDuration as POLL_DEFAULT_DURATION,
+  pollDurations as POLL_DURATIONS,
   type PollEnd,
-} from '#/features/polls/state'
+} from '#/features/polls/pollState'
 
 const CUSTOM = 'custom'
 

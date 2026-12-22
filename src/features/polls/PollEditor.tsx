@@ -30,20 +30,20 @@ import {
 import {
   hasPollContent,
   hasVisibleText,
-  POLL_MAX_OPTIONS,
-  POLL_MIN_OPTIONS,
-  POLL_OPTION_MAX_GRAPHEMES,
   type PollDraft,
   type PollEnd,
+  pollMaxOptions as POLL_MAX_OPTIONS,
+  pollMinOptions as POLL_MIN_OPTIONS,
   type PollOptionDraft,
-} from '#/features/polls/state'
+  pollOptionMaxGraphemes as POLL_OPTION_MAX_GRAPHEMES,
+} from '#/features/polls/pollState'
 import {
   compositeColor,
   getPollThemeColors,
   getPollThemeShades,
   type PollTheme,
   withContrast,
-} from '#/features/polls/themes'
+} from '#/features/polls/pollThemes'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 
 /**
