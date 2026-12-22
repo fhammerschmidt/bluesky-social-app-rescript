@@ -196,15 +196,13 @@ let isAccountUrl = (parsed, provider: supportProvider) => {
   }
 }
 
-let getSupportProvider = url =>
-  switch parseWebUrl(url) {
-  | None => None
-  | Some(parsed) =>
-    let host = parsed->Url.hostname->String.toLowerCase
-    supportProviders->Array.find(provider =>
-      hostMatchesDomain(host, provider.domain) && isAccountUrl(parsed, provider)
-    )
-  }
+let getSupportProvider = url => {
+  let? Some(parsed) = parseWebUrl(url)
+  let host = parsed->Url.hostname->String.toLowerCase
+  supportProviders->Array.find(provider =>
+    hostMatchesDomain(host, provider.domain) && isAccountUrl(parsed, provider)
+  )
+}
 
 let isInsecureLink = url =>
   switch parseWebUrl(url) {

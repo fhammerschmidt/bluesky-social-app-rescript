@@ -224,17 +224,11 @@ let getChatInviteCodeFromUrl = url => {
   } else {
     None
   }
-  switch pathname {
-  | Some(path) =>
-    switch chatInviteCodeRegex->RegExp.exec(path) {
-    | Some(result) =>
-      switch result->RegExp.Result.matches {
-      | [Some(code)] => Some(code)
-      | _ => None
-      }
-    | None => None
-    }
-  | None => None
+  let? Some(path) = pathname
+  let? Some(result) = chatInviteCodeRegex->RegExp.exec(path)
+  switch result->RegExp.Result.matches {
+  | [Some(code)] => Some(code)
+  | _ => None
   }
 }
 

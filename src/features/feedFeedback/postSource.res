@@ -85,15 +85,15 @@ let stashPostSource = (source: postSource) => {
   logger->debug("stash", {uri: source.post.post.uri})
 }
 
-let peek = uri =>
-  switch normalize(uri) {
-  | Some(key) if Bindings.JsValue.isTruthy(key) =>
-    switch sources->Map.get(key) {
-    | Some(entry) if !(Date.now() -. entry.stashedAt > sourceTtlMs) => Some(entry.source)
-    | _ => None
-    }
-  | _ => None
+let peek = uri => {
+  let? Some(key) = normalize(uri)
+  let? Some(entry) = Bindings.JsValue.isTruthy(key) ? sources->Map.get(key) : None
+  if Date.now() -. entry.stashedAt > sourceTtlMs {
+    None
+  } else {
+    Some(entry.source)
   }
+}
 
 // Keep the initial source for the screen's lifetime. Take it after mount, but
 // never remove a newer feed tap for the same post.
