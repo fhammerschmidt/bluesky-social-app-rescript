@@ -21,10 +21,13 @@ import {
   getLinkHost,
   normalizeProfileLinkUrl,
   validateLinkInput,
-} from '../providers'
+} from '../profileLinkProviders'
+import {
+  maxTitleLength as MAX_TITLE_LENGTH,
+  type ProfileLink,
+} from '../profileLinkTypes'
 import {checkSafelink} from '../safelink'
 import {useUploadLinkIcon} from '../state'
-import {MAX_TITLE_LENGTH, type ProfileLink} from '../types'
 import {ProviderLogo} from './ProviderLogo'
 import {SupportedSitesDialog} from './SupportedSitesDialog'
 

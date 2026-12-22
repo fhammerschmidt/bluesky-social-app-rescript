@@ -19,12 +19,12 @@ import {createQueryKey} from '#/state/queries/util'
 import {usePdsClient} from '#/state/session'
 import {useAgeAssurance} from '#/ageAssurance'
 import {app} from '#/lexicons'
+import {type ProfileLink} from './profileLinkTypes'
 import {
   filterModeratedLinkViews,
   linksFromProfileView,
   linksFromRecords,
 } from './record'
-import {type ProfileLink} from './types'
 
 /**
  * Someone's links from their profile view, minus any that labels hide for

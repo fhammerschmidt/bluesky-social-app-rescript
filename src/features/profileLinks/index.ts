@@ -5,6 +5,7 @@ export {
   useReportableProfileLinks,
 } from './components/ReportLinkDialog'
 export {logProfileLinkChanges} from './metrics'
+export {type ProfileLink} from './profileLinkTypes'
 export {sameProfileLinks} from './record'
 export {
   useCanEditProfileLinks,
@@ -13,4 +14,3 @@ export {
   useSetOwnProfileLinksCache,
   useWriteProfileLinks,
 } from './state'
-export {type ProfileLink} from './types'

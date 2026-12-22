@@ -1,6 +1,6 @@
 import {type useAnalytics} from '#/analytics'
-import {getLinkHost, getSupportProvider} from './providers'
-import {type ProfileLink} from './types'
+import {getLinkHost, getSupportProvider} from './profileLinkProviders'
+import {type ProfileLink} from './profileLinkTypes'
 
 /**
  * Logs one event per link actually added or removed between two saved states,

@@ -19,7 +19,7 @@ export type ProfileLink = {
   cid?: string
 }
 
-export const MAX_PROFILE_LINKS = 10
+export const maxProfileLinks: 10
 
 /** Keeps a pill from swallowing the whole row. */
-export const MAX_TITLE_LENGTH = 30
+export const maxTitleLength: 30

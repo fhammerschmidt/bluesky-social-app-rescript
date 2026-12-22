@@ -1,6 +1,6 @@
 import {describe, expect, it} from '@jest/globals'
 
-import {buildProfileRow, GERM_KEY, reorderLinks} from './row'
+import {buildProfileRow, germKey as GERM_KEY, reorderLinks} from './row'
 
 const a = {url: 'https://a.example'}
 const b = {url: 'https://b.example'}

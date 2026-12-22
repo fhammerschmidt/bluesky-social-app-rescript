@@ -23,11 +23,15 @@ import {
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
-import {PILL_LEFT, PILL_RIGHT_TEXT, PILL_VERTICAL} from '../pillSize'
-import {getLinkHost, getSupportProvider} from '../providers'
-import {buildProfileRow, GERM_KEY} from '../row'
+import {
+  pillLeft as PILL_LEFT,
+  pillRightText as PILL_RIGHT_TEXT,
+  pillVertical as PILL_VERTICAL,
+} from '../pillSize'
+import {getLinkHost, getSupportProvider} from '../profileLinkProviders'
+import {type ProfileLink} from '../profileLinkTypes'
+import {buildProfileRow, germKey as GERM_KEY} from '../row'
 import {useProfileViewLinks} from '../state'
-import {type ProfileLink} from '../types'
 import {LinkHoverPreview} from './LinkHoverPreview'
 import {ProfileLinkPill} from './LinkPill'
 import {LinkPreviewSheet} from './LinkPreviewSheet'

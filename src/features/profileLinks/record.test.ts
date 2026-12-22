@@ -62,6 +62,12 @@ describe('linksFromProfileView', () => {
     ])
   })
 
+  it('does not add absent optional properties to a link', () => {
+    expect(
+      linksFromProfileView([view('a', 'https://a.example', {title: '   '})]),
+    ).toStrictEqual([{url: 'https://a.example', uri: uri('a'), cid: 'cid-a'}])
+  })
+
   it('returns nothing for profiles without links', () => {
     expect(linksFromProfileView(undefined)).toEqual([])
   })

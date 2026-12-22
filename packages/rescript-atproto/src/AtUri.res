@@ -11,3 +11,4 @@ type uriString
 @set external setHost: (t, string) => unit = "host"
 @set external setCollection: (t, string) => unit = "collection"
 @set external setRkey: (t, string) => unit = "rkey"
+external uriStringToString: uriString => string = "%identity"

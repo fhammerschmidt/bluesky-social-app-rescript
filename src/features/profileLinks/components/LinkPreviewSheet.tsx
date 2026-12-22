@@ -9,7 +9,7 @@ import {ArrowTopRight_Stroke2_Corner0_Rounded as ArrowTopRightIcon} from '#/comp
 import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/ChainLink'
 import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
 import * as Toast from '#/components/Toast'
-import {type ProfileLink} from '../types'
+import {type ProfileLink} from '../profileLinkTypes'
 import {LinkDestination} from './LinkDestination'
 
 /**
