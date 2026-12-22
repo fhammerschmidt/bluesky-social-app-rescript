@@ -1,5 +1,5 @@
 import {LINK_META_PROXY} from '#/lib/constants'
-import {getGiphyMetaUri} from '#/lib/strings/embed-player'
+import {getGiphyMetaUri} from '#/lib/strings/embedPlayer'
 import {parseStarterPackUri} from '#/lib/strings/starterPack'
 import {type app} from '#/lexicons'
 import {isBskyAppUrl} from '../strings/urlHelpers'

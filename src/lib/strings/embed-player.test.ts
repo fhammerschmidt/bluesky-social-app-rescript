@@ -2,10 +2,11 @@ import {Dimensions} from 'react-native'
 
 import {
   type EmbedPlayerType,
+  exemptExternalEmbedSources,
   getEmbedPlayerMediaType,
   getPlayerAspect,
   parseEmbedPlayerFromUrl,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 
 describe.each([
   'https://youtu.be/videoId',
@@ -142,5 +143,45 @@ describe('getPlayerAspect', () => {
     expect(
       getPlayerAspect({type: 'youtube_short', hasThumb: false, width: 600}),
     ).toEqual({aspectRatio: 16 / 9})
+  })
+})
+
+describe('embed provider compatibility', () => {
+  it('keeps the existing consent exemption list exact', () => {
+    expect([...exemptExternalEmbedSources]).toEqual(['tenor', 'klipy'])
+  })
+
+  it('keeps explicit undefined fields in provider results', () => {
+    expect(
+      parseEmbedPlayerFromUrl('https://www.youtube.com/watch?v=example'),
+    ).toStrictEqual({
+      type: 'youtube_video',
+      source: 'youtube',
+      hideDetails: undefined,
+      playerUri: 'https://bsky.app/iframe/youtube.html?videoId=example&start=0',
+    })
+    expect(
+      parseEmbedPlayerFromUrl(
+        'https://media.tenor.com/abcAAAAC/f.gif?hh=200&ww=300',
+      ),
+    ).toStrictEqual({
+      type: 'tenor_gif',
+      source: 'tenor',
+      isGif: true,
+      hideDetails: true,
+      playerUri: 'https://t.gifs.bsky.app/abcAAAAM/f.gif',
+      playerSources: undefined,
+      dimensions: {height: 200, width: 300},
+    })
+  })
+
+  it.each([
+    'youtube.com.example.test',
+    'tenor.com.example.test',
+    'static.klipy.example.test',
+  ])('does not embed unrelated host %s', host => {
+    expect(
+      parseEmbedPlayerFromUrl(`https://${host}/watch?v=example`),
+    ).toBeUndefined()
   })
 })

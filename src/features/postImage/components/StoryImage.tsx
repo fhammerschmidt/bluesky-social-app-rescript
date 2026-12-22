@@ -13,7 +13,7 @@ import {
   getEmbedPlayerMediaType,
   getPlayerAspect,
   parseEmbedPlayerFromUrl,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {isRTLText} from '#/lib/strings/textDirection'
 import {toNiceDomain, toShortUrl} from '#/lib/strings/urlHelpers'

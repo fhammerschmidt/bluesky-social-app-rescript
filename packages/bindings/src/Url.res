@@ -27,3 +27,5 @@ type input = String(string) | Url(t)
 @get external search: t => string = "search"
 @get external hash: t => string = "hash"
 @set external setPathname: (t, string) => unit = "pathname"
+@get external href: t => string = "href"
+@set external setHostname: (t, string) => unit = "hostname"

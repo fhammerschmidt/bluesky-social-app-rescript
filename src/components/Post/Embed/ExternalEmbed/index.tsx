@@ -10,7 +10,7 @@ import {shareUrl} from '#/lib/sharing'
 import {
   exemptExternalEmbedSources,
   parseEmbedPlayerFromUrl,
-} from '#/lib/strings/embed-player'
+} from '#/lib/strings/embedPlayer'
 import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {useExternalEmbedsPrefs} from '#/state/preferences'
 import {atoms as a, useTheme} from '#/alf'
