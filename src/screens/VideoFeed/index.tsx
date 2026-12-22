@@ -45,17 +45,17 @@ import {HITSLOP_20} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
-import {hasPlaybackStarted} from '#/lib/media/video/analytics'
+import {
+  createPlaybackTelemetry,
+  type PlaybackTelemetry,
+} from '#/lib/media/video/playbackTelemetry'
+import {hasPlaybackStarted} from '#/lib/media/video/videoAnalytics'
 import {
   createBoundPlaybackDurationTracker,
   getSourceLoadDurationSeconds,
   getVideoMediaKey,
   sendVideoWatchSegment,
-} from '#/lib/media/video/feedFeedback'
-import {
-  createPlaybackTelemetry,
-  type PlaybackTelemetry,
-} from '#/lib/media/video/playbackTelemetry'
+} from '#/lib/media/video/videoFeedFeedback'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {
   type CommonNavigatorParams,

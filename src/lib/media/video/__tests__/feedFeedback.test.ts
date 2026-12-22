@@ -1,11 +1,12 @@
-import {type PlaybackDurationSegment} from '../analytics'
+import {type PlaybackDurationSegment} from '../videoAnalytics'
 import {
   buildVideoWatchInteraction,
   createBoundPlaybackDurationTracker,
   getSourceLoadDurationSeconds,
+  sendVideoWatchSegment,
   type VideoWatchBinding,
   type VideoWatchMode,
-} from '../feedFeedback'
+} from '../videoFeedFeedback'
 
 const segment: PlaybackDurationSegment = {
   playbackSessionId: 'session',
@@ -29,6 +30,7 @@ describe('buildVideoWatchInteraction', () => {
     0,
     -3,
     0.0001, // rounds to 0ms
+    '12' as unknown as number, // non-number inputs must not be coerced
   ])('omits videoDurationMs for %s', videoDurationSeconds => {
     const interaction = buildVideoWatchInteraction({
       attribution,
@@ -269,5 +271,26 @@ describe('createBoundPlaybackDurationTracker', () => {
       [0, 1500, 'looped', false],
       [1, 1000, 'unmounted', false],
     ])
+  })
+})
+
+describe('sendVideoWatchSegment', () => {
+  it('sends through the original binding method and skips unattributed feedback', () => {
+    const sent = jest.fn()
+    const binding: VideoWatchBinding = {
+      attribution,
+      sendVideoWatch(interaction) {
+        expect(this).toBe(binding)
+        sent(interaction)
+      },
+    }
+    const args = {segment, mode, context: 'embed' as const}
+    sendVideoWatchSegment({...args, binding: {sendVideoWatch: sent}})
+    expect(sent).not.toHaveBeenCalled()
+    sendVideoWatchSegment({...args, binding})
+    expect(sent).toHaveBeenCalledTimes(1)
+    expect(sent).toHaveBeenCalledWith(
+      buildVideoWatchInteraction({...args, attribution}),
+    )
   })
 })

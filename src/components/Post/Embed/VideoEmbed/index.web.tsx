@@ -15,7 +15,7 @@ import {
   createBoundPlaybackDurationTracker,
   getVideoMediaKey,
   sendVideoWatchSegment,
-} from '#/lib/media/video/feedFeedback'
+} from '#/lib/media/video/videoFeedFeedback'
 import {ErrorBoundary} from '#/view/com/util/ErrorBoundary'
 import {atoms as a, useTheme} from '#/alf'
 import {useFullscreen} from '#/components/hooks/useFullscreen'
