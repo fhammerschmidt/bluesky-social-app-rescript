@@ -243,17 +243,15 @@ let canAddSelfLabels = (record: postRecord) => {
 }
 
 type selfLabel = [#sexual | #nudity | #porn | #"graphic-media"]
-@module("#/lib/moderation") external selfLabels: array<string> = "SELF_LABELS"
-external selfLabelOfString: string => selfLabel = "%identity"
-external selfLabelToString: selfLabel => string = "%identity"
+@module("#/lib/moderation") external selfLabels: array<selfLabel> = "SELF_LABELS"
+let selfLabelToString = (label: selfLabel) => (label :> string)
 
 let getSelfLabels = (record: postRecord) =>
   switch Lex.asMatch(Lex.selfLabels, record.labels) {
   | Nullable.Value(labels) =>
     labels.values
     ->Array.map(label => label.val)
-    ->Array.filter(val => selfLabels->Array.includes(val))
-    ->Array.map(selfLabelOfString)
+    ->Array.filterMap(val => selfLabels->Array.find(label => selfLabelToString(label) === val))
   | _ => []
   }
 
