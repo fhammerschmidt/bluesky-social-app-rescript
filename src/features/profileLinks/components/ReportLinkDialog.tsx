@@ -14,9 +14,13 @@ import {
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
 import {useSupportPalette} from '../palette'
-import {formatLinkUrl, getLinkHost, getSupportProvider} from '../providers'
+import {
+  formatLinkUrl,
+  getLinkHost,
+  getSupportProvider,
+} from '../profileLinkProviders'
+import {type ProfileLink} from '../profileLinkTypes'
 import {useProfileViewLinks} from '../state'
-import {type ProfileLink} from '../types'
 import {LinkFavicon, linkFaviconUrl} from './LinkFavicon'
 import {ProviderLogo} from './ProviderLogo'
 

@@ -7,9 +7,12 @@
     "res:format": "rescript format"
   },
   "dependencies": {
+    "@bsky/sdk": "1.8.0",
     "bidi-js": "1.0.3",
     "react-native": "0.88.1",
+    "rescript-atproto": "workspace:*",
     "tlds": "1.261.0",
-    "tldts": "6.1.86"
+    "tldts": "6.1.86",
+    "unicode-segmenter": "0.14.5"
   }
 }

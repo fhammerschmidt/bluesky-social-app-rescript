@@ -39,11 +39,11 @@ import {
   useWriteProfileLinks,
 } from '#/features/profileLinks'
 import {
-  PILL_DASHED_BORDER,
-  PILL_LEFT,
-  PILL_RIGHT_GRIP,
-  PILL_RIGHT_TEXT,
-  PILL_VERTICAL,
+  pillDashedBorder as PILL_DASHED_BORDER,
+  pillLeft as PILL_LEFT,
+  pillRightGrip as PILL_RIGHT_GRIP,
+  pillRightText as PILL_RIGHT_TEXT,
+  pillVertical as PILL_VERTICAL,
 } from '#/features/profileLinks/pillSize'
 import {type app} from '#/lexicons'
 import {PRONOUN_SUGGESTIONS, PronounsDialog} from './PronounsDialog'

@@ -8,13 +8,16 @@ import {useDialogControl} from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
 import {PlusSmall_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
 import {
-  PILL_DASHED_BORDER,
-  PILL_LEFT,
-  PILL_RIGHT_TEXT,
-  PILL_VERTICAL,
+  pillDashedBorder as PILL_DASHED_BORDER,
+  pillLeft as PILL_LEFT,
+  pillRightText as PILL_RIGHT_TEXT,
+  pillVertical as PILL_VERTICAL,
 } from '../pillSize'
+import {
+  maxProfileLinks as MAX_PROFILE_LINKS,
+  type ProfileLink,
+} from '../profileLinkTypes'
 import {buildProfileRow, reorderLinks} from '../row'
-import {MAX_PROFILE_LINKS, type ProfileLink} from '../types'
 import {LinkFormDialog} from './LinkFormDialog'
 import {linkLabel, type PillA11yActions, ProfileLinkPill} from './LinkPill'
 import {type SortableItem, SortablePills} from './SortablePills'

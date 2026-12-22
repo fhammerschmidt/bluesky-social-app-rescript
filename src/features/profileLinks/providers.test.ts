@@ -7,7 +7,7 @@ import {
   isShortenerLink,
   normalizeProfileLinkUrl,
   validateLinkInput,
-} from './providers'
+} from './profileLinkProviders'
 
 describe('getSupportProvider', () => {
   it('matches a provider domain and its subdomains', () => {

@@ -37,7 +37,10 @@ import {Venmo} from '#/components/icons/community/Venmo'
 import {Vgen} from '#/components/icons/community/Vgen'
 import {Zeffy} from '#/components/icons/community/Zeffy'
 import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
-import {type SupportProvider, type SupportProviderLogoName} from '../providers'
+import {
+  type SupportProvider,
+  type SupportProviderLogoName,
+} from '../profileLinkProviders'
 
 const SUPPORT_PROVIDER_LOGOS: Record<SupportProviderLogoName, typeof KoFi> = {
   BackerKit,

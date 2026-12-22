@@ -4,7 +4,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {atoms as a, useTheme, web} from '#/alf'
 import * as Dialog from '#/components/Dialog'
 import {Text} from '#/components/Typography'
-import {SUPPORT_PROVIDERS} from '../providers'
+import {supportProviders as SUPPORT_PROVIDERS} from '../profileLinkProviders'
 import {ProviderLogo} from './ProviderLogo'
 
 /**

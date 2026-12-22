@@ -7,14 +7,14 @@ import {ArrowTopRight_Stroke2_Corner0_Rounded as ArrowTopRightIcon} from '#/comp
 import {Link} from '#/components/Link'
 import {useSupportPalette} from '../palette'
 import {
-  PILL_LEFT,
-  PILL_RIGHT_ARROW,
-  PILL_RIGHT_GRIP,
-  PILL_RIGHT_TEXT,
-  PILL_VERTICAL,
+  pillLeft as PILL_LEFT,
+  pillRightArrow as PILL_RIGHT_ARROW,
+  pillRightGrip as PILL_RIGHT_GRIP,
+  pillRightText as PILL_RIGHT_TEXT,
+  pillVertical as PILL_VERTICAL,
 } from '../pillSize'
-import {getLinkHost, getSupportProvider} from '../providers'
-import {type ProfileLink} from '../types'
+import {getLinkHost, getSupportProvider} from '../profileLinkProviders'
+import {type ProfileLink} from '../profileLinkTypes'
 import {DragHandle} from './DragHandle'
 import {ButtonFavicon, linkFaviconUrl} from './LinkFavicon'
 import {linkIcon} from './ProviderLogo'

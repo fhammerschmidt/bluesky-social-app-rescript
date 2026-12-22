@@ -22,10 +22,10 @@ import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {
-  PILL_LEFT,
-  PILL_RIGHT_ARROW,
-  PILL_RIGHT_TEXT,
-  PILL_VERTICAL,
+  pillLeft as PILL_LEFT,
+  pillRightArrow as PILL_RIGHT_ARROW,
+  pillRightText as PILL_RIGHT_TEXT,
+  pillVertical as PILL_VERTICAL,
 } from '#/features/profileLinks/pillSize'
 import {app, com} from '#/lexicons'
 import type * as bsky from '#/types/bsky'

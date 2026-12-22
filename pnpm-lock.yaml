@@ -892,21 +892,33 @@ importers:
 
   packages/bindings:
     dependencies:
+      '@bsky/sdk':
+        specifier: 1.8.0
+        version: 1.8.0(@atproto/lex@0.3.8)
       bidi-js:
         specifier: 1.0.3
         version: 1.0.3
       react-native:
         specifier: 0.88.1
         version: 0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      rescript-atproto:
+        specifier: workspace:*
+        version: link:../rescript-atproto
       tlds:
         specifier: 1.261.0
         version: 1.261.0
       tldts:
         specifier: 6.1.86
         version: 6.1.86
+      unicode-segmenter:
+        specifier: 0.14.5
+        version: 0.14.5
 
   packages/rescript-atproto:
     dependencies:
+      '@atproto/lex':
+        specifier: 0.3.8
+        version: 0.3.8
       '@atproto/syntax':
         specifier: 0.7.5
         version: 0.7.5

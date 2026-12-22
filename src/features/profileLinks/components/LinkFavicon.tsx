@@ -6,7 +6,7 @@ import {getBlobCidString} from '@atproto/lex'
 import {atoms as a} from '#/alf'
 import {ButtonIcon} from '#/components/Button'
 import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
-import {type ProfileLink} from '../types'
+import {type ProfileLink} from '../profileLinkTypes'
 
 /**
  * Where a link's favicon loads from. Profile views give the URL; links read
