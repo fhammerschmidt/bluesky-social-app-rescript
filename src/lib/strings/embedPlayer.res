@@ -637,45 +637,41 @@ let gifParams = (gifResult: gifResult, type_, source) => {
 }
 
 let parseEmbedPlayerFromUrl = url => {
-  let parsed = try Some(Url.make(url)) catch {
+  let? Some(urlp) = try Some(Url.make(url)) catch {
   | _ => None
   }
-  switch parsed {
-  | None => None
-  | Some(urlp) =>
-    let hostname = urlp->Url.hostname
-    let parts = urlp->Url.pathname->String.split("/")
-    switch hostname {
-    | "youtu.be" => parseYoutube(urlp, parts, true)
-    | "www.youtube.com" | "youtube.com" | "m.youtube.com" | "music.youtube.com" =>
-      parseYoutube(urlp, parts, false)
-    | "twitch.tv" | "www.twitch.tv" | "m.twitch.tv" => parseTwitch(parts)
-    | "open.spotify.com" => parseSpotify(parts)
-    | "soundcloud.com" | "www.soundcloud.com" => parseSoundcloud(url, parts)
-    | "music.apple.com" => parseAppleMusic(urlp, parts)
-    | "vimeo.com" | "www.vimeo.com" => parseVimeo(urlp, parts)
-    | "giphy.com" | "www.giphy.com" => parseGiphyHomepage(parts)
-    | "i.giphy.com" | "www.i.giphy.com" => parseGiphyImage(parts)
-    | "media.tenor.com" => gifParams(parseTenorGif(urlp), #tenor_gif, #tenor)
-    | "static.klipy.com" => gifParams(parseKlipyGif(urlp), #klipy_gif, #klipy)
-    | "www.flickr.com" | "flickr.com" => parseFlickr(urlp)
-    | "flic.kr" => parseFlickrShort(parts)
-    | _ =>
-      let gif = if giphyRegex->RegExp.test(hostname) {
-        parseGiphyMedia(parts)
+  let hostname = urlp->Url.hostname
+  let parts = urlp->Url.pathname->String.split("/")
+  switch hostname {
+  | "youtu.be" => parseYoutube(urlp, parts, true)
+  | "www.youtube.com" | "youtube.com" | "m.youtube.com" | "music.youtube.com" =>
+    parseYoutube(urlp, parts, false)
+  | "twitch.tv" | "www.twitch.tv" | "m.twitch.tv" => parseTwitch(parts)
+  | "open.spotify.com" => parseSpotify(parts)
+  | "soundcloud.com" | "www.soundcloud.com" => parseSoundcloud(url, parts)
+  | "music.apple.com" => parseAppleMusic(urlp, parts)
+  | "vimeo.com" | "www.vimeo.com" => parseVimeo(urlp, parts)
+  | "giphy.com" | "www.giphy.com" => parseGiphyHomepage(parts)
+  | "i.giphy.com" | "www.i.giphy.com" => parseGiphyImage(parts)
+  | "media.tenor.com" => gifParams(parseTenorGif(urlp), #tenor_gif, #tenor)
+  | "static.klipy.com" => gifParams(parseKlipyGif(urlp), #klipy_gif, #klipy)
+  | "www.flickr.com" | "flickr.com" => parseFlickr(urlp)
+  | "flic.kr" => parseFlickrShort(parts)
+  | _ =>
+    let gif = if giphyRegex->RegExp.test(hostname) {
+      parseGiphyMedia(parts)
+    } else {
+      None
+    }
+    switch gif {
+    | Some(_) as result => result
+    | None =>
+      if /^[a-z\d][a-z\d-]{2,}[a-z\d]\.bandcamp\.com$/i->RegExp.test(hostname) {
+        parseBandcamp(urlp, parts)
+      } else if freemixHosts->Array.includes(hostname) {
+        parseFreemix(hostname, parts)
       } else {
         None
-      }
-      switch gif {
-      | Some(_) as result => result
-      | None =>
-        if /^[a-z\d][a-z\d-]{2,}[a-z\d]\.bandcamp\.com$/i->RegExp.test(hostname) {
-          parseBandcamp(urlp, parts)
-        } else if freemixHosts->Array.includes(hostname) {
-          parseFreemix(hostname, parts)
-        } else {
-          None
-        }
       }
     }
   }

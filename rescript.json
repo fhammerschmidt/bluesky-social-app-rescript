@@ -2,6 +2,7 @@
   "name": "bsky.app",
   "dependencies": ["rescript-atproto", "bindings", "@rescript/react"],
   "jsx": {"version": 4},
+  "experimental-features": {"LetUnwrap": true},
   "sources": [{"dir": "src", "subdirs": true}],
   "package-specs": {"module": "esmodule", "in-source": true},
   "suffix": ".res.js",
