@@ -19,7 +19,7 @@ import {
   useCardBackgroundColor,
 } from '#/components/atmosphere/CardBackgroundTint'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
-import {publicationIcon as PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
+import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'

@@ -1,4 +1,4 @@
-export const blueHue: 211
+export const BLUE_HUE: 211
 /** @deprecated Use the ALF alpha utility instead. */
 export const transparentifyColor: (color: string, opacity: number) => string
 export function lighten(hex: string, amount: number): string

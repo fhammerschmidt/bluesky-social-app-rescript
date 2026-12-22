@@ -1,4 +1,4 @@
-let blueHue = 211
+let \"BLUE_HUE" = 211
 // Keep the actual deprecated ALF function reference, not a wrapper.
 type alfUtils = {alpha: (string, float) => string}
 @module("@bsky.app/alf") external utils: alfUtils = "utils"

@@ -142,4 +142,4 @@ let make = (
   }
 }
 
-let publicationIcon = make
+let \"PublicationIcon" = make

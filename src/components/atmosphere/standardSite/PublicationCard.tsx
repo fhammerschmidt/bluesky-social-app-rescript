@@ -27,7 +27,7 @@ import {
   useAtmosphereLikeCount,
 } from '#/components/atmosphere/LikeButton/useAtmosphereLike'
 import {isActorHidden} from '#/components/atmosphere/moderation'
-import {publicationIcon as PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
+import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {
   getPublicationAuthor,
   getPublicationCardTheme,

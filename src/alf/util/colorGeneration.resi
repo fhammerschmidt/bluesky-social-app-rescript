@@ -1,4 +1,4 @@
-let blueHue: int
+let \"BLUE_HUE": int
 let transparentifyColor: (string, float) => string
 type rgb = {r: float, g: float, b: float}
 let hexToRgbOption: string => option<rgb>

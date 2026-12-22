@@ -23,7 +23,7 @@ import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/context'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {Document} from '#/components/atmosphere/standardSite/Document'
 import {PublicationCard} from '#/components/atmosphere/standardSite/PublicationCard'
-import {publicationIcon as PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
+import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 
 const mockMetric = jest.fn()
 const mockTap = jest.fn()
@@ -98,7 +98,7 @@ jest.mock('#/components/atmosphere/PhotoCard', () => ({
   PhotoCard: jest.fn(() => null),
 }))
 jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  publicationIcon: jest.fn(() => null),
+  PublicationIcon: jest.fn(() => null),
 }))
 jest.mock('#/components/atmosphere/CardBackgroundTint', () => ({
   CardBackgroundTint: () => null,

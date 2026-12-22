@@ -22,7 +22,7 @@ import {
   getProfileName,
 } from '#/components/atmosphere/content'
 import {LikeButton} from '#/components/atmosphere/LikeButton'
-import {publicationIcon as PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
+import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 import type * as ssTypes from '#/components/atmosphere/standardSite/types'
 import {usePublicationSubscribeMenuItem} from '#/components/atmosphere/standardSite/usePublicationSubscribeMenuItem'

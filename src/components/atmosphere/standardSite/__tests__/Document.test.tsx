@@ -69,7 +69,7 @@ jest.mock(
 )
 jest.mock('#/components/Menu', () => ({}))
 jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  publicationIcon: () => null,
+  PublicationIcon: () => null,
 }))
 let mockModerationOpts: ModerationOpts | undefined
 jest.mock('#/state/preferences/moderation-opts', () => ({
