@@ -44,8 +44,8 @@ module Inner = {
           title={l(Lingui.msg({message: "Send post to..."}))}
           onSelectChat={chat =>
             switch chat {
-            | U.User({did}) => onCreateChat(did)
-            | U.Convo({id}) => onSelectExistingChat(id)
+            | SearchablePeopleList.User({did}) => onCreateChat(did)
+            | SearchablePeopleList.Convo({id}) => onSelectExistingChat(id)
             }}
           showRecentConvos=true
           sortByMessageDeclaration=true

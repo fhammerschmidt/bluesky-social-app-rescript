@@ -86,8 +86,8 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
             title={l(Lingui.msg({message: "Start a new chat"}))}
             onSelectChat={chat =>
               switch chat {
-              | U.User({did}) => onCreateChat(did)
-              | U.Convo({id}) => onSelectExistingChat(id)
+              | SearchablePeopleList.User({did}) => onCreateChat(did)
+              | SearchablePeopleList.Convo({id}) => onSelectExistingChat(id)
               }}
             sortByMessageDeclaration=true
           />}
