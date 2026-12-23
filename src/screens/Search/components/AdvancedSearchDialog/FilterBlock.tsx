@@ -9,10 +9,14 @@ import {
 } from '#/components/icons/SvgIconChevron'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import * as Menu from '#/components/Menu'
+import {
+  type AdvancedFilter,
+  FILTER_FIELDS,
+  HANDLE_FIELDS,
+} from './advancedSearchUtils'
 import {AutocompleteInput} from './AutocompleteInput'
 import {ClearableInput} from './ClearableInput'
 import {useFilterFieldLabels} from './hooks'
-import {type AdvancedFilter, FILTER_FIELDS, HANDLE_FIELDS} from './utils'
 
 export function FilterBlock({
   filter,

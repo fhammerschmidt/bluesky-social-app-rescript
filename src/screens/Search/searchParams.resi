@@ -21,6 +21,7 @@ type filterKey = [
 
 type filters = dict<string>
 let \"FILTER_PARAM_KEYS": array<filterKey>
+let readFilter: (filters, filterKey) => Nullable.t<string>
 let readSearchFilters: Nullable.t<unknown> => filters
 let countActiveFilters: filters => int
 let hasActiveFilters: filters => bool

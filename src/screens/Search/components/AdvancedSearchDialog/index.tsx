@@ -19,12 +19,6 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_WEB} from '#/env'
 import {SearchLanguageDropdown} from '../SearchLanguageDropdown'
-import {ClearableDateField, DEFAULT_DATE} from './ClearableDateField'
-import {ClearableInput} from './ClearableInput'
-import {FilterBlock} from './FilterBlock'
-import {FromDropdown} from './FromDropdown'
-import {MediaDropdown} from './MediaDropdown'
-import {RepliesDropdown} from './RepliesDropdown'
 import {
   type AdvancedFilter,
   type FromFilter,
@@ -33,7 +27,13 @@ import {
   parseAdvancedSearch,
   type RepliesFilter,
   serializeAdvancedSearch,
-} from './utils'
+} from './advancedSearchUtils'
+import {ClearableDateField, DEFAULT_DATE} from './ClearableDateField'
+import {ClearableInput} from './ClearableInput'
+import {FilterBlock} from './FilterBlock'
+import {FromDropdown} from './FromDropdown'
+import {MediaDropdown} from './MediaDropdown'
+import {RepliesDropdown} from './RepliesDropdown'
 
 const MAX_FILTERS = 20
 
