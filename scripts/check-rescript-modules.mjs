@@ -15,7 +15,9 @@ try {
     entry,
     `import {isRTLText} from '#/lib/strings/textDirection'
 import {EmojiReactionPicker} from '#/components/dms/EmojiReactionPicker'
+import {ActionsWrapper} from '#/components/dms/ActionsWrapper'
 globalThis.emojiPicker = EmojiReactionPicker
+globalThis.actionsWrapper = ActionsWrapper
 import {getMentionAt, insertMentionAt} from '#/lib/strings/mentionManip'
 import {topicKey} from '#/lib/strings/topics'
 import {parseLinkingUrl} from '#/lib/parseLinkingUrl'
@@ -102,9 +104,9 @@ globalThis.asyncSmoke = (async () => {
     // Metro resolver and linked compiler source maps without loading that
     // runtime in Node. The native picker imports EmojiPopup without a suffix,
     // so Android must resolve its variant rather than the default member.
-    const emojiDirectory = path.join(root, 'src/components/dms')
+    const dmDirectory = path.join(root, 'src/components/dms')
     const expectedPicker = path.join(
-      emojiDirectory,
+      dmDirectory,
       platform === 'web'
         ? 'EmojiReactionPicker.web.res.js'
         : 'EmojiReactionPicker.res.js',
@@ -113,16 +115,25 @@ globalThis.asyncSmoke = (async () => {
       platform === 'web'
         ? undefined
         : path.join(
-            emojiDirectory,
+            dmDirectory,
             platform === 'android'
               ? 'EmojiPopup.android.res.js'
               : 'EmojiPopup.res.js',
           )
-    const expectedEmoji = [
+    const expectedActions = path.join(
+      dmDirectory,
+      platform === 'web'
+        ? 'ActionsWrapper.web.res.js'
+        : 'ActionsWrapper.res.js',
+    )
+    const expectedMenu = path.join(dmDirectory, 'MessageContextMenu.res.js')
+    const expectedDm = [
+      expectedActions,
       expectedPicker,
       ...(expectedPopup ? [expectedPopup] : []),
     ]
-    const resolvedEmoji = new Set()
+    const resolvedDm = new Set()
+    const resolvedMenu = new Set()
     const resolved = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
@@ -137,15 +148,24 @@ globalThis.asyncSmoke = (async () => {
             const result = originalResolver(context, name, platform)
             if (
               name.endsWith('/EmojiReactionPicker') ||
+              name.endsWith('/ActionsWrapper') ||
               name === './EmojiPopup'
             ) {
               assert.equal(result.type, 'sourceFile')
-              resolvedEmoji.add(result.filePath)
+              resolvedDm.add(result.filePath)
               return result
+            }
+            if (
+              context.originModulePath === expectedActions &&
+              name === './MessageContextMenu.res.js'
+            ) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedMenu.add(result.filePath)
+              return {type: 'empty'}
             }
             // Resolve actual paths but do not evaluate native/browser-only UI dependencies in Node.
             if (
-              expectedEmoji.includes(context.originModulePath) &&
+              expectedDm.includes(context.originModulePath) &&
               result.type === 'sourceFile'
             ) {
               return {type: 'empty'}
@@ -183,6 +203,7 @@ globalThis.asyncSmoke = (async () => {
     }
     runInNewContext(bundle.code, context)
     assert.equal(typeof context.emojiPicker, 'function')
+    assert.equal(typeof context.actionsWrapper, 'function')
     assert.deepEqual(
       Array.from(context.textDirectionSmoke),
       platform === 'web'
@@ -240,8 +261,9 @@ globalThis.asyncSmoke = (async () => {
       `${platform}: ${expectedFiles.map(file => path.relative(root, file)).join(', ')}`,
     )
 
-    assert.deepEqual([...resolvedEmoji].sort(), expectedEmoji.slice().sort())
-    for (const file of expectedEmoji) {
+    assert.deepEqual([...resolvedDm].sort(), expectedDm.slice().sort())
+    assert.deepEqual([...resolvedMenu], [expectedMenu])
+    for (const file of [...expectedDm, expectedMenu]) {
       const sourceMap = JSON.parse(await readFile(file + '.map', 'utf8'))
       assert.ok(
         sourceMap.sources.some(source =>
@@ -250,7 +272,7 @@ globalThis.asyncSmoke = (async () => {
       )
     }
     console.log(
-      `${platform}: emoji families ${expectedEmoji.map(file => path.relative(root, file)).join(', ')}`,
+      `${platform}: DM families ${[...expectedDm, expectedMenu].map(file => path.relative(root, file)).join(', ')}`,
     )
   }
 } finally {
