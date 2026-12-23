@@ -42,7 +42,7 @@ external useActorAutocomplete: (string, bool) => queryResult = "useActorAutocomp
 
 let labeler = profile =>
   switch profile->Profile.associated {
-  | Nullable.Value(associated) => Bindings.JsValue.isTruthy(associated.labeler)
+  | Some(associated) => Bindings.JsValue.isTruthy(associated.labeler)
   | _ => false
   }
 

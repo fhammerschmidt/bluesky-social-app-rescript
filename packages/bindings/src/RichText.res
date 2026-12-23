@@ -8,13 +8,13 @@ type facet = {index: index, features: array<feature>}
 type props = {text: string, facets: option<array<facet>>}
 @module("@bsky/sdk/richtext") @new external make: props => t = "RichText"
 @get external text: t => string = "text"
-@get external facets: t => Nullable.t<array<facet>> = "facets"
+@get @return(nullable) external facets: t => option<array<facet>> = "facets"
 @set external setFacets: (t, array<facet>) => unit = "facets"
 @get external unicodeText: t => unicodeString = "unicodeText"
 @send external clone: t => t = "clone"
 @send external segments: t => Iterable.t<segment> = "segments"
 @get external segmentText: segment => string = "text"
-@get external segmentLink: segment => Nullable.t<feature> = "link"
+@get @return(nullable) external segmentLink: segment => option<feature> = "link"
 @send external insert: (t, float, string) => t = "insert"
 @send external delete: (t, float, float) => t = "delete"
 @module("@bsky/sdk/richtext") @new external unicode: string => unicodeString = "UnicodeString"
@@ -26,7 +26,7 @@ type textProps = {text: string}
 @send external detectFacetsWithoutResolution: t => unit = "detectFacetsWithoutResolution"
 @send external sliceFrom: (unicodeString, float) => string = "slice"
 type mention = {did: string}
-@get external segmentMention: segment => Nullable.t<mention> = "mention"
+@get @return(nullable) external segmentMention: segment => option<mention> = "mention"
 @send external segmentsIterator: t => Iterator.t<segment, unit, unknown> = "segments"
 
 @get external textLength: t => int = "length"

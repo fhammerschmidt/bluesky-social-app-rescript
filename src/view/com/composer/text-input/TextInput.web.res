@@ -271,7 +271,7 @@ let \"TextInput" = (
         setRichText(newRt)
         let nextDetectedUris = Map.make()
         switch newRt->RichText.facets {
-        | Nullable.Value(facets) =>
+        | Some(facets) =>
           facets->Array.forEach(facet =>
             facet.features->Array.forEach(feature =>
               U.facetUri(feature)->Option.forEach(

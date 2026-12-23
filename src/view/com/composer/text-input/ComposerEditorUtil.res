@@ -20,8 +20,7 @@ let richTextToHTML = richtext => {
       html :=
         html.contents ++
         switch segment->RichText.segmentMention {
-        | Nullable.Value(mention) =>
-          `<span data-type="mention" data-id="${escapeHTML(mention.did)}"></span>`
+        | Some(mention) => `<span data-type="mention" data-id="${escapeHTML(mention.did)}"></span>`
         | _ => escapeHTML(segment->RichText.segmentText)
         }
     | Iterator.Return(_) => break
@@ -42,20 +41,20 @@ let richTextToEditorJson = (richtext, extensions) => {
   Model.fromSchema(schema)->Model.parse(dom, {preserveWhitespace: #full})->Model.toJSON
 }
 
-@get external kind: Model.json => Nullable.t<string> = "type"
-@get external content: Model.json => Nullable.t<array<Model.json>> = "content"
+@get @return(nullable) external kind: Model.json => option<string> = "type"
+@get @return(nullable) external content: Model.json => option<array<Model.json>> = "content"
 @get external text: Model.json => Nullable.t<unknown> = "text"
 type attrs
-@get external attrs: Model.json => Nullable.t<attrs> = "attrs"
+@get @return(nullable) external attrs: Model.json => option<attrs> = "attrs"
 @get external id: attrs => Nullable.t<unknown> = "id"
 let truthyString = value => V.isTruthy(value) ? String.make(value) : ""
 
 let rec editorJsonToText = (json, isLastDocumentChild) => {
   let result = ref("")
   switch json->kind {
-  | Nullable.Value("doc") =>
+  | Some("doc") =>
     switch json->content {
-    | Nullable.Value(nodes) =>
+    | Some(nodes) =>
       let i = ref(0)
       while i.contents < Array.length(nodes) {
         let node = nodes->Array.getUnsafe(i.contents)
@@ -65,9 +64,9 @@ let rec editorJsonToText = (json, isLastDocumentChild) => {
       }
     | _ => ()
     }
-  | Nullable.Value("paragraph") =>
+  | Some("paragraph") =>
     switch json->content {
-    | Nullable.Value(nodes) =>
+    | Some(nodes) =>
       let i = ref(0)
       while i.contents < Array.length(nodes) {
         result := result.contents ++ editorJsonToText(nodes->Array.getUnsafe(i.contents), None)
@@ -78,11 +77,11 @@ let rec editorJsonToText = (json, isLastDocumentChild) => {
     if !(isLastDocumentChild->Option.getOr(false)) {
       result := result.contents ++ "\n"
     }
-  | Nullable.Value("hardBreak") => result := "\n"
-  | Nullable.Value("text") => result := truthyString(json->text)
-  | Nullable.Value("mention") =>
+  | Some("hardBreak") => result := "\n"
+  | Some("text") => result := truthyString(json->text)
+  | Some("mention") =>
     let id = switch json->attrs {
-    | Nullable.Value(attrs) => truthyString(attrs->id)
+    | Some(attrs) => truthyString(attrs->id)
     | _ => ""
     }
     result := "@" ++ id
@@ -119,7 +118,7 @@ let getImageOrVideoFromUri = (items, callback) => {
       })
     } else if kind->String.startsWith("image/") || kind->String.startsWith("video/") {
       switch item->Browser.getAsFile {
-      | Nullable.Value(file) => convert(file, callback)
+      | Some(file) => convert(file, callback)
       | _ => ()
       }
     }

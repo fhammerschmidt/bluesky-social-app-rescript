@@ -16,7 +16,7 @@ module ProfileCard = {
     let handle = profile->Profile.handle
     let displayName = DisplayNames.sanitizeDisplayName(
       switch profile->Profile.displayName {
-      | Nullable.Value(displayName) if displayName != "" => displayName
+      | Some(displayName) if displayName != "" => displayName
       | _ => Handles.sanitizeHandle(handle, None, None)
       },
       Nullable.undefined,

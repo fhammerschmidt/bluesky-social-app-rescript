@@ -256,3 +256,43 @@ test('logs the raw conversion rejection and leaves the original raw fetch reject
   )
   expect(callback).not.toHaveBeenCalled()
 })
+
+test('nullable file results are ignored with one actual getAsFile call per item', () => {
+  const absentNull = jest.fn(() => null)
+  const absentUndefined = jest.fn(() => undefined)
+  const callback = jest.fn()
+  getImageOrVideoFromUri(
+    itemList(
+      {type: 'image/png', getAsFile: absentNull},
+      {
+        type: 'video/mp4',
+        getAsFile: absentUndefined as unknown as DataTransferItem['getAsFile'],
+      },
+    ),
+    callback,
+  )
+  expect(absentNull).toHaveBeenCalledTimes(1)
+  expect(absentUndefined).toHaveBeenCalledTimes(1)
+  expect(callback).not.toHaveBeenCalled()
+  expect(mockBlobToDataUri).not.toHaveBeenCalled()
+})
+
+test.each([undefined, null])(
+  'JSON child and attribute getters treat %s as absent exactly once',
+  absent => {
+    const content = jest.fn(() => absent)
+    const attrs = jest.fn(() => absent)
+    const kind = jest.fn(() => absent)
+    const doc = Object.defineProperty({type: 'doc'}, 'content', {get: content})
+    const mention = Object.defineProperty({type: 'mention'}, 'attrs', {
+      get: attrs,
+    })
+    const unknown = Object.defineProperty({}, 'type', {get: kind})
+    expect(editorJsonToText(doc)).toBe('')
+    expect(editorJsonToText(mention)).toBe('@')
+    expect(editorJsonToText(unknown)).toBe('')
+    expect(content).toHaveBeenCalledTimes(1)
+    expect(attrs).toHaveBeenCalledTimes(1)
+    expect(kind).toHaveBeenCalledTimes(1)
+  },
+)

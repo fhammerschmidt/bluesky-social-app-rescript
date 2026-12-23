@@ -6,7 +6,7 @@ type transferItems
 @get_index external at: (transferItems, int) => transferItem = ""
 @get external itemType: transferItem => string = "type"
 @send external getAsString: (transferItem, string => promise<unit>) => unit = "getAsString"
-@send external getAsFile: transferItem => Nullable.t<blob> = "getAsFile"
+@send @return(nullable) external getAsFile: transferItem => option<blob> = "getAsFile"
 
 // Native Promise.then preserves the raw JS rejection argument and the exact
 // callback scheduling used by browser Blob data reads.
