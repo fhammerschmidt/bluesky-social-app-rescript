@@ -1,6 +1,9 @@
+import {execFile} from 'node:child_process'
 import fs from 'node:fs/promises'
 import {createRequire} from 'node:module'
+import os from 'node:os'
 import path from 'node:path'
+import {promisify} from 'node:util'
 
 import {format} from 'prettier'
 import {optimize} from 'svgo'
@@ -652,12 +655,6 @@ export async function discoverIconSources(sourceRoot) {
   return files.filter(file => file.endsWith('.svg') && file.split(path.sep)[0] !== 'flags')
 }
 
-function relativeImport(fromModule, targetModule) {
-  let result = path.posix.relative(path.posix.dirname(fromModule), targetModule)
-  if (!result.startsWith('.')) result = `./${result}`
-  return result
-}
-
 /**
  * Cleanup marker for a temporary icon, attached to its export so it survives in
  * modules that also hold ordinary icons.
@@ -667,61 +664,96 @@ function temporaryDocblock(icon) {
   return `/** Temporary SVG-only icon. Move its source to assets/icons/${icon.lane}/ before a native release. */\n`
 }
 
+// A ReScript package has a single module namespace, even across physical
+// directories. Prefix generated icons consistently so that ordinary app
+// modules and Stdlib.List remain available; include the lane for duplicates.
+export function generatedModulePath(modulePath) {
+  const segments = modulePath.split('/')
+  const name = 'SvgIcon' + segments.map(segment => segment[0].toUpperCase() + segment.slice(1)).join('')
+  return path.posix.join(path.posix.dirname(modulePath), name)
+}
+
+function logicalModulePath(modulePath) {
+  const directory = path.posix.dirname(modulePath)
+  const prefix = 'SvgIcon' + (directory === '.' ? '' : directory.split('/').map(segment => segment[0].toUpperCase() + segment.slice(1)).join(''))
+  const name = path.posix.basename(modulePath)
+  return name.startsWith(prefix) ? path.posix.join(directory, name.slice(prefix.length)) : modulePath
+}
+
+function rescriptIdentifier(name) {
+  return '\\"' + name + '"'
+}
+
+function rescriptValue(value) {
+  if (typeof value === 'string') return JSON.stringify(value)
+  if (typeof value === 'number') return Number.isInteger(value) ? value + '.0' : String(value)
+  if (Array.isArray(value)) return '[' + value.map(rescriptValue).join(', ') + ']'
+  return '{' + Object.entries(value).map(([key, item]) => key + ': ' + rescriptValue(item)).join(', ') + '}'
+}
+
 function renderSingleIcon(icon) {
   const description = icon.description
-  const properties = [`path: ${JSON.stringify(description.path)}`, `viewBox: ${JSON.stringify(icon.viewBox)}`]
+  const properties = {path: description.path, viewBox: icon.viewBox}
   if (description.strokeWidth > 0) {
-    properties.push(`strokeWidth: ${description.strokeWidth}`)
-    if (description.strokeLinecap !== 'butt') properties.push(`strokeLinecap: ${JSON.stringify(description.strokeLinecap)}`)
-    if (description.strokeLinejoin !== 'miter') properties.push(`strokeLinejoin: ${JSON.stringify(description.strokeLinejoin)}`)
+    properties.strokeWidth = description.strokeWidth
+    if (description.strokeLinecap !== 'butt') properties.strokeLinecap = description.strokeLinecap
+    if (description.strokeLinejoin !== 'miter') properties.strokeLinejoin = description.strokeLinejoin
   }
-  if (icon.glyph) properties.push(`glyph: ${JSON.stringify(icon.exportName)}`)
-  return `${temporaryDocblock(icon)}export const ${icon.exportName} = createSinglePathSVG({\n  ${properties.join(',\n  ')},\n})\n`
+  if (icon.glyph) properties.glyph = icon.exportName
+  return temporaryDocblock(icon) + 'let ' + rescriptIdentifier(icon.exportName) + ' = TEMPLATE.createSinglePathSVG(' + rescriptValue(properties) + ')\n'
 }
 
 function renderFlexibleIcon(icon) {
-  const glyph = icon.glyph ? `\n  glyph: ${JSON.stringify(icon.exportName)},` : ''
-  return `${temporaryDocblock(icon)}export const ${icon.exportName} = createSVG({\n  elements: ${JSON.stringify(icon.elements.map(cleanObject), null, 2).replaceAll('\n', '\n  ')},\n  viewBox: ${JSON.stringify(icon.viewBox)},${glyph}\n})\n`
+  const elements = icon.elements.map(element => {
+    const {type, ...props} = cleanObject(element)
+    const constructor = type[0].toUpperCase() + type.slice(1)
+    return 'TEMPLATE.' + constructor + '(' + rescriptValue(props) + ')'
+  })
+  const glyph = icon.glyph ? ', glyph: ' + JSON.stringify(icon.exportName) : ''
+  return temporaryDocblock(icon) + 'let ' + rescriptIdentifier(icon.exportName) + ' = TEMPLATE.createSVG({elements: [' + elements.join(', ') + '], viewBox: ' + JSON.stringify(icon.viewBox) + glyph + '})\n'
+}
+
+function aliasDocblock(alias) {
+  return '/** @deprecated Import ' + alias.targetExport + ' from `#/components/icons/' + generatedModulePath(alias.targetModule) + '` instead. */\n'
 }
 
 function renderModule(modulePath, icons, aliases) {
-  const factoryNames = new Set()
-  const imports = []
-  for (const icon of icons) {
-    if (icon.elements) factoryNames.add('createSVG')
-    else factoryNames.add('createSinglePathSVG')
-  }
-  const templatePath = relativeImport(modulePath, 'TEMPLATE')
   const sections = [GENERATED_HEADER.trimEnd()]
-  if (factoryNames.size > 0) {
-    imports.push({
-      code: `import {${[...factoryNames].sort().join(', ')}} from ${JSON.stringify(templatePath)}`,
-      source: templatePath,
-    })
-  }
+  for (const icon of icons) sections.push(icon.elements ? renderFlexibleIcon(icon) : renderSingleIcon(icon))
   for (const alias of aliases) {
-    if (alias.targetModule === modulePath) continue
-    const targetPath = relativeImport(modulePath, alias.targetModule)
-    imports.push({
-      code: `import {${alias.targetExport} as ${alias.localName}} from ${JSON.stringify(targetPath)}`,
-      source: targetPath,
-    })
+    const target = alias.targetModule === modulePath ? '' : path.posix.basename(generatedModulePath(alias.targetModule)) + '.'
+    sections.push(aliasDocblock(alias) + 'let ' + rescriptIdentifier(alias.exportName) + ' = ' + target + rescriptIdentifier(alias.targetExport) + '\n')
   }
-  if (imports.length > 0) {
-    sections.push(
-      imports
-        .sort((a, b) => a.source.localeCompare(b.source) || a.code.localeCompare(b.code))
-        .map(entry => entry.code)
-        .join('\n'),
-    )
+  return sections.join('\n\n') + '\n'
+}
+
+function renderDeclaration(icons, aliases) {
+  const sections = [GENERATED_HEADER.trimEnd(), "import {type IconWithSvgMeta} from '#/components/icons/TEMPLATE'"]
+  for (const icon of icons) sections.push(temporaryDocblock(icon) + 'export const ' + icon.exportName + ': IconWithSvgMeta')
+  for (const alias of aliases) sections.push(aliasDocblock(alias) + 'export const ' + alias.exportName + ': IconWithSvgMeta')
+  return sections.join('\n\n') + '\n'
+}
+
+async function formatReScriptModules(outputs) {
+  const scratch = await fs.mkdtemp(path.join(os.tmpdir(), 'icon-rescript-format-'))
+  try {
+    const files = []
+    for (const [relative, contents] of outputs) {
+      const file = path.join(scratch, relative)
+      await fs.mkdir(path.dirname(file), {recursive: true})
+      await fs.writeFile(file, contents)
+      files.push(file)
+    }
+    const require = createRequire(import.meta.url)
+    const cli = path.join(path.dirname(require.resolve('rescript/package.json')), 'cli/rescript.js')
+    // Batch the formatter rather than start one process for every icon.
+    for (let i = 0; i < files.length; i += 100) {
+      await promisify(execFile)(process.execPath, [cli, 'format', '--quiet', ...files.slice(i, i + 100)])
+    }
+    for (const relative of outputs.keys()) outputs.set(relative, await fs.readFile(path.join(scratch, relative), 'utf8'))
+  } finally {
+    await fs.rm(scratch, {recursive: true, force: true})
   }
-  for (const icon of icons) {
-    sections.push(icon.elements ? renderFlexibleIcon(icon) : renderSingleIcon(icon))
-  }
-  for (const alias of aliases) {
-    sections.push(`/** @deprecated Import ${alias.targetExport} from \`#/components/icons/${alias.targetModule}\` instead. */\nexport const ${alias.exportName} = ${alias.localName}\n`)
-  }
-  return `${sections.join('\n\n')}\n`
 }
 
 export async function scanIconImports(scanRoot, outputRoot) {
@@ -732,7 +764,7 @@ export async function scanIconImports(scanRoot, outputRoot) {
     if (relative === outputRelative || relative.startsWith(`${outputRelative}${path.sep}`)) continue
     const contents = await fs.readFile(path.join(scanRoot, relative), 'utf8')
     for (const match of contents.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"]#\/components\/icons\/([^'"]+)['"]/g)) {
-      const modulePath = match[2]
+      const modulePath = logicalModulePath(match[2])
       if (!modulePath.split('/').every(part => IDENTIFIER.test(part))) {
         fail(relative, `invalid icon module path ${JSON.stringify(modulePath)}`)
       }
@@ -802,27 +834,31 @@ export async function buildIconSet({outputRoot, scanRoot, sourceRoot}) {
     })
   }
 
-  const tsOutputs = new Map()
+  const resOutputs = new Map()
+  const declarationOutputs = new Map()
   for (const [modulePath, data] of modules) {
+    const output = generatedModulePath(modulePath)
     if (data.icons.length > 0) {
-      const target = path.join(outputRoot, `${modulePath}.tsx`)
-      try {
-        const contents = await fs.readFile(target, 'utf8')
-        if (!contents.startsWith(GENERATED_HEADER)) {
-          fail(
-            path.relative(process.cwd(), target),
-            'generated output would overwrite a handwritten module; rename the SVG family or move the handwritten code',
-          )
+      // Check both the old TS paths (including handwritten holdouts) and new
+      // output paths before creating any generated source.
+      for (const target of [modulePath + '.tsx', output + '.res', output + '.d.ts']) {
+        const file = path.join(outputRoot, target)
+        try {
+          const contents = await fs.readFile(file, 'utf8')
+          if (!contents.startsWith(GENERATED_HEADER)) {
+            fail(path.relative(process.cwd(), file), 'generated output would overwrite a handwritten module; rename the SVG family or move the handwritten code')
+          }
+        } catch (error) {
+          if (error?.code !== 'ENOENT') throw error
         }
-      } catch (error) {
-        if (error?.code !== 'ENOENT') throw error
       }
     }
     data.icons.sort((a, b) => a.exportName.localeCompare(b.exportName))
     data.aliases.sort((a, b) => a.exportName.localeCompare(b.exportName))
-    tsOutputs.set(
-      `${modulePath}.tsx`,
-      await format(renderModule(modulePath, data.icons, data.aliases), {
+    resOutputs.set(output + '.res', renderModule(modulePath, data.icons, data.aliases))
+    declarationOutputs.set(
+      output + '.d.ts',
+      await format(renderDeclaration(data.icons, data.aliases), {
         arrowParens: 'avoid',
         bracketSameLine: true,
         bracketSpacing: false,
@@ -833,10 +869,11 @@ export async function buildIconSet({outputRoot, scanRoot, sourceRoot}) {
       }),
     )
   }
+  await formatReScriptModules(resOutputs)
   const svgOutputs = new Map(sources.map(source => [source.relativePath, source.optimized]))
   const warnings = sources.flatMap(source => source.warnings)
   const temporaryIcons = icons.filter(icon => icon.temporary).map(icon => icon.relativePath).sort()
-  return {deprecatedImports, holdouts, icons, svgOutputs, temporaryIcons, tsOutputs, warnings}
+  return {deprecatedImports, holdouts, icons, svgOutputs, temporaryIcons, resOutputs, declarationOutputs, warnings}
 }
 
 /**
@@ -900,10 +937,10 @@ export async function applyIconSet({check, outputRoot, result, sourceRoot}) {
   }
 
   for (const [relative, contents] of result.svgOutputs) await compareOrWrite(sourceRoot, relative, contents)
-  for (const [relative, contents] of result.tsOutputs) await compareOrWrite(outputRoot, relative, contents)
+  for (const [relative, contents] of [...result.resOutputs, ...result.declarationOutputs]) await compareOrWrite(outputRoot, relative, contents)
 
   const existing = await listFiles(outputRoot)
-  for (const relative of existing.filter(file => file.endsWith('.tsx') && !result.tsOutputs.has(file))) {
+  for (const relative of existing.filter(file => /(?:\.tsx|\.res|\.d\.ts)$/.test(file) && !result.resOutputs.has(file) && !result.declarationOutputs.has(file))) {
     const target = path.join(outputRoot, relative)
     const contents = await fs.readFile(target, 'utf8')
     if (!contents.startsWith(GENERATED_HEADER)) continue

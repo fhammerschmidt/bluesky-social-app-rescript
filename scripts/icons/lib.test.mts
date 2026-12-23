@@ -103,9 +103,9 @@ test('passes the glyph name only to icons drawn as glyphs', async t => {
     '<svg viewBox="0 0 30 24"><path d="M0 0h2v2Z"/></svg>',
   )
 
-  const {tsOutputs} = await buildIconSet({outputRoot, scanRoot, sourceRoot})
-  assert.match(tsOutputs.get('Square.tsx'), /glyph: 'Square_Stroke2_Corner0_Rounded'/)
-  assert.doesNotMatch(tsOutputs.get('Wide.tsx'), /glyph:/)
+  const {resOutputs} = await buildIconSet({outputRoot, scanRoot, sourceRoot})
+  assert.match(resOutputs.get('SvgIconSquare.res'), /glyph: "Square_Stroke2_Corner0_Rounded"/)
+  assert.doesNotMatch(resOutputs.get('SvgIconWide.res'), /glyph:/)
 })
 
 test('accepts fill and supported stroke icons', async t => {
@@ -320,19 +320,26 @@ test('generates deprecated compatibility aliases and detects stale output', asyn
   )
 
   const result = await buildIconSet({outputRoot, scanRoot, sourceRoot})
-  assert.match(result.tsOutputs.get('CircleCheck.tsx'), /@deprecated Import CircleCheck_Stroke2_Corner0_Rounded from `#\/components\/icons\/Circle`/)
-  assert.match(result.tsOutputs.get('EnvelopeOpen.tsx'), /export const Envelope_Open_Stoke2_Corner0_Rounded =/)
+  assert.match(result.resOutputs.get('SvgIconCircleCheck.res'), /@deprecated Import CircleCheck_Stroke2_Corner0_Rounded from `#\/components\/icons\/SvgIconCircle`/)
+  assert.match(result.resOutputs.get('SvgIconEnvelopeOpen.res'), /let \\"Envelope_Open_Stoke2_Corner0_Rounded" =/)
   assert.doesNotMatch(
-    result.tsOutputs.get('EnvelopeOpen.tsx'),
-    /from ['"]\.\/EnvelopeOpen['"]/,
+    result.resOutputs.get('SvgIconEnvelopeOpen.res'),
+    /SvgIconEnvelopeOpen\./,
   )
+  assert.match(result.resOutputs.get('SvgIconCircleCheck.res'), /SvgIconCircle\./)
+  assert.match(result.declarationOutputs.get('SvgIconEnvelopeOpen.d.ts'), /export const Envelope_Open_Stoke2_Corner0_Rounded: IconWithSvgMeta/)
   const written = await applyIconSet({check: false, outputRoot, result, sourceRoot})
-  assert.ok(written.includes(path.relative(process.cwd(), path.join(outputRoot, 'Circle.tsx'))))
-  assert.ok(written.includes(path.relative(process.cwd(), path.join(outputRoot, 'CircleCheck.tsx'))))
+  assert.ok(written.includes(path.relative(process.cwd(), path.join(outputRoot, 'SvgIconCircle.res'))))
+  assert.ok(written.includes(path.relative(process.cwd(), path.join(outputRoot, 'SvgIconCircleCheck.res'))))
   assert.deepEqual(await applyIconSet({check: true, outputRoot, result, sourceRoot}), [])
-  await fs.appendFile(path.join(outputRoot, 'Circle.tsx'), '// stale\n')
+  await fs.appendFile(path.join(outputRoot, 'SvgIconCircle.res'), '// stale\n')
   assert.deepEqual(await applyIconSet({check: true, outputRoot, result, sourceRoot}), [
-    path.relative(process.cwd(), path.join(outputRoot, 'Circle.tsx')),
+    path.relative(process.cwd(), path.join(outputRoot, 'SvgIconCircle.res')),
+  ])
+  await applyIconSet({check: false, outputRoot, result, sourceRoot})
+  await fs.appendFile(path.join(outputRoot, 'SvgIconCircle.d.ts'), '// stale\n')
+  assert.deepEqual(await applyIconSet({check: true, outputRoot, result, sourceRoot}), [
+    path.relative(process.cwd(), path.join(outputRoot, 'SvgIconCircle.d.ts')),
   ])
 })
 
@@ -350,7 +357,7 @@ test('refuses to overwrite handwritten canonical modules', async t => {
   )
   await fs.writeFile(
     path.join(outputRoot, 'Logo.tsx'),
-    "import {createSinglePathSVG} from './TEMPLATE'\nexport const Logo = createSinglePathSVG({path: 'M0 0', viewBox: '0 0 24 24'})\nexport const Full = () => null\n",
+    "import {createSinglePathSVG} from './TEMPLATE'\nexport const Logo = TEMPLATE.createSinglePathSVG({path: 'M0 0', viewBox: '0 0 24 24'})\nexport const Full = () => null\n",
   )
 
   await assert.rejects(
@@ -497,46 +504,46 @@ test('generates normal exports with per-export cleanup docblocks', async t => {
     path.join('tmp', 'ui', 'BaseTwo_Filled_Corner0_Rounded.svg'),
     path.join('tmp', 'ui', 'Wide_Filled_Corner0_Rounded.svg'),
   ])
-  assert.deepEqual([...result.tsOutputs.keys()].sort(), [
-    'Base.tsx',
-    'Wide.tsx',
-    'brands/Badge.tsx',
-    'brands/OtaBadge.tsx',
-    'community/OtaService.tsx',
-    'community/Service.tsx',
+  assert.deepEqual([...result.resOutputs.keys()].sort(), [
+    'SvgIconBase.res',
+    'SvgIconWide.res',
+    'brands/SvgIconBrandsBadge.res',
+    'brands/SvgIconBrandsOtaBadge.res',
+    'community/SvgIconCommunityOtaService.res',
+    'community/SvgIconCommunityService.res',
   ])
 
   // A normal icon and a temporary one in the same module: only the latter is marked and glyphless.
-  const base = result.tsOutputs.get('Base.tsx')
-  assert.match(base, /\nexport const Base_Filled_Corner0_Rounded = createSinglePathSVG\(\{[^}]*glyph: 'Base_Filled_Corner0_Rounded'/)
-  assert.ok(base.includes(`${DOCBLOCK('ui')}\nexport const BaseTwo_Filled_Corner0_Rounded = createSinglePathSVG({`))
+  const base = result.resOutputs.get('SvgIconBase.res')
+  assert.match(base, /\nlet \\"Base_Filled_Corner0_Rounded" = TEMPLATE\.createSinglePathSVG\(\{[^}]*glyph: "Base_Filled_Corner0_Rounded"/)
+  assert.ok(base.includes(`${DOCBLOCK('ui')}\nlet \\"BaseTwo_Filled_Corner0_Rounded" = TEMPLATE.createSinglePathSVG({`))
   assert.equal(base.split('Temporary SVG-only icon').length - 1, 1)
   assert.doesNotMatch(base.slice(base.indexOf('BaseTwo')), /glyph:/)
-  assert.ok(base.indexOf('Base_Filled_Corner0_Rounded =') < base.indexOf('BaseTwo_Filled_Corner0_Rounded ='))
+  assert.ok(base.indexOf('Base_Filled_Corner0_Rounded" =') < base.indexOf('BaseTwo_Filled_Corner0_Rounded" ='))
   assert.doesNotMatch(base.slice(0, base.indexOf(DOCBLOCK('ui'))), /Temporary SVG-only/)
 
   // Flexible (brands) and community exports, through createSVG and createSinglePathSVG.
-  const brand = result.tsOutputs.get('brands/OtaBadge.tsx')
+  const brand = result.resOutputs.get('brands/SvgIconBrandsOtaBadge.res')
   assert.match(brand, /createSVG/)
-  assert.ok(brand.includes(`${DOCBLOCK('brands')}\nexport const OtaBadge = createSVG({`))
+  assert.ok(brand.includes(`${DOCBLOCK('brands')}\nlet \\"OtaBadge" = TEMPLATE.createSVG({`))
   assert.doesNotMatch(brand, /glyph:/)
-  const community = result.tsOutputs.get('community/OtaService.tsx')
-  assert.ok(community.includes(`${DOCBLOCK('community')}\nexport const OtaService = createSinglePathSVG({`))
+  const community = result.resOutputs.get('community/SvgIconCommunityOtaService.res')
+  assert.ok(community.includes(`${DOCBLOCK('community')}\nlet \\"OtaService" = TEMPLATE.createSinglePathSVG({`))
   assert.doesNotMatch(community, /glyph:/)
 
   // Ordinary modules are untouched.
-  assert.doesNotMatch(result.tsOutputs.get('brands/Badge.tsx'), /Temporary/)
-  assert.match(result.tsOutputs.get('brands/Badge.tsx'), /glyph: 'Badge'/)
-  assert.doesNotMatch(result.tsOutputs.get('community/Service.tsx'), /Temporary/)
-  assert.match(result.tsOutputs.get('community/Service.tsx'), /glyph: 'Service'/)
-  assert.doesNotMatch(result.tsOutputs.get('Wide.tsx'), /glyph:/)
+  assert.doesNotMatch(result.resOutputs.get('brands/SvgIconBrandsBadge.res'), /Temporary/)
+  assert.match(result.resOutputs.get('brands/SvgIconBrandsBadge.res'), /glyph: "Badge"/)
+  assert.doesNotMatch(result.resOutputs.get('community/SvgIconCommunityService.res'), /Temporary/)
+  assert.match(result.resOutputs.get('community/SvgIconCommunityService.res'), /glyph: "Service"/)
+  assert.doesNotMatch(result.resOutputs.get('SvgIconWide.res'), /glyph:/)
 })
 
 test('ordinary sources produce no temporary output', async t => {
   const project = await iconProject(t, NORMAL)
   const result = await project.build()
   assert.deepEqual(result.temporaryIcons, [])
-  for (const output of result.tsOutputs.values()) assert.doesNotMatch(output, /Temporary/)
+  for (const output of result.resOutputs.values()) assert.doesNotMatch(output, /Temporary/)
 })
 
 test('rejects duplicates between normal and temporary sources', async t => {
@@ -571,7 +578,8 @@ test('temporary icons are generated idempotently and are not exempt from freshne
   assert.ok(written.some(file => file.endsWith(tmpSvg)), 'writes the optimized temporary SVG')
 
   const second = await project.build()
-  assert.deepEqual(second.tsOutputs, first.tsOutputs)
+  assert.deepEqual(second.resOutputs, first.resOutputs)
+  assert.deepEqual(second.declarationOutputs, first.declarationOutputs)
   assert.deepEqual(second.svgOutputs, first.svgOutputs)
   assert.deepEqual(await project.apply(true, second), [])
   assert.doesNotMatch(await fs.readFile(path.join(project.sourceRoot, tmpSvg), 'utf8'), /note|\s{2}/)
@@ -584,16 +592,16 @@ test('temporary icons are generated idempotently and are not exempt from freshne
   await project.apply(false, await project.build())
   assert.deepEqual(await project.apply(true, await project.build()), [])
 
-  // Stale generated TypeScript.
-  const ts = path.join(project.outputRoot, 'Base.tsx')
-  await fs.appendFile(ts, '// stale\n')
-  assert.deepEqual(await project.apply(true, await project.build()), [path.relative(process.cwd(), ts)])
+  // Stale generated ReScript.
+  const res = path.join(project.outputRoot, 'SvgIconBase.res')
+  await fs.appendFile(res, '// stale\n')
+  assert.deepEqual(await project.apply(true, await project.build()), [path.relative(process.cwd(), res)])
   await project.apply(false, await project.build())
 
   // A removed temporary source leaves no stale module behind.
   await project.remove(tmpSvg)
   const removed = await project.build()
-  assert.ok(!removed.tsOutputs.get('Base.tsx').includes('Ota_Filled'))
+  assert.ok(!removed.resOutputs.get('SvgIconBase.res').includes('Ota_Filled'))
   assert.deepEqual(removed.temporaryIcons, [])
 })
 
@@ -610,17 +618,17 @@ test('moving a temporary source into its lane keeps the export and import path',
     await project.move(path.join('tmp', ...name.split('/')) + '.svg', path.join(...name.split('/')) + '.svg')
   }
   const after = await project.build()
-  assert.deepEqual([...after.tsOutputs.keys()].sort(), [...before.tsOutputs.keys()].sort())
+  assert.deepEqual([...after.resOutputs.keys()].sort(), [...before.resOutputs.keys()].sort())
   assert.deepEqual(after.temporaryIcons, [])
-  for (const output of after.tsOutputs.values()) assert.doesNotMatch(output, /Temporary/)
-  assert.match(after.tsOutputs.get('Ota.tsx'), /export const Ota_Filled_Corner0_Rounded[^]*glyph: 'Ota_Filled_Corner0_Rounded'/)
-  assert.match(after.tsOutputs.get('brands/OtaBadge.tsx'), /glyph: 'OtaBadge'/)
-  assert.match(after.tsOutputs.get('community/OtaService.tsx'), /glyph: 'OtaService'/)
+  for (const output of after.resOutputs.values()) assert.doesNotMatch(output, /Temporary/)
+  assert.match(after.resOutputs.get('SvgIconOta.res'), /let \\"Ota_Filled_Corner0_Rounded"[^]*glyph: "Ota_Filled_Corner0_Rounded"/)
+  assert.match(after.resOutputs.get('brands/SvgIconBrandsOtaBadge.res'), /glyph: "OtaBadge"/)
+  assert.match(after.resOutputs.get('community/SvgIconCommunityOtaService.res'), /glyph: "OtaService"/)
   // The existing glyph-equivalence fallback still applies after the move.
-  const [, wide] = after.tsOutputs.get('Ota.tsx').split('export const OtaWide_Filled_Corner0_Rounded')
+  const [, wide] = after.resOutputs.get('SvgIconOta.res').split('let \\"OtaWide_Filled_Corner0_Rounded"')
   assert.ok(wide && !wide.includes('glyph:'))
-  for (const [file, output] of before.tsOutputs) {
-    assert.equal(output.replaceAll(/\/\*\* Temporary[^\n]*\n/g, '').replaceAll(/\n\s*glyph:[^\n]*/g, ''), after.tsOutputs.get(file).replaceAll(/\n\s*glyph:[^\n]*/g, ''), file)
+  for (const [file, output] of before.resOutputs) {
+    assert.equal(output.replaceAll(/\/\*\* Temporary[^\n]*\n/g, '').replaceAll(/\n\s*glyph:[^\n]*/g, ''), after.resOutputs.get(file).replaceAll(/\n\s*glyph:[^\n]*/g, ''), file)
   }
 })
 
@@ -707,7 +715,7 @@ test('moving a temporary source into a lane changes only that lane font', async 
 
   // The generated import path and the font glyph name now agree.
   const result = await project.build()
-  assert.match(result.tsOutputs.get('community/OtaService.tsx'), /glyph: 'OtaService'/)
+  assert.match(result.resOutputs.get('community/SvgIconCommunityOtaService.res'), /glyph: "OtaService"/)
   assert.deepEqual(result.temporaryIcons, [path.join('tmp', 'ui', 'Ota_Filled_Corner0_Rounded.svg')])
 })
 
