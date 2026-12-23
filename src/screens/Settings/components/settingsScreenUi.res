@@ -100,6 +100,7 @@ module Toggle = {
     type props = {
       name: string,
       label: string,
+      @as("type") kind?: [#checkbox],
       value: bool,
       onChange: bool => unit,
       style?: Style.t,
