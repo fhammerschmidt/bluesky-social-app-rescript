@@ -1,7 +1,7 @@
 module Profile = Bindings.ProfileModeration
 module Lingui = Bindings.Lingui
 
-type panGesture
+type panGesture = Bindings.GestureHandler.panGesture
 
 type menuProps = {
   message: DmLexicon.message,
