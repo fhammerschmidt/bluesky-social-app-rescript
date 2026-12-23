@@ -97,3 +97,15 @@ module StyledAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module HoverAction = {
+  type props = {
+    style: NativeStyle.t,
+    onPress: unit => unit,
+    onPointerEnter: unit => unit,
+    accessibilityRole: [#button],
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

@@ -23,13 +23,13 @@ import {useTheme} from '#/lib/ThemeContext'
 import {
   type LinkFacetMatch,
   suggestLinkCardUri,
-} from '#/view/com/composer/text-input/text-input-util'
+} from '#/view/com/composer/text-input/composerTextInputUtil'
 import {atoms as a, useAlf} from '#/alf'
 import {normalizeTextStyles} from '#/alf/typography'
 import {IS_ANDROID} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {Autocomplete} from './mobile/Autocomplete'
+import {Autocomplete} from './mobile/ComposerMobileAutocomplete'
 import {type TextInputProps} from './TextInput.types'
 
 interface Selection {

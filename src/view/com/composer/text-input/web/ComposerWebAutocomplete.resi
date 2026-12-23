@@ -1,0 +1,2 @@
+type autocompleteApi = ComposerAutocompleteUi.autocompleteApi
+let createSuggestion: ComposerAutocompleteUi.createOptions => ComposerAutocompleteUi.suggestionOptions
