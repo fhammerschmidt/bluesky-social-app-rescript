@@ -2,7 +2,7 @@ module RichText = Bindings.RichText
 
 let hasFacets = rt =>
   switch rt->RichText.facets {
-  | Nullable.Value(facets) => facets->Array.length > 0
+  | Some(facets) => facets->Array.length > 0
   | _ => false
   }
 
@@ -12,7 +12,7 @@ let shortenLinks = rt => {
   } else {
     let rt = rt->RichText.clone
     switch rt->RichText.facets {
-    | Nullable.Value(facets) =>
+    | Some(facets) =>
       for facet of facets {
         let isLink =
           facet.features
@@ -47,7 +47,7 @@ let stripInvalidMentions = rt => {
   } else {
     let rt = rt->RichText.clone
     switch rt->RichText.facets {
-    | Nullable.Value(facets) =>
+    | Some(facets) =>
       let filtered = facets->Array.filter(facet => {
         let mention = LexiconBindings.findType(LexiconBindings.mention, facet.features)
         switch mention {

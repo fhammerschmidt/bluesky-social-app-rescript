@@ -3,7 +3,9 @@
 module E = NativeEvents
 type node
 type anchorRef = Null.t<node> => unit
-@module("react-native") external findNodeHandle: node => Nullable.t<float> = "findNodeHandle"
+
+@module("react-native") @return(nullable)
+external findNodeHandle: node => option<float> = "findNodeHandle"
 
 type props = {
   style?: NativeStyle.t,

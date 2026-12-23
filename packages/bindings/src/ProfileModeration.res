@@ -8,6 +8,6 @@ type ui
 @module("@bsky/sdk/moderation") external moderate: (view, options) => decision = "moderateProfile"
 @send external ui: (decision, string) => ui = "ui"
 @get external handle: view => string = "handle"
-@get external displayName: view => Nullable.t<string> = "displayName"
+@get @return(nullable) external displayName: view => option<string> = "displayName"
 type associated = {labeler: Nullable.t<bool>}
-@get external associated: view => Nullable.t<associated> = "associated"
+@get @return(nullable) external associated: view => option<associated> = "associated"

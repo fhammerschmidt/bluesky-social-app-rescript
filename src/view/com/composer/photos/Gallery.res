@@ -165,7 +165,7 @@ module Item = {
       switch node {
       | Nullable.Value(node) if isIos && V.isTruthy(node) =>
         switch Bindings.NativeView.findNodeHandle(node) {
-        | Nullable.Value(tag) => setAltBtnViewTag(tag)
+        | Some(tag) => setAltBtnViewTag(tag)
         | _ => ()
         }
       | _ => ()

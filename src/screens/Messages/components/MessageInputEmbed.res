@@ -69,7 +69,7 @@ let useExtractEmbedFromFacets = (message, setEmbed) => {
   let rt = RichText.makeText({text: message})
   rt->RichText.detectFacetsWithoutResolution
   let uriFromFacet = ref(None)
-  for facet of rt->RichText.facets->Nullable.toOption->Option.getOr([]) {
+  for facet of rt->RichText.facets->Option.getOr([]) {
     for feature of facet.features {
       switch Lex.asType(Lex.link, feature) {
       | Nullable.Value(link) =>

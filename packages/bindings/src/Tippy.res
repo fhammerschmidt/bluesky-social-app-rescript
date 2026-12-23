@@ -17,4 +17,4 @@ type update = {getReferenceClientRect: clientRect}
 @send external setProps: (instance, update) => unit = "setProps"
 @send external destroy: instance => unit = "destroy"
 @val @scope("document") external body: TiptapRenderer.element = "body"
-@get_index external at: (array<instance>, int) => Nullable.t<instance> = ""
+@get_index @return(nullable) external at: (array<instance>, int) => option<instance> = ""

@@ -7,6 +7,6 @@ type options<'props> = {props: 'props, editor: editor}
 external make: (React.component<'props>, options<'props>) => renderer<'handle> = "ReactRenderer"
 
 @get external element: renderer<'handle> => element = "element"
-@get external ref: renderer<'handle> => Nullable.t<'handle> = "ref"
+@get @return(nullable) external ref: renderer<'handle> => option<'handle> = "ref"
 @send external updateProps: (renderer<'handle>, 'props) => unit = "updateProps"
 @send external destroy: renderer<'handle> => unit = "destroy"

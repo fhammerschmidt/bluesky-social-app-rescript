@@ -81,7 +81,7 @@ let \"TextInput" = (allProps: U.props) => {
     }
     let nextDetectedUris = Map.make()
     switch newRt->RichText.facets {
-    | Nullable.Value(facets) =>
+    | Some(facets) =>
       let i = ref(0)
       while i.contents < facets->Array.length {
         let facet = facets->Array.getUnsafe(i.contents)

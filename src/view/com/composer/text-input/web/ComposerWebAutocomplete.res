@@ -137,8 +137,7 @@ let createSuggestion = ({autocomplete, autocompleteRef}: U.createOptions): U.sug
   render: () => {
     let component: ref<option<Renderer.renderer<U.mentionApi>>> = ref(None)
     let popup = ref(None)
-    let firstPopup = () =>
-      popup.contents->Option.flatMap(popups => popups->Tippy.at(0)->Nullable.toOption)
+    let firstPopup = () => popup.contents->Option.flatMap(popups => popups->Tippy.at(0))
     let hide = () => {
       firstPopup()->Option.forEach(Tippy.destroy)
       component.contents->Option.forEach(Renderer.destroy)
@@ -189,7 +188,7 @@ let createSuggestion = ({autocomplete, autocompleteRef}: U.createOptions): U.sug
           switch component.contents {
           | Some(renderer) =>
             switch renderer->Renderer.ref {
-            | Nullable.Value(api) => api->U.onKeyDown(props)
+            | Some(api) => api->U.onKeyDown(props)
             | _ => false
             }
           | None => false
