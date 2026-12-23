@@ -86,3 +86,13 @@ type insets = {bottom: float}
 external useSafeAreaInsets: unit => insets = "useSafeAreaInsets"
 
 @module("react-native-worklets") external scheduleOnRN: (unit => unit) => unit = "scheduleOnRN"
+
+type easing
+type easingTimingConfig = {duration: float, easing: easing}
+@module("react-native-reanimated") @scope("Easing") external back: float => easing = "back"
+@module("react-native-reanimated") @scope("Easing") external out: easing => easing = "out"
+
+@module("react-native-reanimated")
+external withTimingEasing: (float, easingTimingConfig) => float = "withTiming"
+
+@module("react-native-reanimated") external withDelay: (float, float) => float = "withDelay"

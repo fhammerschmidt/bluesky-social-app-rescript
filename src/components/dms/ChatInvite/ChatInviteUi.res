@@ -69,11 +69,6 @@ module Text = {
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
 
-module AvatarBubbles = {
-  type props = {size: float, self: bool, profiles: array<Profile.view>, count: float}
-  @module("#/components/AvatarBubbles") external make: React.component<props> = "AvatarBubbles"
-}
-
 @module("#/components/Link")
 external inlineLinkText: React.component<dict<unknown>> = "InlineLinkText"
 
