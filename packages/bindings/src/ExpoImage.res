@@ -15,3 +15,16 @@ module StringSource = {
   type props = {source: string, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module TransitionImage = {
+  type transition = {duration: float, effect: [#"cross-dissolve"]}
+
+  type props = {
+    source: string,
+    style: NativeStyle.t,
+    accessibilityIgnoresInvertColors: bool,
+    transition: transition,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
