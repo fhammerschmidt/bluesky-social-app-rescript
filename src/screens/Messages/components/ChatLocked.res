@@ -5,6 +5,10 @@ module Profile = Bindings.ProfileModeration
 module Status = DmStatusUi
 module Actions = DmMessageActionUi
 
+module LeavePrompt = {
+  let make = Prompts.\"LeaveChatPrompt"
+}
+
 type props = {convo: Util.convoWithDetails}
 
 let \"ChatLocked" = (props: props) => {
@@ -116,7 +120,7 @@ let \"ChatLocked" = (props: props) => {
                 {Lingui.trans(Lingui.msg({message: "Leave chat"}))}
               </Ui.Text>
             </Status.FooterPressable>
-            <Status.LeaveChatPrompt
+            <LeavePrompt
               control=leaveChatPrompt
               groupName={(convo->Util.groupDetails).name}
               onConfirm=leaveConvo
