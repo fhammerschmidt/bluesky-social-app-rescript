@@ -1,5 +1,5 @@
 type editor
-type element
+type element = Dom.element
 type renderer<'handle>
 type options<'props> = {props: 'props, editor: editor}
 
