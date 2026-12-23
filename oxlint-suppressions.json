@@ -506,11 +506,6 @@
       "count": 25
     }
   },
-  "src/lib/getUserDisplayName.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/lib/hooks/useAccountSwitcher.ts": {
     "typescript/no-explicit-any": {
       "count": 1
