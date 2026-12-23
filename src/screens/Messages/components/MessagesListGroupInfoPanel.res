@@ -203,7 +203,10 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
     </View>
     {switch (convo.primaryMember, moderationOpts) {
     | (Some(owner), Nullable.Value(moderationOpts)) =>
-      <Panel.InviteLinkDialog convo owner moderationOpts isOwner control=inviteLinkControl />
+      React.jsx(
+        InviteLinkDialog.\"InviteLinkDialog",
+        {convo, owner, moderationOpts, isOwner, control: inviteLinkControl},
+      )
     | _ => React.null
     }}
     <Panel.DialogOuter

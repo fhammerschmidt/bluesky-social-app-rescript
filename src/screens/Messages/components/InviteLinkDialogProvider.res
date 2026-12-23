@@ -21,7 +21,10 @@ let \"GroupInviteLinkDialogProvider" = (props: groupProps) => {
         value: Null.make(control),
         children: React.array([
           props.children,
-          <Panel.InviteLinkDialog convo=props.convo control owner isOwner moderationOpts />,
+          React.jsx(
+            InviteLinkDialog.\"InviteLinkDialog",
+            {convo: props.convo, control, owner, isOwner, moderationOpts},
+          ),
         ]),
       },
     )

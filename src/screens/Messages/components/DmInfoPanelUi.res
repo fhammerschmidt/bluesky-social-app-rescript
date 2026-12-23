@@ -58,16 +58,12 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module InviteLinkDialog = {
-  type props = {
-    convo: Util.convoWithDetails,
-    owner: Profile.view,
-    moderationOpts: Profile.options,
-    isOwner: bool,
-    control: BadgeUi.dialogControl,
-  }
-
-  @module("./InviteLinkDialog") external make: React.component<props> = "InviteLinkDialog"
+type inviteLinkProps = {
+  convo: Util.convoWithDetails,
+  owner: Profile.view,
+  moderationOpts: Profile.options,
+  isOwner: bool,
+  control: BadgeUi.dialogControl,
 }
 
 type addOptions = {onSuccess: unit => unit, onError: unknown => unit}
