@@ -1,18 +1,13 @@
 import {useCallback, useReducer, useRef, useState} from 'react'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
-import {type Client} from '@atproto/lex'
-import {AtUri, type AtUriString} from '@atproto/syntax'
-import {Trans, useLingui} from '@lingui/react/macro'
+import {useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import * as apilib from '#/lib/api/index'
-import {retry} from '#/lib/async/retry'
-import {until} from '#/lib/async/until'
 import {mimeToExt} from '#/lib/media/video/util'
 import {type NavigationProp} from '#/lib/routes/types'
-import {isInvalidHandle} from '#/lib/strings/handles'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {useRequireAltTextEnabled} from '#/state/preferences'
@@ -31,13 +26,11 @@ import {
 import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import * as Prompt from '#/components/Prompt'
-import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID, IS_WEB} from '#/env'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
-import {app} from '#/lexicons'
-import * as bsky from '#/types/bsky'
 import * as Close from './ComposerClose'
+import * as Completion from './ComposerCompletion'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
 import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
@@ -481,32 +474,10 @@ export const ComposePost = ({
         if (postUri) {
           logger.info(`composer: waiting for app view`)
 
-          const posts = await retry(
-            5,
-            _e => true,
-            async () => {
-              const res = await client.call(
-                app.bsky.unspecced.getPostThreadV2,
-                {
-                  anchor: postUri! as AtUriString,
-                  above: false,
-                  below: filteredThread.posts.length - 1,
-                  branchingFactor: 1,
-                },
-              )
-              if (res.thread.length !== filteredThread.posts.length) {
-                throw new Error(`composer: app view is not ready`)
-              }
-              if (
-                !res.thread.every(p =>
-                  bsky.isType(app.bsky.unspecced.defs.threadItemPost, p.value),
-                )
-              ) {
-                throw new Error(`composer: app view returned non-post items`)
-              }
-              return res.thread
-            },
-            1e3,
+          const posts = await Completion.waitForPublishedThread(
+            client,
+            postUri,
+            filteredThread.posts.length,
           )
           postSuccessData = {
             replyToUri: replyTo?.uri,
@@ -542,54 +513,20 @@ export const ComposePost = ({
       setLangPrefs,
       currentLanguages,
     )
-    if (initQuote) {
-      // We want to wait for the quote count to update before we call `onPost`, which will refetch data
-      void whenAppViewReady(client, initQuote.uri, res => {
-        const anchor = res?.thread.at(0)
-        if (
-          bsky.isType(app.bsky.unspecced.defs.threadItemPost, anchor?.value) &&
-          anchor.value.post.quoteCount !== initQuote.quoteCount
-        ) {
-          onPost?.(postUri)
-          onPostSuccess?.(postSuccessData)
-          return true
-        }
-        return false
-      })
-    } else {
-      onPost?.(postUri)
-      onPostSuccess?.(postSuccessData)
-    }
-    onClose()
-    setTimeout(() => {
-      Toast.show(
-        <Toast.Outer>
-          <Toast.Icon />
-          <Toast.Text>
-            {filteredThread.posts.length > 1
-              ? l`Your posts were sent`
-              : replyTo
-                ? l`Your reply was sent`
-                : l`Your post was sent`}
-          </Toast.Text>
-          {postUri && (
-            <Toast.Action
-              label={l`View post`}
-              onPress={() => {
-                const {host: did, rkey} = new AtUri(postUri)
-                const handle = currentAccount?.handle
-                const name = handle && !isInvalidHandle(handle) ? handle : did
-                navigation.navigate('PostThread', {name, rkey})
-              }}>
-              <Trans context="Action to view the post the user just created">
-                View
-              </Trans>
-            </Toast.Action>
-          )}
-        </Toast.Outer>,
-        {type: 'success'},
-      )
-    }, 500)
+    Completion.complete(
+      client,
+      initQuote,
+      replyTo,
+      postUri,
+      postSuccessData,
+      onPost,
+      onPostSuccess,
+      onClose,
+      filteredThread.posts,
+      currentAccount,
+      navigation,
+      i18n,
+    )
   }, [
     l,
     ax,
@@ -693,27 +630,5 @@ export const ComposePost = ({
       handleSaveDraft={handleSaveDraft}
       handleConfirmSkipEmpty={handleConfirmSkipEmpty}
     />
-  )
-}
-
-async function whenAppViewReady(
-  client: Client,
-  uri: string,
-  fn: (
-    res: app.bsky.unspecced.getPostThreadV2.$OutputBody | undefined,
-    err: unknown,
-  ) => boolean,
-) {
-  await until(
-    5, // 5 tries
-    1e3, // 1s delay between tries
-    fn,
-    () =>
-      client.call(app.bsky.unspecced.getPostThreadV2, {
-        anchor: uri as AtUriString,
-        above: false,
-        below: 0,
-        branchingFactor: 0,
-      }),
   )
 }
