@@ -3,3 +3,7 @@ type composerImage = dict<unknown>
 type imageMeta = {path: string, width: float, height: float, mime: string}
 type compressionOptions = {maxDimension: float, maxSize: float}
 type pickerImage = {path: string, width: float, height: float, mime: string, size: float}
+
+// Foreign options may have accessors; preserve eager JS destructuring order.
+@get external maxDimension: compressionOptions => float = "maxDimension"
+@get external maxSize: compressionOptions => float = "maxSize"
