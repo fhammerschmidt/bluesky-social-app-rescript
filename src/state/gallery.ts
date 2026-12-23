@@ -3,7 +3,7 @@ import {type ImageManipulatorContext, SaveFormat} from 'expo-image-manipulator'
 import {nanoid} from 'nanoid/non-secure'
 
 import {getImageCacheDirectory, moveIfNecessary} from '#/lib/media/image/cache'
-import {renderImage} from '#/lib/media/image-manipulator'
+import {renderImage} from '#/lib/media/imageManipulator'
 import {getImageDim} from '#/lib/media/manip'
 import {openCropper} from '#/lib/media/picker'
 import {isCancelledError} from '#/lib/strings/errors'
