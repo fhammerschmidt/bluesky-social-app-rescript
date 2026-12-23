@@ -77,3 +77,8 @@ external externalEmbed: schema<recordEmbed> = "external"
 
 @module("#/lexicons") @scope(("com", "atproto", "label", "defs"))
 external selfLabels: schema<selfLabels> = "selfLabels"
+
+type externalGalleryImage = {alt: Nullable.t<string>}
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external externalGalleryViewImage: schema<externalGalleryImage> = "viewGalleryImage"

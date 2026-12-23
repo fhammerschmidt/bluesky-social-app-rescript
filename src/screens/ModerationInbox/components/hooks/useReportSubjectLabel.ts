@@ -2,7 +2,7 @@ import {AtUri, isAtUriString} from '@atproto/syntax'
 import {moderateProfile} from '@bsky/sdk/moderation'
 import {useLingui} from '@lingui/react/macro'
 
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useProfileQuery} from '#/state/queries/profile'

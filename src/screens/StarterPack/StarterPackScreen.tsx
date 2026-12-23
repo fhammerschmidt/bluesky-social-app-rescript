@@ -11,7 +11,7 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {batchedUpdates} from '#/lib/batchedUpdates'
 import {HITSLOP_20} from '#/lib/constants'
-import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {makeProfileLink, makeStarterPackLink} from '#/lib/routes/links'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {

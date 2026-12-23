@@ -7,7 +7,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {isBlockedOrBlocking} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking} from '#/lib/moderation/blockedAndMuted'
 import {cleanError} from '#/lib/strings/errors'
 import {useAllListMembersQuery} from '#/state/queries/list-members'
 import {useListMembershipRemoveMutation} from '#/state/queries/list-memberships'

@@ -11,7 +11,7 @@ import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import {wait} from '#/lib/async/wait'
 import {HITSLOP_10, urls} from '#/lib/constants'
-import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,

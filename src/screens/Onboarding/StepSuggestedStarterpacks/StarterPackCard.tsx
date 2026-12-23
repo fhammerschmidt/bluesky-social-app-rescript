@@ -4,7 +4,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {batchedUpdates} from '#/lib/batchedUpdates'
-import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {logger} from '#/logger'
 import {updateProfileShadow} from '#/state/cache/profile-shadow'
 import {getAllListMembers} from '#/state/queries/list-members'

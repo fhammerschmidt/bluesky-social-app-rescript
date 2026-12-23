@@ -9,7 +9,7 @@ import * as bcp47Match from 'bcp-47-match'
 
 import {wait} from '#/lib/async/wait'
 import {popularInterests, useInterestsDisplayNames} from '#/lib/interests'
-import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {logger} from '#/logger'
 import {updateProfileShadow} from '#/state/cache/profile-shadow'
 import {useLanguagePrefs} from '#/state/preferences'

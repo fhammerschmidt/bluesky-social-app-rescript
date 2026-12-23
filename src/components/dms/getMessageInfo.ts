@@ -1,8 +1,8 @@
 import {type I18n} from '@lingui/core'
 import {msg} from '@lingui/core/macro'
 
-import {isBlockedOrBlocking} from '#/lib/moderation/blocked-and-muted'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {isBlockedOrBlocking} from '#/lib/moderation/blockedAndMuted'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {
   postUriToRelativePath,
   toBskyAppUrl,
