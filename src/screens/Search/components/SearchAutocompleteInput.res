@@ -2,7 +2,7 @@ module U = SearchAutocompleteInputUi
 module Sift = Bindings.Sift
 module Native = Bindings.NativeView
 module Input = Bindings.NativeTextInput
-module Ref = ComposerAutocompleteUi
+module Ref = Bindings.ReactRef
 module V = Bindings.JsValue
 module O = Bindings.JsObject
 module Item = AutocompleteItemTypes
@@ -76,7 +76,9 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
       dict{
         ...rest,
         ...comboboxProps,
-        "ref": V.toUnknown(U.mergeRefs([inputRefProp, inputAnchorRef, Ref.Object(inputRef)])),
+        "ref": V.toUnknown(
+          ReactRefInterop.mergeRefs([inputRefProp, inputAnchorRef, Ref.Object(inputRef)]),
+        ),
         "value": V.toUnknown(value),
         "onChangeText": V.toUnknown(text => {
           setDismissed(false)

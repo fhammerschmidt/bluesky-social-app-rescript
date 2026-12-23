@@ -62,9 +62,6 @@ external getVideoMetadata: Bindings.ExpoFileSystem.browserFile => promise<Picker
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
-@module("#/lib/merge-refs")
-external mergeRefs: array<Ref.reactRef<Input.api>> => Ref.reactRef<Input.api> = "mergeRefs"
-
 let styles = values => Style.Array(values)
 
 let localStyles = Bindings.NativeApi.StyleSheet.create({
@@ -242,13 +239,15 @@ let \"ComposerPost" = (
         style={styles([a.mt_xs])}
       />
       <TextInput
-        ref={mergeRefs([
-          Ref.Object(inputRef),
-          switch textInputRef {
-          | Null.Value(value) => Ref.Object(value)
-          | Null.Null => Ref.Null
-          },
-        ])}
+        ref={Ref.Callback(
+          ReactRefInterop.mergeRefs([
+            Ref.Object(inputRef),
+            switch textInputRef {
+            | Null.Value(value) => Ref.Object(value)
+            | Null.Null => Ref.Null
+            },
+          ]),
+        )}
         header={if topicsEnabled && !isReply {
           <Topic
             did=currentDid
