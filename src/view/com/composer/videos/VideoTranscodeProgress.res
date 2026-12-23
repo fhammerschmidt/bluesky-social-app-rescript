@@ -10,7 +10,10 @@ let \"VideoTranscodeProgress" = ({asset, progress, clear}: props) => {
   <View style={Style.Array([U.ptXs])}>
     <U.ConstrainedImage aspectRatio={U.aspectRatio(asset)} minMobileAspectRatio={14. /. 9.}>
       <View style={Style.Array([Ui.flex1, t.atoms->U.bgContrast50, U.roundedMd, U.overflowHidden])}>
-        {React.jsx(VideoTranscodeBackdrop.\"VideoTranscodeBackdrop", {uri: asset.uri})}
+        {React.jsx(
+          VideoTranscodeBackdrop.\"VideoTranscodeBackdrop",
+          {uri: asset->Bindings.ExpoImagePicker.uri},
+        )}
         <View
           style={Style.Array([
             Ui.flex1,

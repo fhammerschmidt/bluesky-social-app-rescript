@@ -11,10 +11,7 @@ type imageSource = {id: string, path: string}
 @get external transformed: image => Nullable.t<imageSource> = "transformed"
 @get external alt: image => string = "alt"
 
-@tag("type")
-type action =
-  | @as("embed_update_image") UpdateImage({image: image})
-  | @as("embed_remove_image") RemoveImage({image: image})
+type action = ComposerDraftTypes.postAction
 
 type props = {images: array<image>, dispatch: action => unit}
 type dimensions = Bindings.NativeEvents.size
@@ -307,8 +304,8 @@ module Inner = {
                 altTextControlStyle
                 imageControlsStyle
                 imageStyle
-                onChange={next => dispatch(UpdateImage({image: next}))}
-                onRemove={() => dispatch(RemoveImage({image: image}))}
+                onChange={next => dispatch(ComposerDraftTypes.EmbedUpdateImage({image: next}))}
+                onRemove={() => dispatch(ComposerDraftTypes.EmbedRemoveImage({image: image}))}
               />
             )
             ->React.array}

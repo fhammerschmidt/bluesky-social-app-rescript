@@ -1,6 +1,4 @@
-type allowSetting = {
-  @as("type") kind: [#everybody | #nobody | #mention | #following | #followers | #list],
-}
+type allowSetting = ComposerDraftTypes.allowSetting
 
 type postgate = dict<unknown>
 

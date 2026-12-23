@@ -40,7 +40,10 @@ let \"VideoPreview" = ({asset, video, clear, isActivePost}: props) => {
     <U.ConstrainedImage aspectRatio={U.aspectRatio(asset)} minMobileAspectRatio={14. /. 9.}>
       <View style={U.previewContainer}>
         <View style={Style.Array([U.absolute, U.inset0])}>
-          {React.jsx(VideoTranscodeBackdrop.\"VideoTranscodeBackdrop", {uri: asset.uri})}
+          {React.jsx(
+            VideoTranscodeBackdrop.\"VideoTranscodeBackdrop",
+            {uri: asset->Bindings.ExpoImagePicker.uri},
+          )}
         </View>
         {isActivePost
           ? <>

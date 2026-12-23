@@ -3,9 +3,7 @@ module V = Bindings.JsValue
 module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
 
-type allowSetting = {
-  @as("type") kind: [#everybody | #nobody | #mention | #following | #followers | #list],
-}
+type allowSetting = ComposerDraftTypes.allowSetting
 
 type postgate = dict<unknown>
 type rules = array<dict<unknown>>
@@ -176,7 +174,7 @@ let \"ThreadgateBtn" = (
     },
   })
   let isDirty = React.useMemo4(() => {
-    let everybody = [{kind: #everybody}]
+    let everybody: array<allowSetting> = [{kind: #everybody}]
     !deepEqual(
       V.toUnknown(threadgateAllowUISettings),
       V.toUnknown(prefThreadgate->Nullable.toOption->Option.getOr(everybody)),

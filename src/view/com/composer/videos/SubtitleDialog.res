@@ -25,7 +25,9 @@ module Row = {
     let handleValueChange = React.useCallback2(lang => {
       if V.isTruthy(lang) {
         setCaptions(subs =>
-          subs->Array.map((s: U.track) => s.lang == language ? {U.lang, file: s.file} : s)
+          subs->Array.map(
+            (s: U.track) => s.lang == language ? {ComposerVideoTypes.lang, file: s.file} : s,
+          )
         )
       }
     }, (setCaptions, language))
@@ -62,7 +64,7 @@ module Row = {
             style={Style.Array([Ui.flex1, Ui.leadingSnug, Ui.fontSemiBold, U.mb2xs])}
             numberOfLines=1.
           >
-            {React.string(file.name)}
+            {React.string(file->Bindings.ExpoFileSystem.browserName)}
           </Ui.Text>
           <select
             value=language
@@ -115,7 +117,7 @@ module Inner = {
         [
           ...subs,
           {
-            U.lang: subs->Array.some((s: U.track) => s.lang == primaryLanguage)
+            ComposerVideoTypes.lang: subs->Array.some((s: U.track) => s.lang == primaryLanguage)
               ? ""
               : primaryLanguage,
             file,

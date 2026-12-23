@@ -146,7 +146,7 @@ module LayoutView = {
 }
 
 module LayoutConfig = {
-  type props = {skipEntering: bool, skipExiting: bool, children: React.element}
+  type props = {skipEntering?: bool, skipExiting?: bool, children: React.element}
   @module("react-native-reanimated") external make: React.component<props> = "LayoutAnimationConfig"
 }
 
@@ -158,3 +158,16 @@ external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimate
 
 @send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"
 @module("react-native-reanimated") external fadeInDown: builderSource = "FadeInDown"
+
+// Native-only transitions can be explicitly undefined on web.
+module OptionalTransitionView = {
+  type props = {
+    style: NativeStyle.t,
+    entering: option<builder>,
+    exiting: option<builder>,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
