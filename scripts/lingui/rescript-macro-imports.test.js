@@ -58,6 +58,17 @@ it('extracts actual compiled messages with original ReScript paths and rejects s
       await assert.rejects(extractor.extract(path.resolve('missing.res'), '', emit, {linguiConfig}), /Build ReScript/)
       assert.deepEqual(messages.map(x => x.id).sort(), ['2IK+0d','5b/z6G','CF9uW8'])
       assert.ok(messages.every(m => m.origin[0].startsWith(process.cwd() + path.sep) && m.origin[0].endsWith('.res') && m.origin[1] > 0))
+      const timeFile = path.resolve('src/lib/hooks/useTimeAgo.res')
+      const timeMessages = []
+      await extractor.extract(timeFile, await fs.readFile(timeFile, 'utf8'), message => timeMessages.push(message), {linguiConfig})
+      const narrow = timeMessages.find(message => message.id === 'NnRCUm')
+      assert.equal(narrow.message, '{0}s')
+      assert.equal(narrow.comment, 'How many seconds have passed, displayed in a narrow form')
+      assert.deepEqual(narrow.placeholders, {'0': 'diff.value'})
+      const plural = timeMessages.find(message => message.id === 'RRgNMe')
+      assert.deepEqual(plural.placeholders, {'0': 'diff.value'})
+      assert.ok(timeMessages.every(message => message.origin[0] === timeFile))
+
     }
     main().catch(error => { console.error(error); process.exitCode = 1 })
   `
@@ -65,4 +76,31 @@ it('extracts actual compiled messages with original ReScript paths and rejects s
     cwd: path.resolve(__dirname, '../..'),
     stdio: 'pipe',
   })
+})
+
+it('preserves numeric placeholder expressions and translator comments', () => {
+  const named =
+    'import {defineMessage,plural} from "@lingui/core/macro"; export function f(diff){return defineMessage({message:`${diff.value}s`,comment:"test"})}; export function months(diff){return defineMessage({message:plural(diff.value,{one:"#mo",other:"#mo"}),comment:"months"})}'
+  const namespace =
+    'import * as Macro from "@lingui/core/macro"; export function f(diff){return Macro.defineMessage({message:String.raw`${diff.value}s`,comment:"test"})}; export function months(diff){return Macro.defineMessage({message:Macro.plural(diff.value,{one:"#mo",other:"#mo"}),comment:"months"})}'
+  expect(transform(namespace, 'example.res.js', [adapter, linguiMacro])).toBe(
+    transform(named, 'example.ts', [linguiMacro]),
+  )
+})
+
+it('rejects escaped or shadowed String.raw in literal macro messages', () => {
+  const escaped =
+    'import * as Macro from "@lingui/core/macro"; Macro.defineMessage({message:String.raw`a\\n${1}`,comment:"test"})'
+  const shadowed =
+    'import * as Macro from "@lingui/core/macro"; function f(String){return Macro.defineMessage({message:String.raw`${1}s`,comment:"test"})}'
+  for (const input of [escaped, shadowed]) {
+    expect(() => transform(input)).toThrow('Use unshadowed String.raw')
+  }
+})
+
+it('does not alter ordinary String.raw or a non-message macro property', () => {
+  const code =
+    'import * as Macro from "@lingui/core/macro"; export const raw=String.raw`x\\ny`; export const msg=Macro.msg({message:"Hello",comment:String.raw`x\\ny`})'
+  const output = transform(code)
+  expect(output.match(/String\.raw/g)).toHaveLength(2)
 })
