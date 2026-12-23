@@ -109,3 +109,16 @@ module HoverAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module DynamicAction = {
+  type state = {pressed: bool}
+
+  type props = {
+    accessibilityRole: [#button],
+    onPress: unit => unit,
+    style: state => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

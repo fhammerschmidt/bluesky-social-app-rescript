@@ -2,7 +2,7 @@ module Profile = Bindings.ProfileModeration
 
 @tag("type")
 type item =
-  | @as("profile") Profile({profile: Profile.view})
+  | @as("profile") Profile({key: string, profile: Profile.view})
   | @as("tag") Tag({key: string})
   | @as("emoji") Emoji({key: string})
   | @as("search") Search({key: string})
