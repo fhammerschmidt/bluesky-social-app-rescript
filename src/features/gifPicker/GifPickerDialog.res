@@ -32,39 +32,7 @@ module ErrorBoundary = {
 
 @val external stringify: unknown => string = "String"
 
-@module("#/components/hooks/useThrottledValue")
-external useThrottledValue: (string, float) => string = "useThrottledValue"
-
 @module("react") external useStringState: string => (string, string => unit) = "useState"
-
-type recents = {
-  getRecents: unit => array<Types.gif>,
-  addRecent: Types.gif => unit,
-  hasRecents: bool,
-}
-
-@module("#/features/gifPicker/hooks/useRecentGifs")
-external useRecentGifs: unit => recents = "useRecentGifs"
-
-type page = {results: array<Types.gif>}
-type data = {pages: array<page>}
-
-type queryResult = {
-  data: Nullable.t<data>,
-  fetchNextPage: unit => promise<unknown>,
-  isFetchingNextPage: bool,
-  hasNextPage: bool,
-  error: unknown,
-  isPending: bool,
-  isError: bool,
-  isSearching: bool,
-  refetch: unit => promise<unknown>,
-}
-
-type enabled = {enabled: bool}
-
-@module("#/features/gifPicker/hooks/useGifPickerData")
-external useGifPickerData: (string, enabled) => queryResult = "useGifPickerData"
 
 module Body = {
   @react.component
@@ -73,8 +41,8 @@ module Body = {
     let listRef = React.useRef(Nullable.null)
     let (rawSearch, setRawSearch) = useStringState("")
     let (activeCategory, setActiveCategory) = useStringState("trending")
-    let search = useThrottledValue(rawSearch, 750.)
-    let {getRecents, addRecent, hasRecents} = useRecentGifs()
+    let search = UseThrottledValue.useThrottledValue(rawSearch, 750.)
+    let {getRecents, addRecent, hasRecents} = UseRecentGifs.useRecentGifs()
     let activeCategorySearchterm =
       Category.\"GIF_CATEGORIES"
       ->Array.find(c => c.id == activeCategory)
@@ -82,17 +50,20 @@ module Body = {
       ->Option.getOr("")
     let effectiveSearch = rawSearch != "" && search != "" ? search : activeCategorySearchterm
     let isRecentsActive = activeCategory == "recents" && rawSearch == ""
-    let {
-      data,
-      fetchNextPage,
-      isFetchingNextPage,
-      hasNextPage,
-      error,
-      isPending,
-      isError,
-      isSearching,
-      refetch,
-    } = useGifPickerData(effectiveSearch, {enabled: !isRecentsActive})
+    let queryResult = UseGifPickerData.useGifPickerData(
+      effectiveSearch,
+      Some({enabled: !isRecentsActive}),
+    )
+    let data = queryResult->Queries.data
+    let fetchNextPage = queryResult->Queries.fetchNextPage
+    let isFetchingNextPage = queryResult->Queries.isFetchingNextPage
+    let hasNextPage = queryResult->Queries.hasNextPage
+    let error = queryResult->Queries.error
+    let isPending = queryResult->Queries.isPending
+    let isError = queryResult->Queries.isError
+    let isSearching = queryResult->Queries.isSearching
+    let refetch = queryResult->Queries.refetch
+
     let networkItems = Types.dedupeById(
       switch data {
       | Nullable.Value(data) => data.pages->Array.flatMap(page => page.results)
