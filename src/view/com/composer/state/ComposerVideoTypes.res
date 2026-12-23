@@ -1,6 +1,6 @@
 module Abort = Bindings.Abort
 module Progress = VideoProgress
-type asset = dict<unknown>
+type asset = Bindings.ExpoImagePicker.asset
 
 type compressedVideo = {
   uri: string,
@@ -11,7 +11,7 @@ type compressedVideo = {
 }
 
 type captionsTrack = {lang: string, file: Bindings.ExpoFileSystem.browserFile}
-type jobStatus = {progress?: float}
+type jobStatus = RescriptAtproto.VideoJob.status
 type pendingPublish = {blobRef: RescriptAtproto.BlobRef.t}
 
 @tag("type")

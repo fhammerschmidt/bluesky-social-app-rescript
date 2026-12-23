@@ -48,8 +48,6 @@ type threadgateRecord = {
   allow: option<rules>,
 }
 
-@module("@atproto/syntax") external toDatetimeString: Date.t => string = "toDatetimeString"
-
 @module("#/state/queries/threadgate")
 external recordToSettings: threadgateRecord => Nullable.t<array<allowSetting>> =
   "threadgateRecordToAllowUISetting"
@@ -161,7 +159,7 @@ let \"ThreadgateBtn" = (
   let prefThreadgate = recordToSettings({
     kind: "app.bsky.feed.threadgate",
     post: "",
-    createdAt: toDatetimeString(Date.make()),
+    createdAt: RescriptAtproto.Syntax.toDatetimeString(Date.make()),
     allow: switch preferences {
     | Nullable.Value(prefs) => prefs.postInteractionSettings.threadgateAllowRules
     | _ => None

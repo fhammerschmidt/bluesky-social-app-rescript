@@ -32,6 +32,11 @@ Prefer using the latest features available for each of these libraries (exact ve
   getters/returns when null and undefined mean the same thing. Use
   `Nullable.t`/`Null.t` or raw typed values when JS property presence, null versus
   undefined, forwarded identities, or nested payload shape is observable.
+- Put reusable third-party and JavaScript bindings in the private bindings
+  workspace (or a compatible published binding package), with generic ATProto
+  bindings in `rescript-atproto`. Reuse existing definitions; keep app-only
+  imports, private representation adapters and dependency-specific projections
+  local rather than introduce dependency cycles.
 - Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
   original evaluation order and null/undefined/error semantics. Do not restyle
   unrelated code.
