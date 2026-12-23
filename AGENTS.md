@@ -23,6 +23,9 @@ Prefer using the latest features available for each of these libraries (exact ve
 - Omit redundant outer braces around single-expression function bodies. Prefer
   `let f = x => switch x { ... }` over `let f = x => { switch x { ... } }`.
   Use blocks only for multiple statements or when the parser requires them.
+- In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
+  to guide inference; omit repeated module qualification on subsequent branches
+  when the inferred type is unambiguous.
 - Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
   foreign-value conversions narrowly typed at their interop boundary.
 - Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
