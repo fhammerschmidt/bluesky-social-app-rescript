@@ -100,12 +100,12 @@ module ListFooterMaybeError = {
 type footerProps = {
   isFetchingNextPage?: bool,
   hasNextPage?: bool,
-  error: Nullable.t<string>,
+  error?: Nullable.t<string>,
   onRetry?: retry,
-  height: Nullable.t<float>,
+  height?: Nullable.t<float>,
   style?: Style.t,
   showEndMessage?: bool,
-  endMessageText: Nullable.t<string>,
+  endMessageText?: Nullable.t<string>,
   renderEndMessage?: unit => React.element,
 }
 
@@ -113,16 +113,19 @@ let \"ListFooter" = (
   {
     ?isFetchingNextPage,
     ?hasNextPage,
-    error,
+    ?error,
     ?onRetry,
-    height,
+    ?height,
     ?style,
     ?showEndMessage,
-    endMessageText,
+    ?endMessageText,
     ?renderEndMessage,
   }: footerProps,
 ) => {
   let t = Ui.useTheme()
+  let error = error->Option.getOr(Nullable.undefined)
+  let height = height->Option.getOr(Nullable.undefined)
+  let endMessageText = endMessageText->Option.getOr(Nullable.undefined)
   <View
     style={Style.Array([
       Ui.wFull,
@@ -169,15 +172,15 @@ type placeholderProps = {
   isLoading: bool,
   noEmpty?: bool,
   isError?: bool,
-  emptyTitle: Nullable.t<string>,
-  emptyMessage: Nullable.t<string>,
-  errorTitle: Nullable.t<string>,
-  errorMessage: Nullable.t<string>,
+  emptyTitle?: Nullable.t<string>,
+  emptyMessage?: Nullable.t<string>,
+  errorTitle?: Nullable.t<string>,
+  errorMessage?: Nullable.t<string>,
   emptyType?: [#page | #results],
   onRetry?: retry,
   onGoBack?: unit => unit,
   hideBackButton?: bool,
-  sideBorders: Nullable.t<bool>,
+  sideBorders?: Nullable.t<bool>,
   topBorder?: bool,
   emptyStateIcon?: emptyStateIcon,
   emptyStateButton?: emptyStateButton,
@@ -189,15 +192,15 @@ let \"ListMaybePlaceholder" = (
     isLoading,
     ?noEmpty,
     ?isError,
-    emptyTitle,
-    emptyMessage,
-    errorTitle,
-    errorMessage,
+    ?emptyTitle,
+    ?emptyMessage,
+    ?errorTitle,
+    ?errorMessage,
     ?emptyType,
     ?onRetry,
     ?onGoBack,
     ?hideBackButton,
-    sideBorders,
+    ?sideBorders,
     ?topBorder,
     ?emptyStateIcon,
     ?emptyStateButton,
@@ -207,6 +210,11 @@ let \"ListMaybePlaceholder" = (
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let {gtMobile, gtTablet} = useBreakpoints()
+  let emptyTitle = emptyTitle->Option.getOr(Nullable.undefined)
+  let emptyMessage = emptyMessage->Option.getOr(Nullable.undefined)
+  let errorTitle = errorTitle->Option.getOr(Nullable.undefined)
+  let errorMessage = errorMessage->Option.getOr(Nullable.undefined)
+  let sideBorders = sideBorders->Option.getOr(Nullable.undefined)
   if isLoading {
     <CenteredView
       style={Style.Array([
