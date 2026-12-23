@@ -4,12 +4,9 @@ module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
 module Profile = Bindings.ProfileModeration
 
-type label = {@as("val") value: string, src: string}
-@get external labels: Profile.view => Nullable.t<array<label>> = "labels"
-
 let isBotAccount = profile =>
   profile
-  ->labels
+  ->Profile.labels
   ->Nullable.toOption
   ->Option.map(labels =>
     labels->Array.some(label => label.value == "bot" && label.src == Profile.did(profile))
@@ -76,3 +73,5 @@ let \"BotBadgeButton" = React.component((props: buttonProps) => {
     </>
   }
 })
+
+let make = \"BotBadge"

@@ -90,3 +90,5 @@ type starterPackRecord = {name: string, description: Nullable.t<string>}
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external starterPack: schema<starterPackRecord> = "starterpack"
+
+@set external setLabelValues: (selfLabels, array<label>) => unit = "values"

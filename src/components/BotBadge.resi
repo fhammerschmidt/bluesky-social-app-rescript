@@ -9,3 +9,5 @@ type buttonProps = {
 let isBotAccount: Bindings.ProfileModeration.view => bool
 let \"BotBadge": React.component<props>
 let \"BotBadgeButton": React.component<buttonProps>
+
+let make: React.component<props>
