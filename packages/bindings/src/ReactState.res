@@ -33,3 +33,6 @@ external useLazyIntState: (unit => int) => (int, int => unit) = "useState"
 external useFloatState: float => (float, float => unit) = "useState"
 
 @module("react") external useArrayState: array<'a> => (array<'a>, array<'a> => unit) = "useState"
+
+@module("react")
+external useNullFloatState: Null.t<float> => (Null.t<float>, Null.t<float> => unit) = "useState"

@@ -39,7 +39,7 @@ import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
 import {
   StarterPackCard,
   StarterPackCardSkeleton,
-} from '#/screens/Search/components/StarterPackCard'
+} from '#/screens/Search/components/SearchStarterPackCard'
 import {ExploreInterestsCard} from '#/screens/Search/modules/ExploreInterestsCard'
 import {ExploreTrendingTopics} from '#/screens/Search/modules/ExploreTrendingTopics'
 import {ExploreTrendingVideos} from '#/screens/Search/modules/ExploreTrendingVideos'

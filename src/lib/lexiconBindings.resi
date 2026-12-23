@@ -41,3 +41,6 @@ type externalGalleryImage = {alt: Nullable.t<string>}
 let externalGalleryViewImage: schema<externalGalleryImage>
 
 let videoView: schema<viewEmbed>
+
+type starterPackRecord = {name: string, description: Nullable.t<string>}
+let starterPack: schema<starterPackRecord>

@@ -85,3 +85,8 @@ external externalGalleryViewImage: schema<externalGalleryImage> = "viewGalleryIm
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "video"))
 external videoView: schema<viewEmbed> = "view"
+
+type starterPackRecord = {name: string, description: Nullable.t<string>}
+
+@module("#/lexicons") @scope(("app", "bsky", "graph"))
+external starterPack: schema<starterPackRecord> = "starterpack"
