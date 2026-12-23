@@ -10,23 +10,18 @@ import {
   useState,
 } from 'react'
 import {
-  ActivityIndicator,
   BackHandler,
   Keyboard,
   type LayoutChangeEvent,
   ScrollView,
-  type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
-import {Circle as ProgressCircle} from 'react-native-progress'
 import Animated, {
   type AnimatedRef,
   type AnimatedStyle,
-  FadeIn,
-  FadeOut,
   interpolateColor,
   LayoutAnimationConfig,
   scrollTo,
@@ -102,7 +97,6 @@ import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import {CharProgress} from '#/view/com/composer/char-progress/CharProgress'
 import {ComposerReplyTo} from '#/view/com/composer/ComposerReplyTo'
-import {DraftsButton} from '#/view/com/composer/drafts/DraftsButton'
 import {
   ExternalEmbedGif,
   ExternalEmbedLink,
@@ -123,18 +117,14 @@ import {VideoPreview} from '#/view/com/composer/videos/VideoPreview'
 import {VideoTranscodeProgress} from '#/view/com/composer/videos/VideoTranscodeProgress'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, native, useBreakpoints, useTheme, web} from '#/alf'
-import {Admonition} from '#/components/Admonition'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Button, ButtonIcon} from '#/components/Button'
 import * as EmojiPicker from '#/components/EmojiPicker'
-import {CircleCheck_Stroke2_Corner0_Rounded as CircleCheckIcon} from '#/components/icons/SvgIconCircleCheck'
-import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfoIcon} from '#/components/icons/SvgIconCircleInfo'
 import {EmojiArc_Stroke2_Corner0_Rounded as EmojiSmileIcon} from '#/components/icons/SvgIconEmoji'
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import {LazyQuoteEmbed} from '#/components/Post/Embed/LazyQuoteEmbed'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
-import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {
   IS_ANDROID,
@@ -157,6 +147,13 @@ import {
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {
+  AltTextReminder,
+  ComposerTopBar,
+  ErrorBanner,
+  ToolbarWrapper,
+  VideoUploadToolbar,
+} from './ComposerPresentation'
 import {
   draftToComposerPosts,
   extractLocalRefs,
@@ -2005,159 +2002,6 @@ let ComposerPost = memo(function ComposerPost({
   )
 })
 
-function ComposerTopBar({
-  canPost,
-  isReply,
-  isPublishQueued,
-  isPublishing,
-  isSavingDraft,
-  isThread,
-  publishingStage,
-  onCancel,
-  onPublish,
-  onSelectDraft,
-  onSaveDraft,
-  onDiscard,
-  isEmpty,
-  isDirty,
-  isEditingDraft,
-  canSaveDraft,
-  hasPoll,
-  textLength,
-  topBarAnimatedStyle,
-  children,
-}: {
-  isPublishing: boolean
-  isSavingDraft: boolean
-  publishingStage: string
-  canPost: boolean
-  isReply: boolean
-  isPublishQueued: boolean
-  isThread: boolean
-  onCancel: () => void
-  onPublish: () => void
-  onSelectDraft: (draft: DraftSummary) => void
-  onSaveDraft: () => Promise<{success: boolean}>
-  onDiscard: () => void
-  isEmpty: boolean
-  isDirty: boolean
-  isEditingDraft: boolean
-  canSaveDraft: boolean
-  hasPoll: boolean
-  textLength: number
-  topBarAnimatedStyle: AnimatedStyle<ViewStyle>
-  children?: React.ReactNode
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-
-  return (
-    <Animated.View style={topBarAnimatedStyle}>
-      <View
-        style={[
-          a.flex_row,
-          a.align_center,
-          a.gap_xs,
-          IS_LIQUID_GLASS ? [a.px_lg, a.pt_lg, a.pb_md] : [a.p_sm],
-        ]}>
-        <Button
-          label={l`Cancel`}
-          variant="ghost"
-          color="primary"
-          shape="default"
-          size="small"
-          style={[{paddingLeft: 7, paddingRight: 7}]}
-          hoverStyle={[a.bg_transparent, {opacity: 0.5}]}
-          onPress={onCancel}
-          disabled={isSavingDraft}
-          accessibilityHint={l`Closes post composer and discards post draft`}>
-          <ButtonText style={[a.text_md]} maxFontSizeMultiplier={2}>
-            <Trans>Cancel</Trans>
-          </ButtonText>
-        </Button>
-        <View style={a.flex_1} />
-        {isPublishing ? (
-          <>
-            <Text style={[t.atoms.text_contrast_medium]}>
-              {publishingStage}
-            </Text>
-            <View style={styles.postBtn}>
-              <ActivityIndicator />
-            </View>
-          </>
-        ) : (
-          <>
-            {!isReply && (
-              <DraftsButton
-                onSelectDraft={onSelectDraft}
-                onSaveDraft={onSaveDraft}
-                onDiscard={onDiscard}
-                isEmpty={isEmpty}
-                isDirty={isDirty}
-                isEditingDraft={isEditingDraft}
-                isSaving={isSavingDraft}
-                canSaveDraft={canSaveDraft}
-                hasPoll={hasPoll}
-                textLength={textLength}
-              />
-            )}
-            <Button
-              testID="composerPublishBtn"
-              label={
-                isReply
-                  ? isThread
-                    ? l({
-                        message: 'Publish replies',
-                        comment:
-                          'Accessibility label for button to publish multiple replies in a thread',
-                      })
-                    : l({
-                        message: 'Publish reply',
-                        comment:
-                          'Accessibility label for button to publish a single reply',
-                      })
-                  : isThread
-                    ? l({
-                        message: 'Publish posts',
-                        comment:
-                          'Accessibility label for button to publish multiple posts in a thread',
-                      })
-                    : l({
-                        message: 'Publish post',
-                        comment:
-                          'Accessibility label for button to publish a single post',
-                      })
-              }
-              color="primary"
-              size="small"
-              onPress={onPublish}
-              disabled={!canPost || isPublishQueued || isSavingDraft}>
-              <ButtonText style={[a.text_md]} maxFontSizeMultiplier={2}>
-                {isReply ? (
-                  <Trans context="action">Reply</Trans>
-                ) : isThread ? (
-                  <Trans context="action">Post All</Trans>
-                ) : (
-                  <Trans context="action">Post</Trans>
-                )}
-              </ButtonText>
-            </Button>
-          </>
-        )}
-      </View>
-      {children}
-    </Animated.View>
-  )
-}
-
-function AltTextReminder({error}: {error: string}) {
-  return (
-    <Admonition type="error" style={[a.mt_2xs, a.mb_sm, a.mx_lg]}>
-      {error}
-    </Admonition>
-  )
-}
-
 function ComposerEmbeds({
   embed,
   dispatch,
@@ -2773,12 +2617,6 @@ function useHideKeyboardOnBackground() {
 }
 
 const styles = StyleSheet.create({
-  postBtn: {
-    borderRadius: 20,
-    paddingHorizontal: 20,
-    paddingVertical: 6,
-    marginLeft: 12,
-  },
   stickyFooterWeb: web({
     position: 'sticky',
     bottom: 0,
@@ -2825,166 +2663,3 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
 })
-
-function ErrorBanner({
-  error: standardError,
-  videoState,
-  clearError,
-  clearVideo,
-}: {
-  error: string
-  videoState: VideoState | NoVideoState
-  clearError: () => void
-  clearVideo: () => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-
-  const videoError =
-    videoState.status === 'error' ? videoState.error : undefined
-  const error = standardError || videoError
-
-  const onClearError = () => {
-    if (standardError) {
-      clearError()
-    } else {
-      clearVideo()
-    }
-  }
-
-  if (!error) return null
-
-  return (
-    <Animated.View
-      style={[a.px_lg, a.pb_sm]}
-      entering={FadeIn}
-      exiting={FadeOut}>
-      <View
-        style={[
-          a.px_md,
-          a.py_sm,
-          a.gap_xs,
-          a.rounded_sm,
-          t.atoms.bg_contrast_25,
-        ]}>
-        <View style={[a.relative, a.flex_row, a.gap_sm, {paddingRight: 48}]}>
-          <CircleInfoIcon fill={t.palette.negative_400} />
-          <Text style={[a.flex_1, a.leading_snug, {paddingTop: 1}]}>
-            {error}
-          </Text>
-          <Button
-            label={l`Dismiss error`}
-            size="tiny"
-            color="secondary"
-            variant="ghost"
-            shape="round"
-            style={[a.absolute, {top: 0, right: 0}]}
-            onPress={onClearError}>
-            <ButtonIcon icon={XIcon} />
-          </Button>
-        </View>
-        {videoError && videoState.jobId && (
-          <Text
-            style={[
-              {paddingLeft: 28},
-              a.text_xs,
-              a.font_semi_bold,
-              a.leading_snug,
-              t.atoms.text_contrast_low,
-            ]}>
-            <Trans>Job ID: {videoState.jobId}</Trans>
-          </Text>
-        )}
-      </View>
-    </Animated.View>
-  )
-}
-
-function ToolbarWrapper({
-  style,
-  children,
-}: {
-  style: StyleProp<ViewStyle>
-  children: React.ReactNode
-}) {
-  if (IS_WEB) return children
-  return (
-    <Animated.View
-      style={style}
-      entering={FadeIn.duration(400)}
-      exiting={FadeOut.duration(400)}>
-      {children}
-    </Animated.View>
-  )
-}
-
-function VideoUploadToolbar({state}: {state: VideoState}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const progress = state.progress
-  let wheelProgress = progress
-
-  let text = ''
-
-  const isGif = state.video?.mimeType === 'image/gif'
-
-  switch (state.status) {
-    case 'compressing':
-      if (isGif) {
-        text = l`Compressing GIF...`
-      } else {
-        text = l`Compressing video...`
-      }
-      break
-    case 'uploading':
-      if (isGif) {
-        text = l`Uploading GIF...`
-      } else {
-        text = l`Uploading video...`
-      }
-      break
-    case 'processing':
-      if (isGif) {
-        text = l`Processing GIF...`
-      } else {
-        text = l`Processing video...`
-      }
-      break
-    case 'error':
-      text = l`Error`
-      wheelProgress = 1
-      break
-    case 'done':
-      if (isGif) {
-        text = l`GIF uploaded`
-      } else {
-        text = l`Video uploaded`
-      }
-      break
-  }
-
-  return (
-    <ToolbarWrapper style={[a.flex_row, a.align_center, {paddingVertical: 5}]}>
-      {state.status === 'done' ? (
-        <Animated.View
-          entering={ZoomIn.duration(300)}
-          style={[a.align_center, a.justify_center, {height: 30, width: 30}]}>
-          <CircleCheckIcon size="lg" fill={t.palette.primary_500} />
-        </Animated.View>
-      ) : (
-        <ProgressCircle
-          size={30}
-          borderWidth={1}
-          borderColor={t.atoms.border_contrast_low.borderColor}
-          color={
-            state.status === 'error'
-              ? t.palette.negative_500
-              : t.palette.primary_500
-          }
-          progress={wheelProgress}
-        />
-      )}
-      <Text style={[a.font_semi_bold, a.ml_sm]}>{text}</Text>
-    </ToolbarWrapper>
-  )
-}
