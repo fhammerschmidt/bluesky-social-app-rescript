@@ -48,3 +48,5 @@ let useFilterFieldLabels = () => {
     },
   }
 }
+
+@get_index external labelOf: (labels, AdvancedSearchUtils.filterField) => fieldLabel = ""

@@ -6,34 +6,34 @@ module ButtonIcon = LanguagePickerUi.ButtonIcon
 type icons = {native: TEMPLATE.icon, default: TEMPLATE.icon}
 @module("#/alf") external platform: icons => TEMPLATE.icon = "platform"
 
+let chevron = () =>
+  <ButtonIcon
+    icon={platform({
+      native: SvgIconChevron.\"ChevronTopBottom_Stroke2_Corner0_Rounded",
+      default: SvgIconChevron.\"ChevronBottom_Stroke2_Corner0_Rounded",
+    })}
+  />
+
+let triggerButton = (props, currentLabel) =>
+  React.jsxs(
+    ConvoUi.rawButton,
+    dict{
+      ...props,
+      "label": props->ConvoUi.triggerLabel,
+      "size": JsValue.toUnknown("small"),
+      "color": JsValue.toUnknown("secondary"),
+      "children": JsValue.toUnknown(
+        React.array([<ButtonText>{React.string(currentLabel())}</ButtonText>, chevron()]),
+      ),
+    },
+  )
+
 type item<'a> = {value: 'a, label: string}
 
 let render = (~value, ~onChange, ~options: array<item<'a>>, ~currentLabel, ~label, ~keyOf) => {
   let first = options->Array.getUnsafe(0)
   <Menu.Root>
-    <Menu.Trigger label>
-      {trigger =>
-        React.jsxs(
-          ConvoUi.rawButton,
-          dict{
-            ...trigger.props,
-            "label": trigger.props->ConvoUi.triggerLabel,
-            "size": JsValue.toUnknown("small"),
-            "color": JsValue.toUnknown("secondary"),
-            "children": JsValue.toUnknown(
-              React.array([
-                <ButtonText>{React.string(currentLabel)}</ButtonText>,
-                <ButtonIcon
-                  icon={platform({
-                    native: SvgIconChevron.\"ChevronTopBottom_Stroke2_Corner0_Rounded",
-                    default: SvgIconChevron.\"ChevronBottom_Stroke2_Corner0_Rounded",
-                  })}
-                />,
-              ]),
-            ),
-          },
-        )}
-    </Menu.Trigger>
+    <Menu.Trigger label>{trigger => triggerButton(trigger.props, () => currentLabel)}</Menu.Trigger>
     <Menu.Outer>
       <Menu.Item label={first.label} onPress={() => onChange(first.value)}>
         <Menu.ItemText>{React.string(first.label)}</Menu.ItemText>
