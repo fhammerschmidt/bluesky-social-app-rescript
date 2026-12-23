@@ -48,7 +48,12 @@ import {CircleInfo_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconCirc
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
-import {type AvatarColor, avatarColors, type Emoji, emojiItems} from './types'
+import {
+  type AvatarColor,
+  avatarColors,
+  type Emoji,
+  emojiItems,
+} from './OnboardingAvatarTypes'
 
 export interface Avatar {
   image?: {
