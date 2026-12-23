@@ -1,14 +1,5 @@
-import {
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from 'react'
-import {BackHandler, Keyboard} from 'react-native'
-import {useSafeAreaInsets} from 'react-native-safe-area-context'
+import {useCallback, useEffect, useReducer, useRef, useState} from 'react'
+import {Keyboard} from 'react-native'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {type Client} from '@atproto/lex'
@@ -52,15 +43,12 @@ import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID, IS_IPAD, IS_NATIVE, IS_WEB} from '#/env'
-import {
-  hasPollContent,
-  hasPollEndPassed,
-  hasVisibleText,
-} from '#/features/polls/pollState'
+import {IS_ANDROID, IS_NATIVE, IS_WEB} from '#/env'
+import {hasPollEndPassed, hasVisibleText} from '#/features/polls/pollState'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import * as Close from './ComposerClose'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
 import {
@@ -80,11 +68,9 @@ import {
   useSaveDraftMutation,
 } from './drafts/state/queries'
 import {type DraftSummary} from './drafts/state/schema'
-import {revokeAllMediaUrls} from './drafts/state/storage'
 import {
   composerReducer,
   createComposerState,
-  type PostAction,
   type PostDraft,
 } from './state/composer'
 import {
@@ -96,7 +82,6 @@ import {
 import {type TextInputRef} from './text-input/TextInput.types'
 import {rememberPublishedTopics} from './topics/recentTopics'
 import {getVideoMetadata} from './videos/metadata'
-import {clearThumbnailCache} from './videos/VideoTranscodeBackdrop'
 
 export {type CancelRef, useComposerCancelRef} from './ComposerLifecycle'
 
@@ -248,16 +233,7 @@ export const ComposePost = ({
   const activePost = thread.posts[composerState.activePostIndex]
   const nextPost: PostDraft | undefined =
     thread.posts[composerState.activePostIndex + 1]
-  const dispatch = useCallback(
-    (postAction: PostAction) => {
-      composerDispatch({
-        type: 'update_post',
-        postId: activePost.id,
-        postAction,
-      })
-    },
-    [activePost.id],
-  )
+  const dispatch = Close.useDispatchPost(composerDispatch, activePost.id)
 
   const selectVideo = useCallback(
     async (postId: string, asset: ImagePickerAsset) => {
@@ -367,18 +343,7 @@ export const ComposePost = ({
     })
   })()
 
-  const clearVideo = useCallback(
-    (postId: string) => {
-      composerDispatch({
-        type: 'update_post',
-        postId: postId,
-        postAction: {
-          type: 'embed_remove_video',
-        },
-      })
-    },
-    [composerDispatch],
-  )
+  const clearVideo = Close.useClearVideo(composerDispatch)
 
   const restoreVideo = useCallback(
     async (postId: string, videoInfo: RestoredVideo) => {
@@ -586,16 +551,7 @@ export const ComposePost = ({
 
   const [publishOnUpload, setPublishOnUpload] = useState(false)
 
-  const onClose = useCallback(() => {
-    // HACKFIX: Android keyboard doesn't consistently dismiss IME
-    // TODO: investigate the root cause and fix properly -sfn
-    if (IS_ANDROID) {
-      Keyboard.dismiss()
-    }
-    closeComposer()
-    clearThumbnailCache(queryClient)
-    revokeAllMediaUrls()
-  }, [closeComposer, queryClient])
+  const onClose = Close.useClose(closeComposer, queryClient)
 
   const getDraftSaveError = useCallback(
     (e: unknown): string => {
@@ -687,104 +643,22 @@ export const ComposePost = ({
     getDraftSaveError,
   ])
 
-  // Handle discard action - fires metric and closes composer
-  const handleDiscard = useCallback(() => {
-    const posts = thread.posts
-    const hasContent = posts.some(
-      post =>
-        post.richtext.text.trim().length > 0 ||
-        post.embed.media ||
-        post.embed.link ||
-        (post.poll && hasPollContent(post.poll)),
-    )
-    ax.metric('draft:discard', {
-      logContext: 'ComposerClose',
-      hadContent: hasContent,
-      textLength: posts[0].richtext.text.length,
-    })
-    onClose()
-  }, [thread.posts, ax, onClose])
-
-  // Check if composer is empty (no content to save)
-  const isComposerEmpty = useMemo(
-    () => Validation.isComposerEmpty(thread.posts),
-    [thread.posts],
+  const handleDiscard = Close.useDiscard(thread.posts, ax, onClose)
+  const isComposerEmpty = Close.useIsComposerEmpty(thread.posts)
+  const handleClearComposer = Close.useClearComposer(
+    composerDispatch,
+    preferences?.postInteractionSettings,
   )
-
-  // Clear the composer (discard current content)
-  const handleClearComposer = useCallback(() => {
-    composerDispatch({
-      type: 'clear',
-      initInteractionSettings: preferences?.postInteractionSettings,
-    })
-  }, [composerDispatch, preferences?.postInteractionSettings])
-
-  const insets = useSafeAreaInsets()
-  const viewStyles = useMemo(
-    () => ({
-      paddingTop: IS_ANDROID || IS_IPAD ? insets.top : 0,
-      paddingBottom: insets.bottom,
-    }),
-    [insets.top, insets.bottom],
-  )
-
-  const onPressCancel = useCallback(() => {
-    if (isSavingDraft) {
-      return
-    }
-    if (textInputRef.current?.maybeClosePopup()) {
-      return
-    }
-
-    const hasContent = thread.posts.some(
-      post =>
-        post.shortenedGraphemeLength > 0 ||
-        post.embed.media ||
-        post.embed.link ||
-        (post.poll && hasPollContent(post.poll)),
-    )
-
-    // Show discard prompt if there's content AND either:
-    // - No draft is loaded (new composition)
-    // - Draft is loaded but has been modified
-    if (hasContent && (!composerState.draftId || composerState.isDirty)) {
-      closeAllDialogs()
-      Keyboard.dismiss()
-      discardPromptControl.open()
-    } else {
-      onClose()
-    }
-  }, [
+  const viewStyles = Close.useViewStyles()
+  const onPressCancel = Close.useCancel(
     isSavingDraft,
-    thread,
-    composerState.draftId,
-    composerState.isDirty,
+    textInputRef,
+    composerState,
     closeAllDialogs,
     discardPromptControl,
     onClose,
-  ])
-
-  useImperativeHandle(cancelRef, () => ({onPressCancel}))
-
-  // On Android, pressing Back should ask confirmation.
-  useEffect(() => {
-    if (!IS_ANDROID) {
-      return
-    }
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        if (closeAllDialogs()) {
-          return true
-        }
-        onPressCancel()
-        return true
-      },
-    )
-    return () => {
-      backHandler.remove()
-    }
-  }, [onPressCancel, closeAllDialogs])
+  )
+  Close.useCancelHandle(cancelRef, onPressCancel, closeAllDialogs)
 
   const missingAltError = Validation.useMissingAltError(
     thread,

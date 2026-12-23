@@ -32,3 +32,13 @@ module StyleSheet = {
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
 }
+
+module BackHandler = {
+  type subscription
+
+  @module("react-native") @scope("BackHandler")
+  external addHardwareBackListener: (@as("hardwareBackPress") _, unit => bool) => subscription =
+    "addEventListener"
+
+  @send external remove: subscription => unit = "remove"
+}
