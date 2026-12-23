@@ -20,7 +20,6 @@ import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import Animated, {
   type AnimatedRef,
   interpolateColor,
-  LayoutAnimationConfig,
   scrollTo,
   useAnimatedRef,
   useAnimatedScrollHandler,
@@ -67,11 +66,7 @@ import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {emitPostCreated} from '#/state/events'
-import {
-  type ComposerImage,
-  createComposerImage,
-  pasteImage,
-} from '#/state/gallery'
+import {pasteImage} from '#/state/gallery'
 import {useRequireAltTextEnabled} from '#/state/preferences'
 import {
   fromPostLanguages,
@@ -90,20 +85,14 @@ import {
 } from '#/state/session'
 import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
-import {CharProgress} from '#/view/com/composer/char-progress/CharProgress'
 import {ComposerReplyTo} from '#/view/com/composer/ComposerReplyTo'
-import {OpenCameraBtn} from '#/view/com/composer/photos/OpenCameraBtn'
-import {SelectGifBtn} from '#/view/com/composer/photos/SelectGifBtn'
 import {SuggestedLanguage} from '#/view/com/composer/select-language/SuggestedLanguage'
 // TODO: Prevent naming components that coincide with RN primitives
 // due to linting false positives
 import {TextInput} from '#/view/com/composer/text-input/TextInput'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
+import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
-import * as EmojiPicker from '#/components/EmojiPicker'
-import {EmojiArc_Stroke2_Corner0_Rounded as EmojiSmileIcon} from '#/components/icons/SvgIconEmoji'
-import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
@@ -117,8 +106,6 @@ import {
   IS_WEB,
   IS_WEB_SAFARI,
 } from '#/env'
-import {type Gif} from '#/features/gifPicker/types'
-import {PollButton} from '#/features/polls/PollButton'
 import {PollEditor} from '#/features/polls/PollEditor'
 import {
   hasPollContent,
@@ -130,12 +117,12 @@ import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {ComposerEmbeds, ComposerPills} from './ComposerAttachments'
+import {ComposerFooter} from './ComposerFooter'
+import {useAddImagesWithCap} from './ComposerMediaActions'
 import {
   AltTextReminder,
   ComposerTopBar,
   ErrorBanner,
-  ToolbarWrapper,
-  VideoUploadToolbar,
 } from './ComposerPresentation'
 import {
   draftToComposerPosts,
@@ -149,18 +136,10 @@ import {
 } from './drafts/state/queries'
 import {type DraftSummary} from './drafts/state/schema'
 import {revokeAllMediaUrls} from './drafts/state/storage'
-import {PostLanguageSelect} from './select-language/PostLanguageSelect'
-import {
-  type AssetType,
-  SelectMediaButton,
-  type SelectMediaButtonProps,
-} from './SelectMediaButton'
 import {
   type ComposerAction,
   composerReducer,
   createComposerState,
-  hasRecordEmbed,
-  MAX_GALLERY_IMAGES,
   type PostAction,
   type PostDraft,
   type ThreadDraft,
@@ -179,67 +158,6 @@ import {clearThumbnailCache} from './videos/VideoTranscodeBackdrop'
 
 export type CancelRef = {
   onPressCancel: () => void
-}
-
-function applyGalleryCap(
-  currentCount: number,
-  incoming: ComposerImage[],
-):
-  | {status: 'full'}
-  | {status: 'partial'; accepted: ComposerImage[]; dropped: number}
-  | {status: 'ok'; accepted: ComposerImage[]} {
-  const remaining = MAX_GALLERY_IMAGES - currentCount
-  if (remaining <= 0) {
-    return {status: 'full'}
-  }
-  if (incoming.length > remaining) {
-    return {
-      status: 'partial',
-      accepted: incoming.slice(0, remaining),
-      dropped: incoming.length - remaining,
-    }
-  }
-  return {status: 'ok', accepted: incoming}
-}
-
-function useAddImagesWithCap(
-  currentCount: number,
-  dispatchPostAction: (action: PostAction) => void,
-) {
-  const {t: l} = useLingui()
-  return useCallback(
-    (next: ComposerImage[]) => {
-      const result = applyGalleryCap(currentCount, next)
-      if (result.status === 'full') {
-        Toast.show(
-          l({
-            message: `You can only add up to ${plural(MAX_GALLERY_IMAGES, {
-              other: '# images',
-            })} per post`,
-            comment:
-              'Toast shown when the user tries to add more images but the post gallery is already at the cap',
-          }),
-          {type: 'warning'},
-        )
-        return
-      }
-      if (result.status === 'partial') {
-        Toast.show(
-          l({
-            message: `Only ${result.accepted.length} of ${next.length} ${plural(next.length, {one: 'image', other: 'images'})} added; limit is ${MAX_GALLERY_IMAGES}`,
-            comment:
-              'Toast shown when adding images would exceed the post gallery cap; only the first N are kept',
-          }),
-          {type: 'warning'},
-        )
-      }
-      dispatchPostAction({
-        type: 'embed_add_images',
-        images: result.accepted,
-      })
-    },
-    [currentCount, dispatchPostAction, l],
-  )
 }
 
 type Props = ComposerOpts
@@ -1982,220 +1900,6 @@ let ComposerPost = memo(function ComposerPost({
     </View>
   )
 })
-
-function ComposerFooter({
-  post,
-  dispatch,
-  canAddPoll,
-  showAddButton,
-  onSelectVideo,
-  onAddPost,
-  currentLanguages,
-  onSelectLanguage,
-  languageNudgeAt,
-  openGallery,
-  textInputRef,
-}: {
-  post: PostDraft
-  dispatch: (action: PostAction) => void
-  canAddPoll: boolean
-  showAddButton: boolean
-  onError: (error: string) => void
-  onSelectVideo: (
-    postId: string,
-    asset: ImagePickerAsset,
-  ) => void | Promise<void>
-  onAddPost: () => void
-  currentLanguages: string[]
-  onSelectLanguage: (language: string) => void
-  languageNudgeAt: number
-  openGallery?: boolean
-  textInputRef: React.RefObject<TextInputRef | null>
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const ax = useAnalytics()
-  const {gtPhone} = useBreakpoints()
-  const isPollsEnabled = ax.features.enabled(ax.features.PollsEnable)
-  const hasPoll = !!post.poll
-  /*
-   * Once we've allowed a certain type of asset to be selected, we don't allow
-   * other types of media to be selected.
-   */
-  const [selectedAssetsType, setSelectedAssetsType] = useState<
-    AssetType | undefined
-  >(undefined)
-
-  const media = post.embed.media
-  const images =
-    media?.type === 'images' || media?.type === 'gallery' ? media.images : []
-  const video = media?.type === 'video' ? media.video : null
-  const isMaxImages = images.length >= MAX_GALLERY_IMAGES
-  const isMaxVideos = !!video
-
-  let selectedAssetsCount = 0
-  let isMediaSelectionDisabled = false
-
-  if (media?.type === 'images' || media?.type === 'gallery') {
-    isMediaSelectionDisabled = isMaxImages
-    selectedAssetsCount = images.length
-  } else if (media?.type === 'video') {
-    isMediaSelectionDisabled = isMaxVideos
-    selectedAssetsCount = 1
-  } else {
-    isMediaSelectionDisabled = !!media
-  }
-
-  const onImageAdd = useAddImagesWithCap(images.length, dispatch)
-
-  const onSelectGif = useCallback(
-    (gif: Gif) => {
-      dispatch({type: 'embed_add_gif', gif})
-    },
-    [dispatch],
-  )
-
-  /*
-   * Reset if the user clears any selected media
-   */
-  if (selectedAssetsType !== undefined && !media) {
-    setSelectedAssetsType(undefined)
-  }
-
-  const onSelectAssets = useCallback<SelectMediaButtonProps['onSelectAssets']>(
-    async ({type, assets, errors}) => {
-      setSelectedAssetsType(type)
-
-      if (assets.length) {
-        if (type === 'image') {
-          const selectedImages: ComposerImage[] = []
-
-          await Promise.all(
-            assets.map(async image => {
-              const composerImage = await createComposerImage({
-                path: image.uri,
-                width: image.width,
-                height: image.height,
-                mime: image.mimeType!,
-              })
-              selectedImages.push(composerImage)
-            }),
-          ).catch(e => {
-            logger.error(`createComposerImage failed`, {
-              safeMessage: e instanceof Error ? e.message : String(e),
-            })
-          })
-
-          onImageAdd(selectedImages)
-        } else if (type === 'video') {
-          void onSelectVideo(post.id, assets[0])
-        } else if (type === 'gif') {
-          void onSelectVideo(post.id, assets[0])
-        }
-      }
-
-      errors.map(error => {
-        Toast.show(error, {
-          type: 'warning',
-        })
-      })
-    },
-    [post.id, onSelectVideo, onImageAdd],
-  )
-
-  return (
-    <View
-      style={[
-        a.flex_row,
-        a.py_xs,
-        {paddingLeft: 7, paddingRight: 16},
-        a.align_center,
-        a.border_t,
-        t.atoms.bg,
-        t.atoms.border_contrast_medium,
-        a.justify_between,
-      ]}>
-      <View style={[a.flex_row, a.align_center]}>
-        <LayoutAnimationConfig skipEntering skipExiting>
-          {video && video.status !== 'done' ? (
-            <VideoUploadToolbar state={video} />
-          ) : (
-            <ToolbarWrapper style={[a.flex_row, a.align_center, a.gap_xs]}>
-              <SelectMediaButton
-                disabled={isMediaSelectionDisabled}
-                allowedAssetTypes={selectedAssetsType}
-                selectedAssetsCount={selectedAssetsCount}
-                onSelectAssets={onSelectAssets}
-                autoOpen={openGallery}
-              />
-              <OpenCameraBtn
-                disabled={
-                  media?.type === 'images' || media?.type === 'gallery'
-                    ? isMaxImages
-                    : !!media
-                }
-                onAdd={onImageAdd}
-              />
-              <SelectGifBtn onSelectGif={onSelectGif} disabled={!!media} />
-              {isPollsEnabled && canAddPoll && (
-                <PollButton
-                  onPress={() => {
-                    dispatch({type: 'poll_add'})
-                    // PollEditor focuses the first option once there's a question
-                    if (!hasVisibleText(post.richtext.text)) {
-                      textInputRef.current?.focus()
-                    }
-                  }}
-                  disabled={hasPoll || hasRecordEmbed(post.embed)}
-                />
-              )}
-              {IS_WEB && gtPhone ? (
-                <EmojiPicker.Root nextFocusRef={textInputRef}>
-                  <EmojiPicker.Trigger label={l`Open emoji picker`}>
-                    {({props}) => (
-                      <Button
-                        style={a.p_sm}
-                        label={props.accessibilityLabel}
-                        variant="ghost"
-                        shape="round"
-                        color="primary"
-                        {...props}>
-                        <EmojiSmileIcon size="lg" />
-                      </Button>
-                    )}
-                  </EmojiPicker.Trigger>
-                  <EmojiPicker.Picker />
-                </EmojiPicker.Root>
-              ) : null}
-            </ToolbarWrapper>
-          )}
-        </LayoutAnimationConfig>
-      </View>
-      <View style={[a.flex_row, a.align_center, a.justify_between]}>
-        {showAddButton && (
-          <Button
-            label={l`Add another post to thread`}
-            onPress={onAddPost}
-            style={[a.p_sm]}
-            variant="ghost"
-            shape="round"
-            color="primary">
-            <PlusIcon size="lg" />
-          </Button>
-        )}
-        <PostLanguageSelect
-          currentLanguages={currentLanguages}
-          onSelectLanguage={onSelectLanguage}
-          nudgeAt={languageNudgeAt}
-        />
-        <CharProgress
-          count={post.shortenedGraphemeLength}
-          style={{width: 65}}
-        />
-      </View>
-    </View>
-  )
-}
 
 export function useComposerCancelRef() {
   return useRef<CancelRef>(null)

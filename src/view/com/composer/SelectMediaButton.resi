@@ -6,13 +6,13 @@ type selected = {
   errors: array<string>,
 }
 
-type props = {
+type props<'result> = {
   disabled?: bool,
   allowedAssetTypes: option<assetType>,
   selectedAssetsCount: float,
-  onSelectAssets: selected => unknown,
+  onSelectAssets: selected => 'result,
   autoOpen?: bool,
 }
 
-let \"SelectMediaButton": props => React.element
-let make: props => React.element
+let \"SelectMediaButton": props<'result> => React.element
+let make: React.component<props<'result>>

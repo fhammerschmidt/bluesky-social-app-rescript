@@ -215,11 +215,11 @@ let processAssets = async (assets, options) => {
 
 type selected = {@as("type") kind: option<assetType>, assets: array<U.asset>, errors: array<string>}
 
-type props = {
+type props<'result> = {
   disabled?: bool,
   allowedAssetTypes: option<assetType>,
   selectedAssetsCount: float,
-  onSelectAssets: selected => unknown,
+  onSelectAssets: selected => 'result,
   autoOpen?: bool,
 }
 
@@ -253,7 +253,7 @@ let errorText = (l, error: error) => {
 }
 
 let \"SelectMediaButton" = (
-  {?disabled, allowedAssetTypes, selectedAssetsCount, onSelectAssets, ?autoOpen}: props,
+  {?disabled, allowedAssetTypes, selectedAssetsCount, onSelectAssets, ?autoOpen}: props<'result>,
 ) => {
   let l = Lingui.useLingui().translate
   let {requestPhotoAccessIfNeeded} = U.usePhotoLibraryPermission()
@@ -350,4 +350,4 @@ let \"SelectMediaButton" = (
   </U.Button>
 }
 
-let make = \"SelectMediaButton"
+let make = React.component(\"SelectMediaButton")

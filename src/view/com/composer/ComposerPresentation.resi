@@ -40,7 +40,7 @@ type errorProps = {
 }
 
 type toolbarProps = {style: Bindings.NativeStyle.t, children: React.element}
-type videoProps = {state: videoState}
+type videoProps = {state: ComposerVideoState.state}
 let \"ComposerTopBar": React.component<topBarProps>
 let \"AltTextReminder": React.component<altTextProps>
 let \"ErrorBanner": React.component<errorProps>
