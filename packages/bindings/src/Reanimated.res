@@ -162,7 +162,7 @@ external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimate
 // Native-only transitions can be explicitly undefined on web.
 module OptionalTransitionView = {
   type props = {
-    style: NativeStyle.t,
+    style?: NativeStyle.t,
     entering: option<builder>,
     exiting: option<builder>,
     children: React.element,
@@ -229,6 +229,15 @@ module ModalTransitionView = {
     accessibilityRole: [#list],
     children: React.element,
   }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+@module("react-native-reanimated") external fadeInUp: builderSource = "FadeInUp"
+
+module LayoutTransitionView = {
+  type props = {layout: option<builder>, children: React.element}
 
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"

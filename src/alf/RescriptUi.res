@@ -168,3 +168,7 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external pySm: Style.t = "py_sm"
 @module("#/alf") @scope("atoms") external border: Style.t = "border"
 @module("#/alf") @scope("atoms") external absolute: Style.t = "absolute"
+
+@module("#/alf")
+external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanimated.builder> =
+  "native"
