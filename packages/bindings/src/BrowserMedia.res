@@ -74,3 +74,5 @@ external addWindowListener: (string, unit => unit, bool) => unit = "addEventList
 
 @val @scope("window")
 external removeWindowListener: (string, unit => unit, bool) => unit = "removeEventListener"
+
+@val @scope("window") external scrollTo: (float, float) => unit = "scrollTo"
