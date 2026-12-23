@@ -1,0 +1,59 @@
+type iconProps = Bindings.NativeSvg.props
+type icon = React.component<iconProps>
+
+type singlePath = {
+  path: string,
+  viewBox?: string,
+  strokeWidth?: float,
+  strokeLinecap?: string,
+  strokeLinejoin?: string,
+  glyph?: string,
+}
+
+type multiPath = {paths: array<string>, viewBox?: string}
+
+@tag("type")
+type generatedElement =
+  | @as("path")
+  Path({
+      d: string,
+      fill?: string,
+      stroke?: string,
+      strokeWidth?: float,
+      strokeLinecap?: string,
+      strokeLinejoin?: string,
+      fillRule?: string,
+      clipRule?: string,
+    })
+  | @as("circle")
+  Circle({
+      cx: float,
+      cy: float,
+      r: float,
+      fill?: string,
+      stroke?: string,
+      strokeWidth?: float,
+      strokeLinecap?: string,
+      strokeLinejoin?: string,
+    })
+  | @as("rect")
+  Rect({
+      x: float,
+      y: float,
+      width: float,
+      height: float,
+      rx?: float,
+      ry?: float,
+      fill?: string,
+      stroke?: string,
+      strokeWidth?: float,
+      strokeLinecap?: string,
+      strokeLinejoin?: string,
+    })
+
+type generated = {elements: array<generatedElement>, viewBox: string, glyph?: string}
+
+let \"IconTemplate_Stroke2_Corner0_Rounded": icon
+let createSinglePathSVG: singlePath => icon
+let createMultiPathSVG: multiPath => icon
+let createSVG: generated => icon
