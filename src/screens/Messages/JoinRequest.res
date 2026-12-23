@@ -156,14 +156,9 @@ let \"JoinRequest" = (props: props) => {
             switch Lex.asType(Invite.previewSchema, rawPreview) {
             | Nullable.Value(joinLinkPreview) =>
               <Wrapper>
-                {React.jsx(
-                  AvatarBubbles.\"AvatarBubbles",
-                  {
-                    AvatarBubbles.profiles: [joinLinkPreview.owner],
-                    count: joinLinkPreview.memberCount,
-                    size: 135.0,
-                  },
-                )}
+                <AvatarBubbles
+                  profiles={[joinLinkPreview.owner]} count=joinLinkPreview.memberCount size=135.0
+                />
                 <View style={Style.Array([Ui.gap2xs])}>
                   <View
                     style={Style.Array([Ui.flexRow, Ui.alignCenter, Ui.justifyCenter, Ui.gapSm])}

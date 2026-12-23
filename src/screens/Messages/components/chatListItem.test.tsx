@@ -208,12 +208,13 @@ jest.mock('#/view/com/util/UserAvatar', () => ({
     return mockCreateElement(MockText, null, 'avatar')
   },
 }))
-jest.mock('#/components/AvatarBubbles', () => ({
-  AvatarBubbles: (props: unknown) => {
+jest.mock('#/components/AvatarBubbles', () => {
+  const component = (props: unknown) => {
     mockBubbles(props)
     return mockCreateElement(MockText, null, 'bubbles')
-  },
-}))
+  }
+  return {AvatarBubbles: component, make: component}
+})
 jest.mock('#/components/ProfileBadges', () => ({
   ProfileBadges: (props: unknown) => {
     mockBadges(props)

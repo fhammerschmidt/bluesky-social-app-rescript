@@ -61,7 +61,7 @@ module ExistingChatCard = {
         <View style={cardStyle(t, enabled, interaction)}>
           <P.Header>
             {group
-              ? React.jsx(AvatarBubbles.\"AvatarBubbles", {profiles: convo.members, size: 40.})
+              ? <AvatarBubbles profiles=convo.members size=40. />
               : <LegacyAvatar
                   profile={convo.primaryMember->Option.getUnsafe}
                   moderationOpts

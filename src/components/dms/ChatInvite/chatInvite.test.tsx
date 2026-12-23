@@ -130,12 +130,13 @@ jest.mock('#/components/Typography', () => ({Text: MockText}))
 jest.mock('#/components/Loader', () => ({
   Loader: () => <MockText>spinner</MockText>,
 }))
-jest.mock('#/components/AvatarBubbles', () => ({
-  AvatarBubbles: (props: {profiles: unknown[]; count: number}) => {
+jest.mock('#/components/AvatarBubbles', () => {
+  const component = (props: {profiles: unknown[]; count: number}) => {
     mockAvatar(props)
     return null
-  },
-}))
+  }
+  return {AvatarBubbles: component, make: component}
+})
 jest.mock('#/components/ProfileBadges', () => {
   const component = (props: unknown) => {
     mockBadges(props)
