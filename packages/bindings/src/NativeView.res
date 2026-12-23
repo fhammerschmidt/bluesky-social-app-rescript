@@ -154,3 +154,16 @@ module AnchorLayout = {
   type props = {collapsable: bool, ref: anchorRef, onLayout: unit => unit, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module RefLayout = {
+  type props = {
+    ref: React.ref<Nullable.t<node>>,
+    onLayout: E.sizeEvent => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+@send external getBoundingClientRect: node => E.size = "getBoundingClientRect"
