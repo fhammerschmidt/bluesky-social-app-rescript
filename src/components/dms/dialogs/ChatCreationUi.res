@@ -127,18 +127,8 @@ module Flow = {
   let make = InitiateChatFlow.\"InitiateChatFlow"
 }
 
-@tag("kind") type selection = | @as("user") User({did: string}) | @as("convo") Convo({id: string})
-
 module Searchable = {
-  type props = {
-    title: string,
-    onSelectChat: selection => unit,
-    sortByMessageDeclaration: bool,
-    showRecentConvos?: bool,
-  }
-
-  @module("#/components/dialogs/SearchablePeopleList")
-  external make: React.component<props> = "SearchablePeopleList"
+  let make = SearchablePeopleList.\"SearchablePeopleList"
 }
 
 module Fab = {
