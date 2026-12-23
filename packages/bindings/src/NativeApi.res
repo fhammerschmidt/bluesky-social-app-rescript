@@ -17,6 +17,12 @@ module LayoutAnimation = {
 
   @module("react-native") @scope("LayoutAnimation")
   external configureNext: preset => unit = "configureNext"
+
+  type springUpdate = {@as("type") kind: [#spring], springDamping: float}
+  type springConfig = {duration: float, update: springUpdate}
+
+  @module("react-native") @scope("LayoutAnimation")
+  external configureNextSpring: springConfig => unit = "configureNext"
 }
 
 module StyleSheet = {

@@ -13,6 +13,7 @@
     "@rescript/react": "0.16.0-beta.1",
     "@tanstack/react-query": "5.100.10",
     "bidi-js": "1.0.3",
+    "expo-image": "58.0.18",
     "nanoid": "5.1.11",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "3.5.1",

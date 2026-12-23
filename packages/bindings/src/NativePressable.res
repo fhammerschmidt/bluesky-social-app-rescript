@@ -84,3 +84,16 @@ module Accessible = {
 }
 
 @module("react-native") external raw: React.component<dict<unknown>> = "Pressable"
+
+module StyledAction = {
+  type props = {
+    style: NativeStyle.t,
+    onPress: unit => unit,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
