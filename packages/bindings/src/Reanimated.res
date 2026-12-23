@@ -96,3 +96,12 @@ type easingTimingConfig = {duration: float, easing: easing}
 external withTimingEasing: (float, easingTimingConfig) => float = "withTiming"
 
 @module("react-native-reanimated") external withDelay: (float, float) => float = "withDelay"
+
+type extrapolationConfig = {extrapolateRight: string, extrapolateLeft: string}
+type extrapolation = {@as("CLAMP") clamp: string}
+type interpolateWithConfigFn = (float, array<float>, array<float>, extrapolationConfig) => float
+
+@module("react-native-reanimated")
+external interpolateWithConfigValue: interpolateWithConfigFn = "interpolate"
+
+@module("react-native-reanimated") external extrapolation: extrapolation = "Extrapolation"
