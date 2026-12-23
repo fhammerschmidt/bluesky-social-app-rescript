@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native'
 
 import {TIMELINE_SAVED_FEED} from '#/lib/constants'
 import {type NavigationProp} from '#/lib/routes/types'
-import {getLocalizedFeedName} from '#/lib/strings/feed-names'
+import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {type FeedSourceInfo} from '#/state/queries/feed'
 import {useSession} from '#/state/session'
 import {type RenderTabBarFnProps} from '#/view/com/pager/Pager'

@@ -13,7 +13,7 @@ import {
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
-import {getLocalizedFeedName} from '#/lib/strings/feed-names'
+import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {s} from '#/lib/styles'
 import {
   type SavedFeedItem,

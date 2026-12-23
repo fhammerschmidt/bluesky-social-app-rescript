@@ -1,7 +1,10 @@
 import {defineConfig} from '@lingui/cli'
 
+import extractors from './scripts/lingui/rescript-extractor.cjs'
+
 export default defineConfig({
   sourceLocale: 'en',
+  extractors,
   locales: [
     'en',
     'an',

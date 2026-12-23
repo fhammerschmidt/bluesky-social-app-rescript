@@ -91,6 +91,7 @@ module.exports = function (api) {
       ],
     ],
     plugins: [
+      './scripts/lingui/rescript-macro-imports.cjs',
       '@lingui/babel-plugin-lingui-macro',
       ['babel-plugin-react-compiler', {target: '19'}],
       [
