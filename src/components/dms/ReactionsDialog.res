@@ -99,17 +99,7 @@ module UserAvatar = {
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
 }
 
-module RowPressable = {
-  type props = {
-    accessibilityRole: [#button],
-    accessibilityHint: string,
-    style: Style.t,
-    onPress: unit => unit,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module RowPressable = Bindings.NativePressable
 
 type rowProps = {
   control: BadgeUi.dialogControl,
@@ -148,7 +138,9 @@ let \"ReactionRow" = (props: rowProps) => {
     } else if (
       props.selected != "all" && !(remainingReactions->Array.some(r => r.value === reaction.value))
     ) {
-      ReactionUi.configureNext(ReactionUi.easeInEaseOut)
+      Bindings.NativeApi.LayoutAnimation.configureNext(
+        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+      )
       props.setSelected("all")
     }
     props.convo
@@ -211,26 +203,9 @@ let \"ReactionRow" = (props: rowProps) => {
 let \"ReactionRow" = React.component(\"ReactionRow")
 
 type tabLayout = {x: float, width: float}
-type layout = {x: float, width: float}
-// Native layout events include other fields; the tab only reads x and width.
-type layoutNativeEvent = {layout: layout}
-type nativeLayoutEvent = {nativeEvent: layoutNativeEvent}
-type selectedState = {selected: bool}
+type nativeLayoutEvent = Bindings.NativeEvents.layoutEvent
 
-module TabPressable = {
-  type props = {
-    accessibilityRole: [#tab],
-    accessibilityState: selectedState,
-    accessibilityHint: string,
-    hitSlop: Ui.hitSlop,
-    style: Style.t,
-    onLayout: nativeLayoutEvent => unit,
-    onPress: unit => unit,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module TabPressable = Bindings.NativePressable.Tab
 
 type tabProps = {
   index: int,
@@ -316,10 +291,7 @@ module DraggableScrollView = {
   external make: React.component<props> = "DraggableScrollView"
 }
 
-module TabList = {
-  type props = {accessibilityRole: [#tablist], style: Style.t, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module TabList = Bindings.NativeView.Styled
 
 type tabsProps = {
   groupedReactions?: array<reaction>,

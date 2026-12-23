@@ -1,0 +1,43 @@
+module Text = {
+  type props = {children?: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
+
+module ActivityIndicator = {
+  type props = {accessibilityLabel: string, accessibilityHint: option<string>, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "ActivityIndicator"
+}
+
+module Modal = {
+  type props = {
+    animationType: [#slide],
+    visible: bool,
+    onRequestClose: unit => unit,
+    transparent: bool,
+    statusBarTranslucent: bool,
+    navigationBarTranslucent: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}
+
+module TouchableOpacity = {
+  type props = {
+    testID?: string,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    hitSlop?: NativeEvents.hitSlop,
+    onPress: unit => unit,
+    style: NativeStyle.t,
+    children?: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "TouchableOpacity"
+}
+
+module StyledText = {
+  type props = {style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}

@@ -1,0 +1,31 @@
+module Keyboard = {
+  @module("react-native") @scope("Keyboard") external dismiss: unit => unit = "dismiss"
+  @module("react-native") @scope("Keyboard") external isVisible: unit => bool = "isVisible"
+}
+
+module Platform = {
+  @module("react-native") @scope("Platform") external os: string = "OS"
+  type choices<'a> = {ios: 'a, android: 'a, @as("default") defaultValue: 'a}
+  @module("react-native") @scope("Platform") external select: choices<'a> => 'a = "select"
+}
+
+module LayoutAnimation = {
+  type preset
+
+  @module("react-native") @scope(("LayoutAnimation", "Presets"))
+  external easeInEaseOut: preset = "easeInEaseOut"
+
+  @module("react-native") @scope("LayoutAnimation")
+  external configureNext: preset => unit = "configureNext"
+
+  type springUpdate = {@as("type") kind: [#spring], springDamping: float}
+  type springConfig = {duration: float, update: springUpdate}
+
+  @module("react-native") @scope("LayoutAnimation")
+  external configureNextSpring: springConfig => unit = "configureNext"
+}
+
+module StyleSheet = {
+  // RN StyleSheet.create returns the same named style-record shape.
+  @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
+}

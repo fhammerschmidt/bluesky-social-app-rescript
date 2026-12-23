@@ -12,7 +12,6 @@ type context = {
 type props = {children: React.element}
 type reportTarget = {message: DmLexicon.message, senderProfile: option<Profile.view>}
 type subject = {view: [#message], convoId: string, message: DmLexicon.message}
-type reportParams = {convoId: string, did: string}
 type item = {@as("type") kind: string, message: DmLexicon.message}
 @get external items: Util.convoState => array<item> = "items"
 @get external messageSender: DmLexicon.message => DmLexicon.sender = "sender"
@@ -32,18 +31,6 @@ module ReportDialog = {
 
   @module("#/components/moderation/ReportDialog")
   external make: React.component<props> = "ReportDialog"
-}
-
-module AfterReportDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    currentScreen: [#conversation],
-    params: reportParams,
-    onClose: unit => unit,
-  }
-
-  @module("#/components/dms/AfterReportDialog")
-  external make: React.component<props> = "AfterReportDialog"
 }
 
 module DeletePrompt = {
@@ -105,7 +92,9 @@ let \"MessageOverlays" = (props: props) => {
   let onConfirmDelete = React.useCallback3(() =>
     switch deleteTarget {
     | Null.Value(target) =>
-      ReactionUi.configureNext(ReactionUi.easeInEaseOut)
+      Bindings.NativeApi.LayoutAnimation.configureNext(
+        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+      )
       convo
       ->ReactionUi.deleteMessage(target->Actions.messageId)
       ->ReactionUi.thenDelete(() =>
@@ -165,15 +154,18 @@ let \"MessageOverlays" = (props: props) => {
         />,
         switch afterReportTarget {
         | Null.Value(target) =>
-          <AfterReportDialog
-            control=afterReportControl
-            currentScreen=#conversation
-            params={{
-              convoId: (convo->Actions.activeDetails).view.id,
-              did: (target->messageSender).did,
-            }}
-            onClose={() => setAfterReportTarget(Null.null)}
-          />
+          React.jsx(
+            AfterReportDialog.\"AfterReportDialog",
+            {
+              control: afterReportControl,
+              currentScreen: #conversation,
+              params: {
+                convoId: (convo->Actions.activeDetails).view.id,
+                did: (target->messageSender).did,
+              },
+              onClose: () => setAfterReportTarget(Null.null),
+            },
+          )
         | Null.Null => React.null
         },
         switch reactionsMessage {

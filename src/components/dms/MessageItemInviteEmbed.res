@@ -21,53 +21,16 @@ external isKnownJoinLinkPreview: unknown => bool = "isKnownJoinLinkPreview"
 
 @get external previewCode: unknown => string = "code"
 
-module ChatInviteRoot = {
-  type props = {
-    code: string,
-    initialPreview: unknown,
-    currentConvoId: string,
-    hasFixedHeight: bool,
-    children: React.element,
-  }
-
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Root"
-}
-
-module ChatInviteLoading = {
-  type props = {style: Style.t}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Loading"
-}
-
-module ChatInviteUnavailable = {
-  type props = {style: Style.t}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Unavailable"
-}
-
-module ChatInviteCard = {
-  type props = {size: [#small]}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Card"
-}
-
-module ChatInviteJoin = {
-  @module("#/components/dms/ChatInvite")
-  external make: React.component<dict<unknown>> = "JoinButton"
-}
-
-type inviteStatus = {status: string}
-
-@module("#/components/dms/ChatInvite")
-external useChatInvite: unit => inviteStatus = "useChatInvite"
-
 let \"MessageItemInviteEmbedBody" = (_props: dict<unknown>) => {
-  let {status} = useChatInvite()
+  let {status} = ChatInvite.useChatInvite()
   switch status {
-  | "loading" => <ChatInviteLoading style=Ui.pyLg />
-  | "available" =>
+  | #loading => React.jsx(ChatInvite.\"Loading", {ChatInviteLoading.style: Ui.pyLg})
+  | #available =>
     <>
-      <ChatInviteCard size=#small />
-      {React.jsx(ChatInviteJoin.make, dict{})}
+      {React.jsx(ChatInvite.\"Card", {ChatInviteCard.size: #small})}
+      {React.jsx(ChatInvite.\"JoinButton", ({}: ChatInviteJoinButton.props))}
     </>
-  | _ => <ChatInviteUnavailable style=Ui.pySm />
+  | _ => React.jsx(ChatInvite.\"Unavailable", {ChatInviteUnavailable.style: Ui.pySm})
   }
 }
 
@@ -142,14 +105,16 @@ let \"MessageItemInviteEmbed" = (props: props) => {
           <Animated.View
             style={Style.Array([Ui.pMd, Ui.gapMd, Ui.overflowHidden, radiiStyle, highlightStyle])}
           >
-            <ChatInviteRoot
-              code
-              initialPreview={props.embed.joinLinkPreview}
-              currentConvoId={convo.convo.view.id}
-              hasFixedHeight=false
-            >
-              {React.jsx(\"MessageItemInviteEmbedBody", dict{})}
-            </ChatInviteRoot>
+            {React.jsx(
+              ChatInvite.\"Root",
+              {
+                ChatInviteRoot.code,
+                initialPreview: props.embed.joinLinkPreview,
+                currentConvoId: convo.convo.view.id,
+                hasFixedHeight: false,
+                children: React.jsx(\"MessageItemInviteEmbedBody", dict{}),
+              },
+            )}
           </Animated.View>
         </View>,
       },

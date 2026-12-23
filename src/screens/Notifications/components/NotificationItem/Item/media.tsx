@@ -3,7 +3,7 @@ import {Image} from 'expo-image'
 import {moderatePost} from '@bsky/sdk/moderation'
 import {Trans} from '@lingui/react/macro'
 
-import {parseAltFromGIFDescription} from '#/lib/gif-alt-text'
+import {parseAltFromGIFDescription} from '#/lib/gifDescription'
 import {parseEmbedPlayerFromUrl} from '#/lib/strings/embedPlayer'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'

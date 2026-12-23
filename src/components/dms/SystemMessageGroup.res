@@ -12,23 +12,7 @@ type props = {
   relatedProfiles: GetSystemMessageInfo.relatedProfiles,
 }
 
-type pressableState = {expanded: bool}
-
-module Pressable = {
-  type props = {
-    testID: string,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-    accessibilityState: pressableState,
-    hitSlop: Ui.hitSlop,
-    onPress: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module Pressable = Bindings.NativePressable.Expandable
 
 type rotate = {rotate: string}
 @get external groupItems: GroupSystemMessages.item => array<SystemMessageItem.item> = "items"

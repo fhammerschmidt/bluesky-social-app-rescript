@@ -15,7 +15,7 @@ let \"NewMessagesPill" = (props: props) => {
   let onPressInner = props.onPress
   let t = Ui.useTheme()
   let tap = useHaptics().tap
-  let {bottom: bottomInset} = Animated.useSafeAreaInsets()
+  let {bottom: bottomInset} = Bindings.NativeSafeArea.useInsets()
   let scale = Animated.useSharedValue(1.0)
   let onPressIn = React.useCallback1(() => {
     if !isWeb {

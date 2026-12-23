@@ -62,7 +62,7 @@ module Text = {
 @module("#/alf") external native: Style.t => Style.t = "native"
 @module("#/alf") external web: Style.t => Style.t = "web"
 
-type hitSlop = {top: float, bottom: float, left: float, right: float}
+type hitSlop = Bindings.NativeEvents.hitSlop
 @module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
 type interaction = {hovered: bool, focused: bool, pressed: bool}
 

@@ -1,0 +1,41 @@
+type blob
+@get external blobType: blob => string = "type"
+type transferItem
+type transferItems
+@get external length: transferItems => int = "length"
+@get_index external at: (transferItems, int) => transferItem = ""
+@get external itemType: transferItem => string = "type"
+@send external getAsString: (transferItem, string => promise<unit>) => unit = "getAsString"
+@send external getAsFile: transferItem => Nullable.t<blob> = "getAsFile"
+
+// Native Promise.then preserves the raw JS rejection argument and the exact
+// callback scheduling used by browser Blob data reads.
+@send
+external thenWithRejection: (promise<'a>, 'a => unit, unknown => unit) => promise<unknown> = "then"
+
+@val @scope("console") external logError: unknown => unit = "error"
+
+type domParser
+type document = Dom.document
+@new external makeDomParser: unit => domParser = "DOMParser"
+@send external parseFromString: (domParser, string, string) => document = "parseFromString"
+@get external body: document => Dom.element = "body"
+
+type transfer = {items: transferItems, types: array<string>}
+type dragEvent
+@get @return(nullable) external dataTransfer: dragEvent => option<transfer> = "dataTransfer"
+type clipboardEvent
+@get @return(nullable) external clipboardData: clipboardEvent => option<transfer> = "clipboardData"
+@send external getData: (transfer, string) => string = "getData"
+@send external preventDefault: dragEvent => unit = "preventDefault"
+@val @scope("document") external documentBody: Dom.element = "body"
+
+@send
+external addDragListener: (Dom.element, string, dragEvent => unit) => unit = "addEventListener"
+
+@send
+external removeDragListener: (Dom.element, string, dragEvent => unit) => unit =
+  "removeEventListener"
+
+type currentEvent = {@as("type") kind: string}
+@val @scope("window") external currentEvent: Nullable.t<currentEvent> = "event"

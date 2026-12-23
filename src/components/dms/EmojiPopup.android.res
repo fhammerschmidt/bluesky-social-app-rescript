@@ -5,36 +5,11 @@ module View = Bindings.NativeView
 
 type props = DmEmojiUi.popupProps
 
-module Pressable = {
-  type props = {
-    accessibilityLabel: string,
-    accessibilityHint: string,
-    accessibilityRole: [#button],
-    onPress: unit => unit,
-    children: option<React.element>,
-  }
+module Pressable = Bindings.NativePressable.Accessible
 
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module Modal = Bindings.NativeControls.Modal
 
-module Modal = {
-  type props = {
-    animationType: [#slide],
-    visible: bool,
-    onRequestClose: unit => unit,
-    transparent: bool,
-    statusBarTranslucent: bool,
-    navigationBarTranslucent: bool,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Modal"
-}
-
-module SafeAreaView = {
-  type props = {style: Style.t, children: React.element}
-  @module("react-native-safe-area-context") external make: React.component<props> = "SafeAreaView"
-}
+module SafeAreaView = Bindings.NativeSafeArea
 
 module Button = {
   type props = {

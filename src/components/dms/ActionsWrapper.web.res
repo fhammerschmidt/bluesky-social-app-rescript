@@ -7,24 +7,10 @@ module JsValue = Bindings.JsValue
 module View = Bindings.NativeView
 
 type props = Actions.wrapperProps
-type focusNativeEvent = {relatedTarget: Nullable.t<unknown>}
-type focusEvent = {nativeEvent: focusNativeEvent}
+type focusEvent = Bindings.NativeEvents.focusEvent
 
-module WebView = {
-  type props = {
-    onMouseEnter: unit => unit,
-    onMouseLeave: unit => unit,
-    onFocus: focusEvent => unit,
-    onBlur: unit => unit,
-    style: Style.t,
-    ref: React.ref<Null.t<unknown>>,
-    children: React.element,
-  }
+module WebView = Bindings.NativeView.Interactive
 
-  @module("react-native") external make: React.component<props> = "View"
-}
-
-@module("react-native") external pressable: React.component<dict<unknown>> = "Pressable"
 @module("#/alf") @scope("atoms") external mrXs: Style.t = "mr_xs"
 @module("#/alf") @scope("atoms") external mlXs: Style.t = "ml_xs"
 @module("#/alf") @scope("atoms") external alignStart: Style.t = "align_start"
@@ -35,7 +21,7 @@ let iconTrigger = (trigger: DmEmojiUi.triggerChild, showActions, theme: Ui.theme
   } else {
     let showMenuTrigger = showActions || trigger.control->Actions.isOpen ? 1.0 : 0.0
     React.jsx(
-      pressable,
+      Bindings.NativePressable.raw,
       dict{
         ...trigger.props,
         "style": JsValue.toUnknown(
@@ -71,7 +57,7 @@ let \"ActionsWrapper" = (props: props) => {
   let (showActions, setShowActions) = BadgeUi.useBoolState(false)
   let onMouseEnter = React.useCallback0(() => setShowActions(Value(true)))
   let onMouseLeave = React.useCallback0(() => setShowActions(Value(false)))
-  let onFocus = React.useCallback0(event =>
+  let onFocus = React.useCallback0((event: focusEvent) =>
     if event.nativeEvent.relatedTarget->Nullable.toOption->Option.isSome {
       setShowActions(Value(true))
     }
