@@ -42,7 +42,7 @@ import {
   unstableCacheProfileView,
   useProfilesQuery,
 } from '#/state/queries/profile'
-import {extractFromMe} from '#/state/queries/search-posts-params'
+import {extractFromMe} from '#/state/queries/searchPostsParams'
 import {useSession} from '#/state/session'
 import {
   countActiveFilters,

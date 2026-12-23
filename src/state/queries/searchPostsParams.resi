@@ -1,0 +1,12 @@
+type fromMe = {q: string, fromMe: bool}
+let tokenizeQuery: string => array<string>
+let extractFromMe: string => fromMe
+let appendFromMe: (string, bool) => string
+type extracted = dict<unknown>
+type embeddedKey = [#author | #mentions | #domain | #url | #lang | #since | #until]
+let q: extracted => string
+let readEmbedded: (extracted, embeddedKey) => Nullable.t<string>
+let tag: extracted => Nullable.t<array<string>>
+let extractSearchPostsParams: string => extracted
+type v2Params = dict<unknown>
+let buildSearchPostsV2Filters: (extracted, Nullable.t<SearchParams.filters>) => v2Params

@@ -2,7 +2,7 @@ import {
   extractFromMe,
   extractSearchPostsParams,
   tokenizeQuery,
-} from '#/state/queries/search-posts-params'
+} from '#/state/queries/searchPostsParams'
 import {type SearchFilters} from '#/screens/Search/searchParams'
 
 export type RepliesFilter = 'all' | 'none' | 'only'
