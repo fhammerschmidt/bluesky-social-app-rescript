@@ -10,7 +10,7 @@ type props = {
   showAvatar?: bool,
   avatarSize?: float,
   onOpenAuthor?: unit => unit,
-  style: Bindings.NativeStyle.t,
+  style?: Bindings.NativeStyle.t,
 }
 
 let \"PostMeta": React.component<props>

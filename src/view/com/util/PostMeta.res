@@ -17,7 +17,7 @@ type props = {
   showAvatar?: bool,
   avatarSize?: float,
   onOpenAuthor?: unit => unit,
-  style: Style.t,
+  style?: Style.t,
 }
 
 type queryClient
@@ -229,7 +229,7 @@ let \"PostMeta" = React.component((opts: props) => {
       Ui.pbXs,
       Ui.gapXs,
       Ui.z20,
-      opts.style,
+      opts.style->Option.getOr(Style.Undefined),
     ])}
   >
     {opts.showAvatar->Option.getOr(false)
