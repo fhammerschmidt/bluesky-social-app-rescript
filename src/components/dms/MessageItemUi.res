@@ -70,35 +70,12 @@ let blockedByList = profile =>
   }
 
 @module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
-@module("react-native-reanimated") external withDelay: (float, float) => float = "withDelay"
-type animationBuilder
-@module("react-native-reanimated") external fadeIn: animationBuilder = "FadeIn"
-@module("react-native-reanimated") external fadeOut: animationBuilder = "FadeOut"
-@module("react-native-reanimated") external zoomIn: animationBuilder = "ZoomIn"
-@module("react-native-reanimated") external zoomOut: animationBuilder = "ZoomOut"
-@module("react-native-reanimated") external linearTransition: animationBuilder = "LinearTransition"
-@send external springify: (animationBuilder, float) => animationBuilder = "springify"
-@send external delay: (animationBuilder, float) => animationBuilder = "delay"
+type animationBuilder = Bindings.Reanimated.builder
 @module("#/alf") external nativeAnimation: animationBuilder => option<animationBuilder> = "native"
 
-module AnimatedView = {
-  type props = {
-    style: Style.t,
-    entering?: animationBuilder,
-    exiting?: animationBuilder,
-    layout?: animationBuilder,
-    accessibilityHint?: string,
-    children: React.element,
-  }
+module AnimatedView = Bindings.Reanimated.StyledView
 
-  @module("react-native-reanimated") @scope("default")
-  external make: React.component<props> = "View"
-}
-
-module LayoutConfig = {
-  type props = {skipEntering: bool, skipExiting: bool, children: React.element}
-  @module("react-native-reanimated") external make: React.component<props> = "LayoutAnimationConfig"
-}
+module LayoutConfig = Bindings.Reanimated.LayoutConfig
 
 module Avatar = {
   type props = {

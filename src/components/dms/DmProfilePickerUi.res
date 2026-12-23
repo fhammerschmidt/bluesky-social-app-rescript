@@ -88,13 +88,7 @@ module Checkbox = {
   @module("#/components/forms/Toggle") external make: React.component<dict<unknown>> = "Checkbox"
 }
 
-type scrollView
-type scrollEnd = {animated: bool}
-
-@module("react-native-reanimated")
-external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimatedRef"
-
-@send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"
+type scrollView = Bindings.Reanimated.scrollView
 type scrollEvent = {nativeEvent: {"contentOffset": {"x": float}}}
 type layoutEvent = Bindings.NativeEvents.sizeEvent
 
@@ -112,12 +106,7 @@ module DraggableScrollView = {
   external make: React.component<props> = "DraggableScrollView"
 }
 
-module AnimatedView = {
-  type props = {style: Style.t, onLayout: layoutEvent => unit, children: React.element}
-
-  @module("react-native-reanimated") @scope("default")
-  external make: React.component<props> = "View"
-}
+module AnimatedView = Bindings.Reanimated.LayoutView
 
 module TabButton = {
   type props = {

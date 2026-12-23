@@ -70,7 +70,7 @@ let \"VideoTranscodeBackdrop" = ({uri}: props) => {
   })
   switch thumbnail {
   | Nullable.Value(thumbnail) if V.isTruthy(thumbnail) =>
-    <A.AnimatedView style={Ui.flex1} entering={A.fadeIn}>
+    <A.AnimatedView style={Ui.flex1} entering={Bindings.Reanimated.fadeIn}>
       <Image
         style={Ui.flex1}
         source={thumbnail.uri}

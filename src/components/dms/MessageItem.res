@@ -184,7 +184,7 @@ let \"MessageItem" = (props: props) => {
       highlightSV->Animated.set(
         withSequence(
           withTiming(1.0, {duration: 150.0}),
-          Item.withDelay(400.0, withTiming(0.0, {duration: 450.0})),
+          Animated.withDelay(400.0, withTiming(0.0, {duration: 450.0})),
         ),
       )
     }
@@ -265,8 +265,8 @@ let \"MessageItem" = (props: props) => {
     <Item.LayoutConfig skipEntering=true skipExiting=true>
       {hasReactions
         ? <Item.AnimatedView
-            entering=Item.fadeIn
-            exiting=Item.fadeOut
+            entering=Animated.fadeIn
+            exiting=Animated.fadeOut
             style={Style.Array([
               Ui.absolute,
               Item.stringStyle("top", "100%"),
@@ -318,14 +318,14 @@ let \"MessageItem" = (props: props) => {
                   Item.AnimatedView.make,
                   {
                     entering: ?Item.nativeAnimation(
-                      Item.zoomIn->Item.springify(200.0)->Item.delay(400.0),
+                      Animated.zoomIn->Animated.springify(200.0)->Animated.delay(400.0),
                     ),
                     exiting: ?(
                       groupedReactions->Array.length > 1
-                        ? Item.nativeAnimation(Item.zoomOut->Item.delay(200.0))
+                        ? Item.nativeAnimation(Animated.zoomOut->Animated.delay(200.0))
                         : None
                     ),
-                    layout: ?Item.nativeAnimation(Item.linearTransition->Item.delay(300.0)),
+                    layout: ?Item.nativeAnimation(Animated.linearTransition->Animated.delay(300.0)),
                     style: Style.Array([Item.py2xs]),
                     children: <Ui.Text
                       emoji=true

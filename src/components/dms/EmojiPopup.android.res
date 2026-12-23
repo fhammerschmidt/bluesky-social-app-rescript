@@ -9,10 +9,7 @@ module Pressable = Bindings.NativePressable.Accessible
 
 module Modal = Bindings.NativeControls.Modal
 
-module SafeAreaView = {
-  type props = {style: Style.t, children: React.element}
-  @module("react-native-safe-area-context") external make: React.component<props> = "SafeAreaView"
-}
+module SafeAreaView = Bindings.NativeSafeArea
 
 module Button = {
   type props = {

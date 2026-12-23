@@ -22,11 +22,11 @@ let \"LanguageBtn" = React.component((raw: dict<unknown>) => {
   let nudgePulse = Animated.useSharedValue(0.)
   React.useEffect2(() => {
     if nudgeAt !== 0. {
-      let easing = U.inOut(U.quad)
+      let easing = Animated.inOut(Animated.quad)
       let fadeIn = {Animated.duration: 300., easing}
       let fadeOut = {Animated.duration: 500., easing}
-      nudgePulse->U.setValue(
-        U.withSequence4(
+      nudgePulse->Animated.setValue(
+        Animated.withSequence4(
           Animated.withTimingEasing(1., fadeIn),
           Animated.withTimingEasing(0., fadeOut),
           Animated.withTimingEasing(1., fadeIn),

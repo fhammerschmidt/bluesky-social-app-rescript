@@ -22,8 +22,8 @@ type props = {
 type containerProps = {children: React.element}
 
 let \"ComposerContainer" = (props: containerProps) => {
-  let {bottom: bottomInset} = Animated.useSafeAreaInsets()
-  let {progress} = C.useKeyboardAnimation()
+  let {bottom: bottomInset} = Bindings.NativeSafeArea.useInsets()
+  let {progress} = Bindings.NativeKeyboardController.useAnimation()
   let t = Ui.useTheme()
   let horizontalPadding = MessageComposerLayout.getMessageComposerHorizontalPadding(bottomInset)
   let interpolate = Animated.interpolateWithConfigValue
@@ -227,7 +227,7 @@ let \"MessageComposer" = (props: props) => {
   }, (editable, composerInternalApiRef))
   let blur = C.useNonReactiveCallback(() => withInput(composerInternalApiRef, C.blur))
   let \"IS_ANDROID" = C.isAndroid
-  C.useKeyboardHandler({
+  Bindings.NativeKeyboardController.useHandler({
     onEnd: @directive("'worklet'") evt => {
       if \"IS_ANDROID" && evt.progress == 0.0 {
         Animated.scheduleOnRN(blur)

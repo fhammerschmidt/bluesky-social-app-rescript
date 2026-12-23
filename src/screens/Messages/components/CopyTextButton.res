@@ -5,8 +5,6 @@ module Animation = Bindings.Reanimated
 module JsValue = Bindings.JsValue
 module TextButton = InviteTextButtonUi
 module Lingui = Bindings.Lingui
-@module("react-native-reanimated") external zoomIn: Animation.builderSource = "ZoomIn"
-@module("react-native-reanimated") external fadeOutUp: Animation.builderSource = "FadeOutUp"
 @module("expo-clipboard") external copy: string => promise<unknown> = "setStringAsync"
 
 let \"CopyTextButton" = raw => {
@@ -41,8 +39,8 @@ let \"CopyTextButton" = raw => {
   <View style={Style.Array([Ui.relative])}>
     {hasBeenCopied
       ? <Animation.View
-          entering={zoomIn->Animation.duration(100.)}
-          exiting={fadeOutUp->Animation.duration(2000.)}
+          entering={Animation.zoomIn->Animation.duration(100.)}
+          exiting={Animation.fadeOutUp->Animation.duration(2000.)}
           style={Style.Array([
             Ui.absolute,
             Style.Object(dict{"bottom": JsValue.toUnknown("100%"), "right": JsValue.toUnknown(0.)}),

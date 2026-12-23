@@ -32,16 +32,22 @@ external useDerivedValue: (unit => 'a) => derivedValue<'a> = "useDerivedValue"
 @send external get: sharedValue<'a> => 'a = "get"
 @send external getDerived: derivedValue<'a> => 'a = "get"
 @send external set: (sharedValue<'a>, 'a) => unit = "set"
+@set external setValue: (sharedValue<'a>, 'a) => unit = "value"
 
 @module("react-native-reanimated")
 external useAnimatedStyle: (unit => NativeStyle.t) => NativeStyle.t = "useAnimatedStyle"
 
-type builderSource
 type builder
+type builderSource = builder
 @module("react-native-reanimated") external fadeIn: builderSource = "FadeIn"
 @module("react-native-reanimated") external fadeOut: builderSource = "FadeOut"
 @module("react-native-reanimated") external linearTransition: builderSource = "LinearTransition"
+@module("react-native-reanimated") external zoomIn: builderSource = "ZoomIn"
+@module("react-native-reanimated") external zoomOut: builderSource = "ZoomOut"
+@module("react-native-reanimated") external fadeOutUp: builderSource = "FadeOutUp"
 @send external duration: (builderSource, float) => builder = "duration"
+@send external delay: (builder, float) => builder = "delay"
+@send external springify: (builder, float) => builder = "springify"
 
 type scaleTransform = {scale: float}
 type animationValues = {opacity: float, transform: array<scaleTransform>}
@@ -80,17 +86,17 @@ external createAnimatedPressable: React.component<nativePressableProps> => React
   pressableProps,
 > = "createAnimatedComponent"
 
-type insets = {bottom: float}
-
-@module("react-native-safe-area-context")
-external useSafeAreaInsets: unit => insets = "useSafeAreaInsets"
-
 @module("react-native-worklets") external scheduleOnRN: (unit => unit) => unit = "scheduleOnRN"
 
 type easing
 type easingTimingConfig = {duration: float, easing: easing}
 @module("react-native-reanimated") @scope("Easing") external back: float => easing = "back"
 @module("react-native-reanimated") @scope("Easing") external out: easing => easing = "out"
+@module("react-native-reanimated") @scope("Easing") external quad: easing = "quad"
+@module("react-native-reanimated") @scope("Easing") external inOut: easing => easing = "inOut"
+
+@module("react-native-reanimated")
+external withSequence4: (float, float, float, float) => float = "withSequence"
 
 @module("react-native-reanimated")
 external withTimingEasing: (float, easingTimingConfig) => float = "withTiming"
@@ -105,3 +111,49 @@ type interpolateWithConfigFn = (float, array<float>, array<float>, extrapolation
 external interpolateWithConfigValue: interpolateWithConfigFn = "interpolate"
 
 @module("react-native-reanimated") external extrapolation: extrapolation = "Extrapolation"
+
+// These retain required/optional prop shapes and native evaluation order.
+module StyledView = {
+  type props = {
+    style: NativeStyle.t,
+    entering?: builder,
+    exiting?: builder,
+    layout?: builder,
+    accessibilityHint?: string,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module TransitionView = {
+  type props = {entering: builder, exiting: builder, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module LayoutView = {
+  type props = {
+    style: NativeStyle.t,
+    onLayout: NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module LayoutConfig = {
+  type props = {skipEntering: bool, skipExiting: bool, children: React.element}
+  @module("react-native-reanimated") external make: React.component<props> = "LayoutAnimationConfig"
+}
+
+type scrollView
+type scrollEnd = {animated: bool}
+
+@module("react-native-reanimated")
+external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimatedRef"
+
+@send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"

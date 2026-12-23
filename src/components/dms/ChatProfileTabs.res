@@ -115,13 +115,13 @@ module Tab = {
 
 let \"ChatProfileTabs" = ({?testID, profiles, ?onRemove}: props) => {
   let t = Ui.useTheme()
-  let scrollElRef = U.useAnimatedRef()
+  let scrollElRef = Animation.useAnimatedRef()
   let contentSize = Animation.useSharedValue(0.)
   let scrollX = Animation.useSharedValue(0.)
   React.useEffect2(() => {
     U.requestAnimationFrame(() =>
       switch scrollElRef.current {
-      | Nullable.Value(scrollView) => scrollView->U.scrollToEnd({animated: true})
+      | Nullable.Value(scrollView) => scrollView->Animation.scrollToEnd({animated: true})
       | _ => ()
       }
     )->ignore
