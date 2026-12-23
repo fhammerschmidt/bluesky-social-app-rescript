@@ -15,11 +15,9 @@ import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {app} from '#/lexicons'
-import {
-  advanceVideoProgress,
-  didSkipVideoCompression,
-  videoProgressForPhase,
-} from './videoProgress'
+import {NO_VIDEO} from './ComposerVideoState'
+import {didSkipVideoCompression} from './videoProgress'
+export {createVideoState, NO_VIDEO, videoReducer} from './ComposerVideoState'
 
 type CaptionsTrack = {lang: string; file: File}
 
@@ -57,22 +55,6 @@ export type VideoAction =
       jobStatus: app.bsky.video.defs.JobStatus
       signal: AbortSignal
     }
-
-const noopController = new AbortController()
-noopController.abort()
-
-export const NO_VIDEO = Object.freeze({
-  status: 'idle',
-  progress: 0,
-  abortController: noopController,
-  asset: undefined,
-  video: undefined,
-  jobId: undefined,
-  pendingPublish: undefined,
-  telemetry: undefined,
-  altText: '',
-  captions: [],
-})
 
 export type NoVideoState = typeof NO_VIDEO
 
@@ -146,141 +128,6 @@ type DoneState = {
 
 export type VideoState =
   ErrorState | CompressingState | UploadingState | ProcessingState | DoneState
-
-export function createVideoState(
-  asset: ImagePickerAsset,
-  abortController: AbortController,
-  telemetry: VideoTelemetry,
-): CompressingState {
-  return {
-    status: 'compressing',
-    progress: 0,
-    abortController,
-    asset,
-    telemetry,
-    altText: '',
-    captions: [],
-  }
-}
-
-export function videoReducer(
-  state: VideoState,
-  action: VideoAction,
-): VideoState {
-  if (action.signal.aborted || action.signal !== state.abortController.signal) {
-    // This action is stale and the process that spawned it is no longer relevant.
-    return state
-  }
-  if (action.type === 'to_error') {
-    return {
-      status: 'error',
-      progress: state.progress,
-      abortController: state.abortController,
-      error: action.error,
-      asset: state.asset ?? null,
-      video: state.video ?? null,
-      jobId: state.jobId ?? null,
-      telemetry: state.telemetry,
-      altText: state.altText,
-      captions: state.captions,
-    }
-  } else if (action.type === 'update_progress') {
-    if (state.status === 'compressing' || state.status === 'uploading') {
-      const phase =
-        state.status === 'uploading' && state.compressionSkipped
-          ? 'uploadingWithoutCompression'
-          : state.status
-      return {
-        ...state,
-        progress: advanceVideoProgress(state.progress, phase, action.progress),
-      }
-    }
-  } else if (action.type === 'update_alt_text') {
-    return {
-      ...state,
-      altText: action.altText,
-    }
-  } else if (action.type === 'update_captions') {
-    return {
-      ...state,
-      captions: action.updater(state.captions),
-    }
-  } else if (action.type === 'compressing_to_uploading') {
-    if (state.status === 'compressing') {
-      return {
-        status: 'uploading',
-        progress: videoProgressForPhase(
-          action.compressionSkipped
-            ? 'uploadingWithoutCompression'
-            : 'uploading',
-          0,
-        ),
-        compressionSkipped: action.compressionSkipped,
-        abortController: state.abortController,
-        asset: state.asset,
-        video: action.video,
-        telemetry: state.telemetry,
-        altText: state.altText,
-        captions: state.captions,
-      }
-    }
-    return state
-  } else if (action.type === 'uploading_to_processing') {
-    if (state.status === 'uploading') {
-      return {
-        status: 'processing',
-        progress: videoProgressForPhase('processing', 0),
-        abortController: state.abortController,
-        asset: state.asset,
-        video: state.video,
-        jobId: action.jobId,
-        jobStatus: null,
-        telemetry: state.telemetry,
-        altText: state.altText,
-        captions: state.captions,
-      }
-    }
-  } else if (action.type === 'update_job_status') {
-    if (state.status === 'processing') {
-      return {
-        ...state,
-        jobStatus: action.jobStatus,
-        progress:
-          action.jobStatus.progress !== undefined
-            ? advanceVideoProgress(
-                state.progress,
-                'processing',
-                action.jobStatus.progress / 100,
-              )
-            : state.progress,
-      }
-    }
-  } else if (action.type === 'to_done') {
-    if (state.status === 'processing') {
-      return {
-        status: 'done',
-        progress: 1,
-        abortController: state.abortController,
-        asset: state.asset,
-        video: state.video,
-        pendingPublish: {
-          blobRef: action.blobRef,
-        },
-        telemetry: state.telemetry,
-        altText: state.altText,
-        captions: state.captions,
-      }
-    }
-  }
-  console.error(
-    'Unexpected video action (' +
-      action.type +
-      ') while in ' +
-      state.status +
-      ' state',
-  )
-  return state
-}
 
 function trunc2dp(num: number) {
   return Math.trunc(num * 100) / 100
