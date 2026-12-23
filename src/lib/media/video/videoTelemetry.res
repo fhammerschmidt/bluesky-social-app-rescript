@@ -36,13 +36,7 @@ let errorMessage = e =>
   | _ => toString(e)
   }->String.slice(~start=0, ~end=256)
 
-type asset = {
-  mimeType: Nullable.t<string>,
-  fileSize: Nullable.t<float>,
-  duration: Nullable.t<float>,
-  width: Nullable.t<float>,
-  height: Nullable.t<float>,
-}
+type asset = Bindings.ExpoImagePicker.asset
 
 type metadata = {
   mimeType: string,
@@ -251,11 +245,11 @@ let createVideoTelemetry = (options: options): telemetry => {
       {
         uploadId,
         engine,
-        sourceMime: asset.mimeType->Nullable.getOr("unknown"),
-        bytes: asset.fileSize->Nullable.getOr(0.0),
-        duration: asset.duration->Nullable.getOr(0.0),
-        width: asset.width->Nullable.getOr(0.0),
-        height: asset.height->Nullable.getOr(0.0),
+        sourceMime: asset->Bindings.ExpoImagePicker.mimeType->Nullable.getOr("unknown"),
+        bytes: asset->Bindings.ExpoImagePicker.fileSize->Nullable.getOr(0.0),
+        duration: asset->Bindings.ExpoImagePicker.duration->Nullable.getOr(0.0),
+        width: asset->Bindings.ExpoImagePicker.nullableWidth->Nullable.getOr(0.0),
+        height: asset->Bindings.ExpoImagePicker.nullableHeight->Nullable.getOr(0.0),
       }: parentAttributes
     ),
   })
@@ -329,11 +323,11 @@ let createVideoTelemetry = (options: options): telemetry => {
           {
             uploadId,
             engine,
-            sourceMimeType: asset.mimeType,
-            sourceBytes: asset.fileSize,
-            sourceDurationMs: asset.duration->Nullable.toOption,
-            sourceWidth: asset.width,
-            sourceHeight: asset.height,
+            sourceMimeType: asset->Bindings.ExpoImagePicker.mimeType,
+            sourceBytes: asset->Bindings.ExpoImagePicker.fileSize,
+            sourceDurationMs: asset->Bindings.ExpoImagePicker.duration->Nullable.toOption,
+            sourceWidth: asset->Bindings.ExpoImagePicker.nullableWidth,
+            sourceHeight: asset->Bindings.ExpoImagePicker.nullableHeight,
           }: pickedPayload
         ),
       )
@@ -342,7 +336,13 @@ let createVideoTelemetry = (options: options): telemetry => {
       enterPhase(#compress, "video.compress")
       metric(
         #"video:upload:compressStarted",
-        ({uploadId, engine, sourceBytes: asset.fileSize}: compressStartedPayload),
+        (
+          {
+            uploadId,
+            engine,
+            sourceBytes: asset->Bindings.ExpoImagePicker.fileSize,
+          }: compressStartedPayload
+        ),
       )
     },
     probed: metadata => {
@@ -391,7 +391,7 @@ let createVideoTelemetry = (options: options): telemetry => {
           {
             uploadId,
             engine,
-            bytesIn: asset.fileSize,
+            bytesIn: asset->Bindings.ExpoImagePicker.fileSize,
             bytesOut: video.size,
             outputMimeType: video.mimeType,
             elapsedMs: Date.now() -. phaseStartedAt.contents,

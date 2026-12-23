@@ -12,3 +12,6 @@ type asset = dict<unknown>
 
 @get external width: asset => float = "width"
 @get external height: asset => float = "height"
+@get external nullableWidth: asset => Nullable.t<float> = "width"
+@get external nullableHeight: asset => Nullable.t<float> = "height"
+@get external requiredDuration: asset => float = "duration"
