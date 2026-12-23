@@ -4,6 +4,11 @@ import {
   tokenizeQuery,
 } from '#/state/queries/searchPostsParams'
 import {
+  makeFilter,
+  parseAdvancedSearch,
+  serializeAdvancedSearch,
+} from '#/screens/Search/components/AdvancedSearchDialog/advancedSearchUtils'
+import {
   definedFilterParams,
   filtersToApiParams,
   filtersToRouteParams,
@@ -94,4 +99,70 @@ test('v2 filter merge preserves explicit scalar short-circuit, list union and ma
       '{"q":"cat","filters":{"author":"alice","tag":"undefined","media":true}}',
     ),
   ).toStrictEqual({q: 'cat', filters: {author: 'alice'}})
+})
+
+test('advanced dialog preserves row identity, include/exclude order, and structured Me promotion', () => {
+  const before = makeFilter('tags')
+  const parsed = parseAdvancedSearch('from:me from:@alice #cat "x y" -word', {
+    author: 'bob',
+    excludeAuthor: 'charlie',
+    tag: 'cat dog',
+    following: 'true',
+    since: '2026-99-99',
+  })
+  expect(parsed).toMatchObject({
+    query: '',
+    exactPhrase: 'x y',
+    negatedWords: 'word',
+    following: 'me',
+    since: '',
+  })
+  expect(
+    parsed.filters.map(({field, mode, value}) => ({field, mode, value})),
+  ).toEqual([
+    {field: 'authors', mode: 'include', value: 'bob alice '},
+    {field: 'authors', mode: 'exclude', value: 'charlie '},
+    {field: 'tags', mode: 'include', value: 'cat dog'},
+  ])
+  const base = Number(before.id.slice('filter-'.length))
+  expect(parsed.filters.map(x => x.id)).toEqual(
+    [1, 2, 3].map(n => `filter-${base + n}`),
+  )
+  expect(makeFilter('urls').id).toBe(`filter-${base + 4}`)
+})
+
+test('advanced submit strips just one marker, merges rows by first insertion order, and prefers explicit Following', () => {
+  const submitted = serializeAdvancedSearch({
+    query: 'from:me cats',
+    exactPhrase: '"inner"',
+    negatedWords: '--one -"two words"',
+    language: 'en',
+    replies: 'all',
+    media: 'all',
+    following: 'following',
+    dateSince: '',
+    dateSinceActive: false,
+    dateUntil: '',
+    dateUntilActive: false,
+    filters: [
+      makeFilter('tags', '#cat cat #dog'),
+      makeFilter('authors', '@@alice @alice @@alice', 'exclude'),
+      makeFilter('tags', '#dog #bird'),
+    ],
+  })
+  expect(submitted).toStrictEqual({
+    q: 'cats "inner" -one -"two words"',
+    filters: {
+      tag: 'cat dog bird',
+      excludeAuthor: '@alice alice',
+      lang: 'en',
+      following: 'true',
+    },
+  })
+  expect(Object.keys(submitted.filters)).toEqual([
+    'tag',
+    'excludeAuthor',
+    'lang',
+    'following',
+  ])
 })

@@ -4,7 +4,7 @@ import {
   makeFilter,
   parseAdvancedSearch,
   serializeAdvancedSearch,
-} from '#/screens/Search/components/AdvancedSearchDialog/utils'
+} from '#/screens/Search/components/AdvancedSearchDialog/advancedSearchUtils'
 import {type SearchFilters} from '#/screens/Search/searchParams'
 
 const emptySerializeState = {

@@ -7,7 +7,7 @@ import {
   ChevronTopBottom_Stroke2_Corner0_Rounded as ChevronUpDownIcon,
 } from '#/components/icons/SvgIconChevron'
 import * as Menu from '#/components/Menu'
-import {type FromFilter} from './utils'
+import {type FromFilter} from './advancedSearchUtils'
 
 export function FromDropdown({
   value,
