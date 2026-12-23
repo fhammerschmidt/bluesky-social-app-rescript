@@ -25,3 +25,9 @@ external useStringState: string => (string, string => unit) = "useState"
 
 @module("react")
 external useVariantState: ([> ] as 'a) => ('a, 'a => unit) = "useState"
+
+@module("react")
+external useLazyIntState: (unit => int) => (int, int => unit) = "useState"
+
+@module("react")
+external useFloatState: float => (float, float => unit) = "useState"

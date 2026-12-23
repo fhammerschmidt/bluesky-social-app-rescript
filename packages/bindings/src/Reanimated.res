@@ -215,3 +215,21 @@ module ScrollView = {
 type scrollPosition = {y: float, animated: bool}
 @send external scrollToOffset: (scrollView, scrollPosition) => unit = "scrollTo"
 @send external getScrollableNode: scrollView => Nullable.t<Dom.element> = "getScrollableNode"
+
+@module("react-native-reanimated") external fadeOutDown: builderSource = "FadeOutDown"
+@module("react-native-reanimated") @scope("Easing") external cubic: easing = "cubic"
+@send external easeBuilder: (builderSource, easing) => builder = "easing"
+
+module ModalTransitionView = {
+  type props = {
+    entering: option<builder>,
+    exiting: option<builder>,
+    style: NativeStyle.t,
+    accessibilityViewIsModal: bool,
+    accessibilityRole: [#list],
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
