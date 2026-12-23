@@ -32,3 +32,8 @@ external fromArray: array<node> => fragment = "fromArray"
 
 @module("@tiptap/pm/model") @scope("Slice") external maxOpen: fragment => slice = "maxOpen"
 @send external textBetween: (node, int, int, string) => string = "textBetween"
+
+@get external isText: node => bool = "isText"
+@get @return(nullable) external nodeText: node => option<string> = "text"
+@get external textContent: node => string = "textContent"
+@send external descendants: (node, (node, int) => unit) => unit = "descendants"
