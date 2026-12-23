@@ -26,7 +26,7 @@ import {createComposerImage} from '#/state/gallery'
 import {type ChatInvitePreview} from '#/state/queries/join-links'
 import {type Gif} from '#/features/gifPicker/types'
 import {app, chat, com} from '#/lexicons'
-import {createGIFDescription} from '../gif-alt-text'
+import {createGIFDescription} from '../gifDescription'
 
 type ResolvedExternalLink = {
   type: 'external'
