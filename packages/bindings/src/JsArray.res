@@ -3,3 +3,6 @@
 
 type count = {length: float}
 @val @scope("Array") external fromLength: count => array<unknown> = "from"
+
+// The JS comparator may return Infinity or NaN; retain native sort semantics.
+@send external sort: (array<'a>, ('a, 'a) => float) => array<'a> = "sort"

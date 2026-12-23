@@ -11,3 +11,6 @@ type ui
 @get @return(nullable) external displayName: view => option<string> = "displayName"
 type associated = {labeler: Nullable.t<bool>}
 @get @return(nullable) external associated: view => option<associated> = "associated"
+
+type viewer = {following: Nullable.t<string>}
+@get external viewer: view => Nullable.t<viewer> = "viewer"

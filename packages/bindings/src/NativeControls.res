@@ -55,6 +55,8 @@ module ScrollView = {
     bounces?: bool,
     keyboardShouldPersistTaps?: [#always | #handled | #never],
     showsHorizontalScrollIndicator?: bool,
+    decelerationRate?: [#fast | #normal],
+    snapToInterval?: float,
     children: React.element,
   }
 
