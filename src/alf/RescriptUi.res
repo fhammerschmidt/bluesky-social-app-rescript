@@ -154,3 +154,5 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external mtXs: Style.t = "mt_xs"
 @module("#/alf") @scope("atoms") external flexRowReverse: Style.t = "flex_row_reverse"
 @module("#/alf") @scope("atoms") external justifyStart: Style.t = "justify_start"
+@module("#/alf") @scope("atoms") external pxMd: Style.t = "px_md"
+@module("#/alf") @scope("atoms") external mtMd: Style.t = "mt_md"
