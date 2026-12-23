@@ -88,7 +88,7 @@ module Body = {
       setRawSearch("")
       setActiveCategory("trending")
       switch textInputRef.current {
-      | Nullable.Value(input) => input->A.focus
+      | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
       | _ => ()
       }
     }

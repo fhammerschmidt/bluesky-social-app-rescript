@@ -61,10 +61,7 @@ module SkeletonText = {
   @module("#/components/Skeleton") external make: React.component<props> = "Text"
 }
 
-module Spacer = {
-  type props = {style: Style.t, @as("aria-hidden") ariaHidden: bool, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module Spacer = Bindings.NativeView.AriaHidden
 
 type requester = {requestedAt: Nullable.t<string>}
 

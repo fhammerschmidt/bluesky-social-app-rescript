@@ -11,17 +11,7 @@ module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external myMd: Style.t = "my_md"
 @module("#/alf") @scope("atoms") external flexColReverse: Style.t = "flex_col_reverse"
 
-module FooterPressable = {
-  type props = {
-    accessibilityRole: [#button],
-    hitSlop: RescriptUi.hitSlop,
-    style: Style.t,
-    onPress: unit => unit,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module FooterPressable = Bindings.NativePressable
 
 type leaveOptions = {onSuccess: unit => unit, onError: unknown => unit}
 type mutation = {mutate: unit => unit}

@@ -338,7 +338,7 @@ let \"MessageComposer" = (props: props) => {
                 <C.EmojiTrigger label={l(Lingui.msg({message: "Open emoji picker"}))}>
                   {({props: triggerProps, state, control}) =>
                     React.jsx(
-                      C.rawPressable,
+                      Bindings.NativePressable.raw,
                       dict{
                         ...triggerProps,
                         "style": JsValue.toUnknown(

@@ -1,0 +1,86 @@
+module E = NativeEvents
+
+type props = {
+  accessibilityRole: [#button],
+  accessibilityLabel?: string,
+  accessibilityHint?: string,
+  hitSlop?: E.hitSlop,
+  style: NativeStyle.t,
+  onPress: unit => unit,
+  children: React.element,
+}
+
+@module("react-native") external make: React.component<props> = "Pressable"
+
+// Preserve native prop evaluation order for the different event/state shapes.
+module Web = {
+  type props = {
+    accessibilityRole: [#button],
+    role: [#button],
+    onPress: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+module Tab = {
+  type props = {
+    accessibilityRole: [#tab],
+    accessibilityState: E.accessibilityState,
+    accessibilityHint: string,
+    hitSlop: E.hitSlop,
+    style: NativeStyle.t,
+    onLayout: E.layoutEvent => unit,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+module Expandable = {
+  type props = {
+    testID: string,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityState: E.accessibilityState,
+    hitSlop: E.hitSlop,
+    onPress: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+// These existing call sites explicitly forward undefined rather than omitting
+// the optional JS values; keep the distinction in the component signature.
+module OptionalAction = {
+  type props = {
+    accessible: bool,
+    accessibilityLabel: string,
+    accessibilityHint: option<string>,
+    style: NativeStyle.t,
+    onPress: option<unit => unit>,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+module Accessible = {
+  type props = {
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityRole: [#button],
+    onPress: unit => unit,
+    children: option<React.element>,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+@module("react-native") external raw: React.component<dict<unknown>> = "Pressable"

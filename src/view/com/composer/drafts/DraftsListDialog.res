@@ -80,7 +80,7 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
     None
   }, (onDraftListOpen, isDataReady, draftCount, ax))
   let handleSelectDraft = React.useCallback2(summary => {
-    ComposerSettingsUi.keyboardDismiss()
+    Bindings.NativeApi.Keyboard.dismiss()
     control->BadgeUi.closeThen(() => onSelectDraft(summary))
   }, (control, onSelectDraft))
   let handleDeleteDraft = React.useCallback2((summary: D.summary) => {

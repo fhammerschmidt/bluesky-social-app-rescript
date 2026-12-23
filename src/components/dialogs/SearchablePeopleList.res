@@ -123,7 +123,7 @@ let \"SearchablePeopleList" = (
     if A.isWeb {
       A.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->A.focus
+        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
         | _ => ()
         }
       )->ignore
@@ -132,7 +132,7 @@ let \"SearchablePeopleList" = (
   })
   let listHeader = U.useMemo7(() =>
     <U.LayoutView
-      onLayout={e => setHeaderHeight(e.nativeEvent["layout"]["height"])}
+      onLayout={e => setHeaderHeight(e.nativeEvent["layout"].height)}
       style={Style.Array([
         Ui.relative,
         Ui.web(A.ptLg),

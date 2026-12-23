@@ -25,14 +25,6 @@ external useConvoActive: unit => Util.convoState = "useConvoActive"
 
 @get external relatedProfiles: Util.convoState => Util.relatedProfiles = "relatedProfiles"
 
-type layoutPreset
-
-@module("react-native") @scope(("LayoutAnimation", "Presets"))
-external easeInEaseOut: layoutPreset = "easeInEaseOut"
-
-@module("react-native") @scope("LayoutAnimation")
-external configureNext: layoutPreset => unit = "configureNext"
-
 module Button = {
   type props = {
     label: string,

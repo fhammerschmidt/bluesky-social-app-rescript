@@ -16,7 +16,9 @@ let \"MessageInputReplyInner" = (props: replyProps) => {
   let getReplyPreviewText = ReplyPreview.useReplyPreviewText()
   let {text, subtle} = getReplyPreviewText(props.replyTo)
   let onRemove = () => {
-    Composer.configureNext(Composer.easeInEaseOut)
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
     clearReply()
   }
   let displayName = switch convo

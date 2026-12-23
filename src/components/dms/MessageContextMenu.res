@@ -16,7 +16,6 @@ external useGoogleTranslate: unit => (string, string) => promise<unit> = "useGoo
 
 @get external facets: DmLexicon.message => option<array<Bindings.RichText.facet>> = "facets"
 @module("expo-clipboard") external setStringAsync: string => promise<unknown> = "setStringAsync"
-@module("react-native") @scope("Platform") external os: string = "OS"
 @get external groupChatsDisable: PostUi.features => string = "GroupChatsDisable"
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @get external nullableHandle: Profile.view => Nullable.t<string> = "handle"
@@ -115,7 +114,7 @@ let \"MessageContextMenu" = (props: props) => {
     ax->PostUi.metric(
       "translate",
       dict{
-        "os": JsValue.toUnknown(os),
+        "os": JsValue.toUnknown(Bindings.NativeApi.Platform.os),
         "possibleSourceLanguages": JsValue.toUnknown([]),
         "expectedTargetLanguage": JsValue.toUnknown(langPrefs.primaryLanguage),
         "textLength": JsValue.toUnknown(message.text->String.length),

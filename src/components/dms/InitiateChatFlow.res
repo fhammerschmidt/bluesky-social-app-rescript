@@ -96,7 +96,10 @@ let \"InitiateChatFlow" = (
     }) || isLoadingGroups
   let newGroupChatTitle = l(Lingui.msg({message: "New group chat"}))
   let groupNameTitle = l(Lingui.msg({message: "Group name"}))
-  let animate = () => DmReactionUi.configureNext(DmReactionUi.easeInEaseOut)
+  let animate = () =>
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
   let onRemoveDid = React.useCallback2(did => {
     animate()
     dispatch(S.removeDid(state, did))
@@ -223,7 +226,7 @@ let \"InitiateChatFlow" = (
     if A.isWeb {
       A.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->A.focus
+        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
         | _ => ()
         }
       )->ignore
@@ -255,7 +258,7 @@ let \"InitiateChatFlow" = (
   }
   let showChatProfileTabs = chatState == S.NewGroupChat && groupChatProfiles->Array.length > 0
   let listHeader = U.useMemo21(() =>
-    <A.LayoutView onLayout={e => setHeaderHeight(e.nativeEvent["layout"]["height"])}>
+    <A.LayoutView onLayout={e => setHeaderHeight(e.nativeEvent["layout"].height)}>
       <View
         style={Style.Array([
           Ui.relative,
@@ -485,7 +488,7 @@ let \"InitiateChatFlow" = (
       scrollIndicatorInsets={{top: headerHeight, bottom: footerHeight}}
       keyboardDismissMode=#"on-drag"
       footer={A.isWeb && chatState != S.NewChat
-        ? <A.FlatListFooter onLayout={e => setFooterHeight(e.nativeEvent["layout"]["height"])}>
+        ? <A.FlatListFooter onLayout={e => setFooterHeight(e.nativeEvent["layout"].height)}>
             <View
               style={Style.Array([Ui.flexRow, Ui.alignCenter, InviteTextButtonUi.justifyBetween])}
             >

@@ -17,8 +17,7 @@ type action =
   | @as("embed_remove_image") RemoveImage({image: image})
 
 type props = {images: array<image>, dispatch: action => unit}
-type dimensions = {width: float, height: float}
-type layoutEvent = {nativeEvent: {"layout": dimensions}}
+type dimensions = Bindings.NativeEvents.size
 
 @module("react")
 external useLayoutState: unit => (option<dimensions>, dimensions => unit) = "useState"
@@ -31,10 +30,6 @@ external useWebMediaQueries: unit => mobile = "useWebMediaQueries"
 
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isNative: bool = "IS_NATIVE"
-@module("react-native") @scope("Platform") external platform: string = "OS"
-@module("react-native") @scope("Keyboard") external dismiss: unit => unit = "dismiss"
-type viewNode
-@module("react-native") external findNodeHandle: viewNode => Nullable.t<float> = "findNodeHandle"
 @module("#/state/gallery") external cropImage: image => promise<image> = "cropImage"
 @send external thenSync: (promise<image>, image => unit) => promise<unit> = "then"
 @get external white: Ui.palette => string = "white"
@@ -53,9 +48,7 @@ type styles = {
   altTextHiddenRegion: Style.t,
 }
 
-@module("react-native") @scope("StyleSheet") external createStyles: styles => styles = "create"
-
-let styles = createStyles({
+let styles = Bindings.NativeApi.StyleSheet.create({
   gallery: styleObject(
     dict{
       "flex": V.toUnknown(1.),
@@ -109,41 +102,13 @@ let styles = createStyles({
   ),
 })
 
-module LayoutView = {
-  type props = {onLayout: layoutEvent => unit, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module LayoutView = Bindings.NativeView.Layout
 
-module GalleryView = {
-  type props = {testID: string, style: Style.t, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module GalleryView = Bindings.NativeView.Styled
 
-module ItemView = {
-  type props = {
-    ref: Nullable.t<viewNode> => unit,
-    collapsable: bool,
-    style: Style.t,
-    renderToHardwareTextureAndroid: bool,
-    children: React.element,
-  }
+module ItemView = Bindings.NativeView.Measured
 
-  @module("react-native") external make: React.component<props> = "View"
-}
-
-module Touchable = {
-  type props = {
-    testID?: string,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-    onPress: unit => unit,
-    style: Style.t,
-    children?: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "TouchableOpacity"
-}
+module Touchable = Bindings.NativeControls.TouchableOpacity
 
 module AccessibleText = {
   type props = {style: Style.t, accessible: bool, children: React.element}
@@ -199,7 +164,7 @@ module Item = {
       // iOS fluid transition needs the actual native source view's tag.
       switch node {
       | Nullable.Value(node) if isIos && V.isTruthy(node) =>
-        switch findNodeHandle(node) {
+        switch Bindings.NativeView.findNodeHandle(node) {
         | Nullable.Value(tag) => setAltBtnViewTag(tag)
         | _ => ()
         }
@@ -207,7 +172,10 @@ module Item = {
       }
     }
     let onImageEdit = () => {
-      ax->PostUi.metric("composer:image:edit", dict{"platform": V.toUnknown(platform)})
+      ax->PostUi.metric(
+        "composer:image:edit",
+        dict{"platform": V.toUnknown(Bindings.NativeApi.Platform.os)},
+      )
       if isNative {
         cropImage(image)->thenSync(next => onChange(next))->ignore
       } else {
@@ -215,7 +183,7 @@ module Item = {
       }
     }
     let onAltTextEdit = () => {
-      dismiss()
+      Bindings.NativeApi.Keyboard.dismiss()
       altTextControl->BadgeUi.openDialog
     }
     <ItemView ref=altBtnRef collapsable=false style=imageStyle renderToHardwareTextureAndroid=true>
@@ -293,7 +261,7 @@ module Item = {
 
 type layoutStyles = {altTextControlStyle: Style.t, imageControlsStyle: Style.t, imageStyle: Style.t}
 
-let layoutStyles = (count, containerInfo, isMobile) => {
+let layoutStyles = (count, containerInfo: dimensions, isMobile) => {
   let columns = Math.min(Int.toFloat(count), 4.)
   let side = count == 1 ? 250. : (containerInfo.width -. imageGap *. (columns -. 1.)) /. columns
   let overflow = isMobile && count > 2
@@ -361,7 +329,7 @@ module Inner = {
 
 let \"Gallery" = (props: props) => {
   let (containerInfo, setContainerInfo) = useLayoutState()
-  let onLayout = evt => {
+  let onLayout = (evt: Bindings.NativeEvents.sizeEvent) => {
     let {width, height} = evt.nativeEvent["layout"]
     setContainerInfo({width, height})
   }

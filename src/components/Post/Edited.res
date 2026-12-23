@@ -18,18 +18,7 @@ let makeEditHistoryLink = post =>
     ["post", post.uri->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.rkey, "edit-history"],
   )
 
-module TooltipView = {
-  type props = {
-    accessible?: bool,
-    accessibilityLabel?: string,
-    accessibilityHint?: string,
-    dataSet: option<{"tooltip": string}>,
-    style?: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "View"
-}
+module TooltipView = Bindings.NativeView.Tooltip
 
 let pencil = (~width, ~fill, ~hidden=false, ()) => {
   let props = dict{"width": JsValue.toUnknown(width), "fill": JsValue.toUnknown(fill)}

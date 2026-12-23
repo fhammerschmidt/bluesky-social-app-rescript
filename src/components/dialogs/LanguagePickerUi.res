@@ -53,13 +53,9 @@ external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 
 @val external stringify: unknown => string = "String"
 
-type layout = {height: float}
-type event = {nativeEvent: {"layout": layout}}
+type event = Bindings.NativeEvents.sizeEvent
 
-module View = {
-  type props = {style?: Style.t, onLayout?: event => unit, children?: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module View = Bindings.NativeView
 
 module Text = {
   type props = {

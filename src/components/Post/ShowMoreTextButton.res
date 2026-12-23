@@ -4,13 +4,6 @@ module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 
 type props = {onPress: Ui.gestureEvent => unit, style: Style.t}
-type animationConfig
-
-@module("react-native") @scope(("LayoutAnimation", "Presets"))
-external easeInEaseOut: animationConfig = "easeInEaseOut"
-
-@module("react-native") @scope("LayoutAnimation")
-external configureNext: animationConfig => unit = "configureNext"
 
 type flattened = dict<unknown>
 @module("#/alf") external flatten: Style.t => flattened = "flatten"
@@ -22,7 +15,9 @@ let \"ShowMoreTextButton" = React.component((props: props) => {
   let onPressProp = props.onPress
   let style = props.style
   let onPress = React.useCallback1(event => {
-    configureNext(easeInEaseOut)
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
     onPressProp(event)
   }, [onPressProp])
   let textStyle = React.useMemo1(

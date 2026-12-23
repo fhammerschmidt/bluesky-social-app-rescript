@@ -225,10 +225,11 @@ external withActiveSpan: (span, unit => span) => span = "withActiveSpan"
 
 @send external endSpan: span => unit = "end"
 @send external setOutcome: (span, string, outcome) => unit = "setAttribute"
-@module("react-native") @scope("Platform") external platformOS: string = "OS"
 
 let compressEngine =
-  platformOS === "web" ? "web:mediabunny@1.66.5" : "native:@bsky.app/video-compressor@0.3.3"
+  Bindings.NativeApi.Platform.os === "web"
+    ? "web:mediabunny@1.66.5"
+    : "native:@bsky.app/video-compressor@0.3.3"
 
 let createVideoTelemetry = (options: options): telemetry => {
   let asset = options.asset

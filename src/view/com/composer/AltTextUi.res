@@ -123,20 +123,7 @@ module Admonition = {
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
 }
 
-module Touchable = {
-  type props = {
-    testID: string,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-    hitSlop: Ui.hitSlop,
-    onPress: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "TouchableOpacity"
-}
+module Touchable = Bindings.NativeControls.TouchableOpacity
 
 module GifEmbed = {
   type props = {

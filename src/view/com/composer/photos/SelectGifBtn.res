@@ -4,7 +4,6 @@ module Style = Bindings.NativeStyle
 module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 type props = {onClose?: unit => unit, onSelectGif: Types.gif => unit, disabled?: bool}
-@module("react-native") @scope("Keyboard") external dismiss: unit => unit = "dismiss"
 
 module Button = {
   type props = {
@@ -32,7 +31,7 @@ let \"SelectGifBtn" = ({?onClose, onSelectGif, ?disabled}: props) => {
   let t = Ui.useTheme()
   let onPressSelectGif = React.useCallback2(() => {
     ax->PostUi.metric("composer:gif:open", dict{})
-    dismiss()
+    Bindings.NativeApi.Keyboard.dismiss()
     control->BadgeUi.openDialog
   }, (ax, control))
   <>

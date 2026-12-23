@@ -18,9 +18,6 @@ type props = {
   ref?: listRef,
 }
 
-type dimensions = {height: float}
-@module("react-native") external useWindowDimensions: unit => dimensions = "useWindowDimensions"
-@module("react-native") @scope("Platform") external platform: string = "OS"
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 @module("#/alf") @scope("atoms") external pxXl: Style.t = "px_xl"
 @module("#/alf") @scope("atoms") external pb0: Style.t = "pb_0"
@@ -62,7 +59,7 @@ let impl = (
   ref,
 ) => {
   let {gtMobile} = Lists.useBreakpoints()
-  let {height} = useWindowDimensions()
+  let {height} = Bindings.NativeDimensions.useWindowDimensions()
   let numColumns = gtMobile ? 3 : 2
   let columns = Types.distributeIntoColumns(items, numColumns)
   let data = hasData ? [columns] : []
@@ -106,7 +103,7 @@ let impl = (
     stickyHeaderIndices={[0]}
     onEndReached
     onEndReachedThreshold=1.
-    keyboardDismissMode={platform == "web" ? #none : #"on-drag"}
+    keyboardDismissMode={Bindings.NativeApi.Platform.os == "web" ? #none : #"on-drag"}
     listFooterComponent={hasData
       ? Some(
           React.jsx(

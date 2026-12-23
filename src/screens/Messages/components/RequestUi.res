@@ -136,18 +136,6 @@ module GlassView = {
   @module("#/components/GlassView") external make: React.component<props> = "GlassView"
 }
 
-module Pressable = {
-  type props = {
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-    hitSlop: RescriptUi.hitSlop,
-    style: Style.t,
-    onPress: unit => unit,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module Pressable = Bindings.NativePressable
 
 @module("#/alf") @scope("atoms") external z50: Style.t = "z_50"

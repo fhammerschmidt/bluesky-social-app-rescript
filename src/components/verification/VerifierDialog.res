@@ -22,10 +22,7 @@ module Image = {
   @module("expo-image") external make: React.component<props> = "Image"
 }
 
-module RNText = {
-  type props = {children?: React.element}
-  @module("react-native") external make: React.component<props> = "Text"
-}
+module RNText = Bindings.NativeControls.Text
 
 let \"Inner" = React.component((props: V.props) => {
   let t = Ui.useTheme()

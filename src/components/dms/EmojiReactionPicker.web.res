@@ -46,17 +46,7 @@ module PickerButtonItem = {
   @module("@radix-ui/react-dropdown-menu") external make: React.component<props> = "Item"
 }
 
-module Pressable = {
-  type props = {
-    accessibilityRole: [#button],
-    role: [#button],
-    onPress: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module Pressable = Bindings.NativePressable.Web
 
 @module("#/alf") external flatten: Style.t => Style.t = "flatten"
 let number = n => JsValue.toUnknown(n)

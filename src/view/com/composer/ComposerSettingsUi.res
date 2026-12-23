@@ -1,7 +1,5 @@
 module Ui = RescriptUi
 module Style = Bindings.NativeStyle
-@module("react-native") @scope("Keyboard") external keyboardIsVisible: unit => bool = "isVisible"
-@module("react-native") @scope("Keyboard") external keyboardDismiss: unit => unit = "dismiss"
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
