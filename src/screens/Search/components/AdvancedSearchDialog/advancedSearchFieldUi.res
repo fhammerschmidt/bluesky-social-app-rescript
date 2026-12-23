@@ -74,3 +74,33 @@ let clearButton = (~label, ~onClear, ~right) =>
       <ButtonIcon icon={SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"} />
     </Button>
   </View>
+
+type textProps = {
+  label: string,
+  value: string,
+  placeholder: option<string>,
+  onChangeText: string => unit,
+  onSubmitEditing: option<unit => unit>,
+}
+
+module FocusInput = {
+  type props = {
+    label: string,
+    value: string,
+    placeholder: option<string>,
+    keyboardAppearance: [#light | #dark],
+    autoCorrect: bool,
+    autoComplete: [#off],
+    autoCapitalize: [#none],
+    style: Style.t,
+    onChangeText: string => unit,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    onSubmitEditing: option<unit => unit>,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "Input"
+}
+
+@module("#/components/Dialog")
+external rawInput: React.component<dict<unknown>> = "Input"

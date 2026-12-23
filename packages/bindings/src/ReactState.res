@@ -16,3 +16,6 @@ external useImperativeHandleEveryRender: (
   option<React.ref<Null.t<'value>>>,
   unit => 'value,
 ) => unit = "useImperativeHandle"
+
+@module("react")
+external useBoolState: bool => (bool, bool => unit) = "useState"
