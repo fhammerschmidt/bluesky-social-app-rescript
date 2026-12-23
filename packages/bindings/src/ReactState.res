@@ -39,3 +39,5 @@ external useNullFloatState: Null.t<float> => (Null.t<float>, Null.t<float> => un
 
 @module("react")
 external useIntState: int => (int, int => unit) = "useState"
+
+@set external setContextDisplayName: (React.Context.t<'a>, string) => unit = "displayName"

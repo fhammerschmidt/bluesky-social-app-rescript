@@ -1,16 +1,6 @@
 module Ui = RescriptUi
 module Style = Bindings.NativeStyle
 
-type childrenProps = {children?: React.element}
-type emptyProps = {key?: string}
-
-type portalGroup = {
-  @as("Provider") provider: React.component<childrenProps>,
-  @as("Portal") portal: React.component<childrenProps>,
-  @as("Outlet") outlet: React.component<emptyProps>,
-}
-
-@module("#/components/Portal") external createPortalGroup: unit => portalGroup = "createPortalGroup"
 type breakpoints = {gtPhone: bool, gtMobile: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"

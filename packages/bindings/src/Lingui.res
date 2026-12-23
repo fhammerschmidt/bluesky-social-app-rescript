@@ -71,3 +71,5 @@ type pluralOther = {other: string}
 
 @module("@lingui/core/macro")
 external pluralOtherText: (float, pluralOther) => string = "plural"
+
+@send external number: (i18n, float) => string = "number"
