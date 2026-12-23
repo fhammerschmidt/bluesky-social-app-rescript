@@ -1,11 +1,12 @@
-type screen =
-  | @as("profile") Profile
-  | @as("interests") Interests
-  | @as("suggested-accounts") SuggestedAccounts
-  | @as("suggested-starterpacks") SuggestedStarterpacks
-  | @as("find-contacts-intro") FindContactsIntro
-  | @as("find-contacts") FindContacts
-  | @as("finished") Finished
+type screen = [
+  | #profile
+  | #interests
+  | #"suggested-accounts"
+  | #"suggested-starterpacks"
+  | #"find-contacts-intro"
+  | #"find-contacts"
+  | #finished
+]
 
 type direction = Forward | Backward
 
@@ -70,5 +71,8 @@ let createInitialOnboardingState: option<options> => state
 let reducer: (state, action) => state
 type context = {state: state, dispatch: action => unit}
 let \"Context": React.Context.t<Null.t<context>>
-type internalState = {state: state, dispatch: action => unit}
+type internalState = private {state: state, dispatch: action => unit}
 let useOnboardingInternalState: unit => internalState
+
+type derivedProgress = {canGoBack: bool, activeStepIndex: int, totalSteps: int}
+let progress: internalState => derivedProgress

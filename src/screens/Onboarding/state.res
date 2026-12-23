@@ -1,11 +1,12 @@
-type screen =
-  | @as("profile") Profile
-  | @as("interests") Interests
-  | @as("suggested-accounts") SuggestedAccounts
-  | @as("suggested-starterpacks") SuggestedStarterpacks
-  | @as("find-contacts-intro") FindContactsIntro
-  | @as("find-contacts") FindContacts
-  | @as("finished") Finished
+type screen = [
+  | #profile
+  | #interests
+  | #"suggested-accounts"
+  | #"suggested-starterpacks"
+  | #"find-contacts-intro"
+  | #"find-contacts"
+  | #finished
+]
 
 type direction = Forward | Backward
 
@@ -81,7 +82,7 @@ let createInitialOnboardingState = (options: option<options>) => {
       findContacts: findContactsStepEnabled,
       finished: true,
     },
-    activeStep: Profile,
+    activeStep: #profile,
     stepTransitionDirection: Forward,
     interestsStepResults: {selectedInterests: []},
     profileStepResults: {
@@ -96,13 +97,13 @@ let createInitialOnboardingState = (options: option<options>) => {
 let getStepOrder = (state: state) => {
   let s = state.screens
   [
-    (s.profile, Profile),
-    (s.interests, Interests),
-    (s.suggestedAccounts, SuggestedAccounts),
-    (s.suggestedStarterpacks, SuggestedStarterpacks),
-    (s.findContactsIntro, FindContactsIntro),
-    (s.findContacts, FindContacts),
-    (s.finished, Finished),
+    (s.profile, #profile),
+    (s.interests, #interests),
+    (s.suggestedAccounts, #"suggested-accounts"),
+    (s.suggestedStarterpacks, #"suggested-starterpacks"),
+    (s.findContactsIntro, #"find-contacts-intro"),
+    (s.findContacts, #"find-contacts"),
+    (s.finished, #finished),
   ]->Array.filterMap(((enabled, step)) => enabled ? Some(step) : None)
 }
 
@@ -139,8 +140,8 @@ let reducer = (state: state, action: action) => {
   | SkipContacts({}) => {
       ...state,
       activeStep: stepOrder
-      ->Array.get(stepOrder->Array.indexOf(FindContacts) + 1)
-      ->Option.getOr(Finished),
+      ->Array.get(stepOrder->Array.indexOf(#"find-contacts") + 1)
+      ->Option.getOr(#finished),
       stepTransitionDirection: Forward,
     }
   | Finish({}) =>
@@ -159,7 +160,7 @@ let reducer = (state: state, action: action) => {
     profileStepResults->setCreatorState(creatorState)
     {...state, profileStepResults}
   }
-  let hasPrev = next.activeStep !== Profile
+  let hasPrev = next.activeStep !== #profile
   let result = {...next, hasPrev}
   log(
     "onboarding",
@@ -193,15 +194,20 @@ let useOnboardingInternalState = () => {
   }
   let derived = React.useMemo1(() => {
     let stepOrder =
-      getStepOrder(state)->Array.filter(step => step !== FindContacts && step !== Finished)
+      getStepOrder(state)->Array.filter(step => step !== #"find-contacts" && step !== #finished)
     {
       ...state,
       canGoBack: stepOrder->Array.get(0) !== Some(state.activeStep),
       activeStepIndex: stepOrder->Array.indexOf(
-        state.activeStep === FindContacts ? FindContactsIntro : state.activeStep,
+        state.activeStep === #"find-contacts" ? #"find-contacts-intro" : state.activeStep,
       ),
       totalSteps: stepOrder->Array.length,
     }
   }, [state])
   {state: derived, dispatch}
 }
+
+// The internal-state hook always adds these display-only fields. Expose a
+// narrower view of its actual object without rebuilding or casting the state.
+type derivedProgress = {canGoBack: bool, activeStepIndex: int, totalSteps: int}
+@get external progress: internalState => derivedProgress = "state"
