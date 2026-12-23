@@ -24,19 +24,11 @@ import {
   type SearchParams,
 } from '#/lib/routes/types'
 import {listenSoftReset} from '#/state/events'
-import {
-  unstableCacheProfileView,
-  useProfilesQuery,
-} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {
   countActiveFilters,
   definedFilterParams,
-  filtersToRouteParams,
-  parseHistoryEntry,
   type SearchFilters,
-  serializeHistoryEntry,
-  withoutFilterParams,
 } from '#/screens/Search/searchParams'
 import {
   atoms as a,
@@ -55,20 +47,15 @@ import * as Layout from '#/components/Layout'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
-import {account, useStorage} from '#/storage'
-import type * as bsky from '#/types/bsky'
 import {AdvancedSearchDialog} from './components/AdvancedSearchDialog'
 import {AutocompleteResults} from './components/AutocompleteResults'
 import {DetectedLanguagesAdmonition} from './components/DetectedLanguagesAdmonition'
 import {SearchAutocompleteInput} from './components/SearchAutocompleteInput'
 import {SearchHistory} from './components/SearchHistory'
-import {
-  getTabIndex,
-  scrollToTopWeb,
-  useQueryManager,
-  withoutSearchParams,
-} from './searchQueryManager'
+import {useHistory} from './searchHistoryState'
+import {getTabIndex, useQueryManager} from './searchQueryManager'
 import {SearchScreenInner} from './SearchScreenInner'
+import {useActions} from './searchShellActions'
 
 /**
  * Derived from the route param so the two can't drift. NonNullable because the
@@ -143,69 +130,16 @@ export function SearchScreenShell({
 
   const [showAutocomplete, setShowAutocomplete] = useState(false)
 
-  const [termHistory = [], setTermHistory] = useStorage(account, [
-    currentAccount?.did ?? 'pwi',
-    'searchTermHistory',
-  ] as const)
-  const [accountHistory = [], setAccountHistory] = useStorage(account, [
-    currentAccount?.did ?? 'pwi',
-    'searchAccountHistory',
-  ])
-
-  const {data: accountHistoryProfiles} = useProfilesQuery({
-    handles: accountHistory,
-    maintainData: true,
-  })
-
-  const updateSearchHistory = useCallback(
-    (q: string, searchFilters: SearchFilters = {}) => {
-      if (!q) return
-      /*
-       * Store the query plus any advanced-search filters. Term-only searches
-       * serialize to a plain string (back-compatible with existing history);
-       * filtered searches serialize to JSON. Dedupe on the serialized form.
-       */
-      const item = serializeHistoryEntry(q, searchFilters)
-      const newSearchHistory = [
-        item,
-        ...termHistory.filter(search => search !== item),
-      ].slice(0, 6)
-      setTermHistory(newSearchHistory)
-    },
-    [termHistory, setTermHistory],
-  )
-
-  const updateProfileHistory = useCallback(
-    (item: bsky.profile.AnyProfileView) => {
-      const newAccountHistory = [
-        item.did,
-        ...accountHistory.filter(p => p !== item.did),
-      ].slice(0, 10)
-      setAccountHistory(newAccountHistory)
-    },
-    [accountHistory, setAccountHistory],
-  )
-
-  const deleteSearchHistoryItem = useCallback(
-    (item: string) => {
-      setTermHistory(termHistory.filter(search => search !== item))
-    },
-    [termHistory, setTermHistory],
-  )
-  const deleteProfileHistoryItem = useCallback(
-    (item: bsky.profile.AnyProfileView) => {
-      setAccountHistory(accountHistory.filter(p => p !== item.did))
-    },
-    [accountHistory, setAccountHistory],
-  )
-  const clearAllHistory = useCallback(() => {
-    ax.metric('search:recent:clearAll', {
-      termCount: termHistory.length,
-      profileCount: accountHistory.length,
-    })
-    setTermHistory([])
-    setAccountHistory([])
-  }, [ax, termHistory, accountHistory, setTermHistory, setAccountHistory])
+  const {
+    termHistory,
+    accountHistory,
+    accountHistoryProfiles,
+    updateSearchHistory,
+    updateProfileHistory,
+    deleteSearchHistoryItem,
+    deleteProfileHistoryItem,
+    clearAllHistory,
+  } = useHistory(ax, currentAccount?.did)
 
   const showFilters = Boolean((query || hasFilters) && !showAutocomplete)
 
@@ -247,252 +181,34 @@ export function SearchScreenShell({
     }),
   )
 
-  const onPressClearQuery = useCallback(() => {
-    scrollToTopWeb()
-    /*
-     * Clearing the query also resets any advanced-search filters, then keeps
-     * the input focused so the user can immediately type a new search.
-     */
-    if (IS_WEB) {
-      /*
-       * Replace the param set so q/tab/filters drop out of the URL instead of
-       * serializing as the literal string "undefined". fixedParams live on the
-       * route already and are preserved by withoutSearchParams.
-       */
-      const parameters = withoutSearchParams(
-        route.params as Record<string, unknown>,
-      )
-      // @ts-expect-error route is not typesafe
-      navigation.replace(route.name, parameters)
-    } else {
-      updateSearchText('')
-      navigation.setParams({...filtersToRouteParams({}), q: ''})
-    }
-    textInput.current?.focus()
-  }, [updateSearchText, navigation, route])
-
-  const onChangeText = useCallback(
-    (text: string) => {
-      scrollToTopWeb()
-      updateSearchText(text)
-    },
-    [updateSearchText],
-  )
-
-  const navigateToItem = useCallback(
-    (item: string, itemFilters: SearchFilters = filters) => {
-      scrollToTopWeb()
-      setShowAutocomplete(false)
-      updateSearchHistory(item, itemFilters)
-
-      if (IS_WEB) {
-        const nextParams = {
-          ...withoutFilterParams(route.params as Record<string, unknown>),
-          ...definedFilterParams(itemFilters),
-          q: item,
-        }
-        // @ts-expect-error route is not typesafe
-        navigation.push(route.name, nextParams)
-      } else {
-        textInput.current?.blur()
-        navigation.setParams({...filtersToRouteParams(itemFilters), q: item})
-      }
-    },
-    [updateSearchHistory, navigation, route, filters],
-  )
-
-  const onPressCancelSearch = useCallback(() => {
-    scrollToTopWeb()
-    textInput.current?.blur()
-    setShowAutocomplete(false)
-    if (IS_WEB) {
-      /*
-       * Empty params resets the URL to be /search rather than /search?q=
-       * Also clear tab and advanced-search filter parameters.
-       */
-      const parameters = withoutSearchParams(
-        route.params as Record<string, unknown>,
-      )
-      // @ts-expect-error route is not typesafe
-      navigation.replace(route.name, parameters)
-    } else {
-      updateSearchText('')
-      navigation.setParams({
-        ...filtersToRouteParams({}),
-        q: '',
-        tab: undefined,
-      })
-    }
-  }, [
-    setShowAutocomplete,
-    updateSearchText,
+  const {
+    onPressClearQuery,
+    onChangeText,
+    onPressCancelSearch,
+    onSubmit,
+    onSubmitAdvanced,
+    onAutocompleteResultPress,
+    handleHistoryItemClick,
+    handleProfileClick,
+    onSelectProfile,
+    onSelectSearch,
+    onSoftReset,
+    onSearchInputFocus,
+    focusSearchInput,
+  } = useActions({
+    ax,
     navigation,
-    route.params,
-    route.name,
-  ])
-
-  const onSubmit = (source: 'typed' | 'autocomplete') => () => {
-    const nextQuery = searchTextRef.current
-    ax.metric('search:query', {
-      source,
-      filterCount: countActiveFilters(filters),
-    })
-    navigateToItem(nextQuery)
-  }
-
-  const onSubmitAdvanced = useCallback(
-    (text: string, nextFilters: SearchFilters) => {
-      scrollToTopWeb()
-      setShowAutocomplete(false)
-      updateSearchText(text)
-      updateSearchHistory(text, nextFilters)
-      ax.metric('search:query', {
-        source: 'typed',
-        filterCount: countActiveFilters(nextFilters),
-      })
-      if (IS_WEB) {
-        /*
-         * Build a fresh param set so removed filters drop out of the URL.
-         * Only defined filters are included - undefined values would serialize
-         * as the literal string "undefined".
-         */
-        const nextParams = {
-          ...withoutFilterParams(route.params as Record<string, unknown>),
-          ...definedFilterParams(nextFilters),
-          q: text,
-        }
-        // @ts-expect-error route is not typesafe
-        navigation.push(route.name, nextParams)
-      } else {
-        textInput.current?.blur()
-        // setParams merges, so pass undefined for absent keys to clear them.
-        navigation.setParams({...filtersToRouteParams(nextFilters), q: text})
-      }
-    },
-    [ax, navigation, route, updateSearchText, updateSearchHistory],
-  )
-
-  const onAutocompleteResultPress = useCallback(() => {
-    if (IS_WEB) {
-      setShowAutocomplete(false)
-    } else {
-      textInput.current?.blur()
-    }
-  }, [])
-
-  const handleHistoryItemClick = useCallback(
-    (item: string) => {
-      /*
-       * History entries may carry advanced-search filters (JSON-encoded);
-       * term-only entries are plain strings. Restore both the query and
-       * filters.
-       */
-      const {q, filters: itemFilters} = parseHistoryEntry(item)
-      updateSearchText(q)
-      navigateToItem(q, itemFilters)
-    },
-    [navigateToItem, updateSearchText],
-  )
-
-  const handleProfileClick = useCallback(
-    (profile: bsky.profile.AnyProfileView) => {
-      updateSearchText('')
-      unstableCacheProfileView(queryClient, profile)
-      // Slight delay to avoid updating during push nav animation.
-      setTimeout(() => {
-        updateProfileHistory(profile)
-      }, 400)
-    },
-    [updateProfileHistory, queryClient, updateSearchText],
-  )
-
-  /**
-   * Web only. Selecting a profile from the anchored autocomplete dropdown.
-   */
-  const onSelectProfile = useCallback(
-    (profile: bsky.profile.AnyProfileView, position: number) => {
-      ax.metric('search:autocomplete:press', {
-        profileDid: profile.did,
-        position,
-      })
-      handleProfileClick(profile)
-      navigation.navigate('Profile', {name: profile.handle})
-    },
-    [ax, handleProfileClick, navigation],
-  )
-
-  /**
-   * Web only. Selecting the "Search for X" row from the anchored autocomplete
-   * dropdown. This runs the typed query as-is (not a suggested profile), so it
-   * is attributed to `typed` rather than `autocomplete`.
-   */
-  const onSelectSearch = useCallback(
-    (value: string) => {
-      ax.metric('search:query', {
-        source: 'typed',
-        filterCount: countActiveFilters(filters),
-      })
-      updateSearchText(value)
-      navigateToItem(value)
-    },
-    [ax, filters, navigateToItem, updateSearchText],
-  )
-
-  const onSoftReset = useCallback(() => {
-    if (IS_WEB) {
-      /*
-       * Empty params resets the URL to be /search rather than /search?q=
-       * Also clear tab and advanced-search filter parameters.
-       */
-      const parameters = withoutSearchParams(
-        route.params as Record<string, unknown>,
-      )
-      // @ts-expect-error route is not typesafe
-      navigation.replace(route.name, parameters)
-    } else {
-      updateSearchText('')
-      navigation.setParams({
-        ...filtersToRouteParams({}),
-        q: '',
-        tab: undefined,
-      })
-      textInput.current?.focus()
-    }
-  }, [navigation, route.name, route.params, updateSearchText])
-
-  useFocusEffect(
-    useCallback(() => {
-      return listenSoftReset(onSoftReset)
-    }, [onSoftReset]),
-  )
-
-  const onSearchInputFocus = useCallback(() => {
-    if (IS_WEB) {
-      // Prevent a jump on iPad by ensuring that
-      // the initial focused render has no result list.
-      requestAnimationFrame(() => {
-        setShowAutocomplete(true)
-      })
-    } else {
-      setShowAutocomplete(true)
-    }
-  }, [setShowAutocomplete])
-
-  const focusSearchInput = useCallback(
-    (tab?: TabParam) => {
-      textInput.current?.focus()
-
-      // If a tab is specified, set the tab parameter
-      if (tab) {
-        if (IS_WEB) {
-          navigation.setParams({...route.params, tab})
-        } else {
-          navigation.setParams({tab})
-        }
-      }
-    },
-    [navigation, route],
-  )
+    route,
+    textInput,
+    searchTextRef,
+    filters,
+    queryClient,
+    updateSearchText,
+    setShowAutocomplete,
+    updateSearchHistory,
+    updateProfileHistory,
+  })
+  useFocusEffect(useCallback(() => listenSoftReset(onSoftReset), [onSoftReset]))
 
   const onShareSearch = useCallback(() => {
     const url = new URL('https://bsky.app')
