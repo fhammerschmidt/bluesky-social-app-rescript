@@ -1,18 +1,5 @@
-import {
-  memo,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type StyleProp,
-  type TextInput,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react'
+import {type TextInput, View} from 'react-native'
 import Animated, {
   Easing,
   FadeInDown,
@@ -31,7 +18,6 @@ import {useQueryClient} from '@tanstack/react-query'
 import {HITSLOP_10, HITSLOP_20} from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useViewportZoomLock} from '#/lib/hooks/useViewportZoomLock'
-import {MagnifyingGlassIcon} from '#/lib/icons'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
@@ -42,15 +28,12 @@ import {
   unstableCacheProfileView,
   useProfilesQuery,
 } from '#/state/queries/profile'
-import {extractFromMe} from '#/state/queries/searchPostsParams'
 import {useSession} from '#/state/session'
 import {
   countActiveFilters,
   definedFilterParams,
   filtersToRouteParams,
-  hasActiveFilters,
   parseHistoryEntry,
-  readSearchFilters,
   type SearchFilters,
   serializeHistoryEntry,
   withoutFilterParams,
@@ -70,7 +53,6 @@ import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon} from '#/components/i
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/SvgIconArrowShareRight'
 import * as Layout from '#/components/Layout'
 import * as Toast from '#/components/Toast'
-import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
 import {account, useStorage} from '#/storage'
@@ -80,8 +62,13 @@ import {AutocompleteResults} from './components/AutocompleteResults'
 import {DetectedLanguagesAdmonition} from './components/DetectedLanguagesAdmonition'
 import {SearchAutocompleteInput} from './components/SearchAutocompleteInput'
 import {SearchHistory} from './components/SearchHistory'
-import {Explore} from './Explore'
-import {SearchResults} from './SearchResults'
+import {
+  getTabIndex,
+  scrollToTopWeb,
+  useQueryManager,
+  withoutSearchParams,
+} from './searchQueryManager'
+import {SearchScreenInner} from './SearchScreenInner'
 
 /**
  * Derived from the route param so the two can't drift. NonNullable because the
@@ -89,21 +76,6 @@ import {SearchResults} from './SearchResults'
  * concrete value.
  */
 type TabParam = NonNullable<SearchParams['tab']>
-
-// Map tab parameter to tab index
-function getTabIndex(tabParam?: TabParam) {
-  switch (tabParam) {
-    case 'feed':
-      return 3 // Feeds tab
-    case 'user':
-    case 'profile':
-      return 2 // People tab
-    case 'latest':
-      return 1 // Latest tab
-    default:
-      return 0 // Top tab
-  }
-}
 
 export function SearchScreenShell({
   queryParam,
@@ -721,152 +693,4 @@ export function SearchScreenShell({
       </View>
     </Layout.Screen>
   )
-}
-
-let SearchScreenInner = ({
-  activeTab,
-  setActiveTab,
-  query,
-  filters,
-  hasFilters,
-  fromMe,
-  headerHeight,
-  focusSearchInput,
-}: {
-  activeTab: number
-  setActiveTab: React.Dispatch<React.SetStateAction<number>>
-  query: string
-  filters: SearchFilters
-  hasFilters: boolean
-  fromMe: boolean
-  headerHeight: number
-  focusSearchInput: (tab?: TabParam) => void
-}): React.ReactNode => {
-  const t = useTheme()
-  const {hasSession} = useSession()
-  const {gtTablet} = useBreakpoints()
-
-  const onPageSelected = (index: number) => {
-    setActiveTab(index)
-  }
-
-  return query || hasFilters ? (
-    <SearchResults
-      query={query}
-      filters={filters}
-      hasFilters={hasFilters}
-      fromMe={fromMe}
-      activeTab={activeTab}
-      headerHeight={headerHeight}
-      onPageSelected={onPageSelected}
-    />
-  ) : hasSession ? (
-    <Explore focusSearchInput={focusSearchInput} headerHeight={headerHeight} />
-  ) : (
-    <Layout.Center>
-      <View style={a.flex_1}>
-        {gtTablet && (
-          <View
-            style={[
-              a.border_b,
-              t.atoms.border_contrast_low,
-              a.px_lg,
-              a.pt_sm,
-              a.pb_lg,
-            ]}>
-            <Text style={[a.text_2xl, a.font_bold]}>
-              <Trans>Search</Trans>
-            </Text>
-          </View>
-        )}
-
-        <View style={[a.align_center, a.justify_center, a.py_4xl, a.gap_lg]}>
-          <MagnifyingGlassIcon
-            strokeWidth={3}
-            size={60}
-            style={t.atoms.text_contrast_medium as StyleProp<ViewStyle>}
-          />
-          <Text style={[t.atoms.text_contrast_medium, a.text_md]}>
-            <Trans>Find posts, users, and feeds on Bluesky</Trans>
-          </Text>
-        </View>
-      </View>
-    </Layout.Center>
-  )
-}
-SearchScreenInner = memo(SearchScreenInner)
-
-function useQueryManager({
-  initialQuery,
-  fixedParams,
-}: {
-  initialQuery: string
-  fixedParams?: SearchFilters
-}) {
-  const navigation =
-    useNavigation<
-      NavigationProp<CommonNavigatorParams, 'Search' | 'ProfileSearch'>
-    >()
-  const route = useRoute()
-
-  // A raw Me operator remains part of the query until the advanced dialog
-  // promotes it to the structured `from` filter.
-  const query = initialQuery
-  const fromMe = useMemo(
-    () => extractFromMe(initialQuery).fromMe,
-    [initialQuery],
-  )
-
-  const filters = useMemo(() => {
-    const fromRoute = readSearchFilters(route.params as Record<string, unknown>)
-    // fixedParams (e.g. ProfileSearch's author) always win and can't be cleared.
-    return {...fromRoute, ...fixedParams}
-  }, [route.params, fixedParams])
-
-  const setFilters = useCallback(
-    (next: SearchFilters) => {
-      const merged = {...next, ...fixedParams}
-      if (IS_WEB) {
-        /*
-         * Replace the param set so removed filters drop out of the URL instead
-         * of serializing as the literal string "undefined".
-         */
-        const nextParams = {
-          ...withoutFilterParams(route.params as Record<string, unknown>),
-          ...definedFilterParams(merged),
-        }
-        // @ts-expect-error route is not typesafe
-        navigation.replace(route.name, nextParams)
-      } else {
-        navigation.setParams(filtersToRouteParams(merged))
-      }
-    },
-    [navigation, route, fixedParams],
-  )
-
-  return useMemo(
-    () => ({
-      query,
-      fromMe,
-      filters,
-      setFilters,
-      hasFilters: hasActiveFilters(filters),
-    }),
-    [query, fromMe, filters, setFilters],
-  )
-}
-
-function scrollToTopWeb() {
-  if (IS_WEB) {
-    window.scrollTo(0, 0)
-  }
-}
-
-function withoutSearchParams(
-  routeParams: Record<string, unknown> | undefined,
-): Record<string, unknown> {
-  const parameters = withoutFilterParams(routeParams)
-  delete parameters.q
-  delete parameters.tab
-  return parameters
 }
