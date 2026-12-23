@@ -8,3 +8,17 @@ type animation = {progress: Reanimated.sharedValue<float>}
 
 @module("react-native-keyboard-controller")
 external useAnimation: unit => animation = "useReanimatedKeyboardAnimation"
+
+module AvoidingView = {
+  type props = {
+    testID: string,
+    behavior: [#padding | #height],
+    keyboardVerticalOffset: float,
+    automaticOffset: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardAvoidingView"
+}

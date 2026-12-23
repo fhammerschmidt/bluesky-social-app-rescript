@@ -106,7 +106,8 @@ module Prompt = {
       description: string,
       onConfirm: unit => unit,
       confirmButtonCta: string,
-      confirmButtonColor: [#negative],
+      confirmButtonColor?: [#negative],
+      cancelButtonCta?: string,
     }
 
     @module("#/components/Prompt") external make: React.component<props> = "Basic"
