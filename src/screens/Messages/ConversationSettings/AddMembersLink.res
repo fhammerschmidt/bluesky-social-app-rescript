@@ -2,6 +2,11 @@ module U = ConversationSettingsUi
 module Style = Bindings.NativeStyle
 module Ui = RescriptUi
 module View = Bindings.NativeView
+
+module AddFlow = {
+  let make = AddMembersFlow.\"AddMembersFlow"
+}
+
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 type props = {convo: Util.convoWithDetails, disabled?: bool}
@@ -154,7 +159,7 @@ let \"AddMembersLink" = ({convo, ?disabled}: props) => {
       control=addMembersControl testID="addChatMembersDialog" nativeOptions={{fullHeight: true}}
     >
       {React.jsx(AfterReportUi.Handle.make, dict{})}
-      <DmInfoPanelUi.AddMembersFlow
+      <AddFlow
         convo
         title={l(Lingui.msg({message: "Add members"}))}
         onAddMembers={(members, profiles) => addGroupMembers({members, profiles})}
