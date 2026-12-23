@@ -41,10 +41,6 @@ type breakpoints = {gtPhone: bool}
 @get external pollsEnable: PostUi.features => string = "PollsEnable"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
-@get external mediaKind: T.media => string = "type"
-@get external mediaImages: T.media => array<T.image> = "images"
-@get external mediaVideo: T.media => Nullable.t<Video.state> = "video"
-
 type imageMeta = {path: string, width: float, height: float, mime: Nullable.t<string>}
 
 @module("#/state/gallery")
@@ -142,16 +138,16 @@ let \"ComposerFooter" = (
   )
   let media = post.embed.media
   let kind = switch media {
-  | Nullable.Value(value) => mediaKind(value)
+  | Nullable.Value(value) => T.mediaKind(value)
   | _ => ""
   }
   let isImages = kind == "images" || kind == "gallery"
   let images = switch media {
-  | Nullable.Value(value) if isImages => mediaImages(value)
+  | Nullable.Value(value) if isImages => T.mediaImages(value)
   | _ => []
   }
   let video = switch media {
-  | Nullable.Value(value) if kind == "video" => mediaVideo(value)
+  | Nullable.Value(value) if kind == "video" => T.mediaVideo(value)
   | _ => Nullable.null
   }
   let isMaxImages = images->Array.length >= Composer.maxGalleryImages

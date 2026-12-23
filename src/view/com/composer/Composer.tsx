@@ -1,6 +1,5 @@
 import {
   Fragment,
-  memo,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -15,10 +14,9 @@ import Animated, {useAnimatedRef} from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
-import {type Client, type UriString} from '@atproto/lex'
+import {type Client} from '@atproto/lex'
 import {AtUri, type AtUriString} from '@atproto/syntax'
 import {BottomSheetPortalProvider} from '@bsky.app/bottom-sheet'
-import {type RichText} from '@bsky/sdk/richtext'
 import {plural} from '@lingui/core/macro'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
@@ -31,14 +29,11 @@ import {until} from '#/lib/async/until'
 import {
   MAX_DRAFT_GRAPHEME_LENGTH,
   MAX_GRAPHEME_LENGTH,
-  SUPPORTED_MIME_TYPES,
-  type SupportedMimeTypes,
   VIDEO_MAX_DURATION_MS,
 } from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {mimeToExt} from '#/lib/media/video/util'
 import {createVideoTelemetry} from '#/lib/media/video/videoTelemetry'
-import {mergeRefs} from '#/lib/merge-refs'
 import {useCallOnce} from '#/lib/once'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
@@ -48,7 +43,6 @@ import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {emitPostCreated} from '#/state/events'
-import {pasteImage} from '#/state/gallery'
 import {useRequireAltTextEnabled} from '#/state/preferences'
 import {
   fromPostLanguages,
@@ -57,7 +51,6 @@ import {
   useLanguagePrefsApi,
 } from '#/state/preferences/languages'
 import {usePreferencesQuery} from '#/state/queries/preferences'
-import {useProfileQuery} from '#/state/queries/profile'
 import {resolveLinkQueryOptions} from '#/state/queries/resolve-link'
 import {
   useAppviewClient,
@@ -69,13 +62,7 @@ import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import {ComposerReplyTo} from '#/view/com/composer/ComposerReplyTo'
 import {SuggestedLanguage} from '#/view/com/composer/select-language/SuggestedLanguage'
-// TODO: Prevent naming components that coincide with RN primitives
-// due to linting false positives
-import {TextInput} from '#/view/com/composer/text-input/TextInput'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
-import {Button, ButtonIcon} from '#/components/Button'
-import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
@@ -87,7 +74,6 @@ import {
   IS_WEB,
   IS_WEB_SAFARI,
 } from '#/env'
-import {PollEditor} from '#/features/polls/PollEditor'
 import {
   hasPollContent,
   hasPollEndPassed,
@@ -97,16 +83,15 @@ import {
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {ComposerEmbeds, ComposerPills} from './ComposerAttachments'
+import {ComposerPills} from './ComposerAttachments'
 import {ComposerFooter} from './ComposerFooter'
 import {
   type CancelRef,
   isEmptyPost,
-  useHideKeyboardOnBackground,
   useKeyboardVerticalOffset,
   useScrollTracker,
 } from './ComposerLifecycle'
-import {useAddImagesWithCap} from './ComposerMediaActions'
+import {ComposerPost} from './ComposerPost'
 import {
   AltTextReminder,
   ComposerTopBar,
@@ -125,7 +110,6 @@ import {
 import {type DraftSummary} from './drafts/state/schema'
 import {revokeAllMediaUrls} from './drafts/state/storage'
 import {
-  type ComposerAction,
   composerReducer,
   createComposerState,
   type PostAction,
@@ -140,7 +124,6 @@ import {
 } from './state/video'
 import {type TextInputRef} from './text-input/TextInput.types'
 import {rememberPublishedTopics} from './topics/recentTopics'
-import {TopicButton} from './topics/TopicButton'
 import {getVideoMetadata} from './videos/metadata'
 import {clearThumbnailCache} from './videos/VideoTranscodeBackdrop'
 
@@ -1623,270 +1606,6 @@ export const ComposePost = ({
   )
 }
 
-let ComposerPost = memo(function ComposerPost({
-  post,
-  dispatch,
-  textInputRef,
-  topicsEnabled,
-  topicDisabled,
-  isActive,
-  isReply,
-  isFirstPost,
-  isLastPost,
-  isPartOfThread,
-  canRemovePost,
-  canRemoveQuote,
-  onClearVideo,
-  onSelectVideo,
-  onError,
-  onPublish,
-  pollQuestionErrorKey = 0,
-  onPollErrorShown,
-}: {
-  post: PostDraft
-  dispatch: (action: ComposerAction) => void
-  textInputRef: React.RefObject<TextInputRef | null> | null
-  topicsEnabled: boolean
-  topicDisabled: boolean
-  isActive: boolean
-  isReply: boolean
-  isFirstPost: boolean
-  isLastPost: boolean
-  isPartOfThread: boolean
-  canRemovePost: boolean
-  canRemoveQuote: boolean
-  onClearVideo: (postId: string) => void
-  onSelectVideo: (
-    postId: string,
-    asset: ImagePickerAsset,
-  ) => void | Promise<void>
-  onError: (error: string) => void
-  onPublish: (richtext: RichText) => void
-  /** Counts attempts to post this post's poll without a question. */
-  pollQuestionErrorKey?: number
-  onPollErrorShown?: (errorView: React.ComponentRef<typeof View>) => void
-}) {
-  const {currentAccount} = useSession()
-  const currentDid = currentAccount!.did
-  const inputRef = useRef<TextInputRef>(null)
-  const {t: l} = useLingui()
-  const {data: currentProfile} = useProfileQuery({did: currentDid})
-  const richtext = post.richtext
-  const isTextOnly =
-    !post.embed.link && !post.embed.quote && !post.embed.media && !post.poll
-  const forceMinHeight = IS_WEB && isTextOnly && isActive
-  const selectTextInputPlaceholder = post.poll
-    ? l({
-        message: 'Ask a question…',
-        comment: 'Post composer placeholder when a poll is attached',
-      })
-    : isReply
-      ? isFirstPost
-        ? l`Write your reply`
-        : l`Add another post`
-      : l`What's up?`
-  const discardPromptControl = Prompt.usePromptControl()
-
-  const dispatchPost = useCallback(
-    (action: PostAction) => {
-      dispatch({
-        type: 'update_post',
-        postId: post.id,
-        postAction: action,
-      })
-    },
-    [dispatch, post.id],
-  )
-
-  const postImagesCount =
-    post.embed.media?.type === 'images' || post.embed.media?.type === 'gallery'
-      ? post.embed.media.images.length
-      : 0
-  const onImageAdd = useAddImagesWithCap(postImagesCount, dispatchPost)
-
-  const onNewLink = useCallback(
-    (uri: string) => {
-      dispatchPost({type: 'embed_add_uri', uri: uri as UriString})
-    },
-    [dispatchPost],
-  )
-
-  const onPhotoPasted = useCallback(
-    async (uri: string) => {
-      if (
-        uri.startsWith('data:video/') ||
-        (IS_WEB && uri.startsWith('data:image/gif'))
-      ) {
-        if (IS_NATIVE) return // web only
-        const [mimeType] = uri.slice('data:'.length).split(';')
-        if (!SUPPORTED_MIME_TYPES.includes(mimeType as SupportedMimeTypes)) {
-          Toast.show(l`Unsupported video type: ${mimeType}`, {
-            type: 'error',
-          })
-          return
-        }
-        const name = `pasted.${mimeToExt(mimeType)}`
-        const file = await fetch(uri)
-          .then(res => res.blob())
-          .then(blob => new File([blob], name, {type: mimeType}))
-        void onSelectVideo(post.id, await getVideoMetadata(file))
-      } else {
-        const res = await pasteImage(uri)
-        onImageAdd([res])
-      }
-    },
-    [post.id, onSelectVideo, onImageAdd, l],
-  )
-
-  useHideKeyboardOnBackground()
-
-  return (
-    <View
-      // Keep focused inputs attached while active-state opacity changes.
-      collapsable={false}
-      style={[
-        a.mx_lg,
-        a.mb_sm,
-        !isActive && isLastPost && a.mb_lg,
-        !isActive && styles.inactivePost,
-        isTextOnly && isLastPost && IS_NATIVE && a.flex_grow,
-      ]}>
-      <View style={[a.flex_row, IS_NATIVE && a.flex_1]}>
-        <UserAvatar
-          avatar={currentProfile?.avatar}
-          size={42}
-          type={currentProfile?.associated?.labeler ? 'labeler' : 'user'}
-          style={[a.mt_xs]}
-        />
-        <TextInput
-          ref={mergeRefs([inputRef, textInputRef])}
-          header={
-            topicsEnabled &&
-            !isReply && (
-              <TopicButton
-                did={currentDid}
-                value={post.topic?.value}
-                disabled={topicDisabled}
-                onSelect={value => {
-                  dispatchPost({
-                    type: 'update_topic',
-                    topic: value ? {value} : undefined,
-                  })
-                  inputRef.current?.focus()
-                }}
-              />
-            )
-          }
-          style={[a.pt_xs]}
-          richtext={richtext}
-          placeholder={selectTextInputPlaceholder}
-          autoFocus={isActive}
-          webForceMinHeight={forceMinHeight}
-          // To avoid overlap with the close button:
-          hasRightPadding={isPartOfThread}
-          isActive={isActive}
-          setRichText={rt => {
-            dispatchPost({type: 'update_richtext', richtext: rt})
-          }}
-          onFocus={() => {
-            dispatch({
-              type: 'focus_post',
-              postId: post.id,
-            })
-          }}
-          onPhotoPasted={uri => void onPhotoPasted(uri)}
-          onNewLink={onNewLink}
-          onError={onError}
-          onPressPublish={onPublish}
-          accessible={true}
-          accessibilityLabel={l`Write post`}
-          accessibilityHint={l`Compose posts up to ${plural(
-            MAX_GRAPHEME_LENGTH || 0,
-            {
-              other: '# characters',
-            },
-          )} in length`}
-        />
-      </View>
-
-      {canRemovePost && isActive && (
-        <>
-          <Button
-            label={l`Delete post`}
-            size="small"
-            color="secondary"
-            variant="ghost"
-            shape="round"
-            style={[a.absolute, {top: 0, right: 0}]}
-            onPress={() => {
-              if (
-                post.shortenedGraphemeLength > 0 ||
-                (topicsEnabled && post.topic) ||
-                post.embed.media ||
-                post.embed.link ||
-                post.embed.quote ||
-                post.poll
-              ) {
-                discardPromptControl.open()
-              } else {
-                dispatch({
-                  type: 'remove_post',
-                  postId: post.id,
-                })
-              }
-            }}>
-            <ButtonIcon icon={XIcon} />
-          </Button>
-          <Prompt.Basic
-            control={discardPromptControl}
-            title={l`Discard post?`}
-            description={l`Are you sure you'd like to discard this post?`}
-            onConfirm={() => {
-              dispatch({
-                type: 'remove_post',
-                postId: post.id,
-              })
-            }}
-            confirmButtonCta={l`Discard`}
-            confirmButtonColor="negative"
-          />
-        </>
-      )}
-
-      <ComposerEmbeds
-        canRemoveQuote={canRemoveQuote}
-        embed={post.embed}
-        dispatch={dispatchPost}
-        clearVideo={() => onClearVideo(post.id)}
-        isActivePost={isActive}
-        hasPoll={!!post.poll}
-      />
-      {post.poll && (
-        <PollEditor
-          poll={post.poll}
-          hasQuestion={hasVisibleText(richtext.text)}
-          questionErrorKey={pollQuestionErrorKey}
-          onErrorShown={onPollErrorShown}
-          onAddOption={() => dispatchPost({type: 'poll_add_option'})}
-          onRemoveOption={optionId =>
-            dispatchPost({type: 'poll_remove_option', optionId})
-          }
-          onChangeOption={(optionId, text) =>
-            dispatchPost({type: 'poll_update_option', optionId, text})
-          }
-          onReorderOptions={optionIds =>
-            dispatchPost({type: 'poll_reorder_options', optionIds})
-          }
-          onChangeEnd={end => dispatchPost({type: 'poll_set_end', end})}
-          onChangeTheme={theme => dispatchPost({type: 'poll_set_theme', theme})}
-          onRemove={() => dispatchPost({type: 'poll_remove'})}
-          onFocus={() => dispatch({type: 'focus_post', postId: post.id})}
-        />
-      )}
-    </View>
-  )
-})
-
 async function whenAppViewReady(
   client: Client,
   uri: string,
@@ -1943,9 +1662,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 5,
-  },
-  inactivePost: {
-    opacity: 0.5,
   },
   addExtLinkBtn: {
     borderWidth: 1,

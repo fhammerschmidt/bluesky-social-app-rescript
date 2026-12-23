@@ -109,3 +109,8 @@ module Tooltip = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module Collapsable = {
+  type props = {collapsable: bool, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}

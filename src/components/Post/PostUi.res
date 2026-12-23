@@ -48,3 +48,9 @@ let avatarKind = profile =>
   | Nullable.Value(data) if data.labeler->Option.getOr(false) => #labeler
   | _ => #user
   }
+
+type profileQueryOptions = {did: string}
+type profileQuery = {data: Nullable.t<Profile.view>}
+
+@module("#/state/queries/profile")
+external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
