@@ -17,8 +17,6 @@ type dialogProps = {
 type language = {code2: string, code3: string, name: string}
 @module("#/locale/languages") external languages: array<language> = "LANGUAGES"
 let langCode = lang => V.isTruthy(lang.code2) ? lang.code2 : lang.code3
-@module("react-native") @scope("Keyboard") external keyboardIsVisible: unit => bool = "isVisible"
-@module("react-native") @scope("Keyboard") external keyboardDismiss: unit => unit = "dismiss"
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"

@@ -1,4 +1,109 @@
-// Minimal temporary native component binding for the app's RN0.88 runtime.
-// The published 0.88 ReScript wrapper is not compatible with this v13 preview.
-type props = {style?: NativeStyle.t, children?: React.element}
+// Typed bindings for the app's pinned RN0.88 runtime. Keep separate signatures
+// where required/optional props or property evaluation order differ.
+module E = NativeEvents
+type node
+type anchorRef = Null.t<node> => unit
+@module("react-native") external findNodeHandle: node => Nullable.t<float> = "findNodeHandle"
+
+type props = {
+  style?: NativeStyle.t,
+  children?: React.element,
+  testID?: string,
+  pointerEvents?: [#none],
+  onLayout?: E.sizeEvent => unit,
+}
+
 @module("react-native") external make: React.component<props> = "View"
+
+// Existing open prop-spread boundaries (e.g. host render props) retain their
+// native object shape rather than narrowing unknown fields.
+@module("react-native") external raw: React.component<dict<unknown>> = "View"
+
+module Layout = {
+  type props = {onLayout: E.sizeEvent => unit, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module StyledLayout = {
+  type props = {style: NativeStyle.t, onLayout: E.sizeEvent => unit, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module LayoutWithStyle = {
+  type props = {onLayout: E.sizeEvent => unit, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Styled = {
+  type props = {
+    testID?: string,
+    @as("aria-hidden") ariaHidden?: bool,
+    accessibilityRole?: [#tablist],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module AriaHidden = {
+  type props = {style: NativeStyle.t, @as("aria-hidden") ariaHidden: bool, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Measured = {
+  type props = {
+    ref: Nullable.t<node> => unit,
+    collapsable: bool,
+    style: NativeStyle.t,
+    renderToHardwareTextureAndroid: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Anchor = {
+  type props = {collapsable: bool, ref: option<anchorRef>, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Interactive = {
+  type props = {
+    onMouseEnter?: unit => unit,
+    onMouseLeave?: unit => unit,
+    onFocus?: E.focusEvent => unit,
+    onBlur?: unit => unit,
+    onPointerEnter?: unit => unit,
+    onPointerLeave?: unit => unit,
+    style: NativeStyle.t,
+    ref?: React.ref<Null.t<unknown>>,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module AccessibilityActions = {
+  type props = {
+    accessible: bool,
+    accessibilityActions: array<E.accessibilityAction>,
+    onAccessibilityAction: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Tooltip = {
+  type props = {
+    accessible?: bool,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
+    dataSet: option<{"tooltip": string}>,
+    style?: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

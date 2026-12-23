@@ -55,7 +55,9 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     (convo->Settings.details).memberLimit -. Int.toFloat(memberListData->Array.length),
   )
   let onRemoveDid = React.useCallback2(did => {
-    DmReactionUi.configureNext(DmReactionUi.easeInEaseOut)
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
     dispatch(S.removeDid(state, did))
   }, (groupChatDids, groupChatProfiles))
   let items = U.useMemo9(
@@ -113,7 +115,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     if U.isWeb {
       U.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->U.focus
+        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
         | _ => ()
         }
       )->ignore
@@ -126,7 +128,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
   let isButtonDisabled = !showButton
   let showChatProfileTabs = showButton
   let listHeader = U.useMemo15(() =>
-    <U.LayoutView onLayout={e => setHeaderHeight(e.nativeEvent["layout"]["height"])}>
+    <U.LayoutView onLayout={e => setHeaderHeight(e.nativeEvent["layout"].height)}>
       <View
         style={Style.Array([
           Ui.relative,
@@ -265,7 +267,9 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     title,
   ))
   let setGroupChatMembers = dids => {
-    DmReactionUi.configureNext(DmReactionUi.easeInEaseOut)
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
     dispatch(S.setMembers(state, items, dids))
   }
   <U.ToggleGroup
@@ -315,7 +319,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
       scrollIndicatorInsets={{top: headerHeight, bottom: footerHeight}}
       keyboardDismissMode=#"on-drag"
       footer={U.isWeb
-        ? <U.FlatListFooter onLayout={e => setFooterHeight(e.nativeEvent["layout"]["height"])}>
+        ? <U.FlatListFooter onLayout={e => setFooterHeight(e.nativeEvent["layout"].height)}>
             <View
               style={Style.Array([Ui.flexRow, Ui.alignCenter, InviteTextButtonUi.justifyBetween])}
             >

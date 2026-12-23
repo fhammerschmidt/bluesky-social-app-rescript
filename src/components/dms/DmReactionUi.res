@@ -1,14 +1,6 @@
 module Style = Bindings.NativeStyle
 module Ui = RescriptUi
 
-type layoutPreset
-
-@module("react-native") @scope(("LayoutAnimation", "Presets"))
-external easeInEaseOut: layoutPreset = "easeInEaseOut"
-
-@module("react-native") @scope("LayoutAnimation")
-external configureNext: layoutPreset => unit = "configureNext"
-
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("react") external useStringState: string => (string, string => unit) = "useState"

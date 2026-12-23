@@ -35,8 +35,6 @@ type data = {pages: array<page>}
 @get external refetch: result => unit => promise<unknown> = "refetch"
 @module("#/lib/constants") external featuredUrl: string => string = "GIF_KLIPY_FEATURED"
 @module("#/lib/constants") external searchUrl: string => string = "GIF_KLIPY_SEARCH"
-type platforms = {ios: string, android: string, @as("default") defaultValue: string}
-@module("react-native") @scope("Platform") external select: platforms => string = "select"
 type locale = {regionCode: Nullable.t<string>}
 
 @module("expo-localization")
@@ -58,7 +56,11 @@ let createKlipyApi = urlFn =>
     let params = makeEmptyParams()
     params->setParam(
       "client_key",
-      select({ios: "bluesky-ios", android: "bluesky-android", defaultValue: "bluesky-web"}),
+      Bindings.NativeApi.Platform.select({
+        ios: "bluesky-ios",
+        android: "bluesky-android",
+        defaultValue: "bluesky-web",
+      }),
     )
     params->setParam("limit", "30")
     params->setParam("contentfilter", "low")

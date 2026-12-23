@@ -45,7 +45,6 @@ type profileParams = {name: string}
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external navigate: (navigation, [#Profile], profileParams) => unit = "navigate"
 @get external openControl: BadgeUi.dialogControl => unit => unit = "open"
-@module("react-native") @scope("Keyboard") external dismissKeyboard: unit => unit = "dismiss"
 type menuControl
 
 module Root = {

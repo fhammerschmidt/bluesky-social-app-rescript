@@ -56,7 +56,4 @@ module Error = {
   @module("#/components/Error") external make: React.component<props> = "Error"
 }
 
-module LayoutView = {
-  type props = {style: Style.t, onLayout: A.layoutEvent => unit, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module LayoutView = Bindings.NativeView.StyledLayout

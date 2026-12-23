@@ -92,7 +92,9 @@ let \"MessageOverlays" = (props: props) => {
   let onConfirmDelete = React.useCallback3(() =>
     switch deleteTarget {
     | Null.Value(target) =>
-      ReactionUi.configureNext(ReactionUi.easeInEaseOut)
+      Bindings.NativeApi.LayoutAnimation.configureNext(
+        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+      )
       convo
       ->ReactionUi.deleteMessage(target->Actions.messageId)
       ->ReactionUi.thenDelete(() =>

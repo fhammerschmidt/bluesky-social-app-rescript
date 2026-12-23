@@ -12,18 +12,8 @@ module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external ptXl: Style.t = "pt_xl"
 @module("#/alf") @scope("atoms") external mySm: Style.t = "my_sm"
 @module("#/alf") @scope("atoms") external pLg: Style.t = "p_lg"
-@module("react-native") external pressable: React.component<dict<unknown>> = "Pressable"
 
-module PointerView = {
-  type props = {
-    onPointerEnter: unit => unit,
-    onPointerLeave: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "View"
-}
+module PointerView = Bindings.NativeView.Interactive
 
 module SubtleHover = {
   type props = {hover: bool}

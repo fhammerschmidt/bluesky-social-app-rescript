@@ -130,10 +130,7 @@ module Text = {
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
 
-module Spinner = {
-  type props = {accessibilityLabel: string, accessibilityHint: option<string>, style: Style.t}
-  @module("react-native") external make: React.component<props> = "ActivityIndicator"
-}
+module Spinner = Bindings.NativeControls.ActivityIndicator
 
 module Pressable = {
   type props = {

@@ -317,7 +317,7 @@ let \"TopicButton" = ({did, ?value, disabled, onSelect}: props) => {
         hoverStyle=U.bgTransparent
         onPress={() => {
           if U.isNative {
-            ComposerSettingsUi.keyboardDismiss()
+            Bindings.NativeApi.Keyboard.dismiss()
           }
           control->BadgeUi.openDialog
         }}

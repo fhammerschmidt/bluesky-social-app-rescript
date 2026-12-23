@@ -29,7 +29,7 @@ let \"StatusBadge" = ({label, ?style, ?pressableProps}: props) => {
   switch pressableProps {
   | Some(pressableProps) =>
     React.jsx(
-      U.pressable,
+      Bindings.NativePressable.raw,
       dict{
         "style": JsValue.toUnknown(badgeStyle),
         ...pressableProps,

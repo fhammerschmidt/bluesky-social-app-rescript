@@ -210,7 +210,7 @@ let \"LabelsBtn" = ({labels, ?lockedLabels, onChange}: props) => {
       size=#small
       testID="labelsBtn"
       onPress={() => {
-        U.keyboardDismiss()
+        Bindings.NativeApi.Keyboard.dismiss()
         control->BadgeUi.openDialog
       }}
       label={l(Lingui.msg({message: "Content warnings"}))}

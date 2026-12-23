@@ -36,7 +36,7 @@ type navigation
 @send external setParams: (navigation, routeParams) => unit = "setParams"
 
 // The composer exposes native JS method receivers and a mutable ref.
-type node
+type node = Bindings.NativeView.node
 type inputElement
 type input
 type composerApi = {input: Nullable.t<input>}
@@ -67,7 +67,7 @@ type keyboardAnimation = {progress: Animated.sharedValue<float>}
 @module("react-native-keyboard-controller")
 external useKeyboardAnimation: unit => keyboardAnimation = "useReanimatedKeyboardAnimation"
 
-type anchorRef = Null.t<node> => unit
+type anchorRef = Bindings.NativeView.anchorRef
 @module("#/alf") external nativeRef: anchorRef => option<anchorRef> = "native"
 type spaces = {sm: float, lg: float}
 type tokens = {space: spaces}
@@ -92,10 +92,7 @@ type platformStyle = {native: Style.t, web: Style.t}
 @module("#/alf") @scope("atoms") external left0: Style.t = "left_0"
 @module("#/alf") @scope("atoms") external right0: Style.t = "right_0"
 
-module AnchorView = {
-  type props = {collapsable: bool, ref: option<anchorRef>, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module AnchorView = Bindings.NativeView.Anchor
 
 module GlassContainer = {
   type props = {style: Style.t, spacing: float, children: React.element}
@@ -137,7 +134,6 @@ module EmojiTrigger = {
 }
 
 @module("#/components/EmojiPicker") external emojiPicker: React.component<dict<unknown>> = "Picker"
-@module("react-native") external rawPressable: React.component<dict<unknown>> = "Pressable"
 
 type facet = {@as("type") kind: string, value: string}
 type submitRequest = {platform: string, shiftKey: option<bool>, nativeEvent: Ui.gestureEvent}

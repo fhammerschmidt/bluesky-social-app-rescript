@@ -234,10 +234,7 @@ module Admonition = {
 @module("react") external useMemo7: (unit => 'a, ('b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'a = "useMemo"
 @module("react") external useMemo8: (unit => 'a, ('b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'a = "useMemo"
 
-module View = {
-  type props = {style?: Style.t, testID?: string, pointerEvents?: [#none], children?: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module View = Bindings.NativeView
 
 module Pressable = {
   type props = {

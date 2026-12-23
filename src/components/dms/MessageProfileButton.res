@@ -31,16 +31,7 @@ external useInitiate: initiateOptions => initiateMutation = "useGetConvoForMembe
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 
-module LoadingView = {
-  type props = {
-    testID: string,
-    @as("aria-hidden") ariaHidden: bool,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "View"
-}
+module LoadingView = Bindings.NativeView.Styled
 
 module Button = {
   type props = {

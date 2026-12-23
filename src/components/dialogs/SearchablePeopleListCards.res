@@ -235,7 +235,7 @@ let \"SearchInput" = ({value, onChangeText, onEscape, inputRef}: props) => {
   let {state: focused, onIn: onFocus, onOut: onBlur} = GroupChatJoinUi.useInteractionState()
   let interacted = hovered || focused
   React.jsxs(
-    P.rawView,
+    Bindings.NativeView.raw,
     dict{
       ...GroupChatJoinUi.webProps(
         dict{

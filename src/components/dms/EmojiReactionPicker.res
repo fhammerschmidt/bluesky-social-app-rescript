@@ -15,19 +15,14 @@ external useContextMenu: unit => context = "useContextMenuContext"
 @module("#/components/ContextMenu/context")
 external useMenuContext: unit => menuContext = "useContextMenuMenuContext"
 
-type layout = {width: float, height: float}
-type layoutNativeEvent = {layout: layout}
-type layoutEvent = {nativeEvent: layoutNativeEvent}
+type layout = Bindings.NativeEvents.size
 @module("react") external useLayoutState: layout => (layout, layout => unit) = "useState"
 type spaces = {xs: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"
 type position = {x: float, y: float, height: float, width: float}
 
-module LayoutView = {
-  type props = {onLayout: layoutEvent => unit, style: Style.t, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module LayoutView = Bindings.NativeView.LayoutWithStyle
 
 module Item = {
   type props = {
@@ -74,7 +69,7 @@ let \"EmojiReactionPicker" = (props: props) => {
   let limitReacted = Util.hasReachedReactionLimit(message, did)
   let bgColor = t.scheme == #light ? t.atoms.bg : t.atoms.bg_contrast_25
   <LayoutView
-    onLayout={evt => setLayout(evt.nativeEvent.layout)}
+    onLayout={evt => setLayout(evt.nativeEvent["layout"])}
     style={Style.Array([
       Style.Object(bgColor),
       Ui.roundedFull,

@@ -296,7 +296,9 @@ type props = {embed: option<messageEmbedState>, setEmbed: option<string> => unit
 let \"MessageInputEmbed" = (props: props) => {
   let setEmbed = props.setEmbed
   let onRemove = React.useCallback1(() => {
-    Composer.configureNext(Composer.easeInEaseOut)
+    Bindings.NativeApi.LayoutAnimation.configureNext(
+      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
+    )
     setEmbed(None)
   }, [setEmbed])
   switch props.embed {

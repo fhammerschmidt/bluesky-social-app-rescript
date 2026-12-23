@@ -192,7 +192,7 @@ let \"ConvoMenu" = (props: props) => {
                     "label": trigger.props->Menu.triggerLabel,
                     ...trigger.props,
                     "onPress": JsValue.toUnknown(() => {
-                      Menu.dismissKeyboard()
+                      Bindings.NativeApi.Keyboard.dismiss()
                       Menu.pressTrigger(trigger.props)
                     }),
                     "size": JsValue.toUnknown("small"),

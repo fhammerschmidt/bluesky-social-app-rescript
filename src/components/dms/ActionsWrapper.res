@@ -3,18 +3,7 @@ module Actions = DmMessageActionUi
 
 type props = Actions.wrapperProps
 
-type accessibilityAction = {name: [#activate], label: string}
-
-module AccessibleView = {
-  type props = {
-    accessible: bool,
-    accessibilityActions: array<accessibilityAction>,
-    onAccessibilityAction: unit => unit,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "View"
-}
+module AccessibleView = Bindings.NativeView.AccessibilityActions
 
 let \"ActionsWrapper" = (props: props) => {
   let l = Lingui.useLingui().translate

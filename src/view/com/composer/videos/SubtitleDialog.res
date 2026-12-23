@@ -263,8 +263,8 @@ let \"SubtitleDialogBtn" = (props: U.dialogProps) => {
       color=#secondary
       variant=#ghost
       onPress={() => {
-        if U.keyboardIsVisible() {
-          U.keyboardDismiss()
+        if Bindings.NativeApi.Keyboard.isVisible() {
+          Bindings.NativeApi.Keyboard.dismiss()
         }
         control->BadgeUi.openDialog
       }}

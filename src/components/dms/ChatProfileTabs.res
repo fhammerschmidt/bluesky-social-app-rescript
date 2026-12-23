@@ -38,7 +38,7 @@ module Tab = {
       ->Option.getOr(false)
     let onPressItem = React.useCallback1(did => onRemove->Option.forEach(f => f(did)), [onRemove])
     React.jsxs(
-      U.rawView,
+      Bindings.NativeView.raw,
       dict{
         "testID": JsValue.toUnknown(
           `${testID->Option.getOr("undefined")}-selector-${profile->Profile.did}`,
@@ -128,7 +128,7 @@ let \"ChatProfileTabs" = ({?testID, profiles, ?onRemove}: props) => {
     None
   }, (profiles, scrollElRef))
   React.jsx(
-    U.rawView,
+    Bindings.NativeView.raw,
     dict{
       "testID": JsValue.toUnknown(testID),
       "accessibilityRole": JsValue.toUnknown("list"),
@@ -143,7 +143,7 @@ let \"ChatProfileTabs" = ({?testID, profiles, ?onRemove}: props) => {
         >
           <U.AnimatedView
             style={Style.Array([Ui.flexRow, U.flexGrow, Ui.gapSm, Ui.alignCenter, Ui.justifyStart])}
-            onLayout={e => contentSize->Animation.set(e.nativeEvent["layout"]["width"])}
+            onLayout={e => contentSize->Animation.set(e.nativeEvent["layout"].width)}
           >
             {React.array(
               profiles->Array.mapWithIndex((profile, index) =>

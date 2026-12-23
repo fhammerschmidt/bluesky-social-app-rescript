@@ -48,12 +48,9 @@ external useMemo15: (
 @module("#/alf") @scope("atoms") external contents: Style.t = "contents"
 @module("#/alf") @scope("atoms") external py0: Style.t = "py_0"
 @module("#/alf") @scope("atoms") external px0: Style.t = "px_0"
-type layoutEvent = {nativeEvent: {"layout": {"height": float}}}
+type layoutEvent = Bindings.NativeEvents.sizeEvent
 
-module LayoutView = {
-  type props = {onLayout: layoutEvent => unit, children: React.element}
-  @module("react-native") external make: React.component<props> = "View"
-}
+module LayoutView = Bindings.NativeView.Layout
 
 module Button = {
   type props = {
@@ -98,7 +95,6 @@ module ToggleGroup = {
 type listMethods
 type scrollToOffset = {offset: float, animated: bool}
 @send external scrollToOffset: (listMethods, scrollToOffset) => unit = "scrollToOffset"
-@send external focus: DmProfilePickerUi.inputTarget => unit = "focus"
 @val external setImmediate: (unit => unit) => unknown = "setImmediate"
 type scrollIndicatorInsets = {top: float, bottom: float}
 

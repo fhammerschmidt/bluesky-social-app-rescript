@@ -131,18 +131,7 @@ module RichTextView = {
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 
-module ReactionPressable = {
-  type props = {
-    accessible: bool,
-    accessibilityLabel: string,
-    accessibilityHint: option<string>,
-    style: Style.t,
-    onPress: option<unit => unit>,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "Pressable"
-}
+module ReactionPressable = Bindings.NativePressable.OptionalAction
 
 module ReplyButton = {
   type props = {

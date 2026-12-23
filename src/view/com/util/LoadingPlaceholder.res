@@ -23,14 +23,13 @@ type styles = {
   smallAvatar: Style.t,
 }
 
-@module("react-native") @scope("StyleSheet") external createStyles: styles => styles = "create"
 @module("#/lib/styles") @scope("s") external mb5: Style.t = "mb5"
 @module("#/lib/styles") @scope("s") external mb10: Style.t = "mb10"
 let number = JsValue.toUnknown
 let text = JsValue.toUnknown
 let style = fields => Style.Object(fields)
 
-let styles = createStyles({
+let styles = Bindings.NativeApi.StyleSheet.create({
   loadingPlaceholder: style(dict{"borderRadius": number(6.0)}),
   post: style(
     dict{

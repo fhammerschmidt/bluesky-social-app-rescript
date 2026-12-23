@@ -74,8 +74,7 @@ external systemMessage: Lex.schema<system> = "systemMessageView"
 
 @new external jsDate: string => Date.t = "Date"
 
-type focusNativeEvent = {relatedTarget: Nullable.t<unknown>}
-type focusEvent = {nativeEvent: focusNativeEvent}
+type focusEvent = Bindings.NativeEvents.focusEvent
 type longPressEvent = {currentTarget: unknown}
 @module("#/components/Menu") external useMenuControl: unit => ConvoUi.menuControl = "useMenuControl"
 @get external isOpen: ConvoUi.menuControl => bool = "isOpen"
@@ -105,18 +104,7 @@ type breakpoints = {gtMobile: bool}
 @module("#/alf") @scope("atoms") external hFull: Style.t = "h_full"
 @module("#/alf") @scope("atoms") external mr2xs: Style.t = "mr_2xs"
 
-module FocusView = {
-  type props = {
-    onMouseEnter: unit => unit,
-    onMouseLeave: unit => unit,
-    onFocus: focusEvent => unit,
-    onBlur: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native") external make: React.component<props> = "View"
-}
+module FocusView = Bindings.NativeView.Interactive
 
 module GestureAction = {
   type action = {threshold: float, color: string, icon: TEMPLATE.icon, action: unit => unit}

@@ -24,37 +24,10 @@ type viewer = {
 }
 
 @get external viewer: Profile.view => Nullable.t<viewer> = "viewer"
-type inputTarget
-type inputRef = React.ref<Nullable.t<inputTarget>>
-type keyEvent = {nativeEvent: {"key": string}}
+type inputRef = Bindings.NativeTextInput.inputRef
+type keyEvent = Bindings.NativeEvents.keyEvent
 
-module Input = {
-  type props = {
-    ref: inputRef,
-    placeholder: string,
-    value: string,
-    onChangeText: string => unit,
-    onFocus: unit => unit,
-    onBlur: unit => unit,
-    style: Style.t,
-    placeholderTextColor: string,
-    keyboardAppearance: [#light | #dark],
-    returnKeyType: [#search],
-    clearButtonMode: [#"while-editing"],
-    maxLength: float,
-    onKeyPress: keyEvent => unit,
-    autoCorrect: bool,
-    autoComplete: [#off],
-    autoCapitalize: [#none],
-    autoFocus: bool,
-    accessibilityLabel: string,
-    accessibilityHint: string,
-  }
-
-  @module("react-native") external make: React.component<props> = "TextInput"
-}
-
-@module("react-native") external rawView: React.component<dict<unknown>> = "View"
+module Input = Bindings.NativeTextInput
 
 module AvatarPlaceholder = {
   type props = {size: float}
@@ -123,7 +96,7 @@ external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimate
 
 @send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"
 type scrollEvent = {nativeEvent: {"contentOffset": {"x": float}}}
-type layoutEvent = {nativeEvent: {"layout": {"width": float}}}
+type layoutEvent = Bindings.NativeEvents.sizeEvent
 
 module DraggableScrollView = {
   type props = {
