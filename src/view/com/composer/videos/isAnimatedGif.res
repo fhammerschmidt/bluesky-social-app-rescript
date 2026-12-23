@@ -1,4 +1,4 @@
-type buffer
+type buffer = ArrayBuffer.t
 type bytes
 @new external view: buffer => bytes = "Uint8Array"
 @get external length: bytes => float = "length"

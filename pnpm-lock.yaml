@@ -913,6 +913,9 @@ importers:
       bidi-js:
         specifier: 1.0.3
         version: 1.0.3
+      expo-file-system:
+        specifier: 58.0.13
+        version: 58.0.13(expo@58.0.23)(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))
       expo-image:
         specifier: 58.0.18
         version: 58.0.18(patch_hash=16e974b2deb7820b51fbc11474eb11c53607125ce4f397905b4a814f348a4f24)(expo@58.0.23)(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
