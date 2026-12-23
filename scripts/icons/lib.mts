@@ -756,13 +756,52 @@ async function formatReScriptModules(outputs) {
   }
 }
 
+// ReScript uses the generated module basename and escaped identifiers to
+// preserve uppercase JS export names. Count live qualified references as well
+// as TS imports, otherwise the final TS consumer's migration deletes aliases
+// that the ReScript port still uses. Ignore comments and quoted literals.
+function* scanReScriptIconMembers(contents) {
+  const tokens = /\/\/[^\n]*|\/\*|"(?:\\[\s\S]|[^"\\])*"|\x60(?:\\[\s\S]|[^\x60\\])*\x60|\b(SvgIcon[A-Za-z0-9_]+)\s*\.\s*(?:\\"([A-Za-z_$][\w$]*)"|([A-Za-z_$][\w$]*))/g
+  let match
+  while ((match = tokens.exec(contents)) !== null) {
+    if (match[0] === '/*') {
+      let depth = 1
+      while (depth > 0 && tokens.lastIndex < contents.length) {
+        const next = contents.slice(tokens.lastIndex, tokens.lastIndex + 2)
+        if (next === '/*') { depth++; tokens.lastIndex += 2 }
+        else if (next === '*/') { depth--; tokens.lastIndex += 2 }
+        else tokens.lastIndex++
+      }
+    } else if (match[1]) {
+      yield {moduleName: match[1], exportName: match[2] ?? match[3]}
+    }
+  }
+}
+
+function rescriptIconModulePath(moduleName) {
+  const suffix = moduleName.slice('SvgIcon'.length)
+  for (const lane of ['brands', 'community']) {
+    const prefix = lane[0].toUpperCase() + lane.slice(1)
+    if (suffix.startsWith(prefix) && suffix.length > prefix.length) {
+      return path.posix.join(lane, suffix.slice(prefix.length))
+    }
+  }
+  return suffix
+}
+
 export async function scanIconImports(scanRoot, outputRoot) {
-  const files = (await listFiles(scanRoot)).filter(file => /\.[cm]?[jt]sx?$/.test(file))
+  const files = (await listFiles(scanRoot)).filter(file => /\.(?:[cm]?[jt]sx?|resi?)$/.test(file))
   const outputRelative = path.relative(scanRoot, outputRoot)
   const imports = []
   for (const relative of files) {
     if (relative === outputRelative || relative.startsWith(`${outputRelative}${path.sep}`)) continue
     const contents = await fs.readFile(path.join(scanRoot, relative), 'utf8')
+    if (/\.resi?$/.test(relative)) {
+      for (const {moduleName, exportName} of scanReScriptIconMembers(contents)) {
+        imports.push({exportName, modulePath: rescriptIconModulePath(moduleName), sourceFile: relative})
+      }
+      continue
+    }
     for (const match of contents.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"]#\/components\/icons\/([^'"]+)['"]/g)) {
       const modulePath = logicalModulePath(match[2])
       if (!modulePath.split('/').every(part => IDENTIFIER.test(part))) {

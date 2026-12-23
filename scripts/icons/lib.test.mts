@@ -15,6 +15,7 @@ import {
   glyphMismatch,
   normalizeExportName,
   readIconSource,
+  scanIconImports,
   validatePathData,
 } from './lib.mts'
 
@@ -341,6 +342,49 @@ test('generates deprecated compatibility aliases and detects stale output', asyn
   assert.deepEqual(await applyIconSet({check: true, outputRoot, result, sourceRoot}), [
     path.relative(process.cwd(), path.join(outputRoot, 'SvgIconCircle.d.ts')),
   ])
+})
+
+test('retains compatibility aliases referenced by ReScript consumers', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'icon-codegen-rescript-'))
+  t.after(() => fs.rm(root, {recursive: true, force: true}))
+  const sourceRoot = path.join(root, 'assets/icons')
+  const scanRoot = path.join(root, 'src')
+  const outputRoot = path.join(scanRoot, 'components/icons')
+  await fs.mkdir(path.join(sourceRoot, 'ui'), {recursive: true})
+  await fs.mkdir(outputRoot, {recursive: true})
+  for (const name of ['CircleCheck', 'CirclePlus']) {
+    await fs.writeFile(
+      path.join(sourceRoot, 'ui', name + '_Stroke2_Corner0_Rounded.svg'),
+      '<svg viewBox="0 0 24 24"><path d="M0 0h2v2Z"/></svg>',
+    )
+  }
+  const consumer = path.join(scanRoot, 'consumer.res')
+  await fs.writeFile(consumer, [
+    'let check = SvgIconCircleCheck.\\"CircleCheck_Stroke2_Corner0_Rounded"',
+    'let plus = SvgIconCirclePlus.CirclePlus_Stroke2_Corner0_Rounded',
+    '// SvgIconUnused.\\"CircleCheck_Stroke2_Corner0_Rounded"',
+    '/* outer /* nested */ SvgIconUnused.\\"CirclePlus_Stroke2_Corner0_Rounded" */',
+    'let text = "SvgIconUnused.CircleCheck_Stroke2_Corner0_Rounded"',
+    'let community = SvgIconCommunityExample.\\"Unknown"',
+  ].join('\n'))
+  const imports = await scanIconImports(scanRoot, outputRoot)
+  assert.deepEqual(imports.map(({modulePath, exportName}) => [modulePath, exportName]), [
+    ['CircleCheck', 'CircleCheck_Stroke2_Corner0_Rounded'],
+    ['CirclePlus', 'CirclePlus_Stroke2_Corner0_Rounded'],
+    ['community/Example', 'Unknown'],
+  ])
+  const result = await buildIconSet({outputRoot, scanRoot, sourceRoot})
+  for (const name of ['CircleCheck', 'CirclePlus']) {
+    assert.match(result.resOutputs.get('SvgIcon' + name + '.res'), /@deprecated Import/)
+    assert.match(result.declarationOutputs.get('SvgIcon' + name + '.d.ts'), /@deprecated Import/)
+  }
+  assert.ok(!result.resOutputs.has('SvgIconUnused.res'))
+  await applyIconSet({check: false, outputRoot, result, sourceRoot})
+  assert.deepEqual(await applyIconSet({check: true, outputRoot, result, sourceRoot}), [])
+  await fs.unlink(consumer)
+  const withoutConsumer = await buildIconSet({outputRoot, scanRoot, sourceRoot})
+  assert.ok(!withoutConsumer.resOutputs.has('SvgIconCircleCheck.res'))
+  assert.ok(!withoutConsumer.resOutputs.has('SvgIconCirclePlus.res'))
 })
 
 test('refuses to overwrite handwritten canonical modules', async t => {
