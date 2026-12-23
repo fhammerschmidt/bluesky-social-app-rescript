@@ -19,11 +19,6 @@ module ProfileHoverCard = {
   external make: React.component<props> = "ProfileHoverCard"
 }
 
-module UserInfoText = {
-  type props = {did: string, attr: string, style: Style.t}
-  @module("#/view/com/util/UserInfoText") external make: React.component<props> = "UserInfoText"
-}
-
 let \"PostRepliedTo" = React.component((props: props) => {
   let t = Ui.useTheme()
   let {?currentAccount} = useSession()
