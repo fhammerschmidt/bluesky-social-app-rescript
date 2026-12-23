@@ -84,10 +84,7 @@ module GroupChatItem = {
       ChatListItemBase.make,
       {
         convo,
-        avatar: React.jsx(
-          AvatarBubbles.\"AvatarBubbles",
-          {profiles: convo.members, size: isWithinLeftPanel ? 48. : 52.},
-        ),
+        avatar: <AvatarBubbles profiles=convo.members size={isWithinLeftPanel ? 48. : 52.} />,
         title: chatName,
         accessibilityHint: l(Lingui.msgTag`Go to the group chat named "${Lingui.Text(chatName)}"`),
         primaryProfile: groupOwner,

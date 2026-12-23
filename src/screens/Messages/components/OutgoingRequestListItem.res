@@ -51,10 +51,7 @@ let \"OutgoingRequestListItem" = ({convo: convoView}: props) => {
               hovered || pressed || focused ? Style.Object(t.atoms.bg_contrast_25) : Style.False,
             ])}
           >
-            {React.jsx(
-              AvatarBubbles.\"AvatarBubbles",
-              {profiles: [convoView.owner], count: convoView.memberCount, size: 48.},
-            )}
+            <AvatarBubbles profiles={[convoView.owner]} count=convoView.memberCount size=48. />
             <View style={Style.Array([Ui.flex1])}>
               <View style={Style.Array([Ui.wFull, Ui.flexRow, Ui.alignCenter, Ui.gapXs, S.pb2xs])}>
                 <View style={Style.Array([Ui.flexShrink])}>

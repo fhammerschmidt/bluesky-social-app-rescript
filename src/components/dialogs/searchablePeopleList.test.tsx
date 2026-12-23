@@ -314,7 +314,10 @@ jest.mock('#/components/ProfileCard', () => ({
     mockCreateElement(MockText, null, profile.handle),
 }))
 jest.mock('#/components/ProfileBadges', () => ({ProfileBadges: () => null}))
-jest.mock('#/components/AvatarBubbles', () => ({AvatarBubbles: () => null}))
+jest.mock('#/components/AvatarBubbles', () => {
+  const component = () => null
+  return {AvatarBubbles: component, make: component}
+})
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 function wrap(
   input: Input,

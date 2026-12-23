@@ -229,15 +229,12 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
           }
         <>
           <View style={Style.Array([Ui.wFull, Ui.pyLg, Ui.alignCenter])}>
-            {React.jsx(
-              AvatarBubbles.\"AvatarBubbles",
-              {
-                AvatarBubbles.profiles: [joinLinkPreview.owner],
-                count: joinLinkPreview.memberCount,
-                self: true,
-                size: 135.0,
-              },
-            )}
+            <AvatarBubbles
+              profiles={[joinLinkPreview.owner]}
+              count=joinLinkPreview.memberCount
+              self=true
+              size=135.0
+            />
             <View style={Style.Array([Ui.wFull, Ui.gapSm, Ui.alignCenter, Join.mtLg])}>
               <View>
                 <Ui.Text

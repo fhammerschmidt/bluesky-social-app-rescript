@@ -115,10 +115,7 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
   let showButtons = !isLocked && (isOwner || isJoinLinkEnabled)
   <>
     <View style={Style.Array([Ui.alignCenter, Ui.justifyCenter])}>
-      {React.jsx(
-        AvatarBubbles.\"AvatarBubbles",
-        {AvatarBubbles.animate: true, profiles: convo.members},
-      )}
+      <AvatarBubbles animate=true profiles=convo.members />
       {switch details.name {
       | Nullable.Value(name) if JsValue.isTruthy(name) =>
         <Ui.Text

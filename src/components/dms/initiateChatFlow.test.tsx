@@ -376,7 +376,10 @@ jest.mock('#/components/ProfileCard', () => ({
     mockCreateElement(MockText, null, profile.handle),
 }))
 jest.mock('#/components/ProfileBadges', () => ({ProfileBadges: () => null}))
-jest.mock('#/components/AvatarBubbles', () => ({AvatarBubbles: () => null}))
+jest.mock('#/components/AvatarBubbles', () => {
+  const component = () => null
+  return {AvatarBubbles: component, make: component}
+})
 jest.mock('./components/UserSearchInput', () => ({
   UserSearchInput: (props: Parameters<typeof mockSearch>[0]) => {
     mockSearch(props)
