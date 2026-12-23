@@ -13,3 +13,24 @@ let fragmentChildren = (children: array<child>) => React.jsxs(fragment, {childre
 external lazyModule: (unit => promise<React.dynamicallyImportedModule<'props>>) => React.component<
   'props,
 > = "lazy"
+
+@val external undefined: React.element = "undefined"
+
+// An open React node may be a primitive, element, array or nullish value.
+// Function children are called only after the same native typeof guard used
+// by the render-prop APIs. Keep representation conversions private.
+module RenderChild: {
+  type t<'props>
+  let render: (t<'props>, 'props) => React.element
+} = {
+  type t<'props>
+  external asNode: t<'props> => React.element = "%identity"
+  external asFunction: t<'props> => 'props => React.element = "%identity"
+
+  let render = (child, props) =>
+    if typeof(child) == #function {
+      asFunction(child)(props)
+    } else {
+      asNode(child)
+    }
+}

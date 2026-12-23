@@ -22,8 +22,8 @@ type visibility = {
 }
 
 let scrollVisibilityContext = React.createContext((Null.null: Null.t<visibility>))
-let controls = U.createPortalGroup()
-let headerSlot = U.createPortalGroup()
+let controls = PortalUi.createGroup()
+let headerSlot = PortalUi.createGroup()
 let \"OnboardingControls" = controls
 let \"OnboardingHeaderSlot" = headerSlot
 
