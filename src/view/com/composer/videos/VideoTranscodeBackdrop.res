@@ -11,9 +11,8 @@ type signal = {aborted: bool}
 type context = {signal: signal}
 type queryOptions = {queryKey: array<string>, queryFn: context => promise<thumbnail>}
 type query = {data: Nullable.t<thumbnail>}
-type file
-@module("expo-file-system") @new external makeFile: string => file = "File"
-@send external deleteFile: file => unit = "delete"
+let makeFile = Bindings.ExpoFileSystem.make
+let deleteFile = Bindings.ExpoFileSystem.delete
 
 @module("expo-video-thumbnails")
 external getThumbnailAsync: string => promise<thumbnail> = "getThumbnailAsync"

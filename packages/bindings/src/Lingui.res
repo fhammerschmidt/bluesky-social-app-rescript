@@ -65,3 +65,9 @@ type elementInterpolation = Element(React.element)
 
 @val @scope("String")
 external macroElementTemplate: taggedTemplate<elementInterpolation, string> = "raw"
+
+// Some plural descriptors intentionally specify only the fallback category.
+type pluralOther = {other: string}
+
+@module("@lingui/core/macro")
+external pluralOtherText: (float, pluralOther) => string = "plural"
