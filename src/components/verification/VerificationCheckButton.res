@@ -27,22 +27,6 @@ type badgeProps = {
   verificationState: State.fullState,
 }
 
-module VerificationsDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: Profile.view,
-    verificationState: State.fullState,
-  }
-
-  @module("#/components/verification/VerificationsDialog")
-  external make: React.component<props> = "VerificationsDialog"
-}
-
-module VerifierDialog = {
-  @module("#/components/verification/VerifierDialog")
-  external make: React.component<VerificationsDialog.props> = "VerifierDialog"
-}
-
 let \"Badge" = React.component((props: badgeProps) => {
   let state = props.verificationState
   let t = Ui.useTheme()

@@ -106,9 +106,15 @@ jest.mock('#/components/verification/VerificationsDialog', () => ({
   VerificationsDialog: ({control}: {control: DialogControlProps}) => (
     <MockView testID={`verification-dialog:${control.id}`} />
   ),
+  make: ({control}: {control: DialogControlProps}) => (
+    <MockView testID={`verification-dialog:${control.id}`} />
+  ),
 }))
 jest.mock('#/components/verification/VerifierDialog', () => ({
   VerifierDialog: ({control}: {control: DialogControlProps}) => (
+    <MockView testID={`verifier-dialog:${control.id}`} />
+  ),
+  make: ({control}: {control: DialogControlProps}) => (
     <MockView testID={`verifier-dialog:${control.id}`} />
   ),
 }))
