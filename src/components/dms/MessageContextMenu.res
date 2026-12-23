@@ -8,14 +8,6 @@ module Profile = Bindings.ProfileModeration
 
 type props = Actions.menuProps
 
-type dialogs = {
-  openDeleteMessage: DmLexicon.message => unit,
-  openReportMessage: (DmLexicon.message, option<Profile.view>) => unit,
-}
-
-@module("#/components/dms/MessageOverlays")
-external useMessageDialogs: unit => dialogs = "useMessageDialogs"
-
 type languagePrefs = {primaryLanguage: string}
 @module("#/state/preferences") external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
 
@@ -93,7 +85,7 @@ let \"MessageContextMenu" = (props: props) => {
   let ax = PostUi.useAnalytics()
   let {currentAccount} = DmEmojiUi.useSession()
   let convo = Actions.useConvoActive()
-  let {openDeleteMessage, openReportMessage} = useMessageDialogs()
+  let {openDeleteMessage, openReportMessage} = MessageOverlays.useMessageDialogs()
   let {setReply} = MessageReplies.useMessageReplies()
   let langPrefs = useLanguagePrefs()
   let translate = useGoogleTranslate()
