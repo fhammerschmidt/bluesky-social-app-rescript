@@ -24,9 +24,6 @@ external useActorAutocomplete: unit => ComposerAutocompleteUi.autocomplete =
 @module("#/lib/hooks/useColorSchemeStyle")
 external useColorSchemeStyle: (string, string) => string = "useColorSchemeStyle"
 
-@module("./web/LinkDecorator") external linkDecorator: Model.extension = "LinkDecorator"
-@module("./web/TagDecorator") external tagDecorator: Model.extension = "TagDecorator"
-
 type mentionOptions = {
   @as("HTMLAttributes") htmlAttributes: Editor.attributes,
   suggestion: ComposerAutocompleteUi.suggestionOptions,
@@ -109,8 +106,8 @@ let \"TextInput" = (
   let autocompleteRef = React.useRef(Nullable.null)
   let extensions = React.useMemo2(() => [
     Model.document,
-    linkDecorator,
-    tagDecorator,
+    LinkDecorator.extension,
+    TagDecorator.extension,
     Model.mention->Model.configure({
       htmlAttributes: {className: "mention"},
       suggestion: ComposerWebAutocomplete.createSuggestion({

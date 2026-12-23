@@ -31,3 +31,12 @@ type mention = {did: string}
 
 @get external textLength: t => int = "length"
 @get external segmentFacet: segment => Nullable.t<facet> = "facet"
+
+// Use the SDK's actual regex objects; URL and tag scans share their native
+// lastIndex state, while callers can construct an isolated cashtag regexp.
+@module("@bsky/sdk/richtext") external urlRegex: RegExp.t = "URL_REGEX"
+@module("@bsky/sdk/richtext") external tagRegex: RegExp.t = "TAG_REGEX"
+@module("@bsky/sdk/richtext") external cashtagRegex: RegExp.t = "CASHTAG_REGEX"
+
+@module("@bsky/sdk/richtext")
+external trailingPunctuationRegex: RegExp.t = "TRAILING_PUNCTUATION_REGEX"
