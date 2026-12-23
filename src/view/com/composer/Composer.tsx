@@ -11,9 +11,7 @@ import * as apilib from '#/lib/api/index'
 import {EmbeddingDisabledError} from '#/lib/api/resolve'
 import {retry} from '#/lib/async/retry'
 import {until} from '#/lib/async/until'
-import {VIDEO_MAX_DURATION_MS} from '#/lib/constants'
 import {mimeToExt} from '#/lib/media/video/util'
-import {createVideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
@@ -39,7 +37,7 @@ import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID, IS_NATIVE, IS_WEB} from '#/env'
+import {IS_ANDROID, IS_WEB} from '#/env'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
@@ -50,6 +48,7 @@ import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
 import * as LinkValidation from './ComposerLinkValidation'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
+import * as VideoPreparation from './ComposerVideoPreparation'
 import {type RestoredVideo} from './drafts/state/api'
 import {
   useCleanupPublishedDraftMutation,
@@ -60,12 +59,7 @@ import {
   createComposerState,
   type PostDraft,
 } from './state/composer'
-import {
-  NO_VIDEO,
-  type NoVideoState,
-  processVideo,
-  type VideoState,
-} from './state/video'
+import {NO_VIDEO, type NoVideoState, type VideoState} from './state/video'
 import {type TextInputRef} from './text-input/TextInput.types'
 import {rememberPublishedTopics} from './topics/recentTopics'
 import {getVideoMetadata} from './videos/metadata'
@@ -203,80 +197,24 @@ export const ComposePost = ({
        * they have no video track, so the iOS prober never resolves or rejects
        * and the await below would hang forever.
        */
-      if (
-        asset.duration == null &&
-        IS_NATIVE &&
-        asset.mimeType !== 'image/gif'
-      ) {
+      // Keep native catch semantics for arbitrary JS throw/rejection values.
+      if (VideoPreparation.needsProbe(asset)) {
         try {
           const probed = await getVideoMetadata(asset.uri, asset.mimeType)
-          asset = {
-            ...asset,
-            mimeType: probed.mimeType ?? asset.mimeType,
-            width: probed.width ?? asset.width,
-            height: probed.height ?? asset.height,
-            duration: probed.duration,
-          }
+          asset = VideoPreparation.mergeProbe(asset, probed)
         } catch (e) {
           logger.warn('selectVideo: duration probe failed', {safeMessage: e})
         }
       }
 
-      const abortController = new AbortController()
-      const telemetry = createVideoTelemetry({
+      VideoPreparation.startSelected(
         asset,
-        signal: abortController.signal,
-        metric: ax.metric,
-      })
-      telemetry.picked()
-      composerDispatch({
-        type: 'update_post',
-        postId: postId,
-        postAction: {
-          type: 'embed_add_video',
-          asset,
-          abortController,
-          telemetry,
-        },
-      })
-
-      /*
-       * Fail early on duration so we don't spend time compressing a video the
-       * server would reject anyway.
-       */
-      if (asset.duration != null && asset.duration > VIDEO_MAX_DURATION_MS) {
-        composerDispatch({
-          type: 'update_post',
-          postId: postId,
-          postAction: {
-            type: 'embed_update_video',
-            videoAction: {
-              type: 'to_error',
-              error: l`Videos must be 10 minutes or less.`,
-              signal: abortController.signal,
-            },
-          },
-        })
-        return
-      }
-
-      void processVideo(
-        asset,
-        videoAction => {
-          composerDispatch({
-            type: 'update_post',
-            postId: postId,
-            postAction: {
-              type: 'embed_update_video',
-              videoAction,
-            },
-          })
-        },
+        postId,
+        ax,
+        composerDispatch,
         pdsClient,
         currentDispatchUrl,
-        abortController.signal,
         i18n,
-        telemetry,
       )
     },
     [l, i18n, pdsClient, currentDispatchUrl, composerDispatch, ax.metric],
@@ -329,97 +267,15 @@ export const ComposePost = ({
           asset = await getVideoMetadata(uri, videoInfo.mimeType)
         }
 
-        // Start video processing using existing flow
-        const abortController = new AbortController()
-        const telemetry = createVideoTelemetry({
+        VideoPreparation.startRestored(
           asset,
-          signal: abortController.signal,
-          metric: ax.metric,
-        })
-        telemetry.picked()
-        composerDispatch({
-          type: 'update_post',
           postId,
-          postAction: {
-            type: 'embed_add_video',
-            asset,
-            abortController,
-            telemetry,
-          },
-        })
-
-        if (asset.duration != null && asset.duration > VIDEO_MAX_DURATION_MS) {
-          composerDispatch({
-            type: 'update_post',
-            postId,
-            postAction: {
-              type: 'embed_update_video',
-              videoAction: {
-                type: 'to_error',
-                error: l`Videos must be 10 minutes or less.`,
-                signal: abortController.signal,
-              },
-            },
-          })
-          return
-        }
-
-        // Restore alt text immediately
-        if (videoInfo.altText) {
-          composerDispatch({
-            type: 'update_post',
-            postId,
-            postAction: {
-              type: 'embed_update_video',
-              videoAction: {
-                type: 'update_alt_text',
-                altText: videoInfo.altText,
-                signal: abortController.signal,
-              },
-            },
-          })
-        }
-
-        // Restore captions (web only - captions use File objects)
-        if (IS_WEB && videoInfo.captions.length > 0) {
-          const captionTracks = videoInfo.captions.map(c => ({
-            lang: c.lang,
-            file: new File([c.content], `caption-${c.lang}.vtt`, {
-              type: 'text/vtt',
-            }),
-          }))
-          composerDispatch({
-            type: 'update_post',
-            postId,
-            postAction: {
-              type: 'embed_update_video',
-              videoAction: {
-                type: 'update_captions',
-                updater: () => captionTracks,
-                signal: abortController.signal,
-              },
-            },
-          })
-        }
-
-        // Start video compression and upload
-        void processVideo(
-          asset,
-          videoAction => {
-            composerDispatch({
-              type: 'update_post',
-              postId,
-              postAction: {
-                type: 'embed_update_video',
-                videoAction,
-              },
-            })
-          },
+          videoInfo,
+          ax,
+          composerDispatch,
           pdsClient,
           currentDispatchUrl,
-          abortController.signal,
           i18n,
-          telemetry,
         )
       } catch (e) {
         logger.error('Failed to restore video from draft', {

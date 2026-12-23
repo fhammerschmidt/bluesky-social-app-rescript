@@ -13,13 +13,7 @@ type errorValue =
   | @as(null) Null
   | @as(undefined) Undefined
 
-type asset = {
-  mimeType: Nullable.t<string>,
-  fileSize: Nullable.t<float>,
-  duration: Nullable.t<float>,
-  width: Nullable.t<float>,
-  height: Nullable.t<float>,
-}
+type asset = Bindings.ExpoImagePicker.asset
 
 type metadata = {
   mimeType: string,

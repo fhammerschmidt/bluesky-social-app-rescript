@@ -65,3 +65,6 @@ external addWheelListener: (Dom.element, string, wheelEvent => unit, wheelOption
 @send
 external removeWheelListener: (Dom.element, string, wheelEvent => unit) => unit =
   "removeEventListener"
+
+@new
+external fileFromText: (array<string>, string, fileOptions) => ExpoFileSystem.browserFile = "File"
