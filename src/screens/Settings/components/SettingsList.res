@@ -61,7 +61,6 @@ module ButtonText = {
 @get external renderChildren: dict<unknown> => Elements.RenderChild.t<Ui.interaction> = "children"
 @get external destructiveProp: dict<unknown> => option<bool> = "destructive"
 @get external contentContainerStyle: dict<unknown> => Style.t = "contentContainerStyle"
-@get external chevronColor: dict<unknown> => Nullable.t<string> = "chevronColor"
 @get external hoverStyle: dict<unknown> => Style.t = "hoverStyle"
 type itemTextProps = {children?: React.element, style?: Style.t, testID?: string}
 @get external rawTextStyle: itemTextProps => Style.t = "style"
@@ -74,11 +73,13 @@ module ContainerComponent = {
   )
 }
 
-type itemProps = {children: React.element, destructive?: bool, iconInset?: bool, style: Style.t}
+type itemProps = {children: React.element, destructive?: bool, iconInset?: bool, style?: Style.t}
+@get external itemStyle: itemProps => Style.t = "style"
 
 module ItemComponent = {
   let make = React.component((props: itemProps) => {
-    let {children, ?destructive, ?iconInset, style} = props
+    let {children, ?destructive, ?iconInset} = props
+    let style = itemStyle(props)
     let context = React.useContext(itemContext)
     let childContext = React.useMemo2(() => {
       if typeof(destructive) != #boolean {
@@ -206,12 +207,29 @@ module ChevronComponent = {
   })
 }
 
+type linkItemProps = {
+  to: string,
+  label: string,
+  children: React.element,
+  destructive?: bool,
+  contentContainerStyle?: Style.t,
+  chevronColor?: string,
+}
+
+@get
+external linkChildren: linkItemProps => Bindings.ReactElements.RenderChild.t<
+  RescriptUi.interaction,
+> = "children"
+
+@get external linkContentStyle: linkItemProps => Style.t = "contentContainerStyle"
+@get external linkChevronColor: linkItemProps => Nullable.t<string> = "chevronColor"
+
 module LinkItemComponent = {
-  let make = React.component((props: dict<unknown>) => {
-    let children = renderChildren(props)
-    let destructive = destructiveProp(props)->Option.getOr(false)
-    let contentStyle = contentContainerStyle(props)
-    let color = chevronColor(props)
+  let make = React.component((props: linkItemProps) => {
+    let children = linkChildren(props)
+    let destructive = props.destructive->Option.getOr(false)
+    let contentStyle = linkContentStyle(props)
+    let color = linkChevronColor(props)
     let rest = Bindings.JsObject.omitOwnEnumerable(
       props,
       ["children", "destructive", "contentContainerStyle", "chevronColor"],

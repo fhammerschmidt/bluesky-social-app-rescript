@@ -29,3 +29,11 @@ type actionMutationResult = {mutate: unit => unit, isPending: bool}
 
 @module("@tanstack/react-query")
 external useActionMutation: actionMutationOptions<'result> => actionMutationResult = "useMutation"
+
+// An existing mutation hook with a per-invocation raw rejection callback.
+type errorCallback = {onError: JsPromise.reason => unit}
+
+type callbackMutationResult<'variables> = {
+  mutate: ('variables, errorCallback) => unit,
+  isPending: bool,
+}

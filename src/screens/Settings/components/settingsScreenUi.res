@@ -102,7 +102,9 @@ module Toggle = {
       label: string,
       value: bool,
       onChange: bool => unit,
-      style: Style.t,
+      style?: Style.t,
+      disabled?: bool,
+      testID?: string,
       children: React.element,
     }
 
@@ -147,4 +149,31 @@ module Button = {
 module Info = {
   type props = {@as("type") kind: [#info], children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
+}
+
+module Segmented = {
+  module Root = {
+    type props<'value> = {
+      @as("type") kind: [#radio],
+      label: string,
+      value: 'value,
+      onChange: 'value => unit,
+      children: React.element,
+    }
+
+    @module("#/components/forms/SegmentedControl")
+    external make: React.component<props<'value>> = "Root"
+  }
+
+  module Item = {
+    type props<'value> = {label: string, value: 'value, children: React.element}
+
+    @module("#/components/forms/SegmentedControl")
+    external make: React.component<props<'value>> = "Item"
+  }
+
+  module ItemText = {
+    @module("#/components/forms/SegmentedControl")
+    external make: React.component<childrenProps> = "ItemText"
+  }
 }
