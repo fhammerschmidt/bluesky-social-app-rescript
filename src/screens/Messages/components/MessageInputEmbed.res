@@ -249,10 +249,18 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
 let \"MessageInputPostEmbed" = React.component(\"MessageInputPostEmbed")
 
 let \"MessageInputInviteEmbedBody" = (_props: dict<unknown>) =>
-  switch Composer.useChatInvite().status {
-  | "loading" => <Composer.InviteLoading style={Composer.numericStyle("minHeight", 64.0)} />
-  | "available" => <Composer.InviteCard size=#small />
-  | _ => <Composer.InviteUnavailable style={Composer.numericStyle("minHeight", 64.0)} />
+  switch ChatInvite.useChatInvite().status {
+  | #loading =>
+    React.jsx(
+      ChatInvite.\"Loading",
+      {ChatInviteLoading.style: Composer.numericStyle("minHeight", 64.0)},
+    )
+  | #available => React.jsx(ChatInvite.\"Card", {ChatInviteCard.size: #small})
+  | _ =>
+    React.jsx(
+      ChatInvite.\"Unavailable",
+      {ChatInviteUnavailable.style: Composer.numericStyle("minHeight", 64.0)},
+    )
   }
 
 let \"MessageInputInviteEmbedBody" = React.component(\"MessageInputInviteEmbedBody")
@@ -261,19 +269,24 @@ type inviteProps = {code: string, onRemove: unit => unit}
 let \"MessageInputInviteEmbed" = (props: inviteProps) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
-  <Composer.InviteRoot code=props.code hasFixedHeight=false>
-    <View style={borderStyle(t)}>
-      {React.jsx(\"MessageInputInviteEmbedBody", dict{})}
-      <Composer.Button
-        label={l(Lingui.msg({message: "Remove embed"}))}
-        onPress=props.onRemove
-        style={Composer.removeButtonStyle()}
-        hitSlop=Ui.hitSlop20
-      >
-        {removeIcon(t)}
-      </Composer.Button>
-    </View>
-  </Composer.InviteRoot>
+  React.jsx(
+    ChatInvite.\"Root",
+    {
+      ChatInviteRoot.code: props.code,
+      hasFixedHeight: false,
+      children: <View style={borderStyle(t)}>
+        {React.jsx(\"MessageInputInviteEmbedBody", dict{})}
+        <Composer.Button
+          label={l(Lingui.msg({message: "Remove embed"}))}
+          onPress=props.onRemove
+          style={Composer.removeButtonStyle()}
+          hitSlop=Ui.hitSlop20
+        >
+          {removeIcon(t)}
+        </Composer.Button>
+      </View>,
+    },
+  )
 }
 
 let \"MessageInputInviteEmbed" = React.component(\"MessageInputInviteEmbed")

@@ -10,7 +10,7 @@ type props = {
   interactive?: bool,
   inline?: bool,
   size: size,
-  style: Style.t,
+  style?: Style.t,
   allowFontScaling?: bool,
 }
 
@@ -89,7 +89,7 @@ let \"ProfileBadges" = React.component((props: props) => {
               ),
             ])
           : Style.False,
-        props.style,
+        props.style->Option.getOr(Style.Undefined),
       ])}
     >
       {props.interactive->Option.getOr(false)

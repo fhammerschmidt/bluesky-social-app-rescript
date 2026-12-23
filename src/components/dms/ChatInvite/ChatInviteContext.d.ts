@@ -1,4 +1,4 @@
-import {createContext, useContext} from 'react'
+import {type Provider} from 'react'
 
 import {type ChatInvitePreview} from '#/state/queries/join-links'
 import {type ButtonColor} from '#/components/Button'
@@ -46,14 +46,5 @@ export type ChatInviteContextValue = {
   hasFixedHeight: boolean
 }
 
-const ChatInviteContext = createContext<ChatInviteContextValue | null>(null)
-
-export function useChatInvite(): ChatInviteContextValue {
-  const ctx = useContext(ChatInviteContext)
-  if (!ctx) {
-    throw new Error('useChatInvite must be used within a ChatInvite.Root')
-  }
-  return ctx
-}
-
-export const ChatInviteProvider = ChatInviteContext.Provider
+export function useChatInvite(): ChatInviteContextValue
+export const ChatInviteProvider: Provider<ChatInviteContextValue | null>

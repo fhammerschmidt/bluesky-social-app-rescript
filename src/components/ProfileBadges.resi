@@ -5,7 +5,7 @@ type props = {
   interactive?: bool,
   inline?: bool,
   size: size,
-  style: Bindings.NativeStyle.t,
+  style?: Bindings.NativeStyle.t,
   allowFontScaling?: bool,
 }
 

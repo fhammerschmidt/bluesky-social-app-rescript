@@ -121,29 +121,4 @@ module MediaEmbed = {
   @module("#/components/MediaPreview") external make: React.component<props> = "Embed"
 }
 
-module InviteRoot = {
-  type props = {code: string, hasFixedHeight: bool, children: React.element}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Root"
-}
-
-module InviteLoading = {
-  type props = {style: Style.t}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Loading"
-}
-
-module InviteUnavailable = {
-  type props = {style: Style.t}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Unavailable"
-}
-
-module InviteCard = {
-  type props = {size: [#small]}
-  @module("#/components/dms/ChatInvite") external make: React.component<props> = "Card"
-}
-
-type inviteStatus = {status: string}
-
-@module("#/components/dms/ChatInvite")
-external useChatInvite: unit => inviteStatus = "useChatInvite"
-
 @get external successPost: query => post = "data"
