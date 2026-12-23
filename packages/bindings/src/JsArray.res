@@ -6,3 +6,6 @@ type count = {length: float}
 
 // The JS comparator may return Infinity or NaN; retain native sort semantics.
 @send external sort: (array<'a>, ('a, 'a) => float) => array<'a> = "sort"
+
+// Array.from uses the native string iterator (Unicode code points).
+@val @scope("Array") external fromString: string => array<string> = "from"
