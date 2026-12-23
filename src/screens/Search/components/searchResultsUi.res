@@ -65,7 +65,7 @@ module Link = {
 module Content = {
   type props = {
     keyboardShouldPersistTaps?: [#handled],
-    keyboardDismissMode?: [#"on-drag"],
+    keyboardDismissMode?: [#"on-drag" | #interactive],
     children: React.element,
   }
 
