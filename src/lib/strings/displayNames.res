@@ -1,4 +1,4 @@
-type moderation
+type moderation = Bindings.ProfileModeration.ui
 @get external blur: moderation => bool = "blur"
 
 type displayIdentity = {
