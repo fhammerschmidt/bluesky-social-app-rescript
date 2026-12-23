@@ -176,3 +176,43 @@ module DetailedLayout = {
   type props = {onLayout: E.layoutEvent => unit, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+@send external measureInWindow: (node, layoutMeasurement) => unit = "measureInWindow"
+
+type verticalScrollPosition = {y: float, animated: bool}
+@send external scrollToY: (scrollView, verticalScrollPosition) => unit = "scrollTo"
+
+module Dialog = {
+  type props = {
+    @as("aria-modal") ariaModal: bool,
+    role: [#dialog],
+    @as("aria-role") ariaRole: [#dialog],
+    @as("aria-label") ariaLabel: string,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module LayoutScroll = {
+  type indicatorInsets = {bottom: float}
+  type dataSet = {@as("stable-gutters") stableGutters: int}
+
+  type props = {
+    ref: React.ref<Nullable.t<scrollView>>,
+    onScroll: unit => unit,
+    scrollEventThrottle: float,
+    style: NativeStyle.t,
+    contentContainerStyle: NativeStyle.t,
+    showsVerticalScrollIndicator: bool,
+    scrollIndicatorInsets: indicatorInsets,
+    dataSet: dataSet,
+    centerContent: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}
