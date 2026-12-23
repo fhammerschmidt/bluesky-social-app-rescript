@@ -42,7 +42,7 @@ module OverlayList = {
         {ordered
         ->Array.mapWithIndex((item, index) =>
           switch item {
-          | Shared.Profile({key, profile}) =>
+          | AutocompleteItemTypes.Profile({key, profile}) =>
             <Pressable
               key
               accessibilityRole=#button
