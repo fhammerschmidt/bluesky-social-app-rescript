@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 module Lex = LexiconBindings
 
 @module("#/lib/api/resolve") @instanceOf("EmbeddingDisabledError")
-type embeddingDisabledError
+type embeddingDisabledError = private JsError.t
 
 @unboxed
 type quoteError =
@@ -203,3 +203,15 @@ let validatePublishPolls = (posts: array<T.post>, composerDispatch, setPollQuest
     | None => true
     }
   }
+
+let forEachShareableInvite = (queries, callback) =>
+  queries->Array.forEach(query =>
+    switch query.data {
+    | Nullable.Value(data) if type_(data) == "chat-invite" =>
+      switch Lex.asType(ChatInviteUi.previewSchema, rawView(data)) {
+      | Nullable.Value(preview) => callback(preview.ChatInviteUi.convoId)->ignore
+      | _ => ()
+      }
+    | _ => ()
+    }
+  )

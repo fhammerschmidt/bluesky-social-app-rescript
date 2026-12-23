@@ -1,5 +1,5 @@
 @module("#/lib/api/resolve") @instanceOf("EmbeddingDisabledError")
-type embeddingDisabledError
+type embeddingDisabledError = private JsError.t
 
 @unboxed
 type quoteError =
@@ -32,3 +32,5 @@ let validatePublishPolls: (
   ComposerDraftTypes.action => unknown,
   (float => float) => unit,
 ) => bool
+
+let forEachShareableInvite: (array<queryResult>, string => unit) => unit

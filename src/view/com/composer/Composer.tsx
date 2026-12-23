@@ -8,19 +8,15 @@ import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import * as apilib from '#/lib/api/index'
-import {EmbeddingDisabledError} from '#/lib/api/resolve'
 import {retry} from '#/lib/async/retry'
 import {until} from '#/lib/async/until'
 import {mimeToExt} from '#/lib/media/video/util'
 import {type NavigationProp} from '#/lib/routes/types'
-import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
-import {emitPostCreated} from '#/state/events'
 import {useRequireAltTextEnabled} from '#/state/preferences'
 import {
-  fromPostLanguages,
   useLanguagePrefs,
   useLanguagePrefsApi,
 } from '#/state/preferences/languages'
@@ -39,13 +35,14 @@ import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID, IS_WEB} from '#/env'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
-import {app, chat} from '#/lexicons'
+import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import * as Close from './ComposerClose'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
 import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
 import * as LinkValidation from './ComposerLinkValidation'
+import * as Publication from './ComposerPublication'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
 import * as VideoPreparation from './ComposerVideoPreparation'
@@ -439,14 +436,7 @@ export const ComposePost = ({
       return
     }
 
-    if (
-      filteredThread.posts.some(
-        post =>
-          post.embed.media?.type === 'video' &&
-          post.embed.media.video.asset &&
-          post.embed.media.video.status !== 'done',
-      )
-    ) {
+    if (Publication.hasPendingVideo(filteredThread.posts)) {
       setPublishOnUpload(true)
       return
     }
@@ -473,9 +463,7 @@ export const ComposePost = ({
       ).uris[0]
 
       if (topicsEnabled) {
-        const values = filteredThread.posts.flatMap(post =>
-          post.topic ? [post.topic.value] : [],
-        )
+        const values = Publication.publishedTopicValues(filteredThread.posts)
         try {
           rememberPublishedTopics(pdsClient.assertDid, values.reverse())
         } catch (e) {
@@ -483,14 +471,7 @@ export const ComposePost = ({
         }
       }
 
-      // Fire published event for every video that made it into the post.
-      // The status guard upstream ensures each video.telemetry is present and
-      // processing has completed by this point.
-      for (const post of filteredThread.posts) {
-        if (post.embed.media?.type === 'video') {
-          post.embed.media.video.telemetry?.published()
-        }
-      }
+      Publication.reportPublishedVideos(filteredThread.posts)
 
       /*
        * Wait for app view to have received the post(s). If this fails, it's
@@ -538,92 +519,29 @@ export const ComposePost = ({
         })
       }
     } catch (e) {
-      logger.error(e instanceof Error ? e : String(e), {
-        message: `Composer: create post failed`,
-        hasImages: filteredThread.posts.some(
-          p =>
-            p.embed.media?.type === 'images' ||
-            p.embed.media?.type === 'gallery',
-        ),
-      })
-
-      let err = e instanceof Error ? cleanError(e.message) : String(e)
-      if (
-        e instanceof apilib.ReplyDeletedError ||
-        err.includes('not locate record')
-      ) {
-        err = l`We're sorry! The post you are replying to has been deleted.`
-      } else if (e instanceof EmbeddingDisabledError) {
-        err = l`This post's author has disabled quote posts.`
-      }
-      setError(err)
+      setError(Publication.publishErrorMessage(e, filteredThread.posts, i18n))
       setIsPublishing(false)
       return
     } finally {
-      if (postUri) {
-        let index = 0
-        for (let post of filteredThread.posts) {
-          ax.metric('post:create', {
-            imageCount:
-              post.embed.media?.type === 'images' ||
-              post.embed.media?.type === 'gallery'
-                ? post.embed.media.images.length
-                : 0,
-            isReply: index > 0 || !!replyTo,
-            isPartOfThread: filteredThread.posts.length > 1,
-            hasLink: !!post.embed.link,
-            hasQuote: !!post.embed.quote,
-            langs: fromPostLanguages(currentLanguages),
-            logContext: 'Composer',
-          })
-          index++
-        }
-      }
-      if (filteredThread.posts.length > 1) {
-        ax.metric('thread:create', {
-          postCount: filteredThread.posts.length,
-          isReply: !!replyTo,
-        })
-      }
-      if (postUri) {
-        for (const q of linkQueries) {
-          const resolved = q.data
-          if (
-            resolved?.type === 'chat-invite' &&
-            bsky.isType(chat.bsky.group.defs.joinLinkPreviewView, resolved.view)
-          ) {
-            ax.metric('groupchat:inviteLink:shared', {
-              convoId: resolved.view.convoId,
-              method: 'post',
-            })
-          }
-        }
-      }
+      Publication.reportPublishMetrics(
+        ax,
+        postUri,
+        filteredThread.posts,
+        replyTo,
+        currentLanguages,
+        linkQueries,
+      )
     }
-    if (postUri && !replyTo) {
-      emitPostCreated()
-    }
-    // Clean up draft and its media after successful publish
-    if (composerState.draftId && composerState.originalLocalRefs) {
-      // Fire draft:post metric
-      if (loadedDraftCreatedAt) {
-        const draftAgeMs = Date.now() - new Date(loadedDraftCreatedAt).getTime()
-        ax.metric('draft:post', {
-          draftAgeMs,
-          wasEdited: composerState.isDirty,
-        })
-      }
-
-      logger.debug('post published, cleaning up draft', {
-        draftId: composerState.draftId,
-        mediaFileCount: composerState.originalLocalRefs.size,
-      })
-      cleanupPublishedDraft({
-        draftId: composerState.draftId,
-        originalLocalRefs: composerState.originalLocalRefs,
-      })
-    }
-    setLangPrefs.savePostLanguageToHistory(fromPostLanguages(currentLanguages))
+    Publication.finishPublishing(
+      ax,
+      postUri,
+      replyTo,
+      composerState,
+      loadedDraftCreatedAt,
+      cleanupPublishedDraft,
+      setLangPrefs,
+      currentLanguages,
+    )
     if (initQuote) {
       // We want to wait for the quote count to update before we call `onPost`, which will refetch data
       void whenAppViewReady(client, initQuote.uri, res => {
