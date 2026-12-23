@@ -27,7 +27,7 @@ import {type ComposerOpts} from '#/state/shell/composer'
 import {
   type LinkFacetMatch,
   suggestLinkCardUri,
-} from '#/view/com/composer/text-input/text-input-util'
+} from '#/view/com/composer/text-input/composerTextInputUtil'
 import {type Gif} from '#/features/gifPicker/types'
 import {
   addPollOption,

@@ -24,3 +24,4 @@ type props = {text: string, facets: option<array<facet>>}
 type textProps = {text: string}
 @module("@bsky/sdk/richtext") @new external makeText: textProps => t = "RichText"
 @send external detectFacetsWithoutResolution: t => unit = "detectFacetsWithoutResolution"
+@send external sliceFrom: (unicodeString, float) => string = "slice"

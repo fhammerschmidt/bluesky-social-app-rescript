@@ -36,7 +36,7 @@ import {useActorAutocompleteFn} from '#/state/queries/actor-autocomplete'
 import {
   type LinkFacetMatch,
   suggestLinkCardUri,
-} from '#/view/com/composer/text-input/text-input-util'
+} from '#/view/com/composer/text-input/composerTextInputUtil'
 import {textInputWebEmitter} from '#/view/com/composer/text-input/textInputWebEmitter'
 import {atoms as a, useAlf} from '#/alf'
 import {normalizeTextStyles} from '#/alf/typography'
@@ -46,7 +46,10 @@ import {Text} from '#/components/Typography'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {type TextInputProps} from './TextInput.types'
-import {type AutocompleteRef, createSuggestion} from './web/Autocomplete'
+import {
+  type AutocompleteRef,
+  createSuggestion,
+} from './web/ComposerWebAutocomplete'
 import {LinkDecorator} from './web/LinkDecorator'
 import {TagDecorator} from './web/TagDecorator'
 
