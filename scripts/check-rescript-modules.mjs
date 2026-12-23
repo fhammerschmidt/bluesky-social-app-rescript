@@ -127,6 +127,10 @@ globalThis.asyncSmoke = (async () => {
         : 'ActionsWrapper.res.js',
     )
     const expectedMenu = path.join(dmDirectory, 'MessageContextMenu.res.js')
+    const expectedSwipe =
+      platform === 'web'
+        ? undefined
+        : path.join(dmDirectory, 'SwipeToReply.res.js')
     const expectedDm = [
       expectedActions,
       expectedPicker,
@@ -134,6 +138,7 @@ globalThis.asyncSmoke = (async () => {
     ]
     const resolvedDm = new Set()
     const resolvedMenu = new Set()
+    const resolvedSwipe = new Set()
     const resolved = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
@@ -154,6 +159,14 @@ globalThis.asyncSmoke = (async () => {
               assert.equal(result.type, 'sourceFile')
               resolvedDm.add(result.filePath)
               return result
+            }
+            if (
+              context.originModulePath === expectedActions &&
+              name === './SwipeToReply.res.js'
+            ) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedSwipe.add(result.filePath)
+              return {type: 'empty'}
             }
             if (
               context.originModulePath === expectedActions &&
@@ -263,7 +276,13 @@ globalThis.asyncSmoke = (async () => {
 
     assert.deepEqual([...resolvedDm].sort(), expectedDm.slice().sort())
     assert.deepEqual([...resolvedMenu], [expectedMenu])
-    for (const file of [...expectedDm, expectedMenu]) {
+    assert.deepEqual([...resolvedSwipe], expectedSwipe ? [expectedSwipe] : [])
+    const expectedActionFiles = [
+      ...expectedDm,
+      expectedMenu,
+      ...(expectedSwipe ? [expectedSwipe] : []),
+    ]
+    for (const file of expectedActionFiles) {
       const sourceMap = JSON.parse(await readFile(file + '.map', 'utf8'))
       assert.ok(
         sourceMap.sources.some(source =>
@@ -272,7 +291,7 @@ globalThis.asyncSmoke = (async () => {
       )
     }
     console.log(
-      `${platform}: DM families ${[...expectedDm, expectedMenu].map(file => path.relative(root, file)).join(', ')}`,
+      `${platform}: DM families ${expectedActionFiles.map(file => path.relative(root, file)).join(', ')}`,
     )
   }
 } finally {

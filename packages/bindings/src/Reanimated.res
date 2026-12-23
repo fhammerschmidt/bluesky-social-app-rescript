@@ -4,6 +4,9 @@ type derivedValue<'a>
 type timingConfig = {duration: float}
 type timingFn = (float, timingConfig) => float
 type timingNoConfigFn = float => float
+type sequenceFn = (float, float) => float
+type interpolateFn = (float, array<float>, array<float>) => float
+type clampFn = (float, float, float) => float
 type interpolateColorFn = (float, array<float>, array<string>) => string
 
 // Function-valued imports (rather than external calls) preserve a first-class
@@ -14,6 +17,11 @@ type interpolateColorFn = (float, array<float>, array<string>) => string
 
 @module("react-native-reanimated")
 external interpolateColorValue: interpolateColorFn = "interpolateColor"
+
+@module("react-native-reanimated") external withSequenceValue: sequenceFn = "withSequence"
+@module("react-native-reanimated") external interpolateValue: interpolateFn = "interpolate"
+@module("react-native-reanimated") external clampValue: clampFn = "clamp"
+@module("react-native-reanimated") external useReducedMotion: unit => bool = "useReducedMotion"
 
 @module("react-native-reanimated") external useSharedValue: 'a => sharedValue<'a> = "useSharedValue"
 
@@ -43,6 +51,7 @@ type layoutWorklet = unit => layoutAnimation
 module View = {
   type props = {
     style?: NativeStyle.t,
+    pointerEvents?: [#none],
     layout?: builder,
     entering?: builder,
     exiting?: builder,
