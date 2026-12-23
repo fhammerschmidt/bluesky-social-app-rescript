@@ -63,7 +63,7 @@ import {
 import {RepliesFeedLimited} from '#/components/feeds/RepliesFeedLimited'
 import {FeedTrendingTopicsInterstitial} from '#/components/interstitials/FeedTrendingTopics'
 import {TrendingVideos as TrendingVideosInterstitial} from '#/components/interstitials/TrendingVideos'
-import {isStandardSiteEmbed} from '#/components/Post/Embed/StandardSiteEmbed/utils'
+import {isStandardSiteEmbed} from '#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils'
 import {PostFeedSkeleton} from '#/components/PostFeedSkeleton'
 import {RichText} from '#/components/RichText'
 import {useAnalytics} from '#/analytics'

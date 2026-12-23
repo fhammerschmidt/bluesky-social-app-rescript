@@ -104,3 +104,51 @@ it('does not alter ordinary String.raw or a non-message macro property', () => {
   const output = transform(code)
   expect(output.match(/String\.raw/g)).toHaveLength(2)
 })
+
+it('matches a rich Trans macro with the typed runtime descriptor and component placeholders', () => {
+  const script = `
+    const assert = require('node:assert/strict')
+    const path = require('node:path')
+    const {transformSync} = require('@babel/core')
+    const {extractFromFileWithBabel} = require('@lingui/cli/api/extractors/babel')
+    const {getConfig} = require('@lingui/conf')
+    const {setupI18n} = require('@lingui/core')
+    const {I18nProvider} = require('@lingui/react')
+    const React = require('react')
+    const {renderToStaticMarkup} = require('react-dom/server')
+    const adapter = require('./scripts/lingui/rescript-macro-imports.cjs')
+    const original = 'import {Trans} from "@lingui/react/macro"; export function f(name){return <Trans context="probe" comment="Rich">Read <strong>details</strong> for {name}</Trans>}'
+    const generated = 'import * as Macro from "@lingui/core/macro"; import {createElement} from "react"; import {transWithComponents} from "bindings/src/Lingui.res.js"; export function f(name){return transWithComponents(Macro.msg({message:String.raw\`Read <0>details</0> for \${name}\`,context:"probe",comment:"Rich"}),{"0":createElement("strong")})}'
+    function evaluateModule(source, filename, load = require) {
+      const result = transformSync(source, {filename: path.resolve(filename), envName:'test', configFile:path.resolve('babel.config.js')})
+      const module = {exports:{}}
+      new Function('require','exports','module', result.code)(load,module.exports,module)
+      return module.exports
+    }
+    // Like Jest, transform both the app and actual compiled workspace module
+    // to CJS. Mixing raw ESM require() with CJS would use two Lingui contexts.
+    const bindingFile = require.resolve('bindings/src/Lingui.res.js')
+    const binding = evaluateModule(require('node:fs').readFileSync(bindingFile,'utf8'),bindingFile)
+    const load = specifier => specifier === 'bindings/src/Lingui.res.js' ? binding : require(specifier)
+    const evaluate = (source, filename) => evaluateModule(source,filename,load).f
+    async function main() {
+      const a=[],b=[],linguiConfig=getConfig()
+      await extractFromFileWithBabel('probe.tsx',original,x=>a.push(x),{linguiConfig},{plugins:['typescript','jsx']})
+      const adapted=transformSync(generated,{filename:'probe.res.js',babelrc:false,configFile:false,plugins:[adapter]}).code
+      await extractFromFileWithBabel('probe.res.js',adapted,x=>b.push(x),{linguiConfig},{plugins:['jsx']})
+      const normalize=x=>x.map(({origin,...rest})=>rest)
+      assert.deepEqual(normalize(a),normalize(b))
+      const i18n=setupI18n({locale:'de',messages:{de:{[a[0].id]:['Für ',['name'],': <0>Details</0> lesen']}}})
+      const render=fn=>renderToStaticMarkup(React.createElement(I18nProvider,{i18n},fn('Ada')))
+      const x=render(evaluate(original,'src/ProbeOriginal.tsx'))
+      const y=render(evaluate(generated,'src/ProbeGenerated.res.js'))
+      assert.equal(y,x)
+      assert.equal(y,'Für Ada: <strong>Details</strong> lesen')
+    }
+    main().catch(error=>{console.error(error);process.exitCode=1})
+  `
+  execFileSync(process.execPath, ['-e', script], {
+    cwd: path.resolve(__dirname, '../..'),
+    stdio: 'pipe',
+  })
+})
