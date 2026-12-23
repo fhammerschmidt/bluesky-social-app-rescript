@@ -63,7 +63,8 @@ module ButtonText = {
 @get external contentContainerStyle: dict<unknown> => Style.t = "contentContainerStyle"
 @get external chevronColor: dict<unknown> => Nullable.t<string> = "chevronColor"
 @get external hoverStyle: dict<unknown> => Style.t = "hoverStyle"
-@get external rawTextStyle: dict<unknown> => Style.t = "style"
+type itemTextProps = {children?: React.element, style?: Style.t, testID?: string}
+@get external rawTextStyle: itemTextProps => Style.t = "style"
 
 type childrenProps = {children: React.element}
 
@@ -110,13 +111,18 @@ type groupProps = {
   children: React.element,
   destructive?: bool,
   iconInset?: bool,
-  style: Style.t,
-  contentContainerStyle: Style.t,
+  style?: Style.t,
+  contentContainerStyle?: Style.t,
 }
+
+@get external groupStyle: groupProps => Style.t = "style"
+@get external groupContentStyle: groupProps => Style.t = "contentContainerStyle"
 
 module GroupComponent = {
   let make = React.component((props: groupProps) => {
-    let {children, ?destructive, ?iconInset, style, contentContainerStyle} = props
+    let {children, ?destructive, ?iconInset} = props
+    let style = groupStyle(props)
+    let contentContainerStyle = groupContentStyle(props)
     let destructive = destructive->Option.getOr(false)
     let context = React.useMemo1(() => {destructive, withinGroup: true}, [destructive])
     <View style={Style.Array([Ui.wFull, style])}>
@@ -140,7 +146,8 @@ module GroupComponent = {
 }
 
 type iconSize = [#"2xs" | #xs | #sm | #md | #lg | #xl | #"2xl" | #"3xl" | #"4xl"]
-type iconProps = {icon: TEMPLATE.icon, size?: iconSize, color: Nullable.t<string>}
+type iconProps = {icon: TEMPLATE.icon, size?: iconSize, color?: string}
+@get external iconColor: iconProps => Nullable.t<string> = "color"
 
 let iconSize = (size: iconSize) =>
   dict{
@@ -157,7 +164,8 @@ let iconSize = (size: iconSize) =>
 
 module ItemIconComponent = {
   let make = React.component((props: iconProps) => {
-    let {icon, ?size, color: colorProp} = props
+    let {icon, ?size} = props
+    let colorProp = iconColor(props)
     let t = Ui.useTheme()
     let {destructive, withinGroup} = React.useContext(itemContext)
     let size = iconSize(size->Option.getOr(#lg))
@@ -194,11 +202,7 @@ module ChevronComponent = {
     | Nullable.Value(color) => color
     | _ => destructive ? negative500(t.palette) : contrast500(t.palette)
     }
-    <ItemIconComponent
-      icon=SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded"
-      size=#md
-      color={Nullable.make(color)}
-    />
+    <ItemIconComponent icon=SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded" size=#md color />
   })
 }
 
@@ -258,7 +262,7 @@ module PressableItemComponent = {
 }
 
 module ItemTextComponent = {
-  let make = React.component((props: dict<unknown>) => {
+  let make = React.component((props: itemTextProps) => {
     let style = rawTextStyle(props)
     let rest = Bindings.JsObject.omitOwnEnumerable(props, ["style"])
     let t = Ui.useTheme()
@@ -285,10 +289,12 @@ module ItemTextComponent = {
   })
 }
 
-type dividerProps = {style: Style.t}
+type dividerProps = {style?: Style.t}
+@get external dividerStyle: dividerProps => Style.t = "style"
 
 module DividerComponent = {
-  let make = React.component(({style}: dividerProps) => {
+  let make = React.component((props: dividerProps) => {
+    let style = dividerStyle(props)
     let t = Ui.useTheme()
     <View
       style={Style.Array([

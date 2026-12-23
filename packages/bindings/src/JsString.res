@@ -1,3 +1,6 @@
 // JS slice coerces a numeric endpoint at the native boundary.
 @send external sliceFrom: (string, float) => string = "slice"
 @send external slice: (string, float, float) => string = "slice"
+
+// Keep the native single-locale overload instead of constructing a locale array.
+@send external localeCompareWithLocale: (string, string, string) => float = "localeCompare"
