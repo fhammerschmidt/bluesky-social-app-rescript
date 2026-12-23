@@ -16,3 +16,16 @@ type queryResult<'data> = {data: option<'data>, isSuccess: bool}
 
 @module("@tanstack/react-query")
 external useQuery: queryOptions<'data> => queryResult<'data> = "useQuery"
+
+// A mutation with no caller-supplied variables and unmodified JS rejection values.
+type actionMutationOptions<'result> = {
+  onMutate: unit => unit,
+  mutationFn: unit => promise<'result>,
+  onSuccess: 'result => unit,
+  onError: JsPromise.reason => unit,
+}
+
+type actionMutationResult = {mutate: unit => unit, isPending: bool}
+
+@module("@tanstack/react-query")
+external useActionMutation: actionMutationOptions<'result> => actionMutationResult = "useMutation"
