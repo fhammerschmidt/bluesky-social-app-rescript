@@ -49,3 +49,5 @@ let omitOwnEnumerable = (source, excluded) => {
   })
   result
 }
+
+@val @scope("Reflect") external hasProperty: ('a, string) => bool = "has"
