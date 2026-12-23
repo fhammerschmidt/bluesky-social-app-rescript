@@ -31,7 +31,7 @@ import {
 } from '#/view/com/composer/state/composer'
 import {app, chat, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {createGIFDescription} from '../gif-alt-text'
+import {createGIFDescription} from '../gifDescription'
 import {computeCid} from './computeCid'
 import {uploadBlob} from './upload-blob'
 

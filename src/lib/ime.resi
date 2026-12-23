@@ -1,0 +1,1 @@
+let isIMEComposing: unknown => bool

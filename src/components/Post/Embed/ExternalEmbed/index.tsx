@@ -4,7 +4,7 @@ import {Image} from 'expo-image'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {parseAltFromGIFDescription} from '#/lib/gif-alt-text'
+import {parseAltFromGIFDescription} from '#/lib/gifDescription'
 import {useHaptics} from '#/lib/haptics'
 import {shareUrl} from '#/lib/sharing'
 import {
