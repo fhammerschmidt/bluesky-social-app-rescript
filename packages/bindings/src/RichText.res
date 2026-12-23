@@ -28,3 +28,6 @@ type textProps = {text: string}
 type mention = {did: string}
 @get external segmentMention: segment => Nullable.t<mention> = "mention"
 @send external segmentsIterator: t => Iterator.t<segment, unit, unknown> = "segments"
+
+@get external textLength: t => int = "length"
+@get external segmentFacet: segment => Nullable.t<facet> = "facet"
