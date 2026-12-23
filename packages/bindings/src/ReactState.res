@@ -3,3 +3,9 @@
 @module("react")
 external useOptionalVariantState: option<[> ] as 'a> => (option<'a>, option<'a> => unit) =
   "useState"
+
+@module("react")
+external useNullStringState: Null.t<string> => (Null.t<string>, Null.t<string> => unit) = "useState"
+
+@module("react")
+external useStringArrayState: array<string> => (array<string>, array<string> => unit) = "useState"

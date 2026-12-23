@@ -46,7 +46,7 @@ type thread = {
 
 type state = {
   activePostIndex: int,
-  mutableNeedsFocusActive: bool,
+  mutable mutableNeedsFocusActive: bool,
   draftId?: string,
   isDirty: bool,
   loadedMediaMap?: Map.t<string, string>,

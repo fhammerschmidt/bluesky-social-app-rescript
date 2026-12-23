@@ -6,16 +6,23 @@ import {RichText} from '@bsky/sdk/richtext'
 import {act, renderHook} from '@testing-library/react-native'
 
 import {createPollDraft} from '#/features/polls/pollState'
+import {useComposerLanguage} from './ComposerLanguage'
 import {
   isEmptyPost,
   useComposerCancelRef,
+  useComposerScrollNavigation,
   useHideKeyboardOnBackground,
   useKeyboardVerticalOffset,
   useScrollTracker,
 } from './ComposerLifecycle'
-import {type PostDraft} from './state/composer'
+import {type ComposerState, type PostDraft} from './state/composer'
+import {type TextInputRef} from './text-input/TextInput.types'
 
 let mockAppState = 'active'
+let mockWeb = false
+let mockAndroid = false
+let mockSafari = false
+let mockCurrent: unknown = null
 let mockIOS = true
 let mockIPad = false
 let mockLiquid = false
@@ -35,6 +42,15 @@ const mockColor = jest.fn(
   (v: number, _input: number[], output: string[]) => output[v],
 )
 jest.mock('#/env', () => ({
+  get IS_WEB() {
+    return mockWeb
+  },
+  get IS_ANDROID() {
+    return mockAndroid
+  },
+  get IS_WEB_SAFARI() {
+    return mockSafari
+  },
   get IS_IOS() {
     return mockIOS
   },
@@ -45,6 +61,8 @@ jest.mock('#/env', () => ({
     return mockLiquid
   },
 }))
+jest.mock('#/analytics', () => ({AnalyticsContext: {}, utils: {}}))
+jest.mock('#/state/persisted', () => ({defaults: {languagePrefs: {}}}))
 jest.mock('#/lib/appState', () => ({useAppState: () => mockAppState}))
 jest.mock('#/alf', () => ({
   useTheme: () => ({atoms: {border_contrast_medium: {borderColor: '#123'}}}),
@@ -57,6 +75,7 @@ jest.mock('react-native-worklets', () => ({
     mockScheduleOnUI(callback, height),
 }))
 jest.mock('react-native-reanimated', () => ({
+  useAnimatedRef: () => mockUseRef(mockCurrent),
   useSharedValue: (initial: number) => {
     const ref = mockUseRef<
       {get: () => number; set: (value: number) => void} | undefined
@@ -115,6 +134,10 @@ beforeEach(() => {
   jest.clearAllMocks()
   mockShared.length = 0
   mockAppState = 'active'
+  mockWeb = false
+  mockAndroid = false
+  mockSafari = false
+  mockCurrent = null
   mockIOS = true
   mockIPad = false
   mockLiquid = false
@@ -237,4 +260,143 @@ test('empty post checks Unicode trim and all existing embed/poll representations
     }),
   ).toBe(false)
   expect(isEmptyPost({...post(''), poll: createPollDraft()})).toBe(false)
+})
+
+test('composer language selection retains reply identity and rate-limits nudges', () => {
+  const reply = ['de', 'en']
+  const now = jest.spyOn(Date, 'now')
+  const {result, rerender} = renderHook(
+    ({primary, langs}: {primary: string; langs: string[] | undefined}) =>
+      useComposerLanguage(primary, langs),
+    {initialProps: {primary: 'en', langs: reply}},
+  )
+  expect(result.current.currentLanguages).toEqual(['en'])
+  expect(result.current.replyToLanguages).toBe(reply)
+  const setter = result.current.setSelectedPostLanguage
+  act(() => setter('fr,,de'))
+  expect(result.current.currentLanguages).toEqual(['fr', 'de'])
+  expect(result.current.replyToLanguages).toBe(reply)
+  rerender({primary: 'es', langs: ['ja']})
+  expect(result.current.setSelectedPostLanguage).toBe(setter)
+  act(() => setter(null))
+  expect(result.current.currentLanguages).toEqual(['es'])
+  act(() => result.current.onSelectLanguage('it'))
+  expect(result.current.currentLanguages).toEqual(['it'])
+  expect(result.current.replyToLanguages).toEqual([])
+  for (const [stamp, expected] of [
+    [10000, 0],
+    [10001, 10001],
+    [20001, 10001],
+    [1700000000000, 1700000000000],
+    [1700000010000, 1700000000000],
+    [1700000010001, 1700000010001],
+  ]) {
+    now.mockReturnValue(stamp)
+    act(() => result.current.onLanguageNudge())
+    expect(result.current.languageNudgeAt).toBe(expected)
+  }
+  now.mockRestore()
+})
+test('native scroll navigation centers and clamps with active focus consumed only once', () => {
+  const content = {}
+  const scrollTo = jest.fn()
+  mockCurrent = {
+    getInnerViewRef: () => content,
+    measure: (cb: (x: number, y: number, w: number, h: number) => void) =>
+      cb(0, 0, 100, 80),
+    scrollTo,
+  }
+  const focus = jest.fn()
+  const input = {
+    current: {focus},
+  } as unknown as React.RefObject<TextInputRef | null>
+  const state = {mutableNeedsFocusActive: true} as ComposerState
+  const {result, rerender} = renderHook(
+    ({state}: {state: ComposerState}) =>
+      useComposerScrollNavigation(state, input, true),
+    {initialProps: {state}},
+  )
+  expect(state.mutableNeedsFocusActive).toBe(false)
+  expect(focus).toHaveBeenCalledTimes(1)
+  for (const [y, height, expected] of [
+    [100, 20, 70],
+    [10, 10, 0],
+  ]) {
+    const target = {
+      measureLayout: (
+        node: unknown,
+        cb: (x: number, y: number, w: number, h: number) => void,
+      ) => {
+        expect(node).toBe(content)
+        cb(0, y, 100, height)
+      },
+    } as unknown as Parameters<typeof result.current.scrollIntoView>[0]
+    result.current.scrollIntoView(target)
+    expect(scrollTo).toHaveBeenLastCalledWith({y: expected, animated: true})
+  }
+  rerender({state})
+  expect(focus).toHaveBeenCalledTimes(1)
+  mockAndroid = true
+  const next = {mutableNeedsFocusActive: true} as ComposerState
+  rerender({state: next})
+  expect(next.mutableNeedsFocusActive).toBe(false)
+  expect(focus).toHaveBeenCalledTimes(1)
+})
+test('Safari wheel listener cleans up and web scrolling uses original receiver and one getter read', () => {
+  mockWeb = true
+  mockSafari = true
+  const el = {
+    addEventListener: jest.fn(
+      (
+        _name: string,
+        _listener: (e: {
+          deltaX: number
+          deltaY: number
+          preventDefault: () => void
+        }) => void,
+        _opts: {passive: boolean},
+      ) => {},
+    ),
+    removeEventListener: jest.fn(),
+  }
+  mockCurrent = {getScrollableNode: () => el}
+  const state = {mutableNeedsFocusActive: false} as ComposerState
+  const {result, unmount} = renderHook(() =>
+    useComposerScrollNavigation(state, {current: null}, false),
+  )
+  expect(el.addEventListener).toHaveBeenCalledTimes(1)
+  const [name, listener, opts] = el.addEventListener.mock.calls[0]
+  expect(name).toBe('wheel')
+  expect(opts).toEqual({passive: false})
+  for (const [deltaX, deltaY, expected] of [
+    [1, 2, false],
+    [2, 2, false],
+    [-3, 2, true],
+    [NaN, 2, true],
+  ] as const) {
+    const preventDefault = jest.fn()
+    listener({deltaX, deltaY, preventDefault})
+    expect(Boolean(preventDefault.mock.calls.length)).toBe(expected)
+  }
+  const target = {
+    get scrollIntoView() {
+      getter()
+      return scroll
+    },
+  }
+  const getter = jest.fn()
+  const scroll = jest.fn(function (this: unknown, options: unknown) {
+    expect(this).toBe(target)
+    expect(options).toEqual({behavior: 'smooth', block: 'center'})
+  })
+  result.current.scrollIntoView(
+    target as unknown as Parameters<typeof result.current.scrollIntoView>[0],
+  )
+  expect(getter).toHaveBeenCalledTimes(1)
+  expect(scroll).toHaveBeenCalledTimes(1)
+  result.current.scrollIntoView(
+    {} as Parameters<typeof result.current.scrollIntoView>[0],
+  )
+  unmount()
+  expect(el.removeEventListener).toHaveBeenCalledWith('wheel', listener)
 })

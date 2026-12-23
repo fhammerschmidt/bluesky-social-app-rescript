@@ -125,3 +125,16 @@ module ModalContainer = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// Native layout measurement and the same host ref's optional web method.
+type layoutMeasurement = (float, float, float, float) => unit
+@send external measureLayout: (node, node, layoutMeasurement) => unit = "measureLayout"
+
+type scrollIntoViewOptions = {behavior: [#smooth], block: [#center]}
+type scrollIntoViewMethod
+
+@get @return(nullable)
+external scrollIntoViewMethod: node => option<scrollIntoViewMethod> = "scrollIntoView"
+
+@send
+external callScrollIntoView: (scrollIntoViewMethod, node, scrollIntoViewOptions) => unit = "call"

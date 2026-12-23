@@ -53,3 +53,15 @@ external thenFile: (
   promise<blob>,
   blob => ExpoFileSystem.browserFile,
 ) => promise<ExpoFileSystem.browserFile> = "then"
+
+type wheelEvent = {deltaX: float, deltaY: float}
+type wheelOptions = {passive: bool}
+@send external preventWheelDefault: wheelEvent => unit = "preventDefault"
+
+@send
+external addWheelListener: (Dom.element, string, wheelEvent => unit, wheelOptions) => unit =
+  "addEventListener"
+
+@send
+external removeWheelListener: (Dom.element, string, wheelEvent => unit) => unit =
+  "removeEventListener"

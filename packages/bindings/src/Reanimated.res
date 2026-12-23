@@ -209,3 +209,9 @@ module ScrollView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "ScrollView"
 }
+
+@send external getInnerViewRef: scrollView => Nullable.t<NativeView.node> = "getInnerViewRef"
+@send external measure: (scrollView, NativeView.layoutMeasurement) => unit = "measure"
+type scrollPosition = {y: float, animated: bool}
+@send external scrollToOffset: (scrollView, scrollPosition) => unit = "scrollTo"
+@send external getScrollableNode: scrollView => Nullable.t<Dom.element> = "getScrollableNode"
