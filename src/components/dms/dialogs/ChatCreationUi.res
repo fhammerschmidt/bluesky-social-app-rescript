@@ -124,18 +124,7 @@ module Outer = {
 }
 
 module Flow = {
-  type props = {
-    title: string,
-    onSelectChat: string => unit,
-    onSelectExistingChat?: string => unit,
-    onSelectGroupChat: (array<string>, string) => unit,
-    showRecentConvos?: bool,
-    sortByMessageDeclaration: bool,
-    startInGroupChat?: bool,
-  }
-
-  @module("#/components/dms/InitiateChatFlow")
-  external make: React.component<props> = "InitiateChatFlow"
+  let make = InitiateChatFlow.\"InitiateChatFlow"
 }
 
 @tag("kind") type selection = | @as("user") User({did: string}) | @as("convo") Convo({id: string})
