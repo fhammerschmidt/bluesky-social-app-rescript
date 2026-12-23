@@ -27,7 +27,15 @@ let \"Card" = (props: props) => {
       ->Option.getOr([preview.owner])
     let large = props.size == #large
     <View style={Style.Array([Ui.flexRow, Ui.gapMd, Ui.alignCenter])}>
-      <Invite.AvatarBubbles size=56.0 self=true profiles=avatarProfiles count=preview.memberCount />
+      {React.jsx(
+        AvatarBubbles.\"AvatarBubbles",
+        {
+          AvatarBubbles.size: 56.0,
+          self: true,
+          profiles: avatarProfiles,
+          count: preview.memberCount,
+        },
+      )}
       <View style={Style.Array([Ui.flex1, large ? Ui.gap2xs : Ui.gapXs])}>
         <Invite.Text
           emoji=true
