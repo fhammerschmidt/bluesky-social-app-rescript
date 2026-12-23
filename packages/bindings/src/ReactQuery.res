@@ -37,3 +37,7 @@ type callbackMutationResult<'variables> = {
   mutate: ('variables, errorCallback) => unit,
   isPending: bool,
 }
+
+type stringKeyOptions = {queryKey: array<string>}
+@send external resetQueries: (client, stringKeyOptions) => promise<unit> = "resetQueries"
+@send external invalidateQueries: (client, stringKeyOptions) => promise<unit> = "invalidateQueries"

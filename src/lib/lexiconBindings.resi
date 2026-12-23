@@ -44,3 +44,4 @@ let videoView: schema<viewEmbed>
 
 type starterPackRecord = {name: string, description: Nullable.t<string>}
 let starterPack: schema<starterPackRecord>
+@set external setLabelValues: (selfLabels, array<label>) => unit = "values"
