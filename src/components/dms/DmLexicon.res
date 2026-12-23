@@ -3,17 +3,20 @@ module Profile = Bindings.ProfileModeration
 
 type sender = {did: string}
 
+type reaction = {sender: sender, value: string, createdAt: string}
+
 type message = {
   sender: Nullable.t<sender>,
   text: string,
   sentAt: string,
   embed: Nullable.t<unknown>,
+  reactions: Nullable.t<array<reaction>>,
 }
 
-type reaction = {sender: sender, value: string, createdAt: string}
 type messageAndReaction = {reaction: reaction, message: message}
 
 type convo = {
+  id: string,
   lastMessage: Nullable.t<unknown>,
   lastReaction: Nullable.t<unknown>,
   members: array<Profile.view>,
@@ -29,6 +32,8 @@ type joinLink = {joinLinkPreview: unknown}
 type linkPreview = {code: string}
 type memberData = {member: sender}
 type editGroup = {newName: Nullable.t<string>}
+type groupDetails = {name: string, lockStatus: string}
+type groupMember = {role: string}
 
 @module("#/lexicons") @scope(("chat", "bsky", "convo", "defs"))
 external messageView: Lex.schema<message> = "messageView"
@@ -37,7 +42,13 @@ external messageView: Lex.schema<message> = "messageView"
 external messageAndReactionView: Lex.schema<messageAndReaction> = "messageAndReactionView"
 
 @module("#/lexicons") @scope(("chat", "bsky", "convo", "defs"))
-external groupConvo: Lex.schema<unknown> = "groupConvo"
+external groupConvo: Lex.schema<groupDetails> = "groupConvo"
+
+@module("#/lexicons") @scope(("chat", "bsky", "convo", "defs"))
+external directConvo: Lex.schema<unknown> = "directConvo"
+
+@module("#/lexicons") @scope(("chat", "bsky", "actor", "defs"))
+external groupConvoMember: Lex.schema<groupMember> = "groupConvoMember"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "record"))
 external recordEmbed: Lex.schema<recordEmbed> = "view"
