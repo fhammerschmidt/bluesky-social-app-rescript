@@ -9,3 +9,10 @@ type findOptions = {queryKey: queryKey}
 @send @return(nullable) external find: (queryCache, findOptions) => option<query> = "find"
 @send external getObserversCount: query => int = "getObserversCount"
 @send external fetch: query => promise<unknown> = "fetch"
+
+// Standard string-array query keys with a typed result and a Promise query fn.
+type queryOptions<'data> = {queryKey: array<string>, queryFn: unit => promise<'data>}
+type queryResult<'data> = {data: option<'data>, isSuccess: bool}
+
+@module("@tanstack/react-query")
+external useQuery: queryOptions<'data> => queryResult<'data> = "useQuery"
