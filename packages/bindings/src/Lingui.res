@@ -26,3 +26,34 @@ type interpolation = Number(float) | Text(string)
 // numeric placeholder expressions. The narrowly scoped Babel adapter unwraps
 // it into the ordinary template literal that Lingui's macro expects.
 @val @scope("String") external macroTemplate: taggedTemplate<interpolation, string> = "raw"
+
+@module("@lingui/core/macro") external msgTag: taggedTemplate<interpolation, descriptor> = "msg"
+
+// The descriptor macros emit the same id/message/values that the JSX
+// macro passes to Lingui's runtime Trans component.
+@module("@lingui/react") external transComponent: React.component<descriptor> = "Trans"
+let trans = descriptor => React.jsx(transComponent, descriptor)
+
+@get external id: descriptor => string = "id"
+@get external message: descriptor => option<string> = "message"
+@get external values: descriptor => option<dict<unknown>> = "values"
+
+type transProps = {
+  id: string,
+  message?: string,
+  values?: dict<unknown>,
+  components: dict<React.element>,
+}
+
+@module("@lingui/react") external richTransComponent: React.component<transProps> = "Trans"
+
+let transWithComponents = (descriptor, components) =>
+  React.jsx(
+    richTransComponent,
+    {
+      id: id(descriptor),
+      message: ?message(descriptor),
+      values: ?values(descriptor),
+      components,
+    },
+  )

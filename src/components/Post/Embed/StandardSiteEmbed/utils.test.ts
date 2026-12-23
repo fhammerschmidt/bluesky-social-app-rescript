@@ -1,5 +1,8 @@
 import {type app} from '#/lexicons'
-import {isStandardSiteEmbed, isStandardSitePublicationEmbed} from './utils'
+import {
+  isStandardSiteEmbed,
+  isStandardSitePublicationEmbed,
+} from './standardSiteEmbedUtils'
 
 function makeView(
   partial: Record<string, unknown>,
