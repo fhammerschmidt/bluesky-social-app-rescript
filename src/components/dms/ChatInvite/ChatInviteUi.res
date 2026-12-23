@@ -9,6 +9,7 @@ type ownerViewer = {followedBy: Nullable.t<string>}
 
 type preview = {
   code: string,
+  convoId: string,
   name: string,
   owner: Profile.view,
   convo: Nullable.t<convo>,
