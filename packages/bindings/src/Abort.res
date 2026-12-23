@@ -10,3 +10,5 @@ type eventOptions = {once: bool}
 external addEventListener: (signal, string, unit => unit, eventOptions) => unit = "addEventListener"
 
 @send external removeEventListener: (signal, string, unit => unit) => unit = "removeEventListener"
+
+@get external aborted: signal => bool = "aborted"
