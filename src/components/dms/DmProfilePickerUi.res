@@ -24,7 +24,8 @@ type viewer = {
 }
 
 @get external viewer: Profile.view => Nullable.t<viewer> = "viewer"
-type inputRef
+type inputTarget
+type inputRef = React.ref<Nullable.t<inputTarget>>
 type keyEvent = {nativeEvent: {"key": string}}
 
 module Input = {

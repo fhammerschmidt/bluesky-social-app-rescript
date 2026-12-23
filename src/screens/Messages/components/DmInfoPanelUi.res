@@ -87,14 +87,3 @@ module DialogOuter = {
 
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
-
-module AddMembersFlow = {
-  type props = {
-    convo: Util.convoWithDetails,
-    title: string,
-    onAddMembers: (array<string>, array<Profile.view>) => unit,
-  }
-
-  @module("#/components/dms/AddMembersFlow")
-  external make: React.component<props> = "AddMembersFlow"
-}

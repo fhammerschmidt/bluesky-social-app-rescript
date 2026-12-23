@@ -4,6 +4,11 @@ module Style = Bindings.NativeStyle
 module JsValue = Bindings.JsValue
 module Ui = RescriptUi
 module View = Bindings.NativeView
+
+module AddFlow = {
+  let make = AddMembersFlow.\"AddMembersFlow"
+}
+
 module Lingui = Bindings.Lingui
 
 type props = {convo: Util.convoWithDetails}
@@ -213,7 +218,7 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
       control=addMembersControl testID="addChatMembersDialog" nativeOptions={{fullHeight: true}}
     >
       {React.jsx(AfterReportUi.Handle.make, dict{})}
-      <Panel.AddMembersFlow
+      <AddFlow
         convo
         title={l(Lingui.msg({message: "Add people"}))}
         onAddMembers={(members, profiles) => addGroupMembers({members, profiles})}
