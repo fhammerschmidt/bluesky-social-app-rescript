@@ -1,5 +1,4 @@
 import {
-  Fragment,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -8,15 +7,14 @@ import {
   useRef,
   useState,
 } from 'react'
-import {BackHandler, Keyboard, StyleSheet, View} from 'react-native'
-import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
-import Animated, {useAnimatedRef} from 'react-native-reanimated'
+import {BackHandler, Keyboard, type View} from 'react-native'
+import type Animated from 'react-native-reanimated'
+import {useAnimatedRef} from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {type Client} from '@atproto/lex'
 import {AtUri, type AtUriString} from '@atproto/syntax'
-import {BottomSheetPortalProvider} from '@bsky.app/bottom-sheet'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
@@ -33,7 +31,6 @@ import {useCallOnce} from '#/lib/once'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
-import {colors} from '#/lib/styles'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
@@ -55,20 +52,10 @@ import {
 } from '#/state/session'
 import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
-import {ComposerReplyTo} from '#/view/com/composer/ComposerReplyTo'
-import {SuggestedLanguage} from '#/view/com/composer/select-language/SuggestedLanguage'
-import {atoms as a, useTheme, web} from '#/alf'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {
-  IS_ANDROID,
-  IS_IOS,
-  IS_IPAD,
-  IS_NATIVE,
-  IS_WEB,
-  IS_WEB_SAFARI,
-} from '#/env'
+import {IS_ANDROID, IS_IPAD, IS_NATIVE, IS_WEB, IS_WEB_SAFARI} from '#/env'
 import {
   hasPollContent,
   hasPollEndPassed,
@@ -77,20 +64,13 @@ import {
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {ComposerPills} from './ComposerAttachments'
-import {ComposerFooter} from './ComposerFooter'
+import {ComposerFrame} from './ComposerFrame'
 import {
   type CancelRef,
   isEmptyPost,
   useKeyboardVerticalOffset,
   useScrollTracker,
 } from './ComposerLifecycle'
-import {ComposerPost} from './ComposerPost'
-import {
-  AltTextReminder,
-  ComposerTopBar,
-  ErrorBanner,
-} from './ComposerPresentation'
 import * as Validation from './ComposerValidation'
 import {
   draftToComposerPosts,
@@ -142,7 +122,6 @@ export const ComposePost = ({
   cancelRef?: React.RefObject<CancelRef | null>
 }) => {
   const {currentAccount} = useSession()
-  const t = useTheme()
   const ax = useAnalytics()
   const topicsEnabled = ax.features.enabled(ax.features.TopicsEnable)
   const client = useAppviewClient()
@@ -1277,232 +1256,64 @@ export const ComposePost = ({
   }, [scrollViewRef])
 
   const isLastThreadedPost = thread.posts.length > 1 && nextPost === undefined
-  const {
-    scrollHandler,
-    onScrollViewContentSizeChange,
-    onScrollViewLayout,
-    topBarAnimatedStyle,
-    bottomBarAnimatedStyle,
-  } = useScrollTracker({
+  const scrollTracker = useScrollTracker({
     scrollViewRef,
     stickyBottom: isLastThreadedPost,
   })
 
   const keyboardVerticalOffset = useKeyboardVerticalOffset()
 
-  const footer = (
-    <>
-      <SuggestedLanguage
-        text={activePost.richtext.text}
-        replyToLanguages={replyToLanguages}
-        currentLanguages={currentLanguages}
-        onAcceptSuggestedLanguage={setSelectedPostLanguage}
-        onNudge={onLanguageNudge}
-      />
-      <ComposerPills
-        isReply={!!replyTo}
-        post={activePost}
-        thread={composerState.thread}
-        dispatch={composerDispatch}
-        bottomBarAnimatedStyle={bottomBarAnimatedStyle}
-      />
-      <ComposerFooter
-        post={activePost}
-        dispatch={dispatch}
-        // Polls only go on a new thread's first post, not on replies
-        canAddPoll={!replyTo && composerState.activePostIndex === 0}
-        showAddButton={
-          !isEmptyPost(activePost) && (!nextPost || !isEmptyPost(nextPost))
-        }
-        onError={setError}
-        onSelectVideo={selectVideo}
-        onAddPost={() => {
-          composerDispatch({
-            type: 'add_post',
-          })
-        }}
-        currentLanguages={currentLanguages}
-        onSelectLanguage={onSelectLanguage}
-        languageNudgeAt={languageNudgeAt}
-        openGallery={openGallery}
-        textInputRef={textInputRef}
-      />
-    </>
-  )
-
-  const IS_WEBFooterSticky = !IS_NATIVE && thread.posts.length > 1
   return (
-    <BottomSheetPortalProvider>
-      <KeyboardAvoidingView
-        testID="composePostView"
-        behavior={IS_IOS ? 'padding' : 'height'}
-        keyboardVerticalOffset={keyboardVerticalOffset}
-        automaticOffset={IS_IPAD}
-        style={a.flex_1}>
-        <View
-          style={[a.flex_1, viewStyles]}
-          aria-modal
-          accessibilityViewIsModal>
-          <ComposerTopBar
-            canPost={canPost}
-            isReply={!!replyTo}
-            isPublishQueued={publishOnUpload}
-            isPublishing={isPublishing}
-            isSavingDraft={isSavingDraft}
-            isThread={thread.posts.length > 1}
-            publishingStage={publishingStage}
-            topBarAnimatedStyle={topBarAnimatedStyle}
-            onCancel={onPressCancel}
-            onPublish={() => void onPressPublish()}
-            onSelectDraft={draft => void handleSelectDraft(draft)}
-            onSaveDraft={saveCurrentDraft}
-            onDiscard={handleClearComposer}
-            isEmpty={isComposerEmpty}
-            isDirty={composerState.isDirty}
-            isEditingDraft={!!composerState.draftId}
-            canSaveDraft={allPostsWithinLimit}
-            hasPoll={hasPoll}
-            textLength={thread.posts[0].richtext.text.length}>
-            {missingAltError && <AltTextReminder error={missingAltError} />}
-            <ErrorBanner
-              error={error}
-              videoState={erroredVideo}
-              clearError={() => setError('')}
-              clearVideo={
-                erroredVideoPostId
-                  ? () => clearVideo(erroredVideoPostId)
-                  : () => {}
-              }
-            />
-          </ComposerTopBar>
-
-          <Animated.ScrollView
-            ref={scrollViewRef}
-            onScroll={scrollHandler}
-            contentContainerStyle={a.flex_grow}
-            style={[
-              a.flex_1,
-              web({
-                scrollbarGutter: 'stable',
-                scrollbarColor: `${t.palette.contrast_200} transparent`,
-                // Prevent horizontal trackpad swipes from triggering the
-                // browser's back/forward overscroll-navigation gesture.
-                // Handles Chrome and Firefox; Safari is handled separately
-                // via a wheel listener since it ignores overscroll-behavior.
-                overscrollBehaviorX: 'contain',
-              }),
-            ]}
-            keyboardShouldPersistTaps="always"
-            onContentSizeChange={onScrollViewContentSizeChange}
-            onLayout={onScrollViewLayout}>
-            {replyTo ? <ComposerReplyTo replyTo={replyTo} /> : undefined}
-            {thread.posts.map((post, index) => (
-              <Fragment key={post.id + (composerState.draftId ?? '')}>
-                <ComposerPost
-                  post={post}
-                  dispatch={composerDispatch}
-                  textInputRef={post.id === activePost.id ? textInputRef : null}
-                  topicsEnabled={topicsEnabled}
-                  topicDisabled={
-                    isPublishing || publishOnUpload || isSavingDraft
-                  }
-                  isFirstPost={index === 0}
-                  isLastPost={index === thread.posts.length - 1}
-                  isPartOfThread={thread.posts.length > 1}
-                  isReply={index > 0 || !!replyTo}
-                  isActive={post.id === activePost.id}
-                  canRemovePost={thread.posts.length > 1}
-                  canRemoveQuote={index > 0 || !initQuote}
-                  onSelectVideo={selectVideo}
-                  onClearVideo={clearVideo}
-                  onPublish={onComposerPostPublish}
-                  onError={setError}
-                  pollQuestionErrorKey={index === 0 ? pollQuestionErrorKey : 0}
-                  onPollErrorShown={scrollIntoView}
-                />
-                {IS_WEBFooterSticky && post.id === activePost.id && (
-                  <View style={styles.stickyFooterWeb}>{footer}</View>
-                )}
-              </Fragment>
-            ))}
-          </Animated.ScrollView>
-          {!IS_WEBFooterSticky && footer}
-        </View>
-
-        {replyTo ? (
-          <Prompt.Basic
-            control={discardPromptControl}
-            title={l`Discard draft?`}
-            description=""
-            confirmButtonCta={l`Discard`}
-            confirmButtonColor="negative"
-            onConfirm={handleDiscard}
-          />
-        ) : (
-          <Prompt.Outer control={discardPromptControl}>
-            <Prompt.Content>
-              <Prompt.TitleText>
-                {allPostsWithinLimit ? (
-                  composerState.draftId ? (
-                    <Trans>Save changes?</Trans>
-                  ) : (
-                    <Trans>Save draft?</Trans>
-                  )
-                ) : (
-                  <Trans>Discard post?</Trans>
-                )}
-              </Prompt.TitleText>
-              <Prompt.DescriptionText>
-                {allPostsWithinLimit ? (
-                  composerState.draftId ? (
-                    <Trans>
-                      You have unsaved changes to this draft, would you like to
-                      save them?
-                    </Trans>
-                  ) : (
-                    <Trans>
-                      Would you like to save this as a draft to edit later?
-                    </Trans>
-                  )
-                ) : (
-                  <Trans>You can only save drafts up to 1000 characters.</Trans>
-                )}
-                {allPostsWithinLimit && hasPoll && (
-                  <>
-                    {' '}
-                    <Trans>Polls aren’t saved in drafts.</Trans>
-                  </>
-                )}
-              </Prompt.DescriptionText>
-            </Prompt.Content>
-            <Prompt.Actions>
-              {allPostsWithinLimit && (
-                <Prompt.Action
-                  cta={composerState.draftId ? l`Save changes` : l`Save draft`}
-                  onPress={() => void handleSaveDraft()}
-                  color="primary"
-                />
-              )}
-              <Prompt.Cancel cta={l`Keep editing`} />
-              <Prompt.Action
-                cta={l`Discard`}
-                onPress={handleDiscard}
-                color="negative_subtle"
-              />
-            </Prompt.Actions>
-          </Prompt.Outer>
-        )}
-
-        <Prompt.Basic
-          control={emptyPostsPromptControl}
-          title={l`Skip empty posts?`}
-          description={l`Your thread has empty posts that will be skipped. The remaining posts will be published as a thread.`}
-          confirmButtonCta={l`Post anyway`}
-          cancelButtonCta={l`Keep editing`}
-          onConfirm={handleConfirmSkipEmpty}
-        />
-      </KeyboardAvoidingView>
-    </BottomSheetPortalProvider>
+    <ComposerFrame
+      composerState={composerState}
+      activePost={activePost}
+      nextPost={nextPost}
+      replyTo={replyTo}
+      hasInitialQuote={!!initQuote}
+      topicsEnabled={topicsEnabled}
+      textInputRef={textInputRef}
+      openGallery={openGallery}
+      replyToLanguages={replyToLanguages}
+      currentLanguages={currentLanguages}
+      languageNudgeAt={languageNudgeAt}
+      onAcceptSuggestedLanguage={setSelectedPostLanguage}
+      onLanguageNudge={onLanguageNudge}
+      onSelectLanguage={onSelectLanguage}
+      dispatch={dispatch}
+      composerDispatch={composerDispatch}
+      selectVideo={selectVideo}
+      clearVideo={clearVideo}
+      setError={setError}
+      isPublishing={isPublishing}
+      isSavingDraft={isSavingDraft}
+      publishOnUpload={publishOnUpload}
+      publishingStage={publishingStage}
+      canPost={canPost}
+      isComposerEmpty={isComposerEmpty}
+      allPostsWithinLimit={allPostsWithinLimit}
+      hasPoll={hasPoll}
+      error={error}
+      missingAltError={missingAltError}
+      erroredVideo={erroredVideo}
+      erroredVideoPostId={erroredVideoPostId}
+      viewStyles={viewStyles}
+      keyboardVerticalOffset={keyboardVerticalOffset}
+      scrollViewRef={scrollViewRef}
+      scrollTracker={scrollTracker}
+      onPressCancel={onPressCancel}
+      onPressPublish={onPressPublish}
+      handleSelectDraft={handleSelectDraft}
+      saveCurrentDraft={saveCurrentDraft}
+      handleClearComposer={handleClearComposer}
+      onComposerPostPublish={onComposerPostPublish}
+      scrollIntoView={scrollIntoView}
+      pollQuestionErrorKey={pollQuestionErrorKey}
+      discardPromptControl={discardPromptControl}
+      emptyPostsPromptControl={emptyPostsPromptControl}
+      handleDiscard={handleDiscard}
+      handleSaveDraft={handleSaveDraft}
+      handleConfirmSkipEmpty={handleConfirmSkipEmpty}
+    />
   )
 }
 
@@ -1527,48 +1338,3 @@ async function whenAppViewReady(
       }),
   )
 }
-
-const styles = StyleSheet.create({
-  stickyFooterWeb: web({
-    position: 'sticky',
-    bottom: 0,
-  }),
-  errorLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.red1,
-    borderRadius: 6,
-    marginHorizontal: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginBottom: 8,
-  },
-  reminderLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 6,
-    marginHorizontal: 16,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    marginBottom: 8,
-  },
-  errorIcon: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.red4,
-    color: colors.red4,
-    borderRadius: 30,
-    width: 16,
-    height: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 5,
-  },
-  addExtLinkBtn: {
-    borderWidth: 1,
-    borderRadius: 24,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginHorizontal: 10,
-    marginBottom: 4,
-  },
-})

@@ -114,3 +114,14 @@ module Collapsable = {
   type props = {collapsable: bool, style: NativeStyle.t, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module ModalContainer = {
+  type props = {
+    style: NativeStyle.t,
+    @as("aria-modal") ariaModal: bool,
+    accessibilityViewIsModal: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

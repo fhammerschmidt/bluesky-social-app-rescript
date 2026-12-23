@@ -193,3 +193,19 @@ type scrollToFn = (React.ref<Nullable.t<scrollView>>, float, float, bool) => unk
 
 @module("react-native-worklets")
 external scheduleOnUI1: ('a => unit, 'a) => unit = "scheduleOnUI"
+
+module ScrollView = {
+  type props = {
+    ref: React.ref<Nullable.t<scrollView>>,
+    onScroll: scrollHandler,
+    contentContainerStyle: NativeStyle.t,
+    style: NativeStyle.t,
+    keyboardShouldPersistTaps: [#always],
+    onContentSizeChange: (float, float) => unit,
+    onLayout: NativeEvents.layoutEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "ScrollView"
+}
