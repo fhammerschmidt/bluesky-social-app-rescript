@@ -895,6 +895,9 @@ importers:
 
   packages/bindings:
     dependencies:
+      '@bsky.app/expo-bluesky-image-compressor':
+        specifier: link:../../modules/expo-bluesky-image-compressor
+        version: link:../../modules/expo-bluesky-image-compressor
       '@bsky/sdk':
         specifier: 1.8.0
         version: 1.8.0(@atproto/lex@0.3.8)

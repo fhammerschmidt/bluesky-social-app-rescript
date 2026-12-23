@@ -1,0 +1,34 @@
+module Blob = BrowserMedia
+@instanceOf("ImageBitmap") type bitmap
+@instanceOf("HTMLCanvasElement") type canvas
+@instanceOf("HTMLImageElement") type image
+type context
+@unboxed type drawSource = Canvas(canvas) | Bitmap(bitmap) | Image(image)
+
+type bitmapOptions = {imageOrientation: [#"from-image"]}
+@val external decodeBitmap: (Blob.blob, bitmapOptions) => promise<bitmap> = "createImageBitmap"
+@val external canvasBitmap: canvas => promise<bitmap> = "createImageBitmap"
+@get external bitmapWidth: bitmap => float = "width"
+@get external bitmapHeight: bitmap => float = "height"
+@send external closeBitmap: bitmap => unit = "close"
+@new external makeImage: unit => image = "Image"
+@set external setImageSrc: (image, string) => unit = "src"
+@send external decodeImage: image => promise<unit> = "decode"
+@get external naturalWidth: image => float = "naturalWidth"
+@get external naturalHeight: image => float = "naturalHeight"
+@val @scope("document") external createElement: [#canvas] => canvas = "createElement"
+
+@send @return(nullable)
+external getContext: (canvas, [#"2d"]) => option<context> = "getContext"
+
+@get external width: canvas => float = "width"
+@get external height: canvas => float = "height"
+@set external setWidth: (canvas, float) => unit = "width"
+@set external setHeight: (canvas, float) => unit = "height"
+@set external setSmoothingQuality: (context, [#high]) => unit = "imageSmoothingQuality"
+@set external setFillStyle: (context, string) => unit = "fillStyle"
+@send external fillRect: (context, float, float, float, float) => unit = "fillRect"
+@send external drawImage: (context, drawSource, float, float, float, float) => unit = "drawImage"
+@send external toBlob: (canvas, Nullable.t<Blob.blob> => unit, string, float) => unit = "toBlob"
+@val @scope("URL") external createObjectURL: Blob.blob => string = "createObjectURL"
+@val @scope("URL") external revokeObjectURL: string => unit = "revokeObjectURL"
