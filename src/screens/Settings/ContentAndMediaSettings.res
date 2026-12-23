@@ -52,7 +52,7 @@ external useTrendingSettings: unit => trendingSettings = "useTrendingSettings"
 external useTrendingSettingsApi: unit => trendingApi = "useTrendingSettingsApi"
 
 let linkRow = (to, label, icon, title) =>
-  <SettingsList.LinkItemComponent to label>
+  <SettingsList.LinkItemComponent to={SettingsList.Path(to)} label>
     <SettingsList.ItemIconComponent icon />
     <SettingsList.ItemTextComponent>{title}</SettingsList.ItemTextComponent>
   </SettingsList.LinkItemComponent>

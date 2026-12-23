@@ -58,10 +58,6 @@ module ButtonText = {
 @module("#/components/Button") external rawButton: React.component<dict<unknown>> = "Button"
 @module("#/components/Button") external rawButtonText: React.component<dict<unknown>> = "ButtonText"
 @module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"
-@get external renderChildren: dict<unknown> => Elements.RenderChild.t<Ui.interaction> = "children"
-@get external destructiveProp: dict<unknown> => option<bool> = "destructive"
-@get external contentContainerStyle: dict<unknown> => Style.t = "contentContainerStyle"
-@get external hoverStyle: dict<unknown> => Style.t = "hoverStyle"
 type itemTextProps = {children?: React.element, style?: Style.t, testID?: string}
 @get external rawTextStyle: itemTextProps => Style.t = "style"
 
@@ -193,10 +189,12 @@ module ItemIconComponent = {
   })
 }
 
-type chevronProps = {color: Nullable.t<string>}
+type chevronProps = {color?: string}
+@get external chevronColor: chevronProps => Nullable.t<string> = "color"
 
 module ChevronComponent = {
-  let make = React.component(({color: colorProp}: chevronProps) => {
+  let make = React.component((props: chevronProps) => {
+    let colorProp = chevronColor(props)
     let {destructive} = React.useContext(itemContext)
     let t = Ui.useTheme()
     let color = switch colorProp {
@@ -207,8 +205,11 @@ module ChevronComponent = {
   })
 }
 
+type screenTarget = {screen: [#ActivityPrivacySettings]}
+@unboxed type linkTarget = Path(string) | Route(screenTarget)
+
 type linkItemProps = {
-  to: string,
+  to: linkTarget,
   label: string,
   children: React.element,
   destructive?: bool,
@@ -246,18 +247,37 @@ module LinkItemComponent = {
         ])}
       >
         {Elements.RenderChild.render(children, args)}
-        <ChevronComponent color />
+        <ChevronComponent color=?{color->Nullable.toOption} />
       </ItemComponent>
     React.jsx(rawLink, dict{...rest, "children": V.toUnknown(children)})
   })
 }
 
+type pressableItemProps = {
+  label: string,
+  onPress: unit => unit,
+  children: React.element,
+  destructive?: bool,
+  style?: Style.t,
+  hoverStyle?: Style.t,
+  contentContainerStyle?: Style.t,
+  accessibilityHint?: string,
+}
+
+@get
+external pressableChildren: pressableItemProps => Bindings.ReactElements.RenderChild.t<
+  RescriptUi.interaction,
+> = "children"
+
+@get external pressableContentStyle: pressableItemProps => Style.t = "contentContainerStyle"
+@get external pressableHoverStyle: pressableItemProps => Style.t = "hoverStyle"
+
 module PressableItemComponent = {
-  let make = React.component((props: dict<unknown>) => {
-    let children = renderChildren(props)
-    let destructive = destructiveProp(props)->Option.getOr(false)
-    let contentStyle = contentContainerStyle(props)
-    let hoverStyle = hoverStyle(props)
+  let make = React.component((props: pressableItemProps) => {
+    let children = pressableChildren(props)
+    let destructive = props.destructive->Option.getOr(false)
+    let contentStyle = pressableContentStyle(props)
+    let hoverStyle = pressableHoverStyle(props)
     let rest = Bindings.JsObject.omitOwnEnumerable(
       props,
       ["children", "destructive", "contentContainerStyle", "hoverStyle"],
@@ -326,10 +346,13 @@ module DividerComponent = {
   })
 }
 
-type badgeTextProps = {children: React.element, style: Style.t}
+type badgeTextProps = {children: React.element, style?: Style.t}
+@get external badgeStyle: badgeTextProps => Style.t = "style"
 
 module BadgeTextComponent = {
-  let make = React.component(({children, style}: badgeTextProps) => {
+  let make = React.component((props: badgeTextProps) => {
+    let children = props.children
+    let style = badgeStyle(props)
     let t = Ui.useTheme()
     <Ui.Text
       style={Style.Array([
