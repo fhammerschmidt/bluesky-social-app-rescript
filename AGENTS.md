@@ -28,6 +28,10 @@ Prefer using the latest features available for each of these libraries (exact ve
   when the inferred type is unambiguous.
 - Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
   foreign-value conversions narrowly typed at their interop boundary.
+- Prefer `option<'a>` for absence-only APIs and `@return(nullable)` on foreign
+  getters/returns when null and undefined mean the same thing. Use
+  `Nullable.t`/`Null.t` or raw typed values when JS property presence, null versus
+  undefined, forwarded identities, or nested payload shape is observable.
 - Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
   original evaluation order and null/undefined/error semantics. Do not restyle
   unrelated code.
