@@ -57,3 +57,11 @@ let transWithComponents = (descriptor, components) =>
       components,
     },
   )
+
+// Like macroTemplate, this preserves JSX-valued interpolation expressions for
+// the existing macro adapter instead of coercing React elements to strings.
+@unboxed
+type elementInterpolation = Element(React.element)
+
+@val @scope("String")
+external macroElementTemplate: taggedTemplate<elementInterpolation, string> = "raw"
