@@ -36,3 +36,6 @@ external useFloatState: float => (float, float => unit) = "useState"
 
 @module("react")
 external useNullFloatState: Null.t<float> => (Null.t<float>, Null.t<float> => unit) = "useState"
+
+@module("react")
+external useIntState: int => (int, int => unit) = "useState"

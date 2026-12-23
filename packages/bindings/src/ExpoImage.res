@@ -37,7 +37,21 @@ module AccessibleAsset = {
     accessibilityIgnoresInvertColors: bool,
     style: NativeStyle.t,
     alt: string,
-    useAppleWebpCodec: bool,
+    useAppleWebpCodec?: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
+
+// Asset and string-source accessibility props, with codec selection present only
+// on platforms whose image implementation uses it.
+module AccessibleString = {
+  type props = {
+    source: option<string>,
+    style: NativeStyle.t,
+    alt: string,
+    accessibilityIgnoresInvertColors: bool,
+    useAppleWebpCodec?: bool,
   }
 
   @module("expo-image") external make: React.component<props> = "Image"
