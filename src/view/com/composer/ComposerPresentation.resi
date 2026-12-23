@@ -29,7 +29,7 @@ type videoState = {
   progress: float,
   error?: string,
   jobId?: string,
-  video?: videoView,
+  video: Nullable.t<videoView>,
 }
 
 type errorProps = {

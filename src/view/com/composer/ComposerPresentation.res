@@ -240,10 +240,11 @@ type videoState = {
   progress: float,
   error?: string,
   jobId?: string,
-  video?: videoView,
+  video: Nullable.t<videoView>,
 }
 
 @get external progressValue: videoState => float = "progress"
+@get @return(nullable) external currentVideo: videoState => option<videoView> = "video"
 
 type errorProps = {
   error: string,
@@ -352,7 +353,7 @@ let \"VideoUploadToolbar" = ({state}: videoProps) => {
   let l = Lingui.useLingui().translate
   let a = atoms
   let progress = state->progressValue
-  let isGif = switch state.video {
+  let isGif = switch state->currentVideo {
   | Some(video) => video.mimeType == "image/gif"
   | _ => false
   }

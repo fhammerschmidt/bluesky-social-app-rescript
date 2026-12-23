@@ -374,3 +374,20 @@ test('same message IDs also render translated German labels', async () => {
   expect(banner.getByText('video failed')).toBeTruthy()
   expect(banner.queryByLabelText('Dismiss error')).toBeNull()
 })
+
+test('upload toolbar renders errors before there is any compressed video', async () => {
+  mockWeb = true
+  const {base} = makeState()
+  const earlyError = videoReducer(base, {
+    type: 'to_error',
+    error: 'Compression failed',
+    signal: base.abortController.signal,
+  })
+  expect(earlyError.status).toBe('error')
+  expect(earlyError.video).toBeNull()
+  const tree = await render(<VideoUploadToolbar state={earlyError} />)
+  expect(tree.getByText('Error')).toBeTruthy()
+  expect(mockProgress).toHaveBeenCalledWith(
+    expect.objectContaining({progress: 1, color: '#f00'}),
+  )
+})
