@@ -12,11 +12,13 @@ type themeAtoms = {
   bg_contrast_25: colorAtom,
   bg_contrast_100: colorAtom,
   bg: colorAtom,
+  border_contrast_low: colorAtom,
 }
 
 type palette = {
   primary_50: string,
   primary_100: string,
+  primary_300: string,
   primary_500: string,
   primary_600: string,
   contrast_50: string,
@@ -156,3 +158,13 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external justifyStart: Style.t = "justify_start"
 @module("#/alf") @scope("atoms") external pxMd: Style.t = "px_md"
 @module("#/alf") @scope("atoms") external mtMd: Style.t = "mt_md"
+
+@module("#/alf") @scope("atoms") external selfEnd: Style.t = "self_end"
+@module("#/alf") @scope("atoms") external mlSm: Style.t = "ml_sm"
+@module("#/alf") @scope("atoms") external roundedXl: Style.t = "rounded_xl"
+@module("#/alf") @scope("atoms") external border0: Style.t = "border_0"
+@module("#/alf") @scope("atoms") external pMd: Style.t = "p_md"
+@module("#/alf") @scope("atoms") external pyLg: Style.t = "py_lg"
+@module("#/alf") @scope("atoms") external pySm: Style.t = "py_sm"
+@module("#/alf") @scope("atoms") external border: Style.t = "border"
+@module("#/alf") @scope("atoms") external absolute: Style.t = "absolute"
