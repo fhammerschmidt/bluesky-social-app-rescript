@@ -30,7 +30,7 @@ import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
 import {atoms as a, ios, useTheme} from '#/alf'
 import * as FeedCard from '#/components/FeedCard'
 import {FeedCardListSkeleton} from '#/components/FeedCardSkeleton'
-import {HashtagWide_Stroke1_Corner0_Rounded as HashtagWideIcon} from '#/components/icons/Hashtag'
+import {HashtagWide_Stroke1_Corner0_Rounded as HashtagWideIcon} from '#/components/icons/SvgIconHashtag'
 import {ListFooter} from '#/components/Lists'
 import {IS_NATIVE, IS_WEB} from '#/env'
 

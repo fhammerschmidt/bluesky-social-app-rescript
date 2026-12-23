@@ -9,7 +9,7 @@ import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {useNuxDialogContext} from '#/components/dialogs/nuxs'
-import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/Sparkle'
+import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/SvgIconSparkle'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 

@@ -15,11 +15,11 @@ import {type Props as SVGIconProps} from '#/components/icons/common'
 import {
   Heart2_Filled_Stroke2_Corner0_Rounded as HeartFilledIcon,
   Heart2_Stroke2_Corner0_Rounded as HeartIcon,
-} from '#/components/icons/Heart2'
+} from '#/components/icons/SvgIconHeart2'
 import {
   Sparkle_Stroke2_Corner0_Rounded as SparkleIcon,
   Sparkle_Stroke2_Corner0_Rounded_Filled as SparkleFilledIcon,
-} from '#/components/icons/Sparkle'
+} from '#/components/icons/SvgIconSparkle'
 import {type app} from '#/lexicons'
 
 /** Eases in gently and settles softly, like something with a little weight. */

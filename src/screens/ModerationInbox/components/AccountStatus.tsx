@@ -4,12 +4,12 @@ import {Trans, useLingui} from '@lingui/react/macro'
 
 import {useUpdateModerationInboxSeenMutation} from '#/state/queries/moderation-inbox'
 import {atoms as a, useTheme} from '#/alf'
-import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
+import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/SvgIconChevron'
 import {
   CircleCheck_Stroke2_Corner0_Rounded as CircleCheckIcon,
   CircleInfo_Stroke2_Corner0_Rounded as CircleInfoIcon,
-} from '#/components/icons/Circle'
-import {ExclamationCircle_Stroke2_Corner0_Rounded as ExclamationCircleIcon} from '#/components/icons/ExclamationCircle'
+} from '#/components/icons/SvgIconCircle'
+import {ExclamationCircle_Stroke2_Corner0_Rounded as ExclamationCircleIcon} from '#/components/icons/SvgIconExclamationCircle'
 import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

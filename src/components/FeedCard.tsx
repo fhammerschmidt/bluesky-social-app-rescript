@@ -22,8 +22,8 @@ import {
   type ButtonProps,
   ButtonText,
 } from '#/components/Button'
-import {Live_Stroke2_Corner0_Rounded as LiveIcon} from '#/components/icons/Live'
-import {Pin_Stroke2_Corner0_Rounded as PinIcon} from '#/components/icons/Pin'
+import {Live_Stroke2_Corner0_Rounded as LiveIcon} from '#/components/icons/SvgIconLive'
+import {Pin_Stroke2_Corner0_Rounded as PinIcon} from '#/components/icons/SvgIconPin'
 import {Link as InternalLink, type LinkProps} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'
@@ -33,7 +33,7 @@ import {Text} from '#/components/Typography'
 import {useActiveLiveEventFeedUris} from '#/features/liveEvents/context'
 import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
-import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from './icons/Trash'
+import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from './icons/SvgIconTrash'
 
 type Props = {
   view: app.bsky.feed.defs.GeneratorView

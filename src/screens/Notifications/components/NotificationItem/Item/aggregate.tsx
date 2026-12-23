@@ -4,7 +4,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 
 import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {atoms as a, useTheme} from '#/alf'
-import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRightIcon} from '#/components/icons/Arrow'
+import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRightIcon} from '#/components/icons/SvgIconArrow'
 import {Link} from '#/components/Link'
 import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'

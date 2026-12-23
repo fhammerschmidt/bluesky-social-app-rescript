@@ -55,10 +55,10 @@ jest.mock('#/components/GlassView', () => ({
 jest.mock('#/components/EmojiPicker', () => ({}))
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
 jest.mock('#/components/Toast', () => ({show: () => {}}))
-jest.mock('#/components/icons/Emoji', () => ({
+jest.mock('#/components/icons/SvgIconEmoji', () => ({
   EmojiArc_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/PaperPlane', () => ({
+jest.mock('#/components/icons/SvgIconPaperPlane', () => ({
   PaperPlaneVertical_Filled_Stroke2_Corner1_Rounded: () => null,
 }))
 jest.mock('expo-glass-effect', () => ({

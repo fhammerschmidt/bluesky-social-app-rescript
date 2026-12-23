@@ -4,7 +4,7 @@ import {useLingui} from '@lingui/react/macro'
 import {UNREAD_REQUEST_CAP} from '#/state/queries/messages/get-unread-counts'
 import {atoms as a} from '#/alf'
 import {ButtonIcon, ButtonText} from '#/components/Button'
-import {Inbox_Stroke2_Corner2_Rounded as InboxIcon} from '#/components/icons/Inbox'
+import {Inbox_Stroke2_Corner2_Rounded as InboxIcon} from '#/components/icons/SvgIconInbox'
 import {Link} from '#/components/Link'
 
 export function InboxRequests({

@@ -3,7 +3,7 @@ import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useTheme, web} from '#/alf'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {MagnifyingGlass_Stroke2_Corner0_Rounded as SearchIcon} from '#/components/icons/MagnifyingGlass'
+import {MagnifyingGlass_Stroke2_Corner0_Rounded as SearchIcon} from '#/components/icons/SvgIconMagnifyingGlass'
 
 export function UserSearchInput({
   value,

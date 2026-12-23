@@ -12,11 +12,11 @@ import {
   useRemoveMutedWordsMutation,
   useUpsertMutedWordsMutation,
 } from '#/state/queries/preferences'
-import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
-import {EditBig_Stroke2_Corner2_Rounded as EditBig} from '#/components/icons/EditBig'
-import {MagnifyingGlass_Stroke2_Corner0_Rounded as Search} from '#/components/icons/MagnifyingGlass'
-import {Mute_Stroke2_Corner0_Rounded as Mute} from '#/components/icons/Mute'
-import {Person_Stroke2_Corner0_Rounded as Person} from '#/components/icons/Person'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/SvgIconClipboard'
+import {EditBig_Stroke2_Corner2_Rounded as EditBig} from '#/components/icons/SvgIconEditBig'
+import {MagnifyingGlass_Stroke2_Corner0_Rounded as Search} from '#/components/icons/SvgIconMagnifyingGlass'
+import {Mute_Stroke2_Corner0_Rounded as Mute} from '#/components/icons/SvgIconMute'
+import {Person_Stroke2_Corner0_Rounded as Person} from '#/components/icons/SvgIconPerson'
 import {
   createStaticClick,
   createStaticClickIfUnmodified,

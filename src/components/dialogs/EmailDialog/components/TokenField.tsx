@@ -3,7 +3,7 @@ import {useLingui} from '@lingui/react/macro'
 
 import {checkAndFormatResetCode} from '#/lib/strings/password'
 import * as TextField from '#/components/forms/TextField'
-import {Shield_Stroke2_Corner0_Rounded as Shield} from '#/components/icons/Shield'
+import {Shield_Stroke2_Corner0_Rounded as Shield} from '#/components/icons/SvgIconShield'
 import {IS_ANDROID} from '#/env'
 
 /**

@@ -6,7 +6,7 @@ import {useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
-import {PlusSmall_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
+import {PlusSmall_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
 import {
   pillDashedBorder as PILL_DASHED_BORDER,
   pillLeft as PILL_LEFT,

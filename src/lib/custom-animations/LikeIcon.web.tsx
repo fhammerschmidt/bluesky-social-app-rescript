@@ -6,7 +6,7 @@ import {useTheme} from '#/alf'
 import {
   Heart2_Filled_Stroke2_Corner0_Rounded as HeartIconFilled,
   Heart2_Stroke2_Corner0_Rounded as HeartIconOutline,
-} from '#/components/icons/Heart2'
+} from '#/components/icons/SvgIconHeart2'
 
 const animationConfig = {
   duration: 600,

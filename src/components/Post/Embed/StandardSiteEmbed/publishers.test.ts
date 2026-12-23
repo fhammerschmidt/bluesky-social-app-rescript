@@ -4,11 +4,15 @@ import {
   matchStandardSiteHostByUrl,
 } from './publishers'
 
-jest.mock('#/components/icons/community/Leaflet', () => ({Leaflet: () => null}))
-jest.mock('#/components/icons/community/Offprint', () => ({
+jest.mock('#/components/icons/community/SvgIconCommunityLeaflet', () => ({
+  Leaflet: () => null,
+}))
+jest.mock('#/components/icons/community/SvgIconCommunityOffprint', () => ({
   Offprint: () => null,
 }))
-jest.mock('#/components/icons/community/Pckt', () => ({Pckt: () => null}))
+jest.mock('#/components/icons/community/SvgIconCommunityPckt', () => ({
+  Pckt: () => null,
+}))
 
 function createView({
   uri = 'https://custom.example/article',

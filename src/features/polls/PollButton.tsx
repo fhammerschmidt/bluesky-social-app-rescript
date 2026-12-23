@@ -2,7 +2,7 @@ import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
-import {Poll_Stroke2_Corner2_Rounded as PollIcon} from '#/components/icons/Poll'
+import {Poll_Stroke2_Corner2_Rounded as PollIcon} from '#/components/icons/SvgIconPoll'
 
 /**
  * Composer toolbar button that adds a poll to the active post.

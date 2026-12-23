@@ -13,14 +13,14 @@ import {useRemoveFromGroupChat} from '#/state/queries/messages/remove-from-group
 import {useProfileBlockMutationQueue} from '#/state/queries/profile'
 import {atoms as a, useTheme} from '#/alf'
 import {canBeMessaged, type ConvoWithDetails} from '#/components/dms/util'
-import {ArrowBoxLeft_Stroke2_Corner0_Rounded as ArrowBoxLeftIcon} from '#/components/icons/ArrowBoxLeft'
-import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/DotGrid'
-import {Message_Stroke2_Corner0_Rounded as MessageIcon} from '#/components/icons/Message'
+import {ArrowBoxLeft_Stroke2_Corner0_Rounded as ArrowBoxLeftIcon} from '#/components/icons/SvgIconArrowBoxLeft'
+import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/SvgIconDotGrid'
+import {Message_Stroke2_Corner0_Rounded as MessageIcon} from '#/components/icons/SvgIconMessage'
 import {
   Person_Stroke2_Corner2_Rounded as PersonIcon,
   PersonCheck_Stroke2_Corner0_Rounded as PersonCheck,
   PersonX_Stroke2_Corner0_Rounded as PersonXIcon,
-} from '#/components/icons/Person'
+} from '#/components/icons/SvgIconPerson'
 import * as Menu from '#/components/Menu'
 import {BlockDialog} from '#/components/moderation/BlockDialog'
 import * as Prompt from '#/components/Prompt'

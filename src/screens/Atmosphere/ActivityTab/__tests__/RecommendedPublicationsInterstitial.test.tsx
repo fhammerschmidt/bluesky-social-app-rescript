@@ -30,7 +30,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/screens/Atmosphere/ActivityTab/components/Interstitial', () => ({
   InterstitialFrame: ({children}: {children: React.ReactNode}) => children,
 }))
-jest.mock('#/components/icons/Newspaper', () => ({
+jest.mock('#/components/icons/SvgIconNewspaper', () => ({
   Newspaper_Stroke2_Corner2_Rounded: () => null,
 }))
 jest.mock('#/components/Skeleton', () => {

@@ -1,7 +1,7 @@
 import Svg, {Defs, LinearGradient, Path, Rect, Stop} from 'react-native-svg'
 
 import {type Props as SVGIconProps} from '#/components/icons/common'
-import {Snapchat} from '#/components/icons/community/Snapchat'
+import {Snapchat} from '#/components/icons/community/SvgIconCommunitySnapchat'
 import {createSinglePathSVG} from '#/components/icons/TEMPLATE'
 
 /**

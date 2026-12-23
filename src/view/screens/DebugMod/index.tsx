@@ -37,11 +37,11 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {Divider} from '#/components/Divider'
 import * as Toggle from '#/components/forms/Toggle'
 import * as ToggleButton from '#/components/forms/ToggleButton'
-import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
+import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
 import {
   ChevronBottom_Stroke2_Corner0_Rounded as ChevronBottom,
   ChevronTop_Stroke2_Corner0_Rounded as ChevronTop,
-} from '#/components/icons/Chevron'
+} from '#/components/icons/SvgIconChevron'
 import * as Layout from '#/components/Layout'
 import {ScreenHider} from '#/components/moderation/ScreenHider'
 import * as ProfileCard from '#/components/ProfileCard'

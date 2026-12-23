@@ -3,7 +3,7 @@ import {useLingui} from '@lingui/react/macro'
 import {HITSLOP_10} from '#/lib/constants'
 import {type ThreadPreferences} from '#/state/queries/preferences/useThreadPreferences'
 import {Button, ButtonIcon} from '#/components/Button'
-import {SettingsSliderVertical_Stroke2_Corner0_Rounded as SettingsSlider} from '#/components/icons/SettingsSlider'
+import {SettingsSliderVertical_Stroke2_Corner0_Rounded as SettingsSlider} from '#/components/icons/SvgIconSettingsSlider'
 import * as InlineMenu from '#/components/InlineMenu'
 import {useAnalytics} from '#/analytics'
 

@@ -1,6 +1,6 @@
-import {Leaflet} from '#/components/icons/community/Leaflet'
-import {Offprint} from '#/components/icons/community/Offprint'
-import {Pckt} from '#/components/icons/community/Pckt'
+import {Leaflet} from '#/components/icons/community/SvgIconCommunityLeaflet'
+import {Offprint} from '#/components/icons/community/SvgIconCommunityOffprint'
+import {Pckt} from '#/components/icons/community/SvgIconCommunityPckt'
 import {type app} from '#/lexicons'
 
 export type StandardSitePublisher = {

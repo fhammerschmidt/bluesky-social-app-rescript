@@ -15,7 +15,7 @@ import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
-import {Clock_Stroke2_Corner0_Rounded as ClockIcon} from '#/components/icons/Clock'
+import {Clock_Stroke2_Corner0_Rounded as ClockIcon} from '#/components/icons/SvgIconClock'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 import {

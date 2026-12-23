@@ -1,6 +1,6 @@
 import {type Props} from '#/components/icons/common'
-import {VerifiedCheck} from '#/components/icons/VerifiedCheck'
-import {VerifierCheck} from '#/components/icons/VerifierCheck'
+import {VerifiedCheck} from '#/components/icons/SvgIconVerifiedCheck'
+import {VerifierCheck} from '#/components/icons/SvgIconVerifierCheck'
 
 export function VerificationCheck({
   verifier,

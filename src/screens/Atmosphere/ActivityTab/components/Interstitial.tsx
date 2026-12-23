@@ -5,8 +5,8 @@ import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
 import * as Gallery from '#/components/Gallery'
-import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRightIcon} from '#/components/icons/Arrow'
 import {type Props as SVGIconProps} from '#/components/icons/common'
+import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRightIcon} from '#/components/icons/SvgIconArrow'
 import {Text} from '#/components/Typography'
 
 /**

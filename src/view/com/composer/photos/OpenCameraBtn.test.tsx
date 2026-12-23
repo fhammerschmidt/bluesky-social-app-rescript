@@ -56,7 +56,7 @@ jest.mock('#/components/Button', () => ({
     )
   },
 }))
-jest.mock('#/components/icons/Camera', () => ({
+jest.mock('#/components/icons/SvgIconCamera', () => ({
   Camera_Stroke2_Corner0_Rounded: () => null,
 }))
 

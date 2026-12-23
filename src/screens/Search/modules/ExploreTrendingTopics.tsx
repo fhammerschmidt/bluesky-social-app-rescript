@@ -27,7 +27,7 @@ import {
 } from '#/alf'
 import {useNativeFontScale} from '#/alf/util/dimensions'
 import {AvatarStack} from '#/components/AvatarStack'
-import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/Trending'
+import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/SvgIconTrending'
 import {Link} from '#/components/Link'
 import * as Prompt from '#/components/Prompt'
 import {RichText} from '#/components/RichText'

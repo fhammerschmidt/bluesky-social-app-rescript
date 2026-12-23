@@ -17,7 +17,7 @@ import {Button, ButtonIcon} from '#/components/Button'
 import {
   ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeft,
   ArrowRight_Stroke2_Corner0_Rounded as ArrowRight,
-} from '#/components/icons/Arrow'
+} from '#/components/icons/SvgIconArrow'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 

@@ -60,13 +60,13 @@ jest.mock('#/components/Typography', () => {
   const {Text} = require('react-native') as typeof import('react-native')
   return {Text}
 })
-jest.mock('#/components/icons/Lock', () => ({
+jest.mock('#/components/icons/SvgIconLock', () => ({
   Lock_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Eye', () => ({
+jest.mock('#/components/icons/SvgIconEye', () => ({
   Eye_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/EyeSlash', () => ({
+jest.mock('#/components/icons/SvgIconEyeSlash', () => ({
   EyeSlash_Stroke2_Corner0_Rounded: () => null,
 }))
 

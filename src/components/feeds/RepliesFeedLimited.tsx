@@ -1,7 +1,7 @@
 import {useLingui} from '@lingui/react/macro'
 
 import {EmptyState} from '#/view/com/util/EmptyState'
-import {Message_Stroke1_Corner0_Rounded_Filled as MessageIcon} from '#/components/icons/Message'
+import {Message_Stroke1_Corner0_Rounded_Filled as MessageIcon} from '#/components/icons/SvgIconMessage'
 
 export function RepliesFeedLimited({hasPosts = false}: {hasPosts?: boolean}) {
   const {t: l} = useLingui()

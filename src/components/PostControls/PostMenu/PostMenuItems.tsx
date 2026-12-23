@@ -58,29 +58,29 @@ import {
   PostInteractionSettingsDialog,
   usePrefetchPostInteractionSettings,
 } from '#/components/dialogs/PostInteractionSettingsDialog'
-import {Atom_Stroke2_Corner0_Rounded as AtomIcon} from '#/components/icons/Atom'
-import {BubbleQuestion_Stroke2_Corner0_Rounded as Translate} from '#/components/icons/Bubble'
-import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
+import {Atom_Stroke2_Corner0_Rounded as AtomIcon} from '#/components/icons/SvgIconAtom'
+import {BubbleQuestion_Stroke2_Corner0_Rounded as Translate} from '#/components/icons/SvgIconBubble'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/SvgIconClipboard'
 import {
   EmojiSad_Stroke2_Corner0_Rounded as EmojiSad,
   EmojiSmile_Stroke2_Corner0_Rounded as EmojiSmile,
-} from '#/components/icons/Emoji'
-import {Eye_Stroke2_Corner0_Rounded as Eye} from '#/components/icons/Eye'
-import {EyeSlash_Stroke2_Corner0_Rounded as EyeSlash} from '#/components/icons/EyeSlash'
-import {Filter_Stroke2_Corner0_Rounded as Filter} from '#/components/icons/Filter'
+} from '#/components/icons/SvgIconEmoji'
+import {Eye_Stroke2_Corner0_Rounded as Eye} from '#/components/icons/SvgIconEye'
+import {EyeSlash_Stroke2_Corner0_Rounded as EyeSlash} from '#/components/icons/SvgIconEyeSlash'
+import {Filter_Stroke2_Corner0_Rounded as Filter} from '#/components/icons/SvgIconFilter'
 import {
   Mute_Stroke2_Corner0_Rounded as Mute,
   Mute_Stroke2_Corner0_Rounded as MuteIcon,
-} from '#/components/icons/Mute'
-import {PersonX_Stroke2_Corner0_Rounded as PersonX} from '#/components/icons/Person'
-import {Pin_Stroke2_Corner0_Rounded as PinIcon} from '#/components/icons/Pin'
-import {SettingsGear2_Stroke2_Corner0_Rounded as Gear} from '#/components/icons/SettingsGear2'
+} from '#/components/icons/SvgIconMute'
+import {PersonX_Stroke2_Corner0_Rounded as PersonX} from '#/components/icons/SvgIconPerson'
+import {Pin_Stroke2_Corner0_Rounded as PinIcon} from '#/components/icons/SvgIconPin'
+import {SettingsGear2_Stroke2_Corner0_Rounded as Gear} from '#/components/icons/SvgIconSettingsGear2'
 import {
   SpeakerVolumeFull_Stroke2_Corner0_Rounded as Unmute,
   SpeakerVolumeFull_Stroke2_Corner0_Rounded as UnmuteIcon,
-} from '#/components/icons/Speaker'
-import {Trash_Stroke2_Corner0_Rounded as Trash} from '#/components/icons/Trash'
-import {Warning_Stroke2_Corner0_Rounded as Warning} from '#/components/icons/Warning'
+} from '#/components/icons/SvgIconSpeaker'
+import {Trash_Stroke2_Corner0_Rounded as Trash} from '#/components/icons/SvgIconTrash'
+import {Warning_Stroke2_Corner0_Rounded as Warning} from '#/components/icons/SvgIconWarning'
 import {Loader} from '#/components/Loader'
 import * as Menu from '#/components/Menu'
 import {BlockDialog} from '#/components/moderation/BlockDialog'

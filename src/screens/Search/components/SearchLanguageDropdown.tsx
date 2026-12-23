@@ -9,8 +9,8 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {
   ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon,
   ChevronTopBottom_Stroke2_Corner0_Rounded as ChevronUpDownIcon,
-} from '#/components/icons/Chevron'
-import {Earth_Stroke2_Corner0_Rounded as EarthIcon} from '#/components/icons/Globe'
+} from '#/components/icons/SvgIconChevron'
+import {Earth_Stroke2_Corner0_Rounded as EarthIcon} from '#/components/icons/SvgIconGlobe'
 import * as Menu from '#/components/Menu'
 
 export function SearchLanguageDropdown({

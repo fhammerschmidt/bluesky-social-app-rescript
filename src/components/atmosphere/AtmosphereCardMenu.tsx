@@ -16,15 +16,15 @@ import {
   useLogProfilePress,
 } from '#/components/atmosphere/metrics/context'
 import {getAtmosphereProvider} from '#/components/atmosphere/providers'
-import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
-import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/DotGrid'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/SvgIconClipboard'
+import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/SvgIconDotGrid'
 import {
   EmojiSad_Stroke2_Corner0_Rounded as EmojiSad,
   EmojiSmile_Stroke2_Corner0_Rounded as EmojiSmile,
-} from '#/components/icons/Emoji'
-import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/Person'
-import {SquareArrowTopRight_Stroke2_Corner0_Rounded as ExternalLinkIcon} from '#/components/icons/Square'
-import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
+} from '#/components/icons/SvgIconEmoji'
+import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/SvgIconPerson'
+import {SquareArrowTopRight_Stroke2_Corner0_Rounded as ExternalLinkIcon} from '#/components/icons/SvgIconSquare'
+import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/SvgIconWarning'
 import * as Menu from '#/components/Menu'
 import {
   getAssociatedReportSubjects,

@@ -17,10 +17,10 @@ import {
   PostInteractionSettingsDialog,
   usePrefetchPostInteractionSettings,
 } from '#/components/dialogs/PostInteractionSettingsDialog'
-import {CircleBanSign_Stroke2_Corner0_Rounded as CircleBanSignIcon} from '#/components/icons/Circle'
-import {Earth_Stroke2_Corner0_Rounded as EarthIcon} from '#/components/icons/Earth'
-import {Group3_Stroke2_Corner0_Rounded as GroupIcon} from '#/components/icons/Group3'
-import {TinyChevronBottom_Stroke2_Corner0_Rounded as TinyChevronDownIcon} from '#/components/icons/TinyChevronBottom'
+import {CircleBanSign_Stroke2_Corner0_Rounded as CircleBanSignIcon} from '#/components/icons/SvgIconCircle'
+import {Earth_Stroke2_Corner0_Rounded as EarthIcon} from '#/components/icons/SvgIconEarth'
+import {Group3_Stroke2_Corner0_Rounded as GroupIcon} from '#/components/icons/SvgIconGroup3'
+import {TinyChevronBottom_Stroke2_Corner0_Rounded as TinyChevronDownIcon} from '#/components/icons/SvgIconTinyChevronBottom'
 import {InlineLinkText} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

@@ -1,8 +1,8 @@
-import {GrainMark} from '#/components/icons/community/Grain'
-import {Leaflet} from '#/components/icons/community/Leaflet'
-import {Offprint} from '#/components/icons/community/Offprint'
-import {Pckt} from '#/components/icons/community/Pckt'
-import {Streamplace} from '#/components/icons/community/Streamplace'
+import {GrainMark} from '#/components/icons/community/SvgIconCommunityGrain'
+import {Leaflet} from '#/components/icons/community/SvgIconCommunityLeaflet'
+import {Offprint} from '#/components/icons/community/SvgIconCommunityOffprint'
+import {Pckt} from '#/components/icons/community/SvgIconCommunityPckt'
+import {Streamplace} from '#/components/icons/community/SvgIconCommunityStreamplace'
 
 export type AtmosphereProvider = {
   name: string

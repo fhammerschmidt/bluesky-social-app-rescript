@@ -3,7 +3,7 @@ import {useLingui} from '@lingui/react/macro'
 import {isBefore, subYears} from 'date-fns'
 
 import {atoms as a, useTheme} from '#/alf'
-import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
+import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/SvgIconChevron'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 

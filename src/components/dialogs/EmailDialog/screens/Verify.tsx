@@ -23,8 +23,8 @@ import {
   type ScreenProps,
 } from '#/components/dialogs/EmailDialog/types'
 import {Divider} from '#/components/Divider'
-import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
-import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/Envelope'
+import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
+import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/SvgIconEnvelope'
 import {createStaticClick, InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import {Span, Text} from '#/components/Typography'

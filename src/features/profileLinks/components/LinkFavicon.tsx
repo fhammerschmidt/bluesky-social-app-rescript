@@ -5,7 +5,7 @@ import {getBlobCidString} from '@atproto/lex'
 
 import {atoms as a} from '#/alf'
 import {ButtonIcon} from '#/components/Button'
-import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
+import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/SvgIconGlobe'
 import {type ProfileLink} from '../profileLinkTypes'
 
 /**

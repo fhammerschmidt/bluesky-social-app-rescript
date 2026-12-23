@@ -8,7 +8,7 @@ import {
   NotificationMentionSmall_Filled_Corner0_Rounded as MentionIcon,
   NotificationQuoteSmall_Filled_Corner0_Rounded as QuoteIcon,
   NotificationReplySmall_Filled_Corner0_Rounded as ReplyIcon,
-} from '#/components/icons/Notification'
+} from '#/components/icons/SvgIconNotification'
 import * as Item from '../Item'
 import {makePostLink} from '../links'
 import {type NotificationOf} from '../types'
