@@ -20,6 +20,10 @@ type media =
   | @as("video") Video({video: Video.state})
   | @as("gif") Gif({gif: GifPickerTypes.gif, alt: string})
 
+@get external mediaKind: media => string = "type"
+@get external mediaImages: media => array<image> = "images"
+@get external mediaVideo: media => Nullable.t<Video.state> = "video"
+
 // These fields are kept explicitly present even when undefined. Their raw
 // values are also forwarded when the corresponding embed isn't changed.
 type embed = {quote: Nullable.t<link>, media: Nullable.t<media>, link: Nullable.t<link>}

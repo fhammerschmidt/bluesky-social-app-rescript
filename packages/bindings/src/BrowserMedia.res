@@ -41,3 +41,15 @@ type currentEvent = {@as("type") kind: string}
 @val @scope("window") external currentEvent: Nullable.t<currentEvent> = "event"
 
 @get external blobSize: blob => float = "size"
+
+type fileOptions = {@as("type") mime: string}
+
+@new
+external fileFromBlobs: (array<blob>, string, fileOptions) => ExpoFileSystem.browserFile = "File"
+
+// Native Promise.then assimilates a plain browser File without adding an await.
+@send
+external thenFile: (
+  promise<blob>,
+  blob => ExpoFileSystem.browserFile,
+) => promise<ExpoFileSystem.browserFile> = "then"
