@@ -195,17 +195,6 @@ module ToggleLabel = {
 @get external onPress: dict<unknown> => Nullable.t<Ui.gestureEvent => unit> = "onPress"
 @send external callOnPress: (dict<unknown>, Ui.gestureEvent) => unit = "onPress"
 
-@module("react-native-reanimated") @scope("Easing")
-external quad: Bindings.Reanimated.easing = "quad"
-
-@module("react-native-reanimated") @scope("Easing")
-external inOut: Bindings.Reanimated.easing => Bindings.Reanimated.easing = "inOut"
-
-@module("react-native-reanimated")
-external withSequence4: (float, float, float, float) => float = "withSequence"
-
-@set external setValue: (Bindings.Reanimated.sharedValue<float>, float) => unit = "value"
-
 module Menu = {
   type children = {children: React.element}
 

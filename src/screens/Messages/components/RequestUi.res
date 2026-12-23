@@ -105,23 +105,8 @@ external joinThreshold: float = "JOIN_REQUESTS_THRESHOLD"
 
 @module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"
 @module("#/alf") @scope(("tokens", "space")) external spaceXl: float = "xl"
-type animationBuilder
-@module("react-native-reanimated") external fadeIn: animationBuilder = "FadeIn"
-@module("react-native-reanimated") external fadeOut: animationBuilder = "FadeOut"
-@send external duration: (animationBuilder, float) => animationBuilder = "duration"
-@send external delay: (animationBuilder, float) => animationBuilder = "delay"
 
-module AnimatedView = {
-  type props = {
-    entering: animationBuilder,
-    exiting: animationBuilder,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("react-native-reanimated") @scope("default")
-  external make: React.component<props> = "View"
-}
+module AnimatedView = Bindings.Reanimated.TransitionView
 
 module GlassView = {
   type props = {

@@ -11,8 +11,10 @@ let \"RequestStatus" = (props: props) => {
   let l = Lingui.useLingui().translate
   let count = props.count
   <Request.AnimatedView
-    entering={Request.fadeIn->Request.duration(200.0)->Request.delay(200.0)}
-    exiting={Request.fadeOut->Request.duration(200.0)}
+    entering={Bindings.Reanimated.fadeIn
+    ->Bindings.Reanimated.duration(200.0)
+    ->Bindings.Reanimated.delay(200.0)}
+    exiting={Bindings.Reanimated.fadeOut->Bindings.Reanimated.duration(200.0)}
     style={Style.Array([
       Ui.absolute,
       Request.z50,

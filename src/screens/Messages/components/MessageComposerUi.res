@@ -56,16 +56,6 @@ external useComposerInternalApiRef: unit => React.ref<Nullable.t<composerApi>> =
 @val external requestFrame: (unit => unit) => unknown = "requestAnimationFrame"
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
-type keyboardEvent = {progress: float}
-type keyboardHandler = {onEnd: keyboardEvent => unit}
-
-@module("react-native-keyboard-controller")
-external useKeyboardHandler: keyboardHandler => unit = "useKeyboardHandler"
-
-type keyboardAnimation = {progress: Animated.sharedValue<float>}
-
-@module("react-native-keyboard-controller")
-external useKeyboardAnimation: unit => keyboardAnimation = "useReanimatedKeyboardAnimation"
 
 type anchorRef = Bindings.NativeView.anchorRef
 @module("#/alf") external nativeRef: anchorRef => option<anchorRef> = "native"

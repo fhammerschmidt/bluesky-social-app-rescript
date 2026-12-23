@@ -7,21 +7,9 @@ module V = Bindings.JsValue
 @get external borderColor: Ui.colorAtom => string = "borderColor"
 @val @scope("Math") external min: (float, float) => float = "min"
 
-module ProgressCircle = {
-  type props = {
-    size: float,
-    borderWidth: float,
-    borderColor: string,
-    color: string,
-    progress: float,
-  }
+module ProgressCircle = Bindings.NativeProgress.Circle
 
-  @module("react-native-progress") external make: React.component<props> = "Circle"
-}
-
-module ProgressPie = {
-  @module("react-native-progress") external make: React.component<ProgressCircle.props> = "Pie"
-}
+module ProgressPie = Bindings.NativeProgress.Pie
 
 module CounterText = {
   type props = {style: Style.t, maxFontSizeMultiplier: float, children: React.element}
