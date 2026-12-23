@@ -25,6 +25,7 @@
     "@tiptap/extension-text": "2.27.2",
     "@tiptap/pm": "2.27.2",
     "@tiptap/react": "2.27.2",
+    "bcp-47-match": "2.0.3",
     "bidi-js": "1.0.3",
     "eventemitter3": "5.0.4",
     "expo-clipboard": "58.0.4",

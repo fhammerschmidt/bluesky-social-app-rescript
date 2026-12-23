@@ -39,7 +39,6 @@ external useLabelDefinitions: unit => labelDefinitions = "useLabelDefinitions"
 external interpretLabelValueDefinition: (fallbackDefinition, string) => definition =
   "interpretLabelValueDefinition"
 
-@module("bcp-47-match") external basicFilter: (string, string) => array<string> = "basicFilter"
 @get external locale: Lingui.i18n => string = "locale"
 @get_index external atKey: (dict<'a>, string) => Nullable.t<'a> = ""
 @get_index external stringAtKey: (Strings.globalLabelStrings, string) => Strings.strings = ""
@@ -90,7 +89,7 @@ let getLabelStrings = (locale, globals, def: definition) => {
     globals->hasKey(def.identifier) ? globals->stringAtKey(def.identifier) : fallback()
   } else {
     switch def.locales->Array.find(strings =>
-      basicFilter(locale, strings->lang)->Array.length > 0
+      Bindings.LanguageMatch.basicFilter(locale, strings->lang)->Array.length > 0
     ) {
     | Some(strings) => strings
     | None =>
