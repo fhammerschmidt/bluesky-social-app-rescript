@@ -1,3 +1,4 @@
+import {Circle, Path, Rect} from 'react-native-svg'
 import {render, renderHook, screen} from '@testing-library/react-native'
 
 import {type Props, useCommonSVGProps} from '#/components/icons/common'
@@ -103,4 +104,40 @@ it.each(factories)('renders resolved SVG dimensions for %s', (_name, Icon) => {
     height: 21,
     viewBox: '0 0 24 12',
   })
+})
+
+it('preserves layered SVG paint, geometry, and metadata', () => {
+  const d = 'M0 0h24v7H0z'
+  const Icon = createSVG({
+    elements: [
+      {type: 'path', d, fill: 'currentColor', stroke: '#123456'},
+      {type: 'circle', cx: 5, cy: 6, r: 2, stroke: 'currentColor'},
+      {type: 'rect', x: 1, y: 2, width: 3, height: 4, rx: 1},
+    ],
+    viewBox: wideViewBox,
+  })
+  render(<Icon fill="#abcdef" testID="icon" />)
+  expect(screen.UNSAFE_getByType(Path).props).toMatchObject({
+    d,
+    fill: '#abcdef',
+    stroke: '#123456',
+  })
+  expect(screen.UNSAFE_getByType(Circle).props).toMatchObject({
+    cx: 5,
+    cy: 6,
+    r: 2,
+    stroke: '#abcdef',
+    fill: undefined,
+  })
+  expect(screen.UNSAFE_getByType(Rect).props).toMatchObject({
+    x: 1,
+    y: 2,
+    width: 3,
+    height: 4,
+    rx: 1,
+    ry: undefined,
+  })
+  expect(Icon.svgPaths).toEqual([d])
+  expect(Icon.svgViewBox).toBe(wideViewBox)
+  expect(Icon.svgStrokeWidth).toBe(0)
 })
