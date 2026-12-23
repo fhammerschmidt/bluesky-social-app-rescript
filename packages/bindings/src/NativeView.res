@@ -130,7 +130,7 @@ module ModalContainer = {
 type layoutMeasurement = (float, float, float, float) => unit
 @send external measureLayout: (node, node, layoutMeasurement) => unit = "measureLayout"
 
-type scrollIntoViewOptions = {behavior: [#smooth], block: [#center]}
+type scrollIntoViewOptions = {behavior: [#smooth], block: [#center | #end]}
 type scrollIntoViewMethod
 
 @get @return(nullable)
@@ -138,3 +138,14 @@ external scrollIntoViewMethod: node => option<scrollIntoViewMethod> = "scrollInt
 
 @send
 external callScrollIntoView: (scrollIntoViewMethod, node, scrollIntoViewOptions) => unit = "call"
+
+module RefView = {
+  type props = {ref: React.ref<Null.t<node>>, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+type scrollView
+type scrollEnd = {animated: bool}
+@send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"
+
+@val external requestAnimationFrame: (unit => unit) => float = "requestAnimationFrame"

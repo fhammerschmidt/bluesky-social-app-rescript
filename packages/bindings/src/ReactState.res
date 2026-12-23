@@ -19,3 +19,9 @@ external useImperativeHandleEveryRender: (
 
 @module("react")
 external useBoolState: bool => (bool, bool => unit) = "useState"
+
+@module("react")
+external useStringState: string => (string, string => unit) = "useState"
+
+@module("react")
+external useVariantState: ([> ] as 'a) => ('a, 'a => unit) = "useState"
