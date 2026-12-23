@@ -4,7 +4,13 @@ module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
 type language = {code3: string, code2: string, name: string}
-type prefs = {primaryLanguage: string, appLanguage: string, postLanguageHistory: array<string>}
+
+type prefs = {
+  primaryLanguage: string,
+  appLanguage: string,
+  postLanguageHistory: array<string>,
+  contentLanguages: array<string>,
+}
 
 @module("#/state/preferences/languages")
 external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
@@ -17,6 +23,8 @@ external fromPostLanguages: array<string> => string = "fromPostLanguages"
 @module("#/locale/helpers")
 external codeToLanguageName: (string, string) => string = "codeToLanguageName"
 
+type appLanguage = {code2: string, name: string}
+@module("#/locale/languages") external appLanguages: array<appLanguage> = "APP_LANGUAGES"
 @module("#/locale/languages") external languages: array<language> = "LANGUAGES"
 @module("#/locale/languages") external mapCode2: dict<language> = "LANGUAGES_MAP_CODE2"
 @module("#/env") external isNative: bool = "IS_NATIVE"
