@@ -440,8 +440,9 @@ test('reduced-motion copy stays visible for two seconds and removes timers on un
 test('existing locale catalogs format the same invite plural and creation date', async () => {
   i18n.activate('de')
   globalI18n.activate('de')
+  const translated = i18n._.bind(i18n)
   const result = await renderAsync(dialog())
-  expect(result.getByText(i18n._('4eCzuk', {'0': 10}))).toBeTruthy()
+  expect(result.getByText(translated('4eCzuk', {'0': 10}))).toBeTruthy()
   await result.rerenderAsync(dialog(enabled))
-  expect(result.getByText(i18n._('MXSt4t', {'0': date}))).toBeTruthy()
+  expect(result.getByText(translated('MXSt4t', {'0': date}))).toBeTruthy()
 })
