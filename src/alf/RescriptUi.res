@@ -9,12 +9,15 @@ type themeAtoms = {
   text: colorAtom,
   text_contrast_high: colorAtom,
   text_link: colorAtom,
+  bg_contrast_25: colorAtom,
+  bg: colorAtom,
 }
 
-type palette = {primary_100: string, primary_500: string, primary_600: string}
+type palette = {primary_100: string, primary_500: string, primary_600: string, contrast_50: string}
 type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") external useTheme: unit => theme = "useTheme"
 @get external color: colorAtom => string = "color"
+@get external backgroundColor: colorAtom => string = "backgroundColor"
 
 @module("#/alf") @scope("atoms") external roundedFull: Style.t = "rounded_full"
 @module("#/alf") @scope("atoms") external pxSm: Style.t = "px_sm"
@@ -32,7 +35,14 @@ type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") @scope("atoms") external z10: Style.t = "z_10"
 
 module Text = {
-  type props = {style: Style.t, children: React.element, numberOfLines?: float, testID?: string}
+  type props = {
+    style: Style.t,
+    children: React.element,
+    numberOfLines?: float,
+    testID?: string,
+    emoji?: bool,
+  }
+
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
 
@@ -71,8 +81,9 @@ module InlineLinkText = {
     testID?: string,
     to: string,
     label: string,
-    disableMismatchWarning: bool,
-    onPress: gestureEvent => unit,
+    disableMismatchWarning?: bool,
+    emoji?: bool,
+    onPress?: gestureEvent => unit,
   }
 
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
@@ -90,4 +101,18 @@ module RenderButton = {
   }
 
   @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+@module("#/alf") @scope("atoms") external relative: Style.t = "relative"
+@module("#/alf") @scope("atoms") external ml2xs: Style.t = "ml_2xs"
+@module("#/alf") @scope("atoms") external mt2xs: Style.t = "mt_2xs"
+@module("#/alf") @scope("atoms") external alignEnd: Style.t = "align_end"
+@module("#/alf") @scope("atoms") external prSm: Style.t = "pr_sm"
+@module("#/alf") @scope("atoms") external pt2xs: Style.t = "pt_2xs"
+type platformStyle = {native: Style.t, web: Style.t}
+@module("#/alf") external platform: platformStyle => Style.t = "platform"
+
+module WebOnlyInlineLinkText = {
+  @module("#/components/Link")
+  external make: React.component<InlineLinkText.props> = "WebOnlyInlineLinkText"
 }

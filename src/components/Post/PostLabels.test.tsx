@@ -69,6 +69,9 @@ jest.mock('#/view/com/util/UserInfoText', () => ({
   UserInfoText: ({did, attr}: {did: string; attr: string}) => (
     <MockText>{`${attr}:${did}`}</MockText>
   ),
+  make: ({did, attr}: {did: string; attr: string}) => (
+    <MockText>{`${attr}:${did}`}</MockText>
+  ),
 }))
 jest.mock('#/components/icons/nano', () => ({
   withNanoGlyph: (Icon: unknown) => Icon,
