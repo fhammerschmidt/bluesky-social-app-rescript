@@ -28,12 +28,12 @@ import {
 } from '#/components/atmosphere/LikeButton/useAtmosphereLike'
 import {isActorHidden} from '#/components/atmosphere/moderation'
 import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
-import type * as ssTypes from '#/components/atmosphere/standardSite/types'
-import {usePublicationSubscribeMenuItem} from '#/components/atmosphere/standardSite/usePublicationSubscribeMenuItem'
 import {
   getPublicationAuthor,
   getPublicationCardTheme,
-} from '#/components/atmosphere/standardSite/utils'
+} from '#/components/atmosphere/standardSite/publicationUtils'
+import type * as ssTypes from '#/components/atmosphere/standardSite/types'
+import {usePublicationSubscribeMenuItem} from '#/components/atmosphere/standardSite/usePublicationSubscribeMenuItem'
 import {useCardHover} from '#/components/atmosphere/useCardHover'
 import {AvatarStack} from '#/components/AvatarStack'
 import * as Gallery from '#/components/Gallery'

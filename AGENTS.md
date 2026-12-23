@@ -18,6 +18,17 @@ Bluesky Social is a cross-platform social media application built with React Nat
 
 Prefer using the latest features available for each of these libraries (exact versions are found in `package.json`). For example, prefer `@lingui/react/macro` over `@lingui/react`. Suggest refactoring legacy or deprecated uses.
 
+## ReScript migration style
+
+- Omit redundant outer braces around single-expression function bodies. Prefer
+  `let f = x => switch x { ... }` over `let f = x => { switch x { ... } }`.
+  Use blocks only for multiple statements or when the parser requires them.
+- Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
+  foreign-value conversions narrowly typed at their interop boundary.
+- Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
+  original evaluation order and null/undefined/error semantics. Do not restyle
+  unrelated code.
+
 ## Essential Commands
 
 ```bash
@@ -595,9 +606,6 @@ combined patch. See `patches/react-native/README.md`.
 
 ## Pull Requests
 
-Start the body of every PR you open with the robot checklist from
-`.github/pull_request_template.md`. `gh pr create --body` skips the template,
-so copy it in yourself. Only check the boxes that are true.
 
 If the change is visible, add before and after screenshots or a video for each
 platform it affects. Lay them out as an HTML table of `<img>` tags, not Markdown

@@ -4,7 +4,7 @@ import {
   getPublicationTheme,
   isStandardSitePublicationUri,
   withPostLinkThumb,
-} from '../utils'
+} from '../publicationUtils'
 
 const CID = 'bafyreicl6ujc6ncfktctxxroxognfn7d2fqavvrryoc2lv6m4i6hpbkfti'
 
