@@ -10,7 +10,6 @@ import {StyleSheet, View} from 'react-native'
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated'
 import {RichText} from '@bsky/sdk/richtext'
 import {Trans} from '@lingui/react/macro'
-import {getSchema} from '@tiptap/core'
 import {Document} from '@tiptap/extension-document'
 import Hardbreak from '@tiptap/extension-hard-break'
 import History from '@tiptap/extension-history'
@@ -21,17 +20,11 @@ import {
   type PlaceholderOptions,
 } from '@tiptap/extension-placeholder'
 import {Text as TiptapText} from '@tiptap/extension-text'
-import {
-  DOMParser as ProseMirrorDOMParser,
-  Fragment,
-  Node,
-  Slice,
-} from '@tiptap/pm/model'
-import {EditorContent, type JSONContent, useEditor} from '@tiptap/react'
+import {Fragment, Node, Slice} from '@tiptap/pm/model'
+import {EditorContent, useEditor} from '@tiptap/react'
 import {splitGraphemes} from 'unicode-segmenter/grapheme'
 
 import {useColorSchemeStyle} from '#/lib/hooks/useColorSchemeStyle'
-import {blobToDataUri, isUriImage} from '#/lib/media/util'
 import {useActorAutocompleteFn} from '#/state/queries/actor-autocomplete'
 import {
   type LinkFacetMatch,
@@ -45,6 +38,11 @@ import {Portal} from '#/components/Portal'
 import {Text} from '#/components/Typography'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {
+  editorJsonToText,
+  getImageOrVideoFromUri,
+  richTextToEditorJson,
+} from './ComposerEditorUtil'
 import {type TextInputProps} from './TextInput.types'
 import {
   type AutocompleteRef,
@@ -413,91 +411,6 @@ export function TextInput({
   )
 }
 
-/**
- * Helper function to initialise the editor with RichText, which expects HTML
- *
- * All the extensions are able to initialise themselves from plain text, *except*
- * for the Mention extension - we need to manually convert it into a `<span>` element
- *
- * It also escapes HTML characters
- */
-/*
- * Equivalent of @tiptap/html's generateJSON, but using the browser's native
- * DOMParser. The @tiptap/html version supports SSR via zeed-dom, which pulls
- * ~250KB of parser dependencies into the bundle - we are always in a browser
- * here, so we don't need it.
- */
-function richTextToEditorJson(
-  richtext: RichText,
-  extensions: Parameters<typeof getSchema>[0],
-): JSONContent {
-  const schema = getSchema(extensions)
-  const dom = new DOMParser().parseFromString(
-    richTextToHTML(richtext),
-    'text/html',
-  ).body
-  return ProseMirrorDOMParser.fromSchema(schema)
-    .parse(dom, {preserveWhitespace: 'full'})
-    .toJSON()
-}
-
-function richTextToHTML(richtext: RichText): string {
-  let html = ''
-
-  for (const segment of richtext.segments()) {
-    if (segment.mention) {
-      html += `<span data-type="mention" data-id="${escapeHTML(segment.mention.did)}"></span>`
-    } else {
-      html += escapeHTML(segment.text)
-    }
-  }
-
-  // the body wrapper preserves leading whitespace, which the parser
-  // otherwise strips
-  return `<body>${html}</body>`
-}
-
-function escapeHTML(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
-
-function editorJsonToText(
-  json: JSONContent,
-  isLastDocumentChild: boolean = false,
-): string {
-  let text = ''
-  if (json.type === 'doc') {
-    if (json.content?.length) {
-      for (let i = 0; i < json.content.length; i++) {
-        const node = json.content[i]
-        const isLastNode = i === json.content.length - 1
-        text += editorJsonToText(node, isLastNode)
-      }
-    }
-  } else if (json.type === 'paragraph') {
-    if (json.content?.length) {
-      for (let i = 0; i < json.content.length; i++) {
-        const node = json.content[i]
-        text += editorJsonToText(node)
-      }
-    }
-    if (!isLastDocumentChild) {
-      text += '\n'
-    }
-  } else if (json.type === 'hardBreak') {
-    text += '\n'
-  } else if (json.type === 'text') {
-    text += json.text || ''
-  } else if (json.type === 'mention') {
-    text += `@${json.attrs?.id || ''}`
-  }
-  return text
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -536,42 +449,3 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
 })
-
-function getImageOrVideoFromUri(
-  items: DataTransferItemList,
-  callback: (uri: string) => void,
-) {
-  for (let index = 0; index < items.length; index++) {
-    const item = items[index]
-    const type = item.type
-
-    if (type === 'text/plain') {
-      item.getAsString(async itemString => {
-        if (isUriImage(itemString)) {
-          const response = await fetch(itemString)
-          const blob = await response.blob()
-
-          if (blob.type.startsWith('image/')) {
-            blobToDataUri(blob).then(callback, err => console.error(err))
-          }
-
-          if (blob.type.startsWith('video/')) {
-            blobToDataUri(blob).then(callback, err => console.error(err))
-          }
-        }
-      })
-    } else if (type.startsWith('image/')) {
-      const file = item.getAsFile()
-
-      if (file) {
-        blobToDataUri(file).then(callback, err => console.error(err))
-      }
-    } else if (type.startsWith('video/')) {
-      const file = item.getAsFile()
-
-      if (file) {
-        blobToDataUri(file).then(callback, err => console.error(err))
-      }
-    }
-  }
-}
