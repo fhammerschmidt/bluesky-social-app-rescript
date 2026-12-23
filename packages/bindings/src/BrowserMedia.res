@@ -39,3 +39,5 @@ external removeDragListener: (Dom.element, string, dragEvent => unit) => unit =
 
 type currentEvent = {@as("type") kind: string}
 @val @scope("window") external currentEvent: Nullable.t<currentEvent> = "event"
+
+@get external blobSize: blob => float = "size"

@@ -1,14 +1,7 @@
 module Abort = Bindings.Abort
-module Progress = VideoProgress
 type asset = Bindings.ExpoImagePicker.asset
 
-type compressedVideo = {
-  uri: string,
-  mimeType: string,
-  size: float,
-  bytes?: ArrayBuffer.t,
-  passthroughReason?: Progress.skipReason,
-}
+type compressedVideo = MediaVideoTypes.compressedVideo
 
 type captionsTrack = {lang: string, file: Bindings.ExpoFileSystem.browserFile}
 type jobStatus = RescriptAtproto.VideoJob.status

@@ -1,0 +1,5 @@
+// The app forwards open image records to its gallery and compressor.
+type composerImage = dict<unknown>
+type imageMeta = {path: string, width: float, height: float, mime: string}
+type compressionOptions = {maxDimension: float, maxSize: float}
+type pickerImage = {path: string, width: float, height: float, mime: string, size: float}

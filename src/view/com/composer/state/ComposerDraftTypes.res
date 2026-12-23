@@ -2,7 +2,7 @@ module RichText = Bindings.RichText
 module Video = ComposerVideoState
 
 // Keep the full original image/SDK object shape; the reducer only reads the ID.
-type image = dict<unknown>
+type image = MediaImageTypes.composerImage
 type imageSource = {id: string}
 type topic = {value: string}
 type link = {@as("type") kind: [#link], uri: string}

@@ -7,3 +7,22 @@ type file
 // Browser File uses the DOM Blob API, independent of the Expo native File.
 type browserFile
 @send external browserArrayBuffer: browserFile => promise<Nullable.t<ArrayBuffer.t>> = "arrayBuffer"
+
+@get external uri: file => string = "uri"
+@get external size: file => float = "size"
+type handle
+@send external openHandle: file => handle = "open"
+@set external setOffset: (handle, float) => unit = "offset"
+@send external readBytesSync: (handle, float) => Uint8Array.t = "readBytesSync"
+@send external closeHandle: handle => unit = "close"
+type directory
+type directoryOptions = {idempotent: bool, intermediates: bool}
+@module("expo-file-system") @scope("Paths") external cache: directory = "cache"
+
+@module("expo-file-system") @new
+external makeDirectory: (directory, string) => directory = "Directory"
+
+@module("expo-file-system") @new external makeChildFile: (directory, string) => file = "File"
+@get external directoryUri: directory => string = "uri"
+@send external createDirectory: (directory, directoryOptions) => unit = "create"
+@send external move: (file, file) => promise<unit> = "move"
