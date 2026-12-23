@@ -949,6 +949,9 @@ importers:
       '@tiptap/react':
         specifier: 2.27.2
         version: 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      bcp-47-match:
+        specifier: 2.0.3
+        version: 2.0.3
       bidi-js:
         specifier: 1.0.3
         version: 1.0.3
