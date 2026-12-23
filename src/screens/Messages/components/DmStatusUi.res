@@ -46,13 +46,6 @@ external matchError: (unknown, method) => option<[#ConvoLockedByModeration]> = "
 type errorDetails = {message: unknown}
 @module("#/logger") @scope("logger") external logError: (string, errorDetails) => unit = "error"
 
-module LeaveChatPrompt = {
-  type props = {control: BadgeUi.dialogControl, groupName: string, onConfirm: unit => unit}
-
-  @module("#/screens/Messages/ConversationSettings/prompts")
-  external make: React.component<props> = "LeaveChatPrompt"
-}
-
 module AppealButton = {
   type props = {
     testID: string,
