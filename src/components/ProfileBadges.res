@@ -14,15 +14,8 @@ type props = {
   allowFontScaling?: bool,
 }
 
-type verification = {role: [#default | #verifier], showBadge: bool}
-type verificationProps = {profile: Profile.view}
-
 @module("#/state/cache/profile-shadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
-
-@module("#/components/verification")
-external useSimpleVerificationState: verificationProps => verification =
-  "useSimpleVerificationState"
 
 @module("#/alf/util/dimensions") external useNativeFontScale: unit => float = "useNativeFontScale"
 type fonts = {scaleMultiplier: float}
@@ -43,23 +36,9 @@ let sizes = size =>
 // Inside a Text, nudge the badges 0.75pt down to center on name cap height.
 let inlineOffset = 0.75
 
-module VerificationCheck = {
-  type props = {verifier: bool, width: float}
-
-  @module("#/components/verification/VerificationCheck")
-  external make: React.component<props> = "VerificationCheck"
-}
-
-module VerificationCheckButton = {
-  type props = {profile: Profile.view, width: float, hitSlop: Ui.hitSlop}
-
-  @module("#/components/verification/VerificationCheckButton")
-  external make: React.component<props> = "VerificationCheckButton"
-}
-
 let \"ProfileBadges" = React.component((props: props) => {
   let shadowed = useProfileShadow(props.profile)
-  let verification = useSimpleVerificationState({profile: props.profile})
+  let verification = VerificationState.useSimpleVerificationState({profile: props.profile})
   let badgeVisibility = [
     verification.showBadge,
     BetaBadge.useIsBetaBadgeVisible(props.profile),
@@ -134,9 +113,13 @@ let \"ProfileBadges" = React.component((props: props) => {
           </>
         : <>
             {verification.showBadge
-              ? <VerificationCheck
-                  verifier={verification.role == #verifier} width=verificationIconWidth
-                />
+              ? React.jsx(
+                  VerificationCheck.make,
+                  dict{
+                    "verifier": JsValue.toUnknown(verification.role == #verifier),
+                    "width": JsValue.toUnknown(verificationIconWidth),
+                  },
+                )
               : React.null}
             {React.jsx(
               BetaBadge.\"BetaBadge",

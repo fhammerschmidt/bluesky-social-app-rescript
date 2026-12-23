@@ -33,7 +33,7 @@ import {
   takeStoredModerationPush,
 } from '#/lib/hooks/useNotificationHandler'
 import {useWebScrollRestoration} from '#/lib/hooks/useWebScrollRestoration'
-import {moderationPushDestination} from '#/lib/notifications/moderation'
+import {moderationPushDestination} from '#/lib/notifications/moderationPush'
 import {useCallOnce} from '#/lib/once'
 import {getCurrentRoute, getTabState, TabState} from '#/lib/routes/helpers'
 import {getNavigationActionFromPath, LINKING} from '#/lib/routes/linking'

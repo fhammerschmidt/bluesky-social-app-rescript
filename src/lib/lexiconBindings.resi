@@ -36,3 +36,6 @@ let recordWithMediaView: schema<viewWithMedia>
 let video: schema<recordEmbed>
 let externalEmbed: schema<recordEmbed>
 let selfLabels: schema<selfLabels>
+
+type externalGalleryImage = {alt: Nullable.t<string>}
+let externalGalleryViewImage: schema<externalGalleryImage>

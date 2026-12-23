@@ -1,5 +1,5 @@
 import {router} from '#/routes'
-import {moderationPushDestination, parseModerationPush} from '../moderation'
+import {moderationPushDestination, parseModerationPush} from '../moderationPush'
 
 const base = {
   reason: 'moderation-inbox',
@@ -85,4 +85,16 @@ describe('moderation push routing', () => {
       }),
     ).toBeNull()
   })
+})
+
+it('retains the string version and exact section-specific payload keys', () => {
+  const report = {...base, section: 'reports', reportId: '42'}
+  const subject = {...base, section: 'subjects', subject: base.recipientDid}
+  const account = {...base, section: 'accountStatus'}
+  for (const value of [report, subject, account]) {
+    expect(parseModerationPush({...value, extra: true})).toStrictEqual(value)
+  }
+  expect(parseModerationPush({...report, version: 1})).toBeNull()
+  expect(parseModerationPush({...report, reportId: 42})).toBeNull()
+  expect(parseModerationPush({...report, recipientDid: null})).toBeNull()
 })

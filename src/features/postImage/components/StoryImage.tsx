@@ -8,7 +8,7 @@ import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {convertCdnPreset} from '#/lib/media/util'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {
   getEmbedPlayerMediaType,
   getPlayerAspect,
@@ -47,8 +47,8 @@ import {Repost_Stroke2_Corner2_Rounded as RepostIcon} from '#/components/icons/S
 import {ConstrainedImage} from '#/components/images/AutoSizedImage'
 import {Embed, PostEmbedViewContext} from '#/components/Post/Embed'
 import {Text} from '#/components/Typography'
-import {useSimpleVerificationState} from '#/components/verification'
 import {VerificationCheck} from '#/components/verification/VerificationCheck'
+import {useSimpleVerificationState} from '#/components/verification/verificationState'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {STORY_HEIGHT, STORY_WIDTH, type StorySky} from '../const'

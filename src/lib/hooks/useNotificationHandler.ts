@@ -13,7 +13,7 @@ import {
   moderationPushDestination,
   type ModerationPushPayload,
   parseModerationPush,
-} from '#/lib/notifications/moderation'
+} from '#/lib/notifications/moderationPush'
 import {logger as notyLogger} from '#/lib/notifications/util'
 import {getMessagesNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'

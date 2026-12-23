@@ -5,7 +5,7 @@ import {moderateProfile, type ModerationOpts} from '@bsky/sdk/moderation'
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
 
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {shareUrl} from '#/lib/sharing'
 import {formatDateTime} from '#/lib/strings/time'
 import {useCreateJoinLink} from '#/state/queries/messages/create-join-link'

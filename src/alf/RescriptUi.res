@@ -10,6 +10,7 @@ type themeAtoms = {
   text_contrast_high: colorAtom,
   text_link: colorAtom,
   bg_contrast_25: colorAtom,
+  bg_contrast_100: colorAtom,
   bg: colorAtom,
 }
 
@@ -141,3 +142,17 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external px2xs: Style.t = "px_2xs"
 @module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
 @get external gapValue: Style.t => float = "gap"
+@module("#/alf") @scope("atoms") external gapLg: Style.t = "gap_lg"
+@module("#/alf") @scope("atoms") external roundedMd: Style.t = "rounded_md"
+@module("#/alf") @scope("atoms") external overflowHidden: Style.t = "overflow_hidden"
+@module("#/alf") @scope("atoms") external text2xl: Style.t = "text_2xl"
+@module("#/alf") @scope("atoms") external pr4xl: Style.t = "pr_4xl"
+@module("#/alf") @scope("atoms") external flexCol: Style.t = "flex_col"
+@module("#/alf") @scope("atoms") external justifyCenter: Style.t = "justify_center"
+@module("#/alf") @scope("atoms") external pbLg: Style.t = "pb_lg"
+@module("#/alf") @scope("atoms") external gapMd: Style.t = "gap_md"
+@module("#/alf") @scope("atoms") external mtXs: Style.t = "mt_xs"
+@module("#/alf") @scope("atoms") external flexRowReverse: Style.t = "flex_row_reverse"
+@module("#/alf") @scope("atoms") external justifyStart: Style.t = "justify_start"
+@module("#/alf") @scope("atoms") external pxMd: Style.t = "px_md"
+@module("#/alf") @scope("atoms") external mtMd: Style.t = "mt_md"

@@ -13,7 +13,7 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {HITSLOP_10} from '#/lib/constants'
 import {useRequireEmailVerification} from '#/lib/hooks/useRequireEmailVerification'
-import {isBlockedOrBlocking} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking} from '#/lib/moderation/blockedAndMuted'
 import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
 import {sanitizeHandle} from '#/lib/strings/handles'

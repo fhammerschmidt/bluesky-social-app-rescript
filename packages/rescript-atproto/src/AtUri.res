@@ -13,3 +13,8 @@ type uriString
 @set external setCollection: (t, string) => unit = "collection"
 @set external setRkey: (t, string) => unit = "rkey"
 external uriStringToString: uriString => string = "%identity"
+
+type validationOptions = {strict: bool}
+
+@module("@atproto/syntax")
+external isUriString: (string, validationOptions) => bool = "isAtUriString"

@@ -7,7 +7,7 @@ import {useNavigation} from '@react-navigation/native'
 import {HITSLOP_10} from '#/lib/constants'
 import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
-import {isBlockedOrBlocking} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking} from '#/lib/moderation/blockedAndMuted'
 import {useCallOnce} from '#/lib/once'
 import {getMessagesNavigationAction} from '#/lib/routes/navigation'
 import {
