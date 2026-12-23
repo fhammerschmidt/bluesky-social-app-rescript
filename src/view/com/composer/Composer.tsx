@@ -13,10 +13,8 @@ import {EmbeddingDisabledError} from '#/lib/api/resolve'
 import {retry} from '#/lib/async/retry'
 import {until} from '#/lib/async/until'
 import {VIDEO_MAX_DURATION_MS} from '#/lib/constants'
-import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {mimeToExt} from '#/lib/media/video/util'
 import {createVideoTelemetry} from '#/lib/media/video/videoTelemetry'
-import {useCallOnce} from '#/lib/once'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
@@ -51,23 +49,14 @@ import * as bsky from '#/types/bsky'
 import * as Close from './ComposerClose'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
-import {
-  type CancelRef,
-  isEmptyPost,
-  useComposerScrollNavigation,
-} from './ComposerLifecycle'
+import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
+import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
+import {type RestoredVideo} from './drafts/state/api'
 import {
-  draftToComposerPosts,
-  extractLocalRefs,
-  type RestoredVideo,
-} from './drafts/state/api'
-import {
-  loadDraftMedia,
   useCleanupPublishedDraftMutation,
   useSaveDraftMutation,
 } from './drafts/state/queries'
-import {type DraftSummary} from './drafts/state/schema'
 import {
   composerReducer,
   createComposerState,
@@ -323,25 +312,8 @@ export const ComposePost = ({
     [l, i18n, pdsClient, currentDispatchUrl, composerDispatch, ax.metric],
   )
 
-  const onInitVideo = useNonReactiveCallback(() => {
-    if (initVideoUri) {
-      void selectVideo(activePost.id, initVideoUri)
-    }
-  })
-
-  useEffect(() => {
-    onInitVideo()
-  }, [onInitVideo])
-
-  // Fire composer:open metric on mount
-  useCallOnce(() => {
-    ax.metric('composer:open', {
-      logContext: logContext ?? 'Other',
-      isReply: !!replyTo,
-      hasQuote: !!initQuote || !!initQuoteUri,
-      hasDraft: false,
-    })
-  })()
+  Session.useInitVideo(initVideoUri, activePost.id, selectVideo)
+  Session.useComposerOpen(ax, logContext, replyTo, initQuote, initQuoteUri)
 
   const clearVideo = Close.useClearVideo(composerDispatch)
 
@@ -489,64 +461,11 @@ export const ComposePost = ({
     [l, i18n, pdsClient, currentDispatchUrl, composerDispatch, ax.metric],
   )
 
-  const handleSelectDraft = useCallback(
-    async (draftSummary: DraftSummary) => {
-      logger.debug('loading draft for editing', {
-        draftId: draftSummary.id,
-      })
-
-      // Load local media files for the draft
-      const {loadedMedia} = await loadDraftMedia(draftSummary.draft)
-
-      // Extract original localRefs for orphan detection on save
-      const originalLocalRefs = extractLocalRefs(draftSummary.draft)
-
-      logger.debug('draft loaded', {
-        draftId: draftSummary.id,
-        loadedMediaCount: loadedMedia.size,
-        originalLocalRefCount: originalLocalRefs.size,
-      })
-
-      // Convert server draft to composer posts (videos returned separately)
-      const {posts, restoredVideos} = await draftToComposerPosts(
-        draftSummary.draft,
-        loadedMedia,
-      )
-
-      // Dispatch restore action (this also sets draftId in state)
-      composerDispatch({
-        type: 'restore_from_draft',
-        draftId: draftSummary.id,
-        posts,
-        threadgateAllow: draftSummary.draft.threadgateAllow,
-        postgateEmbeddingRules: draftSummary.draft.postgateEmbeddingRules,
-        loadedMedia,
-        originalLocalRefs,
-      })
-
-      // Track when the draft was created for metrics
-      setLoadedDraftCreatedAt(draftSummary.createdAt)
-
-      // Fire draft:load metric
-      const draftPosts = draftSummary.posts
-      const draftAgeMs = Date.now() - new Date(draftSummary.createdAt).getTime()
-      ax.metric('draft:load', {
-        draftAgeMs,
-        hasText: draftPosts.some(p => p.text.trim().length > 0),
-        hasImages: draftPosts.some(p => p.images && p.images.length > 0),
-        hasVideo: draftPosts.some(p => !!p.video),
-        hasGif: draftPosts.some(p => !!p.gif),
-        postCount: draftPosts.length,
-      })
-
-      // Initiate video processing for any restored videos
-      // This is async but we don't await - videos process in the background
-      for (const [postIndex, videoInfo] of restoredVideos) {
-        const postId = posts[postIndex].id
-        void restoreVideo(postId, videoInfo)
-      }
-    },
-    [composerDispatch, restoreVideo, ax],
+  const handleSelectDraft = Session.useLoadDraft(
+    composerDispatch,
+    restoreVideo,
+    ax,
+    setLoadedDraftCreatedAt,
   )
 
   const [publishOnUpload, setPublishOnUpload] = useState(false)
@@ -994,40 +913,17 @@ export const ComposePost = ({
     linkQueries,
   ])
 
-  const handleConfirmSkipEmpty = () => {
-    skipEmptyConfirmedRef.current = true
-    void onPressPublish()
-  }
-
-  // Preserves the referential identity passed to each post item.
-  // Avoids re-rendering all posts on each keystroke.
-  const onComposerPostPublish = useNonReactiveCallback(() => {
-    void onPressPublish()
-  })
-
-  useEffect(() => {
-    if (publishOnUpload) {
-      let erroredVideos = 0
-      let uploadingVideos = 0
-      for (let post of thread.posts) {
-        if (isEmptyPost(post)) continue
-        if (post.embed.media?.type === 'video') {
-          const video = post.embed.media.video
-          if (video.status === 'error') {
-            erroredVideos++
-          } else if (video.status !== 'done') {
-            uploadingVideos++
-          }
-        }
-      }
-      if (erroredVideos > 0) {
-        setPublishOnUpload(false)
-      } else if (uploadingVideos === 0) {
-        setPublishOnUpload(false)
-        void onPressPublish()
-      }
-    }
-  }, [thread.posts, onPressPublish, publishOnUpload])
+  const handleConfirmSkipEmpty = Session.confirmSkipEmpty(
+    skipEmptyConfirmedRef,
+    onPressPublish,
+  )
+  const onComposerPostPublish = Session.usePostPublish(onPressPublish)
+  Session.usePublishOnUpload(
+    thread.posts,
+    onPressPublish,
+    publishOnUpload,
+    setPublishOnUpload,
+  )
 
   // TODO: It might make more sense to display this error per-post.
   // Right now we're just displaying the first one.
