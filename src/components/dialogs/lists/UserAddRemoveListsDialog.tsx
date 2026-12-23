@@ -2,7 +2,7 @@ import {View} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {isNetworkError} from '#/lib/strings/errors'
 import {sanitizeHandle} from '#/lib/strings/handles'

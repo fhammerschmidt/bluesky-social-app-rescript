@@ -2,7 +2,7 @@ import {LayoutAnimation, View} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {useConvoActive} from '#/state/messages/convo'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'

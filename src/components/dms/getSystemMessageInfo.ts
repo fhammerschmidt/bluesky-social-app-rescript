@@ -1,7 +1,7 @@
 import {type MessageDescriptor} from '@lingui/core'
 import {msg} from '@lingui/core/macro'
 
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/SvgIconArrowBoxLeft'
 import {ArrowBoxRight_Stroke2_Corner3_Rounded as JoinIcon} from '#/components/icons/SvgIconArrowBoxRight'

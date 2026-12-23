@@ -3,7 +3,7 @@ import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {useRequireEmailVerification} from '#/lib/hooks/useRequireEmailVerification'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {Button, ButtonIcon} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {BellPlus_Stroke2_Corner0_Rounded as BellPlusIcon} from '#/components/icons/SvgIconBellPlus'

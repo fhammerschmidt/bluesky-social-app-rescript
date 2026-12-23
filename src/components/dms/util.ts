@@ -2,7 +2,7 @@ import {type $Typed} from '@atproto/lex'
 import {moderateProfile, type ModerationOpts} from '@bsky/sdk/moderation'
 
 import {EMOJI_REACTION_LIMIT} from '#/lib/constants'
-import {isBlockedOrBlocking} from '#/lib/moderation/blocked-and-muted'
+import {isBlockedOrBlocking} from '#/lib/moderation/blockedAndMuted'
 import {logger} from '#/logger'
 import {type Shadow} from '#/state/cache/profile-shadow'
 import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'

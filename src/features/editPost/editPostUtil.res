@@ -243,7 +243,7 @@ let canAddSelfLabels = (record: postRecord) => {
 }
 
 type selfLabel = [#sexual | #nudity | #porn | #"graphic-media"]
-@module("#/lib/moderation") external selfLabels: array<selfLabel> = "SELF_LABELS"
+let selfLabels = Moderation.\"SELF_LABELS"
 let selfLabelToString = (label: selfLabel) => (label :> string)
 
 let getSelfLabels = (record: postRecord) =>

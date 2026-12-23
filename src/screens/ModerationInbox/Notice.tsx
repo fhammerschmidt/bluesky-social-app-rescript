@@ -8,7 +8,7 @@ import {countGraphemes} from 'unicode-segmenter/grapheme'
 
 import {MAX_REPORT_REASON_GRAPHEME_LENGTH, webLinks} from '#/lib/constants'
 import {isAppLabeler} from '#/lib/moderation'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,

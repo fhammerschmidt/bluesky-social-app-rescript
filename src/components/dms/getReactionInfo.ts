@@ -1,7 +1,7 @@
 import {type I18n} from '@lingui/core'
 import {msg} from '@lingui/core/macro'
 
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {isDidBlockedInConvo} from '#/components/dms/getMessageInfo'
 import {chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'

@@ -8,7 +8,7 @@ import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {convertCdnPreset} from '#/lib/media/util'
-import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
+import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {
   getEmbedPlayerMediaType,
   getPlayerAspect,
