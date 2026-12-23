@@ -60,3 +60,14 @@ module ScrollView = {
 
   @module("react-native") external make: React.component<props> = "ScrollView"
 }
+
+module SimpleTouchable = {
+  type props = {
+    onPress: unit => unit,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "TouchableOpacity"
+}
