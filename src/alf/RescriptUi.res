@@ -10,6 +10,7 @@ type themeAtoms = {
   text_contrast_high: colorAtom,
   text_link: colorAtom,
   bg_contrast_25: colorAtom,
+  bg_contrast_100: colorAtom,
   bg: colorAtom,
 }
 

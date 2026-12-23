@@ -13,7 +13,7 @@ import * as Dialog from '#/components/Dialog'
 import {VerifierCheck} from '#/components/icons/SvgIconVerifierCheck'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
-import {type FullVerificationState} from '#/components/verification'
+import {type FullVerificationState} from '#/components/verification/verificationState'
 import {useAnalytics} from '#/analytics'
 import type * as bsky from '#/types/bsky'
 

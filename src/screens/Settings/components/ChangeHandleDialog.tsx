@@ -44,7 +44,7 @@ import {SquareBehindSquare4_Stroke2_Corner0_Rounded as CopyIcon} from '#/compone
 import {InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
-import {useSimpleVerificationState} from '#/components/verification'
+import {useSimpleVerificationState} from '#/components/verification/verificationState'
 import {type com} from '#/lexicons'
 import {CopyButton} from './CopyButton'
 
