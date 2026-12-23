@@ -1,0 +1,50 @@
+// App-specific profile and analytics interop shared by post metadata.
+module Profile = Bindings.ProfileModeration
+module Style = Bindings.NativeStyle
+
+@get external handle: Profile.view => string = "handle"
+@get external displayName: Profile.view => Nullable.t<string> = "displayName"
+@get external filtered: Profile.ui => bool = "filter"
+@get external blurred: Profile.ui => bool = "blur"
+@send external displayNameUi: (Profile.decision, [#displayName]) => DisplayNames.moderation = "ui"
+
+@module("#/lib/routes/links") @variadic
+external makeProfileLink: (Profile.view, array<string>) => string = "makeProfileLink"
+
+@module("#/state/preferences/moderation-opts")
+external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
+
+type analytics
+type features
+@module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
+@get external features: analytics => features = "features"
+@send external enabled: (features, string) => bool = "enabled"
+@send external metric: (analytics, string, dict<unknown>) => unit = "metric"
+
+module ProfileHoverCard = {
+  type props = {did: string, inline?: bool, children: React.element}
+
+  @module("#/components/ProfileHoverCard")
+  external make: React.component<props> = "ProfileHoverCard"
+}
+
+module Link = {
+  type props = {
+    to: string,
+    label: string,
+    style: Style.t,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Link") external make: React.component<props> = "Link"
+}
+
+type associated = {labeler?: bool}
+@get external associated: Profile.view => Nullable.t<associated> = "associated"
+
+let avatarKind = profile =>
+  switch associated(profile) {
+  | Nullable.Value(data) if data.labeler->Option.getOr(false) => #labeler
+  | _ => #user
+  }

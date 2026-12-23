@@ -116,3 +116,10 @@ module WebOnlyInlineLinkText = {
   @module("#/components/Link")
   external make: React.component<InlineLinkText.props> = "WebOnlyInlineLinkText"
 }
+
+@module("#/alf") @scope("atoms") external maxWFull: Style.t = "max_w_full"
+@module("#/alf") @scope("atoms") external textMd: Style.t = "text_md"
+@module("#/alf") @scope("atoms") external pl2xs: Style.t = "pl_2xs"
+@module("#/alf") @scope("atoms") external flex1: Style.t = "flex_1"
+@module("#/alf") @scope("atoms") external z20: Style.t = "z_20"
+@module("#/alf") @scope("atoms") external mr2xs: Style.t = "mr_2xs"
