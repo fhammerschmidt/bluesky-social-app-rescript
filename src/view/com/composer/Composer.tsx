@@ -17,7 +17,6 @@ import {type ImagePickerAsset} from 'expo-image-picker'
 import {type Client} from '@atproto/lex'
 import {AtUri, type AtUriString} from '@atproto/syntax'
 import {BottomSheetPortalProvider} from '@bsky.app/bottom-sheet'
-import {plural} from '@lingui/core/macro'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
@@ -26,11 +25,7 @@ import * as apilib from '#/lib/api/index'
 import {EmbeddingDisabledError} from '#/lib/api/resolve'
 import {retry} from '#/lib/async/retry'
 import {until} from '#/lib/async/until'
-import {
-  MAX_DRAFT_GRAPHEME_LENGTH,
-  MAX_GRAPHEME_LENGTH,
-  VIDEO_MAX_DURATION_MS,
-} from '#/lib/constants'
+import {VIDEO_MAX_DURATION_MS} from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {mimeToExt} from '#/lib/media/video/util'
 import {createVideoTelemetry} from '#/lib/media/video/videoTelemetry'
@@ -78,7 +73,6 @@ import {
   hasPollContent,
   hasPollEndPassed,
   hasVisibleText,
-  isPollValid,
 } from '#/features/polls/pollState'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
@@ -97,6 +91,7 @@ import {
   ComposerTopBar,
   ErrorBanner,
 } from './ComposerPresentation'
+import * as Validation from './ComposerValidation'
 import {
   draftToComposerPosts,
   extractLocalRefs,
@@ -114,7 +109,6 @@ import {
   createComposerState,
   type PostAction,
   type PostDraft,
-  type ThreadDraft,
 } from './state/composer'
 import {
   NO_VIDEO,
@@ -312,11 +306,9 @@ export const ComposePost = ({
 
   // Clear error when composer content changes, but only if all posts are
   // back within the character limit.
-  const allPostsWithinLimit = thread.posts.every(
-    post => post.richtext.graphemeLength <= MAX_DRAFT_GRAPHEME_LENGTH,
-  )
+  const allPostsWithinLimit = Validation.allPostsWithinLimit(thread.posts)
   // Drafts don't store polls, so saving one drops the poll
-  const hasPoll = thread.posts.some(post => !!post.poll)
+  const hasPoll = Validation.hasPoll(thread.posts)
 
   const activePost = thread.posts[composerState.activePostIndex]
   const nextPost: PostDraft | undefined =
@@ -682,18 +674,10 @@ export const ComposePost = ({
     [l],
   )
 
-  const validateDraftTextOrError = useCallback((): boolean => {
-    const tooLong = composerState.thread.posts.some(
-      post => post.richtext.graphemeLength > MAX_DRAFT_GRAPHEME_LENGTH,
-    )
-    if (tooLong) {
-      setError(
-        l`One or more posts are too long to save as a draft. ${plural(MAX_DRAFT_GRAPHEME_LENGTH, {one: 'The maximum number of characters is # character.', other: 'The maximum number of characters is # characters.'})}`,
-      )
-      return false
-    }
-    return true
-  }, [composerState.thread.posts, l])
+  const validateDraftTextOrError = Validation.useValidateDraftTextOrError(
+    composerState.thread.posts,
+    setError,
+  )
 
   const handleSaveDraft = useCallback(async () => {
     setError('')
@@ -787,24 +771,10 @@ export const ComposePost = ({
   }, [thread.posts, ax, onClose])
 
   // Check if composer is empty (no content to save)
-  const isComposerEmpty = useMemo(() => {
-    // Has multiple posts means it's not empty
-    if (thread.posts.length > 1) return false
-
-    const firstPost = thread.posts[0]
-    // Has text
-    if (firstPost.richtext.text.trim().length > 0) return false
-    // Has media
-    if (firstPost.embed.media) return false
-    // Has quote
-    if (firstPost.embed.quote) return false
-    // Has link
-    if (firstPost.embed.link) return false
-    // A poll with no option text has nothing worth saving
-    if (firstPost.poll && hasPollContent(firstPost.poll)) return false
-
-    return true
-  }, [thread.posts])
+  const isComposerEmpty = useMemo(
+    () => Validation.isComposerEmpty(thread.posts),
+    [thread.posts],
+  )
 
   // Clear the composer (discard current content)
   const handleClearComposer = useCallback(() => {
@@ -881,39 +851,15 @@ export const ComposePost = ({
     }
   }, [onPressCancel, closeAllDialogs])
 
-  const missingAltError = useMemo(() => {
-    if (!requireAltTextEnabled) {
-      return
-    }
-    for (let i = 0; i < thread.posts.length; i++) {
-      const media = thread.posts[i].embed.media
-      if (media) {
-        if (
-          (media.type === 'images' || media.type === 'gallery') &&
-          media.images.some(img => !img.alt)
-        ) {
-          return l`One or more images is missing alt text.`
-        }
-        if (media.type === 'gif' && !media.alt) {
-          return l`One or more GIFs is missing alt text.`
-        }
-        if (
-          media.type === 'video' &&
-          media.video.status !== 'error' &&
-          !media.video.altText
-        ) {
-          return l`One or more videos is missing alt text.`
-        }
-      }
-    }
-  }, [thread, requireAltTextEnabled, l])
+  const missingAltError = Validation.useMissingAltError(
+    thread,
+    requireAltTextEnabled,
+  )
 
   // Subscribe to the resolve-link cache for any link URIs in the thread so we
   // can detect chat invites that resolved to no preview (revoked/expired) and
   // block publishing - otherwise the post would go out without the embed.
-  const linkUris = thread.posts
-    .filter(post => post.embed.link)
-    .map(post => post.embed.link!.uri)
+  const linkUris = Validation.linkUris(thread.posts)
   const linkQueries = useQueries({
     queries: linkUris.map(uri => ({
       ...resolveLinkQueryOptions({appviewClient: client, chatClient}, uri),
@@ -929,52 +875,16 @@ export const ComposePost = ({
   // Only a thread's first post can have a poll
   const hasPollEnded = useHasPollEndPassed(thread.posts[0].poll?.end)
 
-  const canPost =
-    !missingAltError &&
-    !hasUnavailableChatInvite &&
-    !hasPollEnded &&
-    thread.posts.some(post => !isEmptyPost(post)) &&
-    thread.posts.every(
-      post =>
-        isEmptyPost(post) ||
-        (post.shortenedGraphemeLength <= MAX_GRAPHEME_LENGTH &&
-          // A missing question is reported when the user tries to post
-          (!post.poll || isPollValid(post.poll)) &&
-          !(
-            post.embed.media?.type === 'video' &&
-            post.embed.media.video.status === 'error'
-          )),
-    )
+  const canPost = Validation.canPost(thread, {
+    missingAltError,
+    hasUnavailableChatInvite,
+    hasPollEnded,
+  })
 
-  const getFilteredThread = useCallback((): {
-    type: 'none' | 'trailing-only' | 'non-trailing'
-    filteredThread: ThreadDraft
-  } => {
-    const nonEmptyPosts = thread.posts.filter(post => !isEmptyPost(post))
-
-    if (nonEmptyPosts.length === thread.posts.length) {
-      return {type: 'none', filteredThread: thread}
-    }
-
-    let lastNonEmptyIndex = -1
-    for (let i = thread.posts.length - 1; i >= 0; i--) {
-      if (!isEmptyPost(thread.posts[i])) {
-        lastNonEmptyIndex = i
-        break
-      }
-    }
-
-    const hasNonTrailingEmpty = thread.posts.some(
-      (post, i) => i < lastNonEmptyIndex && isEmptyPost(post),
-    )
-
-    const filteredThread: ThreadDraft = {...thread, posts: nonEmptyPosts}
-
-    return {
-      type: hasNonTrailingEmpty ? 'non-trailing' : 'trailing-only',
-      filteredThread,
-    }
-  }, [thread])
+  const getFilteredThread = useCallback(
+    () => Validation.getFilteredThread(thread),
+    [thread],
+  )
 
   const onPressPublish = useCallback(async () => {
     if (isPublishing || isSavingDraft) {
@@ -1312,19 +1222,9 @@ export const ComposePost = ({
 
   // TODO: It might make more sense to display this error per-post.
   // Right now we're just displaying the first one.
-  let erroredVideoPostId: string | undefined
-  let erroredVideo: VideoState | NoVideoState = NO_VIDEO
-  for (let i = 0; i < thread.posts.length; i++) {
-    const post = thread.posts[i]
-    if (
-      post.embed.media?.type === 'video' &&
-      post.embed.media.video.status === 'error'
-    ) {
-      erroredVideoPostId = post.id
-      erroredVideo = post.embed.media.video
-      break
-    }
-  }
+  const firstError = Validation.firstErroredVideo(thread.posts)
+  const erroredVideoPostId = firstError?.postId
+  const erroredVideo: VideoState | NoVideoState = firstError?.video ?? NO_VIDEO
 
   const scrollViewRef = useAnimatedRef<Animated.ScrollView>()
 

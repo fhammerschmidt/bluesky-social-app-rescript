@@ -20,6 +20,10 @@ external openState: state => dict<unknown> = "%identity"
 external closeState: dict<unknown> => state = "%identity"
 external openThread: thread => dict<unknown> = "%identity"
 external closeThread: dict<unknown> => thread = "%identity"
+
+let replaceThreadPosts = (thread, posts) =>
+  closeThread(dict{...openThread(thread), "posts": V.toUnknown(posts)})
+
 external openPost: post => dict<unknown> = "%identity"
 external closePost: dict<unknown> => post = "%identity"
 external openEmbed: embed => dict<unknown> = "%identity"

@@ -13,3 +13,5 @@ let composerReducer: (state, action) => state
 let isRecordEmbedUri: string => bool
 let hasRecordEmbed: embed => bool
 let createComposerState: initialOptions => state
+
+let replaceThreadPosts: (thread, array<post>) => thread
