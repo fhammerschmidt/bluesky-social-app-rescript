@@ -40,3 +40,5 @@ type mention = {did: string}
 
 @module("@bsky/sdk/richtext")
 external trailingPunctuationRegex: RegExp.t = "TRAILING_PUNCTUATION_REGEX"
+
+@get external graphemeLength: t => int = "graphemeLength"
