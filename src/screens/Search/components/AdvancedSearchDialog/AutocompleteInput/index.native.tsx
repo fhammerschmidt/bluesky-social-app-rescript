@@ -14,7 +14,7 @@ import {
   appendSelection,
   type AutocompleteInputProps,
   lastTokenOf,
-} from './shared'
+} from './autocompleteInputShared'
 
 /**
  * Native: Sift's popover positioning doesn't anchor, so the result list is

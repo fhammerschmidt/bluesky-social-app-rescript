@@ -18,7 +18,7 @@ import {
   appendSelection,
   type AutocompleteInputProps,
   lastTokenOf,
-} from './shared'
+} from './autocompleteInputShared'
 
 function renderItem(props: AutocompleteItemProps) {
   return <AutocompleteItemProfile {...props} />
