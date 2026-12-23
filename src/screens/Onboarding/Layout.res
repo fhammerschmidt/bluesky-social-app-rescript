@@ -1,17 +1,6 @@
-module U = OnboardingLayoutUi
-module Ui = RescriptUi
+module LayoutUi = OnboardingLayoutUi
 module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
-module NativeView = Bindings.NativeView
-module View = NativeView
-module LayoutView = NativeView.StyledLayout
-module Dialog = NativeView.Dialog
-module ScrollView = NativeView.LayoutScroll
-module BackButton = U.BackButton
-module DevButton = U.DevButton
-module ButtonText = BadgeUi.ButtonText
-module ButtonIcon = U.Icon
 
 let columnWidth = 420.
 
@@ -36,7 +25,7 @@ module HeaderOutlet = {
 }
 
 let useOnboardingScrollViewVisibility = (
-  ref: React.ref<Nullable.t<NativeView.node>>,
+  ref: React.ref<Nullable.t<Bindings.NativeView.node>>,
   onVisible,
 ) => {
   let {subscribe, viewportTop, viewportBottom} = switch React.useContext(scrollVisibilityContext) {
@@ -49,7 +38,7 @@ let useOnboardingScrollViewVisibility = (
   let checkVisibility = React.useCallback4(() => {
     switch ref.current {
     | Nullable.Value(node) =>
-      NativeView.measureInWindow(node, (_x, y, _width, height) => {
+      Bindings.NativeView.measureInWindow(node, (_x, y, _width, height) => {
         if height > 0. {
           let visibleHeight = Math.max(
             0.,
@@ -74,34 +63,34 @@ module HeaderSlot = {
   type props = {children?: React.element}
 
   let make = React.component((props: props) =>
-    <View
+    <Bindings.NativeView
       style={Style.Array([
         Style.Object(
           dict{
-            "minHeight": V.toUnknown(U.headerSlotSize),
-            "minWidth": V.toUnknown(U.headerSlotSize),
+            "minHeight": Bindings.JsValue.toUnknown(LayoutUi.headerSlotSize),
+            "minWidth": Bindings.JsValue.toUnknown(LayoutUi.headerSlotSize),
           },
         ),
       ])}
     >
       {props.children->Option.getOr(React.null)}
-    </View>
+    </Bindings.NativeView>
   )
 }
 
 let clearButton = onboardDispatch =>
-  <DevButton
+  <LayoutUi.DevButton
     variant=#ghost
     color=#negative
     size=#tiny
-    onPress={() => onboardDispatch(U.Skip({}))}
+    onPress={() => onboardDispatch(LayoutUi.Skip({}))}
     label="Clear onboarding state"
   >
-    <ButtonText>{React.string("[DEV] Clear")}</ButtonText>
-  </DevButton>
+    <BadgeUi.ButtonText>{React.string("[DEV] Clear")}</BadgeUi.ButtonText>
+  </LayoutUi.DevButton>
 
 let backButton = (~step, ~shape, ~label, ~dispatch) =>
-  <BackButton
+  <LayoutUi.BackButton
     key=step
     color=#secondary
     variant=#ghost
@@ -110,27 +99,27 @@ let backButton = (~step, ~shape, ~label, ~dispatch) =>
     label
     onPress={() => dispatch(State.Prev({}))}
   >
-    <ButtonIcon icon=SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded" size=#lg />
-  </BackButton>
+    <LayoutUi.Icon icon=SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded" size=#lg />
+  </LayoutUi.BackButton>
 
 type layoutProps = {children?: React.element}
 
 let \"Layout" = React.component((props: layoutProps) => {
   let {translate: l} = Lingui.useLingui()
-  let t = Ui.useTheme()
+  let t = RescriptUi.useTheme()
   let insets = Bindings.NativeSafeArea.useInsets()
-  let {gtPhone, gtMobile} = U.useBreakpoints()
+  let {gtPhone, gtMobile} = LayoutUi.useBreakpoints()
   let {height: windowHeight} = Bindings.NativeDimensions.useWindowDimensions()
-  let onboardDispatch = U.useOnboardingDispatch()
+  let onboardDispatch = LayoutUi.useOnboardingDispatch()
   let internal = State.useOnboardingInternalState()
   let {state, dispatch} = internal
-  let scrollview = React.useRef((Nullable.null: Nullable.t<NativeView.scrollView>))
+  let scrollview = React.useRef((Nullable.null: Nullable.t<Bindings.NativeView.scrollView>))
   let prevActiveStep = React.useRef(state.activeStep)
   React.useEffect1(() => {
     if state.activeStep !== prevActiveStep.current {
       prevActiveStep.current = state.activeStep
       switch scrollview.current {
-      | Nullable.Value(scroll) => NativeView.scrollToY(scroll, {y: 0., animated: false})
+      | Nullable.Value(scroll) => Bindings.NativeView.scrollToY(scroll, {y: 0., animated: false})
       | _ => ()
       }
     }
@@ -154,57 +143,65 @@ let \"Layout" = React.component((props: layoutProps) => {
     setHeaderHeight(event.nativeEvent["layout"].height)
   let onFooterLayout = (event: Bindings.NativeEvents.sizeEvent) =>
     setFooterHeight(event.nativeEvent["layout"].height)
-  let positioned = U.isWeb ? U.fixed : Ui.absolute
-  let maxWidth = Style.Object(dict{"maxWidth": V.toUnknown(columnWidth)})
-  let contentWidth = U.isWeb || gtPhone ? maxWidth : Style.False
+  let positioned = LayoutUi.isWeb ? LayoutUi.fixed : RescriptUi.absolute
+  let maxWidth = Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(columnWidth)})
+  let contentWidth = LayoutUi.isWeb || gtPhone ? maxWidth : Style.False
   let canGoBack = (internal->State.progress).canGoBack
   let edgeStyle = Style.Object(
-    dict{"bottom": V.toUnknown(0), "left": V.toUnknown(0), "right": V.toUnknown(0)},
+    dict{
+      "bottom": Bindings.JsValue.toUnknown(0),
+      "left": Bindings.JsValue.toUnknown(0),
+      "right": Bindings.JsValue.toUnknown(0),
+    },
   )
-  <Dialog
+  <Bindings.NativeView.Dialog
     ariaModal=true
     role=#dialog
     ariaRole=#dialog
     ariaLabel=dialogLabel
     accessibilityLabel=dialogLabel
     accessibilityHint={l(Lingui.msgTag`Customizes your Bluesky experience`)}
-    style={Style.Array([positioned, U.inset0, Ui.flex1, Style.Object(t.atoms.bg)])}
+    style={Style.Array([positioned, LayoutUi.inset0, RescriptUi.flex1, Style.Object(t.atoms.bg)])}
   >
     {if !gtMobile {
-      <LayoutView
+      <Bindings.NativeView.StyledLayout
         onLayout=onHeaderLayout
         style={Style.Array([
-          Ui.web(U.fixed),
-          Ui.native(Ui.absolute),
-          U.top0,
-          U.left0,
-          U.right0,
-          Ui.flexRow,
-          Ui.wFull,
-          Ui.justifyCenter,
-          Ui.z20,
-          U.pxXl,
+          RescriptUi.web(LayoutUi.fixed),
+          RescriptUi.native(RescriptUi.absolute),
+          LayoutUi.top0,
+          LayoutUi.left0,
+          LayoutUi.right0,
+          RescriptUi.flexRow,
+          RescriptUi.wFull,
+          RescriptUi.justifyCenter,
+          RescriptUi.z20,
+          LayoutUi.pxXl,
           Style.Object(
-            dict{"paddingTop": V.toUnknown(U.webNumber(U.spaceLg)->Option.getOr(0.) +. insets.top)},
+            dict{
+              "paddingTop": Bindings.JsValue.toUnknown(
+                LayoutUi.webNumber(LayoutUi.spaceLg)->Option.getOr(0.) +. insets.top,
+              ),
+            },
           ),
-          Ui.native(
+          RescriptUi.native(
             Style.Array([
               Style.Object(t.atoms.bg),
-              Ui.pbXs,
-              Style.Object(dict{"minHeight": V.toUnknown(48.)}),
+              RescriptUi.pbXs,
+              Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(48.)}),
             ]),
           ),
-          Ui.web(U.pointerEventsBoxNone),
+          RescriptUi.web(LayoutUi.pointerEventsBoxNone),
         ])}
       >
-        <View
+        <Bindings.NativeView
           style={Style.Array([
-            Ui.wFull,
-            Ui.alignCenter,
-            Ui.flexRow,
-            U.justifyBetween,
+            RescriptUi.wFull,
+            RescriptUi.alignCenter,
+            RescriptUi.flexRow,
+            LayoutUi.justifyBetween,
             contentWidth,
-            Ui.web(U.pointerEventsBoxNone),
+            RescriptUi.web(LayoutUi.pointerEventsBoxNone),
           ])}
         >
           <HeaderSlot>
@@ -217,82 +214,94 @@ let \"Layout" = React.component((props: layoutProps) => {
                 )
               : React.null}
           </HeaderSlot>
-          {U.isInternal ? clearButton(onboardDispatch) : React.null}
+          {LayoutUi.isInternal ? clearButton(onboardDispatch) : React.null}
           <HeaderSlot>
             <HeaderOutlet />
           </HeaderSlot>
-        </View>
-      </LayoutView>
-    } else if U.isInternal {
-      <View
+        </Bindings.NativeView>
+      </Bindings.NativeView.StyledLayout>
+    } else if LayoutUi.isInternal {
+      <Bindings.NativeView
         style={Style.Array([
-          Ui.absolute,
-          Ui.alignCenter,
-          Ui.z10,
+          RescriptUi.absolute,
+          RescriptUi.alignCenter,
+          RescriptUi.z10,
           Style.Object(
-            dict{"top": V.toUnknown(0), "left": V.toUnknown(0), "right": V.toUnknown(0)},
+            dict{
+              "top": Bindings.JsValue.toUnknown(0),
+              "left": Bindings.JsValue.toUnknown(0),
+              "right": Bindings.JsValue.toUnknown(0),
+            },
           ),
         ])}
       >
         {clearButton(onboardDispatch)}
-      </View>
+      </Bindings.NativeView>
     } else {
       React.null
     }}
-    <ScrollView
+    <Bindings.NativeView.LayoutScroll
       ref=scrollview
       onScroll
       scrollEventThrottle=100.
-      style={Style.Array([U.hFull, Ui.wFull])}
+      style={Style.Array([LayoutUi.hFull, RescriptUi.wFull])}
       contentContainerStyle={Style.Object(
         dict{
-          "borderWidth": V.toUnknown(0),
-          "minHeight": V.toUnknown("100%"),
-          "paddingTop": V.toUnknown(gtMobile ? 40. : headerHeight),
-          "paddingBottom": V.toUnknown(footerHeight),
+          "borderWidth": Bindings.JsValue.toUnknown(0),
+          "minHeight": Bindings.JsValue.toUnknown("100%"),
+          "paddingTop": Bindings.JsValue.toUnknown(gtMobile ? 40. : headerHeight),
+          "paddingBottom": Bindings.JsValue.toUnknown(footerHeight),
         },
       )}
-      showsVerticalScrollIndicator={!U.isAndroid}
+      showsVerticalScrollIndicator={!LayoutUi.isAndroid}
       scrollIndicatorInsets={{bottom: footerHeight -. insets.bottom}}
       dataSet={{stableGutters: 1}}
       centerContent=gtMobile
     >
-      <View style={Style.Array([Ui.flexRow, Ui.justifyCenter, gtMobile ? U.px5xl : U.pxXl])}>
-        <View style={Style.Array([Ui.flex1, contentWidth])}>
-          <View style={Style.Array([Ui.wFull, U.pyMd])}>
+      <Bindings.NativeView
+        style={Style.Array([
+          RescriptUi.flexRow,
+          RescriptUi.justifyCenter,
+          gtMobile ? LayoutUi.px5xl : LayoutUi.pxXl,
+        ])}
+      >
+        <Bindings.NativeView style={Style.Array([RescriptUi.flex1, contentWidth])}>
+          <Bindings.NativeView style={Style.Array([RescriptUi.wFull, LayoutUi.pyMd])}>
             {React.jsx(
               React.Context.provider(scrollVisibilityContext),
               {value: Null.make(visibility), children: props.children->Option.getOr(React.null)},
             )}
-          </View>
-        </View>
-      </View>
-    </ScrollView>
-    <LayoutView
+          </Bindings.NativeView>
+        </Bindings.NativeView>
+      </Bindings.NativeView>
+    </Bindings.NativeView.LayoutScroll>
+    <Bindings.NativeView.StyledLayout
       onLayout=onFooterLayout
       style={Style.Array([
         positioned,
         edgeStyle,
         Style.Object(t.atoms.bg),
         Style.Object(t.atoms.border_contrast_low),
-        U.borderT,
-        Ui.alignCenter,
-        gtMobile ? U.px5xl : U.pxXl,
-        U.isWeb
-          ? U.py2xl
+        LayoutUi.borderT,
+        RescriptUi.alignCenter,
+        gtMobile ? LayoutUi.px5xl : LayoutUi.pxXl,
+        LayoutUi.isWeb
+          ? LayoutUi.py2xl
           : Style.Object(
               dict{
-                "paddingTop": V.toUnknown(U.spaceMd),
-                "paddingBottom": V.toUnknown(insets.bottom +. U.spaceMd),
+                "paddingTop": Bindings.JsValue.toUnknown(LayoutUi.spaceMd),
+                "paddingBottom": Bindings.JsValue.toUnknown(insets.bottom +. LayoutUi.spaceMd),
               },
             ),
       ])}
     >
-      <View
+      <Bindings.NativeView
         style={Style.Array([
-          Ui.wFull,
+          RescriptUi.wFull,
           maxWidth,
-          gtMobile ? Style.Array([Ui.flexRow, U.justifyBetween, Ui.alignCenter]) : Style.False,
+          gtMobile
+            ? Style.Array([RescriptUi.flexRow, LayoutUi.justifyBetween, RescriptUi.alignCenter])
+            : Style.False,
         ])}
       >
         {if gtMobile {
@@ -303,23 +312,29 @@ let \"Layout" = React.component((props: layoutProps) => {
                 ~label=l(Lingui.msgTag`Go back to previous step`),
                 ~dispatch,
               )
-            : <View style={Style.Object(dict{"height": V.toUnknown(33.)})} />
+            : <Bindings.NativeView
+                style={Style.Object(dict{"height": Bindings.JsValue.toUnknown(33.)})}
+              />
         } else {
           React.null
         }}
         <ControlsOutlet />
-      </View>
-    </LayoutView>
-  </Dialog>
+      </Bindings.NativeView>
+    </Bindings.NativeView.StyledLayout>
+  </Bindings.NativeView.Dialog>
 })
 
 type emptyProps = {key?: string}
 
 let \"OnboardingPosition" = React.component((_props: emptyProps) => {
   let state = State.useOnboardingInternalState()->State.progress
-  let t = Ui.useTheme()
-  <Ui.Text
-    style={Style.Array([Ui.textSm, Ui.fontMedium, Style.Object(t.atoms.text_contrast_medium)])}
+  let t = RescriptUi.useTheme()
+  <RescriptUi.Text
+    style={Style.Array([
+      RescriptUi.textSm,
+      RescriptUi.fontMedium,
+      Style.Object(t.atoms.text_contrast_medium),
+    ])}
   >
     {Lingui.trans(
       Lingui.msg({
@@ -328,34 +343,34 @@ let \"OnboardingPosition" = React.component((_props: emptyProps) => {
         )} of ${Lingui.Number(Int.toFloat(state.totalSteps))}`,
       }),
     )}
-  </Ui.Text>
+  </RescriptUi.Text>
 })
 
 type textProps = {children?: React.element, style?: Style.t}
 
 let \"OnboardingTitleText" = React.component((props: textProps) =>
-  <Ui.Text
+  <RescriptUi.Text
     style={Style.Array([
-      U.text3xl,
-      U.fontBold,
-      Ui.leadingSnug,
+      LayoutUi.text3xl,
+      LayoutUi.fontBold,
+      RescriptUi.leadingSnug,
       props.style->Option.getOr(Style.Undefined),
     ])}
   >
     {props.children->Option.getOr(React.null)}
-  </Ui.Text>
+  </RescriptUi.Text>
 )
 
 let \"OnboardingDescriptionText" = React.component((props: textProps) => {
-  let t = Ui.useTheme()
-  <U.P
+  let t = RescriptUi.useTheme()
+  <LayoutUi.P
     style={Style.Array([
-      Ui.textMd,
-      Ui.leadingSnug,
+      RescriptUi.textMd,
+      RescriptUi.leadingSnug,
       Style.Object(t.atoms.text_contrast_medium),
       props.style->Option.getOr(Style.Undefined),
     ])}
   >
     {props.children->Option.getOr(React.null)}
-  </U.P>
+  </LayoutUi.P>
 })
