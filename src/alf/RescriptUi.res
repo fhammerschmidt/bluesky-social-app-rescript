@@ -13,7 +13,14 @@ type themeAtoms = {
   bg: colorAtom,
 }
 
-type palette = {primary_100: string, primary_500: string, primary_600: string, contrast_50: string}
+type palette = {
+  primary_50: string,
+  primary_100: string,
+  primary_500: string,
+  primary_600: string,
+  contrast_50: string,
+}
+
 type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") external useTheme: unit => theme = "useTheme"
 @get external color: colorAtom => string = "color"
@@ -123,3 +130,14 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external flex1: Style.t = "flex_1"
 @module("#/alf") @scope("atoms") external z20: Style.t = "z_20"
 @module("#/alf") @scope("atoms") external mr2xs: Style.t = "mr_2xs"
+@module("#/alf") @scope("atoms") external transitionTransform: Style.t = "transition_transform"
+@module("#/alf") @scope("atoms") external pbMd: Style.t = "pb_md"
+@module("#/alf") @scope("atoms") external shadowSm: Style.t = "shadow_sm"
+@module("#/alf") @scope("atoms") external textCenter: Style.t = "text_center"
+@module("#/alf") @scope("atoms") external pbXl: Style.t = "pb_xl"
+@module("#/alf") @scope("atoms") external wFull: Style.t = "w_full"
+@module("#/alf") @scope("atoms") external gapSm: Style.t = "gap_sm"
+@module("#/alf") @scope("atoms") external justifyEnd: Style.t = "justify_end"
+@module("#/alf") @scope("atoms") external px2xs: Style.t = "px_2xs"
+@module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
+@get external gapValue: Style.t => float = "gap"

@@ -37,11 +37,6 @@ type actorStatus = {isActive: bool}
 @module("#/features/liveNow")
 external useActorStatus: Profile.view => actorStatus = "useActorStatus"
 
-module ProfileBadges = {
-  type props = {profile: Profile.view, size: [#sm], style: Style.t}
-  @module("#/components/ProfileBadges") external make: React.component<props> = "ProfileBadges"
-}
-
 module PreviewableUserAvatar = {
   type props = {
     size: float,

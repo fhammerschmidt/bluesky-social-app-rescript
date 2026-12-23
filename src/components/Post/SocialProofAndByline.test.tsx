@@ -132,6 +132,9 @@ jest.mock('#/components/ProfileBadges', () => ({
   }: {
     profile: app.bsky.actor.defs.ProfileViewBasic
   }) => <MockView testID={`badges:${profile.did}`} />,
+  make: ({profile}: {profile: app.bsky.actor.defs.ProfileViewBasic}) => (
+    <MockView testID={`badges:${profile.did}`} />
+  ),
 }))
 jest.mock('#/view/com/util/UserAvatar', () => ({
   UserAvatar: ({type, size}: {type: string; size: number}) => (
