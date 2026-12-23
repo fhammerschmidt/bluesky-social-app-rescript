@@ -10,12 +10,10 @@ type compressedVideo = T.compressedVideo
 type captionsTrack = T.captionsTrack
 type jobStatus = T.jobStatus
 
-@val @scope("Object") external freeze: 'a => 'a = "freeze"
-
 let noopController = Abort.make()
 noopController->Abort.abort
 
-let \"NO_VIDEO": idleState = freeze({
+let \"NO_VIDEO": idleState = Bindings.JsObject.freeze({
   T.status: #idle,
   progress: 0.,
   abortController: noopController,
@@ -68,8 +66,6 @@ let createVideoState = (asset, abortController, telemetry) => T.Compressing({
 @get external actionJobId: action => string = "jobId"
 @get external actionJobStatus: action => jobStatus = "jobStatus"
 @get external actionBlobRef: action => RescriptAtproto.BlobRef.t = "blobRef"
-@get external jobProgress: jobStatus => option<float> = "progress"
-@get external jobProgressValue: jobStatus => float = "progress"
 
 let nullOrValue = value =>
   switch value {
@@ -180,11 +176,11 @@ let videoReducer = (state, action) => {
             ...openState(state),
             "jobStatus": V.toUnknown(action->actionJobStatus),
             "progress": V.toUnknown(
-              if action->actionJobStatus->jobProgress->Option.isSome {
+              if action->actionJobStatus->RescriptAtproto.VideoJob.progress->Option.isSome {
                 Progress.advanceVideoProgress(
                   state->progress,
                   #processing,
-                  action->actionJobStatus->jobProgressValue /. 100.,
+                  action->actionJobStatus->RescriptAtproto.VideoJob.progressValue /. 100.,
                 )
               } else {
                 state->progress

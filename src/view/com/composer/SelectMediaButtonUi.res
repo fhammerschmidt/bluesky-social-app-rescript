@@ -3,17 +3,7 @@ module Ui = RescriptUi
 module File = Bindings.ExpoFileSystem
 
 type assetType = [#video | #image | #gif]
-// Native picker returns an open asset object, whose original fields and spread
-// order (including browser File, unknown fields and symbols) are preserved.
-type asset = dict<unknown>
-@get external mimeType: asset => Nullable.t<string> = "mimeType"
-@get external uri: asset => string = "uri"
-@get external file: asset => Nullable.t<File.browserFile> = "file"
-@get external requiredFile: asset => File.browserFile = "file"
-@get external fileSize: asset => Nullable.t<float> = "fileSize"
-@get external duration: asset => Nullable.t<float> = "duration"
-@set external setDuration: (asset, float) => unit = "duration"
-@send external slice: (array<asset>, float, float) => array<asset> = "slice"
+type asset = Bindings.ExpoImagePicker.asset
 
 @module("#/lib/media/util") external extractDataUriMime: string => string = "extractDataUriMime"
 

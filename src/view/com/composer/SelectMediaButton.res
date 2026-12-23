@@ -2,6 +2,7 @@ module U = SelectMediaButtonUi
 module Ui = RescriptUi
 module Style = Bindings.NativeStyle
 module File = Bindings.ExpoFileSystem
+module Picker = Bindings.ExpoImagePicker
 module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
@@ -51,12 +52,17 @@ let extensionToMimeType = dict{
 type classified = {kind: assetType, mimeType: string}
 
 let inferredMime = asset => {
-  let maybeMime = U.extractDataUriMime(asset->U.uri)
+  let maybeMime = U.extractDataUriMime(asset->Picker.uri)
   if maybeMime->String.startsWith("image/") || maybeMime->String.startsWith("video/") {
     Some(maybeMime)
   } else if maybeMime->String.startsWith("file/") {
     let extension =
-      asset->U.uri->String.split(".")->Array.pop->Option.map(String.toLowerCase)->Option.getOr("")
+      asset
+      ->Picker.uri
+      ->String.split(".")
+      ->Array.pop
+      ->Option.map(String.toLowerCase)
+      ->Option.getOr("")
     extensionToMimeType->Dict.get(extension)
   } else {
     None
@@ -64,7 +70,7 @@ let inferredMime = asset => {
 }
 
 let classify = async asset => {
-  let? Some(mimeType) = switch asset->U.mimeType {
+  let? Some(mimeType) = switch asset->Picker.mimeType {
   | Nullable.Value(mime) if mime != "" => Some(mime)
   | _ => inferredMime(asset)
   }
@@ -72,13 +78,13 @@ let classify = async asset => {
     let bytes = if U.isWeb {
       // Await even when the optional browser file is absent, as in JS optional chaining.
       await (
-        switch asset->U.file {
+        switch asset->Picker.file {
         | Nullable.Value(file) => file->File.browserArrayBuffer
         | _ => Promise.resolve(Nullable.undefined)
         }
       )
     } else {
-      let file = File.make(asset->U.uri)
+      let file = File.make(asset->Picker.uri)
       file->File.exists ? await file->File.arrayBuffer : Nullable.undefined
     }
     let animated = switch bytes {
@@ -135,8 +141,8 @@ let processAssets = async (assets, options) => {
         if (
           U.isWeb &&
           !U.hasWebCodecs() &&
-          V.isTruthy(asset->U.fileSize) &&
-          asset->U.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
+          V.isTruthy(asset->Picker.fileSize) &&
+          asset->Picker.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
         ) {
           errors->Set.add(#FileTooBig)
           continue
@@ -149,15 +155,15 @@ let processAssets = async (assets, options) => {
       if (
         kind == #gif &&
         U.isWeb &&
-        V.isTruthy(asset->U.fileSize) &&
-        asset->U.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
+        V.isTruthy(asset->Picker.fileSize) &&
+        asset->Picker.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
       ) {
         errors->Set.add(#FileTooBig)
         continue
       }
-      let uri = asset->U.uri
-      let uri = if U.isWeb && kind == #image && V.isTruthy(asset->U.file) {
-        await U.blobToDataUri(asset->U.requiredFile)
+      let uri = asset->Picker.uri
+      let uri = if U.isWeb && kind == #image && V.isTruthy(asset->Picker.file) {
+        await U.blobToDataUri(asset->Picker.requiredFile)
       } else {
         uri
       }
@@ -173,7 +179,7 @@ let processAssets = async (assets, options) => {
     | Some(#image) =>
       if Int.toFloat(Array.length(supported.contents)) > options.selectionCountRemaining {
         errors->Set.add(#MaxImages)
-        supported := supported.contents->U.slice(0., options.selectionCountRemaining)
+        supported := supported.contents->Bindings.JsArray.slice(0., options.selectionCountRemaining)
       }
     | Some(#video) =>
       if Array.length(supported.contents) > 1 {
@@ -181,12 +187,14 @@ let processAssets = async (assets, options) => {
         supported := supported.contents->Array.slice(~start=0, ~end=1)
       }
       let video = supported.contents->Array.getUnsafe(0)
-      switch video->U.duration {
+      switch video->Picker.duration {
       | Nullable.Value(duration) if V.isTruthy(duration) =>
         if U.isWeb {
-          video->U.setDuration(duration *. 1000.)
+          video->Picker.setDuration(duration *. 1000.)
         }
-        if video->U.duration->Nullable.toOption->Option.getOr(0.) > options.videoMaxDurationMs {
+        if (
+          video->Picker.duration->Nullable.toOption->Option.getOr(0.) > options.videoMaxDurationMs
+        ) {
           errors->Set.add(#VideoTooLong)
           supported := []
         }

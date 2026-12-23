@@ -51,7 +51,6 @@ type threadgateRecord = {
 external threadgateRecordToAllowUISetting: threadgateRecord => array<T.allowSetting> =
   "threadgateRecordToAllowUISetting"
 
-@module("@atproto/syntax") external toDatetimeString: Date.t => string = "toDatetimeString"
 type logger
 type galleryWarning = {prevCount: int, incomingCount: int, dropped: int}
 @module("#/logger") external logger: logger = "logger"
@@ -102,7 +101,7 @@ let makeThreadgate = allow =>
   threadgateRecordToAllowUISetting({
     kind: "app.bsky.feed.threadgate",
     post: "",
-    createdAt: toDatetimeString(Date.make()),
+    createdAt: RescriptAtproto.Syntax.toDatetimeString(Date.make()),
     allow,
   })
 
