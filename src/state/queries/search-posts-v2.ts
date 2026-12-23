@@ -16,7 +16,7 @@ import {
   appendFromMe,
   buildSearchPostsV2Filters,
   extractSearchPostsParams,
-} from './search-posts-params'
+} from './searchPostsParams'
 import {
   didOrHandleUriMatches,
   embedViewRecordToPostView,

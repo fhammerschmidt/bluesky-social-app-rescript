@@ -5,7 +5,7 @@ import {
   buildSearchPostsV2Filters,
   extractFromMe,
   extractSearchPostsParams,
-} from '#/state/queries/search-posts-params'
+} from '#/state/queries/searchPostsParams'
 
 describe(`extractSearchPostsParams`, () => {
   const tests: {
