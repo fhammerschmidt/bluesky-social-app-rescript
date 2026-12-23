@@ -3,15 +3,25 @@
 module Style = Bindings.NativeStyle
 
 type colorAtom = dict<unknown>
-type themeAtoms = {text_contrast_medium: colorAtom}
-type palette = {primary_100: string, primary_600: string}
-type theme = {atoms: themeAtoms, palette: palette}
+
+type themeAtoms = {
+  text_contrast_medium: colorAtom,
+  text: colorAtom,
+  text_contrast_high: colorAtom,
+  text_link: colorAtom,
+}
+
+type palette = {primary_100: string, primary_500: string, primary_600: string}
+type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") external useTheme: unit => theme = "useTheme"
 @get external color: colorAtom => string = "color"
 
 @module("#/alf") @scope("atoms") external roundedFull: Style.t = "rounded_full"
 @module("#/alf") @scope("atoms") external pxSm: Style.t = "px_sm"
 @module("#/alf") @scope("atoms") external textXs: Style.t = "text_xs"
+@module("#/alf") @scope("atoms") external textSm: Style.t = "text_sm"
+@module("#/alf") @scope("atoms") external leadingSnug: Style.t = "leading_snug"
+@module("#/alf") @scope("atoms") external pbXs: Style.t = "pb_xs"
 @module("#/alf") @scope("atoms") external fontSemiBold: Style.t = "font_semi_bold"
 @module("#/alf") @scope("atoms") external leadingTight: Style.t = "leading_tight"
 @module("#/alf") @scope("atoms") external flexShrink: Style.t = "flex_shrink"
@@ -22,6 +32,62 @@ type theme = {atoms: themeAtoms, palette: palette}
 @module("#/alf") @scope("atoms") external z10: Style.t = "z_10"
 
 module Text = {
-  type props = {style: Style.t, children: React.element, numberOfLines?: float}
+  type props = {style: Style.t, children: React.element, numberOfLines?: float, testID?: string}
   @module("#/components/Typography") external make: React.component<props> = "Text"
+}
+
+@module("#/alf") @scope("atoms") external selfCenter: Style.t = "self_center"
+@module("#/alf") @scope("atoms") external plXs: Style.t = "pl_xs"
+@module("#/alf") @scope("atoms") external underline: Style.t = "underline"
+@module("#/alf") external native: Style.t => Style.t = "native"
+@module("#/alf") external web: Style.t => Style.t = "web"
+
+type hitSlop = {top: float, bottom: float, left: float, right: float}
+@module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
+type interaction = {hovered: bool, focused: bool, pressed: bool}
+
+module RenderLink = {
+  type props = {
+    to: string,
+    label: string,
+    hitSlop: hitSlop,
+    style: Style.t,
+    children: interaction => React.element,
+  }
+
+  @module("#/components/Link") external make: React.component<props> = "Link"
+}
+
+@module("#/alf") @scope("atoms") external fontMedium: Style.t = "font_medium"
+@module("#/alf") @scope("atoms") external flexShrink0: Style.t = "flex_shrink_0"
+type gestureEvent
+@send external stopPropagation: gestureEvent => unit = "stopPropagation"
+
+module InlineLinkText = {
+  type props = {
+    style: Style.t,
+    children: React.element,
+    numberOfLines?: float,
+    testID?: string,
+    to: string,
+    label: string,
+    disableMismatchWarning: bool,
+    onPress: gestureEvent => unit,
+  }
+
+  @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
+}
+
+@module("#/alf") @scope("atoms") external selfStart: Style.t = "self_start"
+
+module RenderButton = {
+  type props = {
+    label: string,
+    onPress: gestureEvent => unit,
+    hitSlop: hitSlop,
+    style: Style.t,
+    children: interaction => React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
 }
