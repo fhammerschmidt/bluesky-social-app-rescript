@@ -39,3 +39,5 @@ let selfLabels: schema<selfLabels>
 
 type externalGalleryImage = {alt: Nullable.t<string>}
 let externalGalleryViewImage: schema<externalGalleryImage>
+
+let videoView: schema<viewEmbed>

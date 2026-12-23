@@ -82,3 +82,6 @@ type externalGalleryImage = {alt: Nullable.t<string>}
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external externalGalleryViewImage: schema<externalGalleryImage> = "viewGalleryImage"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "video"))
+external videoView: schema<viewEmbed> = "view"
