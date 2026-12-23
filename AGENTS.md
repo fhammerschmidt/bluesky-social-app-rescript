@@ -23,6 +23,11 @@ Prefer using the latest features available for each of these libraries (exact ve
 - Omit redundant outer braces around single-expression function bodies. Prefer
   `let f = x => switch x { ... }` over `let f = x => { switch x { ... } }`.
   Use blocks only for multiple statements or when the parser requires them.
+- Prefer qualified module names directly. Avoid one-use aliases, alias chains,
+  and opaque abbreviations such as `U` or `V`. Use a concise, meaningful alias
+  (e.g. `Style`) only when a frequently repeated long name genuinely improves
+  readability. For JSX, use the existing qualified module directly when it
+  exposes `make`; do not alias it merely to mimic a TypeScript import.
 - In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
   to guide inference; omit repeated module qualification on subsequent branches
   when the inferred type is unambiguous.
