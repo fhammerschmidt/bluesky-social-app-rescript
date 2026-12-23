@@ -9,3 +9,10 @@ external useNullStringState: Null.t<string> => (Null.t<string>, Null.t<string> =
 
 @module("react")
 external useStringArrayState: array<string> => (array<string>, array<string> => unit) = "useState"
+
+// No dependency array: refresh the imperative handle after every committed render.
+@module("react")
+external useImperativeHandleEveryRender: (
+  option<React.ref<Null.t<'value>>>,
+  unit => 'value,
+) => unit = "useImperativeHandle"
