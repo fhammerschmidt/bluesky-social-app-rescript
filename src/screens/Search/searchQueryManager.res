@@ -84,3 +84,8 @@ let useQueryManager = (props: props) => {
     hasFilters: SearchParams.hasActiveFilters(filters),
   }, (query, fromMe, filters, setFilters))
 }
+
+@send external push: (navigation, string, dict<unknown>) => unit = "push"
+@send external setOpenParams: (navigation, dict<unknown>) => unit = "setParams"
+type profileRoute = {name: string}
+@send external navigateProfile: (navigation, [#Profile], profileRoute) => unit = "navigate"
