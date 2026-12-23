@@ -171,3 +171,25 @@ module OptionalTransitionView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// A scroll handler runs on the UI runtime; keep the actual event object and
+// animated ref intact across worklet serialization.
+type scrollEvent = {
+  contentOffset: {"x": float, "y": float},
+  contentSize: NativeEvents.size,
+  layoutMeasurement: NativeEvents.size,
+}
+
+type scrollHandlers = {onScroll: scrollEvent => unit}
+type scrollHandler
+
+@module("react-native-reanimated")
+external useAnimatedScrollHandler: scrollHandlers => scrollHandler = "useAnimatedScrollHandler"
+
+// The compiler currently miscompiles first-class imported functions returning unit.
+// The native result is discarded, so unknown preserves the actual function reference.
+type scrollToFn = (React.ref<Nullable.t<scrollView>>, float, float, bool) => unknown
+@module("react-native-reanimated") external scrollToValue: scrollToFn = "scrollTo"
+
+@module("react-native-worklets")
+external scheduleOnUI1: ('a => unit, 'a) => unit = "scheduleOnUI"

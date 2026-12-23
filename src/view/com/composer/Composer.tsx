@@ -9,27 +9,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  BackHandler,
-  Keyboard,
-  type LayoutChangeEvent,
-  StyleSheet,
-  View,
-} from 'react-native'
+import {BackHandler, Keyboard, StyleSheet, View} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
-import Animated, {
-  type AnimatedRef,
-  interpolateColor,
-  scrollTo,
-  useAnimatedRef,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated'
+import Animated, {useAnimatedRef} from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
-import {scheduleOnUI} from 'react-native-worklets'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {type Client, type UriString} from '@atproto/lex'
@@ -43,7 +26,6 @@ import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import * as apilib from '#/lib/api/index'
 import {EmbeddingDisabledError} from '#/lib/api/resolve'
-import {useAppState} from '#/lib/appState'
 import {retry} from '#/lib/async/retry'
 import {until} from '#/lib/async/until'
 import {
@@ -101,7 +83,6 @@ import {
   IS_ANDROID,
   IS_IOS,
   IS_IPAD,
-  IS_LIQUID_GLASS,
   IS_NATIVE,
   IS_WEB,
   IS_WEB_SAFARI,
@@ -118,6 +99,13 @@ import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {ComposerEmbeds, ComposerPills} from './ComposerAttachments'
 import {ComposerFooter} from './ComposerFooter'
+import {
+  type CancelRef,
+  isEmptyPost,
+  useHideKeyboardOnBackground,
+  useKeyboardVerticalOffset,
+  useScrollTracker,
+} from './ComposerLifecycle'
 import {useAddImagesWithCap} from './ComposerMediaActions'
 import {
   AltTextReminder,
@@ -156,9 +144,7 @@ import {TopicButton} from './topics/TopicButton'
 import {getVideoMetadata} from './videos/metadata'
 import {clearThumbnailCache} from './videos/VideoTranscodeBackdrop'
 
-export type CancelRef = {
-  onPressCancel: () => void
-}
+export {type CancelRef, useComposerCancelRef} from './ComposerLifecycle'
 
 type Props = ComposerOpts
 export const ComposePost = ({
@@ -1901,170 +1887,6 @@ let ComposerPost = memo(function ComposerPost({
   )
 })
 
-export function useComposerCancelRef() {
-  return useRef<CancelRef>(null)
-}
-
-function useScrollTracker({
-  scrollViewRef,
-  stickyBottom,
-}: {
-  scrollViewRef: AnimatedRef<Animated.ScrollView>
-  stickyBottom: boolean
-}) {
-  const t = useTheme()
-  const contentOffset = useSharedValue(0)
-  const scrollViewHeight = useSharedValue(Infinity)
-  const contentHeight = useSharedValue(0)
-
-  const hasScrolledToTop = useDerivedValue(() =>
-    withTiming(contentOffset.get() === 0 ? 1 : 0),
-  )
-
-  const hasScrolledToBottom = useDerivedValue(() =>
-    withTiming(
-      contentHeight.get() - contentOffset.get() - 5 <= scrollViewHeight.get()
-        ? 1
-        : 0,
-    ),
-  )
-
-  const showHideBottomBorder = useCallback(
-    ({
-      newContentHeight,
-      newContentOffset,
-      newScrollViewHeight,
-    }: {
-      newContentHeight?: number
-      newContentOffset?: number
-      newScrollViewHeight?: number
-    }) => {
-      'worklet'
-      if (typeof newContentHeight === 'number')
-        contentHeight.set(Math.floor(newContentHeight))
-      if (typeof newContentOffset === 'number')
-        contentOffset.set(Math.floor(newContentOffset))
-      if (typeof newScrollViewHeight === 'number')
-        scrollViewHeight.set(Math.floor(newScrollViewHeight))
-    },
-    [contentHeight, contentOffset, scrollViewHeight],
-  )
-
-  const scrollHandler = useAnimatedScrollHandler({
-    onScroll: event => {
-      'worklet'
-      showHideBottomBorder({
-        newContentOffset: event.contentOffset.y,
-        newContentHeight: event.contentSize.height,
-        newScrollViewHeight: event.layoutMeasurement.height,
-      })
-    },
-  })
-
-  const onScrollViewContentSizeChangeUIThread = useCallback(
-    (newContentHeight: number) => {
-      'worklet'
-      const oldContentHeight = contentHeight.get()
-      let shouldScrollToBottom = false
-      if (stickyBottom && newContentHeight > oldContentHeight) {
-        const isFairlyCloseToBottom =
-          oldContentHeight - contentOffset.get() - 100 <= scrollViewHeight.get()
-        if (isFairlyCloseToBottom) {
-          shouldScrollToBottom = true
-        }
-      }
-      showHideBottomBorder({newContentHeight})
-      if (shouldScrollToBottom) {
-        scrollTo(scrollViewRef, 0, newContentHeight, true)
-      }
-    },
-    [
-      showHideBottomBorder,
-      scrollViewRef,
-      contentHeight,
-      stickyBottom,
-      contentOffset,
-      scrollViewHeight,
-    ],
-  )
-
-  const onScrollViewContentSizeChange = useCallback(
-    (_width: number, height: number) => {
-      scheduleOnUI(onScrollViewContentSizeChangeUIThread, height)
-    },
-    [onScrollViewContentSizeChangeUIThread],
-  )
-
-  const onScrollViewLayout = useCallback(
-    (evt: LayoutChangeEvent) => {
-      showHideBottomBorder({
-        newScrollViewHeight: evt.nativeEvent.layout.height,
-      })
-    },
-    [showHideBottomBorder],
-  )
-
-  const topBarAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: interpolateColor(
-        hasScrolledToTop.get(),
-        [0, 1],
-        [t.atoms.border_contrast_medium.borderColor, 'transparent'],
-      ),
-    }
-  })
-  const bottomBarAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: interpolateColor(
-        hasScrolledToBottom.get(),
-        [0, 1],
-        [t.atoms.border_contrast_medium.borderColor, 'transparent'],
-      ),
-    }
-  })
-
-  return {
-    scrollHandler,
-    onScrollViewContentSizeChange,
-    onScrollViewLayout,
-    topBarAnimatedStyle,
-    bottomBarAnimatedStyle,
-  }
-}
-
-function useKeyboardVerticalOffset() {
-  const insets = useSafeAreaInsets()
-
-  // the keyboardavoidingview has bottom padding to avoid being obscured by the safe area when keyboard is closed.
-  // however, this leads to a gap when the keyboard is open. we account for that by subtracting the bottom inset when open.
-  let keyboardVerticalOffset = insets.bottom * -1
-
-  // iPad sheets measure their own position via automaticOffset.
-  if (IS_IPAD) return keyboardVerticalOffset
-
-  // iOS requires a bit of extra offset to account for the native sheet not being at the top of the screen
-  if (IS_IOS) {
-    // they ditched the gap behaviour on 26
-    if (IS_LIQUID_GLASS) {
-      keyboardVerticalOffset += insets.top
-    }
-
-    // iPhone SE
-    else if (insets.top === 20) {
-      keyboardVerticalOffset += 40
-    }
-
-    // all other iPhones on <26
-    else {
-      keyboardVerticalOffset += insets.top + 10
-    }
-  }
-
-  return keyboardVerticalOffset
-}
-
 async function whenAppViewReady(
   client: Client,
   uri: string,
@@ -2085,28 +1907,6 @@ async function whenAppViewReady(
         branchingFactor: 0,
       }),
   )
-}
-
-function isEmptyPost(post: PostDraft) {
-  return (
-    post.richtext.text.trim().length === 0 &&
-    !post.embed.media &&
-    !post.embed.link &&
-    !post.embed.quote &&
-    !post.poll
-  )
-}
-
-function useHideKeyboardOnBackground() {
-  const appState = useAppState()
-
-  useEffect(() => {
-    if (IS_IOS) {
-      if (appState === 'inactive') {
-        Keyboard.dismiss()
-      }
-    }
-  }, [appState])
 }
 
 const styles = StyleSheet.create({
