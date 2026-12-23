@@ -1,0 +1,15 @@
+// Both basic and full app.bsky.graph.defs.StarterPackView records. Preserve
+// the actual open lexicon record and parameterize the profile representation.
+type t<'profile>
+type sample<'profile> = {subject: 'profile}
+type list = {listItemCount: Nullable.t<float>}
+@get external uri: t<'profile> => string = "uri"
+@get external creator: t<'profile> => 'profile = "creator"
+@get external optionalCreator: t<'profile> => Nullable.t<'profile> = "creator"
+@get external record: t<'profile> => unknown = "record"
+@get external joinedAllTimeCount: t<'profile> => Nullable.t<float> = "joinedAllTimeCount"
+
+@get
+external listItemsSample: t<'profile> => Nullable.t<array<sample<'profile>>> = "listItemsSample"
+
+@get external list: t<'profile> => Nullable.t<list> = "list"

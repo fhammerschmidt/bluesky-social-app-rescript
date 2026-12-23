@@ -10,3 +10,8 @@ module Thumbnail = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module StringSource = {
+  type props = {source: string, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
+  @module("expo-image") external make: React.component<props> = "Image"
+}
