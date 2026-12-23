@@ -5,6 +5,15 @@ module Profile = Bindings.ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 module View = Bindings.NativeView
+
+module ChatList = {
+  let make = ChatListItem.\"ChatListItem"
+}
+
+module ItemPortal = {
+  let make = ChatListItem.\"ChatListItemPortal".portal
+}
+
 type props = {convo: DmLexicon.convo}
 
 let \"IncomingRequestListItem" = ({convo: convoView}: props) => {
@@ -19,7 +28,7 @@ let \"IncomingRequestListItem" = ({convo: convoView}: props) => {
     let canAcceptRequest =
       convo.kind == #direct || (convo->Util.groupDetails).lockStatus == "unlocked"
     <View style={Style.Array([Ui.relative, Ui.flex1])}>
-      <S.ChatListItem convo=convo.view showMenu=false>
+      <ChatList convo=convo.view showMenu=false>
         {switch convo.primaryMember {
         | Some(profile) if convo.kind == #direct =>
           <View style={Style.Array([RequestUi.ptXs, S.pb2xs])}>
@@ -41,7 +50,7 @@ let \"IncomingRequestListItem" = ({convo: convoView}: props) => {
             )}
           </Ui.Text>
         </S.Spacer>
-        <S.ItemPortal>
+        <ItemPortal>
           <View
             style={Style.Array([
               Ui.absolute,
@@ -93,8 +102,8 @@ let \"IncomingRequestListItem" = ({convo: convoView}: props) => {
               </>
             }}
           </View>
-        </S.ItemPortal>
-      </S.ChatListItem>
+        </ItemPortal>
+      </ChatList>
     </View>
   | _ => React.null
   }

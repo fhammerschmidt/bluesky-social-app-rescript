@@ -66,18 +66,6 @@ module Spacer = {
   @module("react-native") external make: React.component<props> = "View"
 }
 
-module ChatListItem = {
-  type props = {convo: DmLexicon.convo, showMenu: bool, children: React.element}
-  @module("./ChatListItem") external make: React.component<props> = "ChatListItem"
-}
-
-module ItemPortal = {
-  type props = {children: React.element}
-
-  @module("./ChatListItem") @scope("ChatListItemPortal")
-  external make: React.component<props> = "Portal"
-}
-
 type requester = {requestedAt: Nullable.t<string>}
 
 type outgoing = {
