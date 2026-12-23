@@ -29,12 +29,17 @@ let \"SubtitleFilePicker" = ({onSelectFile, ?disabled}: props) => {
     switch selectedFile {
     | Some(selectedFile) if V.isTruthy(selectedFile) =>
       // Some browsers omit the MIME type; preserve the original extension fallback.
-      if selectedFile.mimeType == "text/vtt" || selectedFile.name->String.endsWith(".vtt") {
+      if (
+        selectedFile->Bindings.ExpoFileSystem.browserMimeType == "text/vtt" ||
+          selectedFile->Bindings.ExpoFileSystem.browserName->String.endsWith(".vtt")
+      ) {
         onSelectFile(selectedFile)
       } else {
         logger->logError(
           "Invalid subtitle file type",
-          {"safeMessage": `File: ${selectedFile.name} (${selectedFile.mimeType})`},
+          {
+            "safeMessage": `File: ${selectedFile->Bindings.ExpoFileSystem.browserName} (${selectedFile->Bindings.ExpoFileSystem.browserMimeType})`,
+          },
         )
         toast(l(Lingui.msg({message: "Only WebVTT (.vtt) files are supported"})))
       }

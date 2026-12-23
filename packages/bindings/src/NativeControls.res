@@ -47,3 +47,16 @@ module BareActivityIndicator = {
   type props = {style?: NativeStyle.t}
   @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }
+
+module ScrollView = {
+  type props = {
+    contentContainerStyle?: NativeStyle.t,
+    horizontal?: bool,
+    bounces?: bool,
+    keyboardShouldPersistTaps?: [#always | #handled | #never],
+    showsHorizontalScrollIndicator?: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}

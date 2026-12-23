@@ -3,8 +3,8 @@ module Style = Bindings.NativeStyle
 module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
-type file = {name: string, @as("type") mimeType: string}
-type track = {lang: string, file: file}
+type file = Bindings.ExpoFileSystem.browserFile
+type track = ComposerVideoTypes.captionsTrack
 type pickerProps = {onSelectFile: file => unit, disabled?: bool}
 
 type dialogProps = {

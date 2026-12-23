@@ -13,15 +13,12 @@ import {
   BackHandler,
   Keyboard,
   type LayoutChangeEvent,
-  ScrollView,
   StyleSheet,
   View,
-  type ViewStyle,
 } from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import Animated, {
   type AnimatedRef,
-  type AnimatedStyle,
   interpolateColor,
   LayoutAnimationConfig,
   scrollTo,
@@ -31,8 +28,6 @@ import Animated, {
   useDerivedValue,
   useSharedValue,
   withTiming,
-  ZoomIn,
-  ZoomOut,
 } from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {scheduleOnUI} from 'react-native-worklets'
@@ -97,32 +92,19 @@ import {useComposerControls} from '#/state/shell/composer'
 import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import {CharProgress} from '#/view/com/composer/char-progress/CharProgress'
 import {ComposerReplyTo} from '#/view/com/composer/ComposerReplyTo'
-import {
-  ExternalEmbedGif,
-  ExternalEmbedLink,
-} from '#/view/com/composer/ExternalEmbed'
-import {ExternalEmbedRemoveBtn} from '#/view/com/composer/ExternalEmbedRemoveBtn'
-import {GifAltTextDialog} from '#/view/com/composer/GifAltText'
-import {LabelsBtn} from '#/view/com/composer/labels/LabelsBtn'
-import {Gallery} from '#/view/com/composer/photos/Gallery'
 import {OpenCameraBtn} from '#/view/com/composer/photos/OpenCameraBtn'
 import {SelectGifBtn} from '#/view/com/composer/photos/SelectGifBtn'
 import {SuggestedLanguage} from '#/view/com/composer/select-language/SuggestedLanguage'
 // TODO: Prevent naming components that coincide with RN primitives
 // due to linting false positives
 import {TextInput} from '#/view/com/composer/text-input/TextInput'
-import {ThreadgateBtn} from '#/view/com/composer/threadgate/ThreadgateBtn'
-import {SubtitleDialogBtn} from '#/view/com/composer/videos/SubtitleDialog'
-import {VideoPreview} from '#/view/com/composer/videos/VideoPreview'
-import {VideoTranscodeProgress} from '#/view/com/composer/videos/VideoTranscodeProgress'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, native, useBreakpoints, useTheme, web} from '#/alf'
+import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import * as EmojiPicker from '#/components/EmojiPicker'
 import {EmojiArc_Stroke2_Corner0_Rounded as EmojiSmileIcon} from '#/components/icons/SvgIconEmoji'
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
-import {LazyQuoteEmbed} from '#/components/Post/Embed/LazyQuoteEmbed'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
@@ -147,6 +129,7 @@ import {
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {ComposerEmbeds, ComposerPills} from './ComposerAttachments'
 import {
   AltTextReminder,
   ComposerTopBar,
@@ -176,7 +159,6 @@ import {
   type ComposerAction,
   composerReducer,
   createComposerState,
-  type EmbedDraft,
   hasRecordEmbed,
   MAX_GALLERY_IMAGES,
   type PostAction,
@@ -189,7 +171,6 @@ import {
   processVideo,
   type VideoState,
 } from './state/video'
-import {videoProgressWithinPhase} from './state/videoProgress'
 import {type TextInputRef} from './text-input/TextInput.types'
 import {rememberPublishedTopics} from './topics/recentTopics'
 import {TopicButton} from './topics/TopicButton'
@@ -2001,198 +1982,6 @@ let ComposerPost = memo(function ComposerPost({
     </View>
   )
 })
-
-function ComposerEmbeds({
-  embed,
-  dispatch,
-  clearVideo,
-  canRemoveQuote,
-  isActivePost,
-  hasPoll = false,
-}: {
-  embed: EmbedDraft
-  dispatch: (action: PostAction) => void
-  clearVideo: () => void
-  canRemoveQuote: boolean
-  isActivePost: boolean
-  /** The poll card below brings its own top margin. */
-  hasPoll?: boolean
-}) {
-  const video = embed.media?.type === 'video' ? embed.media.video : null
-  return (
-    <>
-      {(embed.media?.type === 'images' || embed.media?.type === 'gallery') && (
-        <Gallery images={embed.media.images} dispatch={dispatch} />
-      )}
-
-      {embed.media?.type === 'gif' && (
-        <View style={[a.relative, a.mt_lg]} key={embed.media.gif.url}>
-          <ExternalEmbedGif
-            gif={embed.media.gif}
-            onRemove={() => dispatch({type: 'embed_remove_gif'})}
-          />
-          <GifAltTextDialog
-            gif={embed.media.gif}
-            altText={embed.media.alt ?? ''}
-            onSubmit={(altText: string) => {
-              dispatch({type: 'embed_update_gif', alt: altText})
-            }}
-          />
-        </View>
-      )}
-
-      {!embed.media && embed.link && (
-        <View style={[a.relative, a.mt_lg]} key={embed.link.uri}>
-          <ExternalEmbedLink
-            uri={embed.link.uri}
-            hasQuote={!!embed.quote}
-            onRemove={() => dispatch({type: 'embed_remove_link'})}
-            style={hasPoll && a.mb_0}
-          />
-        </View>
-      )}
-
-      <LayoutAnimationConfig skipExiting>
-        {video && (
-          <Animated.View
-            style={[a.w_full, a.mt_lg]}
-            entering={native(ZoomIn)}
-            exiting={native(ZoomOut)}>
-            {video.asset &&
-              (video.status === 'compressing' ? (
-                <VideoTranscodeProgress
-                  asset={video.asset}
-                  progress={videoProgressWithinPhase(
-                    'compressing',
-                    video.progress,
-                  )}
-                  clear={clearVideo}
-                />
-              ) : video.video ? (
-                <VideoPreview
-                  asset={video.asset}
-                  video={video.video}
-                  isActivePost={isActivePost}
-                  clear={clearVideo}
-                />
-              ) : null)}
-            <SubtitleDialogBtn
-              defaultAltText={video.altText}
-              saveAltText={altText =>
-                dispatch({
-                  type: 'embed_update_video',
-                  videoAction: {
-                    type: 'update_alt_text',
-                    altText,
-                    signal: video.abortController.signal,
-                  },
-                })
-              }
-              captions={video.captions}
-              setCaptions={updater => {
-                dispatch({
-                  type: 'embed_update_video',
-                  videoAction: {
-                    type: 'update_captions',
-                    updater,
-                    signal: video.abortController.signal,
-                  },
-                })
-              }}
-            />
-          </Animated.View>
-        )}
-      </LayoutAnimationConfig>
-      {embed.quote?.uri ? (
-        <View
-          style={[a.pb_sm, video ? [a.pt_md] : [a.pt_xl], IS_WEB && [a.pb_md]]}>
-          <View style={[a.relative]}>
-            <LazyQuoteEmbed uri={embed.quote.uri} linkDisabled />
-            {canRemoveQuote && (
-              <ExternalEmbedRemoveBtn
-                onRemove={() => dispatch({type: 'embed_remove_quote'})}
-                style={{top: 16}}
-              />
-            )}
-          </View>
-        </View>
-      ) : null}
-    </>
-  )
-}
-
-function ComposerPills({
-  isReply,
-  thread,
-  post,
-  dispatch,
-  bottomBarAnimatedStyle,
-}: {
-  isReply: boolean
-  thread: ThreadDraft
-  post: PostDraft
-  dispatch: (action: ComposerAction) => void
-  bottomBarAnimatedStyle: AnimatedStyle<ViewStyle>
-}) {
-  const t = useTheme()
-  const media = post.embed.media
-  const hasMedia =
-    media?.type === 'images' ||
-    media?.type === 'gallery' ||
-    media?.type === 'gif' ||
-    media?.type === 'video'
-  const hasLink = !!post.embed.link
-
-  // Don't render anything if no pills are going to be displayed
-  if (isReply && !hasMedia && !hasLink) {
-    return null
-  }
-
-  return (
-    <Animated.View
-      style={[a.flex_row, a.p_sm, t.atoms.bg, bottomBarAnimatedStyle]}>
-      <ScrollView
-        contentContainerStyle={[a.gap_sm]}
-        horizontal={true}
-        bounces={false}
-        keyboardShouldPersistTaps="always"
-        showsHorizontalScrollIndicator={false}>
-        {isReply ? null : (
-          <ThreadgateBtn
-            postgate={thread.postgate}
-            onChangePostgate={nextPostgate => {
-              dispatch({type: 'update_postgate', postgate: nextPostgate})
-            }}
-            threadgateAllowUISettings={thread.threadgate}
-            onChangeThreadgateAllowUISettings={nextThreadgate => {
-              dispatch({
-                type: 'update_threadgate',
-                threadgate: nextThreadgate,
-              })
-            }}
-            hasPoll={!!thread.posts[0].poll}
-            style={bottomBarAnimatedStyle}
-          />
-        )}
-        {hasMedia || hasLink ? (
-          <LabelsBtn
-            labels={post.labels}
-            onChange={nextLabels => {
-              dispatch({
-                type: 'update_post',
-                postId: post.id,
-                postAction: {
-                  type: 'update_labels',
-                  labels: nextLabels,
-                },
-              })
-            }}
-          />
-        ) : null}
-      </ScrollView>
-    </Animated.View>
-  )
-}
 
 function ComposerFooter({
   post,

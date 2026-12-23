@@ -5,7 +5,9 @@ type file
 @send external delete: file => unit = "delete"
 
 // Browser File uses the DOM Blob API, independent of the Expo native File.
+@notUndefined
 type browserFile
+
 @send external browserArrayBuffer: browserFile => promise<Nullable.t<ArrayBuffer.t>> = "arrayBuffer"
 
 @get external uri: file => string = "uri"
@@ -26,3 +28,6 @@ external makeDirectory: (directory, string) => directory = "Directory"
 @get external directoryUri: directory => string = "uri"
 @send external createDirectory: (directory, directoryOptions) => unit = "create"
 @send external move: (file, file) => promise<unit> = "move"
+
+@get external browserName: browserFile => string = "name"
+@get external browserMimeType: browserFile => string = "type"

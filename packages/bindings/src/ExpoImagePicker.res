@@ -9,3 +9,6 @@ type asset = dict<unknown>
 @get external fileSize: asset => Nullable.t<float> = "fileSize"
 @get external duration: asset => Nullable.t<float> = "duration"
 @set external setDuration: (asset, float) => unit = "duration"
+
+@get external width: asset => float = "width"
+@get external height: asset => float = "height"
