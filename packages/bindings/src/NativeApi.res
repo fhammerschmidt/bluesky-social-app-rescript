@@ -26,6 +26,9 @@ module LayoutAnimation = {
 }
 
 module StyleSheet = {
+  type sheet = {hairlineWidth: float}
+  @module("react-native") external value: sheet = "StyleSheet"
+
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
 }
