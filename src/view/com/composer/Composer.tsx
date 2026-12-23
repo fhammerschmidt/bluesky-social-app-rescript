@@ -1,5 +1,4 @@
-import {useCallback, useEffect, useReducer, useRef, useState} from 'react'
-import {Keyboard} from 'react-native'
+import {useCallback, useReducer, useRef, useState} from 'react'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {type Client} from '@atproto/lex'
@@ -18,7 +17,6 @@ import {createVideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {type NavigationProp} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
-import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {emitPostCreated} from '#/state/events'
@@ -42,7 +40,6 @@ import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID, IS_NATIVE, IS_WEB} from '#/env'
-import {hasPollEndPassed, hasVisibleText} from '#/features/polls/pollState'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
@@ -50,6 +47,7 @@ import * as Close from './ComposerClose'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
 import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
+import * as LinkValidation from './ComposerLinkValidation'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
 import {type RestoredVideo} from './drafts/state/api'
@@ -177,41 +175,13 @@ export const ComposePost = ({
     ),
     enabled: !!uncheckedQuoteUri,
   })
-  useEffect(() => {
-    if (!uncheckedQuoteUri) return
-    let problem: {message: string; type: 'error' | 'warning'} | undefined
-    if (uncheckedQuoteError) {
-      problem =
-        uncheckedQuoteError instanceof EmbeddingDisabledError
-          ? {
-              message: l`This post's author has disabled quote posts.`,
-              type: 'warning',
-            }
-          : {message: l`Couldn’t load the post to quote`, type: 'error'}
-    } else if (
-      uncheckedQuote?.type === 'record' &&
-      uncheckedQuote.kind === 'post'
-    ) {
-      const author = uncheckedQuote.view.author.viewer
-      if (author?.blocking || author?.blockedBy || author?.blockingByList) {
-        problem = {
-          message: l`Cannot interact with a blocked user`,
-          type: 'warning',
-        }
-      }
-    }
-    if (!problem) return
-    const post = thread.posts.find(
-      p => p.embed.quote?.uri === uncheckedQuoteUri,
-    )
-    if (!post) return
-    composerDispatch({
-      type: 'update_post',
-      postId: post.id,
-      postAction: {type: 'embed_remove_quote'},
-    })
-    Toast.show(problem.message, {type: problem.type})
-  }, [uncheckedQuoteUri, uncheckedQuote, uncheckedQuoteError, thread, l])
+  LinkValidation.useQuoteValidation(
+    uncheckedQuoteUri,
+    uncheckedQuote,
+    uncheckedQuoteError,
+    thread,
+    composerDispatch,
+  )
 
   // Clear error when composer content changes, but only if all posts are
   // back within the character limit.
@@ -472,17 +442,7 @@ export const ComposePost = ({
 
   const onClose = Close.useClose(closeComposer, queryClient)
 
-  const getDraftSaveError = useCallback(
-    (e: unknown): string => {
-      if (
-        matchXrpcError(e, app.bsky.draft.createDraft) === 'DraftLimitReached'
-      ) {
-        return l`You've reached the maximum number of drafts`
-      }
-      return l`Failed to save draft`
-    },
-    [l],
-  )
+  const getDraftSaveError = LinkValidation.useDraftSaveError()
 
   const validateDraftTextOrError = Validation.useValidateDraftTextOrError(
     composerState.thread.posts,
@@ -502,23 +462,11 @@ export const ComposePost = ({
       })
       composerDispatch({type: 'mark_saved', draftId: result.draftId})
 
-      // Fire draft:save metric
-      const posts = composerState.thread.posts
-      ax.metric('draft:save', {
+      LinkValidation.reportDraftSaved(
+        ax,
+        composerState.thread.posts,
         isNewDraft,
-        hasText: posts.some(p => p.richtext.text.trim().length > 0),
-        hasImages: posts.some(
-          p =>
-            p.embed.media?.type === 'images' ||
-            p.embed.media?.type === 'gallery',
-        ),
-        hasVideo: posts.some(p => p.embed.media?.type === 'video'),
-        hasGif: posts.some(p => p.embed.media?.type === 'gif'),
-        hasQuote: posts.some(p => !!p.embed.quote),
-        hasLink: posts.some(p => !!p.embed.link),
-        postCount: posts.length,
-        textLength: posts[0].richtext.text.length,
-      })
+      )
 
       onClose()
     } catch (e) {
@@ -594,11 +542,8 @@ export const ComposePost = ({
       enabled: false,
     })),
   })
-  const hasUnavailableChatInvite = linkQueries.some(
-    q =>
-      q.data?.type === 'chat-invite' &&
-      !bsky.isType(chat.bsky.group.defs.joinLinkPreviewView, q.data.view),
-  )
+  const hasUnavailableChatInvite =
+    LinkValidation.hasUnavailableChatInvite(linkQueries)
 
   // Only a thread's first post can have a poll
   const hasPollEnded = useHasPollEndPassed(thread.posts[0].poll?.end)
@@ -624,26 +569,14 @@ export const ComposePost = ({
     }
     const {type: emptyType, filteredThread} = getFilteredThread()
 
-    // The poll's end time may have passed since the last render
     if (
-      filteredThread.posts.some(
-        post => post.poll && hasPollEndPassed(post.poll.end),
+      !LinkValidation.validatePublishPolls(
+        filteredThread.posts,
+        composerDispatch,
+        setPollQuestionErrorKey,
       )
-    ) {
-      return
-    }
-
-    const pollMissingQuestion = filteredThread.posts.find(
-      post => post.poll && !hasVisibleText(post.richtext.text),
     )
-    if (pollMissingQuestion) {
-      // Make the poll's post active, so it isn't dimmed like other thread posts
-      composerDispatch({type: 'focus_post', postId: pollMissingQuestion.id})
-      // Out of the way, so the error it reveals can be seen
-      Keyboard.dismiss()
-      setPollQuestionErrorKey(key => key + 1)
       return
-    }
 
     if (emptyType === 'non-trailing' && !skipEmptyConfirmedRef.current) {
       emptyPostsPromptControl.open()
