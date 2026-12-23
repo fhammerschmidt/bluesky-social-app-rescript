@@ -71,7 +71,7 @@ jest.mock('#/state/cache/profile-shadow', () => ({
   useProfileShadow: (profile: app.bsky.actor.defs.ProfileViewBasic) =>
     mockShadow ?? profile,
 }))
-jest.mock('#/components/verification', () => ({
+jest.mock('#/components/verification/verificationState', () => ({
   useSimpleVerificationState: () => mockVerification,
 }))
 jest.mock('#/alf/util/dimensions', () => ({
@@ -104,6 +104,9 @@ jest.mock('#/components/verification/VerificationCheck', () => ({
     verifier: boolean
     width: number
   }) => <MockView testID={`verification:${String(verifier)}:${width}`} />,
+  make: ({verifier, width}: {verifier: boolean; width: number}) => (
+    <MockView testID={`verification:${String(verifier)}:${width}`} />
+  ),
 }))
 jest.mock('#/components/verification/VerificationCheckButton', () => ({
   VerificationCheckButton: ({
@@ -113,6 +116,9 @@ jest.mock('#/components/verification/VerificationCheckButton', () => ({
     width: number
     hitSlop: Insets
   }) => <MockPressable testID={`verification:${width}`} hitSlop={hitSlop} />,
+  make: ({width, hitSlop}: {width: number; hitSlop: Insets}) => (
+    <MockPressable testID={`verification:${width}`} hitSlop={hitSlop} />
+  ),
 }))
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,

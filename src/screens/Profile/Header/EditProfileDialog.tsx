@@ -26,7 +26,7 @@ import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
-import {useSimpleVerificationState} from '#/components/verification'
+import {useSimpleVerificationState} from '#/components/verification/verificationState'
 import {useAnalytics} from '#/analytics'
 import {
   logProfileLinkChanges,
