@@ -10,3 +10,6 @@ type keyEvent = {nativeEvent: {"key": string}}
 type hitSlop = {top: float, bottom: float, left: float, right: float}
 type accessibilityState = {selected?: bool, expanded?: bool}
 type accessibilityAction = {name: [#activate], label: string}
+
+type contentOffset = {x: float, y: float}
+type scrollEvent = {nativeEvent: {contentOffset: contentOffset}}

@@ -167,3 +167,12 @@ module RefLayout = {
 }
 
 @send external getBoundingClientRect: node => E.size = "getBoundingClientRect"
+
+type scrollPosition = {x: float, animated: bool}
+@send external scrollToX: (scrollView, scrollPosition) => unit = "scrollTo"
+@val external cancelAnimationFrame: float => unit = "cancelAnimationFrame"
+
+module DetailedLayout = {
+  type props = {onLayout: E.layoutEvent => unit, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
