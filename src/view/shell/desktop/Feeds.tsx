@@ -5,7 +5,7 @@ import {useNavigation, useNavigationState} from '@react-navigation/native'
 import {getCurrentRoute} from '#/lib/routes/helpers'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
-import {getLocalizedFeedName} from '#/lib/strings/feed-names'
+import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {emitSoftReset} from '#/state/events'
 import {
   type SavedFeedSourceInfo,

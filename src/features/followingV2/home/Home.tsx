@@ -27,7 +27,7 @@ import {
   type HomeTabNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {getLocalizedFeedName} from '#/lib/strings/feed-names'
+import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {emitSoftReset} from '#/state/events'
 import {
   type SavedFeedSourceInfo,
