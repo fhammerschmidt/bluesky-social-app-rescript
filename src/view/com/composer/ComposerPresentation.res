@@ -243,9 +243,6 @@ type videoState = {
   video: Nullable.t<videoView>,
 }
 
-@get external progressValue: videoState => float = "progress"
-@get @return(nullable) external currentVideo: videoState => option<videoView> = "video"
-
 type errorProps = {
   error: string,
   videoState: videoState,
@@ -346,18 +343,18 @@ module Toolbar = {
   let make = \"ToolbarWrapper"
 }
 
-type videoProps = {state: videoState}
+type videoProps = {state: ComposerVideoState.state}
 
 let \"VideoUploadToolbar" = ({state}: videoProps) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let a = atoms
-  let progress = state->progressValue
-  let isGif = switch state->currentVideo {
+  let progress = state->ComposerVideoState.progress
+  let isGif = switch state->ComposerVideoState.video->Nullable.toOption {
   | Some(video) => video.mimeType == "image/gif"
   | _ => false
   }
-  let (text, wheelProgress) = switch state.status {
+  let (text, wheelProgress) = switch state->ComposerVideoState.status {
   | "compressing" => (
       isGif
         ? l(Lingui.msg({message: "Compressing GIF..."}))
@@ -386,7 +383,7 @@ let \"VideoUploadToolbar" = ({state}: videoProps) => {
   <Toolbar
     style={styles([a.flex_row, a.align_center, object(dict{"paddingVertical": V.toUnknown(5.)})])}
   >
-    {if state.status == "done" {
+    {if state->ComposerVideoState.status == "done" {
       <Animated.View
         entering={Animated.zoomIn->Animated.duration(300.)}
         style={styles([
@@ -405,7 +402,9 @@ let \"VideoUploadToolbar" = ({state}: videoProps) => {
         size=30.
         borderWidth=1.
         borderColor={t.atoms.border_contrast_low->borderColor}
-        color={state.status == "error" ? t.palette->negative500 : t.palette.primary_500}
+        color={state->ComposerVideoState.status == "error"
+          ? t.palette->negative500
+          : t.palette.primary_500}
         progress=wheelProgress
       />
     }}
