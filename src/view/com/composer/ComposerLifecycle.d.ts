@@ -22,3 +22,17 @@ export function useScrollTracker(options: {
 export function useKeyboardVerticalOffset(): number
 export function isEmptyPost(post: PostDraft): boolean
 export function useHideKeyboardOnBackground(): void
+export function useComposerScrollNavigation(
+  composerState: import('./state/composer').ComposerState,
+  textInputRef: React.RefObject<
+    import('./text-input/TextInput.types').TextInputRef | null
+  >,
+  stickyBottom: boolean,
+): {
+  scrollViewRef: AnimatedRef<Animated.ScrollView>
+  scrollIntoView: (
+    target: React.ComponentRef<typeof import('react-native').View>,
+  ) => void
+  scrollTracker: ReturnType<typeof useScrollTracker>
+  keyboardVerticalOffset: number
+}

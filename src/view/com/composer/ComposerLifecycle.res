@@ -172,3 +172,84 @@ let useHideKeyboardOnBackground = () => {
     None
   }, [appState])
 }
+
+@module("#/env") external isWeb: bool = "IS_WEB"
+@module("#/env") external isAndroid: bool = "IS_ANDROID"
+@module("#/env") external isWebSafari: bool = "IS_WEB_SAFARI"
+
+type navigation = {
+  scrollViewRef: React.ref<Nullable.t<Animated.scrollView>>,
+  scrollIntoView: Bindings.NativeView.node => unit,
+  scrollTracker: scrollTracker,
+  keyboardVerticalOffset: float,
+}
+
+let useComposerScrollNavigation = (
+  composerState: T.state,
+  textInputRef: React.ref<Nullable.t<ComposerTextInputUi.api>>,
+  stickyBottom,
+): navigation => {
+  let scrollViewRef = Animated.useAnimatedRef()
+  let scrollIntoView = target => {
+    if isWeb {
+      switch Bindings.NativeView.scrollIntoViewMethod(target) {
+      | Some(method) =>
+        method->Bindings.NativeView.callScrollIntoView(target, {behavior: #smooth, block: #center})
+      | None => ()
+      }
+    } else {
+      switch scrollViewRef.current {
+      | Nullable.Value(scrollView) if V.isTruthy(scrollView) =>
+        switch Animated.getInnerViewRef(scrollView) {
+        | Nullable.Value(content) if V.isTruthy(content) =>
+          target->Bindings.NativeView.measureLayout(content, (_x, y, _width, height) => {
+            scrollView->Animated.measure((_x2, _y2, _width2, viewportHeight) =>
+              scrollView->Animated.scrollToOffset({
+                y: Math.max(0., y +. height /. 2. -. viewportHeight /. 2.),
+                animated: true,
+              })
+            )
+          })
+        | _ => ()
+        }
+      | _ => ()
+      }
+    }
+  }
+  React.useEffect1(() => {
+    if composerState.mutableNeedsFocusActive {
+      composerState.mutableNeedsFocusActive = false
+      if !isAndroid {
+        switch textInputRef.current {
+        | Nullable.Value(input) => input->(value => value.ComposerTextInputUi.focus())
+        | _ => ()
+        }
+      }
+    }
+    None
+  }, [composerState])
+  React.useEffect1(() => {
+    if isWebSafari {
+      switch scrollViewRef.current {
+      | Nullable.Value(scrollView) =>
+        switch Animated.getScrollableNode(scrollView) {
+        | Nullable.Value(el) if V.isTruthy(el) =>
+          let onWheel = (event: Bindings.BrowserMedia.wheelEvent) => {
+            if !(Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
+              Bindings.BrowserMedia.preventWheelDefault(event)
+            }
+          }
+          el->Bindings.BrowserMedia.addWheelListener("wheel", onWheel, {passive: false})
+          Some(() => el->Bindings.BrowserMedia.removeWheelListener("wheel", onWheel))
+        | _ => None
+        }
+      | _ => None
+      }
+    } else {
+      None
+    }
+  }, [scrollViewRef])
+  let scrollTracker = useScrollTracker({scrollViewRef, stickyBottom})
+  let keyboardVerticalOffset = useKeyboardVerticalOffset()
+  {scrollViewRef, scrollIntoView, scrollTracker, keyboardVerticalOffset}
+}

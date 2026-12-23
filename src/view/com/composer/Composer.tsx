@@ -7,9 +7,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {BackHandler, Keyboard, type View} from 'react-native'
-import type Animated from 'react-native-reanimated'
-import {useAnimatedRef} from 'react-native-reanimated'
+import {BackHandler, Keyboard} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import * as FileSystem from 'expo-file-system'
 import {type ImagePickerAsset} from 'expo-image-picker'
@@ -38,7 +36,6 @@ import {emitPostCreated} from '#/state/events'
 import {useRequireAltTextEnabled} from '#/state/preferences'
 import {
   fromPostLanguages,
-  toPostLanguages,
   useLanguagePrefs,
   useLanguagePrefsApi,
 } from '#/state/preferences/languages'
@@ -55,7 +52,7 @@ import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID, IS_IPAD, IS_NATIVE, IS_WEB, IS_WEB_SAFARI} from '#/env'
+import {IS_ANDROID, IS_IPAD, IS_NATIVE, IS_WEB} from '#/env'
 import {
   hasPollContent,
   hasPollEndPassed,
@@ -65,11 +62,11 @@ import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {ComposerFrame} from './ComposerFrame'
+import {useComposerLanguage} from './ComposerLanguage'
 import {
   type CancelRef,
   isEmptyPost,
-  useKeyboardVerticalOffset,
-  useScrollTracker,
+  useComposerScrollNavigation,
 } from './ComposerLifecycle'
 import * as Validation from './ComposerValidation'
 import {
@@ -167,55 +164,14 @@ export const ComposePost = ({
     string | null
   >(null)
 
-  /**
-   * A manual selection or accepted suggestion applies only to this composer
-   * session, without changing the primary language preference.
-   */
-  const [selectedPostLanguage, setSelectedPostLanguage] = useState<
-    string | null
-  >(null)
-
-  /**
-   * The language(s) of the post being replied to.
-   */
-  const [replyToLanguages, setReplyToLanguages] = useState<string[]>(
-    replyTo?.langs || [],
-  )
-
-  /**
-   * Default to the primary language, ignoring the legacy sticky post language
-   * preference. Manual selections and accepted suggestions apply locally.
-   */
-  const currentLanguages = useMemo(
-    () =>
-      selectedPostLanguage
-        ? toPostLanguages(selectedPostLanguage)
-        : [langPrefs.primaryLanguage],
-    [selectedPostLanguage, langPrefs.primaryLanguage],
-  )
-
-  /**
-   * When the user selects a language from the composer language selector,
-   * override the current selection and clear reply language suggestions.
-   */
-  const onSelectLanguage = (language: string) => {
-    setSelectedPostLanguage(language)
-    setReplyToLanguages([])
-  }
-
-  /**
-   * Timestamp (ms) of the last honored nudge from language detection.
-   * Used to rate-limit the pulse animation: we ignore back-to-back
-   * nudges that arrive within NUDGE_COOLDOWN_MS. Consumers key an effect
-   * on this value — it only changes when we actually want to re-pulse.
-   */
-  const [languageNudgeAt, setLanguageNudgeAt] = useState(0)
-  const onLanguageNudge = () => {
-    const now = Date.now()
-    // ignore back-to-back nudges within 10s; only update state (and
-    // therefore re-pulse) once the cooldown has elapsed
-    setLanguageNudgeAt(prev => (now - prev > 10_000 ? now : prev))
-  }
+  const {
+    currentLanguages,
+    replyToLanguages,
+    setSelectedPostLanguage,
+    onSelectLanguage,
+    languageNudgeAt,
+    onLanguageNudge,
+  } = useComposerLanguage(langPrefs.primaryLanguage, replyTo?.langs)
 
   const [composerState, composerDispatch] = useReducer(
     composerReducer,
@@ -1205,63 +1161,9 @@ export const ComposePost = ({
   const erroredVideoPostId = firstError?.postId
   const erroredVideo: VideoState | NoVideoState = firstError?.video ?? NO_VIDEO
 
-  const scrollViewRef = useAnimatedRef<Animated.ScrollView>()
-
-  /** Scrolls a view in the composer to the middle of the screen. */
-  const scrollIntoView = (target: React.ComponentRef<typeof View>) => {
-    if (IS_WEB) {
-      const node = target as unknown as HTMLElement
-      node.scrollIntoView?.({behavior: 'smooth', block: 'center'})
-      return
-    }
-    const scrollView = scrollViewRef.current
-    const content = scrollView?.getInnerViewRef()
-    if (!scrollView || !content) return
-    target.measureLayout(content, (_x, y, _width, height) => {
-      scrollView.measure((_x2, _y2, _width2, viewportHeight) => {
-        scrollView.scrollTo({
-          y: Math.max(0, y + height / 2 - viewportHeight / 2),
-          animated: true,
-        })
-      })
-    })
-  }
-  useEffect(() => {
-    if (composerState.mutableNeedsFocusActive) {
-      composerState.mutableNeedsFocusActive = false
-      // On Android, this risks getting the cursor stuck behind the keyboard.
-      // Not worth it.
-      if (!IS_ANDROID) {
-        textInputRef.current?.focus()
-      }
-    }
-  }, [composerState])
-
-  useEffect(() => {
-    // Safari ignores `overscroll-behavior`, so horizontal trackpad swipes over
-    // the composer (e.g. on a quote post) can still trigger the browser's
-    // back/forward navigation gesture. Suppress predominantly-horizontal wheel
-    // events so the history-nav gesture never fires. Chrome and Firefox are
-    // covered by the `overscrollBehaviorX: 'contain'` style on the ScrollView.
-    if (!IS_WEB_SAFARI) return
-    const el =
-      scrollViewRef.current?.getScrollableNode() as unknown as HTMLElement | null
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
-      e.preventDefault()
-    }
-    el.addEventListener('wheel', onWheel, {passive: false})
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [scrollViewRef])
-
   const isLastThreadedPost = thread.posts.length > 1 && nextPost === undefined
-  const scrollTracker = useScrollTracker({
-    scrollViewRef,
-    stickyBottom: isLastThreadedPost,
-  })
-
-  const keyboardVerticalOffset = useKeyboardVerticalOffset()
+  const {scrollViewRef, scrollIntoView, scrollTracker, keyboardVerticalOffset} =
+    useComposerScrollNavigation(composerState, textInputRef, isLastThreadedPost)
 
   return (
     <ComposerFrame
