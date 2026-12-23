@@ -4,7 +4,7 @@ module NativeInput = Bindings.NativeTextInput
 module Sift = Bindings.Sift
 module Item = AutocompleteItemTypes
 
-type inputRef = ComposerAutocompleteUi.reactRef<NativeInput.target>
+type inputRef = Bindings.ReactRef.t<NativeInput.target>
 
 // Keep the public open TextField props, including unrecognized enumerable keys.
 // Read only the keys this wrapper actually owns; the rest is forwarded unchanged.
@@ -29,9 +29,6 @@ external onBlur: props => option<Bindings.NativeEvents.focusEvent => unit> = "on
 
 @module("#/components/forms/SearchInput")
 external searchInput: React.component<props> = "SearchInput"
-
-@module("#/lib/merge-refs")
-external mergeRefs: array<inputRef> => inputRef = "mergeRefs"
 
 @module("#/components/Autocomplete/useTopicAutocomplete")
 external useSearchAutocomplete: string => array<Item.t> = "useSearchAutocomplete"

@@ -19,10 +19,7 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module TextRoot = {
-  type props = {children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "Root"
-}
+module TextRoot = TextFieldUi.Root
 
 module DialogInput = {
   type props = {

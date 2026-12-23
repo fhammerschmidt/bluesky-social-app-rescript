@@ -91,7 +91,7 @@ type autocomplete = query => promise<array<Profile.view>>
 type autocompleteApi = {maybeClose: unit => bool}
 
 @unboxed
-type reactRef<'a> =
+type reactRef<'a> = Bindings.ReactRef.t<'a> =
   | Object(React.ref<Nullable.t<'a>>)
   | Callback(Nullable.t<'a> => option<unit => unit>)
   | @as(null) Null
