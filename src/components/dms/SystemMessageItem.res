@@ -11,9 +11,6 @@ type props = {item: item, relatedProfiles: GetSystemMessageInfo.relatedProfiles}
 
 @module("#/lib/routes/links") external makeProfileLink: Profile.view => string = "makeProfileLink"
 
-@module("#/screens/Messages/components/InviteLinkDialogProvider")
-external useInviteLinkDialog: unit => Null.t<BadgeUi.dialogControl> = "useInviteLinkDialog"
-
 @get external openInvite: BadgeUi.dialogControl => unit => unit = "open"
 @get external actionProfile: GetSystemMessageInfo.action => Profile.view = "profile"
 
@@ -37,7 +34,7 @@ module Button = {
 let \"SystemMessageItem" = (props: props) => {
   let t = Ui.useTheme()
   let {i18n, translate: l} = Lingui.useLingui()
-  let inviteLinkControl = useInviteLinkDialog()
+  let inviteLinkControl = InviteLinkDialogProvider.useInviteLinkDialog()
   switch GetSystemMessageInfo.getSystemMessageInfo(
     props.item.message.data,
     props.relatedProfiles,
