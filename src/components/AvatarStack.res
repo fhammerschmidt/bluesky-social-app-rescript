@@ -25,8 +25,6 @@ type item = {
 @get external overlap: props => Nullable.t<float> = "overlap"
 @get external numPending: props => Nullable.t<float> = "numPending"
 @get external backgroundColor: props => Nullable.t<string> = "backgroundColor"
-type count = {length: float}
-@val @scope("Array") external fromLength: count => array<unknown> = "from"
 
 @module("#/state/preferences/moderation-opts")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
@@ -64,7 +62,7 @@ let \"AvatarStack" = React.component((props: props) => {
       moderation: Nullable.make(Profile.moderate(profile, options)),
     })
   | _ =>
-    fromLength({
+    Bindings.JsArray.fromLength({
       length: props
       ->numPending
       ->Nullable.toOption
