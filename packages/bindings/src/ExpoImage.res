@@ -28,3 +28,17 @@ module TransitionImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+type asset
+
+module AccessibleAsset = {
+  type props = {
+    source: asset,
+    accessibilityIgnoresInvertColors: bool,
+    style: NativeStyle.t,
+    alt: string,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
