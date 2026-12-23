@@ -1,3 +1,49 @@
 @val @scope("Array") external isArray: unknown => bool = "isArray"
 @get_index external get: (unknown, string) => unknown = ""
 @val @scope("JSON") external stringify: unknown => string = "stringify"
+
+// Preserve native object-rest semantics, including enumerable symbols and
+// getters; never read excluded members a second time.
+@unboxed
+type key = String(string) | Symbol(Symbol.t)
+
+type descriptor = {enumerable: bool}
+type dataDescriptor = {value: unknown, enumerable: bool, configurable: bool, writable: bool}
+@val @scope("Reflect") external ownKeys: 'a => array<key> = "ownKeys"
+
+@val @scope("Object")
+external ownDescriptor: ('a, key) => option<descriptor> = "getOwnPropertyDescriptor"
+
+@val @scope("Reflect") external getOwnValue: ('a, key) => unknown = "get"
+
+@val @scope("Object")
+external defineProperty: (dict<unknown>, key, dataDescriptor) => dict<unknown> = "defineProperty"
+
+let omitOwnEnumerable = (source, excluded) => {
+  let result = dict{}
+  source
+  ->ownKeys
+  ->Array.forEach(key => {
+    let omit = switch key {
+    | String(name) => excluded->Array.includes(name)
+    | Symbol(_) => false
+    }
+    if !omit {
+      switch ownDescriptor(source, key) {
+      | Some({enumerable: true}) =>
+        defineProperty(
+          result,
+          key,
+          {
+            value: getOwnValue(source, key),
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          },
+        )->ignore
+      | _ => ()
+      }
+    }
+  })
+  result
+}

@@ -115,4 +115,4 @@ let \"Autocomplete" = ({prefix, onSelect}: props) => {
   }
 }
 
-let make = \"Autocomplete"
+let make = React.component(\"Autocomplete")

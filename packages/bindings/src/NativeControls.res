@@ -36,3 +36,8 @@ module TouchableOpacity = {
 
   @module("react-native") external make: React.component<props> = "TouchableOpacity"
 }
+
+module StyledText = {
+  type props = {style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
