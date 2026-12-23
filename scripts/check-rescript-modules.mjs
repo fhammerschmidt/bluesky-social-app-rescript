@@ -14,6 +14,8 @@ try {
   await writeFile(
     entry,
     `import {isRTLText} from '#/lib/strings/textDirection'
+import {EmojiReactionPicker} from '#/components/dms/EmojiReactionPicker'
+globalThis.emojiPicker = EmojiReactionPicker
 import {getMentionAt, insertMentionAt} from '#/lib/strings/mentionManip'
 import {topicKey} from '#/lib/strings/topics'
 import {parseLinkingUrl} from '#/lib/parseLinkingUrl'
@@ -96,6 +98,31 @@ globalThis.asyncSmoke = (async () => {
           'lib/strings/starterPack.res.js',
         ].map(file => path.join(root, 'src', file)),
       )
+    // These UI modules require a native or browser runtime. Exercise the real
+    // Metro resolver and linked compiler source maps without loading that
+    // runtime in Node. The native picker imports EmojiPopup without a suffix,
+    // so Android must resolve its variant rather than the default member.
+    const emojiDirectory = path.join(root, 'src/components/dms')
+    const expectedPicker = path.join(
+      emojiDirectory,
+      platform === 'web'
+        ? 'EmojiReactionPicker.web.res.js'
+        : 'EmojiReactionPicker.res.js',
+    )
+    const expectedPopup =
+      platform === 'web'
+        ? undefined
+        : path.join(
+            emojiDirectory,
+            platform === 'android'
+              ? 'EmojiPopup.android.res.js'
+              : 'EmojiPopup.res.js',
+          )
+    const expectedEmoji = [
+      expectedPicker,
+      ...(expectedPopup ? [expectedPopup] : []),
+    ]
+    const resolvedEmoji = new Set()
     const resolved = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
@@ -108,6 +135,21 @@ globalThis.asyncSmoke = (async () => {
           useWatchman: false,
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
+            if (
+              name.endsWith('/EmojiReactionPicker') ||
+              name === './EmojiPopup'
+            ) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedEmoji.add(result.filePath)
+              return result
+            }
+            // Resolve actual paths but do not evaluate native/browser-only UI dependencies in Node.
+            if (
+              expectedEmoji.includes(context.originModulePath) &&
+              result.type === 'sourceFile'
+            ) {
+              return {type: 'empty'}
+            }
             if (
               /\/(textDirection|mentionManip|topics|email|password|displayNames|numbers|formatTime|planParts|aggregateProgress|qualitySearch|parseLinkingUrl|appQrUrls|inviteFriendsUrls|trendingWidgetLinks|profileTabs|activityListLinks|starterPack|timeout|wait|limit|accumulate)$/.test(
                 name,
@@ -140,6 +182,7 @@ globalThis.asyncSmoke = (async () => {
       TextDecoder,
     }
     runInNewContext(bundle.code, context)
+    assert.equal(typeof context.emojiPicker, 'function')
     assert.deepEqual(
       Array.from(context.textDirectionSmoke),
       platform === 'web'
@@ -195,6 +238,19 @@ globalThis.asyncSmoke = (async () => {
     }
     console.log(
       `${platform}: ${expectedFiles.map(file => path.relative(root, file)).join(', ')}`,
+    )
+
+    assert.deepEqual([...resolvedEmoji].sort(), expectedEmoji.slice().sort())
+    for (const file of expectedEmoji) {
+      const sourceMap = JSON.parse(await readFile(file + '.map', 'utf8'))
+      assert.ok(
+        sourceMap.sources.some(source =>
+          source.endsWith(path.basename(file, '.js')),
+        ),
+      )
+    }
+    console.log(
+      `${platform}: emoji families ${expectedEmoji.map(file => path.relative(root, file)).join(', ')}`,
     )
   }
 } finally {
