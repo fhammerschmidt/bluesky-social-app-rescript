@@ -10,7 +10,7 @@ import {
   emojiItems,
   type EmojiName,
   emojiNames,
-} from '#/screens/Onboarding/StepProfile/types'
+} from '#/screens/Onboarding/StepProfile/OnboardingAvatarTypes'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {Text} from '#/components/Typography'
