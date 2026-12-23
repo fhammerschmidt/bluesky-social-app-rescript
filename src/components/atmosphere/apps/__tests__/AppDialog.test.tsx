@@ -29,10 +29,10 @@ jest.mock('#/components/AvatarStack', () => ({AvatarStack: () => null}))
 jest.mock('#/components/MediaInsetBorder', () => ({
   MediaInsetBorder: () => null,
 }))
-jest.mock('#/components/icons/ChainLink', () => ({
+jest.mock('#/components/icons/SvgIconChainLink', () => ({
   ChainLink_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Square', () => ({
+jest.mock('#/components/icons/SvgIconSquare', () => ({
   SquareArrowTopRight_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/Typography', () => {

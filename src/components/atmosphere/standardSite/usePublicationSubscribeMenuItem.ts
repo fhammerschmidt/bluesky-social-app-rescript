@@ -4,8 +4,8 @@ import {
   toSubscribableView,
   useAtmosphereLike,
 } from '#/components/atmosphere/LikeButton/useAtmosphereLike'
-import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
-import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/Times'
+import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
+import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import {type app} from '#/lexicons'
 
 /**

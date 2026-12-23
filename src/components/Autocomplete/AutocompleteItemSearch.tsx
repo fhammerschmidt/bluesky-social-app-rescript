@@ -2,7 +2,7 @@ import {View} from 'react-native'
 import {SiftItem} from '@bsky.app/sift'
 
 import {atoms as a, useTheme} from '#/alf'
-import {MagnifyingGlass_Stroke2_Corner0_Rounded as MagnifyingGlassIcon} from '#/components/icons/MagnifyingGlass'
+import {MagnifyingGlass_Stroke2_Corner0_Rounded as MagnifyingGlassIcon} from '#/components/icons/SvgIconMagnifyingGlass'
 import {Text} from '#/components/Typography'
 import {type AutocompleteItemProps} from './types'
 

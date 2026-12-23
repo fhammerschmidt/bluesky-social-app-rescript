@@ -1,5 +1,5 @@
 import {useTheme} from '#/alf'
-import {DotGrid2x3_Stroke2_Corner0_Rounded as GripIcon} from '#/components/icons/DotGrid'
+import {DotGrid2x3_Stroke2_Corner0_Rounded as GripIcon} from '#/components/icons/SvgIconDotGrid'
 
 /**
  * The six-dot grip at the end of a pill in the editor. Dragging from it starts

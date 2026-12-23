@@ -2,8 +2,8 @@ import {Trans} from '@lingui/react/macro'
 
 import type * as Dialog from '#/components/Dialog'
 import {NotificationSettingsDialog} from '#/components/dialogs/NotificationSettingsDialog'
-import {Envelope_Stroke2_Corner2_Rounded as EnvelopeIcon} from '#/components/icons/Envelope'
-import {Message_Stroke2_Corner0_Rounded as MessageIcon} from '#/components/icons/Message'
+import {Envelope_Stroke2_Corner2_Rounded as EnvelopeIcon} from '#/components/icons/SvgIconEnvelope'
+import {Message_Stroke2_Corner0_Rounded as MessageIcon} from '#/components/icons/SvgIconMessage'
 
 export function ChatNotificationDialogs({
   chatControl,

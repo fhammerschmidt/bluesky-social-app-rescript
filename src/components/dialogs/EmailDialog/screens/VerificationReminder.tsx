@@ -10,7 +10,7 @@ import {
 } from '#/components/dialogs/EmailDialog/types'
 import {Divider} from '#/components/Divider'
 import {GradientFill} from '#/components/GradientFill'
-import {ShieldCheck_Stroke2_Corner0_Rounded as ShieldIcon} from '#/components/icons/Shield'
+import {ShieldCheck_Stroke2_Corner0_Rounded as ShieldIcon} from '#/components/icons/SvgIconShield'
 import {Text} from '#/components/Typography'
 
 export function VerificationReminder({

@@ -8,7 +8,7 @@ import {
 
 import {s} from '#/lib/styles'
 import {atoms as a, useTheme} from '#/alf'
-import {Heart2_Filled_Stroke2_Corner0_Rounded as HeartIconFilled} from '#/components/icons/Heart2'
+import {Heart2_Filled_Stroke2_Corner0_Rounded as HeartIconFilled} from '#/components/icons/SvgIconHeart2'
 
 export function LoadingPlaceholder({
   width,

@@ -2,7 +2,7 @@ import {type StyleProp, View, type ViewStyle} from 'react-native'
 import {Trans} from '@lingui/react/macro'
 
 import {atoms as a, useTheme} from '#/alf'
-import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
+import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/SvgIconWarning'
 import {Text} from '#/components/Typography'
 import {useChatInvite} from './Context'
 

@@ -29,8 +29,8 @@ import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useFollowMethods} from '#/components/hooks/useFollowMethods'
 import {useRichText} from '#/components/hooks/useRichText'
-import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
-import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
+import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
+import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/SvgIconPlus'
 import {
   KnownFollowers,
   shouldShowKnownFollowers,

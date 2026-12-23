@@ -1,6 +1,6 @@
 import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
 import {Button, ButtonIcon} from '#/components/Button'
-import {SettingsGear2_Stroke2_Corner0_Rounded as SettingsIcon} from '#/components/icons/Settings'
+import {SettingsGear2_Stroke2_Corner0_Rounded as SettingsIcon} from '#/components/icons/SvgIconSettings'
 import * as Menu from '#/components/Menu'
 
 const THEMES = [

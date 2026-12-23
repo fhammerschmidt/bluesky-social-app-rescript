@@ -24,8 +24,8 @@ import {
 } from '#/components/dialogs/EmailDialog/types'
 import {Divider} from '#/components/Divider'
 import * as TextField from '#/components/forms/TextField'
-import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
-import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/Envelope'
+import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
+import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/SvgIconEnvelope'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 

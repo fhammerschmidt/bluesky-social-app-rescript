@@ -5,9 +5,9 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {atoms as a, native, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
-import {Key_Stroke2_Corner2_Rounded as KeyIcon} from '#/components/icons/Key'
-import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/Person'
+import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/SvgIconGlobe'
+import {Key_Stroke2_Corner2_Rounded as KeyIcon} from '#/components/icons/SvgIconKey'
+import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/SvgIconPerson'
 import {Text} from '#/components/Typography'
 
 /**

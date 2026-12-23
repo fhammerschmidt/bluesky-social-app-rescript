@@ -7,7 +7,7 @@ import {AppIconImage} from '#/screens/Settings/AppIconSettings/AppIconImage'
 import {useCurrentAppIcon} from '#/screens/Settings/AppIconSettings/useCurrentAppIcon'
 import * as SettingsList from '#/screens/Settings/components/SettingsList'
 import {atoms as a} from '#/alf'
-import {Shapes_Stroke2_Corner0_Rounded as Shapes} from '#/components/icons/Shapes'
+import {Shapes_Stroke2_Corner0_Rounded as Shapes} from '#/components/icons/SvgIconShapes'
 
 export function SettingsListItem() {
   const {_} = useLingui()

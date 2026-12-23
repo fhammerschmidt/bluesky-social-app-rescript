@@ -71,7 +71,7 @@ jest.mock('#/view/com/util/error/ErrorMessage', () => {
   }
 })
 jest.mock('#/env', () => ({IS_NATIVE: false}))
-jest.mock('#/components/icons/Shield', () => ({
+jest.mock('#/components/icons/SvgIconShield', () => ({
   Shield_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/forms/TextField', () => {

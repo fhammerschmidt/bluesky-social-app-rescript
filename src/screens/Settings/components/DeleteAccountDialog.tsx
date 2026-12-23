@@ -23,7 +23,7 @@ import {
 } from '#/components/dialogs/EmailDialog/components/TokenField'
 import {PasswordField} from '#/components/forms/PasswordField'
 import * as TextField from '#/components/forms/TextField'
-import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/Envelope'
+import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/SvgIconEnvelope'
 import {createStaticClick, SimpleInlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'

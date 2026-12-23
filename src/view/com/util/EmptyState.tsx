@@ -9,7 +9,7 @@ import {
   type ButtonProps,
   ButtonText,
 } from '#/components/Button'
-import {EditBig_Stroke1_Corner0_Rounded as EditIcon} from '#/components/icons/EditBig'
+import {EditBig_Stroke1_Corner0_Rounded as EditIcon} from '#/components/icons/SvgIconEditBig'
 import {Text} from '#/components/Typography'
 
 export type EmptyStateButtonProps = Omit<ButtonProps, 'children' | 'label'> & {

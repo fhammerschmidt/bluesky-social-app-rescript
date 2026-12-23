@@ -5,7 +5,7 @@ import {Plural, Trans, useLingui} from '@lingui/react/macro'
 
 import {makeCustomFeedLink} from '#/lib/routes/links'
 import {atoms as a} from '#/alf'
-import {NotificationActivitySmall_Filled_Corner0_Rounded as ActivityIcon} from '#/components/icons/Notification'
+import {NotificationActivitySmall_Filled_Corner0_Rounded as ActivityIcon} from '#/components/icons/SvgIconNotification'
 import * as Item from '../Item'
 import {makeActivityListLink, makePostLink} from '../links'
 import {type NotificationOf} from '../types'

@@ -2,18 +2,18 @@ import {type MessageDescriptor} from '@lingui/core'
 import {msg} from '@lingui/core/macro'
 
 import {createSanitizedDisplayName} from '#/lib/moderation/create-sanitized-display-name'
-import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/ArrowBoxLeft'
-import {ArrowBoxRight_Stroke2_Corner3_Rounded as JoinIcon} from '#/components/icons/ArrowBoxRight'
+import {type Props as SVGIconProps} from '#/components/icons/common'
+import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/SvgIconArrowBoxLeft'
+import {ArrowBoxRight_Stroke2_Corner3_Rounded as JoinIcon} from '#/components/icons/SvgIconArrowBoxRight'
 import {
   ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon,
   ChainLinkBroken_Stroke2_Corner0_Rounded as ChainLinkBrokenIcon,
-} from '#/components/icons/ChainLink'
-import {type Props as SVGIconProps} from '#/components/icons/common'
+} from '#/components/icons/SvgIconChainLink'
 import {
   Lock_Stroke2_Corner0_Rounded as LockIcon,
   Unlock_Stroke2_Corner2_Rounded as UnlockIcon,
-} from '#/components/icons/Lock'
-import {PencilLine_Stroke2_Corner0_Rounded as PencilIcon} from '#/components/icons/Pencil'
+} from '#/components/icons/SvgIconLock'
+import {PencilLine_Stroke2_Corner0_Rounded as PencilIcon} from '#/components/icons/SvgIconPencil'
 import {chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

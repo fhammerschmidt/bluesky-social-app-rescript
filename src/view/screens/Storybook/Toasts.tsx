@@ -2,7 +2,7 @@ import {Pressable, View} from 'react-native'
 
 import {show as deprecatedShow} from '#/view/com/util/Toast'
 import {atoms as a} from '#/alf'
-import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
+import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/SvgIconGlobe'
 import * as Toast from '#/components/Toast'
 import {H1} from '#/components/Typography'
 

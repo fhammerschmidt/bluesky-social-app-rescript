@@ -104,10 +104,10 @@ jest.mock('#/components/atmosphere/CardBackgroundTint', () => ({
   CardBackgroundTint: () => null,
   useCardBackgroundColor: () => undefined,
 }))
-jest.mock('#/components/icons/Chevron', () => ({
+jest.mock('#/components/icons/SvgIconChevron', () => ({
   ChevronRight_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Arrow', () => ({
+jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: () => null,
 }))
 

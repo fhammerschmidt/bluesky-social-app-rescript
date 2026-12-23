@@ -68,7 +68,7 @@ jest.mock('expo-clipboard', () => ({
   setStringAsync: (value: string) => mockSetString(value),
 }))
 jest.mock('#/components/Toast', () => ({show: jest.fn()}))
-jest.mock('#/components/icons/Clipboard', () => ({
+jest.mock('#/components/icons/SvgIconClipboard', () => ({
   Clipboard_Stroke2_Corner2_Rounded: () => null,
 }))
 jest.mock('#/lib/sharing', () => ({
@@ -148,28 +148,28 @@ jest.mock('#/components/atmosphere/ActionButton', () => {
     Count: () => null,
   }
 })
-jest.mock('#/components/icons/ArrowOutOfBox', () => ({
+jest.mock('#/components/icons/SvgIconArrowOutOfBox', () => ({
   ArrowOutOfBoxModified_Stroke2_Corner2_Rounded: () => null,
 }))
-jest.mock('#/components/icons/brands/Mark', () => ({
+jest.mock('#/components/icons/brands/SvgIconBrandsMark', () => ({
   Mark: () => null,
 }))
-jest.mock('#/components/icons/ChainLink', () => ({
+jest.mock('#/components/icons/SvgIconChainLink', () => ({
   ChainLink_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/PaperPlane', () => ({
+jest.mock('#/components/icons/SvgIconPaperPlane', () => ({
   PaperPlane_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/DotGrid', () => ({
+jest.mock('#/components/icons/SvgIconDotGrid', () => ({
   DotGrid3x1_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Person', () => ({
+jest.mock('#/components/icons/SvgIconPerson', () => ({
   Person_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Square', () => ({
+jest.mock('#/components/icons/SvgIconSquare', () => ({
   SquareArrowTopRight_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Warning', () => ({
+jest.mock('#/components/icons/SvgIconWarning', () => ({
   Warning_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/Menu', () => {

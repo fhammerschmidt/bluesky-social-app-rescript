@@ -12,7 +12,7 @@ jest.mock('#/alf', () => ({
     palette: {primary_500: '#0085ff'},
   }),
 }))
-jest.mock('#/components/icons/Sparkle', () => ({
+jest.mock('#/components/icons/SvgIconSparkle', () => ({
   Sparkle_Stroke2_Corner0_Rounded_Filled: () => null,
 }))
 jest.mock('#/components/Typography', () => {

@@ -5,7 +5,7 @@ import {isValidCode, TokenField} from './TokenField'
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),
 }))
-jest.mock('#/components/icons/Shield', () => ({
+jest.mock('#/components/icons/SvgIconShield', () => ({
   Shield_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/forms/TextField', () => {

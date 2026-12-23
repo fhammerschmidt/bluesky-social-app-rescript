@@ -28,8 +28,8 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {
   Bookmark_Filled_Corner0_Rounded as BookmarkFilled,
   BookmarkDelete_Stroke2_Corner0_Rounded_Large as BookmarkDeleteLarge,
-} from '#/components/icons/Bookmark'
-import {CircleQuestion_Stroke2_Corner2_Rounded as QuestionIcon} from '#/components/icons/CircleQuestion'
+} from '#/components/icons/SvgIconBookmark'
+import {CircleQuestion_Stroke2_Corner2_Rounded as QuestionIcon} from '#/components/icons/SvgIconCircleQuestion'
 import * as Layout from '#/components/Layout'
 import {ListFooter} from '#/components/Lists'
 import {PostFeedSkeleton} from '#/components/PostFeedSkeleton'

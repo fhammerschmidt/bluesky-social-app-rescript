@@ -39,16 +39,16 @@ import {
   parseConvoView,
 } from '#/components/dms/util'
 import {Error} from '#/components/Error'
-import {ArrowBoxLeft_Stroke2_Corner0_Rounded as ArrowBoxLeftIcon} from '#/components/icons/ArrowBoxLeft'
+import {type Props as SVGIconProps} from '#/components/icons/common'
+import {ArrowBoxLeft_Stroke2_Corner0_Rounded as ArrowBoxLeftIcon} from '#/components/icons/SvgIconArrowBoxLeft'
 import {
   Bell2_Stroke2_Corner0_Rounded as BellIcon,
   Bell2Off_Stroke2_Corner0_Rounded as BellOffIcon,
-} from '#/components/icons/Bell2'
-import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/ChainLink'
-import {type Props as SVGIconProps} from '#/components/icons/common'
-import {EditBig_Stroke2_Corner2_Rounded as EditIcon} from '#/components/icons/EditBig'
-import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/Flag'
-import {Lock_Stroke2_Corner0_Rounded as LockIcon} from '#/components/icons/Lock'
+} from '#/components/icons/SvgIconBell2'
+import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/SvgIconChainLink'
+import {EditBig_Stroke2_Corner2_Rounded as EditIcon} from '#/components/icons/SvgIconEditBig'
+import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/SvgIconFlag'
+import {Lock_Stroke2_Corner0_Rounded as LockIcon} from '#/components/icons/SvgIconLock'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'

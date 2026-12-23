@@ -16,7 +16,7 @@ import {PressableScale} from '#/lib/custom-animations/PressableScale'
 import {atoms as a, useTheme} from '#/alf'
 import {GlassView, IS_GLASS_AVAILABLE} from '#/components/GlassView'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {ArrowTop_Stroke2_Corner0_Rounded as ArrowTopIcon} from '#/components/icons/Arrow'
+import {ArrowTop_Stroke2_Corner0_Rounded as ArrowTopIcon} from '#/components/icons/SvgIconArrow'
 import {
   newPostsPillLeadsUp,
   newPostsPillPresentation,

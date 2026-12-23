@@ -4,7 +4,7 @@ import {PrivacySensitive} from 'expo-privacy-sensitive'
 
 import {useAppState} from '#/lib/appState'
 import {atoms as a, useTheme} from '#/alf'
-import {Mark as Logo} from '#/components/icons/brands/Mark'
+import {Mark as Logo} from '#/components/icons/brands/SvgIconBrandsMark'
 import {sizes as iconSizes} from '#/components/icons/common'
 import {IS_IOS} from '#/env'
 

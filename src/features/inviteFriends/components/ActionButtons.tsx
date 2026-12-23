@@ -3,9 +3,9 @@ import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a} from '#/alf'
 import {StackedButton} from '#/components/Button'
-import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/ArrowShareRight'
-import {Camera_Stroke2_Corner0_Rounded as CameraIcon} from '#/components/icons/Camera'
-import {Download_Stroke2_Corner0_Rounded as DownloadIcon} from '#/components/icons/Download'
+import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/SvgIconArrowShareRight'
+import {Camera_Stroke2_Corner0_Rounded as CameraIcon} from '#/components/icons/SvgIconCamera'
+import {Download_Stroke2_Corner0_Rounded as DownloadIcon} from '#/components/icons/SvgIconDownload'
 
 export function ActionButtons({
   onShare,

@@ -12,7 +12,7 @@ import {useGetConvoForMembers} from '#/state/queries/messages/get-convo-for-memb
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {canBeMessaged} from '#/components/dms/util'
-import {Message_Stroke2_Corner0_Rounded as Message} from '#/components/icons/Message'
+import {Message_Stroke2_Corner0_Rounded as Message} from '#/components/icons/SvgIconMessage'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {type app} from '#/lexicons'

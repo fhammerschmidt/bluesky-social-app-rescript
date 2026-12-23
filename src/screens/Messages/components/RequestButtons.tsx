@@ -31,11 +31,11 @@ import {
   type ConvoWithDetails,
   getConvoReportSubject,
 } from '#/components/dms/util'
-import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/ArrowBoxLeft'
-import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/Check'
-import {CircleX_Stroke2_Corner0_Rounded} from '#/components/icons/CircleX'
-import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/Flag'
-import {PersonX_Stroke2_Corner0_Rounded as PersonXIcon} from '#/components/icons/Person'
+import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/SvgIconArrowBoxLeft'
+import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/SvgIconCheck'
+import {CircleX_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconCircleX'
+import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/SvgIconFlag'
+import {PersonX_Stroke2_Corner0_Rounded as PersonXIcon} from '#/components/icons/SvgIconPerson'
 import {Loader} from '#/components/Loader'
 import * as Menu from '#/components/Menu'
 import {ReportDialog} from '#/components/moderation/ReportDialog'

@@ -19,7 +19,7 @@ import {
   type ViewStyleProp,
 } from '#/alf'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {CheckThick_Stroke2_Corner0_Rounded as Checkmark} from '#/components/icons/Check'
+import {CheckThick_Stroke2_Corner0_Rounded as Checkmark} from '#/components/icons/SvgIconCheck'
 import {Text} from '#/components/Typography'
 import {IS_NATIVE} from '#/env'
 

@@ -22,7 +22,7 @@ try {
     process.exitCode = 1
   } else {
     const verb = check ? 'checked' : 'generated'
-    console.log(`${verb} ${result.icons.length} icons in ${result.tsOutputs.size} modules`)
+    console.log(`${verb} ${result.icons.length} icons in ${result.resOutputs.size} modules`)
     if (result.warnings.length > 0) {
       console.warn(
         `${result.warnings.length} icons use a non-standard viewBox:\n${result.warnings.map(warning => `- ${warning}`).join('\n')}`,

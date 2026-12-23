@@ -33,12 +33,12 @@ import {SortableList} from '#/components/DraggableList'
 import {
   ArrowBottom_Stroke2_Corner0_Rounded as ArrowDownIcon,
   ArrowTop_Stroke2_Corner0_Rounded as ArrowUpIcon,
-} from '#/components/icons/Arrow'
-import {FilterTimeline_Stroke2_Corner0_Rounded as FilterTimelineIcon} from '#/components/icons/Filter'
-import {FloppyDisk_Stroke2_Corner0_Rounded as SaveIcon} from '#/components/icons/FloppyDisk'
-import {Pin_Filled_Corner0_Rounded as PinIcon} from '#/components/icons/Pin'
-import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/Trash'
-import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/Warning'
+} from '#/components/icons/SvgIconArrow'
+import {FilterTimeline_Stroke2_Corner0_Rounded as FilterTimelineIcon} from '#/components/icons/SvgIconFilter'
+import {FloppyDisk_Stroke2_Corner0_Rounded as SaveIcon} from '#/components/icons/SvgIconFloppyDisk'
+import {Pin_Filled_Corner0_Rounded as PinIcon} from '#/components/icons/SvgIconPin'
+import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/SvgIconTrash'
+import {Warning_Stroke2_Corner0_Rounded as WarningIcon} from '#/components/icons/SvgIconWarning'
 import * as Layout from '#/components/Layout'
 import {InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'

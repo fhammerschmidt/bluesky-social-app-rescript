@@ -10,8 +10,8 @@ import {
   ButtonText,
   StackedButton,
 } from '#/components/Button'
-import {ChevronLeft_Stroke2_Corner0_Rounded as ChevronLeft} from '#/components/icons/Chevron'
-import {Globe_Stroke2_Corner0_Rounded as Globe} from '#/components/icons/Globe'
+import {ChevronLeft_Stroke2_Corner0_Rounded as ChevronLeft} from '#/components/icons/SvgIconChevron'
+import {Globe_Stroke2_Corner0_Rounded as Globe} from '#/components/icons/SvgIconGlobe'
 import {Text} from '#/components/Typography'
 
 export function Buttons() {

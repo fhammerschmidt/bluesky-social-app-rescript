@@ -63,13 +63,13 @@ jest.mock('#/components/ProgressGuide/List', () => ({
 }))
 jest.mock('#/components/FeedCard', () => ({}))
 jest.mock('#/components/Link', () => ({InlineLinkText: () => null}))
-jest.mock('#/components/icons/Arrow', () => ({
+jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Hashtag', () => ({
+jest.mock('#/components/icons/SvgIconHashtag', () => ({
   Hashtag_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Times', () => ({
+jest.mock('#/components/icons/SvgIconTimes', () => ({
   TimesLarge_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/Typography', () => {

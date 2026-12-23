@@ -14,9 +14,9 @@ import {useSession} from '#/state/session'
 import {
   Bookmark_Filled_Corner0_Rounded as BookmarkFilledIcon,
   Bookmark_Stroke2_Corner0_Rounded as BookmarkIcon,
-} from '#/components/icons/Bookmark'
-import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
-import {Image_Stroke2_Corner2_Rounded as ImageIcon} from '#/components/icons/Image'
+} from '#/components/icons/SvgIconBookmark'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/SvgIconClipboard'
+import {Image_Stroke2_Corner2_Rounded as ImageIcon} from '#/components/icons/SvgIconImage'
 import * as Menu from '#/components/Menu'
 import {INSTAGRAM_APPEARANCE} from '#/components/ShareDialog/SharePlatformIcon'
 import {

@@ -6,10 +6,10 @@ import {AtmosphereGlowBackground} from '#/components/atmosphere/AtmosphereBackgr
 import {BlogPostButton} from '#/components/atmosphere/dialogs/BlogPostButton'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/ChainLink'
 import {type Props as SVGIconProps} from '#/components/icons/common'
-import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/Person'
-import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/Sparkle'
+import {ChainLink_Stroke2_Corner0_Rounded as ChainLinkIcon} from '#/components/icons/SvgIconChainLink'
+import {Person_Stroke2_Corner0_Rounded as PersonIcon} from '#/components/icons/SvgIconPerson'
+import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/SvgIconSparkle'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 

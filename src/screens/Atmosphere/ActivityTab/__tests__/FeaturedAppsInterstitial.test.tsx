@@ -91,10 +91,10 @@ jest.mock('#/components/Skeleton', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {Block: View, Col: View, Text: View, Row: View, Circle: View}
 })
-jest.mock('#/components/icons/Arrow', () => ({
+jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/Window', () => ({
+jest.mock('#/components/icons/SvgIconWindow', () => ({
   Window_Stroke2_Corner2_Rounded: () => null,
 }))
 jest.mock('#/components/Typography', () => {

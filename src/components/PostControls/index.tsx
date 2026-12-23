@@ -19,7 +19,7 @@ import {
 } from '#/state/shell/progress-guide'
 import {type ThreadItemPostNumbering} from '#/screens/PostThread/components/ThreadItemPostNumber'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
-import {Reply_Stroke2_Corner0_Rounded as Bubble} from '#/components/icons/Reply'
+import {Reply_Stroke2_Corner0_Rounded as Bubble} from '#/components/icons/SvgIconReply'
 import {useFormatPostStatCount} from '#/components/PostControls/util'
 import * as Skele from '#/components/Skeleton'
 import * as Toast from '#/components/Toast'

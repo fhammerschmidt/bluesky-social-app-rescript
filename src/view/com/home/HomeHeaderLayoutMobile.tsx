@@ -23,7 +23,7 @@ import {
   type ViewStyleProp,
 } from '#/alf'
 import {ButtonIcon} from '#/components/Button'
-import {Hashtag_Stroke2_Corner0_Rounded as FeedsIcon} from '#/components/icons/Hashtag'
+import {Hashtag_Stroke2_Corner0_Rounded as FeedsIcon} from '#/components/icons/SvgIconHashtag'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import {useAnalytics} from '#/analytics'

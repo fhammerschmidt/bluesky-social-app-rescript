@@ -33,8 +33,8 @@ import {
   type ButtonProps,
   ButtonText,
 } from '#/components/Button'
-import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
-import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/Plus'
+import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
+import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/SvgIconPlus'
 import {Link as InternalLink, type LinkProps} from '#/components/Link'
 import * as Pills from '#/components/Pills'
 import {ProfileBadges} from '#/components/ProfileBadges'

@@ -5,8 +5,8 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
-import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
+import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/SvgIconChevron'
+import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/SvgIconGlobe'
 import {
   ReportDialog,
   useReportDialogControl,

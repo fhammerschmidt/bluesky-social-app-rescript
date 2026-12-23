@@ -9,12 +9,12 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {unstableCacheProfileView} from '#/state/queries/unstable-profile-cache'
 import {useSession} from '#/state/session'
 import {atoms as a} from '#/alf'
-import {Contacts_Filled_Corner2_Rounded as ContactsIcon} from '#/components/icons/Contacts'
+import {Contacts_Filled_Corner2_Rounded as ContactsIcon} from '#/components/icons/SvgIconContacts'
 import {
   NotificationFollowSmall_Filled_Corner0_Rounded as PersonPlusIcon,
   NotificationStarterPackSmall_Filled_Corner0_Rounded as StarterPackIcon,
   NotificationVerifiedSmall_Filled_Corner0_Rounded as CheckIcon,
-} from '#/components/icons/Notification'
+} from '#/components/icons/SvgIconNotification'
 import type * as bsky from '#/types/bsky'
 import * as Item from '../Item'
 import {type NotificationOf} from '../types'

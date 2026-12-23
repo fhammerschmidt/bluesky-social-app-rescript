@@ -10,11 +10,11 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {BlockedByListDialog} from '#/components/dms/BlockedByListDialog'
 import {LeaveConvoPrompt} from '#/components/dms/LeaveConvoPrompt'
-import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/ArrowBoxLeft'
+import {ArrowBoxLeft_Stroke2_Corner0_Rounded as LeaveIcon} from '#/components/icons/SvgIconArrowBoxLeft'
 import {
   PersonCheck_Stroke2_Corner0_Rounded as PersonCheckIcon,
   PersonX_Stroke2_Corner0_Rounded as PersonXIcon,
-} from '#/components/icons/Person'
+} from '#/components/icons/SvgIconPerson'
 import {Text} from '#/components/Typography'
 import type * as bsky from '#/types/bsky'
 

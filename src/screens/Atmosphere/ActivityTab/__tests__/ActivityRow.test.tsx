@@ -149,8 +149,10 @@ jest.mock('#/components/moderation/ModerationDetailsDialog', () => ({
 jest.mock('#/lib/moderation/useModerationCauseDescription', () => ({
   useModerationCauseDescription: () => ({name: 'Content warning'}),
 }))
-jest.mock('#/components/icons/community/Grain', () => ({GrainMark: () => null}))
-jest.mock('#/components/icons/Arrow', () => ({
+jest.mock('#/components/icons/community/SvgIconCommunityGrain', () => ({
+  GrainMark: () => null,
+}))
+jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: jest.fn(() => null),
 }))
 jest.mock('#/state/preferences/moderation-opts', () => ({

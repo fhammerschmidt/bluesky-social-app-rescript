@@ -4,7 +4,7 @@ import type Animated from 'react-native-reanimated'
 import {type AnimatedRef, type SharedValue} from 'react-native-reanimated'
 
 import {useTheme} from '#/alf'
-import {DotGrid2x3_Stroke2_Corner0_Rounded as GripIcon} from '#/components/icons/DotGrid'
+import {DotGrid2x3_Stroke2_Corner0_Rounded as GripIcon} from '#/components/icons/SvgIconDotGrid'
 
 /**
  * Web implementation of SortableList using pointer events.

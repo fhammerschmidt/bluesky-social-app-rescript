@@ -5,8 +5,8 @@ import {useLingui} from '@lingui/react/macro'
 
 import {formatCount} from '#/view/com/util/numeric/format'
 import {atoms as a, useTheme} from '#/alf'
-import {ArrowCornerDownRight_Stroke2_Corner3_Rounded as ArrowCornerIcon} from '#/components/icons/Arrow'
-import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/Trending'
+import {ArrowCornerDownRight_Stroke2_Corner3_Rounded as ArrowCornerIcon} from '#/components/icons/SvgIconArrow'
+import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/SvgIconTrending'
 import {Text} from '#/components/Typography'
 import {type AutocompleteItemProps, type AutocompleteTopic} from './types'
 

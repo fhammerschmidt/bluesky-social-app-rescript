@@ -84,7 +84,7 @@ jest.mock('expo-image', () => {
     Image: (props: Record<string, unknown>) => createElement('Image', props),
   }
 })
-jest.mock('#/components/icons/ArrowsDiagonal', () => {
+jest.mock('#/components/icons/SvgIconArrowsDiagonal', () => {
   const {createElement} = require('react') as typeof import('react')
   return {
     ArrowsDiagonalOut_Stroke2_Corner0_Rounded: (

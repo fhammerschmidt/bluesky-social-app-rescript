@@ -32,10 +32,10 @@ import * as Dialog from '#/components/Dialog'
 import {
   ArrowCornerDownRight_Stroke2_Corner3_Rounded as ArrowCornerIcon,
   ArrowShareRight_Stroke2_Corner2_Rounded as ShareArrowIcon,
-} from '#/components/icons/Arrow'
-import {EditBig_Stroke2_Corner2_Rounded as EditIcon} from '#/components/icons/EditBig'
-import {TinyChevronBottom_Stroke2_Corner0_Rounded as SortChevronIcon} from '#/components/icons/TinyChevronBottom'
-import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/Trending'
+} from '#/components/icons/SvgIconArrow'
+import {EditBig_Stroke2_Corner2_Rounded as EditIcon} from '#/components/icons/SvgIconEditBig'
+import {TinyChevronBottom_Stroke2_Corner0_Rounded as SortChevronIcon} from '#/components/icons/SvgIconTinyChevronBottom'
+import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/SvgIconTrending'
 import * as InlineMenu from '#/components/InlineMenu'
 import * as Layout from '#/components/Layout'
 import {TopicPostList} from '#/components/Post/TopicPostList'

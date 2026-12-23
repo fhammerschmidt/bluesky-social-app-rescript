@@ -9,7 +9,7 @@ import Animated, {
 
 import {atoms as a, useTheme} from '#/alf'
 import {type Props, useCommonSVGProps} from '#/components/icons/common'
-import {Loader_Stroke2_Corner0_Rounded as Icon} from '#/components/icons/Loader'
+import {Loader_Stroke2_Corner0_Rounded as Icon} from '#/components/icons/SvgIconLoader'
 
 export function Loader(props: Props) {
   const t = useTheme()

@@ -8,7 +8,7 @@ import {logger} from '#/logger'
 import {createComposerImage} from '#/state/gallery'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
-import {Camera_Stroke2_Corner0_Rounded as Camera} from '#/components/icons/Camera'
+import {Camera_Stroke2_Corner0_Rounded as Camera} from '#/components/icons/SvgIconCamera'
 import {IS_ANDROID, IS_NATIVE, IS_WEB_MOBILE} from '#/env'
 import {type OpenCameraBtnProps} from './OpenCameraBtn.shared'
 

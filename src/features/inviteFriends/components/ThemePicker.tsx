@@ -3,7 +3,7 @@ import {LinearGradient} from 'expo-linear-gradient'
 import {useLingui} from '@lingui/react/macro'
 
 import {useTheme} from '#/alf'
-import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDown} from '#/components/icons/Chevron'
+import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDown} from '#/components/icons/SvgIconChevron'
 import * as Menu from '#/components/Menu'
 import {Text} from '#/components/Typography'
 import {INVITE_THEME_KEYS, INVITE_THEMES, type InviteThemeKey} from '../themes'

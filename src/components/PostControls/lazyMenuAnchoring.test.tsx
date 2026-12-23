@@ -78,10 +78,10 @@ jest.mock('#/components/PostControls/ShareMenu/ShareMenuItems', () => {
 jest.mock('#/view/com/util/EventStopper', () => ({
   EventStopper: ({children}: React.PropsWithChildren) => children,
 }))
-jest.mock('#/components/icons/DotGrid', () => ({
+jest.mock('#/components/icons/SvgIconDotGrid', () => ({
   DotGrid3x1_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/icons/ArrowShareRight', () => ({
+jest.mock('#/components/icons/SvgIconArrowShareRight', () => ({
   ArrowShareRight_Stroke2_Corner2_Rounded: () => null,
 }))
 jest.mock('#/components/PostControls/util', () => ({

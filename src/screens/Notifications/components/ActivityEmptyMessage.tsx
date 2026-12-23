@@ -3,7 +3,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {atoms as a, useAlf, useTheme} from '#/alf'
 import {useNativeFontScale} from '#/alf/util/dimensions'
-import {BellPlus_Stroke2_Corner0_Rounded as BellPlusIcon} from '#/components/icons/Bell'
+import {BellPlus_Stroke2_Corner0_Rounded as BellPlusIcon} from '#/components/icons/SvgIconBell'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
 

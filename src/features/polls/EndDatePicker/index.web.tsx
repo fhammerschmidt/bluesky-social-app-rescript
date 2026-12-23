@@ -4,7 +4,7 @@ import {unstable_createElement} from 'react-native-web'
 import {useLingui} from '@lingui/react/macro'
 
 import * as TextField from '#/components/forms/TextField'
-import {CalendarDays_Stroke2_Corner0_Rounded as CalendarDays} from '#/components/icons/CalendarDays'
+import {CalendarDays_Stroke2_Corner0_Rounded as CalendarDays} from '#/components/icons/SvgIconCalendarDays'
 import {type EndDatePickerProps} from '#/features/polls/EndDatePicker/types'
 
 /** Renders a DOM element, converting React Native styles */

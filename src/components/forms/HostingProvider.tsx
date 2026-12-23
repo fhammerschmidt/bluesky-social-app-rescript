@@ -9,8 +9,8 @@ import {atoms as a, tokens, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {ServerInputDialog} from '#/components/dialogs/ServerInput'
-import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/Globe'
-import {PencilLine_Stroke2_Corner0_Rounded as PencilIcon} from '#/components/icons/Pencil'
+import {Globe_Stroke2_Corner0_Rounded as GlobeIcon} from '#/components/icons/SvgIconGlobe'
+import {PencilLine_Stroke2_Corner0_Rounded as PencilIcon} from '#/components/icons/SvgIconPencil'
 import {Text} from '#/components/Typography'
 
 export function HostingProvider({

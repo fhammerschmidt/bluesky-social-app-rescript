@@ -8,7 +8,7 @@ import {useModerationCauseDescription} from '#/lib/moderation/useModerationCause
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, type ViewStyleProp} from '#/alf'
 import {Button} from '#/components/Button'
-import {RepostStrike_Stroke2_Corner0_Rounded as RepostStrikeIcon} from '#/components/icons/Repost'
+import {RepostStrike_Stroke2_Corner0_Rounded as RepostStrikeIcon} from '#/components/icons/SvgIconRepost'
 import {
   ModerationDetailsDialog,
   useModerationDetailsDialogControl,

@@ -22,7 +22,7 @@ import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/contex
 import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/Chevron'
+import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/SvgIconChevron'
 import {Link} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import {Text} from '#/components/Typography'

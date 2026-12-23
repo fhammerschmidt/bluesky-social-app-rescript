@@ -12,9 +12,9 @@ import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as Toggle from '#/components/forms/Toggle'
-import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/Check'
-import {TinyChevronBottom_Stroke2_Corner0_Rounded as TinyChevronIcon} from '#/components/icons/Chevron'
-import {Shield_Stroke2_Corner0_Rounded} from '#/components/icons/Shield'
+import {Check_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
+import {TinyChevronBottom_Stroke2_Corner0_Rounded as TinyChevronIcon} from '#/components/icons/SvgIconChevron'
+import {Shield_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconShield'
 import {Text} from '#/components/Typography'
 
 export function LabelsBtn({
