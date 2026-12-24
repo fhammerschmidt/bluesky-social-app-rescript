@@ -45,3 +45,15 @@ let videoView: schema<viewEmbed>
 type starterPackRecord = {name: string, description: Nullable.t<string>}
 let starterPack: schema<starterPackRecord>
 @set external setLabelValues: (selfLabels, array<label>) => unit = "values"
+
+type liveStatusRecord = {
+  @as("$type") tag: string,
+  status: string,
+  embed?: unknown,
+  durationMinutes?: float,
+  createdAt: string,
+}
+
+type externalStatusEmbed = {@as("external") externalData: {uri: string}}
+let liveStatusRecord: schema<liveStatusRecord>
+let externalStatusEmbed: schema<externalStatusEmbed>

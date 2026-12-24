@@ -1,4 +1,7 @@
-import {getLiveNowHost, isAllowedLiveNowHost} from '#/features/liveNow/utils'
+import {
+  getLiveNowHost,
+  isAllowedLiveNowHost,
+} from '#/features/liveNow/liveNowUtils'
 
 describe('isAllowedLiveNowHost', () => {
   const allowed = new Set(['youtube.com', 'twitch.tv', 'nba.smart.link'])

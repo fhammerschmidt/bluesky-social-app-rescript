@@ -27,11 +27,11 @@ import {
   getLiveServiceNames,
   isAllowedLiveNowHost,
   isStatusStillActive,
-} from '#/features/liveNow/utils'
+} from '#/features/liveNow/liveNowUtils'
 import {app, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
-export * from '#/features/liveNow/utils'
+export * from '#/features/liveNow/liveNowUtils'
 
 export const DEFAULT_ALLOWED_DOMAINS = [
   'twitch.tv',

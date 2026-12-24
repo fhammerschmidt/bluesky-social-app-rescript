@@ -123,3 +123,18 @@ module Blurhash = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module ErrorAware = {
+  type props = {
+    source: string,
+    accessibilityIgnoresInvertColors: bool,
+    transition: float,
+    style: NativeStyle.t,
+    contentFit: [#cover],
+    onLoad: unit => unit,
+    onError: unit => unit,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

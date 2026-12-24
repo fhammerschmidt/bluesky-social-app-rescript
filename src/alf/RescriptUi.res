@@ -327,3 +327,9 @@ module Toast = {
   type options = {@as("type") kind: [#success]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
 }
+
+@module("#/alf") @scope("atoms") external pointerEventsNone: Style.t = "pointer_events_none"
+@module("#/alf") @scope("atoms") external alignStretch: Style.t = "align_stretch"
+@module("#/alf") @scope("atoms") external roundedSm: Style.t = "rounded_sm"
+@module("#/alf") @scope("tokens") external tracking: float = "TRACKING"
+@module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusXs: float = "xs"

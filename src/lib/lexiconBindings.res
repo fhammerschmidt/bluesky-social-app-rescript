@@ -92,3 +92,20 @@ type starterPackRecord = {name: string, description: Nullable.t<string>}
 external starterPack: schema<starterPackRecord> = "starterpack"
 
 @set external setLabelValues: (selfLabels, array<label>) => unit = "values"
+
+// Live status records retain the original schema-validated raw object.
+type liveStatusRecord = {
+  @as("$type") tag: string,
+  status: string,
+  embed?: unknown,
+  durationMinutes?: float,
+  createdAt: string,
+}
+
+type externalStatusEmbed = {@as("external") externalData: {uri: string}}
+
+@module("#/lexicons") @scope(("app", "bsky", "actor"))
+external liveStatusRecord: schema<liveStatusRecord> = "status"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external externalStatusEmbed: schema<externalStatusEmbed> = "main"

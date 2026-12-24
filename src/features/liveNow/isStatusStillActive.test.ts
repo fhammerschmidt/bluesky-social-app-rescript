@@ -1,4 +1,4 @@
-import {isStatusStillActive} from '#/features/liveNow/utils'
+import {isStatusStillActive} from '#/features/liveNow/liveNowUtils'
 
 describe('isStatusStillActive', () => {
   const iso = (offsetMs: number) =>
