@@ -276,3 +276,12 @@ module EllipsizedText = {
 
 @module("#/alf") @scope("atoms") external pSm: Style.t = "p_sm"
 @get external contrast800: palette => string = "contrast_800"
+
+@module("#/alf") @scope("atoms") external pyXs: Style.t = "py_xs"
+@module("#/alf") @scope("atoms") external pyMd: Style.t = "py_md"
+@get external gap: Style.t => float = "gap"
+
+module TextSlot = {
+  type props = {style: Style.t}
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}

@@ -157,3 +157,5 @@ let \"PollDurationDialog" = React.component(({control, end, onChangeEnd}: props)
     <Inner control initialEnd=end onChangeEnd />
   </BadgeUi.DialogOuter>
 )
+
+let make = \"PollDurationDialog"
