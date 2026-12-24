@@ -1191,11 +1191,6 @@
       "count": 2
     }
   },
-  "src/view/com/util/UserAvatar.tsx": {
-    "typescript/no-misused-promises": {
-      "count": 3
-    }
-  },
   "src/view/com/util/Views.tsx": {
     "react/display-name": {
       "count": 1

@@ -48,3 +48,47 @@ export async function openBannerLibrary({
     }
   }
 }
+
+// Avatar selection is required and uses the original square/circle crop shape.
+// Keep permission/picker outside the catch just as the banner does.
+export async function openAvatarLibrary({
+  onSelect,
+  requestPhotoAccessIfNeeded,
+  sheetWrapper,
+  setRawImage,
+  editImageDialogControl,
+  circular,
+}: {
+  onSelect: (img: PickerImage | null) => void
+  requestPhotoAccessIfNeeded: () => Promise<boolean>
+  sheetWrapper: ReturnType<typeof useSheetWrapper>
+  setRawImage: (img: ComposerImage) => void
+  editImageDialogControl: DialogControlProps
+  circular: boolean
+}) {
+  if (!(await requestPhotoAccessIfNeeded())) return
+  const items = await sheetWrapper(openPicker({aspect: [1, 1]}))
+  const item = items[0]
+  if (!item) return
+  try {
+    if (IS_NATIVE) {
+      onSelect(
+        await compressIfNeeded(
+          await openCropper({
+            imageUri: item.path,
+            shape: circular ? 'circle' : 'rectangle',
+            aspectRatio: 1,
+          }),
+          IMAGE_SIZE_CONFIG_2K_1MB,
+        ),
+      )
+    } else {
+      setRawImage(await createComposerImage(item))
+      editImageDialogControl.open()
+    }
+  } catch (e) {
+    if (!isCancelledError(e)) {
+      logger.error('Failed to crop avatar', {error: e})
+    }
+  }
+}
