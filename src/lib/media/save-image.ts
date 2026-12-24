@@ -5,7 +5,7 @@ import {useLingui} from '@lingui/react'
 import * as Toast from '#/components/Toast'
 import {IS_NATIVE} from '#/env'
 import {saveImageToMediaLibrary} from './manip'
-import {usePermissions} from './media-library'
+import {usePermissions} from './mediaLibrary'
 
 /**
  * Same as `saveImageToMediaLibrary`, but also handles permissions and toasts

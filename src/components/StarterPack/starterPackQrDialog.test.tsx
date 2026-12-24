@@ -162,7 +162,7 @@ jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_, key) => ({atom: String(key)})}),
   useBreakpoints: () => ({gtMobile: mockWide}),
 }))
-jest.mock('#/lib/media/media-library', () => ({
+jest.mock('#/lib/media/mediaLibrary', () => ({
   requestPermissionsAsync: (writeOnly: boolean) => mockPermission(writeOnly),
   Asset: {create: (uri: string) => mockAsset(uri)},
 }))

@@ -2,7 +2,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
 import {useCameraPermission} from '#/lib/hooks/usePermissions'
-import {Asset, usePermissions} from '#/lib/media/media-library'
+import {Asset, usePermissions} from '#/lib/media/mediaLibrary'
 import {openCamera} from '#/lib/media/picker'
 import {logger} from '#/logger'
 import {createComposerImage} from '#/state/gallery'
