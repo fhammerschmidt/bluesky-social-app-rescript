@@ -45,8 +45,8 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
   let (userAvatar, setUserAvatar) = Bindings.ReactState.useNullableStringState(
     profile->Bindings.ProfileModeration.avatar,
   )
-  let (newUserBanner, setNewUserBanner) = ProfileEditStateUi.useImageState()
-  let (newUserAvatar, setNewUserAvatar) = ProfileEditStateUi.useImageState()
+  let (newUserBanner, setNewUserBanner) = SelectDialogImage.useImageState()
+  let (newUserAvatar, setNewUserAvatar) = SelectDialogImage.useImageState()
   let linksEnabled = ProfileEditStateUi.useCanEditProfileLinks()
   let {data: storedLinks} = ProfileEditStateUi.useOwnProfileLinksQuery(
     profile->Bindings.ProfileModeration.did,
@@ -91,24 +91,12 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
   }, (dirty, setDirty))
   let onSelectNewAvatar = React.useCallback3(
     img =>
-      ProfileEditStateUi.selectProfileImage(
-        #avatar,
-        img,
-        setNewUserAvatar,
-        setUserAvatar,
-        setImageError,
-      ),
+      SelectDialogImage.selectImage(#avatar, img, setNewUserAvatar, setUserAvatar, setImageError),
     (setNewUserAvatar, setUserAvatar, setImageError),
   )
   let onSelectNewBanner = React.useCallback3(
     img =>
-      ProfileEditStateUi.selectProfileImage(
-        #banner,
-        img,
-        setNewUserBanner,
-        setUserBanner,
-        setImageError,
-      ),
+      SelectDialogImage.selectImage(#banner, img, setNewUserBanner, setUserBanner, setImageError),
     (setNewUserBanner, setUserBanner, setImageError),
   )
   let onPressSave = React.useCallback(() =>

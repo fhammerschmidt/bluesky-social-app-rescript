@@ -42,3 +42,7 @@ type mention = {did: string}
 external trailingPunctuationRegex: RegExp.t = "TRAILING_PUNCTUATION_REGEX"
 
 @get external graphemeLength: t => int = "graphemeLength"
+
+// A concrete SDK instance cannot be mistaken for a function-valued updater.
+@module("react")
+external useLazyState: (unit => t) => (t, t => unit) = "useState"

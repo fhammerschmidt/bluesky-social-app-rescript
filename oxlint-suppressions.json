@@ -337,11 +337,6 @@
       "count": 1
     }
   },
-  "src/components/dialogs/lists/CreateOrEditListDialog.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/components/forms/DateField/index.web.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

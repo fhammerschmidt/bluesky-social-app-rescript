@@ -31,19 +31,6 @@ external sameProfileLinks: (
 @get external disableDrag: BadgeUi.dialogControl => bool = "disableDrag"
 @send external setDisableDrag: (BadgeUi.dialogControl, bool) => unit = "setDisableDrag"
 
-// This exact state stores app ImageMeta objects, never function-valued updates.
-type image = Nullable.t<MediaImageTypes.imageMeta>
-@module("react") external useImageState: unit => (image, image => unit) = "useState"
-
-@module("./profileEditNativeActions")
-external selectProfileImage: (
-  [#avatar | #banner],
-  Null.t<MediaImageTypes.imageMeta>,
-  image => unit,
-  Nullable.t<string> => unit,
-  string => unit,
-) => unit = "selectProfileImage"
-
 type saveArgs = {
   isSavingRef: React.ref<bool>,
   setIsSaving: bool => unit,
@@ -58,8 +45,8 @@ type saveArgs = {
   description: string,
   pronouns: string,
   initialPronouns: string,
-  newUserAvatar: image,
-  newUserBanner: image,
+  newUserAvatar: SelectDialogImage.image,
+  newUserBanner: SelectDialogImage.image,
   ax: PostUi.analytics,
   setOwnProfileLinksCache: setOwnProfileLinksCache,
   control: BadgeUi.dialogControl,
