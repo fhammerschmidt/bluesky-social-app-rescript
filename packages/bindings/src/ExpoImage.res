@@ -205,3 +205,5 @@ module EditableAvatar = {
 }
 
 @module("expo-image") @scope("Image") external prefetch: array<string> => promise<bool> = "prefetch"
+
+@module("expo-image") @scope("Image") external prefetchOne: string => promise<bool> = "prefetch"

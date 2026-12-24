@@ -1,8 +1,5 @@
-import {useCallback, useEffect, useState} from 'react'
+import {useEffect, useState} from 'react'
 import {View} from 'react-native'
-import {Image} from 'expo-image'
-import {AtUri} from '@atproto/syntax'
-import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
@@ -12,25 +9,19 @@ import {useQueryClient} from '@tanstack/react-query'
 import {batchedUpdates} from '#/lib/batchedUpdates'
 import {HITSLOP_20} from '#/lib/constants'
 import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
-import {makeProfileLink, makeStarterPackLink} from '#/lib/routes/links'
+import {makeProfileLink} from '#/lib/routes/links'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
-import {getStarterPackOgCard} from '#/lib/strings/starterPack'
 import {logger} from '#/logger'
 import {updateProfileShadow} from '#/state/cache/profile-shadow'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {getAllListMembers} from '#/state/queries/listMembersQueries'
-import {useResolvedStarterPackShortLink} from '#/state/queries/resolve-short-link'
-import {useResolveDidQuery} from '#/state/queries/resolve-uri'
-import {useShortenLink} from '#/state/queries/shorten-link'
 import {
   useDeleteStarterPackMutation,
   useReferenceListOptOutMutation,
-  useStarterPackQuery,
 } from '#/state/queries/starterPackQueries'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {useSetActiveStarterPack} from '#/state/shell/landing'
@@ -39,9 +30,7 @@ import {
   ProgressGuideAction,
   useProgressGuideControls,
 } from '#/state/shell/progress-guide'
-import {PagerWithHeader} from '#/view/com/pager/PagerWithHeader'
 import {ProfileSubpageHeader} from '#/view/com/profile/ProfileSubpageHeader'
-import {type ListRef} from '#/view/com/util/List'
 import {bulkWriteFollows} from '#/screens/Onboarding/util'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -55,8 +44,6 @@ import {ListSparkle_Stroke2_Corner0_Rounded as ListSparkle} from '#/components/i
 import {Pencil_Stroke2_Corner0_Rounded as Pencil} from '#/components/icons/SvgIconPencil'
 import {Trash_Stroke2_Corner0_Rounded as Trash} from '#/components/icons/SvgIconTrash'
 import {Trending3_Stroke2_Corner1_Rounded as TrendingIcon} from '#/components/icons/SvgIconTrending'
-import * as Layout from '#/components/Layout'
-import {ListMaybePlaceholder} from '#/components/Lists'
 import {Loader} from '#/components/Loader'
 import * as Menu from '#/components/Menu'
 import {
@@ -65,11 +52,6 @@ import {
 } from '#/components/moderation/ReportDialog'
 import * as Prompt from '#/components/Prompt'
 import {RichText} from '#/components/RichText'
-import {FeedsList} from '#/components/StarterPack/Main/FeedsList'
-import {PostsList} from '#/components/StarterPack/Main/PostsList'
-import {ProfilesList} from '#/components/StarterPack/Main/ProfilesList'
-import {QrCodeDialog} from '#/components/StarterPack/QrCodeDialog'
-import {ShareDialog} from '#/components/StarterPack/ShareDialog'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
@@ -81,217 +63,8 @@ type StarterPackScreeProps = NativeStackScreenProps<
   CommonNavigatorParams,
   'StarterPack'
 >
-type StarterPackScreenShortProps = NativeStackScreenProps<
-  CommonNavigatorParams,
-  'StarterPackShort'
->
 
-export function StarterPackScreen({route}: StarterPackScreeProps) {
-  return (
-    <Layout.Screen>
-      <StarterPackScreenInner routeParams={route.params} />
-    </Layout.Screen>
-  )
-}
-
-export function StarterPackScreenShort({route}: StarterPackScreenShortProps) {
-  const {t: l} = useLingui()
-  const {
-    data: resolvedStarterPack,
-    isLoading,
-    isError,
-  } = useResolvedStarterPackShortLink({
-    code: route.params.code,
-  })
-
-  if (isLoading || isError || !resolvedStarterPack) {
-    return (
-      <Layout.Screen>
-        <ListMaybePlaceholder
-          isLoading={isLoading}
-          isError={isError}
-          errorMessage={l`That Starter Pack could not be found.`}
-          emptyMessage={l`That Starter Pack could not be found.`}
-        />
-      </Layout.Screen>
-    )
-  }
-  return (
-    <Layout.Screen>
-      <StarterPackScreenInner routeParams={resolvedStarterPack} />
-    </Layout.Screen>
-  )
-}
-
-export function StarterPackScreenInner({
-  routeParams,
-}: {
-  routeParams: StarterPackScreeProps['route']['params']
-}) {
-  const {name, rkey} = routeParams
-  const {t: l} = useLingui()
-  const {currentAccount} = useSession()
-
-  const moderationOpts = useModerationOpts()
-  const {
-    data: did,
-    isLoading: isLoadingDid,
-    isError: isErrorDid,
-  } = useResolveDidQuery(name)
-  const {
-    data: starterPack,
-    isLoading: isLoadingStarterPack,
-    isError: isErrorStarterPack,
-  } = useStarterPackQuery({did, rkey})
-
-  const isValid =
-    starterPack &&
-    (starterPack.list || starterPack?.creator?.did === currentAccount?.did) &&
-    bsky.starterPack.isTrustedView(starterPack) &&
-    bsky.matches(app.bsky.graph.starterpack, starterPack.record)
-
-  if (!did || !starterPack || !isValid || !moderationOpts) {
-    return (
-      <ListMaybePlaceholder
-        isLoading={isLoadingDid || isLoadingStarterPack || !moderationOpts}
-        isError={isErrorDid || isErrorStarterPack || !isValid}
-        errorMessage={l`That Starter Pack could not be found.`}
-        emptyMessage={l`That Starter Pack could not be found.`}
-      />
-    )
-  }
-
-  if (!starterPack.list && starterPack.creator.did === currentAccount?.did) {
-    return <InvalidStarterPack rkey={rkey} />
-  }
-
-  return (
-    <StarterPackScreenLoaded
-      starterPack={starterPack}
-      routeParams={routeParams}
-      moderationOpts={moderationOpts}
-    />
-  )
-}
-
-function StarterPackScreenLoaded({
-  starterPack,
-  routeParams,
-  moderationOpts,
-}: {
-  starterPack: app.bsky.graph.defs.StarterPackView
-  routeParams: StarterPackScreeProps['route']['params']
-  moderationOpts: ModerationOpts
-}) {
-  const showPeopleTab = Boolean(starterPack.list)
-  const showFeedsTab = Boolean(starterPack.feeds?.length)
-  const showPostsTab = Boolean(starterPack.list)
-  const {t: l} = useLingui()
-  const ax = useAnalytics()
-
-  const tabs = [
-    ...(showPeopleTab ? [l`People`] : []),
-    ...(showFeedsTab ? [l`Feeds`] : []),
-    ...(showPostsTab ? [l`Posts`] : []),
-  ]
-
-  const qrCodeDialogControl = useDialogControl()
-  const shareDialogControl = useDialogControl()
-
-  const shortenLink = useShortenLink()
-  const [link, setLink] = useState<string>()
-  const [imageLoaded, setImageLoaded] = useState(false)
-
-  useEffect(() => {
-    ax.metric('starterPack:opened', {
-      starterPack: starterPack.uri,
-    })
-  }, [ax, starterPack.uri])
-
-  const onOpenShareDialog = useCallback(() => {
-    const rkey = new AtUri(starterPack.uri).rkey
-    void shortenLink(makeStarterPackLink(starterPack.creator.did, rkey)).then(
-      res => {
-        setLink(res.url)
-      },
-    )
-    Image.prefetch(getStarterPackOgCard(starterPack))
-      .then(() => {
-        setImageLoaded(true)
-      })
-      .catch(() => {
-        setImageLoaded(true)
-      })
-    shareDialogControl.open()
-  }, [shareDialogControl, shortenLink, starterPack])
-
-  useEffect(() => {
-    if (routeParams.new) {
-      onOpenShareDialog()
-    }
-  }, [onOpenShareDialog, routeParams.new, shareDialogControl])
-
-  return (
-    <>
-      <PagerWithHeader
-        items={tabs}
-        isHeaderReady={true}
-        renderHeader={() => (
-          <Header
-            starterPack={starterPack}
-            routeParams={routeParams}
-            onOpenShareDialog={onOpenShareDialog}
-          />
-        )}>
-        {showPeopleTab
-          ? ({headerHeight, scrollElRef}) => (
-              <ProfilesList
-                // Validated above
-                listUri={starterPack.list!.uri}
-                headerHeight={headerHeight}
-                scrollElRef={scrollElRef as ListRef}
-                moderationOpts={moderationOpts}
-              />
-            )
-          : null}
-        {showFeedsTab
-          ? ({headerHeight, scrollElRef}) => (
-              <FeedsList
-                feeds={starterPack.feeds!}
-                headerHeight={headerHeight}
-                scrollElRef={scrollElRef as ListRef}
-              />
-            )
-          : null}
-        {showPostsTab
-          ? ({headerHeight, scrollElRef}) => (
-              <PostsList
-                // Validated above
-                listUri={starterPack.list!.uri}
-                headerHeight={headerHeight}
-                scrollElRef={scrollElRef as ListRef}
-              />
-            )
-          : null}
-      </PagerWithHeader>
-
-      <QrCodeDialog
-        control={qrCodeDialogControl}
-        starterPack={starterPack}
-        link={link}
-      />
-      <ShareDialog
-        control={shareDialogControl}
-        qrDialogControl={qrCodeDialogControl}
-        starterPack={starterPack}
-        link={link}
-        imageLoaded={imageLoaded}
-      />
-    </>
-  )
-}
-
-function Header({
+export function StarterPackHeader({
   starterPack,
   routeParams,
   onOpenShareDialog,
@@ -807,92 +580,5 @@ function OverflowMenu({
         starterPack={starterPack}
       />
     </>
-  )
-}
-
-function InvalidStarterPack({rkey}: {rkey: string}) {
-  const {t: l} = useLingui()
-  const t = useTheme()
-  const navigation = useNavigation<NavigationProp>()
-  const {gtMobile} = useBreakpoints()
-  const [isProcessing, setIsProcessing] = useState(false)
-
-  const goBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack()
-    } else {
-      navigation.dispatch(
-        getHomeNavigationAction(navigation.getState(), 'replace'),
-      )
-    }
-  }
-
-  const {mutate: deleteStarterPack} = useDeleteStarterPackMutation({
-    onSuccess: () => {
-      setIsProcessing(false)
-      goBack()
-    },
-    onError: e => {
-      setIsProcessing(false)
-      logger.error('Failed to delete invalid Starter Pack', {safeMessage: e})
-      Toast.show(l`Failed to delete Starter Pack`, {
-        type: 'error',
-      })
-    },
-  })
-
-  return (
-    <Layout.Content centerContent>
-      <View style={[a.py_4xl, a.px_xl, a.align_center, a.gap_5xl]}>
-        <View style={[a.w_full, a.align_center, a.gap_lg]}>
-          <Text style={[a.font_semi_bold, a.text_3xl]}>
-            <Trans>Starter Pack is invalid</Trans>
-          </Text>
-          <Text
-            style={[
-              a.text_md,
-              a.text_center,
-              t.atoms.text_contrast_high,
-              {lineHeight: 1.4},
-              gtMobile ? {width: 450} : [a.w_full, a.px_lg],
-            ]}>
-            <Trans>
-              The Starter Pack that you are trying to view is invalid. You may
-              delete this Starter Pack instead.
-            </Trans>
-          </Text>
-        </View>
-        <View style={[a.gap_md, gtMobile ? {width: 350} : [a.w_full, a.px_lg]]}>
-          <Button
-            variant="solid"
-            color="primary"
-            label={l`Delete Starter Pack`}
-            size="large"
-            style={[a.rounded_sm, a.overflow_hidden, {paddingVertical: 10}]}
-            disabled={isProcessing}
-            onPress={() => {
-              setIsProcessing(true)
-              deleteStarterPack({rkey})
-            }}>
-            <ButtonText>
-              <Trans>Delete</Trans>
-            </ButtonText>
-            {isProcessing && <Loader size="xs" color="white" />}
-          </Button>
-          <Button
-            variant="solid"
-            color="secondary"
-            label={l`Return to previous page`}
-            size="large"
-            style={[a.rounded_sm, a.overflow_hidden, {paddingVertical: 10}]}
-            disabled={isProcessing}
-            onPress={goBack}>
-            <ButtonText>
-              <Trans>Go Back</Trans>
-            </ButtonText>
-          </Button>
-        </View>
-      </View>
-    </Layout.Content>
   )
 }

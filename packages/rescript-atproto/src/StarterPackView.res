@@ -21,3 +21,5 @@ type recordDetails = {name: string, description?: string}
 @get external cid: t<'profile> => string = "cid"
 
 @get external feeds: t<'profile> => Nullable.t<array<FeedView.t>> = "feeds"
+
+@get external requiredFeeds: t<'profile> => array<FeedView.t> = "feeds"

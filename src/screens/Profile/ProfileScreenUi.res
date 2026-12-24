@@ -4,7 +4,7 @@ type params = {name: string}
 type route = {params: params}
 type props = {route: route}
 
-type resolved = {data: option<string>, isLoading: bool, error: Nullable.t<unknown>}
+type resolved = {data: option<string>, isLoading: bool, isError: bool, error: Nullable.t<unknown>}
 
 @module("#/state/queries/resolve-uri")
 external useResolveDidQuery: string => resolved = "useResolveDidQuery"
