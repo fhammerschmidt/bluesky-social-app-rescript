@@ -578,7 +578,7 @@ let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => 
   })
 }
 
-type deleteParams = {listUri: option<string>, rkey: string}
+type deleteParams = {listUri?: string, rkey: string}
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external listSchema: RescriptAtproto.Client.recordSchema<unknown> = "list"
@@ -588,7 +588,7 @@ let useDeleteStarterPackMutation = ({onSuccess, onError}: completionCallbacks) =
   let pdsClient = ListQueryContext.usePdsClient()
   let queryClient = Bindings.ReactQuery.useQueryClient()
   Bindings.ReactQuery.useAsyncSuccessErrorMutation({
-    mutationFn: async ({listUri, rkey}: deleteParams) => {
+    mutationFn: async ({?listUri, rkey}: deleteParams) => {
       let did = RescriptAtproto.Client.assertDid(pdsClient)
       switch listUri {
       | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
@@ -600,7 +600,7 @@ let useDeleteStarterPackMutation = ({onSuccess, onError}: completionCallbacks) =
       }
       let _ = await pdsClient->RescriptAtproto.Client.delete(starterPackSchema, {repo: did, rkey})
     },
-    onSuccess: async (_, {listUri, rkey}: deleteParams) => {
+    onSuccess: async (_, {?listUri, rkey}: deleteParams) => {
       let uri = StarterPack.createStarterPackUri({
         did: RescriptAtproto.Client.assertDid(pdsClient),
         rkey,

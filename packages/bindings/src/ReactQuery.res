@@ -253,6 +253,7 @@ type enabledStaleQueryOptions<'key, 'result> = {
 }
 
 type observedQueryResult<'result> = {
+  isLoading: bool,
   data: Nullable.t<'result>,
   error: Nullable.t<unknown>,
   isFetching: bool,
