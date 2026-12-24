@@ -1,7 +1,7 @@
 import {
   getProfileBannerSafeAreaCoverHeight,
   shouldUseProfileLightStatusBar,
-} from './layout'
+} from './profileHeaderLayout'
 
 describe('getProfileBannerSafeAreaCoverHeight', () => {
   it('covers the image in a wide native safe area', () => {

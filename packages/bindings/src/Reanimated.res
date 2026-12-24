@@ -300,3 +300,41 @@ external scheduleOnRN2: (('a, 'b) => unit, 'a, 'b) => unit = "scheduleOnRN"
 
 @module("react-native-worklets")
 external scheduleOnRNString: (string => unit, string) => unit = "scheduleOnRN"
+
+type animatedRef
+type rightExtrapolationConfig = {extrapolateRight: string}
+
+@unboxed
+type interpolateOptions =
+  Right(rightExtrapolationConfig) | Extrapolate(string) | @as(undefined) NoConfig
+
+type interpolateOptionsFn = (float, array<float>, array<float>, interpolateOptions) => float
+
+@module("react-native-reanimated")
+external interpolateOptionsValue: interpolateOptionsFn = "interpolate"
+
+@module("react-native-reanimated")
+external useAnimatedProps: (unit => 'a) => 'a = "useAnimatedProps"
+
+@module("react-native-reanimated")
+external useReactionWithPrevious: (unit => 'a, ('a, Null.t<'a>) => unit) => unit =
+  "useAnimatedReaction"
+
+@module("react-native-worklets")
+external scheduleOnRNBool: (bool => unit, bool) => unit = "scheduleOnRN"
+
+@module("react-native-reanimated") @scope("default")
+external createAnimatedComponent: React.component<'a> => React.component<'a> =
+  "createAnimatedComponent"
+
+module RefView = {
+  type props = {
+    ref: option<animatedRef>,
+    collapsable?: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

@@ -173,3 +173,17 @@ module Radio = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module Image = {
+  type props = {
+    testID: option<string>,
+    onPress: option<unit => unit>,
+    accessibilityRole: [#image],
+    accessibilityLabel: option<string>,
+    accessibilityHint: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

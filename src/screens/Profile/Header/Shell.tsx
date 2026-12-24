@@ -35,7 +35,7 @@ import {LiveStatusDialog} from '#/features/liveNow/components/LiveStatusDialog'
 import {type app} from '#/lexicons'
 import {GrowableAvatar} from './GrowableAvatar'
 import {GrowableBanner} from './GrowableBanner'
-import {PROFILE_BANNER_HEIGHT} from './layout'
+import {PROFILE_BANNER_HEIGHT} from './profileHeaderLayout'
 import {StatusBarShadow} from './StatusBarShadow'
 
 interface Props {

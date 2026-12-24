@@ -150,3 +150,6 @@ external useSettledAction: settledActionOptions<'result> => fullMutationResult<'
 
 @send
 external setStructuredQueryData: (client, queryKey, 'data) => Nullable.t<'data> = "setQueryData"
+
+@module("@tanstack/react-query")
+external useIsFetching: stringKeyOptions => int = "useIsFetching"
