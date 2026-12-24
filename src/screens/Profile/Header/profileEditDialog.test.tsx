@@ -409,6 +409,51 @@ describe.each([['port', EditProfileDialog]] as const)(
       expect(button('editProfileCancelBtn').label).not.toBe('Cancel')
       await tree.unmountAsync()
     })
+    test('absent media preserves undefined versus explicit removal and unloaded links are not written', async () => {
+      mockStoredLinks = undefined
+      const profile = {
+        did: mockProfile.did,
+        displayName: 'Alice',
+        description: 'Bio',
+      }
+      const p = {
+        profile,
+        control: mockRootControl,
+      } as unknown as React.ComponentProps<typeof Component>
+      const tree = await renderAsync(wrap(<Component {...p} />))
+      expect(latest(mockAvatar).avatar).toBeUndefined()
+      expect(latest(mockBanner).banner).toBeUndefined()
+      expect(mockLinks).not.toHaveBeenCalled()
+      expect(button('editProfileSaveBtn').disabled).toBe(true)
+      await act(async () => {
+        ;(latest(mockAvatar).onSelectNewAvatar as (v: unknown) => void)(
+          undefined,
+        )
+        await Promise.resolve()
+      })
+      expect(mockClean).toHaveBeenLastCalledWith(expect.any(TypeError))
+      expect(latest(mockAvatar).avatar).toBeUndefined()
+      expect(button('editProfileSaveBtn').disabled).toBe(true)
+      await act(async () => {
+        ;(latest(mockBanner).onSelectNewBanner as (v: unknown) => void)(
+          undefined,
+        )
+        await Promise.resolve()
+      })
+      expect(latest(mockBanner).banner).toBeNull()
+      expect(button('editProfileSaveBtn').disabled).toBe(false)
+      await act(async () => {
+        await button('editProfileSaveBtn').onPress()
+      })
+      expect(mockWrite).not.toHaveBeenCalled()
+      expect(mockUpdate).toHaveBeenCalledWith({
+        profile,
+        updates: {displayName: 'Alice', description: 'Bio'},
+        newUserAvatar: undefined,
+        newUserBanner: null,
+      })
+      await tree.unmountAsync()
+    })
     test('save transaction preserves order, trims input, locks reentry, retries raw rejected error', async () => {
       const onUpdate = jest.fn(() => mockTrace.push(['onUpdate']))
       const p = {

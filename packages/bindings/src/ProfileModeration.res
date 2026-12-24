@@ -70,3 +70,4 @@ type labelerViewer
 
 @get external followers: knownFollowers => array<view> = "followers"
 @get external knownFollowersCount: knownFollowers => float = "count"
+@get @return(nullable) external description: view => option<string> = "description"

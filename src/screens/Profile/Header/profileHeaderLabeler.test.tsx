@@ -212,13 +212,14 @@ jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
   }
   return {make: component, InviteFriendsDialog: component}
 })
-jest.mock('./EditProfileDialog', () => ({
-  EditProfileDialog: (p: P) => {
+jest.mock('./EditProfileDialog', () => {
+  const component = (p: P) => {
     'use no memo'
     mockEdit(p)
     return null
-  },
-}))
+  }
+  return {EditProfileDialog: component, make: component}
+})
 jest.mock('#/components/icons/SvgIconHeart2', () => ({
   Heart2_Filled_Stroke2_Corner0_Rounded: (p: P) => (
     <MockText>{'filled:' + String(p.fill)}</MockText>
