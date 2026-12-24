@@ -72,3 +72,7 @@ type labelerViewer
 @get external knownFollowersCount: knownFollowers => float = "count"
 @get @return(nullable) external description: view => option<string> = "description"
 @get external alert: ui => Nullable.t<bool> = "alert"
+
+@module("@bsky/sdk/moderation")
+external moderateUserList: (RescriptAtproto.Graph.listView, options) => decision =
+  "moderateUserList"

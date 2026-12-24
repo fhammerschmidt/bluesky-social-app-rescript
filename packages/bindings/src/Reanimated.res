@@ -383,3 +383,8 @@ module AccessibleLayoutView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// A typed animated ref for callers whose concrete component node is supplied
+// by the app. React Native's animated ref retains the actual node in .current.
+@module("react-native-reanimated")
+external useAnimatedNodeRef: unit => React.ref<Nullable.t<'node>> = "useAnimatedRef"

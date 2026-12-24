@@ -18,3 +18,6 @@ type validationOptions = {strict: bool}
 
 @module("@atproto/syntax")
 external isUriString: (string, validationOptions) => bool = "isAtUriString"
+
+@module("@atproto/syntax") @scope("AtUri")
+external makeRecord: (string, string, string) => t = "make"
