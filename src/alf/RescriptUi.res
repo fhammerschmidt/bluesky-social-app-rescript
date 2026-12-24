@@ -414,3 +414,6 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @module("#/alf") @scope("atoms") external mxXl: Style.t = "mx_xl"
 
 @module("#/alf") @scope("atoms") external flex: Style.t = "flex"
+@module("#/alf") @scope("atoms") external mxLg: Style.t = "mx_lg"
+@module("#/alf") @scope("atoms") external my2xl: Style.t = "my_2xl"
+@module("#/alf") @scope("atoms") external py2xl: Style.t = "py_2xl"

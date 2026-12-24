@@ -388,3 +388,17 @@ module AccessibleLayoutView = {
 // by the app. React Native's animated ref retains the actual node in .current.
 @module("react-native-reanimated")
 external useAnimatedNodeRef: unit => React.ref<Nullable.t<'node>> = "useAnimatedRef"
+
+type animatedLayoutPressableProps = {
+  accessibilityRole: [#button],
+  style: NativeStyle.t,
+  entering: builder,
+  exiting: builder,
+  onPress: unit => unit,
+  children: React.element,
+}
+
+@module("react-native-reanimated") @scope("default")
+external createAnimatedLayoutPressable: React.component<nativePressableProps> => React.component<
+  animatedLayoutPressableProps,
+> = "createAnimatedComponent"

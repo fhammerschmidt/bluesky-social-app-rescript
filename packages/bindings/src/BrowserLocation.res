@@ -1,2 +1,6 @@
 @val @scope(("window", "location")) external host: string = "host"
 @val @scope(("window", "location")) external hostname: string = "hostname"
+
+type location
+@val @scope("window") external location: location = "location"
+@set external setHref: (location, string) => unit = "href"
