@@ -376,3 +376,7 @@ type platformNumber = {web: float, @as("default") default_: float}
 @module("#/alf") external platformNumber: platformNumber => float = "platform"
 
 @module("#/alf") @scope("atoms") external z50: Style.t = "z_50"
+
+@get external contrast25: palette => string = "contrast_25"
+@module("#/alf") @scope(("tokens", "color")) external tempPurple: string = "temp_purple"
+@module("#/alf") @scope(("tokens", "color")) external tempPurpleDark: string = "temp_purple_dark"
