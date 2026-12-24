@@ -7,7 +7,7 @@ type config = {
   allowedHostsExceptionsByDid: Map.t<string, Set.t<string>>,
 }
 
-type status
+type status = LiveStatusTypes.status
 type linkMeta = {url: string}
 let useLiveNowConfig: unit => config
 let isStatusValidForViewers: (status, config) => bool

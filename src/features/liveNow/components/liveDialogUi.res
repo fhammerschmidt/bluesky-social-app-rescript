@@ -1,8 +1,8 @@
 module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
 
-type statusView = {record: unknown, expiresAt: Nullable.t<string>}
-type embedView = {@as("external") externalData: {uri: string}}
+type statusView = LiveStatusTypes.status
+type embedView = LiveStatusTypes.embedView
 type config = {currentAccountAllowedHosts: Set.t<string>}
 @module("#/features/liveNow") external useLiveNowConfig: unit => config = "useLiveNowConfig"
 

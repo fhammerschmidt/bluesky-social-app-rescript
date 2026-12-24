@@ -41,3 +41,6 @@ external moderateStatus: (view, options) => decision = "moderateStatus"
 @get
 external joinedViaStarterPack: view => Nullable.t<RescriptAtproto.StarterPackView.t<view>> =
   "joinedViaStarterPack"
+
+@get external banner: view => Nullable.t<string> = "banner"
+@get external noOverride: ui => bool = "noOverride"

@@ -368,3 +368,9 @@ module Toast = {
 
 @module("#/alf") @scope("atoms") external pr2xs: Style.t = "pr_2xs"
 @get external yellow: palette => string = "yellow"
+
+@module("#/alf") @scope("atoms") external pointer: Style.t = "pointer"
+@module("#/alf") @scope("atoms") external ptXs: Style.t = "pt_xs"
+@module("#/alf") @scope("atoms") external pointerEventsAuto: Style.t = "pointer_events_auto"
+type platformNumber = {web: float, @as("default") default_: float}
+@module("#/alf") external platformNumber: platformNumber => float = "platform"

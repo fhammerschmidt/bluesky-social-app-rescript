@@ -46,7 +46,7 @@ import {ProfileHeaderDisplayName} from './DisplayName'
 import {EditProfileDialog} from './EditProfileDialog'
 import {ProfileHeaderHandle} from './Handle'
 import {ProfileHeaderMetrics} from './ProfileHeaderMetrics'
-import {ProfileHeaderShell} from './Shell'
+import {ProfileHeaderShell} from './ProfileHeaderShell'
 import {ProfileHeaderSuggestedFollows} from './SuggestedFollows'
 
 interface Props {
