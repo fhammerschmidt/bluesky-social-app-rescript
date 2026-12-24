@@ -72,8 +72,8 @@ jest.mock('#/components/Toast', () => ({
   show: (message: string, options: {type: string}) =>
     mockToast(message, options),
 }))
-jest.mock('#/lib/media/util', () => ({
-  ...jest.requireActual('#/lib/media/util'),
+jest.mock('#/lib/media/mediaUtil', () => ({
+  ...jest.requireActual('#/lib/media/mediaUtil'),
   blobToDataUri: (blob: Blob) => mockBlob(blob),
 }))
 jest.mock('./videos/metadata', () => ({hasWebCodecs: () => mockHasCodecs()}))

@@ -1,11 +1,11 @@
-import {type PickerImage} from './picker.shared'
-import {type Dimensions} from './types'
 import {
   blobToDataUri,
   convertCdnPreset,
   getDataUriSize,
   getResizedDimensions,
-} from './util'
+} from './mediaUtil'
+import {type PickerImage} from './pickerShared'
+import {type Dimensions} from './types'
 
 export async function compressIfNeeded(
   img: PickerImage,

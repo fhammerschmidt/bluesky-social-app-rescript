@@ -91,7 +91,7 @@ let \"TextInput" = (allProps: U.props) => {
           let feature = facet.features->Array.getUnsafe(j.contents)
           j.contents = j.contents + 1
           switch feature->U.facetUri {
-          | Some(uri) if U.isUriImage(uri) =>
+          | Some(uri) if MediaUtil.isUriImage(uri) =>
             let result = await U.downloadAndResize(
               dict{
                 "uri": unknown(uri),
@@ -126,7 +126,7 @@ let \"TextInput" = (allProps: U.props) => {
     | "unsupported" => onError(l(Lingui.msgTag`Unsupported clipboard content`))->ignore
     | "images" =>
       payload.uris->Array.forEach(uri => {
-        if U.isUriImage(uri) {
+        if MediaUtil.isUriImage(uri) {
           onPhotoPasted(uri)->ignore
         }
       })

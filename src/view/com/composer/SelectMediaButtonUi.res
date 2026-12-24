@@ -1,14 +1,8 @@
 module Style = Bindings.NativeStyle
 module Ui = RescriptUi
-module File = Bindings.ExpoFileSystem
 
 type assetType = [#video | #image | #gif]
 type asset = Bindings.ExpoImagePicker.asset
-
-@module("#/lib/media/util") external extractDataUriMime: string => string = "extractDataUriMime"
-
-@module("#/lib/media/util")
-external blobToDataUri: File.browserFile => promise<string> = "blobToDataUri"
 
 @module("./videos/metadata") external hasWebCodecs: unit => bool = "hasWebCodecs"
 @module("#/env") external isNative: bool = "IS_NATIVE"

@@ -9,9 +9,9 @@ import {logger} from '#/logger'
 import {IS_ANDROID, IS_IOS} from '#/env'
 import {renderImage} from './imageManipulator'
 import {Album, Asset} from './media-library'
-import {type PickerImage} from './picker.shared'
+import {convertCdnPreset, getResizedDimensions} from './mediaUtil'
+import {type PickerImage} from './pickerShared'
 import {type Dimensions} from './types'
-import {convertCdnPreset, getResizedDimensions} from './util'
 
 export async function compressIfNeeded(
   img: PickerImage,

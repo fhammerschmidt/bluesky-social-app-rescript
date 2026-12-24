@@ -8,7 +8,7 @@ export {
   openPicker,
   openUnifiedPicker,
   type PickerImage as RNImage,
-} from './picker.shared'
+} from './pickerShared'
 
 export async function openCamera(customOpts: ImagePickerOptions) {
   const opts: ImagePickerOptions = {

@@ -89,3 +89,11 @@ type clipboardItem
 external writeClipboard: array<clipboardItem> => promise<unit> = "write"
 
 @send external blobArrayBuffer: blob => promise<ArrayBuffer.t> = "arrayBuffer"
+
+type fileReader
+@new external fileReader: unit => fileReader = "FileReader"
+@get external readerResult: fileReader => unknown = "result"
+@get external readerStringResult: fileReader => string = "result"
+@set external setReaderLoadEnd: (fileReader, unit => unit) => unit = "onloadend"
+@set external setReaderError: (fileReader, unknown => unit) => unit = "onerror"
+@send external readAsDataUrl: (fileReader, blob) => unit = "readAsDataURL"

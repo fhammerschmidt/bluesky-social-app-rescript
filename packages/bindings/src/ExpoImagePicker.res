@@ -18,3 +18,37 @@ type asset = dict<unknown>
 @get external requiredDuration: asset => float = "duration"
 // A browser File is also a Blob; keep its original value for media reads.
 @get external blobFile: asset => Nullable.t<BrowserMedia.blob> = "file"
+@get external requiredBlobFile: asset => BrowserMedia.blob = "file"
+
+type result
+@get external assets: result => Nullable.t<array<asset>> = "assets"
+type preferredMode = [#automatic | #compatible | #current]
+type videoExportPreset
+
+@module("expo-image-picker") @scope("UIImagePickerPreferredAssetRepresentationMode")
+external automaticMode: preferredMode = "Automatic"
+
+@module("expo-image-picker") @scope("VideoExportPreset")
+external passthroughPreset: videoExportPreset = "Passthrough"
+
+type libraryOptions = {
+  exif: bool,
+  mediaTypes: array<[#images | #videos]>,
+  quality: float,
+  allowsMultipleSelection: bool,
+  legacy: bool,
+  base64: bool,
+  selectionLimit: option<float>,
+  shouldDownloadFromNetwork: bool,
+  preferredAssetRepresentationMode: preferredMode,
+  videoExportPreset: videoExportPreset,
+  videoMaxDuration: float,
+}
+
+@module("expo-image-picker")
+external launchImageLibrary: libraryOptions => promise<result> = "launchImageLibraryAsync"
+
+// The public options object can contain additional fields and getters; the
+// original native spread is preserved instead of rebuilding known properties.
+@module("expo-image-picker")
+external launchImageLibraryOpen: dict<unknown> => promise<result> = "launchImageLibraryAsync"

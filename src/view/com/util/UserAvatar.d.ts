@@ -1,7 +1,7 @@
-import type {ImageStyle, StyleProp, ViewStyle} from 'react-native'
-import type {ModerationUI} from '@bsky/sdk/moderation'
+import {type ImageStyle, type StyleProp, type ViewStyle} from 'react-native'
+import {type ModerationUI} from '@bsky/sdk/moderation'
 
-import type {PickerImage} from '#/lib/media/picker.shared'
+import {type PickerImage} from '#/lib/media/pickerShared'
 import type * as bsky from '#/types/bsky'
 export type UserAvatarType = 'user' | 'algo' | 'list' | 'labeler'
 
