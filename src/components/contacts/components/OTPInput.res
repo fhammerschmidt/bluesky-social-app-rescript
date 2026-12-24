@@ -42,9 +42,8 @@ let \"OTPInput" = React.component((
       }
     }
   }
-  let onSelectionChange = React.useCallback0((
-    evt: Bindings.NativeTextInput.NumericCode.selectionEvent,
-  ) => setSelection(evt.nativeEvent.selection))
+  let onSelectionChange = (evt: Bindings.NativeTextInput.NumericCode.selectionEvent) =>
+    setSelection(evt.nativeEvent.selection)
   let bg = RescriptUi.bgContrast50(t.atoms)
   <Bindings.NativePressable
     accessibilityLabel={l(Lingui.msgTag`Focus code input`)}
