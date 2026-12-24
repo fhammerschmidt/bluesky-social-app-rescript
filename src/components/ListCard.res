@@ -25,9 +25,6 @@ let createProfileListHref = ({list}: hrefProps) => {
   `/profile/${handleOrDid}/lists/${uri->RescriptAtproto.AtUri.rkey}`
 }
 
-@module("#/state/queries/feed")
-external precacheList: (Bindings.ReactQuery.client, Graph.listView) => unit = "precacheList"
-
 // Link accepts the original open LinkProps (including children as a render
 // callback and enumerable symbol props); retain native object-rest semantics.
 @get external linkView: dict<unknown> => Graph.listView = "view"
@@ -40,7 +37,7 @@ let \"Link" = React.component(props => {
   let queryClient = Bindings.ReactQuery.useQueryClient()
   let href = React.useMemo1(() => createProfileListHref({list: view}), [view])
   React.useEffect2(() => {
-    precacheList(queryClient, view)
+    FeedSourceInfo.precacheList(queryClient, view)
     None
   }, (view, queryClient))
   React.jsx(

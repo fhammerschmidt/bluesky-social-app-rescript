@@ -18,7 +18,7 @@ import {getRootNavigation, getTabState, TabState} from '#/lib/routes/helpers'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {listenSoftReset} from '#/state/events'
 import {useSetHomeBadge} from '#/state/home-badge'
-import {type FeedSourceInfo} from '#/state/queries/feed'
+import {type FeedSourceInfo} from '#/state/queries/feedQueries'
 import {
   type FeedDescriptor,
   type FeedParams,

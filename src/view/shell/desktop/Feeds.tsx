@@ -10,7 +10,7 @@ import {emitSoftReset} from '#/state/events'
 import {
   type SavedFeedSourceInfo,
   usePinnedFeedsInfos,
-} from '#/state/queries/feed'
+} from '#/state/queries/feedQueries'
 import {useSelectedFeed, useSetSelectedFeed} from '#/state/shell/selected-feed'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'

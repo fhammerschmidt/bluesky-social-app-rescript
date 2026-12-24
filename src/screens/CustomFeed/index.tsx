@@ -15,7 +15,7 @@ import {listenSoftReset} from '#/state/events'
 import {
   type FeedSourceFeedInfo,
   useFeedSourceInfoQuery,
-} from '#/state/queries/feed'
+} from '#/state/queries/feedQueries'
 import {type FeedDescriptor, type FeedParams} from '#/state/queries/post-feed'
 import {RQKEY as FEED_RQKEY} from '#/state/queries/post-feed'
 import {

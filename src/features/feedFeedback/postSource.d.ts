@@ -1,4 +1,4 @@
-import {type FeedSourceInfo} from '#/state/queries/feed'
+import {type FeedSourceInfo} from '#/state/queries/feedQueries'
 import {type FeedItem} from '#/features/feedFeedback'
 import {type app} from '#/lexicons'
 

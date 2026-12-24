@@ -85,3 +85,9 @@ external useEmptyProfileState: unit => (option<view>, view => unit) = "useState"
 @get external listCreatorProfile: RescriptAtproto.Graph.listView => view = "creator"
 
 @get external feedCreatorProfile: RescriptAtproto.FeedView.t => view = "creator"
+
+@module("@bsky/sdk/moderation")
+external moderateFeedGenerator: (RescriptAtproto.FeedView.t, Nullable.t<options>) => decision =
+  "moderateFeedGenerator"
+
+@get external filter: ui => bool = "filter"

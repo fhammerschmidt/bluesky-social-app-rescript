@@ -72,7 +72,7 @@ import {
   usePostShadow,
 } from '#/state/cache/post-shadow'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
-import {useFeedInfo} from '#/state/queries/feed'
+import {useFeedInfo} from '#/state/queries/feedQueries'
 import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {
   type FeedPostSliceItem,

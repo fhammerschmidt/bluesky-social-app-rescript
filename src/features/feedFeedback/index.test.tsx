@@ -7,7 +7,7 @@ import {
   STAGING_DEFAULT_FEED,
   TRENDING_DID,
 } from '#/lib/constants'
-import {type FeedSourceFeedInfo} from '#/state/queries/feed'
+import {type FeedSourceFeedInfo} from '#/state/queries/feedQueries'
 import {type FeedPostSliceItem} from '#/state/queries/post-feed'
 import {getItemsForFeedback} from '#/view/com/posts/PostFeed'
 import {
@@ -51,7 +51,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 // Only used by onItemSeen, and importing it pulls in the whole feed list.
 jest.mock('#/view/com/posts/PostFeed', () => ({getItemsForFeedback: jest.fn()}))
 // The real module imports Reanimated, which needs its native half.
-jest.mock('#/state/queries/feed', () => ({
+jest.mock('#/state/queries/feedQueries', () => ({
   isFeedSourceFeedInfo: (feed: {type: string}) => feed.type === 'feed',
 }))
 

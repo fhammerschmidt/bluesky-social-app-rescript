@@ -17,10 +17,6 @@ let createProfileFeedHref = ({feed}: hrefProps) => {
   `/profile/${handleOrDid}/feed/${uri->RescriptAtproto.AtUri.rkey}`
 }
 
-@module("#/state/queries/feed")
-external precacheFeed: (Bindings.ReactQuery.client, FeedView.t) => unit =
-  "precacheFeedFromGeneratorView"
-
 @get external linkView: dict<unknown> => FeedView.t = "view"
 @get external linkChildren: dict<unknown> => unknown = "children"
 
@@ -31,7 +27,7 @@ let \"Link" = React.component(props => {
   let queryClient = Bindings.ReactQuery.useQueryClient()
   let href = React.useMemo1(() => createProfileFeedHref({feed: view}), [view])
   React.useEffect2(() => {
-    precacheFeed(queryClient, view)
+    FeedSourceInfo.precacheFeedFromGeneratorView(queryClient, view)
     None
   }, (view, queryClient))
   React.jsx(

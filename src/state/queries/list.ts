@@ -15,7 +15,7 @@ import {type ImageMeta} from '#/state/gallery'
 import {STALE} from '#/state/queries'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {app, com} from '#/lexicons'
-import {FEED_INFO_RQKEY_ROOT} from './feed'
+import {FEED_INFO_RQKEY_ROOT} from './feedQueries'
 import {invalidate as invalidateMyLists} from './my-lists'
 import {RQKEY as PROFILE_LISTS_RQKEY} from './profile-lists'
 

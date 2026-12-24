@@ -34,3 +34,5 @@ let errorMessage = reason =>
 external all3OptionalNullable: (
   (option<promise<'a>>, option<promise<Nullable.t<'b>>>, option<promise<'c>>)
 ) => promise<(Nullable.t<'a>, Nullable.t<'b>, Nullable.t<'c>)> = "all"
+
+@val @scope("Promise") external allSettled: array<promise<'a>> => promise<unknown> = "allSettled"

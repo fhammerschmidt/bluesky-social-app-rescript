@@ -55,7 +55,7 @@ jest.mock('#/state/queries/profile', () => ({
     return mockProfilesQuery
   },
 }))
-jest.mock('#/state/queries/feed', () => ({
+jest.mock('#/state/queries/feedSourceInfo', () => ({
   useFeedSourceInfoQuery: (options: unknown) => {
     mockCalls.push(options)
     return mockFeedQuery

@@ -2,7 +2,7 @@ import {type JSX} from 'react'
 import {type StyleProp, type ViewStyle} from 'react-native'
 import {type $Typed} from '@atproto/lex'
 
-import {type FeedSourceInfo} from '#/state/queries/feed'
+import {type FeedSourceInfo} from '#/state/queries/feedQueries'
 import {type app} from '#/lexicons'
 
 type FeedSourceCardProps = {
