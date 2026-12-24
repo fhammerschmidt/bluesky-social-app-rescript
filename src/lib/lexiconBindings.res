@@ -112,3 +112,22 @@ external externalStatusEmbed: schema<externalStatusEmbed> = "main"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external externalStatusEmbedView: schema<externalStatusEmbed> = "view"
+
+type shareExternalView = {@as("external") externalData: Bindings.PostModeration.externalView}
+type quoteEnvelope = {record: unknown}
+type quoteWithMedia = {record: quoteEnvelope, media: unknown}
+type quotedRecord
+@get external quoteValue: quotedRecord => unknown = "value"
+@get @return(nullable) external quoteEmbeds: quotedRecord => option<array<unknown>> = "embeds"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external shareExternalView: schema<shareExternalView> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "record"))
+external quoteEnvelope: schema<quoteEnvelope> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "recordWithMedia"))
+external quoteWithMedia: schema<quoteWithMedia> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "record"))
+external quotedRecord: schema<quotedRecord> = "viewRecord"
