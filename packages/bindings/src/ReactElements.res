@@ -37,3 +37,6 @@ module RenderChild: {
 
 // An explicit false React child is equivalent to the original JSX && case.
 @val external falseNode: React.element = "false"
+
+@module("react")
+external createElement: (React.component<'props>, 'props) => React.element = "createElement"
