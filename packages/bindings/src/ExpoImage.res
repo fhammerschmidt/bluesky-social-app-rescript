@@ -150,3 +150,16 @@ module CoverString = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module Favicon = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    style: NativeStyle.t,
+    accessibilityIgnoresInvertColors: bool,
+    onError: unit => unit,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

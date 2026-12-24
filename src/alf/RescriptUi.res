@@ -343,3 +343,11 @@ module Toast = {
 @module("#/alf") @scope("atoms") external italic: Style.t = "italic"
 @module("#/alf") @scope(("atoms", "rounded_md")) external roundedMdRadius: float = "borderRadius"
 @module("#/alf") @scope(("tokens", "space")) external spaceLg: float = "lg"
+
+@get external positive600: palette => string = "positive_600"
+@get external positive400: palette => string = "positive_400"
+@get external positive700: palette => string = "positive_700"
+@get external positive300: palette => string = "positive_300"
+@get external positive25: palette => string = "positive_25"
+@get external positive100: palette => string = "positive_100"
+@module("#/alf") external flattenToCSS: array<Style.t> => JsxDOMStyle.t = "flattenToCSS"
