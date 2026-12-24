@@ -56,3 +56,6 @@ module AccessibleString = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+@module("expo-image") @scope("Image")
+external clearDiskCache: unit => promise<bool> = "clearDiskCache"

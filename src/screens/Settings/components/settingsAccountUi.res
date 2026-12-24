@@ -16,7 +16,7 @@ type profileQuery = {data: Nullable.t<Bindings.ProfileModeration.view>}
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
 
-type passwordQuery = {data: Nullable.t<array<unknown>>}
+type passwordQuery = {data: Nullable.t<array<RescriptAtproto.AppPasswords.t>>, error: unknown}
 
 @module("#/state/queries/app-passwords")
 external useAppPasswordsQuery: unit => passwordQuery = "useAppPasswordsQuery"

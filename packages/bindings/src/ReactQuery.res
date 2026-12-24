@@ -54,3 +54,12 @@ external useNullableQueryWithRefetch: nullableQueryOptions<'data> => refetchResu
   "useQuery"
 
 @send external setQueryData: (client, array<string>, 'data) => Nullable.t<'data> = "setQueryData"
+
+type simpleActionOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onSuccess: 'result => unit,
+}
+
+@module("@tanstack/react-query")
+external useSimpleActionMutation: simpleActionOptions<'result> => actionMutationResult =
+  "useMutation"

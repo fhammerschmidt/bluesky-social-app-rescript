@@ -6,3 +6,5 @@ external toUnknown: 'a => unknown = "%identity"
 
 // Unlike global isFinite, Number.isFinite never coerces non-number values.
 @val @scope("Number") external isFiniteNumber: float => bool = "isFinite"
+
+@val external toString: 'a => string = "String"
