@@ -18,13 +18,6 @@ type query = {
 @module("#/state/queries/list-members")
 external useListMembersQuery: string => query = "useListMembersQuery"
 
-module EditMembership = {
-  type props = {control: BadgeUi.dialogControl, profile: option<Bindings.ProfileModeration.view>}
-
-  @module("#/components/dialogs/lists/UserAddRemoveListsDialog")
-  external make: React.component<props> = "UserAddRemoveListsDialog"
-}
-
 module ErrorMessage = {
   type props = {message: string, onPressTryAgain: option<unit => unit>}
 

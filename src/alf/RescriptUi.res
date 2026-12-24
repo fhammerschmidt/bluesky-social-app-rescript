@@ -13,6 +13,7 @@ type themeAtoms = {
   bg_contrast_100: colorAtom,
   bg: colorAtom,
   border_contrast_low: colorAtom,
+  border_contrast_medium: colorAtom,
 }
 
 type palette = {

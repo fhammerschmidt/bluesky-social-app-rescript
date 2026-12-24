@@ -170,12 +170,14 @@ jest.mock('#/view/com/util/LoadingPlaceholder', () => {
     ProfileCardFeed$make: component,
   }
 })
-jest.mock('#/components/dialogs/lists/UserAddRemoveListsDialog', () => ({
-  UserAddRemoveListsDialog: (p: Parameters<typeof mockDialog>[0]) => {
+jest.mock('#/components/dialogs/lists/UserAddRemoveListsDialog', () => {
+  const component = (p: Parameters<typeof mockDialog>[0]) => {
+    'use no memo'
     mockDialog(p)
     return null
-  },
-}))
+  }
+  return {UserAddRemoveListsDialog: component, make: component}
+})
 
 const lastList = () => mockList.mock.lastCall![0]
 const onScroll = jest.fn()
