@@ -24,11 +24,11 @@ import {Header} from '#/components/Layout'
 import * as ProfileCard from '#/components/ProfileCard'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
-import {shouldUseProfileLightStatusBar} from './layout'
 import {
   HeaderLabelerButtons,
   ProfileHeaderLabeler,
 } from './ProfileHeaderLabeler'
+import {shouldUseProfileLightStatusBar} from './profileHeaderLayout'
 import {
   HeaderStandardButtons,
   ProfileHeaderStandard,

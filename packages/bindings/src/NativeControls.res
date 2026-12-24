@@ -77,3 +77,8 @@ module SimpleTouchable = {
 // Pass native Pressable through an app component's PressableComponent prop.
 type pressableComponent
 @module("react-native") external pressableComponent: pressableComponent = "Pressable"
+
+module Spinner = {
+  type props = {size: [#large], color: string, animating: bool, hidesWhenStopped: bool}
+  @module("react-native") external make: React.component<props> = "ActivityIndicator"
+}
