@@ -43,9 +43,11 @@ module Empty = {
     let errorDialogControl = BadgeUi.useDialogControl()
     let requireEmailVerification = ChatCreationUi.useRequireEmailVerification()
     let (isGenerating, setIsGenerating) = Bindings.ReactState.useBoolState(false)
-    let {mutate: generateStarterPack} = ProfileStarterPacksUi.useGenerateStarterPackMutation({
+    let {mutate: generateStarterPack} = GenerateStarterPack.useGenerateStarterPackMutation({
       onSuccess: ({uri}) => {
-        switch StarterPack.parseStarterPackUri(Nullable.make(uri)) {
+        switch StarterPack.parseStarterPackUri(
+          Nullable.make(RescriptAtproto.AtUri.uriStringToString(uri)),
+        ) {
         | Null.Value(parsed) => navigation->Bindings.ReactNavigation.push("StarterPack", parsed)
         | _ => ()
         }
@@ -257,7 +259,7 @@ let \"ProfileStarterPacks" = React.component((
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = ProfileStarterPacksUi.useActorStarterPacksQuery({did, enabled})
+  } = ActorStarterPacksQueries.useActorStarterPacksQuery({did: Some(did), enabled})
   let {isTabletOrDesktop} = ProfileStarterPacksUi.useWebMediaQueries()
   let items = switch data {
   | Nullable.Value(data) => Some(data.pages->Array.flatMap(page => page.starterPacks))

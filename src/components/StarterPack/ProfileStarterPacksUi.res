@@ -1,21 +1,6 @@
 module Style = Bindings.NativeStyle
 
 type pack = StarterPackCardUi.pack
-type page = {starterPacks: array<pack>}
-type data = {pages: array<page>}
-type queryOptions = {did: string, enabled: option<bool>}
-
-type query = {
-  data: Nullable.t<data>,
-  refetch: unit => promise<unknown>,
-  isError: bool,
-  hasNextPage: bool,
-  isFetchingNextPage: bool,
-  fetchNextPage: unit => promise<unknown>,
-}
-
-@module("#/state/queries/actor-starter-packs")
-external useActorStarterPacksQuery: queryOptions => query = "useActorStarterPacksQuery"
 
 @module("#/lib/hooks/useBottomBarOffset")
 external useBottomBarOffset: float => float = "useBottomBarOffset"
@@ -24,14 +9,6 @@ type media = {isTabletOrDesktop: bool}
 
 @module("#/lib/hooks/useWebMediaQueries")
 external useWebMediaQueries: unit => media = "useWebMediaQueries"
-
-type createdPack = {uri: string, cid: string}
-type generateOptions = {onSuccess: createdPack => unit, onError: JsError.t => unit}
-type generation = {mutate: unit => unit}
-
-@module("#/lib/generate-starterpack")
-external useGenerateStarterPackMutation: generateOptions => generation =
-  "useGenerateStarterPackMutation"
 
 module EmptyState = {
   type props = {

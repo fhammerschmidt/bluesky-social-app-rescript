@@ -141,13 +141,13 @@ jest.mock('#/lib/hooks/useRequireEmailVerification', () => ({
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
 }))
-jest.mock('#/state/queries/actor-starter-packs', () => ({
+jest.mock('#/state/queries/actorStarterPacksQueries', () => ({
   useActorStarterPacksQuery: (p: P) => {
     mockQueryCall(p)
     return mockQuery
   },
 }))
-jest.mock('#/lib/generate-starterpack', () => ({
+jest.mock('#/lib/generateStarterPack', () => ({
   useGenerateStarterPackMutation: (p: Parameters<typeof mockGeneration>[0]) =>
     mockGeneration(p),
 }))

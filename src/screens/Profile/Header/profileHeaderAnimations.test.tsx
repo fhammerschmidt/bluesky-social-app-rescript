@@ -49,7 +49,7 @@ jest.mock('#/env', () => ({
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_target, key) => ({[String(key)]: true})}),
 }))
-jest.mock('#/state/queries/actor-starter-packs', () => ({
+jest.mock('#/state/queries/actorStarterPacksQueries', () => ({
   RQKEY_ROOT: 'actor-starter-packs',
 }))
 jest.mock('#/state/queries/post-feed', () => ({RQKEY_ROOT: 'post-feed'}))

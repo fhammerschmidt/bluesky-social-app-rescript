@@ -3,7 +3,6 @@ module Style = Bindings.NativeStyle
 
 let animatedBlurView = Animated.createAnimatedComponent(Bindings.ExpoBlur.make)
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/state/queries/actor-starter-packs") external starterpackKey: string = "RQKEY_ROOT"
 @module("#/state/queries/post-feed") external feedKey: string = "RQKEY_ROOT"
 
 let useIsProfileFetching = () =>
@@ -11,7 +10,7 @@ let useIsProfileFetching = () =>
     Bindings.ReactQuery.useIsFetching({queryKey: [feedKey]}),
     Bindings.ReactQuery.useIsFetching({queryKey: [ProfileFeedgensQueries.\"RQKEY_ROOT"]}),
     Bindings.ReactQuery.useIsFetching({queryKey: [ProfileListsQueries.\"RQKEY_ROOT"]}),
-    Bindings.ReactQuery.useIsFetching({queryKey: [starterpackKey]}),
+    Bindings.ReactQuery.useIsFetching({queryKey: [ActorStarterPacksQueries.\"RQKEY_ROOT"]}),
   ]->Array.some(Bindings.JsValue.isTruthy)
 
 // Keep true for at least delay ms before returning to false.
