@@ -10,7 +10,7 @@ import {
   saveToDevice,
   shareImageModal,
 } from '../../src/lib/media/manip'
-import {getResizedDimensions} from '../../src/lib/media/util'
+import {getResizedDimensions} from '../../src/lib/media/mediaUtil.res.js'
 import {logger} from '../../src/logger'
 
 jest.mock('expo-sharing', () => ({
