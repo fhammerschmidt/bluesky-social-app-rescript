@@ -1,4 +1,4 @@
-import {Asset, requestPermissionsAsync} from '#/lib/media/media-library'
+import {Asset, requestPermissionsAsync} from '#/lib/media/mediaLibrary'
 
 // Retain the single native async permission/catch boundary until ReScript can
 // preserve arbitrary raw JavaScript exceptions. The caller adopts this exact

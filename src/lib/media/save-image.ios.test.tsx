@@ -3,7 +3,7 @@ import {setupI18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {renderHook} from '@testing-library/react-native'
 
-import {requestPermissionsAsync} from '#/lib/media/media-library'
+import {requestPermissionsAsync} from '#/lib/media/mediaLibrary'
 import * as Toast from '#/components/Toast'
 import {saveImageToMediaLibrary} from './manip'
 import {useSaveImageToMediaLibrary} from './save-image.ios'
@@ -12,7 +12,7 @@ jest.mock('expo', () => ({
   PermissionStatus: {GRANTED: 'granted', DENIED: 'denied'},
 }))
 jest.mock('#/env', () => ({IS_NATIVE: true}))
-jest.mock('#/lib/media/media-library', () => ({
+jest.mock('#/lib/media/mediaLibrary', () => ({
   requestPermissionsAsync: jest.fn(),
 }))
 jest.mock('./manip', () => ({saveImageToMediaLibrary: jest.fn()}))

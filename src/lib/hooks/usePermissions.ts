@@ -1,7 +1,7 @@
 import {Linking} from 'react-native'
 import {useCameraPermissions as useExpoCameraPermissions} from 'expo-camera'
 
-import {usePermissions as useMediaLibraryPermissions} from '#/lib/media/media-library'
+import {usePermissions as useMediaLibraryPermissions} from '#/lib/media/mediaLibrary'
 import {Alert} from '#/view/com/util/Alert'
 import {IS_WEB} from '#/env'
 

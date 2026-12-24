@@ -1,6 +1,6 @@
 import {useLingui} from '@lingui/react/macro'
 
-import {requestPermissionsAsync} from '#/lib/media/media-library'
+import {requestPermissionsAsync} from '#/lib/media/mediaLibrary'
 import * as Toast from '#/components/Toast'
 import {IS_NATIVE} from '#/env'
 import {saveImageToMediaLibrary} from './manip'

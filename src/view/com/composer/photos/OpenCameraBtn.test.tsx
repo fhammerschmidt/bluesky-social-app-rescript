@@ -4,7 +4,7 @@ import {I18nProvider} from '@lingui/react'
 import {fireEvent, render, waitFor} from '@testing-library/react-native'
 
 import {useCameraPermission} from '#/lib/hooks/usePermissions'
-import {Asset, usePermissions} from '#/lib/media/media-library'
+import {Asset, usePermissions} from '#/lib/media/mediaLibrary'
 import {openCamera} from '#/lib/media/picker'
 import {logger} from '#/logger'
 import {createComposerImage} from '#/state/gallery'
@@ -22,7 +22,7 @@ jest.mock('#/env', () => ({
 jest.mock('#/lib/hooks/usePermissions', () => ({
   useCameraPermission: jest.fn(),
 }))
-jest.mock('#/lib/media/media-library', () => ({
+jest.mock('#/lib/media/mediaLibrary', () => ({
   Asset: {create: jest.fn()},
   usePermissions: jest.fn(),
 }))

@@ -11,7 +11,7 @@ import {InstagramStory} from '@bsky.app/expo-bluesky-swiss-army'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {HITSLOP_10} from '#/lib/constants'
-import {Asset, requestPermissionsAsync} from '#/lib/media/media-library'
+import {Asset, requestPermissionsAsync} from '#/lib/media/mediaLibrary'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
