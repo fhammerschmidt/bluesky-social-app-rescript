@@ -10,3 +10,5 @@ let \"InviteFriendsDialog" = React.component(({control, ?onClose}: InviteFriends
     <DialogInner control />
   </InviteFriendsUi.DialogOuter>
 )
+
+let make = \"InviteFriendsDialog"

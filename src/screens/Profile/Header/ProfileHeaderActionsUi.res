@@ -49,3 +49,39 @@ module Description = {
 
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
+
+@module("#/env") external isNative: bool = "IS_NATIVE"
+
+type session = {hasSession: bool, currentAccount?: BadgeUi.account}
+@module("#/state/session") external useSession: unit => session = "useSession"
+
+type haptics = {tap: unit => unit, confirm: unit => unit}
+@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+
+@module("#/state/session")
+external useRequireAuth: unit => (unit => promise<unit>) => unit = "useRequireAuth"
+
+@module("#/state/queries/profile")
+external useProfileFollowMutationQueue: (
+  Profile.view,
+  [#ProfileHeader],
+) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
+
+module EditProfileDialog = {
+  type props = {profile: Profile.view, control: BadgeUi.dialogControl}
+
+  @module("#/screens/Profile/Header/EditProfileDialog")
+  external make: React.component<props> = "EditProfileDialog"
+}
+
+module SubscribeProfileButton = {
+  type props = {profile: Profile.view, moderationOpts: Profile.options, disableHint: option<bool>}
+
+  @module("#/components/activity-notifications/SubscribeProfileButton")
+  external make: React.component<props> = "SubscribeProfileButton"
+}
+
+module ProfileMenu = {
+  type props = {profile: Profile.view}
+  @module("#/view/com/profile/ProfileMenu") external make: React.component<props> = "ProfileMenu"
+}

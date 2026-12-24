@@ -148,3 +148,20 @@ module SmallStyledButton = {
 
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
+
+// Small buttons with the existing optional shape/hit target and disabled props.
+module SmallActionButton = {
+  type props = {
+    testID: string,
+    size: [#small],
+    color: [#secondary | #primary],
+    label: string,
+    onPress: unit => unit,
+    shape?: [#round],
+    hitSlop?: Ui.hitSlop,
+    disabled?: bool,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}

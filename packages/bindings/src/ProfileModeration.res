@@ -52,3 +52,11 @@ type knownFollowers
 @get external knownFollowers: viewer => Nullable.t<knownFollowers> = "knownFollowers"
 type blockingList
 @get external blockingByList: viewer => Nullable.t<blockingList> = "blockingByList"
+
+type subscription
+
+@get
+external associatedActivitySubscription: associated => Nullable.t<subscription> =
+  "activitySubscription"
+
+@get external allowSubscriptions: subscription => Nullable.t<string> = "allowSubscriptions"

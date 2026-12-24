@@ -149,3 +149,5 @@ let \"MessageProfileButton" = (props: props) => {
 }
 
 let \"MessageProfileButton" = React.component(\"MessageProfileButton")
+
+let make = \"MessageProfileButton"
