@@ -46,3 +46,11 @@ external trailingPunctuationRegex: RegExp.t = "TRAILING_PUNCTUATION_REGEX"
 // A concrete SDK instance cannot be mistaken for a function-valued updater.
 @module("react")
 external useLazyState: (unit => t) => (t, t => unit) = "useState"
+
+@get
+external feedDescriptionFacets: RescriptAtproto.FeedView.t => Nullable.t<array<facet>> =
+  "descriptionFacets"
+
+@get
+external listDescriptionFacets: RescriptAtproto.Graph.listView => Nullable.t<array<facet>> =
+  "descriptionFacets"

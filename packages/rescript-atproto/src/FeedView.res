@@ -9,3 +9,9 @@ type creator
 @get external creator: t => creator = "creator"
 @get external creatorHandle: creator => string = "handle"
 @get external creatorDid: creator => string = "did"
+
+@get external cid: t => string = "cid"
+@get external acceptsInteractions: t => Nullable.t<bool> = "acceptsInteractions"
+@get external contentMode: t => Nullable.t<string> = "contentMode"
+type viewer = {like: Nullable.t<string>}
+@get external viewer: t => Nullable.t<viewer> = "viewer"

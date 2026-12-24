@@ -131,3 +131,6 @@ external quoteWithMedia: schema<quoteWithMedia> = "view"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "record"))
 external quotedRecord: schema<quotedRecord> = "viewRecord"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external generatorView: schema<RescriptAtproto.FeedView.t> = "generatorView"
