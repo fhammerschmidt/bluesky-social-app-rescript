@@ -187,7 +187,7 @@ let useActorStatus = actor => {
 
 type linkMeta = {url: string}
 
-@module("#/lib/link-meta/link-meta")
+@module("#/lib/link-meta/linkMeta")
 external getLinkMeta: string => promise<linkMeta> = "getLinkMeta"
 
 let useLiveLinkMetaQuery = url => {

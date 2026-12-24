@@ -4,7 +4,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query'
 
-import {type LinkMeta} from '#/lib/link-meta/link-meta'
+import {type LinkMeta} from '#/lib/link-meta/linkMeta'
 import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 

@@ -5,7 +5,7 @@ type metaView = {@as("external") external_: Nullable.t<metaTitle>}
 type linkMeta = {error?: string, title?: string, view: Nullable.t<metaView>}
 type uploadedIcon = {icon: RescriptAtproto.BlobRef.t, previewUrl: string}
 
-@module("#/lib/link-meta/link-meta")
+@module("#/lib/link-meta/linkMeta")
 external getLinkMeta: (string, float) => promise<linkMeta> = "getLinkMeta"
 
 @module("#/features/profileLinks/state")

@@ -48,3 +48,6 @@ external assimilatedAsync: (unit => promise<promise<'a>>) => unit => promise<'a>
 // that is assimilated by a native async function.
 @instanceOf("Promise")
 type nativePromise<'a>
+
+// Invoke the Error instance method (not JavaScript String coercion).
+@send external errorToString: JsError.t => string = "toString"

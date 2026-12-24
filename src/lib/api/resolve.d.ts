@@ -1,6 +1,6 @@
 import {type Client} from '@atproto/lex'
 
-import {type LinkMeta} from '#/lib/link-meta/link-meta'
+import {type LinkMeta} from '#/lib/link-meta/linkMeta'
 import {type ComposerImage} from '#/state/gallery'
 import {type ChatInvitePreview} from '#/state/queries/join-links'
 import {type Gif} from '#/features/gifPicker/types'
