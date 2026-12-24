@@ -31,6 +31,7 @@ module DialogScrollableInner = {
 
 module DialogButton = {
   type props = {
+    testID?: string,
     label: string,
     onPress: unit => unit,
     color: [#primary | #secondary],
@@ -63,3 +64,71 @@ module RenderBadgeButton = {
 type boolUpdate = Value(bool) | Update(bool => bool)
 
 @module("react") external useBoolState: bool => (bool, boolUpdate => unit) = "useState"
+
+module DialogAlignedOuter = {
+  type webOptions = {alignCenter: bool}
+
+  type props = {
+    control: dialogControl,
+    webOptions: webOptions,
+    nativeOptions: DialogOuter.nativeOptions,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "Outer"
+}
+
+module RoundCloseButton = {
+  type props = {
+    label: string,
+    size: [#small],
+    shape: [#round],
+    color: [#secondary],
+    onPress: unit => unit,
+    style: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module CheckboxPill = {
+  type props = {
+    role: [#checkbox],
+    @as("aria-checked") checked: bool,
+    label: string,
+    size: [#small],
+    color: [#secondary_inverted | #secondary],
+    style: option<Style.t>,
+    onPress: unit => unit,
+    testID: string,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module SizedButtonIcon = {
+  type props = {icon: TEMPLATE.icon, size?: [#xs]}
+  @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
+}
+
+module StyledButtonText = {
+  type props = {style: Style.t, children: React.element}
+  @module("#/components/Button") external make: React.component<props> = "ButtonText"
+}
+
+module SaveButton = {
+  type props = {
+    testID: string,
+    label: string,
+    onPress: unit => unit,
+    disabled: bool,
+    size: [#large],
+    color: [#primary],
+    style: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}

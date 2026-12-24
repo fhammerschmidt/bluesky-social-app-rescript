@@ -356,3 +356,8 @@ module Toast = {
 @module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"
 
 @get external contrast600: palette => string = "contrast_600"
+
+@module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
+@module("#/alf") @scope(("tokens", "space")) external spaceXl: float = "xl"
+@module("#/alf") @scope(("tokens", "space")) external space2xl: float = "_2xl"
+@get external negative400: palette => string = "negative_400"

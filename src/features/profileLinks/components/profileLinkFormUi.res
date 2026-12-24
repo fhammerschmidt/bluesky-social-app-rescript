@@ -12,9 +12,6 @@ external getLinkMeta: (string, float) => promise<linkMeta> = "getLinkMeta"
 external useUploadLinkIcon: unit => string => promise<Nullable.t<uploadedIcon>> =
   "useUploadLinkIcon"
 
-@module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
-@module("#/alf") @scope(("tokens", "space")) external spaceXl: float = "xl"
-@module("#/alf") @scope(("tokens", "space")) external space2xl: float = "_2xl"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 
 @module("#/components/Link")
@@ -31,63 +28,6 @@ external savedLink: (
   ~uri: string=?,
   unit,
 ) => ProfileLinkTypes.profileLink = ""
-
-module Outer = {
-  type webOptions = {alignCenter: bool}
-
-  type props = {
-    control: BadgeUi.dialogControl,
-    webOptions: webOptions,
-    nativeOptions: BadgeUi.DialogOuter.nativeOptions,
-    children: React.element,
-  }
-
-  @module("#/components/Dialog") external make: React.component<props> = "Outer"
-}
-
-module FieldRoot = {
-  type props = {isInvalid?: bool, children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "Root"
-}
-
-module Input = {
-  type props = {
-    testID: string,
-    label: string,
-    placeholder: string,
-    value: string,
-    onChangeText: string => unit,
-    autoFocus?: bool,
-    autoCapitalize: [#none | #words],
-    autoCorrect?: bool,
-    autoComplete?: [#url],
-    keyboardType?: [#url],
-    returnKeyType: [#done],
-    onSubmitEditing: unit => unit,
-    maxLength?: int,
-  }
-
-  @module("#/components/Dialog") external make: React.component<props> = "Input"
-}
-
-module SuffixText = {
-  type props = {label: string, style: Style.t, children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "SuffixText"
-}
-
-module CancelButton = {
-  type props = {
-    label: string,
-    size: [#small],
-    shape: [#round],
-    color: [#secondary],
-    onPress: unit => unit,
-    style: Style.t,
-    children: React.element,
-  }
-
-  @module("#/components/Button") external make: React.component<props> = "Button"
-}
 
 module SaveButton = {
   type props = {
