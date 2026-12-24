@@ -44,3 +44,32 @@ module Custom = {
 
   @module("react-native-qrcode-styled") external make: React.component<props> = "default"
 }
+
+// The styled QR library also accepts four corner radii and a simple,
+// unshaded eye configuration without a gradient.
+module Rounded = {
+  type outerEye = {borderRadius: array<float>, color: string}
+  type innerEyes = {borderRadius: float}
+  type area = {x: float, y: float, width: float, height: float}
+
+  type logo = {
+    href: href,
+    onChange?: Nullable.t<area> => unit,
+    padding: float,
+    scale?: float,
+    hidePieces: bool,
+  }
+
+  type props = {
+    data: string,
+    style: NativeStyle.t,
+    pieceSize: float,
+    padding: float,
+    pieceBorderRadius: float,
+    outerEyesOptions: eyes<outerEye>,
+    innerEyesOptions: innerEyes,
+    logo: logo,
+  }
+
+  @module("react-native-qrcode-styled") external make: React.component<props> = "default"
+}
