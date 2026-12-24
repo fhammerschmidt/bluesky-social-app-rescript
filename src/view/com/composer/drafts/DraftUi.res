@@ -90,7 +90,7 @@ module Prompt = {
   }
 
   module Action = {
-    type props = {cta: string, onPress: unit => unit, color: [#primary | #negative_subtle]}
+    type props = {cta: string, onPress: unit => unit, color?: [#primary | #negative_subtle]}
     @module("#/components/Prompt") external make: React.component<props> = "Action"
   }
 
