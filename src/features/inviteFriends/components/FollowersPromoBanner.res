@@ -104,3 +104,5 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
     </Bindings.NativeView>
   </Bindings.NativeView>
 })
+
+let make = \"FollowersPromoBanner"

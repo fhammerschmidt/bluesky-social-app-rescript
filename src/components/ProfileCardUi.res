@@ -32,7 +32,7 @@ module UserAvatar = {
 }
 
 module WithFollowButton = {
-  type props = {profile: Profile.view, noBorder: bool}
+  type props = {profile: Profile.view, noBorder: bool, position?: int, contextProfileDid?: string}
 
   @module("#/view/com/profile/ProfileCard")
   external make: React.component<props> = "ProfileCardWithFollowBtn"

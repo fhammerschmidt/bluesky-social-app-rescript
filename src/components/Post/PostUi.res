@@ -54,3 +54,6 @@ type profileQuery = {data: Nullable.t<Profile.view>}
 
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
+
+@get external followSortEnable: features => string = "FollowSortEnable"
+@get external importContactsSettingsDisable: features => string = "ImportContactsSettingsDisable"

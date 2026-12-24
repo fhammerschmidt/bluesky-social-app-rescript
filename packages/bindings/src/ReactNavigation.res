@@ -28,3 +28,7 @@ type action
 
 type state
 @send external getState: navigation => state = "getState"
+
+@send external navigate: (navigation, string) => unit = "navigate"
+@send external navigateWithParams: (navigation, string, 'params) => unit = "navigate"
+@send external popToTop: navigation => unit = "popToTop"

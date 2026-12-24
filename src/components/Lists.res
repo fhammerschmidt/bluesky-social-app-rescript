@@ -12,8 +12,15 @@ type breakpoints = {gtMobile: bool, gtTablet: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
 @module("#/lib/strings/errors") external cleanError: string => string = "cleanError"
 type retry = unit => promise<unknown>
-type emptyStateIcon
-type emptyStateButton
+type emptyStateIcon = TEMPLATE.icon
+
+type emptyStateButton = {
+  label: string,
+  text: string,
+  color: [#secondary | #primary],
+  size: [#small | #tiny],
+  onPress: unit => unit,
+}
 
 module RetryButton = {
   type props = {
