@@ -56,3 +56,10 @@ let omitOwnEnumerable = (source, excluded) => {
 @val @scope("Reflect") external deleteProperty: ('a, string) => bool = "deleteProperty"
 
 @val @scope("JSON") external parseUnknown: string => unknown = "parse"
+
+// A constructor obtained from a dynamically imported namespace. Reflect uses
+// the same native new target and prototype, without eagerly importing it.
+type constructor<'input, 'result>
+
+@val @scope("Reflect")
+external construct: (constructor<'input, 'result>, array<'input>) => 'result = "construct"

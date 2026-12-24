@@ -1,9 +1,4 @@
 import {type ImagePickerAsset} from 'expo-image-picker'
-import {
-  type AudioCodec,
-  type Input as MediaBunnyInput,
-  type VideoCodec,
-} from 'mediabunny'
 
 import {VIDEO_MAX_SIZE} from '#/lib/constants'
 import {VideoTooLargeError} from '#/lib/media/video/errors'
@@ -16,10 +11,12 @@ import {
   COMPRESSION_MIN_SIZE_BYTES,
   COMPRESSION_TARGET_BITRATE,
 } from './videoCompressionConstants'
-
-// Codecs to try in order of preference
-// avc (H.264) is most compatible, vp9/vp8 are fallbacks for WebM
-const VIDEO_CODECS: VideoCodec[] = ['avc', 'hevc', 'vp9', 'vp8']
+import {
+  calculateDimensions,
+  findEncodableAudioCodec,
+  findEncodableVideoCodec,
+  probeWithMediaBunny,
+} from './videoCompressionWebHelpers'
 
 export async function compressVideo(
   asset: ImagePickerAsset,
@@ -105,119 +102,6 @@ export async function compressVideo(
     mimeType: blob.type || 'video/mp4',
     passthroughReason: fallbackReason,
   }
-}
-
-async function probeWithMediaBunny(blob: Blob): Promise<ProbedMetadata> {
-  const {INPUT_FORMATS, BlobSource, Input} = await loadMediaBunny()
-  const input = new Input({
-    source: new BlobSource(blob),
-    formats: INPUT_FORMATS,
-  })
-  try {
-    const videoTrack = await input.getPrimaryVideoTrack()
-    if (!videoTrack) {
-      throw new Error('No video track found')
-    }
-    const audioTrack = await input.getPrimaryAudioTrack()
-    const [codec, codedWidth, codedHeight, rotation, isHDR, stats, duration] =
-      await Promise.all([
-        videoTrack.getCodec(),
-        videoTrack.getCodedWidth(),
-        videoTrack.getCodedHeight(),
-        videoTrack.getRotation(),
-        videoTrack.hasHighDynamicRange(),
-        // Sample a small fixed slice instead of scanning the whole file - we
-        // only want an approximate bitrate / frame rate for telemetry.
-        videoTrack.computePacketStats(100),
-        input.computeDuration(),
-      ])
-    return {
-      mimeType: blob.type || 'video/mp4',
-      codec: codec ?? 'unknown',
-      width: codedWidth,
-      height: codedHeight,
-      duration,
-      bitrate: Math.round(stats.averageBitrate),
-      fileSize: blob.size,
-      hasAudio: audioTrack !== null,
-      frameRate: stats.averagePacketRate,
-      rotation,
-      isHDR,
-    }
-  } finally {
-    input.dispose()
-  }
-}
-
-async function findEncodableVideoCodec(
-  width: number,
-  height: number,
-): Promise<{codec: VideoCodec; useWebM: boolean} | null> {
-  const {canEncodeVideo} = await loadMediaBunny()
-  for (const codec of VIDEO_CODECS) {
-    const canEncode = await canEncodeVideo(codec, {
-      width,
-      height,
-      bitrate: COMPRESSION_TARGET_BITRATE,
-    })
-    logger.debug('compress: checking video codec', {
-      codec,
-      canEncode,
-      width,
-      height,
-    })
-    if (canEncode) {
-      // vp8/vp9 need WebM container, others use MP4
-      const useWebM = codec === 'vp8' || codec === 'vp9'
-      return {codec, useWebM}
-    }
-  }
-  return null
-}
-
-// Audio codecs to try - aac for MP4, opus for WebM
-const AUDIO_CODECS_MP4: AudioCodec[] = ['aac']
-const AUDIO_CODECS_WEBM: AudioCodec[] = ['opus', 'vorbis']
-
-async function findEncodableAudioCodec(
-  audioTrack: Awaited<ReturnType<MediaBunnyInput['getPrimaryAudioTrack']>>,
-  useWebM: boolean,
-): Promise<{codec: AudioCodec} | null> {
-  const {canEncodeAudio} = await loadMediaBunny()
-  if (!audioTrack) {
-    return null
-  }
-
-  // First check if we can decode the source audio
-  const canDecodeSource = await audioTrack.canDecode()
-  logger.debug('compress: checking audio source', {
-    sourceCodec: audioTrack.codec,
-    canDecode: canDecodeSource,
-    channels: audioTrack.numberOfChannels,
-    sampleRate: audioTrack.sampleRate,
-  })
-
-  if (!canDecodeSource) {
-    return null
-  }
-
-  const codecsToTry = useWebM ? AUDIO_CODECS_WEBM : AUDIO_CODECS_MP4
-
-  for (const codec of codecsToTry) {
-    const canEncode = await canEncodeAudio(codec, {
-      numberOfChannels: audioTrack.numberOfChannels,
-      sampleRate: audioTrack.sampleRate,
-    })
-    logger.debug('compress: checking audio encode codec', {
-      codec,
-      canEncode,
-    })
-    if (canEncode) {
-      return {codec}
-    }
-  }
-
-  return null
 }
 
 async function doCompression(
@@ -378,22 +262,5 @@ async function doCompression(
     size: bytes.byteLength,
     bytes,
     mimeType,
-  }
-}
-
-function calculateDimensions(
-  width: number,
-  height: number,
-  maxDimension: number,
-): {width: number; height: number} {
-  const maxSide = Math.max(width, height)
-  if (maxSide <= maxDimension) {
-    return {width, height}
-  }
-
-  const scale = maxDimension / maxSide
-  return {
-    width: Math.round(width * scale),
-    height: Math.round(height * scale),
   }
 }

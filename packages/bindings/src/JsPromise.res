@@ -66,3 +66,8 @@ type settlement<'a> =
 external allSettledTyped: array<promise<'a>> => promise<array<settlement<'a>>> = "allSettled"
 
 @send external finallyDo: (promise<'a>, unit => unit) => promise<'a> = "finally"
+
+@val @scope("Promise")
+external all7: (
+  (promise<'a>, promise<'b>, promise<'c>, promise<'d>, promise<'e>, promise<'f>, promise<'g>)
+) => promise<('a, 'b, 'c, 'd, 'e, 'f, 'g)> = "all"
