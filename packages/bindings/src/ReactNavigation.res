@@ -23,3 +23,5 @@ type action
 @send external dispatch: (navigation, action) => unit = "dispatch"
 
 @send external replaceWithParams: (navigation, string, 'params) => unit = "replace"
+
+@send external push: (navigation, string, 'params) => unit = "push"

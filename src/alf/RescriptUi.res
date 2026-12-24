@@ -337,3 +337,9 @@ module Toast = {
 @module("#/alf") external ios: Style.t => Style.t = "ios"
 @module("#/alf") @scope("atoms") external mlXs: Style.t = "ml_xs"
 @module("#/alf") @scope("atoms") external fontNormal: Style.t = "font_normal"
+
+@module("#/alf") @scope("atoms") external aspectCard: Style.t = "aspect_card"
+@module("#/alf") @scope("atoms") external borderT: Style.t = "border_t"
+@module("#/alf") @scope("atoms") external italic: Style.t = "italic"
+@module("#/alf") @scope(("atoms", "rounded_md")) external roundedMdRadius: float = "borderRadius"
+@module("#/alf") @scope(("tokens", "space")) external spaceLg: float = "lg"

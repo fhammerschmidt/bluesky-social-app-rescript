@@ -216,3 +216,37 @@ let actionLayout = () =>
   })
 
 let buttonSize = () => platformSize({native: #large, web: #small})
+
+type appealStatus = {uri: Nullable.t<string>, cid: Nullable.t<string>}
+type proxyClient = RescriptAtproto.Client.t
+
+@module("#/state/session")
+external useFirstPartyProxyClient: unit => proxyClient = "useFirstPartyProxyClient"
+
+@get external clientDid: proxyClient => Nullable.t<string> = "did"
+@val external dev: bool = "__DEV__"
+@module("#/lib/constants") external modProxyService: string = "MOD_PROXY_SERVICE"
+
+type appealSubject = {@as("$type") tag: [#"com.atproto.repo.strongRef"], uri: string, cid: string}
+type appealParams = {subject: appealSubject, reason: string}
+
+@module("#/lexicons") @scope(("tools", "ozone", "inbox"))
+external appealMethod: RescriptAtproto.Client.method<appealParams, unknown> =
+  "appealActionedSubject"
+
+@module("#/logger") @scope("logger")
+external logAppeal: (string, {details: string}) => unit = "info"
+
+module AppealButton = {
+  type props = {
+    testID: string,
+    variant: [#solid],
+    color: [#primary],
+    size: [#large],
+    onPress: unit => unit,
+    label: string,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}

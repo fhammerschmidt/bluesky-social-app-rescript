@@ -138,3 +138,15 @@ module ErrorAware = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module CoverString = {
+  type props = {
+    source: string,
+    contentFit: [#cover],
+    style: NativeStyle.t,
+    accessibilityIgnoresInvertColors: bool,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
