@@ -3,7 +3,6 @@ import {type Client} from '@atproto/lex'
 import {setupI18n} from '@lingui/core'
 
 import {AbortError} from '#/lib/async/cancelable'
-import {type compressVideo} from '#/lib/media/video/compress'
 import {UploadLimitError, VideoTooLargeError} from '#/lib/media/video/errors'
 import {MultipartUploadError} from '#/lib/media/video/multipart/multipartApi'
 import {
@@ -11,6 +10,7 @@ import {
   type ProbedMetadata,
 } from '#/lib/media/video/types'
 import {type uploadVideo} from '#/lib/media/video/upload'
+import {type compressVideo} from '#/lib/media/video/videoCompress'
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
@@ -65,7 +65,7 @@ const mockUpload = jest.fn<
 const mockPoll = jest.fn<Promise<unknown>, [unknown, unknown]>()
 const mockCreateVideoClient = jest.fn(() => ({call: mockPoll}))
 
-jest.mock('#/lib/media/video/compress', () => ({
+jest.mock('#/lib/media/video/videoCompress', () => ({
   compressVideo: (...args: Parameters<typeof compressVideo>) =>
     mockCompress(...args),
 }))

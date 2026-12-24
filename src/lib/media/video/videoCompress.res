@@ -2,11 +2,7 @@ module Compressor = Bindings.BlueskyVideoCompressor
 module Picker = Bindings.ExpoImagePicker
 module V = Bindings.JsValue
 
-type options = {
-  onProgress: Nullable.t<float => unit>,
-  signal: Nullable.t<Bindings.Abort.signal>,
-  onProbe: Nullable.t<VideoTelemetry.metadata => unit>,
-}
+type options = MediaVideoTypes.compressionOptions
 
 @tag("kind")
 type decision =

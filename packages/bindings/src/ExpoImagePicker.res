@@ -16,3 +16,5 @@ type asset = dict<unknown>
 @get external nullableWidth: asset => Nullable.t<float> = "width"
 @get external nullableHeight: asset => Nullable.t<float> = "height"
 @get external requiredDuration: asset => float = "duration"
+// A browser File is also a Blob; keep its original value for media reads.
+@get external blobFile: asset => Nullable.t<BrowserMedia.blob> = "file"

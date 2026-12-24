@@ -21,14 +21,15 @@ let processVideo = P.createProcessor((
   {
     compress: () => {
       telemetry.compressStarted()
-      P.compressVideo(
+      VideoCompress.compressVideo(
         asset,
-        {
-          onProgress: num =>
-            dispatch(Types.UpdateProgress({progress: Math.trunc(num * 100.) / 100., signal})),
-          signal,
-          onProbe: metadata => telemetry.probed(metadata),
-        },
+        Nullable.make({
+          MediaVideoTypes.onProgress: Nullable.make(num =>
+            dispatch(Types.UpdateProgress({progress: Math.trunc(num * 100.) / 100., signal}))
+          ),
+          signal: Nullable.make(signal),
+          onProbe: Nullable.make(metadata => telemetry.probed(metadata)),
+        }),
       )
     },
     compressFailed: reason =>

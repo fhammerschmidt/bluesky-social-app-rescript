@@ -3,7 +3,7 @@ import {type compress, type probe} from '@bsky.app/video-compressor'
 
 import {VIDEO_MAX_SIZE} from '#/lib/constants'
 import {logger} from '#/logger'
-import {compressVideo} from './compress'
+import {compressVideo} from './videoCompress'
 import {
   COMPRESSION_MAX_DIMENSION,
   COMPRESSION_MIN_SIZE_BYTES,

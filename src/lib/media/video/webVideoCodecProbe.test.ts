@@ -5,8 +5,10 @@ import {
   type VideoCodec,
 } from 'mediabunny'
 
+import {VIDEO_MAX_SIZE} from '#/lib/constants'
+import {VideoTooLargeError} from '#/lib/media/video/errors'
 import {logger} from '#/logger'
-import {compressVideo} from './compress.web'
+import {compressVideo} from './videoCompress.web'
 import {
   calculateDimensions,
   findEncodableAudioCodec,
@@ -77,8 +79,9 @@ class MockInput {
     mockDispose(this)
   }
 }
+let mockTargetBuffer: ArrayBuffer | null = encodedBytes
 class MockBufferTarget {
-  buffer = encodedBytes
+  buffer = mockTargetBuffer
 }
 class MockMp4Format {}
 class MockWebMFormat {}
@@ -188,6 +191,7 @@ beforeEach(() => {
   mockAudioTrack.canDecode.mockReset().mockResolvedValue(true)
   mockCanEncodeVideo.mockReset().mockResolvedValue(true)
   mockCanEncodeAudio.mockReset().mockResolvedValue(true)
+  mockTargetBuffer = encodedBytes
   mockConversion.onProgress = undefined
   mockExecute.mockReset().mockResolvedValue(undefined)
   mockCancel.mockReset().mockResolvedValue(undefined)
@@ -427,4 +431,250 @@ test('actual web compressor reaches migrated codec helpers and original conversi
   expect(result.bytes).toBe(encodedBytes)
   controller.abort()
   expect(mockCancel).toHaveBeenCalledTimes(1)
+})
+
+test('original File avoids fetch; absent File awaits fetch then blob in two native turns', async () => {
+  const input = blob(100)
+  const readBlob = jest.fn<Promise<Blob>, []>().mockResolvedValue(input)
+  const fetch = jest.mocked(globalThis.fetch)
+  fetch.mockResolvedValueOnce({blob: readBlob} as unknown as Response)
+  const noFile = {...asset(input), file: undefined}
+  const promise = compressVideo(noFile)
+  expect(fetch).toHaveBeenCalledWith(noFile.uri)
+  expect(readBlob).not.toHaveBeenCalled()
+  await Promise.resolve()
+  expect(readBlob).toHaveBeenCalledTimes(1)
+  const result = await promise
+  expect(result.bytes).toBe(originalBytes)
+  expect(result.passthroughReason).toBe('below-byte-threshold')
+  fetch.mockClear()
+  expect((await compressVideo(asset(input))).bytes).toBe(originalBytes)
+  expect(fetch).not.toHaveBeenCalled()
+})
+
+test('raw fetch and blob response errors bypass compression fallback and retain identity', async () => {
+  const noFile = {...asset(blob()), file: undefined}
+  const raw = {
+    get RE_EXN_ID() {
+      throw new Error('do not inspect native reason')
+    },
+  }
+  jest.mocked(globalThis.fetch).mockRejectedValueOnce(raw)
+  await expect(compressVideo(noFile)).rejects.toBe(raw)
+  const reason = Symbol('blob read')
+  jest.mocked(globalThis.fetch).mockResolvedValueOnce({
+    blob: jest.fn().mockRejectedValue(reason),
+  } as unknown as Response)
+  await expect(compressVideo(noFile)).rejects.toBe(reason)
+  expect(logger.warn).not.toHaveBeenCalled()
+  expect(mockLoad).not.toHaveBeenCalled()
+})
+
+test('GIF wins over missing WebCodecs; both skip probe and lazy module', async () => {
+  mockWebCodecs.mockReturnValue(false)
+  const onProbe = jest.fn<void, [unknown]>()
+  expect(
+    (await compressVideo(asset(blob(32_000_000, 'image/gif')), {onProbe}))
+      .passthroughReason,
+  ).toBe('gif')
+  expect(
+    (await compressVideo(asset(blob(32_000_000)), {onProbe})).passthroughReason,
+  ).toBe('no-webcodecs')
+  expect(mockWebCodecs).toHaveBeenCalledTimes(4)
+  expect(onProbe).not.toHaveBeenCalled()
+  expect(mockLoad).not.toHaveBeenCalled()
+})
+
+test('web threshold is exactly 25 million bytes; absent audio emits original undefined option key', async () => {
+  expect(
+    (await compressVideo(asset(blob(25_000_000 - 1)))).passthroughReason,
+  ).toBe('below-byte-threshold')
+  expect(mockLoad).not.toHaveBeenCalled()
+  mockGetAudio.mockResolvedValueOnce(null)
+  const result = await compressVideo(asset(blob(25_000_000)))
+  expect(result.bytes).toBe(encodedBytes)
+  expect(Object.keys(result)).toEqual(['uri', 'size', 'bytes', 'mimeType'])
+  expect(mockInit.mock.calls[0]?.[0].audio).toBeUndefined()
+  expect(Object.hasOwn(mockInit.mock.calls[0]?.[0] ?? {}, 'audio')).toBe(true)
+  expect(mockCanEncodeAudio).not.toHaveBeenCalled()
+})
+
+test('failed metadata probe disposes its own input, logs raw reason and proceeds to a fresh encoder', async () => {
+  const reason = Symbol('probe rejection')
+  mockGetVideo.mockRejectedValueOnce(reason)
+  const onProbe = jest.fn<void, [unknown]>()
+  const result = await compressVideo(asset(blob()), {onProbe})
+  expect(result.bytes).toBe(encodedBytes)
+  expect(onProbe).not.toHaveBeenCalled()
+  expect(mockInputs).toHaveLength(2)
+  expect(mockDispose.mock.calls).toEqual([[mockInputs[0]], [mockInputs[1]]])
+  expect(logger.debug).toHaveBeenCalledWith('video probe failed', {
+    safeMessage: reason,
+  })
+  expect(logger.warn).not.toHaveBeenCalled()
+})
+
+test.each(['no video', 'no codec', 'no audio codec'] as const)(
+  'encoder capability failure %s disposes once and falls back',
+  async kind => {
+    if (kind === 'no video') mockGetVideo.mockResolvedValueOnce(null)
+    if (kind === 'no codec') mockCanEncodeVideo.mockResolvedValue(false)
+    if (kind === 'no audio codec') mockCanEncodeAudio.mockResolvedValue(false)
+    const result = await compressVideo(asset(blob()))
+    expect(result).toEqual({
+      uri: 'blob:synthetic',
+      size: 32_000_000,
+      bytes: originalBytes,
+      mimeType: 'video/mp4',
+      passthroughReason: 'compress-error-fallback',
+    })
+    expect(Object.keys(result)).toEqual([
+      'uri',
+      'size',
+      'bytes',
+      'mimeType',
+      'passthroughReason',
+    ])
+    expect(result.bytes).toBe(originalBytes)
+    expect(mockDispose.mock.calls).toEqual([[mockInputs[0]]])
+    expect(mockInit).not.toHaveBeenCalled()
+    const message =
+      kind === 'no video'
+        ? 'No video track found'
+        : kind === 'no codec'
+          ? 'No supported video codec available'
+          : 'Cannot encode audio codec: aac'
+    expect(logger.warn).toHaveBeenCalledWith(
+      'compress: MediaBunny compression failed, using original',
+      {safeMessage: new Error(message)},
+    )
+  },
+)
+
+test('original init failure does not dispose; native execute rejection disposes before fallback', async () => {
+  const raw = Symbol('native init failure')
+  mockInit.mockRejectedValueOnce(raw)
+  const first = await compressVideo(asset(blob()))
+  expect(first.passthroughReason).toBe('compress-error-fallback')
+  expect(mockDispose).not.toHaveBeenCalled()
+  expect(logger.warn).toHaveBeenLastCalledWith(
+    'compress: MediaBunny compression failed, using original',
+    {safeMessage: raw},
+  )
+  const reason = {
+    get RE_EXN_ID() {
+      throw new Error('do not inspect native reason')
+    },
+  }
+  mockExecute.mockRejectedValueOnce(reason)
+  const second = await compressVideo(asset(blob()))
+  expect(second.bytes).toBe(originalBytes)
+  expect(mockDispose.mock.calls).toEqual([[mockInputs[1]]])
+  expect(logger.warn).toHaveBeenLastCalledWith(
+    'compress: MediaBunny compression failed, using original',
+    {safeMessage: reason},
+  )
+})
+
+test('finally disposal throw supersedes execute rejection, and empty successful output logs same raw error', async () => {
+  const raw = Symbol('dispose failure'),
+    executeError = Symbol('execute failure')
+  mockExecute.mockRejectedValueOnce(executeError)
+  mockDispose.mockImplementationOnce(() => {
+    // oxlint-disable-next-line typescript/only-throw-error
+    throw raw
+  })
+  expect((await compressVideo(asset(blob()))).passthroughReason).toBe(
+    'compress-error-fallback',
+  )
+  expect(logger.warn).toHaveBeenLastCalledWith(
+    'compress: MediaBunny compression failed, using original',
+    {safeMessage: raw},
+  )
+  mockTargetBuffer = null
+  const result = await compressVideo(asset(blob()))
+  expect(result.passthroughReason).toBe('compress-error-fallback')
+  const err = jest.mocked(logger.error).mock.calls.at(-1)?.[0]
+  expect(err).toEqual(new Error('Compression produced empty output'))
+  expect(logger.warn).toHaveBeenLastCalledWith(
+    'compress: MediaBunny compression failed, using original',
+    {safeMessage: err},
+  )
+})
+
+test('encoded output above cap falls back; oversized original throws exact native VideoTooLargeError before bytes read', async () => {
+  const largeBytes = new ArrayBuffer(8)
+  Object.defineProperty(largeBytes, 'byteLength', {value: VIDEO_MAX_SIZE + 1})
+  mockTargetBuffer = largeBytes
+  const result = await compressVideo(asset(blob()))
+  expect(result.passthroughReason).toBe('compress-error-fallback')
+  expect(logger.warn).toHaveBeenLastCalledWith(
+    'compress: MediaBunny compression failed, using original',
+    {safeMessage: expect.any(VideoTooLargeError)},
+  )
+  mockWebCodecs.mockReturnValue(false)
+  const original = blob(VIDEO_MAX_SIZE + 1)
+  await expect(compressVideo(asset(original))).rejects.toBeInstanceOf(
+    VideoTooLargeError,
+  )
+  expect(original.arrayBuffer).not.toHaveBeenCalled()
+})
+
+test('raw passthrough bytes rejection escapes without another compression warning', async () => {
+  const reason = Symbol('arrayBuffer failure')
+  const input = blob(100)
+  jest.mocked(input.arrayBuffer).mockRejectedValueOnce(reason)
+  await expect(compressVideo(asset(input))).rejects.toBe(reason)
+  expect(logger.warn).not.toHaveBeenCalled()
+  expect(mockLoad).not.toHaveBeenCalled()
+})
+
+test('VP9 WebM conversion keeps exact original audio/format options and completion telemetry', async () => {
+  mockCanEncodeVideo.mockImplementation(codec =>
+    Promise.resolve(codec === 'vp9'),
+  )
+  mockCanEncodeAudio.mockImplementation(codec =>
+    Promise.resolve(codec === 'vorbis'),
+  )
+  jest
+    .spyOn(performance, 'now')
+    .mockReturnValueOnce(100)
+    .mockReturnValueOnce(112.6)
+  const result = await compressVideo(asset(blob()))
+  const call = mockInit.mock.calls[0]?.[0]
+  expect(call?.output.options.format).toBeInstanceOf(MockWebMFormat)
+  expect(call?.video).toEqual({
+    codec: 'vp9',
+    bitrate: 3_000_000,
+    width: 1920,
+    height: 1080,
+    fit: 'contain',
+  })
+  expect(call?.audio).toEqual({codec: 'vorbis'})
+  expect(result).toEqual({
+    uri: 'blob:synthetic',
+    size: 8,
+    bytes: encodedBytes,
+    mimeType: 'video/webm',
+  })
+  expect(logger.debug).toHaveBeenCalledWith('compress: completed', {
+    from: 'video/mp4',
+    to: 'video/webm',
+    originalSize: 32_000_000,
+    compressedSize: 8,
+    savedBytes: 31_999_992,
+    savedPercent: '100.0%',
+    elapsedMs: 13,
+  })
+})
+
+test('already-aborted web signal preserves original conversion invocation; no implicit cancel', async () => {
+  const controller = new AbortController()
+  controller.abort()
+  const add = jest.spyOn(controller.signal, 'addEventListener')
+  const result = await compressVideo(asset(blob()), {signal: controller.signal})
+  expect(result.bytes).toBe(encodedBytes)
+  expect(add).toHaveBeenCalledWith('abort', expect.any(Function), {once: true})
+  expect(mockExecute).toHaveBeenCalledTimes(1)
+  expect(mockCancel).not.toHaveBeenCalled()
 })
