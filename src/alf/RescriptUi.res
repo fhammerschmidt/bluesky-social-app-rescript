@@ -351,3 +351,6 @@ module Toast = {
 @get external positive25: palette => string = "positive_25"
 @get external positive100: palette => string = "positive_100"
 @module("#/alf") external flattenToCSS: array<Style.t> => JsxDOMStyle.t = "flattenToCSS"
+
+@module("#/components/Button") external rawButton: React.component<dict<unknown>> = "Button"
+@module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"
