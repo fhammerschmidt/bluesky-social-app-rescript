@@ -248,14 +248,6 @@
       "count": 1
     }
   },
-  "src/components/StarterPack/QrCodeDialog.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 5
-    },
-    "typescript/require-await": {
-      "count": 4
-    }
-  },
   "src/components/ageAssurance/AgeAssuranceRedirectDialog.tsx": {
     "typescript/require-await": {
       "count": 1
