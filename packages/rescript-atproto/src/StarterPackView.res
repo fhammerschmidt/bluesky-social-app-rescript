@@ -19,3 +19,5 @@ type recordDetails = {name: string, description?: string}
 @get external listView: t<'profile> => Nullable.t<Graph.listView> = "list"
 
 @get external cid: t<'profile> => string = "cid"
+
+@get external feeds: t<'profile> => Nullable.t<array<FeedView.t>> = "feeds"

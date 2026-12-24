@@ -11,7 +11,7 @@ import {type ListMethods} from '#/view/com/util/List'
 import {
   type WizardAction,
   type WizardState,
-} from '#/screens/StarterPack/Wizard/State'
+} from '#/screens/StarterPack/Wizard/StarterPackWizardState'
 import {atoms as a, native, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'

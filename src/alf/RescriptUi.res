@@ -399,3 +399,6 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 
 @module("#/alf") @scope("atoms") external mrMd: Style.t = "mr_md"
 @module("#/alf") @scope("atoms") external mt5xl: Style.t = "mt_5xl"
+
+@module("#/alf") @scope("atoms") external mt4xl: Style.t = "mt_4xl"
+@module("#/alf") @scope("atoms") external mbMd: Style.t = "mb_md"
