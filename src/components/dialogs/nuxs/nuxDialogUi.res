@@ -226,3 +226,33 @@ let nativeShadow = (t: RescriptUi.theme, color) => Style.Array([
     )
   },
 ])
+
+module PlainOuter = {
+  type props = {control: BadgeUi.dialogControl, onClose: unit => unit, children: React.element}
+  @module("#/components/Dialog") external make: React.component<props> = "Outer"
+}
+
+module SolidButton = {
+  type props = {
+    label: string,
+    size: [#small | #large],
+    variant: [#solid],
+    color: [#primary | #secondary],
+    style: Style.t,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+let featureBadge = color => Style.Array([
+  RescriptUi.plSm,
+  RescriptUi.prMd,
+  RescriptUi.pySm,
+  RescriptUi.roundedFull,
+  RescriptUi.flexRow,
+  RescriptUi.alignCenter,
+  RescriptUi.gapXs,
+  Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(color)}),
+])

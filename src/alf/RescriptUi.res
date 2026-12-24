@@ -245,3 +245,14 @@ external mobileAutocomplete: mobileAutocomplete => option<smsAutocomplete> = "pl
 @module("#/alf") @scope("utils") external alpha: (string, float) => string = "alpha"
 type themeColors = {light: string, dark: string, dim: string}
 @module("#/alf") external selectThemeColor: (string, themeColors) => string = "select"
+
+@module("#/alf") @scope("atoms") external plSm: Style.t = "pl_sm"
+@module("#/alf") @scope("atoms") external prMd: Style.t = "pr_md"
+@module("#/alf") @scope("atoms") external alignStart: Style.t = "align_start"
+@module("#/alf") @scope("atoms") external textLg: Style.t = "text_lg"
+@module("#/alf") @scope("atoms") external gap3xl: Style.t = "gap_3xl"
+
+module Span = {
+  type props = {style: Style.t, children?: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "Span"
+}
