@@ -3,3 +3,5 @@
 type t
 @get external value: t => string = "value"
 @get external pinned: t => bool = "pinned"
+
+type input = {@as("type") kind: [#feed | #list], value: string, pinned: bool}

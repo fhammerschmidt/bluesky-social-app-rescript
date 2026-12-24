@@ -3,54 +3,14 @@ module Graph = RescriptAtproto.Graph
 module Profile = Bindings.ProfileModeration
 module Lingui = Bindings.Lingui
 
-// The list card deliberately shares the original FeedCard building blocks.
-type avatarProps = {src: Nullable.t<string>, size?: float}
-type avatarPlaceholderProps = {size?: float}
-type descriptionProps = {description: Nullable.t<string>}
-type childrenProps = {children: React.element}
-type saveButtonProps = {view: Graph.listView, pin?: bool}
-type titlePlaceholderProps = {creator?: bool}
-
-module Feed = {
-  module Avatar = {
-    @module("#/components/FeedCard") external make: React.component<avatarProps> = "Avatar"
-  }
-
-  module AvatarPlaceholder = {
-    @module("#/components/FeedCard")
-    external make: React.component<avatarPlaceholderProps> = "AvatarPlaceholder"
-  }
-
-  module Description = {
-    @module("#/components/FeedCard")
-    external make: React.component<descriptionProps> = "Description"
-  }
-
-  module Header = {
-    @module("#/components/FeedCard") external make: React.component<childrenProps> = "Header"
-  }
-
-  module Outer = {
-    @module("#/components/FeedCard") external make: React.component<childrenProps> = "Outer"
-  }
-
-  module SaveButton = {
-    @module("#/components/FeedCard") external make: React.component<saveButtonProps> = "SaveButton"
-  }
-
-  module TitleAndBylinePlaceholder = {
-    @module("#/components/FeedCard")
-    external make: React.component<titlePlaceholderProps> = "TitleAndBylinePlaceholder"
-  }
-}
-
-let \"Avatar" = Feed.Avatar.make
-let \"AvatarPlaceholder" = Feed.AvatarPlaceholder.make
-let \"Description" = Feed.Description.make
-let \"Header" = Feed.Header.make
-let \"Outer" = Feed.Outer.make
-let \"SaveButton" = Feed.SaveButton.make
-let \"TitleAndBylinePlaceholder" = Feed.TitleAndBylinePlaceholder.make
+// Share the actual FeedCard component functions and named exports.
+let \"Avatar" = FeedCard.\"Avatar"
+let \"AvatarPlaceholder" = FeedCard.\"AvatarPlaceholder"
+let \"Description" = FeedCard.\"Description"
+let \"Header" = FeedCard.\"Header"
+let \"Outer" = FeedCard.\"Outer"
+let \"SaveButton" = FeedCard.\"SaveButton"
+let \"TitleAndBylinePlaceholder" = FeedCard.\"TitleAndBylinePlaceholder"
 
 let curateList = "app.bsky.graph.defs#curatelist"
 let modList = "app.bsky.graph.defs#modlist"
@@ -201,9 +161,9 @@ let \"Default" = React.component((props: props) => {
     dict{
       ...Bindings.JsObject.omitOwnEnumerable(props, []),
       "children": Bindings.JsValue.toUnknown(
-        <Feed.Outer>
-          <Feed.Header>
-            <Feed.Avatar src={view->Graph.listAvatar} />
+        <FeedCard.CardOuter>
+          <FeedCard.CardHeader>
+            <FeedCard.CardAvatar src={view->Graph.listAvatar} />
             <Byline
               title={view->Graph.listName}
               creator={Nullable.make(Profile.listCreatorProfile(view))}
@@ -214,11 +174,20 @@ let \"Default" = React.component((props: props) => {
               }}
             />
             {showPinButton->Option.getOr(false) && view->Graph.listPurpose == curateList
-              ? <Feed.SaveButton view pin=true />
+              ? React.jsx(
+                  FeedCard.\"SaveButton",
+                  dict{
+                    "view": Bindings.JsValue.toUnknown(view),
+                    "pin": Bindings.JsValue.toUnknown(true),
+                  },
+                )
               : React.null}
-          </Feed.Header>
-          <Feed.Description description={view->Graph.listDescription} />
-        </Feed.Outer>,
+          </FeedCard.CardHeader>
+          {React.jsx(
+            FeedCard.\"Description",
+            dict{"description": Bindings.JsValue.toUnknown(view->Graph.listDescription)},
+          )}
+        </FeedCard.CardOuter>,
       ),
     },
   )

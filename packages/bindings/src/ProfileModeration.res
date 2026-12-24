@@ -83,3 +83,5 @@ external moderateUserList: (RescriptAtproto.Graph.listView, options) => decision
 external useEmptyProfileState: unit => (option<view>, view => unit) = "useState"
 
 @get external listCreatorProfile: RescriptAtproto.Graph.listView => view = "creator"
+
+@get external feedCreatorProfile: RescriptAtproto.FeedView.t => view = "creator"
