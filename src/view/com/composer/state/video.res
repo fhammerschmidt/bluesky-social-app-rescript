@@ -1,6 +1,6 @@
 module Types = ComposerVideoTypes
-module P = VideoProcessTypes
-module V = Bindings.JsValue
+module Process = VideoProcessTypes
+module JsValue = Bindings.JsValue
 module Abort = Bindings.Abort
 
 let \"NO_VIDEO" = ComposerVideoState.\"NO_VIDEO"
@@ -9,7 +9,7 @@ let videoReducer = ComposerVideoState.videoReducer
 
 let wait = ms => Promise.make((resolve, _) => Bindings.Timer.setTimeout(resolve, ms)->ignore)
 
-let processVideo = P.createProcessor((
+let processVideo = Process.createProcessor((
   asset,
   dispatch,
   client,
@@ -21,14 +21,15 @@ let processVideo = P.createProcessor((
   {
     compress: () => {
       telemetry.compressStarted()
-      P.compressVideo(
+      VideoCompress.compressVideo(
         asset,
-        {
-          onProgress: num =>
-            dispatch(Types.UpdateProgress({progress: Math.trunc(num * 100.) / 100., signal})),
-          signal,
-          onProbe: metadata => telemetry.probed(metadata),
-        },
+        Nullable.make({
+          MediaVideoTypes.onProgress: Nullable.make(num =>
+            dispatch(Types.UpdateProgress({progress: Math.trunc(num * 100.) / 100., signal}))
+          ),
+          signal: Nullable.make(signal),
+          onProbe: Nullable.make(metadata => telemetry.probed(metadata)),
+        }),
       )
     },
     compressFailed: reason =>
@@ -39,11 +40,11 @@ let processVideo = P.createProcessor((
       | Null => ()
       },
     compressed: video => {
-      if V.isTruthy(video.passthroughReason) {
+      if JsValue.isTruthy(video.passthroughReason) {
         telemetry.compressSkipped({
           size: video.size,
           mimeType: video.mimeType,
-          skipReason: P.skipReason(video),
+          skipReason: Process.skipReason(video),
         })
       } else {
         telemetry.compressCompleted({size: video.size, mimeType: video.mimeType})
@@ -75,7 +76,7 @@ let processVideo = P.createProcessor((
       | Null => ()
       },
     processing: uploadResponse => {
-      let jobId = P.jobId(uploadResponse)
+      let jobId = Process.jobId(uploadResponse)
       telemetry.uploadCompleted(jobId)
       telemetry.processingStarted(jobId)
       dispatch(Types.UploadingToProcessing({jobId, signal}))
@@ -84,19 +85,19 @@ let processVideo = P.createProcessor((
         aborted: () => Abort.aborted(signal),
         poll: () => {
           let videoClient = VideoUtil.createTokenlessVideoServiceClient()
-          () => RescriptAtproto.Client.call(videoClient, P.getJobStatus, {jobId: jobId})
+          () => RescriptAtproto.Client.call(videoClient, Process.getJobStatus, {jobId: jobId})
         },
         readStatus: reply => reply.jobStatus,
         statusRead: () => pollFailures := 0,
         inspect: status => {
-          if P.state(status) === "JOB_STATE_COMPLETED" {
-            let blob = P.blob(status)
-            if !V.isTruthy(blob) {
+          if Process.state(status) === "JOB_STATE_COMPLETED" {
+            let blob = Process.blob(status)
+            if !JsValue.isTruthy(blob) {
               JsExn.throw(JsError.make("Job completed, but did not return a blob"))
             }
             blob
-          } else if P.state(status) === "JOB_STATE_FAILED" {
-            let message = switch P.error(status) {
+          } else if Process.state(status) === "JOB_STATE_FAILED" {
+            let message = switch Process.error(status) {
             | Nullable.Value(message) => message
             | _ => "Job failed to process"
             }
@@ -106,16 +107,16 @@ let processVideo = P.createProcessor((
           }
         },
         failed: (status, reason) => {
-          if !V.isTruthy(status) {
+          if !JsValue.isTruthy(status) {
             pollFailures := pollFailures.contents + 1
           }
-          if !V.isTruthy(status) && pollFailures.contents < 50 {
+          if !JsValue.isTruthy(status) && pollFailures.contents < 50 {
             Some(wait(5000.))
           } else {
-            P.logger->P.logError("Error processing video", {safeMessage: reason})
+            Process.logger->Process.logError("Error processing video", {safeMessage: reason})
             telemetry.processingFailed(reason)
             let (failureCode, message) = switch status {
-            | Nullable.Value(status) => (P.failureCode(status), P.error(status))
+            | Nullable.Value(status) => (Process.failureCode(status), Process.error(status))
             | _ => (Nullable.undefined, Nullable.undefined)
             }
             dispatch(
@@ -129,13 +130,14 @@ let processVideo = P.createProcessor((
         },
         update: (status, blob) =>
           switch blob {
-          | Nullable.Value(blob) if V.isTruthy(blob) =>
+          | Nullable.Value(blob) if JsValue.isTruthy(blob) =>
             telemetry.processingCompleted()
             dispatch(Types.ToDone({blobRef: blob, signal}))
           | _ => dispatch(Types.UpdateJobStatus({jobStatus: status, signal}))
           },
         more: status =>
-          P.state(status) !== "JOB_STATE_COMPLETED" && P.state(status) !== "JOB_STATE_FAILED",
+          Process.state(status) !== "JOB_STATE_COMPLETED" &&
+            Process.state(status) !== "JOB_STATE_FAILED",
         wait: () => wait(1500.),
       }
     },

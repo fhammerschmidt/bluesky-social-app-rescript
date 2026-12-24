@@ -87,3 +87,5 @@ type clipboardItem
 
 @val @scope(("navigator", "clipboard"))
 external writeClipboard: array<clipboardItem> => promise<unit> = "write"
+
+@send external blobArrayBuffer: blob => promise<ArrayBuffer.t> = "arrayBuffer"

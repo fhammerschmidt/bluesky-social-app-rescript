@@ -16,15 +16,6 @@ external getJobStatus: Client.method<params, reply> = "getJobStatus"
 @get external error: status => Nullable.t<string> = "error"
 @get external skipReason: compressedVideo => VideoTelemetry.skipReason = "passthroughReason"
 
-type compressOptions = {
-  onProgress: float => unit,
-  signal: Bindings.Abort.signal,
-  onProbe: VideoTelemetry.metadata => unit,
-}
-
-@module("#/lib/media/video/compress")
-external compressVideo: (Types.asset, compressOptions) => promise<compressedVideo> = "compressVideo"
-
 type logger
 type details = {safeMessage: Bindings.JsPromise.reason}
 @module("#/logger") external logger: logger = "logger"
@@ -64,13 +55,10 @@ type processor<'result> = (
 @module("./videoProcessNative")
 external createProcessor: processor<plan> => processor<promise<unit>> = "createVideoProcessor"
 
-@module("#/lib/media/video/errors") @instanceOf("VideoTooLargeError")
-type videoTooLargeError = private JsError.t
-
 @unboxed
 type compressReason =
   | Abort(MultipartApiTypes.abortError)
-  | TooLarge(videoTooLargeError)
+  | TooLarge(MediaVideoTypes.tooLargeError)
   | Other(dict<unknown>)
   | Text(string)
   | Number(float)

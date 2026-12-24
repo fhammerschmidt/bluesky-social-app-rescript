@@ -51,3 +51,50 @@ external videoEncoder: module_ => (videoCodec, videoOptions) => promise<bool> = 
 @get
 external audioEncoder: module_ => (audioEncodeCodec, audioOptions) => promise<bool> =
   "canEncodeAudio"
+
+type target
+type outputFormat
+type output
+type outputOptions = {format: outputFormat, target: target}
+type conversionClass
+type conversion
+
+type conversionVideo = {
+  codec: videoCodec,
+  bitrate: float,
+  width: float,
+  height: float,
+  fit: [#contain],
+}
+
+type conversionAudio = {codec: audioEncodeCodec}
+
+type conversionOptions = {
+  input: input,
+  output: output,
+  video: conversionVideo,
+  audio: option<conversionAudio>,
+}
+
+@get external bufferTarget: module_ => JsObject.constructor<unit, target> = "BufferTarget"
+
+@get
+external mp4OutputFormat: module_ => JsObject.constructor<unit, outputFormat> = "Mp4OutputFormat"
+
+@get
+external webMOutputFormat: module_ => JsObject.constructor<unit, outputFormat> = "WebMOutputFormat"
+
+@get external outputConstructor: module_ => JsObject.constructor<outputOptions, output> = "Output"
+@get external conversionClass: module_ => conversionClass = "Conversion"
+let createTarget = module_ => JsObject.construct(bufferTarget(module_), [])
+let createMp4Format = module_ => JsObject.construct(mp4OutputFormat(module_), [])
+let createWebMFormat = module_ => JsObject.construct(webMOutputFormat(module_), [])
+
+let createOutput = (module_, format, target) =>
+  JsObject.construct(outputConstructor(module_), [{format, target}])
+
+@send external init: (conversionClass, conversionOptions) => promise<conversion> = "init"
+@set external setProgress: (conversion, float => unit) => unit = "onProgress"
+@send external execute: conversion => promise<unit> = "execute"
+@send external cancel: conversion => promise<unit> = "cancel"
+@get external buffer: target => Nullable.t<ArrayBuffer.t> = "buffer"

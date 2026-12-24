@@ -1,12 +1,7 @@
 module Compressor = Bindings.BlueskyVideoCompressor
 module Picker = Bindings.ExpoImagePicker
-module V = Bindings.JsValue
 
-type options = {
-  onProgress: Nullable.t<float => unit>,
-  signal: Nullable.t<Bindings.Abort.signal>,
-  onProbe: Nullable.t<VideoTelemetry.metadata => unit>,
-}
+type options = MediaVideoTypes.compressionOptions
 
 @tag("kind")
 type decision =
@@ -50,7 +45,7 @@ let mimeType = asset =>
 
 let compressVideo = createNativeCompressor((file, options) => {
   let (onProgress, signal, onProbe) = switch options {
-  | Nullable.Value(options) if V.isTruthy(options) => (
+  | Nullable.Value(options) if Bindings.JsValue.isTruthy(options) => (
       options.onProgress,
       options.signal,
       options.onProbe,
@@ -58,7 +53,8 @@ let compressVideo = createNativeCompressor((file, options) => {
   | _ => (Nullable.undefined, Nullable.undefined, Nullable.undefined)
   }
   {
-    shouldProbe: () => V.isTruthy(onProbe) && Picker.mimeType(file) !== Nullable.make("image/gif"),
+    shouldProbe: () =>
+      Bindings.JsValue.isTruthy(onProbe) && Picker.mimeType(file) !== Nullable.make("image/gif"),
     probe: () => Compressor.probe(Picker.uri(file)),
     probed: metadata =>
       switch onProbe {
