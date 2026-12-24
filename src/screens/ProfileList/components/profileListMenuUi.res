@@ -3,7 +3,7 @@ module Style = Bindings.NativeStyle
 type mutation<'a> = {mutateAsync: 'a => promise<unknown>, isPending: bool}
 type muteArgs = {uri: string, mute: bool}
 type blockArgs = {uri: string, block: bool}
-type newSavedFeed = {@as("type") kind: [#list], value: string, pinned: bool}
+type newSavedFeed = RescriptAtproto.SavedFeed.input
 
 @module("#/state/queries/list")
 external useListMuteMutation: unit => mutation<muteArgs> = "useListMuteMutation"

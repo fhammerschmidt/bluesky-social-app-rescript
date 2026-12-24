@@ -70,22 +70,32 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('#/state/queries/feed', () => ({
   precacheList: (client: unknown, view: unknown) => mockPrecache(client, view),
 }))
-jest.mock('#/components/FeedCard', () => ({
-  Avatar: ({src}: {src: string}) => <MockText>{src}</MockText>,
-  AvatarPlaceholder: () => <MockText>avatar placeholder</MockText>,
-  Description: ({description}: {description: string}) => (
-    <MockText>{description}</MockText>
-  ),
-  Header: ({children}: {children: ReactNode}) => (
-    <MockView>{children}</MockView>
-  ),
-  Outer: ({children}: {children: ReactNode}) => <MockView>{children}</MockView>,
-  SaveButton: (props: Record<string, unknown>) => {
-    mockSave(props)
-    return <MockText>save</MockText>
-  },
-  TitleAndBylinePlaceholder: () => <MockText>title placeholder</MockText>,
-}))
+jest.mock('#/components/FeedCard', () => {
+  const components = {
+    Avatar: ({src}: {src: string}) => <MockText>{src}</MockText>,
+    AvatarPlaceholder: () => <MockText>avatar placeholder</MockText>,
+    Description: ({description}: {description: string}) => (
+      <MockText>{description}</MockText>
+    ),
+    Header: ({children}: {children: ReactNode}) => (
+      <MockView>{children}</MockView>
+    ),
+    Outer: ({children}: {children: ReactNode}) => (
+      <MockView>{children}</MockView>
+    ),
+    SaveButton: (props: Record<string, unknown>) => {
+      mockSave(props)
+      return <MockText>save</MockText>
+    },
+    TitleAndBylinePlaceholder: () => <MockText>title placeholder</MockText>,
+  }
+  return {
+    ...components,
+    CardAvatar$make: components.Avatar,
+    CardOuter$make: components.Outer,
+    CardHeader$make: components.Header,
+  }
+})
 jest.mock('#/components/Link', () => ({
   Link: (
     props: Record<PropertyKey, unknown> & {
@@ -115,24 +125,33 @@ jest.mock('#/components/moderation/Hider', () => ({
 jest.mock('#/components/Typography', () => ({
   Text: ({children}: {children: ReactNode}) => <MockText>{children}</MockText>,
 }))
-jest.mock('#/components/Skeleton', () => ({
-  Row: (props: Record<string, unknown> & {children: ReactNode}) => {
-    mockSkeleton('row', props)
-    return <MockView>{props.children}</MockView>
-  },
-  Col: (props: Record<string, unknown> & {children: ReactNode}) => {
-    mockSkeleton('col', props)
-    return <MockView>{props.children}</MockView>
-  },
-  Block: (props: Record<string, unknown>) => {
-    mockSkeleton('block', props)
-    return <MockView />
-  },
-  Text: (props: Record<string, unknown>) => {
-    mockSkeleton('text', props)
-    return <MockView />
-  },
-}))
+jest.mock('#/components/Skeleton', () => {
+  const components = {
+    Row: (props: Record<string, unknown> & {children: ReactNode}) => {
+      mockSkeleton('row', props)
+      return <MockView>{props.children}</MockView>
+    },
+    Col: (props: Record<string, unknown> & {children: ReactNode}) => {
+      mockSkeleton('col', props)
+      return <MockView>{props.children}</MockView>
+    },
+    Block: (props: Record<string, unknown>) => {
+      mockSkeleton('block', props)
+      return <MockView />
+    },
+    Text: (props: Record<string, unknown>) => {
+      mockSkeleton('text', props)
+      return <MockView />
+    },
+  }
+  return {
+    ...components,
+    RowView$make: components.Row,
+    Column$make: components.Col,
+    Box$make: components.Block,
+    TextLine$make: components.Text,
+  }
+})
 
 const element = (children: ReactNode) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>

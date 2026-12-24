@@ -4,11 +4,6 @@ module Style = Bindings.NativeStyle
 let cardCount = 10
 let avatarSize = 36.0
 
-module SkeletonBlock = {
-  type props = {style: Style.t}
-  @module("#/components/Skeleton") external make: React.component<props> = "Block"
-}
-
 type props = {
   index?: int,
   style?: Style.t,
@@ -37,8 +32,8 @@ let \"FeedCardSkeleton" = React.component((
       style->Option.getOr(Style.Undefined),
     ])}
   >
-    <DmRequestListUi.SkeletonRow style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapMd])}>
-      <SkeletonBlock
+    <Skeleton.RowView style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapMd])}>
+      <Skeleton.Box
         style={Style.Array([
           RescriptUi.roundedSm,
           Style.Object(
@@ -49,28 +44,26 @@ let \"FeedCardSkeleton" = React.component((
           ),
         ])}
       />
-      <DmRequestListUi.SkeletonCol>
-        <DmRequestListUi.SkeletonText
+      <Skeleton.Column>
+        <Skeleton.TextLine
           style={Style.Array([
             RescriptUi.textSm,
             RescriptUi.fontSemiBold,
             width(even ? "45%" : "55%"),
           ])}
         />
-        <DmRequestListUi.SkeletonText
+        <Skeleton.TextLine
           blend=true style={Style.Array([RescriptUi.textSm, width(even ? "35%" : "30%")])}
         />
-      </DmRequestListUi.SkeletonCol>
-    </DmRequestListUi.SkeletonRow>
+      </Skeleton.Column>
+    </Skeleton.RowView>
     {showDescription->Option.getOr(true)
-      ? <DmRequestListUi.SkeletonCol>
-          <DmRequestListUi.SkeletonText
-            blend=true style={Style.Array([RescriptUi.textSm, width("100%")])}
-          />
-          <DmRequestListUi.SkeletonText
+      ? <Skeleton.Column>
+          <Skeleton.TextLine blend=true style={Style.Array([RescriptUi.textSm, width("100%")])} />
+          <Skeleton.TextLine
             blend=true style={Style.Array([RescriptUi.textSm, width(even ? "60%" : "80%")])}
           />
-        </DmRequestListUi.SkeletonCol>
+        </Skeleton.Column>
       : React.null}
   </Bindings.NativeView>
 })

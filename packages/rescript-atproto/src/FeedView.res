@@ -3,3 +3,9 @@ type t
 @get external uri: t => string = "uri"
 @get external displayName: t => string = "displayName"
 @get external avatar: t => Nullable.t<string> = "avatar"
+@get external description: t => Nullable.t<string> = "description"
+@get external likeCount: t => Nullable.t<float> = "likeCount"
+type creator
+@get external creator: t => creator = "creator"
+@get external creatorHandle: creator => string = "handle"
+@get external creatorDid: creator => string = "did"

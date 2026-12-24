@@ -167,7 +167,11 @@ let useActiveLiveEventFeedUris = () => {
     // Match the source's JS destructuring, including absent raw entries.
     let did = parts->Array.getUnsafe(1)
     let rkey = parts->Array.getUnsafe(3)
-    UrlHelpers.makeRecordUri(did, "app.bsky.feed.generator", rkey)
+    UrlHelpers.makeRecordUri(
+      did,
+      "app.bsky.feed.generator",
+      rkey,
+    )->RescriptAtproto.AtUri.uriStringToString
   })
   ->Set.fromArray
 }

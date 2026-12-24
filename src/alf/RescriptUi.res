@@ -381,3 +381,16 @@ type platformNumber = {web: float, @as("default") default_: float}
 @get external contrast25: palette => string = "contrast_25"
 @module("#/alf") @scope(("tokens", "color")) external tempPurple: string = "temp_purple"
 @module("#/alf") @scope(("tokens", "color")) external tempPurpleDark: string = "temp_purple_dark"
+
+@module("#/alf") @scope("atoms") external flexGrow: Style.t = "flex_grow"
+
+type fontFamily
+type fonts = {scaleMultiplier: float, family: fontFamily}
+type alf = {theme: theme, fonts: fonts, flags: dict<unknown>}
+@module("#/alf") external useAlf: unit => alf = "useAlf"
+type normalizeOptions = {fontScale: float, fontFamily: fontFamily, flags: dict<unknown>}
+
+@module("#/alf/typography")
+external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "normalizeTextStyles"
+
+@get external negative600: palette => string = "negative_600"
