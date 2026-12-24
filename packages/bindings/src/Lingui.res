@@ -73,3 +73,6 @@ type pluralOther = {other: string}
 external pluralOtherText: (float, pluralOther) => string = "plural"
 
 @send external number: (i18n, float) => string = "number"
+
+type compactUnitOptions = {notation: [#compact], style: [#unit], unit: string}
+@send external numberWithUnit: (i18n, float, compactUnitOptions) => string = "number"

@@ -262,6 +262,8 @@ type pressableItemProps = {
   hoverStyle?: Style.t,
   contentContainerStyle?: Style.t,
   accessibilityHint?: string,
+  onLongPress?: unit => unit,
+  disabled?: bool,
 }
 
 @get

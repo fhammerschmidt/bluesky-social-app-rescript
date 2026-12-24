@@ -52,3 +52,5 @@ module Linking = {
   @module("react-native") @scope("Linking")
   external openSettings: unit => promise<unit> = "openSettings"
 }
+
+@module("react-native") @scope("Platform") external platformVersion: unknown = "Version"

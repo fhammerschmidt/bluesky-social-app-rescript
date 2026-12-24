@@ -31,3 +31,6 @@ external makeDirectory: (directory, string) => directory = "Directory"
 
 @get external browserName: browserFile => string = "name"
 @get external browserMimeType: browserFile => string = "type"
+
+@module("expo-file-system") @scope("Paths")
+external availableDiskSpace: float = "availableDiskSpace"
