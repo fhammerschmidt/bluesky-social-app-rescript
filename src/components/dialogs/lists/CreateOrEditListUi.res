@@ -1,6 +1,6 @@
 module Style = Bindings.NativeStyle
 
-type initialValues = {name?: string, description?: string, avatar?: string}
+type initialValues = {name?: string, description?: string, avatar: Nullable.t<string>}
 type createMutation
 type updateMutation
 type mutation<'a> = {mutateAsync: 'a, error: Nullable.t<unknown>, isError: bool, isPending: bool}

@@ -553,3 +553,21 @@ test('web beforeunload registration is dirty-gated, prevents default, and aborts
     }
   }
 })
+
+test('preserves a prefilled raw null avatar without treating it as an avatar deletion', async () => {
+  const rendered = await renderAsync(
+    element({
+      ...mockProps,
+      initialValues: {
+        name: 'Prefilled',
+        avatar: null,
+      } as unknown as Props['initialValues'],
+    }),
+  )
+  expect(mockAvatar.mock.lastCall?.[0].avatar).toBeNull()
+  await act(async () => {
+    await save().onPress()
+  })
+  expect(mockCreate.mock.lastCall?.[0].avatar).toBeUndefined()
+  await rendered.unmountAsync()
+})
