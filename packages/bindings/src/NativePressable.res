@@ -122,3 +122,18 @@ module DynamicAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+// Call sites forwarding the platform helper's explicit undefined hitSlop.
+module NativeHitSlop = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    hitSlop: option<E.hitSlop>,
+    style: NativeStyle.t,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
