@@ -81,3 +81,6 @@ external useDictState: dict<'a> => (dict<'a>, (dict<'a> => dict<'a>) => unit) = 
 
 @module("react")
 external useStringEffectEvent: (string => unit) => string => unit = "useEffectEvent"
+
+@module("react")
+external useNullIntState: Null.t<int> => (Null.t<int>, Null.t<int> => unit) = "useState"

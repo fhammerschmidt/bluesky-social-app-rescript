@@ -354,3 +354,5 @@ module Toast = {
 
 @module("#/components/Button") external rawButton: React.component<dict<unknown>> = "Button"
 @module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"
+
+@get external contrast600: palette => string = "contrast_600"
