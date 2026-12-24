@@ -1,0 +1,110 @@
+module Style = Bindings.NativeStyle
+
+type profile = {createdAt: Nullable.t<string>}
+type enabledProps = {currentProfile: profile, geolocation: InternationalTelephoneCodes.location}
+@module("#/env") external isE2e: bool = "IS_E2E"
+@module("#/env") external isNative: bool = "IS_NATIVE"
+@module("#/env") external isWeb: bool = "IS_WEB"
+type context = {activeNux: option<string>, dismissActiveNux: unit => unit}
+
+@module("#/components/dialogs/nuxs")
+external useNuxDialogContext: unit => context = "useNuxDialogContext"
+
+@module("#/components/Dialog") external useAutoOpen: BadgeUi.dialogControl => unit = "useAutoOpen"
+
+module Outer = {
+  type props = {
+    control: BadgeUi.dialogControl,
+    onClose: unit => unit,
+    nativeOptions: BadgeUi.DialogOuter.nativeOptions,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "Outer"
+}
+
+module Handle = {
+  type props = {fill?: string}
+  @module("#/components/Dialog") external make: React.component<props> = "Handle"
+}
+
+module ScrollableInner = {
+  type props = {
+    label: string,
+    style: Style.t,
+    contentContainerStyle: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
+}
+
+module Close = {
+  @module("#/components/Dialog")
+  external make: React.component<SettingsScreenUi.emptyProps> = "Close"
+}
+
+module Button = {
+  type props = {
+    label: string,
+    size: [#large],
+    color: [#primary | #secondary],
+    onPress: unit => unit,
+    style?: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module InviteFriendsDialog = {
+  type props = {control: BadgeUi.dialogControl}
+  @module("#/features/inviteFriends") external make: React.component<props> = "InviteFriendsDialog"
+}
+
+type route = {name: [#FindContactsFlow], params: option<unknown>}
+@module("#/Navigation") external navigate: route => unit = "navigate"
+
+@module("#/state/queries/nuxs") @scope("Nux")
+external inviteNux: string = "InviteFriendsAnnouncement"
+
+@module("#/alf/themes") @scope(("themes", "lightPalette"))
+external lightContrast200: string = "contrast_200"
+
+@module("#/alf/themes") @scope(("themes", "lightPalette"))
+external lightPrimary800: string = "primary_800"
+
+@get external borderRadius: Style.t => float = "borderRadius"
+
+let headerMaxWidth = () => Style.Array([
+  RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(440.)})),
+])
+
+let noPadding = () => Style.Array([
+  Style.Object(
+    dict{
+      "paddingTop": Bindings.JsValue.toUnknown(0.),
+      "paddingLeft": Bindings.JsValue.toUnknown(0.),
+      "paddingRight": Bindings.JsValue.toUnknown(0.),
+    },
+  ),
+])
+
+let headerRounded = () => {
+  let radius = borderRadius(RescriptUi.roundedMd)
+  Style.Object(
+    dict{
+      "borderTopLeftRadius": Bindings.JsValue.toUnknown(radius),
+      "borderTopRightRadius": Bindings.JsValue.toUnknown(radius),
+    },
+  )
+}
+
+let titleWidth = () => Style.Object(
+  dict{
+    "fontSize": Bindings.JsValue.toUnknown(isWeb ? 28. : 32.),
+    "maxWidth": Bindings.JsValue.toUnknown(300.),
+  },
+)
+
+let descriptionWidth = () => Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(340.)})

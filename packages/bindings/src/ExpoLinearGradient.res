@@ -9,3 +9,15 @@ type props = {
 }
 
 @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
+
+module Background = {
+  type props = {
+    colors: array<string>,
+    locations: array<float>,
+    start: point,
+    end: point,
+    style: NativeStyle.t,
+  }
+
+  @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
+}

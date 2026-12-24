@@ -211,3 +211,21 @@ type mobileAutocomplete = {android: smsAutocomplete, ios: smsAutocomplete}
 
 @module("#/alf")
 external mobileAutocomplete: mobileAutocomplete => option<smsAutocomplete> = "platform"
+
+@module("#/alf") @scope("atoms") external ptSm: Style.t = "pt_sm"
+@module("#/alf") @scope("atoms") external pt3xl: Style.t = "pt_3xl"
+@module("#/alf") @scope("atoms") external px5xl: Style.t = "px_5xl"
+@module("#/alf") @scope("atoms") external pb4xl: Style.t = "pb_4xl"
+@module("#/alf") @scope("atoms") external gap5xl: Style.t = "gap_5xl"
+@module("#/alf") @scope("atoms") external gap4xl: Style.t = "gap_4xl"
+@module("#/alf") @scope("atoms") external pt2xl: Style.t = "pt_2xl"
+@module("#/alf") @scope("atoms") external ptXl: Style.t = "pt_xl"
+@module("#/alf") @scope("atoms") external pxXl: Style.t = "px_xl"
+@module("#/alf") @scope("atoms") external px2xl: Style.t = "px_2xl"
+@module("#/alf") @scope("atoms") external text4xl: Style.t = "text_4xl"
+@module("#/alf") @scope("atoms") external text3xl: Style.t = "text_3xl"
+@module("#/alf") @scope("atoms") external pt0: Style.t = "pt_0"
+@module("#/alf") @scope("atoms") external px0: Style.t = "px_0"
+@module("#/alf") @scope("atoms") external pbSm: Style.t = "pb_sm"
+@module("#/alf") @scope("atoms") external gap2xl: Style.t = "gap_2xl"
+@get external primary400: palette => string = "primary_400"
