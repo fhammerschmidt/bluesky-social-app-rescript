@@ -155,13 +155,6 @@ type optOutResult = {mutate: optOutArgs => unknown, isPending: bool}
 external useReferenceListOptOutMutation: optOutOptions => optOutResult =
   "useReferenceListOptOutMutation"
 
-module CreateOrEditListDialog = {
-  type props = {control: BadgeUi.dialogControl, list: RescriptAtproto.Graph.listView}
-
-  @module("#/components/dialogs/lists/CreateOrEditListDialog")
-  external make: React.component<props> = "CreateOrEditListDialog"
-}
-
 module ReportDialog = {
   type props = {control: BadgeUi.dialogControl, showSuccessToast: bool, subject: dict<unknown>}
 

@@ -313,7 +313,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
           : Bindings.ReactElements.falseNode}
       </ProfileListMenuUi.MenuOuter>
     </ProfileListMenuUi.MenuRoot>
-    <ProfileListMenuUi.CreateOrEditListDialog control=editListDialogControl list />
+    <CreateOrEditListDialog control=editListDialogControl list />
     <ConversationSettingsUi.PromptBasic
       control=deleteListPromptControl
       title={l(Lingui.msgTag`Delete this list?`)}

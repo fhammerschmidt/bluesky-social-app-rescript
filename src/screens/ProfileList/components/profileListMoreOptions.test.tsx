@@ -242,12 +242,14 @@ jest.mock('#/components/Prompt', () => ({
   },
   Cancel: () => <MockText>cancel</MockText>,
 }))
-jest.mock('#/components/dialogs/lists/CreateOrEditListDialog', () => ({
-  CreateOrEditListDialog: (p: {control: object; list: object}) => {
+jest.mock('#/components/dialogs/lists/CreateOrEditListDialog', () => {
+  const component = (p: {control: object; list: object}) => {
+    'use no memo'
     mockEdit(p)
     return <MockText>edit dialog</MockText>
-  },
-}))
+  }
+  return {CreateOrEditListDialog: component, make: component}
+})
 jest.mock('#/components/moderation/ReportDialog', () => ({
   useReportDialogControl: () => mockReportControl,
   ReportDialog: (p: ReportProps) => {
