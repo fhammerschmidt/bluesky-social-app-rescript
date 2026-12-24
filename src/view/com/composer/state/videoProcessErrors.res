@@ -1,5 +1,4 @@
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
 module JsPromise = Bindings.JsPromise
 
 @module("#/lib/strings/errors") external isNetworkError: JsPromise.reason => bool = "isNetworkError"
@@ -38,7 +37,8 @@ let getProcessingErrorMessage = (failureCode, reason, i18n) => {
   } else {
     // Support workers deployed before failureCode was added.
     switch validation {
-    | Nullable.Value(message) if !V.isTruthy(failureCode) && V.isTruthy(message) => message
+    | Nullable.Value(message)
+      if !Bindings.JsValue.isTruthy(failureCode) && Bindings.JsValue.isTruthy(message) => message
     | _ =>
       switch failureCode->Nullable.toOption {
       | Some("encoding_failure") =>

@@ -52,7 +52,7 @@ let extensionToMimeType = dict{
 type classified = {kind: assetType, mimeType: string}
 
 let inferredMime = asset => {
-  let maybeMime = U.extractDataUriMime(asset->Picker.uri)
+  let maybeMime = MediaUtil.extractDataUriMime(asset->Picker.uri)
   if maybeMime->String.startsWith("image/") || maybeMime->String.startsWith("video/") {
     Some(maybeMime)
   } else if maybeMime->String.startsWith("file/") {
@@ -163,7 +163,7 @@ let processAssets = async (assets, options) => {
       }
       let uri = asset->Picker.uri
       let uri = if U.isWeb && kind == #image && V.isTruthy(asset->Picker.file) {
-        await U.blobToDataUri(asset->Picker.requiredFile)
+        await MediaUtil.blobToDataUri(asset->Picker.requiredBlobFile)
       } else {
         uri
       }

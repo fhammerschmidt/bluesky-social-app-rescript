@@ -4,7 +4,7 @@ import {useQuery} from '@tanstack/react-query'
 
 import {uploadBlob} from '#/lib/api'
 import {LINK_FAVICON_PROXY} from '#/lib/constants'
-import {blobToDataUri} from '#/lib/media/util'
+import {blobToDataUri} from '#/lib/media/mediaUtil'
 import {isNetworkError} from '#/lib/strings/errors'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'

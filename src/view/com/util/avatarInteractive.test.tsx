@@ -241,7 +241,9 @@ jest.mock('#/components/icons/SvgIconTrash', () => ({
 jest.mock('#/components/MediaInsetBorder', () => ({
   MediaInsetBorder: () => null,
 }))
-jest.mock('#/lib/media/util', () => ({convertCdnPreset: (uri: string) => uri}))
+jest.mock('#/lib/media/mediaUtil', () => ({
+  convertCdnPreset: (uri: string) => uri,
+}))
 jest.mock('#/lib/haptics', () => ({useHaptics: () => ({tap: mockTap})}))
 jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (p: unknown) => mockLinkTo(p),

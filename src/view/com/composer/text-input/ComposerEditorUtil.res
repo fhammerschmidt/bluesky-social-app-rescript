@@ -90,13 +90,8 @@ let rec editorJsonToText = (json, isLastDocumentChild) => {
   result.contents
 }
 
-@module("#/lib/media/util") external isUriImage: string => bool = "isUriImage"
-
-@module("#/lib/media/util")
-external blobToDataUri: Browser.blob => promise<string> = "blobToDataUri"
-
 let convert = (blob, callback) =>
-  blobToDataUri(blob)->Browser.thenWithRejection(callback, Browser.logError)->ignore
+  MediaUtil.blobToDataUri(blob)->Browser.thenWithRejection(callback, Browser.logError)->ignore
 
 let getImageOrVideoFromUri = (items, callback) => {
   let index = ref(0)
@@ -105,7 +100,7 @@ let getImageOrVideoFromUri = (items, callback) => {
     let kind = item->Browser.itemType
     if kind == "text/plain" {
       item->Browser.getAsString(async value => {
-        if isUriImage(value) {
+        if MediaUtil.isUriImage(value) {
           let response = await Bindings.Fetch.fetchUrl(value)
           let blob = await response->Bindings.Fetch.blob
           if blob->Browser.blobType->String.startsWith("image/") {

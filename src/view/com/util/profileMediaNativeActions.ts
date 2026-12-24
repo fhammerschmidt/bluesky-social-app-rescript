@@ -1,7 +1,7 @@
 import {IMAGE_SIZE_CONFIG_2K_1MB} from '#/lib/constants'
 import {compressIfNeeded} from '#/lib/media/manip'
 import {openCropper, openPicker} from '#/lib/media/picker'
-import {type PickerImage} from '#/lib/media/picker.shared'
+import {type PickerImage} from '#/lib/media/pickerShared'
 import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {type ComposerImage, createComposerImage} from '#/state/gallery'

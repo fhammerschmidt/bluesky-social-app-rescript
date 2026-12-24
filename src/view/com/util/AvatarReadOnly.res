@@ -140,7 +140,7 @@ let blurAmount = AvatarReadOnlyUi.isWeb ? 5. : 100.
 
 // Smaller avatars are available on the CDN without changing lexicon URIs.
 let thumbnailUri = (uri, size) =>
-  size < 90. ? AvatarReadOnlyUi.convertCdnPreset(uri, #avatar_thumbnail) : uri
+  size < 90. ? MediaUtil.convertCdnPreset(uri, #avatar_thumbnail) : uri
 
 let falseLikeStyle = value =>
   switch value {

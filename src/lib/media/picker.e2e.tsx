@@ -8,7 +8,7 @@ import ExpoImageCropTool, {
 import {IMAGE_SIZE_CONFIG_2K_1MB} from '#/lib/constants'
 import {IS_ANDROID} from '#/env'
 import {compressIfNeeded} from './manip'
-import {type PickerImage} from './picker.shared'
+import {type PickerImage} from './pickerShared'
 
 async function getFile() {
   if (IS_ANDROID) {

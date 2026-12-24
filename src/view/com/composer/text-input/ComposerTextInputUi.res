@@ -67,7 +67,6 @@ type fontVariant = Text(string) | List(array<string>)
 @set external setLineHeight: (dict<unknown>, option<string>) => unit = "lineHeight"
 @set external setMinHeight: (dict<unknown>, option<float>) => unit = "minHeight"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
-@module("#/lib/media/util") external isUriImage: string => bool = "isUriImage"
 @module("#/lib/constants") external imageSizeConfigPosts: dict<unknown> = "IMAGE_SIZE_CONFIG_POSTS"
 type resized = {path: string}
 

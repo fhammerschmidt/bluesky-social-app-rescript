@@ -325,7 +325,7 @@ module Toast = {
     @module("#/components/Toast") external make: React.component<props> = "Action"
   }
 
-  type options = {@as("type") kind: [#success]}
+  type options = {@as("type") kind: [#success | #warning]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
 }
 

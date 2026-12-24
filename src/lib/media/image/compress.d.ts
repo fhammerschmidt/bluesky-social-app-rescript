@@ -1,4 +1,4 @@
-import {type PickerImage} from '#/lib/media/picker.shared'
+import {type PickerImage} from '#/lib/media/pickerShared'
 import {type ComposerImage} from '#/state/gallery'
 export function compressImage(
   img: ComposerImage,

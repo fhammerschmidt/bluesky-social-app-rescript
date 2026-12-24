@@ -7,7 +7,7 @@ import {moderatePost, type ModerationDecision} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {convertCdnPreset} from '#/lib/media/util'
+import {convertCdnPreset} from '#/lib/media/mediaUtil'
 import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {
   getEmbedPlayerMediaType,

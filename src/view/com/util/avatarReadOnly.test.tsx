@@ -117,7 +117,7 @@ jest.mock('#/features/liveNow/components/LiveIndicator', () => {
   }
   return {LiveIndicator: C, make: C}
 })
-jest.mock('#/lib/media/util', () => ({
+jest.mock('#/lib/media/mediaUtil', () => ({
   convertCdnPreset: (uri: string, preset: string) => mockConvert(uri, preset),
 }))
 jest.mock('#/lib/constants', () => ({}))

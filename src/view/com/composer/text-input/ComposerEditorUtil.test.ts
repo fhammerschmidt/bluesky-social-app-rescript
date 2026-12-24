@@ -30,8 +30,8 @@ const extensions = [
   Hardbreak,
 ]
 const mockBlobToDataUri = jest.fn((_blob: Blob) => Promise.resolve('data:mock'))
-jest.mock('#/lib/media/util', () => ({
-  ...jest.requireActual('#/lib/media/util'),
+jest.mock('#/lib/media/mediaUtil', () => ({
+  ...jest.requireActual('#/lib/media/mediaUtil'),
   blobToDataUri: (blob: Blob) => mockBlobToDataUri(blob),
 }))
 
