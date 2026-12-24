@@ -2,7 +2,7 @@ module File = Bindings.ExpoFileSystem
 module Image = Bindings.ExpoImageManipulator
 module NativeFile = ManipNativeFile
 
-type downloadOptions = {uri: string, maxDimension: float, maxSize: float, timeout: float}
+type downloadOptions = MediaImageTypes.downloadOptions
 type downloadRequest = {uri: string, destName: string, timeout: float}
 
 type downloadContext = {

@@ -41,3 +41,6 @@ external createAwaitTransformGuard: (
   ('context, JsPromise.reason) => 'result,
   'context => unit,
 ) => 'input => promise<'result> = "createAwaitTransformGuard"
+
+@module("./NativeControlNative")
+external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfArray"

@@ -14,3 +14,6 @@ external toUnknown: 'a => unknown = "%identity"
 @val @scope("console") external consoleError: (string, 'a) => unit = "error"
 
 @val @scope("console") external consoleError3: (string, string, 'a) => unit = "error"
+
+@val @scope("String") external fromCharCode: int => string = "fromCharCode"
+@val external base64EncodeBinary: string => string = "btoa"

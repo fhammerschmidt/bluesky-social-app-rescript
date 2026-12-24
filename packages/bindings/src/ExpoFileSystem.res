@@ -70,3 +70,8 @@ type downloadOptions = {idempotent: bool, signal: Abort.signal}
 
 @module("expo-file-system") @scope("File")
 external download: (string, directory, downloadOptions) => promise<file> = "downloadFileAsync"
+
+@module("expo-file-system") @scope("Directory")
+external pickDirectory: unit => promise<directory> = "pickDirectoryAsync"
+
+@send external createFile: (directory, string, string) => file = "createFile"

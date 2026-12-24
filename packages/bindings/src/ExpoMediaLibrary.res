@@ -1,4 +1,6 @@
+@notUndefined
 type album
+
 type asset
 
 @unboxed

@@ -1,4 +1,4 @@
-type downloadOptions = {uri: string, maxDimension: float, maxSize: float, timeout: float}
+type downloadOptions = MediaImageTypes.downloadOptions
 
 let compressIfNeeded: (
   MediaImageTypes.pickerImage,
