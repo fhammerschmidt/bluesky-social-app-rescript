@@ -226,9 +226,7 @@ let \"MessagesListHeader" = (props: props) => {
     <View style={Style.Array([Ui.wFull, Ui.flexRow, Ui.gapXs, Header.alignStart])}>
       {isWithinSplitView
         ? React.null
-        : <View style={Style.Array([minHeight, Ui.justifyCenter])}>
-            {React.jsx(Header.BackButton.make, dict{})}
-          </View>}
+        : <View style={Style.Array([minHeight, Ui.justifyCenter])}>{<Header.BackButton />}</View>}
       {switch (props.convo, moderationOpts) {
       | (Some(Null.Value(convo)), Nullable.Value(moderationOpts)) =>
         convo.kind === #direct

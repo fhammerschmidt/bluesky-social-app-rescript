@@ -34,10 +34,7 @@ module Outer = LayoutHeaderUi.Outer
 
 module BackButton = LayoutHeaderUi.BackButton
 
-module Slot = {
-  type props = {children?: React.element}
-  @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Slot"
-}
+module Slot = LayoutHeaderUi.Slot
 
 module Avatar = {
   type props = {
