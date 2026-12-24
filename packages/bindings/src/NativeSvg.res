@@ -48,3 +48,43 @@ module Circle = {
   type props = {key?: string, cx: float, cy: float, r: float}
   @module("react-native-svg") external make: React.component<props> = "Circle"
 }
+
+// SVG geometry accepts string lengths. Keep the original fixed icon geometry
+// values and the optional style (including explicitly undefined) intact.
+module IconRoot = {
+  type props = {
+    testID: string,
+    width: float,
+    height: float,
+    viewBox: string,
+    fill: string,
+    stroke: string,
+    style: option<NativeStyle.t>,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+module StringCircle = {
+  type props = {cx: string, cy: string, r: string, fill: string}
+  @module("react-native-svg") external make: React.component<props> = "Circle"
+}
+
+module StringRect = {
+  type props = {x?: string, y?: string, width: string, height: string, rx: string, fill: string}
+  @module("react-native-svg") external make: React.component<props> = "Rect"
+}
+
+module StringPath = {
+  type props = {
+    d: string,
+    fill?: string,
+    stroke?: string,
+    strokeWidth?: string,
+    strokeLinecap?: string,
+    strokeLinejoin?: string,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "Path"
+}

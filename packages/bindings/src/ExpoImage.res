@@ -181,3 +181,19 @@ module ProfilePhoto = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module Avatar = {
+  type source = {uri: string}
+
+  type props = {
+    testID: string,
+    style: NativeStyle.t,
+    contentFit: [#cover],
+    source: source,
+    blurRadius: float,
+    onLoad: option<unit => unit>,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
