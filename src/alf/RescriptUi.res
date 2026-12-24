@@ -402,3 +402,7 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 
 @module("#/alf") @scope("atoms") external mt4xl: Style.t = "mt_4xl"
 @module("#/alf") @scope("atoms") external mbMd: Style.t = "mb_md"
+
+@module("#/alf") @scope("atoms") external pt4xl: Style.t = "pt_4xl"
+@module("#/alf") @scope("atoms") external mbSm: Style.t = "mb_sm"
+@module("#/alf") @scope("atoms") external py0: Style.t = "py_0"

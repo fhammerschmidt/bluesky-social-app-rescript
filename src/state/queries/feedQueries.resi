@@ -1,4 +1,5 @@
 type popularPage
+@get external pageFeeds: popularPage => array<RescriptAtproto.FeedView.t> = "feeds"
 type options = {limit?: float, enabled?: bool}
 let \"KNOWN_AUTHED_ONLY_FEEDS": array<string>
 let createGetPopularFeedsQueryKey: Nullable.t<options> => (string, option<float>)
