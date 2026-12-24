@@ -100,3 +100,9 @@ module ContainAsset = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module Uri = {
+  type source = {uri: string}
+  type props = {source: source, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
+  @module("expo-image") external make: React.component<props> = "Image"
+}

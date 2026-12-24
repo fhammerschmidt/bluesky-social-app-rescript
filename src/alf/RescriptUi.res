@@ -262,3 +262,14 @@ module Span = {
 @module("#/alf") @scope("atoms") external pXl: Style.t = "p_xl"
 @module("#/alf") @scope("atoms") external textXl: Style.t = "text_xl"
 @get external white: palette => string = "white"
+
+module EllipsizedText = {
+  type props = {
+    style: Style.t,
+    numberOfLines: float,
+    ellipsizeMode: [#middle | #head | #tail | #clip],
+    children: React.element,
+  }
+
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}
