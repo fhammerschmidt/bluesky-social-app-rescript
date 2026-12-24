@@ -24,3 +24,6 @@ let errorMessage = reason =>
 // Read the actual rejected value's native property, including undefined or a
 // throwing getter. This is deliberately not the fallback string formatter.
 @get external rawMessage: reason => unknown = "message"
+
+@send external thenDo: (promise<'a>, 'a => unit) => promise<unit> = "then"
+@val @scope("Promise") external rejectError: JsError.t => promise<'a> = "reject"

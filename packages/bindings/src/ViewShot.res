@@ -19,3 +19,17 @@ type captureProps = {ref: ReactRef.t<instance>, children: React.element}
 external loadCaptureModule: @as("react-native-view-shot") _ => promise<
   React.dynamicallyImportedModule<captureProps>,
 > = "import"
+
+type pngOptions = {
+  format: [#png],
+  result: [#tmpfile],
+  width: float,
+  height: float,
+  sizeUnit: [#px],
+}
+
+@module("react-native-view-shot")
+external captureRef: (React.ref<Nullable.t<NativeView.node>>, pngOptions) => promise<string> =
+  "captureRef"
+
+@module("react-native-view-shot") external releaseCapture: string => unit = "releaseCapture"
