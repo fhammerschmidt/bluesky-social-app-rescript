@@ -59,3 +59,8 @@ module AccessibleString = {
 
 @module("expo-image") @scope("Image")
 external clearDiskCache: unit => promise<bool> = "clearDiskCache"
+
+module IconImage = {
+  type props = {source: asset, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
+  @module("expo-image") external make: React.component<props> = "Image"
+}
