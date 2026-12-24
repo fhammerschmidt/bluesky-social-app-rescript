@@ -20,10 +20,11 @@ export function forInKeys<T>(
   for (const key in value) visit(key)
 }
 
-/** The native iterator, including iterator closing on a throwing visitor. */
-export function forOfArray<T>(
-  items: Iterable<T>,
-  visit: (item: T) => void,
+/** Uint8Array lacks an iterable view in the pinned compiler. Preserve its
+ * native iterator receiver and closure on a throwing visitor. */
+export function forOfBytes(
+  items: Uint8Array,
+  visit: (item: number) => void,
 ): void {
   for (const item of items) visit(item)
 }
@@ -99,15 +100,5 @@ export function createAwaitTransformGuard<Input, Context, First, Next, Result>(
     } finally {
       cleanup(context)
     }
-  }
-}
-
-/** Native for-of with an early break, including iterator closing semantics. */
-export function forOfWhile<T>(
-  items: Iterable<T>,
-  visit: (item: T) => boolean,
-): void {
-  for (const item of items) {
-    if (!visit(item)) break
   }
 }

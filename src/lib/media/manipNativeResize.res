@@ -129,12 +129,12 @@ let doResize = async (localUri, options: MediaImageTypes.compressionOptions) => 
       newDataUri := None
     }
     NativeFile.safeDelete(imageRes.uri)
-    Bindings.NativeControl.forOfArray(intermediateUris, interimUri => {
+    for interimUri of intermediateUris {
       let retainedPath = newDataUri.contents->Option.map(image => image.path)
       if retainedPath !== Some(NativeFile.normalizePath(interimUri)) {
         NativeFile.safeDelete(interimUri)
       }
-    })
+    }
   }
 }
 

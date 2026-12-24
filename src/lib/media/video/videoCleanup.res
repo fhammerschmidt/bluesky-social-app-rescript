@@ -23,8 +23,8 @@ let purgeCompressedVideos = () => {
         None
       },
     )
-    items->Option.forEach(({items}) =>
-      Bindings.NativeControl.forOfArray(items, item =>
+    items->Option.forEach(({items}) => {
+      for item of items {
         switch item {
         | Fs.ListedFile(file) if isLegacyCompressedVideo(Fs.name(file :> Fs.file)) =>
           Bindings.NativeControl.tryCatchSync(
@@ -33,7 +33,7 @@ let purgeCompressedVideos = () => {
           )
         | _ => ()
         }
-      )
-    )
+      }
+    })
   }
 }
