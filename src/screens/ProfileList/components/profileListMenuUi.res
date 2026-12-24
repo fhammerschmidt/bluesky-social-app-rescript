@@ -95,13 +95,6 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module MoreOptionsMenu = {
-  type props = {list: RescriptAtproto.Graph.listView}
-
-  @module("#/screens/ProfileList/components/MoreOptionsMenu")
-  external make: React.component<props> = "MoreOptionsMenu"
-}
-
 module MenuRoot = {
   type props = {children: React.element}
   @module("#/components/Menu") external make: React.component<props> = "Root"
@@ -113,7 +106,7 @@ module MenuOuter = {
 }
 
 module MenuItemIcon = {
-  type props = {position: [#right], icon: TEMPLATE.icon}
+  type props = {position?: [#left | #right], icon: TEMPLATE.icon}
   @module("#/components/Menu") external make: React.component<props> = "ItemIcon"
 }
 
@@ -128,4 +121,65 @@ module Prompt = {
   }
 
   @module("#/components/Prompt") external make: React.component<props> = "Basic"
+}
+
+type deleteArgs = {uri: string}
+
+@module("#/state/queries/list")
+external useListDeleteMutation: unit => mutation<deleteArgs> = "useListDeleteMutation"
+
+@module("#/state/queries/preferences")
+external useRemoveFeedMutation: unit => mutation<RescriptAtproto.SavedFeed.t> =
+  "useRemoveFeedMutation"
+
+type optOutAction = [#optOut | #undo]
+type optOutMetric = {starterPack: string, action: optOutAction}
+
+@send
+external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMetric) => unit =
+  "metric"
+
+type safeLog = {safeMessage: unknown}
+@module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"
+
+type optOutOptions = {
+  list: RescriptAtproto.Graph.listView,
+  onSuccess: optOutAction => unit,
+  onError: unknown => unit,
+}
+
+type optOutArgs = {referenceListOptOut: Nullable.t<string>}
+type optOutResult = {mutate: optOutArgs => unknown, isPending: bool}
+
+@module("#/state/queries/list")
+external useReferenceListOptOutMutation: optOutOptions => optOutResult =
+  "useReferenceListOptOutMutation"
+
+module CreateOrEditListDialog = {
+  type props = {control: BadgeUi.dialogControl, list: RescriptAtproto.Graph.listView}
+
+  @module("#/components/dialogs/lists/CreateOrEditListDialog")
+  external make: React.component<props> = "CreateOrEditListDialog"
+}
+
+module ReportDialog = {
+  type props = {control: BadgeUi.dialogControl, showSuccessToast: bool, subject: dict<unknown>}
+
+  @module("#/components/moderation/ReportDialog")
+  external make: React.component<props> = "ReportDialog"
+}
+
+module ShareSheet = {
+  type subject = {
+    @as("type") kind: [#list],
+    uri: string,
+    authorDid: string,
+    url: string,
+    title: string,
+  }
+
+  type props = {control: BadgeUi.dialogControl, subject: subject}
+
+  @module("#/components/ShareDialog/ShareSheet")
+  external make: React.component<props> = "ShareSheet"
 }

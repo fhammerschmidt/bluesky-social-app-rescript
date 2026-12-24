@@ -146,7 +146,7 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
         </ConvoUi.Group>
         {Bindings.JsValue.isTruthy(avatar)
           ? <>
-              {React.jsx(ConvoUi.Divider.make, dict{})}
+              <ConvoUi.Divider />
               <ConvoUi.Group>
                 <ProfileMediaUi.MenuRemoveItem
                   testID="changeAvatarRemoveBtn"

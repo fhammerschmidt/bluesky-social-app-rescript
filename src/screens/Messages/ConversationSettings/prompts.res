@@ -70,7 +70,7 @@ let \"EditNamePrompt" = ({control, value, onChangeText, onConfirm}: editProps) =
         <U.PromptAction
           cta={l(Lingui.msg({message: "Save"}))} onPress=onConfirm disabled=nameTooLong
         />
-        {React.jsx(U.PromptCancel.make, dict{})}
+        <U.PromptCancel />
       </U.PromptActions>
     </>
   </U.PromptOuter>

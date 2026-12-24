@@ -184,7 +184,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       } else {
         React.null
       }}
-      <ProfileListMenuUi.MoreOptionsMenu list />
+      <MoreOptionsMenu list />
     </ProfileSubpageHeader>
     {switch descriptionRT {
     | Some(value) =>
