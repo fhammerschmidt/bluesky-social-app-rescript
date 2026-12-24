@@ -64,3 +64,14 @@ module IconImage = {
   type props = {source: asset, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module AssetWithCodec = {
+  type props = {
+    source: asset,
+    accessibilityIgnoresInvertColors: bool,
+    style: NativeStyle.t,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

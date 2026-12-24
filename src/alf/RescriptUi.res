@@ -142,7 +142,6 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external gapSm: Style.t = "gap_sm"
 @module("#/alf") @scope("atoms") external justifyEnd: Style.t = "justify_end"
 @module("#/alf") @scope("atoms") external px2xs: Style.t = "px_2xs"
-@module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
 @get external gapValue: Style.t => float = "gap"
 @module("#/alf") @scope("atoms") external gapLg: Style.t = "gap_lg"
 @module("#/alf") @scope("atoms") external roundedMd: Style.t = "rounded_md"
@@ -186,3 +185,19 @@ external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanima
 @module("#/alf")
 external nativeHitSlop: Bindings.NativeEvents.hitSlop => option<Bindings.NativeEvents.hitSlop> =
   "native"
+
+@get external primary200: palette => string = "primary_200"
+@get external primary900: palette => string = "primary_900"
+@get external textContrastLow: themeAtoms => colorAtom = "text_contrast_low"
+@module("#/alf") @scope("atoms") external pLg: Style.t = "p_lg"
+@module("#/alf") @scope("atoms") external curveContinuous: Style.t = "curve_continuous"
+@module("#/alf") @scope("atoms") external hFull: Style.t = "h_full"
+@module("#/alf") @scope("atoms") external plLg: Style.t = "pl_lg"
+@module("#/alf") @scope("atoms") external pyXl: Style.t = "py_xl"
+@module("#/alf") @scope("atoms") external pr5xl: Style.t = "pr_5xl"
+@module("#/alf") @scope("atoms") external bgTransparent: Style.t = "bg_transparent"
+@module("#/alf") @scope("atoms") external mtSm: Style.t = "mt_sm"
+@module("#/alf") @scope("atoms") external mtLg: Style.t = "mt_lg"
+@module("#/alf") @scope("atoms") external mt2xl: Style.t = "mt_2xl"
+@module("#/alf") external android: Style.t => Style.t = "android"
+@module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
