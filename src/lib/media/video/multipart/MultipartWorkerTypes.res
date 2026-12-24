@@ -1,6 +1,6 @@
 type part = PlanParts.partPlan
 type result = {partNumber: float, sizeBytes: float}
-type reader = {read: (float, float) => promise<Uint8Array.t>, close: unit => unit}
+type reader = ReadChunk.chunkReader
 
 type partArgs = {
   part: part,
@@ -51,8 +51,8 @@ type options = {
   totalBytes: float,
   setProgress: float => unit,
   signal: Bindings.Abort.signal,
-  concurrency: option<float>,
-  maxAttempts: option<float>,
+  concurrency?: float,
+  maxAttempts?: float,
 }
 
 type failure = {reason: MultipartUtils.reason}
