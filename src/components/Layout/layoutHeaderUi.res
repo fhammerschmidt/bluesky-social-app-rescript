@@ -1,11 +1,13 @@
 module Outer = {
-  type props = {noBottomBorder: bool, children: React.element}
+  type props = {noBottomBorder?: bool, children: React.element}
   @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Outer"
 }
 
 module BackButton = {
+  type props = {key?: string}
+
   @module("#/components/Layout") @scope("Header")
-  external make: React.component<dict<unknown>> = "BackButton"
+  external make: React.component<props> = "BackButton"
 }
 
 module MenuButton = {
@@ -14,7 +16,7 @@ module MenuButton = {
 }
 
 module Content = {
-  type props = {align: [#left], children: React.element}
+  type props = {align?: [#left], children: React.element}
   @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Content"
 }
 
@@ -23,4 +25,21 @@ module SubtitleText = {
 
   @module("#/components/Layout") @scope("Header")
   external make: React.component<props> = "SubtitleText"
+}
+
+module Screen = {
+  type props = {testID?: string, children: React.element}
+  @module("#/components/Layout") external make: React.component<props> = "Screen"
+}
+
+module TitleText = {
+  type props = {children: React.element}
+
+  @module("#/components/Layout") @scope("Header")
+  external make: React.component<props> = "TitleText"
+}
+
+module Slot = {
+  type props = {children?: React.element}
+  @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Slot"
 }

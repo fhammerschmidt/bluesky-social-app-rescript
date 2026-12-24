@@ -36,10 +36,7 @@ external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanima
 @module("#/alf") @scope("atoms") external hidden: Style.t = "hidden"
 @module("#/alf") @scope("atoms") external pbSm: Style.t = "pb_sm"
 
-module Screen = {
-  type props = {testID: string, children: React.element}
-  @module("#/components/Layout") external make: React.component<props> = "Screen"
-}
+module Screen = LayoutHeaderUi.Screen
 
 module Center = {
   type props = {style: Style.t, children: React.element}
@@ -54,12 +51,7 @@ module MenuButton = LayoutHeaderUi.MenuButton
 
 module HeaderContent = LayoutHeaderUi.Content
 
-module TitleText = {
-  type props = {children: React.element}
-
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<props> = "TitleText"
-}
+module TitleText = LayoutHeaderUi.TitleText
 
 module ShareButton = {
   type props = {

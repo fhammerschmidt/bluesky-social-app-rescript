@@ -3,35 +3,17 @@ module Style = Bindings.NativeStyle
 type childrenProps = {children: React.element}
 type emptyProps = {key?: string}
 
-module Screen = {
-  type props = {testID?: string, children: React.element}
-  @module("#/components/Layout") external make: React.component<props> = "Screen"
-}
+module Screen = LayoutHeaderUi.Screen
 
-module HeaderOuter = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<childrenProps> = "Outer"
-}
+module HeaderOuter = LayoutHeaderUi.Outer
 
-module BackButton = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<emptyProps> = "BackButton"
-}
+module BackButton = LayoutHeaderUi.BackButton
 
-module HeaderContent = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<childrenProps> = "Content"
-}
+module HeaderContent = LayoutHeaderUi.Content
 
-module TitleText = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<childrenProps> = "TitleText"
-}
+module TitleText = LayoutHeaderUi.TitleText
 
-module HeaderSlot = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<emptyProps> = "Slot"
-}
+module HeaderSlot = LayoutHeaderUi.Slot
 
 module Content = {
   @module("#/components/Layout") external make: React.component<childrenProps> = "Content"
