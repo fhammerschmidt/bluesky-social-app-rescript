@@ -34,7 +34,8 @@ type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toastWithOptions: (string, toastOptions) => unit = "show"
 
 module DialogHandle = {
-  @module("#/components/Dialog") external make: React.component<dict<unknown>> = "Handle"
+  type props = {difference?: bool, fill?: string}
+  @module("#/components/Dialog") external make: React.component<props> = "Handle"
 }
 
 module Outer = {
@@ -192,7 +193,7 @@ module DialogInner = {
 
 let \"ListAddRemoveUsersDialog" = ({control, list, ?onChange}: props) =>
   <Outer control testID="listAddRemoveUsersDialog" nativeOptions={{fullHeight: true}}>
-    {React.jsx(DialogHandle.make, dict{})}
+    <DialogHandle />
     <DialogInner list onChange />
   </Outer>
 

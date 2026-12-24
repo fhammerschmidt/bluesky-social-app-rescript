@@ -223,7 +223,7 @@ let make = (
       | _ => ListMembersUi.Enabled(true)
       }}
     />
-    <ListMembersUi.EditMembership control=editListsDialogControl profile=selectedProfile />
+    <UserAddRemoveListsDialog control=editListsDialogControl profile=selectedProfile />
   </Bindings.NativeView>
 }
 
