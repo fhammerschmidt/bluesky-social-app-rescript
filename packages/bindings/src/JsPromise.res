@@ -27,3 +27,10 @@ let errorMessage = reason =>
 
 @send external thenDo: (promise<'a>, 'a => unit) => promise<unit> = "then"
 @val @scope("Promise") external rejectError: JsError.t => promise<'a> = "reject"
+
+// Native Promise.all consumes undefined slots without manufacturing resolved
+// promises; the middle promise may itself resolve to a nullish value.
+@val @scope("Promise")
+external all3OptionalNullable: (
+  (option<promise<'a>>, option<promise<Nullable.t<'b>>>, option<promise<'c>>)
+) => promise<(Nullable.t<'a>, Nullable.t<'b>, Nullable.t<'c>)> = "all"

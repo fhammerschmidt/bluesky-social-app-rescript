@@ -87,3 +87,8 @@ external useNullIntState: Null.t<int> => (Null.t<int>, Null.t<int> => unit) = "u
 
 @module("react")
 external useFloatUpdaterState: float => (float, (float => float) => unit) = "useState"
+
+module StringUpdate = {
+  @unboxed type update = Set(string) | Modify(string => string)
+  @module("react") external useState: string => (string, update => unit) = "useState"
+}
