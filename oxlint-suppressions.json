@@ -467,16 +467,6 @@
       "count": 2
     }
   },
-  "src/lib/hooks/usePermissions.ts": {
-    "typescript/no-unsafe-enum-comparison": {
-      "count": 5
-    }
-  },
-  "src/lib/hooks/usePermissions.web.ts": {
-    "typescript/require-await": {
-      "count": 3
-    }
-  },
   "src/lib/hooks/useRequireEmailVerification.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

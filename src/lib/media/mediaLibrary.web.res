@@ -21,5 +21,5 @@ let requestPermissionsAsync = (_writeOnly, _granularPermissions) =>
 
 let usePermissions = _options => {
   let getPermission = () => Promise.resolve(noPermissionResponse)
-  (Null.null, getPermission, getPermission)
+  (Nullable.null, getPermission, getPermission)
 }

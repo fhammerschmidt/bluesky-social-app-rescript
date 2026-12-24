@@ -2,10 +2,6 @@ module Style = Bindings.NativeStyle
 module Image = MediaImageTypes
 
 type selection = Null.t<Image.pickerImage> => unknown
-type cameraPermission = {requestCameraAccessIfNeeded: unit => promise<bool>}
-
-@module("#/lib/hooks/usePermissions")
-external useCameraPermission: unit => cameraPermission = "useCameraPermission"
 
 @module("#/components/Dialog/sheet-wrapper")
 external useSheetWrapper: unit => promise<array<Image.pickerImage>> => promise<
@@ -40,7 +36,7 @@ external openBannerLibrary: libraryOptions => promise<unit> = "openBannerLibrary
 @module("#/alf") @scope(("tokens", "color")) external tempPurple: string = "temp_purple"
 
 let openCamera = async (aspect, onSelect, requestPermission) => {
-  if await requestPermission() {
+  if (await requestPermission())->Option.getOr(false) {
     switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown(aspect)}) {
     | Some(image) if Bindings.JsValue.isTruthy(image) =>
       switch onSelect {
@@ -120,7 +116,7 @@ type avatarLibraryOptions = {
 external openAvatarLibrary: avatarLibraryOptions => promise<unit> = "openAvatarLibrary"
 
 let openAvatarCamera = async (onSelect, requestPermission) => {
-  if await requestPermission() {
+  if (await requestPermission())->Option.getOr(false) {
     switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown([1, 1])}) {
     | Some(image) if Bindings.JsValue.isTruthy(image) =>
       onSelect(Null.Value(await compressIfNeeded(image :> Image.pickerImage, sizeConfig)))->ignore

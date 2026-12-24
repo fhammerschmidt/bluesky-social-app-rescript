@@ -269,8 +269,8 @@ let \"SelectMediaButton" = (
   {?disabled, allowedAssetTypes, selectedAssetsCount, onSelectAssets, ?autoOpen}: props<'result>,
 ) => {
   let l = Lingui.useLingui().translate
-  let {requestPhotoAccessIfNeeded} = MediaUi.usePhotoLibraryPermission()
-  let {requestVideoAccessIfNeeded} = MediaUi.useVideoLibraryPermission()
+  let {requestPhotoAccessIfNeeded} = UsePermissions.usePhotoLibraryPermission()
+  let {requestVideoAccessIfNeeded} = UsePermissions.useVideoLibraryPermission()
   let sheetWrapper = MediaUi.useSheetWrapper()
   let t = Ui.useTheme()
   let hasAutoOpened = React.useRef(false)
