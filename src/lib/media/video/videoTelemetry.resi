@@ -1,17 +1,6 @@
 type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress-error-fallback"]
 
-@unboxed
-type errorValue =
-  | Error(JsError.t)
-  | Obj(dict<unknown>)
-  | Text(string)
-  | Num(float)
-  | Bool(bool)
-  | Big(bigint)
-  | Sym(Symbol.t)
-  | Fn(unit => unknown)
-  | @as(null) Null
-  | @as(undefined) Undefined
+type errorValue = Bindings.JsPromise.reason
 
 type asset = Bindings.ExpoImagePicker.asset
 
