@@ -123,3 +123,27 @@ type asyncActionOptions<'result> = {
 
 @module("@tanstack/react-query")
 external useAsyncAction: asyncActionOptions<'result> => actionMutationResult = "useMutation"
+
+type enabledQueryOptions<'key, 'result> = {
+  enabled: bool,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+type fullQueryResult<'result>
+
+@module("@tanstack/react-query")
+external useEnabledQuery: enabledQueryOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
+
+type settledActionOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onError: JsPromise.reason => unit,
+  onSuccess: unit => unit,
+}
+
+type fullMutationResult<'result>
+
+@module("@tanstack/react-query")
+external useSettledAction: settledActionOptions<'result> => fullMutationResult<'result> =
+  "useMutation"

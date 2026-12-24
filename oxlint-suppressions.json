@@ -418,7 +418,7 @@
   },
   "src/features/liveNow/index.tsx": {
     "typescript/no-explicit-any": {
-      "count": 3
+      "count": 2
     }
   },
   "src/geolocation/service.ts": {

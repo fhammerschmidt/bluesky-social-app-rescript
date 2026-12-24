@@ -15,3 +15,7 @@ external callWithService: (
   'params,
   serviceOptions,
 ) => promise<'response> = "call"
+
+type recordSchema<'record>
+type deleteRecordParams = {repo: string, rkey: string}
+@send external delete: (t, recordSchema<'a>, deleteRecordParams) => promise<unknown> = "delete"
