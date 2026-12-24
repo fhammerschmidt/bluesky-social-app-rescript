@@ -9,3 +9,6 @@ type count = {length: float}
 
 // Array.from uses the native string iterator (Unicode code points).
 @val @scope("Array") external fromString: string => array<string> = "from"
+
+// Native Array.from materializes iterable elements, including sparse holes.
+@val @scope("Array") external fromArray: array<'a> => array<'a> = "from"
