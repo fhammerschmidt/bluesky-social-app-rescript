@@ -187,3 +187,16 @@ module Image = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module ImageAction = {
+  type props = {
+    testID: string,
+    onPress: unit => unit,
+    accessibilityRole: [#image],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

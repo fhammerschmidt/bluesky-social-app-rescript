@@ -105,3 +105,6 @@ external useNullArrayState: Null.t<array<'a>> => (Null.t<array<'a>>, Null.t<arra
 @module("react")
 external useEffect8: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => unit =
   "useEffect"
+
+@module("react")
+external useCallback8: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'fn = "useCallback"

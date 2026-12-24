@@ -1,7 +1,7 @@
 module Style = Bindings.NativeStyle
 
-type status
-type embed = {@as("external") externalData: {uri: string, title: string, thumb: Nullable.t<string>}}
+type status = LiveStatusTypes.status
+type embed = LiveStatusTypes.embedView
 type dialogContext = {close: (unit => unit) => unit, isWithinDialog: bool}
 @module("#/components/Dialog") external useDialogContext: unit => dialogContext = "useDialogContext"
 

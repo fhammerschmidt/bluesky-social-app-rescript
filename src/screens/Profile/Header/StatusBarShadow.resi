@@ -1,2 +1,2 @@
-let make: React.component<unit>
-let \"StatusBarShadow": React.component<unit>
+let make: React.component<dict<unknown>>
+let \"StatusBarShadow": React.component<dict<unknown>>

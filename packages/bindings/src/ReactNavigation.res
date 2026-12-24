@@ -25,3 +25,6 @@ type action
 @send external replaceWithParams: (navigation, string, 'params) => unit = "replace"
 
 @send external push: (navigation, string, 'params) => unit = "push"
+
+type state
+@send external getState: navigation => state = "getState"

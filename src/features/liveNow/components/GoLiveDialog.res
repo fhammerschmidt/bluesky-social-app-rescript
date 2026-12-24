@@ -22,7 +22,7 @@ module Inner = {
       liveNowConfig.currentAccountAllowedHosts,
     )
     let (liveLink, setLiveLink) = Bindings.ReactState.useLazyStringState(() =>
-      LiveNowUtils.getLiveLinkFromStatusRecord(status.record)
+      LiveNowUtils.getLiveLinkFromStatusRecord(status->LiveStatusTypes.record)
     )
     let time = React.useCallback2(offset => {
       let date = Date.make()

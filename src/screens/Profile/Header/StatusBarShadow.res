@@ -39,7 +39,7 @@ let inner = React.component(({scrollY}: innerProps) => {
   )
 })
 
-let make = React.component((_: unit) => {
+let make = React.component((_: dict<unknown>) => {
   let {top: topInset} = Bindings.NativeSafeArea.useInsets()
   let pagerContext = PagerHeaderContext.usePagerHeaderContext()
   switch pagerContext {

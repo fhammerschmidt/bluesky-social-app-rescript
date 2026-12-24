@@ -1,2 +1,2 @@
-let make = React.component((_: unit) => React.null)
+let make = React.component((_: dict<unknown>) => React.null)
 let \"StatusBarShadow" = make

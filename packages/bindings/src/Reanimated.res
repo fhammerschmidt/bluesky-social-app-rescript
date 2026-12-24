@@ -356,3 +356,13 @@ module AccordionView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@module("react-native-reanimated")
+external useViewAnimatedRef: unit => animatedRef = "useAnimatedRef"
+
+module BareRefView = {
+  type props = {ref: animatedRef, collapsable: bool, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

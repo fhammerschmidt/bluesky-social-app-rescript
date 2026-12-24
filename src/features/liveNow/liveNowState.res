@@ -59,7 +59,7 @@ let useLiveNowConfig = () => {
   }, (ax, liveNow, currentAccount))
 }
 
-type status
+type status = LiveStatusTypes.status
 @get external statusKind: status => string = "status"
 @get @return(nullable) external statusUri: status => option<string> = "uri"
 @get external rawUri: status => option<string> = "uri"

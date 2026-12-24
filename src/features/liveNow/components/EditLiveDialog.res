@@ -21,7 +21,7 @@ module Inner = {
       error: linkMetaError,
     } = LiveDialogUi.useLiveLinkMetaQuery(debouncedUrl)
     let record = React.useMemo1(
-      () => LiveNowUtils.getValidLiveStatusRecord(status.record),
+      () => LiveNowUtils.getValidLiveStatusRecord(status->LiveStatusTypes.record),
       [status],
     )
     let durationMinutes = record->Null.toOption->Option.flatMap(record => record.durationMinutes)
@@ -37,12 +37,12 @@ module Inner = {
       error: removeLiveStatusError,
     } = LiveDialogUi.useRemoveLiveStatusMutation()
     let (minutesUntilExpiry, expiryDateTime) = React.useMemo2(() => {
-      let expiry = switch status.expiresAt {
+      let expiry = switch status->LiveStatusTypes.expiresAtNullable {
       | Nullable.Value(expiresAt) => Date.fromString(expiresAt)
       | _ => Bindings.JsDate.clone(Date.make())
       }
       (Bindings.DateFns.differenceInMinutes(expiry, Date.make()), expiry)
-    }, (tick, status.expiresAt))
+    }, (tick, status->LiveStatusTypes.expiresAtNullable))
     let submitDisabled =
       isGoingLive || !hasValidLinkMeta || debouncedUrl != liveLinkUrl || isRemovingLiveStatus
     let isSourceInvalid = LiveDialogUi.isInvalid(liveLinkError, linkMetaError)
@@ -163,3 +163,5 @@ let \"EditLiveDialog" = React.component(({control, status, embed}: props) =>
     <Inner status embed />
   </BadgeUi.DialogOuter>
 )
+
+let make = \"EditLiveDialog"
