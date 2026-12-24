@@ -22,3 +22,6 @@ module AvoidingView = {
   @module("react-native-keyboard-controller")
   external make: React.component<props> = "KeyboardAvoidingView"
 }
+
+@module("react-native-keyboard-controller") @scope("KeyboardController")
+external dismiss: unit => promise<unit> = "dismiss"
