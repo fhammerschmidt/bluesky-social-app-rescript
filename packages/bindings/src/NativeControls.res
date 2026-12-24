@@ -82,3 +82,30 @@ module Spinner = {
   type props = {size: [#large], color: string, animating: bool, hidesWhenStopped: bool}
   @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }
+
+module ScaledText = {
+  type props = {
+    style: NativeStyle.t,
+    minimumFontScale: float,
+    maxFontSizeMultiplier: float,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Text"
+}
+
+module AvatarImage = {
+  type source = {uri: string}
+
+  type props = {
+    accessibilityIgnoresInvertColors: bool,
+    testID: string,
+    style: NativeStyle.t,
+    resizeMode: [#cover],
+    source: source,
+    blurRadius: float,
+    onLoad: option<unit => unit>,
+  }
+
+  @module("react-native") external make: React.component<props> = "Image"
+}
