@@ -212,10 +212,10 @@ let \"ProfileHeaderShell" = React.component((
               height={Text("100%")}
               style={Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(0)})}
             />
-          : <ProfileHeaderShellUi.UserBanner
+          : <UserBanner
               kind={Bindings.JsValue.isTruthy(labeler(profile)) ? #labeler : #default}
               banner={profile->Profile.banner}
-              moderation={moderation->Profile.ui("banner")}
+              moderation={Nullable.make(moderation->Profile.ui("banner"))}
             />}
       </GrowableBanner>
     </Bindings.NativeView>

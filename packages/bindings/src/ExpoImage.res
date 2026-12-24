@@ -163,3 +163,21 @@ module Favicon = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+// URL-backed profile images retain native blur and accessibility props.
+module ProfilePhoto = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    style: NativeStyle.t,
+    testID?: string,
+    contentFit?: [#cover],
+    blurRadius?: float,
+    accessible: bool,
+    accessibilityIgnoresInvertColors: bool,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

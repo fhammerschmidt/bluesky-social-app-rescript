@@ -182,13 +182,14 @@ jest.mock('#/view/com/util/UserAvatar', () => ({
     return <MockText>AVATAR</MockText>
   },
 }))
-jest.mock('#/view/com/util/UserBanner', () => ({
-  UserBanner: (p: Record<string, unknown>) => {
+jest.mock('#/view/com/util/UserBanner', () => {
+  const component = (p: Record<string, unknown>) => {
     'use no memo'
     mockUserBanner(p)
     return <MockText>BANNER</MockText>
-  },
-}))
+  }
+  return {UserBanner: component, make: component}
+})
 jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowLeft_Stroke2_Corner0_Rounded: () => {
     'use no memo'
