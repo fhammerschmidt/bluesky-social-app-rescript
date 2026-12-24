@@ -18,3 +18,15 @@ module Name = {
 
 @module("#/state/cache/profile-shadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
+
+module UserAvatar = {
+  type props = {
+    @as("type") kind: [#labeler | #user],
+    size: float,
+    avatar: Nullable.t<string>,
+    moderation: Profile.ui,
+    noBorder: bool,
+  }
+
+  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
+}

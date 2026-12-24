@@ -229,15 +229,19 @@ jest.mock('#/features/profileLinks/components/ProfileLinks', () => {
   }
   return {make: component, ProfileHeaderLinks: component}
 })
-jest.mock('#/components/KnownFollowers', () => ({
-  KnownFollowers: (p: P) => {
+jest.mock('#/components/KnownFollowers', () => {
+  const component = (p: P) => {
     'use no memo'
     mockKnown(p)
     return <MockText>known</MockText>
-  },
-  shouldShowKnownFollowers: (p: {followers: unknown[]} | undefined) =>
-    mockKnownShow(p),
-}))
+  }
+  return {
+    KnownFollowers: component,
+    make: component,
+    shouldShowKnownFollowers: (p: {followers: unknown[]} | undefined) =>
+      mockKnownShow(p),
+  }
+})
 jest.mock('#/components/DebugFieldDisplay', () => ({
   DebugFieldDisplay: (p: P) => {
     'use no memo'

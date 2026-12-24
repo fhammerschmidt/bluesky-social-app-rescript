@@ -55,17 +55,7 @@ module UserBanner = {
   @module("#/view/com/util/UserBanner") external make: React.component<props> = "UserBanner"
 }
 
-module UserAvatar = {
-  type props = {
-    @as("type") kind: [#labeler | #user],
-    size: float,
-    avatar: Nullable.t<string>,
-    moderation: Profile.ui,
-    noBorder: bool,
-  }
-
-  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
-}
+module UserAvatar = ProfileCardUi.UserAvatar
 
 module LabelsOnMe = {
   type props = {labels: Nullable.t<array<Profile.label>>, style: Style.t}
