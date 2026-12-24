@@ -128,3 +128,9 @@ external useCallback9: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'fn = "use
 @module("react")
 external useImperativeHandleEveryRenderRef: (ReactRef.t<'value>, unit => 'value) => unit =
   "useImperativeHandle"
+
+// Native React 19 forwardRef supports object and cleanup-capable callback refs.
+@module("react")
+external forwardRefWithRefs: (('props, ReactRef.t<'value>) => React.element) => React.component<
+  'props,
+> = "forwardRef"
