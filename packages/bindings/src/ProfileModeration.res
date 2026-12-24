@@ -25,3 +25,13 @@ external activitySubscription: viewer => Nullable.t<activitySubscription> = "act
 
 @module("@bsky/sdk/moderation")
 external moderateStatus: (view, options) => decision = "moderateStatus"
+
+@get external followersCount: view => Nullable.t<float> = "followersCount"
+@get external followsCount: view => Nullable.t<float> = "followsCount"
+@get external postsCount: view => Nullable.t<float> = "postsCount"
+@get @return(nullable) external pronouns: view => option<string> = "pronouns"
+@get external blocking: viewer => Nullable.t<string> = "blocking"
+@get external blockedBy: viewer => Nullable.t<bool> = "blockedBy"
+@get external followedBy: viewer => Nullable.t<string> = "followedBy"
+
+@get external blur: ui => bool = "blur"
