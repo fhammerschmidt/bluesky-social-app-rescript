@@ -340,3 +340,5 @@ let \"PollCard" = React.component(({poll, ?isVotePending, ?onVote, ?onClosePoll}
     />
   </Bindings.NativeView>
 })
+
+let make = \"PollCard"
