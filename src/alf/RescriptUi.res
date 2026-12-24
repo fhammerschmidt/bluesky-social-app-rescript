@@ -302,3 +302,28 @@ module TextSlot = {
 @module("#/alf") @scope("atoms") external text2Xs: Style.t = "text_2xs"
 @module("#/alf") @scope("atoms") external text3Xl: Style.t = "text_3xl"
 @module("#/alf") @scope("atoms") external prXl: Style.t = "pr_xl"
+
+module Toast = {
+  type children = {children: React.element}
+
+  module Outer = {
+    @module("#/components/Toast") external make: React.component<children> = "Outer"
+  }
+
+  module Icon = {
+    type props = {children?: React.element}
+    @module("#/components/Toast") external make: React.component<props> = "Icon"
+  }
+
+  module Text = {
+    @module("#/components/Toast") external make: React.component<children> = "Text"
+  }
+
+  module Action = {
+    type props = {label: string, onPress: unit => unit, children: React.element}
+    @module("#/components/Toast") external make: React.component<props> = "Action"
+  }
+
+  type options = {@as("type") kind: [#success]}
+  @module("#/components/Toast") external show: (React.element, options) => unit = "show"
+}
