@@ -50,3 +50,38 @@ module Default = {
 
   @module("#/components/ProfileCard") external make: React.component<props> = "Default"
 }
+
+module Outer = {
+  type props = {children: React.element}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Outer"
+}
+
+module Link = {
+  type props = {profile: Profile.view, children: React.element}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Link"
+}
+
+module Header = {
+  type props = {children: React.element}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Header"
+}
+
+module Avatar = {
+  type props = {profile: Profile.view, moderationOpts: Profile.options}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+}
+
+module NameAndHandle = {
+  type props = {profile: Profile.view, moderationOpts: Profile.options}
+  @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
+}
+
+module Labels = {
+  type props = {profile: Profile.view, moderationOpts: Profile.options}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Labels"
+}
+
+module Description = {
+  type props = {profile: Profile.view}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Description"
+}

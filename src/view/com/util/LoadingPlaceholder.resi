@@ -9,4 +9,9 @@ let make: React.component<props>
 let \"NotificationLoadingPlaceholder": React.component<styleProps>
 let \"ProfileCardLoadingPlaceholder": React.component<styleProps>
 let \"NotificationFeedLoadingPlaceholder": React.component<unit>
-let \"ProfileCardFeedLoadingPlaceholder": React.component<unit>
+type emptyProps = {}
+let \"ProfileCardFeedLoadingPlaceholder": React.component<emptyProps>
+
+module ProfileCardFeed: {
+  let make: React.component<emptyProps>
+}
