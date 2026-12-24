@@ -137,8 +137,9 @@ jest.mock('#/components/ScreenTransition', () => ({
     return <>{props.children}</>
   },
 }))
-jest.mock('#/components/contacts/FindContactsFlow', () => ({
-  FindContactsFlow: (props: FlowProps) => {
+jest.mock('#/components/contacts/FindContactsFlow', () => {
+  const Flow = (props: FlowProps) => {
+    'use no memo'
     mockFlow(props)
     return (
       <>
@@ -156,8 +157,9 @@ jest.mock('#/components/contacts/FindContactsFlow', () => ({
         />
       </>
     )
-  },
-}))
+  }
+  return {FindContactsFlow: Flow, make: Flow}
+})
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 const dispatch = jest.fn()
 const state = State.createInitialOnboardingState()

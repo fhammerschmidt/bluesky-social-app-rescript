@@ -58,19 +58,6 @@ external findFriendsAnnouncement: string = "findFriendsAnnouncement"
 type flowState = {step: string}
 @tag("type") type flowAction = | @as("BACK") Back({})
 
-module Flow = {
-  type props = {
-    context: [#Onboarding],
-    state: flowState,
-    dispatch: flowAction => unit,
-    onCancel: unit => unit,
-    onBack: unit => unit,
-  }
-
-  @module("#/components/contacts/FindContactsFlow")
-  external make: React.component<props> = "FindContactsFlow"
-}
-
 module ScreenTransition = {
   type props = {direction: [#Forward | #Backward], children: React.element}
 

@@ -30,7 +30,7 @@ let \"StepFindContacts" = React.component((props: props) => {
   <SafeAreaView edges={[#left, #top, #right]}>
     <AnimationConfig skipEntering=true skipExiting=true>
       <U.ScreenTransition key=flowState.step direction=transitionDirection>
-        <U.Flow
+        <FindContactsFlow
           context=#Onboarding state=flowState dispatch=flowDispatch onCancel=onSkip onBack=onBack
         />
       </U.ScreenTransition>
