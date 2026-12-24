@@ -97,7 +97,7 @@ let make = React.component(({did, links, onChange, ?onDragStateChange}: props) =
     | Link({link, key}) =>
       let index = links->Array.indexOf(link)
       Some({
-        ProfileLinkDialogUi.SortablePills.key,
+        SortablePills.key,
         label: LinkPill.linkLabel(link),
         node: <LinkPill
           did
@@ -116,44 +116,38 @@ let make = React.component(({did, links, onChange, ?onDragStateChange}: props) =
     <ProfileLinkDialogUi.LabelText>
       {Lingui.trans(Lingui.msg({message: "Links"}))}
     </ProfileLinkDialogUi.LabelText>
-    {React.jsx(
-      ProfileLinkDialogUi.SortablePills.make,
-      {
-        items,
-        onReorder: keys => onChange(Row.reorderLinks(keys, links)),
-        onDragStateChange,
-        trailing: links->Array.length < ProfileLinkTypes.maxProfileLinks
-          ? React.jsx(addLinkPill, {onPress: () => openForm(Null.null)})
-          : React.null,
-      },
-    )}
-    {React.jsx(
-      ProfileLinkDialogUi.LinkFormDialog.make,
-      {
-        control: formControl,
-        link: editing,
-        existingUrls: links
-        ->Array.filterWithIndex((_, i) =>
+    <SortablePills
+      items
+      onReorder={keys => onChange(Row.reorderLinks(keys, links))}
+      onDragStateChange=?{onDragStateChange}
+      trailing={links->Array.length < ProfileLinkTypes.maxProfileLinks
+        ? React.jsx(addLinkPill, {onPress: () => openForm(Null.null)})
+        : React.null}
+    />
+    <LinkFormDialog
+      control=formControl
+      link=editing
+      existingUrls={links
+      ->Array.filterWithIndex((_, i) =>
+        switch editingIndex {
+        | Null.Value(index) => i != index
+        | Null => true
+        }
+      )
+      ->Array.map(link => link.url)}
+      onSave={saved =>
+        onChange(
           switch editingIndex {
-          | Null.Value(index) => i != index
-          | Null => true
-          }
-        )
-        ->Array.map(link => link.url),
-        onSave: saved =>
-          onChange(
-            switch editingIndex {
-            | Null.Value(index) => links->Array.mapWithIndex((link, i) => i == index ? saved : link)
-            | Null => [...links, saved]
-            },
-          ),
-        onRemove: switch editingIndex {
-        | Null.Value(index) =>
-          Some(() => onChange(links->Array.filterWithIndex((_, i) => i != index)))
-        | Null => None
-        },
-      },
-    )}
+          | Null.Value(index) => links->Array.mapWithIndex((link, i) => i == index ? saved : link)
+          | Null => [...links, saved]
+          },
+        )}
+      onRemove=?{switch editingIndex {
+      | Null.Value(index) =>
+        Some(() => onChange(links->Array.filterWithIndex((_, i) => i != index)))
+      | Null => None
+      }}
+    />
   </Bindings.NativeView>
 })
 

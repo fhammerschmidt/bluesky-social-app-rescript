@@ -92,3 +92,16 @@ module StringUpdate = {
   @unboxed type update = Set(string) | Modify(string => string)
   @module("react") external useState: string => (string, update => unit) = "useState"
 }
+
+@module("react")
+external useLazyArrayState: (unit => array<'a>) => (array<'a>, array<'a> => unit) = "useState"
+
+@module("react")
+external useNullArrayState: Null.t<array<'a>> => (Null.t<array<'a>>, Null.t<array<'a>> => unit) =
+  "useState"
+
+@module("react") external useDictValueState: dict<'a> => (dict<'a>, dict<'a> => unit) = "useState"
+
+@module("react")
+external useEffect8: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => unit =
+  "useEffect"

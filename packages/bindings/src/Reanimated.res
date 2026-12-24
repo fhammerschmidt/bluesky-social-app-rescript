@@ -287,3 +287,16 @@ module MeasuredRow = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+type frameCallback
+
+@module("react-native-reanimated")
+external useFrameCallback: (unit => unit, bool) => frameCallback = "useFrameCallback"
+
+@send external setFrameActive: (frameCallback, bool) => unit = "setActive"
+
+@module("react-native-worklets")
+external scheduleOnRN2: (('a, 'b) => unit, 'a, 'b) => unit = "scheduleOnRN"
+
+@module("react-native-worklets")
+external scheduleOnRNString: (string => unit, string) => unit = "scheduleOnRN"

@@ -71,8 +71,8 @@ jest.mock('./components/LinkPill', () => {
     linkLabel: (link: ProfileLink) => link.title || link.url,
   }
 })
-jest.mock('./components/SortablePills', () => ({
-  SortablePills: (props: SortablePillsProps) => {
+jest.mock('./components/SortablePills', () => {
+  const Sortable = (props: SortablePillsProps) => {
     'use no memo'
     mockSortable(props)
     return (
@@ -86,15 +86,17 @@ jest.mock('./components/SortablePills', () => ({
         {props.trailing}
       </MockView>
     )
-  },
-}))
-jest.mock('./components/LinkFormDialog', () => ({
-  LinkFormDialog: (props: Parameters<typeof LinkFormDialog>[0]) => {
+  }
+  return {SortablePills: Sortable, make: Sortable}
+})
+jest.mock('./components/LinkFormDialog', () => {
+  const Form = (props: Parameters<typeof LinkFormDialog>[0]) => {
     'use no memo'
     mockForm(props)
     return null
-  },
-}))
+  }
+  return {LinkFormDialog: Form, make: Form}
+})
 const links: ProfileLink[] = [
   {url: 'https://example.test/a', title: 'A'},
   {url: 'https://example.test/b', title: 'B'},
