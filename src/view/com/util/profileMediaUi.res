@@ -15,10 +15,6 @@ external useSheetWrapper: unit => promise<array<Image.pickerImage>> => promise<
 @module("#/lib/constants")
 external sizeConfig: Image.compressionOptions = "IMAGE_SIZE_CONFIG_2K_1MB"
 
-@module("#/lib/media/picker")
-external openCameraRaw: {"aspect": array<int>} => promise<Nullable.t<Image.pickerImage>> =
-  "openCamera"
-
 @module("#/lib/media/manip")
 external compressIfNeeded: (
   Image.pickerImage,
@@ -45,11 +41,11 @@ external openBannerLibrary: libraryOptions => promise<unit> = "openBannerLibrary
 
 let openCamera = async (aspect, onSelect, requestPermission) => {
   if await requestPermission() {
-    switch await openCameraRaw({"aspect": aspect}) {
-    | Nullable.Value(image) if Bindings.JsValue.isTruthy(image) =>
+    switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown(aspect)}) {
+    | Some(image) if Bindings.JsValue.isTruthy(image) =>
       switch onSelect {
       | Nullable.Value(select) =>
-        select(Null.Value(await compressIfNeeded(image, sizeConfig)))->ignore
+        select(Null.Value(await compressIfNeeded(image :> Image.pickerImage, sizeConfig)))->ignore
       | _ => ()
       }
     | _ => ()
@@ -125,9 +121,9 @@ external openAvatarLibrary: avatarLibraryOptions => promise<unit> = "openAvatarL
 
 let openAvatarCamera = async (onSelect, requestPermission) => {
   if await requestPermission() {
-    switch await openCameraRaw({"aspect": [1, 1]}) {
-    | Nullable.Value(image) if Bindings.JsValue.isTruthy(image) =>
-      onSelect(Null.Value(await compressIfNeeded(image, sizeConfig)))->ignore
+    switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown([1, 1])}) {
+    | Some(image) if Bindings.JsValue.isTruthy(image) =>
+      onSelect(Null.Value(await compressIfNeeded(image :> Image.pickerImage, sizeConfig)))->ignore
     | _ => ()
     }
   }

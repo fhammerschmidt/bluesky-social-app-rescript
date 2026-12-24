@@ -511,11 +511,6 @@
       "count": 3
     }
   },
-  "src/lib/media/picker.web.tsx": {
-    "typescript/require-await": {
-      "count": 2
-    }
-  },
   "src/lib/media/save-image.ts": {
     "typescript/no-explicit-any": {
       "count": 1
