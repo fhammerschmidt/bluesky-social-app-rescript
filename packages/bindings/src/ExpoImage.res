@@ -106,3 +106,20 @@ module Uri = {
   type props = {source: source, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module Blurhash = {
+  type source = {uri: string}
+  type placeholder = {blurhash: string}
+
+  type props = {
+    accessibilityIgnoresInvertColors: bool,
+    source: source,
+    placeholder: placeholder,
+    style: NativeStyle.t,
+    contentFit: [#cover],
+    placeholderContentFit: [#cover],
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
