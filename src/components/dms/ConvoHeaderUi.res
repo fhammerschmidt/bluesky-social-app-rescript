@@ -30,15 +30,9 @@ type viewer = {blocking: Nullable.t<string>, blockedBy: bool}
 @module("#/alf") @scope("atoms") external textLg: Style.t = "text_lg"
 @get external contrast600: RescriptUi.palette => string = "contrast_600"
 
-module Outer = {
-  type props = {noBottomBorder: bool, children: React.element}
-  @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Outer"
-}
+module Outer = LayoutHeaderUi.Outer
 
-module BackButton = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<dict<unknown>> = "BackButton"
-}
+module BackButton = LayoutHeaderUi.BackButton
 
 module Slot = {
   type props = {children?: React.element}

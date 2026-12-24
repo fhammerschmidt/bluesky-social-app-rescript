@@ -42,3 +42,5 @@ module RenderChild: {
 external createElement: (React.component<'props>, 'props) => React.element = "createElement"
 
 @set external setContextDisplayName: (React.Context.t<'a>, string) => unit = "displayName"
+
+@set external setComponentDisplayName: (React.component<'a>, string) => unit = "displayName"

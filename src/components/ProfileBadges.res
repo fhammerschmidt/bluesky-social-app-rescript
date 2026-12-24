@@ -14,9 +14,6 @@ type props = {
   allowFontScaling?: bool,
 }
 
-@module("#/state/cache/profile-shadow")
-external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
-
 @module("#/alf/util/dimensions") external useNativeFontScale: unit => float = "useNativeFontScale"
 type fonts = {scaleMultiplier: float}
 type alf = {fonts: fonts}
@@ -37,7 +34,7 @@ let sizes = size =>
 let inlineOffset = 0.75
 
 let \"ProfileBadges" = React.component((props: props) => {
-  let shadowed = useProfileShadow(props.profile)
+  let shadowed = ProfileCardUi.useProfileShadow(props.profile)
   let verification = VerificationState.useSimpleVerificationState({profile: props.profile})
   let badgeVisibility = [
     verification.showBadge,

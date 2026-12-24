@@ -39,10 +39,7 @@ module NameAndHandlePlaceholder = {
   external make: React.component<dict<unknown>> = "NameAndHandlePlaceholder"
 }
 
-module NamePlaceholder = {
-  @module("#/components/ProfileCard")
-  external make: React.component<dict<unknown>> = "NamePlaceholder"
-}
+module NamePlaceholder = ProfileCardUi.NamePlaceholder
 
 module Header = {
   type props = {children: React.element}
@@ -60,10 +57,7 @@ module Avatar = {
   @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
 }
 
-module Name = {
-  type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Name"
-}
+module Name = ProfileCardUi.Name
 
 module Handle = {
   type props = {profile: Profile.view}

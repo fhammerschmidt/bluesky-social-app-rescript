@@ -366,3 +366,20 @@ module BareRefView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@val external inWorklet: bool = "_WORKLET"
+
+module AccessibleLayoutView = {
+  type props = {
+    pointerEvents: [#auto | #none],
+    @as("aria-hidden") ariaHidden: bool,
+    accessibilityElementsHidden: bool,
+    importantForAccessibility: [#auto | #"no-hide-descendants"],
+    onLayout: NativeEvents.layoutEvent => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
