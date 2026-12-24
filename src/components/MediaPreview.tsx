@@ -3,7 +3,7 @@ import {Image} from 'expo-image'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {shareImageModal} from '#/lib/media/manip'
-import {useSaveImageToMediaLibrary} from '#/lib/media/save-image'
+import {useSaveImageToMediaLibrary} from '#/lib/media/saveImage'
 import {isGifEmbed} from '#/lib/strings/embedPlayer'
 import {atoms as a, tokens, useTheme} from '#/alf'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/SvgIconArrowShareRight'

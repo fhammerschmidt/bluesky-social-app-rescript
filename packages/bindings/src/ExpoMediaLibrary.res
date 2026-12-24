@@ -20,9 +20,9 @@ type permissionResponse = {
 @get external status: permissionResponse => permissionStatus = "status"
 
 type permissionOptions = {
+  granularPermissions?: array<granularPermission>,
   get?: bool,
   writeOnly?: bool,
-  granularPermissions?: array<granularPermission>,
 }
 
 type permissionAccess = (

@@ -1,7 +1,7 @@
 import {useCallback} from 'react'
 
 import {shareImageModal} from '#/lib/media/manip'
-import {useSaveImageToMediaLibrary} from '#/lib/media/save-image'
+import {useSaveImageToMediaLibrary} from '#/lib/media/saveImage'
 import ImageView from '#/components/Lightbox/pager/ImagePager'
 import {useLightbox, useLightboxControls} from '#/components/Lightbox/state'
 

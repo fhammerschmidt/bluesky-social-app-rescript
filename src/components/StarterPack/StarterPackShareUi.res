@@ -32,9 +32,6 @@ module ButtonIcon = {
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 
-@module("#/lib/media/save-image")
-external useSaveImageToMediaLibrary: unit => string => promise<unit> = "useSaveImageToMediaLibrary"
-
 // Retain the raw native error argument rather than normalizing it to exn.
 @module("./qrCodeNativeSave")
 external saveNativeQrCode: (

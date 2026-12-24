@@ -124,7 +124,7 @@ jest.mock('#/alf', () => ({
   }),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
-jest.mock('#/lib/media/save-image', () => ({
+jest.mock('#/lib/media/saveImage', () => ({
   useSaveImageToMediaLibrary: () => mockSaveHook(),
 }))
 jest.mock('#/lib/sharing', () => ({shareUrl: (url: string) => mockShare(url)}))

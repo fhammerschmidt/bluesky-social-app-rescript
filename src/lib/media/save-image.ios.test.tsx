@@ -6,7 +6,7 @@ import {renderHook} from '@testing-library/react-native'
 import {requestPermissionsAsync} from '#/lib/media/mediaLibrary'
 import * as Toast from '#/components/Toast'
 import {saveImageToMediaLibrary} from './manip'
-import {useSaveImageToMediaLibrary} from './save-image.ios'
+import {useSaveImageToMediaLibrary} from './saveImage.ios'
 
 jest.mock('expo', () => ({
   PermissionStatus: {GRANTED: 'granted', DENIED: 'denied'},
