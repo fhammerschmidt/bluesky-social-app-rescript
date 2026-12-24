@@ -12,3 +12,10 @@ external loadModule: @as("react-native-view-shot") _ => promise<
 
 @get external captureMethod: instance => option<unit => promise<string>> = "capture"
 @send external capture: instance => promise<string> = "capture"
+
+type captureProps = {ref: ReactRef.t<instance>, children: React.element}
+
+@val
+external loadCaptureModule: @as("react-native-view-shot") _ => promise<
+  React.dynamicallyImportedModule<captureProps>,
+> = "import"
