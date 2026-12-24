@@ -42,3 +42,13 @@ module BackHandler = {
 
   @send external remove: subscription => unit = "remove"
 }
+
+module Linking = {
+  type extra = {key: string, value: string}
+
+  @module("react-native") @scope("Linking")
+  external sendIntent: (string, array<extra>) => promise<unit> = "sendIntent"
+
+  @module("react-native") @scope("Linking")
+  external openSettings: unit => promise<unit> = "openSettings"
+}

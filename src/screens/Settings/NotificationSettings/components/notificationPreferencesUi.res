@@ -60,3 +60,7 @@ external useChatNotificationSettingsQuery: queryOptions => settingsQuery =
 
 @module("#/state/queries/notifications/settings")
 external useDefaultNotificationSettingsQuery: unit => settingsQuery = "useNotificationSettingsQuery"
+
+@module("#/state/queries/notifications/settings")
+external useDefaultChatNotificationSettingsQuery: unit => settingsQuery =
+  "useChatNotificationSettingsQuery"

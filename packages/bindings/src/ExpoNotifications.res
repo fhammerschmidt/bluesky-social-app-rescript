@@ -1,0 +1,17 @@
+// Preserve the native permission response object when storing it in React Query.
+type permissions = {granted: bool, canAskAgain: bool}
+
+type iosOptions = {
+  allowAlert: bool,
+  allowBadge: bool,
+  allowSound: bool,
+  provideAppNotificationSettings: bool,
+}
+
+type requestOptions = {ios: iosOptions}
+
+@module("expo-notifications")
+external getPermissionsAsync: unit => promise<permissions> = "getPermissionsAsync"
+
+@module("expo-notifications")
+external requestPermissionsAsync: requestOptions => promise<permissions> = "requestPermissionsAsync"
