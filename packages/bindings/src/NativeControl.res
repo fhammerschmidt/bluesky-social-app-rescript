@@ -7,3 +7,5 @@ external tryCatchSync: (unit => 'a, JsPromise.reason => 'a) => 'a = "tryCatchSyn
 external forInKeys: (dict<'a>, string => unit) => unit = "forInKeys"
 
 @module("./NativeControlNative") external forOfArray: (array<'a>, 'a => unit) => unit = "forOfArray"
+
+@module("./NativeControlNative") external raiseReason: JsPromise.reason => 'a = "raiseReason"

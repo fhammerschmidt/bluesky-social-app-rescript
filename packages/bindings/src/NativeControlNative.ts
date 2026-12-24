@@ -24,3 +24,8 @@ export function forInKeys<T>(
 export function forOfArray<T>(items: T[], visit: (item: T) => void): void {
   for (const item of items) visit(item)
 }
+
+/** Throw the original arbitrary native value, without exception normalization. */
+export function raiseReason(reason: unknown): never {
+  throw reason
+}

@@ -5,7 +5,7 @@ import {
   getServiceAuthToken,
   SERVICE_AUTH_TTL_SEC,
   serviceAuthExp,
-} from '../upload.shared'
+} from '../videoUploadShared'
 
 function createClient() {
   const call = jest.fn().mockResolvedValue({token: 'token'})

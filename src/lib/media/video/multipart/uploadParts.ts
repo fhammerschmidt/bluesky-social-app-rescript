@@ -1,13 +1,13 @@
 import {AbortError} from '#/lib/async/cancelable'
 import {createProgressAggregator} from './aggregateProgress'
 import {MULTIPART_CONCURRENCY, MULTIPART_MAX_ATTEMPTS} from './constants'
+import {delay, isRetryableMultipartError, retryDelayMs} from './multipartUtils'
 import {
   type ChunkReader,
   type PartPlan,
   type PartUploadResult,
   type UploadPartFn,
 } from './types'
-import {delay, isRetryableMultipartError, retryDelayMs} from './utils'
 
 /**
  * Uploads every part with a concurrency cap and per-part retry, aggregating

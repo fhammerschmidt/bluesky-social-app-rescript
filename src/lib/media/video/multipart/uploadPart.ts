@@ -1,7 +1,7 @@
 import {AbortError} from '#/lib/async/cancelable'
 import {createVideoEndpointUrl} from '#/lib/media/video/videoUtil'
-import {MultipartUploadError} from './api'
 import {MULTIPART_PART_TIMEOUT_MS} from './constants'
+import {MultipartUploadError} from './multipartApi'
 import {type UploadPartFn} from './types'
 
 export function createUploadPart(

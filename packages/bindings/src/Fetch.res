@@ -14,3 +14,13 @@ type postJsonOptions = {method: [#POST], body: string, headers: dict<string>}
 
 type getOptions = {method: [#GET], headers: dict<string>, signal: Abort.signal}
 @val external fetchGet: (string, getOptions) => promise<response> = "fetch"
+
+type jsonRequestOptions = {
+  method: [#GET | #POST],
+  headers: dict<string>,
+  body: option<string>,
+  signal: Nullable.t<Abort.signal>,
+}
+
+@val external fetchJsonRequest: (string, jsonRequestOptions) => promise<response> = "fetch"
+@send external text: response => promise<string> = "text"
