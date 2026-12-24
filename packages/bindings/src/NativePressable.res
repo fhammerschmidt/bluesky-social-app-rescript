@@ -137,3 +137,19 @@ module NativeHitSlop = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+type pressedState = {pressed: bool}
+
+module Pressed = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    hitSlop?: float,
+    style: pressedState => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

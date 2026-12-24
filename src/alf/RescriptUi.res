@@ -256,3 +256,5 @@ module Span = {
   type props = {style: Style.t, children?: React.element}
   @module("#/components/Typography") external make: React.component<props> = "Span"
 }
+
+@module("#/alf") @scope("atoms") external ptMd: Style.t = "pt_md"
