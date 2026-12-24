@@ -95,3 +95,22 @@ type pollingQueryOptions<'data> = {
 
 @module("@tanstack/react-query")
 external usePollingQuery: (pollingQueryOptions<'data>, client) => refetchResult<'data> = "useQuery"
+
+type variableMutationOptions<'variables, 'result> = {
+  onSettled: (Nullable.t<'result>, unknown, 'variables) => unit,
+  mutationFn: 'variables => promise<'result>,
+}
+
+type variableMutationResult<'variables, 'result> = {
+  mutate: 'variables => unit,
+  mutateAsync: 'variables => promise<'result>,
+  variables: Nullable.t<'variables>,
+}
+
+@module("@tanstack/react-query")
+external useVariableMutation: variableMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+@send external invalidateKey: (client, findOptions) => promise<unit> = "invalidateQueries"

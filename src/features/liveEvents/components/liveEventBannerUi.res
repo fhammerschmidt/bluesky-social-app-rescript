@@ -5,28 +5,6 @@ module V = Bindings.JsValue
 type layoutBreakpoints = {rightNavVisible: bool}
 @module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"
 
-// All actions carry an object discriminator. Undo actions originate from the
-// existing mutation controller and are forwarded verbatim, including its
-// internal __canUndo flag.
-@tag("type")
-type action =
-  | @as("hideFeed") HideFeed({id: string})
-  | @as("unhideFeed") UnhideFeed({id: string})
-  | @as("toggleHideAllFeeds") ToggleHideAllFeeds({__canUndo: bool})
-
-type success = {undoAction: Null.t<action>}
-
-type updateOptions = {
-  feed: LiveEventTypes.feed,
-  metricContext: LiveEventTypes.metricContext,
-  onUpdateSuccess: success => unit,
-}
-
-type mutation = {mutate: action => unit, variables: Nullable.t<action>}
-
-@module("#/features/liveEvents/preferences")
-external useUpdateLiveEventPreferences: updateOptions => mutation = "useUpdateLiveEventPreferences"
-
 module Button = {
   type props = {
     label: string,
@@ -45,7 +23,7 @@ let useDismiss = (feed, metricContext) => {
   // The mutation callbacks capture the mutate function returned by this
   // render, not a mutable hook ref pointing at a later render.
   let updateSlot = ref(None)
-  let {mutate: update, variables} = useUpdateLiveEventPreferences({
+  let {mutate: update, variables} = LiveEventPreferences.useUpdateLiveEventPreferences({
     feed,
     metricContext,
     onUpdateSuccess: ({undoAction}) =>
@@ -88,7 +66,7 @@ let dismissButton = (feed: LiveEventTypes.feed, l, update, style) => {
     size=#tiny
     shape=#round
     style
-    onPress={() => update(HideFeed({id: feed.id}))}
+    onPress={() => update(Bindings.BskyLiveEvents.hideFeed(feed.id))}
   >
     {({hovered, pressed}) => <>
       <Bindings.NativeView

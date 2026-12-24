@@ -38,7 +38,7 @@ jest.mock('#/state/queries/preferences', () => ({
     data: {moderationPrefs: {mutedWords: mockMutedWords}},
   }),
 }))
-jest.mock('#/features/liveEvents/preferences', () => ({
+jest.mock('#/features/liveEvents/LiveEventPreferences', () => ({
   useLiveEventPreferences: () => ({
     data: {hideAllFeeds: mockHideAll, hiddenFeedIds: mockHidden},
     isLoading: mockLoading,

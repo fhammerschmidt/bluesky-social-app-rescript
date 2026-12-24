@@ -58,7 +58,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/features/liveEvents/LiveEventContext', () => ({
   useUserPreferencedLiveEvents: () => ({feeds: mockFeeds}),
 }))
-jest.mock('#/features/liveEvents/preferences', () => ({
+jest.mock('#/features/liveEvents/LiveEventPreferences', () => ({
   useUpdateLiveEventPreferences: (props: MutationProps) => {
     'use no memo'
     const [variables, setVariables] = mockUseState(
