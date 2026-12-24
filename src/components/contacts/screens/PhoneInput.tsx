@@ -11,7 +11,7 @@ import {urls} from '#/lib/constants'
 import {
   type CountryCode,
   getDefaultCountry,
-} from '#/lib/international-telephone-codes'
+} from '#/lib/internationalTelephoneCodes'
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
@@ -35,7 +35,7 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {useGeolocation} from '#/geolocation'
 import {app} from '#/lexicons'
-import {isFindContactsFeatureEnabled} from '../country-allowlist'
+import {isFindContactsFeatureEnabled} from '../countryAllowlist'
 import {
   constructFullPhoneNumber,
   getCountryCodeFromPastedNumber,

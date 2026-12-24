@@ -1,4 +1,4 @@
-import {type CountryCode} from '#/lib/international-telephone-codes'
+import {type CountryCode} from '#/lib/internationalTelephoneCodes'
 import {type app} from '#/lexicons'
 import {normalizePhoneNumber} from './phone-number'
 import {type Contact, type Match} from './state'

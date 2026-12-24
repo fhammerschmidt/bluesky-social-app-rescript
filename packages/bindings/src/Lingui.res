@@ -76,3 +76,5 @@ external pluralOtherText: (float, pluralOther) => string = "plural"
 
 type compactUnitOptions = {notation: [#compact], style: [#unit], unit: string}
 @send external numberWithUnit: (i18n, float, compactUnitOptions) => string = "number"
+
+@get external locale: i18n => string = "locale"

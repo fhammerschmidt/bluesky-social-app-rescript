@@ -7,7 +7,7 @@ import {
   type PhoneNumber,
 } from 'libphonenumber-js/max'
 
-import {type CountryCode} from '#/lib/international-telephone-codes'
+import {type CountryCode} from '#/lib/internationalTelephoneCodes'
 
 /**
  * Intended for after the user has finished inputting their phone number.
@@ -113,7 +113,7 @@ export function getCountryCodeFromPastedNumber(
       return undefined
     }
     const countryCode = phoneNumber.country
-    // we don't have AC and TA in our dropdown - see `#/lib/international-telephone-codes`
+    // we don't have AC and TA in our dropdown - see `#/lib/internationalTelephoneCodes`
     if (countryCode && countryCode !== 'AC' && countryCode !== 'TA') {
       return {
         countryCode,

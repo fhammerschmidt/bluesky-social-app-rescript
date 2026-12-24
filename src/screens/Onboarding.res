@@ -39,7 +39,7 @@ let \"Onboarding" = React.component((_props: props) => {
   )
   // Starter packs are currently geared toward English-speaking accounts.
   let showSuggestedStarterpacks = U.env !== "e2e" && probablySpeaksEnglish
-  let findContactsEnabled = U.useContactsGeolocationEnabled()
+  let findContactsEnabled = CountryAllowlist.useIsFindContactsFeatureEnabledBasedOnGeolocation()
   let showFindContacts =
     U.env !== "e2e" &&
     U.isNative &&
