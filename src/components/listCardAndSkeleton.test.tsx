@@ -67,7 +67,7 @@ jest.mock('@tanstack/react-query', () => ({
   ...jest.requireActual<object>('@tanstack/react-query'),
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/state/queries/feed', () => ({
+jest.mock('#/state/queries/feedSourceInfo', () => ({
   precacheList: (client: unknown, view: unknown) => mockPrecache(client, view),
 }))
 jest.mock('#/components/FeedCard', () => {

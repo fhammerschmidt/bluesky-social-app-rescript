@@ -3,25 +3,15 @@ module Style = Bindings.NativeStyle
 module JsValue = Bindings.JsValue
 
 type props = {uri: string, href: string, numberOfLines?: float, style: Style.t}
-type feed = {displayName: Nullable.t<string>}
-type query = {data: Nullable.t<feed>, isError: bool}
-type options = {uri: string}
-
-@module("#/state/queries/feed")
-external useFeedSourceInfoQuery: options => query = "useFeedSourceInfoQuery"
 
 let \"FeedNameText" = React.component((props: props) => {
   let {uri, href, ?numberOfLines, style} = props
-  let {data, isError} = useFeedSourceInfoQuery({uri: uri})
+  let {data, isError} = FeedSourceInfo.useFeedSourceInfoQuery({uri: uri})
   let fallback = () => uri->String.split("/")->Array.pop->Option.getOr("")
   let displayName = switch data {
   | Nullable.Value(feed) =>
-    Some(
-      switch feed.displayName {
-      | Nullable.Value(name) if JsValue.isTruthy(name) => name
-      | _ => fallback()
-      },
-    )
+    let name = FeedSourceInfo.displayName(feed)
+    Some(JsValue.isTruthy(name) ? name : fallback())
   | _ if isError => Some(fallback())
   | _ => None
   }

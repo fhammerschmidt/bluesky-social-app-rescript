@@ -32,7 +32,7 @@ import {emitSoftReset} from '#/state/events'
 import {
   type SavedFeedSourceInfo,
   usePinnedFeedsInfos,
-} from '#/state/queries/feed'
+} from '#/state/queries/feedQueries'
 import {type FeedDescriptor, type FeedParams} from '#/state/queries/post-feed'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {type UsePreferencesQueryResponse} from '#/state/queries/preferences/types'

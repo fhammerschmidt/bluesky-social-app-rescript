@@ -12,7 +12,7 @@ import {
 } from '#/lib/strings/errors'
 import {augmentSearchQuery} from '#/lib/strings/helpers'
 import {useActorSearch} from '#/state/queries/actor-search'
-import {usePopularFeedsSearch} from '#/state/queries/feed'
+import {usePopularFeedsSearch} from '#/state/queries/feedQueries'
 import {useSearchPostsV2Query} from '#/state/queries/search-posts-v2'
 import {useStarterPackSearch} from '#/state/queries/starter-pack-search'
 import {useSession} from '#/state/session'

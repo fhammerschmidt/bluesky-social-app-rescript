@@ -6,7 +6,7 @@ import {
   buildVideoWatchInteraction,
   type VideoWatchInteraction,
 } from '#/lib/media/video/videoFeedFeedback'
-import {type FeedSourceInfo} from '#/state/queries/feed'
+import {type FeedSourceInfo} from '#/state/queries/feedQueries'
 import {useFeedFeedback} from '#/features/feedFeedback'
 
 // The lex client walks request bodies with the real CID check.
@@ -37,7 +37,7 @@ jest.mock('#/state/session', () => ({
   useIsCurrentSessionClient: () => mockIsCurrentSessionClient,
 }))
 jest.mock('#/view/com/posts/PostFeed', () => ({getItemsForFeedback: () => []}))
-jest.mock('#/state/queries/feed', () => ({
+jest.mock('#/state/queries/feedQueries', () => ({
   isFeedSourceFeedInfo: (feed: {type: string}) => feed.type === 'feed',
 }))
 

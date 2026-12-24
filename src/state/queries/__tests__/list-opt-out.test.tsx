@@ -9,7 +9,7 @@ import {RQKEY, useReferenceListOptOutMutation} from '../list'
 
 jest.mock('#/lib/async/until', () => ({until: jest.fn()}))
 jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
-jest.mock('../feed', () => ({FEED_INFO_RQKEY_ROOT: 'feed-info'}))
+jest.mock('../feedQueries', () => ({FEED_INFO_RQKEY_ROOT: 'feed-info'}))
 jest.mock('../my-lists', () => ({invalidate: jest.fn()}))
 jest.mock('../profile-lists', () => ({RQKEY: jest.fn()}))
 jest.mock('#/state/session', () => ({

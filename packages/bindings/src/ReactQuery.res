@@ -163,7 +163,64 @@ type errorQueryOptions<'data> = {
   queryFn: unit => promise<'data>,
 }
 
-type queryResultWithError<'data> = {data: Nullable.t<'data>, error: JsPromise.reason}
+type queryResultWithError<'data> = {data: Nullable.t<'data>, error: JsPromise.reason, isError: bool}
 
 @module("@tanstack/react-query")
 external useQueryWithError: errorQueryOptions<'data> => queryResultWithError<'data> = "useQuery"
+
+type infiniteData<'page>
+@get external infinitePages: infiniteData<'page> => array<'page> = "pages"
+type infiniteQueryResult<'page>
+@get external infiniteData: infiniteQueryResult<'page> => option<infiniteData<'page>> = "data"
+@get external infiniteIsFetching: infiniteQueryResult<'page> => bool = "isFetching"
+@get external infiniteHasNextPage: infiniteQueryResult<'page> => bool = "hasNextPage"
+@send external fetchNextPage: infiniteQueryResult<'page> => promise<unknown> = "fetchNextPage"
+type pageParam<'param> = {pageParam: 'param}
+
+type infiniteQueryOptions<'key, 'page, 'param> = {
+  enabled: bool,
+  queryKey: 'key,
+  queryFn: pageParam<'param> => promise<'page>,
+  initialPageParam: 'param,
+  getNextPageParam: 'page => 'param,
+  placeholderData?: option<infiniteData<'page>> => option<infiniteData<'page>>,
+  select: infiniteData<'page> => infiniteData<'page>,
+}
+
+@module("@tanstack/react-query")
+external useInfiniteQuery: infiniteQueryOptions<'key, 'page, 'param> => infiniteQueryResult<'page> =
+  "useInfiniteQuery"
+
+type previousData<'page> = option<infiniteData<'page>> => option<infiniteData<'page>>
+
+@module("@tanstack/react-query")
+external keepPreviousData: previousData<'page> = "keepPreviousData"
+
+type mutationWithVariables<'variables, 'result> = {mutationFn: 'variables => promise<'result>}
+
+@module("@tanstack/react-query")
+external useMutationWithVariables: mutationWithVariables<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type storedQueryOptions<'key, 'result> = {
+  queryKey: 'key,
+  gcTime: float,
+  staleTime: float,
+  enabled: bool,
+  placeholderData?: Nullable.t<'result> => 'result,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useStoredQuery: storedQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
+
+type staleQueryOptions<'key, 'result> = {
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useStaleQuery: staleQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"

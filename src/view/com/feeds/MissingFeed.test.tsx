@@ -40,10 +40,6 @@ jest.mock('#/env', () => ({
     return !mockIsWeb
   },
 }))
-jest.mock('#/state/queries/feed', () => ({
-  getFeedTypeFromUri: (uri: string) =>
-    uri.includes('/app.bsky.graph.list/') ? 'list' : 'feed',
-}))
 jest.mock('#/state/queries/feedSourceInfo', () => ({
   getFeedTypeFromUri: (uri: string) =>
     uri.includes('/app.bsky.graph.list/') ? 'list' : 'feed',

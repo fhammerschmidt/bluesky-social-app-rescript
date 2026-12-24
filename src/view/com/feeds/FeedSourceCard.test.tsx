@@ -53,11 +53,6 @@ jest.mock('#/alf', () => {
   const atoms = new Proxy({}, {get: (_target, key) => ({[String(key)]: true})})
   return {atoms, useTheme: () => ({atoms})}
 })
-jest.mock('#/state/queries/feed', () => ({
-  hydrateFeedGenerator: (value: unknown) => mockHydrateGenerator(value),
-  hydrateList: (value: unknown) => mockHydrateList(value),
-  useFeedSourceInfoQuery: (props: unknown) => mockUseQuery(props),
-}))
 jest.mock('#/state/queries/feedSourceInfo', () => ({
   hydrateFeedGenerator: (value: unknown) => mockHydrateGenerator(value),
   hydrateList: (value: unknown) => mockHydrateList(value),

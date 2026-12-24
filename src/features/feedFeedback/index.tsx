@@ -24,7 +24,10 @@ import {
   type VideoWatchInteraction,
   type VideoWatchPayload,
 } from '#/lib/media/video/videoFeedFeedback'
-import {type FeedSourceInfo, isFeedSourceFeedInfo} from '#/state/queries/feed'
+import {
+  type FeedSourceInfo,
+  isFeedSourceFeedInfo,
+} from '#/state/queries/feedQueries'
 import {
   type FeedDescriptor,
   type FeedPostSliceItem,

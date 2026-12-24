@@ -43,7 +43,9 @@ jest.mock('@react-navigation/native', () => ({useNavigation: () => ({})}))
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => ({}),
 }))
-jest.mock('#/state/queries/feed', () => ({useGetPopularFeedsQuery: jest.fn()}))
+jest.mock('#/state/queries/feedQueries', () => ({
+  useGetPopularFeedsQuery: jest.fn(),
+}))
 jest.mock('#/state/queries/suggested-follows', () => ({
   useSuggestedFollowsByActorWithDismiss: jest.fn(),
 }))
