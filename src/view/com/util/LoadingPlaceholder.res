@@ -7,7 +7,7 @@ module View = Bindings.NativeView
 type dimension =
   Number(float) | Text(string) | Animated(dict<unknown>) | @as(null) Null | @as(undefined) Undefined
 
-type props = {width: dimension, height: dimension, style: Style.t}
+type props = {width: dimension, height: dimension, style?: Style.t}
 type styleProps = {style: Style.t}
 
 type styles = {
@@ -78,7 +78,7 @@ let \"LoadingPlaceholder" = React.component((props: props) => {
           "backgroundColor": text(t.palette.contrast_50),
         },
       ),
-      props.style,
+      props.style->Option.getOr(Style.Undefined),
     ])}
   />
 })

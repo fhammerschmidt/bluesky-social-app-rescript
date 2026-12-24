@@ -16,7 +16,7 @@ module MenuButton = {
 }
 
 module Content = {
-  type props = {align?: [#left], children: React.element}
+  type props = {align?: [#left], children?: React.element}
   @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Content"
 }
 

@@ -37,3 +37,16 @@ module WithFollowButton = {
   @module("#/view/com/profile/ProfileCard")
   external make: React.component<props> = "ProfileCardWithFollowBtn"
 }
+
+module Default = {
+  type props = {
+    profile: Profile.view,
+    moderationOpts: Profile.options,
+    logContext: [#ProfileCard | #StarterPackProfilesList],
+    position: option<float>,
+    contextProfileDid: option<string>,
+    onPress: option<RescriptUi.gestureEvent => unit>,
+  }
+
+  @module("#/components/ProfileCard") external make: React.component<props> = "Default"
+}
