@@ -41,7 +41,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       )
     : None
   let isPinned = config->Option.map(RescriptAtproto.SavedFeed.pinned)->Option.getOr(false)
-  let onTogglePinned = React.useCallback7(() =>
+  let onTogglePinned = () =>
     ProfileListMenuUi.togglePinnedList({
       confirm: () => haptics.confirm(),
       // Hoisted above the native try, preserving the original evaluation order.
@@ -63,15 +63,12 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
         ProfileListMenuUi.logError("Failed to toggle pinned feed", {message: error})
       },
     })
-  , (haptics, isPinned, config, uri, updateSavedFeeds, addSavedFeeds, l))
-  let failure = React.useCallback1(
-    _ =>
-      ProfileListMenuUi.showToast(
-        l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
-      ),
-    [l],
-  )
-  let onUnsubscribeMute = React.useCallback5(() =>
+
+  let failure = _ =>
+    ProfileListMenuUi.showToast(
+      l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
+    )
+  let onUnsubscribeMute = () =>
     ProfileListMenuUi.listModerationAction(
       () => muteList({uri, mute: false}),
       () => {
@@ -80,8 +77,8 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       },
       failure,
     )
-  , (muteList, uri, l, ax, failure))
-  let onUnsubscribeBlock = React.useCallback5(() =>
+
+  let onUnsubscribeBlock = () =>
     ProfileListMenuUi.listModerationAction(
       () => blockList({uri, block: false}),
       () => {
@@ -90,7 +87,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       },
       failure,
     )
-  , (blockList, uri, l, ax, failure))
+
   let descriptionRT = React.useMemo1(() =>
     switch Graph.listDescription(list) {
     | Nullable.Value(text) if Bindings.JsValue.isTruthy(text) =>

@@ -70,14 +70,14 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
     "/lists/" ++
     RescriptAtproto.AtUri.rkey(RescriptAtproto.AtUri.make(uri)),
   )
-  let onPressShare = React.useCallback2(() =>
+  let onPressShare = () =>
     if ProfileFollowListUi.isNative {
       shareSheetControl->BadgeUi.openDialog
     } else {
       InviteLinkUi.shareUrl(shareLink)->ignore
     }
-  , (shareSheetControl, shareLink))
-  let onRemoveFromSavedFeeds = React.useCallback3(() =>
+
+  let onRemoveFromSavedFeeds = () =>
     switch savedFeedConfig {
     | None => Promise.resolve()
     | Some(config) =>
@@ -93,8 +93,8 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
         },
       )
     }
-  , (savedFeedConfig, removeSavedFeed, l))
-  let onPressDelete = React.useCallback6(async () => {
+
+  let onPressDelete = async () => {
     let _ = await deleteList({uri: uri})
     switch savedFeedConfig {
     | Some(config) =>
@@ -112,8 +112,8 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
         ),
       )
     }
-  }, (deleteList, uri, savedFeedConfig, removeSavedFeed, l, navigation))
-  let onUnpinModList = React.useCallback3(() =>
+  }
+  let onUnpinModList = () =>
     switch savedFeedConfig {
     | None => Promise.resolve()
     | Some(config) =>
@@ -124,15 +124,12 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
           ProfileListMenuUi.showErrorToast(l(Lingui.msgTag`Failed to unpin list`), {kind: #error}),
       )
     }
-  , (savedFeedConfig, removeSavedFeed, l))
-  let failure = React.useCallback1(
-    _ =>
-      ProfileListMenuUi.showToast(
-        l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
-      ),
-    [l],
-  )
-  let onUnsubscribeMute = React.useCallback5(() =>
+
+  let failure = _ =>
+    ProfileListMenuUi.showToast(
+      l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
+    )
+  let onUnsubscribeMute = () =>
     ProfileListMenuUi.listModerationAction(
       () => muteList({uri, mute: false}),
       () => {
@@ -141,8 +138,8 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       },
       failure,
     )
-  , (muteList, uri, l, ax, failure))
-  let onUnsubscribeBlock = React.useCallback5(() =>
+
+  let onUnsubscribeBlock = () =>
     ProfileListMenuUi.listModerationAction(
       () => blockList({uri, block: false}),
       () => {
@@ -151,7 +148,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       },
       failure,
     )
-  , (blockList, uri, l, ax, failure))
+
   let isWeb = ProfileListScreenUi.isWeb
   <>
     <ProfileListMenuUi.MenuRoot>

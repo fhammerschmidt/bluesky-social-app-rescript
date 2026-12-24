@@ -12,15 +12,12 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
   let {mutateAsync: blockList, isPending: isBlockPending} = ProfileListMenuUi.useListBlockMutation()
   let isPending = isMutePending || isBlockPending
   let uri = list->RescriptAtproto.Graph.listUri
-  let failure = React.useCallback1(
-    _ =>
-      ProfileListMenuUi.showErrorToast(
-        l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
-        {kind: #error},
-      ),
-    [l],
-  )
-  let onSubscribeMute = React.useCallback5(() =>
+  let failure = _ =>
+    ProfileListMenuUi.showErrorToast(
+      l(Lingui.msgTag`There was an issue. Please check your internet connection and try again.`),
+      {kind: #error},
+    )
+  let onSubscribeMute = () =>
     ProfileListMenuUi.listModerationAction(
       () => muteList({uri, mute: true}),
       () => {
@@ -29,8 +26,8 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
       },
       failure,
     )
-  , (muteList, uri, l, ax, failure))
-  let onSubscribeBlock = React.useCallback5(() =>
+
+  let onSubscribeBlock = () =>
     ProfileListMenuUi.listModerationAction(
       () => blockList({uri, block: true}),
       () => {
@@ -39,7 +36,7 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
       },
       failure,
     )
-  , (blockList, uri, l, ax, failure))
+
   <>
     <ProfileListMenuUi.MenuRoot>
       <ConvoUi.Trigger label={l(Lingui.msgTag`Subscribe to this list`)}>

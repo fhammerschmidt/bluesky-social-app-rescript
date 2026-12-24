@@ -7,7 +7,7 @@ let \"ErrorScreen" = React.component(({error}: props) => {
   let t = RescriptUi.useTheme()
   let navigation = Bindings.ReactNavigation.useNavigation()
   let l = Lingui.useLingui().translate
-  let onPressBack = React.useCallback1(() =>
+  let onPressBack = () =>
     if navigation->Bindings.ReactNavigation.canGoBack {
       navigation->Bindings.ReactNavigation.goBack
     } else {
@@ -18,7 +18,7 @@ let \"ErrorScreen" = React.component(({error}: props) => {
         ),
       )
     }
-  , [navigation])
+
   <Bindings.NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyMd, RescriptUi.gapMd])}>
     <RescriptUi.Text style={Style.Array([RescriptUi.text4xl, RescriptUi.fontBold])}>
       {Lingui.trans(Lingui.msgTag`Could not load list`)}
