@@ -248,3 +248,42 @@ external useAnimatedReaction: (unit => 'a, 'a => unit) => unit = "useAnimatedRea
 
 @module("react-native-worklets")
 external scheduleOnRNFloat: (float => unit, float) => unit = "scheduleOnRN"
+
+// Native layout measurements with explicitly present (possibly undefined)
+// entering props on visible items; other transition shapes remain separate.
+module MeasuredItem = {
+  type props = {
+    entering: option<builder>,
+    layout: builder,
+    onLayout: NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module MeasuredExit = {
+  type props = {
+    exiting: builder,
+    layout: builder,
+    onLayout: NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module MeasuredRow = {
+  type props = {
+    pointerEvents: [#"box-none"],
+    layout: builder,
+    onLayout: NativeEvents.sizeEvent => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
