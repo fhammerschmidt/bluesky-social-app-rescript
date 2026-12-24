@@ -16,7 +16,7 @@ import {
   useLanguagePrefsApi,
 } from '#/state/preferences/languages'
 import {usePreferencesQuery} from '#/state/queries/preferences'
-import {resolveLinkQueryOptions} from '#/state/queries/resolve-link'
+import {resolveLinkQueryOptions} from '#/state/queries/resolveLink'
 import {
   useAppviewClient,
   useChatClient,

@@ -18,7 +18,7 @@ import {
   precacheResolveLinkQuery,
   RQKEY_GIF_ROOT,
   RQKEY_LINK_ROOT,
-} from '#/state/queries/resolve-link'
+} from '#/state/queries/resolveLink'
 import * as Toast from '#/components/Toast'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'

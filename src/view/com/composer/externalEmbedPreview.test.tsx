@@ -93,7 +93,7 @@ jest.mock('#/analytics', () => ({
     }
   },
 }))
-jest.mock('#/state/queries/resolve-link', () => ({
+jest.mock('#/state/queries/resolveLink', () => ({
   useResolveLinkQuery: (uri: string) => {
     mockQueryLink(uri)
     return mockUseContext(mockQueryData)

@@ -19,7 +19,7 @@ import {compressImage} from '#/state/gallery'
 import {
   fetchResolveGifQuery,
   fetchResolveLinkQuery,
-} from '#/state/queries/resolve-link'
+} from '#/state/queries/resolveLink'
 import {
   createThreadgateRecord,
   threadgateAllowUISettingToAllowRecordValue,

@@ -2,7 +2,7 @@ type params = {name: string, rkey: string, @as("new") isNew?: bool}
 type codeParams = {code: string}
 type resolvedShortLink = {data: Nullable.t<params>, isLoading: bool, isError: bool}
 
-@module("#/state/queries/resolve-short-link")
+@module("#/state/queries/resolveShortLink")
 external useResolvedStarterPackShortLink: codeParams => resolvedShortLink =
   "useResolvedStarterPackShortLink"
 
@@ -11,7 +11,7 @@ external isTrustedView: StarterPackQueryContext.pack => bool = "isTrustedView"
 
 type shortLink = {url: string}
 
-@module("#/state/queries/shorten-link")
+@module("#/state/queries/shortenLink")
 external useShortenLink: unit => string => promise<shortLink> = "useShortenLink"
 
 @module("#/lib/routes/links")

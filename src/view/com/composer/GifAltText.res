@@ -19,7 +19,7 @@ type thumb = {source: thumbSource}
 type resolved = {description: Nullable.t<string>, uri: string, thumb: Nullable.t<thumb>}
 type resolveResult = {data: Nullable.t<resolved>}
 
-@module("#/state/queries/resolve-link")
+@module("#/state/queries/resolveLink")
 external useResolveGifQuery: GifPickerTypes.gif => resolveResult = "useResolveGifQuery"
 
 module Inner = {

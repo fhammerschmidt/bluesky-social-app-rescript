@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 import {View} from 'react-native'
 
 import {createEmbedViewRecordFromPost} from '#/state/queries/postgate/util'
-import {useResolveLinkQuery} from '#/state/queries/resolve-link'
+import {useResolveLinkQuery} from '#/state/queries/resolveLink'
 import {atoms as a, useTheme} from '#/alf'
 import {QuoteEmbed} from '#/components/Post/Embed'
 
