@@ -1066,6 +1066,9 @@ importers:
 
   packages/rescript-atproto:
     dependencies:
+      '@atproto/common-web':
+        specifier: 0.5.10
+        version: 0.5.10
       '@atproto/lex':
         specifier: 0.3.8
         version: 0.3.8

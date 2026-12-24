@@ -7,6 +7,7 @@
     "res:format": "rescript format"
   },
   "dependencies": {
+    "@atproto/common-web": "0.5.10",
     "@atproto/lex": "0.3.8",
     "@atproto/syntax": "0.7.5"
   }

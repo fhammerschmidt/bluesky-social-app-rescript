@@ -98,11 +98,12 @@ module DialogInner = {
       | _ => RichText.makeText({text: text})
       }
     })
-    let initialAvatar =
-      list
-      ->Option.flatMap(list => list->Graph.listAvatar->Nullable.toOption)
-      ->Option.orElse(initialValues->Option.flatMap(values => values.avatar))
-      ->Nullable.fromOption
+    let initialAvatar = switch list->Option.flatMap(list =>
+      list->Graph.listAvatar->Nullable.toOption
+    ) {
+    | Some(avatar) => Nullable.make(avatar)
+    | None => initialValues->Option.map(values => values.avatar)->Option.getOr(Nullable.undefined)
+    }
     let (listAvatar, setListAvatar) = Bindings.ReactState.useNullableStringState(initialAvatar)
     let (newListAvatar, setNewListAvatar) = SelectDialogImage.useImageState()
     let hasInitialValuesForCreate = list->Option.isNone && initialValues->Option.isSome

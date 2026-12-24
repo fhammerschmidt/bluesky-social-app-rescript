@@ -13,3 +13,7 @@ type list = {listItemCount: Nullable.t<float>}
 external listItemsSample: t<'profile> => Nullable.t<array<sample<'profile>>> = "listItemsSample"
 
 @get external list: t<'profile> => Nullable.t<list> = "list"
+
+type recordDetails = {name: string, description?: string}
+@get external recordDetails: t<'profile> => recordDetails = "record"
+@get external listView: t<'profile> => Nullable.t<Graph.listView> = "list"
