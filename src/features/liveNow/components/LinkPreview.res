@@ -1,5 +1,4 @@
 module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
 type linkMeta = {url: string, title?: string, image?: string}
@@ -27,14 +26,19 @@ let make = React.component(({?linkMeta, loading}: props) => {
       <Bindings.NativeView
         style={Style.Array([
           Style.Object(t.atoms.bg_contrast_25),
-          Style.Object(dict{"minHeight": V.toUnknown(64.), "width": V.toUnknown(114.)}),
+          Style.Object(
+            dict{
+              "minHeight": Bindings.JsValue.toUnknown(64.),
+              "width": Bindings.JsValue.toUnknown(114.),
+            },
+          ),
           RescriptUi.justifyCenter,
           RescriptUi.alignCenter,
           RescriptUi.gapXs,
         ])}
       >
         {switch linkMeta->Option.flatMap(meta => meta.image) {
-        | Some(image) if V.isTruthy(image) =>
+        | Some(image) if Bindings.JsValue.isTruthy(image) =>
           <Bindings.ExpoImage.ErrorAware
             source=image
             accessibilityIgnoresInvertColors=true
@@ -48,11 +52,12 @@ let make = React.component(({?linkMeta, loading}: props) => {
         | _ => React.null
         }}
         {switch linkMeta {
-        | Some(meta) if !(meta.image->Option.getOr("")->V.isTruthy) || imageLoadError =>
+        | Some(meta)
+          if !(meta.image->Option.getOr("")->Bindings.JsValue.isTruthy) || imageLoadError =>
           <>
             {React.jsx(
               SvgIconImage.\"Image_Stroke2_Corner2_Rounded",
-              dict{"style": V.toUnknown([t.atoms->RescriptUi.textContrastLow])},
+              dict{"style": Bindings.JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow])},
             )}
             <RescriptUi.Text
               style={Style.Array([
@@ -89,7 +94,7 @@ let make = React.component(({?linkMeta, loading}: props) => {
             >
               {React.string(
                 switch meta.title {
-                | Some(title) if V.isTruthy(title) => title
+                | Some(title) if Bindings.JsValue.isTruthy(title) => title
                 | _ => meta.url
                 },
               )}
@@ -100,8 +105,8 @@ let make = React.component(({?linkMeta, loading}: props) => {
               {React.jsx(
                 SvgIconGlobe.\"Globe_Stroke2_Corner0_Rounded",
                 dict{
-                  "size": V.toUnknown("xs"),
-                  "style": V.toUnknown([t.atoms->RescriptUi.textContrastLow]),
+                  "size": Bindings.JsValue.toUnknown("xs"),
+                  "style": Bindings.JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow]),
                 },
               )}
               <RescriptUi.Text

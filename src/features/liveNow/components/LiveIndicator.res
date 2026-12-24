@@ -1,5 +1,4 @@
 module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
 type props = {size?: [#tiny | #small | #large], style?: Style.t}
@@ -10,7 +9,10 @@ let make = React.component(({?size, ?style}: props) => {
   let fontSize = switch size {
   | "tiny" =>
     Style.Object(
-      dict{"fontSize": V.toUnknown(7.), "letterSpacing": V.toUnknown(RescriptUi.tracking)},
+      dict{
+        "fontSize": Bindings.JsValue.toUnknown(7.),
+        "letterSpacing": Bindings.JsValue.toUnknown(RescriptUi.tracking),
+      },
     )
   | "small" => RescriptUi.text2Xs
   | "large" => RescriptUi.textXs
@@ -22,17 +24,19 @@ let make = React.component(({?size, ?style}: props) => {
       RescriptUi.wFull,
       RescriptUi.alignCenter,
       RescriptUi.pointerEventsNone,
-      Style.Object(dict{"bottom": V.toUnknown(size == "large" ? -8. : -5.)}),
+      Style.Object(dict{"bottom": Bindings.JsValue.toUnknown(size == "large" ? -8. : -5.)}),
       style->Option.getOr(Style.Undefined),
     ])}
   >
     <Bindings.NativeView
       style={Style.Object(
         dict{
-          "backgroundColor": V.toUnknown(t.palette->RescriptUi.negative500),
-          "paddingVertical": V.toUnknown(size == "large" ? 2. : 1.),
-          "paddingHorizontal": V.toUnknown(size == "large" ? 4. : 3.),
-          "borderRadius": V.toUnknown(size == "large" ? 5. : RescriptUi.borderRadiusXs),
+          "backgroundColor": Bindings.JsValue.toUnknown(t.palette->RescriptUi.negative500),
+          "paddingVertical": Bindings.JsValue.toUnknown(size == "large" ? 2. : 1.),
+          "paddingHorizontal": Bindings.JsValue.toUnknown(size == "large" ? 4. : 3.),
+          "borderRadius": Bindings.JsValue.toUnknown(
+            size == "large" ? 5. : RescriptUi.borderRadiusXs,
+          ),
         },
       )}
     >
@@ -41,7 +45,7 @@ let make = React.component(({?size, ?style}: props) => {
           RescriptUi.textCenter,
           RescriptUi.fontSemiBold,
           fontSize,
-          Style.Object(dict{"color": V.toUnknown(t.palette->RescriptUi.white)}),
+          Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette->RescriptUi.white)}),
         ])}
       >
         {Lingui.trans(
