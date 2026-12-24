@@ -108,3 +108,6 @@ external useEffect8: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g,
 
 @module("react")
 external useCallback8: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'fn = "useCallback"
+
+@module("react")
+external useMemo8: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'result = "useMemo"

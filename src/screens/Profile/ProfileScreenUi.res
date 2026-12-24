@@ -14,20 +14,6 @@ type profileOptions = {did: option<string>}
 @module("#/state/queries/profile")
 external useProfileQuery: profileOptions => PostUi.profileQuery = "useProfileQuery"
 
-module Followers = {
-  type props = {name: string}
-
-  @module("#/view/com/profile/ProfileFollowers")
-  external make: React.component<props> = "ProfileFollowers"
-}
-
-module Follows = {
-  type props = {name: string}
-
-  @module("#/view/com/profile/ProfileFollows")
-  external make: React.component<props> = "ProfileFollows"
-}
-
 let displayName = profile => {
   let name = switch profile->Profile.displayName {
   | Some(name) if Bindings.JsValue.isTruthy(name) => name

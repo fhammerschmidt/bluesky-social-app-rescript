@@ -29,20 +29,22 @@ jest.mock('#/state/queries/resolve-uri', () => ({
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (p: unknown) => mockQuery(p),
 }))
-jest.mock('#/view/com/profile/ProfileFollowers', () => ({
-  ProfileFollowers: (p: P) => {
+jest.mock('#/view/com/profile/ProfileFollowers', () => {
+  const component = (p: P) => {
     'use no memo'
     mockFollowers(p)
     return <MockText>followers list</MockText>
-  },
-}))
-jest.mock('#/view/com/profile/ProfileFollows', () => ({
-  ProfileFollows: (p: P) => {
+  }
+  return {ProfileFollowers: component, make: component}
+})
+jest.mock('#/view/com/profile/ProfileFollows', () => {
+  const component = (p: P) => {
     'use no memo'
     mockFollows(p)
     return <MockText>following list</MockText>
-  },
-}))
+  }
+  return {ProfileFollows: component, make: component}
+})
 jest.mock('#/components/LikedByList', () => {
   const component = (p: P) => {
     'use no memo'

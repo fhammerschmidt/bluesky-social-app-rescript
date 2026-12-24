@@ -2,15 +2,17 @@ module Profile = Bindings.ProfileModeration
 
 type item<'a> = {item: 'a, index: int}
 
-type listProps<'a> = {
+type listProps<'a, 'refresh, 'end> = {
   data: array<'a>,
   renderItem: item<'a> => React.element,
   keyExtractor: 'a => string,
   refreshing: bool,
-  onRefresh: unit => promise<unit>,
-  onEndReached: unit => promise<unit>,
+  onRefresh: unit => 'refresh,
+  onEndReached: unit => 'end,
   onEndReachedThreshold: float,
   @as("ListFooterComponent") listFooterComponent: React.element,
+  @as("ListHeaderComponent") listHeaderComponent?: React.element,
+  onItemSeen?: 'a => unit,
   desktopFixedHeight?: bool,
   initialNumToRender: int,
   windowSize: int,
@@ -18,7 +20,8 @@ type listProps<'a> = {
 }
 
 module List = {
-  @module("#/view/com/util/List") external make: React.component<listProps<'a>> = "List"
+  @module("#/view/com/util/List")
+  external make: React.component<listProps<'a, 'refresh, 'end>> = "List"
 }
 
 type pageData<'page> = {pages: Nullable.t<array<'page>>}
@@ -74,3 +77,19 @@ let flattenPages = (data, items) =>
     }
   | _ => []
   }
+
+@module("#/components/listNativeActions")
+external refreshListWithError: (
+  unit => promise<unknown>,
+  bool => unit,
+  string,
+  [#error],
+) => promise<unit> = "refreshList"
+
+@module("#/components/listNativeActions")
+external loadNextPageWithError: (
+  unit => promise<unknown>,
+  bool,
+  string,
+  [#error],
+) => promise<unit> = "loadNextPage"

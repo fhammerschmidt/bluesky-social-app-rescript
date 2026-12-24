@@ -136,3 +136,5 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
     </Bindings.NativeView>
   }
 })
+
+let make = \"FindContactsBannerNUX"

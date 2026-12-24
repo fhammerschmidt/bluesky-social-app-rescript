@@ -31,6 +31,6 @@ let \"ProfileFollowsScreen" = React.component(({route}: ProfileScreenUi.props) =
       </LayoutHeaderUi.Content>
       <LayoutHeaderUi.Slot />
     </LayoutHeaderUi.Outer>
-    <ProfileScreenUi.Follows name />
+    <ProfileFollows name />
   </LayoutHeaderUi.Screen>
 })
