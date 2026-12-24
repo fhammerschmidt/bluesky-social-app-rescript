@@ -3,7 +3,7 @@ module Lingui = Bindings.Lingui
 type props = {chatControl: BadgeUi.dialogControl, chatRequestControl: BadgeUi.dialogControl}
 
 let \"ChatNotificationDialogs" = React.component(({chatControl, chatRequestControl}: props) => <>
-  <NotificationPreferencesUi.Dialog
+  <NotificationSettingsDialog
     control=chatControl
     name=#chat
     icon=SvgIconMessage.\"Message_Stroke2_Corner0_Rounded"
@@ -13,7 +13,7 @@ let \"ChatNotificationDialogs" = React.component(({chatControl, chatRequestContr
     )}
     allowDisableInApp=false
   />
-  <NotificationPreferencesUi.Dialog
+  <NotificationSettingsDialog
     control=chatRequestControl
     name=#chatRequest
     icon=SvgIconEnvelope.\"Envelope_Stroke2_Corner2_Rounded"

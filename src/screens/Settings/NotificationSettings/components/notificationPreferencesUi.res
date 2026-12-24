@@ -34,17 +34,29 @@ module FilterItem = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
 }
 
-module Dialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    name: name,
-    icon: TEMPLATE.icon,
-    titleText: React.element,
-    subtitleText: React.element,
-    allowDisableInApp?: bool,
-    syncOthers?: array<name>,
-  }
-
-  @module("#/components/dialogs/NotificationSettingsDialog")
-  external make: React.component<props> = "NotificationSettingsDialog"
+type dialogProps = {
+  control: BadgeUi.dialogControl,
+  name: name,
+  icon: TEMPLATE.icon,
+  titleText: React.element,
+  subtitleText: React.element,
+  allowDisableInApp?: bool,
+  syncOthers?: array<name>,
 }
+
+type queryOptions = {enabled: bool}
+type settingsQuery = {data: Nullable.t<dict<preference>>, isError: bool}
+
+@module("#/state/queries/notifications/settings")
+external isChatPreferenceName: name => bool = "isChatPreferenceName"
+
+@module("#/state/queries/notifications/settings")
+external useNotificationSettingsQuery: queryOptions => settingsQuery =
+  "useNotificationSettingsQuery"
+
+@module("#/state/queries/notifications/settings")
+external useChatNotificationSettingsQuery: queryOptions => settingsQuery =
+  "useChatNotificationSettingsQuery"
+
+@module("#/state/queries/notifications/settings")
+external useDefaultNotificationSettingsQuery: unit => settingsQuery = "useNotificationSettingsQuery"

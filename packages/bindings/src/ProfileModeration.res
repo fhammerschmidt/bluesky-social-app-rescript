@@ -17,3 +17,8 @@ type viewer = {following: Nullable.t<string>}
 
 type label = {@as("val") value: string, src: string}
 @get external labels: view => Nullable.t<array<label>> = "labels"
+
+type activitySubscription = {post: bool, reply: bool}
+
+@get
+external activitySubscription: viewer => Nullable.t<activitySubscription> = "activitySubscription"
