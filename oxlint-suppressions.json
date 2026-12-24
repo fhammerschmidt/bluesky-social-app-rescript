@@ -1053,17 +1053,6 @@
       "count": 2
     }
   },
-  "src/view/com/lists/MyLists.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-misused-promises": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 6
-    }
-  },
   "src/view/com/lists/ProfileLists.tsx": {
     "typescript/no-explicit-any": {
       "count": 3

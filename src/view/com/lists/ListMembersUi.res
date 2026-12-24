@@ -19,10 +19,10 @@ type query = {
 external useListMembersQuery: string => query = "useListMembersQuery"
 
 module ErrorMessage = {
-  type props = {message: string, onPressTryAgain: option<unit => unit>}
+  type props<'result> = {message: string, onPressTryAgain: option<unit => 'result>}
 
   @module("#/view/com/util/error/ErrorMessage")
-  external make: React.component<props> = "ErrorMessage"
+  external make: React.component<props<'result>> = "ErrorMessage"
 }
 
 module LoadMoreRetryBtn = {

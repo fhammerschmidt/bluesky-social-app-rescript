@@ -1,6 +1,7 @@
 module Style = Bindings.NativeStyle
 
-type palette = {text: Style.t, textLight: Style.t}
+type paletteColors = {text: string}
+type palette = {text: Style.t, textLight: Style.t, colors: paletteColors}
 @module("#/lib/hooks/usePalette") external usePalette: string => palette = "usePalette"
 
 type mobile = {isMobile: bool}

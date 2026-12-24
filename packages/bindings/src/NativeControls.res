@@ -109,3 +109,30 @@ module AvatarImage = {
 
   @module("react-native") external make: React.component<props> = "Image"
 }
+
+module RefreshControl = {
+  type props<'result> = {
+    refreshing: bool,
+    onRefresh: unit => 'result,
+    tintColor: string,
+    titleColor: string,
+  }
+
+  @module("react-native") external make: React.component<props<'result>> = "RefreshControl"
+}
+
+module FlatList = {
+  type item<'a> = {item: 'a, index: int}
+
+  type props<'a> = {
+    testID: option<string>,
+    data: array<'a>,
+    keyExtractor: 'a => string,
+    renderItem: item<'a> => React.element,
+    refreshControl: React.element,
+    contentContainerStyle: NativeStyle.t,
+    removeClippedSubviews: bool,
+  }
+
+  @module("react-native") external make: React.component<props<'a>> = "FlatList"
+}
