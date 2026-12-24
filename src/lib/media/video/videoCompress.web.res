@@ -1,7 +1,7 @@
 module Bunny = Bindings.MediaBunny
 module Blob = Bindings.BrowserMedia
-module V = Bindings.JsValue
-module W = VideoCompressionWebTypes
+module JsValue = Bindings.JsValue
+module Web = VideoCompressionWebTypes
 module Helpers = VideoCompressionWebHelpers
 module Picker = Bindings.ExpoImagePicker
 module Abort = Bindings.Abort
@@ -11,10 +11,10 @@ type options = MediaVideoTypes.compressionOptions
 
 let mimeType = blob => {
   let value = Blob.blobType(blob)
-  V.isTruthy(value) ? value : "video/mp4"
+  JsValue.isTruthy(value) ? value : "video/mp4"
 }
 
-let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUri, opts) => {
+let doCompression = Web.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUri, opts) => {
   let onProgress = opts.onProgress
   let signal = opts.signal
   module_ => {
@@ -23,7 +23,7 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
       video: () => Bunny.primaryVideoTrack(input),
       requireVideo: video =>
         switch video {
-        | Nullable.Value(video) if V.isTruthy(video) => video
+        | Nullable.Value(video) if JsValue.isTruthy(video) => video
         | _ =>
           Bunny.dispose(input)
           JsExn.throw(JsError.make("No video track found"))
@@ -35,7 +35,7 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
           Bunny.displayHeight(video),
           Constants.\"COMPRESSION_MAX_DIMENSION",
         )
-        W.logger->W.debugDimensions(
+        Web.logger->Web.debugDimensions(
           "compress: video dimensions",
           {
             original: {width: Bunny.displayWidth(video), height: Bunny.displayHeight(video)},
@@ -52,14 +52,14 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
         Helpers.findEncodableVideoCodec(dimensions.width, dimensions.height),
       requireCodec: codec =>
         switch codec {
-        | Null.Value(codec) if V.isTruthy(codec) => codec
+        | Null.Value(codec) if JsValue.isTruthy(codec) => codec
         | _ =>
           Bunny.dispose(input)
           JsExn.throw(JsError.make("No supported video codec available"))
         },
       audioCodec: (audio, codec) => Helpers.findEncodableAudioCodec(audio, codec.useWebM),
       conversion: (dimensions, audioTrack, codec, audioCodec) => {
-        W.logger->W.debugCodecs(
+        Web.logger->Web.debugCodecs(
           "compress: using codecs",
           {
             video: codec.codec,
@@ -77,7 +77,7 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
         let output = Bunny.createOutput(module_, format, target)
 
         // If audio exists but cannot be encoded, retain the original input.
-        if V.isTruthy(audioTrack) && !V.isTruthy(audioCodec) {
+        if JsValue.isTruthy(audioTrack) && !JsValue.isTruthy(audioCodec) {
           Bunny.dispose(input)
           let codec = switch audioTrack {
           | Nullable.Value(track) =>
@@ -101,49 +101,49 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
                   fit: #contain,
                 },
                 audio: switch audioCodec {
-                | Null.Value(info) if V.isTruthy(info) => Some({codec: info.codec})
+                | Null.Value(info) if JsValue.isTruthy(info) => Some({codec: info.codec})
                 | _ => None
                 },
               },
             ),
           configure: conversion => {
             switch onProgress {
-            | Nullable.Value(callback) if V.isTruthy(callback) =>
+            | Nullable.Value(callback) if JsValue.isTruthy(callback) =>
               Bunny.setProgress(conversion, callback)
             | _ => ()
             }
             switch signal {
-            | Nullable.Value(signal) if V.isTruthy(signal) =>
+            | Nullable.Value(signal) if JsValue.isTruthy(signal) =>
               Abort.addEventListener(
                 signal,
                 "abort",
                 () => {
-                  W.logger->W.debugMessage("compress: cancelled")
+                  Web.logger->Web.debugMessage("compress: cancelled")
                   Bunny.cancel(conversion)->ignore
                 },
                 {once: true},
               )
             | _ => ()
             }
-            W.logger->W.debugMessage("compress: starting conversion")
+            Web.logger->Web.debugMessage("compress: starting conversion")
             let startTime = Bindings.Timer.performanceNow()
             {
               run: () => Bunny.execute(conversion),
               complete: () => {
                 let elapsed = Bindings.Timer.performanceNow() - startTime
                 let bytes = switch Bunny.buffer(target) {
-                | Nullable.Value(bytes) if V.isTruthy(bytes) => bytes
+                | Nullable.Value(bytes) if JsValue.isTruthy(bytes) => bytes
                 | _ =>
                   // A null buffer after successful execute is recoverable by the original fallback.
                   let err = JsError.make("Compression produced empty output")
-                  W.logger->W.logErrorValue(err, dict{})
+                  Web.logger->Web.logErrorValue(err, dict{})
                   JsExn.throw(err)
                 }
                 let mimeType = codec.useWebM ? "video/webm" : "video/mp4"
                 let savedBytes = Blob.blobSize(blob) - Int.toFloat(ArrayBuffer.byteLength(bytes))
                 let savedPercent =
                   (savedBytes / Blob.blobSize(blob) * 100.)->Float.toFixed(~digits=1)
-                W.logger->W.debugComplete(
+                Web.logger->Web.debugComplete(
                   "compress: completed",
                   {
                     sourceMime: Blob.blobType(blob),
@@ -155,7 +155,7 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
                     elapsedMs: Math.round(elapsed),
                   },
                 )
-                if Int.toFloat(ArrayBuffer.byteLength(bytes)) > W.maxSize {
+                if Int.toFloat(ArrayBuffer.byteLength(bytes)) > Web.maxSize {
                   JsExn.throw(MediaVideoTypes.tooLargeError())
                 }
                 {
@@ -174,18 +174,18 @@ let doCompression = W.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUr
   }
 })
 
-let compressVideo = W.createWebCompressor((asset, options) => {
+let compressVideo = Web.createWebCompressor((asset, options) => {
   let (onProgress, signal, onProbe) = switch options {
-  | Nullable.Value(options) if V.isTruthy(options) => (
+  | Nullable.Value(options) if JsValue.isTruthy(options) => (
       options.onProgress,
       options.signal,
       options.onProbe,
     )
   | _ => (Nullable.undefined, Nullable.undefined, Nullable.undefined)
   }
-  W.logger->W.debugStart(
+  Web.logger->Web.debugStart(
     "compress: starting",
-    {uri: Picker.uri(asset)->String.slice(~start=0, ~end=50), hasWebCodecs: W.hasWebCodecs()},
+    {uri: Picker.uri(asset)->String.slice(~start=0, ~end=50), hasWebCodecs: Web.hasWebCodecs()},
   )
   {
     // Prefer original File over re-fetching its possibly revoked blob URL.
@@ -194,18 +194,19 @@ let compressVideo = W.createWebCompressor((asset, options) => {
     readBlob: response => Bindings.Fetch.blob(response),
     loaded: blob => {
       let isGif = Blob.blobType(blob) === "image/gif"
-      let hasCodecs = W.hasWebCodecs()
+      let hasCodecs = Web.hasWebCodecs()
       {
-        shouldProbe: () => V.isTruthy(onProbe) && !isGif && hasCodecs,
+        shouldProbe: () => JsValue.isTruthy(onProbe) && !isGif && hasCodecs,
         probe: () => Helpers.probeWithMediaBunny(blob),
         probed: metadata =>
           switch onProbe {
           | Nullable.Value(callback) => callback(metadata)
           | _ => ()
           },
-        probeFailed: reason => W.logger->W.debugReason("video probe failed", {safeMessage: reason}),
+        probeFailed: reason =>
+          Web.logger->Web.debugReason("video probe failed", {safeMessage: reason}),
         choose: () => {
-          W.logger->W.debugFetched(
+          Web.logger->Web.debugFetched(
             "compress: fetched blob",
             {
               size: Blob.blobSize(blob),
@@ -215,7 +216,7 @@ let compressVideo = W.createWebCompressor((asset, options) => {
             },
           )
           if isGif {
-            W.Skip({reason: #gif})
+            Web.Skip({reason: #gif})
           } else if !hasCodecs {
             Skip({reason: #"no-webcodecs"})
           } else if Blob.blobSize(blob) < Constants.\"COMPRESSION_MIN_SIZE_BYTES" {
@@ -224,7 +225,7 @@ let compressVideo = W.createWebCompressor((asset, options) => {
             Encode({
               run: () => doCompression(blob, Picker.uri(asset), {onProgress, signal}),
               failed: reason => {
-                W.logger->W.warnReason(
+                Web.logger->Web.warnReason(
                   "compress: MediaBunny compression failed, using original",
                   {safeMessage: reason},
                 )
@@ -234,7 +235,7 @@ let compressVideo = W.createWebCompressor((asset, options) => {
           }
         },
         fallback: reason => {
-          W.logger->W.debugSkip(
+          Web.logger->Web.debugSkip(
             "compress: skipping compression",
             {
               hasWebCodecs: hasCodecs,
@@ -243,7 +244,7 @@ let compressVideo = W.createWebCompressor((asset, options) => {
               reason,
             },
           )
-          if Blob.blobSize(blob) > W.maxSize {
+          if Blob.blobSize(blob) > Web.maxSize {
             JsExn.throw(MediaVideoTypes.tooLargeError())
           }
           let uri = Picker.uri(asset)
