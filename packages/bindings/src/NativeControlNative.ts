@@ -101,3 +101,13 @@ export function createAwaitTransformGuard<Input, Context, First, Next, Result>(
     }
   }
 }
+
+/** Native for-of with an early break, including iterator closing semantics. */
+export function forOfWhile<T>(
+  items: Iterable<T>,
+  visit: (item: T) => boolean,
+): void {
+  for (const item of items) {
+    if (!visit(item)) break
+  }
+}

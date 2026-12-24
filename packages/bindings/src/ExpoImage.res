@@ -207,3 +207,19 @@ module EditableAvatar = {
 @module("expo-image") @scope("Image") external prefetch: array<string> => promise<bool> = "prefetch"
 
 @module("expo-image") @scope("Image") external prefetchOne: string => promise<bool> = "prefetch"
+
+module MediaThumbnail = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    alt: option<string>,
+    style: NativeStyle.t,
+    contentFit: [#cover],
+    accessible: bool,
+    accessibilityIgnoresInvertColors: bool,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
