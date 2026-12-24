@@ -19,3 +19,8 @@ external callWithService: (
 type recordSchema<'record>
 type deleteRecordParams = {repo: string, rkey: string}
 @send external delete: (t, recordSchema<'a>, deleteRecordParams) => promise<unknown> = "delete"
+
+type createRecordParams = {repo: string}
+type writeRef = {uri: AtUri.uriString, cid: Identifiers.cidString}
+@send external create: (t, recordSchema<'a>, 'a, createRecordParams) => promise<writeRef> = "create"
+@send external put: (t, recordSchema<'a>, 'a, deleteRecordParams) => promise<writeRef> = "put"
