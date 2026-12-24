@@ -40,7 +40,7 @@ module Description = {
     testID: string,
     style: Bindings.NativeStyle.t,
     numberOfLines: int,
-    selectable: bool,
+    selectable?: bool,
     value: Bindings.RichText.t,
     enableTags: bool,
     authorHandle: string,
@@ -84,4 +84,19 @@ module SubscribeProfileButton = {
 module ProfileMenu = {
   type props = {profile: Profile.view}
   @module("#/view/com/profile/ProfileMenu") external make: React.component<props> = "ProfileMenu"
+}
+
+let germButton = (profile, viewerDid) => {
+  let germ = switch profile->Profile.associated {
+  | Some(associated) => associated->Profile.germ
+  | None => Nullable.undefined
+  }
+  if isGermButtonShown(germ, profile, viewerDid) {
+    switch germ {
+    | Nullable.Value(germ) => Some(<GermButton germ profile />)
+    | _ => None
+    }
+  } else {
+    None
+  }
 }

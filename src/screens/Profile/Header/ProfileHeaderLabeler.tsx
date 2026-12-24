@@ -1,19 +1,21 @@
-import {memo, useCallback, useMemo, useState} from 'react'
+import {memo} from 'react'
 import {View} from 'react-native'
-import {moderateProfile, type ModerationOpts} from '@bsky/sdk/moderation'
+import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {type RichText as RichTextAPI} from '@bsky/sdk/richtext'
-import {msg, plural} from '@lingui/core/macro'
+import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
-import {Plural, Trans} from '@lingui/react/macro'
+import {Trans} from '@lingui/react/macro'
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import {MAX_LABELERS} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
 import {isAppLabeler} from '#/lib/moderation'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {type Shadow} from '#/state/cache/types'
 import {useLabelerSubscriptionMutation} from '#/state/queries/labeler'
-import {useLikeMutation, useUnlikeMutation} from '#/state/queries/like'
+import {
+  type useLikeMutation,
+  type useUnlikeMutation,
+} from '#/state/queries/like'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useRequireAuth, useSession} from '#/state/session'
 import {ProfileMenu} from '#/view/com/profile/ProfileMenu'
@@ -22,26 +24,15 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {type DialogOuterProps, useDialogControl} from '#/components/Dialog'
 import {MessageProfileButton} from '#/components/dms/MessageProfileButton'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ArrowShareRight} from '#/components/icons/SvgIconArrow'
-import {
-  Heart2_Filled_Stroke2_Corner0_Rounded as HeartFilled,
-  Heart2_Stroke2_Corner0_Rounded as Heart,
-} from '#/components/icons/SvgIconHeart2'
-import {Link} from '#/components/Link'
 import * as Prompt from '#/components/Prompt'
-import {RichText} from '#/components/RichText'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_IOS, IS_NATIVE} from '#/env'
+import {IS_NATIVE} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
-import {ProfileHeaderLinks} from '#/features/profileLinks'
 import {type app} from '#/lexicons'
-import {GermButton, isGermButtonShown} from '../components/GermButton'
-import {ProfileHeaderDisplayName} from './DisplayName'
 import {EditProfileDialog} from './EditProfileDialog'
-import {ProfileHeaderHandle} from './Handle'
-import {ProfileHeaderMetrics} from './ProfileHeaderMetrics'
-import {ProfileHeaderShell} from './ProfileHeaderShell'
+import {useProfileLabelerCore} from './ProfileHeaderLabelerCore'
 
 interface Props {
   profile: app.bsky.actor.defs.ProfileViewDetailed
@@ -52,173 +43,46 @@ interface Props {
   isPlaceholderProfile?: boolean
 }
 
-let ProfileHeaderLabeler = ({
-  profile: profileUnshadowed,
-  labeler,
-  descriptionRT,
-  moderationOpts,
-  hideBackButton = false,
-  isPlaceholderProfile,
-}: Props): React.ReactNode => {
-  const profile: Shadow<app.bsky.actor.defs.ProfileViewDetailed> =
-    useProfileShadow(profileUnshadowed)
-  const t = useTheme()
-  const ax = useAnalytics()
-  const {_} = useLingui()
-  const {currentAccount, hasSession} = useSession()
-  const haptics = useHaptics()
-  const isSelf = currentAccount?.did === profile.did
+async function toggleLabelerLiked(
+  ax: ReturnType<typeof useAnalytics>,
+  labeler: app.bsky.labeler.defs.LabelerViewDetailed,
+  haptics: ReturnType<typeof useHaptics>,
+  likeUri: string,
+  unlikeMod: ReturnType<typeof useUnlikeMutation>['mutateAsync'],
+  likeMod: ReturnType<typeof useLikeMutation>['mutateAsync'],
+  setLikeCount: (update: (count: number) => number) => void,
+  setLikeUri: (uri: string) => void,
+  _: ReturnType<typeof useLingui>['_'],
+) {
+  if (!labeler) {
+    return
+  }
+  try {
+    haptics.tap()
 
-  const moderation = useMemo(
-    () => moderateProfile(profile, moderationOpts),
-    [profile, moderationOpts],
-  )
-  const {mutateAsync: likeMod, isPending: isLikePending} = useLikeMutation()
-  const {mutateAsync: unlikeMod, isPending: isUnlikePending} =
-    useUnlikeMutation()
-  const [likeUri, setLikeUri] = useState(labeler.viewer?.like || '')
-  const [likeCount, setLikeCount] = useState(labeler.likeCount || 0)
-
-  const onToggleLiked = useCallback(async () => {
-    if (!labeler) {
-      return
+    if (likeUri) {
+      await unlikeMod({uri: likeUri})
+      setLikeCount(c => c - 1)
+      setLikeUri('')
+    } else {
+      const res = await likeMod({uri: labeler.uri, cid: labeler.cid})
+      setLikeCount(c => c + 1)
+      setLikeUri(res.uri)
     }
-    try {
-      haptics.tap()
-
-      if (likeUri) {
-        await unlikeMod({uri: likeUri})
-        setLikeCount(c => c - 1)
-        setLikeUri('')
-      } else {
-        const res = await likeMod({uri: labeler.uri, cid: labeler.cid})
-        setLikeCount(c => c + 1)
-        setLikeUri(res.uri)
-      }
-    } catch (e: any) {
-      Toast.show(
-        _(
-          msg`There was an issue contacting the server, please check your internet connection and try again.`,
-        ),
-        {type: 'error'},
-      )
-      ax.logger.error(`Failed to toggle labeler like`, {message: e.message})
-    }
-  }, [ax, labeler, haptics, likeUri, unlikeMod, likeMod, _])
-
-  return (
-    <ProfileHeaderShell
-      profile={profile}
-      moderation={moderation}
-      hideBackButton={hideBackButton}
-      isPlaceholderProfile={isPlaceholderProfile}>
-      <View
-        style={[a.px_lg, a.pt_md, a.pb_sm]}
-        pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
-        <View
-          style={[a.flex_row, a.justify_end, a.align_center, a.gap_xs, a.pb_lg]}
-          pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
-          <HeaderLabelerButtons profile={profile} />
-        </View>
-        <View style={[a.flex_col, a.gap_2xs, a.pt_2xs, a.pb_md]}>
-          <ProfileHeaderDisplayName profile={profile} moderation={moderation} />
-          <ProfileHeaderHandle profile={profile} moderation={moderation} />
-        </View>
-        {!isPlaceholderProfile && (
-          <View style={a.gap_md}>
-            {isSelf && <ProfileHeaderMetrics profile={profile} />}
-            {descriptionRT && !moderation.ui('profileView').blur ? (
-              <View pointerEvents="auto">
-                <RichText
-                  testID="profileHeaderDescription"
-                  style={[a.text_md]}
-                  numberOfLines={15}
-                  value={descriptionRT}
-                  enableTags
-                  authorHandle={profile.handle}
-                  shouldProxyLinks={true}
-                />
-              </View>
-            ) : undefined}
-
-            <ProfileHeaderLinks
-              profile={profile}
-              hidden={!!moderation.ui('profileView').blur}
-              germButton={
-                isGermButtonShown(
-                  profile.associated?.germ,
-                  profile,
-                  currentAccount?.did,
-                ) ? (
-                  <GermButton
-                    germ={profile.associated.germ}
-                    profile={profile}
-                  />
-                ) : undefined
-              }
-            />
-
-            {!isAppLabeler(profile.did) && (
-              <View style={[a.flex_row, a.gap_xs, a.align_center]}>
-                <Button
-                  testID="toggleLikeBtn"
-                  size="small"
-                  color="secondary"
-                  shape="round"
-                  label={_(msg`Like this labeler`)}
-                  disabled={!hasSession || isLikePending || isUnlikePending}
-                  onPress={onToggleLiked}>
-                  {likeUri ? (
-                    <HeartFilled fill={t.palette.negative_400} />
-                  ) : (
-                    <Heart fill={t.atoms.text_contrast_medium.color} />
-                  )}
-                </Button>
-
-                {typeof likeCount === 'number' && (
-                  <Link
-                    to={{
-                      screen: 'ProfileLabelerLikedBy',
-                      params: {
-                        name: labeler.creator.handle || labeler.creator.did,
-                      },
-                    }}
-                    size="tiny"
-                    label={_(
-                      msg`Liked by ${plural(likeCount, {
-                        one: '# user',
-                        other: '# users',
-                      })}`,
-                    )}>
-                    {({hovered, focused, pressed}) => (
-                      <Text
-                        style={[
-                          a.font_semi_bold,
-                          a.text_sm,
-                          t.atoms.text_contrast_medium,
-                          (hovered || focused || pressed) &&
-                            t.atoms.text_contrast_high,
-                        ]}>
-                        <Trans>
-                          Liked by{' '}
-                          <Plural
-                            value={likeCount}
-                            one="# user"
-                            other="# users"
-                          />
-                        </Trans>
-                      </Text>
-                    )}
-                  </Link>
-                )}
-              </View>
-            )}
-          </View>
-        )}
-      </View>
-    </ProfileHeaderShell>
-  )
+  } catch (e: any) {
+    Toast.show(
+      _(
+        msg`There was an issue contacting the server, please check your internet connection and try again.`,
+      ),
+      {type: 'error'},
+    )
+    ax.logger.error(`Failed to toggle labeler like`, {message: e.message})
+  }
 }
+
+let ProfileHeaderLabeler = (props: Props): React.ReactNode =>
+  useProfileLabelerCore(props, HeaderLabelerButtons, toggleLabelerLiked)
+
 ProfileHeaderLabeler = memo(ProfileHeaderLabeler)
 export {ProfileHeaderLabeler}
 

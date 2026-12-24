@@ -60,3 +60,10 @@ external associatedActivitySubscription: associated => Nullable.t<subscription> 
   "activitySubscription"
 
 @get external allowSubscriptions: subscription => Nullable.t<string> = "allowSubscriptions"
+
+type labeler
+type labelerViewer
+@get @return(nullable) external labelerViewer: labeler => option<labelerViewer> = "viewer"
+@get @return(nullable) external labelerLike: labelerViewer => option<string> = "like"
+@get external labelerLikeCount: labeler => Nullable.t<float> = "likeCount"
+@get external labelerCreator: labeler => view = "creator"
