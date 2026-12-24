@@ -285,3 +285,9 @@ module TextSlot = {
   type props = {style: Style.t}
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
+
+@module("#/alf") @scope("atoms") external flexWrap: Style.t = "flex_wrap"
+@module("#/alf") @scope("atoms") external plMd: Style.t = "pl_md"
+@module("#/alf") @scope("atoms") external prLg: Style.t = "pr_lg"
+@module("#/alf") @scope("atoms") external textRight: Style.t = "text_right"
+@module("#/lib/constants") external createHitslop: float => hitSlop = "createHitslop"
