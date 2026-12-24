@@ -197,7 +197,7 @@ let \"MessageComposer" = (props: props) => {
   let route = C.useRoute()
   let navigation = C.useNavigation()
   let pendingText = route.params.text
-  let stagePendingText = C.useEffectEvent(pending =>
+  let stagePendingText = Bindings.ReactState.useStringEffectEvent(pending =>
     withApi(composerInternalApiRef, composerApi => {
       let nextText = text != "" ? `${text}\n${pending}` : pending
       composerApi->C.clear

@@ -28,7 +28,7 @@ import {
   APP_QR_CARD_MARGIN,
   APP_QR_CARD_WIDTH,
   AppQrCard,
-} from '#/features/appQrCard'
+} from '#/features/appQrCard/AppQrCard'
 import {SidebarLiveEventFeedsBanner} from '#/features/liveEvents/components/SidebarLiveEventFeedsBanner'
 
 function useWebQueryParams() {

@@ -78,3 +78,6 @@ module NullString = {
 
 @module("react")
 external useDictState: dict<'a> => (dict<'a>, (dict<'a> => dict<'a>) => unit) = "useState"
+
+@module("react")
+external useStringEffectEvent: (string => unit) => string => unit = "useEffectEvent"

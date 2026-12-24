@@ -291,3 +291,7 @@ module TextSlot = {
 @module("#/alf") @scope("atoms") external prLg: Style.t = "pr_lg"
 @module("#/alf") @scope("atoms") external textRight: Style.t = "text_right"
 @module("#/lib/constants") external createHitslop: float => hitSlop = "createHitslop"
+
+@module("#/alf") @scope("atoms") external shadowMdAtom: Style.t = "shadow_md"
+@module("#/alf") @scope("atoms") external fadeIn: Style.t = "fade_in"
+@module("#/alf") @scope("atoms") external zoomFadeIn: Style.t = "zoom_fade_in"

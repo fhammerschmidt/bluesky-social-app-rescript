@@ -23,7 +23,6 @@ external useMessageDraft: unit => draft = "useMessageDraft"
 external useSaveMessageDraft: string => unit = "useSaveMessageDraft"
 
 @module("react") external useTextState: (unit => string) => (string, string => unit) = "useState"
-@module("react") external useEffectEvent: (string => unit) => string => unit = "useEffectEvent"
 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiveCallback"

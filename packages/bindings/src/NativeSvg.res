@@ -23,3 +23,28 @@ module FilledPath = {
   type props = {d: string, fill: string, fillRule: [#evenodd]}
   @module("react-native-svg") external make: React.component<props> = "Path"
 }
+
+module Group = {
+  type props = {key?: string, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "G"
+}
+
+module Rect = {
+  type props = {
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    rx: float,
+    fill: string,
+    stroke?: string,
+    strokeWidth?: float,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "Rect"
+}
+
+module Circle = {
+  type props = {key?: string, cx: float, cy: float, r: float}
+  @module("react-native-svg") external make: React.component<props> = "Circle"
+}

@@ -251,3 +251,16 @@ module RefChildren = {
   type props = {ref: React.ref<Null.t<node>>, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module AccessibleImage = {
+  type props = {
+    accessible: bool,
+    accessibilityRole: [#image],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
