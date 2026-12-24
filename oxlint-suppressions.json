@@ -680,11 +680,6 @@
       "count": 1
     }
   },
-  "src/screens/ProfileList/components/SubscribeMenu.tsx": {
-    "typescript/no-misused-promises": {
-      "count": 2
-    }
-  },
   "src/screens/Settings/FindContactsSettings.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

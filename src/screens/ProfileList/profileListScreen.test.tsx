@@ -203,12 +203,14 @@ jest.mock('#/components/moderation/Hider', () => ({
 jest.mock('#/screens/List/ListHiddenScreen', () => ({
   ListHiddenScreen: () => <MockText>mask</MockText>,
 }))
-jest.mock('#/screens/ProfileList/components/Header', () => ({
-  Header: (p: HeaderProps) => {
+jest.mock('#/screens/ProfileList/components/ProfileListHeader', () => {
+  const component = (p: HeaderProps) => {
+    'use no memo'
     mockHeader(p)
     return <MockText>header</MockText>
-  },
-}))
+  }
+  return {Header: component, make: component}
+})
 jest.mock('#/screens/ProfileList/components/ErrorScreen', () => {
   const component = ({error}: {error: React.ReactNode}) => (
     <MockText>{error}</MockText>

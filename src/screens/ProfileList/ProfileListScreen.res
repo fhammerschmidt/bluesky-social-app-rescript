@@ -66,7 +66,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
     }
   , [feedSectionRef])
   let renderHeader = React.useCallback3(
-    () => <ProfileListScreenUi.Header rkey list preferences />,
+    () => <ProfileListHeader rkey list preferences />,
     (rkey, list, preferences),
   )
   let onCompose = React.useCallback1(() => openComposer({logContext: #Fab}), [openComposer])

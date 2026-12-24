@@ -42,13 +42,6 @@ module Loader = {
   @module("#/components/Loader") external make: React.component<props> = "Loader"
 }
 
-module Header = {
-  type props = {rkey: string, list: RescriptAtproto.Graph.listView, preferences: preferences}
-
-  @module("#/screens/ProfileList/components/Header")
-  external make: React.component<props> = "Header"
-}
-
 module HiderOuter = {
   type props = {modui: Bindings.ProfileModeration.ui, allowOverride: bool, children: React.element}
   @module("#/components/moderation/Hider") external make: React.component<props> = "Outer"
