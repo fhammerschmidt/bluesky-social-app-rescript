@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@bsky.app/expo-bluesky-image-compressor": "link:../../modules/expo-bluesky-image-compressor",
+    "@bsky.app/expo-dynamic-app-icon": "1.8.5",
     "@bsky.app/sift": "0.4.3",
     "@bsky/sdk": "1.8.0",
     "@lingui/core": "5.9.5",
