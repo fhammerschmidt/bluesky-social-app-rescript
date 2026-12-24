@@ -44,3 +44,8 @@ external useIntState: int => (int, int => unit) = "useState"
 
 @module("react")
 external useLazyStringState: (unit => string) => (string, string => unit) = "useState"
+
+@module("react") external useLazyBoolState: (unit => bool) => (bool, bool => unit) = "useState"
+
+@module("react")
+external useEmptyStringState: unit => (option<string>, option<string> => unit) = "useState"

@@ -108,7 +108,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/lib/routes/navigation', () => ({
   getMessagesNavigationAction: (params: unknown) => mockAction(params),
 }))
-jest.mock('#/components/dialogs/nuxs', () => ({
+jest.mock('#/components/dialogs/nuxs/NuxDialogs', () => ({
   useNuxDialogContext: () => mockContext,
 }))
 jest.mock('#/components/Dialog', () => ({

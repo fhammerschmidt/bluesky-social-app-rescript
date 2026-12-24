@@ -77,7 +77,7 @@ jest.mock('#/alf/util/colorGeneration', () => ({
   transparentifyColor: (color: string, opacity: number) =>
     mockTransparent(color, opacity),
 }))
-jest.mock('#/components/dialogs/nuxs', () => ({
+jest.mock('#/components/dialogs/nuxs/NuxDialogs', () => ({
   useNuxDialogContext: () => mockContext,
 }))
 jest.mock('#/components/Dialog', () => ({

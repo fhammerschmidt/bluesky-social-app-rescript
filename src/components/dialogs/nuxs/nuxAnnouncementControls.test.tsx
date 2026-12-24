@@ -110,7 +110,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
 jest.mock('#/Navigation', () => ({
   navigate: (route: unknown) => mockNavigate(route),
 }))
-jest.mock('#/components/dialogs/nuxs', () => ({
+jest.mock('#/components/dialogs/nuxs/NuxDialogs', () => ({
   useNuxDialogContext: () => mockContext,
 }))
 jest.mock('#/state/queries/nuxs', () => ({

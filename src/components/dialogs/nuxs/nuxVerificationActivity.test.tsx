@@ -80,7 +80,7 @@ jest.mock('#/alf', () => ({
   web: (style: unknown) => (mockWeb ? style : undefined),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
-jest.mock('#/components/dialogs/nuxs', () => ({
+jest.mock('#/components/dialogs/nuxs/NuxDialogs', () => ({
   useNuxDialogContext: () => mockContext,
 }))
 jest.mock('#/components/Dialog', () => ({

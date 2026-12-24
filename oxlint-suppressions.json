@@ -347,11 +347,6 @@
       "count": 2
     }
   },
-  "src/components/dialogs/nuxs/index.tsx": {
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/components/forms/DateField/index.web.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
