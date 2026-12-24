@@ -5,6 +5,7 @@ module Api = MultipartApiTypes
 type reason =
   | TypeError(typeError)
   | MultipartError(Api.multipartError)
+  | AbortError(Api.abortError)
   | Object(dict<unknown>)
   | String(string)
   | Number(float)
