@@ -338,3 +338,21 @@ module RefView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+type easingValues = {cubic: easing, out: easing => easing}
+@module("react-native-reanimated") external easingValues: easingValues = "Easing"
+type timingEasingFn = (float, easingTimingConfig) => float
+@module("react-native-reanimated") external withTimingEasingValue: timingEasingFn = "withTiming"
+
+module AccordionView = {
+  type props = {
+    style: option<NativeStyle.t>,
+    entering: builder,
+    exiting: builder,
+    pointerEvents: [#auto | #"box-none"],
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
