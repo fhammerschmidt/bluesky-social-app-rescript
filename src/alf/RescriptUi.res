@@ -396,3 +396,6 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @get external negative600: palette => string = "negative_600"
 @module("#/alf") @scope("atoms") external shadowLg: Style.t = "shadow_lg"
 @module("#/alf") @scope(("atoms", "border")) external borderWidth: float = "borderWidth"
+
+@module("#/alf") @scope("atoms") external mrMd: Style.t = "mr_md"
+@module("#/alf") @scope("atoms") external mt5xl: Style.t = "mt_5xl"

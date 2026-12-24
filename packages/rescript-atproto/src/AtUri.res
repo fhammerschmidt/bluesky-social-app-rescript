@@ -21,3 +21,5 @@ external isUriString: (string, validationOptions) => bool = "isAtUriString"
 
 @module("@atproto/syntax") @scope("AtUri")
 external makeRecord: (string, string, string) => t = "make"
+
+@get external pathname: t => string = "pathname"

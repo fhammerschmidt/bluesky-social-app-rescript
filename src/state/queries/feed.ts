@@ -1,12 +1,10 @@
 import {useCallback, useEffect, useMemo, useRef} from 'react'
-import {AtUri, type AtUriString} from '@atproto/syntax'
+import {type AtUriString} from '@atproto/syntax'
 import {moderateFeedGenerator} from '@bsky/sdk/moderation'
 import {RichText} from '@bsky/sdk/richtext'
-import {t} from '@lingui/core/macro'
 import {
   type InfiniteData,
   keepPreviousData,
-  type QueryClient,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -14,198 +12,33 @@ import {
 } from '@tanstack/react-query'
 
 import {DISCOVER_FEED_URI, DISCOVER_SAVED_FEED} from '#/lib/constants'
-import {sanitizeDisplayName} from '#/lib/strings/displayNames'
-import {sanitizeHandle} from '#/lib/strings/handles'
 import {GCTIME, STALE} from '#/state/queries'
-import {RQKEY as listQueryKey} from '#/state/queries/list'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {createQueryKey} from '#/state/queries/util'
 import {useAppviewClient, useSession} from '#/state/session'
 import {app} from '#/lexicons'
-import {router} from '#/routes'
 import {useModerationOpts} from '../preferences/moderation-opts'
-import {type FeedDescriptor} from './post-feed'
-import {precacheResolvedUri} from './resolve-uri'
-
-export type FeedSourceFeedInfo = {
-  type: 'feed'
-  view?: app.bsky.feed.defs.GeneratorView
-  uri: string
-  feedDescriptor: FeedDescriptor
-  route: {
-    href: string
-    name: string
-    params: Record<string, string>
-  }
-  cid: string
-  avatar: string | undefined
-  displayName: string
-  description: RichText
-  creatorDid: string
-  creatorHandle: string
-  likeCount: number | undefined
-  acceptsInteractions?: boolean
-  likeUri: string | undefined
-  contentMode: app.bsky.feed.defs.GeneratorView['contentMode']
-}
-
-export type FeedSourceListInfo = {
-  type: 'list'
-  view?: app.bsky.graph.defs.ListView
-  uri: string
-  feedDescriptor: FeedDescriptor
-  route: {
-    href: string
-    name: string
-    params: Record<string, string>
-  }
-  cid: string
-  avatar: string | undefined
-  displayName: string
-  description: RichText
-  creatorDid: string
-  creatorHandle: string
-  contentMode: undefined
-}
-
-export type FeedSourceInfo = FeedSourceFeedInfo | FeedSourceListInfo
-
-export function isFeedSourceFeedInfo(
-  feed: FeedSourceInfo,
-): feed is FeedSourceFeedInfo {
-  return feed.type === 'feed'
-}
-
-const feedSourceInfoQueryKeyRoot = 'getFeedSourceInfo'
-export const feedSourceInfoQueryKey = ({uri}: {uri: string}) => [
-  feedSourceInfoQueryKeyRoot,
-  uri,
-]
-
-const feedSourceNSIDs = {
-  feed: 'app.bsky.feed.generator',
-  list: 'app.bsky.graph.list',
-}
-
-export function hydrateFeedGenerator(
-  view: app.bsky.feed.defs.GeneratorView,
-): FeedSourceInfo {
-  const urip = new AtUri(view.uri)
-  const collection =
-    urip.collection === 'app.bsky.feed.generator' ? 'feed' : 'lists'
-  const href = `/profile/${urip.hostname}/${collection}/${urip.rkey}`
-  const route = router.matchPath(href)
-
-  const description = new RichText({
-    text: view.description || '',
-    facets: (view.descriptionFacets || [])?.slice(),
-  })
-
-  if (!view.descriptionFacets) {
-    description.detectFacetsWithoutResolution()
-  }
-
-  return {
-    type: 'feed',
-    view,
-    uri: view.uri,
-    feedDescriptor: `feedgen|${view.uri}`,
-    cid: view.cid,
-    route: {
-      href,
-      name: route[0],
-      params: route[1],
-    },
-    avatar: view.avatar,
-    displayName: view.displayName
-      ? sanitizeDisplayName(view.displayName)
-      : t`Feed by ${sanitizeHandle(view.creator.handle, '@')}`,
-    description,
-    creatorDid: view.creator.did,
-    creatorHandle: view.creator.handle,
-    likeCount: view.likeCount,
-    acceptsInteractions: view.acceptsInteractions,
-    likeUri: view.viewer?.like,
-    contentMode: view.contentMode,
-  }
-}
-
-export function hydrateList(
-  view: app.bsky.graph.defs.ListView,
-): FeedSourceInfo {
-  const urip = new AtUri(view.uri)
-  const collection =
-    urip.collection === 'app.bsky.feed.generator' ? 'feed' : 'lists'
-  const href = `/profile/${urip.hostname}/${collection}/${urip.rkey}`
-  const route = router.matchPath(href)
-
-  const description = new RichText({
-    text: view.description || '',
-    facets: (view.descriptionFacets || [])?.slice(),
-  })
-
-  if (!view.descriptionFacets) {
-    description.detectFacetsWithoutResolution()
-  }
-
-  return {
-    type: 'list',
-    view,
-    uri: view.uri,
-    feedDescriptor: `list|${view.uri}`,
-    route: {
-      href,
-      name: route[0],
-      params: route[1],
-    },
-    cid: view.cid,
-    avatar: view.avatar,
-    description,
-    creatorDid: view.creator.did,
-    creatorHandle: view.creator.handle,
-    displayName: view.name
-      ? sanitizeDisplayName(view.name)
-      : t`User List by ${sanitizeHandle(view.creator.handle, '@')}`,
-    contentMode: undefined,
-  }
-}
-
-export function getFeedTypeFromUri(uri: string) {
-  const {pathname} = new AtUri(uri)
-  return pathname.includes(feedSourceNSIDs.feed) ? 'feed' : 'list'
-}
-
-export function getAvatarTypeFromUri(uri: string) {
-  return getFeedTypeFromUri(uri) === 'feed' ? 'algo' : 'list'
-}
-
-export function useFeedSourceInfoQuery({uri}: {uri: string}) {
-  const type = getFeedTypeFromUri(uri)
-  const client = useAppviewClient()
-
-  return useQuery({
-    staleTime: STALE.INFINITY,
-    queryKey: feedSourceInfoQueryKey({uri}),
-    queryFn: async () => {
-      let view: FeedSourceInfo
-
-      if (type === 'feed') {
-        const data = await client.call(app.bsky.feed.getFeedGenerator, {
-          feed: uri as AtUriString,
-        })
-        view = hydrateFeedGenerator(data.view)
-      } else {
-        const data = await client.call(app.bsky.graph.getList, {
-          list: uri as AtUriString,
-          limit: 1,
-        })
-        view = hydrateList(data.list)
-      }
-
-      return view
-    },
-  })
-}
+import {
+  type FeedSourceInfo,
+  hydrateFeedGenerator,
+  hydrateList,
+  precacheFeed,
+  precacheList,
+} from './feedSourceInfo'
+export {
+  type FeedSourceFeedInfo,
+  type FeedSourceInfo,
+  feedSourceInfoQueryKey,
+  type FeedSourceListInfo,
+  getAvatarTypeFromUri,
+  getFeedTypeFromUri,
+  hydrateFeedGenerator,
+  hydrateList,
+  isFeedSourceFeedInfo,
+  precacheFeedFromGeneratorView,
+  precacheList,
+  useFeedSourceInfoQuery,
+} from './feedSourceInfo'
 
 // HACK
 // the protocol doesn't yet tell us which feeds are personalized
@@ -691,35 +524,4 @@ export function useFeedInfo(feedUri: string | undefined) {
       return feedSourceInfo
     },
   })
-}
-
-function precacheFeed(queryClient: QueryClient, hydratedFeed: FeedSourceInfo) {
-  precacheResolvedUri(
-    queryClient,
-    hydratedFeed.creatorHandle,
-    hydratedFeed.creatorDid,
-  )
-  queryClient.setQueryData<FeedSourceInfo>(
-    feedSourceInfoQueryKey({uri: hydratedFeed.uri}),
-    hydratedFeed,
-  )
-}
-
-export function precacheList(
-  queryClient: QueryClient,
-  list: app.bsky.graph.defs.ListView,
-) {
-  precacheResolvedUri(queryClient, list.creator.handle, list.creator.did)
-  queryClient.setQueryData<app.bsky.graph.defs.ListView>(
-    listQueryKey(list.uri),
-    list,
-  )
-}
-
-export function precacheFeedFromGeneratorView(
-  queryClient: QueryClient,
-  view: app.bsky.feed.defs.GeneratorView,
-) {
-  const hydratedFeed = hydrateFeedGenerator(view)
-  precacheFeed(queryClient, hydratedFeed)
 }

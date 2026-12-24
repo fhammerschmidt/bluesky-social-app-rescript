@@ -30,3 +30,5 @@ type listViewer = {
 type creatorViewer = {blocking: Nullable.t<string>, blockedBy: Nullable.t<bool>}
 @get external creatorViewer: listCreator => Nullable.t<creatorViewer> = "viewer"
 @get external creatorHandle: listCreator => string = "handle"
+
+@get external listCid: listView => string = "cid"

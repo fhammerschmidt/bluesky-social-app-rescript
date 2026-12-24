@@ -69,3 +69,5 @@ let shareExternalView: schema<shareExternalView>
 let quoteEnvelope: schema<quoteEnvelope>
 let quoteWithMedia: schema<quoteWithMedia>
 let quotedRecord: schema<quotedRecord>
+
+let generatorView: schema<RescriptAtproto.FeedView.t>
