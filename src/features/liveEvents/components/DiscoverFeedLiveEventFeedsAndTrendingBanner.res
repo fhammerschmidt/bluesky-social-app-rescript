@@ -1,7 +1,7 @@
 module Style = Bindings.NativeStyle
 
 module Inner = {
-  type props = {key?: string, feed: LiveEventCardUi.feed}
+  type props = {key?: string, feed: LiveEventTypes.feed}
 
   let make = React.component(({feed}: props) => {
     let (l, update, variables) = LiveEventBannerUi.useDismiss(feed, #discover)
@@ -39,7 +39,7 @@ module Inner = {
 let \"DiscoverFeedLiveEventFeedsAndTrendingBanner" = React.component((
   _props: SettingsScreenUi.emptyProps,
 ) => {
-  let events = LiveEventBannerUi.useUserPreferencedLiveEvents()
+  let events = LiveEventContext.useUserPreferencedLiveEvents()
   let {rightNavVisible} = LiveEventBannerUi.useLayoutBreakpoints()
 
   // On desktop, we show in the sidebar.

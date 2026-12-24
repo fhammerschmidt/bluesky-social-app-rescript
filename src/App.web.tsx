@@ -76,7 +76,7 @@ import {useSessionActivity} from '#/analytics/useSessionActivity'
 import {
   prefetchLiveEvents,
   Provider as LiveEventsProvider,
-} from '#/features/liveEvents/context'
+} from '#/features/liveEvents/LiveEventContext'
 import * as Geo from '#/geolocation'
 import {Splash} from '#/Splash'
 import {Provider as HideBottomBarBorderProvider} from './lib/hooks/useHideBottomBarBorder'

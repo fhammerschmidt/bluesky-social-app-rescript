@@ -4,7 +4,7 @@ let \"ExploreScreenLiveEventFeedsBanner" = React.component((
   _props: SettingsScreenUi.emptyProps,
 ) => {
   let t = RescriptUi.useTheme()
-  let events = LiveEventCardUi.useLiveEvents()
+  let events = LiveEventContext.useLiveEvents()
   events.feeds
   ->Array.map(feed =>
     <Bindings.NativeView

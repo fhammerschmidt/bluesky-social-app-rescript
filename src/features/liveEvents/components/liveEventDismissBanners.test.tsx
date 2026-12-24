@@ -55,7 +55,7 @@ jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_target, key) => ({atom: String(key)})}),
   useLayoutBreakpoints: () => ({rightNavVisible: mockRightNavVisible}),
 }))
-jest.mock('#/features/liveEvents/context', () => ({
+jest.mock('#/features/liveEvents/LiveEventContext', () => ({
   useUserPreferencedLiveEvents: () => ({feeds: mockFeeds}),
 }))
 jest.mock('#/features/liveEvents/preferences', () => ({

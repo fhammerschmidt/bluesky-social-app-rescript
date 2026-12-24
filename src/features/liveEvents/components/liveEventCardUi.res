@@ -1,24 +1,10 @@
 module Style = Bindings.NativeStyle
 module V = Bindings.JsValue
 
-type layout = {
-  title: string,
-  overlayColor: string,
-  textColor: string,
-  image: string,
-  blurhash: string,
-}
-
-type layouts = {wide: layout, compact: layout}
-type feed = {id: string, preview: bool, title: string, url: string, layouts: layouts}
-type metricContext = [#explore | #discover | #sidebar | #settings]
-type cardProps = {feed: feed, metricContext: metricContext}
+type cardProps = {feed: LiveEventTypes.feed, metricContext: LiveEventTypes.metricContext}
 
 type breakpoints = {gtPhone: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
-
-type events = {feeds: array<feed>}
-@module("#/features/liveEvents/context") external useLiveEvents: unit => events = "useLiveEvents"
 
 module Link = {
   type interaction = {hovered: bool, pressed: bool}
@@ -34,10 +20,10 @@ module Link = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-let metric = (ax, event, feed: feed, context: metricContext) =>
+let metric = (ax, event, feed: LiveEventTypes.feed, context: LiveEventTypes.metricContext) =>
   PostUi.metric(ax, event, dict{"feed": V.toUnknown(feed.url), "context": V.toUnknown(context)})
 
-let useFeedUrl = (feed: feed) => React.useMemo1(() =>
+let useFeedUrl = (feed: LiveEventTypes.feed) => React.useMemo1(() =>
     // Validated in multiple places on the backend.
     UrlHelpers.isBskyCustomFeedUrl(feed.url)
       ? Bindings.Url.pathname(Bindings.Url.make(feed.url))
@@ -47,7 +33,7 @@ let useFeedUrl = (feed: feed) => React.useMemo1(() =>
 let useImpression = (ax, feed, metricContext) =>
   Once.useCallOnce(Some(() => metric(ax, "liveEvents:feedBanner:seen", feed, metricContext)))(None)
 
-let image = (layout: layout) =>
+let image = (layout: LiveEventTypes.layout) =>
   <Bindings.ExpoImage.Blurhash
     accessibilityIgnoresInvertColors=true
     source={{uri: layout.image}}

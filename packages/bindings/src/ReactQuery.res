@@ -83,3 +83,15 @@ type actionWithErrorOptions<'result> = {
 @module("@tanstack/react-query")
 external useActionWithErrorMutation: actionWithErrorOptions<'result> => actionMutationResult =
   "useMutation"
+
+@module("@tanstack/react-query") @new external makeClient: unit => client = "QueryClient"
+
+type pollingQueryOptions<'data> = {
+  staleTime: float,
+  queryKey: array<string>,
+  refetchInterval: float,
+  queryFn: unit => promise<Null.t<'data>>,
+}
+
+@module("@tanstack/react-query")
+external usePollingQuery: (pollingQueryOptions<'data>, client) => refetchResult<'data> = "useQuery"
