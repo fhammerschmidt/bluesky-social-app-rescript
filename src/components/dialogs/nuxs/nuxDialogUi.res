@@ -108,3 +108,47 @@ let titleWidth = () => Style.Object(
 )
 
 let descriptionWidth = () => Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(340.)})
+
+module FullHeightOuter = {
+  type nativeOptions = {fullHeight: bool}
+
+  type props = {
+    control: BadgeUi.dialogControl,
+    onClose: unit => unit,
+    nativeOptions: nativeOptions,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "Outer"
+}
+
+module WithFooter = {
+  type props = {
+    showsVerticalScrollIndicator: bool,
+    label: string,
+    style: Style.t,
+    contentContainerStyle: Style.t,
+    footer: React.element,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
+}
+
+module Footer = {
+  type props = {
+    onLayout: Bindings.NativeEvents.layoutEvent => unit,
+    border: bool,
+    children: React.element,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "FlatListFooter"
+}
+
+type platformHeight = {native: float, web: float, @as("default") default_: float}
+@module("#/alf") external platformHeight: platformHeight => float = "platform"
+type groupAction = {pushToNewGroupChat: bool}
+
+@module("#/lib/routes/navigation")
+external groupChatAction: groupAction => Bindings.ReactNavigation.action =
+  "getMessagesNavigationAction"

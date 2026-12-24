@@ -229,3 +229,12 @@ external mobileAutocomplete: mobileAutocomplete => option<smsAutocomplete> = "pl
 @module("#/alf") @scope("atoms") external pbSm: Style.t = "pb_sm"
 @module("#/alf") @scope("atoms") external gap2xl: Style.t = "gap_2xl"
 @get external primary400: palette => string = "primary_400"
+
+@module("#/alf") @scope("atoms") external gapXl: Style.t = "gap_xl"
+@module("#/alf") @scope("atoms") external px4xl: Style.t = "px_4xl"
+@module("#/alf") @scope("atoms") external p0: Style.t = "p_0"
+@module("#/alf") @scope("atoms") external pxLg: Style.t = "px_lg"
+@module("#/alf") @scope("atoms") external pb2xl: Style.t = "pb_2xl"
+@get external primary800: palette => string = "primary_800"
+
+@get external themeName: theme => string = "name"

@@ -77,3 +77,15 @@ module AssetWithCodec = {
 }
 
 @val external requireAsset: string => asset = "require"
+
+module AccessibleOptionalAsset = {
+  type props = {
+    source: option<asset>,
+    accessibilityIgnoresInvertColors: bool,
+    style: NativeStyle.t,
+    alt: string,
+    useAppleWebpCodec?: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
