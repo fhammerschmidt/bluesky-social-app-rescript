@@ -1,0 +1,114 @@
+import {QueryClient} from '@tanstack/react-query'
+import {act, renderHook} from '@testing-library/react-native'
+
+import type * as ProfileShadowModule from '#/state/cache/profile-shadow'
+import {type app} from '#/lexicons'
+
+// Only unrelated delegates are stubbed. Actor-search and both list-member
+// family walkers read the actual TanStack Query cache below.
+const empty = {findAllProfilesInQueryData: () => []}
+for (const path of [
+  '#/state/queries/activity-subscriptions',
+  '#/state/queries/explore-feed-previews',
+  '#/state/queries/find-contacts',
+  '#/state/queries/known-followers',
+  '#/state/queries/messages/conversation',
+  '#/state/queries/messages/list-conversation-requests',
+  '#/state/queries/messages/list-conversations',
+  '#/state/queries/messages/list-convo-members',
+  '#/state/queries/my-blocked-accounts',
+  '#/state/queries/my-muted-accounts',
+  '#/state/queries/notifications/grouped',
+  '#/state/queries/post-feed',
+  '#/state/queries/post-liked-by',
+  '#/state/queries/post-quotes',
+  '#/state/queries/post-reposted-by',
+  '#/state/queries/profile',
+  '#/state/queries/profile-followers',
+  '#/state/queries/profile-follows',
+  '#/state/queries/search-posts-v2',
+  '#/state/queries/suggested-follows',
+  '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery',
+  '#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery',
+  '#/state/queries/trending/useGetSuggestedUsersForExploreQuery',
+  '#/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery',
+  '#/state/queries/usePostThread/queryCache',
+  '#/screens/Atmosphere/ActivityList/useActivityListQuery',
+  '#/screens/Atmosphere/ActivityTab/data/useActivityFeedQuery',
+  '#/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery',
+])
+  jest.doMock(path, () => empty)
+jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
+const shadow =
+  require('#/state/cache/profile-shadow') as typeof ProfileShadowModule
+
+test('real mixed actor-search and both list cache families receive one batched shadow update by raw object identity', () => {
+  const client = new QueryClient()
+  const did = 'did:plc:abcdefghijklmnopqrstuvwx'
+  const following = 'at://did:plc:me/app.bsky.graph.follow/follow'
+  const profile = (handle: string, actor = did) =>
+    ({did: actor, handle, viewer: {}}) as app.bsky.actor.defs.ProfileView
+  const listKey = [
+    'list-members',
+    'at://did:plc:creator/app.bsky.graph.list/list',
+  ]
+  const allKey = ['list-members-all', listKey[1]]
+  const actorKey = ['actor-search', 'search', 25]
+  client.setQueryData(listKey, {
+    pages: [{list: {creator: profile('list.test')}, items: []}],
+    pageParams: [undefined],
+  })
+  client.setQueryData(allKey, [{subject: profile('all.test')}])
+  client.setQueryData(actorKey, {
+    pages: [
+      {
+        actors: [
+          profile('actor.test'),
+          profile('other.test', 'did:plc:zzzzzzzzzzzzzzzzzzzzzzzz'),
+        ],
+      },
+    ],
+    pageParams: [undefined],
+  })
+  const listProfile = client.getQueryData<{
+    pages: Array<{list: {creator: app.bsky.actor.defs.ProfileView}}>
+  }>(listKey)!.pages[0].list.creator
+  const allProfile =
+    client.getQueryData<Array<{subject: app.bsky.actor.defs.ProfileView}>>(
+      allKey,
+    )![0].subject
+  const [actorProfile, unrelated] = client.getQueryData<{
+    pages: Array<{actors: app.bsky.actor.defs.ProfileView[]}>
+  }>(actorKey)!.pages[0].actors
+  const copy = {...actorProfile}
+  expect(new Set([listProfile, allProfile, actorProfile]).size).toBe(3)
+  const broad = jest.fn()
+  const unlisten = shadow.listenProfileShadowUpdate(broad)
+  let renders = 0
+  const hook = renderHook(() => {
+    renders++
+    return {
+      list: shadow.useProfileShadow(listProfile),
+      all: shadow.useProfileShadow(allProfile),
+      actor: shadow.useProfileShadow(actorProfile),
+      copy: shadow.useProfileShadow(copy),
+      unrelated: shadow.useProfileShadow(unrelated),
+      apply: shadow.useApplyProfileShadow(),
+    }
+  })
+  const before = renders
+  expect(hook.result.current.actor.viewer?.following).toBeUndefined()
+  act(() => shadow.updateProfileShadow(client, did, {followingUri: following}))
+  expect(renders - before).toBe(1)
+  expect(broad.mock.calls).toEqual([[{did, shadow: {followingUri: following}}]])
+  for (const key of ['list', 'all', 'actor'] as const)
+    expect(hook.result.current[key].viewer?.following).toBe(following)
+  for (const raw of [listProfile, allProfile, actorProfile])
+    expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
+  expect(hook.result.current.copy.viewer?.following).toBeUndefined()
+  expect(hook.result.current.unrelated.viewer?.following).toBeUndefined()
+  expect(hook.result.current.apply(copy).viewer?.following).toBeUndefined()
+  unlisten()
+  hook.unmount()
+  client.clear()
+})

@@ -197,7 +197,7 @@ external infiniteData: infiniteQueryResult<'page> => option<infiniteData<'page>>
 type pageParam<'param> = {pageParam: 'param}
 
 type infiniteQueryOptions<'key, 'page, 'param> = {
-  enabled: bool,
+  enabled?: bool,
   queryKey: 'key,
   queryFn: pageParam<'param> => promise<'page>,
   initialPageParam: 'param,
