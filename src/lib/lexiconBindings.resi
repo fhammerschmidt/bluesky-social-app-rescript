@@ -57,3 +57,4 @@ type liveStatusRecord = {
 type externalStatusEmbed = {@as("external") externalData: {uri: string}}
 let liveStatusRecord: schema<liveStatusRecord>
 let externalStatusEmbed: schema<externalStatusEmbed>
+let externalStatusEmbedView: schema<externalStatusEmbed>

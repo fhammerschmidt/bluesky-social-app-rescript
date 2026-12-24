@@ -109,3 +109,6 @@ external liveStatusRecord: schema<liveStatusRecord> = "status"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external externalStatusEmbed: schema<externalStatusEmbed> = "main"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external externalStatusEmbedView: schema<externalStatusEmbed> = "view"
