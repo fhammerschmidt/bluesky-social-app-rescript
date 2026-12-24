@@ -106,7 +106,7 @@ module Inner = {
           </Bindings.NativeView>
         </SettingsScreenUi.Toggle.Group>
         {isCustom
-          ? <PollControlsUi.EndDatePicker
+          ? <EndDatePicker
               value=customDate
               onChange={(date, options) => {
                 setPickedDate(date)

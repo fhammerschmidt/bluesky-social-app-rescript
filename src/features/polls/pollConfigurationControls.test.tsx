@@ -166,16 +166,18 @@ jest.mock('#/components/forms/Toggle', () => ({
   },
   RadioWithLabel: ({label}: {label: string}) => <MockText>{label}</MockText>,
 }))
-jest.mock('#/features/polls/EndDatePicker', () => ({
-  EndDatePicker: (props: {
+jest.mock('#/features/polls/EndDatePicker', () => {
+  const Picker = (props: {
     value: Date
     minimumDate: Date
     onChange: (date: Date, options?: {skipped?: boolean}) => void
   }) => {
+    'use no memo'
     mockDate(props)
     return <MockView testID="date-picker" />
-  },
-}))
+  }
+  return {EndDatePicker: Picker, make: Picker}
+})
 function translated(children: ReactNode) {
   return <I18nProvider i18n={i18n}>{children}</I18nProvider>
 }

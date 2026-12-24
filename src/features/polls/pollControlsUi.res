@@ -46,12 +46,6 @@ module RadioItem = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
 }
 
-module EndDatePicker = {
-  type options = {skipped?: bool}
-  type props = {value: Date.t, onChange: (Date.t, option<options>) => unit, minimumDate: Date.t}
-  @module("#/features/polls/EndDatePicker") external make: React.component<props> = "EndDatePicker"
-}
-
 module Admonition = {
   type props = {@as("type") kind: [#error], children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
