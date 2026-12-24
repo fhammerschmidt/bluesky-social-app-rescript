@@ -4,7 +4,7 @@ import {type I18n} from '@lingui/core'
 import {AbortError} from '#/lib/async/cancelable'
 import {type CompressedVideo} from '#/lib/media/video/types'
 import {uploadVideoMultipart} from './multipart/upload'
-import {getVideoUploadLimits} from './upload.shared'
+import {getVideoUploadLimits} from './videoUploadShared'
 
 export async function uploadVideo({
   video,

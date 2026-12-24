@@ -5,8 +5,13 @@ import {AbortError} from '#/lib/async/cancelable'
 import {type CompressedVideo} from '#/lib/media/video/types'
 import {shouldRetryError} from '#/lib/strings/errors'
 import {type app} from '#/lexicons'
-import {getServiceAuthToken, serviceAuthExp} from '../upload.shared'
+import {getServiceAuthToken, serviceAuthExp} from '../videoUploadShared'
 import {mimeToExt} from '../videoUtil'
+import {
+  MULTIPART_ABORT_ATTEMPTS,
+  MULTIPART_ABORT_TIMEOUT_MS,
+  MULTIPART_FINISH_ATTEMPTS,
+} from './constants'
 import {
   abortUpload,
   completedStatus,
@@ -14,17 +19,12 @@ import {
   getUploadStatus,
   MultipartUploadError,
   startUpload,
-} from './api'
-import {
-  MULTIPART_ABORT_ATTEMPTS,
-  MULTIPART_ABORT_TIMEOUT_MS,
-  MULTIPART_FINISH_ATTEMPTS,
-} from './constants'
+} from './multipartApi'
+import {delay, isRetryableMultipartError, retryDelayMs} from './multipartUtils'
 import {getMissingParts, planParts} from './planParts'
 import {createChunkReader} from './readChunk'
 import {createUploadPart} from './uploadPart'
 import {uploadParts} from './uploadParts'
-import {delay, isRetryableMultipartError, retryDelayMs} from './utils'
 
 export async function uploadVideoMultipart({
   video,

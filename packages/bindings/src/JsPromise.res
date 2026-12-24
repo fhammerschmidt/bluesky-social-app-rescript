@@ -54,3 +54,5 @@ type nativePromise<'a>
 
 // Native catch with an undefined fallback, preserving the original Promise turn.
 @send external catchToOption: (promise<'a>, reason => unit) => promise<option<'a>> = "catch"
+
+@send external catchMap: (promise<'a>, reason => 'a) => promise<'a> = "catch"

@@ -54,3 +54,5 @@ let omitOwnEnumerable = (source, excluded) => {
 
 // Like Reflect.deleteProperty, returns false when a descriptor prevents deletion.
 @val @scope("Reflect") external deleteProperty: ('a, string) => bool = "deleteProperty"
+
+@val @scope("JSON") external parseUnknown: string => unknown = "parse"
