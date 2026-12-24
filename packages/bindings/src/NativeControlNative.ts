@@ -29,3 +29,44 @@ export function forOfArray<T>(items: T[], visit: (item: T) => void): void {
 export function raiseReason(reason: unknown): never {
   throw reason
 }
+
+/** Native await/catch preserves arbitrary rejection values and callback turns.
+ * The callbacks contain policy; this helper does not inspect the reason. */
+export function createAwaitGuard<Input>(
+  run: (input: Input) => Promise<void>,
+  onSuccess: () => void,
+  onFailure: (reason: unknown) => void,
+): (input: Input) => Promise<void> {
+  return async input => {
+    try {
+      await run(input)
+      onSuccess()
+    } catch (reason) {
+      onFailure(reason)
+    }
+  }
+}
+
+/** A two-stage native await/catch, with a preflight outside the catch and an
+ * absent continuation representing an early return. The continuation record
+ * distinguishes an actual undefined awaitable from a skipped await. */
+export function createAwaitChainGuard<Input, Value>(
+  preflight: (input: Input) => void,
+  first: (input: Input) => Promise<Value>,
+  next: (input: Input, value: Value) => {pending: Promise<void>} | undefined,
+  onSuccess: () => void,
+  onFailure: (reason: unknown) => void,
+): (input: Input) => Promise<void> {
+  return async input => {
+    preflight(input)
+    try {
+      const value = await first(input)
+      const pending = next(input, value)
+      if (pending === undefined) return
+      await pending.pending
+      onSuccess()
+    } catch (reason) {
+      onFailure(reason)
+    }
+  }
+}

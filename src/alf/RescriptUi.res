@@ -325,8 +325,9 @@ module Toast = {
     @module("#/components/Toast") external make: React.component<props> = "Action"
   }
 
-  type options = {@as("type") kind: [#success | #warning]}
+  type options = {@as("type") kind: [#success | #warning | #error]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
+  @module("#/components/Toast") external showDefault: React.element => unit = "show"
 }
 
 @module("#/alf") @scope("atoms") external pointerEventsNone: Style.t = "pointer_events_none"

@@ -11,3 +11,21 @@ external forInKeys: (dict<'a>, string => unit) => unit = "forInKeys"
 @module("./NativeControlNative") external raiseReason: 'reason => 'a = "raiseReason"
 
 @new external typeError: string => JsError.t = "TypeError"
+
+@module("./NativeControlNative")
+external createAwaitGuard: (
+  'input => promise<unit>,
+  unit => unit,
+  JsPromise.reason => unit,
+) => 'input => promise<unit> = "createAwaitGuard"
+
+type awaitContinuation = {pending: promise<unit>}
+
+@module("./NativeControlNative")
+external createAwaitChainGuard: (
+  'input => unit,
+  'input => promise<'value>,
+  ('input, 'value) => option<awaitContinuation>,
+  unit => unit,
+  JsPromise.reason => unit,
+) => 'input => promise<unit> = "createAwaitChainGuard"
