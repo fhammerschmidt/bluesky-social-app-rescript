@@ -27,10 +27,6 @@ type getListResult = {items: array<Graph.listItemView>}
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getList: Client.method<getListParams, getListResult> = "getList"
 
-@module("#/state/queries/list-members")
-external getAllListMembers: (Client.t, string) => promise<array<Graph.listItemView>> =
-  "getAllListMembers"
-
 @module("#/lib/async/until")
 external until: (
   int,

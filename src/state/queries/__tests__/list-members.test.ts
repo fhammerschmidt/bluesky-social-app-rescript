@@ -1,7 +1,7 @@
 import {type Client} from '@atproto/lex'
 
 import {type app} from '#/lexicons'
-import {getAllListMembers} from '../list-members'
+import {getAllListMembers} from '../listMembersQueries'
 
 jest.mock('#/state/queries', () => ({
   STALE: {MINUTES: {ONE: 60_000}},

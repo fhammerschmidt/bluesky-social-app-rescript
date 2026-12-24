@@ -38,3 +38,8 @@ external all3OptionalNullable: (
 @val @scope("Promise") external allSettled: array<promise<'a>> => promise<unknown> = "allSettled"
 
 @send external thenMap: (promise<'a>, 'a => 'b) => promise<'b> = "then"
+
+// Native async functions assimilate a returned Promise. The type checker can
+// represent a nested promise, but JavaScript always adopts its fulfillment.
+// This keeps the original return (not return-await) and microtask ordering.
+external assimilatedAsync: (unit => promise<promise<'a>>) => unit => promise<'a> = "%identity"

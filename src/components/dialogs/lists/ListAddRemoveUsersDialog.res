@@ -10,24 +10,6 @@ module P = DmProfilePickerUi
 type change = [#add | #remove]
 type changeCallback = (change, Profile.view) => unit
 type props = {control: BadgeUi.dialogControl, list: Graph.listView, onChange?: changeCallback}
-type membersResult = {data: Nullable.t<array<Graph.listItemView>>}
-
-@module("#/state/queries/list-members")
-external useMembers: string => membersResult = "useAllListMembersQuery"
-
-type mutationOptions<'a> = {onSuccess: 'a => unit, onError: unknown => unit}
-type addArgs = {listUri: string, actorDid: string}
-type removeArgs = {listUri: string, actorDid: string, membershipUri: string}
-type mutationResult<'a> = {mutate: 'a => unit, isPending: bool}
-
-@module("#/state/queries/list-memberships")
-external useAdd: mutationOptions<unknown> => mutationResult<addArgs> =
-  "useListMembershipAddMutation"
-
-@module("#/state/queries/list-memberships")
-external useRemove: mutationOptions<unit> => mutationResult<removeArgs> =
-  "useListMembershipRemoveMutation"
-
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 @module("#/components/Toast") external toast: string => unit = "show"
 type toastOptions = {@as("type") kind: [#error]}
@@ -106,20 +88,30 @@ module UserResult = {
       () => getMembership(listMembers, profile->Profile.did),
       (listMembers, profile->Profile.did),
     )
-    let {mutate: listMembershipAdd, isPending: isAddingPending} = useAdd({
-      onSuccess: _ => {
-        toast(l(Lingui.msg({message: "Added to list"})))
-        onChange->Option.forEach(f => f(#add, profile))
-      },
-      onError: e => toastWithOptions(cleanError(e), {kind: #error}),
-    })
-    let {mutate: listMembershipRemove, isPending: isRemovingPending} = useRemove({
-      onSuccess: () => {
-        toast(l(Lingui.msg({message: "Removed from list"})))
-        onChange->Option.forEach(f => f(#remove, profile))
-      },
-      onError: e => toastWithOptions(cleanError(e), {kind: #error}),
-    })
+    let {
+      mutate: listMembershipAdd,
+      isPending: isAddingPending,
+    } = ListMembershipsQueries.useListMembershipAddMutation(
+      Some({
+        onSuccess: _ => {
+          toast(l(Lingui.msg({message: "Added to list"})))
+          onChange->Option.forEach(f => f(#add, profile))
+        },
+        onError: e => toastWithOptions(cleanError(Bindings.JsValue.toUnknown(e)), {kind: #error}),
+      }),
+    )
+    let {
+      mutate: listMembershipRemove,
+      isPending: isRemovingPending,
+    } = ListMembershipsQueries.useListMembershipRemoveMutation(
+      Some({
+        onSuccess: _ => {
+          toast(l(Lingui.msg({message: "Removed from list"})))
+          onChange->Option.forEach(f => f(#remove, profile))
+        },
+        onError: e => toastWithOptions(cleanError(Bindings.JsValue.toUnknown(e)), {kind: #error}),
+      }),
+    )
     let isMutating = isAddingPending || isRemovingPending
     let onToggleMembership = React.useCallback5(() =>
       switch membership {
@@ -177,7 +169,9 @@ module DialogInner = {
   let make = (~list, ~onChange: option<changeCallback>) => {
     let l = Lingui.useLingui().translate
     let moderationOpts = DmInfoPanelUi.useModerationOpts()
-    let {data: listMembers} = useMembers(list->Graph.listUri)
+    let {data: listMembers} = ListMembersQueries.useAllListMembersQuery(
+      Nullable.make(list->Graph.listUri),
+    )
     let renderProfileCard = React.useCallback4(item =>
       switch item {
       | Picker.Profile({profile}) => <UserResult profile onChange listMembers list moderationOpts />

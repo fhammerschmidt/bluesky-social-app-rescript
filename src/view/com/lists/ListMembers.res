@@ -44,7 +44,7 @@ let make = (
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = ListMembersUi.useListMembersQuery(list)
+  } = ListMembersQueries.useListMembersQuery(Nullable.make(list), None)
   let isEmpty =
     !isFetching &&
     !(

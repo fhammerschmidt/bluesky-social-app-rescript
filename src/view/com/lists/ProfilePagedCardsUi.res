@@ -1,30 +1,5 @@
 module Style = Bindings.NativeStyle
 
-type options = {enabled: option<bool>}
-type pageData<'page> = {pages: array<'page>}
-
-type query<'page> = {
-  data: Nullable.t<pageData<'page>>,
-  isPending: bool,
-  isFetchingNextPage: bool,
-  hasNextPage: bool,
-  fetchNextPage: unit => promise<unknown>,
-  isError: bool,
-  error: Nullable.t<unknown>,
-  refetch: unit => promise<unknown>,
-}
-
-type listsPage = {lists: array<RescriptAtproto.Graph.listView>}
-type feedsPage = {feeds: array<RescriptAtproto.FeedView.t>}
-
-@module("#/state/queries/profileListsQueries")
-external useProfileListsQuery: (string, options) => query<listsPage> = "useProfileListsQuery"
-
-@module("#/state/queries/profile-feedgens")
-external useProfileFeedgensQuery: (string, options) => query<feedsPage> = "useProfileFeedgensQuery"
-
-@module("#/state/queries/profile-feedgens") external feedsKey: string => array<string> = "RQKEY"
-
 module EmptyState = {
   type props = {
     style?: Style.t,

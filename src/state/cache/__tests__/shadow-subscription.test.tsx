@@ -31,7 +31,7 @@ for (const path of [
   '#/state/queries/explore-feed-previews',
   '#/state/queries/find-contacts',
   '#/state/queries/known-followers',
-  '#/state/queries/list-members',
+  '#/state/queries/listMembersQueries',
   '#/state/queries/messages/conversation',
   '#/state/queries/messages/list-conversation-requests',
   '#/state/queries/messages/list-conversations',

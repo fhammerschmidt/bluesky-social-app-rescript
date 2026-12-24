@@ -32,3 +32,5 @@ type creatorViewer = {blocking: Nullable.t<string>, blockedBy: Nullable.t<bool>}
 @get external creatorHandle: listCreator => string = "handle"
 
 @get external listCid: listView => string = "cid"
+
+@get external listItemCount: listView => Nullable.t<float> = "listItemCount"

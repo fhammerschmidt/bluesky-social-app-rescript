@@ -146,8 +146,8 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
             observedState
           }
         },
-        () =>
-          appviewClient->RescriptAtproto.Client.call(
+        async () =>
+          await appviewClient->RescriptAtproto.Client.call(
             FeedSourceInfo.getList,
             {list: RescriptAtproto.Graph.listUri(list), limit: 1},
           ),

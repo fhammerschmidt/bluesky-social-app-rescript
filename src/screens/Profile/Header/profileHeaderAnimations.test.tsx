@@ -53,7 +53,7 @@ jest.mock('#/state/queries/actor-starter-packs', () => ({
   RQKEY_ROOT: 'actor-starter-packs',
 }))
 jest.mock('#/state/queries/post-feed', () => ({RQKEY_ROOT: 'post-feed'}))
-jest.mock('#/state/queries/profile-feedgens', () => ({
+jest.mock('#/state/queries/profileFeedgensQueries', () => ({
   RQKEY_ROOT: 'profile-feedgens',
 }))
 jest.mock('#/state/queries/profileListsQueries', () => ({

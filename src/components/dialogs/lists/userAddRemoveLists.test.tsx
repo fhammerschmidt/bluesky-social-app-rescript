@@ -133,7 +133,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/state/queries/lists-with-membership', () => ({
+jest.mock('#/state/queries/listsWithMembershipQueries', () => ({
   useListsWithMembershipQuery: (p: {actor?: string}) => {
     mockQueryCall(p)
     return mockQuery
@@ -141,7 +141,7 @@ jest.mock('#/state/queries/lists-with-membership', () => ({
   updateListMembershipOptimistically: (p: unknown) => mockOptimisticAdd(p),
   removeListMembershipOptimistically: (p: unknown) => mockOptimisticRemove(p),
 }))
-jest.mock('#/state/queries/list-memberships', () => ({
+jest.mock('#/state/queries/listMembershipsQueries', () => ({
   useListMembershipAddMutation: (p: AddOptions) => {
     mockAddOptions(p)
     return {mutate: mockAdd, isPending: mockPendingAdd}

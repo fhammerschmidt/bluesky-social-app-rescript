@@ -12,7 +12,7 @@ type params = {actor: string, limit: int, cursor: option<string>}
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getLists: RescriptAtproto.Client.method<params, page> = "getLists"
 
-type options = {enabled?: bool}
+type options = {enabled: option<bool>}
 
 let useProfileListsQuery = (did, options: Nullable.t<options>) => {
   let moderationOpts = ListQueryContext.useModerationOpts()

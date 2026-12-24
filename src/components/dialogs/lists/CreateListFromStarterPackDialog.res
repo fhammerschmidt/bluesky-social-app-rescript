@@ -18,7 +18,7 @@ let addMembers = async (
   sourceUri,
   listUri,
 ) => {
-  let items = await CreateListFromStarterPackUi.getAllListMembers(appviewClient, sourceUri)
+  let items = await ListMembersQueries.getAllListMembers(appviewClient, sourceUri)
   if items->Array.length > 0 {
     let listitemWrites = items->Array.map(item => {
       let record: CreateListFromStarterPackUi.listItemRecord = {

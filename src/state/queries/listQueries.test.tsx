@@ -158,6 +158,13 @@ test.each([true, false])(
   'opt-out optimistic state and native callback ordering preserve original observer semantics: structural sharing %s',
   async structuralSharing => {
     const {client, wrapper, invalidations} = setup(structuralSharing)
+    mockUntil.mockImplementationOnce(async (_times, _delay, cond, fn) => {
+      const wrapper = fn()
+      // The original opt-out polling callback is async: it adopts the native
+      // SDK promise rather than handing it to until unchanged.
+      expect(wrapper).not.toBe(mockAppCall.mock.results.at(-1)?.value)
+      return cond(await wrapper, undefined)
+    })
     client.setQueryData(lists.RQKEY(uri), baseView)
     let resolveCreate!: (value: unknown) => void
     mockCreate.mockImplementationOnce(

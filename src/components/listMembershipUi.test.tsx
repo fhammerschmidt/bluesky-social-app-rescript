@@ -136,13 +136,13 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockUseContext(mockData).mod,
 }))
-jest.mock('#/state/queries/list-members', () => ({
+jest.mock('#/state/queries/listMembersQueries', () => ({
   useAllListMembersQuery: (uri: string) => {
     mockMembersQuery(uri)
     return {data: mockUseContext(mockData).members}
   },
 }))
-jest.mock('#/state/queries/list-memberships', () => ({
+jest.mock('#/state/queries/listMembershipsQueries', () => ({
   useListMembershipAddMutation: (opts: MutationOpts) => {
     mockAddOptions(opts)
     return {mutate: mockAdd, isPending: !!mockUseContext(mockData).adding}
