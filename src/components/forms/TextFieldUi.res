@@ -1,5 +1,5 @@
 module Root = {
-  type props = {children: React.element}
+  type props = {isInvalid?: bool, children: React.element}
   @module("#/components/forms/TextField") external make: React.component<props> = "Root"
 }
 
@@ -10,3 +10,28 @@ module Icon = {
 
 @module("#/components/forms/TextField")
 external rawInput: React.component<dict<unknown>> = "Input"
+
+module DialogInput = {
+  type props = {
+    testID: string,
+    label: string,
+    placeholder: string,
+    value: string,
+    onChangeText: string => unit,
+    autoFocus?: bool,
+    autoCapitalize: [#none | #words],
+    autoCorrect?: bool,
+    autoComplete?: [#url],
+    keyboardType?: [#url],
+    returnKeyType: [#done],
+    onSubmitEditing: unit => unit,
+    maxLength?: int,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props> = "Input"
+}
+
+module SuffixText = {
+  type props = {label: string, style: Bindings.NativeStyle.t, children: React.element}
+  @module("#/components/forms/TextField") external make: React.component<props> = "SuffixText"
+}

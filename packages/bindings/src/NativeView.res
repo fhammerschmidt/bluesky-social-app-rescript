@@ -264,3 +264,14 @@ module AccessibleImage = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module AriaGroup = {
+  type props = {
+    role: [#group],
+    @as("aria-label") label: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

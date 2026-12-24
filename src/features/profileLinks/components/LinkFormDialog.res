@@ -221,9 +221,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
     Some(l(Lingui.msgTag`We couldn’t reach this link. Check it, or save anyway.`))
   | _ => None
   }
-  let closeInset = ProfileLinkFormUi.isLiquidGlass
-    ? ProfileLinkFormUi.space2xl
-    : ProfileLinkFormUi.spaceXl
+  let closeInset = RescriptUi.isLiquidGlass ? RescriptUi.space2xl : RescriptUi.spaceXl
   let openSupportedSites = async () => {
     await Bindings.NativeKeyboardController.dismiss()
     supportedSitesControl->BadgeUi.openDialog
@@ -232,7 +230,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
     style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(480)}))}
     label={isEditing ? l(Lingui.msgTag`Edit link`) : l(Lingui.msgTag`Add a link`)}
   >
-    <ProfileLinkFormUi.CancelButton
+    <BadgeUi.RoundCloseButton
       label={l(Lingui.msgTag`Cancel`)}
       size=#small
       shape=#round
@@ -252,7 +250,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
       <ProfileLinkDialogUi.ButtonIcon
         icon={SvgIconTimesLarge.\"TimesLarge_Stroke2_Corner0_Rounded"}
       />
-    </ProfileLinkFormUi.CancelButton>
+    </BadgeUi.RoundCloseButton>
     <Bindings.NativeView style={Style.Array([RescriptUi.gap2xl, RescriptUi.mtSm])}>
       <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
         <RescriptUi.Text
@@ -299,9 +297,9 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msg({message: "Link"}))}
           </ProfileLinkDialogUi.LabelText>
-          <ProfileLinkFormUi.FieldRoot isInvalid={Bindings.JsValue.isTruthy(errorText)}>
+          <TextFieldUi.Root isInvalid={Bindings.JsValue.isTruthy(errorText)}>
             <TextFieldUi.Icon icon={SvgIconChainLink.\"ChainLink_Stroke2_Corner0_Rounded"} />
-            <ProfileLinkFormUi.Input
+            <TextFieldUi.DialogInput
               testID="profileLinkUrlInput"
               label={l(Lingui.msgTag`Link`)}
               placeholder="yoursite.com"
@@ -320,7 +318,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               returnKeyType=#done
               onSubmitEditing={() => save()->ignore}
             />
-          </ProfileLinkFormUi.FieldRoot>
+          </TextFieldUi.Root>
           {switch (errorText, provider) {
           | (Some(text), _) if Bindings.JsValue.isTruthy(text) =>
             <RescriptUi.Text
@@ -380,8 +378,8 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msg({message: "Title (optional)"}))}
           </ProfileLinkDialogUi.LabelText>
-          <ProfileLinkFormUi.FieldRoot>
-            <ProfileLinkFormUi.Input
+          <TextFieldUi.Root>
+            <TextFieldUi.DialogInput
               testID="profileLinkTitleInput"
               label={l(Lingui.msgTag`Title`)}
               placeholder={switch provider {
@@ -396,7 +394,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               onSubmitEditing={() => save()->ignore}
             />
             {title->String.length >= showCounterFrom
-              ? <ProfileLinkFormUi.SuffixText
+              ? <TextFieldUi.SuffixText
                   label={characterCounterLabel(
                     l,
                     title,
@@ -413,9 +411,9 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                       ->String.length
                       ->Int.toString}/${ProfileLinkTypes.maxTitleLength->Int.toString}`,
                   )}
-                </ProfileLinkFormUi.SuffixText>
+                </TextFieldUi.SuffixText>
               : React.null}
-          </ProfileLinkFormUi.FieldRoot>
+          </TextFieldUi.Root>
         </Bindings.NativeView>
       </Bindings.NativeView>
       <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
@@ -479,12 +477,12 @@ type props = {
 }
 
 let make = React.component(({control, link, existingUrls, onSave, ?onRemove}: props) =>
-  <ProfileLinkFormUi.Outer
+  <BadgeUi.DialogAlignedOuter
     control webOptions={{alignCenter: true}} nativeOptions={{preventExpansion: true}}
   >
     {React.jsx(AfterReportUi.Handle.make, dict{})}
     {React.jsx(linkFormInner, {link, existingUrls, onSave, onRemove})}
-  </ProfileLinkFormUi.Outer>
+  </BadgeUi.DialogAlignedOuter>
 )
 
 let \"LinkFormDialog" = make

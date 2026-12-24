@@ -8,3 +8,5 @@ external toUnknown: 'a => unknown = "%identity"
 @val @scope("Number") external isFiniteNumber: float => bool = "isFinite"
 
 @val external toString: 'a => string = "String"
+
+@val external toNumberValue: unknown => float = "Number"
