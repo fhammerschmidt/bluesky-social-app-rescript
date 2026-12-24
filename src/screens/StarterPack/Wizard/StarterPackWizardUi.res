@@ -62,3 +62,36 @@ module SearchList = {
 }
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
+
+@module("#/env") external isWeb: bool = "IS_WEB"
+
+module CloseButton = {
+  type props = {
+    label: string,
+    variant: [#ghost],
+    color: [#primary],
+    size: [#small],
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module EditList = {
+  type props<'a> = {
+    ref: ProfileSectionUi.listRef,
+    data: array<'a>,
+    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    keyExtractor: ('a, int) => string,
+    @as("ListHeaderComponent") listHeaderComponent: React.element,
+    stickyHeaderIndices: array<int>,
+    style: Style.t,
+    webInnerStyle: Style.t,
+    keyboardDismissMode: [#"on-drag"],
+    removeClippedSubviews: bool,
+    initialNumToRender: int,
+  }
+
+  @module("#/components/Dialog") external make: React.component<props<'a>> = "InnerFlatList"
+}

@@ -15,3 +15,5 @@ type creator
 @get external contentMode: t => Nullable.t<string> = "contentMode"
 type viewer = {like: Nullable.t<string>}
 @get external viewer: t => Nullable.t<viewer> = "viewer"
+
+@get external did: t => string = "did"
