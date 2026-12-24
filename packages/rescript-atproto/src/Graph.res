@@ -16,3 +16,8 @@ type listLabel = {@as("val") value: string}
 @get external listLabels: listView => Nullable.t<array<listLabel>> = "labels"
 @get external listPurpose: listView => string = "purpose"
 @get external listName: listView => string = "name"
+
+type listViewer = {blocked: Nullable.t<string>, muted: Nullable.t<bool>}
+@get external listViewer: listView => Nullable.t<listViewer> = "viewer"
+@get external listAvatar: listView => Nullable.t<string> = "avatar"
+@get external listDescription: listView => Nullable.t<string> = "description"
