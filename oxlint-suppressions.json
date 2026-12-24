@@ -388,11 +388,6 @@
       "count": 3
     }
   },
-  "src/features/liveNow/index.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/geolocation/service.ts": {
     "typescript/no-explicit-any": {
       "count": 2

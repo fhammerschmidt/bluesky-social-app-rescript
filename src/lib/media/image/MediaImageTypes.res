@@ -7,3 +7,5 @@ type pickerImage = {path: string, width: float, height: float, mime: string, siz
 // Foreign options may have accessors; preserve eager JS destructuring order.
 @get external maxDimension: compressionOptions => float = "maxDimension"
 @get external maxSize: compressionOptions => float = "maxSize"
+
+@get external source: composerImage => imageMeta = "source"
