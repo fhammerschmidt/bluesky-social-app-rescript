@@ -1,11 +1,10 @@
 import {useEffect} from 'react'
 import {Keyboard, View} from 'react-native'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller'
-import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {Image} from 'expo-image'
 import {AtUri} from '@atproto/syntax'
 import {type ModerationOpts} from '@bsky/sdk/moderation'
-import {Plural, Trans, useLingui} from '@lingui/react/macro'
+import {Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
@@ -14,9 +13,6 @@ import {
   type CommonNavigatorParams,
   type NavigationProp,
 } from '#/lib/routes/types'
-import {sanitizeDisplayName} from '#/lib/strings/displayNames'
-import {sanitizeHandle} from '#/lib/strings/handles'
-import {enforceLen} from '#/lib/strings/helpers'
 import {
   getStarterPackOgCard,
   parseStarterPackUri,
@@ -31,7 +27,6 @@ import {
   useStarterPackQuery,
 } from '#/state/queries/starterPackQueries'
 import {useSession} from '#/state/session'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {
   useWizardState,
   type WizardStep,
@@ -39,20 +34,17 @@ import {
 import {StepDetails} from '#/screens/StarterPack/Wizard/StepDetails'
 import {StepFeeds} from '#/screens/StarterPack/Wizard/StepFeeds'
 import {StepProfiles} from '#/screens/StarterPack/Wizard/StepProfiles'
-import {atoms as a, useTheme, web} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {atoms as a, web} from '#/alf'
+import {Button, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import * as Layout from '#/components/Layout'
 import {ListMaybePlaceholder} from '#/components/Lists'
-import {Loader} from '#/components/Loader'
 import {WizardEditListDialog} from '#/components/StarterPack/Wizard/WizardEditListDialog'
 import * as Toast from '#/components/Toast'
-import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
-import type * as bsky from '#/types/bsky'
 import {Provider} from './StarterPackWizardState'
+import {Footer} from './WizardFooter'
 
 export function Wizard({
   route,
@@ -401,246 +393,4 @@ function Container({children}: {children: React.ReactNode}) {
       )}
     </KeyboardAwareScrollView>
   )
-}
-
-function Footer({
-  onNext,
-  nextBtnText,
-}: {
-  onNext: () => void
-  nextBtnText: string
-}) {
-  const t = useTheme()
-  const [state] = useWizardState()
-  const {bottom: bottomInset} = useSafeAreaInsets()
-  const {currentAccount} = useSession()
-  const items = state.currentStep === 'Profiles' ? state.profiles : state.feeds
-
-  const minimumItems = state.currentStep === 'Profiles' ? 8 : 0
-
-  const textStyles = [a.text_md]
-
-  return (
-    <View
-      style={[
-        a.border_t,
-        a.align_center,
-        a.px_lg,
-        a.pt_xl,
-        a.gap_md,
-        t.atoms.bg,
-        t.atoms.border_contrast_medium,
-        {
-          paddingBottom: a.pb_lg.paddingBottom + bottomInset,
-        },
-        IS_NATIVE && [
-          a.border_l,
-          a.border_r,
-          t.atoms.shadow_md,
-          {
-            borderTopLeftRadius: 14,
-            borderTopRightRadius: 14,
-          },
-        ],
-      ]}>
-      {items.length > minimumItems && (
-        <View style={[a.absolute, {right: 14, top: 31}]}>
-          <Text style={[a.font_semi_bold]}>
-            {items.length}/
-            {state.currentStep === 'Profiles' ? state.profileLimit : 3}
-          </Text>
-        </View>
-      )}
-
-      <View style={[a.flex_row]}>
-        {items.slice(0, 6).map((p, index) => (
-          <View
-            key={index}
-            style={[
-              a.rounded_full,
-              {
-                borderWidth: 0.5,
-                borderColor: t.atoms.bg.backgroundColor,
-              },
-              state.currentStep === 'Profiles'
-                ? {zIndex: 1 - index, marginLeft: index > 0 ? -8 : 0}
-                : {marginRight: 4},
-            ]}>
-            <UserAvatar
-              avatar={p.avatar}
-              size={32}
-              type={state.currentStep === 'Profiles' ? 'user' : 'algo'}
-            />
-          </View>
-        ))}
-      </View>
-
-      {
-        state.currentStep === 'Profiles' ? (
-          <Text style={[a.text_center, textStyles]}>
-            {
-              items.length < 2 ? (
-                currentAccount?.did === items[0].did ? (
-                  <Trans>
-                    It's just you right now! Add more people to your starter
-                    pack by searching above.
-                  </Trans>
-                ) : (
-                  <Trans>
-                    It's just{' '}
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[0])}{' '}
-                    </Text>
-                    right now! Add more people to your Starter Pack by searching
-                    above.
-                  </Trans>
-                )
-              ) : items.length === 2 ? (
-                currentAccount?.did === items[0].did ? (
-                  <Trans>
-                    <Text style={[a.font_semi_bold, textStyles]}>You</Text> and
-                    <Text> </Text>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[1] /* [0] is self, skip it */)}{' '}
-                    </Text>
-                    are included in your Starter Pack
-                  </Trans>
-                ) : (
-                  <Trans>
-                    <Text style={[a.font_semi_bold, textStyles]}>
-                      {getName(items[0])}
-                    </Text>{' '}
-                    and
-                    <Text> </Text>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[1] /* [0] is self, skip it */)}{' '}
-                    </Text>
-                    are included in your Starter Pack
-                  </Trans>
-                )
-              ) : items.length > 2 ? (
-                <Trans context="profiles">
-                  <Text style={[a.font_semi_bold, textStyles]} emoji>
-                    {getName(items[1] /* [0] is self, skip it */)},{' '}
-                  </Text>
-                  <Text style={[a.font_semi_bold, textStyles]} emoji>
-                    {getName(items[2])},{' '}
-                  </Text>
-                  and{' '}
-                  <Plural
-                    value={items.length - 2}
-                    one="# other"
-                    other="# others"
-                  />{' '}
-                  are included in your Starter Pack
-                </Trans>
-              ) : null /* Should not happen. */
-            }
-          </Text>
-        ) : state.currentStep === 'Feeds' ? (
-          items.length === 0 ? (
-            <View style={[a.gap_sm]}>
-              <Text style={[a.font_semi_bold, a.text_center, textStyles]}>
-                <Trans>Add some feeds to your Starter Pack!</Trans>
-              </Text>
-              <Text style={[a.text_center, textStyles]}>
-                <Trans>
-                  Search for feeds that you want to suggest to others.
-                </Trans>
-              </Text>
-            </View>
-          ) : (
-            <Text style={[a.text_center, textStyles]}>
-              {
-                items.length === 1 ? (
-                  <Trans>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[0])}
-                    </Text>{' '}
-                    is included in your Starter Pack
-                  </Trans>
-                ) : items.length === 2 ? (
-                  <Trans>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[0])}
-                    </Text>{' '}
-                    and
-                    <Text> </Text>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[1])}{' '}
-                    </Text>
-                    are included in your Starter Pack
-                  </Trans>
-                ) : items.length > 2 ? (
-                  <Trans context="feeds">
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[0])},{' '}
-                    </Text>
-                    <Text style={[a.font_semi_bold, textStyles]} emoji>
-                      {getName(items[1])},{' '}
-                    </Text>
-                    and{' '}
-                    <Plural
-                      value={items.length - 2}
-                      one="# other"
-                      other="# others"
-                    />{' '}
-                    are included in your Starter Pack
-                  </Trans>
-                ) : null /* Should not happen. */
-              }
-            </Text>
-          )
-        ) : null /* Should not happen. */
-      }
-
-      <View
-        style={[
-          a.w_full,
-          a.align_center,
-          a.gap_2xl,
-          IS_NATIVE ? a.mt_sm : a.mt_md,
-        ]}>
-        {state.currentStep === 'Profiles' && items.length < 8 && (
-          <Text
-            style={[
-              a.font_semi_bold,
-              textStyles,
-              t.atoms.text_contrast_medium,
-            ]}>
-            <Plural
-              value={8 - items.length}
-              one="Add # more to continue"
-              other="Add # more to continue"
-            />
-          </Text>
-        )}
-        <Button
-          label={nextBtnText}
-          style={[a.w_full, a.py_md, a.px_2xl]}
-          color="primary"
-          size="large"
-          onPress={onNext}
-          disabled={
-            !state.canNext ||
-            state.processing ||
-            (state.currentStep === 'Profiles' && items.length < 8)
-          }>
-          <ButtonText>{nextBtnText}</ButtonText>
-          {state.processing && <ButtonIcon icon={Loader} />}
-        </Button>
-      </View>
-    </View>
-  )
-}
-
-function getName(
-  item: bsky.profile.AnyProfileView | app.bsky.feed.defs.GeneratorView,
-) {
-  if (typeof item.displayName === 'string') {
-    return enforceLen(sanitizeDisplayName(item.displayName), 28, true)
-  } else if ('handle' in item && typeof item.handle === 'string') {
-    return enforceLen(sanitizeHandle(item.handle), 28, true)
-  }
-  return ''
 }

@@ -95,3 +95,34 @@ module EditList = {
 
   @module("#/components/Dialog") external make: React.component<props<'a>> = "InnerFlatList"
 }
+
+module PlainText = {
+  type props = {children: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}
+
+module FooterAvatar = {
+  type props = {@as("type") kind: [#user | #algo], size: float, avatar: Nullable.t<string>}
+  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
+}
+
+module FooterButton = {
+  type props = {
+    label: string,
+    style: Style.t,
+    color: [#primary],
+    size: [#large],
+    onPress: unit => unit,
+    disabled: bool,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module LoaderIcon = {
+  type props = {icon: TEMPLATE.icon}
+  @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
+}
+
+@module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
