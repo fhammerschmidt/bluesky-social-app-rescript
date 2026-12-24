@@ -21,6 +21,7 @@ module RadioGroup = {
     label: string,
     values: array<option<string>>,
     onChange: array<string> => unit,
+    disabled?: bool,
     children: React.element,
   }
 

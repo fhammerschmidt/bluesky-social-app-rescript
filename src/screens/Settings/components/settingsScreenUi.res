@@ -81,6 +81,7 @@ module Toggle = {
   module Group = {
     type props = {
       label: string,
+      @as("type") kind?: [#checkbox | #radio],
       values: array<string>,
       onChange: array<string> => unit,
       children: React.element,
