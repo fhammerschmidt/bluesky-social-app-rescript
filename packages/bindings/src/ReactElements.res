@@ -44,3 +44,12 @@ external createElement: (React.component<'props>, 'props) => React.element = "cr
 @set external setContextDisplayName: (React.Context.t<'a>, string) => unit = "displayName"
 
 @set external setComponentDisplayName: (React.component<'a>, string) => unit = "displayName"
+
+// A native JSX && expression retains the original falsy primitive (including
+// numeric zero/NaN). Narrow only after checking JavaScript truthiness.
+module FalsyChild: {
+  let make: unknown => React.element
+} = {
+  external asNode: unknown => React.element = "%identity"
+  let make = value => !JsValue.isTruthy(value) ? asNode(value) : React.null
+}

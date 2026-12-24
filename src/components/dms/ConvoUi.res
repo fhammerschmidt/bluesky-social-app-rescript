@@ -75,6 +75,7 @@ module Divider = {
 module Item = {
   type props = {
     label: string,
+    testID?: string,
     onPress: unit => unit,
     destructive?: bool,
     disabled?: bool,
