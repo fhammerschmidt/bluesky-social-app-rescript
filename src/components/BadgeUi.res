@@ -49,6 +49,7 @@ module ButtonText = {
 
 module RenderBadgeButton = {
   type props = {
+    disabled?: bool,
     label: string,
     hitSlop: Ui.hitSlop,
     onPress: Ui.gestureEvent => unit,
@@ -127,6 +128,21 @@ module SaveButton = {
     size: [#large],
     color: [#primary],
     style: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+@get external openAction: dialogControl => Ui.gestureEvent => unit = "open"
+
+module SmallStyledButton = {
+  type props = {
+    label: string,
+    color: [#secondary],
+    size: [#small],
+    style: Style.t,
+    onPress: unit => unit,
     children: React.element,
   }
 

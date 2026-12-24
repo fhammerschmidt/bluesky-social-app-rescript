@@ -4,13 +4,6 @@ module Lingui = Bindings.Lingui
 
 type props = {profile: Profile.view, moderation: Profile.decision, disableTaps?: bool}
 
-module NewskieDialog = {
-  type props = {profile: Profile.view, disabled: option<bool>}
-
-  @module("#/components/dialogs/NewskieDialog")
-  external make: React.component<props> = "NewskieDialog"
-}
-
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -39,7 +32,7 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
     ])}
     pointerEvents={Bindings.JsValue.isTruthy(disableTaps) ? #none : isIos ? #auto : #"box-none"}
   >
-    <NewskieDialog profile disabled=disableTaps />
+    <NewskieDialog profile disabled=?disableTaps />
     {viewer->Option.mapOr(false, viewer => Bindings.JsValue.isTruthy(viewer->Profile.followedBy)) &&
       !blockHide
       ? <Bindings.NativeView

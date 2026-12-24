@@ -111,7 +111,7 @@ let useStarterPackLink = (props: linkProps) => {
   }
 }
 
-type baseLinkProps = {starterPack: U.pack, children: unknown}
+type baseLinkProps = {starterPack: U.pack, onPress?: unit => unit, children: unknown}
 
 let \"Link" = React.component((props: baseLinkProps) => {
   let {starterPack, children} = props

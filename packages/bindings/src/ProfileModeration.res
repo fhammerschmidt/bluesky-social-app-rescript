@@ -35,3 +35,9 @@ external moderateStatus: (view, options) => decision = "moderateStatus"
 @get external followedBy: viewer => Nullable.t<string> = "followedBy"
 
 @get external blur: ui => bool = "blur"
+
+@get external createdAt: view => Nullable.t<string> = "createdAt"
+
+@get
+external joinedViaStarterPack: view => Nullable.t<RescriptAtproto.StarterPackView.t<view>> =
+  "joinedViaStarterPack"
