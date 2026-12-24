@@ -1,6 +1,6 @@
 module Profile = Bindings.ProfileModeration
 
-type labeler
+type labeler = Profile.labeler
 
 type rootProps = {
   profile: Profile.view,

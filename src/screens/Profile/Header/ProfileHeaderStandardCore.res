@@ -135,20 +135,7 @@ let useProfileHeaderCore = (
                 let hidden = Bindings.JsValue.isTruthy(
                   moderation->Profile.ui("profileView")->Profile.blur,
                 )
-                let germ = switch profile->Profile.associated {
-                | Some(associated) => associated->Profile.germ
-                | None => Nullable.undefined
-                }
-                let germButton = if (
-                  ProfileHeaderActionsUi.isGermButtonShown(germ, profile, viewerDid)
-                ) {
-                  switch germ {
-                  | Nullable.Value(germ) => Some(<ProfileHeaderActionsUi.GermButton germ profile />)
-                  | _ => None
-                  }
-                } else {
-                  None
-                }
+                let germButton = ProfileHeaderActionsUi.germButton(profile, viewerDid)
                 <ProfileLinks profile hidden germButton=?germButton />
               }
               {!isMe &&
