@@ -22,3 +22,6 @@ type activitySubscription = {post: bool, reply: bool}
 
 @get
 external activitySubscription: viewer => Nullable.t<activitySubscription> = "activitySubscription"
+
+@module("@bsky/sdk/moderation")
+external moderateStatus: (view, options) => decision = "moderateStatus"

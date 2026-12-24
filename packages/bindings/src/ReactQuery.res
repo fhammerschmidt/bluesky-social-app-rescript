@@ -114,3 +114,12 @@ external useVariableMutation: variableMutationOptions<
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
 @send external invalidateKey: (client, findOptions) => promise<unit> = "invalidateQueries"
+
+type asyncActionOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onSuccess: unit => unit,
+  onError: unit => unit,
+}
+
+@module("@tanstack/react-query")
+external useAsyncAction: asyncActionOptions<'result> => actionMutationResult = "useMutation"
