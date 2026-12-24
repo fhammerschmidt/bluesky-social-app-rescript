@@ -14,13 +14,7 @@ type breakpoints = {gtMobile: bool, gtTablet: bool}
 type retry = unit => promise<unknown>
 type emptyStateIcon = TEMPLATE.icon
 
-type emptyStateButton = {
-  label: string,
-  text: string,
-  color: [#secondary | #primary],
-  size: [#small | #tiny],
-  onPress: unit => unit,
-}
+type emptyStateButton = EmptyStateUi.button<unit => unit>
 
 module RetryButton = {
   type props = {

@@ -10,9 +10,9 @@ type props = {
   ignoreFilterFor?: string,
   setScrollViewTag: ProfileSectionUi.tagSetter,
   emptyStateMessage?: string,
-  emptyStateButton?: unknown,
-  emptyStateIcon?: unknown,
-  postFeedRef?: unknown,
+  emptyStateButton?: ProfileSectionUi.emptyStateButton,
+  emptyStateIcon?: EmptyStateUi.icon,
+  postFeedRef?: ProfileSectionUi.postFeedRef,
 }
 
 let profileEndOfFeed = () => {
@@ -73,7 +73,7 @@ let \"ProfileFeedSection" = React.component((
         style={Style.Object(dict{"width": Bindings.JsValue.toUnknown("100%")})}
         icon={switch emptyStateIcon {
         | Some(icon) if Bindings.JsValue.isTruthy(icon) => icon
-        | _ => Bindings.JsValue.toUnknown(SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded")
+        | _ => EmptyStateUi.componentIcon(SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded")
         }}
         iconSize=#"3xl"
         message={switch emptyStateMessage {
@@ -100,7 +100,7 @@ let \"ProfileFeedSection" = React.component((
       ignoreFilterFor
       initialNumToRender={shouldUseAdjustedNumToRender ? Some(adjustedInitialNumToRender) : None}
       isVideoFeed
-      ref=postFeedRef
+      ref={postFeedRef->Option.getOr(Bindings.ReactRef.Undefined)}
     />
     {isScrolledDown || hasNew
       ? <ProfileSectionUi.LoadLatestBtn

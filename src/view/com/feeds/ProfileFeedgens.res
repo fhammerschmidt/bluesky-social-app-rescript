@@ -123,7 +123,7 @@ let \"ProfileFeedgens" = React.component((
           ])}
           button={isSelf
             ? Some({
-                Lists.label: l(Lingui.msgTag`Browse custom feeds`),
+                EmptyStateUi.label: l(Lingui.msgTag`Browse custom feeds`),
                 text: l(Lingui.msgTag`Browse custom feeds`),
                 onPress: () => navigation->Bindings.ReactNavigation.navigate("Feeds"),
                 size: #small,
