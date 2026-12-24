@@ -340,3 +340,5 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 
 @get @return(nullable) external fullData: fullQueryResult<'result> => option<'result> = "data"
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
+
+@get external isLoadingObserved: observedQueryResult<'result> => bool = "isLoading"

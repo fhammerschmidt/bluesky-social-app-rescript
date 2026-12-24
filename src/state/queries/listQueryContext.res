@@ -11,3 +11,5 @@ external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"
 @module("#/state/preferences/moderation-opts")
 external useModerationOpts: unit => Nullable.t<Bindings.ProfileModeration.options> =
   "useModerationOpts"
+
+@get external accountHandle: account => string = "handle"

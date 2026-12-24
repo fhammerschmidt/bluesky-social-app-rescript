@@ -4,7 +4,12 @@ module Outer = {
 }
 
 module BackButton = {
-  type props = {key?: string}
+  type props = {
+    key?: string,
+    label?: string,
+    accessibilityHint?: string,
+    onPress?: RescriptUi.gestureEvent => unit,
+  }
 
   @module("#/components/Layout") @scope("Header")
   external make: React.component<props> = "BackButton"
@@ -28,7 +33,13 @@ module SubtitleText = {
 }
 
 module Screen = {
-  type props = {testID?: string, children: React.element}
+  type props = {
+    testID?: string,
+    minimalShell?: bool,
+    style?: Bindings.NativeStyle.t,
+    children: React.element,
+  }
+
   @module("#/components/Layout") external make: React.component<props> = "Screen"
 }
 

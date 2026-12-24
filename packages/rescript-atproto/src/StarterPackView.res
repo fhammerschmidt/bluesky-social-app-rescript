@@ -2,7 +2,7 @@
 // the actual open lexicon record and parameterize the profile representation.
 type t<'profile>
 type sample<'profile> = {uri: string, subject: 'profile}
-type list = {listItemCount: Nullable.t<float>}
+type list = {uri: string, listItemCount: Nullable.t<float>}
 @get external uri: t<'profile> => string = "uri"
 @get external creator: t<'profile> => 'profile = "creator"
 @get external optionalCreator: t<'profile> => Nullable.t<'profile> = "creator"

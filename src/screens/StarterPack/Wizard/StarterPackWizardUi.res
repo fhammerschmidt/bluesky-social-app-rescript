@@ -1,5 +1,10 @@
-type profileQueryOptions = {did: option<string>, staleTime: float}
-type profileQuery = {data: Nullable.t<Bindings.ProfileModeration.view>}
+type profileQueryOptions = {did: option<string>, staleTime?: float}
+
+type profileQuery = {
+  data: Nullable.t<Bindings.ProfileModeration.view>,
+  isLoading: bool,
+  isError: bool,
+}
 
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
@@ -111,9 +116,10 @@ module FooterButton = {
     label: string,
     style: Style.t,
     color: [#primary],
+    variant?: [#solid],
     size: [#large],
     onPress: unit => unit,
-    disabled: bool,
+    disabled?: bool,
     children: React.element,
   }
 
@@ -126,3 +132,20 @@ module LoaderIcon = {
 }
 
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
+
+module EditButton = {
+  type props = {
+    label: string,
+    color: [#secondary],
+    size: [#small],
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+type logDetails = {safeMessage: Bindings.JsPromise.reason}
+@module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
+type errorToastOptions = {@as("type") kind: [#error]}
+@module("#/components/Toast") external showError: (string, errorToastOptions) => unit = "show"
