@@ -51,3 +51,6 @@ type nativePromise<'a>
 
 // Invoke the Error instance method (not JavaScript String coercion).
 @send external errorToString: JsError.t => string = "toString"
+
+// Native catch with an undefined fallback, preserving the original Promise turn.
+@send external catchToOption: (promise<'a>, reason => unit) => promise<option<'a>> = "catch"
