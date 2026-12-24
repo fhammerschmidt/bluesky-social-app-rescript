@@ -6,10 +6,13 @@ import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {ProfileHeaderStandard} from './ProfileHeaderStandard'
+import {
+  HeaderStandardButtons,
+  ProfileHeaderStandard,
+} from './ProfileHeaderStandard'
 
 type Props = Parameters<typeof ProfileHeaderStandard>[0]
-type Profile = Props['profile']
+type Profile = Parameters<typeof HeaderStandardButtons>[0]['profile']
 type P = Record<string, unknown>
 let mockIos = true
 let mockNative = true
@@ -44,11 +47,36 @@ const mockGermButton = jest.fn((_p: P) => {})
 const mockKnown = jest.fn((_p: P) => {})
 const mockMetrics = jest.fn((_p: P) => {})
 const mockDebug = jest.fn((_p: P) => {})
-const mockControl = {open: jest.fn(), close: jest.fn()}
+const mockControl = {
+  open: jest.fn(() => {
+    mockTrace.push(['open'])
+  }),
+  close: jest.fn(),
+}
+const mockSubscribe = jest.fn((_p: P) => {})
+const mockMessage = jest.fn((_p: P) => {})
+const mockInvite = jest.fn((_p: P) => {})
+const mockEdit = jest.fn((_p: P) => {})
+let mockAuthorize = true
+const mockRequireAuth = jest.fn((cb: () => Promise<void>) => {
+  mockTrace.push(['auth'])
+  if (mockAuthorize) void cb()
+})
 const mockToast = jest.fn((_message: string, _opts?: unknown) => {})
 const mockLog = jest.fn((_message: string, _data?: unknown) => {})
-const mockHaptics = {tap: jest.fn(), confirm: jest.fn()}
-const mockAnalytics = {metric: jest.fn()}
+const mockHaptics = {
+  tap: jest.fn(() => {
+    mockTrace.push(['tap'])
+  }),
+  confirm: jest.fn(() => {
+    mockTrace.push(['confirm'])
+  }),
+}
+const mockAnalytics = {
+  metric: jest.fn((name: string, value: unknown) => {
+    mockTrace.push(['metric', name, value])
+  }),
+}
 
 jest.mock('#/env', () => ({
   get IS_IOS() {
@@ -63,7 +91,7 @@ jest.mock('#/alf', () => ({
 }))
 jest.mock('#/state/session', () => ({
   useSession: () => mockSession,
-  useRequireAuth: () => (cb: () => Promise<void>) => cb(),
+  useRequireAuth: () => mockRequireAuth,
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
@@ -105,13 +133,35 @@ jest.mock('#/logger', () => ({
 }))
 jest.mock('#/view/com/profile/ProfileMenu', () => ({ProfileMenu: () => null}))
 jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => ({
-  SubscribeProfileButton: () => null,
+  SubscribeProfileButton: (p: P) => {
+    'use no memo'
+    mockSubscribe(p)
+    return null
+  },
 }))
-jest.mock('#/components/dms/MessageProfileButton', () => ({
-  MessageProfileButton: () => null,
+jest.mock('#/components/dms/MessageProfileButton', () => {
+  const component = (p: P) => {
+    'use no memo'
+    mockMessage(p)
+    return null
+  }
+  return {MessageProfileButton: component, make: component}
+})
+jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
+  const component = (p: P) => {
+    'use no memo'
+    mockInvite(p)
+    return null
+  }
+  return {InviteFriendsDialog: component, make: component}
+})
+jest.mock('./EditProfileDialog', () => ({
+  EditProfileDialog: (p: P) => {
+    'use no memo'
+    mockEdit(p)
+    return null
+  },
 }))
-jest.mock('#/features/inviteFriends', () => ({InviteFriendsDialog: () => null}))
-jest.mock('./EditProfileDialog', () => ({EditProfileDialog: () => null}))
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: mockLive}),
 }))
@@ -200,7 +250,7 @@ const profile = {
   did: 'did:plc:owner',
   handle: 'owner.test',
   displayName: 'Owner',
-} as Profile
+} as unknown as Profile
 const description = {text: 'sample'} as NonNullable<Props['descriptionRT']>
 const moderationOpts = {} as Props['moderationOpts']
 const props: Props = {profile, descriptionRT: description, moderationOpts}
@@ -214,6 +264,7 @@ function reset() {
   mockBlur = false
   mockLive = false
   mockGerm = false
+  mockAuthorize = true
   mockQueueFollow.mockResolvedValue(undefined)
   mockQueueUnfollow.mockResolvedValue(undefined)
   mockQueueUnblock.mockResolvedValue(undefined)
@@ -357,6 +408,246 @@ describe.each([['port', ProfileHeaderStandard]] as const)(
       expect(mockMetrics).not.toHaveBeenCalled()
       expect(mockLinks).not.toHaveBeenCalled()
       await placeholder.unmountAsync()
+    })
+  },
+)
+
+describe.each([['port', HeaderStandardButtons]] as const)(
+  'standard buttons %s',
+  (_name, Component) => {
+    beforeEach(reset)
+    const buttonProps: Parameters<typeof HeaderStandardButtons>[0] = {
+      profile,
+      moderation: mockDecision as unknown as Parameters<
+        typeof HeaderStandardButtons
+      >[0]['moderation'],
+      moderationOpts,
+    }
+
+    test('matches native vs web self actions, hit target and ordering', async () => {
+      i18n.loadAndActivate({locale: 'en', messages: en})
+      mockSession = {hasSession: true, currentAccount: {did: profile.did}}
+      const tree = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} />
+        </I18nProvider>,
+      )
+      const share = mockButton.mock.calls.find(
+        ([p]) => p.testID === 'profileHeaderShareButton',
+      )?.[0]
+      expect(share).toMatchObject({
+        size: 'small',
+        color: 'secondary',
+        shape: 'round',
+        hitSlop: {top: 6, bottom: 6, left: 2, right: 2},
+      })
+      expect(mockInvite).toHaveBeenCalledWith({control: mockControl})
+      expect(mockEdit).toHaveBeenCalledWith({profile, control: mockControl})
+      mockTrace.length = 0
+      ;(share?.onPress as () => void)()
+      expect(mockTrace).toEqual([
+        ['tap'],
+        ['metric', 'invite:dialog:open', {logContext: 'ProfileHeader'}],
+        ['open'],
+      ])
+      await tree.unmountAsync()
+      mockNative = false
+      mockButton.mockClear()
+      mockInvite.mockClear()
+      const web = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} />
+        </I18nProvider>,
+      )
+      expect(mockButton.mock.calls.map(([p]) => p.testID)).toEqual([
+        'profileHeaderEditProfileButton',
+      ])
+      expect(mockInvite).not.toHaveBeenCalled()
+      await web.unmountAsync()
+    })
+
+    test.each([
+      ['followers', true, false, false, true, true],
+      ['followers', false, false, false, false, true],
+      ['mutuals', true, true, true, true, true],
+      ['mutuals', true, false, false, false, true],
+      ['none', true, true, false, false, true],
+      [undefined, true, false, false, true, true],
+      [null, true, true, false, false, true],
+      ['other', true, true, false, false, true],
+      ['followers', false, false, true, false, false],
+    ] as const)(
+      'subscription eligibility %p, following=%p, followedBy=%p, minimal=%p',
+      async (
+        allowSubscriptions,
+        following,
+        followedBy,
+        minimal,
+        subscribe,
+        message,
+      ) => {
+        i18n.loadAndActivate({locale: 'de', messages: de})
+        const p = {
+          ...profile,
+          viewer: {
+            following: following ? 'at://follow' : undefined,
+            followedBy: followedBy ? 'at://back' : undefined,
+          },
+          associated: {activitySubscription: {allowSubscriptions}},
+        } as unknown as Profile
+        const tree = await renderAsync(
+          <I18nProvider i18n={i18n}>
+            <Component {...buttonProps} profile={p} minimal={minimal} />
+          </I18nProvider>,
+        )
+        expect(mockSubscribe.mock.calls.length > 0).toBe(subscribe)
+        if (subscribe)
+          expect(latest(mockSubscribe)).toEqual({
+            profile: p,
+            moderationOpts,
+            disableHint: minimal,
+          })
+        expect(mockMessage.mock.calls.length > 0).toBe(message)
+        expect(mockButton.mock.calls.map(([v]) => v.testID)).toEqual(
+          minimal && following ? [] : [following ? 'unfollowBtn' : 'followBtn'],
+        )
+        await tree.unmountAsync()
+      },
+    )
+
+    test('preserves auth gate, ordered callbacks, success/error values and abort suppression', async () => {
+      i18n.loadAndActivate({locale: 'en', messages: en})
+      mockQueueFollow.mockImplementation(async () => {
+        mockTrace.push(['queue'])
+        await Promise.resolve()
+      })
+      const onFollow = () => mockTrace.push(['onFollow'])
+      const tree = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} onFollow={onFollow} />
+        </I18nProvider>,
+      )
+      const press = latest(mockButton).onPress as () => void
+      mockTrace.length = 0
+      mockAuthorize = false
+      await act(async () => {
+        press()
+        await Promise.resolve()
+      })
+      expect(mockTrace).toEqual([['confirm'], ['auth']])
+      mockAuthorize = true
+      mockTrace.length = 0
+      await act(async () => {
+        press()
+        await Promise.resolve()
+      })
+      expect(mockTrace).toEqual([
+        ['confirm'],
+        ['auth'],
+        ['queue'],
+        ['onFollow'],
+        ['ui', 'displayName'],
+      ])
+      expect(mockToast.mock.calls.at(-1)?.[0]).toBe('Following Owner')
+      expect(mockToast.mock.calls.at(-1)?.[1]).toBeUndefined()
+      const raw = {
+        name: 'Custom',
+        RE_EXN_ID: 'spoof',
+        toString: jest.fn(() => 'raw'),
+      }
+      // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- Native JS catches arbitrary rejection values.
+      mockQueueFollow.mockRejectedValueOnce(raw)
+      await act(async () => {
+        press()
+        await Promise.resolve()
+      })
+      expect(mockLog.mock.calls.at(-1)).toEqual([
+        'Failed to follow',
+        {message: 'raw'},
+      ])
+      expect(raw.toString).toHaveBeenCalledTimes(2)
+      expect(mockToast.mock.calls.at(-1)).toEqual([
+        'There was an issue! raw',
+        {type: 'error'},
+      ])
+      mockLog.mockClear()
+      // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- Native JS checks name.
+      mockQueueFollow.mockRejectedValueOnce({name: 'AbortError'})
+      await act(async () => {
+        press()
+        await Promise.resolve()
+      })
+      expect(mockLog).not.toHaveBeenCalled()
+      await tree.unmountAsync()
+      const followingProfile = {
+        ...profile,
+        viewer: {following: 'at://follow'},
+        displayName: '',
+      } as unknown as Profile
+      const unfollow = jest.fn()
+      const utree = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component
+            {...buttonProps}
+            profile={followingProfile}
+            onUnfollow={unfollow}
+          />
+        </I18nProvider>,
+      )
+      const upress = latest(mockButton).onPress as () => void
+      await act(async () => {
+        upress()
+        await Promise.resolve()
+      })
+      expect(mockQueueUnfollow).toHaveBeenCalledTimes(1)
+      expect(unfollow).toHaveBeenCalledTimes(1)
+      expect(mockToast.mock.calls.at(-1)).toEqual([
+        'No longer following owner.test',
+        {type: 'default'},
+      ])
+      await utree.unmountAsync()
+    })
+
+    test('blocking/list and no-session controls', async () => {
+      i18n.loadAndActivate({locale: 'en', messages: en})
+      mockSession = {hasSession: false, currentAccount: undefined}
+      const blocked = {
+        ...profile,
+        viewer: {blocking: 'at://block'},
+      } as unknown as Profile
+      const tree = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} profile={blocked} />
+        </I18nProvider>,
+      )
+      expect(latest(mockButton)).toMatchObject({
+        testID: 'unblockBtn',
+        disabled: true,
+      })
+      mockButton.mockClear()
+      await tree.unmountAsync()
+      const listBlocked = {
+        ...profile,
+        viewer: {blocking: 'at://block', blockingByList: {uri: 'at://list'}},
+      } as unknown as Profile
+      const tree2 = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} profile={listBlocked} />
+        </I18nProvider>,
+      )
+      expect(mockButton).not.toHaveBeenCalled()
+      await tree2.unmountAsync()
+      const blockedBy = {
+        ...profile,
+        viewer: {blockedBy: true},
+      } as unknown as Profile
+      const tree3 = await renderAsync(
+        <I18nProvider i18n={i18n}>
+          <Component {...buttonProps} profile={blockedBy} />
+        </I18nProvider>,
+      )
+      expect(mockButton).not.toHaveBeenCalled()
+      await tree3.unmountAsync()
     })
   },
 )
