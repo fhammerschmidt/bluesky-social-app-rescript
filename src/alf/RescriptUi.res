@@ -172,3 +172,17 @@ module WebOnlyInlineLinkText = {
 @module("#/alf")
 external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanimated.builder> =
   "native"
+
+@get external positive500: palette => string = "positive_500"
+@get external negative500: palette => string = "negative_500"
+@get external contrast500: palette => string = "contrast_500"
+@get external contrast700: palette => string = "contrast_700"
+@module("#/alf") @scope("atoms") external mbLg: Style.t = "mb_lg"
+@module("#/alf") @scope("atoms") external ptLg: Style.t = "pt_lg"
+@module("#/alf") @scope("atoms") external borderB: Style.t = "border_b"
+@module("#/alf") @scope("atoms") external fontBold: Style.t = "font_bold"
+@module("#/alf") @scope("atoms") external justifyBetween: Style.t = "justify_between"
+
+@module("#/alf")
+external nativeHitSlop: Bindings.NativeEvents.hitSlop => option<Bindings.NativeEvents.hitSlop> =
+  "native"
