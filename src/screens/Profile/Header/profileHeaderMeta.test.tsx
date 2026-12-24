@@ -69,13 +69,14 @@ jest.mock('#/components/ProfileBadges', () => {
   }
   return {ProfileBadges: C, make: C}
 })
-jest.mock('#/components/dialogs/NewskieDialog', () => ({
-  NewskieDialog: (props: Record<string, unknown>) => {
+jest.mock('#/components/dialogs/NewskieDialog', () => {
+  const C = (props: Record<string, unknown>) => {
     'use no memo'
     mockNewskie(props)
     return null
-  },
-}))
+  }
+  return {NewskieDialog: C, make: C}
+})
 jest.mock('#/components/Typography', () => ({
   Text: ({children, ...props}: PropsWithChildren<Record<string, unknown>>) => {
     'use no memo'
