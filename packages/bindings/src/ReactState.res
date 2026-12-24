@@ -120,3 +120,6 @@ external useNullableStringState: Nullable.t<string> => (
 
 @module("react")
 external useEmptyArrayState: unit => (option<array<'a>>, array<'a> => unit) = "useState"
+
+@module("react")
+external useCallback9: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'fn = "useCallback"

@@ -41,10 +41,7 @@ module NameAndHandlePlaceholder = {
 
 module NamePlaceholder = ProfileCardUi.NamePlaceholder
 
-module Header = {
-  type props = {children: React.element}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Header"
-}
+module Header = ProfileCardUi.Header
 
 module Avatar = {
   type props = {

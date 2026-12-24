@@ -110,8 +110,9 @@ jest.mock('#/state/events', () => ({
     }
   },
 }))
-jest.mock('#/view/com/lists/ListMembers', () => ({
-  ListMembers: (props: MemberProps) => {
+jest.mock('#/view/com/lists/ListMembers', () => {
+  const component = (props: MemberProps) => {
+    'use no memo'
     mockMember(props)
     return (
       <MockView>
@@ -119,8 +120,9 @@ jest.mock('#/view/com/lists/ListMembers', () => ({
         {props.renderEmptyState()}
       </MockView>
     )
-  },
-}))
+  }
+  return {ListMembers: component, make: component}
+})
 jest.mock('#/view/com/posts/PostFeed', () => ({
   PostFeed: (props: PostProps) => {
     mockPost(props)

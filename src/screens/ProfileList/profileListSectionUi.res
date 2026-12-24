@@ -26,20 +26,6 @@ module EmptyState = {
   @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
 }
 
-module ListMembers = {
-  type props = {
-    testID: string,
-    list: string,
-    scrollElRef: ProfileSectionUi.listRef,
-    renderHeader: unit => React.element,
-    renderEmptyState: unit => React.element,
-    headerOffset: float,
-    onScrolledDownChange: bool => unit,
-  }
-
-  @module("#/view/com/lists/ListMembers") external make: React.component<props> = "ListMembers"
-}
-
 module PostFeed = {
   type props = {
     testID: string,

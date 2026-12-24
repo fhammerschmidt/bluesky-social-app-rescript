@@ -135,7 +135,9 @@ let \"NotificationFeedLoadingPlaceholder" = React.component((_: unit) => {
   </>
 })
 
-let \"ProfileCardFeedLoadingPlaceholder" = React.component((_: unit) => {
+type emptyProps = {}
+
+let \"ProfileCardFeedLoadingPlaceholder" = React.component((_: emptyProps) => {
   let item = () => React.jsx(\"ProfileCardLoadingPlaceholder", {style: Style.Undefined})
   <>
     {item()}
@@ -151,3 +153,7 @@ let \"ProfileCardFeedLoadingPlaceholder" = React.component((_: unit) => {
     {item()}
   </>
 })
+
+module ProfileCardFeed = {
+  let make = \"ProfileCardFeedLoadingPlaceholder"
+}

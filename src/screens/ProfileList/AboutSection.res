@@ -81,7 +81,7 @@ let \"AboutSection" = React.component((
     </Bindings.NativeView>
   , (l, isOwner, onPressAddUser))
   <Bindings.NativeView>
-    <ProfileListSectionUi.ListMembers
+    <ListMembers
       testID="listItems"
       list={list->RescriptAtproto.Graph.listUri}
       scrollElRef

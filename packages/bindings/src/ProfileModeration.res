@@ -76,3 +76,8 @@ type labelerViewer
 @module("@bsky/sdk/moderation")
 external moderateUserList: (RescriptAtproto.Graph.listView, options) => decision =
   "moderateUserList"
+
+@get external listItemProfile: RescriptAtproto.Graph.listItemView => view = "subject"
+
+@module("react")
+external useEmptyProfileState: unit => (option<view>, view => unit) = "useState"
