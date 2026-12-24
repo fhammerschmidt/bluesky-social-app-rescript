@@ -45,16 +45,6 @@ module BackButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module UserBanner = {
-  type props = {
-    @as("type") kind: [#labeler | #default],
-    banner: Nullable.t<string>,
-    moderation: Profile.ui,
-  }
-
-  @module("#/view/com/util/UserBanner") external make: React.component<props> = "UserBanner"
-}
-
 module UserAvatar = ProfileCardUi.UserAvatar
 
 module LabelsOnMe = {
