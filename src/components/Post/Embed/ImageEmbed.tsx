@@ -10,7 +10,7 @@ import {ImageLayoutGrid} from '#/components/images/ImageLayoutGrid'
 import {
   type LightboxMetricsContext,
   useLightboxControls,
-} from '#/components/Lightbox/state'
+} from '#/components/Lightbox/lightboxState'
 import {type Dimensions} from '#/components/Lightbox/types'
 import {ImageContextMenu} from '#/components/Post/Embed/ImageContextMenu'
 import {PostEmbedViewContext} from '#/components/Post/Embed/types'

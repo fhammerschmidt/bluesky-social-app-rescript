@@ -29,7 +29,7 @@ jest.mock('#/components/Layout', () => ({
   Center:
     jest.requireActual<typeof import('react-native')>('react-native').View,
 }))
-jest.mock('#/components/Lightbox/state', () => ({
+jest.mock('#/components/Lightbox/lightboxState', () => ({
   useLightboxIsOpenSharedValue: () => undefined,
 }))
 jest.mock('#/view/com/util/Views', () => ({

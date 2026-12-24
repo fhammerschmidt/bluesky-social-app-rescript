@@ -35,7 +35,7 @@ jest.mock('#/lib/hooks/usePalette', () => ({
 jest.mock('#/lib/hooks/useWebMediaQueries', () => ({
   useWebMediaQueries: () => ({isMobile: mockMobile}),
 }))
-jest.mock('#/components/Lightbox/state', () => ({
+jest.mock('#/components/Lightbox/lightboxState', () => ({
   useLightboxControls: () => mockLightbox,
 }))
 jest.mock('react-native-reanimated', () => ({

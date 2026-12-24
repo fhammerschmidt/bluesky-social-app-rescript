@@ -109,7 +109,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: 30, bottom: 0}),
 }))
-jest.mock('#/components/Lightbox/state', () => ({
+jest.mock('#/components/Lightbox/lightboxState', () => ({
   useLightboxControls: () => mockLightbox,
 }))
 jest.mock('#/features/liveNow', () => ({useActorStatus: () => mockLive}))

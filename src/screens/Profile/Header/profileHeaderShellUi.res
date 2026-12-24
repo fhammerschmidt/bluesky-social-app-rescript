@@ -29,7 +29,7 @@ type image = {
 type lightbox = {images: array<image>, index: int}
 type lightboxControls = {openLightbox: lightbox => unit}
 
-@module("#/components/Lightbox/state")
+@module("#/components/Lightbox/lightboxState")
 external useLightboxControls: unit => lightboxControls = "useLightboxControls"
 
 module BackButton = {
