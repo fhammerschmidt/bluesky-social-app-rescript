@@ -144,6 +144,7 @@ jest.mock('#/components/Menu', () => ({}))
 jest.mock('#/components/ProfileHoverCard', () => ({}))
 jest.mock('#/analytics', () => ({}))
 jest.mock('#/features/liveNow', () => ({}))
+jest.mock('#/features/liveNow/liveNowState', () => ({}))
 jest.mock('#/features/liveNow/components/LiveStatusDialog', () => ({}))
 
 const latest = (f: jest.Mock<void, [P]>) => f.mock.calls.at(-1)![0]

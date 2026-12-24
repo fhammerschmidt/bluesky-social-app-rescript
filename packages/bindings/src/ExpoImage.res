@@ -197,3 +197,9 @@ module Avatar = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module EditableAvatar = {
+  type source = {uri: string}
+  type props = {testID: string, style: NativeStyle.t, source: source, accessibilityRole: [#image]}
+  @module("expo-image") external make: React.component<props> = "Image"
+}

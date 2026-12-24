@@ -16,7 +16,8 @@ external useSheetWrapper: unit => promise<array<Image.pickerImage>> => promise<
 external sizeConfig: Image.compressionOptions = "IMAGE_SIZE_CONFIG_2K_1MB"
 
 @module("#/lib/media/picker")
-external openCamera: {"aspect": array<int>} => promise<Nullable.t<Image.pickerImage>> = "openCamera"
+external openCameraRaw: {"aspect": array<int>} => promise<Nullable.t<Image.pickerImage>> =
+  "openCamera"
 
 @module("#/lib/media/manip")
 external compressIfNeeded: (
@@ -44,7 +45,7 @@ external openBannerLibrary: libraryOptions => promise<unit> = "openBannerLibrary
 
 let openCamera = async (aspect, onSelect, requestPermission) => {
   if await requestPermission() {
-    switch await openCamera({"aspect": aspect}) {
+    switch await openCameraRaw({"aspect": aspect}) {
     | Nullable.Value(image) if Bindings.JsValue.isTruthy(image) =>
       switch onSelect {
       | Nullable.Value(select) =>
@@ -108,4 +109,31 @@ module EditImageDialog = {
 
   @module("#/view/com/composer/photos/EditImageDialog")
   external make: React.component<props> = "EditImageDialog"
+}
+
+type avatarLibraryOptions = {
+  onSelect: selection,
+  requestPhotoAccessIfNeeded: unit => promise<bool>,
+  sheetWrapper: promise<array<Image.pickerImage>> => promise<array<Image.pickerImage>>,
+  setRawImage: Image.composerImage => unit,
+  editImageDialogControl: BadgeUi.dialogControl,
+  circular: bool,
+}
+
+@module("./profileMediaNativeActions")
+external openAvatarLibrary: avatarLibraryOptions => promise<unit> = "openAvatarLibrary"
+
+let openAvatarCamera = async (onSelect, requestPermission) => {
+  if await requestPermission() {
+    switch await openCameraRaw({"aspect": [1, 1]}) {
+    | Nullable.Value(image) if Bindings.JsValue.isTruthy(image) =>
+      onSelect(Null.Value(await compressIfNeeded(image, sizeConfig)))->ignore
+    | _ => ()
+    }
+  }
+}
+
+let changeAvatarImage = async (image, onSelect) => {
+  let compressed = await Compress.compressImage(image, sizeConfig)
+  onSelect(Null.Value(compressed))->ignore
 }
