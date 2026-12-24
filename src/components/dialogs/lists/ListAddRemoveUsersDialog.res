@@ -197,3 +197,5 @@ let \"ListAddRemoveUsersDialog" = ({control, list, ?onChange}: props) =>
   </Outer>
 
 let \"ListAddRemoveUsersDialog" = React.component(\"ListAddRemoveUsersDialog")
+
+let make = \"ListAddRemoveUsersDialog"

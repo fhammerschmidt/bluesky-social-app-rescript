@@ -11,3 +11,8 @@ type listMemberSubject
 type listCreator
 @get external listCreator: listView => listCreator = "creator"
 @get external creatorDid: listCreator => string = "did"
+
+type listLabel = {@as("val") value: string}
+@get external listLabels: listView => Nullable.t<array<listLabel>> = "labels"
+@get external listPurpose: listView => string = "purpose"
+@get external listName: listView => string = "name"

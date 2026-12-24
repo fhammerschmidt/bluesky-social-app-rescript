@@ -10,3 +10,5 @@ export declare function ListAddRemoveUsersDialog(props: {
     profile: bsky.profile.AnyProfileView,
   ) => void | undefined
 }): React.JSX.Element
+
+export {ListAddRemoveUsersDialog as make}
