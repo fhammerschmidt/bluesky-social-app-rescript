@@ -18,7 +18,7 @@ type item = {@as("type") kind: string, message: DmLexicon.message}
 type queryClient
 @module("@tanstack/react-query") external useQueryClient: unit => queryClient = "useQueryClient"
 
-@module("#/state/queries/unstable-profile-cache")
+@module("#/state/queries/unstableProfileCache")
 external cacheProfile: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
 
 module ReportDialog = {

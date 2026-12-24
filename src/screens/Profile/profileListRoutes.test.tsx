@@ -23,7 +23,7 @@ const mockContent = jest.fn((_p: P) => {})
 const mockSlot = jest.fn((_p: P) => {})
 const mockBack = jest.fn((_p: P) => {})
 
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolve(name),
 }))
 jest.mock('#/state/queries/profile', () => ({

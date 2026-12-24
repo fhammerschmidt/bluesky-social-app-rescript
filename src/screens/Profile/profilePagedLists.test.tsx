@@ -48,7 +48,7 @@ const mockClean = jest.fn((error: unknown) => (error ? 'error message' : ''))
 const mockLog = jest.fn((m: string, p: unknown) => {
   mockTrace.push(['log', m, p])
 })
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolveDid(name),
   useResolveUriQuery: (uri: string) => mockResolveUri(uri),
 }))

@@ -8,7 +8,7 @@ type account = {did: string}
 type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
-@module("#/state/queries/resolve-uri")
+@module("#/state/queries/resolveUri")
 external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
   "precacheResolvedUri"
 

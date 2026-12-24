@@ -187,7 +187,7 @@ let useFeedSourceInfoQuery = ({uri} as props: queryProps) => {
   })
 }
 
-@module("#/state/queries/resolve-uri")
+@module("#/state/queries/resolveUri")
 external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
   "precacheResolvedUri"
 

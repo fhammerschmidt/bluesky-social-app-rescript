@@ -47,7 +47,7 @@ external useProfileKnownFollowersQuery: option<string> => result<knownPage> =
 type resolvedUri = {uri: string}
 type resolvedUriQuery = {data: Nullable.t<resolvedUri>, error: Nullable.t<unknown>, isLoading: bool}
 
-@module("#/state/queries/resolve-uri")
+@module("#/state/queries/resolveUri")
 external useResolveUriQuery: string => resolvedUriQuery = "useResolveUriQuery"
 
 @module("#/state/queries/post-liked-by")

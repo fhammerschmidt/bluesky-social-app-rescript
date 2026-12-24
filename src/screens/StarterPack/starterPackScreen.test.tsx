@@ -145,7 +145,7 @@ jest.mock('#/state/queries/starterPackQueries', () => ({
   },
   useReferenceListOptOutMutation: jest.fn(),
 }))
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: () => mockDid,
 }))
 jest.mock('#/state/queries/resolve-short-link', () => ({

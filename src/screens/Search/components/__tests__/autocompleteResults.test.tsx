@@ -81,7 +81,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/state/queries/unstable-profile-cache', () => ({
+jest.mock('#/state/queries/unstableProfileCache', () => ({
   unstableCacheProfileView: (qc: unknown, profile: unknown) =>
     mockCache(qc, profile),
 }))

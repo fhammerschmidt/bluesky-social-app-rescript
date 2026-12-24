@@ -6,7 +6,7 @@ type props = {route: route}
 
 type resolved = {data: option<string>, isLoading: bool, isError: bool, error: Nullable.t<unknown>}
 
-@module("#/state/queries/resolve-uri")
+@module("#/state/queries/resolveUri")
 external useResolveDidQuery: string => resolved = "useResolveDidQuery"
 
 type profileOptions = {did: option<string>}

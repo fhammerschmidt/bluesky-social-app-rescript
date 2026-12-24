@@ -94,7 +94,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/lib/routes/navigation', () => ({
   getTabNavigationAction: () => mockAction,
 }))
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolve(name),
 }))
 jest.mock('#/state/queries/profile-followers', () => ({

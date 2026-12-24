@@ -15,7 +15,7 @@ module Style = Bindings.NativeStyle
 @module("./AvatarReadOnly") external rawAvatar: React.component<dict<unknown>> = "UserAvatar"
 @module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
-@module("#/state/queries/unstable-profile-cache")
+@module("#/state/queries/unstableProfileCache")
 external unstableCacheProfileView: (Bindings.ReactQuery.client, Profile.view) => unknown =
   "unstableCacheProfileView"
 

@@ -49,7 +49,7 @@ type messageItem = {
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
-@module("#/state/queries/unstable-profile-cache")
+@module("#/state/queries/unstableProfileCache")
 external cacheProfile: (ConvoUi.queryClient, Profile.view) => unit = "unstableCacheProfileView"
 
 type associated = {labeler: bool}
