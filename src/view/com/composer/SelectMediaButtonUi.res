@@ -14,14 +14,10 @@ type asset = Bindings.ExpoImagePicker.asset
 @module("#/view/com/composer/state/composer")
 external maxGalleryImages: float = "MAX_GALLERY_IMAGES"
 
-type pickerOptions = {selectionCountRemaining: float, videoMaxDurationMs: float}
-type pickerResult = {canceled: bool, assets: array<asset>}
-
-@module("#/lib/media/picker")
-external openUnifiedPicker: pickerOptions => promise<pickerResult> = "openUnifiedPicker"
-
 @module("#/components/Dialog/sheet-wrapper")
-external useSheetWrapper: unit => promise<pickerResult> => promise<pickerResult> = "useSheetWrapper"
+external useSheetWrapper: unit => promise<Bindings.ExpoImagePicker.result> => promise<
+  Bindings.ExpoImagePicker.result,
+> = "useSheetWrapper"
 
 type photoPermission = {requestPhotoAccessIfNeeded: unit => promise<bool>}
 type videoPermission = {requestVideoAccessIfNeeded: unit => promise<bool>}

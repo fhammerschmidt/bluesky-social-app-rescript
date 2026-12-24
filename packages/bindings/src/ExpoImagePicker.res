@@ -21,6 +21,8 @@ type asset = dict<unknown>
 @get external requiredBlobFile: asset => BrowserMedia.blob = "file"
 
 type result
+@get external canceled: result => bool = "canceled"
+@get external requiredAssets: result => array<asset> = "assets"
 @get external assets: result => Nullable.t<array<asset>> = "assets"
 type preferredMode = [#automatic | #compatible | #current]
 type videoExportPreset
@@ -52,3 +54,6 @@ external launchImageLibrary: libraryOptions => promise<result> = "launchImageLib
 // original native spread is preserved instead of rebuilding known properties.
 @module("expo-image-picker")
 external launchImageLibraryOpen: dict<unknown> => promise<result> = "launchImageLibraryAsync"
+
+@module("expo-image-picker")
+external launchCamera: dict<unknown> => promise<result> = "launchCameraAsync"

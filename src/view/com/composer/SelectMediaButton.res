@@ -1,15 +1,14 @@
-module U = SelectMediaButtonUi
+module MediaUi = SelectMediaButtonUi
 module Ui = RescriptUi
 module Style = Bindings.NativeStyle
 module File = Bindings.ExpoFileSystem
-module Picker = Bindings.ExpoImagePicker
-module V = Bindings.JsValue
+module ExpoImagePicker = Bindings.ExpoImagePicker
 module Lingui = Bindings.Lingui
 
-let \"MAX_GALLERY_IMAGES" = U.maxGalleryImages
-let \"VIDEO_MAX_SIZE_MB" = U.videoMaxSizeMb
+let \"MAX_GALLERY_IMAGES" = MediaUi.maxGalleryImages
+let \"VIDEO_MAX_SIZE_MB" = MediaUi.videoMaxSizeMb
 
-type assetType = U.assetType
+type assetType = MediaUi.assetType
 
 type error = [
   | #Unsupported
@@ -31,7 +30,7 @@ let supportedImageMimes = [
   "image/svg+xml",
   "image/webp",
   "image/avif",
-  ...U.isNative ? ["image/heic"] : [],
+  ...MediaUi.isNative ? ["image/heic"] : [],
 ]
 
 let supportsImage = mime => supportedImageMimes->Array.includes(mime)
@@ -52,13 +51,13 @@ let extensionToMimeType = dict{
 type classified = {kind: assetType, mimeType: string}
 
 let inferredMime = asset => {
-  let maybeMime = MediaUtil.extractDataUriMime(asset->Picker.uri)
+  let maybeMime = MediaUtil.extractDataUriMime(asset->ExpoImagePicker.uri)
   if maybeMime->String.startsWith("image/") || maybeMime->String.startsWith("video/") {
     Some(maybeMime)
   } else if maybeMime->String.startsWith("file/") {
     let extension =
       asset
-      ->Picker.uri
+      ->ExpoImagePicker.uri
       ->String.split(".")
       ->Array.pop
       ->Option.map(String.toLowerCase)
@@ -70,21 +69,21 @@ let inferredMime = asset => {
 }
 
 let classify = async asset => {
-  let? Some(mimeType) = switch asset->Picker.mimeType {
+  let? Some(mimeType) = switch asset->ExpoImagePicker.mimeType {
   | Nullable.Value(mime) if mime != "" => Some(mime)
   | _ => inferredMime(asset)
   }
   let? Some(kind) = if mimeType == "image/gif" {
-    let bytes = if U.isWeb {
+    let bytes = if MediaUi.isWeb {
       // Await even when the optional browser file is absent, as in JS optional chaining.
       await (
-        switch asset->Picker.file {
+        switch asset->ExpoImagePicker.file {
         | Nullable.Value(file) => file->File.browserArrayBuffer
         | _ => Promise.resolve(Nullable.undefined)
         }
       )
     } else {
-      let file = File.make(asset->Picker.uri)
+      let file = File.make(asset->ExpoImagePicker.uri)
       file->File.exists ? await file->File.arrayBuffer : Nullable.undefined
     }
     let animated = switch bytes {
@@ -108,7 +107,7 @@ type processingOptions = {
   videoMaxDurationMs: float,
 }
 
-type processed = {kind: option<assetType>, assets: array<U.asset>, errors: Set.t<error>}
+type processed = {kind: option<assetType>, assets: array<MediaUi.asset>, errors: Set.t<error>}
 
 let processAssets = async (assets, options) => {
   let errors = Set.make()
@@ -134,15 +133,16 @@ let processAssets = async (assets, options) => {
         continue
       }
       if kind == #video {
-        if U.isWeb && !(supportedVideoMimes->Array.includes(mimeType)) {
+        if MediaUi.isWeb && !(supportedVideoMimes->Array.includes(mimeType)) {
           errors->Set.add(#Unsupported)
           continue
         }
         if (
-          U.isWeb &&
-          !U.hasWebCodecs() &&
-          V.isTruthy(asset->Picker.fileSize) &&
-          asset->Picker.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
+          MediaUi.isWeb &&
+          !MediaUi.hasWebCodecs() &&
+          Bindings.JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
+          asset->ExpoImagePicker.fileSize->Nullable.toOption->Option.getOr(0.) >
+            MediaUi.videoMaxSize
         ) {
           errors->Set.add(#FileTooBig)
           continue
@@ -154,23 +154,31 @@ let processAssets = async (assets, options) => {
       }
       if (
         kind == #gif &&
-        U.isWeb &&
-        V.isTruthy(asset->Picker.fileSize) &&
-        asset->Picker.fileSize->Nullable.toOption->Option.getOr(0.) > U.videoMaxSize
+        MediaUi.isWeb &&
+        Bindings.JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
+        asset->ExpoImagePicker.fileSize->Nullable.toOption->Option.getOr(0.) > MediaUi.videoMaxSize
       ) {
         errors->Set.add(#FileTooBig)
         continue
       }
-      let uri = asset->Picker.uri
-      let uri = if U.isWeb && kind == #image && V.isTruthy(asset->Picker.file) {
-        await MediaUtil.blobToDataUri(asset->Picker.requiredBlobFile)
+      let uri = asset->ExpoImagePicker.uri
+      let uri = if (
+        MediaUi.isWeb && kind == #image && Bindings.JsValue.isTruthy(asset->ExpoImagePicker.file)
+      ) {
+        await MediaUtil.blobToDataUri(asset->ExpoImagePicker.requiredBlobFile)
       } else {
         uri
       }
       // Spread the raw asset, including unknown/symbol fields, in the same
       // order as the TS implementation. Original mimeType may overwrite inference.
       supported.contents
-      ->Array.push(dict{"mimeType": V.toUnknown(mimeType), ...asset, "uri": V.toUnknown(uri)})
+      ->Array.push(
+        dict{
+          "mimeType": Bindings.JsValue.toUnknown(mimeType),
+          ...asset,
+          "uri": Bindings.JsValue.toUnknown(uri),
+        },
+      )
       ->ignore
     }
   }
@@ -187,13 +195,14 @@ let processAssets = async (assets, options) => {
         supported := supported.contents->Array.slice(~start=0, ~end=1)
       }
       let video = supported.contents->Array.getUnsafe(0)
-      switch video->Picker.duration {
-      | Nullable.Value(duration) if V.isTruthy(duration) =>
-        if U.isWeb {
-          video->Picker.setDuration(duration *. 1000.)
+      switch video->ExpoImagePicker.duration {
+      | Nullable.Value(duration) if Bindings.JsValue.isTruthy(duration) =>
+        if MediaUi.isWeb {
+          video->ExpoImagePicker.setDuration(duration *. 1000.)
         }
         if (
-          video->Picker.duration->Nullable.toOption->Option.getOr(0.) > options.videoMaxDurationMs
+          video->ExpoImagePicker.duration->Nullable.toOption->Option.getOr(0.) >
+            options.videoMaxDurationMs
         ) {
           errors->Set.add(#VideoTooLong)
           supported := []
@@ -213,7 +222,11 @@ let processAssets = async (assets, options) => {
   {kind: selectableAssetType.contents, assets: supported.contents, errors}
 }
 
-type selected = {@as("type") kind: option<assetType>, assets: array<U.asset>, errors: array<string>}
+type selected = {
+  @as("type") kind: option<assetType>,
+  assets: array<MediaUi.asset>,
+  errors: array<string>,
+}
 
 type props<'result> = {
   disabled?: bool,
@@ -256,22 +269,22 @@ let \"SelectMediaButton" = (
   {?disabled, allowedAssetTypes, selectedAssetsCount, onSelectAssets, ?autoOpen}: props<'result>,
 ) => {
   let l = Lingui.useLingui().translate
-  let {requestPhotoAccessIfNeeded} = U.usePhotoLibraryPermission()
-  let {requestVideoAccessIfNeeded} = U.useVideoLibraryPermission()
-  let sheetWrapper = U.useSheetWrapper()
+  let {requestPhotoAccessIfNeeded} = MediaUi.usePhotoLibraryPermission()
+  let {requestVideoAccessIfNeeded} = MediaUi.useVideoLibraryPermission()
+  let sheetWrapper = MediaUi.useSheetWrapper()
   let t = Ui.useTheme()
   let hasAutoOpened = React.useRef(false)
-  let selectionCountRemaining = U.maxGalleryImages -. selectedAssetsCount
+  let selectionCountRemaining = MediaUi.maxGalleryImages -. selectedAssetsCount
   let processSelectedAssets = React.useCallback4(async rawAssets => {
     let result = await processAssets(
       rawAssets,
-      {selectionCountRemaining, allowedAssetTypes, videoMaxDurationMs: U.videoMaxDuration},
+      {selectionCountRemaining, allowedAssetTypes, videoMaxDurationMs: MediaUi.videoMaxDuration},
     )
     let errors = result.errors->Set.toArray->Array.map(errorText(l, _))
     onSelectAssets({kind: result.kind, assets: result.assets, errors})->ignore
   }, (l, onSelectAssets, selectionCountRemaining, allowedAssetTypes))
   let onPressSelectMedia = React.useCallback6(async () => {
-    let allowed = if U.isNative {
+    let allowed = if MediaUi.isNative {
       let (photoAccess, videoAccess) = await Promise.all2((
         requestPhotoAccessIfNeeded(),
         requestVideoAccessIfNeeded(),
@@ -281,19 +294,22 @@ let \"SelectMediaButton" = (
       true
     }
     if !allowed {
-      U.toast(
+      MediaUi.toast(
         l(Lingui.msg({message: "You need to allow access to your media library."})),
         {kind: #error},
       )
     } else {
-      if U.isNative && Bindings.NativeApi.Keyboard.isVisible() {
+      if MediaUi.isNative && Bindings.NativeApi.Keyboard.isVisible() {
         Bindings.NativeApi.Keyboard.dismiss()
       }
       let result = await sheetWrapper(
-        U.openUnifiedPicker({selectionCountRemaining, videoMaxDurationMs: U.videoMaxDuration}),
+        Picker.openUnifiedPicker({
+          selectionCountRemaining,
+          videoMaxDurationMs: Some(MediaUi.videoMaxDuration),
+        }),
       )
-      if !result.canceled {
-        await processSelectedAssets(result.assets)
+      if !ExpoImagePicker.canceled(result) {
+        await processSelectedAssets(ExpoImagePicker.requiredAssets(result))
       }
     }
   }, (
@@ -311,7 +327,7 @@ let \"SelectMediaButton" = (
     }
     None
   }, (autoOpen, disabled, onPressSelectMedia))
-  <U.Button
+  <MediaUi.Button
     testID="openMediaBtn"
     onPress=onPressSelectMedia
     label={l(
@@ -328,7 +344,7 @@ let \"SelectMediaButton" = (
         comment: "Accessibility hint for button in composer to add images, a video, or a GIF to a post.",
       }),
     )}
-    style=U.pSm
+    style=MediaUi.pSm
     variant=#ghost
     shape=#round
     color=#primary
@@ -337,17 +353,17 @@ let \"SelectMediaButton" = (
     {React.jsx(
       SvgIconImage.\"Image_Stroke2_Corner2_Rounded",
       dict{
-        "size": V.toUnknown("lg"),
-        "style": V.toUnknown(
+        "size": Bindings.JsValue.toUnknown("lg"),
+        "style": Bindings.JsValue.toUnknown(
           switch disabled {
-          | Some(true) => t.atoms->U.textContrastLow
+          | Some(true) => t.atoms->MediaUi.textContrastLow
           | Some(false) => Style.False
           | None => Style.Undefined
           },
         ),
       },
     )}
-  </U.Button>
+  </MediaUi.Button>
 }
 
 let make = React.component(\"SelectMediaButton")
