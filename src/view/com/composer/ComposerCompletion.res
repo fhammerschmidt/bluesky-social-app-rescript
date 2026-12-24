@@ -103,36 +103,11 @@ type navigation
 type routeParams = {name: string, rkey: string}
 @send external navigate: (navigation, @as("PostThread") _, routeParams) => unit = "navigate"
 
-module Toast = {
-  type children = {children: React.element}
-
-  module Outer = {
-    @module("#/components/Toast") external make: React.component<children> = "Outer"
-  }
-
-  module Icon = {
-    type props = {children?: React.element}
-    @module("#/components/Toast") external make: React.component<props> = "Icon"
-  }
-
-  module Text = {
-    @module("#/components/Toast") external make: React.component<children> = "Text"
-  }
-
-  module Action = {
-    type props = {label: string, onPress: unit => unit, children: React.element}
-    @module("#/components/Toast") external make: React.component<props> = "Action"
-  }
-
-  type options = {@as("type") kind: [#success]}
-  @module("#/components/Toast") external show: (React.element, options) => unit = "show"
-}
-
 let showConfirmation = (postCount, replyTo, postUri, currentAccount, navigation, i18n) =>
-  Toast.show(
-    <Toast.Outer>
-      <Toast.Icon />
-      <Toast.Text>
+  RescriptUi.Toast.show(
+    <RescriptUi.Toast.Outer>
+      <RescriptUi.Toast.Icon />
+      <RescriptUi.Toast.Text>
         {React.string(
           if postCount > 1 {
             i18n->Lingui.translate(Lingui.msg({message: "Your posts were sent"}))
@@ -142,10 +117,10 @@ let showConfirmation = (postCount, replyTo, postUri, currentAccount, navigation,
             i18n->Lingui.translate(Lingui.msg({message: "Your post was sent"}))
           },
         )}
-      </Toast.Text>
+      </RescriptUi.Toast.Text>
       {switch postUri {
       | Some(uri) if V.isTruthy(uri) =>
-        <Toast.Action
+        <RescriptUi.Toast.Action
           label={i18n->Lingui.translate(Lingui.msg({message: "View post"}))}
           onPress={() => {
             let atUri = RescriptAtproto.AtUri.make(uri)
@@ -169,10 +144,10 @@ let showConfirmation = (postCount, replyTo, postUri, currentAccount, navigation,
               message: "View",
             }),
           )}
-        </Toast.Action>
+        </RescriptUi.Toast.Action>
       | _ => React.null
       }}
-    </Toast.Outer>,
+    </RescriptUi.Toast.Outer>,
     {kind: #success},
   )
 
