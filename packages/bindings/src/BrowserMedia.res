@@ -76,3 +76,14 @@ external addWindowListener: (string, unit => unit, bool) => unit = "addEventList
 external removeWindowListener: (string, unit => unit, bool) => unit = "removeEventListener"
 
 @val @scope("window") external scrollTo: (float, float) => unit = "scrollTo"
+
+type downloadAnchor
+@val @scope("document") external createAnchor: [#a] => downloadAnchor = "createElement"
+@send external setAnchorAttribute: (downloadAnchor, string, string) => unit = "setAttribute"
+@send external clickAnchor: downloadAnchor => unit = "click"
+
+type clipboardItem
+@new external makeClipboardItem: dict<Nullable.t<blob>> => clipboardItem = "ClipboardItem"
+
+@val @scope(("navigator", "clipboard"))
+external writeClipboard: array<clipboardItem> => promise<unit> = "write"

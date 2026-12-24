@@ -10,7 +10,9 @@ external loadModule: @as("react-native-view-shot") _ => promise<
   React.dynamicallyImportedModule<props>,
 > = "import"
 
-@get external captureMethod: instance => option<unit => promise<string>> = "capture"
+@get @return(nullable)
+external captureMethod: instance => option<unit => promise<string>> = "capture"
+
 @send external capture: instance => promise<string> = "capture"
 
 type captureProps = {ref: ReactRef.t<instance>, children: React.element}
@@ -33,3 +35,6 @@ external captureRef: (React.ref<Nullable.t<NativeView.node>>, pngOptions) => pro
   "captureRef"
 
 @module("react-native-view-shot") external releaseCapture: string => unit = "releaseCapture"
+
+@val @scope("Reflect")
+external callCapture: (unit => promise<string>, instance, array<unit>) => promise<string> = "apply"

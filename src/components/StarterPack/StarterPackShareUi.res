@@ -34,3 +34,17 @@ module ButtonIcon = {
 
 @module("#/lib/media/save-image")
 external useSaveImageToMediaLibrary: unit => string => promise<unit> = "useSaveImageToMediaLibrary"
+
+// Retain the raw native error argument rather than normalizing it to exn.
+@module("./qrCodeNativeSave")
+external saveNativeQrCode: (
+  string,
+  unit => unit,
+  Bindings.JsPromise.reason => unit,
+  unit => unit,
+) => promise<unit> = "saveNativeQrCode"
+
+type nativeLogDetails = {error: Bindings.JsPromise.reason}
+
+@module("#/logger") @scope("logger")
+external logSaveError: (string, nativeLogDetails) => unit = "error"
