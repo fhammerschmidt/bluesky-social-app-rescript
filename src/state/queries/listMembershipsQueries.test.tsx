@@ -27,7 +27,7 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
   usePdsClient: () => ({create: mockCreate, delete: mockDelete}),
 }))
-jest.mock('#/state/queries/actor-starter-packs', () => ({
+jest.mock('#/state/queries/actorStarterPacksQueries', () => ({
   RQKEY_WITH_MEMBERSHIP: (did: string) => [
     'actor-starter-packs-with-membership',
     did,

@@ -1,6 +1,6 @@
 import {type Client} from '@atproto/lex'
 
-import {createStarterPackList} from '#/lib/generate-starterpack'
+import {createStarterPackList} from '#/lib/generateStarterPack'
 import {type com} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 

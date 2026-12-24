@@ -1,9 +1,7 @@
 type profile = Bindings.ProfileModeration.view
 type starterPack = RescriptAtproto.StarterPackView.t<profile>
-type member
-type page
-@get external pageMembers: page => array<member> = "starterPacksWithMembership"
-@get external memberPack: member => starterPack = "starterPack"
+type member = ActorStarterPacksQueries.membershipEntry
+type page = ActorStarterPacksQueries.membershipPage
 external memberFields: member => dict<unknown> = "%identity"
 external memberFromFields: dict<unknown> => member = "%identity"
 external pageFields: page => dict<unknown> = "%identity"
@@ -13,45 +11,44 @@ external listFields: RescriptAtproto.Graph.listView => dict<unknown> = "%identit
 external dataFields: Bindings.ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
 external dataFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<page> = "%identity"
 
-@module("#/state/queries/actor-starter-packs")
-external starterMembershipKey: string => array<string> = "RQKEY_WITH_MEMBERSHIP"
-
 let updateStarterMembership = (queryClient, actorDid, listUri, update) => {
   queryClient
-  ->Bindings.ReactQuery.updateQueryData(starterMembershipKey(actorDid), old =>
-    switch old {
-    | Nullable.Value(data) =>
-      Nullable.make(
-        dataFromFields(
-          dict{
-            ...dataFields(data),
-            "pages": Bindings.JsValue.toUnknown(
-              data.pages->Array.map(page =>
-                pageFromFields(
-                  dict{
-                    ...pageFields(page),
-                    "starterPacksWithMembership": Bindings.JsValue.toUnknown(
-                      pageMembers(page)->Array.map(
-                        member => {
-                          let pack = memberPack(member)
-                          switch RescriptAtproto.StarterPackView.listView(pack) {
-                          | Nullable.Value(list)
-                            if RescriptAtproto.Graph.listUri(list) == listUri =>
-                            update(member, pack, list)
-                          | _ => member
-                          }
-                        },
+  ->Bindings.ReactQuery.updateQueryData(
+    ActorStarterPacksQueries.\"RQKEY_WITH_MEMBERSHIP"(Some(actorDid)),
+    old =>
+      switch old {
+      | Nullable.Value(data) =>
+        Nullable.make(
+          dataFromFields(
+            dict{
+              ...dataFields(data),
+              "pages": Bindings.JsValue.toUnknown(
+                data.pages->Array.map(page =>
+                  pageFromFields(
+                    dict{
+                      ...pageFields(page),
+                      "starterPacksWithMembership": Bindings.JsValue.toUnknown(
+                        page.starterPacksWithMembership->Array.map(
+                          member => {
+                            let pack = member.starterPack
+                            switch RescriptAtproto.StarterPackView.listView(pack) {
+                            | Nullable.Value(list)
+                              if RescriptAtproto.Graph.listUri(list) == listUri =>
+                              update(member, pack, list)
+                            | _ => member
+                            }
+                          },
+                        ),
                       ),
-                    ),
-                  },
-                )
+                    },
+                  )
+                ),
               ),
-            ),
-          },
-        ),
-      )
-    | _ => old
-    }
+            },
+          ),
+        )
+      | _ => old
+      },
   )
   ->ignore
 }

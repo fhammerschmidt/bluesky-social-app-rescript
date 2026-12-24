@@ -10,13 +10,13 @@ import {
 import chunk from 'lodash.chunk'
 
 import {until} from '#/lib/async/until'
-import {createStarterPackList} from '#/lib/generate-starterpack'
+import {createStarterPackList} from '#/lib/generateStarterPack'
 import {
   createStarterPackUri,
   httpStarterPackUriToAtUri,
   parseStarterPackUri,
 } from '#/lib/strings/starterPack'
-import {invalidateActorStarterPacksQuery} from '#/state/queries/actor-starter-packs'
+import {invalidateActorStarterPacksQuery} from '#/state/queries/actorStarterPacksQueries'
 import {STALE} from '#/state/queries/index'
 import {invalidateListMembersQuery} from '#/state/queries/listMembersQueries'
 import {useAppviewClient, usePdsClient} from '#/state/session'

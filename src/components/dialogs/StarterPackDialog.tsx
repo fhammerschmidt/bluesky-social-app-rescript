@@ -7,7 +7,7 @@ import {useRequireEmailVerification} from '#/lib/hooks/useRequireEmailVerificati
 import {type NavigationProp} from '#/lib/routes/types'
 import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {useActorStarterPacksWithMembershipsQuery} from '#/state/queries/actor-starter-packs'
+import {useActorStarterPacksWithMembershipsQuery} from '#/state/queries/actorStarterPacksQueries'
 import {
   useListMembershipAddMutation,
   useListMembershipRemoveMutation,

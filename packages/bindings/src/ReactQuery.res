@@ -38,9 +38,9 @@ type callbackMutationResult<'variables> = {
   isPending: bool,
 }
 
-type stringKeyOptions = {queryKey: array<string>}
-@send external resetQueries: (client, stringKeyOptions) => promise<unit> = "resetQueries"
-@send external invalidateQueries: (client, stringKeyOptions) => promise<unit> = "invalidateQueries"
+type keyOptions<'key> = {queryKey: 'key}
+@send external resetQueries: (client, keyOptions<'key>) => promise<unit> = "resetQueries"
+@send external invalidateQueries: (client, keyOptions<'key>) => promise<unit> = "invalidateQueries"
 
 type nullableQueryOptions<'data> = {
   queryKey: array<string>,
@@ -155,7 +155,7 @@ external useSettledAction: settledActionOptions<'result> => fullMutationResult<'
 external setStructuredQueryData: (client, queryKey, 'data) => Nullable.t<'data> = "setQueryData"
 
 @module("@tanstack/react-query")
-external useIsFetching: stringKeyOptions => int = "useIsFetching"
+external useIsFetching: keyOptions<'key> => int = "useIsFetching"
 
 // Query descriptors can include structured objects, not just string arrays.
 @send external resetQueriesKey: (client, findOptions) => promise<unit> = "resetQueries"
@@ -281,7 +281,7 @@ external useOptimisticMutation: optimisticMutationOptions<
   'context,
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
-@send external cancelQueries: (client, stringKeyOptions) => promise<unit> = "cancelQueries"
+@send external cancelQueries: (client, keyOptions<'key>) => promise<unit> = "cancelQueries"
 @send external getQueryData: (client, array<string>) => Nullable.t<'result> = "getQueryData"
 
 @send
@@ -309,7 +309,7 @@ external useSuccessMutation: successMutationOptions<'variables, 'result> => vari
 > = "useMutation"
 
 @send
-external getQueriesData: (client, stringKeyOptions) => array<(queryKey, Nullable.t<'result>)> =
+external getQueriesData: (client, keyOptions<'key>) => array<(queryKey, Nullable.t<'result>)> =
   "getQueriesData"
 
 type successErrorMutationOptions<'variables, 'result> = {
@@ -322,4 +322,18 @@ type successErrorMutationOptions<'variables, 'result> = {
 external useSuccessErrorMutation: successErrorMutationOptions<
   'variables,
   'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+// Native TanStack Query waits for the Promise returned by onSuccess.
+type asyncSuccessErrorMutationOptions<'variables, 'result, 'error> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => promise<unit>,
+  onError: 'error => unit,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
+  'variables,
+  'result,
+  'error,
 > => variableMutationResult<'variables, 'result> = "useMutation"
