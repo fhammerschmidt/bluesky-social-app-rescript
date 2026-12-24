@@ -77,8 +77,8 @@ jest.mock('#/components/icons/SvgIconEnvelope', () => ({
 jest.mock('#/components/icons/SvgIconMessage', () => ({
   Message_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/dialogs/NotificationSettingsDialog', () => ({
-  NotificationSettingsDialog: (props: DialogProps) => {
+jest.mock('#/components/dialogs/NotificationSettingsDialog', () => {
+  const make = (props: DialogProps) => {
     mockDialog(props)
     return (
       <MockView>
@@ -86,8 +86,9 @@ jest.mock('#/components/dialogs/NotificationSettingsDialog', () => ({
         <MockText>{props.subtitleText}</MockText>
       </MockView>
     )
-  },
-}))
+  }
+  return {make, NotificationSettingsDialog: make}
+})
 jest.mock('#/components/forms/Toggle', () => ({
   Group: (props: GroupProps) => {
     mockGroup(props)
