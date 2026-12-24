@@ -1,7 +1,16 @@
 module Style = Bindings.NativeStyle
 
 type profile = {createdAt: Nullable.t<string>}
-type enabledProps = {currentProfile: profile, geolocation: InternationalTelephoneCodes.location}
+type featureGates
+@get external liveNowBetaDisable: featureGates => string = "LiveNowBetaDisable"
+@send external featureEnabled: (featureGates, string) => bool = "enabled"
+
+type enabledProps = {
+  currentProfile: profile,
+  geolocation: InternationalTelephoneCodes.location,
+  features: featureGates,
+}
+
 @module("#/env") external isE2e: bool = "IS_E2E"
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -152,3 +161,68 @@ type groupAction = {pushToNewGroupChat: bool}
 @module("#/lib/routes/navigation")
 external groupChatAction: groupAction => Bindings.ReactNavigation.action =
   "getMessagesNavigationAction"
+
+let marketingHeader = () => Style.Array([
+  RescriptUi.alignCenter,
+  RescriptUi.overflowHidden,
+  Style.Object(
+    dict{
+      "gap": Bindings.JsValue.toUnknown(16.),
+      "paddingTop": Bindings.JsValue.toUnknown(isWeb ? 24. : 40.),
+      "borderTopLeftRadius": Bindings.JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
+      "borderTopRightRadius": Bindings.JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
+    },
+  ),
+])
+
+let previewContainer = () => Style.Array([
+  RescriptUi.relative,
+  RescriptUi.wFull,
+  Style.Object(
+    dict{
+      "paddingTop": Bindings.JsValue.toUnknown(8.),
+      "paddingHorizontal": Bindings.JsValue.toUnknown(32.),
+      "paddingBottom": Bindings.JsValue.toUnknown(32.),
+    },
+  ),
+])
+
+let previewFrame = (aspectRatio, shadow) => Style.Array([
+  Style.Object(
+    dict{
+      "borderRadius": Bindings.JsValue.toUnknown(24.),
+      "aspectRatio": Bindings.JsValue.toUnknown(aspectRatio),
+    },
+  ),
+  shadow,
+])
+
+let previewAssetStyle = aspectRatio => Style.Array([
+  RescriptUi.wFull,
+  Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(aspectRatio)}),
+])
+
+let webShadow = color => Style.Array([
+  Style.Object(dict{"boxShadow": Bindings.JsValue.toUnknown(`0px 10px 15px -3px ${color}`)}),
+])
+
+let nativeShadow = (t: RescriptUi.theme, color) => Style.Array([
+  Style.Object(RescriptUi.shadowMd(t.atoms)),
+  switch color {
+  | Some(color) =>
+    Style.Object(
+      dict{
+        "shadowColor": Bindings.JsValue.toUnknown(color),
+        "shadowOpacity": Bindings.JsValue.toUnknown(0.2),
+        "shadowOffset": Bindings.JsValue.toUnknown({"width": 0., "height": 10.}),
+      },
+    )
+  | None =>
+    Style.Object(
+      dict{
+        "shadowOpacity": Bindings.JsValue.toUnknown(0.2),
+        "shadowOffset": Bindings.JsValue.toUnknown({"width": 0., "height": 10.}),
+      },
+    )
+  },
+])
