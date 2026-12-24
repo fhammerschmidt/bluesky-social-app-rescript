@@ -40,7 +40,7 @@ import {
   constructFullPhoneNumber,
   getCountryCodeFromPastedNumber,
   processPhoneNumber,
-} from '../phone-number'
+} from '../phoneNumber'
 import {type Action, type State, useOnPressBackButton} from '../state'
 
 export function PhoneInput({

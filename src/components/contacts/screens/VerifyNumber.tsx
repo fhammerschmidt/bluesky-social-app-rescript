@@ -24,7 +24,7 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 import {OTPInput} from '../components/OTPInput'
-import {constructFullPhoneNumber, prettyPhoneNumber} from '../phone-number'
+import {constructFullPhoneNumber, prettyPhoneNumber} from '../phoneNumber'
 import {type Action, type State, useOnPressBackButton} from '../state'
 
 export function VerifyNumber({
