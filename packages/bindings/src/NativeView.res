@@ -216,3 +216,16 @@ module LayoutScroll = {
 
   @module("react-native") external make: React.component<props> = "ScrollView"
 }
+
+module RadioGroup = {
+  type props = {
+    accessibilityRole: [#radiogroup],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    collapsable: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

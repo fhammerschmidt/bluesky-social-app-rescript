@@ -273,3 +273,6 @@ module EllipsizedText = {
 
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
+
+@module("#/alf") @scope("atoms") external pSm: Style.t = "p_sm"
+@get external contrast800: palette => string = "contrast_800"

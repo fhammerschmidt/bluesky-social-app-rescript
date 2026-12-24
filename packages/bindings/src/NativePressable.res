@@ -153,3 +153,23 @@ module Pressed = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module Radio = {
+  type state = {selected: bool, checked: bool}
+
+  type props = {
+    key?: string,
+    testID: string,
+    accessibilityRole: [#radio],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityState: state,
+    @as("aria-checked") ariaChecked: bool,
+    hitSlop: float,
+    onPress: unit => unit,
+    style: pressedState => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
