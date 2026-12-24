@@ -7,3 +7,7 @@ type listMemberSubject
 @get external listItemUri: listItemView => string = "uri"
 @get external listItemSubject: listItemView => listMemberSubject = "subject"
 @get external subjectDid: listMemberSubject => string = "did"
+
+type listCreator
+@get external listCreator: listView => listCreator = "creator"
+@get external creatorDid: listCreator => string = "did"

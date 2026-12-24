@@ -153,3 +153,6 @@ external setStructuredQueryData: (client, queryKey, 'data) => Nullable.t<'data> 
 
 @module("@tanstack/react-query")
 external useIsFetching: stringKeyOptions => int = "useIsFetching"
+
+// Query descriptors can include structured objects, not just string arrays.
+@send external resetQueriesKey: (client, findOptions) => promise<unit> = "resetQueries"

@@ -680,11 +680,6 @@
       "count": 1
     }
   },
-  "src/screens/ProfileList/FeedSection.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/screens/ProfileList/components/SubscribeMenu.tsx": {
     "typescript/no-misused-promises": {
       "count": 2
