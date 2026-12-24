@@ -147,3 +147,6 @@ type fullMutationResult<'result>
 @module("@tanstack/react-query")
 external useSettledAction: settledActionOptions<'result> => fullMutationResult<'result> =
   "useMutation"
+
+@send
+external setStructuredQueryData: (client, queryKey, 'data) => Nullable.t<'data> = "setQueryData"

@@ -1,11 +1,6 @@
-import {type BlobRef, getBlobCidString, type l} from '@atproto/lex'
-import {
-  AtUri,
-  type DidString,
-  toDatetimeString,
-  type UriString,
-} from '@atproto/syntax'
-import {useQuery, useQueryClient} from '@tanstack/react-query'
+import {type BlobRef} from '@atproto/lex'
+import {AtUri, type DidString} from '@atproto/syntax'
+import {useQuery} from '@tanstack/react-query'
 
 import {uploadBlob} from '#/lib/api'
 import {LINK_FAVICON_PROXY} from '#/lib/constants'
@@ -13,48 +8,22 @@ import {blobToDataUri} from '#/lib/media/util'
 import {isNetworkError} from '#/lib/strings/errors'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {STALE} from '#/state/queries'
-import {createQueryKey} from '#/state/queries/util'
 import {usePdsClient} from '#/state/session'
-import {useAgeAssurance} from '#/ageAssurance'
 import {app} from '#/lexicons'
-import {type ProfileLink} from './profileLinkTypes'
 import {
-  filterModeratedLinkViews,
-  linksFromProfileView,
-  linksFromRecords,
-} from './record'
+  ownProfileLinksQueryKey,
+  type StrongRef,
+  useWriteProfileLinksCore,
+} from './profileLinksState'
+import {type ProfileLink} from './profileLinkTypes'
+import {linksFromRecords} from './record'
 
-/**
- * Someone's links from their profile view, minus any that labels hide for
- * this viewer. Empty until moderation settings load, so a hidden link never
- * flashes in.
- */
-export function useProfileViewLinks(
-  profile: app.bsky.actor.defs.ProfileViewDetailed,
-): ProfileLink[] {
-  const moderationOpts = useModerationOpts()
-  if (!moderationOpts) return []
-  return linksFromProfileView(
-    filterModeratedLinkViews(profile.links, moderationOpts),
-  )
-}
-
-/**
- * Whether the current account can add or edit its links. Age-restricted
- * accounts, like those in Safe mode, still see links but can't add them.
- */
-export function useCanEditProfileLinks() {
-  const aa = useAgeAssurance()
-  return !aa.flags.isAgeRestricted
-}
-
-type StrongRef = {uri: l.AtUriString; cid: l.CidString}
-
-const ownProfileLinksQueryKeyRoot = 'ownProfileLinks'
-const ownProfileLinksQueryKey = (did: string) =>
-  createQueryKey(ownProfileLinksQueryKeyRoot, {did})
+export {
+  useCanEditProfileLinks,
+  useProfileViewLinks,
+  useSetOwnProfileLinksCache,
+} from './profileLinksState'
 
 /**
  * The owner's links read from their own repo, for editing. Profile views only
@@ -98,97 +67,28 @@ export function useOwnProfileLinksQuery(did: DidString, {enabled = true} = {}) {
   })
 }
 
-function sameIcon(a: BlobRef | undefined, b: BlobRef | undefined) {
-  return (a && getBlobCidString(a)) === (b && getBlobCidString(b))
-}
-
-/**
- * Writes link records so they match `links`: unchanged links keep their
- * record, edited ones are rewritten in place, and new ones are created.
- * Resolves to refs for the profile's `links` field, plus a cleanup that
- * deletes the records of removed links. Run the cleanup after the profile
- * stops pointing at them.
- */
+// Retain the native catch until arbitrary JS rejection identity is available
+// through the compiler's exception boundary. The ReScript core creates this
+// cleanup after writing records, without inserting a Promise hop.
 export function useWriteProfileLinks() {
-  const pdsClient = usePdsClient()
-  return async (
-    did: DidString,
-    links: ProfileLink[],
-    existing: ProfileLink[],
-  ): Promise<{refs: StrongRef[]; deleteRemoved: () => Promise<void>}> => {
-    const existingByUri = new Map(
-      existing.flatMap(link => (link.uri ? [[link.uri, link]] : [])),
-    )
-    const refs = await Promise.all(
-      links.map(async (link): Promise<StrongRef> => {
-        const before = link.uri ? existingByUri.get(link.uri) : undefined
-        if (
-          before?.uri &&
-          before.cid &&
-          before.url === link.url &&
-          before.title === link.title &&
-          sameIcon(before.icon, link.icon)
-        ) {
-          return {
-            uri: before.uri as l.AtUriString,
-            cid: before.cid,
-          }
-        }
-        const record = {
-          url: link.url as UriString,
-          title: link.title,
-          icon: link.icon,
-          createdAt: toDatetimeString(new Date()),
-        }
-        const res = before?.uri
-          ? await pdsClient.put(app.bsky.actor.link, record, {
-              repo: did,
-              rkey: new AtUri(before.uri).rkey,
-            })
-          : await pdsClient.create(app.bsky.actor.link, record, {repo: did})
-        return {uri: res.uri, cid: res.cid}
-      }),
-    )
-    const kept = new Set(refs.map(ref => ref.uri as string))
-    const removed = existing.filter(link => link.uri && !kept.has(link.uri))
-    /*
-     * A record left behind isn't shown, since the profile no longer points at
-     * it, so a failed delete doesn't fail the save.
-     */
-    const deleteRemoved = async () => {
-      try {
-        await Promise.all(
-          removed.map(link =>
-            pdsClient.delete(app.bsky.actor.link, {
-              repo: did,
-              rkey: new AtUri(link.uri!).rkey,
-            }),
-          ),
-        )
-      } catch (e) {
-        if (!isNetworkError(e)) {
-          logger.error('Failed to delete profile link records', {
-            safeMessage: e,
-          })
-        }
+  return useWriteProfileLinksCore((pdsClient, did, removed) => async () => {
+    try {
+      await Promise.all(
+        removed.map(link =>
+          pdsClient.delete(app.bsky.actor.link, {
+            repo: did,
+            rkey: new AtUri(link.uri!).rkey,
+          }),
+        ),
+      )
+    } catch (e) {
+      if (!isNetworkError(e)) {
+        logger.error('Failed to delete profile link records', {
+          safeMessage: e,
+        })
       }
     }
-    return {refs, deleteRemoved}
-  }
-}
-
-/**
- * Keeps the owner's editor in step after a save, so reopening it doesn't show
- * the old links while the query refetches.
- */
-export function useSetOwnProfileLinksCache() {
-  const queryClient = useQueryClient()
-  return (did: string, links: ProfileLink[], refs: StrongRef[]) => {
-    queryClient.setQueryData<ProfileLink[]>(
-      ownProfileLinksQueryKey(did),
-      links.map((link, i) => ({...link, uri: refs[i].uri, cid: refs[i].cid})),
-    )
-  }
+  })
 }
 
 const FAVICON_TIMEOUT = 8e3
