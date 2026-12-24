@@ -337,3 +337,6 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
   'result,
   'error,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+@get @return(nullable) external fullData: fullQueryResult<'result> => option<'result> = "data"
+@get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
