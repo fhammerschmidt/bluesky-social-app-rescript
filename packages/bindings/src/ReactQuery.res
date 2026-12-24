@@ -105,6 +105,9 @@ type variableMutationResult<'variables, 'result> = {
   mutate: 'variables => unit,
   mutateAsync: 'variables => promise<'result>,
   variables: Nullable.t<'variables>,
+  isPending: bool,
+  isError: bool,
+  error: Nullable.t<unknown>,
 }
 
 @module("@tanstack/react-query")
@@ -224,3 +227,66 @@ type staleQueryOptions<'key, 'result> = {
 
 @module("@tanstack/react-query")
 external useStaleQuery: staleQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
+
+type enabledStaleQueryOptions<'key, 'result> = {
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+  enabled: bool,
+}
+
+type observedQueryResult<'result> = {
+  data: Nullable.t<'result>,
+  error: Nullable.t<unknown>,
+  isFetching: bool,
+  isFetched: bool,
+  isError: bool,
+  refetch: unit => promise<unknown>,
+}
+
+@module("@tanstack/react-query")
+external useEnabledStaleQuery: enabledStaleQueryOptions<'key, 'result> => observedQueryResult<
+  'result,
+> = "useQuery"
+
+type optimisticMutationOptions<'variables, 'result, 'context> = {
+  mutationFn: 'variables => promise<'result>,
+  onMutate: 'variables => promise<'context>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: (JsPromise.reason, 'variables, Nullable.t<'context>) => unit,
+  onSettled: Nullable.t<'result> => unit,
+}
+
+@module("@tanstack/react-query")
+external useOptimisticMutation: optimisticMutationOptions<
+  'variables,
+  'result,
+  'context,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+@send external cancelQueries: (client, stringKeyOptions) => promise<unit> = "cancelQueries"
+@send external getQueryData: (client, array<string>) => Nullable.t<'result> = "getQueryData"
+
+@send
+external updateQueryData: (
+  client,
+  array<string>,
+  Nullable.t<'result> => Nullable.t<'result>,
+) => Nullable.t<'result> = "setQueryData"
+
+type refetchTypeOptions = {queryKey: array<string>, refetchType: [#none | #active]}
+
+@send
+external invalidateWithRefetchType: (client, refetchTypeOptions) => promise<unit> =
+  "invalidateQueries"
+
+type successMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useSuccessMutation: successMutationOptions<'variables, 'result> => variableMutationResult<
+  'variables,
+  'result,
+> = "useMutation"

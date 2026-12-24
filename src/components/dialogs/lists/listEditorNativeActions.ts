@@ -6,7 +6,7 @@ import {type ImageMeta} from '#/state/gallery'
 import {
   type useListCreateMutation,
   type useListMetadataMutation,
-} from '#/state/queries/list'
+} from '#/state/queries/listQueries'
 import {type useAppviewClient} from '#/state/session'
 import {type DialogControlProps} from '#/components/Dialog'
 import * as Toast from '#/components/Toast'

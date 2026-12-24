@@ -5,13 +5,13 @@ import {act, renderHook} from '@testing-library/react-native'
 import {until} from '#/lib/async/until'
 import {useAppviewClient, usePdsClient} from '#/state/session'
 import {type app} from '#/lexicons'
-import {RQKEY, useReferenceListOptOutMutation} from '../list'
+import {RQKEY, useReferenceListOptOutMutation} from '../listQueries'
 
 jest.mock('#/lib/async/until', () => ({until: jest.fn()}))
 jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
 jest.mock('../feedQueries', () => ({FEED_INFO_RQKEY_ROOT: 'feed-info'}))
-jest.mock('../my-lists', () => ({invalidate: jest.fn()}))
-jest.mock('../profile-lists', () => ({RQKEY: jest.fn()}))
+jest.mock('../myListsQueries', () => ({invalidate: jest.fn()}))
+jest.mock('../profileListsQueries', () => ({RQKEY: jest.fn()}))
 jest.mock('#/state/session', () => ({
   useAppviewClient: jest.fn(),
   usePdsClient: jest.fn(),

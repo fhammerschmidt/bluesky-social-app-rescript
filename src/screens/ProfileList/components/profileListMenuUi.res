@@ -1,15 +1,7 @@
 module Style = Bindings.NativeStyle
 
 type mutation<'a> = {mutateAsync: 'a => promise<unknown>, isPending: bool}
-type muteArgs = {uri: string, mute: bool}
-type blockArgs = {uri: string, block: bool}
 type newSavedFeed = RescriptAtproto.SavedFeed.input
-
-@module("#/state/queries/list")
-external useListMuteMutation: unit => mutation<muteArgs> = "useListMuteMutation"
-
-@module("#/state/queries/list")
-external useListBlockMutation: unit => mutation<blockArgs> = "useListBlockMutation"
 
 @module("#/state/queries/preferences")
 external useAddSavedFeedsMutation: unit => mutation<array<newSavedFeed>> =
@@ -43,7 +35,7 @@ type logError = {message: unknown}
 
 @module("./listSubscriptionNativeActions")
 external listModerationAction: (
-  unit => promise<unknown>,
+  unit => promise<'result>,
   unit => unit,
   unknown => unit,
 ) => promise<unit> = "listModerationAction"
@@ -123,11 +115,6 @@ module Prompt = {
   @module("#/components/Prompt") external make: React.component<props> = "Basic"
 }
 
-type deleteArgs = {uri: string}
-
-@module("#/state/queries/list")
-external useListDeleteMutation: unit => mutation<deleteArgs> = "useListDeleteMutation"
-
 @module("#/state/queries/preferences")
 external useRemoveFeedMutation: unit => mutation<RescriptAtproto.SavedFeed.t> =
   "useRemoveFeedMutation"
@@ -141,19 +128,6 @@ external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMet
 
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"
-
-type optOutOptions = {
-  list: RescriptAtproto.Graph.listView,
-  onSuccess: optOutAction => unit,
-  onError: unknown => unit,
-}
-
-type optOutArgs = {referenceListOptOut: Nullable.t<string>}
-type optOutResult = {mutate: optOutArgs => unknown, isPending: bool}
-
-@module("#/state/queries/list")
-external useReferenceListOptOutMutation: optOutOptions => optOutResult =
-  "useReferenceListOptOutMutation"
 
 module ReportDialog = {
   type props = {control: BadgeUi.dialogControl, showSuccessToast: bool, subject: dict<unknown>}

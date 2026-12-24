@@ -141,7 +141,7 @@ jest.mock('#/logger', () => ({
     error: (message: string, context: unknown) => mockError(message, context),
   },
 }))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   useListMuteMutation: () => ({
     mutateAsync: mockMute,
     isPending: mockPending === 'mute',

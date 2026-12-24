@@ -9,7 +9,7 @@ import {useQueryClient} from '@tanstack/react-query'
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {STALE} from '#/state/queries'
-import {useMyListsQuery} from '#/state/queries/my-lists'
+import {useMyListsQuery} from '#/state/queries/myListsQueries'
 import {useGetPost} from '#/state/queries/post'
 import {
   createPostgateQueryKey,

@@ -1,7 +1,7 @@
 import {type JSX} from 'react'
 import {type StyleProp, type ViewStyle} from 'react-native'
 
-import {type MyListsFilter} from '#/state/queries/my-lists'
+import {type MyListsFilter} from '#/state/queries/myListsQueries'
 import {type app} from '#/lexicons'
 
 export declare function MyLists(props: {

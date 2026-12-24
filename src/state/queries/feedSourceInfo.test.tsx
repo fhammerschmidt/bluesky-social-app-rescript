@@ -26,7 +26,7 @@ jest.mock('#/state/preferences/moderation-opts', () => ({
 jest.mock('#/state/queries/resolve-uri', () => ({
   precacheResolvedUri: (...args: unknown[]) => mockPrecache(...args),
 }))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   RQKEY: (uri: string) => ['list', uri],
 }))
 jest.mock('#/state/queries/util', () => ({createQueryKey: jest.fn()}))

@@ -36,3 +36,5 @@ external all3OptionalNullable: (
 ) => promise<(Nullable.t<'a>, Nullable.t<'b>, Nullable.t<'c>)> = "all"
 
 @val @scope("Promise") external allSettled: array<promise<'a>> => promise<unknown> = "allSettled"
+
+@send external thenMap: (promise<'a>, 'a => 'b) => promise<'b> = "then"

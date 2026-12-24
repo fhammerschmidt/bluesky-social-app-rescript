@@ -1,7 +1,6 @@
 module Style = Bindings.NativeStyle
 
 @module("#/lib/hooks/useGoBack") external useGoBack: unit => unit => unit = "useGoBack"
-@module("#/state/queries/list") external listQueryRoot: string = "RQKEY_ROOT"
 
 @get
 external savedFeeds: ProfileListScreenUi.preferences => array<RescriptAtproto.SavedFeed.t> =
@@ -11,8 +10,8 @@ type unsubscribeArgs = {
   setProcessing: bool => unit,
   isMuted: unit => bool,
   isBlocked: unit => bool,
-  unmute: unit => promise<unknown>,
-  unblock: unit => promise<unknown>,
+  unmute: unit => promise<unit>,
+  unblock: unit => promise<unit>,
   unmuteFailure: unknown => unit,
   unblockFailure: unknown => unit,
   success: unit => unit,

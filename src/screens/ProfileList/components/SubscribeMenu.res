@@ -8,8 +8,8 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
   let ax = PostUi.useAnalytics()
   let subscribeMutePromptControl = DraftUi.usePromptControl()
   let subscribeBlockPromptControl = DraftUi.usePromptControl()
-  let {mutateAsync: muteList, isPending: isMutePending} = ProfileListMenuUi.useListMuteMutation()
-  let {mutateAsync: blockList, isPending: isBlockPending} = ProfileListMenuUi.useListBlockMutation()
+  let {mutateAsync: muteList, isPending: isMutePending} = ListQueries.useListMuteMutation()
+  let {mutateAsync: blockList, isPending: isBlockPending} = ListQueries.useListBlockMutation()
   let isPending = isMutePending || isBlockPending
   let uri = list->RescriptAtproto.Graph.listUri
   let failure = _ =>

@@ -56,7 +56,7 @@ jest.mock('#/state/queries/post-feed', () => ({RQKEY_ROOT: 'post-feed'}))
 jest.mock('#/state/queries/profile-feedgens', () => ({
   RQKEY_ROOT: 'profile-feedgens',
 }))
-jest.mock('#/state/queries/profile-lists', () => ({
+jest.mock('#/state/queries/profileListsQueries', () => ({
   RQKEY_ROOT: 'profile-lists',
 }))
 jest.mock('@tanstack/react-query', () => ({

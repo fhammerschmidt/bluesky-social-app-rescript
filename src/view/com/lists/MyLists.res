@@ -41,7 +41,9 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
   let l = Lingui.useLingui().translate
   let moderationOpts = PostUi.useModerationOpts()
   let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
-  let {data, isFetching, isFetched, isError, error, refetch} = MyListsUi.useMyListsQuery(filter)
+  let {data, isFetching, isFetched, isError, error, refetch} = MyListsQueries.useMyListsQuery(
+    filter :> string,
+  )
   let isEmpty =
     !isFetching &&
     switch data {

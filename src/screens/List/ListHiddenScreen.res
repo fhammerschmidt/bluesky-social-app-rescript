@@ -37,8 +37,8 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
   let queryClient = Bindings.ReactQuery.useQueryClient()
   let isModList = Graph.listPurpose(list) == "app.bsky.graph.defs#modlist"
   let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
-  let listBlockMutation = ProfileListMenuUi.useListBlockMutation()
-  let listMuteMutation = ProfileListMenuUi.useListMuteMutation()
+  let listBlockMutation = ListQueries.useListBlockMutation()
+  let listMuteMutation = ListQueries.useListMuteMutation()
   let {mutateAsync: removeSavedFeed} = ProfileListMenuUi.useRemoveFeedMutation()
   let {setIsContentVisible} = LiveViewerUi.Hider.useHider()
   let savedFeedConfig =
@@ -70,7 +70,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
       },
       success: () => {
         queryClient
-        ->Bindings.ReactQuery.invalidateQueries({queryKey: [ListHiddenScreenUi.listQueryRoot]})
+        ->Bindings.ReactQuery.invalidateQueries({queryKey: [ListQueryKeys.root]})
         ->ignore
         ProfileListMenuUi.showToast(l(Lingui.msgTag`Unsubscribed from list`))
       },

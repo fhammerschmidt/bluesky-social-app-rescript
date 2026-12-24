@@ -892,16 +892,6 @@
       "count": 1
     }
   },
-  "src/state/queries/list.ts": {
-    "typescript/no-floating-promises": {
-      "count": 7
-    }
-  },
-  "src/state/queries/my-lists.ts": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "src/state/queries/notifications/unread.tsx": {
     "typescript/no-floating-promises": {
       "count": 2

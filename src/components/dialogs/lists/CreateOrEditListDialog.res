@@ -60,13 +60,13 @@ module DialogInner = {
       error: createListError,
       isError: isCreateListError,
       isPending: isCreatingList,
-    } = CreateOrEditListUi.useListCreateMutation()
+    } = ListQueries.useListCreateMutation()
     let {
       mutateAsync: updateListMutation,
       error: updateListError,
       isError: isUpdateListError,
       isPending: isUpdatingList,
-    } = CreateOrEditListUi.useListMetadataMutation()
+    } = ListQueries.useListMetadataMutation()
     let (imageError, setImageError) = Bindings.ReactState.useStringState("")
     let (displayNameTooShort, setDisplayNameTooShort) = Bindings.ReactState.useBoolState(false)
     let initialDisplayName = initialString(

@@ -2,17 +2,6 @@ module Style = Bindings.NativeStyle
 
 type filter = [#all | #curate | #mod | #"all-including-subscribed"]
 
-type result = {
-  data: Nullable.t<array<RescriptAtproto.Graph.listView>>,
-  isFetching: bool,
-  isFetched: bool,
-  isError: bool,
-  error: Nullable.t<unknown>,
-  refetch: unit => promise<unknown>,
-}
-
-@module("#/state/queries/my-lists") external useMyListsQuery: filter => result = "useMyListsQuery"
-
 @module("#/lib/styles") @scope("s") external contentContainer: Style.t = "contentContainer"
 
 module ListCard = {

@@ -21,8 +21,8 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
   | _ => false
   }
   let haptics = ProfileListMenuUi.useHaptics()
-  let {mutateAsync: muteList, isPending: isMutePending} = ProfileListMenuUi.useListMuteMutation()
-  let {mutateAsync: blockList, isPending: isBlockPending} = ProfileListMenuUi.useListBlockMutation()
+  let {mutateAsync: muteList, isPending: isMutePending} = ListQueries.useListMuteMutation()
+  let {mutateAsync: blockList, isPending: isBlockPending} = ListQueries.useListBlockMutation()
   let {
     mutateAsync: addSavedFeeds,
     isPending: isAddSavedFeedPending,
