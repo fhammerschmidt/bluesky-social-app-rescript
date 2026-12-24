@@ -46,19 +46,13 @@ module Center = {
   @module("#/components/Layout") external make: React.component<props> = "Center"
 }
 
-module HeaderOuter = ConvoHeaderUi.Outer
-module BackButton = ConvoHeaderUi.BackButton
+module HeaderOuter = LayoutHeaderUi.Outer
+module BackButton = LayoutHeaderUi.BackButton
 module Slot = ConvoHeaderUi.Slot
 
-module MenuButton = {
-  @module("#/components/Layout") @scope("Header")
-  external make: React.component<dict<unknown>> = "MenuButton"
-}
+module MenuButton = LayoutHeaderUi.MenuButton
 
-module HeaderContent = {
-  type props = {align: [#left], children: React.element}
-  @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Content"
-}
+module HeaderContent = LayoutHeaderUi.Content
 
 module TitleText = {
   type props = {children: React.element}

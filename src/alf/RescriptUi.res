@@ -374,3 +374,5 @@ module Toast = {
 @module("#/alf") @scope("atoms") external pointerEventsAuto: Style.t = "pointer_events_auto"
 type platformNumber = {web: float, @as("default") default_: float}
 @module("#/alf") external platformNumber: platformNumber => float = "platform"
+
+@module("#/alf") @scope("atoms") external z50: Style.t = "z_50"
