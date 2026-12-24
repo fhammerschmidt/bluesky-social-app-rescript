@@ -242,3 +242,9 @@ module LayoutTransitionView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@module("react-native-reanimated")
+external useAnimatedReaction: (unit => 'a, 'a => unit) => unit = "useAnimatedReaction"
+
+@module("react-native-worklets")
+external scheduleOnRNFloat: (float => unit, float) => unit = "scheduleOnRN"

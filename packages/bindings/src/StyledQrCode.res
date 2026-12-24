@@ -27,3 +27,20 @@ type props = {
 }
 
 @module("react-native-qrcode-styled") external make: React.component<props> = "default"
+
+type piece = {x: float, y: float, pieceSize: float, bitMatrix: array<array<float>>}
+
+module Custom = {
+  type props = {
+    data: string,
+    style: NativeStyle.t,
+    onChangeSize: float => unit,
+    viewBox: string,
+    pieceSize: float,
+    errorCorrectionLevel: [#Q],
+    gradient: gradient,
+    renderCustomPieceItem: piece => React.element,
+  }
+
+  @module("react-native-qrcode-styled") external make: React.component<props> = "default"
+}
