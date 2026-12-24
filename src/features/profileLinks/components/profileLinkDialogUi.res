@@ -63,33 +63,6 @@ module LabelText = {
   @module("#/components/forms/TextField") external make: React.component<props> = "LabelText"
 }
 
-module SortablePills = {
-  type item = {key: string, label: string, node: React.element, ghost: React.element}
-
-  type props = {
-    items: array<item>,
-    onReorder: array<string> => unit,
-    onDragStateChange: option<bool => unit>,
-    trailing: React.element,
-  }
-
-  @module("#/features/profileLinks/components/SortablePills")
-  external make: React.component<props> = "SortablePills"
-}
-
-module LinkFormDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    link: Nullable.t<ProfileLinkTypes.profileLink>,
-    existingUrls: array<string>,
-    onSave: ProfileLinkTypes.profileLink => unit,
-    onRemove: option<unit => unit>,
-  }
-
-  @module("#/features/profileLinks/components/LinkFormDialog")
-  external make: React.component<props> = "LinkFormDialog"
-}
-
 type accessibilityAction = {name: string, label: string}
 type accessibilityEvent = {nativeEvent: {"actionName": string}}
 

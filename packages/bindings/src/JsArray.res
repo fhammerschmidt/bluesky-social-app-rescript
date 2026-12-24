@@ -12,3 +12,5 @@ type count = {length: float}
 
 // Native Array.from materializes iterable elements, including sparse holes.
 @val @scope("Array") external fromArray: array<'a> => array<'a> = "from"
+
+@send external sortDefault: array<string> => array<string> = "sort"
