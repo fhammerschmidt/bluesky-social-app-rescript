@@ -8,3 +8,12 @@ external useFocusEffectCleanup: (unit => unit => unit) => unit = "useFocusEffect
 
 type navigation
 @send external replace: (navigation, string) => unit = "replace"
+
+@send external canGoBack: navigation => bool = "canGoBack"
+@send external goBack: navigation => unit = "goBack"
+
+@send
+external navigateWithPop: (navigation, string, option<unknown>, {"pop": bool}) => unit = "navigate"
+
+@module("@react-navigation/native")
+external usePreventRemove: (bool, unit => unit) => unit = "usePreventRemove"

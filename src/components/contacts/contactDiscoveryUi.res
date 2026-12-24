@@ -128,3 +128,15 @@ module ScrollableInner = {
 }
 
 @get external openCallback: BadgeUi.dialogControl => unit => unit = "open"
+
+@module("#/env") external isIos: bool = "IS_IOS"
+@module("#/env") external isAndroid: bool = "IS_ANDROID"
+@module("#/env") external isNative: bool = "IS_NATIVE"
+
+@module("#/state/shell")
+external useEnableMinimalShellMode: unit => unit = "useEnableMinimalShellMode"
+
+module ErrorScreen = {
+  type props = {title: string, message: string, showHeader: bool}
+  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
+}
