@@ -84,3 +84,6 @@ external useStringEffectEvent: (string => unit) => string => unit = "useEffectEv
 
 @module("react")
 external useNullIntState: Null.t<int> => (Null.t<int>, Null.t<int> => unit) = "useState"
+
+@module("react")
+external useFloatUpdaterState: float => (float, (float => float) => unit) = "useState"

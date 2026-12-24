@@ -117,3 +117,24 @@ module StyledButtonText = {
   type props = {style: Style.t, children: React.element}
   @module("#/components/Button") external make: React.component<props> = "ButtonText"
 }
+
+type haptics = {tap: unit => unit, longPress: unit => unit}
+@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/env") external isNative: bool = "IS_NATIVE"
+type followLinkOptions = {to: string, displayText: string, shouldProxy: bool}
+type followLink = {onPress: RescriptUi.gestureEvent => unit}
+@module("#/components/Link") external useLink: followLinkOptions => followLink = "useLink"
+
+module MoreButton = {
+  type props = {
+    testID: string,
+    label: string,
+    size: [#small],
+    color: [#secondary],
+    onPress: unit => unit,
+    style: Style.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
