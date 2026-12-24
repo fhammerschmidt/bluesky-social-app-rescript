@@ -394,3 +394,5 @@ type normalizeOptions = {fontScale: float, fontFamily: fontFamily, flags: dict<u
 external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "normalizeTextStyles"
 
 @get external negative600: palette => string = "negative_600"
+@module("#/alf") @scope("atoms") external shadowLg: Style.t = "shadow_lg"
+@module("#/alf") @scope(("atoms", "border")) external borderWidth: float = "borderWidth"

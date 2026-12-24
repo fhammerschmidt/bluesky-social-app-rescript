@@ -154,6 +154,8 @@ let \"Default" = React.component((props: defaultProps) =>
   }
 )
 
+let make = \"Default"
+
 let \"Embed" = React.component((props: cardProps) => {
   let {starterPack} = props
   let t = Ui.useTheme()
