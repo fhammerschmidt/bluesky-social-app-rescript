@@ -333,3 +333,7 @@ module Toast = {
 @module("#/alf") @scope("atoms") external roundedSm: Style.t = "rounded_sm"
 @module("#/alf") @scope("tokens") external tracking: float = "TRACKING"
 @module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusXs: float = "xs"
+
+@module("#/alf") external ios: Style.t => Style.t = "ios"
+@module("#/alf") @scope("atoms") external mlXs: Style.t = "ml_xs"
+@module("#/alf") @scope("atoms") external fontNormal: Style.t = "font_normal"

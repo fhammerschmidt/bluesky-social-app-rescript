@@ -29,6 +29,7 @@
     "@tiptap/react": "2.27.2",
     "bcp-47-match": "2.0.3",
     "bidi-js": "1.0.3",
+    "date-fns": "4.4.0",
     "eventemitter3": "5.0.4",
     "expo-camera": "58.0.14",
     "expo-clipboard": "58.0.4",

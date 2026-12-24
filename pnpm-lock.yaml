@@ -961,6 +961,9 @@ importers:
       bidi-js:
         specifier: 1.0.3
         version: 1.0.3
+      date-fns:
+        specifier: 4.4.0
+        version: 4.4.0
       eventemitter3:
         specifier: 5.0.4
         version: 5.0.4
