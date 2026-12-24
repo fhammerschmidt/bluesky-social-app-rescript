@@ -34,3 +34,13 @@ type state
 @send external popToTop: navigation => unit = "popToTop"
 
 @send external setGestureEnabled: (navigation, {"gestureEnabled": bool}) => unit = "setOptions"
+
+type lifecycleEvent = [#focus | #beforeRemove]
+
+@send
+external addLifecycleListener: (navigation, lifecycleEvent, unit => unit) => unit => unit =
+  "addListener"
+
+@send
+external removeLifecycleListener: (navigation, lifecycleEvent, unit => unit) => unit =
+  "removeListener"
