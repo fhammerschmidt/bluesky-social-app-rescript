@@ -89,3 +89,14 @@ module AccessibleOptionalAsset = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module ContainAsset = {
+  type props = {
+    accessibilityIgnoresInvertColors: bool,
+    source: asset,
+    style: NativeStyle.t,
+    contentFit: [#contain],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

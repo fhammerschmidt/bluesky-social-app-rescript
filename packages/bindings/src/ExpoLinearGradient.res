@@ -21,3 +21,8 @@ module Background = {
 
   @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
 }
+
+module Swatch = {
+  type props = {colors: array<string>, start: point, end: point, style: NativeStyle.t}
+  @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
+}
