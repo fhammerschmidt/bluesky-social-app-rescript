@@ -17,3 +17,7 @@ external navigateWithPop: (navigation, string, option<unknown>, {"pop": bool}) =
 
 @module("@react-navigation/native")
 external usePreventRemove: (bool, unit => unit) => unit = "usePreventRemove"
+
+type action
+@module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
+@send external dispatch: (navigation, action) => unit = "dispatch"
