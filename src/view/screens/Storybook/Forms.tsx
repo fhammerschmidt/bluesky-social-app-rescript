@@ -2,7 +2,7 @@ import {useRef, useState} from 'react'
 import {type TextInput, View} from 'react-native'
 
 import {APP_LANGUAGES} from '#/lib/../locale/languages'
-import {type CountryCode} from '#/lib/international-telephone-codes'
+import {type CountryCode} from '#/lib/internationalTelephoneCodes'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {AutosizedTextarea} from '#/components/forms/AutosizedTextarea'

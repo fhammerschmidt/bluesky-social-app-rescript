@@ -7,10 +7,6 @@ type prefs = {contentLanguages: array<string>}
 @module("#/env") external env: string = "ENV"
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
-@module("#/components/contacts/country-allowlist")
-external useContactsGeolocationEnabled: unit => bool =
-  "useIsFindContactsFeatureEnabledBasedOnGeolocation"
-
 @get external importContactsDisable: PostUi.features => string = "ImportContactsOnboardingDisable"
 
 @module("#/components/contacts/state")

@@ -63,7 +63,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/components/contacts/country-allowlist', () => ({
+jest.mock('#/components/contacts/countryAllowlist', () => ({
   useIsFindContactsFeatureEnabledBasedOnGeolocation: () => mockGeo,
 }))
 jest.mock('#/components/contacts/state', () => ({
