@@ -1,7 +1,12 @@
 type mutedWord = Bindings.MutedWords.word
 type moderationPrefs = {mutedWords: Nullable.t<array<mutedWord>>}
-type preferences = {moderationPrefs: Nullable.t<moderationPrefs>}
-type query = {data: Nullable.t<preferences>}
+
+type preferences = {
+  moderationPrefs: Nullable.t<moderationPrefs>,
+  liveEventPreferences: Nullable.t<Bindings.BskyLiveEvents.preferences>,
+}
+
+type query = {data: Nullable.t<preferences>, isLoading: bool}
 
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => query = "usePreferencesQuery"
@@ -28,8 +33,4 @@ external useOnAppStateChange: (
 @get external feedTitle: LiveEventTypes.feed => Nullable.t<string> = "title"
 @get external feedId: LiveEventTypes.feed => Nullable.t<string> = "id"
 
-type liveEventPrefs = {hideAllFeeds: bool, hiddenFeedIds: array<string>}
-type eventPrefsQuery = {data: liveEventPrefs, isLoading: bool}
-
-@module("#/features/liveEvents/preferences")
-external useLiveEventPreferences: unit => eventPrefsQuery = "useLiveEventPreferences"
+type eventPrefsQuery = {data: Bindings.BskyLiveEvents.preferences, isLoading: bool}

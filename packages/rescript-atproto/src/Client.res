@@ -3,3 +3,5 @@
 type t
 type method<'params, 'response>
 @send external call: (t, method<'params, 'response>, 'params) => promise<'response> = "call"
+
+@send external callWithoutParams: (t, method<unit, 'response>) => promise<'response> = "call"

@@ -134,7 +134,7 @@ let useLiveEvents = () =>
 
 let useUserPreferencedLiveEvents = () => {
   let events = useLiveEvents()
-  let {data, isLoading} = LiveEventContextUi.useLiveEventPreferences()
+  let {data, isLoading} = LiveEventPreferences.useLiveEventPreferences()
   if isLoading {
     \"DEFAULT_LIVE_EVENTS"
   } else {
