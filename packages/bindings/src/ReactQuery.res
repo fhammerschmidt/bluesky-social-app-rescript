@@ -171,10 +171,26 @@ type queryResultWithError<'data> = {data: Nullable.t<'data>, error: JsPromise.re
 @module("@tanstack/react-query")
 external useQueryWithError: errorQueryOptions<'data> => queryResultWithError<'data> = "useQuery"
 
-type infiniteData<'page>
+type infiniteData<'page> = {pages: array<'page>}
 @get external infinitePages: infiniteData<'page> => array<'page> = "pages"
-type infiniteQueryResult<'page>
-@get external infiniteData: infiniteQueryResult<'page> => option<infiniteData<'page>> = "data"
+
+type infiniteQueryResult<'page> = {
+  data: Nullable.t<infiniteData<'page>>,
+  isFetching: bool,
+  isFetched: bool,
+  isLoading: bool,
+  isPending: bool,
+  isFetchingNextPage: bool,
+  hasNextPage: bool,
+  fetchNextPage: unit => promise<unknown>,
+  isError: bool,
+  error: Nullable.t<unknown>,
+  refetch: unit => promise<unknown>,
+}
+
+@get @return(nullable)
+external infiniteData: infiniteQueryResult<'page> => option<infiniteData<'page>> = "data"
+
 @get external infiniteIsFetching: infiniteQueryResult<'page> => bool = "isFetching"
 @get external infiniteHasNextPage: infiniteQueryResult<'page> => bool = "hasNextPage"
 @send external fetchNextPage: infiniteQueryResult<'page> => promise<unknown> = "fetchNextPage"
@@ -187,7 +203,8 @@ type infiniteQueryOptions<'key, 'page, 'param> = {
   initialPageParam: 'param,
   getNextPageParam: 'page => 'param,
   placeholderData?: option<infiniteData<'page>> => option<infiniteData<'page>>,
-  select: infiniteData<'page> => infiniteData<'page>,
+  select?: infiniteData<'page> => infiniteData<'page>,
+  staleTime?: float,
 }
 
 @module("@tanstack/react-query")
@@ -270,7 +287,7 @@ external useOptimisticMutation: optimisticMutationOptions<
 @send
 external updateQueryData: (
   client,
-  array<string>,
+  'key,
   Nullable.t<'result> => Nullable.t<'result>,
 ) => Nullable.t<'result> = "setQueryData"
 
@@ -290,3 +307,19 @@ external useSuccessMutation: successMutationOptions<'variables, 'result> => vari
   'variables,
   'result,
 > = "useMutation"
+
+@send
+external getQueriesData: (client, stringKeyOptions) => array<(queryKey, Nullable.t<'result>)> =
+  "getQueriesData"
+
+type successErrorMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: option<JsPromise.reason => unit>,
+}
+
+@module("@tanstack/react-query")
+external useSuccessErrorMutation: successErrorMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

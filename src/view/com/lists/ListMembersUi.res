@@ -1,23 +1,5 @@
 module Style = Bindings.NativeStyle
 
-type page = {list: RescriptAtproto.Graph.listView, items: array<RescriptAtproto.Graph.listItemView>}
-type data = {pages: array<page>}
-
-type query = {
-  data: Nullable.t<data>,
-  isFetching: bool,
-  isFetched: bool,
-  isError: bool,
-  error: Nullable.t<unknown>,
-  refetch: unit => promise<unknown>,
-  fetchNextPage: unit => promise<unknown>,
-  hasNextPage: bool,
-  isFetchingNextPage: bool,
-}
-
-@module("#/state/queries/list-members")
-external useListMembersQuery: string => query = "useListMembersQuery"
-
 module ErrorMessage = {
   type props<'result> = {message: string, onPressTryAgain: option<unit => 'result>}
 

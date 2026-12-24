@@ -127,7 +127,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/state/queries/list-members', () => ({
+jest.mock('#/state/queries/listMembersQueries', () => ({
   getAllListMembers: (client: unknown, uri: string) =>
     mockGetMembers(client, uri),
 }))

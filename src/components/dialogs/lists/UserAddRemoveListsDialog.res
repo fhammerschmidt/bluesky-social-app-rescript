@@ -54,56 +54,65 @@ module ListItem = {
     let {currentAccount} = StarterPackCardUi.useSession()
     let {list, listItem} = listWithMembership
     let isMember = Bindings.JsValue.isTruthy(listItem)
-    let {mutate: addMembership, isPending: isPendingAdd} = UserAddRemoveListsUi.useAdd({
-      subject: profile,
-      onSuccess: data => {
-        ListAddRemoveUsersDialog.toast(l(Lingui.msgTag`Added to list`))
-        onAdd->Option.forEach(f => f(list->Graph.listUri))
-        UserAddRemoveListsUi.updateListMembershipOptimistically({
-          queryClient,
-          actor: profile->Profile.did,
-          listUri: list->Graph.listUri,
-          membershipUri: data.uri,
-          subject: {
-            did: profile->Profile.did,
-            handle: profile->Profile.handle,
-            displayName: PostUi.displayName(profile),
-          },
-        })
-      },
-      onError: err => {
-        if !GroupChatJoinUi.isNetworkError(err) {
-          StepSuggestedAccounts.logError("Failed to add to list", {safeMessage: err})
-        }
-        ListAddRemoveUsersDialog.toastWithOptions(
-          l(Lingui.msgTag`Failed to add to list`),
-          {kind: #error},
-        )
-      },
-    })
+    let {
+      mutate: addMembership,
+      isPending: isPendingAdd,
+    } = ListMembershipsQueries.useListMembershipAddMutation(
+      Some({
+        subject: profile,
+        onSuccess: data => {
+          ListAddRemoveUsersDialog.toast(l(Lingui.msgTag`Added to list`))
+          onAdd->Option.forEach(f => f(list->Graph.listUri))
+          ListsWithMembershipQueries.updateListMembershipOptimistically({
+            queryClient,
+            actor: profile->Profile.did,
+            listUri: list->Graph.listUri,
+            membershipUri: RescriptAtproto.AtUri.uriStringToString(data.uri),
+            subject: {
+              did: profile->Profile.did,
+              handle: profile->Profile.handle,
+              displayName: PostUi.displayName(profile),
+            },
+          })
+        },
+        onError: err => {
+          let err = Bindings.JsValue.toUnknown(err)
+          if !GroupChatJoinUi.isNetworkError(err) {
+            StepSuggestedAccounts.logError("Failed to add to list", {safeMessage: err})
+          }
+          ListAddRemoveUsersDialog.toastWithOptions(
+            l(Lingui.msgTag`Failed to add to list`),
+            {kind: #error},
+          )
+        },
+      }),
+    )
     let {
       mutate: removeMembership,
       isPending: isPendingRemove,
-    } = ListAddRemoveUsersDialog.useRemove({
-      onSuccess: () => {
-        ListAddRemoveUsersDialog.toast(l(Lingui.msgTag`Removed from list`))
-        onRemove->Option.forEach(f => f(list->Graph.listUri))
-        UserAddRemoveListsUi.removeListMembershipOptimistically({
-          queryClient,
-          actor: profile->Profile.did,
-          listUri: list->Graph.listUri,
-        })
-      },
-      onError: err => {
-        if !GroupChatJoinUi.isNetworkError(err) {
-          StepSuggestedAccounts.logError("Failed to remove from list", {safeMessage: err})
-        }
-        ListAddRemoveUsersDialog.toastWithOptions(
-          l(Lingui.msgTag`Failed to remove from list`),
-          {kind: #error},
-        )
-      },
-    })
+    } = ListMembershipsQueries.useListMembershipRemoveMutation(
+      Some({
+        onSuccess: _ => {
+          ListAddRemoveUsersDialog.toast(l(Lingui.msgTag`Removed from list`))
+          onRemove->Option.forEach(f => f(list->Graph.listUri))
+          ListsWithMembershipQueries.removeListMembershipOptimistically({
+            queryClient,
+            actor: profile->Profile.did,
+            listUri: list->Graph.listUri,
+          })
+        },
+        onError: err => {
+          let err = Bindings.JsValue.toUnknown(err)
+          if !GroupChatJoinUi.isNetworkError(err) {
+            StepSuggestedAccounts.logError("Failed to remove from list", {safeMessage: err})
+          }
+          ListAddRemoveUsersDialog.toastWithOptions(
+            l(Lingui.msgTag`Failed to remove from list`),
+            {kind: #error},
+          )
+        },
+      }),
+    )
     let isPending = isPendingAdd || isPendingRemove
     let handleToggleMembership = () => {
       if !isPending {
@@ -215,7 +224,9 @@ module ListsContent = {
       hasNextPage,
       isFetchingNextPage,
       fetchNextPage,
-    } = UserAddRemoveListsUi.useListsWithMembershipQuery({actor: profile->Option.map(Profile.did)})
+    } = ListsWithMembershipQueries.useListsWithMembershipQuery({
+      actor: profile->Option.map(Profile.did)->Nullable.fromOption,
+    })
     let listItems = switch data {
     | Nullable.Value(data) => data.pages->Array.flatMap(page => page.listsWithMembership)
     | _ => []
@@ -307,7 +318,7 @@ module ListsContent = {
         _ => "lists_dialog_loader",
       )
     } else {
-      renderList(listItems, renderItem, item => item.UserAddRemoveListsUi.list->Graph.listUri)
+      renderList(listItems, renderItem, item => item.ListsWithMembershipQueries.list->Graph.listUri)
     }
   }
 }

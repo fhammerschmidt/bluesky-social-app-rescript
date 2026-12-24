@@ -93,7 +93,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/queries/list-members', () => ({
+jest.mock('#/state/queries/listMembersQueries', () => ({
   useListMembersQuery: (list: string) => {
     mockQueryCall(list)
     return mockQuery

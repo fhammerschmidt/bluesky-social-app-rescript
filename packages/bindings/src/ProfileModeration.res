@@ -101,3 +101,5 @@ external moderateUserListOptional: (
   RescriptAtproto.Graph.listView,
   Nullable.t<options>,
 ) => decision = "moderateUserList"
+
+@get external listItemSubjectProfile: RescriptAtproto.Graph.listItemView => view = "subject"

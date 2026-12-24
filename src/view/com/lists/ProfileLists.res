@@ -40,7 +40,7 @@ let \"ProfileLists" = React.component((
   let t = RescriptUi.useTheme()
   let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
   let {height} = Bindings.NativeDimensions.useWindowDimensions()
-  let opts = React.useMemo1(() => {ProfilePagedCardsUi.enabled: enabled}, [enabled])
+  let opts = React.useMemo1(() => {ProfileListsQueries.enabled: enabled}, [enabled])
   let {
     data,
     isPending,
@@ -50,12 +50,13 @@ let \"ProfileLists" = React.component((
     isError,
     error,
     refetch,
-  } = ProfilePagedCardsUi.useProfileListsQuery(did, opts)
+  } = ProfileListsQueries.useProfileListsQuery(did, Nullable.make(opts))
   let isEmpty =
     !isPending &&
     !(
       switch data {
-      | Nullable.Value(data) => data.pages->Array.some(page => page.lists->Array.length > 0)
+      | Nullable.Value(data) =>
+        data.pages->Array.some(page => ProfileListsQueries.pageLists(page)->Array.length > 0)
       | _ => false
       }
     )
@@ -77,7 +78,7 @@ let \"ProfileLists" = React.component((
       | Nullable.Value(data) if Bindings.JsValue.isTruthy(data.pages) =>
         let items = {contents: prefix}
         for page of data.pages {
-          items := items.contents->Array.concat(viewItems(page.lists))
+          items := items.contents->Array.concat(viewItems(ProfileListsQueries.pageLists(page)))
         }
         items.contents
       | _ => isError && !isEmpty ? prefix->Array.concat([loadMoreErrorItem]) : prefix

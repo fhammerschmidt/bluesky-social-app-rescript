@@ -11,7 +11,7 @@ import {useActorStarterPacksWithMembershipsQuery} from '#/state/queries/actor-st
 import {
   useListMembershipAddMutation,
   useListMembershipRemoveMutation,
-} from '#/state/queries/list-memberships'
+} from '#/state/queries/listMembershipsQueries'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {atoms as a, native, platform, useTheme} from '#/alf'

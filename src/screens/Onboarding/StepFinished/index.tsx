@@ -19,7 +19,7 @@ import {
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
 import {logger} from '#/logger'
 import {useSetHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
-import {getAllListMembers} from '#/state/queries/list-members'
+import {getAllListMembers} from '#/state/queries/listMembersQueries'
 import {preferencesQueryKey} from '#/state/queries/preferences'
 import {RQKEY as profileRQKey} from '#/state/queries/profile'
 import {useAppviewClient, usePdsClient} from '#/state/session'

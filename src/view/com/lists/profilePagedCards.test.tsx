@@ -157,7 +157,7 @@ jest.mock('#/state/queries/profileListsQueries', () => ({
     return mockUseContext(mockContext).query
   },
 }))
-jest.mock('#/state/queries/profile-feedgens', () => ({
+jest.mock('#/state/queries/profileFeedgensQueries', () => ({
   RQKEY: (did: string) => ['profile-feedgens', did],
   useProfileFeedgensQuery: (did: string, opts: unknown) => {
     mockQueryCall('feeds', did, opts)

@@ -23,7 +23,7 @@ import {
 } from '#/lib/strings/starterPack'
 import {logger} from '#/logger'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
-import {useAllListMembersQuery} from '#/state/queries/list-members'
+import {useAllListMembersQuery} from '#/state/queries/listMembersQueries'
 import {useProfileQuery} from '#/state/queries/profile'
 import {
   useCreateStarterPackMutation,

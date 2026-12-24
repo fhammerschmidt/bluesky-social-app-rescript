@@ -1,59 +1,6 @@
 module Style = Bindings.NativeStyle
 
-type item = {
-  list: RescriptAtproto.Graph.listView,
-  listItem: Nullable.t<RescriptAtproto.Graph.listItemView>,
-}
-
-type page = {listsWithMembership: array<item>}
-type data = {pages: array<page>}
-
-type result = {
-  data: Nullable.t<data>,
-  isError: bool,
-  isLoading: bool,
-  hasNextPage: bool,
-  isFetchingNextPage: bool,
-  fetchNextPage: unit => promise<unknown>,
-}
-
-type query = {actor: option<string>}
-
-@module("#/state/queries/lists-with-membership")
-external useListsWithMembershipQuery: query => result = "useListsWithMembershipQuery"
-
-type membershipResult = {uri: string}
-
-type addOptions = {
-  subject: Bindings.ProfileModeration.view,
-  onSuccess: membershipResult => unit,
-  onError: unknown => unit,
-}
-
-@module("#/state/queries/list-memberships")
-external useAdd: addOptions => ListAddRemoveUsersDialog.mutationResult<
-  ListAddRemoveUsersDialog.addArgs,
-> = "useListMembershipAddMutation"
-
-type subject = {did: string, handle: string, displayName: Nullable.t<string>}
-
-type addOptimistic = {
-  queryClient: Bindings.ReactQuery.client,
-  actor: string,
-  listUri: string,
-  membershipUri: string,
-  subject: subject,
-}
-
-type removeOptimistic = {queryClient: Bindings.ReactQuery.client, actor: string, listUri: string}
-
-@module("#/state/queries/lists-with-membership")
-external updateListMembershipOptimistically: addOptimistic => unit =
-  "updateListMembershipOptimistically"
-
-@module("#/state/queries/lists-with-membership")
-external removeListMembershipOptimistically: removeOptimistic => unit =
-  "removeListMembershipOptimistically"
+type item = ListsWithMembershipQueries.member
 
 @module("#/logger") @scope("logger") external logError: string => unit = "error"
 

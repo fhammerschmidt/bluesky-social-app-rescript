@@ -18,7 +18,7 @@ import {
 } from '#/lib/strings/starterPack'
 import {invalidateActorStarterPacksQuery} from '#/state/queries/actor-starter-packs'
 import {STALE} from '#/state/queries/index'
-import {invalidateListMembersQuery} from '#/state/queries/list-members'
+import {invalidateListMembersQuery} from '#/state/queries/listMembersQueries'
 import {useAppviewClient, usePdsClient} from '#/state/session'
 import {app, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
