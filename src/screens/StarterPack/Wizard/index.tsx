@@ -35,7 +35,7 @@ import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {
   useWizardState,
   type WizardStep,
-} from '#/screens/StarterPack/Wizard/State'
+} from '#/screens/StarterPack/Wizard/StarterPackWizardState'
 import {StepDetails} from '#/screens/StarterPack/Wizard/StepDetails'
 import {StepFeeds} from '#/screens/StarterPack/Wizard/StepFeeds'
 import {StepProfiles} from '#/screens/StarterPack/Wizard/StepProfiles'
@@ -52,7 +52,7 @@ import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
-import {Provider} from './State'
+import {Provider} from './StarterPackWizardState'
 
 export function Wizard({
   route,

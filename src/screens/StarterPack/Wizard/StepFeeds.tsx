@@ -12,7 +12,7 @@ import {
   useSavedFeeds,
 } from '#/state/queries/feedQueries'
 import {List} from '#/view/com/util/List'
-import {useWizardState} from '#/screens/StarterPack/Wizard/State'
+import {useWizardState} from '#/screens/StarterPack/Wizard/StarterPackWizardState'
 import {atoms as a, useTheme} from '#/alf'
 import {SearchInput} from '#/components/forms/SearchInput'
 import {useThrottledValue} from '#/components/hooks/useThrottledValue'

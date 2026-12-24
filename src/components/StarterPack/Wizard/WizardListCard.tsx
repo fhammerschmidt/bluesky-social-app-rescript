@@ -15,7 +15,7 @@ import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {
   type WizardAction,
   type WizardState,
-} from '#/screens/StarterPack/Wizard/State'
+} from '#/screens/StarterPack/Wizard/StarterPackWizardState'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Toggle from '#/components/forms/Toggle'

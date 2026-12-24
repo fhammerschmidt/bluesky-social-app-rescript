@@ -34,3 +34,5 @@ type creatorViewer = {blocking: Nullable.t<string>, blockedBy: Nullable.t<bool>}
 @get external listCid: listView => string = "cid"
 
 @get external listItemCount: listView => Nullable.t<float> = "listItemCount"
+
+@get external subjectOptedOut: listItemView => Nullable.t<bool> = "subjectOptedOut"

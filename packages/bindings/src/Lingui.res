@@ -84,3 +84,7 @@ type dateOptions = {dateStyle: [#short | #medium | #long | #full]}
 
 type percentOptions = {style: [#percent]}
 @send external numberPercent: (i18n, float, percentOptions) => string = "number"
+
+// Native optional numeric interpolation, including an absent count, inside literal macro messages.
+@val @scope("String")
+external optionalNumericMacroTemplate: taggedTemplate<option<float>, string> = "raw"
