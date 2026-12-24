@@ -39,7 +39,8 @@ let inner = React.component(({scrollY}: innerProps) => {
   )
 })
 
-let make = React.component((_: dict<unknown>) => {
+@react.component
+let make = () => {
   let {top: topInset} = Bindings.NativeSafeArea.useInsets()
   let pagerContext = PagerHeaderContext.usePagerHeaderContext()
   switch pagerContext {
@@ -50,6 +51,6 @@ let make = React.component((_: dict<unknown>) => {
       style={Style.Array([RescriptUi.absolute, RescriptUi.z10, shadowStyle(topInset)])}
     />
   }
-})
+}
 
 let \"StatusBarShadow" = make

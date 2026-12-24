@@ -1,2 +1,3 @@
-let make: React.component<dict<unknown>>
-let \"StatusBarShadow": React.component<dict<unknown>>
+type props = {}
+let make: React.component<props>
+let \"StatusBarShadow": React.component<props>
