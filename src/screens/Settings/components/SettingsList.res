@@ -205,7 +205,7 @@ module ChevronComponent = {
   })
 }
 
-type screenTarget = {screen: [#ActivityPrivacySettings]}
+type screenTarget = {screen: [#ActivityPrivacySettings | #ActivityNotificationSettings]}
 @unboxed type linkTarget = Path(string) | Route(screenTarget)
 
 type linkItemProps = {

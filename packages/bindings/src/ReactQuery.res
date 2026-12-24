@@ -41,3 +41,16 @@ type callbackMutationResult<'variables> = {
 type stringKeyOptions = {queryKey: array<string>}
 @send external resetQueries: (client, stringKeyOptions) => promise<unit> = "resetQueries"
 @send external invalidateQueries: (client, stringKeyOptions) => promise<unit> = "invalidateQueries"
+
+type nullableQueryOptions<'data> = {
+  queryKey: array<string>,
+  queryFn: unit => promise<Nullable.t<'data>>,
+}
+
+type refetchResult<'data> = {data: Nullable.t<'data>, refetch: unit => promise<unknown>}
+
+@module("@tanstack/react-query")
+external useNullableQueryWithRefetch: nullableQueryOptions<'data> => refetchResult<'data> =
+  "useQuery"
+
+@send external setQueryData: (client, array<string>, 'data) => Nullable.t<'data> = "setQueryData"
