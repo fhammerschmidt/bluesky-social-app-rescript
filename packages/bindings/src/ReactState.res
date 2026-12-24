@@ -53,3 +53,6 @@ external useEmptyStringState: unit => (option<string>, option<string> => unit) =
 @module("react")
 external useLazyOptionalDateState: (unit => option<Date.t>) => (option<Date.t>, Date.t => unit) =
   "useState"
+
+@module("react")
+external useNullVariantState: Null.t<[> ] as 'a> => (Null.t<'a>, Null.t<'a> => unit) = "useState"

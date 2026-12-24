@@ -61,3 +61,6 @@ module Alert = {
   @module("react-native") @scope("Alert")
   external alert: (string, string, array<button>) => unit = "alert"
 }
+
+@module("react-native") @scope("StyleSheet")
+external flattenStyle: NativeStyle.t => NativeStyle.t = "flatten"

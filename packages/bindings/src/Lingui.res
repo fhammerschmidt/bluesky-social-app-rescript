@@ -78,3 +78,6 @@ type compactUnitOptions = {notation: [#compact], style: [#unit], unit: string}
 @send external numberWithUnit: (i18n, float, compactUnitOptions) => string = "number"
 
 @get external locale: i18n => string = "locale"
+
+type dateOptions = {dateStyle: [#short | #medium | #long | #full]}
+@send external dateWithOptions: (i18n, Date.t, dateOptions) => string = "date"
