@@ -6,7 +6,7 @@ import {type CompressedVideo} from '#/lib/media/video/types'
 import {shouldRetryError} from '#/lib/strings/errors'
 import {type app} from '#/lexicons'
 import {getServiceAuthToken, serviceAuthExp} from '../upload.shared'
-import {mimeToExt} from '../util'
+import {mimeToExt} from '../videoUtil'
 import {
   abortUpload,
   completedStatus,

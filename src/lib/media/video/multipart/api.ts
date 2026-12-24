@@ -1,5 +1,5 @@
 import {AbortError} from '#/lib/async/cancelable'
-import {createVideoEndpointUrl} from '#/lib/media/video/util'
+import {createVideoEndpointUrl} from '#/lib/media/video/videoUtil'
 import {
   type AbortUploadResponse,
   type FinishUploadResponse,

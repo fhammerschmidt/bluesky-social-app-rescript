@@ -1,7 +1,7 @@
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {probe} from '@bsky.app/video-compressor'
 
-import {extToMime} from '#/lib/media/video/util'
+import {extToMime} from '#/lib/media/video/videoUtil'
 
 export async function getVideoMetadata(
   file: File | string,

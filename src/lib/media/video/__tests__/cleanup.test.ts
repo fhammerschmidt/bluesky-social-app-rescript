@@ -1,4 +1,4 @@
-import {isLegacyCompressedVideo} from '../cleanup'
+import {isLegacyCompressedVideo} from '../videoCleanup'
 
 describe('isLegacyCompressedVideo', () => {
   it('matches compressor outputs from iOS and Android', () => {

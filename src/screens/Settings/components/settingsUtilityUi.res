@@ -88,7 +88,7 @@ external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 @module("#/state/gallery")
 external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"
 
-@module("#/lib/media/video/cleanup")
+@module("#/lib/media/video/videoCleanup")
 external purgeCompressedVideos: unit => unit = "purgeCompressedVideos"
 
 module SendErrorReportDialog = {

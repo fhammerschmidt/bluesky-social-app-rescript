@@ -158,7 +158,7 @@ jest.mock('expo-image', () => ({
 jest.mock('#/state/gallery', () => ({
   purgeTemporaryImageFiles: () => mockPurgeImages(),
 }))
-jest.mock('#/lib/media/video/cleanup', () => ({
+jest.mock('#/lib/media/video/videoCleanup', () => ({
   purgeCompressedVideos: () => mockPurgeVideos(),
 }))
 jest.mock('#/analytics/identifiers', () => ({getDeviceId: () => mockDeviceId}))
