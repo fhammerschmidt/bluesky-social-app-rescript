@@ -4,3 +4,6 @@
 
 // Keep the native single-locale overload instead of constructing a locale array.
 @send external localeCompareWithLocale: (string, string, string) => float = "localeCompare"
+
+// A JS number length retains padEnd's native length coercion.
+@send external padEnd: (string, float, string) => string = "padEnd"

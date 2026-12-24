@@ -201,3 +201,13 @@ external nativeHitSlop: Bindings.NativeEvents.hitSlop => option<Bindings.NativeE
 @module("#/alf") @scope("atoms") external mt2xl: Style.t = "mt_2xl"
 @module("#/alf") external android: Style.t => Style.t = "android"
 @module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
+
+@get external bgContrast50: themeAtoms => colorAtom = "bg_contrast_50"
+@module("#/alf") @scope("atoms") external inset0: Style.t = "inset_0"
+type mobileStyles = {ios: Style.t, android: Style.t}
+@module("#/alf") external mobileStyle: mobileStyles => Style.t = "platform"
+type smsAutocomplete = [#"sms-otp" | #"one-time-code"]
+type mobileAutocomplete = {android: smsAutocomplete, ios: smsAutocomplete}
+
+@module("#/alf")
+external mobileAutocomplete: mobileAutocomplete => option<smsAutocomplete> = "platform"

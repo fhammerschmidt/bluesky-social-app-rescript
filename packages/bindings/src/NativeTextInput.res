@@ -32,3 +32,38 @@ type props = {
 type selection = {start: int, end: int}
 type selectionNativeEvent = {selection: Nullable.t<selection>}
 type selectionEvent = {nativeEvent: selectionNativeEvent}
+
+module NumericCode = {
+  type selection = {start: float, end: float}
+  type selectionNativeEvent = {selection: selection}
+  type selectionEvent = {nativeEvent: selectionNativeEvent}
+
+  @module("react")
+  external useSelectionState: selection => (selection, selection => unit) = "useState"
+
+  type props = {
+    onLayout: option<unit => Timer.timeoutId>,
+    autoFocus: bool,
+    accessible: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityRole: [#text],
+    ref: ReactRef.callback<target>,
+    value: string,
+    onChangeText: string => unit,
+    onSelectionChange: selectionEvent => unit,
+    keyboardAppearance: [#light | #dark],
+    inputMode: [#numeric],
+    keyboardType: [#"number-pad"],
+    textContentType: [#oneTimeCode],
+    autoComplete: option<[#"sms-otp" | #"one-time-code"]>,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    maxLength: float,
+    style: NativeStyle.t,
+    caretHidden: bool,
+    clearTextOnFocus: bool,
+  }
+
+  @module("react-native") external make: React.component<props> = "TextInput"
+}
