@@ -31,6 +31,10 @@ Prefer using the latest features available for each of these libraries (exact ve
 - In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
   to guide inference; omit repeated module qualification on subsequent branches
   when the inferred type is unambiguous.
+- Prefer ordinary arithmetic operators (`+`, `-`, `*`, `/`) for both ints and
+  floats, as supported since ReScript 12. Use type context or annotations where
+  needed to preserve float inference; keep dotted operators only when necessary
+  for correct typing. Do not change numeric semantics or restyle unrelated code.
 - Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
   foreign-value conversions narrowly typed at their interop boundary.
 - Prefer `option<'a>` for absence-only APIs and `@return(nullable)` on foreign
