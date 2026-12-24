@@ -84,7 +84,7 @@ import {IS_ANDROID, IS_IOS} from '#/env'
 import {
   prefetchLiveEvents,
   Provider as LiveEventsProvider,
-} from '#/features/liveEvents/context'
+} from '#/features/liveEvents/LiveEventContext'
 import {TrendingTopicsWidgetSync} from '#/features/trendingWidget/Sync'
 import * as Geo from '#/geolocation'
 import {Splash} from '#/Splash'

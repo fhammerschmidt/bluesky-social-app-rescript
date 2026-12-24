@@ -2,10 +2,6 @@ module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
 module V = Bindings.JsValue
 
-@module("#/features/liveEvents/context")
-external useUserPreferencedLiveEvents: unit => LiveEventCardUi.events =
-  "useUserPreferencedLiveEvents"
-
 type layoutBreakpoints = {rightNavVisible: bool}
 @module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"
 
@@ -21,8 +17,8 @@ type action =
 type success = {undoAction: Null.t<action>}
 
 type updateOptions = {
-  feed: LiveEventCardUi.feed,
-  metricContext: LiveEventCardUi.metricContext,
+  feed: LiveEventTypes.feed,
+  metricContext: LiveEventTypes.metricContext,
   onUpdateSuccess: success => unit,
 }
 
@@ -84,7 +80,7 @@ let useDismiss = (feed, metricContext) => {
   (l, update, variables)
 }
 
-let dismissButton = (feed: LiveEventCardUi.feed, l, update, style) => {
+let dismissButton = (feed: LiveEventTypes.feed, l, update, style) => {
   // Both original layouts use the wide image's colors for the close button.
   let layout = feed.layouts.wide
   <Button

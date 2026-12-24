@@ -1,7 +1,7 @@
 module Style = Bindings.NativeStyle
 
 module Inner = {
-  type props = {key?: string, feed: LiveEventCardUi.feed}
+  type props = {key?: string, feed: LiveEventTypes.feed}
 
   let make = React.component(({feed}: props) => {
     let (l, update, variables) = LiveEventBannerUi.useDismiss(feed, #sidebar)
@@ -31,6 +31,6 @@ module Inner = {
 }
 
 let \"SidebarLiveEventFeedsBanner" = React.component((_props: SettingsScreenUi.emptyProps) => {
-  let events = LiveEventBannerUi.useUserPreferencedLiveEvents()
+  let events = LiveEventContext.useUserPreferencedLiveEvents()
   events.feeds->Array.map(feed => <Inner feed key=feed.id />)->React.array
 })

@@ -39,7 +39,7 @@ jest.mock('#/alf', () => ({
   utils: {alpha: (color: string, a: number) => `${color}:${a}`},
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
-jest.mock('#/features/liveEvents/context', () => ({
+jest.mock('#/features/liveEvents/LiveEventContext', () => ({
   useLiveEvents: () => ({feeds: mockFeeds}),
 }))
 jest.mock('#/components/Link', () => ({
