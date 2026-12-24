@@ -141,7 +141,7 @@ let useProfileHeaderCore = (
               {!isMe &&
               !isBlockedUser &&
               Bindings.JsValue.isTruthy(
-                ProfileHeaderActionsUi.shouldShowKnownFollowers(
+                KnownFollowers.shouldShowKnownFollowers(
                   switch profile->Profile.viewer {
                   | Nullable.Value(viewer) => viewer->Profile.knownFollowers
                   | _ => Nullable.undefined
@@ -155,7 +155,7 @@ let useProfileHeaderCore = (
                       RescriptUi.gapSm,
                     ])}
                   >
-                    <ProfileHeaderActionsUi.KnownFollowers profile moderationOpts />
+                    <KnownFollowers profile moderationOpts />
                   </Bindings.NativeView>
                 : Bindings.ReactElements.falseNode}
             </Bindings.NativeView>

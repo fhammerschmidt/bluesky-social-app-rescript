@@ -67,3 +67,6 @@ type labelerViewer
 @get @return(nullable) external labelerLike: labelerViewer => option<string> = "like"
 @get external labelerLikeCount: labeler => Nullable.t<float> = "likeCount"
 @get external labelerCreator: labeler => view = "creator"
+
+@get external followers: knownFollowers => array<view> = "followers"
+@get external knownFollowersCount: knownFollowers => float = "count"

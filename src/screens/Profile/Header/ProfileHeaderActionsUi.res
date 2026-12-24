@@ -19,15 +19,6 @@ module GermButton = {
   external make: React.component<props> = "GermButton"
 }
 
-@module("#/components/KnownFollowers")
-external shouldShowKnownFollowers: Nullable.t<Profile.knownFollowers> => Nullable.t<bool> =
-  "shouldShowKnownFollowers"
-
-module KnownFollowers = {
-  type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/KnownFollowers") external make: React.component<props> = "KnownFollowers"
-}
-
 module DebugFieldDisplay = {
   type props = {subject: Profile.view}
 
