@@ -6,7 +6,7 @@ import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import * as apilib from '#/lib/api/index'
-import {mimeToExt} from '#/lib/media/video/util'
+import {mimeToExt} from '#/lib/media/video/videoUtil'
 import {type NavigationProp} from '#/lib/routes/types'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'

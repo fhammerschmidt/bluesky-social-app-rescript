@@ -7,7 +7,7 @@ import {VIDEO_SERVICE_DID} from '#/lib/constants'
 import {UploadLimitError} from '#/lib/media/video/errors'
 import {getServiceAuthAudFromUrl} from '#/lib/strings/urlHelpers'
 import {app, com} from '#/lexicons'
-import {createVideoServiceClient} from './util'
+import {createVideoServiceClient} from './videoUtil'
 
 export async function getServiceAuthToken({
   client,

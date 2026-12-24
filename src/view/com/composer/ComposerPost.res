@@ -52,7 +52,7 @@ type atoms = {
 @get external requiredAccount: BadgeUi.session => BadgeUi.account = "currentAccount"
 @get @return(nullable) external currentTopic: T.post => option<T.topic> = "topic"
 
-@module("#/lib/media/video/util") external mimeToExt: string => string = "mimeToExt"
+@module("#/lib/media/video/videoUtil") external mimeToExt: string => string = "mimeToExt"
 @module("#/state/gallery") external pasteImage: string => promise<T.image> = "pasteImage"
 
 @module("./videos/metadata")

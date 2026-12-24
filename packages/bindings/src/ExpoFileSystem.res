@@ -34,3 +34,15 @@ external makeDirectory: (directory, string) => directory = "Directory"
 
 @module("expo-file-system") @scope("Paths")
 external availableDiskSpace: float = "availableDiskSpace"
+
+@module("expo-file-system") @instanceOf("File") type listedFile = private file
+@module("expo-file-system") @instanceOf("Directory") type listedDirectory = private directory
+@unboxed type directoryItem = ListedFile(listedFile) | ListedDirectory(listedDirectory)
+@module("expo-file-system") @scope("Paths") external document: directory = "document"
+
+@module("expo-file-system") @new
+external makeDirectory3: (directory, string, string) => directory = "Directory"
+
+@get external directoryExists: directory => bool = "exists"
+@send external list: directory => array<directoryItem> = "list"
+@get external name: file => string = "name"
