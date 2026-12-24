@@ -7,24 +7,13 @@ type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress
 
 // Catch values can be any JavaScript shape. Known Error instances get native
 // instanceof discrimination without representing foreign values as ReScript exn.
-@unboxed
-type errorValue =
-  | Error(JsError.t)
-  | Obj(dict<unknown>)
-  | Text(string)
-  | Num(float)
-  | Bool(bool)
-  | Big(bigint)
-  | Sym(Symbol.t)
-  | Fn(unit => unknown)
-  | @as(null) Null
-  | @as(undefined) Undefined
+type errorValue = Bindings.JsPromise.reason
 
 @val external toString: 'a => string = "String"
 
 let errorClass = e =>
   switch e {
-  | Error(e) =>
+  | Bindings.JsPromise.Error(e) =>
     let name = JsError.name(e)
     JsValue.isTruthy(name) ? name : "Error"
   | _ => "Unknown"
@@ -32,7 +21,7 @@ let errorClass = e =>
 
 let errorMessage = e =>
   switch e {
-  | Error(e) => JsError.message(e)
+  | Bindings.JsPromise.Error(e) => JsError.message(e)
   | _ => toString(e)
   }->String.slice(~start=0, ~end=256)
 

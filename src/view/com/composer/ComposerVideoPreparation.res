@@ -3,7 +3,6 @@ module V = Bindings.JsValue
 module Picker = Bindings.ExpoImagePicker
 module Abort = Bindings.Abort
 module Lingui = Bindings.Lingui
-module Video = ComposerVideoTypes
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -40,19 +39,7 @@ let mergeProbe = (asset, probed) =>
   }
 
 type metricSource = {metric: 'a. (VideoTelemetry.event, 'a) => unit}
-type client
 type prepared = {abortController: Abort.controller, telemetry: VideoTelemetry.telemetry}
-
-@module("./state/video")
-external processVideo: (
-  Picker.asset,
-  Video.action => unit,
-  client,
-  string,
-  Abort.signal,
-  Lingui.i18n,
-  VideoTelemetry.telemetry,
-) => promise<unit> = "processVideo"
 
 let dispatchVideoAction = (composerDispatch, postId, videoAction) =>
   composerDispatch(
@@ -82,7 +69,7 @@ let prepare = (asset, postId, ax: metricSource, composerDispatch, i18n) => {
     dispatchVideoAction(
       composerDispatch,
       postId,
-      Video.ToError({
+      ComposerVideoTypes.ToError({
         error: i18n->Lingui.translate(Lingui.msg({message: "Videos must be 10 minutes or less."})),
         signal: abortController->Abort.signal,
       }),
@@ -94,11 +81,11 @@ let prepare = (asset, postId, ax: metricSource, composerDispatch, i18n) => {
 }
 
 let start = (asset, postId, composerDispatch, pdsClient, dispatchUrl, i18n, prepared) =>
-  processVideo(
+  Video.processVideo(
     asset,
     videoAction => dispatchVideoAction(composerDispatch, postId, videoAction),
     pdsClient,
-    dispatchUrl,
+    Bindings.Url.String(dispatchUrl),
     prepared.abortController->Abort.signal,
     i18n,
     prepared.telemetry,
@@ -126,7 +113,7 @@ let startRestored = (
       dispatchVideoAction(
         composerDispatch,
         postId,
-        Video.UpdateAltText({
+        ComposerVideoTypes.UpdateAltText({
           altText: videoInfo.altText,
           signal: prepared.abortController->Abort.signal,
         }),
@@ -134,7 +121,7 @@ let startRestored = (
     }
     if isWeb && videoInfo.captions->Array.length > 0 {
       let captionTracks = videoInfo.captions->Array.map(c => {
-        Video.lang: c.lang,
+        ComposerVideoTypes.lang: c.lang,
         file: Bindings.BrowserMedia.fileFromText(
           [c.content],
           "caption-" ++ c.lang ++ ".vtt",
@@ -144,7 +131,7 @@ let startRestored = (
       dispatchVideoAction(
         composerDispatch,
         postId,
-        Video.UpdateCaptions({
+        ComposerVideoTypes.UpdateCaptions({
           updater: _ => captionTracks,
           signal: prepared.abortController->Abort.signal,
         }),

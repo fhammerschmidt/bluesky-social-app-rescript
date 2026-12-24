@@ -2,9 +2,9 @@ type options = {
   video: MediaVideoTypes.compressedVideo,
   client: RescriptAtproto.Client.t,
   dispatchUrl: Bindings.Url.input,
-  setProgress: float => unit,
   signal: Bindings.Abort.signal,
   i18n: Bindings.Lingui.i18n,
+  setProgress: float => unit,
 }
 
 let uploadVideo = async (options: options) => {
