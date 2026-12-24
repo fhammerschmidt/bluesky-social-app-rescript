@@ -412,3 +412,5 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @get external paddingBottom: Style.t => float = "paddingBottom"
 
 @module("#/alf") @scope("atoms") external mxXl: Style.t = "mx_xl"
+
+@module("#/alf") @scope("atoms") external flex: Style.t = "flex"
