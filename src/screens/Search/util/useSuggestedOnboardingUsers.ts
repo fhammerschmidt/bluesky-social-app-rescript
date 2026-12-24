@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 
 import {useInterestsDisplayNames} from '#/lib/interests'
-import {useActorSearch} from '#/state/queries/actor-search'
+import {useActorSearch} from '#/state/queries/actorSearchQueries'
 import {useGetSuggestedOnboardingUsersQuery} from '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery'
 
 /**
