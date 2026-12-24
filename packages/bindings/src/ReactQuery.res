@@ -63,3 +63,23 @@ type simpleActionOptions<'result> = {
 @module("@tanstack/react-query")
 external useSimpleActionMutation: simpleActionOptions<'result> => actionMutationResult =
   "useMutation"
+
+type queryWithStatus<'data> = {
+  data: option<'data>,
+  isPending: bool,
+  isFetching: bool,
+  isError: bool,
+  refetch: unit => promise<unknown>,
+}
+
+@module("@tanstack/react-query")
+external useQueryWithStatus: queryOptions<'data> => queryWithStatus<'data> = "useQuery"
+
+type actionWithErrorOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useActionWithErrorMutation: actionWithErrorOptions<'result> => actionMutationResult =
+  "useMutation"
