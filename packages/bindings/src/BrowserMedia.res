@@ -97,3 +97,12 @@ type fileReader
 @set external setReaderLoadEnd: (fileReader, unit => unit) => unit = "onloadend"
 @set external setReaderError: (fileReader, unknown => unit) => unit = "onerror"
 @send external readAsDataUrl: (fileReader, blob) => unit = "readAsDataURL"
+
+@new external blobFromBytes: (array<Uint8Array.t>, fileOptions) => blob = "Blob"
+@set external setAnchorHref: (downloadAnchor, string) => unit = "href"
+@set external setAnchorDownload: (downloadAnchor, string) => unit = "download"
+type anchorStyle
+@get external anchorStyle: downloadAnchor => anchorStyle = "style"
+@set external setAnchorDisplay: (anchorStyle, string) => unit = "display"
+@send external appendAnchor: (Dom.element, downloadAnchor) => downloadAnchor = "appendChild"
+@send external removeAnchor: (Dom.element, downloadAnchor) => downloadAnchor = "removeChild"

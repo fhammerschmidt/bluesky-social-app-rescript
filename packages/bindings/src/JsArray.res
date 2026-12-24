@@ -17,3 +17,5 @@ type count = {length: float}
 
 @val @scope("Array") external fromLengthWith: (count, unit => 'a) => array<'a> = "from"
 @new external newSparse: int => array<'a> = "Array"
+
+@send external at: (array<'a>, int) => option<'a> = "at"
