@@ -295,3 +295,10 @@ module TextSlot = {
 @module("#/alf") @scope("atoms") external shadowMdAtom: Style.t = "shadow_md"
 @module("#/alf") @scope("atoms") external fadeIn: Style.t = "fade_in"
 @module("#/alf") @scope("atoms") external zoomFadeIn: Style.t = "zoom_fade_in"
+
+@module("#/alf") @scope("atoms") external roundedLg: Style.t = "rounded_lg"
+@module("#/alf") @scope("atoms") external transitionOpacity: Style.t = "transition_opacity"
+@module("#/alf") @scope("atoms") external plXl: Style.t = "pl_xl"
+@module("#/alf") @scope("atoms") external text2Xs: Style.t = "text_2xs"
+@module("#/alf") @scope("atoms") external text3Xl: Style.t = "text_3xl"
+@module("#/alf") @scope("atoms") external prXl: Style.t = "pr_xl"
