@@ -152,7 +152,7 @@ import {
   StarterPackScreen,
   StarterPackScreenShort,
 } from '#/screens/StarterPack/StarterPackScreen'
-import {Wizard} from '#/screens/StarterPack/Wizard'
+import {Wizard} from '#/screens/StarterPack/Wizard/StarterPackWizard'
 import TopicFeedScreen from '#/screens/TopicFeed'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'

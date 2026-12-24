@@ -1,5 +1,10 @@
-type profileQueryOptions = {did: option<string>, staleTime: float}
-type profileQuery = {data: Nullable.t<Bindings.ProfileModeration.view>}
+type profileQueryOptions = {did: option<string>, staleTime?: float}
+
+type profileQuery = {
+  data: Nullable.t<Bindings.ProfileModeration.view>,
+  isLoading: bool,
+  isError: bool,
+}
 
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
@@ -95,3 +100,52 @@ module EditList = {
 
   @module("#/components/Dialog") external make: React.component<props<'a>> = "InnerFlatList"
 }
+
+module PlainText = {
+  type props = {children: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}
+
+module FooterAvatar = {
+  type props = {@as("type") kind: [#user | #algo], size: float, avatar: Nullable.t<string>}
+  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
+}
+
+module FooterButton = {
+  type props = {
+    label: string,
+    style: Style.t,
+    color: [#primary],
+    variant?: [#solid],
+    size: [#large],
+    onPress: unit => unit,
+    disabled?: bool,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module LoaderIcon = {
+  type props = {icon: TEMPLATE.icon}
+  @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
+}
+
+@module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
+
+module EditButton = {
+  type props = {
+    label: string,
+    color: [#secondary],
+    size: [#small],
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+type logDetails = {safeMessage: Bindings.JsPromise.reason}
+@module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
+type errorToastOptions = {@as("type") kind: [#error]}
+@module("#/components/Toast") external showError: (string, errorToastOptions) => unit = "show"

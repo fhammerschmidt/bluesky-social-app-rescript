@@ -203,3 +203,5 @@ module EditableAvatar = {
   type props = {testID: string, style: NativeStyle.t, source: source, accessibilityRole: [#image]}
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+@module("expo-image") @scope("Image") external prefetch: array<string> => promise<bool> = "prefetch"

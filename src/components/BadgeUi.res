@@ -166,3 +166,5 @@ module SmallActionButton = {
 
   @module("#/components/Button") external make: React.component<props<'result>> = "Button"
 }
+
+@get external openCallback: dialogControl => unit => unit = "open"

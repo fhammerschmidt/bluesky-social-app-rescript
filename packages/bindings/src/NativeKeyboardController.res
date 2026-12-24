@@ -29,3 +29,14 @@ external dismiss: unit => promise<unit> = "dismiss"
 // Native scroll-host render props are open and passed through without copying.
 @module("react-native-keyboard-controller")
 external awareScrollView: React.component<dict<unknown>> = "KeyboardAwareScrollView"
+
+module AwareScrollView = {
+  type props = {
+    style: NativeStyle.t,
+    keyboardShouldPersistTaps: [#handled],
+    children: React.element,
+  }
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardAwareScrollView"
+}
