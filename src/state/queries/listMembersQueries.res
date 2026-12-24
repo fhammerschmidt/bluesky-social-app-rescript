@@ -66,7 +66,7 @@ let useAllListMembersQuery = uri => {
   Bindings.ReactQuery.useEnabledStaleQuery({
     staleTime: ListQueryContext.oneMinute,
     queryKey: \"RQKEY_ALL"(uri->Nullable.toOption->Option.getOr("")),
-    queryFn: () => fetchAllListMembers(client, uri),
+    queryFn: Bindings.JsPromise.assimilatedAsync(async () => fetchAllListMembers(client, uri)),
     enabled: Bindings.JsValue.isTruthy(uri),
   })
 }

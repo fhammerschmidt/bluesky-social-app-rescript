@@ -5,6 +5,7 @@ import {
   type UseInfiniteQueryResult,
   type UseQueryResult,
 } from '@tanstack/react-query'
+
 import {type app} from '#/lexicons'
 export function RQKEY(uri: string): string[]
 export function RQKEY_ALL(uri: string): string[]

@@ -4,8 +4,8 @@ import {renderHook, waitFor} from '@testing-library/react-native'
 
 import {app} from '#/lexicons'
 import * as members from './listMembersQueries'
-import * as feedgens from './profileFeedgensQueries'
 import * as membership from './listsWithMembershipQueries'
+import * as feedgens from './profileFeedgensQueries'
 
 const did = 'did:plc:abcdefghijklmnopqrstuvwx'
 const other = 'did:plc:other'
@@ -252,5 +252,23 @@ test('membership query preserves structured key and raw page, and optimistic upd
     undefined,
   )
   expect(cached.pages[0].listsWithMembership[1]).toBe(unrelated)
+  client.clear()
+})
+
+test('all-members query keeps the original paginated result and cache identity', async () => {
+  const {client, wrapper} = setup()
+  const firstItem = item(first, 1)
+  const secondItem = item(second, 2)
+  mockCall
+    .mockResolvedValueOnce({items: [firstItem], cursor: 'next'})
+    .mockResolvedValueOnce({items: [secondItem]})
+  const hook = renderHook(() => members.useAllListMembersQuery(uri), {wrapper})
+  await waitFor(() => expect(hook.result.current.isSuccess).toBe(true))
+  expect(hook.result.current.data?.[0]).toBe(firstItem)
+  expect(hook.result.current.data?.[1]).toBe(secondItem)
+  expect(client.getQueryData(members.RQKEY_ALL(uri))).toBe(
+    hook.result.current.data,
+  )
+  hook.unmount()
   client.clear()
 })
