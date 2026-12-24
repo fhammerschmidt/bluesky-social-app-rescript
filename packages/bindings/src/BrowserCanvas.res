@@ -39,3 +39,18 @@ external getContext: (canvas, [#"2d"]) => option<context> = "getContext"
 @send external drawImageAt: (context, drawSource, float, float) => unit = "drawImage"
 @send external toDataURL: (canvas, string) => string = "toDataURL"
 @send external toBlobDefault: (canvas, Nullable.t<Blob.blob> => unit) => unit = "toBlob"
+
+// The legacy browser resize path uses an actual document-created image and
+// event callbacks rather than image.decode(). Preserve that scheduling.
+@val @scope("document") external createImageElement: [#img] => image = "createElement"
+@set external setImageLoadValue: (image, unknown => unit) => unit = "onload"
+@set external setImageErrorValue: (image, unknown => unit) => unit = "onerror"
+type imageErrorEvent
+@get external imageError: imageErrorEvent => unknown = "error"
+@send external addImageLoadListener: (image, [#load], unit => unit) => unit = "addEventListener"
+
+@send
+external addImageErrorListener: (image, [#error], imageErrorEvent => unit) => unit =
+  "addEventListener"
+
+@send external toDataURLQuality: (canvas, string, float) => string = "toDataURL"
