@@ -86,3 +86,89 @@ export async function retryWithCleanup<Result>(
   }
   throw lastError
 }
+
+/** Retain the original native nested transfer catch and outer finally; all
+ * reservation, progress, reader, and recovery policy is in typed callbacks. */
+export function createSessionUpload<Options, Session, Transfer, Result>(
+  prepare: (options: Options) => {
+    tokenProvider: {get: (forceRefresh?: boolean) => Promise<string>}
+    start: (token: string) => Promise<Session>
+    register: (session: Session) => {
+      run: () => Promise<Transfer>
+      checkAbort: () => void
+      recover: (token: string, reason: unknown) => Promise<Result>
+      finish: () => Promise<Result>
+      cleanup: () => void
+    }
+  },
+) {
+  return async (options: Options): Promise<Result> => {
+    const prelude = prepare(options)
+    const token = await prelude.tokenProvider.get()
+    const session = await prelude.start(token)
+    const plan = prelude.register(session)
+    try {
+      try {
+        await plan.run()
+      } catch (reason) {
+        plan.checkAbort()
+        return await plan.recover(await prelude.tokenProvider.get(), reason)
+      }
+      return await plan.finish()
+    } finally {
+      plan.cleanup()
+    }
+  }
+}
+
+/** Native control for the two nested raw-error recoveries. The service-state
+ * decisions, retry counter, delays and token policy are typed application code. */
+export function createFinishRecovery<Options, Status, Result>(
+  prepare: (options: Options) => {
+    checkAbort: () => void
+    getToken: () => Promise<string>
+    tokenReady: () => void
+    finish: (token: string) => Promise<Status>
+    jobStatus: (status: Status) => Result
+    status: (token: string) => Promise<Status>
+    inspect: (
+      status: Status,
+    ) =>
+      | {kind: 'Completed'; value: Result}
+      | {kind: 'Created'; resend: () => Promise<boolean>}
+      | {kind: 'Finishing'; wait: () => Promise<void>}
+    afterResend: (resent: boolean) => {retry: boolean; wait?: Promise<void>}
+    recover: (token: string, error: unknown) => Promise<Result>
+  },
+) {
+  return async (options: Options): Promise<Result> => {
+    const plan = prepare(options)
+    while (true) {
+      plan.checkAbort()
+      const token = await plan.getToken()
+      plan.tokenReady()
+      try {
+        return plan.jobStatus(await plan.finish(token))
+      } catch (finishError) {
+        plan.checkAbort()
+        const status = await plan.status(token)
+        const action = plan.inspect(status)
+        if (action.kind === 'Completed') return action.value
+        if (action.kind === 'Finishing') {
+          await action.wait()
+          continue
+        }
+        let resent: boolean
+        try {
+          resent = await action.resend()
+        } catch (reason) {
+          plan.checkAbort()
+          return await plan.recover(token, reason)
+        }
+        const decision = plan.afterResend(resent)
+        if (!decision.retry) return await plan.recover(token, finishError)
+        if (decision.wait !== undefined) await decision.wait
+      }
+    }
+  }
+}

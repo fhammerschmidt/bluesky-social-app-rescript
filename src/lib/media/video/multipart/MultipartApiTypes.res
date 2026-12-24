@@ -58,3 +58,8 @@ type completed = {completedJobId: string, jobStatus: RescriptAtproto.VideoJob.st
 @module("./multipartRequestNative") @new
 external multipartErrorOptional: (string, Nullable.t<string>, Nullable.t<float>) => multipartError =
   "MultipartUploadError"
+
+@get external jobId: status => string = "jobId"
+@get external partSizeBytes: status => float = "partSizeBytes"
+@get external partCount: status => float = "partCount"
+@get external receivedParts: status => array<float> = "receivedParts"
