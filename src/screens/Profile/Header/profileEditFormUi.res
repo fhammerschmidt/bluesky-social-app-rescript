@@ -120,7 +120,7 @@ module ButtonText = {
 }
 
 module ButtonIcon = {
-  type props = {icon: TEMPLATE.icon}
+  type props = {icon: TEMPLATE.icon, position?: [#left | #right]}
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 

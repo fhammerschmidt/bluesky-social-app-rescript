@@ -200,9 +200,10 @@ jest.mock('#/components/moderation/Hider', () => ({
   Mask: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Content: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
 }))
-jest.mock('#/screens/List/ListHiddenScreen', () => ({
-  ListHiddenScreen: () => <MockText>mask</MockText>,
-}))
+jest.mock('#/screens/List/ListHiddenScreen', () => {
+  const component = () => <MockText>mask</MockText>
+  return {ListHiddenScreen: component, make: component}
+})
 jest.mock('#/screens/ProfileList/components/ProfileListHeader', () => {
   const component = (p: HeaderProps) => {
     'use no memo'

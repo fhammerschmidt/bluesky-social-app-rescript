@@ -608,11 +608,6 @@
       "count": 1
     }
   },
-  "src/screens/List/ListHiddenScreen.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 3
-    }
-  },
   "src/screens/Log.tsx": {
     "typescript/no-unsafe-enum-comparison": {
       "count": 2
