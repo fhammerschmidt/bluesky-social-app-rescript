@@ -148,18 +148,14 @@ module PreviewVideo = {
   let make = \"VideoItem"
 }
 
-@get external aspectRatioValue: Post.viewImage => Post.aspectRatio = "aspectRatio"
-
 module PeekableImageItem = {
   @react.component
   let make = (~image: Post.viewImage) => {
     let l = Lingui.useLingui().translate
     let saveImage = SaveImage.useSaveImageToMediaLibrary()
-    let aspect = if JsValue.isTruthy(image.aspectRatio) && aspectRatioValue(image).height > 0. {
-      let aspect = aspectRatioValue(image).width / aspectRatioValue(image).height
-      JsValue.isTruthy(aspect) && aspect > 0. ? aspect : 1.
-    } else {
-      1.
+    let aspect = switch Post.aspectRatioIfPositiveHeight(image) {
+    | Some(aspect) if JsValue.isTruthy(aspect) && aspect > 0. => aspect
+    | _ => 1.
     }
     <PeekMenu.Root
       style={Style.Array([

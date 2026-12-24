@@ -148,3 +148,14 @@ let nestedView = value =>
   | PostWithMedia(_) | Unknown(_) => Nullable.null
   | _ => rawView(value)
   }
+
+// Keep the actual foreign aspect-ratio reads and only observe height when
+// the optional ratio is present, as in the original image views.
+@get external aspectRatioValue: viewImage => aspectRatio = "aspectRatio"
+
+let aspectRatioIfPositiveHeight = (image: viewImage) =>
+  if Bindings.JsValue.isTruthy(image.aspectRatio) && aspectRatioValue(image).height > 0. {
+    Some(aspectRatioValue(image).width / aspectRatioValue(image).height)
+  } else {
+    None
+  }

@@ -243,3 +243,21 @@ module SizedImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module GridImage = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    style: NativeStyle.t,
+    accessible: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
+    onLoad: loadEvent => unit,
+    loading: [#lazy],
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

@@ -363,16 +363,6 @@
       "count": 1
     }
   },
-  "src/components/images/ImageLayoutGrid.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
-  "src/components/images/ImageLayoutGridItem.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/components/verification/VerificationRemovePrompt.tsx": {
     "typescript/no-misused-promises": {
       "count": 1
