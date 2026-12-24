@@ -2,3 +2,7 @@
 type t
 @get external uri: t => string = "uri"
 @get external embed: t => unknown = "embed"
+
+@get external cid: t => string = "cid"
+type viewer = {embeddingDisabled: Nullable.t<bool>}
+@get external viewer: t => Nullable.t<viewer> = "viewer"
