@@ -47,13 +47,6 @@ module HiderOuter = {
   @module("#/components/moderation/Hider") external make: React.component<props> = "Outer"
 }
 
-module ListHiddenScreen = {
-  type props = {list: RescriptAtproto.Graph.listView, preferences: preferences}
-
-  @module("#/screens/List/ListHiddenScreen")
-  external make: React.component<props> = "ListHiddenScreen"
-}
-
 type pagerChild = {
   headerHeight: float,
   scrollElRef: ProfileSectionUi.listRef,

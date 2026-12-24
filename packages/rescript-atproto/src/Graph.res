@@ -26,3 +26,7 @@ type listViewer = {
 @get external listViewer: listView => Nullable.t<listViewer> = "viewer"
 @get external listAvatar: listView => Nullable.t<string> = "avatar"
 @get external listDescription: listView => Nullable.t<string> = "description"
+
+type creatorViewer = {blocking: Nullable.t<string>, blockedBy: Nullable.t<bool>}
+@get external creatorViewer: listCreator => Nullable.t<creatorViewer> = "viewer"
+@get external creatorHandle: listCreator => string = "handle"

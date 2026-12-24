@@ -89,7 +89,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
     modui={moderation->Bindings.ProfileModeration.ui("contentView")} allowOverride=isOwner
   >
     <LiveViewerUi.Hider.Mask>
-      <ProfileListScreenUi.ListHiddenScreen list preferences />
+      <ListHiddenScreen list preferences />
     </LiveViewerUi.Hider.Mask>
     <LiveViewerUi.Hider.Content>
       {isCurateList
