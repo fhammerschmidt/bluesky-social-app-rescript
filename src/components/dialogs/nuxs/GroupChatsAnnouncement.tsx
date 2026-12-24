@@ -26,7 +26,7 @@ import {Shield_Stroke2_Corner0_Rounded as ShieldIcon} from '#/components/icons/S
 import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/SvgIconSparkle'
 import {Text} from '#/components/Typography'
 import {IS_E2E, IS_WEB} from '#/env'
-import {createIsEnabledCheck, isExistingUserAsOf} from './utils'
+import {createIsEnabledCheck, isExistingUserAsOf} from './nuxUtils'
 
 // Gate: only show to existing users (created before 2026-06-11), not E2E
 export const enabled = createIsEnabledCheck(props => {

@@ -13,7 +13,7 @@ import {useNuxDialogContext} from '#/components/dialogs/nuxs'
 import {
   createIsEnabledCheck,
   isExistingUserAsOf,
-} from '#/components/dialogs/nuxs/utils'
+} from '#/components/dialogs/nuxs/nuxUtils'
 import {Beaker_Stroke2_Corner2_Rounded as BeakerIcon} from '#/components/icons/SvgIconBeaker'
 import {Text} from '#/components/Typography'
 import {IS_E2E, IS_WEB} from '#/env'

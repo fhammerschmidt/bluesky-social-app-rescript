@@ -75,3 +75,5 @@ module AssetWithCodec = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+@val external requireAsset: string => asset = "require"
