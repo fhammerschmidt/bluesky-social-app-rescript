@@ -168,7 +168,11 @@ module PeekableImageItem = {
       ])}
     >
       <PeekMenu.Trigger
-        preview={PeekMenu.Image({uri: image.fullsize, thumbUri: image.thumb, aspectRatio: aspect})}
+        preview={PeekMenu.Image({
+          uri: image.fullsize,
+          thumbUri: Some(image.thumb),
+          aspectRatio: aspect,
+        })}
         borderRadius={RescriptUi.borderRadiusXs}
       >
         <PreviewImage thumbnail={Some(image.thumb)} alt={Some(image.alt)} />

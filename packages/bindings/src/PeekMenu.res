@@ -1,6 +1,6 @@
 @tag("type")
 type preview =
-  | @as("image") Image({uri: string, thumbUri?: string, aspectRatio: float})
+  | @as("image") Image({uri: string, thumbUri: option<string>, aspectRatio: float})
   | @as("video") Video({uri: string, poster?: string, aspectRatio: float})
   | @as("link")
   Link({
@@ -11,7 +11,7 @@ type preview =
     })
 
 module Root = {
-  type props = {style?: NativeStyle.t, children: React.element}
+  type props = {style: NativeStyle.t, children: React.element}
   @module("@bsky.app/peek-menu") external make: React.component<props> = "Root"
 }
 
@@ -21,6 +21,18 @@ module Trigger = {
     onPreviewPress?: unit => unit,
     borderRadius?: float,
     style?: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("@bsky.app/peek-menu") external make: React.component<props> = "Trigger"
+}
+
+// Explicit undefined slots match the expanded-image caller's native props.
+module ImageTrigger = {
+  type props = {
+    preview: preview,
+    borderRadius: option<float>,
+    onPreviewPress: option<unit => unit>,
     children: React.element,
   }
 
