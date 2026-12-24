@@ -15,6 +15,10 @@ type permissionResponse = {
   accessPrivileges?: [#all | #limited | #none],
 }
 
+@get external granted: permissionResponse => bool = "granted"
+@get external canAskAgain: permissionResponse => bool = "canAskAgain"
+@get external status: permissionResponse => permissionStatus = "status"
+
 type permissionOptions = {
   get?: bool,
   writeOnly?: bool,
@@ -22,7 +26,7 @@ type permissionOptions = {
 }
 
 type permissionAccess = (
-  Null.t<permissionResponse>,
+  Nullable.t<permissionResponse>,
   unit => promise<permissionResponse>,
   unit => promise<permissionResponse>,
 )

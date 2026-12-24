@@ -19,15 +19,6 @@ external useSheetWrapper: unit => promise<Bindings.ExpoImagePicker.result> => pr
   Bindings.ExpoImagePicker.result,
 > = "useSheetWrapper"
 
-type photoPermission = {requestPhotoAccessIfNeeded: unit => promise<bool>}
-type videoPermission = {requestVideoAccessIfNeeded: unit => promise<bool>}
-
-@module("#/lib/hooks/usePermissions")
-external usePhotoLibraryPermission: unit => photoPermission = "usePhotoLibraryPermission"
-
-@module("#/lib/hooks/usePermissions")
-external useVideoLibraryPermission: unit => videoPermission = "useVideoLibraryPermission"
-
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
