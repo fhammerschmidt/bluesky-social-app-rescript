@@ -275,3 +275,14 @@ module AriaGroup = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module Labeled = {
+  type props = {
+    style: NativeStyle.t,
+    accessibilityLabel: option<string>,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

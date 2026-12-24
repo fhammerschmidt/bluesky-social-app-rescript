@@ -44,3 +44,6 @@ external createAwaitTransformGuard: (
 
 @module("./NativeControlNative")
 external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfArray"
+
+@module("./NativeControlNative")
+external forOfArrayWhile: (array<'a>, 'a => bool) => unit = "forOfWhile"

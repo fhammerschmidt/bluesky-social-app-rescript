@@ -419,3 +419,9 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @module("#/alf") @scope("atoms") external my2xl: Style.t = "my_2xl"
 @module("#/alf") @scope("atoms") external py2xl: Style.t = "py_2xl"
 @module("#/alf") @scope("atoms") external py4xl: Style.t = "py_4xl"
+
+@module("#/alf") @scope("atoms") external aspectSquare: Style.t = "aspect_square"
+@get external borderContrastHigh: themeAtoms => colorAtom = "border_contrast_high"
+@get external contrast975: palette => string = "contrast_975"
+type nativeWebNumber = {native: float, web: float}
+@module("#/alf") external platformNativeWebNumber: nativeWebNumber => float = "platform"
