@@ -2,7 +2,7 @@ import {
   getLikelyType,
   getLinkMeta,
   LikelyType,
-} from '../../src/lib/link-meta/link-meta'
+} from '../../src/lib/link-meta/linkMeta'
 
 describe('getLikelyType', () => {
   it('correctly handles non-parsed url', () => {

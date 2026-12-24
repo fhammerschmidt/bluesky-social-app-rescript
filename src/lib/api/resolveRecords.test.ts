@@ -22,7 +22,7 @@ const mockMeta =
     (uri: string, signal: unknown, start: () => void) => Promise<unknown>
   >()
 const mockEvents: unknown[] = []
-jest.mock('#/lib/link-meta/resolve-short-link', () => ({
+jest.mock('#/lib/link-meta/linkMetaShortLink', () => ({
   resolveShortLink: (uri: string) => mockShort(uri),
 }))
 jest.mock('#/lib/media/manip', () => ({
@@ -31,7 +31,7 @@ jest.mock('#/lib/media/manip', () => ({
 jest.mock('#/state/gallery', () => ({
   createComposerImage: (...args: unknown[]) => mockCreate(...args),
 }))
-jest.mock('#/lib/link-meta/link-meta', () => ({
+jest.mock('#/lib/link-meta/linkMeta', () => ({
   getLinkMeta: (uri: string, signal: unknown, start: () => void) =>
     mockMeta(uri, signal, start),
 }))

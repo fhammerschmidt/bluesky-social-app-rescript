@@ -31,3 +31,5 @@ type input = String(string) | Url(t)
 @set external setHostname: (t, string) => unit = "hostname"
 
 @new external emptyParams: unit => searchParams = "URLSearchParams"
+
+@val external encodeURIComponent: string => string = "encodeURIComponent"

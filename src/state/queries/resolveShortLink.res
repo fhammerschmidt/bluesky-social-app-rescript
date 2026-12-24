@@ -1,4 +1,4 @@
-@module("#/lib/link-meta/resolve-short-link")
+@module("#/lib/link-meta/linkMetaShortLink")
 external resolveShortLink: string => promise<string> = "resolveShortLink"
 
 @module("#/state/queries/index") @scope(("STALE", "HOURS")) external oneHour: float = "ONE"

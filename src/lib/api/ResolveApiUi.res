@@ -48,7 +48,7 @@ type packResult = {starterPack: StarterPackQueryContext.pack}
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getStarterPack: Client.method<packParams, packResult> = "getStarterPack"
 
-@module("#/lib/link-meta/resolve-short-link")
+@module("#/lib/link-meta/linkMetaShortLink")
 external resolveShortLink: string => promise<string> = "resolveShortLink"
 
 @module("#/lib/constants") external imageSizeConfig: dict<unknown> = "IMAGE_SIZE_CONFIG_2K_1MB"
@@ -77,7 +77,7 @@ type meta = {
 // Used only after the metadata image truthiness check.
 @get external image: meta => string = "image"
 
-@module("#/lib/link-meta/link-meta")
+@module("#/lib/link-meta/linkMeta")
 external getLinkMeta: (string, option<float>, unit => unit) => promise<meta> = "getLinkMeta"
 
 type outcome = [#success | #no_image | #metadata_error | #thumbnail_error | #error]

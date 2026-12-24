@@ -11,3 +11,6 @@ type options = {signal: Abort.signal}
 type postJsonOptions = {method: [#POST], body: string, headers: dict<string>}
 @val external postJson: (string, postJsonOptions) => promise<response> = "fetch"
 @get external status: response => float = "status"
+
+type getOptions = {method: [#GET], headers: dict<string>, signal: Abort.signal}
+@val external fetchGet: (string, getOptions) => promise<response> = "fetch"

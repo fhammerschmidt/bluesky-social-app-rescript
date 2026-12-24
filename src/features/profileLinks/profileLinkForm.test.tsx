@@ -58,7 +58,7 @@ jest.mock('#/alf', () => ({
 }))
 jest.mock('#/env', () => ({IS_LIQUID_GLASS: false}))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
-jest.mock('#/lib/link-meta/link-meta', () => ({
+jest.mock('#/lib/link-meta/linkMeta', () => ({
   getLinkMeta: (url: string, timeout: number) => mockMeta(url, timeout),
 }))
 jest.mock('#/features/profileLinks/state', () => ({

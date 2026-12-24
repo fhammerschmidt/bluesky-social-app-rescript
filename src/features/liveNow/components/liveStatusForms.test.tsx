@@ -11,7 +11,7 @@ import {i18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {act, fireEventAsync, renderAsync} from '@testing-library/react-native'
 
-import {LikelyType, type LinkMeta} from '#/lib/link-meta/link-meta'
+import {LikelyType, type LinkMeta} from '#/lib/link-meta/linkMeta'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {EditLiveDialog} from './EditLiveDialog'

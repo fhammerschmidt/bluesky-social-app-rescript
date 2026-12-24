@@ -4,7 +4,7 @@ import {I18nProvider} from '@lingui/react'
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {act, renderHook, waitFor} from '@testing-library/react-native'
 
-import {LikelyType, type LinkMeta} from '#/lib/link-meta/link-meta'
+import {LikelyType, type LinkMeta} from '#/lib/link-meta/linkMeta'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {app} from '#/lexicons'
@@ -94,7 +94,7 @@ jest.mock('@bsky/sdk/moderation', () => ({
 jest.mock('#/state/shell', () => ({
   useTickEveryMinute: (enabled: boolean) => mockTickFn(enabled),
 }))
-jest.mock('#/lib/link-meta/link-meta', () => ({
+jest.mock('#/lib/link-meta/linkMeta', () => ({
   getLinkMeta: (url: string) => mockGetMeta(url),
   LikelyType: {HTML: 'html'},
 }))

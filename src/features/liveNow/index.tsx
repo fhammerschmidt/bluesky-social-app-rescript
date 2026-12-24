@@ -7,7 +7,7 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {uploadBlob} from '#/lib/api'
 import {imageToThumb} from '#/lib/api/resolve'
-import {type LinkMeta} from '#/lib/link-meta/link-meta'
+import {type LinkMeta} from '#/lib/link-meta/linkMeta'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {updateProfileShadow} from '#/state/cache/profile-shadow'
 import {usePdsClient, useSession} from '#/state/session'

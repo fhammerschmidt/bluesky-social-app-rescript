@@ -92,7 +92,7 @@ jest.mock('#/lib/api/resolve', () => ({
   resolveLink: (clients: object, url: string) => mockResolveLink(clients, url),
   resolveGif: (gif: Gif) => mockResolveGif(gif),
 }))
-jest.mock('#/lib/link-meta/resolve-short-link', () => ({
+jest.mock('#/lib/link-meta/linkMetaShortLink', () => ({
   resolveShortLink: (url: string) => mockResolveShort(url),
 }))
 jest.mock('#/state/session', () => ({
