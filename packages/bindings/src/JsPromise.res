@@ -20,3 +20,7 @@ let errorMessage = reason =>
   | Error(error) => JsError.message(error)
   | _ => stringify(reason)
   }
+
+// Read the actual rejected value's native property, including undefined or a
+// throwing getter. This is deliberately not the fallback string formatter.
+@get external rawMessage: reason => unknown = "message"

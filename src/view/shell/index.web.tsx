@@ -19,7 +19,7 @@ import {GlobalAtmosphereFirstActionWelcomeDialog} from '#/components/atmosphere/
 import {EmailDialog} from '#/components/dialogs/EmailDialog'
 import {LinkWarningDialog} from '#/components/dialogs/LinkWarning'
 import {MutedWordsDialog} from '#/components/dialogs/MutedWords'
-import {NuxDialogs} from '#/components/dialogs/nuxs'
+import {NuxDialogs} from '#/components/dialogs/nuxs/NuxDialogs'
 import {SigninDialog} from '#/components/dialogs/Signin'
 import {useWelcomeModal} from '#/components/hooks/useWelcomeModal'
 import {Lightbox} from '#/components/Lightbox'

@@ -181,3 +181,5 @@ let \"InviteFriendsAnnouncement" = React.component((_props: SettingsScreenUi.emp
     <NuxDialogUi.InviteFriendsDialog control=inviteFriendsControl />
   </>
 })
+
+let make = \"InviteFriendsAnnouncement"

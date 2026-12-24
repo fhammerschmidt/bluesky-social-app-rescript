@@ -84,3 +84,5 @@ let \"EditPostsAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>
 })
+
+let make = \"EditPostsAnnouncement"

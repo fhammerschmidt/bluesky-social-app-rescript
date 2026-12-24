@@ -5,10 +5,14 @@ type featureGates
 @get external liveNowBetaDisable: featureGates => string = "LiveNowBetaDisable"
 @send external featureEnabled: (featureGates, string) => bool = "enabled"
 
+type preferences
+
 type enabledProps = {
-  currentProfile: profile,
-  geolocation: InternationalTelephoneCodes.location,
   features: featureGates,
+  currentAccount: BadgeUi.account,
+  currentProfile: profile,
+  preferences: preferences,
+  geolocation: InternationalTelephoneCodes.location,
 }
 
 @module("#/env") external isE2e: bool = "IS_E2E"
@@ -16,7 +20,7 @@ type enabledProps = {
 @module("#/env") external isWeb: bool = "IS_WEB"
 type context = {activeNux: option<string>, dismissActiveNux: unit => unit}
 
-@module("#/components/dialogs/nuxs")
+@module("#/components/dialogs/nuxs/NuxDialogs")
 external useNuxDialogContext: unit => context = "useNuxDialogContext"
 
 @module("#/components/Dialog") external useAutoOpen: BadgeUi.dialogControl => unit = "useAutoOpen"
@@ -256,3 +260,5 @@ let featureBadge = color => Style.Array([
   RescriptUi.gapXs,
   Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(color)}),
 ])
+
+type nuxSave = {id: string, completed: bool, data: option<unknown>}

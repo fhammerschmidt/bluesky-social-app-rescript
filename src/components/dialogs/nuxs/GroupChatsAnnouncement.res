@@ -237,3 +237,5 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
     </NuxDialogUi.WithFooter>
   </NuxDialogUi.FullHeightOuter>
 })
+
+let make = \"GroupChatsAnnouncement"
