@@ -138,7 +138,7 @@ let \"ProfileHeaderShell" = React.component((
         ),
       ])}
     >
-      {!gtMobile ? React.jsx(StatusBarShadow.make, dict{}) : Bindings.ReactElements.falseNode}
+      {!gtMobile ? <StatusBarShadow /> : Bindings.ReactElements.falseNode}
       <GrowableBanner
         testID={Bindings.JsValue.isTruthy(profile->Profile.banner)
           ? "userBannerImage"

@@ -15,7 +15,7 @@ import {
 } from '#/view/com/pager/PagerHeaderContext'
 import {GrowableAvatar} from './GrowableAvatar'
 import {GrowableBanner} from './GrowableBanner'
-import {StatusBarShadow} from './StatusBarShadow'
+import {make as StatusBarShadowMake, StatusBarShadow} from './StatusBarShadow'
 
 let mockIos = true
 let mockNative = true
@@ -291,11 +291,13 @@ test('pager context memoizes by the two original dependencies and has an exact n
   }
 })
 
-test('the actual web status shadow variant renders no view', async () => {
+test('the actual native and web status shadow variants retain one named component', async () => {
+  expect(StatusBarShadowMake).toBe(StatusBarShadow)
   const Web = jest.requireActual<typeof import('./StatusBarShadow')>(
     './StatusBarShadow.web.res.js',
-  ).StatusBarShadow
-  const tree = await renderAsync(<Web />)
+  )
+  expect(Web.make).toBe(Web.StatusBarShadow)
+  const tree = await renderAsync(<Web.make />)
   expect(tree.toJSON()).toBeNull()
   await tree.unmountAsync()
 })
