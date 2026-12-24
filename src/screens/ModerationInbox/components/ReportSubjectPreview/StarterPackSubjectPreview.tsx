@@ -4,7 +4,7 @@ import {plural} from '@lingui/core/macro'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
-import {useStarterPackQuery} from '#/state/queries/starter-packs'
+import {useStarterPackQuery} from '#/state/queries/starterPackQueries'
 import {useSubjectPreviewProfile} from '#/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile'
 import {atoms as a} from '#/alf'
 import {Text} from '#/components/Typography'

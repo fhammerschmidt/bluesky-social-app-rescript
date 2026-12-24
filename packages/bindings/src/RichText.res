@@ -54,3 +54,5 @@ external feedDescriptionFacets: RescriptAtproto.FeedView.t => Nullable.t<array<f
 @get
 external listDescriptionFacets: RescriptAtproto.Graph.listView => Nullable.t<array<facet>> =
   "descriptionFacets"
+
+@send external detectFacets: (t, RescriptAtproto.Client.t) => promise<unknown> = "detectFacets"

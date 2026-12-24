@@ -42,7 +42,14 @@ let externalGalleryViewImage: schema<externalGalleryImage>
 
 let videoView: schema<viewEmbed>
 
-type starterPackRecord = {name: string, description: Nullable.t<string>}
+type starterPackRecord = {
+  name: string,
+  description: Nullable.t<string>,
+  list: string,
+  feeds: Nullable.t<array<unknown>>,
+  createdAt: string,
+}
+
 let starterPack: schema<starterPackRecord>
 @set external setLabelValues: (selfLabels, array<label>) => unit = "values"
 
@@ -71,3 +78,13 @@ let quoteWithMedia: schema<quoteWithMedia>
 let quotedRecord: schema<quotedRecord>
 
 let generatorView: schema<RescriptAtproto.FeedView.t>
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external starterPackView: schema<
+  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
+> = "starterPackView"
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external starterPackViewBasic: schema<
+  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
+> = "starterPackViewBasic"

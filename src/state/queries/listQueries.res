@@ -44,11 +44,6 @@ let useListQuery = uri => {
   })
 }
 
-type optOutRecord = {subject: string, createdAt: string}
-
-@module("#/lexicons") @scope(("app", "bsky", "graph"))
-external referenceOptOut: RescriptAtproto.Client.recordSchema<optOutRecord> = "referencelistoptout"
-
 type optOutProps = {
   list: listView,
   onError: Bindings.JsPromise.reason => unit,
@@ -58,35 +53,6 @@ type optOutProps = {
 type optOutVariables = {referenceListOptOut: Nullable.t<string>}
 type optOutResult = {referenceListOptOut: Nullable.t<string>, didObserveRequestedState: bool}
 type optOutContext = {previous: Nullable.t<listView>}
-
-// Keep the existing open native object-spread semantics; no SDK fields discarded.
-external listFields: listView => dict<unknown> = "%identity"
-external viewerFields: RescriptAtproto.Graph.listViewer => dict<unknown> = "%identity"
-external listFromFields: dict<unknown> => listView = "%identity"
-
-let updateOptOut = (current, next) => {
-  switch current {
-  | Nullable.Value(list) =>
-    let viewer = switch RescriptAtproto.Graph.listViewer(list) {
-    | Nullable.Value(viewer) => viewerFields(viewer)
-    | _ => dict{}
-    }
-    Nullable.make(
-      listFromFields(
-        dict{
-          ...listFields(list),
-          "viewer": Bindings.JsValue.toUnknown(
-            dict{
-              ...viewer,
-              "referenceListOptOut": Bindings.JsValue.toUnknown(next),
-            },
-          ),
-        },
-      ),
-    )
-  | _ => current
-  }
-}
 
 let rawViewer = (result: Nullable.t<getListResult>) =>
   switch result {
@@ -113,7 +79,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       switch reference {
       | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
         let _ = await pdsClient->RescriptAtproto.Client.delete(
-          referenceOptOut,
+          ReferenceListOptOutCache.recordSchema,
           {
             repo: RescriptAtproto.Client.assertDid(pdsClient),
             rkey: uri->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.rkeySafe,
@@ -121,7 +87,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
         )
       | _ =>
         let result = await pdsClient->RescriptAtproto.Client.createDefault(
-          referenceOptOut,
+          ReferenceListOptOutCache.recordSchema,
           {
             subject: RescriptAtproto.Graph.listUri(list),
             createdAt: RescriptAtproto.Syntax.toDatetimeString(Date.make()),
@@ -160,7 +126,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       let previous = queryClient->Bindings.ReactQuery.getQueryData(queryKey)
       queryClient
       ->Bindings.ReactQuery.updateQueryData(queryKey, current =>
-        updateOptOut(
+        ReferenceListOptOutCache.update(
           current,
           Bindings.JsValue.isTruthy(variables.referenceListOptOut)
             ? Nullable.undefined
@@ -178,7 +144,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       queryClient
       ->Bindings.ReactQuery.updateQueryData(
         \"RQKEY"(RescriptAtproto.Graph.listUri(list)),
-        current => updateOptOut(current, result.referenceListOptOut),
+        current => ReferenceListOptOutCache.update(current, result.referenceListOptOut),
       )
       ->ignore
       switch onSuccess {

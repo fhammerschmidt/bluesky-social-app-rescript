@@ -53,7 +53,7 @@ type refetchResult<'data> = {data: Nullable.t<'data>, refetch: unit => promise<u
 external useNullableQueryWithRefetch: nullableQueryOptions<'data> => refetchResult<'data> =
   "useQuery"
 
-@send external setQueryData: (client, array<string>, 'data) => Nullable.t<'data> = "setQueryData"
+@send external setQueryData: (client, 'key, 'data) => Nullable.t<'data> = "setQueryData"
 
 type simpleActionOptions<'result> = {
   mutationFn: unit => promise<'result>,
@@ -282,7 +282,7 @@ external useOptimisticMutation: optimisticMutationOptions<
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
 @send external cancelQueries: (client, keyOptions<'key>) => promise<unit> = "cancelQueries"
-@send external getQueryData: (client, array<string>) => Nullable.t<'result> = "getQueryData"
+@send external getQueryData: (client, 'key) => Nullable.t<'result> = "getQueryData"
 
 @send
 external updateQueryData: (
@@ -291,10 +291,10 @@ external updateQueryData: (
   Nullable.t<'result> => Nullable.t<'result>,
 ) => Nullable.t<'result> = "setQueryData"
 
-type refetchTypeOptions = {queryKey: array<string>, refetchType: [#none | #active]}
+type refetchTypeOptions<'key> = {queryKey: 'key, refetchType: [#none | #active]}
 
 @send
-external invalidateWithRefetchType: (client, refetchTypeOptions) => promise<unit> =
+external invalidateWithRefetchType: (client, refetchTypeOptions<'key>) => promise<unit> =
   "invalidateQueries"
 
 type successMutationOptions<'variables, 'result> = {

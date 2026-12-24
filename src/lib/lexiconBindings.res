@@ -86,10 +86,26 @@ external externalGalleryViewImage: schema<externalGalleryImage> = "viewGalleryIm
 @module("#/lexicons") @scope(("app", "bsky", "embed", "video"))
 external videoView: schema<viewEmbed> = "view"
 
-type starterPackRecord = {name: string, description: Nullable.t<string>}
+type starterPackRecord = {
+  name: string,
+  description: Nullable.t<string>,
+  list: string,
+  feeds: Nullable.t<array<unknown>>,
+  createdAt: string,
+}
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external starterPack: schema<starterPackRecord> = "starterpack"
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external starterPackView: schema<
+  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
+> = "starterPackView"
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external starterPackViewBasic: schema<
+  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
+> = "starterPackViewBasic"
 
 @set external setLabelValues: (selfLabels, array<label>) => unit = "values"
 

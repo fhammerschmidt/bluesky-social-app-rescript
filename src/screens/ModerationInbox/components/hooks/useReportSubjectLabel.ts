@@ -6,7 +6,7 @@ import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDispla
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useProfileQuery} from '#/state/queries/profile'
-import {useStarterPackQuery} from '#/state/queries/starter-packs'
+import {useStarterPackQuery} from '#/state/queries/starterPackQueries'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {

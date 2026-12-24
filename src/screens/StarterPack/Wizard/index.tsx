@@ -29,7 +29,7 @@ import {
   useCreateStarterPackMutation,
   useEditStarterPackMutation,
   useStarterPackQuery,
-} from '#/state/queries/starter-packs'
+} from '#/state/queries/starterPackQueries'
 import {useSession} from '#/state/session'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {
