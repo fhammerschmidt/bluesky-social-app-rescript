@@ -17,8 +17,11 @@ type handle
 @set external setOffset: (handle, float) => unit = "offset"
 @send external readBytesSync: (handle, float) => Uint8Array.t = "readBytesSync"
 @send external closeHandle: handle => unit = "close"
+
+@notUndefined
 type directory
-type directoryOptions = {idempotent: bool, intermediates: bool}
+
+type directoryOptions = {idempotent?: bool, intermediates?: bool, overwrite?: bool}
 @module("expo-file-system") @scope("Paths") external cache: directory = "cache"
 
 @module("expo-file-system") @new
@@ -46,3 +49,18 @@ external makeDirectory3: (directory, string, string) => directory = "Directory"
 @get external directoryExists: directory => bool = "exists"
 @send external list: directory => array<directoryItem> = "list"
 @get external name: file => string = "name"
+
+// Native file-path and directory operations used by image/file lifecycles.
+type pathInfo = {exists: bool, isDirectory: Null.t<bool>}
+@module("expo-file-system") @scope("Paths") external info: string => pathInfo = "info"
+@module("expo-file-system") @new external directoryFromUri: string => directory = "Directory"
+@send external deleteDirectory: directory => unit = "delete"
+@get external itemUri: directoryItem => string = "uri"
+@send external copy: (file, file) => promise<unit> = "copy"
+
+type fileWriteOptions = {encoding?: [#utf8 | #base64], append?: bool}
+
+@module("expo-file-system") @scope("EncodingType")
+external base64Encoding: [#utf8 | #base64] = "Base64"
+
+@send external writeString: (file, string, fileWriteOptions) => promise<unit> = "write"
