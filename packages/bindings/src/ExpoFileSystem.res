@@ -64,3 +64,9 @@ type fileWriteOptions = {encoding?: [#utf8 | #base64], append?: bool}
 external base64Encoding: [#utf8 | #base64] = "Base64"
 
 @send external writeString: (file, string, fileWriteOptions) => promise<unit> = "write"
+
+@get external fileMimeType: file => Nullable.t<string> = "type"
+type downloadOptions = {idempotent: bool, signal: Abort.signal}
+
+@module("expo-file-system") @scope("File")
+external download: (string, directory, downloadOptions) => promise<file> = "downloadFileAsync"

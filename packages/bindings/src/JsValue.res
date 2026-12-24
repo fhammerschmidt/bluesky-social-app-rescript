@@ -12,3 +12,5 @@ external toUnknown: 'a => unknown = "%identity"
 @val external toNumberValue: unknown => float = "Number"
 
 @val @scope("console") external consoleError: (string, 'a) => unit = "error"
+
+@val @scope("console") external consoleError3: (string, string, 'a) => unit = "error"

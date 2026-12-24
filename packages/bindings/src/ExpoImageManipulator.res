@@ -1,6 +1,6 @@
 type context
 type imageRef
-type saveOptions = {base64?: bool, compress?: float, format?: [#jpeg | #png | #webp]}
+type saveOptions = {format?: [#jpeg | #png | #webp], compress?: float, base64?: bool}
 type imageResult = {uri: string, width: float, height: float, base64?: string}
 
 @module("expo-image-manipulator") @scope("ImageManipulator")
@@ -10,3 +10,9 @@ external manipulate: string => context = "manipulate"
 @send external saveAsync: (imageRef, Nullable.t<saveOptions>) => promise<imageResult> = "saveAsync"
 @send external releaseContext: context => unit = "release"
 @send external releaseImage: imageRef => unit = "release"
+
+type dimensions = {width: float, height: float}
+@send external resize: (context, dimensions) => context = "resize"
+
+@module("expo-image-manipulator") @scope("SaveFormat")
+external jpeg: [#jpeg | #png | #webp] = "JPEG"

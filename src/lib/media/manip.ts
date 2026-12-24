@@ -1,5 +1,5 @@
 import uuid from 'react-native-uuid'
-import {Directory, EncodingType, File, Paths} from 'expo-file-system'
+import {Directory, EncodingType} from 'expo-file-system'
 import {SaveFormat} from 'expo-image-manipulator'
 import * as Sharing from 'expo-sharing'
 
@@ -8,66 +8,20 @@ import {logger} from '#/logger'
 import {IS_ANDROID, IS_IOS} from '#/env'
 import {renderImage} from './imageManipulator'
 import {
-  extFromMime,
   moveToPermanentPath,
-  normalizePath,
   prepareShareDirectory,
   safeDelete,
   withTempFile,
 } from './manipNativeFile'
+import {downloadImage} from './manipNativeResize'
 import {Album, Asset} from './mediaLibrary'
-import {convertCdnPreset, getResizedDimensions} from './mediaUtil'
-import {type PickerImage} from './pickerShared'
+import {convertCdnPreset} from './mediaUtil'
 export {getImageDim, safeDelete} from './manipNativeFile'
-
-export async function compressIfNeeded(
-  img: PickerImage,
-  {maxDimension, maxSize}: {maxDimension: number; maxSize: number},
-): Promise<PickerImage> {
-  if (img.size < maxSize) {
-    return img
-  }
-  const resizedImage = await doResize(normalizePath(img.path), {
-    maxDimension,
-    maxSize,
-  })
-  const finalImageMovedPath = await moveToPermanentPath(
-    resizedImage.path,
-    '.jpg',
-  )
-  const finalImg = {
-    ...resizedImage,
-    path: finalImageMovedPath,
-  }
-  return finalImg
-}
-
-export interface DownloadAndResizeOpts {
-  uri: string
-  maxDimension: number
-  maxSize: number
-  timeout: number
-}
-
-export async function downloadAndResize(opts: DownloadAndResizeOpts) {
-  try {
-    new URL(opts.uri)
-  } catch (e: any) {
-    console.error('Invalid URI', opts.uri, e)
-    return
-  }
-
-  const path = await downloadImage(opts.uri, String(uuid.v4()), opts.timeout)
-
-  try {
-    return await doResize(path, {
-      maxDimension: opts.maxDimension,
-      maxSize: opts.maxSize,
-    })
-  } finally {
-    safeDelete(path)
-  }
-}
+export {
+  compressIfNeeded,
+  downloadAndResize,
+  type DownloadAndResizeOpts,
+} from './manipNativeResize'
 
 export async function shareImageModal({uri}: {uri: string}) {
   if (!(await Sharing.isAvailableAsync())) {
@@ -159,94 +113,6 @@ export async function saveImageToMediaLibrary({uri}: {uri: string}) {
   }
 }
 
-// internal methods
-// =
-
-interface DoResizeOpts {
-  maxDimension: number
-  maxSize: number
-}
-
-async function doResize(
-  localUri: string,
-  opts: DoResizeOpts,
-): Promise<PickerImage> {
-  // We need to get the dimensions of the image before we resize it. Previously, the library we used allowed us to enter
-  // a "max size", and it would do the "best possible size" calculation for us.
-  // Now instead, we have to supply the final dimensions to the manipulation function instead.
-  // Performing an "empty" manipulation lets us get the dimensions of the original image. React Native's Image.getSize()
-  // does not work for local files...
-  const imageRes = await renderImage(localUri)
-  const newDimensions = getResizedDimensions(
-    {
-      width: imageRes.width,
-      height: imageRes.height,
-    },
-    opts.maxDimension,
-  )
-
-  let minQualityPercentage = 0
-  let maxQualityPercentage = 101 // exclusive
-  let newDataUri: PickerImage | undefined
-  const intermediateUris = []
-
-  try {
-    while (maxQualityPercentage - minQualityPercentage > 1) {
-      const qualityPercentage = Math.round(
-        (maxQualityPercentage + minQualityPercentage) / 2,
-      )
-      const resizeRes = await renderImage(
-        localUri,
-        context => context.resize(newDimensions),
-        {
-          format: SaveFormat.JPEG,
-          compress: qualityPercentage / 100,
-        },
-      )
-
-      intermediateUris.push(resizeRes.uri)
-
-      const file = new File(resizeRes.uri)
-      if (!file.exists) {
-        throw new Error(
-          'The image manipulation library failed to create a new image.',
-        )
-      }
-
-      if (file.size < opts.maxSize) {
-        minQualityPercentage = qualityPercentage
-        newDataUri = {
-          path: normalizePath(resizeRes.uri),
-          mime: 'image/jpeg',
-          size: file.size,
-          width: resizeRes.width,
-          height: resizeRes.height,
-        }
-      } else {
-        maxQualityPercentage = qualityPercentage
-      }
-    }
-
-    if (newDataUri) {
-      return newDataUri
-    }
-
-    throw new Error(
-      `This image is too big! We couldn't compress it down to ${opts.maxSize} bytes`,
-    )
-  } catch (err) {
-    newDataUri = undefined
-    throw err
-  } finally {
-    safeDelete(imageRes.uri)
-    for (const intermediateUri of intermediateUris) {
-      if (newDataUri?.path !== normalizePath(intermediateUri)) {
-        safeDelete(intermediateUri)
-      }
-    }
-  }
-}
-
 export async function saveBytesToDisk(
   filename: string,
   bytes: Uint8Array,
@@ -286,46 +152,5 @@ export async function saveToDevice(
     }
     logger.error('Error occurred while saving file', {message: e})
     return false
-  }
-}
-
-async function downloadImage(uri: string, destName: string, timeout: number) {
-  /*
-   * Download into a temporary directory so Expo can derive a filename from
-   * the response headers. We then use that file's MIME type to choose the
-   * permanent extension.
-   */
-  const tempDir = new Directory(Paths.cache, `${destName}-download`)
-  tempDir.create({intermediates: true})
-
-  const controller = new AbortController()
-  let timedOut = false
-  const timeoutId = setTimeout(() => {
-    timedOut = true
-    controller.abort()
-  }, timeout)
-
-  try {
-    const downloaded = await File.downloadFileAsync(uri, tempDir, {
-      idempotent: true,
-      signal: controller.signal,
-    })
-    const ext = extFromMime(downloaded.type)
-    const destination = new File(
-      Paths.cache,
-      ext ? `${destName}.${ext}` : `${destName}.bin`,
-    )
-    await downloaded.move(destination)
-
-    return normalizePath(destination.uri)
-  } catch (err) {
-    if (timedOut) {
-      throw new Error('Failed to download image - timed out')
-    }
-
-    throw err
-  } finally {
-    clearTimeout(timeoutId)
-    safeDelete(tempDir.uri)
   }
 }

@@ -29,3 +29,15 @@ external createAwaitChainGuard: (
   unit => unit,
   JsPromise.reason => unit,
 ) => 'input => promise<unit> = "createAwaitChainGuard"
+
+type awaitTransform<'value> = {pending: promise<unit>, value: 'value}
+
+@module("./NativeControlNative")
+external createAwaitTransformGuard: (
+  'input => 'context,
+  'context => promise<'first>,
+  ('context, 'first) => awaitTransform<'next>,
+  ('context, 'next) => 'result,
+  ('context, JsPromise.reason) => 'result,
+  'context => unit,
+) => 'input => promise<'result> = "createAwaitTransformGuard"

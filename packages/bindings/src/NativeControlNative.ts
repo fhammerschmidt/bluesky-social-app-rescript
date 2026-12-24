@@ -70,3 +70,31 @@ export function createAwaitChainGuard<Input, Value>(
     }
   }
 }
+
+/** Two native awaits with synchronous preparation/transformation and an exact
+ * raw catch/finally. Preparation deliberately precedes the try. */
+export function createAwaitTransformGuard<Input, Context, First, Next, Result>(
+  prepare: (input: Input) => Context,
+  first: (context: Context) => Promise<First>,
+  next: (
+    context: Context,
+    value: First,
+  ) => {pending: Promise<void>; value: Next},
+  finish: (context: Context, value: Next) => Result,
+  onFailure: (context: Context, reason: unknown) => Result,
+  cleanup: (context: Context) => void,
+): (input: Input) => Promise<Result> {
+  return async input => {
+    const context = prepare(input)
+    try {
+      const firstValue = await first(context)
+      const nextStep = next(context, firstValue)
+      await nextStep.pending
+      return finish(context, nextStep.value)
+    } catch (reason) {
+      return onFailure(context, reason)
+    } finally {
+      cleanup(context)
+    }
+  }
+}
