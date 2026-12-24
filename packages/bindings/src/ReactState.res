@@ -56,3 +56,25 @@ external useLazyOptionalDateState: (unit => option<Date.t>) => (option<Date.t>, 
 
 @module("react")
 external useNullVariantState: Null.t<[> ] as 'a> => (Null.t<'a>, Null.t<'a> => unit) = "useState"
+
+@module("react")
+external useLazySetState: (unit => Set.t<'a>) => (Set.t<'a>, Set.t<'a> => unit) = "useState"
+
+module OptionalString = {
+  @unboxed
+  type update = Set(string) | @as(undefined) Clear | Modify(option<string> => option<string>)
+
+  @module("react")
+  external useLazyState: (unit => option<string>) => (option<string>, update => unit) = "useState"
+}
+
+module NullString = {
+  @unboxed
+  type update = Set(string) | @as(null) Clear | Modify(Null.t<string> => Null.t<string>)
+
+  @module("react")
+  external useState: Null.t<string> => (Null.t<string>, update => unit) = "useState"
+}
+
+@module("react")
+external useDictState: dict<'a> => (dict<'a>, (dict<'a> => dict<'a>) => unit) = "useState"

@@ -64,3 +64,6 @@ module Alert = {
 
 @module("react-native") @scope("StyleSheet")
 external flattenStyle: NativeStyle.t => NativeStyle.t = "flatten"
+
+@module("react-native") @scope("AccessibilityInfo")
+external announceForAccessibility: string => unit = "announceForAccessibility"

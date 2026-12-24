@@ -98,25 +98,6 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module PollEditor = {
-  type props = {
-    poll: PollState.pollDraft,
-    hasQuestion: bool,
-    questionErrorKey: float,
-    onErrorShown?: View.node => unit,
-    onAddOption: unit => unit,
-    onRemoveOption: string => unit,
-    onChangeOption: (string, string) => unit,
-    onReorderOptions: array<string> => unit,
-    onChangeEnd: PollState.pollEnd => unit,
-    onChangeTheme: PollThemes.theme => unit,
-    onRemove: unit => unit,
-    onFocus: unit => unit,
-  }
-
-  @module("#/features/polls/PollEditor") external make: React.component<props> = "PollEditor"
-}
-
 module Embeds = {
   let make = ComposerAttachments.\"ComposerEmbeds"
 }

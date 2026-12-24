@@ -122,12 +122,13 @@ jest.mock('./ComposerAttachments', () => ({
     return null
   },
 }))
-jest.mock('#/features/polls/PollEditor', () => ({
-  PollEditor: (props: React.ComponentProps<typeof PollEditorComponent>) => {
+jest.mock('#/features/polls/PollEditor', () => {
+  const Editor = (props: React.ComponentProps<typeof PollEditorComponent>) => {
     mockPoll(props)
     return null
-  },
-}))
+  }
+  return {PollEditor: Editor, make: Editor}
+})
 jest.mock('#/components/Button', () => ({
   Button: (props: Parameters<typeof mockDelete>[0]) => {
     mockDelete(props)

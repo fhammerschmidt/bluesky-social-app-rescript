@@ -229,3 +229,25 @@ module RadioGroup = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module ReorderHandle = {
+  type action = {name: [#moveUp | #moveDown], label: string}
+  type actionEvent = {nativeEvent: {"actionName": string}}
+
+  type props = {
+    testID: string,
+    accessible: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityActions: array<action>,
+    onAccessibilityAction: actionEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module RefChildren = {
+  type props = {ref: React.ref<Null.t<node>>, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}

@@ -98,3 +98,5 @@ let \"PollColorBar" = React.component(({value, onChange}: props) => {
     ->React.array}
   </Bindings.NativeView.RadioGroup>
 })
+
+let make = \"PollColorBar"
