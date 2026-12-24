@@ -21,3 +21,5 @@ external usePreventRemove: (bool, unit => unit) => unit = "usePreventRemove"
 type action
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external dispatch: (navigation, action) => unit = "dispatch"
+
+@send external replaceWithParams: (navigation, string, 'params) => unit = "replace"

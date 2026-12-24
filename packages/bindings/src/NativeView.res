@@ -11,7 +11,7 @@ type props = {
   style?: NativeStyle.t,
   children?: React.element,
   testID?: string,
-  pointerEvents?: [#none],
+  pointerEvents?: [#none | #"box-none"],
   onLayout?: E.sizeEvent => unit,
 }
 

@@ -29,6 +29,7 @@
     "bcp-47-match": "2.0.3",
     "bidi-js": "1.0.3",
     "eventemitter3": "5.0.4",
+    "expo-camera": "58.0.14",
     "expo-clipboard": "58.0.4",
     "expo-contacts": "58.0.10",
     "expo-file-system": "58.0.13",

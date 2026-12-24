@@ -258,3 +258,7 @@ module Span = {
 }
 
 @module("#/alf") @scope("atoms") external ptMd: Style.t = "pt_md"
+
+@module("#/alf") @scope("atoms") external pXl: Style.t = "p_xl"
+@module("#/alf") @scope("atoms") external textXl: Style.t = "text_xl"
+@get external white: palette => string = "white"
