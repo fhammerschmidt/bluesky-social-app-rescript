@@ -44,9 +44,9 @@ let prepareShareDirectory = () => {
 
   // The receiving Android app may read the previous share lazily.
   if File.directoryExists(directory) {
-    Bindings.NativeControl.forOfArray(File.list(directory), entry =>
+    for entry of File.list(directory) {
       safeDelete(File.itemUri(entry))
-    )
+    }
   } else {
     File.createDirectory(directory, {intermediates: true})
   }

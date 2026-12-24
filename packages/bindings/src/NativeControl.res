@@ -6,8 +6,6 @@ external tryCatchSync: (unit => 'a, JsPromise.reason => 'a) => 'a = "tryCatchSyn
 @module("./NativeControlNative")
 external forInKeys: (dict<'a>, string => unit) => unit = "forInKeys"
 
-@module("./NativeControlNative") external forOfArray: (array<'a>, 'a => unit) => unit = "forOfArray"
-
 @module("./NativeControlNative") external raiseReason: 'reason => 'a = "raiseReason"
 
 @new external typeError: string => JsError.t = "TypeError"
@@ -42,8 +40,7 @@ external createAwaitTransformGuard: (
   'context => unit,
 ) => 'input => promise<'result> = "createAwaitTransformGuard"
 
+// Uint8Array is not an iterable type in the pinned compiler; retain the
+// native Symbol.iterator semantics rather than bypassing a custom iterator.
 @module("./NativeControlNative")
-external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfArray"
-
-@module("./NativeControlNative")
-external forOfArrayWhile: (array<'a>, 'a => bool) => unit = "forOfWhile"
+external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfBytes"

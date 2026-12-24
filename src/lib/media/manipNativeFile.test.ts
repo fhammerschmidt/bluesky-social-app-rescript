@@ -302,3 +302,45 @@ test('native dimensions preserve actual callback values and exact raw failure ev
   })
   await expect(getImageDim('file:///image')).rejects.toBe(reason)
 })
+
+test('share directory closes a non-self-iterable iterator when the entry accessor throws', () => {
+  const reason = Object.defineProperty({}, 'RE_EXN_ID', {
+    get() {
+      throw new Error('raw reason must not be inspected')
+    },
+  })
+  const trace: string[] = []
+  const iterable: Iterable<{uri: string}> = {
+    [Symbol.iterator]() {
+      expect(this).toBe(iterable)
+      trace.push('open')
+      return {
+        next() {
+          trace.push('next')
+          return {
+            done: false,
+            value: {
+              get uri(): string {
+                // oxlint-disable-next-line typescript/only-throw-error -- deliberate foreign raw exception
+                throw reason
+              },
+            },
+          }
+        },
+        return() {
+          trace.push('return')
+          return {done: true, value: undefined}
+        },
+      }
+    },
+  }
+  mockDirectoryList.mockReturnValueOnce(iterable)
+  try {
+    prepareShareDirectory()
+    throw new Error('expected raw exception')
+  } catch (error) {
+    expect(error).toBe(reason)
+  }
+  expect(trace).toEqual(['open', 'next', 'return'])
+  expect(mockInfo).not.toHaveBeenCalled()
+})

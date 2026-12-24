@@ -35,6 +35,10 @@ Prefer using the latest features available for each of these libraries (exact ve
   floats, as supported since ReScript 12. Use type context or annotations where
   needed to preserve float inference; keep dotted operators only when necessary
   for correct typing. Do not change numeric semantics or restyle unrelated code.
+- Prefer native ReScript 13 `for item of items`, `break`, and `continue` for
+  array/iterable loops over JavaScript callback helpers. Retain a foreign
+  boundary only if the pinned type system cannot express the actual iterable
+  without changing iterator/closing semantics.
 - Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
   foreign-value conversions narrowly typed at their interop boundary.
 - Prefer `option<'a>` for absence-only APIs and `@return(nullable)` on foreign

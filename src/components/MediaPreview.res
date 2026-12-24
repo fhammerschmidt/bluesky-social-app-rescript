@@ -225,32 +225,31 @@ let rec \"Embed" =
     | Gallery({view}) =>
       let tiles = []
       // Stop at four viewable tiles; the native iterator closes on break.
-      Bindings.NativeControl.forOfArrayWhile(view.items, item =>
+      for item of view.items {
         if Array.length(tiles) >= 4 {
-          false
-        } else {
-          switch Post.asGalleryImage(item) {
-          | Nullable.Value(image) =>
-            if peekable {
-              let item: Post.viewImage = {
-                thumb: image.thumbnail,
-                fullsize: image.fullsize,
-                alt: image.alt,
-                aspectRatio: image.aspectRatio,
-              }
-              tiles->Array.push(<PeekableImageItem key={image.thumbnail} image=item />)
-            } else {
-              tiles->Array.push(
-                <PreviewImage
-                  key={image.thumbnail} thumbnail={Some(image.thumbnail)} alt={Some(image.alt)}
-                />,
-              )
-            }
-          | _ => ()
-          }
-          true
+          break
         }
-      )
+        let image = Post.asGalleryImage(item)
+        switch image {
+        | Nullable.Value(image) =>
+          if peekable {
+            let item: Post.viewImage = {
+              thumb: image.thumbnail,
+              fullsize: image.fullsize,
+              alt: image.alt,
+              aspectRatio: image.aspectRatio,
+            }
+            tiles->Array.push(<PeekableImageItem key={image.thumbnail} image=item />)
+          } else {
+            tiles->Array.push(
+              <PreviewImage
+                key={image.thumbnail} thumbnail={Some(image.thumbnail)} alt={Some(image.alt)}
+              />,
+            )
+          }
+        | _ => continue
+        }
+      }
       <PreviewOuter style>{React.array(tiles)}</PreviewOuter>
     | Link({view}) =>
       switch view.external_.thumb {
