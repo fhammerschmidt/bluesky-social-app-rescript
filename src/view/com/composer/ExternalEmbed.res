@@ -47,10 +47,10 @@ let fallback = (value, defaultValue) =>
 let titleOr = (data, uri) => fallback(data->title->Nullable.toOption, uri)
 type queryResult = {data: Nullable.t<resolved>, error: Nullable.t<unknown>}
 
-@module("#/state/queries/resolve-link")
+@module("#/state/queries/resolveLink")
 external useResolveGifQuery: GifPickerTypes.gif => queryResult = "useResolveGifQuery"
 
-@module("#/state/queries/resolve-link")
+@module("#/state/queries/resolveLink")
 external useResolveLinkQuery: string => queryResult = "useResolveLinkQuery"
 
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"

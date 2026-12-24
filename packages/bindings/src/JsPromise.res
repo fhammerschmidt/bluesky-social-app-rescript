@@ -43,3 +43,8 @@ external all3OptionalNullable: (
 // represent a nested promise, but JavaScript always adopts its fulfillment.
 // This keeps the original return (not return-await) and microtask ordering.
 external assimilatedAsync: (unit => promise<promise<'a>>) => unit => promise<'a> = "%identity"
+
+// A native Promise instance, for an unboxed return-value-or-Promise union
+// that is assimilated by a native async function.
+@instanceOf("Promise")
+type nativePromise<'a>

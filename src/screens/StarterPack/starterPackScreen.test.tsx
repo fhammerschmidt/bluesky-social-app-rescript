@@ -148,10 +148,10 @@ jest.mock('#/state/queries/starterPackQueries', () => ({
 jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: () => mockDid,
 }))
-jest.mock('#/state/queries/resolve-short-link', () => ({
+jest.mock('#/state/queries/resolveShortLink', () => ({
   useResolvedStarterPackShortLink: () => mockShort,
 }))
-jest.mock('#/state/queries/shorten-link', () => ({
+jest.mock('#/state/queries/shortenLink', () => ({
   useShortenLink: () => mockShorten,
 }))
 jest.mock('#/state/preferences/moderation-opts', () => ({

@@ -379,3 +379,25 @@ external useSelectedInitialQuery: selectedInitialQueryOptions<
   'result,
   'selected,
 > => observedQueryResult<'selected> = "useQuery"
+
+@module("@tanstack/react-query")
+external defineStaleQueryOptions: staleQueryOptions<'key, 'result> => staleQueryOptions<
+  'key,
+  'result,
+> = "queryOptions"
+
+@send
+external fetchStaleQuery: (client, staleQueryOptions<'key, 'result>) => promise<'result> =
+  "fetchQuery"
+
+type retryStaleQueryOptions<'key, 'result> = {
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+  retry: int,
+  enabled: bool,
+  staleTime: float,
+}
+
+@module("@tanstack/react-query")
+external useRetryStaleQuery: retryStaleQueryOptions<'key, 'result> => observedQueryResult<'result> =
+  "useQuery"

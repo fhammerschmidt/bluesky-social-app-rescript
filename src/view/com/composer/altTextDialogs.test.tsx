@@ -171,7 +171,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/state/queries/resolve-link', () => ({
+jest.mock('#/state/queries/resolveLink', () => ({
   useResolveGifQuery: (gif: Gif) => {
     mockResolve(gif)
     return {data: mockUseContext(mockData)}

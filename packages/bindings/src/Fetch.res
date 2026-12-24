@@ -7,3 +7,7 @@ type options = {signal: Abort.signal}
 @send external blob: response => promise<BrowserMedia.blob> = "blob"
 
 @send external arrayBuffer: response => promise<ArrayBuffer.t> = "arrayBuffer"
+
+type postJsonOptions = {method: [#POST], body: string, headers: dict<string>}
+@val external postJson: (string, postJsonOptions) => promise<response> = "fetch"
+@get external status: response => float = "status"

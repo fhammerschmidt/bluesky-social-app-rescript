@@ -28,7 +28,7 @@ jest.mock('#/state/gallery', () => ({
   createComposerImage: jest.fn(),
   compressImage: jest.fn(),
 }))
-jest.mock('#/state/queries/resolve-link', () => ({
+jest.mock('#/state/queries/resolveLink', () => ({
   fetchResolveGifQuery: jest.fn(),
   fetchResolveLinkQuery: jest.fn(),
 }))
