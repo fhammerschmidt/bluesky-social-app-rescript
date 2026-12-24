@@ -7,9 +7,9 @@ import {IMAGE_SIZE_CONFIG_2K_1MB} from '../../src/lib/constants'
 import {
   downloadAndResize,
   type DownloadAndResizeOpts,
-  saveToDevice,
   shareImageModal,
 } from '../../src/lib/media/manip'
+import {saveToDevice} from '../../src/lib/media/manipNativeSave'
 import {getResizedDimensions} from '../../src/lib/media/mediaUtil.res.js'
 import {logger} from '../../src/logger'
 

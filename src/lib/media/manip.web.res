@@ -1,7 +1,7 @@
 module Canvas = Bindings.BrowserCanvas
 module BrowserMedia = Bindings.BrowserMedia
 
-type downloadOptions = {uri: string, maxDimension: float, maxSize: float, timeout: float}
+type downloadOptions = MediaImageTypes.downloadOptions
 type resizedImage = {path: string, mime: string, size: float, width: float, height: float}
 
 type resizeOptions = {
@@ -115,7 +115,7 @@ let downloadAndResize = async (options: downloadOptions) => {
   let body = await Bindings.Fetch.blob(response)
   Bindings.Timer.clearTimeout(timer)
   let dataUri = await MediaUtil.blobToDataUri(body)
-  await doResize(dataUri, {maxDimension: options.maxDimension, maxSize: options.maxSize})
+  Some(await doResize(dataUri, {maxDimension: options.maxDimension, maxSize: options.maxSize}))
 }
 
 let shareImageModal = async _ => JsError.throwWithMessage("TODO")
@@ -147,4 +147,4 @@ let saveBytesToDisk = async (filename, bytes, mimeType) => {
   true
 }
 
-let safeDelete = () => ()
+let safeDelete = _ => ()

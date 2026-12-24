@@ -21,7 +21,10 @@ export function forInKeys<T>(
 }
 
 /** The native iterator, including iterator closing on a throwing visitor. */
-export function forOfArray<T>(items: T[], visit: (item: T) => void): void {
+export function forOfArray<T>(
+  items: Iterable<T>,
+  visit: (item: T) => void,
+): void {
   for (const item of items) visit(item)
 }
 
