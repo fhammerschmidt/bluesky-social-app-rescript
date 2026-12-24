@@ -64,3 +64,5 @@ type settlement<'a> =
 
 @val @scope("Promise")
 external allSettledTyped: array<promise<'a>> => promise<array<settlement<'a>>> = "allSettled"
+
+@send external finallyDo: (promise<'a>, unit => unit) => promise<'a> = "finally"

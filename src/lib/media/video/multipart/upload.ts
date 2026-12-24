@@ -3,24 +3,23 @@ import {nanoid} from 'nanoid/non-secure'
 
 import {AbortError} from '#/lib/async/cancelable'
 import {type CompressedVideo} from '#/lib/media/video/types'
-import {shouldRetryError} from '#/lib/strings/errors'
 import {type app} from '#/lexicons'
-import {getServiceAuthToken, serviceAuthExp} from '../videoUploadShared'
 import {mimeToExt} from '../videoUtil'
-import {
-  MULTIPART_ABORT_ATTEMPTS,
-  MULTIPART_ABORT_TIMEOUT_MS,
-  MULTIPART_FINISH_ATTEMPTS,
-} from './constants'
+import {MULTIPART_FINISH_ATTEMPTS} from './constants'
 import {
   abortUpload,
   completedStatus,
   finishUpload,
-  getUploadStatus,
   MultipartUploadError,
   startUpload,
 } from './multipartApi'
-import {delay, isRetryableMultipartError, retryDelayMs} from './multipartUtils'
+import {
+  abortThenRethrowOrResolve,
+  createTokenProvider,
+  getUploadStatusWithRetry,
+  throwIfAborted,
+} from './multipartRecovery'
+import {delay} from './multipartUtils'
 import {getMissingParts, planParts} from './planParts'
 import {createChunkReader} from './readChunk'
 import {createUploadPart} from './uploadPart'
@@ -187,131 +186,4 @@ async function finishAndRecover({
       }
     }
   }
-}
-
-async function getUploadStatusWithRetry(
-  jobId: string,
-  token: string,
-  signal: AbortSignal,
-) {
-  let lastError: unknown
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      return await getUploadStatus(jobId, token, signal)
-    } catch (err) {
-      throwIfAborted(signal)
-      if (!isRetryableMultipartError(err)) throw err
-      lastError = err
-      if (attempt < 3) await delay(500 * 2 ** (attempt - 1), signal)
-    }
-  }
-  throw lastError
-}
-
-/**
- * Releases the reservation for an upload we can no longer finish, then surfaces
- * the failure that got us here. The abort can race a service-side completion,
- * so a `completed` result is resolved as a success instead.
- */
-async function abortThenRethrowOrResolve(
-  jobId: string,
-  token: string,
-  cause: unknown,
-): Promise<app.bsky.video.defs.JobStatus> {
-  const result = await abortUploadWithRetry(jobId, token)
-  if (result.state === 'aborted') {
-    throw cause instanceof Error
-      ? cause
-      : new MultipartUploadError('Multipart upload failed')
-  }
-  if (result.state === 'completed' && result.completedJobId) {
-    const status = await getUploadStatus(jobId, token)
-    const completed = completedStatus(status)
-    if (completed) return completed.jobStatus
-  }
-  throw new MultipartUploadError(
-    result.failureReason || `Multipart upload ${result.state}`,
-    result.state === 'failed' ? 'UploadFailed' : undefined,
-  )
-}
-
-async function abortUploadWithRetry(jobId: string, token: string) {
-  let lastError: unknown
-  for (let attempt = 1; attempt <= MULTIPART_ABORT_ATTEMPTS; attempt++) {
-    const controller = new AbortController()
-    const timer = setTimeout(
-      () => controller.abort(),
-      MULTIPART_ABORT_TIMEOUT_MS,
-    )
-    try {
-      return await abortUpload(jobId, token, controller.signal)
-    } catch (err) {
-      lastError = err
-      if (attempt < MULTIPART_ABORT_ATTEMPTS) {
-        await delay(retryDelayMs(attempt), new AbortController().signal)
-      }
-    } finally {
-      clearTimeout(timer)
-    }
-  }
-  throw lastError
-}
-
-function createTokenProvider(
-  client: Client,
-  dispatchUrl: string | URL,
-  signal: AbortSignal,
-) {
-  let token: string | undefined
-  let expiresAt = 0
-  let refresh: Promise<string> | undefined
-
-  async function get(forceRefresh = false) {
-    if (!forceRefresh && token && Date.now() < expiresAt - 60_000) return token
-    if (!refresh) {
-      const exp = serviceAuthExp()
-      refresh = getServiceAuthTokenWithRetry(client, dispatchUrl, exp, signal)
-        .then(nextToken => {
-          token = nextToken
-          expiresAt = exp * 1000
-          return nextToken
-        })
-        .finally(() => {
-          refresh = undefined
-        })
-    }
-    return refresh
-  }
-
-  return {get}
-}
-
-async function getServiceAuthTokenWithRetry(
-  client: Client,
-  dispatchUrl: string | URL,
-  exp: number,
-  signal: AbortSignal,
-) {
-  let lastError: unknown
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    throwIfAborted(signal)
-    try {
-      return await getServiceAuthToken({
-        client,
-        dispatchUrl,
-        lxm: 'com.atproto.repo.uploadBlob',
-        exp,
-      })
-    } catch (err) {
-      throwIfAborted(signal)
-      if (!(err instanceof TypeError) && !shouldRetryError(err)) throw err
-      lastError = err
-      if (attempt < 3) await delay(500 * 2 ** (attempt - 1), signal)
-    }
-  }
-  throw lastError
-}
-
-function throwIfAborted(signal: AbortSignal) {
-  if (signal.aborted) throw new AbortError()
 }
