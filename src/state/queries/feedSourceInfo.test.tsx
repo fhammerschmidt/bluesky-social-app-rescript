@@ -23,7 +23,7 @@ jest.mock('#/state/queries/preferences', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: jest.fn(),
 }))
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   precacheResolvedUri: (...args: unknown[]) => mockPrecache(...args),
 }))
 jest.mock('#/state/queries/listQueries', () => ({

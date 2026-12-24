@@ -252,7 +252,7 @@ jest.mock('#/lib/strings/displayNames', () => ({
 jest.mock('#/lib/strings/handles', () => ({
   sanitizeHandle: (handle: string) => handle,
 }))
-jest.mock('#/state/queries/unstable-profile-cache', () => ({
+jest.mock('#/state/queries/unstableProfileCache', () => ({
   unstableCacheProfileView: (q: unknown, p: unknown) => mockCache(q, p),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))

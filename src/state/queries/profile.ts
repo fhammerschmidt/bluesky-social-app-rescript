@@ -35,7 +35,7 @@ import {RQKEY as PROFILE_FOLLOWS_RQKEY} from '#/state/queries/profile-follows'
 import {
   unstableCacheProfileView,
   useUnstableProfileViewCache,
-} from '#/state/queries/unstable-profile-cache'
+} from '#/state/queries/unstableProfileCache'
 import {useUpdateProfileVerificationCache} from '#/state/queries/verification/useUpdateProfileVerificationCache'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import * as userActionHistory from '#/state/userActionHistory'
@@ -51,7 +51,7 @@ import {RQKEY_ROOT as RQKEY_LIST_CONVOS} from './messages/list-conversations'
 import {RQKEY as RQKEY_MY_BLOCKED} from './my-blocked-accounts'
 import {RQKEY as RQKEY_MY_MUTED} from './my-muted-accounts'
 
-export * from '#/state/queries/unstable-profile-cache'
+export * from '#/state/queries/unstableProfileCache'
 /**
  * @deprecated use {@link unstableCacheProfileView} instead
  */

@@ -13,7 +13,7 @@ import {
   type QuotesSort,
   usePostQuotesQuery,
 } from '#/state/queries/post-quotes'
-import {useResolveUriQuery} from '#/state/queries/resolve-uri'
+import {useResolveUriQuery} from '#/state/queries/resolveUri'
 import {Post} from '#/view/com/post/Post'
 import {ListFooter, ListMaybePlaceholder} from '#/components/Lists'
 import {app} from '#/lexicons'

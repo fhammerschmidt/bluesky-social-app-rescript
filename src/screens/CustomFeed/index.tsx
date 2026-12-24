@@ -22,7 +22,7 @@ import {
   usePreferencesQuery,
   type UsePreferencesQueryResponse,
 } from '#/state/queries/preferences'
-import {useResolveUriQuery} from '#/state/queries/resolve-uri'
+import {useResolveUriQuery} from '#/state/queries/resolveUri'
 import {truncateAndInvalidate} from '#/state/queries/util'
 import {useSession} from '#/state/session'
 import {PostFeed} from '#/view/com/posts/PostFeed'

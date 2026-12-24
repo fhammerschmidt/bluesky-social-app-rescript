@@ -20,7 +20,7 @@ const mockProfileQuery = jest.fn((_params: {did: string | undefined}) => ({
 const mockShell = jest.fn(
   (_props: Parameters<typeof SearchScreenShell>[0]) => {},
 )
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolve(name),
 }))
 jest.mock('#/state/queries/profile', () => ({

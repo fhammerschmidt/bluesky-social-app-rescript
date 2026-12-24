@@ -6,7 +6,7 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
-import {unstableCacheProfileView} from '#/state/queries/unstable-profile-cache'
+import {unstableCacheProfileView} from '#/state/queries/unstableProfileCache'
 import {useSession} from '#/state/session'
 import {atoms as a} from '#/alf'
 import {Contacts_Filled_Corner2_Rounded as ContactsIcon} from '#/components/icons/SvgIconContacts'

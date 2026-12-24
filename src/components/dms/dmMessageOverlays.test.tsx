@@ -73,7 +73,7 @@ jest.mock('#/state/messages/convo', () => ({
   useConvoActive: () => mockUseContext(mockConvoContext),
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
-jest.mock('#/state/queries/unstable-profile-cache', () => ({
+jest.mock('#/state/queries/unstableProfileCache', () => ({
   unstableCacheProfileView: (...args: unknown[]) => mockCache(...args),
 }))
 jest.mock('#/components/Toast', () => ({

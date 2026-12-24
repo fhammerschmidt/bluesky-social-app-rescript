@@ -210,7 +210,7 @@ jest.mock('#/state/messages/convo', () => ({useConvoActive: () => ({})}))
 jest.mock('#/state/queries/profile', () => ({
   useProfileBlockMutationQueue: () => [jest.fn(), mockUnblock],
 }))
-jest.mock('#/state/queries/unstable-profile-cache', () => ({
+jest.mock('#/state/queries/unstableProfileCache', () => ({
   unstableCacheProfileView: (...args: unknown[]) => mockCache(...args),
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))

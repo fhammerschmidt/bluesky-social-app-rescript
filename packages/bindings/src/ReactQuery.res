@@ -343,3 +343,39 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
 
 @get external isLoadingObserved: observedQueryResult<'result> => bool = "isLoading"
+
+// Initial cache data and selected observations preserve the original query
+// options object's field shape. TanStack queryOptions is an identity helper.
+type initialQueryOptions<'key, 'result> = {
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+  initialData: unit => option<'result>,
+  enabled: bool,
+}
+
+type selectedInitialQueryOptions<'key, 'result, 'selected> = {
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+  initialData: unit => option<'result>,
+  enabled: bool,
+  select: 'result => 'selected,
+}
+
+@module("@tanstack/react-query")
+external defineQueryOptions: initialQueryOptions<'key, 'result> => initialQueryOptions<
+  'key,
+  'result,
+> = "queryOptions"
+
+@module("@tanstack/react-query")
+external useInitialQuery: initialQueryOptions<'key, 'result> => observedQueryResult<'result> =
+  "useQuery"
+
+@module("@tanstack/react-query")
+external useSelectedInitialQuery: selectedInitialQueryOptions<
+  'key,
+  'result,
+  'selected,
+> => observedQueryResult<'selected> = "useQuery"

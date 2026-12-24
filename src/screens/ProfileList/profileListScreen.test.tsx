@@ -119,7 +119,7 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('react-native-reanimated', () => ({
   useAnimatedRef: () => mockAnimatedRef,
 }))
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   useResolveUriQuery: (uri: string) => {
     mockResolve(uri)
     return {data: mockResolved, error: mockResolveError}

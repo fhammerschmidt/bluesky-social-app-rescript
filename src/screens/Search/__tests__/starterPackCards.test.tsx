@@ -66,7 +66,7 @@ jest.mock('#/state/session', () => ({
   }),
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQc}))
-jest.mock('#/state/queries/resolve-uri', () => ({
+jest.mock('#/state/queries/resolveUri', () => ({
   precacheResolvedUri: (...args: unknown[]) => mockResolved(...args),
 }))
 jest.mock('#/state/queries/starterPackQueries', () => ({
