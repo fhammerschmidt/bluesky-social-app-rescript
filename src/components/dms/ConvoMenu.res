@@ -115,7 +115,7 @@ let \"MenuContent" = (props: contentProps) => {
           </Menu.ItemText>
         </Menu.Item>
       </Menu.Group>
-      {React.jsx(Menu.Divider.make, dict{})}
+      <Menu.Divider />
       <Menu.Group>
         {isGroupConvo
           ? React.null
@@ -152,7 +152,7 @@ let \"MenuContent" = (props: contentProps) => {
             </Menu.Item>
           : React.null}
       </Menu.Group>
-      {React.jsx(Menu.Divider.make, dict{})}
+      <Menu.Divider />
       <Menu.Group>
         <Menu.Item
           destructive=true

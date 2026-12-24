@@ -82,12 +82,13 @@ module PromptActions = {
 }
 
 module PromptAction = {
-  type props = {cta: string, onPress: unit => unit, disabled: bool}
+  type props = {cta: string, onPress: unit => unit, disabled: bool, color?: [#primary | #negative]}
   @module("#/components/Prompt") external make: React.component<props> = "Action"
 }
 
 module PromptCancel = {
-  @module("#/components/Prompt") external make: React.component<dict<unknown>> = "Cancel"
+  type props = {cta?: string}
+  @module("#/components/Prompt") external make: React.component<props> = "Cancel"
 }
 
 module PromptBasic = {
@@ -97,7 +98,7 @@ module PromptBasic = {
     description: string,
     confirmButtonCta: string,
     confirmButtonColor?: [#negative],
-    cancelButtonCta: string,
+    cancelButtonCta?: string,
     onConfirm: unit => unit,
   }
 
@@ -124,4 +125,9 @@ module TextFieldInput = {
   }
 
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
+}
+
+module PromptDescriptionText = {
+  @module("#/components/Prompt")
+  external make: React.component<PromptContent.props> = "DescriptionText"
 }

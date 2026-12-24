@@ -68,11 +68,19 @@ module Group = {
 }
 
 module Divider = {
-  @module("#/components/Menu") external make: React.component<dict<unknown>> = "Divider"
+  type props = {}
+  @module("#/components/Menu") external make: React.component<props> = "Divider"
 }
 
 module Item = {
-  type props = {label: string, onPress: unit => unit, destructive?: bool, children: React.element}
+  type props = {
+    label: string,
+    onPress: unit => unit,
+    destructive?: bool,
+    disabled?: bool,
+    children: React.element,
+  }
+
   @module("#/components/Menu") external make: React.component<props> = "Item"
 }
 

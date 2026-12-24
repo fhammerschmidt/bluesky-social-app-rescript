@@ -176,12 +176,14 @@ jest.mock('#/view/com/profile/ProfileSubpageHeader', () => {
   }
   return {ProfileSubpageHeader: component, make: component}
 })
-jest.mock('#/screens/ProfileList/components/MoreOptionsMenu', () => ({
-  MoreOptionsMenu: (p: {list: object}) => {
+jest.mock('#/screens/ProfileList/components/MoreOptionsMenu', () => {
+  const component = (p: {list: object}) => {
+    'use no memo'
     mockMore(p)
     return <MockText>more</MockText>
-  },
-}))
+  }
+  return {MoreOptionsMenu: component, make: component}
+})
 jest.mock('#/components/RichText', () => ({
   RichText: (p: RichProps) => {
     mockRich(p)

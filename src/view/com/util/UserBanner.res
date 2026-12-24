@@ -152,7 +152,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
             </ConvoUi.Group>
             {Bindings.JsValue.isTruthy(banner)
               ? <>
-                  {React.jsx(ConvoUi.Divider.make, dict{})}
+                  <ConvoUi.Divider />
                   <ConvoUi.Group>
                     <ProfileMediaUi.MenuRemoveItem
                       testID="changeBannerRemoveBtn"
