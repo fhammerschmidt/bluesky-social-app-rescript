@@ -1,4 +1,3 @@
-import {Image as RNImage} from 'react-native'
 import uuid from 'react-native-uuid'
 import {Directory, EncodingType, File, Paths} from 'expo-file-system'
 import {SaveFormat} from 'expo-image-manipulator'
@@ -8,10 +7,18 @@ import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {IS_ANDROID, IS_IOS} from '#/env'
 import {renderImage} from './imageManipulator'
+import {
+  extFromMime,
+  moveToPermanentPath,
+  normalizePath,
+  prepareShareDirectory,
+  safeDelete,
+  withTempFile,
+} from './manipNativeFile'
 import {Album, Asset} from './mediaLibrary'
 import {convertCdnPreset, getResizedDimensions} from './mediaUtil'
 import {type PickerImage} from './pickerShared'
-import {type Dimensions} from './types'
+export {getImageDim, safeDelete} from './manipNativeFile'
 
 export async function compressIfNeeded(
   img: PickerImage,
@@ -152,18 +159,6 @@ export async function saveImageToMediaLibrary({uri}: {uri: string}) {
   }
 }
 
-export function getImageDim(path: string): Promise<Dimensions> {
-  return new Promise((resolve, reject) => {
-    RNImage.getSize(
-      path,
-      (width, height) => {
-        resolve({width, height})
-      },
-      reject,
-    )
-  })
-}
-
 // internal methods
 // =
 
@@ -252,63 +247,6 @@ async function doResize(
   }
 }
 
-async function moveToPermanentPath(
-  path: string,
-  ext: string,
-  destinationDirectory = Paths.cache,
-): Promise<string> {
-  /*
-  Since this package stores images in a temp directory, we need to move the file to a permanent location.
-  Relevant: IOS bug when trying to open a second time:
-  https://github.com/ivpusic/react-native-image-crop-picker/issues/1199
-  */
-  const filename = uuid.v4()
-
-  const destination = new File(destinationDirectory, filename + ext)
-  await new File(normalizePath(path)).copy(destination)
-  safeDelete(path)
-  return normalizePath(destination.uri)
-}
-
-function prepareShareDirectory(): Directory {
-  const directory = new Directory(Paths.cache, 'bsky-share')
-
-  /*
-   * Keep the current file alive after the share sheet closes because Android
-   * targets may consume its content URI lazily. Remove the previous share the
-   * next time a share starts so the cache remains bounded.
-   */
-  if (directory.exists) {
-    for (const entry of directory.list()) {
-      safeDelete(entry.uri)
-    }
-  } else {
-    directory.create({intermediates: true})
-  }
-  return directory
-}
-
-export function safeDelete(path: string) {
-  const normalizedPath = normalizePath(path)
-  try {
-    const info = Paths.info(normalizedPath)
-    if (info.isDirectory) {
-      new Directory(normalizedPath).delete()
-    } else if (info.exists) {
-      new File(normalizedPath).delete()
-    }
-  } catch (e) {
-    console.error('Failed to delete file', e)
-  }
-}
-
-function normalizePath(str: string): string {
-  if (str.startsWith('/')) {
-    return `file://${str}`
-  }
-  return str
-}
-
 export async function saveBytesToDisk(
   filename: string,
   bytes: Uint8Array,
@@ -351,27 +289,6 @@ export async function saveToDevice(
   }
 }
 
-async function withTempFile<T>(
-  filename: string,
-  encoded: string,
-  cb: (url: string) => T | Promise<T>,
-): Promise<T> {
-  // Using a directory so that the file name is not a random string
-  const tmpDir = new Directory(Paths.cache, String(uuid.v4()))
-  tmpDir.create({intermediates: true})
-
-  try {
-    const tmpFile = new File(tmpDir, filename)
-    await tmpFile.write(encoded, {
-      encoding: EncodingType.Base64,
-    })
-
-    return await cb(tmpFile.uri)
-  } finally {
-    safeDelete(tmpDir.uri)
-  }
-}
-
 async function downloadImage(uri: string, destName: string, timeout: number) {
   /*
    * Download into a temporary directory so Expo can derive a filename from
@@ -411,15 +328,4 @@ async function downloadImage(uri: string, destName: string, timeout: number) {
     clearTimeout(timeoutId)
     safeDelete(tempDir.uri)
   }
-}
-
-const MIME_TO_EXT: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/webp': 'webp',
-  'image/png': 'png',
-  'image/gif': 'gif',
-}
-
-function extFromMime(mimeType?: string | null): string | undefined {
-  return mimeType ? MIME_TO_EXT[mimeType] : undefined
 }
