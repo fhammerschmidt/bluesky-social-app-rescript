@@ -54,3 +54,4 @@ let parseEmbedRecordView: recordView => embed
 let parseEmbed: 'a => embed
 let asGalleryImage: galleryItem => Nullable.t<galleryImage>
 let nestedView: embed => Nullable.t<LexiconBindings.viewEmbed>
+let aspectRatioIfPositiveHeight: viewImage => option<float>

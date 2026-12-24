@@ -428,3 +428,4 @@ type nativeWebNumber = {native: float, web: float}
 
 @module("#/alf") @scope("atoms") external pXs: Style.t = "p_xs"
 @get external padding: Style.t => float = "padding"
+@module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusMd: float = "md"

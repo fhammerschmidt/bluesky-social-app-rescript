@@ -22,3 +22,5 @@ type count = {length: float}
 
 // Native map retains sparse holes and the source array's own method behavior.
 @send external map: (array<'a>, 'a => 'b) => array<'b> = "map"
+
+@send external sliceAll: array<'a> => array<'a> = "slice"
