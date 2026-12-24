@@ -90,7 +90,12 @@ module Prompt = {
   }
 
   module Action = {
-    type props = {cta: string, onPress: unit => unit, color?: [#primary | #negative_subtle]}
+    type props = {
+      cta: string,
+      onPress: unit => unit,
+      color?: [#primary | #secondary | #negative_subtle],
+    }
+
     @module("#/components/Prompt") external make: React.component<props> = "Action"
   }
 
@@ -105,7 +110,8 @@ module Prompt = {
       title: string,
       description: string,
       onConfirm: unit => unit,
-      confirmButtonCta: string,
+      confirmButtonCta?: string,
+      showCancel?: bool,
       confirmButtonColor?: [#negative],
       cancelButtonCta?: string,
     }

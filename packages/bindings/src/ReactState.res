@@ -123,3 +123,8 @@ external useEmptyArrayState: unit => (option<array<'a>>, array<'a> => unit) = "u
 
 @module("react")
 external useCallback9: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'fn = "useCallback"
+
+// React 19 accepts both object and cleanup-capable callback refs.
+@module("react")
+external useImperativeHandleEveryRenderRef: (ReactRef.t<'value>, unit => 'value) => unit =
+  "useImperativeHandle"
