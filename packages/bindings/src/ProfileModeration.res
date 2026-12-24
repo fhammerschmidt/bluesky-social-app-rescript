@@ -44,3 +44,11 @@ external joinedViaStarterPack: view => Nullable.t<RescriptAtproto.StarterPackVie
 
 @get external banner: view => Nullable.t<string> = "banner"
 @get external noOverride: ui => bool = "noOverride"
+
+type germ
+@get external germ: associated => Nullable.t<germ> = "germ"
+
+type knownFollowers
+@get external knownFollowers: viewer => Nullable.t<knownFollowers> = "knownFollowers"
+type blockingList
+@get external blockingByList: viewer => Nullable.t<blockingList> = "blockingByList"

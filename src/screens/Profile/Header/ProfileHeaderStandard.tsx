@@ -1,7 +1,5 @@
-import {memo, useMemo, useState} from 'react'
-import {View} from 'react-native'
+import {memo, useMemo} from 'react'
 import {
-  moderateProfile,
   type ModerationDecision,
   type ModerationOpts,
 } from '@bsky/sdk/moderation'
@@ -13,41 +11,27 @@ import {Trans} from '@lingui/react/macro'
 import {useHaptics} from '#/lib/haptics'
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {logger} from '#/logger'
-import {type Shadow, useProfileShadow} from '#/state/cache/profile-shadow'
+import {type Shadow} from '#/state/cache/profile-shadow'
 import {
   useProfileBlockMutationQueue,
   useProfileFollowMutationQueue,
 } from '#/state/queries/profile'
 import {useRequireAuth, useSession} from '#/state/session'
 import {ProfileMenu} from '#/view/com/profile/ProfileMenu'
-import {atoms as a} from '#/alf'
 import {SubscribeProfileButton} from '#/components/activity-notifications/SubscribeProfileButton'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {DebugFieldDisplay} from '#/components/DebugFieldDisplay'
 import {useDialogControl} from '#/components/Dialog'
 import {MessageProfileButton} from '#/components/dms/MessageProfileButton'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ArrowShareRight} from '#/components/icons/SvgIconArrowShareRight'
 import {PlusLarge_Stroke2_Corner0_Rounded as Plus} from '#/components/icons/SvgIconPlus'
-import {
-  KnownFollowers,
-  shouldShowKnownFollowers,
-} from '#/components/KnownFollowers'
 import * as Prompt from '#/components/Prompt'
-import {RichText} from '#/components/RichText'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {IS_IOS, IS_NATIVE} from '#/env'
+import {IS_NATIVE} from '#/env'
 import {InviteFriendsDialog} from '#/features/inviteFriends'
-import {useActorStatus} from '#/features/liveNow'
-import {ProfileHeaderLinks} from '#/features/profileLinks'
 import {type app} from '#/lexicons'
-import {GermButton, isGermButtonShown} from '../components/GermButton'
-import {ProfileHeaderDisplayName} from './DisplayName'
 import {EditProfileDialog} from './EditProfileDialog'
-import {ProfileHeaderHandle} from './Handle'
-import {ProfileHeaderMetrics} from './ProfileHeaderMetrics'
-import {ProfileHeaderShell} from './ProfileHeaderShell'
-import {ProfileHeaderSuggestedFollows} from './SuggestedFollows'
+import {useProfileHeaderCore} from './ProfileHeaderStandardCore'
 
 interface Props {
   profile: app.bsky.actor.defs.ProfileViewDetailed
@@ -57,165 +41,24 @@ interface Props {
   isPlaceholderProfile?: boolean
 }
 
-let ProfileHeaderStandard = ({
-  profile: profileUnshadowed,
-  descriptionRT,
-  moderationOpts,
-  hideBackButton = false,
-  isPlaceholderProfile,
-}: Props): React.ReactNode => {
-  const profile =
-    useProfileShadow<app.bsky.actor.defs.ProfileViewDetailed>(profileUnshadowed)
-  const {currentAccount} = useSession()
-  const {_} = useLingui()
-  const moderation = useMemo(
-    () => moderateProfile(profile, moderationOpts),
-    [profile, moderationOpts],
-  )
-  const [, queueUnblock] = useProfileBlockMutationQueue(profile)
-  const unblockPromptControl = Prompt.usePromptControl()
-  const [showSuggestedFollows, setShowSuggestedFollows] = useState(false)
-  const [hasSeenAllSuggestedFollows, setHasSeenAllSuggestedFollows] =
-    useState(false)
-  const isBlockedUser =
-    profile.viewer?.blocking ||
-    profile.viewer?.blockedBy ||
-    profile.viewer?.blockingByList
-
-  const unblockAccount = async () => {
-    try {
-      await queueUnblock()
-      Toast.show(_(msg({message: 'Account unblocked', context: 'toast'})))
-    } catch (err) {
-      const e = err as Error
-      if (e?.name !== 'AbortError') {
-        logger.error('Failed to unblock account', {message: e})
-        Toast.show(_(msg`There was an issue! ${e.toString()}`), {type: 'error'})
-      }
+async function unblockProfileAccount(
+  queueUnblock: () => Promise<unknown>,
+  _: ReturnType<typeof useLingui>['_'],
+) {
+  try {
+    await queueUnblock()
+    Toast.show(_(msg({message: 'Account unblocked', context: 'toast'})))
+  } catch (err) {
+    const e = err as Error
+    if (e?.name !== 'AbortError') {
+      logger.error('Failed to unblock account', {message: e})
+      Toast.show(_(msg`There was an issue! ${e.toString()}`), {type: 'error'})
     }
   }
-
-  const onRequestHide = () => {
-    setHasSeenAllSuggestedFollows(true)
-    setShowSuggestedFollows(false)
-  }
-
-  const isMe = currentAccount?.did === profile.did
-
-  const {isActive: live} = useActorStatus(profile)
-
-  return (
-    <>
-      <ProfileHeaderShell
-        profile={profile}
-        moderation={moderation}
-        hideBackButton={hideBackButton}
-        isPlaceholderProfile={isPlaceholderProfile}>
-        <View
-          style={[a.px_lg, a.pt_md, a.pb_sm, a.overflow_hidden]}
-          pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
-          <View
-            style={[
-              {paddingLeft: 90},
-              a.flex_row,
-              a.align_center,
-              a.justify_end,
-              a.gap_xs,
-              a.pb_sm,
-              a.flex_wrap,
-            ]}
-            pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
-            <HeaderStandardButtons
-              profile={profile}
-              moderation={moderation}
-              moderationOpts={moderationOpts}
-              onFollow={() => setShowSuggestedFollows(true)}
-              onUnfollow={() => setShowSuggestedFollows(false)}
-            />
-          </View>
-          <View
-            style={[a.flex_col, a.gap_xs, a.pb_sm, live ? a.pt_sm : a.pt_2xs]}>
-            <ProfileHeaderDisplayName
-              profile={profile}
-              moderation={moderation}
-            />
-            <ProfileHeaderHandle profile={profile} moderation={moderation} />
-          </View>
-          {!isPlaceholderProfile && !isBlockedUser && (
-            <View style={a.gap_md}>
-              <ProfileHeaderMetrics profile={profile} />
-              {descriptionRT && !moderation.ui('profileView').blur ? (
-                <View pointerEvents="auto">
-                  <RichText
-                    testID="profileHeaderDescription"
-                    style={[a.text_md]}
-                    numberOfLines={15}
-                    selectable
-                    value={descriptionRT}
-                    enableTags
-                    authorHandle={profile.handle}
-                    shouldProxyLinks={true}
-                  />
-                </View>
-              ) : undefined}
-
-              <ProfileHeaderLinks
-                profile={profile}
-                hidden={!!moderation.ui('profileView').blur}
-                germButton={
-                  isGermButtonShown(
-                    profile.associated?.germ,
-                    profile,
-                    currentAccount?.did,
-                  ) ? (
-                    <GermButton
-                      germ={profile.associated.germ}
-                      profile={profile}
-                    />
-                  ) : undefined
-                }
-              />
-
-              {!isMe &&
-                !isBlockedUser &&
-                shouldShowKnownFollowers(profile.viewer?.knownFollowers) && (
-                  <View style={[a.flex_row, a.align_center, a.gap_sm]}>
-                    <KnownFollowers
-                      profile={profile}
-                      moderationOpts={moderationOpts}
-                    />
-                  </View>
-                )}
-            </View>
-          )}
-
-          <DebugFieldDisplay subject={profile} />
-        </View>
-
-        <Prompt.Basic
-          control={unblockPromptControl}
-          title={_(msg`Unblock Account?`)}
-          description={_(
-            msg`The account will be able to interact with you after unblocking.`,
-          )}
-          onConfirm={() => {
-            void unblockAccount()
-          }}
-          confirmButtonCta={
-            profile.viewer?.blocking ? _(msg`Unblock`) : _(msg`Block`)
-          }
-          confirmButtonColor="negative"
-        />
-      </ProfileHeaderShell>
-
-      <ProfileHeaderSuggestedFollows
-        isExpanded={!hasSeenAllSuggestedFollows && showSuggestedFollows}
-        actorDid={profile.did}
-        onRequestHide={onRequestHide}
-      />
-    </>
-  )
 }
+
+let ProfileHeaderStandard = (props: Props): React.ReactNode =>
+  useProfileHeaderCore(props, HeaderStandardButtons, unblockProfileAccount)
 
 ProfileHeaderStandard = memo(ProfileHeaderStandard)
 export {ProfileHeaderStandard}
