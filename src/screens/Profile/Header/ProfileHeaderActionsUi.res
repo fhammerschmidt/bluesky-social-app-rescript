@@ -58,13 +58,6 @@ external useProfileFollowMutationQueue: (
   [#ProfileHeader],
 ) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
 
-module EditProfileDialog = {
-  type props = {profile: Profile.view, control: BadgeUi.dialogControl}
-
-  @module("#/screens/Profile/Header/EditProfileDialog")
-  external make: React.component<props> = "EditProfileDialog"
-}
-
 module SubscribeProfileButton = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disableHint: option<bool>}
 

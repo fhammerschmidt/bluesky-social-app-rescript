@@ -155,13 +155,14 @@ jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
   }
   return {InviteFriendsDialog: component, make: component}
 })
-jest.mock('./EditProfileDialog', () => ({
-  EditProfileDialog: (p: P) => {
+jest.mock('./EditProfileDialog', () => {
+  const component = (p: P) => {
     'use no memo'
     mockEdit(p)
     return null
-  },
-}))
+  }
+  return {EditProfileDialog: component, make: component}
+})
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: mockLive}),
 }))

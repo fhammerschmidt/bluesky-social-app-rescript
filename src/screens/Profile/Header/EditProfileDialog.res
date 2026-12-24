@@ -21,17 +21,6 @@ module Outer = {
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
 
-module NativeInner = {
-  type props = {
-    profile: Bindings.ProfileModeration.view,
-    onUpdate: option<unit => unit>,
-    setDirty: bool => unit,
-    onPressCancel: unit => unit,
-  }
-
-  @module("./EditProfileDialogNative") external make: React.component<props> = "DialogInner"
-}
-
 let \"EditProfileDialog" = React.component(({profile, control, ?onUpdate}: props) => {
   let l = Lingui.useLingui().translate
   let cancelControl = BadgeUi.useDialogControl()
@@ -56,7 +45,7 @@ let \"EditProfileDialog" = React.component(({profile, control, ?onUpdate}: props
     webOptions={{Outer.onBackgroundPress: onBackgroundPress}}
     testID="editProfileModal"
   >
-    <NativeInner profile onUpdate setDirty onPressCancel />
+    <EditProfileDialogInner profile onUpdate setDirty onPressCancel />
     <DraftUi.Prompt.Basic
       control=cancelControl
       title={l(Lingui.msgTag`Discard changes?`)}

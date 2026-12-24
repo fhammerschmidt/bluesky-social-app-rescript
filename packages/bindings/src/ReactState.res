@@ -111,3 +111,12 @@ external useCallback8: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'fn = "useCall
 
 @module("react")
 external useMemo8: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'result = "useMemo"
+
+@module("react")
+external useNullableStringState: Nullable.t<string> => (
+  Nullable.t<string>,
+  Nullable.t<string> => unit,
+) = "useState"
+
+@module("react")
+external useEmptyArrayState: unit => (option<array<'a>>, array<'a> => unit) = "useState"

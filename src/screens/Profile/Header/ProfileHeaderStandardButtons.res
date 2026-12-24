@@ -131,7 +131,7 @@ let useHeaderStandardButtonsCore = (
               />
             </BadgeUi.SmallActionButton>
           : Bindings.ReactElements.falseNode}
-        <ProfileHeaderActionsUi.EditProfileDialog profile control=editProfileControl />
+        <EditProfileDialog profile control=editProfileControl />
         {ProfileHeaderActionsUi.isNative
           ? <InviteFriendsDialog control=inviteFriendsControl />
           : Bindings.ReactElements.falseNode}
