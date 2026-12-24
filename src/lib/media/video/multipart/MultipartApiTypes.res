@@ -46,12 +46,15 @@ external createRequest: (requestOptions => requestPlan) => requestOptions => pro
 type video = {size: float, mimeType: string}
 type start = {token: string, video: video, name: string, signal: Abort.signal}
 
-type status = {
-  state: string,
-  completedJobId: Nullable.t<string>,
-  jobStatus: Nullable.t<RescriptAtproto.VideoJob.status>,
-}
-
+type status = Nullable.t<unknown>
+@get external state: status => string = "state"
+@get external completedJobIdNullable: status => Nullable.t<string> = "completedJobId"
+@get external jobStatusNullable: status => Nullable.t<RescriptAtproto.VideoJob.status> = "jobStatus"
 @get external completedJobId: status => string = "completedJobId"
 @get external jobStatus: status => RescriptAtproto.VideoJob.status = "jobStatus"
+@get external failureReason: status => Nullable.t<string> = "failureReason"
 type completed = {completedJobId: string, jobStatus: RescriptAtproto.VideoJob.status}
+
+@module("./multipartRequestNative") @new
+external multipartErrorOptional: (string, Nullable.t<string>, Nullable.t<float>) => multipartError =
+  "MultipartUploadError"

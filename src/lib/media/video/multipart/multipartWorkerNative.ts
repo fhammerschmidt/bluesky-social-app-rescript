@@ -61,3 +61,28 @@ export function createUploadAttempt<Args, Result>(
     }
   }
 }
+
+/** Each retry's finally runs after its catch's backoff, even on rejection. */
+export async function retryWithCleanup<Result>(
+  maxAttempts: number,
+  prepare: (attempt: number) => {
+    run: () => Promise<Result>
+    failed: (attempt: number) => Promise<void> | undefined
+    cleanup: () => void
+  },
+): Promise<Result> {
+  let lastError: unknown
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const plan = prepare(attempt)
+    try {
+      return await plan.run()
+    } catch (error) {
+      lastError = error
+      const wait = plan.failed(attempt)
+      if (wait !== undefined) await wait
+    } finally {
+      plan.cleanup()
+    }
+  }
+  throw lastError
+}
