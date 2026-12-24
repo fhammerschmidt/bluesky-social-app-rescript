@@ -425,3 +425,6 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @get external contrast975: palette => string = "contrast_975"
 type nativeWebNumber = {native: float, web: float}
 @module("#/alf") external platformNativeWebNumber: nativeWebNumber => float = "platform"
+
+@module("#/alf") @scope("atoms") external pXs: Style.t = "p_xs"
+@get external padding: Style.t => float = "padding"

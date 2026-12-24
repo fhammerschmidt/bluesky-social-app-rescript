@@ -200,3 +200,21 @@ module ImageAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+type imageRipple = {color: string, foreground: bool}
+
+module DynamicImage = {
+  type props = {
+    onPress: unit => unit,
+    onLongPress: option<unit => unit>,
+    onPressIn: option<unit => unit>,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityRole: [#button],
+    android_ripple: imageRipple,
+    style: pressedState => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

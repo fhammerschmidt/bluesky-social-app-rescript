@@ -402,3 +402,10 @@ type animatedLayoutPressableProps = {
 external createAnimatedLayoutPressable: React.component<nativePressableProps> => React.component<
   animatedLayoutPressableProps,
 > = "createAnimatedComponent"
+
+module StyledRefView = {
+  type props = {ref: animatedRef, collapsable: bool, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

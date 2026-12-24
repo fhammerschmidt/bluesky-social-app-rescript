@@ -223,3 +223,23 @@ module MediaThumbnail = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+type loadSource = {width: float, height: float}
+type loadEvent = {source: loadSource}
+
+module SizedImage = {
+  type props = {
+    contentFit: [#contain | #cover],
+    style: NativeStyle.t,
+    source: string,
+    accessible: bool,
+    accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onLoad: loadEvent => unit,
+    loading: [#lazy],
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

@@ -358,11 +358,6 @@
       "count": 1
     }
   },
-  "src/components/images/AutoSizedImage.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/components/images/Gallery/index.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

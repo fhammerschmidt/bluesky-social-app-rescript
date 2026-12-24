@@ -5,11 +5,14 @@ import {type app} from '#/lexicons'
 import {Fill} from './Fill'
 import {MediaInsetBorder} from './MediaInsetBorder'
 import {Embed, ImageItem, VideoItem} from './MediaPreview'
+import {ImageContextMenu} from './Post/Embed/ImageContextMenu'
 import {PlayButtonIcon} from './video/PlayButtonIcon'
 
 let mockWeb = false
 let mockHighDpi = false
 let mockDark = false
+let mockIos = true
+let mockSaveHookCalls = 0
 const mockSave = jest.fn<Promise<void>, [string]>()
 const mockShare = jest.fn<Promise<void>, [{uri: string}]>()
 const mockThemeAtoms = {
@@ -36,6 +39,9 @@ const mockAtoms = {
 }
 
 jest.mock('#/env', () => ({
+  get IS_IOS() {
+    return mockIos
+  },
   get IS_HIGH_DPI() {
     return mockHighDpi
   },
@@ -67,7 +73,10 @@ jest.mock('expo-image', () => {
   }
 })
 jest.mock('#/lib/media/saveImage', () => ({
-  useSaveImageToMediaLibrary: () => mockSave,
+  useSaveImageToMediaLibrary: () => {
+    mockSaveHookCalls++
+    return mockSave
+  },
 }))
 jest.mock('#/lib/media/manip', () => ({
   shareImageModal: (options: {uri: string}) => mockShare(options),
@@ -107,6 +116,8 @@ jest.mock('#/components/icons/SvgIconPlay', () => {
 
 beforeEach(() => {
   mockWeb = mockDark = mockHighDpi = false
+  mockIos = true
+  mockSaveHookCalls = 0
   mockSave.mockReset().mockResolvedValue(undefined)
   mockShare.mockReset().mockResolvedValue(undefined)
 })
@@ -448,4 +459,81 @@ test('record-with-media reparses raw media and drops nested peeking', () => {
     />,
   )
   expect(imageProps()).toHaveLength(0)
+})
+
+test('ImageContextMenu preserves non-iOS children and still calls the hooks', () => {
+  mockIos = false
+  render(
+    <ImageContextMenu fullsizeUri="full" aspectRatio={undefined}>
+      <Text>child</Text>
+    </ImageContextMenu>,
+  )
+  expect(screen.getByText('child')).toBeTruthy()
+  expect(screen.UNSAFE_queryAllByType('PeekNative' as never)).toHaveLength(0)
+  expect(mockSaveHookCalls).toBe(1)
+})
+
+test('ImageContextMenu preserves raw preview keys, aspect fallback, callbacks and style', () => {
+  const onPreviewPress = jest.fn<void, []>()
+  const style = {margin: 3}
+  const tree = render(
+    <ImageContextMenu
+      fullsizeUri="full"
+      aspectRatio={NaN}
+      style={style}
+      onPreviewPress={onPreviewPress}>
+      <Text>child</Text>
+    </ImageContextMenu>,
+  )
+  const nativeProps = () =>
+    screen.UNSAFE_getByType('PeekNative' as never).props as {
+      preview: {
+        type: string
+        uri: string
+        thumbUri?: string
+        aspectRatio: number
+      }
+      previewCornerRadius: number
+      style: unknown[]
+      onPreviewPress: () => void
+      onItemPress: (event: {nativeEvent: {id: string}}) => void
+    }
+  expect(nativeProps().preview).toEqual({
+    type: 'image',
+    uri: 'full',
+    thumbUri: undefined,
+    aspectRatio: 1,
+  })
+  expect(Object.keys(nativeProps().preview)).toEqual([
+    'type',
+    'uri',
+    'thumbUri',
+    'aspectRatio',
+  ])
+  expect(nativeProps().previewCornerRadius).toBe(0)
+  expect(nativeProps().style).toEqual([style, undefined])
+  act(() => nativeProps().onPreviewPress())
+  act(() => nativeProps().onItemPress({nativeEvent: {id: 'save'}}))
+  act(() => nativeProps().onItemPress({nativeEvent: {id: 'share'}}))
+  expect(onPreviewPress).toHaveBeenCalledTimes(1)
+  expect(mockSave.mock.calls).toEqual([['full']])
+  expect(mockShare.mock.calls).toEqual([[{uri: 'full'}]])
+  for (const ratio of [-1, 0, undefined, 2, Infinity]) {
+    tree.rerender(
+      <ImageContextMenu
+        fullsizeUri="new"
+        thumbUri="thumb"
+        aspectRatio={ratio}
+        borderRadius={4}>
+        <Text>child</Text>
+      </ImageContextMenu>,
+    )
+    expect(nativeProps().preview).toEqual({
+      type: 'image',
+      uri: 'new',
+      thumbUri: 'thumb',
+      aspectRatio: ratio && ratio > 0 ? ratio : 1,
+    })
+    expect(nativeProps().previewCornerRadius).toBe(4)
+  }
 })
