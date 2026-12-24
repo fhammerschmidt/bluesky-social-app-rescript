@@ -11,7 +11,7 @@ import {JOINED_THIS_WEEK} from '#/lib/constants'
 import {useWebMediaQueries} from '#/lib/hooks/useWebMediaQueries'
 import {createStarterPackGooglePlayUri} from '#/lib/strings/starterPack'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
-import {useStarterPackQuery} from '#/state/queries/starter-packs'
+import {useStarterPackQuery} from '#/state/queries/starterPackQueries'
 import {
   useActiveStarterPack,
   useSetActiveStarterPack,

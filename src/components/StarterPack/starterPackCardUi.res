@@ -12,9 +12,6 @@ type session = {currentAccount: Nullable.t<account>}
 external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
   "precacheResolvedUri"
 
-@module("#/state/queries/starter-packs")
-external precacheStarterPack: (Bindings.ReactQuery.client, pack) => unit = "precacheStarterPack"
-
 @module("#/lib/strings/starterPack")
 external getStarterPackOgCard: pack => string = "getStarterPackOgCard"
 

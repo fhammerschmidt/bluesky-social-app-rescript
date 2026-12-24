@@ -31,7 +31,7 @@ import {
   useDeleteStarterPackMutation,
   useReferenceListOptOutMutation,
   useStarterPackQuery,
-} from '#/state/queries/starter-packs'
+} from '#/state/queries/starterPackQueries'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {useSetActiveStarterPack} from '#/state/shell/landing'
 import {useLoggedOutViewControls} from '#/state/shell/logged-out'

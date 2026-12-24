@@ -99,7 +99,7 @@ let useStarterPackLink = (props: linkProps) => {
   let {rkey, handleOrDid} = React.useMemo1(() => linkInfo(view), [view])
   let precache = () => {
     U.precacheResolvedUri(qc, view->Pack.creator->Profile.handle, view->Pack.creator->Profile.did)
-    U.precacheStarterPack(qc, view)
+    StarterPackQueries.precacheStarterPack(qc, view)
   }
   {
     to: `/starter-pack/${handleOrDid}/${rkey}`,
@@ -130,7 +130,7 @@ let \"Link" = React.component((props: baseLinkProps) => {
           starterPack->Pack.creator->Profile.handle,
           starterPack->Pack.creator->Profile.did,
         )
-        U.precacheStarterPack(queryClient, starterPack)
+        StarterPackQueries.precacheStarterPack(queryClient, starterPack)
       }}
       style={Style.Array([Ui.flexCol, U.alignStart])}
     >

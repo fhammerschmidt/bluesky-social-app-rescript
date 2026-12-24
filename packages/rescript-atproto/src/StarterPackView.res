@@ -17,3 +17,5 @@ external listItemsSample: t<'profile> => Nullable.t<array<sample<'profile>>> = "
 type recordDetails = {name: string, description?: string}
 @get external recordDetails: t<'profile> => recordDetails = "record"
 @get external listView: t<'profile> => Nullable.t<Graph.listView> = "list"
+
+@get external cid: t<'profile> => string = "cid"

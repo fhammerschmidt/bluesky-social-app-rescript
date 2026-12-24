@@ -9,7 +9,7 @@ import {act, renderHook, waitFor} from '@testing-library/react-native'
 import {until} from '#/lib/async/until'
 import {useAppviewClient, usePdsClient} from '#/state/session'
 import {type app} from '#/lexicons'
-import {useReferenceListOptOutMutation} from '../starter-packs'
+import {useReferenceListOptOutMutation} from '../starterPackQueries'
 
 jest.mock('#/lib/async/until', () => ({
   until: jest.fn(),
