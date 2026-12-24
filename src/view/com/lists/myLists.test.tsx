@@ -153,7 +153,7 @@ jest.mock('#/lib/strings/errors', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockUseContext(mockContext).moderation,
 }))
-jest.mock('#/state/queries/my-lists', () => ({
+jest.mock('#/state/queries/myListsQueries', () => ({
   useMyListsQuery: (filter: Props['filter']) => {
     mockQueryCall(filter)
     return mockUseContext(mockContext).query

@@ -23,3 +23,6 @@ external isUriString: (string, validationOptions) => bool = "isAtUriString"
 external makeRecord: (string, string, string) => t = "make"
 
 @get external pathname: t => string = "pathname"
+
+@get external collectionSafe: t => string = "collectionSafe"
+@get external rkeySafe: t => string = "rkeySafe"

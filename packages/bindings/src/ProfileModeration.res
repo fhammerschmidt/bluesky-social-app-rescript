@@ -91,3 +91,13 @@ external moderateFeedGenerator: (RescriptAtproto.FeedView.t, Nullable.t<options>
   "moderateFeedGenerator"
 
 @get external filter: ui => bool = "filter"
+
+type filterCause
+@get external filters: ui => array<filterCause> = "filters"
+@get external causeType: filterCause => string = "type"
+
+@module("@bsky/sdk/moderation")
+external moderateUserListOptional: (
+  RescriptAtproto.Graph.listView,
+  Nullable.t<options>,
+) => decision = "moderateUserList"

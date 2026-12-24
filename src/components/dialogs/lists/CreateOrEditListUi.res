@@ -1,15 +1,8 @@
 module Style = Bindings.NativeStyle
 
 type initialValues = {name?: string, description?: string, avatar: Nullable.t<string>}
-type createMutation
-type updateMutation
-type mutation<'a> = {mutateAsync: 'a, error: Nullable.t<unknown>, isError: bool, isPending: bool}
-
-@module("#/state/queries/list")
-external useListCreateMutation: unit => mutation<createMutation> = "useListCreateMutation"
-
-@module("#/state/queries/list")
-external useListMetadataMutation: unit => mutation<updateMutation> = "useListMetadataMutation"
+type createMutation = ListQueries.createParams => promise<RescriptAtproto.Client.writeRef>
+type updateMutation = ListQueries.metadataParams => promise<RescriptAtproto.Client.writeRef>
 
 @module("#/state/session")
 external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"

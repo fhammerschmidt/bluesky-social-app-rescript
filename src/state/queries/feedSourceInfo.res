@@ -191,8 +191,6 @@ let useFeedSourceInfoQuery = ({uri} as props: queryProps) => {
 external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
   "precacheResolvedUri"
 
-@module("#/state/queries/list") external listQueryKey: string => array<string> = "RQKEY"
-
 let precacheFeed = (queryClient, hydratedFeed) => {
   precacheResolvedUri(queryClient, creatorHandle(hydratedFeed), creatorDid(hydratedFeed))
   queryClient
@@ -208,7 +206,7 @@ let precacheList = (queryClient, list) => {
     RescriptAtproto.Graph.creatorDid(creator),
   )
   queryClient
-  ->Bindings.ReactQuery.setQueryData(listQueryKey(RescriptAtproto.Graph.listUri(list)), list)
+  ->Bindings.ReactQuery.setQueryData(ListQueryKeys.key(RescriptAtproto.Graph.listUri(list)), list)
   ->ignore
 }
 

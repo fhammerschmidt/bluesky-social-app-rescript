@@ -97,7 +97,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockOwner ? {did: 'did:plc:a'} : null}),
 }))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   RQKEY_ROOT: 'list',
   useListBlockMutation: () => ({mutateAsync: mockBlock}),
   useListMuteMutation: () => ({mutateAsync: mockMute}),

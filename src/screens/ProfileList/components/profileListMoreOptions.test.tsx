@@ -192,7 +192,7 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/state/queries/preferences', () => ({
   useRemoveFeedMutation: () => ({mutateAsync: mockRemove}),
 }))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   useListBlockMutation: () => ({mutateAsync: mockBlock}),
   useListDeleteMutation: () => ({mutateAsync: mockDelete}),
   useListMuteMutation: () => ({mutateAsync: mockMute}),

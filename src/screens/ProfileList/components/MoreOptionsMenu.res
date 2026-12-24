@@ -15,9 +15,9 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   let shareSheetControl = BadgeUi.useDialogControl()
   let navigation = Bindings.ReactNavigation.useNavigation()
   let {mutateAsync: removeSavedFeed} = ProfileListMenuUi.useRemoveFeedMutation()
-  let {mutateAsync: deleteList} = ProfileListMenuUi.useListDeleteMutation()
-  let {mutateAsync: muteList} = ProfileListMenuUi.useListMuteMutation()
-  let {mutateAsync: blockList} = ProfileListMenuUi.useListBlockMutation()
+  let {mutateAsync: deleteList} = ListQueries.useListDeleteMutation()
+  let {mutateAsync: muteList} = ListQueries.useListMuteMutation()
+  let {mutateAsync: blockList} = ListQueries.useListBlockMutation()
   let purpose = Graph.listPurpose(list)
   let isCurateList = purpose == "app.bsky.graph.defs#curatelist"
   let isModList = purpose == "app.bsky.graph.defs#modlist"
@@ -46,7 +46,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   let {
     mutate: setReferenceListOptOut,
     isPending: isOptOutPending,
-  } = ProfileListMenuUi.useReferenceListOptOutMutation({
+  } = ListQueries.useReferenceListOptOutMutation({
     list,
     onSuccess: action => {
       ax->ProfileListMenuUi.optOutMetric({starterPack: uri, action})
@@ -57,7 +57,10 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       )
     },
     onError: error => {
-      ProfileListMenuUi.logSafeError("Failed to update Starter Pack opt-out", {safeMessage: error})
+      ProfileListMenuUi.logSafeError(
+        "Failed to update Starter Pack opt-out",
+        {safeMessage: Bindings.JsValue.toUnknown(error)},
+      )
       ProfileListMenuUi.showErrorToast(
         l(Lingui.msgTag`Failed to update Starter Pack opt-out`),
         {kind: #error},

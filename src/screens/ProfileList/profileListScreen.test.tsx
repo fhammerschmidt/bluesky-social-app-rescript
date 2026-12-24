@@ -125,7 +125,7 @@ jest.mock('#/state/queries/resolve-uri', () => ({
     return {data: mockResolved, error: mockResolveError}
   },
 }))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   useListQuery: (uri: string | undefined) => {
     mockListQuery(uri)
     return {data: mockList, error: mockListError}

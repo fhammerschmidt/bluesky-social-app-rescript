@@ -150,7 +150,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   ios: (value: unknown) => (mockNative ? value : undefined),
 }))
-jest.mock('#/state/queries/profile-lists', () => ({
+jest.mock('#/state/queries/profileListsQueries', () => ({
   RQKEY: (did: string) => ['profile-lists', did],
   useProfileListsQuery: (did: string, opts: unknown) => {
     mockQueryCall('lists', did, opts)

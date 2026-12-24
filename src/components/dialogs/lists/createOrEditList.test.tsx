@@ -119,7 +119,7 @@ jest.mock('#/alf', () => ({
   web: (s: unknown) => (mockWeb ? s : undefined),
 }))
 jest.mock('#/state/session', () => ({useAppviewClient: () => mockClient}))
-jest.mock('#/state/queries/list', () => ({
+jest.mock('#/state/queries/listQueries', () => ({
   useListCreateMutation: () => ({
     mutateAsync: mockCreate,
     isPending: mockCreating,

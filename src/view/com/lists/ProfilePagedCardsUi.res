@@ -17,10 +17,8 @@ type query<'page> = {
 type listsPage = {lists: array<RescriptAtproto.Graph.listView>}
 type feedsPage = {feeds: array<RescriptAtproto.FeedView.t>}
 
-@module("#/state/queries/profile-lists")
+@module("#/state/queries/profileListsQueries")
 external useProfileListsQuery: (string, options) => query<listsPage> = "useProfileListsQuery"
-
-@module("#/state/queries/profile-lists") external listsKey: string => array<string> = "RQKEY"
 
 @module("#/state/queries/profile-feedgens")
 external useProfileFeedgensQuery: (string, options) => query<feedsPage> = "useProfileFeedgensQuery"

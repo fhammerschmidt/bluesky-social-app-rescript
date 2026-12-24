@@ -88,7 +88,7 @@ let \"ProfileLists" = React.component((
   let onScrollToTop = React.useCallback4(() => {
     ProfileSectionUi.scrollToTop(scrollElRef, headerOffset)
     queryClient
-    ->Bindings.ReactQuery.invalidateQueries({queryKey: ProfilePagedCardsUi.listsKey(did)})
+    ->Bindings.ReactQuery.invalidateQueries({queryKey: ProfileListsQueries.\"RQKEY"(did)})
     ->ignore
   }, (scrollElRef, queryClient, headerOffset, did))
   Bindings.ReactState.useImperativeHandleEveryRender(ref, () => {

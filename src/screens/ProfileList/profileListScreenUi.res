@@ -6,8 +6,6 @@ type preferencesQuery = {data: Nullable.t<preferences>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => preferencesQuery = "usePreferencesQuery"
 
-type listQuery = {data: Nullable.t<RescriptAtproto.Graph.listView>, error: Nullable.t<unknown>}
-@module("#/state/queries/list") external useListQuery: option<string> => listQuery = "useListQuery"
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 @module("#/lib/hooks/useSetTitle") external useSetTitle: string => unit = "useSetTitle"
 

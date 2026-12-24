@@ -179,7 +179,7 @@ let inner = React.component(({route}: props) => {
     ->RescriptAtproto.AtUri.uriStringToString,
   )
   let {data: preferences} = ProfileListScreenUi.usePreferencesQuery()
-  let {data: list, error: listError} = ProfileListScreenUi.useListQuery(
+  let {data: list, error: listError} = ListQueries.useListQuery(
     resolvedUri->Nullable.toOption->Option.map(value => value.ProfileListUi.uri),
   )
   let moderationOpts = PostUi.useModerationOpts()
