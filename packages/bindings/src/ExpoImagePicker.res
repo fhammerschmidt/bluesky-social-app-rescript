@@ -7,6 +7,7 @@ type asset = dict<unknown>
 // Caller must guard the optional file; this preserves an explicit second read.
 @get external requiredFile: asset => ExpoFileSystem.browserFile = "file"
 @get external fileSize: asset => Nullable.t<float> = "fileSize"
+@get external requiredFileSize: asset => float = "fileSize"
 @get external duration: asset => Nullable.t<float> = "duration"
 @set external setDuration: (asset, float) => unit = "duration"
 

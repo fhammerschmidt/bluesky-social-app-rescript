@@ -9,13 +9,13 @@ import {VIDEO_MAX_SIZE} from '#/lib/constants'
 import {VideoTooLargeError} from '#/lib/media/video/errors'
 import {logger} from '#/logger'
 import {hasWebCodecs} from '#/view/com/composer/videos/metadata'
+import {loadMediaBunny} from './mediabunny'
+import {type CompressedVideo, type ProbedMetadata} from './types'
 import {
   COMPRESSION_MAX_DIMENSION,
   COMPRESSION_MIN_SIZE_BYTES,
   COMPRESSION_TARGET_BITRATE,
-} from './constants'
-import {loadMediaBunny} from './mediabunny'
-import {type CompressedVideo, type ProbedMetadata} from './types'
+} from './videoCompressionConstants'
 
 // Codecs to try in order of preference
 // avc (H.264) is most compatible, vp9/vp8 are fallbacks for WebM
