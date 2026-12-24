@@ -238,3 +238,10 @@ external mobileAutocomplete: mobileAutocomplete => option<smsAutocomplete> = "pl
 @get external primary800: palette => string = "primary_800"
 
 @get external themeName: theme => string = "name"
+@get external primary25: palette => string = "primary_25"
+@get external primary700: palette => string = "primary_700"
+@get external black: palette => string = "black"
+@get external shadowMd: themeAtoms => colorAtom = "shadow_md"
+@module("#/alf") @scope("utils") external alpha: (string, float) => string = "alpha"
+type themeColors = {light: string, dark: string, dim: string}
+@module("#/alf") external selectThemeColor: (string, themeColors) => string = "select"
