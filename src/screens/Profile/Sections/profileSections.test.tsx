@@ -1,11 +1,17 @@
-import {createRef, type PropsWithChildren} from 'react'
-import {Text as MockText, View as MockView} from 'react-native'
+import {createRef, forwardRef, type PropsWithChildren} from 'react'
+import {
+  type GestureResponderEvent,
+  Text as MockText,
+  View as MockView,
+} from 'react-native'
 import {i18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
+import {type PostFeedRef} from '#/view/com/posts/PostFeed'
+import {type EmptyStateButtonProps} from '#/view/com/util/EmptyState'
 import {ProfileFeedSection} from './Feed'
 import {LabelerListHeader, ProfileLabelsSection} from './Labels'
 import {type SectionRef} from './types'
@@ -207,7 +213,7 @@ describe.each([
   test('feed: scroll/ref, adjusted rendering and video platform gates', async () => {
     const ref = createRef<SectionRef>(),
       setTag = jest.fn(),
-      postFeedRef = createRef<unknown>()
+      postFeedRef = createRef<PostFeedRef>()
     const p = {
       ref,
       feed: 'author|did:plc:labeler|posts_and_author_threads',
@@ -278,6 +284,68 @@ describe.each([
       renderEndOfFeed: undefined,
     })
     await native.unmountAsync()
+  })
+  test('feed: typed empty-state props and both React ref forms preserve original JS identity', async () => {
+    const callback = jest.fn((_handle: PostFeedRef | null) => () => {})
+    const objectRef = createRef<PostFeedRef>()
+    const press = jest.fn((_event: GestureResponderEvent) => {})
+    const FunctionIcon = () => <MockText>function icon</MockText>
+    const ForwardIcon = forwardRef<unknown, {size?: string}>((_props, _ref) => (
+      <MockText>forward ref icon</MockText>
+    ))
+    ForwardIcon.displayName = 'ForwardIcon'
+    const elementIcon = <MockText>element icon</MockText>
+    const marker = Symbol('button metadata')
+    const button = {
+      label: 'Write',
+      text: 'Write',
+      icon: FunctionIcon,
+      onPress: press,
+      size: 'large',
+      color: 'negative_subtle',
+      variant: 'outline',
+      shape: 'square',
+      hitSlop: 8,
+      style: {padding: 4},
+      hoverStyle: {opacity: 0.8},
+      accessibilityRole: 'button',
+      accessibilityState: {selected: true, disabled: false},
+      [marker]: 'untouched',
+    } as const
+    const checkedButton: EmptyStateButtonProps = button
+    const icons = [FunctionIcon, elementIcon, ForwardIcon] as const
+    for (const [index, emptyStateIcon] of icons.entries()) {
+      const postFeedRef = index === 1 ? objectRef : callback
+      const rendered = await renderAsync(
+        wrap(
+          <Feed
+            feed="author|did:plc:labeler|posts_and_author_threads"
+            headerHeight={50}
+            isFocused
+            scrollElRef={
+              scrollElRef as unknown as React.ComponentProps<
+                typeof Feed
+              >['scrollElRef']
+            }
+            setScrollViewTag={jest.fn()}
+            emptyStateButton={checkedButton}
+            emptyStateIcon={emptyStateIcon}
+            postFeedRef={postFeedRef}
+          />,
+        ),
+      )
+      const f = latest(mockPostFeed)
+      expect(f.ref === postFeedRef).toBe(true)
+      const empty = await renderAsync(
+        wrap((f.renderEmptyState as () => React.ReactElement)()),
+      )
+      expect(latest(mockEmptyState).icon === emptyStateIcon).toBe(true)
+      expect(latest(mockEmptyState).button === button).toBe(true)
+      expect(callback).not.toHaveBeenCalled()
+      expect(press).not.toHaveBeenCalled()
+      await empty.unmountAsync()
+      await rendered.unmountAsync()
+    }
   })
   test('labels: dedupe configurable definitions, preserve raw objects, scroll and ref', async () => {
     const ref = createRef<SectionRef>(),

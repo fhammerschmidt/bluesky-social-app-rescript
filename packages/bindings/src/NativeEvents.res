@@ -8,7 +8,26 @@ type focusNativeEvent = {relatedTarget: Nullable.t<unknown>}
 type focusEvent = {nativeEvent: focusNativeEvent}
 type keyEvent = {nativeEvent: {"key": string}}
 type hitSlop = {top: float, bottom: float, left: float, right: float}
-type accessibilityState = {selected?: bool, expanded?: bool}
+// Pressable also accepts shorthand numeric and partial inset hit slop.
+type insets = {top?: float, bottom?: float, left?: float, right?: float}
+
+@unboxed
+type hitSlopInput = Pixels(float) | Insets(insets)
+
+@unboxed
+type accessibilityChecked = Checked(bool) | @as("mixed") Mixed
+
+type accessibilityState = {
+  selected?: bool,
+  expanded?: bool,
+  disabled?: bool,
+  busy?: bool,
+  checked?: accessibilityChecked,
+}
+
+type accessibilityValue = {min?: float, max?: float, now?: float, text?: string}
+type accessibilityActionInfo = {name: string, label?: string}
+type accessibilityActionEvent = {nativeEvent: {"actionName": string}}
 type accessibilityAction = {name: [#activate], label: string}
 
 type contentOffset = {x: float, y: float}

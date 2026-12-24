@@ -122,7 +122,7 @@ let \"ProfileLists" = React.component((
           ])}
           button={isSelf
             ? Some({
-                Lists.label: l(Lingui.msgTag`Create a list`),
+                EmptyStateUi.label: l(Lingui.msgTag`Create a list`),
                 text: l(Lingui.msgTag`Create a list`),
                 onPress: () => navigation->Bindings.ReactNavigation.navigate("Lists"),
                 size: #small,
