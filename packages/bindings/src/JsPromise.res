@@ -56,3 +56,11 @@ type nativePromise<'a>
 @send external catchToOption: (promise<'a>, reason => unit) => promise<option<'a>> = "catch"
 
 @send external catchMap: (promise<'a>, reason => 'a) => promise<'a> = "catch"
+
+@tag("status")
+type settlement<'a> =
+  | @as("fulfilled") Fulfilled({value: 'a})
+  | @as("rejected") Rejected({reason: reason})
+
+@val @scope("Promise")
+external allSettledTyped: array<promise<'a>> => promise<array<settlement<'a>>> = "allSettled"

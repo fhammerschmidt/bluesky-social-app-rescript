@@ -14,3 +14,6 @@ type count = {length: float}
 @val @scope("Array") external fromArray: array<'a> => array<'a> = "from"
 
 @send external sortDefault: array<string> => array<string> = "sort"
+
+@val @scope("Array") external fromLengthWith: (count, unit => 'a) => array<'a> = "from"
+@new external newSparse: int => array<'a> = "Array"
