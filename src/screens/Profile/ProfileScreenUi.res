@@ -4,7 +4,7 @@ type params = {name: string}
 type route = {params: params}
 type props = {route: route}
 
-type resolved = {data: option<string>}
+type resolved = {data: option<string>, isLoading: bool, error: Nullable.t<unknown>}
 
 @module("#/state/queries/resolve-uri")
 external useResolveDidQuery: string => resolved = "useResolveDidQuery"
@@ -26,11 +26,6 @@ module Follows = {
 
   @module("#/view/com/profile/ProfileFollows")
   external make: React.component<props> = "ProfileFollows"
-}
-
-module LikedByList = {
-  type props = {uri: RescriptAtproto.AtUri.uriString}
-  @module("#/components/LikedByList") external make: React.component<props> = "LikedByList"
 }
 
 let displayName = profile => {

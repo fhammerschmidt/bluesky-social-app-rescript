@@ -285,3 +285,11 @@ let \"ListMaybePlaceholder" = (
 }
 
 let \"ListMaybePlaceholder" = React.memo(React.component(\"ListMaybePlaceholder"))
+
+module Footer = {
+  let make = \"ListFooter"
+}
+
+module Placeholder = {
+  let make = \"ListMaybePlaceholder"
+}

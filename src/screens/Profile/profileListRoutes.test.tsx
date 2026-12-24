@@ -43,13 +43,14 @@ jest.mock('#/view/com/profile/ProfileFollows', () => ({
     return <MockText>following list</MockText>
   },
 }))
-jest.mock('#/components/LikedByList', () => ({
-  LikedByList: (p: P) => {
+jest.mock('#/components/LikedByList', () => {
+  const component = (p: P) => {
     'use no memo'
     mockLikedBy(p)
     return <MockText>liked by list</MockText>
-  },
-}))
+  }
+  return {LikedByList: component, make: component}
+})
 jest.mock('#/components/Layout', () => ({
   Screen: ({children, testID}: PropsWithChildren<{testID?: string}>) => (
     <MockView testID={testID}>{children}</MockView>
