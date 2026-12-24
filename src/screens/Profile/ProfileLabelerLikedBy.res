@@ -5,6 +5,6 @@ let \"ProfileLabelerLikedByScreen" = React.component(({route}: ProfileScreenUi.p
   let l = Lingui.useLingui().translate
   <LayoutHeaderUi.Screen>
     <ViewHeader title={l(Lingui.msgTag`Liked By`)} />
-    <ProfileScreenUi.LikedByList uri />
+    <LikedByList uri={uri->RescriptAtproto.AtUri.uriStringToString} />
   </LayoutHeaderUi.Screen>
 })

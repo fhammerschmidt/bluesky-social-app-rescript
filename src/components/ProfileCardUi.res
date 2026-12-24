@@ -30,3 +30,10 @@ module UserAvatar = {
 
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
 }
+
+module WithFollowButton = {
+  type props = {profile: Profile.view, noBorder: bool}
+
+  @module("#/view/com/profile/ProfileCard")
+  external make: React.component<props> = "ProfileCardWithFollowBtn"
+}
