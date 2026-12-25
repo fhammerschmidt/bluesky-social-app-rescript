@@ -519,3 +519,5 @@ module LayoutCenter = {
 @get external bgContrast900: themeAtoms => colorAtom = "bg_contrast_900"
 @get external textInverted: themeAtoms => colorAtom = "text_inverted"
 @get external contrast900: palette => string = "contrast_900"
+
+@module("#/alf") @scope("atoms") external mtAuto: Style.t = "mt_auto"

@@ -22,9 +22,10 @@ function MockScreen(name: string, props: unknown) {
   mockChild(name, props, back)
   return null
 }
-jest.mock('./screens/PhoneInput', () => ({
-  PhoneInput: (props: unknown) => MockScreen('phone', props),
-}))
+jest.mock('./screens/PhoneInput', () => {
+  const PhoneInput = (props: unknown) => MockScreen('phone', props)
+  return {PhoneInput, make: PhoneInput}
+})
 jest.mock('./screens/VerifyNumber', () => ({
   VerifyNumber: (props: unknown) => MockScreen('verify', props),
 }))

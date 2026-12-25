@@ -196,3 +196,6 @@ module ArrayUpdate = {
 // React's direct value setter rather than introducing a functional updater.
 @module("react")
 external useOptionalDataState: option<'a> => (option<'a>, option<'a> => unit) = "useState"
+
+@module("react")
+external useLazyVariantState: (unit => ([> ] as 'a)) => ('a, 'a => unit) = "useState"

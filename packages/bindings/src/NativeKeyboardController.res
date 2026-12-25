@@ -40,3 +40,10 @@ module AwareScrollView = {
   @module("react-native-keyboard-controller")
   external make: React.component<props> = "KeyboardAwareScrollView"
 }
+
+module PaddingView = {
+  type props = {behavior: [#padding], keyboardVerticalOffset: float, children: React.element}
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardAvoidingView"
+}
