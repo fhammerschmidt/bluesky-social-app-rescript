@@ -102,3 +102,24 @@ export function createAwaitTransformGuard<Input, Context, First, Next, Result>(
     }
   }
 }
+
+export function createSelectedAwaitGuard<Input>(
+  select: (input: Input) =>
+    | {
+        start: () => Promise<void>
+        onSuccess: () => void
+        onFailure: (reason: unknown) => void
+      }
+    | undefined,
+): (input: Input) => Promise<void> {
+  return async input => {
+    const selected = select(input)
+    if (!selected) return
+    try {
+      await selected.start()
+      selected.onSuccess()
+    } catch (reason) {
+      selected.onFailure(reason)
+    }
+  }
+}

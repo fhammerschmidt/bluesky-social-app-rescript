@@ -44,3 +44,15 @@ external createAwaitTransformGuard: (
 // native Symbol.iterator semantics rather than bypassing a custom iterator.
 @module("./NativeControlNative")
 external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfBytes"
+
+// Select outside the catch; execute only the chosen native await inside it.
+// A missing selection resolves immediately, without manufacturing an await turn.
+type awaitSelection = {
+  start: unit => promise<unit>,
+  onSuccess: unit => unit,
+  onFailure: JsPromise.reason => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedAwaitGuard: ('input => option<awaitSelection>) => 'input => promise<unit> =
+  "createSelectedAwaitGuard"

@@ -284,3 +284,18 @@ module CarouselImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module LightboxImage = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    alt: option<string>,
+    style: NativeStyle.t,
+    onLoad: unit => unit,
+    contentFit: [#contain],
+    accessibilityIgnoresInvertColors: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

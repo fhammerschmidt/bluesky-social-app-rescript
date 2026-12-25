@@ -141,3 +141,15 @@ type horizontalScrollOptions = {x: float, animated: bool}
 @send external scrollTo: (scrollHandle, horizontalScrollOptions) => unit = "scrollTo"
 
 @get @return(nullable) external scrollLeftOptional: node => option<float> = "scrollLeft"
+
+type historyEntry = {lightbox: bool}
+type historyState = {lightbox: option<bool>}
+@val @scope("history") external pushHistoryEntry: (historyEntry, string) => unit = "pushState"
+@val @scope("history") external historyState: Nullable.t<historyState> = "state"
+@val @scope("history") external historyBack: unit => unit = "back"
+
+@val @scope("window")
+external addPopState: (@as("popstate") _, unit => unit) => unit = "addEventListener"
+
+@val @scope("window")
+external removePopState: (@as("popstate") _, unit => unit) => unit = "removeEventListener"
