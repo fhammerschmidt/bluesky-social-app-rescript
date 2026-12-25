@@ -2,7 +2,7 @@ import {createRef, type PropsWithChildren} from 'react'
 import {type StyleProp, StyleSheet, View, type ViewStyle} from 'react-native'
 import {act, renderAsync} from '@testing-library/react-native'
 
-import type {Avatar} from '../StepProfile'
+import {type Avatar} from '../StepProfile'
 import {avatarColors, emojiItems} from '../StepProfile/OnboardingAvatarTypes'
 import {
   PlaceholderCanvas,
@@ -26,7 +26,8 @@ jest.mock('#/alf', () => ({
   tokens: {gradients: {}},
   useTheme: () => ({palette: {primary_500: '#0085ff'}}),
 }))
-jest.mock('#/screens/Onboarding/StepProfile/index', () => ({
+jest.mock('#/screens/Onboarding/StepProfile/onboardingAvatarUi', () => ({
+  ...jest.requireActual('#/screens/Onboarding/StepProfile/onboardingAvatarUi'),
   useAvatar: () => ({avatar: mockAvatar}),
 }))
 jest.mock('#/components/icons/nano', () => ({

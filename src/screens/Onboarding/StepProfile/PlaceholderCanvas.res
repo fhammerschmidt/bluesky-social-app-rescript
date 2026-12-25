@@ -61,3 +61,5 @@ let \"PlaceholderCanvas" = (_: props, ref) => {
 }
 
 let \"PlaceholderCanvas" = React.forwardRef(\"PlaceholderCanvas")
+
+let make = \"PlaceholderCanvas"
