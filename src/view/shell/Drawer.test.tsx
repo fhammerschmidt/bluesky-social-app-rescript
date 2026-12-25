@@ -42,7 +42,7 @@ jest.mock('#/state/queries/notifications/unread', () => ({
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: undefined}),
 }))
-jest.mock('#/state/queries/moderation-inbox', () => ({
+jest.mock('#/state/queries/moderationInboxQueries', () => ({
   useModerationInboxUnreadCountQuery: () => ({data: undefined}),
 }))
 jest.mock('#/analytics', () => ({

@@ -232,7 +232,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
   let t = RescriptUi.useTheme()
   let {gtMobile} = ModerationDialogUi.useBreakpoints()
   let {mutedWordsDialogControl} = UI.useGlobalDialogsControlContext()
-  let unreadCountQuery = UI.useModerationInboxUnreadCountQuery()
+  let unreadCountQuery = ModerationInboxQueries.useModerationInboxUnreadCountQuery()
   let {
     isLoading: isLabelersLoading,
     data: rawLabelers,

@@ -11,21 +11,13 @@ type props = {
   onAutoOpen?: unit => unit,
 }
 
-type seenOptions = {silent: bool}
-type seenInput = {sections: array<[#accountStatus]>}
-type seenMutation = {mutate: seenInput => unit}
-
-@module("#/state/queries/moderation-inbox")
-external useUpdateModerationInboxSeenMutation: seenOptions => seenMutation =
-  "useUpdateModerationInboxSeenMutation"
-
 let \"AccountStatus" = React.component((
   {status, ?enforcement, ?hasActiveStrikes, ?autoOpen, ?onAutoOpen}: props,
 ) => {
   let t = RescriptUi.useTheme()
   let {i18n, translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
-  let markSeen = useUpdateModerationInboxSeenMutation({silent: true})
+  let markSeen = ModerationInboxQueries.useUpdateModerationInboxSeenMutation(Some({silent: true}))
   let control = DraftUi.usePromptControl()
   let didAutoOpen = React.useRef(false)
   let autoOpen = autoOpen->Option.getOr(false)
@@ -38,7 +30,7 @@ let \"AccountStatus" = React.component((
       dict{"status": Bindings.JsValue.toUnknown(status)},
     )
     BadgeUi.openDialog(control)
-    markSeen.mutate({sections: [#accountStatus]})
+    markSeen.mutate({sections: ["accountStatus"]})
   }
   let openFromLink = React.useEffectEvent(() => {
     onPress()

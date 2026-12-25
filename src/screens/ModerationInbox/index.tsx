@@ -22,7 +22,7 @@ import {
   useModerationInboxReportsQuery,
   useModerationInboxUnreadCountQuery,
   useUpdateModerationInboxSeenMutation,
-} from '#/state/queries/moderation-inbox'
+} from '#/state/queries/moderationInboxQueries'
 import {Pager, type PagerRef} from '#/view/com/pager/Pager'
 import {TabBar} from '#/view/com/pager/TabBar'
 import {EmptyState} from '#/view/com/util/EmptyState'
