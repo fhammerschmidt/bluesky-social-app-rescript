@@ -48,7 +48,7 @@ jest.mock('#/components/images/ImageLayoutGrid', () => {
     createElement('ImageLayoutGrid', props)
   return {ImageLayoutGrid: component, make: component}
 })
-jest.mock('#/components/images/Gallery', () => {
+jest.mock('#/components/images/Gallery/ImageGallery', () => {
   const {createElement} = jest.requireActual<typeof import('react')>('react')
   const component = (props: Record<string, unknown>) =>
     createElement('Gallery', props)

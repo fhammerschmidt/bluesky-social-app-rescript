@@ -1,12 +1,10 @@
 import {
-  MAX_ASPECT_RATIO,
-  MIN_ASPECT_RATIO,
-} from '#/components/images/Gallery/const'
-import {
   computeDims,
   getAspectRatio,
   getContentHeight,
-} from '#/components/images/Gallery/utils'
+  MAX_ASPECT_RATIO,
+  MIN_ASPECT_RATIO,
+} from '#/components/images/Gallery/gallerySizing'
 
 describe('getContentHeight', () => {
   const phone = {gtPhone: false, gtMobile: false}
@@ -99,4 +97,51 @@ describe('computeDims', () => {
       expect.objectContaining({width: 200, isCropped: false}),
     )
   })
+})
+
+test('sizing keeps native numeric edge cases and original getter order', () => {
+  const reads: string[] = []
+  expect(
+    getContentHeight({
+      get isWithinChat() {
+        reads.push('chat')
+        return true
+      },
+      get isWithinQuote() {
+        reads.push('quote')
+        return false
+      },
+      get gtPhone() {
+        reads.push('phone')
+        return false
+      },
+      get gtMobile() {
+        reads.push('mobile')
+        return false
+      },
+    }),
+  ).toBe(120)
+  expect(reads).toEqual(['chat', 'quote', 'phone', 'mobile'])
+  const dimsReads: string[] = []
+  const dims = computeDims({
+    get height() {
+      dimsReads.push('height')
+      return 10
+    },
+    get aspectRatio() {
+      dimsReads.push('ratio')
+      return NaN
+    },
+  })
+  expect(dimsReads).toEqual(['height', 'ratio'])
+  expect(dims).toEqual({
+    width: NaN,
+    height: 10,
+    aspectRatio: NaN,
+    isCropped: true,
+  })
+  expect(computeDims({height: -0, aspectRatio: Infinity}).width).toBe(-0)
+  expect(getAspectRatio({width: Infinity, height: 1})).toBe(Infinity)
+  expect(getAspectRatio({width: NaN, height: 1})).toBeUndefined()
+  expect(() => getAspectRatio(null as unknown as undefined)).toThrow(TypeError)
 })

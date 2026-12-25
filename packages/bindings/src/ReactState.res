@@ -142,3 +142,9 @@ module NullUpdate = {
   @module("react")
   external useState: Null.t<'a> => (Null.t<'a>, update<'a> => unit) = "useState"
 }
+
+@module("react")
+external useLazyOptionalFloatState: (unit => option<float>) => (
+  option<float>,
+  option<float> => unit,
+) = "useState"

@@ -9,7 +9,7 @@ import {
   Gallery,
   GalleryBleed,
   useGalleryBleed,
-} from '#/components/images/Gallery'
+} from '#/components/images/Gallery/ImageGallery'
 import {PostEmbedViewContext} from '#/components/Post/Embed/types'
 
 /*
@@ -62,6 +62,7 @@ jest.mock('#/alf', () => {
   return {
     atoms: new Proxy({}, {get: () => ({})}),
     tokens: {borderRadius: {md: 8}},
+    utils: {alpha: () => '#000'},
     useTheme: () => theme,
     useBreakpoints: () => mockBps,
     web: () => undefined,
@@ -104,20 +105,18 @@ jest.mock('#/components/Typography', () => ({
 }))
 jest.mock('#/components/Post/Embed/ImageContextMenu', () => {
   const {createElement} = require('react') as typeof import('react')
-  return {
-    ImageContextMenu: ({
-      children,
-      ...props
-    }: {children: React.ReactNode} & Record<string, unknown>) =>
-      createElement('ImageContextMenu', props, children),
-  }
+  const component = ({
+    children,
+    ...props
+  }: {children: React.ReactNode} & Record<string, unknown>) =>
+    createElement('ImageContextMenu', props, children)
+  return {ImageContextMenu: component, make: component}
 })
 jest.mock('#/components/images/AutoSizedImage', () => {
   const {createElement} = require('react') as typeof import('react')
-  return {
-    AutoSizedImage: (props: Record<string, unknown>) =>
-      createElement('AutoSizedImage', props),
-  }
+  const component = (props: Record<string, unknown>) =>
+    createElement('AutoSizedImage', props)
+  return {AutoSizedImage: component, make: component}
 })
 // Pulls in posts and moderation, which the adapter doesn't touch
 jest.mock(

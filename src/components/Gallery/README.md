@@ -19,7 +19,7 @@ import {
   Gallery,
   GalleryBleed,
   useGalleryBleed,
-} from '#/components/images/Gallery'
+} from '#/components/images/Gallery/ImageGallery'
 ```
 
 `GalleryBleed` and `useGalleryBleed` are this module's `Bleed` and
