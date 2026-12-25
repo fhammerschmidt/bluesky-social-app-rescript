@@ -185,3 +185,24 @@ describe('embed provider compatibility', () => {
     ).toBeUndefined()
   })
 })
+
+it('keeps Spotify type precedence even when both URL path segments look like recognized types', () => {
+  const precedence = ['playlist', 'album', 'track', 'episode', 'show'] as const
+  for (const [firstIndex, first] of precedence.entries())
+    for (const [secondIndex, second] of precedence.entries()) {
+      const kind = precedence[Math.min(firstIndex, secondIndex)]
+      const parsed = parseEmbedPlayerFromUrl(
+        `https://open.spotify.com/${first}/${second}/an-example-id`,
+      )
+      expect(parsed?.playerUri).toBe(
+        `https://open.spotify.com/embed/${kind}/an-example-id`,
+      )
+      expect(parsed?.type).toBe(
+        kind === 'playlist'
+          ? 'spotify_playlist'
+          : kind === 'album'
+            ? 'spotify_album'
+            : 'spotify_song',
+      )
+    }
+})

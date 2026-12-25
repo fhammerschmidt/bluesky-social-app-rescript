@@ -75,14 +75,13 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
         | Some("denied") => l(Lingui.msgTag`Previous appeal denied`)
         | _ => l(Lingui.msgTag`Previous appeal resolved`)
         }
-      } else if outcome === Some("approved") {
-        l(Lingui.msgTag`Appeal approved`)
-      } else if unchangedSuspension {
-        l(Lingui.msgTag`Appeal reviewed`)
-      } else if outcome === Some("denied") {
-        l(Lingui.msgTag`Appeal denied`)
       } else {
-        l(Lingui.msgTag`Appeal reviewed`)
+        switch outcome {
+        | Some("approved") => l(Lingui.msgTag`Appeal approved`)
+        | _ if unchangedSuspension => l(Lingui.msgTag`Appeal reviewed`)
+        | Some("denied") => l(Lingui.msgTag`Appeal denied`)
+        | _ => l(Lingui.msgTag`Appeal reviewed`)
+        }
       },
     )
   | _ => None

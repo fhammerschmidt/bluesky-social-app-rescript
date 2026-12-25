@@ -446,18 +446,13 @@ let parseSpotify = parts =>
     let id = part(parts, 3)->Option.getOr(idOrType)
     let make = (kind, type_) =>
       simple(type_, #spotify, `https://open.spotify.com/embed/${kind}/${id}`)
-    if typeOrLocale == Some("playlist") || idOrType == "playlist" {
-      make("playlist", #spotify_playlist)
-    } else if typeOrLocale == Some("album") || idOrType == "album" {
-      make("album", #spotify_album)
-    } else if typeOrLocale == Some("track") || idOrType == "track" {
-      make("track", #spotify_song)
-    } else if typeOrLocale == Some("episode") || idOrType == "episode" {
-      make("episode", #spotify_song)
-    } else if typeOrLocale == Some("show") || idOrType == "show" {
-      make("show", #spotify_song)
-    } else {
-      None
+    switch (typeOrLocale, idOrType) {
+    | (Some("playlist"), _) | (_, "playlist") => make("playlist", #spotify_playlist)
+    | (Some("album"), _) | (_, "album") => make("album", #spotify_album)
+    | (Some("track"), _) | (_, "track") => make("track", #spotify_song)
+    | (Some("episode"), _) | (_, "episode") => make("episode", #spotify_song)
+    | (Some("show"), _) | (_, "show") => make("show", #spotify_song)
+    | _ => None
     }
   }
 
