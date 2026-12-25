@@ -54,3 +54,27 @@ type imagePressNoScroll = (
 ) => unit
 
 external withoutScroll: imagePress => imagePressNoScroll = "%identity"
+
+type transforms = {
+  scaleAndMoveTransform: array<dict<float>>,
+  cropFrameTransform: array<dict<float>>,
+  cropContentTransform: array<dict<float>>,
+  borderRadius: float,
+  isResting: bool,
+  isHidden: bool,
+}
+
+type itemProps = {
+  imageSrc: imageSource,
+  onRequestClose: unit => unit,
+  onTap: unit => unit,
+  onZoom: bool => unit,
+  onLoad: MediaUtil.dimensions => unit,
+  isScrollViewBeingDragged: bool,
+  showControls: bool,
+  measureSafeArea: unit => Bindings.NativeSafeArea.frame,
+  imageAspect: Nullable.t<float>,
+  imageDimensions: Nullable.t<MediaUtil.dimensions>,
+  dismissSwipePan: Bindings.GestureHandler.panGesture,
+  transforms: Bindings.Reanimated.sharedValue<transforms>,
+}

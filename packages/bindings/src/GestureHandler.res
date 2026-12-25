@@ -43,3 +43,55 @@ module Detector = {
   type props = {gesture: panGesture, children: React.element}
   @module("react-native-gesture-handler") external make: React.component<props> = "GestureDetector"
 }
+
+type pinchGesture
+type tapGesture
+type composedGesture
+type pinchEvent = {focalX: float, focalY: float, scale: float}
+type tapEvent = {absoluteX: float, absoluteY: float}
+
+type pinchConfig = {
+  enabled: bool,
+  onActivate: pinchEvent => unit,
+  onUpdate: pinchEvent => unit,
+  onDeactivate: unit => unit,
+}
+
+type multiPanConfig = {
+  enabled: bool,
+  averageTouches: bool,
+  minPointers: float,
+  onUpdate: dragEvent => unit,
+  onDeactivate: unit => unit,
+}
+
+type tapConfig = {enabled?: bool, numberOfTaps?: float, onDeactivate: tapEvent => unit}
+
+@module("react-native-gesture-handler")
+external usePinchGesture: pinchConfig => pinchGesture = "usePinchGesture"
+
+@module("react-native-gesture-handler")
+external useMultiPanGesture: multiPanConfig => panGesture = "usePanGesture"
+
+@module("react-native-gesture-handler")
+external useTapGesture: tapConfig => tapGesture = "useTapGesture"
+
+@module("react-native-gesture-handler")
+external usePinchAndPan: (pinchGesture, panGesture) => composedGesture = "useSimultaneousGestures"
+
+@module("react-native-gesture-handler")
+external useExclusivePanTaps: (panGesture, tapGesture, tapGesture) => composedGesture =
+  "useExclusiveGestures"
+
+@module("react-native-gesture-handler")
+external useExclusivePanAndTaps: (
+  panGesture,
+  composedGesture,
+  tapGesture,
+  tapGesture,
+) => composedGesture = "useExclusiveGestures"
+
+module ComposedDetector = {
+  type props = {gesture: composedGesture, children: React.element}
+  @module("react-native-gesture-handler") external make: React.component<props> = "GestureDetector"
+}

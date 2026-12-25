@@ -299,3 +299,25 @@ module LightboxImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module ZoomImage = {
+  type source = {uri: string}
+
+  type props = {
+    contentFit: [#contain],
+    source: source,
+    placeholderContentFit: [#contain],
+    placeholder: source,
+    accessibilityLabel: option<string>,
+    accessibilityHint: string,
+    onLoad: option<loadEvent => unit>,
+    style: NativeStyle.t,
+    accessibilityIgnoresInvertColors: bool,
+    allowDownscaling: bool,
+    cachePolicy: [#memory | #"memory-disk"],
+    enableLiveTextInteraction?: bool,
+    useAppleWebpCodec?: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
