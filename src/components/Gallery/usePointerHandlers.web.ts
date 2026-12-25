@@ -1,10 +1,13 @@
 import {useEffect, useRef} from 'react'
 
-import {ITEM_GAP} from '#/components/Gallery/const'
 import {isEditableTarget} from '#/components/Gallery/domUtils'
+import {ITEM_GAP} from '#/components/Gallery/galleryOffsets'
+import {
+  getIndexForOffset,
+  getOffsetForIndex,
+} from '#/components/Gallery/galleryOffsets'
 import {tween} from '#/components/Gallery/tween'
 import {type NavigationHandlerArgs} from '#/components/Gallery/types'
-import {getIndexForOffset, getOffsetForIndex} from '#/components/Gallery/utils'
 import {IS_WEB_SAFARI} from '#/env'
 
 const DRAG_THRESHOLD = 3

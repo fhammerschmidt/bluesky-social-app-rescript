@@ -5,3 +5,6 @@ type timeoutId
 @val @scope("performance") external performanceNow: unit => float = "now"
 
 @val external setImmediate: (unit => unit) => unknown = "setImmediate"
+
+@val external requestFrame: (float => unit) => float = "requestAnimationFrame"
+@val external clearOptionalTimeout: option<timeoutId> => unit = "clearTimeout"

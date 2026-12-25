@@ -211,3 +211,10 @@ describe('useScrollNavigation (web)', () => {
     expect(onNavigate.mock.calls).toEqual([[0]])
   })
 })
+
+it('retains the stop callback across render', () => {
+  const {result, rerender} = setup()
+  const stop = result.current
+  rerender(undefined)
+  expect(result.current).toBe(stop)
+})

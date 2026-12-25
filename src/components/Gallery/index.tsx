@@ -23,18 +23,18 @@ import {useA11y} from '#/state/a11y'
 import {BlockDrawerGesture} from '#/view/shell/BlockDrawerGesture'
 import {atoms as a, web} from '#/alf'
 import {Bleed, useGalleryBleed} from '#/components/Gallery/Bleed'
-import {ITEM_GAP} from '#/components/Gallery/const'
 import {GalleryContext, useGalleryContext} from '#/components/Gallery/context'
-import {type GalleryRef} from '#/components/Gallery/types'
-import {useKeyboardHandlers} from '#/components/Gallery/useKeyboardHandlers'
-import {usePointerHandlers} from '#/components/Gallery/usePointerHandlers'
-import {useScrollNavigation} from '#/components/Gallery/useScrollNavigation'
+import {ITEM_GAP} from '#/components/Gallery/galleryOffsets'
 import {
   getIndexForOffset,
   getMaxOffset,
   getOffsetForIndex,
   getRevealOffset,
-} from '#/components/Gallery/utils'
+} from '#/components/Gallery/galleryOffsets'
+import {type GalleryRef} from '#/components/Gallery/types'
+import {useKeyboardHandlers} from '#/components/Gallery/useKeyboardHandlers'
+import {usePointerHandlers} from '#/components/Gallery/usePointerHandlers'
+import {useScrollNavigation} from '#/components/Gallery/useScrollNavigation'
 import {IS_ANDROID, IS_WEB} from '#/env'
 
 export {Bleed, useGalleryBleed}
