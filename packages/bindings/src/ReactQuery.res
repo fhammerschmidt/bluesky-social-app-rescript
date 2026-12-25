@@ -403,3 +403,14 @@ external useRetryStaleQuery: retryStaleQueryOptions<'key, 'result> => observedQu
   "useQuery"
 
 @get external fullNullableData: fullQueryResult<'result> => Nullable.t<'result> = "data"
+
+type callbackMutationOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onError: unknown => unit,
+  onSuccess: unit => unit,
+}
+
+type callbackMutation = {mutate: unit => unit, isPending: bool}
+
+@module("@tanstack/react-query")
+external useMutationCallbacks: callbackMutationOptions<'result> => callbackMutation = "useMutation"
