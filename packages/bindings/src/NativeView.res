@@ -481,3 +481,13 @@ module VisibilityLayout = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module LiveRegion = {
+  type props = {
+    accessibilityLiveRegion: [#none | #polite | #assertive],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
