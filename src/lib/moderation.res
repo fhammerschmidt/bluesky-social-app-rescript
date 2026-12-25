@@ -115,3 +115,8 @@ let useLabelSubject = (props: labelProps) => {
 
 let unique = (value, index, array) =>
   array->findIndexRaw(item => getModerationCauseKey(item) == getModerationCauseKey(value)) == index
+
+// App-owned cause projections retain the exact SDK array and first element.
+@get external blurs: Bindings.ProfileModeration.ui => array<Cause.cause> = "blurs"
+@get_index external rawBlurAt: (array<Cause.cause>, int) => option<Cause.cause> = ""
+let firstBlur = ui => rawBlurAt(blurs(ui), 0)

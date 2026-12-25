@@ -109,3 +109,17 @@ let currentDid = () => {
 
 @get external expiration: UseLabelInfo.label => option<string> = "exp"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
+
+@module("#/alf") @scope("atoms") external textLeft: Style.t = "text_left"
+
+module RenderButton = {
+  type props = {
+    label: string,
+    accessibilityHint?: string,
+    style?: Style.t,
+    onPress: RescriptUi.gestureEvent => unit,
+    children: RescriptUi.interaction => React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}

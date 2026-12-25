@@ -566,3 +566,23 @@ module RefLayoutView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// Unset styles and platform-specific transitions remain explicitly undefined.
+module TestLayoutView = {
+  type props = {
+    testID: option<string>,
+    layout: option<builder>,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module EnteringChildrenView = {
+  type props = {entering: option<builder>, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
