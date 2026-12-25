@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type status = LiveStatusTypes.status
 type embed = LiveStatusTypes.embedView
@@ -26,7 +26,7 @@ module Hider = {
   @module("#/components/moderation/Hider") external useHider: unit => context = "useHider"
 
   module Outer = {
-    type props = {modui: option<Bindings.ProfileModeration.ui>, children: React.element}
+    type props = {modui: option<ProfileModeration.ui>, children: React.element}
     @module("#/components/moderation/Hider") external make: React.component<props> = "Outer"
   }
 
@@ -43,8 +43,8 @@ module Hider = {
 
 module Avatar = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
     disabledPreview: bool,
   }
 
@@ -55,10 +55,8 @@ module Avatar = {
 external useOpenLink: unit => (string, bool) => unit = "useOpenLink"
 
 @module("#/state/queries/profile")
-external unstableCacheProfileView: (
-  Bindings.ReactQuery.client,
-  Bindings.ProfileModeration.view,
-) => unit = "unstableCacheProfileView"
+external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unit =
+  "unstableCacheProfileView"
 
 type reportControl
 type reportParams = {subject: dict<unknown>}

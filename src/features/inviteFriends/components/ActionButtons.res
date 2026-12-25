@@ -1,16 +1,16 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {onShare: unit => unit, onDownload: unit => unit, onScan: unit => unit}
 
 let \"ActionButtons" = React.component(({onShare, onDownload, onScan}: props) => {
   let {translate: l} = Lingui.useLingui()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.justifyCenter,
       RescriptUi.wFull,
-      Style.Object(dict{"gap": Bindings.JsValue.toUnknown(12.)}),
+      Style.Object(dict{"gap": JsValue.toUnknown(12.)}),
     ])}
   >
     <InviteLinkUi.StackedButton
@@ -40,5 +40,5 @@ let \"ActionButtons" = React.component(({onShare, onDownload, onScan}: props) =>
     >
       {React.string(l(Lingui.msgTag`Scan`))}
     </InviteLinkUi.StackedButton>
-  </Bindings.NativeView>
+  </NativeView>
 })

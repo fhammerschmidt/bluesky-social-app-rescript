@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 
 type cardProps = {feed: LiveEventTypes.feed, metricContext: LiveEventTypes.metricContext}
 
@@ -25,16 +25,14 @@ let metric = (ax, event, feed: LiveEventTypes.feed, context: LiveEventTypes.metr
 
 let useFeedUrl = (feed: LiveEventTypes.feed) => React.useMemo1(() =>
     // Validated in multiple places on the backend.
-    UrlHelpers.isBskyCustomFeedUrl(feed.url)
-      ? Bindings.Url.pathname(Bindings.Url.make(feed.url))
-      : "/"
+    UrlHelpers.isBskyCustomFeedUrl(feed.url) ? Url.pathname(Url.make(feed.url)) : "/"
   , [feed.url])
 
 let useImpression = (ax, feed, metricContext) =>
   Once.useCallOnce(Some(() => metric(ax, "liveEvents:feedBanner:seen", feed, metricContext)))(None)
 
 let image = (layout: LiveEventTypes.layout) =>
-  <Bindings.ExpoImage.Blurhash
+  <ExpoImage.Blurhash
     accessibilityIgnoresInvertColors=true
     source={{uri: layout.image}}
     placeholder={{blurhash: layout.blurhash}}
@@ -50,7 +48,7 @@ let image = (layout: LiveEventTypes.layout) =>
   />
 
 let hoverGradient = (color, hovered, pressed) =>
-  <Bindings.ExpoLinearGradient.Background
+  <ExpoLinearGradient.Background
     colors={[color, RescriptUi.alpha(color, 0.)]}
     locations={[0., 1.]}
     start={{x: 0., y: 0.}}
@@ -69,7 +67,7 @@ let hoverGradient = (color, hovered, pressed) =>
   />
 
 let textGradient = (colors, locations) =>
-  <Bindings.ExpoLinearGradient.Background
+  <ExpoLinearGradient.Background
     colors
     locations
     start={{x: 0., y: 0.}}

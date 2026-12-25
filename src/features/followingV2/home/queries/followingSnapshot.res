@@ -1,5 +1,3 @@
-module JsValue = Bindings.JsValue
-module JsObject = Bindings.JsObject
 module Codec = RescriptAtproto.LexJson
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -13,7 +11,7 @@ let followingSnapshotQueryKey: (string, string, dict<unknown>) = (
   dict{},
 )
 
-let followingSnapshotQueryHash = Bindings.QueryKey.hash(followingSnapshotQueryKey)
+let followingSnapshotQueryHash = QueryKey.hash(followingSnapshotQueryKey)
 let restoreEnabled = true
 
 type queryHash = {queryHash: string}
@@ -111,14 +109,12 @@ let isGapped = (page: page<'a>) => page.since !== None && page.cursor !== page.s
 let feedSortTime = (item: feedItem) => {
   switch item.reason {
   | Nullable.Value(reason) if typeof(reason.indexedAt) == #string =>
-    Bindings.DateParsing.parse(stringView(reason.indexedAt))
+    DateParsing.parse(stringView(reason.indexedAt))
   | _ =>
-    let indexedAt = Bindings.DateParsing.parse(item.post.indexedAt)
+    let indexedAt = DateParsing.parse(item.post.indexedAt)
     let createdAt = item.post.record.createdAt
     let created =
-      typeof(createdAt) == #string
-        ? Bindings.DateParsing.parse(stringView(createdAt))
-        : Float.Constants.nan
+      typeof(createdAt) == #string ? DateParsing.parse(stringView(createdAt)) : Float.Constants.nan
     Float.isNaN(created) ? indexedAt : Math.min(created, indexedAt)
   }
 }

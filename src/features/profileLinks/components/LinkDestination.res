@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 type props = {url: string}
 
 // Keep the real domain visually prominent even if the title is misleading.
@@ -7,10 +7,9 @@ let make = React.component(({url}: props) => {
   let host = ref(url)
   let rest = ref("")
   try {
-    let parsed = Bindings.Url.make(url)
-    host.contents = parsed->Bindings.Url.hostname->String.replaceRegExp(/^www\./, "")
-    rest.contents =
-      parsed->Bindings.Url.pathname->String.replaceRegExp(/\/$/, "") ++ parsed->Bindings.Url.search
+    let parsed = Url.make(url)
+    host.contents = parsed->Url.hostname->String.replaceRegExp(/^www\./, "")
+    rest.contents = parsed->Url.pathname->String.replaceRegExp(/\/$/, "") ++ parsed->Url.search
   } catch {
   | _ => ()
   }

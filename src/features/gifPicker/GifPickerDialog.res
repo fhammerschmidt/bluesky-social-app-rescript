@@ -1,7 +1,7 @@
 module Types = GifPickerTypes
 module Category = GifCategoryPills
 module A = AddMembersFlowUi
-module V = Bindings.JsValue
+module V = JsValue
 module P = DmProfilePickerUi
 
 type props = {
@@ -88,7 +88,7 @@ module Body = {
       setRawSearch("")
       setActiveCategory("trending")
       switch textInputRef.current {
-      | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
+      | Nullable.Value(input) => input->NativeTextInput.focus
       | _ => ()
       }
     }

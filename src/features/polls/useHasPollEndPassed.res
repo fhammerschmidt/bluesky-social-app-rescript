@@ -4,7 +4,7 @@ let maxTimeout = 2147483647.0
 
 let useHasPollEndPassed = end => {
   let endsAt = switch end {
-  | Nullable.Value(end) if Bindings.JsValue.isTruthy(end) && hasField(end, "endsAt") => end.endsAt
+  | Nullable.Value(end) if JsValue.isTruthy(end) && hasField(end, "endsAt") => end.endsAt
   | _ => None
   }
   let (now, setNow) = React.useState(() => Date.now())
@@ -16,7 +16,7 @@ let useHasPollEndPassed = end => {
   }
   React.useEffect(() => {
     switch endsAt {
-    | Some(endsAt) if Bindings.JsValue.isTruthy(endsAt) =>
+    | Some(endsAt) if JsValue.isTruthy(endsAt) =>
       let delay = endsAt->Date.fromString->Date.getTime -. Date.now()
       if delay <= 0.0 {
         refresh()
@@ -24,8 +24,8 @@ let useHasPollEndPassed = end => {
       } else if delay > maxTimeout {
         None
       } else {
-        let timeout = Bindings.Timer.setTimeout(refresh, delay +. 1.0)
-        Some(() => Bindings.Timer.clearTimeout(timeout))
+        let timeout = Timer.setTimeout(refresh, delay +. 1.0)
+        Some(() => Timer.clearTimeout(timeout))
       }
     | _ => None
     }

@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 
 type layoutBreakpoints = {rightNavVisible: bool}
 @module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"
@@ -66,10 +66,10 @@ let dismissButton = (feed: LiveEventTypes.feed, l, update, style) => {
     size=#tiny
     shape=#round
     style
-    onPress={() => update(Bindings.BskyLiveEvents.hideFeed(feed.id))}
+    onPress={() => update(BskyLiveEvents.hideFeed(feed.id))}
   >
     {({hovered, pressed}) => <>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.absolute,
           RescriptUi.inset0,

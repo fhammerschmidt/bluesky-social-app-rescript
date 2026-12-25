@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module Inner = {
@@ -8,8 +8,8 @@ module Inner = {
     let control = LanguagePickerUi.useDialogContext()
     let {translate: l, i18n} = Lingui.useLingui()
     let t = RescriptUi.useTheme()
-    let (liveLink, setLiveLink) = Bindings.ReactState.useStringState(embed.externalData.uri)
-    let (liveLinkError, setLiveLinkError) = Bindings.ReactState.useStringState("")
+    let (liveLink, setLiveLink) = ReactState.useStringState(embed.externalData.uri)
+    let (liveLinkError, setLiveLinkError) = ReactState.useStringState("")
     let tick = LiveDialogUi.useTickEveryMinute()
     let liveLinkUrl = UrlHelpers.definitelyUrl(liveLink)
     let debouncedUrl = LiveDialogUi.useDebouncedUrl(liveLinkUrl, 500.)
@@ -39,9 +39,9 @@ module Inner = {
     let (minutesUntilExpiry, expiryDateTime) = React.useMemo2(() => {
       let expiry = switch status->LiveStatusTypes.expiresAtNullable {
       | Nullable.Value(expiresAt) => Date.fromString(expiresAt)
-      | _ => Bindings.JsDate.clone(Date.make())
+      | _ => JsDate.clone(Date.make())
       }
-      (Bindings.DateFns.differenceInMinutes(expiry, Date.make()), expiry)
+      (DateFns.differenceInMinutes(expiry, Date.make()), expiry)
     }, (tick, status->LiveStatusTypes.expiresAtNullable))
     let submitDisabled =
       isGoingLive || !hasValidLinkMeta || debouncedUrl != liveLinkUrl || isRemovingLiveStatus
@@ -49,21 +49,21 @@ module Inner = {
 
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msgTag`You are Live`)}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(420.)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(420.)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapLg])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.text2xl])}>
             {Lingui.trans(Lingui.msgTag`You are Live`)}
           </RescriptUi.Text>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
           >
             {React.jsx(
               SvgIconClock.\"Clock_Stroke2_Corner0_Rounded",
               dict{
-                "style": Bindings.JsValue.toUnknown([t.atoms.text_contrast_high]),
-                "size": Bindings.JsValue.toUnknown("sm"),
+                "style": JsValue.toUnknown([t.atoms.text_contrast_high]),
+                "size": JsValue.toUnknown("sm"),
               },
             )}
             <RescriptUi.Text
@@ -83,9 +83,9 @@ module Inner = {
               | _ => Lingui.trans(Lingui.msgTag`No expiry set`)
               }}
             </RescriptUi.Text>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+          </NativeView>
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           {LiveDialogUi.linkInput(
             l,
             liveLink,
@@ -102,10 +102,10 @@ module Inner = {
           )}
           {isSourceInvalid ? LiveDialogUi.linkError(liveLinkError, linkMetaError) : React.null}
           <LinkPreview linkMeta=?linkMeta loading=linkMetaLoading />
-        </Bindings.NativeView>
+        </NativeView>
         {LiveDialogUi.errorBanner(goLiveError)}
         {LiveDialogUi.errorBanner(removeLiveStatusError)}
-        <Bindings.NativeView style={LiveDialogUi.actionLayout()}>
+        <NativeView style={LiveDialogUi.actionLayout()}>
           {isDirty
             ? <LiveDialogUi.Button
                 label={l(Lingui.msgTag`Save`)}
@@ -144,8 +144,8 @@ module Inner = {
               ? <LanguagePickerUi.ButtonIcon icon=SettingsUtilityUi.loaderIcon />
               : React.null}
           </LiveDialogUi.Button>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       {React.jsx(LanguagePickerUi.close, dict{})}
     </BadgeUi.DialogScrollableInner>
   })

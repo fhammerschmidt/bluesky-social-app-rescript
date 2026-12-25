@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 
 let roundedStyles = Style.Array([RescriptUi.roundedLg, RescriptUi.curveContinuous])
@@ -20,10 +20,8 @@ let make = React.component(({feed, metricContext}: LiveEventCardUi.cardProps) =>
     onPress={() => LiveEventCardUi.metric(ax, "liveEvents:feedBanner:click", feed, metricContext)}
   >
     {({hovered, pressed}) =>
-      <Bindings.NativeView
-        style={Style.Array([roundedStyles, RescriptUi.shadowMdAtom, RescriptUi.wFull])}
-      >
-        <Bindings.NativeView
+      <NativeView style={Style.Array([roundedStyles, RescriptUi.shadowMdAtom, RescriptUi.wFull])}>
+        <NativeView
           style={Style.Array([
             RescriptUi.alignStart,
             roundedStyles,
@@ -33,12 +31,12 @@ let make = React.component(({feed, metricContext}: LiveEventCardUi.cardProps) =>
         >
           {LiveEventCardUi.image(layout)}
           {LiveEventCardUi.hoverGradient(overlayColor, hovered, pressed)}
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.justifyEnd])}>
+          <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.justifyEnd])}>
             {LiveEventCardUi.textGradient(
               [overlayColor, RescriptUi.alpha(overlayColor, 0.)],
               [0., 1.],
             )}
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.z10,
                 gtPhone
@@ -68,10 +66,10 @@ let make = React.component(({feed, metricContext}: LiveEventCardUi.cardProps) =>
               >
                 {React.string(layout.title)}
               </RescriptUi.Text>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-      </Bindings.NativeView>}
+            </NativeView>
+          </NativeView>
+        </NativeView>
+      </NativeView>}
   </LiveEventCardUi.Link>
 })
 

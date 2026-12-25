@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 /** Validate a raw status record with the existing lexicon schema. */
 let getValidLiveStatusRecord = record =>
   switch LexiconBindings.asMatch(LexiconBindings.liveStatusRecord, record) {
@@ -58,7 +56,7 @@ let getLiveServiceNames = domains => {
     ->Array.fromIterable
     ->Array.map(domain =>
       switch serviceUrlToNameMap->Dict.get(domain) {
-      | Some(name) if Bindings.JsValue.isTruthy(name) => name
+      | Some(name) if JsValue.isTruthy(name) => name
       | _ => domain
       }
     )
@@ -67,8 +65,7 @@ let getLiveServiceNames = domains => {
   {names, formatted: names->Array.join(", ")}
 }
 
-let getLiveNowHost = url =>
-  url->Bindings.Url.make->Bindings.Url.hostname->String.replaceRegExp(/\.$/, "")
+let getLiveNowHost = url => url->Url.make->Url.hostname->String.replaceRegExp(/\.$/, "")
 
 /** Match the exact host or a label suffix, including below registrable domains. */
 let isAllowedLiveNowHost = (host, allowedHosts) => {
@@ -92,6 +89,6 @@ let isAllowedLiveNowHost = (host, allowedHosts) => {
  */
 let isStatusStillActive = timeStr =>
   switch timeStr {
-  | Some(value) if Bindings.JsValue.isTruthy(value) => Bindings.JsDate.parse(value) > Date.now()
+  | Some(value) if JsValue.isTruthy(value) => JsDate.parse(value) > Date.now()
   | _ => false
   }

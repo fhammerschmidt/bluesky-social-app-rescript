@@ -12,7 +12,7 @@ let pollDefaultDuration = day
 type pollEnd = {duration?: float, endsAt?: string}
 type pollOptionDraft = {id: string, text: string}
 type pollDraft = {options: array<pollOptionDraft>, end: pollEnd, theme: PollThemes.theme}
-let createOption = (): pollOptionDraft => {id: Bindings.Nanoid.nonSecure(), text: ""}
+let createOption = (): pollOptionDraft => {id: Nanoid.nonSecure(), text: ""}
 
 let createPollDraft = (): pollDraft => {
   options: Array.fromInitializer(~length=pollMinOptions, _ => createOption()),

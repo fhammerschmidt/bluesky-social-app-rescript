@@ -1,7 +1,7 @@
 module Types = GifPickerTypes
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 type props = {gif: Types.gif, onSelectGif: Types.gif => unit}
 

@@ -1,7 +1,6 @@
 module Types = ProfileLinkTypes
 module Providers = ProfileLinkProviders
-module Moderation = Bindings.ProfileLinkModeration
-module JsValue = Bindings.JsValue
+module Moderation = ProfileLinkModeration
 module Blob = RescriptAtproto.BlobRef
 
 let isShowable = (url, seen) =>
@@ -27,7 +26,7 @@ let filterModeratedLinkViews = (views, moderationOpts) =>
   )
 
 let truncateTitle = title => {
-  let graphemes = title->Bindings.Grapheme.split->Array.fromIterable
+  let graphemes = title->Grapheme.split->Array.fromIterable
   if graphemes->Array.length <= Types.maxTitleLength {
     title
   } else {

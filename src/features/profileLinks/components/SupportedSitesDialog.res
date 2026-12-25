@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module Outer = {
@@ -25,13 +25,13 @@ let supportedSitesInner = React.component((_props: dict<unknown>) => {
       ) === i
     )
   providers->Array.sort((x, y) =>
-    Bindings.JsString.localeCompareWithLocale(x.name, y.name, i18n->Lingui.locale)
+    JsString.localeCompareWithLocale(x.name, y.name, i18n->Lingui.locale)
   )
   <BadgeUi.DialogScrollableInner
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400.)}))}
     label={l(Lingui.msgTag`Supported sites`)}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.pbLg])}>
+    <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.pbLg])}>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.text2xl, RescriptUi.fontBold, RescriptUi.leadingTight])}
       >
@@ -46,11 +46,11 @@ let supportedSitesInner = React.component((_props: dict<unknown>) => {
       >
         {Lingui.trans(Lingui.msgTag`Links to these sites show as a green support button.`)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-    <Bindings.NativeView>
+    </NativeView>
+    <NativeView>
       {React.array(
         providers->Array.mapWithIndex((provider, i) =>
-          <Bindings.NativeView
+          <NativeView
             key={provider.name}
             style={Style.Array([
               RescriptUi.flexRow,
@@ -64,18 +64,18 @@ let supportedSitesInner = React.component((_props: dict<unknown>) => {
             {React.jsx(
               ProviderLogo.make,
               dict{
-                "provider": Bindings.JsValue.toUnknown(provider),
-                "size": Bindings.JsValue.toUnknown("lg"),
-                "style": Bindings.JsValue.toUnknown(t.atoms.text_contrast_high),
+                "provider": JsValue.toUnknown(provider),
+                "size": JsValue.toUnknown("lg"),
+                "style": JsValue.toUnknown(t.atoms.text_contrast_high),
               },
             )}
             <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
               {React.string(provider.name)}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         ),
       )}
-    </Bindings.NativeView>
+    </NativeView>
     {React.jsx(AfterReportUi.Close.make, dict{})}
   </BadgeUi.DialogScrollableInner>
 })

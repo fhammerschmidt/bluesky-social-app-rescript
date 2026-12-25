@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let linkLabel = (link: ProfileLinkTypes.profileLink) =>
   switch link.title {
-  | Some(title) if Bindings.JsValue.isTruthy(title) => title
+  | Some(title) if JsValue.isTruthy(title) => title
   | _ => ProfileLinkProviders.getLinkHost(link.url)
   }
 
@@ -52,11 +52,11 @@ let make = React.component((
     React.jsx(
       SvgIconArrow.\"ArrowTopRight_Stroke2_Corner0_Rounded",
       dict{
-        "width": Bindings.JsValue.toUnknown(12.),
-        "style": Bindings.JsValue.toUnknown(
+        "width": JsValue.toUnknown(12.),
+        "style": JsValue.toUnknown(
           dict{
-            "color": Bindings.JsValue.toUnknown(color),
-            "marginLeft": Bindings.JsValue.toUnknown(-4.),
+            "color": JsValue.toUnknown(color),
+            "marginLeft": JsValue.toUnknown(-4.),
           },
         ),
       },
@@ -69,20 +69,20 @@ let make = React.component((
   | _ => l(Lingui.msgTag`Open ${Lingui.Text(linkLabel(link))}`)
   }
   let props = dict{
-    "testID": Bindings.JsValue.toUnknown(testID->Option.getOr("profileLinkPill")),
-    "label": Bindings.JsValue.toUnknown(label),
-    "size": Bindings.JsValue.toUnknown("small"),
-    "color": Bindings.JsValue.toUnknown(provider->Option.isSome ? "primary" : "secondary"),
-    "onLongPress": Bindings.JsValue.toUnknown(onLongPress),
-    "accessibilityHint": Bindings.JsValue.toUnknown(hint),
+    "testID": JsValue.toUnknown(testID->Option.getOr("profileLinkPill")),
+    "label": JsValue.toUnknown(label),
+    "size": JsValue.toUnknown("small"),
+    "color": JsValue.toUnknown(provider->Option.isSome ? "primary" : "secondary"),
+    "onLongPress": JsValue.toUnknown(onLongPress),
+    "accessibilityHint": JsValue.toUnknown(hint),
     ...a11yActions->Option.getOr(dict{}),
-    "style": Bindings.JsValue.toUnknown(
+    "style": JsValue.toUnknown(
       Style.Array([
         Style.Object(
           dict{
-            "paddingVertical": Bindings.JsValue.toUnknown(PillSize.pillVertical),
-            "paddingLeft": Bindings.JsValue.toUnknown(PillSize.pillLeft),
-            "paddingRight": Bindings.JsValue.toUnknown(
+            "paddingVertical": JsValue.toUnknown(PillSize.pillVertical),
+            "paddingLeft": JsValue.toUnknown(PillSize.pillLeft),
+            "paddingRight": JsValue.toUnknown(
               handle
                 ? PillSize.pillRightGrip
                 : arrow
@@ -92,29 +92,27 @@ let make = React.component((
           },
         ),
         provider->Option.isSome
-          ? Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(palette.bg)})
+          ? Style.Object(dict{"backgroundColor": JsValue.toUnknown(palette.bg)})
           : Style.Undefined,
       ]),
     ),
-    "hoverStyle": Bindings.JsValue.toUnknown(
+    "hoverStyle": JsValue.toUnknown(
       provider->Option.isSome ? Some(dict{"backgroundColor": palette.bgHover}) : None,
     ),
   }
   let content =
     <>
       {switch faviconUrl {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Some(uri) if JsValue.isTruthy(uri) =>
         React.jsxKeyed(LinkFavicon.\"ButtonFavicon", {uri: uri}, ~key=uri, ())
       | _ =>
         <LanguagePickerUi.ButtonIcon icon={ProviderLogo.linkIcon(provider->Nullable.fromOption)} />
       }}
       <ProfileLinkDialogUi.PillText
-        numberOfLines=1.
-        emoji=true
-        style={Style.Object(dict{"color": Bindings.JsValue.toUnknown(color)})}
+        numberOfLines=1. emoji=true style={Style.Object(dict{"color": JsValue.toUnknown(color)})}
       >
         {switch link.title {
-        | Some(title) if Bindings.JsValue.isTruthy(title) => React.string(title)
+        | Some(title) if JsValue.isTruthy(title) => React.string(title)
         | _ =>
           switch provider {
           | Some(provider) =>
@@ -135,11 +133,11 @@ let make = React.component((
       RescriptUi.rawLink,
       dict{
         ...props,
-        "to": Bindings.JsValue.toUnknown(link.url),
-        "onPress": Bindings.JsValue.toUnknown(onPress),
-        "shouldProxy": Bindings.JsValue.toUnknown(true),
-        "rel": Bindings.JsValue.toUnknown("me noopener noreferrer"),
-        "children": Bindings.JsValue.toUnknown(content),
+        "to": JsValue.toUnknown(link.url),
+        "onPress": JsValue.toUnknown(onPress),
+        "shouldProxy": JsValue.toUnknown(true),
+        "rel": JsValue.toUnknown("me noopener noreferrer"),
+        "children": JsValue.toUnknown(content),
       },
     )
   } else {
@@ -147,8 +145,8 @@ let make = React.component((
       RescriptUi.rawButton,
       dict{
         ...props,
-        "onPress": Bindings.JsValue.toUnknown(onPress),
-        "children": Bindings.JsValue.toUnknown(content),
+        "onPress": JsValue.toUnknown(onPress),
+        "children": JsValue.toUnknown(content),
       },
     )
   }

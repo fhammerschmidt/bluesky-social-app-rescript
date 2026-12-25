@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type statusProps = {
   status: LiveViewerUi.status,
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   embed: LiveViewerUi.embed,
   padding?: [#lg | #xl],
   onPressOpenProfile: unit => unit,
@@ -13,7 +13,7 @@ let moderatedImage = React.component((_props: dict<unknown>) => {
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let hider = LiveViewerUi.Hider.useHider()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.pLg,
       RescriptUi.pyXl,
@@ -22,18 +22,18 @@ let moderatedImage = React.component((_props: dict<unknown>) => {
       Style.Object(t.atoms.bg_contrast_25),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         RescriptUi.gapSm,
-        Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(200.)}),
+        Style.Object(dict{"maxWidth": JsValue.toUnknown(200.)}),
       ])}
     >
       {React.jsx(
         SvgIconImage.\"Image_Stroke2_Corner2_Rounded",
         dict{
-          "size": Bindings.JsValue.toUnknown("lg"),
-          "fill": Bindings.JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
+          "size": JsValue.toUnknown("lg"),
+          "fill": JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
         },
       )}
       <RescriptUi.Text
@@ -68,8 +68,8 @@ let moderatedImage = React.component((_props: dict<unknown>) => {
       } else {
         React.null
       }}
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let \"LiveStatus" = React.component((
@@ -78,7 +78,7 @@ let \"LiveStatus" = React.component((
   let ax = PostUi.useAnalytics()
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let openLink = LiveViewerUi.useOpenLink()
   let moderationOpts = PostUi.useModerationOpts()
   let reportDialogControl = LiveViewerUi.useGlobalReportDialogControl()
@@ -86,7 +86,7 @@ let \"LiveStatus" = React.component((
   let moderation = React.useMemo2(() =>
     moderationOpts
     ->Nullable.toOption
-    ->Option.map(opts => Bindings.ProfileModeration.moderateStatus(profile, opts))
+    ->Option.map(opts => ProfileModeration.moderateStatus(profile, opts))
   , (profile, moderationOpts))
   let {externalData: {uri, title, thumb}} = embed
   let padding = padding->Option.getOr(#xl)
@@ -94,13 +94,11 @@ let \"LiveStatus" = React.component((
     {switch thumb {
     | Nullable.Value(thumb) if thumb !== "" =>
       <LiveViewerUi.Hider.Outer
-        modui={moderation->Option.map(decision =>
-          decision->Bindings.ProfileModeration.ui("contentMedia")
-        )}
+        modui={moderation->Option.map(decision => decision->ProfileModeration.ui("contentMedia"))}
       >
         <LiveViewerUi.Hider.Mask>{React.jsx(moderatedImage, dict{})}</LiveViewerUi.Hider.Mask>
         <LiveViewerUi.Hider.Content>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               Style.Object(t.atoms.bg_contrast_25),
               RescriptUi.wFull,
@@ -110,17 +108,15 @@ let \"LiveStatus" = React.component((
                   RescriptUi.overflowHidden,
                   Style.Object(
                     dict{
-                      "borderTopLeftRadius": Bindings.JsValue.toUnknown(RescriptUi.roundedMdRadius),
-                      "borderTopRightRadius": Bindings.JsValue.toUnknown(
-                        RescriptUi.roundedMdRadius,
-                      ),
+                      "borderTopLeftRadius": JsValue.toUnknown(RescriptUi.roundedMdRadius),
+                      "borderTopRightRadius": JsValue.toUnknown(RescriptUi.roundedMdRadius),
                     },
                   ),
                 ]),
               ),
             ])}
           >
-            <Bindings.ExpoImage.CoverString
+            <ExpoImage.CoverString
               source=thumb
               contentFit=#cover
               style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
@@ -133,46 +129,46 @@ let \"LiveStatus" = React.component((
                 RescriptUi.absolute,
                 Style.Object(
                   dict{
-                    "top": Bindings.JsValue.toUnknown(RescriptUi.spaceLg),
-                    "left": Bindings.JsValue.toUnknown(RescriptUi.spaceLg),
+                    "top": JsValue.toUnknown(RescriptUi.spaceLg),
+                    "left": JsValue.toUnknown(RescriptUi.spaceLg),
                   },
                 ),
                 RescriptUi.alignStart,
               ])}
             />
-          </Bindings.NativeView>
+          </NativeView>
         </LiveViewerUi.Hider.Content>
       </LiveViewerUi.Hider.Outer>
     | _ => React.null
     }}
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.gapLg,
         padding === #xl
           ? Style.Array([
               RescriptUi.pxXl,
-              Bindings.JsValue.isTruthy(thumb) ? RescriptUi.ptLg : RescriptUi.pt2xl,
+              JsValue.isTruthy(thumb) ? RescriptUi.ptLg : RescriptUi.pt2xl,
             ])
           : RescriptUi.pLg,
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.wFull, RescriptUi.justifyCenter, RescriptUi.gap2xs])}
       >
         <RescriptUi.Text
           numberOfLines=3.
           style={Style.Array([RescriptUi.leadingSnug, RescriptUi.fontSemiBold, RescriptUi.textXl])}
         >
-          {React.string(Bindings.JsValue.isTruthy(title) ? title : uri)}
+          {React.string(JsValue.isTruthy(title) ? title : uri)}
         </RescriptUi.Text>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gap2xs])}
         >
           {React.jsx(
             SvgIconGlobe.\"Globe_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("xs"),
-              "style": Bindings.JsValue.toUnknown([t.atoms.text_contrast_medium]),
+              "size": JsValue.toUnknown("xs"),
+              "style": JsValue.toUnknown([t.atoms.text_contrast_medium]),
             },
           )}
           <RescriptUi.Text
@@ -185,8 +181,8 @@ let \"LiveStatus" = React.component((
           >
             {React.string(UrlHelpers.toNiceDomain(uri))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       <LiveDialogUi.Button
         label={l(Lingui.msgTag`Watch now`)}
         size={LiveDialogUi.platformSize({native: #large, web: #small})}
@@ -195,7 +191,7 @@ let \"LiveStatus" = React.component((
         onPress={() => {
           ax->PostUi.metric(
             "live:card:watch",
-            dict{"subject": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.did)},
+            dict{"subject": JsValue.toUnknown(profile->ProfileModeration.did)},
           )
           openLink(uri, false)
         }}
@@ -205,7 +201,7 @@ let \"LiveStatus" = React.component((
           icon=SvgIconSquareArrowTopRight.\"SquareArrowTopRight_Stroke2_Corner0_Rounded"
         />
       </LiveDialogUi.Button>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           Style.Object(t.atoms.border_contrast_low),
           RescriptUi.borderT,
@@ -216,14 +212,14 @@ let \"LiveStatus" = React.component((
       | Nullable.Value(moderationOpts) =>
         <LiveDialogUi.ProfileHeader>
           <LiveViewerUi.Avatar profile moderationOpts disabledPreview=true />
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flex1,
-              RescriptUi.web(Style.Object(dict{"minWidth": Bindings.JsValue.toUnknown(100.)})),
+              RescriptUi.web(Style.Object(dict{"minWidth": JsValue.toUnknown(100.)})),
             ])}
           >
             <LiveDialogUi.ProfileNameAndHandle profile moderationOpts />
-          </Bindings.NativeView>
+          </NativeView>
           <LiveDialogUi.Button
             label={l(Lingui.msgTag`Open profile`)}
             size=#small
@@ -233,7 +229,7 @@ let \"LiveStatus" = React.component((
               ax->PostUi.metric(
                 "live:card:openProfile",
                 dict{
-                  "subject": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.did),
+                  "subject": JsValue.toUnknown(profile->ProfileModeration.did),
                 },
               )
               LiveViewerUi.unstableCacheProfileView(queryClient, profile)
@@ -245,7 +241,7 @@ let \"LiveStatus" = React.component((
         </LiveDialogUi.ProfileHeader>
       | _ => React.null
       }}
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.alignCenter,
@@ -254,7 +250,7 @@ let \"LiveStatus" = React.component((
           RescriptUi.ptSm,
         ])}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
@@ -265,10 +261,8 @@ let \"LiveStatus" = React.component((
           {React.jsx(
             SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("sm"),
-              "fill": Bindings.JsValue.toUnknown(
-                t.atoms->RescriptUi.textContrastLow->RescriptUi.color,
-              ),
+              "size": JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(t.atoms->RescriptUi.textContrastLow->RescriptUi.color),
             },
           )}
           <RescriptUi.Text
@@ -279,14 +273,14 @@ let \"LiveStatus" = React.component((
           >
             {Lingui.trans(Lingui.msgTag`Live feature is in beta`)}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        {if Bindings.JsValue.isTruthy(status) {
+        </NativeView>
+        {if JsValue.isTruthy(status) {
           let click = LiveViewerUi.createStaticClick(() => {
             let openReport = () =>
               reportDialogControl->LiveViewerUi.openReport({
                 subject: dict{
                   ...LiveViewerUi.statusView(status),
-                  "$type": Bindings.JsValue.toUnknown("app.bsky.actor.defs#statusView"),
+                  "$type": JsValue.toUnknown("app.bsky.actor.defs#statusView"),
                 },
               })
             if dialogContext.isWithinDialog {
@@ -310,37 +304,37 @@ let \"LiveStatus" = React.component((
         } else {
           React.null
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   </>
 })
 
 type dialogProps = {
   control: BadgeUi.dialogControl,
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   status: LiveViewerUi.status,
   embed: LiveViewerUi.embed,
 }
 
 type innerProps = {
   status: LiveViewerUi.status,
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   embed: LiveViewerUi.embed,
-  navigation: Bindings.ReactNavigation.navigation,
+  navigation: ReactNavigation.navigation,
 }
 
 let dialogInner = React.component(({profile, embed, navigation, status}: innerProps) => {
   let l = Lingui.useLingui().translate
   let control = LiveViewerUi.useDialogContext()
-  let handle = profile->Bindings.ProfileModeration.handle
+  let handle = profile->ProfileModeration.handle
   let onPressOpenProfile = React.useCallback3(() => {
-    control.close(() => navigation->Bindings.ReactNavigation.push("Profile", {"name": handle}))
+    control.close(() => navigation->ReactNavigation.push("Profile", {"name": handle}))
   }, (navigation, handle, control))
   <LiveViewerUi.ScrollableInner
     label={l(Lingui.msgTag`${Lingui.Text(Handles.sanitizeHandle(handle, None, None))} is live`)}
     contentContainerStyle={Style.Array([RescriptUi.pt0, RescriptUi.px0])}
     style={Style.Array([
-      RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(420.)})),
+      RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(420.)})),
       RescriptUi.overflowHidden,
     ])}
   >
@@ -350,9 +344,9 @@ let dialogInner = React.component(({profile, embed, navigation, status}: innerPr
 })
 
 let make = React.component(({control, profile, embed, status}: dialogProps) => {
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
-    <LiveViewerUi.Handle difference={Bindings.JsValue.isTruthy(embed.externalData.thumb)} />
+    <LiveViewerUi.Handle difference={JsValue.isTruthy(embed.externalData.thumb)} />
     {React.jsx(dialogInner, {status, profile, embed, navigation})}
   </BadgeUi.DialogOuter>
 })

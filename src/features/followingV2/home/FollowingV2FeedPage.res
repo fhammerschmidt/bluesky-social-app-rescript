@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let testID = FeedPageUi.testID(props)
   let isPageFocused = FeedPageUi.isPageFocused(props)
@@ -13,17 +11,17 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let ax = PostUi.useAnalytics()
   let {hasSession} = BadgeUi.useSession()
   let {translate} = Lingui.useLingui()
-  let navigation = Bindings.ReactNavigation.useNavigation()
-  let isScreenFocused = Bindings.ReactNavigation.useIsFocused()
+  let navigation = ReactNavigation.useNavigation()
+  let isScreenFocused = ReactNavigation.useIsFocused()
   let openComposer = ProfileListScreenUi.useOpenComposer()->FeedPageUi.openComposerValue
-  let (isScrolledDown, setIsScrolledDown) = Bindings.ReactState.useBoolState(false)
+  let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
   let headerOffset = FeedDefaultsUi.useHeaderOffset()
   let feedFeedback = CustomFeedUi.useFeedFeedback(feedInfo, hasSession, #feed)
   let scrollElRef: ProfileSectionUi.listRef = React.useRef(Nullable.null)
   let feedRef: React.ref<Nullable.t<FollowingV2FeedPageUi.postFeedRef>> = React.useRef(
     Nullable.null,
   )
-  let (hasNew, setHasNew) = Bindings.ReactState.useBoolState(false)
+  let (hasNew, setHasNew) = ReactState.useBoolState(false)
   let setHomeBadge = FeedPageUi.useSetHomeBadge()
   let isVideoFeed = React.useMemo1(() => {
     let isBskyVideoFeed = CustomFeedUi.videoFeedUris->Array.includes(FeedSourceInfo.uri(feedInfo))
@@ -86,9 +84,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
 
   let shouldPrefetch = FeedPageUi.isNative && isPageAdjacent
   let isDiscoverFeed = FeedSourceInfo.uri(feedInfo) == FeedPageUi.discoverFeedUri
-  <Bindings.NativeView.DataView
-    testID dataSet={dict{"nosnippet": isDiscoverFeed ? Some("") : None}}
-  >
+  <NativeView.DataView testID dataSet={dict{"nosnippet": isDiscoverFeed ? Some("") : None}}>
     <FeedPageUi.MainScrollProvider>
       <CustomFeedUi.FeedbackProvider value=feedFeedback>
         <FollowingV2FeedPageUi.PostFeed
@@ -119,7 +115,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
           label={translate(Lingui.msgTag`Load new posts`)}
           showIndicator=hasNew
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {hasSession
       ? <ProfileListScreenUi.Fab
           testID="composeFAB"
@@ -127,28 +123,28 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.white(theme.palette)),
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(RescriptUi.white(theme.palette)),
             },
           )}
           accessibilityRole=#button
           accessibilityLabel={translate(Lingui.msg({message: "New post", context: "action"}))}
           accessibilityHint=""
         />
-      : Bindings.ReactElements.falseNode}
-  </Bindings.NativeView.DataView>
+      : ReactElements.falseNode}
+  </NativeView.DataView>
 })
 
 /** Once mounted, the page stays mounted so scroll position and data survive. */
 let \"FeedPage" = React.component((props: FeedPageUi.rawProps) => {
   let isNear = FeedPageUi.isPageFocused(props) || FeedPageUi.isPageAdjacent(props)
-  let (phase, setPhase) = Bindings.ReactState.useVariantState(isNear ? #Mounted : #Cold)
+  let (phase, setPhase) = ReactState.useVariantState(isNear ? #Mounted : #Cold)
   if isNear && phase == #Cold {
     setPhase(#Mounted)
   }
   switch phase {
-  | #Cold if !isNear => <Bindings.NativeView.TestPlaceholder testID={FeedPageUi.testID(props)} />
-  | _ => React.jsx(\"FeedPageInner", Bindings.JsObject.omitOwnEnumerable(props, []))
+  | #Cold if !isNear => <NativeView.TestPlaceholder testID={FeedPageUi.testID(props)} />
+  | _ => React.jsx(\"FeedPageInner", JsObject.omitOwnEnumerable(props, []))
   }
 })
 

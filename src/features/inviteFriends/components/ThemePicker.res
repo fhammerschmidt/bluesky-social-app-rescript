@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Menu = LanguagePickerUi.Menu
 
@@ -6,15 +6,15 @@ module GradientSwatch = {
   type props = {@as("from") from_: string, @as("to") to_: string, size: float}
 
   let make = React.component(({from_, to_, size}: props) =>
-    <Bindings.ExpoLinearGradient.Swatch
+    <ExpoLinearGradient.Swatch
       colors={[from_, to_]}
       start={{x: 0.5, y: 0.}}
       end={{x: 0.5, y: 1.}}
       style={Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(size),
-          "height": Bindings.JsValue.toUnknown(size),
-          "borderRadius": Bindings.JsValue.toUnknown(size /. 2.),
+          "width": JsValue.toUnknown(size),
+          "height": JsValue.toUnknown(size),
+          "borderRadius": JsValue.toUnknown(size /. 2.),
         },
       )}
     />
@@ -42,32 +42,30 @@ let \"ThemePicker" = React.component(({value, onChange}: props) => {
     >
       {({props}) =>
         React.jsxs(
-          Bindings.NativePressable.raw,
+          NativePressable.raw,
           dict{
             ...props,
-            "style": Bindings.JsValue.toUnknown((
-              {pressed}: Bindings.NativePressable.pressedState,
-            ) => Style.Object(
+            "style": JsValue.toUnknown(({pressed}: NativePressable.pressedState) => Style.Object(
               dict{
-                "flexDirection": Bindings.JsValue.toUnknown("row"),
-                "alignItems": Bindings.JsValue.toUnknown("center"),
-                "gap": Bindings.JsValue.toUnknown(8.),
-                "paddingLeft": Bindings.JsValue.toUnknown(12.),
-                "paddingRight": Bindings.JsValue.toUnknown(14.),
-                "paddingVertical": Bindings.JsValue.toUnknown(7.),
-                "borderRadius": Bindings.JsValue.toUnknown(16.),
-                "backgroundColor": Bindings.JsValue.toUnknown(t.palette.contrast_50),
-                "opacity": Bindings.JsValue.toUnknown(pressed ? 0.7 : 1.),
+                "flexDirection": JsValue.toUnknown("row"),
+                "alignItems": JsValue.toUnknown("center"),
+                "gap": JsValue.toUnknown(8.),
+                "paddingLeft": JsValue.toUnknown(12.),
+                "paddingRight": JsValue.toUnknown(14.),
+                "paddingVertical": JsValue.toUnknown(7.),
+                "borderRadius": JsValue.toUnknown(16.),
+                "backgroundColor": JsValue.toUnknown(t.palette.contrast_50),
+                "opacity": JsValue.toUnknown(pressed ? 0.7 : 1.),
               },
             )),
-            "children": Bindings.JsValue.toUnknown(
+            "children": JsValue.toUnknown(
               React.array([
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Object(
                     dict{
-                      "flexDirection": Bindings.JsValue.toUnknown("row"),
-                      "alignItems": Bindings.JsValue.toUnknown("center"),
-                      "gap": Bindings.JsValue.toUnknown(6.),
+                      "flexDirection": JsValue.toUnknown("row"),
+                      "alignItems": JsValue.toUnknown("center"),
+                      "gap": JsValue.toUnknown(6.),
                     },
                   )}
                 >
@@ -77,22 +75,22 @@ let \"ThemePicker" = React.component(({value, onChange}: props) => {
                   <RescriptUi.Text
                     style={Style.Object(
                       dict{
-                        "color": Bindings.JsValue.toUnknown(RescriptUi.contrast700(t.palette)),
-                        "fontSize": Bindings.JsValue.toUnknown(13.1),
-                        "fontWeight": Bindings.JsValue.toUnknown("500"),
-                        "lineHeight": Bindings.JsValue.toUnknown(13.1 *. 1.3),
+                        "color": JsValue.toUnknown(RescriptUi.contrast700(t.palette)),
+                        "fontSize": JsValue.toUnknown(13.1),
+                        "fontWeight": JsValue.toUnknown("500"),
+                        "lineHeight": JsValue.toUnknown(13.1 *. 1.3),
                       },
                     )}
                   >
                     {React.string(l(Lingui.msgTag`Color`))}
                   </RescriptUi.Text>
-                </Bindings.NativeView>,
+                </NativeView>,
                 React.jsx(
                   SvgIconChevron.\"ChevronBottom_Stroke2_Corner0_Rounded",
                   dict{
-                    "width": Bindings.JsValue.toUnknown(8.),
-                    "height": Bindings.JsValue.toUnknown(8.),
-                    "fill": Bindings.JsValue.toUnknown(RescriptUi.contrast700(t.palette)),
+                    "width": JsValue.toUnknown(8.),
+                    "height": JsValue.toUnknown(8.),
+                    "fill": JsValue.toUnknown(RescriptUi.contrast700(t.palette)),
                   },
                 ),
               ]),

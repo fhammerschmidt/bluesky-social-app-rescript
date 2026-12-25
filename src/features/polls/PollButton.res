@@ -25,11 +25,9 @@ let \"PollButton" = React.component(({onPress, ?disabled}: props) => {
     {React.jsx(
       SvgIconPoll.\"Poll_Stroke2_Corner2_Rounded",
       dict{
-        "size": Bindings.JsValue.toUnknown("lg"),
-        "style": Bindings.JsValue.toUnknown(
-          disabled
-            ? Bindings.NativeStyle.Object(RescriptUi.textContrastLow(t.atoms))
-            : Bindings.NativeStyle.False,
+        "size": JsValue.toUnknown("lg"),
+        "style": JsValue.toUnknown(
+          disabled ? NativeStyle.Object(RescriptUi.textContrastLow(t.atoms)) : NativeStyle.False,
         ),
       },
     )}

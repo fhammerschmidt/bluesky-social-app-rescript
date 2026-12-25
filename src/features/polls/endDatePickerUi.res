@@ -12,7 +12,7 @@ external toAppleLocale: string => string = "toAppleLocale"
 type timeOptions = {timeStyle: [#short]}
 
 @module("#/lib/strings/time")
-external formatDateTime: (Bindings.Lingui.i18n, Date.t, timeOptions) => string = "formatDateTime"
+external formatDateTime: (Lingui.i18n, Date.t, timeOptions) => string = "formatDateTime"
 
 module PickerButton = {
   type props = {
@@ -21,7 +21,7 @@ module PickerButton = {
     accessibilityHint: string,
     size: [#large],
     color: [#secondary],
-    style: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
     onPress: unit => unit,
     children: React.element,
   }

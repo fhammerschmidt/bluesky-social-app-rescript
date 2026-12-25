@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type linkMeta = {url: string, title?: string, image?: string}
@@ -6,12 +6,12 @@ type props = {linkMeta?: linkMeta, loading: bool}
 
 let make = React.component(({?linkMeta, loading}: props) => {
   let t = RescriptUi.useTheme()
-  let (imageLoadError, setImageLoadError) = Bindings.ReactState.useBoolState(false)
-  let linkMeta = linkMeta->Option.filter(Bindings.JsValue.isTruthy)
+  let (imageLoadError, setImageLoadError) = ReactState.useBoolState(false)
+  let linkMeta = linkMeta->Option.filter(JsValue.isTruthy)
   if linkMeta->Option.isNone && !loading {
     React.null
   } else {
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.wFull,
         RescriptUi.border,
@@ -23,13 +23,13 @@ let make = React.component(({?linkMeta, loading}: props) => {
         RescriptUi.alignStretch,
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           Style.Object(t.atoms.bg_contrast_25),
           Style.Object(
             dict{
-              "minHeight": Bindings.JsValue.toUnknown(64.),
-              "width": Bindings.JsValue.toUnknown(114.),
+              "minHeight": JsValue.toUnknown(64.),
+              "width": JsValue.toUnknown(114.),
             },
           ),
           RescriptUi.justifyCenter,
@@ -38,8 +38,8 @@ let make = React.component(({?linkMeta, loading}: props) => {
         ])}
       >
         {switch linkMeta->Option.flatMap(meta => meta.image) {
-        | Some(image) if Bindings.JsValue.isTruthy(image) =>
-          <Bindings.ExpoImage.ErrorAware
+        | Some(image) if JsValue.isTruthy(image) =>
+          <ExpoImage.ErrorAware
             source=image
             accessibilityIgnoresInvertColors=true
             transition=200.
@@ -52,12 +52,11 @@ let make = React.component(({?linkMeta, loading}: props) => {
         | _ => React.null
         }}
         {switch linkMeta {
-        | Some(meta)
-          if !(meta.image->Option.getOr("")->Bindings.JsValue.isTruthy) || imageLoadError =>
+        | Some(meta) if !(meta.image->Option.getOr("")->JsValue.isTruthy) || imageLoadError =>
           <>
             {React.jsx(
               SvgIconImage.\"Image_Stroke2_Corner2_Rounded",
-              dict{"style": Bindings.JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow])},
+              dict{"style": JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow])},
             )}
             <RescriptUi.Text
               style={Style.Array([
@@ -71,8 +70,8 @@ let make = React.component(({?linkMeta, loading}: props) => {
           </>
         | _ => React.null
         }}
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.justifyCenter,
@@ -94,19 +93,19 @@ let make = React.component(({?linkMeta, loading}: props) => {
             >
               {React.string(
                 switch meta.title {
-                | Some(title) if Bindings.JsValue.isTruthy(title) => title
+                | Some(title) if JsValue.isTruthy(title) => title
                 | _ => meta.url
                 },
               )}
             </RescriptUi.Text>
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gap2xs])}
             >
               {React.jsx(
                 SvgIconGlobe.\"Globe_Stroke2_Corner0_Rounded",
                 dict{
-                  "size": Bindings.JsValue.toUnknown("xs"),
-                  "style": Bindings.JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow]),
+                  "size": JsValue.toUnknown("xs"),
+                  "style": JsValue.toUnknown([t.atoms->RescriptUi.textContrastLow]),
                 },
               )}
               <RescriptUi.Text
@@ -119,7 +118,7 @@ let make = React.component(({?linkMeta, loading}: props) => {
               >
                 {React.string(UrlHelpers.toNiceDomain(meta.url))}
               </RescriptUi.Text>
-            </Bindings.NativeView>
+            </NativeView>
           </>
         | None =>
           <>
@@ -127,8 +126,8 @@ let make = React.component(({?linkMeta, loading}: props) => {
             <LoadingPlaceholder height={Number(12.)} width={Number(72.)} style=Style.Undefined />
           </>
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   }
 })
 

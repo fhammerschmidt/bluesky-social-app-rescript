@@ -1,19 +1,18 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 let scanFrameSize = 333.
 let scanFrameRadius = 16.
 
 module ScannerScrim = {
   let make = React.component((_props: SettingsScreenUi.emptyProps) => {
-    let {width, height} = Bindings.NativeDimensions.useWindowDimensions()
+    let {width, height} = NativeDimensions.useWindowDimensions()
     let r = scanFrameRadius
     let half = scanFrameSize /. 2.
     let x = width /. 2. -. half
     let y = height /. 2. -. half
     let right = x +. scanFrameSize
     let bottom = y +. scanFrameSize
-    let str = Bindings.JsValue.toString
+    let str = JsValue.toString
     let d =
       `M0 0 H${str(width)} V${str(height)} H0 Z ` ++
       `M${str(x +. r)} ${str(y)} H${str(right -. r)} A${str(r)} ${str(r)} 0 0 1 ${str(right)} ${str(
@@ -22,11 +21,11 @@ module ScannerScrim = {
       `V${str(bottom -. r)} A${str(r)} ${str(r)} 0 0 1 ${str(right -. r)} ${str(bottom)} ` ++
       `H${str(x +. r)} A${str(r)} ${str(r)} 0 0 1 ${str(x)} ${str(bottom -. r)} ` ++
       `V${str(y +. r)} A${str(r)} ${str(r)} 0 0 1 ${str(x +. r)} ${str(y)} Z`
-    <Bindings.NativeSvg.Root
+    <NativeSvg.Root
       style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])} width height pointerEvents=#none
     >
-      <Bindings.NativeSvg.FilledPath d fill="rgba(0, 0, 0, 0.55)" fillRule=#evenodd />
-    </Bindings.NativeSvg.Root>
+      <NativeSvg.FilledPath d fill="rgba(0, 0, 0, 0.55)" fillRule=#evenodd />
+    </NativeSvg.Root>
   })
 }
 
@@ -34,13 +33,13 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
   let {translate: l} = Lingui.useLingui()
   let t = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
-  let insets = Bindings.NativeSafeArea.useInsets()
-  let navigation = Bindings.ReactNavigation.useNavigation()
-  let (permission, requestPermission) = Bindings.ExpoCamera.useCameraPermissions()
-  let (showError, setShowError) = Bindings.ReactState.useBoolState(false)
-  let (scannerEnabled, setScannerEnabled) = Bindings.ReactState.useBoolState(true)
-  let onClose = React.useCallback1(() => Bindings.ReactNavigation.goBack(navigation), [navigation])
-  let onBarcodeScanned = React.useCallback3((result: Bindings.ExpoCamera.barcodeResult) => {
+  let insets = NativeSafeArea.useInsets()
+  let navigation = ReactNavigation.useNavigation()
+  let (permission, requestPermission) = ExpoCamera.useCameraPermissions()
+  let (showError, setShowError) = ReactState.useBoolState(false)
+  let (scannerEnabled, setScannerEnabled) = ReactState.useBoolState(true)
+  let onClose = React.useCallback1(() => ReactNavigation.goBack(navigation), [navigation])
+  let onBarcodeScanned = React.useCallback3((result: ExpoCamera.barcodeResult) => {
     if scannerEnabled {
       switch Nullable.toOption(result.data)->Option.map(String.trim) {
       | Some(url) if url != "" =>
@@ -50,7 +49,7 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           PostUi.metric(
             ax,
             "invite:scanner:scanned",
-            dict{"result": Bindings.JsValue.toUnknown("invalidQr")},
+            dict{"result": JsValue.toUnknown("invalidQr")},
           )
           setScannerEnabled(false)
           setShowError(true)
@@ -58,12 +57,12 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           PostUi.metric(
             ax,
             "invite:scanner:scanned",
-            dict{"result": Bindings.JsValue.toUnknown("profileFound")},
+            dict{"result": JsValue.toUnknown("profileFound")},
           )
           setScannerEnabled(false)
           switch result->RegExp.Result.matches {
           | [Some(handle)] =>
-            Bindings.ReactNavigation.replaceWithParams(navigation, "Profile", {"name": handle})
+            ReactNavigation.replaceWithParams(navigation, "Profile", {"name": handle})
           | _ => ()
           }
         }
@@ -88,7 +87,7 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
         </SettingsScreenUi.HeaderContent>
         <SettingsScreenUi.HeaderSlot />
       </SettingsScreenUi.HeaderOuter>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.alignCenter,
@@ -100,8 +99,8 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
         {React.jsx(
           SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
           dict{
-            "size": Bindings.JsValue.toUnknown("xl"),
-            "fill": Bindings.JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
+            "size": JsValue.toUnknown("xl"),
+            "fill": JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
           },
         )}
         <RescriptUi.Text
@@ -114,7 +113,7 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
             RescriptUi.textMd,
             RescriptUi.textCenter,
             Style.Object(t.atoms.text_contrast_medium),
-            Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(320.)}),
+            Style.Object(dict{"maxWidth": JsValue.toUnknown(320.)}),
           ])}
         >
           {React.string(
@@ -126,21 +125,19 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           color=#primary
           size=#large
           onPress={() => requestPermission()->ignore}
-          style={Style.Object(dict{"marginTop": Bindings.JsValue.toUnknown(8.)})}
+          style={Style.Object(dict{"marginTop": JsValue.toUnknown(8.)})}
         >
           <BadgeUi.ButtonText>{React.string(l(Lingui.msgTag`Grant access`))}</BadgeUi.ButtonText>
         </InviteFriendsUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
     </InviteFriendsUi.Screen>
   | Some(_) =>
     <InviteFriendsUi.Screen
       minimalShell=true
       noInsetTop=true
-      style={Style.Object(
-        dict{"backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.black(t.palette))},
-      )}
+      style={Style.Object(dict{"backgroundColor": JsValue.toUnknown(RescriptUi.black(t.palette))})}
     >
-      <Bindings.ExpoCamera
+      <ExpoCamera
         style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
         facing=#back
         barcodeScannerSettings={{barcodeTypes: [#qr]}}
@@ -148,39 +145,39 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
       />
       <ScannerScrim />
       {/* Colored scan-frame outline around the cutout. */}
-      <Bindings.NativeView
+      <NativeView
         style={Style.Object(
           dict{
-            "position": Bindings.JsValue.toUnknown("absolute"),
-            "top": Bindings.JsValue.toUnknown("50%"),
-            "left": Bindings.JsValue.toUnknown("50%"),
-            "width": Bindings.JsValue.toUnknown(scanFrameSize),
-            "height": Bindings.JsValue.toUnknown(scanFrameSize),
-            "marginTop": Bindings.JsValue.toUnknown(-.scanFrameSize /. 2.),
-            "marginLeft": Bindings.JsValue.toUnknown(-.scanFrameSize /. 2.),
-            "borderWidth": Bindings.JsValue.toUnknown(2.),
-            "borderColor": Bindings.JsValue.toUnknown("#006aff"),
-            "borderRadius": Bindings.JsValue.toUnknown(scanFrameRadius),
+            "position": JsValue.toUnknown("absolute"),
+            "top": JsValue.toUnknown("50%"),
+            "left": JsValue.toUnknown("50%"),
+            "width": JsValue.toUnknown(scanFrameSize),
+            "height": JsValue.toUnknown(scanFrameSize),
+            "marginTop": JsValue.toUnknown(-.scanFrameSize /. 2.),
+            "marginLeft": JsValue.toUnknown(-.scanFrameSize /. 2.),
+            "borderWidth": JsValue.toUnknown(2.),
+            "borderColor": JsValue.toUnknown("#006aff"),
+            "borderRadius": JsValue.toUnknown(scanFrameRadius),
           },
         )}
         pointerEvents=#none
       />
-      <Bindings.NativeView
+      <NativeView
         style={Style.Object(
           dict{
-            "position": Bindings.JsValue.toUnknown("absolute"),
-            "top": Bindings.JsValue.toUnknown(insets.top),
-            "left": Bindings.JsValue.toUnknown(0.),
-            "right": Bindings.JsValue.toUnknown(0.),
-            "height": Bindings.JsValue.toUnknown(48.),
-            "flexDirection": Bindings.JsValue.toUnknown("row"),
-            "alignItems": Bindings.JsValue.toUnknown("center"),
-            "justifyContent": Bindings.JsValue.toUnknown("space-between"),
-            "paddingHorizontal": Bindings.JsValue.toUnknown(16.),
+            "position": JsValue.toUnknown("absolute"),
+            "top": JsValue.toUnknown(insets.top),
+            "left": JsValue.toUnknown(0.),
+            "right": JsValue.toUnknown(0.),
+            "height": JsValue.toUnknown(48.),
+            "flexDirection": JsValue.toUnknown("row"),
+            "alignItems": JsValue.toUnknown("center"),
+            "justifyContent": JsValue.toUnknown("space-between"),
+            "paddingHorizontal": JsValue.toUnknown(16.),
           },
         )}
       >
-        <Bindings.NativePressable.Pressed
+        <NativePressable.Pressed
           accessibilityRole=#button
           accessibilityLabel={l(Lingui.msgTag`Close scanner`)}
           accessibilityHint={l(Lingui.msgTag`Dismisses the QR scanner`)}
@@ -189,11 +186,11 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           style={({pressed}) => Style.Array([
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(32.),
-                "height": Bindings.JsValue.toUnknown(32.),
-                "alignItems": Bindings.JsValue.toUnknown("center"),
-                "justifyContent": Bindings.JsValue.toUnknown("center"),
-                "opacity": Bindings.JsValue.toUnknown(pressed ? 0.6 : 1.),
+                "width": JsValue.toUnknown(32.),
+                "height": JsValue.toUnknown(32.),
+                "alignItems": JsValue.toUnknown("center"),
+                "justifyContent": JsValue.toUnknown("center"),
+                "opacity": JsValue.toUnknown(pressed ? 0.6 : 1.),
               },
             ),
           ])}
@@ -201,37 +198,37 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           {React.jsx(
             SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(RescriptUi.white(t.palette)),
             },
           )}
-        </Bindings.NativePressable.Pressed>
-      </Bindings.NativeView>
+        </NativePressable.Pressed>
+      </NativeView>
       {showError
-        ? <Bindings.NativeView
+        ? <NativeView
             style={Style.Object(
               dict{
-                "position": Bindings.JsValue.toUnknown("absolute"),
-                "top": Bindings.JsValue.toUnknown("50%"),
-                "left": Bindings.JsValue.toUnknown(0.),
-                "right": Bindings.JsValue.toUnknown(0.),
-                "transform": Bindings.JsValue.toUnknown([{"translateY": -118.}]),
-                "alignItems": Bindings.JsValue.toUnknown("center"),
+                "position": JsValue.toUnknown("absolute"),
+                "top": JsValue.toUnknown("50%"),
+                "left": JsValue.toUnknown(0.),
+                "right": JsValue.toUnknown(0.),
+                "transform": JsValue.toUnknown([{"translateY": -118.}]),
+                "alignItems": JsValue.toUnknown("center"),
               },
             )}
             pointerEvents=#"box-none"
           >
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.gapMd,
                 RescriptUi.alignCenter,
                 Style.Object(
                   dict{
-                    "width": Bindings.JsValue.toUnknown(280.),
-                    "paddingHorizontal": Bindings.JsValue.toUnknown(24.),
-                    "paddingVertical": Bindings.JsValue.toUnknown(24.),
-                    "borderRadius": Bindings.JsValue.toUnknown(16.),
-                    "backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
+                    "width": JsValue.toUnknown(280.),
+                    "paddingHorizontal": JsValue.toUnknown(24.),
+                    "paddingVertical": JsValue.toUnknown(24.),
+                    "borderRadius": JsValue.toUnknown(16.),
+                    "backgroundColor": JsValue.toUnknown(RescriptUi.white(t.palette)),
                   },
                 ),
               ])}
@@ -239,8 +236,8 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
               {React.jsx(
                 SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
                 dict{
-                  "size": Bindings.JsValue.toUnknown("xl"),
-                  "fill": Bindings.JsValue.toUnknown(RescriptUi.negative500(t.palette)),
+                  "size": JsValue.toUnknown("xl"),
+                  "fill": JsValue.toUnknown(RescriptUi.negative500(t.palette)),
                 },
               )}
               <RescriptUi.Text
@@ -252,9 +249,7 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
                 style={Style.Array([
                   RescriptUi.textMd,
                   RescriptUi.textCenter,
-                  Style.Object(
-                    dict{"color": Bindings.JsValue.toUnknown(RescriptUi.contrast700(t.palette))},
-                  ),
+                  Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.contrast700(t.palette))}),
                 ])}
               >
                 {React.string(
@@ -268,16 +263,16 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
                 onPress=onRetry
                 style={Style.Object(
                   dict{
-                    "width": Bindings.JsValue.toUnknown("100%"),
-                    "marginTop": Bindings.JsValue.toUnknown(4.),
+                    "width": JsValue.toUnknown("100%"),
+                    "marginTop": JsValue.toUnknown(4.),
                   },
                 )}
               >
                 <BadgeUi.ButtonText>{React.string(l(Lingui.msgTag`Try again`))}</BadgeUi.ButtonText>
               </InviteFriendsUi.Button>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
+            </NativeView>
+          </NativeView>
+        : ReactElements.falseNode}
     </InviteFriendsUi.Screen>
   }
 })

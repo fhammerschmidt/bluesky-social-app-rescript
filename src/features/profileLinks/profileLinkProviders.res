@@ -169,7 +169,6 @@ let shortenerDomains = [
   "zig.ht",
 ]
 
-module Url = Bindings.Url
 let normalizeProfileLinkUrl = input => UrlHelpers.definitelyUrl(input->String.trim)
 
 let parseWebUrl = url =>
@@ -190,7 +189,7 @@ let isAccountUrl = (parsed, provider: supportProvider) => {
   let host = parsed->Url.hostname->String.toLowerCase
   let path = parsed->Url.pathname->String.toLowerCase->String.replaceRegExp(/\/+$/, "")
   switch provider.pathPrefix {
-  | Some(prefix) if Bindings.JsValue.isTruthy(prefix) =>
+  | Some(prefix) if JsValue.isTruthy(prefix) =>
     path->String.startsWith(`${prefix->String.replaceRegExp(/\/+$/, "")}/`)
   | _ => (host != provider.domain && host != `www.${provider.domain}`) || path->String.length > 0
   }
@@ -241,17 +240,17 @@ let validateLinkInput = input => {
   {
     url,
     provider: switch urlOption {
-    | Some(url) if Bindings.JsValue.isTruthy(url) => getSupportProvider(url)
+    | Some(url) if JsValue.isTruthy(url) => getSupportProvider(url)
     | _ => None
     },
     isEmpty: trimmed->String.length == 0,
     isShortener: switch urlOption {
-    | Some(url) if Bindings.JsValue.isTruthy(url) => isShortenerLink(url)
+    | Some(url) if JsValue.isTruthy(url) => isShortenerLink(url)
     | _ => false
     },
     isInsecure: /^http:/i->RegExp.test(trimmed) ||
       switch urlOption {
-      | Some(url) if Bindings.JsValue.isTruthy(url) => isInsecureLink(url)
+      | Some(url) if JsValue.isTruthy(url) => isInsecureLink(url)
       | _ => false
       },
   }

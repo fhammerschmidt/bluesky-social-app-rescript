@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 
 /** How long the card stays hidden after being dismissed. */
 let dismissDurationMs =
@@ -32,10 +32,7 @@ let getLogoModules = qrModules => 2. *. Math.round((qrModules *. logoWidthRatio 
  * Preserve the original custom finder patterns and leave the logo area empty.
  * Dots inherit the gradient fill from the library's group.
  */
-let renderQrPiece = (
-  {x, y, pieceSize: size, bitMatrix}: Bindings.StyledQrCode.piece,
-  colors: qrColors,
-) => {
+let renderQrPiece = ({x, y, pieceSize: size, bitMatrix}: StyledQrCode.piece, colors: qrColors) => {
   let modules = Int.toFloat(bitMatrix->Array.length)
   let key = `${Float.toString(x)}_${Float.toString(y)}`
   let eyeEnd = modules -. qrEyeModules
@@ -45,8 +42,8 @@ let renderQrPiece = (
     if (x != 0. && x != eyeEnd) || (y != 0. && y != eyeEnd) {
       React.null
     } else {
-      <Bindings.NativeSvg.Group key>
-        <Bindings.NativeSvg.Rect
+      <NativeSvg.Group key>
+        <NativeSvg.Rect
           x={(x +. 0.5) *. size}
           y={(y +. 0.5) *. size}
           width={(qrEyeModules -. 1.) *. size}
@@ -56,7 +53,7 @@ let renderQrPiece = (
           stroke=colors.outerEyes
           strokeWidth=size
         />
-        <Bindings.NativeSvg.Rect
+        <NativeSvg.Rect
           x={(x +. 2.) *. size}
           y={(y +. 2.) *. size}
           width={3. *. size}
@@ -64,7 +61,7 @@ let renderQrPiece = (
           rx={size /. 2.}
           fill=colors.innerEyes
         />
-      </Bindings.NativeSvg.Group>
+      </NativeSvg.Group>
     }
   } else {
     let logoStart = (modules -. getLogoModules(modules)) /. 2.
@@ -74,9 +71,7 @@ let renderQrPiece = (
     } else {
       switch bitMatrix[Float.toInt(y)]->Option.flatMap(row => row[Float.toInt(x)]) {
       | Some(1.) =>
-        <Bindings.NativeSvg.Circle
-          key cx={(x +. 0.5) *. size} cy={(y +. 0.5) *. size} r={size /. 2.}
-        />
+        <NativeSvg.Circle key cx={(x +. 0.5) *. size} cy={(y +. 0.5) *. size} r={size /. 2.} />
       | _ => React.null
       }
     }
@@ -102,18 +97,17 @@ module Card = {
     let ax = PostUi.useAnalytics()
     let {translate: l} = Lingui.useLingui()
     let url = AppQrUrls.getAppQrUrl(context)
-    let {height: windowHeight} = Bindings.NativeDimensions.useWindowDimensions()
+    let {height: windowHeight} = NativeDimensions.useWindowDimensions()
     let {footerHeight} = AppQrCardUi.useShellLayout()
-    let (bottomBarHeight, setBottomBarHeight) = Bindings.ReactState.useFloatState(0.)
-    let (cardHeight, setCardHeight) = Bindings.ReactState.useFloatState(0.)
-    let reducedMotion = Bindings.Reanimated.useReducedMotion()
-    let (qrModules, setQrModules) = Bindings.ReactState.useFloatState(0.)
+    let (bottomBarHeight, setBottomBarHeight) = ReactState.useFloatState(0.)
+    let (cardHeight, setCardHeight) = ReactState.useFloatState(0.)
+    let reducedMotion = Reanimated.useReducedMotion()
+    let (qrModules, setQrModules) = ReactState.useFloatState(0.)
     let qrDrawnSize = qrModules *. qrPieceSize
     let logoModules = getLogoModules(qrModules)
-    Bindings.Reanimated.useAnimatedReaction(
-      @directive("'worklet'") () => aboveBottomBar ? footerHeight->Bindings.Reanimated.get : 0.,
-      @directive("'worklet'") height =>
-        Bindings.Reanimated.scheduleOnRNFloat(setBottomBarHeight, height),
+    Reanimated.useAnimatedReaction(
+      @directive("'worklet'") () => aboveBottomBar ? footerHeight->Reanimated.get : 0.,
+      @directive("'worklet'") height => Reanimated.scheduleOnRNFloat(setBottomBarHeight, height),
     )
 
     let cardTop = windowHeight -. \"APP_QR_CARD_MARGIN" -. bottomBarHeight -. cardHeight
@@ -143,9 +137,8 @@ module Card = {
       }
     }
 
-    <Bindings.NativeView
-      onLayout={(e: Bindings.NativeEvents.sizeEvent) =>
-        setCardHeight(e.nativeEvent["layout"].height)}
+    <NativeView
+      onLayout={(e: NativeEvents.sizeEvent) => setCardHeight(e.nativeEvent["layout"].height)}
       style={Style.Array([
         RescriptUi.web(
           Style.Object(
@@ -192,7 +185,7 @@ module Card = {
       >
         {React.string(l(Lingui.msgTag`Get the Bluesky app`))}
       </RescriptUi.Text>
-      <Bindings.NativeView.AccessibleImage
+      <NativeView.AccessibleImage
         accessible=true
         accessibilityRole=#image
         accessibilityLabel={l(Lingui.msgTag`QR code linking to this page in the Bluesky app`)}
@@ -201,7 +194,7 @@ module Card = {
         )}
         style={Style.Object(dict{"width": V.toUnknown(qrSize), "height": V.toUnknown(qrSize)})}
       >
-        <Bindings.StyledQrCode.Custom
+        <StyledQrCode.Custom
           data=url
           style={Style.Object(dict{"width": V.toUnknown(qrSize), "height": V.toUnknown(qrSize)})}
           onChangeSize=setQrModules
@@ -214,7 +207,7 @@ module Card = {
           }}
           renderCustomPieceItem={piece => renderQrPiece(piece, qrColors)}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.absolute,
             RescriptUi.inset0,
@@ -227,10 +220,10 @@ module Card = {
             fill=qrColors.outerEyes
             width={qrModules != 0. ? logoModules /. qrModules *. qrSize -. 12. : 0.}
           />
-        </Bindings.NativeView>
-      </Bindings.NativeView.AccessibleImage>
+        </NativeView>
+      </NativeView.AccessibleImage>
       {/* Last so the close button stacks over the title. */}
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.absolute,
           Style.Object(dict{"top": V.toUnknown(6.), "right": V.toUnknown(6.)}),
@@ -247,8 +240,8 @@ module Card = {
         >
           <LanguagePickerUi.ButtonIcon icon=SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded" />
         </AppQrCardUi.Button>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   })
 }
 

@@ -1,5 +1,5 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type addPillProps = {onPress: unit => unit}
 
@@ -16,22 +16,18 @@ let addLinkPill = React.component(({onPress}: addPillProps) => {
     style={Style.Object(
       dict{
         // The outline variant draws a hairline on native; this wants a full point.
-        "borderStyle": Bindings.JsValue.toUnknown("dashed"),
-        "borderWidth": Bindings.JsValue.toUnknown(PillSize.pillDashedBorder),
-        "borderColor": Bindings.JsValue.toUnknown(t.palette->RescriptUi.contrast600),
-        "paddingVertical": Bindings.JsValue.toUnknown(
-          PillSize.pillVertical - PillSize.pillDashedBorder,
-        ),
-        "paddingLeft": Bindings.JsValue.toUnknown(PillSize.pillLeft - PillSize.pillDashedBorder),
-        "paddingRight": Bindings.JsValue.toUnknown(
-          PillSize.pillRightText - PillSize.pillDashedBorder,
-        ),
+        "borderStyle": JsValue.toUnknown("dashed"),
+        "borderWidth": JsValue.toUnknown(PillSize.pillDashedBorder),
+        "borderColor": JsValue.toUnknown(t.palette->RescriptUi.contrast600),
+        "paddingVertical": JsValue.toUnknown(PillSize.pillVertical - PillSize.pillDashedBorder),
+        "paddingLeft": JsValue.toUnknown(PillSize.pillLeft - PillSize.pillDashedBorder),
+        "paddingRight": JsValue.toUnknown(PillSize.pillRightText - PillSize.pillDashedBorder),
       },
     )}
   >
     <ProfileLinkDialogUi.ButtonIcon icon={SvgIconPlus.\"PlusSmall_Stroke2_Corner0_Rounded"} />
     <ProfileLinkDialogUi.StyledButtonText
-      style={Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown(-2)})}
+      style={Style.Object(dict{"marginLeft": JsValue.toUnknown(-2)})}
     >
       {Lingui.trans(Lingui.msg({message: "Add link"}))}
     </ProfileLinkDialogUi.StyledButtonText>
@@ -49,7 +45,7 @@ type props = {
 let make = React.component(({did, links, onChange, ?onDragStateChange}: props) => {
   let l = Lingui.useLingui().translate
   let formControl = BadgeUi.useDialogControl()
-  let (editingIndex, setEditingIndex) = Bindings.ReactState.useNullIntState(Null.null)
+  let (editingIndex, setEditingIndex) = ReactState.useNullIntState(Null.null)
   let editing = switch editingIndex {
   | Null.Value(index) => links->Array.get(index)->Nullable.fromOption
   | Null => Nullable.null
@@ -76,11 +72,11 @@ let make = React.component(({did, links, onChange, ?onDragStateChange}: props) =
   }
   let a11yActionsFor = key =>
     dict{
-      "accessibilityActions": Bindings.JsValue.toUnknown([
+      "accessibilityActions": JsValue.toUnknown([
         {ProfileLinkDialogUi.name: "moveEarlier", label: l(Lingui.msgTag`Move earlier`)},
         {ProfileLinkDialogUi.name: "moveLater", label: l(Lingui.msgTag`Move later`)},
       ]),
-      "onAccessibilityAction": Bindings.JsValue.toUnknown((
+      "onAccessibilityAction": JsValue.toUnknown((
         event: ProfileLinkDialogUi.accessibilityEvent,
       ) => {
         if event.nativeEvent["actionName"] == "moveEarlier" {
@@ -112,7 +108,7 @@ let make = React.component(({did, links, onChange, ?onDragStateChange}: props) =
       })
     }
   )
-  <Bindings.NativeView>
+  <NativeView>
     <ProfileLinkDialogUi.LabelText>
       {Lingui.trans(Lingui.msg({message: "Links"}))}
     </ProfileLinkDialogUi.LabelText>
@@ -148,7 +144,7 @@ let make = React.component(({did, links, onChange, ?onDragStateChange}: props) =
       | Null => None
       }}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"ProfileLinksEditor" = make

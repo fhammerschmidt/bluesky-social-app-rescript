@@ -2,18 +2,16 @@ module Client = RescriptAtproto.Client
 module Types = ProfileLinkTypes
 
 @module("#/state/preferences/moderation-opts")
-external useModerationOpts: unit => Nullable.t<Bindings.ProfileLinkModeration.options> =
-  "useModerationOpts"
+external useModerationOpts: unit => Nullable.t<ProfileLinkModeration.options> = "useModerationOpts"
 
 @get
-external profileLinks: Bindings.ProfileModeration.view => Nullable.t<
-  array<Bindings.ProfileLinkModeration.view>,
-> = "links"
+external profileLinks: ProfileModeration.view => Nullable.t<array<ProfileLinkModeration.view>> =
+  "links"
 
 // Empty until moderation settings load, so a hidden link never flashes in.
 let useProfileViewLinks = profile =>
   switch useModerationOpts() {
-  | Nullable.Value(opts) if Bindings.JsValue.isTruthy(opts) =>
+  | Nullable.Value(opts) if JsValue.isTruthy(opts) =>
     Record.linksFromProfileView(
       Record.filterModeratedLinkViews(profile->profileLinks, opts)->Nullable.fromOption,
     )
@@ -28,7 +26,7 @@ let useCanEditProfileLinks = () => !useAgeAssurance().flags.isAgeRestricted
 type keyArgs = {did: string}
 
 @module("#/state/queries/util")
-external createQueryKey: (string, keyArgs) => Bindings.ReactQuery.queryKey = "createQueryKey"
+external createQueryKey: (string, keyArgs) => ReactQuery.queryKey = "createQueryKey"
 
 let ownProfileLinksQueryKey = did => createQueryKey("ownProfileLinks", {did: did})
 
@@ -64,19 +62,19 @@ let useWriteProfileLinksCore = (deleteRemovedFor: deleteRemovedFor) => {
     let existingByUri =
       existing
       ->Array.filterMap(link =>
-        link.uri->Option.filter(Bindings.JsValue.isTruthy)->Option.map(uri => (uri, link))
+        link.uri->Option.filter(JsValue.isTruthy)->Option.map(uri => (uri, link))
       )
       ->Map.fromArray
     let refs = await Promise.all(
       links->Array.map(async link => {
         let before =
           link.uri
-          ->Option.filter(Bindings.JsValue.isTruthy)
+          ->Option.filter(JsValue.isTruthy)
           ->Option.flatMap(uri => existingByUri->Map.get(uri))
         switch before {
         | Some(before)
-          if Bindings.JsValue.isTruthy(before.uri) &&
-          Bindings.JsValue.isTruthy(before.cid) &&
+          if JsValue.isTruthy(before.uri) &&
+          JsValue.isTruthy(before.cid) &&
           before.url === link.url &&
           before.title === link.title &&
           sameIcon(before.icon, link.icon) => {
@@ -91,7 +89,7 @@ let useWriteProfileLinksCore = (deleteRemovedFor: deleteRemovedFor) => {
             createdAt: RescriptAtproto.Syntax.toDatetimeString(Date.make()),
           }
           let res = switch before->Option.flatMap(before => before.uri) {
-          | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+          | Some(uri) if JsValue.isTruthy(uri) =>
             await pdsClient->Client.put(
               profileLinkSchema,
               record,
@@ -109,9 +107,7 @@ let useWriteProfileLinksCore = (deleteRemovedFor: deleteRemovedFor) => {
     let kept = refs->Array.map(ref => ref.uri)->Set.fromArray
     let removed =
       existing->Array.filter(link =>
-        link.uri->Option.mapOr(false, uri =>
-          Bindings.JsValue.isTruthy(uri) && !(kept->Set.has(uri))
-        )
+        link.uri->Option.mapOr(false, uri => JsValue.isTruthy(uri) && !(kept->Set.has(uri)))
       )
     {refs, deleteRemoved: deleteRemovedFor(pdsClient, did, removed)}
   }
@@ -119,10 +115,10 @@ let useWriteProfileLinksCore = (deleteRemovedFor: deleteRemovedFor) => {
 
 // Keep the cached links in editor order and attach the saved refs.
 let useSetOwnProfileLinksCache = () => {
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   (did, links: array<Types.profileLink>, refs: array<Record.recordRef>) => {
     queryClient
-    ->Bindings.ReactQuery.setStructuredQueryData(
+    ->ReactQuery.setStructuredQueryData(
       ownProfileLinksQueryKey(did),
       links->Array.mapWithIndex((link, i) => {
         let r = refs->Array.getUnsafe(i)

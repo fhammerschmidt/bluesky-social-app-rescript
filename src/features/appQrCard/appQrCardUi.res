@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type session = {hasSession: bool, accounts: array<unknown>}
 @module("#/state/session") external useSession: unit => session = "useSession"
@@ -10,7 +10,7 @@ type storage
 external useDismissedAt: (storage, array<string>) => (Nullable.t<float>, float => unit) =
   "useStorage"
 
-type shellLayout = {footerHeight: Bindings.Reanimated.sharedValue<float>}
+type shellLayout = {footerHeight: Reanimated.sharedValue<float>}
 
 @module("#/state/shell/shell-layout")
 external useShellLayout: unit => shellLayout = "useShellLayout"

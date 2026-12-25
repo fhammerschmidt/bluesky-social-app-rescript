@@ -74,7 +74,7 @@ let pollThemeColors: dict<colors> = dict{
 // Posted polls can carry unknown future theme names; fall back to default.
 let getPollThemeColors = theme =>
   switch theme {
-  | Some(theme) if Bindings.JsValue.isTruthy(theme) && hasOwn(pollThemeColors, theme) =>
+  | Some(theme) if JsValue.isTruthy(theme) && hasOwn(pollThemeColors, theme) =>
     Some(pollThemeColors->Dict.getUnsafe(theme))
   | _ => None
   }

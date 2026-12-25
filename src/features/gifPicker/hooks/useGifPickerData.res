@@ -1,4 +1,4 @@
-module V = Bindings.JsValue
+module V = JsValue
 type options = {enabled?: bool}
 
 let useGifPickerData = (query, options: option<options>) => {

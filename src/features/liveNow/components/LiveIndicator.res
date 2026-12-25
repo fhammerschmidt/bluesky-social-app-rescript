@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {size?: [#tiny | #small | #large], style?: Style.t}
@@ -10,33 +10,31 @@ let make = React.component(({?size, ?style}: props) => {
   | "tiny" =>
     Style.Object(
       dict{
-        "fontSize": Bindings.JsValue.toUnknown(7.),
-        "letterSpacing": Bindings.JsValue.toUnknown(RescriptUi.tracking),
+        "fontSize": JsValue.toUnknown(7.),
+        "letterSpacing": JsValue.toUnknown(RescriptUi.tracking),
       },
     )
   | "small" => RescriptUi.text2Xs
   | "large" => RescriptUi.textXs
   | _ => Style.Undefined
   }
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.absolute,
       RescriptUi.wFull,
       RescriptUi.alignCenter,
       RescriptUi.pointerEventsNone,
-      Style.Object(dict{"bottom": Bindings.JsValue.toUnknown(size == "large" ? -8. : -5.)}),
+      Style.Object(dict{"bottom": JsValue.toUnknown(size == "large" ? -8. : -5.)}),
       style->Option.getOr(Style.Undefined),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Object(
         dict{
-          "backgroundColor": Bindings.JsValue.toUnknown(t.palette->RescriptUi.negative500),
-          "paddingVertical": Bindings.JsValue.toUnknown(size == "large" ? 2. : 1.),
-          "paddingHorizontal": Bindings.JsValue.toUnknown(size == "large" ? 4. : 3.),
-          "borderRadius": Bindings.JsValue.toUnknown(
-            size == "large" ? 5. : RescriptUi.borderRadiusXs,
-          ),
+          "backgroundColor": JsValue.toUnknown(t.palette->RescriptUi.negative500),
+          "paddingVertical": JsValue.toUnknown(size == "large" ? 2. : 1.),
+          "paddingHorizontal": JsValue.toUnknown(size == "large" ? 4. : 3.),
+          "borderRadius": JsValue.toUnknown(size == "large" ? 5. : RescriptUi.borderRadiusXs),
         },
       )}
     >
@@ -45,7 +43,7 @@ let make = React.component(({?size, ?style}: props) => {
           RescriptUi.textCenter,
           RescriptUi.fontSemiBold,
           fontSize,
-          Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette->RescriptUi.white)}),
+          Style.Object(dict{"color": JsValue.toUnknown(t.palette->RescriptUi.white)}),
         ])}
       >
         {Lingui.trans(
@@ -55,8 +53,8 @@ let make = React.component(({?size, ?style}: props) => {
           }),
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let \"LiveIndicator" = make

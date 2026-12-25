@@ -40,7 +40,7 @@ let supportProviderLogos: dict<TEMPLATE.icon> = dict{
 
 let linkIcon = provider =>
   switch provider {
-  | Nullable.Value(provider) if Bindings.JsValue.isTruthy(provider) =>
+  | Nullable.Value(provider) if JsValue.isTruthy(provider) =>
     logoAt(supportProviderLogos, provider.ProfileLinkProviders.logo :> string)
   | _ => SvgIconGlobe.\"Globe_Stroke2_Corner0_Rounded"
   }
@@ -54,7 +54,7 @@ let make = React.component((props: dict<unknown>) => {
   let provider = provider(props)
   let rest = dict{...props}
   rest->Dict.delete("provider")
-  Bindings.ReactElements.createElement(linkIcon(provider), rest)
+  ReactElements.createElement(linkIcon(provider), rest)
 })
 
 let \"ProviderLogo" = make

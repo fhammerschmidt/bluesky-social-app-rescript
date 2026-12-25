@@ -1,5 +1,5 @@
-module Sdk = Bindings.BskyLiveEvents
-module Query = Bindings.ReactQuery
+module Sdk = BskyLiveEvents
+module Query = ReactQuery
 
 @module("#/state/session") external usePdsClient: unit => RescriptAtproto.Client.t = "usePdsClient"
 
@@ -46,12 +46,12 @@ let useLiveEventPreferences = () => {
   let data = switch query.data {
   | Nullable.Value(prefs) =>
     switch prefs.liveEventPreferences {
-    | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) => data
+    | Nullable.Value(data) if JsValue.isTruthy(data) => data
     | _ => defaultPrefs()
     }
   | _ => defaultPrefs()
   }
-  closeQuery(dict{...queryView(query), "data": Bindings.JsValue.toUnknown(data)})
+  closeQuery(dict{...queryView(query), "data": JsValue.toUnknown(data)})
 }
 
 type success = {undoAction: Null.t<Sdk.action>}
@@ -95,7 +95,7 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
         toggleUndo(~\"type"=#toggleHideAllFeeds, ~__canUndo=false)->Null.make
       | _ => Null.null
       }
-      if Bindings.JsValue.isTruthy(data) && !Bindings.JsValue.isTruthy(error) {
+      if JsValue.isTruthy(data) && !JsValue.isTruthy(error) {
         switch onUpdateSuccess(props) {
         | Nullable.Value(onUpdateSuccess) =>
           let _ = onUpdateSuccess({undoAction: canUndo ? undoAction : Null.null})
@@ -113,15 +113,15 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
       switch Sdk.kind(action) {
       | "hideFeed" | "unhideFeed" =>
         switch props.feed {
-        | Some(feed) if Bindings.JsValue.isTruthy(feed) =>
+        | Some(feed) if JsValue.isTruthy(feed) =>
           PostUi.metric(
             ax,
             Sdk.kind(action) == "hideFeed"
               ? "liveEvents:feedBanner:hide"
               : "liveEvents:feedBanner:unhide",
             dict{
-              "feed": Bindings.JsValue.toUnknown(feed.url),
-              "context": Bindings.JsValue.toUnknown(props.metricContext),
+              "feed": JsValue.toUnknown(feed.url),
+              "context": JsValue.toUnknown(props.metricContext),
             },
           )
         | _ =>
@@ -136,7 +136,7 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
         PostUi.metric(
           ax,
           prefs.hideAllFeeds ? "liveEvents:hideAllFeedBanners" : "liveEvents:unhideAllFeedBanners",
-          dict{"context": Bindings.JsValue.toUnknown(props.metricContext)},
+          dict{"context": JsValue.toUnknown(props.metricContext)},
         )
       | _ => ()
       }

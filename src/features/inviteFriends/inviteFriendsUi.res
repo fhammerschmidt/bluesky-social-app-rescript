@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type storage
 @module("#/storage") external device: storage = "device"
