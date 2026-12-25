@@ -32,7 +32,3 @@ module HeaderModeProvider = {
   @module("#/view/com/util/MainScrollProvider")
   external make: React.component<props> = "HomeHeaderModeProvider"
 }
-
-// The original screen forwards all navigator props to the ready component.
-@module("./HomeScreenReady")
-external ready: React.component<dict<unknown>> = "HomeScreenReady"

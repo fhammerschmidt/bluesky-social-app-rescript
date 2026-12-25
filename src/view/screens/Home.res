@@ -82,7 +82,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
     <LayoutHeaderUi.Screen testID="HomeScreen" noInsetTop={isNative}>
       <HomeScreenUi.HeaderModeProvider>
         {React.jsx(
-          HomeScreenUi.ready,
+          HomeScreenReady.make,
           dict{
             ...Bindings.JsObject.omitOwnEnumerable(props, []),
             "preferences": Bindings.JsValue.toUnknown(preferences),

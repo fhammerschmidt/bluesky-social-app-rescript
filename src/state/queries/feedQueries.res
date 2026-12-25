@@ -233,7 +233,13 @@ let usePopularFeedsSearch = (props: popularSearch) => {
 }
 
 // The original pinned and saved feed entries retain open SDK records.
-type savedFeedSourceInfo
+type savedFeedSourceInfo = {
+  displayName: string,
+  uri: string,
+  feedDescriptor: string,
+  savedFeed: RescriptAtproto.SavedFeed.t,
+}
+
 external sourceFields: FeedSourceInfo.t => dict<unknown> = "%identity"
 external pinnedSourceFromFields: dict<unknown> => savedFeedSourceInfo = "%identity"
 
