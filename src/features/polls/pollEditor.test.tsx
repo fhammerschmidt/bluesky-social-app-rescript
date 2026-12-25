@@ -117,8 +117,8 @@ jest.mock('react-native', () =>
     },
   ),
 )
-jest.mock('#/components/DraggableList', () => ({
-  SortableList: (props: SortableProps) => {
+jest.mock('#/components/DraggableList', () => {
+  const make = (props: SortableProps) => {
     mockSortable(props)
     return (
       <MockView>
@@ -129,8 +129,9 @@ jest.mock('#/components/DraggableList', () => ({
         ))}
       </MockView>
     )
-  },
-}))
+  }
+  return {make, SortableList: make}
+})
 jest.mock('#/components/forms/TextField', () => ({
   Root: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Input: (props: InputProps) => {

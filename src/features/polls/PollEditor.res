@@ -438,7 +438,7 @@ let \"PollEditor" = React.component((
             </React.Fragment>
           )
           ->React.array
-        : <PollEditorUi.SortableList
+        : <DraggableList
             data=poll.options
             keyExtractor={option => option.id}
             itemHeight=rowHeight

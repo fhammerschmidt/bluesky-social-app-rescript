@@ -84,6 +84,43 @@ type layoutMode =
       setIsDragging: bool => unit,
     })
 
+type sortableRowsProps = {
+  pinnedFeeds: array<SavedFeed.t>,
+  unpinnedFeeds: array<SavedFeed.t>,
+  currentFeeds: array<SavedFeed.t>,
+  setCurrentFeeds: Bindings.ReactState.ArrayUpdate.update<SavedFeed.t> => unit,
+  scrollRef: SavedFeedsScreenUi.scrollRef,
+  scrollOffset: Bindings.Reanimated.sharedValue<float>,
+  setIsDragging: bool => unit,
+}
+
+// Keep gesture-facing callbacks stable independently of scroll-enabled updates.
+let \"SavedFeedsSortableRows" = React.component(@directive("'use memo'") (
+  {
+    pinnedFeeds,
+    unpinnedFeeds,
+    currentFeeds,
+    setCurrentFeeds,
+    scrollRef,
+    scrollOffset,
+    setIsDragging,
+  }: sortableRowsProps,
+) =>
+  <DraggableList
+    data=pinnedFeeds
+    keyExtractor=feedKey
+    itemHeight=68.
+    scrollRef
+    scrollOffset
+    onDragStart={() => setIsDragging(true)}
+    onDragEnd={() => setIsDragging(false)}
+    onReorder={reordered =>
+      setCurrentFeeds(Bindings.ReactState.ArrayUpdate.Set(combine(reordered, unpinnedFeeds)))}
+    renderItem={(feed, dragHandle) =>
+      <SavedFeedRows.Pinned feed currentFeeds setCurrentFeeds dragHandle />}
+  />
+)
+
 type sharedProps = {header: headerControls, draftView: draftView, mode: layoutMode}
 
 let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProps) => {
@@ -176,19 +213,18 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
         ),
       )
     | Sortable({scrollRef, scrollOffset, setIsDragging}) =>
-      <SavedFeedsScreenUi.SortableList
-        data=pinnedFeeds
-        keyExtractor=feedKey
-        itemHeight=68.
-        scrollRef
-        scrollOffset
-        onDragStart={() => setIsDragging(true)}
-        onDragEnd={() => setIsDragging(false)}
-        onReorder={reordered =>
-          setCurrentFeeds(Bindings.ReactState.ArrayUpdate.Set(combine(reordered, unpinnedFeeds)))}
-        renderItem={(feed, dragHandle) =>
-          <SavedFeedRows.Pinned feed currentFeeds setCurrentFeeds dragHandle />}
-      />
+      React.jsx(
+        \"SavedFeedsSortableRows",
+        {
+          pinnedFeeds,
+          unpinnedFeeds,
+          currentFeeds,
+          setCurrentFeeds,
+          scrollRef,
+          scrollOffset,
+          setIsDragging,
+        },
+      )
     }
   }
   let unpinnedRows = if Array.length(unpinnedFeeds) == 0 {
