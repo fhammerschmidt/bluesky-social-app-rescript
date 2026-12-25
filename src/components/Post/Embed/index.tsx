@@ -11,7 +11,7 @@ import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {getEmbedCreator} from '#/lib/at-card'
+import {getEmbedCreator} from '#/lib/atCardCreator'
 import {makeProfileLink} from '#/lib/routes/links'
 import {getChatInviteCodeFromUrl} from '#/lib/strings/urlHelpers'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'

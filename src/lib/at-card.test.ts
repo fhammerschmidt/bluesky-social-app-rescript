@@ -2,7 +2,7 @@ import {type UriString} from '@atproto/syntax'
 
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {getEmbedCreator, withCreator} from './at-card'
+import {getEmbedCreator, withCreator} from './atCardCreator'
 
 const uri = 'https://example.attie.site/' as UriString
 const did = 'did:plc:4hodhjl2kposuchzvpiviwps'
@@ -67,3 +67,31 @@ it.each([undefined, 'not-a-did', 'at://did:plc:abc'])(
     expect(withCreator(external, creator)).not.toHaveProperty('creator')
   },
 )
+
+it('preserves invalid attribution reference and valid copy with enumerable symbol fields', () => {
+  const token = Symbol('extension')
+  const original = {...external, [token]: {opaque: true}}
+  expect(withCreator(original, 'not-a-did')).toBe(original)
+  const updated = withCreator(original, did)
+  expect(updated).not.toBe(original)
+  expect((updated as typeof original)[token]).toBe(original[token])
+  expect(updated.creator).toBe(did)
+  expect(original).not.toHaveProperty('creator')
+})
+it('reads validated raw creator twice with the exact native property behavior', () => {
+  let reads = 0
+  const record = {
+    embed: {
+      $type: 'app.bsky.embed.external',
+      external: {
+        uri,
+        get creator() {
+          reads++
+          return reads === 1 ? did : undefined
+        },
+      },
+    },
+  }
+  expect(getEmbedCreator(record, uri)).toBeUndefined()
+  expect(reads).toBe(2)
+})

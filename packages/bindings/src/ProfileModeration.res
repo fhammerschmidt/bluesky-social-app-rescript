@@ -103,3 +103,9 @@ external moderateUserListOptional: (
 ) => decision = "moderateUserList"
 
 @get external listItemSubjectProfile: RescriptAtproto.Graph.listItemView => view = "subject"
+
+@module("@bsky/sdk/moderation") @scope("ModerationDecision") @variadic
+external merge: array<option<decision>> => decision = "merge"
+
+@module("@bsky/sdk/moderation") @variadic
+external mergeUi: array<option<ui>> => ui = "mergeModUIResults"

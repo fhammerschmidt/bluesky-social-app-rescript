@@ -3,7 +3,7 @@ import {isValidDid, parseAtUriString} from '@atproto/syntax'
 import {
   ATMOSPHERE_CONTENT_COLLECTIONS,
   type AtmosphereContent,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
 import {type AtmosphereContentMetricContext} from './types'
 
 /**

@@ -32,7 +32,7 @@ jest.mock('#/state/preferences/moderation-opts', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: undefined}),
 }))
-jest.mock('#/components/atmosphere/moderation', () => ({
+jest.mock('#/components/atmosphere/atmosphereModeration', () => ({
   isActorHidden: () => false,
 }))
 jest.mock('#/components/atmosphere/LikeButton/useAtmosphereLike', () => ({

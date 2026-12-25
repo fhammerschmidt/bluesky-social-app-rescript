@@ -111,7 +111,7 @@ jest.mock('./PostPlaceholder', () => {
   return {PostPlaceholder: Text}
 })
 // Unrelated embed types and post chrome aren't exercised here.
-jest.mock('#/lib/at-card', () => ({getEmbedCreator: () => undefined}))
+jest.mock('#/lib/atCardCreator', () => ({getEmbedCreator: () => undefined}))
 jest.mock('#/lib/routes/links', () => ({}))
 jest.mock('#/state/queries/profile', () => ({}))
 jest.mock('#/state/session', () => ({}))

@@ -10,7 +10,7 @@ import {AtmosphereGlowBackground} from '#/components/atmosphere/AtmosphereBackgr
 import {
   getAssociatedProfile,
   getGalleryImages,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
 import {BlogPostButton} from '#/components/atmosphere/dialogs/BlogPostButton'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {getAtmosphereProvider} from '#/components/atmosphere/providers'

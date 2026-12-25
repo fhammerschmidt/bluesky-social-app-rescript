@@ -19,7 +19,7 @@ import {
   type ActivityGroupItem,
   toActivityRows,
 } from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 
 type View = Parameters<typeof actorGroup>[0]['view']
 
