@@ -17,7 +17,7 @@ let \"OTPInput" = React.component((
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let innerRef = React.useRef(Nullable.null)
-  let {state: focused, onIn: onFocus, onOut: onBlur} = GroupChatJoinUi.useInteractionState()
+  let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
   let (selection, setSelection) = Bindings.NativeTextInput.NumericCode.useSelectionState({
     start: 0.,
     end: 0.,

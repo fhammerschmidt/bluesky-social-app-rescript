@@ -149,7 +149,11 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
       Join.toast(errorMessage)
     },
   })
-  let {state: interacted, onIn: onInteract, onOut: onInteractOut} = Join.useInteractionState()
+  let {
+    state: interacted,
+    onIn: onInteract,
+    onOut: onInteractOut,
+  } = UseInteractionState.useInteractionState()
   switch (data, moderationOpts) {
   | (Nullable.Value(data), Nullable.Value(moderationOpts)) if !isLoading =>
     if JsValue.isTruthy(error) {
