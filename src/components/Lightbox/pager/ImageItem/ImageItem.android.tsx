@@ -35,7 +35,7 @@ import {
   prependTransform,
   readTransform,
   type TransformMatrix,
-} from '../transforms'
+} from '../lightboxTransforms'
 
 const MIN_SCREEN_ZOOM = 2
 const MAX_ORIGINAL_IMAGE_ZOOM = 2
