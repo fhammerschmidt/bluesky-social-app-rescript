@@ -1,8 +1,5 @@
 module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
-module U = RescriptUi
-module Ui = SettingsRootUi
-module S = SettingsList
 module Profile = Bindings.ProfileModeration
 
 let avatarKind = profile =>
@@ -15,7 +12,7 @@ module ProfilePreview = {
   type props = {profile: Profile.view}
 
   let make = React.component(({profile}: props) => {
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     let {gtMobile} = VerificationUi.useBreakpoints()
     let shadow = ProfileCardUi.useProfileShadow(profile)
     let moderationOpts = ListQueryContext.useModerationOpts()
@@ -31,7 +28,7 @@ module ProfilePreview = {
         Nullable.make(Profile.ui(moderation, "displayName")),
       )
       <>
-        <Ui.Avatar
+        <SettingsRootUi.Avatar
           size=80.
           avatar={Profile.avatar(shadow)}
           moderation={Profile.ui(moderation, "avatar")}
@@ -39,27 +36,38 @@ module ProfilePreview = {
           live
         />
         <Bindings.NativeView
-          style={Style.Array([U.flexRow, U.gapXs, U.alignCenter, U.justifyCenter, U.wFull, U.ptSm])}
+          style={Style.Array([
+            RescriptUi.flexRow,
+            RescriptUi.gapXs,
+            RescriptUi.alignCenter,
+            RescriptUi.justifyCenter,
+            RescriptUi.wFull,
+            RescriptUi.ptSm,
+          ])}
         >
-          <U.Text
+          <RescriptUi.Text
             emoji=true
             testID="profileHeaderDisplayName"
             numberOfLines=1.
             style={Style.Array([
               Style.Object(t.atoms.text),
-              gtMobile ? Ui.text4xl : Ui.text3xl,
-              U.fontBold,
+              gtMobile ? SettingsRootUi.text4xl : SettingsRootUi.text3xl,
+              RescriptUi.fontBold,
             ])}
           >
             {React.string(displayName)}
-          </U.Text>
+          </RescriptUi.Text>
           <ProfileBadges profile=shadow size=#xl interactive=true />
         </Bindings.NativeView>
-        <U.Text
-          style={Style.Array([U.textMd, U.leadingSnug, Style.Object(t.atoms.text_contrast_medium)])}
+        <RescriptUi.Text
+          style={Style.Array([
+            RescriptUi.textMd,
+            RescriptUi.leadingSnug,
+            Style.Object(t.atoms.text_contrast_medium),
+          ])}
         >
           {React.string(Handles.sanitizeHandle(Profile.handle(profile), Some("@"), None))}
-        </U.Text>
+        </RescriptUi.Text>
       </>
     | _ => React.null
     }
@@ -71,18 +79,20 @@ module AddAccountRow = {
 
   let make = React.component((_props: props) => {
     let {translate: l} = Lingui.useLingui()
-    let {setShowLoggedOut} = Ui.useLoggedOutViewControls()
-    let closeEverything = Ui.useCloseAllActiveElements()
-    <S.PressableItemComponent
+    let {setShowLoggedOut} = SettingsRootUi.useLoggedOutViewControls()
+    let closeEverything = SettingsRootUi.useCloseAllActiveElements()
+    <SettingsList.PressableItemComponent
       onPress={() => {
         setShowLoggedOut(true)
         closeEverything()
       }}
       label={l(Lingui.msgTag`Add another account`)}
     >
-      <S.ItemIconComponent icon=SvgIconPerson.\"PersonPlus_Stroke2_Corner2_Rounded" />
-      <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Add another account`)}</S.ItemTextComponent>
-    </S.PressableItemComponent>
+      <SettingsList.ItemIconComponent icon=SvgIconPerson.\"PersonPlus_Stroke2_Corner2_Rounded" />
+      <SettingsList.ItemTextComponent>
+        {Lingui.trans(Lingui.msgTag`Add another account`)}
+      </SettingsList.ItemTextComponent>
+    </SettingsList.PressableItemComponent>
   })
 }
 
@@ -96,13 +106,13 @@ module AccountRow = {
 
   let make = React.component(({profile, account, pendingDid, onPressSwitchAccount}: props) => {
     let {translate: l} = Lingui.useLingui()
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     let moderationOpts = ListQueryContext.useModerationOpts()
     let removePromptControl = DraftUi.usePromptControl()
-    let {removeAccount} = Ui.useSessionApi()
+    let {removeAccount} = SettingsRootUi.useSessionApi()
     let live = LiveNowState.useActorStatus(profile->Nullable.fromOption)->LiveStatusTypes.isActive
-    <Bindings.NativeView style={Style.Array([U.relative])}>
-      <S.PressableItemComponent
+    <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
+      <SettingsList.PressableItemComponent
         onPress={() =>
           if !Bindings.JsValue.isTruthy(pendingDid) {
             onPressSwitchAccount(account, #Settings)
@@ -112,7 +122,7 @@ module AccountRow = {
         {switch (moderationOpts, profile) {
         | (Nullable.Value(moderationOpts), Some(profile))
           if Bindings.JsValue.isTruthy(moderationOpts) && Bindings.JsValue.isTruthy(profile) =>
-          <Ui.Avatar
+          <SettingsRootUi.Avatar
             size=28.
             avatar={Profile.avatar(profile)}
             moderation={Profile.ui(Profile.moderate(profile, moderationOpts), "avatar")}
@@ -125,15 +135,17 @@ module AccountRow = {
             style={Style.Array([Style.Object(dict{"width": Bindings.JsValue.toUnknown(28)})])}
           />
         }}
-        <S.ItemTextComponent numberOfLines=1. style={Style.Array([Ui.pr2xl, U.leadingSnug])}>
-          {React.string(Handles.sanitizeHandle(Ui.handle(account), Some("@"), None))}
-        </S.ItemTextComponent>
+        <SettingsList.ItemTextComponent
+          numberOfLines=1. style={Style.Array([SettingsRootUi.pr2xl, RescriptUi.leadingSnug])}
+        >
+          {React.string(Handles.sanitizeHandle(SettingsRootUi.handle(account), Some("@"), None))}
+        </SettingsList.ItemTextComponent>
         {pendingDid == Nullable.make(account.did)
-          ? <S.ItemIconComponent icon=AccountDataDialogsUi.loaderIcon />
+          ? <SettingsList.ItemIconComponent icon=AccountDataDialogsUi.loaderIcon />
           : Bindings.ReactElements.falseNode}
-      </S.PressableItemComponent>
+      </SettingsList.PressableItemComponent>
       {!Bindings.JsValue.isTruthy(pendingDid)
-        ? <Ui.MenuRoot>
+        ? <SettingsRootUi.MenuRoot>
             <ConvoUi.Trigger label={l(Lingui.msgTag`Account options`)}>
               {({props, state}: DmEmojiUi.triggerChild) =>
                 React.jsx(
@@ -143,27 +155,27 @@ module AccountRow = {
                     "hitSlop": Bindings.JsValue.toUnknown(FindContactsSettingsUi.hitSlop10),
                     "style": Bindings.JsValue.toUnknown(
                       Style.Array([
-                        U.absolute,
+                        RescriptUi.absolute,
                         Style.Object(
                           dict{
                             "top": Bindings.JsValue.toUnknown(10),
-                            "right": Bindings.JsValue.toUnknown(Ui.spaceLg),
+                            "right": Bindings.JsValue.toUnknown(SettingsRootUi.spaceLg),
                           },
                         ),
-                        U.pXs,
-                        U.roundedFull,
+                        RescriptUi.pXs,
+                        RescriptUi.roundedFull,
                         state.hovered || state.pressed
                           ? Style.Object(t.atoms.bg_contrast_25)
                           : Style.False,
                       ]),
                     ),
                     "children": Bindings.JsValue.toUnknown(
-                      <Ui.Dots size=#md style={Style.Object(t.atoms.text)} />,
+                      <SettingsRootUi.Dots size=#md style={Style.Object(t.atoms.text)} />,
                     ),
                   },
                 )}
             </ConvoUi.Trigger>
-            <Ui.MenuOuter showCancel=true>
+            <SettingsRootUi.MenuOuter showCancel=true>
               <ConvoUi.Item
                 label={l(Lingui.msgTag`Remove account`)}
                 onPress={() => BadgeUi.openDialog(removePromptControl)}
@@ -171,15 +183,15 @@ module AccountRow = {
                 <ConvoUi.ItemText>{Lingui.trans(Lingui.msgTag`Remove account`)}</ConvoUi.ItemText>
                 <ConvoUi.ItemIcon icon=SvgIconPerson.\"PersonX_Stroke2_Corner0_Rounded" />
               </ConvoUi.Item>
-            </Ui.MenuOuter>
-          </Ui.MenuRoot>
+            </SettingsRootUi.MenuOuter>
+          </SettingsRootUi.MenuRoot>
         : Bindings.ReactElements.falseNode}
-      <Ui.PromptBasic
+      <SettingsRootUi.PromptBasic
         control=removePromptControl
         title={l(Lingui.msgTag`Remove from quick access?`)}
         description={l(
           Lingui.msgTag`This will remove @${Lingui.Text(
-            Ui.handle(account),
+            SettingsRootUi.handle(account),
           )} from the quick access list.`,
         )}
         onConfirm={() => {
@@ -203,16 +215,16 @@ module DevOptions = {
       InviteFriendsUi.device,
       ["policyUpdateDebugOverride"],
     )
-    let onboardingDispatch = Ui.useOnboardingDispatch()
+    let onboardingDispatch = SettingsRootUi.useOnboardingDispatch()
     let navigation = Bindings.ReactNavigation.useNavigation()
-    let {mutate: deleteChatDeclarationRecord} = Ui.useDeleteActorDeclaration()
+    let {mutate: deleteChatDeclarationRecord} = SettingsRootUi.useDeleteActorDeclaration()
     let {
       tryApplyUpdate,
       restoreDefaultChannel,
       isCurrentlyRunningPullRequestDeployment,
       currentChannel,
-    } = Ui.useApplyPullRequestOTAUpdate()
-    let (actyNotifNudged, setActyNotifNudged) = Ui.useActivitySubscriptionsNudged()
+    } = SettingsRootUi.useApplyPullRequestOTAUpdate()
+    let (actyNotifNudged, setActyNotifNudged) = SettingsRootUi.useActivitySubscriptionsNudged()
     let growthbookControl = BadgeUi.useDialogControl()
     let resetOnboarding = () => {
       Bindings.ReactNavigation.dispatch(
@@ -226,7 +238,7 @@ module DevOptions = {
       FindContactsSettingsUi.showToast(l(Lingui.msgTag`Onboarding reset`))
     }
     let clearAllStorage = async () => {
-      await Ui.clearStorage()
+      await SettingsRootUi.clearStorage()
       FindContactsSettingsUi.showToast(
         l(Lingui.msgTag`Storage cleared, you need to restart the app now.`),
       )
@@ -234,10 +246,10 @@ module DevOptions = {
     let onPressUnsnoozeReminder = () => {
       let lastEmailConfirm = Date.make()
       Date.setDate(lastEmailConfirm, Date.getDate(lastEmailConfirm) - 3)->ignore
-      Ui.writeReminders(
+      SettingsRootUi.writeReminders(
         #reminders,
         dict{
-          ...Ui.getReminders(#reminders),
+          ...SettingsRootUi.getReminders(#reminders),
           "lastEmailConfirm": Bindings.JsValue.toUnknown(Date.toISOString(lastEmailConfirm)),
         },
       )->ignore
@@ -262,120 +274,137 @@ module DevOptions = {
           : Some("pull-request-"),
       )
     <>
-      <S.PressableItemComponent
+      <SettingsList.PressableItemComponent
         onPress={() => Bindings.ReactNavigation.navigate(navigation, "Log")}
         label={l(Lingui.msgTag`Open system log`)}
       >
-        <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`System log`)}</S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <S.PressableItemComponent
+        <SettingsList.ItemTextComponent>
+          {Lingui.trans(Lingui.msgTag`System log`)}
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsList.PressableItemComponent
         onPress={() => BadgeUi.openDialog(growthbookControl)}
         label={l(Lingui.msgTag`View GrowthBook information`)}
       >
-        <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`GrowthBook`)}</S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <Ui.GrowthbookDialog control=growthbookControl />
-      <S.PressableItemComponent
+        <SettingsList.ItemTextComponent>
+          {Lingui.trans(Lingui.msgTag`GrowthBook`)}
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsRootUi.GrowthbookDialog control=growthbookControl />
+      <SettingsList.PressableItemComponent
         onPress={() => Bindings.ReactNavigation.navigate(navigation, "Debug")}
         label={l(Lingui.msgTag`Open storybook page`)}
       >
-        <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Storybook`)}</S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <S.PressableItemComponent
+        <SettingsList.ItemTextComponent>
+          {Lingui.trans(Lingui.msgTag`Storybook`)}
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsList.PressableItemComponent
         onPress={() => Bindings.ReactNavigation.navigate(navigation, "DebugMod")}
         label={l(Lingui.msgTag`Open moderation debug page`)}
       >
-        <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Debug Moderation`)}</S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <S.PressableItemComponent
+        <SettingsList.ItemTextComponent>
+          {Lingui.trans(Lingui.msgTag`Debug Moderation`)}
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsList.PressableItemComponent
         onPress={() => deleteChatDeclarationRecord()}
         label={l(Lingui.msgTag`Delete chat declaration record`)}
       >
-        <S.ItemTextComponent>
+        <SettingsList.ItemTextComponent>
           {Lingui.trans(Lingui.msgTag`Delete chat declaration record`)}
-        </S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <S.PressableItemComponent
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsList.PressableItemComponent
         onPress={() => resetOnboarding()} label={l(Lingui.msgTag`Reset onboarding state`)}
       >
-        <S.ItemTextComponent>
+        <SettingsList.ItemTextComponent>
           {Lingui.trans(Lingui.msgTag`Reset onboarding state`)}
-        </S.ItemTextComponent>
-      </S.PressableItemComponent>
-      <S.PressableItemComponent
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      <SettingsList.PressableItemComponent
         onPress=onPressUnsnoozeReminder label={l(Lingui.msgTag`Unsnooze email reminder`)}
       >
-        <S.ItemTextComponent>
+        <SettingsList.ItemTextComponent>
           {Lingui.trans(Lingui.msgTag`Unsnooze email reminder`)}
-        </S.ItemTextComponent>
-      </S.PressableItemComponent>
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
       {actyNotifNudged
-        ? <S.PressableItemComponent
+        ? <SettingsList.PressableItemComponent
             onPress={() => setActyNotifNudged(false)}
             label={l(Lingui.msgTag`Reset activity subscription nudge`)}
           >
-            <S.ItemTextComponent>
+            <SettingsList.ItemTextComponent>
               {Lingui.trans(Lingui.msgTag`Reset activity subscription nudge`)}
-            </S.ItemTextComponent>
-          </S.PressableItemComponent>
+            </SettingsList.ItemTextComponent>
+          </SettingsList.PressableItemComponent>
         : Bindings.ReactElements.falseNode}
-      <S.PressableItemComponent
+      <SettingsList.PressableItemComponent
         onPress={() => clearAllStorage()->ignore} label={l(Lingui.msgTag`Clear all storage data`)}
       >
-        <S.ItemTextComponent>
+        <SettingsList.ItemTextComponent>
           {Lingui.trans(Lingui.msgTag`Clear all storage data (restart after this)`)}
-        </S.ItemTextComponent>
-      </S.PressableItemComponent>
-      {Ui.isIOS
-        ? <S.PressableItemComponent
+        </SettingsList.ItemTextComponent>
+      </SettingsList.PressableItemComponent>
+      {SettingsRootUi.isIOS
+        ? <SettingsList.PressableItemComponent
             onPress=onPressApplyOta label={l(Lingui.msgTag`Apply Pull Request`)}
           >
-            <S.ItemTextComponent>
+            <SettingsList.ItemTextComponent>
               {Lingui.trans(Lingui.msgTag`Apply Pull Request`)}
-            </S.ItemTextComponent>
-          </S.PressableItemComponent>
+            </SettingsList.ItemTextComponent>
+          </SettingsList.PressableItemComponent>
         : React.null}
       {ContactDiscoveryUi.isNative &&
       Bindings.JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
-        ? <S.PressableItemComponent
+        ? <SettingsList.PressableItemComponent
             onPress={() => restoreDefaultChannel()->ignore}
             label={l(Lingui.msgTag`Unapply Pull Request`)}
           >
-            <S.ItemTextComponent>
+            <SettingsList.ItemTextComponent>
               {Lingui.trans(Lingui.optionalTextMsgTag`Unapply Pull Request ${currentChannel}`)}
-            </S.ItemTextComponent>
-          </S.PressableItemComponent>
+            </SettingsList.ItemTextComponent>
+          </SettingsList.PressableItemComponent>
         : React.null}
-      <S.DividerComponent />
-      <Bindings.NativeView style={Style.Array([Ui.pXl, U.gapMd])}>
-        <U.Text style={Style.Array([U.textLg, U.fontSemiBold])}>
+      <SettingsList.DividerComponent />
+      <Bindings.NativeView style={Style.Array([SettingsRootUi.pXl, RescriptUi.gapMd])}>
+        <RescriptUi.Text style={Style.Array([RescriptUi.textLg, RescriptUi.fontSemiBold])}>
           {React.string("PolicyUpdate202508 Debug")}
-        </U.Text>
+        </RescriptUi.Text>
         <Bindings.NativeView
-          style={Style.Array([U.flexRow, U.alignCenter, U.justifyBetween, U.gapMd])}
+          style={Style.Array([
+            RescriptUi.flexRow,
+            RescriptUi.alignCenter,
+            RescriptUi.justifyBetween,
+            RescriptUi.gapMd,
+          ])}
         >
-          <Ui.Button
+          <SettingsRootUi.Button
             onPress={() => setOverride(Some(!Bindings.JsValue.isTruthy(override)))}
             label="Toggle"
             color={Bindings.JsValue.isTruthy(override) ? #primary : #secondary}
             size=#small
-            style={Style.Array([U.flex1])}
+            style={Style.Array([RescriptUi.flex1])}
           >
             <BadgeUi.ButtonText>
               {React.string(
                 Bindings.JsValue.isTruthy(override) ? "Disable debug mode" : "Enable debug mode",
               )}
             </BadgeUi.ButtonText>
-          </Ui.Button>
-          <Ui.Button
+          </SettingsRootUi.Button>
+          <SettingsRootUi.Button
             onPress={() => {
-              Ui.deviceSet(InviteFriendsUi.device, [Ui.policyUpdateId], false)
+              SettingsRootUi.deviceSet(
+                InviteFriendsUi.device,
+                [SettingsRootUi.policyUpdateId],
+                false,
+              )
               RescriptAtproto.Client.call(
                 pdsClient,
                 Bindings.BskyPreferences.removeNuxs,
-                [Ui.policyUpdateId],
+                [SettingsRootUi.policyUpdateId],
               )->ignore
-              Ui.showInfo("Done", {kind: #info})
+              SettingsRootUi.showInfo("Done", {kind: #info})
             }}
             label="Reset policy update nux"
             color=#secondary
@@ -383,10 +412,10 @@ module DevOptions = {
             disabled={!Bindings.JsValue.isTruthy(override)}
           >
             <BadgeUi.ButtonText>{React.string("Reset state")}</BadgeUi.ButtonText>
-          </Ui.Button>
+          </SettingsRootUi.Button>
         </Bindings.NativeView>
       </Bindings.NativeView>
-      <S.DividerComponent />
+      <SettingsList.DividerComponent />
     </>
   })
 }
@@ -400,22 +429,24 @@ let \"SettingsScreen" = React.component((_props: props) => {
   let unreadCount =
     unreadCountQuery.data
     ->Nullable.toOption
-    ->Option.flatMap(data => Ui.unreadTotal(data.unreadCounts))
+    ->Option.flatMap(data => SettingsRootUi.unreadTotal(data.unreadCounts))
     ->Option.getOr(0.)
   let reducedMotion = Bindings.Reanimated.useReducedMotion()
-  let {logoutEveryAccount} = Ui.useSessionApi()
-  let {accounts, currentAccount} = Ui.useSession()
+  let {logoutEveryAccount} = SettingsRootUi.useSessionApi()
+  let {accounts, currentAccount} = SettingsRootUi.useSession()
   let switchAccountControl = BadgeUi.useDialogControl()
   let signOutPromptControl = DraftUi.usePromptControl()
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
-  let {data: profile} = Ui.useProfileQuery({did: currentDid})
-  let {data: otherProfiles} = Ui.useProfilesQuery({
-    handles: accounts->Array.filter(acc => Some(acc.did) != currentDid)->Array.map(Ui.handle),
+  let {data: profile} = SettingsRootUi.useProfileQuery({did: currentDid})
+  let {data: otherProfiles} = SettingsRootUi.useProfilesQuery({
+    handles: accounts
+    ->Array.filter(acc => Some(acc.did) != currentDid)
+    ->Array.map(SettingsRootUi.handle),
   })
-  let {pendingDid, onPressSwitchAccount} = Ui.useAccountSwitcher()
+  let {pendingDid, onPressSwitchAccount} = SettingsRootUi.useAccountSwitcher()
   let (showAccounts, setShowAccounts) = Bindings.ReactState.BoolUpdate.useState(false)
   let (showDevOptions, setShowDevOptions) = Bindings.ReactState.BoolUpdate.useState(false)
-  let findContactsEnabled = Ui.useContactsEnabled()
+  let findContactsEnabled = SettingsRootUi.useContactsEnabled()
   let animate = () =>
     if !reducedMotion {
       Bindings.NativeApi.LayoutAnimation.configureNext(
@@ -433,16 +464,18 @@ let \"SettingsScreen" = React.component((_props: props) => {
       <SettingsScreenUi.HeaderSlot />
     </SettingsScreenUi.HeaderOuter>
     <SettingsScreenUi.Content>
-      <S.ContainerComponent>
-        <Ui.AgeNotice style={Style.Array([U.pxLg, Ui.ptXs, Ui.pbXl])} />
+      <SettingsList.ContainerComponent>
+        <SettingsRootUi.AgeNotice
+          style={Style.Array([RescriptUi.pxLg, SettingsRootUi.ptXs, SettingsRootUi.pbXl])}
+        />
         <Bindings.NativeView
           style={Style.Array([
-            U.pxXl,
-            U.ptMd,
-            U.pbMd,
-            U.wFull,
-            U.gap2xs,
-            U.alignCenter,
+            RescriptUi.pxXl,
+            RescriptUi.ptMd,
+            RescriptUi.pbMd,
+            RescriptUi.wFull,
+            RescriptUi.gap2xs,
+            RescriptUi.alignCenter,
             Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(160)}),
           ])}
         >
@@ -454,7 +487,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
         </Bindings.NativeView>
         {accounts->Array.length > 1
           ? <>
-              <S.PressableItemComponent
+              <SettingsList.PressableItemComponent
                 label={l(Lingui.msgTag`Switch account`)}
                 accessibilityHint={l(Lingui.msgTag`Shows other accounts you can switch to`)}
                 onPress={() => {
@@ -462,24 +495,26 @@ let \"SettingsScreen" = React.component((_props: props) => {
                   setShowAccounts(Modify(s => !s))
                 }}
               >
-                <S.ItemIconComponent icon=SvgIconPerson.\"PersonGroup_Stroke2_Corner2_Rounded" />
-                <S.ItemTextComponent>
+                <SettingsList.ItemIconComponent
+                  icon=SvgIconPerson.\"PersonGroup_Stroke2_Corner2_Rounded"
+                />
+                <SettingsList.ItemTextComponent>
                   {Lingui.trans(Lingui.msgTag`Switch account`)}
-                </S.ItemTextComponent>
+                </SettingsList.ItemTextComponent>
                 {showAccounts
-                  ? <S.ItemIconComponent
+                  ? <SettingsList.ItemIconComponent
                       icon=SvgIconChevron.\"ChevronTop_Stroke2_Corner0_Rounded" size=#md
                     />
-                  : <Ui.AvatarStack
+                  : <SettingsRootUi.AvatarStack
                       profiles={accounts
                       ->Array.map(acc => acc.did)
                       ->Array.filter(did => Some(did) != currentDid)
                       ->Array.slice(~start=0, ~end=5)}
                     />}
-              </S.PressableItemComponent>
+              </SettingsList.PressableItemComponent>
               {showAccounts
                 ? <>
-                    <S.DividerComponent />
+                    <SettingsList.DividerComponent />
                     {accounts
                     ->Array.filter(acc => Some(acc.did) != currentDid)
                     ->Array.map(account =>
@@ -503,22 +538,26 @@ let \"SettingsScreen" = React.component((_props: props) => {
                 : Bindings.ReactElements.falseNode}
             </>
           : <AddAccountRow />}
-        <S.DividerComponent />
-        <S.LinkItemComponent to={S.Path("/settings/account")} label={l(Lingui.msgTag`Account`)}>
-          <S.ItemIconComponent icon=SvgIconPerson.\"Person_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Account`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/settings/privacy-and-security")}
+        <SettingsList.DividerComponent />
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/account")} label={l(Lingui.msgTag`Account`)}
+        >
+          <SettingsList.ItemIconComponent icon=SvgIconPerson.\"Person_Stroke2_Corner2_Rounded" />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Account`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/privacy-and-security")}
           label={l(Lingui.msgTag`Privacy and security`)}
         >
-          <S.ItemIconComponent icon=SvgIconLock.\"Lock_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>
+          <SettingsList.ItemIconComponent icon=SvgIconLock.\"Lock_Stroke2_Corner2_Rounded" />
+          <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msgTag`Privacy and security`)}
-          </S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/moderation")}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/moderation")}
           label={l(Lingui.msgTag`Moderation tools`)}
           accessibilityHint=?{unreadCount > 0.
             ? Some(
@@ -526,103 +565,141 @@ let \"SettingsScreen" = React.component((_props: props) => {
               )
             : None}
         >
-          <S.ItemIconComponent
+          <SettingsList.ItemIconComponent
             icon=SvgIconRaisingHand.\"RaisingHand4Finger_Stroke2_Corner2_Rounded"
           />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Moderation tools`)}</S.ItemTextComponent>
-          <S.BadgeCountComponent count=unreadCount />
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/settings/notifications")} label={l(Lingui.msgTag`Notifications`)}
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Moderation tools`)}
+          </SettingsList.ItemTextComponent>
+          <SettingsList.BadgeCountComponent count=unreadCount />
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/notifications")} label={l(Lingui.msgTag`Notifications`)}
         >
-          <S.ItemIconComponent icon=SvgIconBell.\"Bell_Stroke2_Corner0_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Notifications`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/settings/content-and-media")} label={l(Lingui.msgTag`Content and media`)}
+          <SettingsList.ItemIconComponent icon=SvgIconBell.\"Bell_Stroke2_Corner0_Rounded" />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Notifications`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/content-and-media")}
+          label={l(Lingui.msgTag`Content and media`)}
         >
-          <S.ItemIconComponent icon=SvgIconWindow.\"Window_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>
+          <SettingsList.ItemIconComponent icon=SvgIconWindow.\"Window_Stroke2_Corner2_Rounded" />
+          <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msgTag`Content and media`)}
-          </S.ItemTextComponent>
-        </S.LinkItemComponent>
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
         {ContactDiscoveryUi.isNative &&
         findContactsEnabled &&
-        !Ui.enabledFeature(Ui.features(ax), Ui.disableContacts(Ui.features(ax)))
-          ? <S.LinkItemComponent
-              to={S.Path("/settings/find-contacts")}
+        !SettingsRootUi.enabledFeature(
+          SettingsRootUi.features(ax),
+          SettingsRootUi.disableContacts(SettingsRootUi.features(ax)),
+        )
+          ? <SettingsList.LinkItemComponent
+              to={SettingsList.Path("/settings/find-contacts")}
               label={l(Lingui.msgTag`Find and invite friends`)}
             >
-              <S.ItemIconComponent icon=SvgIconContacts.\"Contacts_Stroke2_Corner2_Rounded" />
-              <S.ItemTextComponent>
+              <SettingsList.ItemIconComponent
+                icon=SvgIconContacts.\"Contacts_Stroke2_Corner2_Rounded"
+              />
+              <SettingsList.ItemTextComponent>
                 {Lingui.trans(Lingui.msgTag`Find and invite friends`)}
-              </S.ItemTextComponent>
-            </S.LinkItemComponent>
+              </SettingsList.ItemTextComponent>
+            </SettingsList.LinkItemComponent>
           : Bindings.ReactElements.falseNode}
-        <S.LinkItemComponent
-          to={S.Path("/settings/appearance")} label={l(Lingui.msgTag`Appearance`)}
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/appearance")} label={l(Lingui.msgTag`Appearance`)}
         >
-          <S.ItemIconComponent icon=SvgIconPaintRoller.\"PaintRoller_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Appearance`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/settings/accessibility")} label={l(Lingui.msgTag`Accessibility`)}
+          <SettingsList.ItemIconComponent
+            icon=SvgIconPaintRoller.\"PaintRoller_Stroke2_Corner2_Rounded"
+          />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Appearance`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/accessibility")} label={l(Lingui.msgTag`Accessibility`)}
         >
-          <S.ItemIconComponent icon=SvgIconAccessibility.\"Accessibility_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Accessibility`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent to={S.Path("/settings/language")} label={l(Lingui.msgTag`Languages`)}>
-          <S.ItemIconComponent icon=SvgIconEarth.\"Earth_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Languages`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.LinkItemComponent
-          to={S.Path("/settings/beta-features")} label={l(Lingui.msgTag`Beta features`)}
+          <SettingsList.ItemIconComponent
+            icon=SvgIconAccessibility.\"Accessibility_Stroke2_Corner2_Rounded"
+          />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Accessibility`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/language")} label={l(Lingui.msgTag`Languages`)}
         >
-          <S.ItemIconComponent icon=SvgIconBeaker.\"Beaker_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Beta features`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.PressableItemComponent
-          onPress={() => Bindings.NativeApi.Linking.openURL(Ui.helpDeskUrl)->ignore}
+          <SettingsList.ItemIconComponent icon=SvgIconEarth.\"Earth_Stroke2_Corner2_Rounded" />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Languages`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/beta-features")} label={l(Lingui.msgTag`Beta features`)}
+        >
+          <SettingsList.ItemIconComponent icon=SvgIconBeaker.\"Beaker_Stroke2_Corner2_Rounded" />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Beta features`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.PressableItemComponent
+          onPress={() => Bindings.NativeApi.Linking.openURL(SettingsRootUi.helpDeskUrl)->ignore}
           label={l(Lingui.msgTag`Help`)}
           accessibilityHint={l(Lingui.msgTag`Opens helpdesk in browser`)}
         >
-          <S.ItemIconComponent icon=SvgIconCircle.\"CircleQuestion_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Help`)}</S.ItemTextComponent>
-          <S.ChevronComponent />
-        </S.PressableItemComponent>
-        <S.LinkItemComponent to={S.Path("/settings/about")} label={l(Lingui.msgTag`About`)}>
-          <S.ItemIconComponent icon=SvgIconBubble.\"BubbleInfo_Stroke2_Corner2_Rounded" />
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`About`)}</S.ItemTextComponent>
-        </S.LinkItemComponent>
-        <S.DividerComponent />
-        <S.PressableItemComponent
+          <SettingsList.ItemIconComponent
+            icon=SvgIconCircle.\"CircleQuestion_Stroke2_Corner2_Rounded"
+          />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Help`)}
+          </SettingsList.ItemTextComponent>
+          <SettingsList.ChevronComponent />
+        </SettingsList.PressableItemComponent>
+        <SettingsList.LinkItemComponent
+          to={SettingsList.Path("/settings/about")} label={l(Lingui.msgTag`About`)}
+        >
+          <SettingsList.ItemIconComponent
+            icon=SvgIconBubble.\"BubbleInfo_Stroke2_Corner2_Rounded"
+          />
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`About`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.LinkItemComponent>
+        <SettingsList.DividerComponent />
+        <SettingsList.PressableItemComponent
           destructive=true
           onPress={() => BadgeUi.openDialog(signOutPromptControl)}
           label={l(Lingui.msgTag`Sign out`)}
         >
-          <S.ItemTextComponent>{Lingui.trans(Lingui.msgTag`Sign out`)}</S.ItemTextComponent>
-        </S.PressableItemComponent>
-        {Ui.isInternal
+          <SettingsList.ItemTextComponent>
+            {Lingui.trans(Lingui.msgTag`Sign out`)}
+          </SettingsList.ItemTextComponent>
+        </SettingsList.PressableItemComponent>
+        {SettingsRootUi.isInternal
           ? <>
-              <S.DividerComponent />
-              <S.PressableItemComponent
+              <SettingsList.DividerComponent />
+              <SettingsList.PressableItemComponent
                 label={l(Lingui.msgTag`Developer options`)}
                 onPress={() => {
                   animate()
                   setShowDevOptions(Modify(d => !d))
                 }}
               >
-                <S.ItemIconComponent icon=SvgIconCode.\"CodeBrackets_Stroke2_Corner2_Rounded" />
-                <S.ItemTextComponent>
+                <SettingsList.ItemIconComponent
+                  icon=SvgIconCode.\"CodeBrackets_Stroke2_Corner2_Rounded"
+                />
+                <SettingsList.ItemTextComponent>
                   {Lingui.trans(Lingui.msgTag`Developer options`)}
-                </S.ItemTextComponent>
-              </S.PressableItemComponent>
+                </SettingsList.ItemTextComponent>
+              </SettingsList.PressableItemComponent>
               {showDevOptions ? <DevOptions /> : Bindings.ReactElements.falseNode}
             </>
           : Bindings.ReactElements.falseNode}
-      </S.ContainerComponent>
+      </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
-    <Ui.PromptBasic
+    <SettingsRootUi.PromptBasic
       control=signOutPromptControl
       title={l(Lingui.msgTag`Sign out?`)}
       description={l(Lingui.msgTag`You will be signed out of all your accounts.`)}
@@ -631,7 +708,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
       cancelButtonCta={l(Lingui.msgTag`Cancel`)}
       confirmButtonColor=#negative
     />
-    <Ui.SwitchAccountDialog control=switchAccountControl />
+    <SettingsRootUi.SwitchAccountDialog control=switchAccountControl />
   </SettingsScreenUi.Screen>
 })
 

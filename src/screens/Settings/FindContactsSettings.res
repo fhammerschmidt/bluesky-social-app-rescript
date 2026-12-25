@@ -1,11 +1,8 @@
 module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
-module U = RescriptUi
-module Ui = FindContactsSettingsUi
-module Q = Bindings.ReactQuery
+module Query = Bindings.ReactQuery
 module Profile = Bindings.ProfileModeration
 module Client = RescriptAtproto.Client
-module Analytics = PostUi
 
 let isFollowing = profile =>
   switch Profile.viewer(profile) {
@@ -15,13 +12,13 @@ let isFollowing = profile =>
 
 let followError = (l, err) => {
   if AccountSecurityUi.isNetworkError(err) {
-    Ui.showError(
+    FindContactsSettingsUi.showError(
       l(Lingui.msgTag`Could not follow all matches - please check your network connection.`),
       {kind: #error},
     )
   } else {
     AccountSecurityUi.logError("Failed to follow all matches", {safeMessage: err})
-    Ui.showError(
+    FindContactsSettingsUi.showError(
       l(
         Lingui.msgTag`Could not follow all matches. ${Lingui.Text(
           AccountSecurityUi.cleanError(err),
@@ -37,48 +34,52 @@ module Intro = {
 
   let make = React.component((_props: props) => {
     let gutter = InterestsSettingsUi.useGutters([#base])
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
-    let ax = Analytics.useAnalytics()
+    let ax = PostUi.useAnalytics()
     let inviteFriendsControl = BadgeUi.useDialogControl()
-    let {data: isAvailable, isSuccess} = Q.useQuery({
+    let {data: isAvailable, isSuccess} = Query.useQuery({
       queryKey: ["contacts-available"],
       queryFn: async () => await Bindings.ExpoContacts.isAvailableAsync(),
     })
-    <Ui.Content contentContainerStyle={Style.Array([gutter, U.gapLg])}>
+    <FindContactsSettingsUi.Content contentContainerStyle={Style.Array([gutter, RescriptUi.gapLg])}>
       <HeroImage />
-      <U.Text style={Style.Array([U.textXl, U.fontBold])}>
+      <RescriptUi.Text style={Style.Array([RescriptUi.textXl, RescriptUi.fontBold])}>
         {Lingui.trans(Lingui.msgTag`Find people you know`)}
-      </U.Text>
-      <U.Text
-        style={Style.Array([U.textMd, U.leadingSnug, Style.Object(t.atoms.text_contrast_medium)])}
+      </RescriptUi.Text>
+      <RescriptUi.Text
+        style={Style.Array([
+          RescriptUi.textMd,
+          RescriptUi.leadingSnug,
+          Style.Object(t.atoms.text_contrast_medium),
+        ])}
       >
         {Lingui.transWithComponents(
           Lingui.msgTag`Find your friends on Bluesky by verifying your phone number and matching with your contacts. We protect your information and you control what happens next. <0>Learn more</0>`,
           dict{
             "0": <ModerationDialogUi.InlineLinkText
-              to=Ui.announcement
+              to=FindContactsSettingsUi.announcement
               label={l(
                 Lingui.msg({
                   message: "Learn more about importing contacts",
                   context: "english-only-resource",
                 }),
               )}
-              style={Style.Array([U.textMd, U.leadingSnug])}
+              style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}
             />,
           },
         )}
-      </U.Text>
+      </RescriptUi.Text>
       {Bindings.JsValue.isTruthy(isAvailable)
-        ? <Ui.Link
+        ? <FindContactsSettingsUi.Link
             to={{screen: #FindContactsFlow}}
             label={l(Lingui.msgTag`Import contacts`)}
             size=#large
             color=#primary
-            style={Style.Array([U.flex1, U.justifyCenter])}
+            style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter])}
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Import contacts`)}</BadgeUi.ButtonText>
-          </Ui.Link>
+          </FindContactsSettingsUi.Link>
         : isSuccess
         ? <AppPasswordUi.ErrorAdmonition kind=#error>
           {Lingui.trans(
@@ -86,24 +87,24 @@ module Intro = {
           )}
         </AppPasswordUi.ErrorAdmonition>
         : Bindings.ReactElements.falseNode}
-      <Ui.Button
+      <FindContactsSettingsUi.Button
         label={l(Lingui.msgTag`Share my profile`)}
         size=#large
         color=#secondary
         onPress={() => {
-          Analytics.metric(
+          PostUi.metric(
             ax,
             "invite:dialog:open",
             dict{"logContext": Bindings.JsValue.toUnknown("FindContactsSettings")},
           )
           BadgeUi.openDialog(inviteFriendsControl)
         }}
-        style={Style.Array([U.flex1, U.justifyCenter])}
+        style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter])}
       >
         <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Share my profile`)}</BadgeUi.ButtonText>
-      </Ui.Button>
+      </FindContactsSettingsUi.Button>
       <InviteFriendsDialog control=inviteFriendsControl />
-    </Ui.Content>
+    </FindContactsSettingsUi.Content>
   })
 }
 
@@ -117,32 +118,32 @@ module MatchItem = {
   }
 
   let make = React.component(({profile, isFirst, isLast, moderationOpts, dismissMatch}: props) => {
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
-    let ax = Analytics.useAnalytics()
+    let ax = PostUi.useAnalytics()
     let shadow = ProfileCardUi.useProfileShadow(profile)
-    let radius = Bindings.JsValue.toUnknown(Ui.borderRadiusLg)
-    <Bindings.NativeView style={Style.Array([U.pxXl])}>
+    let radius = Bindings.JsValue.toUnknown(FindContactsSettingsUi.borderRadiusLg)
+    <Bindings.NativeView style={Style.Array([RescriptUi.pxXl])}>
       <Bindings.NativeView
         style={Style.Array([
-          U.pMd,
-          U.borderT,
-          Ui.borderX,
-          Style.Object(U.borderContrastHigh(t.atoms)),
+          RescriptUi.pMd,
+          RescriptUi.borderT,
+          FindContactsSettingsUi.borderX,
+          Style.Object(RescriptUi.borderContrastHigh(t.atoms)),
           isFirst
             ? Style.Array([
-                U.curveContinuous,
+                RescriptUi.curveContinuous,
                 Style.Object(dict{"borderTopLeftRadius": radius}),
                 Style.Object(dict{"borderTopRightRadius": radius}),
               ])
             : Style.False,
           isLast
             ? Style.Array([
-                U.borderB,
-                U.curveContinuous,
+                RescriptUi.borderB,
+                RescriptUi.curveContinuous,
                 Style.Object(dict{"borderBottomLeftRadius": radius}),
                 Style.Object(dict{"borderBottomRightRadius": radius}),
-                U.mbSm,
+                RescriptUi.mbSm,
               ])
             : Style.False,
         ])}
@@ -150,28 +151,28 @@ module MatchItem = {
         <ProfileCardUi.Header>
           <ProfileCardUi.Avatar profile moderationOpts />
           <ProfileCardUi.NameAndHandle profile moderationOpts />
-          <Ui.FollowButton
+          <FindContactsSettingsUi.FollowButton
             profile
             moderationOpts
             logContext=#FindContacts
-            onFollow={() => Analytics.metric(ax, "contacts:settings:follow", dict{})}
+            onFollow={() => PostUi.metric(ax, "contacts:settings:follow", dict{})}
           />
           {!isFollowing(shadow)
-            ? <Ui.Button
+            ? <FindContactsSettingsUi.Button
                 color=#secondary
                 variant=#ghost
                 label={l(Lingui.msgTag`Remove suggestion`)}
                 onPress={() => dismissMatch(Profile.did(profile))}
                 hoverStyle={Style.Array([
-                  U.bgTransparent,
+                  RescriptUi.bgTransparent,
                   Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}),
                 ])}
-                hitSlop={Ui.Button.Pixels(8.)}
+                hitSlop={FindContactsSettingsUi.Button.Pixels(8.)}
               >
                 <ModerationDialogUi.ButtonIcon
                   icon=SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"
                 />
-              </Ui.Button>
+              </FindContactsSettingsUi.Button>
             : Bindings.ReactElements.falseNode}
         </ProfileCardUi.Header>
       </Bindings.NativeView>
@@ -184,23 +185,23 @@ module StatusHeader = {
 
   let make = React.component(({numMatches, isPending, isAnyUnfollowed}: props) => {
     let {translate: l} = Lingui.useLingui()
-    let ax = Analytics.useAnalytics()
+    let ax = PostUi.useAnalytics()
     let pdsClient = ListQueryContext.usePdsClient()
     let client = ListQueryContext.useAppviewClient()
-    let queryClient = Q.useQueryClient()
+    let queryClient = Query.useQueryClient()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
     let {
       mutate: onFollowAll,
       isPending: isFollowingAll,
       isSuccess: hasFollowedAll,
-    } = Q.useActionWithSuccessAndError({
+    } = Query.useActionWithSuccessAndError({
       mutationFn: async () => {
         let didsToFollow = []
         let cursor = ref(None)
         while true {
           let page = await Client.call(
             client,
-            Ui.getMatchesMethod,
+            FindContactsSettingsUi.getMatchesMethod,
             {limit: 100, cursor: cursor.contents},
           )
           cursor := page.cursor
@@ -219,14 +220,21 @@ module StatusHeader = {
             break
           }
         }
-        Analytics.metric(
+        PostUi.metric(
           ax,
           "contacts:settings:followAll",
           dict{"followCount": Bindings.JsValue.toUnknown(didsToFollow->Array.length)},
         )
-        let uris = await Wait.wait(500., Ui.bulkWriteFollows(pdsClient, client, didsToFollow))
+        let uris = await Wait.wait(
+          500.,
+          FindContactsSettingsUi.bulkWriteFollows(pdsClient, client, didsToFollow),
+        )
         for did of didsToFollow {
-          Ui.updateProfileShadow(queryClient, did, {followingUri: uris->Map.get(did)})
+          FindContactsSettingsUi.updateProfileShadow(
+            queryClient,
+            did,
+            {followingUri: uris->Map.get(did)},
+          )
         }
       },
       onSuccess: _ =>
@@ -236,14 +244,27 @@ module StatusHeader = {
     if !(numMatches > 0) {
       React.null
     } else if isPending {
-      <Bindings.NativeView style={Style.Array([U.wFull, Ui.py3xl, U.alignCenter])}>
+      <Bindings.NativeView
+        style={Style.Array([
+          RescriptUi.wFull,
+          FindContactsSettingsUi.py3xl,
+          RescriptUi.alignCenter,
+        ])}
+      >
         <SettingsActivityUi.Loader size=#xl />
       </Bindings.NativeView>
     } else {
       <Bindings.NativeView
-        style={Style.Array([U.ptXl, U.pxXl, U.pbMd, U.flexRow, U.justifyBetween, U.alignCenter])}
+        style={Style.Array([
+          RescriptUi.ptXl,
+          RescriptUi.pxXl,
+          RescriptUi.pbMd,
+          RescriptUi.flexRow,
+          RescriptUi.justifyBetween,
+          RescriptUi.alignCenter,
+        ])}
       >
-        <U.Text style={Style.Array([U.textMd, U.fontSemiBold])}>
+        <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {Lingui.trans(
             Lingui.msg({
               message: Lingui.pluralText(
@@ -252,24 +273,24 @@ module StatusHeader = {
               ),
             }),
           )}
-        </U.Text>
+        </RescriptUi.Text>
         {isAnyUnfollowed
-          ? <Ui.Button
+          ? <FindContactsSettingsUi.Button
               label={l(Lingui.msgTag`Follow all`)}
               color=#primary
               size=#small
               variant=#ghost
               onPress={() => onFollowAll()}
               disabled={isFollowingAll || hasFollowedAll}
-              hitSlop={Ui.Button.Insets(Ui.hitSlop10)}
-              style={Style.Array([U.px0, U.py0, Ui.rounded0])}
+              hitSlop={FindContactsSettingsUi.Button.Insets(FindContactsSettingsUi.hitSlop10)}
+              style={Style.Array([RescriptUi.px0, RescriptUi.py0, FindContactsSettingsUi.rounded0])}
               hoverStyle={Style.Array([
-                U.bgTransparent,
+                RescriptUi.bgTransparent,
                 Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}),
               ])}
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Follow all`)}</BadgeUi.ButtonText>
-            </Ui.Button>
+            </FindContactsSettingsUi.Button>
           : Bindings.ReactElements.falseNode}
       </Bindings.NativeView>
     }
@@ -281,27 +302,27 @@ module StatusFooter = {
 
   let make = React.component(({syncedAt}: props) => {
     let {translate: l, i18n} = Lingui.useLingui()
-    let t = U.useTheme()
-    let ax = Analytics.useAnalytics()
+    let t = RescriptUi.useTheme()
+    let ax = PostUi.useAnalytics()
     let client = ListQueryContext.useAppviewClient()
-    let queryClient = Q.useQueryClient()
-    let {mutate: removeData, isPending} = Q.useActionMutation({
+    let queryClient = Query.useQueryClient()
+    let {mutate: removeData, isPending} = Query.useActionMutation({
       mutationFn: async () => {
-        await Client.call(client, Ui.removeDataMethod, dict{})
+        await Client.call(client, FindContactsSettingsUi.removeDataMethod, dict{})
         ()
       },
-      onMutate: () => Analytics.metric(ax, "contacts:settings:removeData", dict{}),
+      onMutate: () => PostUi.metric(ax, "contacts:settings:removeData", dict{}),
       onSuccess: _ => {
-        Ui.showToast(l(Lingui.msgTag`Contacts removed`))
-        Q.setQueryData(
+        FindContactsSettingsUi.showToast(l(Lingui.msgTag`Contacts removed`))
+        Query.setQueryData(
           queryClient,
-          Ui.findContactsStatusQueryKey,
-          ({syncStatus: Nullable.Undefined}: Ui.status),
+          FindContactsSettingsUi.findContactsStatusQueryKey,
+          ({syncStatus: Nullable.Undefined}: FindContactsSettingsUi.status),
         )->ignore
       },
       onError: err =>
         if AccountSecurityUi.isNetworkError(err) {
-          Ui.showError(
+          FindContactsSettingsUi.showError(
             l(
               Lingui.msgTag`Failed to remove data due to a network error, please check your internet connection.`,
             ),
@@ -309,7 +330,7 @@ module StatusFooter = {
           )
         } else {
           AccountSecurityUi.logError("Remove data failed", {safeMessage: err})
-          Ui.showError(
+          FindContactsSettingsUi.showError(
             l(
               Lingui.msgTag`Failed to remove data. ${Lingui.Text(
                 AccountSecurityUi.cleanError(err),
@@ -319,25 +340,25 @@ module StatusFooter = {
           )
         },
     })
-    <Bindings.NativeView style={Style.Array([U.pxXl, U.pyXl, U.gap4xl])}>
-      <Bindings.NativeView style={Style.Array([U.gapXs, U.alignStart])}>
-        <U.Text style={Style.Array([U.textMd, U.fontSemiBold])}>
+    <Bindings.NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyXl, RescriptUi.gap4xl])}>
+      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
+        <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Contacts imported`)}
-        </U.Text>
-        <Bindings.NativeView style={Style.Array([U.gap2xs])}>
-          <U.Text
+        </RescriptUi.Text>
+        <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+          <RescriptUi.Text
             style={Style.Array([
-              U.textSm,
-              U.leadingSnug,
+              RescriptUi.textSm,
+              RescriptUi.leadingSnug,
               Style.Object(t.atoms.text_contrast_medium),
             ])}
           >
             {Lingui.trans(Lingui.msgTag`We will notify you when we find your friends.`)}
-          </U.Text>
-          <U.Text
+          </RescriptUi.Text>
+          <RescriptUi.Text
             style={Style.Array([
-              U.textSm,
-              U.leadingSnug,
+              RescriptUi.textSm,
+              RescriptUi.leadingSnug,
               Style.Object(t.atoms.text_contrast_medium),
             ])}
           >
@@ -346,16 +367,16 @@ module StatusFooter = {
                 Lingui.dateWithOptions(i18n, Date.fromString(syncedAt), {dateStyle: #long}),
               )}`,
             )}
-          </U.Text>
+          </RescriptUi.Text>
         </Bindings.NativeView>
-        <Ui.Link
+        <FindContactsSettingsUi.Link
           label={l(Lingui.msgTag`Resync contacts`)}
           to={{screen: #FindContactsFlow}}
           onPress={() => {
             let daysSinceLastSync = Math.floor(
               (Date.now() - Date.getTime(Date.fromString(syncedAt))) / 86400000.,
             )
-            Analytics.metric(
+            PostUi.metric(
               ax,
               "contacts:settings:resync",
               dict{"daysSinceLastSync": Bindings.JsValue.toUnknown(daysSinceLastSync)},
@@ -363,32 +384,36 @@ module StatusFooter = {
           }}
           size=#small
           color=#primary_subtle
-          style={Style.Array([U.mtXs])}
+          style={Style.Array([RescriptUi.mtXs])}
         >
           <ModerationDialogUi.ButtonIcon
             icon=SvgIconArrowRotate.\"ArrowRotateClockwise_Stroke2_Corner0_Rounded"
           />
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Resync contacts`)}</BadgeUi.ButtonText>
-        </Ui.Link>
+        </FindContactsSettingsUi.Link>
       </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([U.gapXs, U.alignStart])}>
-        <U.Text style={Style.Array([U.textMd, U.fontSemiBold])}>
+      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
+        <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Delete contacts`)}
-        </U.Text>
-        <U.Text
-          style={Style.Array([U.textSm, U.leadingSnug, Style.Object(t.atoms.text_contrast_medium)])}
+        </RescriptUi.Text>
+        <RescriptUi.Text
+          style={Style.Array([
+            RescriptUi.textSm,
+            RescriptUi.leadingSnug,
+            Style.Object(t.atoms.text_contrast_medium),
+          ])}
         >
           {Lingui.trans(
             Lingui.msgTag`Bluesky stores your contacts as encoded data. Removing your contacts will immediately delete this data.`,
           )}
-        </U.Text>
-        <Ui.Button
+        </RescriptUi.Text>
+        <FindContactsSettingsUi.Button
           label={l(Lingui.msgTag`Remove all contacts`)}
           onPress={() => removeData()}
           size=#small
           color=#negative_subtle
           disabled=isPending
-          style={Style.Array([U.mtXs])}
+          style={Style.Array([RescriptUi.mtXs])}
         >
           <ModerationDialogUi.ButtonIcon
             icon={isPending
@@ -398,19 +423,19 @@ module StatusFooter = {
           <BadgeUi.ButtonText>
             {Lingui.trans(Lingui.msgTag`Remove all contacts`)}
           </BadgeUi.ButtonText>
-        </Ui.Button>
+        </FindContactsSettingsUi.Button>
       </Bindings.NativeView>
     </Bindings.NativeView>
   })
 }
 
 module SyncStatus = {
-  type props = {info: Ui.syncStatus, refetchStatus: unit => promise<unknown>}
+  type props = {info: FindContactsSettingsUi.syncStatus, refetchStatus: unit => promise<unknown>}
 
   let make = React.component(({info, refetchStatus}: props) => {
-    let ax = Analytics.useAnalytics()
+    let ax = PostUi.useAnalytics()
     let client = ListQueryContext.useAppviewClient()
-    let queryClient = Q.useQueryClient()
+    let queryClient = Query.useQueryClient()
     let {translate: l} = Lingui.useLingui()
     let moderationOpts = ListQueryContext.useModerationOpts()
     let {
@@ -420,7 +445,7 @@ module SyncStatus = {
       fetchNextPage,
       isFetchingNextPage,
       refetch: refetchMatches,
-    } = Ui.useContactsMatchesQuery()
+    } = FindContactsSettingsUi.useContactsMatchesQuery()
     let (isPTR, setIsPTR) = Bindings.ReactState.useBoolState(false)
     let onRefresh = () => {
       setIsPTR(true)
@@ -428,14 +453,14 @@ module SyncStatus = {
       ->Bindings.JsPromise.finallyDo(() => setIsPTR(false))
       ->ignore
     }
-    let {mutate: dismissMatch} = Q.useOptimisticErrorMutation({
+    let {mutate: dismissMatch} = Query.useOptimisticErrorMutation({
       mutationFn: async did => {
-        await Client.call(client, Ui.dismissMatchMethod, {subject: did})
+        await Client.call(client, FindContactsSettingsUi.dismissMatchMethod, {subject: did})
         ()
       },
       onMutate: async did => {
-        Analytics.metric(ax, "contacts:settings:dismiss", dict{})
-        Ui.optimisticRemoveMatch(queryClient, did)
+        PostUi.metric(ax, "contacts:settings:dismiss", dict{})
+        FindContactsSettingsUi.optimisticRemoveMatch(queryClient, did)
       },
       onError: err => {
         refetchMatches()->ignore
@@ -445,7 +470,7 @@ module SyncStatus = {
     let profiles = switch data {
     | Nullable.Value(data) =>
       data
-      ->Q.optionalInfinitePages
+      ->Query.optionalInfinitePages
       ->Option.map(pages => pages->Array.flatMap(page => page.matches))
       ->Option.getOr([])
     | _ => []
@@ -471,7 +496,7 @@ module SyncStatus = {
       if hasNextPage && !isFetchingNextPage {
         fetchNextPage()->ignore
       }
-    <Ui.List
+    <FindContactsSettingsUi.List
       data=profiles
       renderItem
       listHeaderComponent={<StatusHeader numMatches=info.matchesCount isPending isAnyUnfollowed />}
@@ -487,12 +512,12 @@ type props = {key?: string}
 
 let \"FindContactsSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
-  let ax = Analytics.useAnalytics()
-  let {data, error, refetch} = Ui.useContactsSyncStatusQuery()
+  let ax = PostUi.useAnalytics()
+  let {data, error, refetch} = FindContactsSettingsUi.useContactsSyncStatusQuery()
   let isFocused = Bindings.ReactNavigation.useIsFocused()
   let logPresented = React.useEffectEvent(() => {
     let status = data->Nullable.toOption->Option.flatMap(d => d.syncStatus->Nullable.toOption)
-    Analytics.metric(
+    PostUi.metric(
       ax,
       "contacts:settings:presented",
       dict{
@@ -526,17 +551,23 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
           | _ => <Intro />
           }
         | _ if Bindings.JsValue.isTruthy(error) =>
-          <Ui.ErrorScreen
+          <FindContactsSettingsUi.ErrorScreen
             title={l(Lingui.msgTag`Error getting the latest data.`)}
             message={AccountSecurityUi.cleanError(error)}
             onPressTryAgain=refetch
           />
         | _ =>
-          <Bindings.NativeView style={Style.Array([U.flex1, U.justifyCenter, U.alignCenter])}>
+          <Bindings.NativeView
+            style={Style.Array([
+              RescriptUi.flex1,
+              RescriptUi.justifyCenter,
+              RescriptUi.alignCenter,
+            ])}
+          >
             <SettingsActivityUi.Loader size=#xl />
           </Bindings.NativeView>
         }
-      : <Ui.ErrorScreen
+      : <FindContactsSettingsUi.ErrorScreen
           title={l(Lingui.msgTag`Not available on this platform.`)}
           message={l(Lingui.msgTag`Please use the native app to import your contacts.`)}
         />}
