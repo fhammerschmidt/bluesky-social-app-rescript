@@ -444,3 +444,33 @@ let planLegacy = input => {
     }
   })
 }
+
+// The legacy API's kind argument was unused: only sliceItem keys locate a row.
+@get external sliceForRow: row => slice = "slice"
+@get external indexInSlice: row => float = "indexInSlice"
+@get external rowKey: row => string = "key"
+@get external videoItems: row => array<item> = "items"
+
+let getPostPosition = (rows, key) => {
+  let rowIndex = rows->Array.findIndex(row =>
+    switch row {
+    | SliceItem({key: rowKey}) => rowKey == key
+    | _ => false
+    }
+  )
+  if rowIndex < 0 {
+    None
+  } else {
+    let position = ref(0.0)
+    let i = ref(0.0)
+    while i.contents < Int.toFloat(rowIndex) && i.contents < length(rows) {
+      switch rows->Bindings.JsArray.getAtNumber(i.contents) {
+      | SliceItem({indexInSlice}) if indexInSlice == 0.0 => position := position.contents + 1.0
+      | VideoGridRow({items}) => position := position.contents + length(items)
+      | _ => ()
+      }
+      i := i.contents + 1.0
+    }
+    Some(position.contents)
+  }
+}
