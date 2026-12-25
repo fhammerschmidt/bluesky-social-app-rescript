@@ -36,24 +36,50 @@ type reportRow = {
 type reportSummary = {subject: subject, status: string, createdAt: string, updatedAt: string}
 type resolution = {outcome: string, resolvedAt: Nullable.t<string>, actionTaken?: string}
 
+type policy = {key: string, link: string, displayName: string}
+@get external optionalPolicyName: policy => option<string> = "displayName"
+@get_index external itemAt: (array<'a>, int) => Nullable.t<'a> = ""
+let first = items => itemAt(items, 0)
+
+let isPostSubject = subject =>
+  hasUri(subject) &&
+  RescriptAtproto.AtUri.isUriString(uri(subject), {strict: false}) &&
+  RescriptAtproto.AtUri.make(uri(subject))->RescriptAtproto.AtUri.collection == "app.bsky.feed.post"
+
 type action = {
   id: float,
   @as("type") kind: string,
   createdAt: string,
   reversedAt: Nullable.t<string>,
   expiresAt: Nullable.t<string>,
+  policies: Nullable.t<array<policy>>,
+  labels: Nullable.t<array<string>>,
 }
+
+@get external nullableCreatedAt: action => Nullable.t<string> = "createdAt"
 
 type enforcement = {state: string}
 
 type appeal = {
   state: string,
   outcome?: string,
+  appealedAction?: string,
+  resolutionAction?: string,
   appealedAt: Nullable.t<string>,
   resolvedAt: Nullable.t<string>,
 }
 
+type actionedSubject = {
+  src: string,
+  subject: subject,
+  enforcement: enforcement,
+  latestAction: Nullable.t<action>,
+  appeal: Nullable.t<appeal>,
+  updatedAt: string,
+}
+
 type detail = {
+  src: string,
   subject: subject,
   actions: array<action>,
   enforcement: enforcement,
