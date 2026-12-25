@@ -6625,6 +6625,7 @@ packages:
 
   expo-video-thumbnails@58.0.2:
     resolution: {integrity: sha512-htFJPHGh4Ell7i9ZUZXhP18nusgKBYyd5uNufAU+R1h2EdBhi1TFaMfBHnY0o+P3AVa8JcQG986Tps4uUXTdgg==}
+    deprecated: expo-video-thumbnails is deprecated. Use generateThumbnailsAsync from expo-video instead.
     peerDependencies:
       expo: '*'
 
