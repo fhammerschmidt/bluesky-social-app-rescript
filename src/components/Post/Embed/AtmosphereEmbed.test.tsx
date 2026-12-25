@@ -12,7 +12,7 @@ import {
 } from '@testing-library/react-native'
 
 import {type app} from '#/lexicons'
-import {Embed, PostEmbedViewContext} from './index'
+import {Embed, PostEmbedViewContext} from './PostEmbed'
 
 // Full view validation needs the real CID parser, not the global mock.
 jest.unmock('multiformats/cid')

@@ -25,7 +25,7 @@ import {ArrowCornerDownRight_Stroke2_Corner2_Rounded as ArrowCornerDownRight} fr
 import {WebOnlyInlineLinkText} from '#/components/Link'
 import {ContentHider} from '#/components/moderation/ContentHider'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
-import {Embed} from '#/components/Post/Embed'
+import {Embed} from '#/components/Post/Embed/PostEmbed'
 import {ShowMoreTextButton} from '#/components/Post/ShowMoreTextButton'
 import {PostControls} from '#/components/PostControls'
 import {ProfileBadges} from '#/components/ProfileBadges'

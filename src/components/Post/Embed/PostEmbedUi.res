@@ -17,5 +17,5 @@ type quote = {@as("type") kind: [#post], view: Post.postRecord}
 
 module QuoteEmbed = {
   type props = {embed: quote, linkDisabled?: bool}
-  @module("#/components/Post/Embed") external make: React.component<props> = "QuoteEmbed"
+  @module("#/components/Post/Embed/PostEmbed") external make: React.component<props> = "QuoteEmbed"
 }

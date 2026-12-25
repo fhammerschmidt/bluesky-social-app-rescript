@@ -53,7 +53,7 @@ jest.mock('expo-image', () => ({
     return mockCreateElement(MockView, {testID: 'thumb'})
   },
 }))
-jest.mock('#/components/Post/Embed', () => ({
+jest.mock('#/components/Post/Embed/PostEmbed', () => ({
   QuoteEmbed: (props: Data) => {
     mockQuote(props)
     return mockCreateElement(MockView, {testID: 'quote'})
