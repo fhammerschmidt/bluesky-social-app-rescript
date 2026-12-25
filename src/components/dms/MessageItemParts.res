@@ -161,7 +161,7 @@ type captionProps = {
 }
 
 let \"ReplyCaption" = (props: captionProps) => {
-  let t = Ui.useTheme()
+  let theme = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let {currentAccount} = DmEmojiUi.useSession()
   let replierDisplayName = props.replierDisplayName
@@ -179,20 +179,15 @@ let \"ReplyCaption" = (props: captionProps) => {
       | _ => Null.null
       }
     }
-    if props.isFromSelf {
-      if originalSenderIsSelf {
-        l(Lingui.msg({message: "You replied to yourself"}))
-      } else if JsValue.isTruthy(originalName) {
-        l(Item.replyMsgTag`You replied to ${originalName}`)
-      } else {
-        l(Lingui.msg({message: "You replied"}))
-      }
-    } else if originalSenderIsSelf {
-      l(Item.replyMsgTag`${replierDisplayName} replied to you`)
-    } else if JsValue.isTruthy(originalName) {
+    switch (props.isFromSelf, originalSenderIsSelf) {
+    | (true, true) => l(Lingui.msg({message: "You replied to yourself"}))
+    | (true, false) if JsValue.isTruthy(originalName) =>
+      l(Item.replyMsgTag`You replied to ${originalName}`)
+    | (true, false) => l(Lingui.msg({message: "You replied"}))
+    | (false, true) => l(Item.replyMsgTag`${replierDisplayName} replied to you`)
+    | (false, false) if JsValue.isTruthy(originalName) =>
       l(Item.replyMsgTag`${replierDisplayName} replied to ${originalName}`)
-    } else {
-      l(Item.replyMsgTag`${replierDisplayName} replied`)
+    | (false, false) => l(Item.replyMsgTag`${replierDisplayName} replied`)
     }
   }
   <Item.ReplyButton
@@ -222,11 +217,15 @@ let \"ReplyCaption" = (props: captionProps) => {
       SvgIconArrowCornerDownRight.\"ArrowCornerDownRight_Stroke2_Corner3_Rounded",
       dict{
         "size": JsValue.toUnknown("xs"),
-        "style": JsValue.toUnknown(t.atoms.text_contrast_medium),
+        "style": JsValue.toUnknown(theme.atoms.text_contrast_medium),
       },
     )}
     <Ui.Text
-      style={Style.Array([Ui.textXs, Ui.flexShrink, Style.Object(t.atoms.text_contrast_medium)])}
+      style={Style.Array([
+        Ui.textXs,
+        Ui.flexShrink,
+        Style.Object(theme.atoms.text_contrast_medium),
+      ])}
       numberOfLines=1.0
       emoji=true
     >

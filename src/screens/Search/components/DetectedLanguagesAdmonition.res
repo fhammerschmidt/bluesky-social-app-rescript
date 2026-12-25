@@ -52,7 +52,8 @@ module Prompt = {
         },
       )
     let length = languages->Array.length
-    if length === 1 {
+    switch length {
+    | 1 =>
       Lingui.trans(
         Lingui.msg({
           message: Lingui.macroElementTemplate`Are you searching for posts in ${Lingui.Element(
@@ -60,7 +61,7 @@ module Prompt = {
           )}?`,
         }),
       )
-    } else if length === 2 {
+    | 2 =>
       Lingui.trans(
         Lingui.msg({
           message: Lingui.macroElementTemplate`Are you searching for posts in ${Lingui.Element(
@@ -68,7 +69,7 @@ module Prompt = {
           )} or ${Lingui.Element(link(languages->Array.getUnsafe(1)))}?`,
         }),
       )
-    } else {
+    | _ =>
       let head = languages->Array.slice(~end=-1, ~start=0)
       let last = languages->Array.getUnsafe(length - 1)
       let renderHead = () =>

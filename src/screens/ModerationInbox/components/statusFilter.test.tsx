@@ -224,3 +224,67 @@ it('spreads native trigger props once, displays selected radio and sends metric 
   ])
   r.unmount()
 })
+
+it.each([
+  {
+    props: {
+      status: 'warning',
+      enforcement: {state: 'takendown'},
+      hasActiveStrikes: true,
+    },
+    title: 'Your account has been suspended',
+    description: 'Your account is suspended on Bluesky.',
+  },
+  {
+    props: {status: 'atRisk', enforcement: {state: 'suspended'}},
+    title: 'Your account is temporarily suspended',
+    description: 'Your account is temporarily suspended on Bluesky.',
+  },
+  {
+    props: {
+      status: 'atRisk',
+      enforcement: {state: 'none'},
+      hasActiveStrikes: true,
+    },
+    title: 'Your account is at risk of permanent suspension',
+    description: 'Your record now carries enough strikes',
+  },
+  {
+    props: {status: 'atRisk', enforcement: {state: 'none'}},
+    title: 'Your account is at risk of permanent suspension',
+    description: 'Further violations of our Community Guidelines',
+  },
+  {
+    props: {status: 'atRisk'},
+    title: 'Your account may be suspended or at risk of suspension',
+    description:
+      'Your account may already be suspended or at risk of suspension.',
+  },
+  {
+    props: {status: 'good', hasActiveStrikes: true},
+    title: 'Your account is in good standing',
+    description: 'There are no restrictions on your account.',
+  },
+  {
+    props: {status: 'warning', hasActiveStrikes: true},
+    title: 'Your account has strikes against it',
+    description: 'strikes have been added to your record.',
+  },
+  {
+    props: {status: 'warning'},
+    title: 'Your account has moderation actions',
+    description: 'We’ve taken action on your account.',
+  },
+] satisfies Array<{
+  props: Parameters<typeof Status>[0]
+  title: string
+  description: string
+}>)(
+  'keeps title and description aligned for $title',
+  ({props, title, description}) => {
+    const result = render(<Status {...props} />, {wrapper: wrapper(locales[0])})
+    expect(result.getAllByText(title)).toHaveLength(2)
+    expect(result.getByText(description, {exact: false})).toBeTruthy()
+    result.unmount()
+  },
+)

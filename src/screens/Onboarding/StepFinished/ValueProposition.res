@@ -39,17 +39,17 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
   let ax = PostUi.useAnalytics()
   let {gtMobile} = RescriptUi.useBreakpoints()
 
-  let onPress = () => {
-    if subStep == 2 {
-      finishOnboarding()->ignore
-    } else if subStep == 1 {
+  let onPress = () =>
+    switch subStep {
+    | 2 => finishOnboarding()->ignore
+    | 1 =>
       setSubStep(2)
       ax->PostUi.metric("onboarding:valueProp:stepTwo:nextPressed", dict{})
-    } else if subStep == 0 {
+    | 0 =>
       setSubStep(1)
       ax->PostUi.metric("onboarding:valueProp:stepOne:nextPressed", dict{})
+    | _ => ()
     }
-  }
 
   <>
     {!gtMobile
