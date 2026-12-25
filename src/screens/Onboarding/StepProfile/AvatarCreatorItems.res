@@ -1,12 +1,10 @@
-module U = OnboardingAvatarUi
 module Ui = RescriptUi
 module View = Bindings.NativeView
 module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
 module Lingui = Bindings.Lingui
 module Catalog = OnboardingAvatarTypes
-module Button = U.Button
-module ButtonIcon = U.ButtonIcon
+module Button = OnboardingAvatarUi.Button
+module ButtonIcon = OnboardingAvatarUi.ButtonIcon
 module Text = Ui.Text
 module Child = Bindings.ReactElements
 
@@ -14,12 +12,12 @@ let activeBorderWidth = 3
 
 let activeBorderStyles = Style.Object(
   dict{
-    "top": V.toUnknown(-activeBorderWidth),
-    "bottom": V.toUnknown(-activeBorderWidth),
-    "left": V.toUnknown(-activeBorderWidth),
-    "right": V.toUnknown(-activeBorderWidth),
-    "opacity": V.toUnknown(0.5),
-    "borderWidth": V.toUnknown(3),
+    "top": Bindings.JsValue.toUnknown(-activeBorderWidth),
+    "bottom": Bindings.JsValue.toUnknown(-activeBorderWidth),
+    "left": Bindings.JsValue.toUnknown(-activeBorderWidth),
+    "right": Bindings.JsValue.toUnknown(-activeBorderWidth),
+    "opacity": Bindings.JsValue.toUnknown(0.5),
+    "borderWidth": Bindings.JsValue.toUnknown(3),
   },
 )
 
@@ -29,14 +27,14 @@ let activeBorder = color =>
       Ui.absolute,
       Ui.roundedFull,
       activeBorderStyles,
-      Style.Object(dict{"borderColor": V.toUnknown(color)}),
+      Style.Object(dict{"borderColor": Bindings.JsValue.toUnknown(color)}),
     ])}
   />
 
 type props = {
   @as("type") kind: [#emojis | #colors],
-  avatar: U.avatar,
-  setAvatar: (U.avatar => U.avatar) => unit,
+  avatar: OnboardingAvatarUi.avatar,
+  setAvatar: (OnboardingAvatarUi.avatar => OnboardingAvatarUi.avatar) => unit,
 }
 
 let \"AvatarCreatorItems" = React.component((props: props) => {
@@ -45,11 +43,18 @@ let \"AvatarCreatorItems" = React.component((props: props) => {
   let t = Ui.useTheme()
   let isEmojis = kind === #emojis
   let onSelectEmoji = React.useCallback1(
-    emoji => setAvatar(prev => {...prev, placeholder: U.getEmoji(Catalog.emojiItems, emoji)}),
+    emoji =>
+      setAvatar(
+        prev =>
+          OnboardingAvatarUi.Updates.selectEmoji(
+            prev,
+            OnboardingAvatarUi.getEmoji(Catalog.emojiItems, emoji),
+          ),
+      ),
     [setAvatar],
   )
   let onSelectColor = React.useCallback1(
-    color => setAvatar(prev => {...prev, backgroundColor: color}),
+    color => setAvatar(prev => OnboardingAvatarUi.Updates.selectColor(prev, color)),
     [setAvatar],
   )
   <View style={Style.Array([Ui.wFull])}>
@@ -58,11 +63,19 @@ let \"AvatarCreatorItems" = React.component((props: props) => {
         ? Lingui.trans(Lingui.msg({message: "Select an emoji"}))
         : Lingui.trans(Lingui.msg({message: "Select a color"}))}
     </Text>
-    <View style={Style.Array([Ui.flexRow, U.alignStart, Ui.justifyStart, U.flexWrap, Ui.gapMd])}>
+    <View
+      style={Style.Array([
+        Ui.flexRow,
+        OnboardingAvatarUi.alignStart,
+        Ui.justifyStart,
+        OnboardingAvatarUi.flexWrap,
+        Ui.gapMd,
+      ])}
+    >
       {React.array(
         isEmojis
           ? Catalog.emojiNames->Array.map(emojiName => {
-              let emoji = U.getEmoji(Catalog.emojiItems, emojiName)
+              let emoji = OnboardingAvatarUi.getEmoji(Catalog.emojiItems, emojiName)
               React.jsxsKeyed(
                 Button.make,
                 {
@@ -77,9 +90,9 @@ let \"AvatarCreatorItems" = React.component((props: props) => {
                   color: #secondary,
                   onPress: () => {
                     onSelectEmoji(emojiName)
-                    V.toUnknown()
+                    Bindings.JsValue.toUnknown()
                   },
-                  children: V.toUnknown([
+                  children: Bindings.JsValue.toUnknown([
                     Child.Element(<ButtonIcon icon=emoji.component />),
                     avatar.placeholder.name === emojiName
                       ? Child.Element(activeBorder(avatar.backgroundColor :> string))
@@ -99,22 +112,24 @@ let \"AvatarCreatorItems" = React.component((props: props) => {
                 variant=#solid
                 onPress={() => {
                   onSelectColor(color)
-                  V.toUnknown()
+                  Bindings.JsValue.toUnknown()
                 }}
               >
-                {V.toUnknown(
+                {Bindings.JsValue.toUnknown(
                   (ctx: Ui.interaction) =>
                     Child.fragmentChildren([
                       Child.Element(
                         <View
                           style={Style.Array([
                             Ui.absolute,
-                            U.inset0,
+                            OnboardingAvatarUi.inset0,
                             Ui.roundedFull,
                             Style.Object(
                               dict{
-                                "opacity": V.toUnknown(ctx.hovered || ctx.pressed ? 0.8 : 1.),
-                                "backgroundColor": V.toUnknown(color :> string),
+                                "opacity": Bindings.JsValue.toUnknown(
+                                  ctx.hovered || ctx.pressed ? 0.8 : 1.,
+                                ),
+                                "backgroundColor": Bindings.JsValue.toUnknown(color :> string),
                               },
                             ),
                           ])}

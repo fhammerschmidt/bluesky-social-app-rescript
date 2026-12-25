@@ -3,10 +3,6 @@ module Pack = RescriptAtproto.StarterPackView
 module Profile = Bindings.ProfileModeration
 module Graph = RescriptAtproto.Graph
 
-@module("#/lib/notifications/notifications")
-external useRequestNotificationsPermission: unit => [#AfterOnboarding] => promise<unit> =
-  "useRequestNotificationsPermission"
-
 @module("#/state/preferences/used-starter-packs")
 external useSetHasCheckedForStarterPack: unit => bool => unit = "useSetHasCheckedForStarterPack"
 
@@ -150,7 +146,7 @@ let \"StepFinished" = React.component((_props: props) => {
   let queryClient = Bindings.ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let requestNotificationsPermission = useRequestNotificationsPermission()
+  let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
   let activeStarterPack = StarterPackLandingUi.useActiveStarterPack()
   let setActiveStarterPack = StarterPackLandingUi.useSetActiveStarterPack()
   let setHasCheckedForStarterPack = useSetHasCheckedForStarterPack()

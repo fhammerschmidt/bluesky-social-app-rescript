@@ -89,9 +89,10 @@ jest.mock('#/screens/Onboarding/Layout', () => ({
     Provider: ({children}: PropsWithChildren) => <>{children}</>,
   },
 }))
-jest.mock('#/screens/Onboarding/StepProfile', () => ({
-  StepProfile: mockScreen('profile'),
-}))
+jest.mock('#/screens/Onboarding/StepProfile', () => {
+  const make = mockScreen('profile')
+  return {StepProfile: make, make}
+})
 jest.mock('#/screens/Onboarding/StepInterests', () => ({
   StepInterests: mockScreen('interests'),
 }))

@@ -20,7 +20,7 @@ type screens = {
   finished: bool,
 }
 
-type image = {path: string, mime: string, size: float, width: float, height: float}
+type image = MediaImageTypes.pickerImage
 
 type creatorState = {
   emoji: OnboardingAvatarTypes.emoji,
@@ -58,10 +58,10 @@ type action =
   | @as("setInterestsStepResults") SetInterestsStepResults({selectedInterests: array<string>})
   | @as("setProfileStepResults")
   SetProfileStepResults({
-      isCreatedAvatar: bool,
       image: option<image>,
       imageUri: option<string>,
       imageMime: string,
+      isCreatedAvatar: bool,
       creatorState: option<creatorState>,
     })
 

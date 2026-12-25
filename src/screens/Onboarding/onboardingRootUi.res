@@ -23,11 +23,6 @@ module Transition = {
 
 type emptyProps = {key?: string}
 
-module StepProfile = {
-  @module("#/screens/Onboarding/StepProfile")
-  external make: React.component<emptyProps> = "StepProfile"
-}
-
 module StepInterests = {
   @module("#/screens/Onboarding/StepInterests")
   external make: React.component<emptyProps> = "StepInterests"

@@ -1,4 +1,4 @@
-type cameraImage = {path: string, mime: string, size: float, width: float, height: float}
+type cameraImage = MediaImageTypes.pickerImage
 
 let openPicker: Nullable.t<dict<unknown>> => promise<array<PickerShared.pickerImage>>
 let openUnifiedPicker: PickerShared.unifiedOptions => promise<Bindings.ExpoImagePicker.result>
