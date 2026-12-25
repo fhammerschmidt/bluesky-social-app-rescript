@@ -17,12 +17,13 @@ jest.mock('./hooks/useActionedSubjectLabels', () => ({
         : 'An email was sent about your account',
   }),
 }))
-jest.mock('./ReportRow', () => ({
-  ReportRow: (props: unknown) => {
+jest.mock('./ReportRow', () => {
+  const ReportRow = (props: unknown) => {
     mockReportRow(props)
     return null
-  },
-}))
+  }
+  return {ReportRow, make: ReportRow}
+})
 
 it('shows the appeal result without misidentifying later or unrelated actions', () => {
   const did = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa'

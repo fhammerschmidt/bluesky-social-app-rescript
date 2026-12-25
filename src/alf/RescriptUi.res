@@ -501,3 +501,5 @@ module LayoutCenter = {
 
   @module("#/components/Layout") external make: React.component<props> = "Center"
 }
+
+@get external contrast100: palette => string = "contrast_100"
