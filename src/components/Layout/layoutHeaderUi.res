@@ -36,6 +36,7 @@ module Screen = {
   type props = {
     testID?: string,
     minimalShell?: bool,
+    noInsetTop?: bool,
     style?: Bindings.NativeStyle.t,
     children: React.element,
   }
@@ -56,6 +57,6 @@ module Slot = {
 }
 
 module Center = {
-  type props = {children: React.element}
+  type props = {style?: Bindings.NativeStyle.t, children: React.element}
   @module("#/components/Layout") external make: React.component<props> = "Center"
 }

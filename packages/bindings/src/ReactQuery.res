@@ -608,3 +608,5 @@ external variablePendingObserved: variableMutationResult<'variables, 'result> =>
 @get
 external variableErrorObserved: variableMutationResult<'variables, 'result> => Nullable.t<unknown> =
   "error"
+
+@get external fullLoadingObserved: fullQueryResult<'result> => bool = "isLoading"
