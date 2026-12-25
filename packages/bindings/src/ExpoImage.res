@@ -359,3 +359,17 @@ module Animated = {
   @send external startAnimating: handle => promise<unit> = "startAnimating"
   @send external stopAnimating: handle => promise<unit> = "stopAnimating"
 }
+
+module LazyThumbnail = {
+  type source = {uri: string}
+
+  type props = {
+    style: NativeStyle.t,
+    source: source,
+    accessibilityIgnoresInvertColors: bool,
+    loading: [#lazy],
+    useAppleWebpCodec?: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

@@ -391,11 +391,13 @@ test('consent choices set exact ordered preferences, only accept when allowed, a
       `This content is hosted by ${externalEmbedLabels.giphy}. Do you want to enable external media?`,
     ),
   ).toBeNull()
+  // Runtime assertion only: do not register an extra catalog source origin.
+  const translate = i18n._.bind(i18n)
   expect(
-    screen.getByText(i18n._('iCR89t', {0: externalEmbedLabels.giphy})),
+    screen.getByText(translate('iCR89t', {0: externalEmbedLabels.giphy})),
   ).toBeTruthy()
   expect(
-    screen.getByText(i18n._('xIKcx6', {0: externalEmbedLabels.giphy})),
+    screen.getByText(translate('xIKcx6', {0: externalEmbedLabels.giphy})),
   ).toBeTruthy()
 })
 
