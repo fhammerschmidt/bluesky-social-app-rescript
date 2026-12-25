@@ -57,7 +57,7 @@ import {ImageEmbed} from './ImageEmbed'
 import {ModeratedListEmbed} from './ListEmbed'
 import {PostPlaceholder as PostPlaceholderText} from './PostPlaceholder'
 import {type CommonProps, type EmbedProps, PostEmbedViewContext} from './types'
-import {VideoEmbed} from './VideoEmbed'
+import {VideoEmbed} from './VideoEmbed/VideoEmbed'
 
 export {PostEmbedViewContext} from './types'
 

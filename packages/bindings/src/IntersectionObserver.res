@@ -17,3 +17,5 @@ type viewportOptions = {rootMargin?: string, threshold?: float}
 
 @new
 external makeViewport: (array<viewportEntry> => unit, viewportOptions) => t = "IntersectionObserver"
+
+@send external observeDom: (t, Dom.element) => unit = "observe"

@@ -81,3 +81,5 @@ let createPlaybackTelemetry = (playback: playback): telemetry => {
     deactivated: () => end(#ok),
   }
 }
+
+@send external activate: telemetry => unit = "activated"

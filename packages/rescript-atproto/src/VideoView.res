@@ -7,3 +7,4 @@ type t
 @get external presentation: t => option<string> = "presentation"
 type aspectRatio = {width: float, height: float}
 @get external aspectRatio: t => option<aspectRatio> = "aspectRatio"
+@get @return(nullable) external aspectRatioOrAbsent: t => option<aspectRatio> = "aspectRatio"

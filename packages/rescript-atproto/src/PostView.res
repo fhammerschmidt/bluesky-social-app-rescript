@@ -6,3 +6,7 @@ type t
 @get external cid: t => string = "cid"
 type viewer = {embeddingDisabled: Nullable.t<bool>}
 @get external viewer: t => Nullable.t<viewer> = "viewer"
+
+type author = {did: string}
+@get external author: t => author = "author"
+let authorDid = post => author(post).did

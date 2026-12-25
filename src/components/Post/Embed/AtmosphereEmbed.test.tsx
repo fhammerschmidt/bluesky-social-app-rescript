@@ -132,7 +132,7 @@ jest.mock('./ChatInviteEmbed', () => ({}))
 jest.mock('./FeedEmbed', () => ({}))
 jest.mock('./ImageEmbed', () => ({}))
 jest.mock('./ListEmbed', () => ({}))
-jest.mock('./VideoEmbed', () => ({}))
+jest.mock('./VideoEmbed/VideoEmbed', () => ({}))
 
 const owner = {
   did: 'did:web:owner.test',
