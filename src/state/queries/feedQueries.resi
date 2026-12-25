@@ -16,7 +16,14 @@ let useSearchPopularFeedsMutation: unit => Bindings.ReactQuery.variableMutationR
 let createPopularFeedsSearchQueryKey: string => array<string>
 type popularSearch = {query: string, enabled?: bool}
 let usePopularFeedsSearch: popularSearch => Bindings.ReactQuery.infiniteQueryResult<popularPage>
-type savedFeedSourceInfo
+
+type savedFeedSourceInfo = {
+  displayName: string,
+  uri: string,
+  feedDescriptor: string,
+  savedFeed: RescriptAtproto.SavedFeed.t,
+}
+
 let \"FEED_INFO_RQKEY_ROOT": string
 let usePinnedFeedsInfos: unit => Bindings.ReactQuery.fullQueryResult<array<savedFeedSourceInfo>>
 

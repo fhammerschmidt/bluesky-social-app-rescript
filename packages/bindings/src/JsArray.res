@@ -37,3 +37,7 @@ type count = {length: float}
 @set_index external setAtNumber: (array<'a>, float, 'a) => unit = ""
 @send external spliceRemoveAt: (array<'a>, float, float) => array<'a> = "splice"
 @send external spliceInsertAt: (array<'a>, float, float, 'a) => array<'a> = "splice"
+@get_index external getNullable: (array<'a>, int) => Nullable.t<'a> = ""
+@send external indexOfNullable: (array<'a>, Nullable.t<'a>) => int = "indexOf"
+@send external filter: (array<'a>, 'a => bool) => array<'a> = "filter"
+@send external join: (array<string>, string) => string = "join"

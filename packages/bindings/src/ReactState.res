@@ -216,3 +216,6 @@ external useLazyNullableStringState: (unit => Nullable.t<string>) => (
   Nullable.t<string>,
   Nullable.t<string> => unit,
 ) = "useState"
+
+@module("react")
+external useEmptyIntState: unit => (option<int>, option<int> => unit) = "useState"
