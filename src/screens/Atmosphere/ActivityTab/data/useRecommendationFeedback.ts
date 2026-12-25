@@ -8,7 +8,7 @@ import {
   getAtmosphereFeedbackUri,
 } from '#/components/atmosphere/feedFeedback'
 import {useAtmosphereIsActive} from '#/components/atmosphere/metrics/context'
-import {useFeedFeedbackCore} from '#/features/feedFeedback'
+import {useFeedFeedbackCore} from '#/features/feedFeedback/FeedFeedback'
 
 /**
  * Adapts recommended rows to the shared feedback sender, which has no

@@ -56,7 +56,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     dispatch(S.removeDid(state, did))
   }, (groupChatDids, groupChatProfiles))
-  let items = U.useMemo9(
+  let items = ReactState.useMemo9(
     () =>
       S.buildItems(
         ~autocompleteResults,

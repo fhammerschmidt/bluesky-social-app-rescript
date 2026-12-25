@@ -22,7 +22,7 @@ import * as Menu from '#/components/Menu'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {IS_WEB} from '#/env'
-import {useFeedItemFeedback} from '#/features/feedFeedback'
+import {useFeedItemFeedback} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 import {usePostBookmark} from '../BookmarkButton'
 

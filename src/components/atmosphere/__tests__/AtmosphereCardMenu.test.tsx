@@ -31,7 +31,9 @@ let mockIsWeb = false
 
 /* Report availability relies on real CID validation, which the repo mocks. */
 jest.unmock('multiformats/cid')
-jest.mock('#/features/feedFeedback', () => ({useFeedFeedbackCore: jest.fn()}))
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
+  useFeedFeedbackCore: jest.fn(),
+}))
 jest.mock('#/components/HoverTooltip', () => ({
   HoverTooltip: ({children}: {children: React.ReactNode}) => children,
 }))

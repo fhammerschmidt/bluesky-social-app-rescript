@@ -39,7 +39,9 @@ import {type app} from '#/lexicons'
 const mockMetric = jest.fn()
 const mockDocumentCard = jest.fn()
 
-jest.mock('#/features/feedFeedback', () => ({useFeedFeedbackCore: jest.fn()}))
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
+  useFeedFeedbackCore: jest.fn(),
+}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: false}),
 }))

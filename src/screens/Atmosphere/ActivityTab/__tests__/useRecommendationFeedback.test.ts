@@ -4,10 +4,10 @@ import {article} from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {type RecommendedItem} from '#/screens/Atmosphere/ActivityTab/data/mix'
 import {useRecommendationFeedback} from '#/screens/Atmosphere/ActivityTab/data/useRecommendationFeedback'
 import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
-import {useFeedFeedbackCore} from '#/features/feedFeedback'
+import {useFeedFeedbackCore} from '#/features/feedFeedback/FeedFeedback'
 
 const mockSendInteraction = jest.fn()
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: jest.fn(({enabled}: {enabled: boolean}) => ({
     enabled,
     sendInteraction: mockSendInteraction,

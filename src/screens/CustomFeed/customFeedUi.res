@@ -22,12 +22,14 @@ external contentModeVideo: string = "value"
 
 type feedback
 
-@module("#/features/feedFeedback")
+@module("#/features/feedFeedback/FeedFeedback")
 external useFeedFeedback: (FeedSourceInfo.t, bool, [#feed]) => feedback = "useFeedFeedback"
 
 module FeedbackProvider = {
   type props = {value: feedback, children: React.element}
-  @module("#/features/feedFeedback") external make: React.component<props> = "FeedFeedbackProvider"
+
+  @module("#/features/feedFeedback/FeedFeedback")
+  external make: React.component<props> = "FeedFeedbackProvider"
 }
 
 module PostFeedSkeleton = {

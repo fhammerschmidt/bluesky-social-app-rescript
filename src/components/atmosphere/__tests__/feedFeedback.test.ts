@@ -7,7 +7,9 @@ import {
 import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {getAtmosphereFeedbackUri} from '#/components/atmosphere/feedFeedback'
 
-jest.mock('#/features/feedFeedback', () => ({useFeedFeedbackCore: jest.fn()}))
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
+  useFeedFeedbackCore: jest.fn(),
+}))
 jest.mock('#/state/session', () => ({useSession: jest.fn()}))
 
 const DOCUMENT = 'at://did:web:author.test/site.standard.document/1'

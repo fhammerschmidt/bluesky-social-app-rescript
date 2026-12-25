@@ -26,9 +26,6 @@ external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 @module("react") external useNumberState: float => (float, float => unit) = "useState"
 
 @module("react")
-external useMemo9: (unit => 'a, ('b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j)) => 'a = "useMemo"
-
-@module("react")
 external useMemo15: (
   unit => 'a,
   ('b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n, 'o, 'p),

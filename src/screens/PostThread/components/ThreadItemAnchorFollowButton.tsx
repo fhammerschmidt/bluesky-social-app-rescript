@@ -17,7 +17,7 @@ import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/Svg
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
 import * as Toast from '#/components/Toast'
 import {IS_IOS} from '#/env'
-import {useFeedItemFeedback} from '#/features/feedFeedback'
+import {useFeedItemFeedback} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 import {GrowthHack} from './GrowthHack'
 

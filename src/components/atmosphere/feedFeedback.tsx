@@ -5,7 +5,7 @@ import {
   ATMOSPHERE_CONTENT_COLLECTIONS,
   type AtmosphereContent,
 } from '#/components/atmosphere/atmosphereContent'
-import {type UnspeccedInteractionPayload} from '#/features/feedFeedback'
+import {type UnspeccedInteractionPayload} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 
 export type AtmosphereFeedback = (

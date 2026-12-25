@@ -101,7 +101,7 @@ import {useEditPostState} from '#/features/editPost/useEditPostState'
 import {
   useFeedFeedbackContext,
   useFeedItemFeedback,
-} from '#/features/feedFeedback'
+} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 import {PostMenuControlItems} from './PostMenuControlItems'
 

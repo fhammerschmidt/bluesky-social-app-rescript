@@ -90,7 +90,7 @@ jest.mock('#/components/PostControls/util', () => ({
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: () => {}}),
 }))
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackContext: () => ({feedDescriptor: undefined}),
   useFeedItemFeedback: () => ({
     item: undefined,

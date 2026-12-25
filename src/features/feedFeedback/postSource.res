@@ -22,7 +22,8 @@ type feedItem = {
   via: option<via>,
 }
 
-@module("#/features/feedFeedback") external repostVia: unknown => option<via> = "repostVia"
+@module("#/features/feedFeedback/FeedFeedback")
+external repostVia: unknown => option<via> = "repostVia"
 
 type logger
 type logData = {uri: Ids.uriString}

@@ -61,7 +61,7 @@ import {
   FeedFeedbackProvider,
   FeedItemProvider,
   useFeedFeedback,
-} from '#/features/feedFeedback'
+} from '#/features/feedFeedback/FeedFeedback'
 import {
   feedItemFromPostSource,
   usePostSource,

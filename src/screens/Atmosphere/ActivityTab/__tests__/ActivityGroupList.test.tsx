@@ -28,7 +28,9 @@ import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationI
 const mockMetric = jest.fn()
 const mockTap = jest.fn()
 
-jest.mock('#/features/feedFeedback', () => ({useFeedFeedbackCore: jest.fn()}))
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
+  useFeedFeedbackCore: jest.fn(),
+}))
 // Masks blurred cards; the "more" row leaves them out instead.
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityContentHider',

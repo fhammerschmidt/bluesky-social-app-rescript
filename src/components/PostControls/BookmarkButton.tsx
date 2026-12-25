@@ -15,7 +15,7 @@ import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/Svg
 import * as toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {type BookmarkEntryPoint} from '#/analytics/metrics/types'
-import {useFeedItemFeedback} from '#/features/feedFeedback'
+import {useFeedItemFeedback} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 import {PostControlButton, PostControlButtonIcon} from './PostControlButton'
 
