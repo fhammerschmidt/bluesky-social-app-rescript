@@ -12,24 +12,18 @@ let \"SettingPreview" = React.component(({?preference}: props) => {
           Bindings.JsObject.hasProperty(preference, "list") &&
           NotificationPreferencesUi.list(preference)
         if NotificationPreferencesUi.includeValue(preference) === Some("all") {
-          if list && NotificationPreferencesUi.push(preference) {
-            l(Lingui.msgTag`In-app, push, everyone`)
-          } else if list {
-            l(Lingui.msgTag`In-app, everyone`)
-          } else if NotificationPreferencesUi.push(preference) {
-            l(Lingui.msgTag`Push, everyone`)
-          } else {
-            l(Lingui.msgTag`Off`)
+          switch (list, NotificationPreferencesUi.push(preference)) {
+          | (true, true) => l(Lingui.msgTag`In-app, push, everyone`)
+          | (true, false) => l(Lingui.msgTag`In-app, everyone`)
+          | (false, true) => l(Lingui.msgTag`Push, everyone`)
+          | (false, false) => l(Lingui.msgTag`Off`)
           }
         } else if NotificationPreferencesUi.includeValue(preference) === Some("follows") {
-          if list && NotificationPreferencesUi.push(preference) {
-            l(Lingui.msgTag`In-app, push, people you follow`)
-          } else if list {
-            l(Lingui.msgTag`In-app, people you follow`)
-          } else if NotificationPreferencesUi.push(preference) {
-            l(Lingui.msgTag`Push, people you follow`)
-          } else {
-            l(Lingui.msgTag`Off`)
+          switch (list, NotificationPreferencesUi.push(preference)) {
+          | (true, true) => l(Lingui.msgTag`In-app, push, people you follow`)
+          | (true, false) => l(Lingui.msgTag`In-app, people you follow`)
+          | (false, true) => l(Lingui.msgTag`Push, people you follow`)
+          | (false, false) => l(Lingui.msgTag`Off`)
           }
         } else {
           l(Lingui.msgTag`Off`)

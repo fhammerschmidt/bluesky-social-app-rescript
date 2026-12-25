@@ -331,3 +331,42 @@ test('loading, no-filter preferences and chat-only dialog controls keep exact op
     ['chatRequest', false, chatRequestControl],
   ])
 })
+
+test('valid notification scope reads the push getter once for every channel combination', async () => {
+  const cases = ['all', 'follows'].flatMap(include =>
+    [true, false].flatMap(list =>
+      [true, false].map(push => {
+        const readPush = jest.fn(() => push)
+        const readList = jest.fn(() => list)
+        return {
+          include,
+          readPush,
+          readList,
+          preference: pref({
+            include,
+            get list() {
+              return readList()
+            },
+            get push() {
+              return readPush()
+            },
+          }),
+        }
+      }),
+    ),
+  )
+  const screen = await renderAsync(
+    <Wrapper>
+      {cases.map(({preference}, index) => (
+        <MockText key={index}>
+          <SettingPreview preference={preference} />
+        </MockText>
+      ))}
+    </Wrapper>,
+  )
+  for (const {readPush, readList} of cases) {
+    expect(readList).toHaveBeenCalledTimes(1)
+    expect(readPush).toHaveBeenCalledTimes(1)
+  }
+  await screen.unmountAsync()
+})
