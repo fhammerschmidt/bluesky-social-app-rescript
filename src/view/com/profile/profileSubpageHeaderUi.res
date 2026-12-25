@@ -41,3 +41,5 @@ module UserAvatar = {
   type props = {@as("type") kind: AvatarReadOnly.kind, size: float, avatar: Nullable.t<string>}
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
 }
+
+@get external border: palette => Style.t = "border"

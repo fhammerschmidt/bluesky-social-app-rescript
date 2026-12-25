@@ -54,3 +54,8 @@ module Slot = {
   type props = {children?: React.element}
   @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Slot"
 }
+
+module Center = {
+  type props = {children: React.element}
+  @module("#/components/Layout") external make: React.component<props> = "Center"
+}

@@ -81,7 +81,7 @@ module TabButton = {
 }
 
 module ButtonIcon = {
-  type props = {icon: TEMPLATE.icon}
+  type props = {icon: TEMPLATE.icon, size?: [#lg]}
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 

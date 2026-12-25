@@ -215,3 +215,5 @@ let build = input => {
   }
   slices
 }
+
+@get external key: slice => string = "key"

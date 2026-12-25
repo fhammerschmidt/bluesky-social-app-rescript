@@ -12,25 +12,60 @@ type ListProps = {
   onRefresh?: () => Promise<void>
   onEndReached: () => void
   children?: React.ReactNode
+  renderItem: (p: {item: FlatlistSlice}) => React.ReactNode
+  refreshing: boolean
+  ref?: React.Ref<typeof mockMethods>
 }
 let mockInput: Input
 let mockList: ListProps
 let mockTrace: string[] = []
+let mockRenderRows = false
+let mockNative = true
+let mockMobile = true
+let mockHasNext = true
+let mockSavedRefetch: () => Promise<unknown> = () => Promise.resolve()
+let mockPopularRefetch: () => Promise<unknown> = () => Promise.resolve()
+let mockScrollTrace: unknown[][] = []
+let mockComposeTrace: unknown[] = []
+const mockMethods = {
+  scrollToIndex(this: unknown, options: unknown) {
+    mockScrollTrace.push(['index', options, this === mockMethods])
+  },
+  scrollToOffset(this: unknown, options: unknown) {
+    mockScrollTrace.push(['offset', options, this === mockMethods])
+  },
+}
+type SearchProps = {
+  value: string
+  onChangeText: (text: string) => void
+  onClearText: () => void
+  onSubmitEditing: () => void
+  onFocus: () => void
+  onBlur: () => void
+}
+let mockSearchInput: SearchProps | undefined
+let mockFab: () => void
+
 const mockRefetchSaved = () => {
   mockTrace.push('refresh saved')
-  return Promise.resolve()
+  return mockSavedRefetch()
 }
 const mockRefetchPopular = () => {
   mockTrace.push('refresh popular')
-  return Promise.resolve()
+  return mockPopularRefetch()
 }
 const mockFetchNext = () => {
   mockTrace.push('next page')
   return Promise.resolve()
 }
-const mockSearch = () => mockTrace.push('search')
+const mockSearch = (q: string) => {
+  mockTrace.push('search:' + q)
+}
 const mockReset = () => mockTrace.push('reset')
-const mockOpen = () => mockTrace.push('compose')
+const mockOpen = (params: unknown) => {
+  mockTrace.push('compose')
+  mockComposeTrace.push(params)
+}
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_, key) => ({[String(key)]: true})}),
   useTheme: () => ({
@@ -45,7 +80,7 @@ jest.mock('#/lib/hooks/usePalette', () => ({
   }),
 }))
 jest.mock('#/lib/hooks/useWebMediaQueries', () => ({
-  useWebMediaQueries: () => ({isMobile: true}),
+  useWebMediaQueries: () => ({isMobile: mockMobile}),
 }))
 jest.mock('#/lib/hooks/useOpenComposer', () => ({
   useOpenComposer: () => ({openComposer: mockOpen}),
@@ -99,7 +134,7 @@ jest.mock('#/state/queries/feedQueries', () => ({
     },
     get hasNextPage() {
       mockTrace.push('popular.hasNextPage')
-      return true
+      return mockHasNext
     },
   }),
   useSearchPopularFeedsMutation: () => ({
@@ -128,11 +163,19 @@ jest.mock('#/state/queries/feedQueries', () => ({
 jest.mock('#/view/com/util/List', () => ({
   List: (p: ListProps) => {
     mockList = p
+    const R = jest.requireActual<typeof import('react')>('react')
+    R.useImperativeHandle(p.ref, () => mockMethods, [])
     return mockCreateElement(
       MockView,
       {},
       p.data.map(item =>
-        mockCreateElement(MockText, {key: p.keyExtractor(item)}, item.type),
+        mockRenderRows
+          ? mockCreateElement(
+              jest.requireActual<typeof import('react')>('react').Fragment,
+              {key: p.keyExtractor(item)},
+              p.renderItem({item}),
+            )
+          : mockCreateElement(MockText, {key: p.keyExtractor(item)}, item.type),
       ),
     )
   },
@@ -153,25 +196,41 @@ jest.mock('#/components/Link', () => ({
     mockCreateElement(MockView, {}, children),
 }))
 jest.mock('#/components/Button', () => ({ButtonIcon: () => null}))
-jest.mock('#/view/com/util/fab/FAB', () => ({FAB: () => null}))
+jest.mock('#/view/com/util/fab/FAB', () => ({
+  FAB: (p: {onPress: () => void}) => {
+    mockFab = p.onPress
+    return null
+  },
+}))
 jest.mock('#/view/com/util/error/ErrorMessage', () => ({
   ErrorMessage: () => null,
 }))
 jest.mock('#/view/com/util/text/Text', () => ({Text: MockText}))
-jest.mock('#/components/FeedCard', () => ({Default: () => null}))
+jest.mock('#/components/FeedCard', () => {
+  const make = () => null
+  return {make, Default: make}
+})
 jest.mock('#/components/ListCard', () => ({}))
-jest.mock('#/components/FeedCardSkeleton', () => ({
-  FeedCardListSkeleton: () => null,
+jest.mock('#/components/FeedCardSkeleton', () => {
+  const make = () => null
+  return {FeedCardListSkeleton: make, List$make: make}
+})
+jest.mock('#/components/forms/SearchInput', () => ({
+  SearchInput: (p: SearchProps) => {
+    mockSearchInput = p
+    return mockCreateElement(MockText, {}, p.value)
+  },
 }))
-jest.mock('#/components/forms/SearchInput', () => ({SearchInput: () => null}))
 jest.mock('#/components/IconCircle', () => ({IconCircle: () => null}))
 jest.mock('#/components/Divider', () => ({Divider: () => null}))
-jest.mock('#/screens/Feeds/NoFollowingFeed', () => ({
-  NoFollowingFeed: () => null,
-}))
-jest.mock('#/screens/Feeds/NoSavedFeedsOfAnyType', () => ({
-  NoSavedFeedsOfAnyType: () => null,
-}))
+jest.mock('#/screens/Feeds/NoFollowingFeed', () => {
+  const make = () => null
+  return {make, NoFollowingFeed: make}
+})
+jest.mock('#/screens/Feeds/NoSavedFeedsOfAnyType', () => {
+  const make = () => null
+  return {make, NoSavedFeedsOfAnyType: make}
+})
 jest.mock('#/components/icons/SvgIconEditBig', () => ({
   EditBig_Stroke2_Corner2_Rounded: () => null,
 }))
@@ -190,6 +249,24 @@ jest.mock('#/components/icons/SvgIconListSparkle', () => ({
 jest.mock('#/components/icons/SvgIconSettingsGear2', () => ({
   SettingsGear2_Stroke2_Corner0_Rounded: () => null,
 }))
+jest.mock('#/env', () => ({
+  get IS_NATIVE() {
+    return mockNative
+  },
+}))
+jest.mock('../feedsListRows', () => {
+  const make = () => null
+  return {
+    FeedOrFollowing: make,
+    OrFollowing$make: make,
+    SavedFeedPlaceholder: make,
+    Placeholder$make: make,
+    FeedsSavedHeader: make,
+    SavedHeader$make: make,
+    FeedsAboutHeader: make,
+    AboutHeader$make: make,
+  }
+})
 const base: Input = {
   hasSession: true,
   savedFeeds: undefined,
@@ -220,6 +297,12 @@ const scenarios: Partial<Input>[] = [
 ]
 async function run(Component: typeof FeedsScreen, scenario: Partial<Input>) {
   mockTrace = []
+  mockRenderRows = false
+  mockNative = true
+  mockMobile = true
+  mockHasNext = true
+  mockSavedRefetch = () => Promise.resolve()
+  mockPopularRefetch = () => Promise.resolve()
   mockInput = {...base, ...scenario}
   const i18n = setupI18n({locale: 'en', messages: {en: {}}})
   const view = () =>
@@ -303,5 +386,280 @@ it('passes the original list slices to the mounted Feeds screen and preserves me
     ])
     expect(result.reached).toEqual(i === 3 || i === 4 ? [] : ['next page'])
     expect(result.refresh).toEqual(['refresh saved', 'refresh popular'])
+  }
+})
+function activeScreen(
+  Component: typeof FeedsScreen,
+  native: boolean,
+  mobile: boolean,
+) {
+  mockTrace = []
+  mockScrollTrace = []
+  mockComposeTrace = []
+  mockRenderRows = true
+  mockNative = native
+  mockMobile = mobile
+  mockHasNext = true
+  mockSearchInput = undefined
+  mockSavedRefetch = () => Promise.resolve()
+  mockPopularRefetch = () => Promise.resolve()
+  mockInput = {
+    ...base,
+    savedFeeds: {
+      count: 2,
+      feeds: [
+        {
+          type: 'timeline',
+          config: {
+            id: 'following',
+            type: 'timeline',
+            value: 'following',
+            pinned: true,
+          },
+          view: undefined,
+        },
+        {
+          type: 'feed',
+          config: {
+            id: 'feed',
+            type: 'feed',
+            value: 'at://did:plc:a/app.bsky.feed.generator/test',
+            pinned: false,
+          },
+          view: {
+            uri: 'at://did:plc:a/app.bsky.feed.generator/test',
+            displayName: 'Test',
+          },
+        },
+      ] as unknown as NonNullable<Input['savedFeeds']>['feeds'],
+    },
+    popularFeeds: {pageParams: [undefined], pages: [{feeds: []}]},
+  }
+  const i18n = setupI18n({locale: 'en', messages: {en: {}}})
+  const view = () =>
+    mockCreateElement(
+      I18nProvider,
+      {i18n},
+      mockCreateElement(Component, {} as Parameters<typeof FeedsScreen>[0]),
+    )
+  return {screen: render(view()), view}
+}
+function actionTrace() {
+  return mockTrace.filter(
+    x =>
+      x.startsWith('search:') ||
+      x.startsWith('refresh') ||
+      x === 'reset' ||
+      x === 'compose' ||
+      x === 'next page',
+  )
+}
+function interaction(
+  Component: typeof FeedsScreen,
+  native: boolean,
+  mobile: boolean,
+) {
+  jest.useFakeTimers()
+  const {screen, view} = activeScreen(Component, native, mobile)
+  const results: unknown[] = []
+  const snapshot = () => ({
+    search: mockSearchInput?.value,
+    keys: mockList.data.map(mockList.keyExtractor),
+    refresh: mockList.onRefresh !== undefined,
+    trace: actionTrace(),
+    scrolls: mockScrollTrace.slice(),
+    compose: mockComposeTrace.slice(),
+  })
+  try {
+    expect(mockSearchInput).toBeDefined()
+    mockTrace = []
+    act(() => {
+      mockSearchInput!.onFocus()
+      mockSearchInput!.onBlur()
+      mockFab()
+    })
+    results.push(snapshot())
+    mockTrace = []
+    act(() => mockSearchInput!.onChangeText('a'))
+    results.push(snapshot())
+    mockTrace = []
+    act(() => mockSearchInput!.onChangeText('ab'))
+    act(() => mockList.onEndReached())
+    act(() => {
+      jest.advanceTimersByTime(499)
+    })
+    results.push(snapshot())
+    act(() => {
+      jest.advanceTimersByTime(1)
+    })
+    results.push(snapshot())
+    mockInput = {...mockInput, searchResults: []}
+    screen.rerender(view())
+    results.push({
+      emptyText: screen.queryByText('No results found for "ab"') !== null,
+      ...snapshot(),
+    })
+    mockTrace = []
+    act(() => mockSearchInput!.onChangeText('abc'))
+    act(() => mockSearchInput!.onClearText())
+    results.push(snapshot())
+    act(() => {
+      jest.advanceTimersByTime(500)
+    })
+    results.push(snapshot())
+    mockTrace = []
+    act(() => mockSearchInput!.onSubmitEditing())
+    act(() => {
+      jest.advanceTimersByTime(500)
+    })
+    results.push(snapshot())
+    mockTrace = []
+    mockHasNext = false
+    screen.rerender(view())
+    act(() => mockList.onEndReached())
+    results.push(snapshot())
+    return results
+  } finally {
+    screen.unmount()
+    jest.useRealTimers()
+  }
+}
+it('preserves actual lodash debounce, clearing, typed query and native/web focus behavior', () => {
+  for (const [native, mobile] of [
+    [true, true],
+    [false, true],
+    [false, false],
+  ] as const) {
+    const r = interaction(FeedsScreen, native, mobile)
+    expect(r[0]).toMatchObject({
+      scrolls: [
+        native
+          ? ['index', {index: 3, animated: true}, true]
+          : ['offset', {offset: mobile ? 104 : 121, animated: true}, true],
+      ],
+      compose: [{logContext: 'Fab'}],
+    })
+    expect(r[1]).toMatchObject({
+      search: 'a',
+      refresh: true,
+      trace: ['refresh popular', 'reset'],
+    })
+    expect(r[2]).toMatchObject({search: 'ab', refresh: false, trace: []})
+    expect(r[3]).toMatchObject({trace: ['search:ab']})
+    expect(r[4]).toMatchObject({emptyText: true, refresh: false})
+    expect(r[5]).toMatchObject({
+      search: '',
+      refresh: true,
+      trace: ['refresh popular', 'reset'],
+    })
+    // The original trailing debounce remains pending even after clearing.
+    expect(r[6]).toMatchObject({
+      trace: ['refresh popular', 'reset', 'search:abc'],
+    })
+    expect(r[7]).toMatchObject({trace: ['search:']})
+    expect(r[8]).toMatchObject({trace: []})
+  }
+})
+async function refreshControl(
+  Component: typeof FeedsScreen,
+  synchronousFailure: boolean,
+) {
+  const {screen} = activeScreen(Component, true, true)
+  const raw = {message: 'native raw'}
+  let rejectSaved: ((reason: unknown) => void) | undefined
+  let finishPopular: (() => void) | undefined
+  mockSavedRefetch = () => {
+    if (synchronousFailure) {
+      // oxlint-disable-next-line typescript/only-throw-error -- check preserved native synchronous throw identity
+      throw raw
+    }
+    return new Promise((_resolve, reject) => {
+      rejectSaved = reject
+    })
+  }
+  mockPopularRefetch = () =>
+    new Promise(resolve => {
+      finishPopular = () => resolve('popular')
+    })
+  let result: unknown,
+    settled = false
+  let pending: Promise<void> | undefined
+  mockTrace = []
+  act(() => {
+    pending = mockList.onRefresh!().then(
+      () => {
+        settled = true
+      },
+      reason => {
+        settled = true
+        result = reason
+      },
+    )
+  })
+  const start = {refreshing: mockList.refreshing, trace: actionTrace(), settled}
+  const turns: unknown[] = []
+  if (!synchronousFailure) {
+    await act(async () => {
+      rejectSaved!(raw)
+      for (let i = 0; i < 4; i++) {
+        turns.push([settled, mockList.refreshing])
+        await Promise.resolve()
+      }
+    })
+    await act(async () => {
+      finishPopular!()
+      for (let i = 0; i < 6; i++) {
+        turns.push([settled, mockList.refreshing])
+        await Promise.resolve()
+      }
+      await pending
+    })
+  } else {
+    await act(async () => {
+      await pending
+    })
+  }
+  const finish = {
+    refreshing: mockList.refreshing,
+    trace: actionTrace(),
+    settled,
+    resultIsRaw: result === raw,
+  }
+  screen.unmount()
+  return {start, turns, finish}
+}
+it('preserves native Promise.all refresh scheduling, caught async rejection and raw synchronous failure', async () => {
+  for (const synchronousFailure of [false, true]) {
+    const r = await refreshControl(FeedsScreen, synchronousFailure)
+    if (synchronousFailure) {
+      expect(r.start).toEqual({
+        refreshing: true,
+        trace: ['refresh saved'],
+        settled: false,
+      })
+      expect(r.finish).toEqual({
+        refreshing: true,
+        trace: ['refresh saved'],
+        settled: true,
+        resultIsRaw: true,
+      })
+    } else {
+      expect(r.start).toEqual({
+        refreshing: true,
+        trace: ['refresh saved', 'refresh popular'],
+        settled: false,
+      })
+      expect(r.turns).toEqual([
+        ...Array(8).fill([false, true]),
+        [true, true],
+        [true, true],
+      ])
+      expect(r.finish).toEqual({
+        refreshing: false,
+        trace: ['refresh saved', 'refresh popular'],
+        settled: true,
+        resultIsRaw: false,
+      })
+    }
   }
 })
