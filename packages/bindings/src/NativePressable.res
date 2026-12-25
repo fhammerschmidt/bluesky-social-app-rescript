@@ -320,3 +320,16 @@ module GestureButton = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+// An accessible button that does not supply a style prop.
+module RoleAction = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
