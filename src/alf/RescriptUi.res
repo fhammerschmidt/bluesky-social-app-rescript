@@ -537,3 +537,5 @@ module LegacyText = {
 
 @module("#/alf") @scope("atoms") external py3xl: Style.t = "py_3xl"
 @module("#/alf") @scope("atoms") external text5xl: Style.t = "text_5xl"
+
+@module("#/alf") @scope("atoms") external mlMd: Style.t = "ml_md"

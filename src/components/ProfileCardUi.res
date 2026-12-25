@@ -90,3 +90,6 @@ module Handle = {
   type props = {profile: Profile.view, textStyle?: Bindings.NativeStyle.t}
   @module("#/components/ProfileCard") external make: React.component<props> = "Handle"
 }
+
+@module("#/state/queries/useCurrentAccountProfile")
+external useCurrentAccountProfile: unit => option<Profile.view> = "useCurrentAccountProfile"

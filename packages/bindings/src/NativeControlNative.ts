@@ -40,20 +40,27 @@ export function createAwaitGuard<Input, Result>(
 /** A two-stage native await/catch, with a preflight outside the catch and an
  * absent continuation representing an early return. The continuation record
  * distinguishes an actual undefined awaitable from a skipped await. */
-export function createAwaitChainGuard<Input, Value>(
-  preflight: (input: Input) => void,
+export function createAwaitChainGuard<Input, Value, Second>(
+  preflight: (input: Input) => void | boolean,
   first: (input: Input) => Promise<Value>,
-  next: (input: Input, value: Value) => {pending: Promise<void>} | undefined,
+  next: (
+    input: Input,
+    value: Value,
+  ) =>
+    {pending: Promise<Second>; finish?: (result: Second) => void} | undefined,
   onSuccess: () => void,
   onFailure: (reason: unknown) => void,
+  conditionalContinuation = false,
 ): (input: Input) => Promise<void> {
   return async input => {
-    preflight(input)
+    const proceed = preflight(input)
+    if (conditionalContinuation && proceed === false) return
     try {
       const value = await first(input)
       const pending = next(input, value)
       if (pending === undefined) return
-      await pending.pending
+      const secondValue = await pending.pending
+      if (conditionalContinuation) pending.finish?.(secondValue)
       onSuccess()
     } catch (reason) {
       onFailure(reason)

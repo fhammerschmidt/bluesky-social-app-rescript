@@ -333,3 +333,19 @@ module RoleAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+// Explicit undefined role on web avoids nesting HTML buttons.
+module HoverDynamicAction = {
+  type props = {
+    onPress: unit => unit,
+    accessibilityRole: option<[#button]>,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPointerEnter: unit => unit,
+    onPointerLeave: unit => unit,
+    style: pressedState => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
