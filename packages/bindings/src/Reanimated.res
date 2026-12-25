@@ -158,6 +158,10 @@ type scrollEnd = {animated: bool}
 @module("react-native-reanimated")
 external useAnimatedRef: unit => React.ref<Nullable.t<scrollView>> = "useAnimatedRef"
 
+@module("react-native-reanimated")
+external useScrollOffset: React.ref<Nullable.t<scrollView>> => sharedValue<float> =
+  "useScrollOffset"
+
 @send external scrollToEnd: (scrollView, scrollEnd) => unit = "scrollToEnd"
 @module("react-native-reanimated") external fadeInDown: builderSource = "FadeInDown"
 

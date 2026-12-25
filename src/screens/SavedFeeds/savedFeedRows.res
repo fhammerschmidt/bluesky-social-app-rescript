@@ -390,3 +390,19 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
     </Bindings.NativeView>
   </Bindings.NativeView>
 })
+
+module Pinned = {
+  let make = \"PinnedFeedItem"
+}
+
+module Unpinned = {
+  let make = \"UnpinnedFeedItem"
+}
+
+module SectionHeader = {
+  let make = \"SectionHeaderText"
+}
+
+module InvalidNotice = {
+  let make = \"InvalidFeedsNotice"
+}

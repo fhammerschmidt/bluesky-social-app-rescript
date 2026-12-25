@@ -10,6 +10,8 @@ external savedFeeds: ProfileListScreenUi.preferences => array<RescriptAtproto.Sa
   "savedFeeds"
 
 type mutation<'a> = {mutateAsync: 'a => promise<unit>, isPending: bool}
+@get external overwriteAsync: mutation<'a> => 'a => promise<unit> = "mutateAsync"
+@get external overwritePending: mutation<'a> => bool = "isPending"
 
 @module("#/state/queries/preferences")
 external useAdd: unit => mutation<array<template>> = "useAddSavedFeedsMutation"
@@ -22,6 +24,7 @@ module SavedRecord: {
   let pin: template => template
   let withId: template => RescriptAtproto.SavedFeed.t
   let pinWithId: template => RescriptAtproto.SavedFeed.t
+  let withNextId: template => RescriptAtproto.SavedFeed.t
 } = {
   // The actual SDK feed records can retain additional own fields.
   external fields: template => dict<unknown> = "%identity"
@@ -32,6 +35,14 @@ module SavedRecord: {
   let withId = base =>
     asSaved(
       dict{...fields(base), "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.nextString())},
+    )
+
+  let withNextId = base =>
+    asSaved(
+      dict{
+        ...fields(base),
+        "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.next()->RescriptAtproto.Tid.toString),
+      },
     )
 
   let pinWithId = base =>
