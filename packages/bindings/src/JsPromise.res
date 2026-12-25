@@ -71,3 +71,5 @@ external allSettledTyped: array<promise<'a>> => promise<array<settlement<'a>>> =
 external all7: (
   (promise<'a>, promise<'b>, promise<'c>, promise<'d>, promise<'e>, promise<'f>, promise<'g>)
 ) => promise<('a, 'b, 'c, 'd, 'e, 'f, 'g)> = "all"
+
+@get @return(nullable) external rawMessageText: reason => option<string> = "message"

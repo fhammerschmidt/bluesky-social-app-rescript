@@ -56,3 +56,16 @@ type awaitSelection = {
 @module("./NativeControlNative")
 external createSelectedAwaitGuard: ('input => option<awaitSelection>) => 'input => promise<unit> =
   "createSelectedAwaitGuard"
+
+// The native await also accepts undefined when old browser media APIs do not
+// return a Promise. The selector still distinguishes skipping from awaiting it.
+type optionalAwaitSelection = {
+  start: unit => option<promise<unit>>,
+  onSuccess: unit => unit,
+  onFailure: JsPromise.reason => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedOptionalAwaitGuard: (
+  'input => option<optionalAwaitSelection>
+) => 'input => promise<unit> = "createSelectedAwaitGuard"

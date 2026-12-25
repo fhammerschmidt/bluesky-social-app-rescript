@@ -16,7 +16,7 @@ import {atoms as a} from '#/alf'
 import {AltBadgeWithDialog} from '#/components/AltBadgeWithDialog'
 import {useFullscreen} from '#/components/hooks/useFullscreen'
 import {useReportDialogMetadataContext} from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
-import * as BandwidthEstimate from './bandwidth-estimate'
+import * as BandwidthEstimate from './bandwidthEstimate'
 import {loadHls} from './loadHls'
 import {
   HLSFatalError,
