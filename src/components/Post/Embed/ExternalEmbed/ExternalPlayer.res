@@ -1,6 +1,5 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Animated = Reanimated
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -29,13 +28,13 @@ module EventStopper = {
   @module("#/view/com/util/EventStopper") external make: React.component<props> = "EventStopper"
 }
 
-let zLayer = zIndex => Style.Object(dict{"zIndex": Bindings.JsValue.toUnknown(zIndex)})
+let zLayer = zIndex => Style.Object(dict{"zIndex": JsValue.toUnknown(zIndex)})
 
 module PlaceholderOverlay = {
   type props = {
     isLoading: bool,
     isPlayerActive: bool,
-    onPress: Bindings.NativeEvents.gestureResponderEvent => unit,
+    onPress: NativeEvents.gestureResponderEvent => unit,
   }
 
   let make = React.component(({isLoading, isPlayerActive, onPress}: props) => {
@@ -43,8 +42,8 @@ module PlaceholderOverlay = {
     if isPlayerActive && !isLoading {
       React.null
     } else {
-      <Bindings.NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0, zLayer(2)])}>
-        <Bindings.NativePressable.GestureButton
+      <NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0, zLayer(2)])}>
+        <NativePressable.GestureButton
           accessibilityRole=#button
           accessibilityLabel={l(Lingui.msgTag`Play Video`)}
           accessibilityHint={l(Lingui.msgTag`Plays the video`)}
@@ -53,9 +52,9 @@ module PlaceholderOverlay = {
         >
           {!isPlayerActive
             ? <PlayButtonIcon />
-            : <Bindings.NativeControls.BareActivityIndicator size=#large color="white" />}
-        </Bindings.NativePressable.GestureButton>
-      </Bindings.NativeView>
+            : <NativeControls.BareActivityIndicator size=#large color="white" />}
+        </NativePressable.GestureButton>
+      </NativeView>
     }
   })
 }
@@ -66,7 +65,7 @@ module Player = {
   let make = React.component(({isPlayerActive, params, onLoad}: props) => {
     // Preserve the existing WebView navigation policy exactly.
     let onShouldStartLoadWithRequest = React.useCallback2(
-      (event: Bindings.NativeWebView.request) =>
+      (event: NativeWebView.request) =>
         event.url == params.playerUri ||
           ((params.source :> string)->String.startsWith("youtube") &&
             event.url->String.includes("www.youtube.com")),
@@ -75,7 +74,7 @@ module Player = {
     if isPlayerActive {
       <>
         <EventStopper style={Style.Array([RescriptUi.absolute, RescriptUi.inset0, zLayer(3)])}>
-          <Bindings.NativeWebView
+          <NativeWebView
             javaScriptEnabled=true
             onShouldStartLoadWithRequest
             mediaPlaybackRequiresUserAction=false
@@ -101,14 +100,14 @@ let \"ExternalPlayer" = React.component((props: props) => {
   let {link, params} = props
   let post = props->postValue
   let t = RescriptUi.useTheme()
-  let navigation = Bindings.ReactNavigation.useNavigation()
-  let insets = Bindings.NativeSafeArea.useInsets()
-  let windowDims = Bindings.NativeDimensions.useWindowDimensions()
+  let navigation = ReactNavigation.useNavigation()
+  let insets = NativeSafeArea.useInsets()
+  let windowDims = NativeDimensions.useWindowDimensions()
   let externalEmbedsPrefs = ExternalMediaPrefs.useExternalEmbedsPrefs()
   let consentDialogControl = BadgeUi.useDialogControl()
   let ax = PostUi.useAnalytics()
-  let (isPlayerActive, setIsPlayerActive) = Bindings.ReactState.useBoolState(false)
-  let (isLoading, setIsLoading) = Bindings.ReactState.useBoolState(true)
+  let (isPlayerActive, setIsPlayerActive) = ReactState.useBoolState(false)
+  let (isLoading, setIsLoading) = ReactState.useBoolState(true)
   let activatePlayer = React.useCallback6(() => {
     if !isPlayerActive {
       playerActivated(
@@ -135,7 +134,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
     EmbedPlayer.getPlayerAspect({
       type_: params.type_,
       width: windowDims.width,
-      hasThumb: Bindings.JsValue.isTruthy(link.thumb),
+      hasThumb: JsValue.isTruthy(link.thumb),
     })
   , (params.type_, windowDims.width, windowDims.height, link.thumb))
   let viewRef = Animated.useViewAnimatedRef()
@@ -143,7 +142,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
   let native = isNative
   let frameCallback = Animated.useFrameCallback(@directive("'worklet'") () => {
     switch measure(viewRef) {
-    | Null.Value(measurement) if Bindings.JsValue.isTruthy(measurement) =>
+    | Null.Value(measurement) if JsValue.isTruthy(measurement) =>
       let realWinHeight = native
         ? (windowDims.height > windowDims.width ? windowDims.height : windowDims.width)
         : windowDims.height
@@ -158,7 +157,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
   }, false)
   React.useEffect3(() => {
     if isPlayerActive {
-      let unsubscribe = Bindings.ReactNavigation.addLifecycleListener(
+      let unsubscribe = ReactNavigation.addLifecycleListener(
         navigation,
         #blur,
         () => setIsPlayerActive(false),
@@ -176,7 +175,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
   }, (navigation, isPlayerActive, frameCallback))
   let onLoad = React.useCallback0(() => setIsLoading(false))
   let onPlayPress = React.useCallback4(event => {
-    Bindings.NativeEvents.preventGestureDefault(event)
+    NativeEvents.preventGestureDefault(event)
     let pref =
       externalEmbedsPrefs
       ->Nullable.toOption
@@ -196,9 +195,9 @@ let \"ExternalPlayer" = React.component((props: props) => {
       style={Style.Array([aspectStyle(aspect), RescriptUi.overflowHidden])}
     >
       {switch link.thumb {
-      | Some(thumb) if Bindings.JsValue.isTruthy(thumb) && (!isPlayerActive || isLoading) =>
+      | Some(thumb) if JsValue.isTruthy(thumb) && (!isPlayerActive || isLoading) =>
         <>
-          <Bindings.ExpoImage.LazyThumbnail
+          <ExpoImage.LazyThumbnail
             style={Style.Array([RescriptUi.flex1])}
             source={{uri: thumb}}
             accessibilityIgnoresInvertColors=true
@@ -209,7 +208,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
               Style.Object(
                 RescriptUi.themeName(t) == "light" ? t.atoms->RescriptUi.bgContrast975 : t.atoms.bg,
               ),
-              Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.3)}),
+              Style.Object(dict{"opacity": JsValue.toUnknown(0.3)}),
             ])}
           />
         </>
@@ -218,10 +217,10 @@ let \"ExternalPlayer" = React.component((props: props) => {
           style={Style.Array([
             Style.Object(
               dict{
-                "backgroundColor": Bindings.JsValue.toUnknown(
+                "backgroundColor": JsValue.toUnknown(
                   RescriptUi.themeName(t) == "light" ? t.palette->RescriptUi.contrast975 : "black",
                 ),
-                "opacity": Bindings.JsValue.toUnknown(0.3),
+                "opacity": JsValue.toUnknown(0.3),
               },
             ),
           ])}

@@ -2,16 +2,16 @@ type cancelRef = {onPressCancel: unit => unit}
 let useComposerCancelRef: unit => React.ref<Null.t<cancelRef>>
 
 type scrollOptions = {
-  scrollViewRef: React.ref<Nullable.t<Bindings.Reanimated.scrollView>>,
+  scrollViewRef: React.ref<Nullable.t<Reanimated.scrollView>>,
   stickyBottom: bool,
 }
 
 type scrollTracker = {
-  scrollHandler: Bindings.Reanimated.scrollHandler,
+  scrollHandler: Reanimated.scrollHandler,
   onScrollViewContentSizeChange: (float, float) => unit,
-  onScrollViewLayout: Bindings.NativeEvents.layoutEvent => unit,
-  topBarAnimatedStyle: Bindings.NativeStyle.t,
-  bottomBarAnimatedStyle: Bindings.NativeStyle.t,
+  onScrollViewLayout: NativeEvents.layoutEvent => unit,
+  topBarAnimatedStyle: NativeStyle.t,
+  bottomBarAnimatedStyle: NativeStyle.t,
 }
 
 let useScrollTracker: scrollOptions => scrollTracker
@@ -20,8 +20,8 @@ let isEmptyPost: ComposerDraftTypes.post => bool
 let useHideKeyboardOnBackground: unit => unit
 
 type navigation = {
-  scrollViewRef: React.ref<Nullable.t<Bindings.Reanimated.scrollView>>,
-  scrollIntoView: Bindings.NativeView.node => unit,
+  scrollViewRef: React.ref<Nullable.t<Reanimated.scrollView>>,
+  scrollIntoView: NativeView.node => unit,
   scrollTracker: scrollTracker,
   keyboardVerticalOffset: float,
 }

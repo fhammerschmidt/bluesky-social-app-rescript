@@ -1,8 +1,8 @@
 module U = AltTextUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
 module Lingui = Bindings.Lingui
 type props = {gif: GifPickerTypes.gif, altText: string, onSubmit: string => unit}
 

@@ -1,28 +1,25 @@
 type metricSource = {metric: 'a. (VideoTelemetry.event, 'a) => unit}
-let needsProbe: Bindings.ExpoImagePicker.asset => bool
+let needsProbe: ExpoImagePicker.asset => bool
 
-let mergeProbe: (
-  Bindings.ExpoImagePicker.asset,
-  Bindings.ExpoImagePicker.asset,
-) => Bindings.ExpoImagePicker.asset
+let mergeProbe: (ExpoImagePicker.asset, ExpoImagePicker.asset) => ExpoImagePicker.asset
 
 let startSelected: (
-  Bindings.ExpoImagePicker.asset,
+  ExpoImagePicker.asset,
   string,
   metricSource,
   ComposerDraftTypes.action => unknown,
   RescriptAtproto.Client.t,
   string,
-  Bindings.Lingui.i18n,
+  Lingui.i18n,
 ) => unit
 
 let startRestored: (
-  Bindings.ExpoImagePicker.asset,
+  ExpoImagePicker.asset,
   string,
   ComposerSession.restoredVideo,
   metricSource,
   ComposerDraftTypes.action => unknown,
   RescriptAtproto.Client.t,
   string,
-  Bindings.Lingui.i18n,
+  Lingui.i18n,
 ) => unit

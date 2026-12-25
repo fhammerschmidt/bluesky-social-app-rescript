@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView.Styled
+module View = NativeView.Styled
 
 type corner = [#topLeft | #topRight | #bottomLeft | #bottomRight]
 
@@ -45,10 +45,10 @@ let galleryItem = (props, index, corners, containerRefs, thumbDimsRef) =>
 let \"ImageLayoutGridInner" = React.component((props: props) => {
   let gap = gapValue(props)
   let count = imagesValue(props)->Array.length
-  let containerRef1 = Bindings.Reanimated.useViewAnimatedRef()
-  let containerRef2 = Bindings.Reanimated.useViewAnimatedRef()
-  let containerRef3 = Bindings.Reanimated.useViewAnimatedRef()
-  let containerRef4 = Bindings.Reanimated.useViewAnimatedRef()
+  let containerRef1 = Reanimated.useViewAnimatedRef()
+  let containerRef2 = Reanimated.useViewAnimatedRef()
+  let containerRef3 = Reanimated.useViewAnimatedRef()
+  let containerRef4 = Reanimated.useViewAnimatedRef()
   let thumbDimsRef: React.ref<array<Null.t<MediaUtil.dimensions>>> = React.useRef([])
 
   switch count {
@@ -154,7 +154,7 @@ type outerProps = {
 let \"ImageLayoutGrid" = React.component((props: outerProps) => {
   let style = styleValue(props)
   let isWithinQuote = props.isWithinQuote
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["style", "isWithinQuote"])
+  let rest = JsObject.omitOwnEnumerable(props, ["style", "isWithinQuote"])
   let {gtMobile} = RescriptUi.useBreakpoints()
   let gap =
     isWithinQuote->Option.getOr(false)

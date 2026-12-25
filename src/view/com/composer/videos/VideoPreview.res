@@ -1,7 +1,7 @@
 module U = VideoComposerUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
+module View = NativeView
+module Style = NativeStyle
 
 type props = U.previewProps
 
@@ -29,7 +29,7 @@ let \"VideoPreview" = ({asset, video, clear, isActivePost}: props) => {
         <View style={Style.Array([U.absolute, U.inset0])}>
           {React.jsx(
             VideoTranscodeBackdrop.\"VideoTranscodeBackdrop",
-            {uri: asset->Bindings.ExpoImagePicker.uri},
+            {uri: asset->ExpoImagePicker.uri},
           )}
         </View>
         {isActivePost
@@ -43,7 +43,7 @@ let \"VideoPreview" = ({asset, video, clear, isActivePost}: props) => {
                     cachePolicy=#none
                     contentFit=#contain
                   />
-                : <Bindings.BlueskyVideo
+                : <BlueskyVideo
                     url={video.uri}
                     autoplay={!autoplayDisabled}
                     beginMuted=true

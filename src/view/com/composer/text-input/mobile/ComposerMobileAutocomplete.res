@@ -1,11 +1,10 @@
 module U = ComposerAutocompleteUi
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module A = Bindings.Reanimated
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
+module Style = NativeStyle
+module V = JsValue
+module A = Reanimated
+module View = NativeView
 let a = U.atoms
 let styles = values => Style.Array(values)
 

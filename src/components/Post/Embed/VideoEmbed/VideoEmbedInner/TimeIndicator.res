@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 // Absolutely positioned time indicator, with the original fractional remainder.
 type props = {time: float, style?: Style.t}
@@ -17,7 +15,7 @@ let \"TimeIndicator" = React.component((props: props) => {
     // The global Number conversion and truthiness fallback match the original
     // plural operand, including zero and nonfinite numeric input.
     let number = JsValue.toNumberValue(JsValue.toUnknown(time))
-    <Bindings.NativeView
+    <NativeView
       pointerEvents=#none
       accessibilityLabel={l(
         Lingui.msgTag`Time remaining: ${Lingui.Text(
@@ -60,7 +58,7 @@ let \"TimeIndicator" = React.component((props: props) => {
       >
         {React.string(JsValue.toString(minutes) ++ ":" ++ seconds)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 

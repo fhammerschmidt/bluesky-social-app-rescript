@@ -1,9 +1,7 @@
 module MediaUi = SelectMediaButtonUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module File = Bindings.ExpoFileSystem
-module ExpoImagePicker = Bindings.ExpoImagePicker
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module File = ExpoFileSystem
 
 let \"MAX_GALLERY_IMAGES" = MediaUi.maxGalleryImages
 let \"VIDEO_MAX_SIZE_MB" = MediaUi.videoMaxSizeMb
@@ -140,7 +138,7 @@ let processAssets = async (assets, options) => {
         if (
           MediaUi.isWeb &&
           !MediaUi.hasWebCodecs() &&
-          Bindings.JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
+          JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
           asset->ExpoImagePicker.fileSize->Nullable.toOption->Option.getOr(0.) >
             MediaUi.videoMaxSize
         ) {
@@ -155,7 +153,7 @@ let processAssets = async (assets, options) => {
       if (
         kind == #gif &&
         MediaUi.isWeb &&
-        Bindings.JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
+        JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
         asset->ExpoImagePicker.fileSize->Nullable.toOption->Option.getOr(0.) > MediaUi.videoMaxSize
       ) {
         errors->Set.add(#FileTooBig)
@@ -163,7 +161,7 @@ let processAssets = async (assets, options) => {
       }
       let uri = asset->ExpoImagePicker.uri
       let uri = if (
-        MediaUi.isWeb && kind == #image && Bindings.JsValue.isTruthy(asset->ExpoImagePicker.file)
+        MediaUi.isWeb && kind == #image && JsValue.isTruthy(asset->ExpoImagePicker.file)
       ) {
         await MediaUtil.blobToDataUri(asset->ExpoImagePicker.requiredBlobFile)
       } else {
@@ -174,9 +172,9 @@ let processAssets = async (assets, options) => {
       supported.contents
       ->Array.push(
         dict{
-          "mimeType": Bindings.JsValue.toUnknown(mimeType),
+          "mimeType": JsValue.toUnknown(mimeType),
           ...asset,
-          "uri": Bindings.JsValue.toUnknown(uri),
+          "uri": JsValue.toUnknown(uri),
         },
       )
       ->ignore
@@ -187,7 +185,7 @@ let processAssets = async (assets, options) => {
     | Some(#image) =>
       if Int.toFloat(Array.length(supported.contents)) > options.selectionCountRemaining {
         errors->Set.add(#MaxImages)
-        supported := supported.contents->Bindings.JsArray.slice(0., options.selectionCountRemaining)
+        supported := supported.contents->JsArray.slice(0., options.selectionCountRemaining)
       }
     | Some(#video) =>
       if Array.length(supported.contents) > 1 {
@@ -196,7 +194,7 @@ let processAssets = async (assets, options) => {
       }
       let video = supported.contents->Array.getUnsafe(0)
       switch video->ExpoImagePicker.duration {
-      | Nullable.Value(duration) if Bindings.JsValue.isTruthy(duration) =>
+      | Nullable.Value(duration) if JsValue.isTruthy(duration) =>
         if MediaUi.isWeb {
           video->ExpoImagePicker.setDuration(duration *. 1000.)
         }
@@ -299,8 +297,8 @@ let \"SelectMediaButton" = (
         {kind: #error},
       )
     } else {
-      if MediaUi.isNative && Bindings.NativeApi.Keyboard.isVisible() {
-        Bindings.NativeApi.Keyboard.dismiss()
+      if MediaUi.isNative && NativeApi.Keyboard.isVisible() {
+        NativeApi.Keyboard.dismiss()
       }
       let result = await sheetWrapper(
         Picker.openUnifiedPicker({
@@ -353,8 +351,8 @@ let \"SelectMediaButton" = (
     {React.jsx(
       SvgIconImage.\"Image_Stroke2_Corner2_Rounded",
       dict{
-        "size": Bindings.JsValue.toUnknown("lg"),
-        "style": Bindings.JsValue.toUnknown(
+        "size": JsValue.toUnknown("lg"),
+        "style": JsValue.toUnknown(
           switch disabled {
           | Some(true) => t.atoms->MediaUi.textContrastLow
           | Some(false) => Style.False

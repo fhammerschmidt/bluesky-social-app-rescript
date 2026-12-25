@@ -1,5 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"

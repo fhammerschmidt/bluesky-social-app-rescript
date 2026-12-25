@@ -4,9 +4,9 @@ type state = ComposerVideoTypes.state
 type idleState = ComposerVideoTypes.idleState
 
 let \"NO_VIDEO": idleState
-let createVideoState: (asset, Bindings.Abort.controller, VideoTelemetry.telemetry) => state
+let createVideoState: (asset, Abort.controller, VideoTelemetry.telemetry) => state
 let videoReducer: (state, action) => state
-@get external abortController: state => Bindings.Abort.controller = "abortController"
+@get external abortController: state => Abort.controller = "abortController"
 
 @get external status: state => string = "status"
 @get external progress: state => float = "progress"

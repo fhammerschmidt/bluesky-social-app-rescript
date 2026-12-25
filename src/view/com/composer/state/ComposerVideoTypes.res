@@ -1,9 +1,9 @@
 module Abort = Bindings.Abort
-type asset = Bindings.ExpoImagePicker.asset
+type asset = ExpoImagePicker.asset
 
 type compressedVideo = MediaVideoTypes.compressedVideo
 
-type captionsTrack = {lang: string, file: Bindings.ExpoFileSystem.browserFile}
+type captionsTrack = {lang: string, file: ExpoFileSystem.browserFile}
 type jobStatus = RescriptAtproto.VideoJob.status
 type pendingPublish = {blobRef: RescriptAtproto.BlobRef.t}
 

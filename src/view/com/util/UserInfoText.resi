@@ -4,7 +4,7 @@ type props = {
   loading?: string,
   failed?: string,
   prefix?: string,
-  style: Bindings.NativeStyle.t,
+  style: NativeStyle.t,
 }
 
 let \"UserInfoText": React.component<props>

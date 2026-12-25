@@ -14,11 +14,11 @@ type props = {
   canRemovePost: bool,
   canRemoveQuote: bool,
   onClearVideo: string => unit,
-  onSelectVideo: (string, Bindings.ExpoImagePicker.asset) => unknown,
+  onSelectVideo: (string, ExpoImagePicker.asset) => unknown,
   onError: string => unit,
-  onPublish: Bindings.RichText.t => unit,
+  onPublish: RichText.t => unit,
   pollQuestionErrorKey?: float,
-  onPollErrorShown?: Bindings.NativeView.node => unit,
+  onPollErrorShown?: NativeView.node => unit,
 }
 
 let \"ComposerPost": React.component<props>

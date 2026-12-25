@@ -2,8 +2,8 @@
 type dimension =
   Number(float) | Text(string) | Animated(dict<unknown>) | @as(null) Null | @as(undefined) Undefined
 
-type props = {width: dimension, height: dimension, style?: Bindings.NativeStyle.t}
-type styleProps = {style: Bindings.NativeStyle.t}
+type props = {width: dimension, height: dimension, style?: NativeStyle.t}
+type styleProps = {style: NativeStyle.t}
 let \"LoadingPlaceholder": React.component<props>
 let make: React.component<props>
 let \"NotificationLoadingPlaceholder": React.component<styleProps>

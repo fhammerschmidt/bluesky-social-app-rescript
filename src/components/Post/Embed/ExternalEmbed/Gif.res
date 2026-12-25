@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module GifView = Bindings.ExpoBlueskyGifView
+module Style = NativeStyle
+module GifView = ExpoBlueskyGifView
 
 @get @return(nullable)
 external dimensions: EmbedPlayer.params => option<EmbedPlayer.dimensions> = "dimensions"
@@ -39,17 +38,15 @@ let \"GifEmbed" = React.component((props: props) => {
   <AutoSizedImage.Constrained
     aspectRatio=constrained minMobileAspectRatio={minMobileAspectRatio->Option.getOr(14.0 / 9.0)}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.roundedMd,
         RescriptUi.overflowHidden,
-        Style.Object(
-          dict{"backgroundColor": Bindings.JsValue.toUnknown(t.palette->RescriptUi.black)},
-        ),
+        Style.Object(dict{"backgroundColor": JsValue.toUnknown(t.palette->RescriptUi.black)}),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
+      <NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
         <MediaInsetBorder />
         <GifPresentationControls
           onPress
@@ -76,12 +73,12 @@ let \"GifEmbed" = React.component((props: props) => {
                     ? t.atoms->RescriptUi.bgContrast975
                     : t.atoms.bg,
                 ),
-                Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.3)}),
+                Style.Object(dict{"opacity": JsValue.toUnknown(0.3)}),
               ])}
             />
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
+    </NativeView>
   </AutoSizedImage.Constrained>
 })
 

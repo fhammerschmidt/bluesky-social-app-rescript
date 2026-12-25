@@ -11,7 +11,7 @@ type row =
   | @as("loadMoreError") LoadMoreError({key: string})
   | @as("refreshError") RefreshError({key: string, error: JsError.t})
   | @as("feedShutdownMsg") FeedShutdownMsg({key: string})
-  | @as("description") Description({key: string, value: Bindings.RichText.t})
+  | @as("description") Description({key: string, value: RichText.t})
   | @as("videoGridRowPlaceholder") VideoGridRowPlaceholder({key: string})
   | @as("interstitialFollows") InterstitialFollows({key: string})
   | @as("interstitialProgressGuide") InterstitialProgressGuide({key: string})
@@ -56,7 +56,7 @@ type trendingIndices = {topics: float, accounts: float, videos: float}
 type ageAssuranceBannerState = {visible: bool}
 
 type input = {
-  description: Nullable.t<Bindings.RichText.t>,
+  description: Nullable.t<RichText.t>,
   isFetched: bool,
   isError: bool,
   isEmpty: bool,

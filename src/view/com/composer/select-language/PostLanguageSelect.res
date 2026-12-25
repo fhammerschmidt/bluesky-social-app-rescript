@@ -1,9 +1,8 @@
 module U = LanguagePickerUi
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
+module V = JsValue
+module Style = NativeStyle
+module Animated = Reanimated
 @val @scope("Reflect") external deleteProperty: (dict<unknown>, string) => bool = "deleteProperty"
 
 let \"LanguageBtn" = React.component((raw: dict<unknown>) => {

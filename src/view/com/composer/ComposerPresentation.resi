@@ -17,7 +17,7 @@ type topBarProps = {
   canSaveDraft: bool,
   hasPoll: bool,
   textLength: float,
-  topBarAnimatedStyle: Bindings.NativeStyle.t,
+  topBarAnimatedStyle: NativeStyle.t,
   children?: React.element,
 }
 
@@ -39,7 +39,7 @@ type errorProps = {
   clearVideo: unit => unit,
 }
 
-type toolbarProps = {style: Bindings.NativeStyle.t, children: React.element}
+type toolbarProps = {style: NativeStyle.t, children: React.element}
 type videoProps = {state: ComposerVideoState.state}
 let \"ComposerTopBar": React.component<topBarProps>
 let \"AltTextReminder": React.component<altTextProps>

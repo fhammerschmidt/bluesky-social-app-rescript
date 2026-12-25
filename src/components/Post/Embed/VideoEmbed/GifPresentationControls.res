@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type props = {onPress: unit => unit, isPlaying: bool, isLoading?: bool, altText?: string}
 
@@ -25,11 +23,9 @@ let \"GifPresentationControls" = React.component((props: props) => {
       onPress
     >
       {if props.isLoading->Option.getOr(false) {
-        <Bindings.NativeView
-          style={Style.Array([RescriptUi.alignCenter, RescriptUi.justifyCenter])}
-        >
-          <Bindings.NativeControls.BareActivityIndicator size=#large color="white" />
-        </Bindings.NativeView>
+        <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.justifyCenter])}>
+          <NativeControls.BareActivityIndicator size=#large color="white" />
+        </NativeView>
       } else if !isPlaying {
         <PlayButtonIcon />
       } else {
@@ -45,8 +41,8 @@ let \"GifPresentationControls" = React.component((props: props) => {
             Style.Object(dict{"opacity": JsValue.toUnknown(0.2), "zIndex": JsValue.toUnknown(1)}),
           ])}
         />
-      : Bindings.ReactElements.falseNode}
-    <Bindings.NativeView
+      : ReactElements.falseNode}
+    <NativeView
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.flexRow,
@@ -61,7 +57,7 @@ let \"GifPresentationControls" = React.component((props: props) => {
         largeBadge ? Style.Object(dict{"gap": JsValue.toUnknown(4)}) : Style.False,
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         accessible=false
         style={Style.Array([
           RescriptUi.justifyCenter,
@@ -81,13 +77,13 @@ let \"GifPresentationControls" = React.component((props: props) => {
         >
           {Lingui.trans(Lingui.msg({message: "GIF"}))}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       {switch props.altText {
       | Some(altText) if JsValue.isTruthy(altText) => <VideoEmbedUi.AltBadge text=altText />
       | Some(altText) => React.string(altText)
-      | None => Bindings.ReactElements.undefined
+      | None => ReactElements.undefined
       }}
-    </Bindings.NativeView>
+    </NativeView>
   </>
 })
 

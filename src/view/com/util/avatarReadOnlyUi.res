@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @get external pink: RescriptUi.palette => string = "pink"

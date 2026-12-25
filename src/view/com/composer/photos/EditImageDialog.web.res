@@ -1,6 +1,6 @@
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module View = NativeView
+module V = JsValue
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 // Expo Metro treats this unused typed import exactly like the original CSS

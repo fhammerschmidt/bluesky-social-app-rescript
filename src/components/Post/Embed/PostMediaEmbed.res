@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 @get external embedValue: dict<unknown> => Post.embed = "embed"
 @get external cardValue: dict<unknown> => React.component<dict<unknown>> = "Card"
@@ -16,7 +15,7 @@ external postForRecord: dict<unknown> => option<RescriptAtproto.PostView.t> = "p
 @get external externalLink: Post.externalView => PostEmbedUi.link = "external"
 
 @get
-external moderationExternal: Post.externalView => Bindings.PostModeration.externalView = "external"
+external moderationExternal: Post.externalView => PostModeration.externalView = "external"
 
 @get external standardSiteView: Post.externalView => StandardSiteEmbedView.t = "external"
 @get external atmosphereFlag: PostUi.features => string = "AtmosphereScreenEnable"
@@ -51,7 +50,7 @@ let mediaModeration = rest => moderation(rest)->Option.map(m => Profile.ui(m, "c
 let externalCard = React.component(props => {
   let embed = embedValue(props)
   let card = cardValue(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["embed", "Card"])
+  let rest = JsObject.omitOwnEnumerable(props, ["embed", "Card"])
   let postDecision = moderation(rest)
   let opts = PostUi.useModerationOpts()
   switch embed {
@@ -61,10 +60,10 @@ let externalCard = React.component(props => {
     switch opts {
     | Nullable.Value(opts)
       if JsValue.isTruthy(opts) &&
-      Bindings.PostModeration.externalLabels(external_)->Option.mapOr(false, labels =>
+      PostModeration.externalLabels(external_)->Option.mapOr(false, labels =>
         labels->Array.length > 0
       ) =>
-      let decision = Bindings.PostModeration.moderateExternal(external_, opts)
+      let decision = PostModeration.moderateExternal(external_, opts)
       moduis->Array.push(Some(Profile.ui(decision, "contentView")))->ignore
       moduis->Array.push(Some(Profile.ui(decision, "contentMedia")))->ignore
     | _ => ()
@@ -106,7 +105,7 @@ type props = {
 
 let \"MediaEmbed" = React.component((props: props) => {
   let embed = props.embed
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["embed"])
+  let rest = JsObject.omitOwnEnumerable(props, ["embed"])
   let ax = PostUi.useAnalytics()
   switch embed {
   | Post.Images(_) | Gallery(_) =>

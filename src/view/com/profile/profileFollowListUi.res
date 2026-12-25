@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 type sort = [#latest | #top]
 type sortOptions = {sort: sort}
 type followersPage = {followers: array<Profile.view>}
@@ -20,8 +20,7 @@ external useProfileFollowsQuery: (
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @module("#/lib/routes/navigation")
-external getTabNavigationAction: string => Bindings.ReactNavigation.action =
-  "getTabNavigationAction"
+external getTabNavigationAction: string => ReactNavigation.action = "getTabNavigationAction"
 
 let userDid = () => {
   let {?currentAccount} = BadgeUi.useSession()

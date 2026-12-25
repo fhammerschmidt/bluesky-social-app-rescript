@@ -17,13 +17,13 @@ external savedFeedConfig: rawProps => Nullable.t<RescriptAtproto.SavedFeed.t> = 
 @module("#/state/home-badge") external useSetHomeBadge: unit => bool => unit = "useSetHomeBadge"
 
 @module("#/lib/routes/helpers")
-external getRootNavigation: Bindings.ReactNavigation.navigation => Bindings.ReactNavigation.navigation =
+external getRootNavigation: ReactNavigation.navigation => ReactNavigation.navigation =
   "getRootNavigation"
 
 type tabState
 
 @module("#/lib/routes/helpers")
-external getTabState: (Bindings.ReactNavigation.state, string) => tabState = "getTabState"
+external getTabState: (ReactNavigation.state, string) => tabState = "getTabState"
 
 @module("#/lib/routes/helpers") @scope("TabState") external insideAtRoot: tabState = "InsideAtRoot"
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -46,14 +46,13 @@ let scrollToTop = (scrollElRef: ProfileSectionUi.listRef, headerOffset: float) =
   }
 
 let isAtHomeRoot = navigation =>
-  getTabState(navigation->getRootNavigation->Bindings.ReactNavigation.getState, "Home") ===
-    insideAtRoot
+  getTabState(navigation->getRootNavigation->ReactNavigation.getState, "Home") === insideAtRoot
 
 let feedType = feed => feed->String.split("|")->Array.getUnsafe(0)
 
 let postTestID = testID =>
   switch testID {
-  | Nullable.Value(value) if Bindings.JsValue.isTruthy(value) => Nullable.make(value ++ "-feed")
+  | Nullable.Value(value) if JsValue.isTruthy(value) => Nullable.make(value ++ "-feed")
   | _ => Nullable.undefined
   }
 

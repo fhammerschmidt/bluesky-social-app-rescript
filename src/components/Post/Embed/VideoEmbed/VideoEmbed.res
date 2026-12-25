@@ -1,6 +1,5 @@
 module Shared = VideoEmbedShared
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 
@@ -32,11 +31,11 @@ module InnerWrapper = {
     let binding = Shared.useVideoWatchBinding()
     let duration = React.useRef(None)
     let playerRef = React.useRef(Nullable.null)
-    let (status, setStatus) = Bindings.ReactState.useVariantState(
+    let (status, setStatus) = ReactState.useVariantState(
       (#pending: [#playing | #paused | #pending]),
     )
-    let (isLoading, setIsLoading) = Bindings.ReactState.useBoolState(false)
-    let (isActive, setIsActive) = Bindings.ReactState.useBoolState(false)
+    let (isLoading, setIsLoading) = ReactState.useBoolState(false)
+    let (isActive, setIsActive) = ReactState.useBoolState(false)
     let showSpinner = UseThrottledValue.useThrottledValue(isActive && isLoading, 100.0)
     let telemetryRef: React.ref<Null.t<PlaybackTelemetry.telemetry>> = React.useRef(Null.null)
     let impressionTracked = React.useRef(false)
@@ -136,23 +135,23 @@ module InnerWrapper = {
           tracker.flush(#error)
           telemetryRef.current
           ->Null.toOption
-          ->Option.forEach(telemetry => telemetry.error(Bindings.JsValue.toUnknown(error)))
+          ->Option.forEach(telemetry => telemetry.error(JsValue.toUnknown(error)))
           Shared.failed(ax, embed, "PlayerError", error)
         }}
-        ref={Bindings.ReactRef.Object(playerRef)}
+        ref={ReactRef.Object(playerRef)}
       />
-      <Bindings.ExpoImage.VideoBackground
+      <ExpoImage.VideoBackground
         source={{uri: embed->RescriptAtproto.VideoView.thumbnail}}
         accessibilityIgnoresInvertColors=true
         style={Style.Array([
           RescriptUi.absolute,
           RescriptUi.inset0,
-          Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown("transparent")}),
+          Style.Object(dict{"backgroundColor": JsValue.toUnknown("transparent")}),
           RescriptUi.platformMobileStyle({
             android: Style.Object(
-              dict{"display": Bindings.JsValue.toUnknown(showOverlay ? "flex" : "none")},
+              dict{"display": JsValue.toUnknown(showOverlay ? "flex" : "none")},
             ),
-            ios: Style.Object(dict{"zIndex": Bindings.JsValue.toUnknown(showOverlay ? 1 : -1)}),
+            ios: Style.Object(dict{"zIndex": JsValue.toUnknown(showOverlay ? 1 : -1)}),
           }),
         ])}
         cachePolicy=#"memory-disk"
@@ -176,40 +175,38 @@ module InnerWrapper = {
               label={l(Lingui.msg({message: "Play video"}))}
             >
               {if showSpinner {
-                <Bindings.NativeView
-                  style={Style.Array([RescriptUi.alignCenter, RescriptUi.justifyCenter])}
-                >
-                  <Bindings.NativeControls.BareActivityIndicator size=#large color="white" />
-                </Bindings.NativeView>
+                <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.justifyCenter])}>
+                  <NativeControls.BareActivityIndicator size=#large color="white" />
+                </NativeView>
               } else {
                 <PlayButtonIcon />
               }}
             </VideoEmbedUi.PlayButton>
           }
         } else {
-          Bindings.ReactElements.falseNode
+          ReactElements.falseNode
         }}
-      </Bindings.ExpoImage.VideoBackground>
+      </ExpoImage.VideoBackground>
     </>
   })
 }
 
 let \"VideoEmbed" = React.component((props: props) => {
-  let (key, setKey) = Bindings.ReactState.useFloatState(0.0)
+  let (key, setKey) = ReactState.useFloatState(0.0)
   let renderError = React.useCallback1(
     error => <VideoError error retry={() => setKey(key + 1.0)} />,
     [key],
   )
   let constrained = props.embed->Shared.aspectRatio->Shared.constrainedAspect
-  <Bindings.NativeView style={Style.Array([RescriptUi.ptXs])}>
+  <NativeView style={Style.Array([RescriptUi.ptXs])}>
     <AutoSizedImage.Constrained aspectRatio=constrained minMobileAspectRatio={14.0 / 9.0}>
-      <Shared.ErrorBoundary key={Bindings.JsValue.toString(key)} renderError>
+      <Shared.ErrorBoundary key={JsValue.toString(key)} renderError>
         <InnerWrapper
           key={Shared.mediaKey(props)} embed=props.embed post=?{props->Shared.postValue}
         />
       </Shared.ErrorBoundary>
     </AutoSizedImage.Constrained>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"VideoEmbed"

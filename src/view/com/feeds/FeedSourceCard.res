@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 // Both generated lexicon view types are open JS objects. Their identity is
 // retained across the same generator-view predicate and exhaustive list fallback
@@ -43,7 +42,7 @@ type loadedProps = {
   showMinimalPlaceholder?: bool,
   hideTopBorder?: bool,
   link?: bool,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
 }
 
 module Avatar = {
@@ -52,7 +51,7 @@ module Avatar = {
 }
 
 module Description = {
-  type props = {style: Style.t, value: Bindings.RichText.t, numberOfLines: float}
+  type props = {style: Style.t, value: RichText.t, numberOfLines: float}
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 
@@ -65,7 +64,7 @@ module RouteLink = {
 
 let likeCount = feed =>
   switch feed->FeedSourceInfo.likeCount {
-  | Nullable.Value(count) if Bindings.JsValue.isTruthy(count) => count
+  | Nullable.Value(count) if JsValue.isTruthy(count) => count
   | _ => 0.0
   }
 
@@ -78,16 +77,16 @@ let \"FeedSourceCardLoaded" = React.component((props: loadedProps) => {
   let showMinimalPlaceholder = props.showMinimalPlaceholder->Option.getOr(false)
   let hideTopBorder = props.hideTopBorder->Option.getOr(false)
   let link = props.link->Option.getOr(true)
-  let error = props.error->Option.getOr(Bindings.JsPromise.Undefined)
+  let error = props.error->Option.getOr(JsPromise.Undefined)
   switch props.feed->Option.getOr(Nullable.undefined) {
   | Nullable.Value(feed) =>
     let inner =
       <>
-        <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
-          <Bindings.NativeView style={Style.Array([RescriptUi.mrMd])}>
+        <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
+          <NativeView style={Style.Array([RescriptUi.mrMd])}>
             <Avatar kind=#algo size=36.0 avatar={feed->FeedSourceInfo.avatar} />
-          </Bindings.NativeView>
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+          </NativeView>
+          <NativeView style={Style.Array([RescriptUi.flex1])}>
             <RescriptUi.Text
               emoji=true
               style={Style.Array([
@@ -119,8 +118,8 @@ let \"FeedSourceCardLoaded" = React.component((props: loadedProps) => {
                     )}`,
                   )}
             </RescriptUi.Text>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
+          </NativeView>
+        </NativeView>
         {showDescription
           ? switch feed->FeedSourceInfo.description {
             | Nullable.Value(description) =>
@@ -198,10 +197,10 @@ let \"FeedSourceCardLoaded" = React.component((props: loadedProps) => {
         {inner}
       </RouteLink>
     } else {
-      <Bindings.NativeView style=cardStyle>{inner}</Bindings.NativeView>
+      <NativeView style=cardStyle>{inner}</NativeView>
     }
   | _ =>
-    if Bindings.JsValue.isTruthy(error) {
+    if JsValue.isTruthy(error) {
       <MissingFeed
         uri={props.feedUri} style=?{props.style} hideTopBorder=?{props.hideTopBorder} error
       />
@@ -230,23 +229,23 @@ external withoutDataFromRest: React.component<withoutDataProps> => React.compone
   "%identity"
 
 let \"FeedSourceCardWithoutData" = React.component((props: withoutDataProps) => {
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["feedUri"])
+  let rest = JsObject.omitOwnEnumerable(props, ["feedUri"])
   let {data, error} = FeedSourceInfo.useFeedSourceInfoQuery({uri: props.feedUri})
   React.jsx(
     loadedFromRest(\"FeedSourceCardLoaded"),
     dict{
-      "feedUri": Bindings.JsValue.toUnknown(props.feedUri),
-      "feed": Bindings.JsValue.toUnknown(data),
-      "error": Bindings.JsValue.toUnknown(error),
+      "feedUri": JsValue.toUnknown(props.feedUri),
+      "feed": JsValue.toUnknown(data),
+      "error": JsValue.toUnknown(error),
       ...rest,
     },
   )
 })
 
 let \"FeedSourceCard" = React.component((props: props) => {
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["feedUri", "feedData"])
+  let rest = JsObject.omitOwnEnumerable(props, ["feedUri", "feedData"])
   switch props.feedData {
-  | Some(data) if Bindings.JsValue.isTruthy(data) =>
+  | Some(data) if JsValue.isTruthy(data) =>
     let feed = switch LexiconBindings.asType(LexiconBindings.generatorView, data) {
     | Nullable.Value(view) => FeedSourceInfo.hydrateFeedGenerator(view)
     | _ => FeedSourceInfo.hydrateList(listAfterGeneratorCheck(data))
@@ -254,8 +253,8 @@ let \"FeedSourceCard" = React.component((props: props) => {
     React.jsx(
       loadedFromRest(\"FeedSourceCardLoaded"),
       dict{
-        "feedUri": Bindings.JsValue.toUnknown(props.feedUri),
-        "feed": Bindings.JsValue.toUnknown(feed),
+        "feedUri": JsValue.toUnknown(props.feedUri),
+        "feed": JsValue.toUnknown(feed),
         ...rest,
       },
     )
@@ -263,7 +262,7 @@ let \"FeedSourceCard" = React.component((props: props) => {
     React.jsx(
       withoutDataFromRest(\"FeedSourceCardWithoutData"),
       dict{
-        "feedUri": Bindings.JsValue.toUnknown(props.feedUri),
+        "feedUri": JsValue.toUnknown(props.feedUri),
         ...rest,
       },
     )

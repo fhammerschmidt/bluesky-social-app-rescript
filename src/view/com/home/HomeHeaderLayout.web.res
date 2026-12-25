@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = HomeHeaderUi.layoutProps
@@ -17,7 +17,7 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
   <>
     {hasSession
       ? <LayoutHeaderUi.Center>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.alignCenter,
@@ -26,10 +26,8 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
               Style.Object(theme.atoms.bg),
             ])}
           >
-            <Bindings.NativeView
-              style={Style.Object(dict{"width": Bindings.JsValue.toUnknown(34)})}
-            />
-            <Bindings.NativeView
+            <NativeView style={Style.Object(dict{"width": JsValue.toUnknown(34)})} />
+            <NativeView
               style={Style.Array([
                 RescriptUi.flex1,
                 RescriptUi.alignCenter,
@@ -37,7 +35,7 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
               ])}
             >
               <HomeHeaderUi.Logo width={logoVariant == "kawaii" ? 60. : 28.} />
-            </Bindings.NativeView>
+            </NativeView>
             <HomeHeaderUi.FeedLink
               to={Path("/feeds")}
               hitSlop={HomeHeaderUi.hitSlop10}
@@ -53,13 +51,13 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
                 icon={SvgIconHashtag.\"Hashtag_Stroke2_Corner0_Rounded"} size=#lg
               />
             </HomeHeaderUi.FeedLink>
-          </Bindings.NativeView>
+          </NativeView>
         </LayoutHeaderUi.Center>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {switch anchor {
     | Nullable.Value(element) => element
     | Nullable.Null => React.null
-    | Nullable.Undefined => Bindings.ReactElements.undefined
+    | Nullable.Undefined => ReactElements.undefined
     }}
     <LayoutHeaderUi.Center
       style={Style.Array([
@@ -67,7 +65,7 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
         RescriptUi.z10,
         RescriptUi.alignCenter,
         Style.Object(theme.atoms.bg),
-        Style.Object(dict{"top": Bindings.JsValue.toUnknown(0)}),
+        Style.Object(dict{"top": JsValue.toUnknown(0)}),
       ])}
       onLayout
     >
@@ -78,7 +76,7 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
 
 let \"HomeHeaderLayout" = React.component((props: props) => {
   let {gtMobile} = RescriptUi.useBreakpoints()
-  let raw = Bindings.JsObject.omitOwnEnumerable(props, [])
+  let raw = JsObject.omitOwnEnumerable(props, [])
   if gtMobile {
     React.jsx(\"HomeHeaderLayoutDesktopAndTablet", raw)
   } else {

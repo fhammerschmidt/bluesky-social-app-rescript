@@ -1,13 +1,11 @@
 module Types = ComposerVideoTypes
 module Process = VideoProcessTypes
-module JsValue = Bindings.JsValue
-module Abort = Bindings.Abort
 
 let \"NO_VIDEO" = ComposerVideoState.\"NO_VIDEO"
 let createVideoState = ComposerVideoState.createVideoState
 let videoReducer = ComposerVideoState.videoReducer
 
-let wait = ms => Promise.make((resolve, _) => Bindings.Timer.setTimeout(resolve, ms)->ignore)
+let wait = ms => Promise.make((resolve, _) => Timer.setTimeout(resolve, ms)->ignore)
 
 let processVideo = Process.createProcessor((
   asset,

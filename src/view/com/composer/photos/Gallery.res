@@ -1,8 +1,7 @@
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module View = NativeView
+module V = JsValue
+module Style = NativeStyle
 module Ui = RescriptUi
-module Lingui = Bindings.Lingui
 module A = AltTextUi
 
 type image = ImageAltTextDialog.image
@@ -14,7 +13,7 @@ type imageSource = {id: string, path: string}
 type action = ComposerDraftTypes.postAction
 
 type props = {images: array<image>, dispatch: action => unit}
-type dimensions = Bindings.NativeEvents.size
+type dimensions = NativeEvents.size
 
 @module("react")
 external useLayoutState: unit => (option<dimensions>, dimensions => unit) = "useState"
@@ -45,7 +44,7 @@ type styles = {
   altTextHiddenRegion: Style.t,
 }
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   gallery: styleObject(
     dict{
       "flex": V.toUnknown(1.),
@@ -99,13 +98,13 @@ let styles = Bindings.NativeApi.StyleSheet.create({
   ),
 })
 
-module LayoutView = Bindings.NativeView.Layout
+module LayoutView = NativeView.Layout
 
-module GalleryView = Bindings.NativeView.Styled
+module GalleryView = NativeView.Styled
 
-module ItemView = Bindings.NativeView.Measured
+module ItemView = NativeView.Measured
 
-module Touchable = Bindings.NativeControls.TouchableOpacity
+module Touchable = NativeControls.TouchableOpacity
 
 module AccessibleText = {
   type props = {style: Style.t, accessible: bool, children: React.element}
@@ -161,7 +160,7 @@ module Item = {
       // iOS fluid transition needs the actual native source view's tag.
       switch node {
       | Nullable.Value(node) if isIos && V.isTruthy(node) =>
-        switch Bindings.NativeView.findNodeHandle(node) {
+        switch NativeView.findNodeHandle(node) {
         | Some(tag) => setAltBtnViewTag(tag)
         | _ => ()
         }
@@ -169,10 +168,7 @@ module Item = {
       }
     }
     let onImageEdit = () => {
-      ax->PostUi.metric(
-        "composer:image:edit",
-        dict{"platform": V.toUnknown(Bindings.NativeApi.Platform.os)},
-      )
+      ax->PostUi.metric("composer:image:edit", dict{"platform": V.toUnknown(NativeApi.Platform.os)})
       if isNative {
         cropImage(image)->thenSync(next => onChange(next))->ignore
       } else {
@@ -180,7 +176,7 @@ module Item = {
       }
     }
     let onAltTextEdit = () => {
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
       altTextControl->BadgeUi.openDialog
     }
     <ItemView ref=altBtnRef collapsable=false style=imageStyle renderToHardwareTextureAndroid=true>
@@ -326,7 +322,7 @@ module Inner = {
 
 let \"Gallery" = (props: props) => {
   let (containerInfo, setContainerInfo) = useLayoutState()
-  let onLayout = (evt: Bindings.NativeEvents.sizeEvent) => {
+  let onLayout = (evt: NativeEvents.sizeEvent) => {
     let {width, height} = evt.nativeEvent["layout"]
     setContainerInfo({width, height})
   }

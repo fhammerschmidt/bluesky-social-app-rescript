@@ -1,6 +1,3 @@
-module Lingui = Bindings.Lingui
-module JsPromise = Bindings.JsPromise
-
 @module("#/lib/strings/errors") external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 @module("#/lib/constants") external videoMaxSizeMb: float = "VIDEO_MAX_SIZE_MB"
 let \"VIDEO_MAX_SIZE_MB" = videoMaxSizeMb
@@ -38,7 +35,7 @@ let getProcessingErrorMessage = (failureCode, reason, i18n) => {
     // Support workers deployed before failureCode was added.
     switch validation {
     | Nullable.Value(message)
-      if !Bindings.JsValue.isTruthy(failureCode) && Bindings.JsValue.isTruthy(message) => message
+      if !JsValue.isTruthy(failureCode) && JsValue.isTruthy(message) => message
     | _ =>
       switch failureCode->Nullable.toOption {
       | Some("encoding_failure") =>

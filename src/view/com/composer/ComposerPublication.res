@@ -1,9 +1,8 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module V = JsValue
 module Video = ComposerVideoTypes
 
-@get external asset: Video.state => Nullable.t<Bindings.ExpoImagePicker.asset> = "asset"
+@get external asset: Video.state => Nullable.t<ExpoImagePicker.asset> = "asset"
 @get external status: Video.state => string = "status"
 @get external telemetry: Video.state => Nullable.t<VideoTelemetry.telemetry> = "telemetry"
 
@@ -41,7 +40,7 @@ type logger
 @module("#/lib/api/index") @instanceOf("ReplyDeletedError")
 type replyDeletedError = private JsError.t
 
-type errorReason = Bindings.JsPromise.reason
+type errorReason = JsPromise.reason
 
 // Keep widening-only class variants internal to this classifier.
 module ErrorClasses = {
@@ -116,8 +115,8 @@ type publishErrorLog = {message: string, hasImages: bool}
 
 let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
   let logValue = switch error {
-  | Bindings.JsPromise.Error(e) => Error(e)
-  | _ => Text(Bindings.JsPromise.stringify(error))
+  | JsPromise.Error(e) => Error(e)
+  | _ => Text(JsPromise.stringify(error))
   }
   logger->logError(
     logValue,
@@ -132,8 +131,8 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
     },
   )
   let err = switch error {
-  | Bindings.JsPromise.Error(e) => cleanError(JsError.message(e))
-  | _ => Bindings.JsPromise.stringify(error)
+  | JsPromise.Error(e) => cleanError(JsError.message(e))
+  | _ => JsPromise.stringify(error)
   }
   if ErrorClasses.isReplyDeleted(error) || err->String.includes("not locate record") {
     i18n->Lingui.translate(

@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
@@ -8,7 +7,7 @@ module Lingui = Bindings.Lingui
 type stop = {location: float, opacity: float}
 
 /** The original sampled e^(-4x^2) fade, rescaled to reach zero at its end. */
-let fadeStops = Bindings.JsArray.fromLengthWithIndex({length: 11.}, (_, index) => {
+let fadeStops = JsArray.fromLengthWithIndex({length: 11.}, (_, index) => {
   let x = Int.toFloat(index) / 10.
   let edge = Math.exp(-4.)
   {location: x, opacity: (Math.exp(-4. * x * x) - edge) / (1. - edge)}
@@ -19,11 +18,11 @@ type fadeProps = {style: Style.t}
 module StatusBarFade = {
   let \"StatusBarFade" = React.component(({style}: fadeProps) => {
     let theme = RescriptUi.useTheme()
-    let {top} = Bindings.NativeSafeArea.useInsets()
+    let {top} = NativeSafeArea.useInsets()
     // Keep the original React Compiler's independently cached native arrays.
     let colors = React.useMemo1(
       () =>
-        fadeStops->Bindings.JsArray.map(
+        fadeStops->JsArray.map(
           stop => RescriptUi.alpha(RescriptUi.backgroundColor(theme.atoms.bg), stop.opacity),
         ),
       [theme.atoms],
@@ -31,9 +30,9 @@ module StatusBarFade = {
     let (start, end_, locations) = React.useMemo0(() => (
       (0.5, 0.),
       (0.5, 1.),
-      fadeStops->Bindings.JsArray.map(stop => stop.location),
+      fadeStops->JsArray.map(stop => stop.location),
     ))
-    <Bindings.ExpoLinearGradient.TupleBackground
+    <ExpoLinearGradient.TupleBackground
       key={RescriptUi.themeName(theme)}
       pointerEvents=#none
       style={Style.Array([
@@ -41,8 +40,8 @@ module StatusBarFade = {
         RescriptUi.z10,
         Style.Object(
           dict{
-            "top": Bindings.JsValue.toUnknown(0),
-            "height": Bindings.JsValue.toUnknown(top * 2.),
+            "top": JsValue.toUnknown(0),
+            "height": JsValue.toUnknown(top * 2.),
           },
         ),
         style,
@@ -65,11 +64,11 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
   let {translate} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
   let {onLayout} = HomeHeaderUi.useShellHeaderLayout()
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let headerTransform = HomeHeaderUi.useHomeHeaderTransform()
   let {hasSession} = BadgeUi.useSession()
   let haptics = HomeHeaderUi.useHaptics()
-  let navigate = Bindings.ReactNavigation.useNavigation()->Bindings.ReactNavigation.navigateFunction
+  let navigate = ReactNavigation.useNavigation()->ReactNavigation.navigateFunction
   let {gtMobile} = RescriptUi.useBreakpoints()
 
   // Tablets stay within the center column rather than intercepting side touches.
@@ -79,13 +78,9 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
         ? Style.Array([
             RescriptUi.wFull,
             RescriptUi.selfCenter,
-            Style.Object(
-              dict{"maxWidth": Bindings.JsValue.toUnknown(HomeHeaderUi.centerColumnWidth)},
-            ),
+            Style.Object(dict{"maxWidth": JsValue.toUnknown(HomeHeaderUi.centerColumnWidth)}),
           ])
-        : Style.Object(
-            dict{"left": Bindings.JsValue.toUnknown(0), "right": Bindings.JsValue.toUnknown(0)},
-          ),
+        : Style.Object(dict{"left": JsValue.toUnknown(0), "right": JsValue.toUnknown(0)}),
     [gtMobile],
   )
 
@@ -94,26 +89,22 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
       RescriptUi.fixed,
       RescriptUi.z10,
       Style.Object(theme.atoms.bg),
-      Style.Object(dict{"top": Bindings.JsValue.toUnknown(0)}),
+      Style.Object(dict{"top": JsValue.toUnknown(0)}),
       widthStyle,
-      isNative
-        ? Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(insets.top)})
-        : Style.False,
+      isNative ? Style.Object(dict{"paddingTop": JsValue.toUnknown(insets.top)}) : Style.False,
       headerTransform,
     ]),
     (theme.atoms.bg, insets, widthStyle, headerTransform),
   )
 
   <>
-    {isNative && !isLiquidGlass
-      ? <StatusBarFade style=widthStyle />
-      : Bindings.ReactElements.falseNode}
-    <Bindings.Reanimated.View style=headerStyle onLayout>
+    {isNative && !isLiquidGlass ? <StatusBarFade style=widthStyle /> : ReactElements.falseNode}
+    <Reanimated.View style=headerStyle onLayout>
       <LayoutHeaderUi.Outer noBottomBorder=true>
         <LayoutHeaderUi.Slot>
           <LayoutHeaderUi.MenuButton />
         </LayoutHeaderUi.Slot>
-        <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.alignCenter])}>
+        <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.alignCenter])}>
           <HomeHeaderUi.PressableScale
             targetScale=0.9
             onPress={() => {
@@ -127,7 +118,7 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
           >
             <HomeHeaderUi.Logo width=30. />
           </HomeHeaderUi.PressableScale>
-        </Bindings.NativeView>
+        </NativeView>
         <LayoutHeaderUi.Slot>
           {hasSession
             ? <HomeHeaderUi.FeedLink
@@ -144,9 +135,7 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
                   RescriptUi.justifyCenter,
                   Style.Object(
                     dict{
-                      "marginRight": Bindings.JsValue.toUnknown(
-                        -HomeHeaderUi.buttonVisualAlignmentOffset,
-                      ),
+                      "marginRight": JsValue.toUnknown(-HomeHeaderUi.buttonVisualAlignmentOffset),
                     },
                   ),
                   RescriptUi.bgTransparent,
@@ -156,11 +145,11 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
                   icon={SvgIconHashtag.\"Hashtag_Stroke2_Corner0_Rounded"} size=#lg
                 />
               </HomeHeaderUi.FeedLink>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </LayoutHeaderUi.Slot>
       </LayoutHeaderUi.Outer>
       {children}
-    </Bindings.Reanimated.View>
+    </Reanimated.View>
   </>
 })
 

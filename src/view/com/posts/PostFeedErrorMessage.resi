@@ -24,7 +24,7 @@ type knownErrorConstants = {
 
 type props = {
   feedDesc: string,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
   onPressTryAgain: unit => unit,
   savedFeedConfig?: RescriptAtproto.SavedFeed.t,
 }

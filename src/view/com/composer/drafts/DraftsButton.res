@@ -1,8 +1,7 @@
 module U = DraftUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 type saveResult = {success: bool}
 
 type props = {

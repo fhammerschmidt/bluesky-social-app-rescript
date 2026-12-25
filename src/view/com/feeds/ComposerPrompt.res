@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 // The media shortcut forwards original open option records, including enumerable symbols.
@@ -17,17 +16,17 @@ let \"ComposerPrompt" = React.component((_props: props) => {
   let composer = ProfileListScreenUi.useOpenComposer()
   let openComposer = openComposerSpread(composer)
   let profile = ProfileCardUi.useCurrentAccountProfile()
-  let (hover, setHover) = Bindings.ReactState.useBoolState(false)
+  let (hover, setHover) = ReactState.useBoolState(false)
   let onPress = React.useCallback2(() => {
     PostUi.metric(analytics, "composerPrompt:press", dict{})
-    openComposer(dict{"logContext": Bindings.JsValue.toUnknown("Fab")})->ignore
+    openComposer(dict{"logContext": JsValue.toUnknown("Fab")})->ignore
   }, (analytics, openComposer))
   // Match the original production React Compiler's child identity across hover-only updates.
   let mediaActions = React.useMemo2(() =>
     <ComposerPromptMediaActions
       onOpenComposer={options => {
-        let withContext = Bindings.JsObject.omitOwnEnumerable(options, [])
-        Dict.set(withContext, "logContext", Bindings.JsValue.toUnknown("Fab"))
+        let withContext = JsObject.omitOwnEnumerable(options, [])
+        Dict.set(withContext, "logContext", JsValue.toUnknown("Fab"))
         openComposer(withContext)->ignore
       }}
       onShortcutPress={shortcut =>
@@ -39,16 +38,16 @@ let \"ComposerPrompt" = React.component((_props: props) => {
     />
   , (openComposer, analytics))
   switch profile {
-  | Some(profile) if Bindings.JsValue.isTruthy(profile) =>
+  | Some(profile) if JsValue.isTruthy(profile) =>
     let accessibilityRole = isNative ? Some(#button) : None
     let accessibilityLabel = translate(Lingui.msgTag`Compose new post`)
     let accessibilityHint = translate(Lingui.msgTag`Opens the post composer`)
     let avatar = Profile.avatar(profile)
     let avatarKind = switch Profile.associated(profile) {
-    | Some(associated) if Bindings.JsValue.isTruthy(associated.labeler) => #labeler
+    | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
     | _ => #user
     }
-    <Bindings.NativePressable.HoverDynamicAction
+    <NativePressable.HoverDynamicAction
       onPress
       accessibilityRole
       accessibilityLabel
@@ -61,49 +60,49 @@ let \"ComposerPrompt" = React.component((_props: props) => {
         RescriptUi.alignStart,
         Style.Object(
           dict{
-            "paddingLeft": Bindings.JsValue.toUnknown(18.),
-            "paddingRight": Bindings.JsValue.toUnknown(15.),
+            "paddingLeft": JsValue.toUnknown(18.),
+            "paddingRight": JsValue.toUnknown(15.),
           },
         ),
         RescriptUi.pyMd,
         RescriptUi.native(
           Style.Object(
             dict{
-              "paddingTop": Bindings.JsValue.toUnknown(10.),
-              "paddingBottom": Bindings.JsValue.toUnknown(10.),
+              "paddingTop": JsValue.toUnknown(10.),
+              "paddingBottom": JsValue.toUnknown(10.),
             },
           ),
         ),
-        RescriptUi.web(Style.Object(dict{"cursor": Bindings.JsValue.toUnknown("pointer")})),
+        RescriptUi.web(Style.Object(dict{"cursor": JsValue.toUnknown("pointer")})),
         pressed
-          ? RescriptUi.web(Style.Object(dict{"outline": Bindings.JsValue.toUnknown("none")}))
+          ? RescriptUi.web(Style.Object(dict{"outline": JsValue.toUnknown("none")}))
           : Style.False,
       ])}
     >
       <SubtleHover hover />
       <ProfileCardUi.UserAvatar avatar size=42. kind=avatarKind />
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.mlMd,
           RescriptUi.flexRow,
           RescriptUi.alignCenter,
           RescriptUi.justifyBetween,
-          Style.Object(dict{"height": Bindings.JsValue.toUnknown(40.)}),
+          Style.Object(dict{"height": JsValue.toUnknown(40.)}),
         ])}
       >
         <RescriptUi.Text
           style={Style.Array([
             Style.Object(theme.atoms.text_contrast_medium),
             RescriptUi.textMd,
-            Style.Object(dict{"includeFontPadding": Bindings.JsValue.toUnknown(false)}),
+            Style.Object(dict{"includeFontPadding": JsValue.toUnknown(false)}),
           ])}
         >
           {Lingui.trans(Lingui.msgTag`What's up?`)}
         </RescriptUi.Text>
         {mediaActions}
-      </Bindings.NativeView>
-    </Bindings.NativePressable.HoverDynamicAction>
+      </NativeView>
+    </NativePressable.HoverDynamicAction>
   | _ => React.null
   }
 })

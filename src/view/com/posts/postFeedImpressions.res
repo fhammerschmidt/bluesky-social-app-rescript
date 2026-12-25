@@ -78,7 +78,7 @@ type record = {reply: Nullable.t<reply>}
 
 let descriptor = context =>
   switch feedDescriptor(context.feedFeedback) {
-  | Nullable.Value(value) if Bindings.JsValue.isTruthy(value) => value
+  | Nullable.Value(value) if JsValue.isTruthy(value) => value
   | _ => context.feed
   }
 
@@ -103,9 +103,7 @@ let onPostSeen = (context, post) => {
         LexiconBindings.isType(LexiconBindings.galleryView, PostView.embed(post))
       ) {
         galleryEmbed(post).items
-        ->Bindings.JsArray.filter(item =>
-          LexiconBindings.isType(LexiconBindings.galleryViewImage, item)
-        )
+        ->JsArray.filter(item => LexiconBindings.isType(LexiconBindings.galleryViewImage, item))
         ->length
       } else {
         imagesEmbed(post).images->length
@@ -141,7 +139,7 @@ let logPostView = (context, postItem, post, position) => {
     {
       uri: PostView.uri(post),
       authorDid: PostView.author(post).did,
-      isReply: Bindings.JsValue.isTruthy(record(postItem).reply),
+      isReply: JsValue.isTruthy(record(postItem).reply),
       logContext: #FeedItem,
       feedDescriptor: descriptor(context),
       position,
@@ -156,7 +154,7 @@ let track = (context, row: PostFeedRows.row) => {
   | PostFeedRows.SliceItem(_) =>
     let slice = PostFeedRows.sliceForRow(row)
     let indexInSlice = PostFeedRows.indexInSlice(row)
-    let postItem = PostFeedRows.items(slice)->Bindings.JsArray.getAtNumber(indexInSlice)
+    let postItem = PostFeedRows.items(slice)->JsArray.getAtNumber(indexInSlice)
     let post = PostFeedRows.post(postItem)
     onPostSeen(context, post)
     if (
@@ -166,13 +164,13 @@ let track = (context, row: PostFeedRows.row) => {
       context.seenPostUrisRef.current->Set.add(PostView.uri(post))
       let position = getPostPosition(
         #sliceItem,
-        PostFeedRows.itemKey(PostFeedRows.items(slice)->Bindings.JsArray.getAtNumber(0.0)),
+        PostFeedRows.itemKey(PostFeedRows.items(slice)->JsArray.getAtNumber(0.0)),
       )
       logPostView(context, postItem, post, position)
     }
     let actor = actor(post)
     if (
-      Bindings.JsValue.isTruthy(rawStatus(actor)) &&
+      JsValue.isTruthy(rawStatus(actor)) &&
       LiveNowState.isStatusValidForViewers(status(actor), context.liveNowConfig) &&
       LiveNowUtils.isStatusStillActive(expiresAt(status(actor)))
     ) {
@@ -186,7 +184,7 @@ let track = (context, row: PostFeedRows.row) => {
   | VideoGridRow(_) =>
     let i = ref(0.0)
     while i.contents < length(PostFeedRows.videoItems(row)) {
-      let postItem = PostFeedRows.videoItems(row)->Bindings.JsArray.getAtNumber(i.contents)
+      let postItem = PostFeedRows.videoItems(row)->JsArray.getAtNumber(i.contents)
       let post = PostFeedRows.post(postItem)
       if !Set.has(context.seenPostUrisRef.current, PostView.uri(post)) {
         context.seenPostUrisRef.current->Set.add(PostView.uri(post))

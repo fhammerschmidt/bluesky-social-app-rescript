@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 type reason
 type repostReason
@@ -41,14 +40,14 @@ module RepostLink = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-let styles = Bindings.NativeApi.StyleSheet.create(
+let styles = NativeApi.StyleSheet.create(
   dict{
     "includeReason": Style.Object(
       dict{
-        "flexDirection": Bindings.JsValue.toUnknown("row"),
-        "alignItems": Bindings.JsValue.toUnknown("center"),
-        "marginBottom": Bindings.JsValue.toUnknown(2.),
-        "marginLeft": Bindings.JsValue.toUnknown(-16.),
+        "flexDirection": JsValue.toUnknown("row"),
+        "alignItems": JsValue.toUnknown("center"),
+        "marginBottom": JsValue.toUnknown(2.),
+        "marginLeft": JsValue.toUnknown(-16.),
       },
     ),
   },
@@ -58,14 +57,14 @@ let reasonIcon = (component, color) =>
   React.jsx(
     component,
     dict{
-      "style": Bindings.JsValue.toUnknown(
+      "style": JsValue.toUnknown(
         Style.Array([
           Style.Object(color),
-          Style.Object(dict{"marginRight": Bindings.JsValue.toUnknown(3.)}),
+          Style.Object(dict{"marginRight": JsValue.toUnknown(3.)}),
         ]),
       ),
-      "width": Bindings.JsValue.toUnknown(13.),
-      "height": Bindings.JsValue.toUnknown(13.),
+      "width": JsValue.toUnknown(13.),
+      "height": JsValue.toUnknown(13.),
     },
   )
 
@@ -144,13 +143,13 @@ let \"PostFeedReason" = React.component((props: props) => {
         </PostUi.ProfileHoverCard>
       </RepostLink>
     | _ if Lex.isType(pinSchema, reason) =>
-      <Bindings.NativeView style={styles->Dict.getUnsafe("includeReason")}>
+      <NativeView style={styles->Dict.getUnsafe("includeReason")}>
         {reasonIcon(SvgIconPin.\"Pin_Stroke2_Corner0_Rounded", theme.atoms.text_contrast_medium)}
         <RescriptUi.Text style={reasonTextStyle(theme)} numberOfLines=1.>
           {Lingui.trans(Lingui.msgTag`Pinned`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    | _ => Bindings.ReactElements.undefined
+      </NativeView>
+    | _ => ReactElements.undefined
     }
   }
 })

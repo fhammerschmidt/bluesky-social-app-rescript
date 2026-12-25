@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/lib/styles") @scope("s") external p10: Style.t = "p10"
 type indexOptions = {index: int, animated: bool}

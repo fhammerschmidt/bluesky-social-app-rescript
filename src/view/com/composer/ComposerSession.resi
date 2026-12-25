@@ -18,9 +18,9 @@ let useLoadDraft: (
 ) => DraftTypes.summary => promise<unit>
 
 let useInitVideo: (
-  Nullable.t<Bindings.ExpoImagePicker.asset>,
+  Nullable.t<ExpoImagePicker.asset>,
   string,
-  (string, Bindings.ExpoImagePicker.asset) => unknown,
+  (string, ExpoImagePicker.asset) => unknown,
 ) => unit
 
 type logContext = [#Fab | #PostReply | #QuotePost | #ProfileFeed | #Deeplink | #Hashtag | #Other]

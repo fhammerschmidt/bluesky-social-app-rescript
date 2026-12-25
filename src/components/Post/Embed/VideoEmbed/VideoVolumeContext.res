@@ -1,5 +1,5 @@
-module BoolUpdate = Bindings.ReactState.BoolUpdate
-module FloatUpdate = Bindings.ReactState.FloatUpdate
+module BoolUpdate = ReactState.BoolUpdate
+module FloatUpdate = ReactState.FloatUpdate
 
 type value = {
   muted: bool,
@@ -9,7 +9,7 @@ type value = {
 }
 
 let context: React.Context.t<Null.t<value>> = React.createContext(Null.null)
-Bindings.ReactState.setContextDisplayName(context, "VideoVolumeContext")
+ReactState.setContextDisplayName(context, "VideoVolumeContext")
 
 module ContextProvider = {
   let make = React.Context.provider(context)

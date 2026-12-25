@@ -17,7 +17,7 @@ external getJobStatus: Client.method<params, reply> = "getJobStatus"
 @get external skipReason: compressedVideo => VideoTelemetry.skipReason = "passthroughReason"
 
 type logger
-type details = {safeMessage: Bindings.JsPromise.reason}
+type details = {safeMessage: JsPromise.reason}
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, details) => unit = "error"
 
@@ -27,7 +27,7 @@ type pollPlan = {
   readStatus: reply => status,
   statusRead: unit => unit,
   inspect: status => Nullable.t<RescriptAtproto.BlobRef.t>,
-  failed: (Nullable.t<status>, Bindings.JsPromise.reason) => option<promise<unit>>,
+  failed: (Nullable.t<status>, JsPromise.reason) => option<promise<unit>>,
   update: (status, Nullable.t<RescriptAtproto.BlobRef.t>) => unit,
   more: status => bool,
   wait: unit => promise<unit>,
@@ -35,10 +35,10 @@ type pollPlan = {
 
 type plan = {
   compress: unit => promise<compressedVideo>,
-  compressFailed: Bindings.JsPromise.reason => unit,
+  compressFailed: JsPromise.reason => unit,
   compressed: compressedVideo => unit,
   upload: compressedVideo => promise<status>,
-  uploadFailed: Bindings.JsPromise.reason => unit,
+  uploadFailed: JsPromise.reason => unit,
   processing: status => pollPlan,
 }
 
@@ -46,9 +46,9 @@ type processor<'result> = (
   Types.asset,
   Types.action => unit,
   Client.t,
-  Bindings.Url.input,
-  Bindings.Abort.signal,
-  Bindings.Lingui.i18n,
+  Url.input,
+  Abort.signal,
+  Lingui.i18n,
   VideoTelemetry.telemetry,
 ) => 'result
 
@@ -85,6 +85,6 @@ type uploadReason =
   | @as(undefined) Undefined
 
 // Raw native rejections are reclassified by the imported native classes.
-external classifyCompress: Bindings.JsPromise.reason => compressReason = "%identity"
-external classifyUpload: Bindings.JsPromise.reason => uploadReason = "%identity"
-@get external errorMessage: Bindings.JsPromise.reason => string = "message"
+external classifyCompress: JsPromise.reason => compressReason = "%identity"
+external classifyUpload: JsPromise.reason => uploadReason = "%identity"
+@get external errorMessage: JsPromise.reason => string = "message"

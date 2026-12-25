@@ -1,8 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module JsObject = Bindings.JsObject
+module Style = NativeStyle
 
 type props = {value: string, trending?: bool}
 type route = {name: string, params?: dict<unknown>}
@@ -32,7 +29,7 @@ let \"PostTopic" = React.component((props: props) => {
       ? Style.Array([Ui.fontSemiBold, Style.Object(t.atoms.text)])
       : Style.Array([Ui.fontMedium, Style.Object(t.atoms.text_contrast_high)]),
   ])
-  <Bindings.NativeView style={Style.Array([Ui.flexRow, Ui.alignCenter, Ui.gap2xs])}>
+  <NativeView style={Style.Array([Ui.flexRow, Ui.alignCenter, Ui.gap2xs])}>
     {trending
       ? React.jsx(
           SvgIconTrending.\"Trending3_Stroke2_Corner1_Rounded",
@@ -72,7 +69,7 @@ let \"PostTopic" = React.component((props: props) => {
         >
           {React.string(value)}
         </Ui.InlineLinkText>}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"PostTopic"

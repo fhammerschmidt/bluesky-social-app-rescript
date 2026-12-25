@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module SavedFeed = RescriptAtproto.SavedFeed
 
 @get
@@ -22,7 +21,7 @@ external useReplaceFeedMutation: unit => ProfileListMenuUi.mutation<replacement>
 
 type warning = {@as("type") kind: [#warning]}
 @module("#/components/Toast") external showWarning: (string, warning) => unit = "show"
-type logError = {message: Bindings.JsPromise.reason}
+type logError = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 
@@ -58,7 +57,7 @@ module DiscoverLink = {
 
 let findFeed = (feeds, predicate) =>
   switch feeds {
-  | Nullable.Value(feeds) => feeds->Bindings.JsArray.findRaw(predicate)
+  | Nullable.Value(feeds) => feeds->JsArray.findRaw(predicate)
   | _ => Nullable.undefined
   }
 
@@ -111,13 +110,13 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
   let isReplacePending = ProfileListMenuUi.mutationPending(replaceMutation)
   let (feedConfig, discoverFeedConfig) = useFeedConfigs(preferences, feedUri)
   let hasDiscoverPinned = switch discoverFeedConfig {
-  | Nullable.Value(feed) => Bindings.JsValue.isTruthy(SavedFeed.pinned(feed))
+  | Nullable.Value(feed) => JsValue.isTruthy(SavedFeed.pinned(feed))
   | _ => false
   }
   let onRemoveFeed = React.useMemo5(() =>
     switch feedConfig {
     | Nullable.Value(config) =>
-      Bindings.NativeControl.createAwaitGuard(
+      NativeControl.createAwaitGuard(
         () => removeFeed(config),
         () => {
           ProfileListMenuUi.showToast(translate(Lingui.msgTag`Removed from your feeds`))
@@ -129,7 +128,7 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
       )
     | _ =>
       async () => {
-        Bindings.NativeControl.tryCatchSync(
+        NativeControl.tryCatchSync(
           () =>
             if hasDiscoverPinned {
               selectDiscover(setSelectedFeed)
@@ -140,7 +139,7 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
     }
   , (removeFeed, feedConfig, translate, hasDiscoverPinned, setSelectedFeed))
   let onReplaceFeed = React.useMemo5(() =>
-    Bindings.NativeControl.createAwaitGuard(
+    NativeControl.createAwaitGuard(
       () => replaceFeedWithDiscover({forYouFeedConfig: feedConfig, discoverFeedConfig}),
       () => {
         selectDiscover(setSelectedFeed)
@@ -152,7 +151,7 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
     )
   , (replaceFeedWithDiscover, discoverFeedConfig, feedConfig, setSelectedFeed, translate))
   let isProcessing = isReplacePending || isRemovePending
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.py3xl,
       RescriptUi.px2xl,
@@ -194,7 +193,7 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
     </RescriptUi.Text>
     {switch feedConfig {
     | Nullable.Value(_) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyCenter, RescriptUi.gapSm])}
       >
         <Button
@@ -206,7 +205,7 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
           onPress=onRemoveFeed
         >
           <ButtonText>{Lingui.trans(Lingui.msgTag`Remove feed`)}</ButtonText>
-          {isRemovePending ? <ButtonIcon icon=loaderIcon /> : Bindings.ReactElements.falseNode}
+          {isRemovePending ? <ButtonIcon icon=loaderIcon /> : ReactElements.falseNode}
         </Button>
         {!hasDiscoverPinned
           ? <Button
@@ -218,13 +217,13 @@ let \"FeedShutdownMsg" = React.component(({feedUri}: props) => {
               onPress=onReplaceFeed
             >
               <ButtonText>{Lingui.trans(Lingui.msgTag`Replace with Discover`)}</ButtonText>
-              {isReplacePending ? <ButtonIcon icon=loaderIcon /> : Bindings.ReactElements.falseNode}
+              {isReplacePending ? <ButtonIcon icon=loaderIcon /> : ReactElements.falseNode}
             </Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-    | _ => Bindings.ReactElements.undefined
+          : ReactElements.falseNode}
+      </NativeView>
+    | _ => ReactElements.undefined
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"FeedShutdownMsg"

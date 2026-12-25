@@ -1,7 +1,7 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Ui = RescriptUi
-module Renderer = Bindings.TiptapRenderer
+module Renderer = TiptapRenderer
 module Tippy = Bindings.Tippy
 
 type atoms = {
@@ -42,7 +42,7 @@ external useActorAutocomplete: (string, bool) => queryResult = "useActorAutocomp
 
 let labeler = profile =>
   switch profile->Profile.associated {
-  | Some(associated) => Bindings.JsValue.isTruthy(associated.labeler)
+  | Some(associated) => JsValue.isTruthy(associated.labeler)
   | _ => false
   }
 
@@ -91,7 +91,7 @@ type autocomplete = query => promise<array<Profile.view>>
 type autocompleteApi = {maybeClose: unit => bool}
 
 @unboxed
-type reactRef<'a> = Bindings.ReactRef.t<'a> =
+type reactRef<'a> = ReactRef.t<'a> =
   | Object(React.ref<Nullable.t<'a>>)
   | Callback(Nullable.t<'a> => option<unit => unit>)
   | @as(null) Null

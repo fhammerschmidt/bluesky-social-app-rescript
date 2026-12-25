@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type embed = {view: RescriptAtproto.Graph.listView}
 type props = {embed: embed}
@@ -21,7 +21,7 @@ let \"ModeratedListEmbed" = React.component(({embed}: props) => {
   let moderationOpts = PostUi.useModerationOpts()
   let moderation = React.useMemo2(
     () =>
-      Bindings.JsValue.isTruthy(moderationOpts)
+      JsValue.isTruthy(moderationOpts)
         ? Some(Profile.moderateUserListOptional(embed.view, moderationOpts))
         : None,
     (embed.view, moderationOpts),

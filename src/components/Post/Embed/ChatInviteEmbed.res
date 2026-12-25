@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 type props = {code: string, link: PostEmbedUi.link, onOpen?: unit => unit, style?: Style.t}
 type bodyProps = {link: PostEmbedUi.link, onOpen?: unit => unit, style?: Style.t}
 @get external styleValue: bodyProps => Style.t = "style"

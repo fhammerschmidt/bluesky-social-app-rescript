@@ -2,9 +2,9 @@ type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
 
 type embedProps = {
   embed?: unknown,
-  moderation?: Bindings.ProfileModeration.decision,
+  moderation?: ProfileModeration.decision,
   onOpen?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   viewContext?: viewContext,
   isWithinQuote?: bool,
   allowNestedQuotes?: bool,
@@ -14,9 +14,9 @@ type embedProps = {
 
 type quoteProps = {
   embed: PostEmbedUi.quote,
-  moderation?: Bindings.ProfileModeration.decision,
+  moderation?: ProfileModeration.decision,
   onOpen?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   viewContext?: viewContext,
   isWithinQuote?: bool,
   allowNestedQuotes?: bool,

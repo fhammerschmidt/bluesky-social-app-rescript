@@ -1,5 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 
 // Original preview props are an open object: read excluded fields once, then
 // preserve all enumerable rest keys, including symbols, for the avatar.
@@ -16,7 +16,7 @@ module Style = Bindings.NativeStyle
 @module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
 @module("#/state/queries/unstableProfileCache")
-external unstableCacheProfileView: (Bindings.ReactQuery.client, Profile.view) => unknown =
+external unstableCacheProfileView: (ReactQuery.client, Profile.view) => unknown =
   "unstableCacheProfileView"
 
 type profileLink = {did: string, handle: string}

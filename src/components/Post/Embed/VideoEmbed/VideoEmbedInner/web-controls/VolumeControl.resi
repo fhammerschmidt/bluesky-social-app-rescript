@@ -1,6 +1,6 @@
 type props = {
   muted: bool,
-  changeMuted: Bindings.ReactState.BoolUpdate.update => unit,
+  changeMuted: ReactState.BoolUpdate.update => unit,
   hovered: bool,
   onHover: unit => unit,
   onEndHover: unit => unit,

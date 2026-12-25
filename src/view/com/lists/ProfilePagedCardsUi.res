@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module EmptyState = {
   type props = {
@@ -32,7 +32,7 @@ module List = {
     ref: ProfileSectionUi.listRef,
     data: array<'a>,
     keyExtractor: 'a => string,
-    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    renderItem: NativeControls.FlatList.item<'a> => React.element,
     @as("ListFooterComponent") listFooter: unit => React.element,
     refreshing: bool,
     onRefresh: unit => promise<unit>,

@@ -3,7 +3,7 @@ module Lingui = Bindings.Lingui
 @react.component
 let make = () => {
   let l = Lingui.useLingui().translate
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let requireEmailVerification = ChatCreationUi.useRequireEmailVerification()
   let createListDialogControl = BadgeUi.useDialogControl()
   let onPressNewList = React.useCallback1(
@@ -26,7 +26,7 @@ let make = () => {
   let onCreateList = React.useCallback1(uri =>
     try {
       let urip = RescriptAtproto.AtUri.make(uri)
-      navigation->Bindings.ReactNavigation.navigateWithParams(
+      navigation->ReactNavigation.navigateWithParams(
         "ProfileList",
         {
           ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,

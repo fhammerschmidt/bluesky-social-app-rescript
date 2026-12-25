@@ -1,8 +1,6 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Lex = LexiconBindings
-module Lingui = Bindings.Lingui
 
 type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
 
@@ -88,7 +86,7 @@ external quoteFromFields: dict<unknown> => RescriptAtproto.PostView.t = "%identi
 @get external quoteCid: Post.postRecord => string = "cid"
 @get external quoteIndexedAt: RescriptAtproto.PostView.t => string = "indexedAt"
 
-type postRecord = {text: string, facets: option<array<Bindings.RichText.facet>>, embed: unknown}
+type postRecord = {text: string, facets: option<array<RichText.facet>>, embed: unknown}
 type strongRef = {cid: string}
 type recordEmbed = {record: strongRef}
 type recordWithMediaEmbed = {record: recordEmbed}
@@ -136,7 +134,7 @@ module Alerts = {
 
 module RichTextDisplay = {
   type props = {
-    value: Bindings.RichText.t,
+    value: RichText.t,
     style: Style.t,
     numberOfLines: float,
     disableLinks: bool,
@@ -182,7 +180,7 @@ module QuoteLink = {
 
 let rec \"Embed" = (props: embedProps) => {
   let rawEmbed = props.embed
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["embed"])
+  let rest = JsObject.omitOwnEnumerable(props, ["embed"])
   let embed = Post.parseEmbed(rawEmbed)
   switch embed {
   | Post.Images(_) | Gallery(_) | Link(_) | Video(_) =>
@@ -197,7 +195,7 @@ let rec \"Embed" = (props: embedProps) => {
   | PostDetached(_) =>
     React.jsx(React.component(\"RecordEmbed"), dict{"embed": JsValue.toUnknown(embed), ...rest})
   | PostWithMedia({view, media}) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         styleFor(rest),
         viewContextFor(rest) == Some(#ChatMessage) ? RescriptUi.gapSm : Style.False,
@@ -205,26 +203,26 @@ let rec \"Embed" = (props: embedProps) => {
     >
       {React.jsx(rawMedia, dict{"embed": JsValue.toUnknown(media), ...rest})}
       {React.jsx(React.component(\"RecordEmbed"), dict{"embed": JsValue.toUnknown(view), ...rest})}
-    </Bindings.NativeView>
+    </NativeView>
   | Unknown(_) => React.null
   }
 }
 and \"RecordEmbed" = (props: dict<unknown>) => {
   let embed = normalizedEmbed(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["embed"])
+  let rest = JsObject.omitOwnEnumerable(props, ["embed"])
   switch embed {
   | Post.Feed(_) =>
-    <Bindings.NativeView style=RescriptUi.mtSm>
+    <NativeView style=RescriptUi.mtSm>
       {React.jsx(rawFeed, dict{"embed": JsValue.toUnknown(embed), ...rest})}
-    </Bindings.NativeView>
+    </NativeView>
   | List(_) =>
-    <Bindings.NativeView style=RescriptUi.mtSm>
+    <NativeView style=RescriptUi.mtSm>
       {React.jsx(rawList, dict{"embed": JsValue.toUnknown(embed)})}
-    </Bindings.NativeView>
+    </NativeView>
   | StarterPack({view}) =>
-    <Bindings.NativeView style=RescriptUi.mtSm>
+    <NativeView style=RescriptUi.mtSm>
       {React.jsx(rawStarterPack, dict{"starterPack": JsValue.toUnknown(view)})}
-    </Bindings.NativeView>
+    </NativeView>
   | Labeler(_) => React.null
   | Post(_) =>
     if JsValue.isTruthy(withinQuote(rest)) && !JsValue.isTruthy(nestedQuotes(rest)) {
@@ -282,15 +280,15 @@ and \"QuoteEmbed" = (props: quoteProps) => {
   let moderation = React.useMemo2(() =>
     switch opts {
     | Nullable.Value(opts) if JsValue.isTruthy(opts) =>
-      Some(Bindings.PostModeration.moderatePost(quote, opts))
+      Some(PostModeration.moderatePost(quote, opts))
     | _ => None
     }
   , (quote, opts))
   let t = RescriptUi.useTheme()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let uri = RescriptAtproto.PostView.uri(quote)
   let itemUrip = RescriptAtproto.AtUri.make(uri)
-  let author = Bindings.PostModeration.author(quote)
+  let author = PostModeration.author(quote)
   let itemHref = PostUi.makeProfileLink(author, ["post", RescriptAtproto.AtUri.rkey(itemUrip)])
   let itemTitle = `Post by ${Profile.handle(author)}`
   let postNumbering = embed.view
@@ -309,7 +307,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
   let richText = React.useMemo1(() =>
     switch Lex.asType(postSchema, record) {
     | Nullable.Value(record) if JsValue.isTruthy(String.trim(record.text)) =>
-      Some(Bindings.RichText.make({text: record.text, facets: record.facets}))
+      Some(RichText.make({text: record.text, facets: record.facets}))
     | _ => None
     }
   , [record])
@@ -352,7 +350,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
           | None => React.null
           },
           switch richText {
-          | Some(value) if JsValue.isTruthy(Bindings.RichText.text(value)) =>
+          | Some(value) if JsValue.isTruthy(RichText.text(value)) =>
             <RichTextDisplay
               value
               style=RescriptUi.textMd
@@ -378,7 +376,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
               },
             )
           } else {
-            Bindings.ReactElements.FalsyChild.make(RescriptAtproto.PostView.embed(quote))
+            ReactElements.FalsyChild.make(RescriptAtproto.PostView.embed(quote))
           },
           isEditedSinceQuoted
             ? <RescriptUi.Text
@@ -390,7 +388,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
               >
                 {Lingui.trans(Lingui.msgTag`Post was edited after being quoted`)}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode,
+            : ReactElements.falseNode,
         ]),
       ),
     },
@@ -400,7 +398,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
   React.jsx(
     ImageGallery.\"GalleryBleed",
     {
-      children: <Bindings.NativeView.Interactive
+      children: <NativeView.Interactive
         style={Style.Array([viewContext != Some(#ChatMessage) ? RescriptUi.mtSm : Style.False])}
         onPointerEnter=?{JsValue.isTruthy(linkDisabled) ? None : Some(onPointerEnter)}
         onPointerLeave=?{JsValue.isTruthy(linkDisabled) ? None : Some(onPointerLeave)}
@@ -421,16 +419,14 @@ and \"QuoteEmbed" = (props: quoteProps) => {
               ? <SubtleHover
                   native=true hover={hover || pressed} style={Style.Array([RescriptUi.roundedMd])}
                 />
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
             {
               let contentStyle = Style.Array([
                 !active ? RescriptUi.pMd : Style.False,
                 !active && isEditedSinceQuoted ? RescriptUi.pbSm : Style.False,
               ])
               JsValue.isTruthy(linkDisabled)
-                ? <Bindings.NativeView style=contentStyle pointerEvents=#none>
-                    {contents}
-                  </Bindings.NativeView>
+                ? <NativeView style=contentStyle pointerEvents=#none>{contents}</NativeView>
                 : <QuoteLink
                     style=contentStyle
                     hoverStyle={t.atoms->RescriptUi.borderContrastHigh}
@@ -445,7 +441,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
             }
           </>}
         </QuoteHider>
-      </Bindings.NativeView.Interactive>,
+      </NativeView.Interactive>,
     },
   )
 }

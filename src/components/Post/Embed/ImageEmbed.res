@@ -1,18 +1,17 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView.Styled
+module Style = NativeStyle
+module View = NativeView.Styled
 
 @tag("type")
 type imageEmbed =
   | @as("gallery") Gallery({view: Post.galleryView})
   | @as("images") Images({view: Post.imagesView})
 
-type post = {uri: string, author: Bindings.ProfileModeration.view}
+type post = {uri: string, author: ProfileModeration.view}
 type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
 
 type props = {
   embed: imageEmbed,
-  moderation?: Bindings.ProfileModeration.decision,
+  moderation?: ProfileModeration.decision,
   onOpen?: unit => unit,
   style?: Style.t,
   viewContext?: viewContext,
@@ -44,14 +43,14 @@ type item = {
 
 let \"ImageEmbed" = React.component((props: props) => {
   let embed = props.embed
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["embed"])
+  let rest = JsObject.omitOwnEnumerable(props, ["embed"])
   let ax = PostUi.useAnalytics()
   let {openLightbox} = LightboxState.useLightboxControls()
   let images = switch embed {
   | Gallery({view}) =>
     view.items
     ->Post.galleryImages
-    ->Bindings.JsArray.map(image => {
+    ->JsArray.map(image => {
       Post.thumb: image.thumbnail,
       fullsize: image.fullsize,
       alt: image.alt,
@@ -70,7 +69,7 @@ let \"ImageEmbed" = React.component((props: props) => {
   | Nullable.Value(post) if JsValue.isTruthy(post) =>
     Some({
       LightboxTypes.postUri: post.uri,
-      postAuthorDid: post.author->Bindings.ProfileModeration.did,
+      postAuthorDid: post.author->ProfileModeration.did,
       feedDescriptor: descriptorValue(rest),
     })
   | _ => None
@@ -86,7 +85,7 @@ let \"ImageEmbed" = React.component((props: props) => {
   let singleDimsRef = React.useRef(Null.null)
 
   if images->Array.length > 0 {
-    let items = images->Bindings.JsArray.map(image => {
+    let items = images->JsArray.map(image => {
       uri: image.fullsize,
       thumbUri: image.thumb,
       alt: image.alt,
@@ -113,7 +112,7 @@ let \"ImageEmbed" = React.component((props: props) => {
       }
       let selectedOnly = refs->Array.length == 1 && images->Array.length > 1
       openLightbox({
-        images: items->Bindings.JsArray.mapWithIndex((item, i) => {
+        images: items->JsArray.mapWithIndex((item, i) => {
           LightboxTypes.uri: item.uri,
           thumbUri: item.thumbUri,
           alt: Some(item.alt),
@@ -122,17 +121,15 @@ let \"ImageEmbed" = React.component((props: props) => {
           thumbRef: if selectedOnly {
             i == index ? refs->Array.getUnsafe(0) : Nullable.null
           } else {
-            switch Bindings.JsArray.getOptional(refs, i) {
+            switch JsArray.getOptional(refs, i) {
             | Some(ref) => ref
             | None => Nullable.null
             }
           },
           thumbDimensions: if selectedOnly {
-            i == index
-              ? Bindings.JsArray.getOptional(fetchedDims, 0)->Option.getOr(Null.null)
-              : Null.null
+            i == index ? JsArray.getOptional(fetchedDims, 0)->Option.getOr(Null.null) : Null.null
           } else {
-            Bindings.JsArray.getOptional(fetchedDims, i)->Option.getOr(Null.null)
+            JsArray.getOptional(fetchedDims, i)->Option.getOr(Null.null)
           },
           thumbBorderRadius: Some(RescriptUi.borderRadiusMd),
           type_: #image,
@@ -144,11 +141,8 @@ let \"ImageEmbed" = React.component((props: props) => {
     }
     let onPressIn = (_: int) => {
       if !isAndroid {
-        Bindings.Timer.setImmediate(() =>
-          Bindings.ExpoImage.prefetchWithPolicy(
-            items->Bindings.JsArray.map(item => item.uri),
-            #memory,
-          )->ignore
+        Timer.setImmediate(() =>
+          ExpoImage.prefetchWithPolicy(items->JsArray.map(item => item.uri), #memory)->ignore
         )->ignore
       }
     }
@@ -205,7 +199,7 @@ let \"ImageEmbed" = React.component((props: props) => {
       </View>
     }
   } else {
-    Bindings.ReactElements.undefined
+    ReactElements.undefined
   }
 })
 

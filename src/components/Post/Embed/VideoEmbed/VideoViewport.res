@@ -1,5 +1,5 @@
 let nearScreenContext = React.createContext(false)
-Bindings.ReactState.setContextDisplayName(nearScreenContext, "VideoNearScreenContext")
+ReactState.setContextDisplayName(nearScreenContext, "VideoNearScreenContext")
 
 module NearScreenProvider = {
   let make = React.Context.provider(nearScreenContext)
@@ -15,12 +15,12 @@ type props = {
 // fullscreen because responsive reflow could otherwise unmount its player.
 let \"ViewportObserver" = React.component(({children, sendPosition, isAnyViewActive}: props) => {
   let elementRef = React.useRef(Null.null)
-  let (nearScreen, setNearScreen) = Bindings.ReactState.useBoolState(false)
+  let (nearScreen, setNearScreen) = ReactState.useBoolState(false)
   let (isFullscreen, _) = UseFullscreen.useFullscreen(None)
   React.useEffect2(() => {
     switch elementRef.current {
     | Null.Value(element) if !isFullscreen =>
-      let observer = Bindings.IntersectionObserver.makeViewport(
+      let observer = IntersectionObserver.makeViewport(
         entries => {
           switch entries->Array.get(0) {
           | Some(entry) =>
@@ -31,8 +31,8 @@ let \"ViewportObserver" = React.component(({children, sendPosition, isAnyViewAct
         },
         {rootMargin: "50% 0px"},
       )
-      Bindings.IntersectionObserver.observe(observer, element)
-      Some(() => Bindings.IntersectionObserver.disconnect(observer))
+      IntersectionObserver.observe(observer, element)
+      Some(() => IntersectionObserver.disconnect(observer))
     | _ => None
     }
   }, (sendPosition, isFullscreen))
@@ -44,22 +44,22 @@ let \"ViewportObserver" = React.component(({children, sendPosition, isAnyViewAct
       let frame = ref(0.0)
       let measure = () => {
         frame := 0.0
-        let rect = Bindings.NativeView.boundingClientRect(element)
+        let rect = NativeView.boundingClientRect(element)
         sendPosition(rect.y + rect.height / 2.0)
       }
       let schedule = () => {
-        if !Bindings.JsValue.isTruthy(frame.contents) {
-          frame := Bindings.NativeView.requestAnimationFrame(measure)
+        if !JsValue.isTruthy(frame.contents) {
+          frame := NativeView.requestAnimationFrame(measure)
         }
       }
-      Bindings.BrowserNavigation.addDocumentScroll(schedule, {capture: true, passive: true})
-      Bindings.BrowserNavigation.addWindowResize(schedule, {passive: true})
+      BrowserNavigation.addDocumentScroll(schedule, {capture: true, passive: true})
+      BrowserNavigation.addWindowResize(schedule, {passive: true})
       Some(
         () => {
-          Bindings.BrowserNavigation.removeDocumentScroll(schedule, {capture: true})
-          Bindings.BrowserNavigation.removeWindowResize(schedule)
-          if Bindings.JsValue.isTruthy(frame.contents) {
-            Bindings.NativeView.cancelAnimationFrame(frame.contents)
+          BrowserNavigation.removeDocumentScroll(schedule, {capture: true})
+          BrowserNavigation.removeWindowResize(schedule)
+          if JsValue.isTruthy(frame.contents) {
+            NativeView.cancelAnimationFrame(frame.contents)
           }
         },
       )
@@ -71,18 +71,18 @@ let \"ViewportObserver" = React.component(({children, sendPosition, isAnyViewAct
   React.useEffect2(() => {
     switch elementRef.current {
     | Null.Value(element) if !isAnyViewActive =>
-      let rect = Bindings.NativeView.boundingClientRect(element)
+      let rect = NativeView.boundingClientRect(element)
       sendPosition(rect.y + rect.height / 2.0)
     | _ => ()
     }
     None
   }, (isAnyViewActive, sendPosition))
 
-  <Bindings.NativeView.RefView
-    ref=elementRef style={Bindings.NativeStyle.Array([RescriptUi.flex1, RescriptUi.flexRow])}
+  <NativeView.RefView
+    ref=elementRef style={NativeStyle.Array([RescriptUi.flex1, RescriptUi.flexRow])}
   >
     <NearScreenProvider value=nearScreen>{children}</NearScreenProvider>
-  </Bindings.NativeView.RefView>
+  </NativeView.RefView>
 })
 
 type nearScreenProps = {children: React.element}

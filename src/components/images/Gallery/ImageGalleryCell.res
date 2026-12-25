@@ -1,15 +1,13 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module View = Bindings.NativeView.AccessibilityView
-module Animated = Bindings.Reanimated
+module Style = NativeStyle
+module View = NativeView.AccessibilityView
+module Animated = Reanimated
 
 type props = {
   contentHeight: float,
   image: Post.viewImage,
   index: int,
   imageCount: int,
-  focusRef: Bindings.ReactRef.callback<unknown>,
+  focusRef: ReactRef.callback<unknown>,
   tabIndex: option<int>,
   onFocus: unit => unit,
   largeAltBadge: bool,
@@ -48,9 +46,9 @@ let \"GalleryImage" = React.component((
 ) => {
   let theme = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
-  let (focused, setFocused) = Bindings.ReactState.useBoolState(false)
+  let (focused, setFocused) = ReactState.useBoolState(false)
   let containerRef = Animated.useViewAnimatedRef()
-  let (aspectRatio, setAspectRatio) = Bindings.ReactState.useLazyOptionalFloatState(() =>
+  let (aspectRatio, setAspectRatio) = ReactState.useLazyOptionalFloatState(() =>
     GallerySizing.getAspectRatio(image.aspectRatio)
   )
   let dims = GallerySizing.computeDims({height, aspectRatio: Nullable.fromOption(aspectRatio)})
@@ -72,7 +70,7 @@ let \"GalleryImage" = React.component((
       borderRadius={RescriptUi.borderRadiusMd}
       onPreviewPress
     >
-      <Bindings.NativePressable.FocusableImage
+      <NativePressable.FocusableImage
         ref=focusRef
         tabIndex
         onPress
@@ -113,7 +111,7 @@ let \"GalleryImage" = React.component((
           ),
         ])}
       >
-        <Bindings.ExpoImage.CarouselImage
+        <ExpoImage.CarouselImage
           source={{uri: image.thumb}}
           contentFit=#cover
           accessible=true
@@ -222,7 +220,7 @@ let \"GalleryImage" = React.component((
                       },
                     )}
                   </View>
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
               {hasAlt
                 ? <View
                     accessible=false
@@ -248,13 +246,13 @@ let \"GalleryImage" = React.component((
                       {Lingui.trans(Lingui.msg({message: "ALT"}))}
                     </RescriptUi.Text>
                   </View>
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </View>
           : React.null}
         <InsetBorder
           style={focused ? Style.Object(dict{"borderWidth": JsValue.toUnknown(2)}) : Style.False}
         />
-      </Bindings.NativePressable.FocusableImage>
+      </NativePressable.FocusableImage>
     </ImageContextMenu>
   </Animated.UnstyledRefView>
 })

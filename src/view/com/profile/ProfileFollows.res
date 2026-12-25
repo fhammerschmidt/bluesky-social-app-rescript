@@ -1,6 +1,6 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Navigation = Bindings.ReactNavigation
+module Navigation = ReactNavigation
 
 type props = {name: string}
 
@@ -30,7 +30,7 @@ let make = React.component(({name}: props) => {
       navigation->Navigation.popToTop
     }
   , [navigation])
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {
     data: resolvedDid,
     isLoading: isDidLoading,
@@ -47,7 +47,7 @@ let make = React.component(({name}: props) => {
     error,
     refetch,
   } = ProfileFollowListUi.useProfileFollowsQuery(resolvedDid, {sort: sort})
-  let isError = Bindings.JsValue.isTruthy(resolveError) || Bindings.JsValue.isTruthy(error)
+  let isError = JsValue.isTruthy(resolveError) || JsValue.isTruthy(error)
   let follows = React.useMemo1(
     () => ProfileListUi.flattenPages(data, page => page.ProfileFollowListUi.follows),
     [data],
@@ -70,7 +70,7 @@ let make = React.component(({name}: props) => {
     () =>
       ProfileListUi.loadNextPageWithError(
         fetchNextPage,
-        isFetchingNextPage || !hasNextPage || Bindings.JsValue.isTruthy(error),
+        isFetchingNextPage || !hasNextPage || JsValue.isTruthy(error),
         "Failed to load more follows",
         #error,
       ),

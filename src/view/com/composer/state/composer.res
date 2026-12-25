@@ -1,8 +1,6 @@
 module T = ComposerDraftTypes
-module RichText = Bindings.RichText
-module V = Bindings.JsValue
+module V = JsValue
 module Video = ComposerVideoState
-module Abort = Bindings.Abort
 module LinkSuggestion = ComposerTextInputUtil
 
 type state = T.state
@@ -187,7 +185,7 @@ let createComposerState = (opts: initialOptions) => {
   // Keep the original presence/ordering rather than an optional record omission.
   let initialPost = closePost(
     dict{
-      "id": V.toUnknown(Bindings.Nanoid.nonSecure()),
+      "id": V.toUnknown(Nanoid.nonSecure()),
       "richtext": V.toUnknown(initRichText),
       "topic": V.toUnknown(opts.initTopic),
       "shortenedGraphemeLength": V.toUnknown(getShortenedLength(initRichText)),
@@ -571,7 +569,7 @@ let composerReducer = (state: state, action: action): state =>
       ~remove=0,
       ~insert=[
         {
-          T.id: Bindings.Nanoid.nonSecure(),
+          T.id: Nanoid.nonSecure(),
           richtext: RichText.makeText({text: ""}),
           shortenedGraphemeLength: 0,
           labels: [],

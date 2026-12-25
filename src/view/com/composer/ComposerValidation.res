@@ -1,7 +1,5 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module RichText = Bindings.RichText
-module Lingui = Bindings.Lingui
+module V = JsValue
 module Video = ComposerVideoState
 
 module DraftLimits = {

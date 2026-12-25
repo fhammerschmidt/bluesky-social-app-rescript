@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module FeedView = RescriptAtproto.FeedView
 
 type embed = {view: FeedView.t}
@@ -11,8 +11,8 @@ let \"FeedEmbed" = React.component(({embed}: props) => {
   React.jsx(
     FeedCard.\"Link",
     dict{
-      "view": Bindings.JsValue.toUnknown(view),
-      "style": Bindings.JsValue.toUnknown(
+      "view": JsValue.toUnknown(view),
+      "style": JsValue.toUnknown(
         Style.Array([
           RescriptUi.border,
           Style.Object(theme.atoms.border_contrast_low),
@@ -20,7 +20,7 @@ let \"FeedEmbed" = React.component(({embed}: props) => {
           RescriptUi.roundedMd,
         ]),
       ),
-      "children": Bindings.JsValue.toUnknown(
+      "children": JsValue.toUnknown(
         <FeedCard.CardOuter>
           <FeedCard.CardHeader>
             <FeedCard.CardAvatar src={view->FeedView.avatar} size=48.0 />
@@ -40,7 +40,7 @@ let \"ModeratedFeedEmbed" = React.component(({embed}: props) => {
   let moderationOpts = PostUi.useModerationOpts()
   let moderation = React.useMemo2(
     () =>
-      Bindings.JsValue.isTruthy(moderationOpts)
+      JsValue.isTruthy(moderationOpts)
         ? Some(Profile.moderateFeedGenerator(embed.view, moderationOpts))
         : None,
     (embed.view, moderationOpts),

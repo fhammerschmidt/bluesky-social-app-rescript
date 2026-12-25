@@ -1,8 +1,6 @@
-module Pointer = Bindings.BrowserPointer
-module Browser = Bindings.BrowserNavigation
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Pointer = BrowserPointer
+module Browser = BrowserNavigation
+module Style = NativeStyle
 @module("#/env") external isFirefox: bool = "IS_WEB_FIREFOX"
 @module("#/env") external isTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
@@ -33,14 +31,14 @@ let \"Scrubber" = React.component((
 ) => {
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
-  let (scrubberActive, setScrubberActive) = Bindings.ReactState.useBoolState(false)
+  let (scrubberActive, setScrubberActive) = ReactState.useBoolState(false)
   let {
     state: hovered,
     onIn: onStartHover,
     onOut: onEndHover,
   } = UseInteractionState.useInteractionState()
   let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
-  let (seekPosition, setSeekPosition) = Bindings.ReactState.useFloatState(0.)
+  let (seekPosition, setSeekPosition) = ReactState.useFloatState(0.)
   let isSeekingRef = React.useRef(false)
   let barRef = React.useRef(Nullable.null)
   let circleRef = React.useRef(Nullable.null)
@@ -100,7 +98,7 @@ let \"Scrubber" = React.component((
   React.useEffect5(() =>
     switch circleRef.current->Nullable.toOption {
     | Some(circle) if focused =>
-      let abortController = Bindings.Abort.make()
+      let abortController = Abort.make()
       circle->Browser.addAbortKeydown(
         event => {
           switch event.key {
@@ -119,9 +117,9 @@ let \"Scrubber" = React.component((
           | _ => ()
           }
         },
-        {signal: Bindings.Abort.signal(abortController)},
+        {signal: Abort.signal(abortController)},
       )
-      Some(() => Bindings.Abort.abort(abortController))
+      Some(() => Abort.abort(abortController))
     | _ => None
     }
   , (focused, seekLeft, seekRight, togglePlayPause, drawFocus))
@@ -130,7 +128,7 @@ let \"Scrubber" = React.component((
   if duration < 3. {
     React.null
   } else {
-    <Bindings.NativeView.Interactive
+    <NativeView.Interactive
       testID="scrubber"
       style={Style.Array([
         Style.Object(
@@ -163,7 +161,7 @@ let \"Scrubber" = React.component((
         onPointerUp
         onPointerCancel=onPointerUp
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.wFull,
             RescriptUi.roundedFull,
@@ -174,7 +172,7 @@ let \"Scrubber" = React.component((
           ])}
         >
           {duration > 0.
-            ? <Bindings.NativeView
+            ? <NativeView
                 style={Style.Array([
                   RescriptUi.hFull,
                   Style.Object(
@@ -185,8 +183,8 @@ let \"Scrubber" = React.component((
                   ),
                 ])}
               />
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
+            : ReactElements.falseNode}
+        </NativeView>
         <div
           ref={ReactDOM.Ref.domRef(circleRef)}
           ariaLabel={l(
@@ -218,7 +216,7 @@ let \"Scrubber" = React.component((
             },
           )}
         >
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.wFull,
               RescriptUi.hFull,
@@ -239,7 +237,7 @@ let \"Scrubber" = React.component((
           />
         </div>
       </div>
-    </Bindings.NativeView.Interactive>
+    </NativeView.Interactive>
   }
 })
 

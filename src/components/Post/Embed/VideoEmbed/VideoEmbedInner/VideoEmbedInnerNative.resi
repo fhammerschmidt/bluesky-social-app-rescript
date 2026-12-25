@@ -1,9 +1,9 @@
 type handle = {togglePlayback: unit => unit}
 
 type props = {
-  ref: Bindings.ReactRef.t<handle>,
+  ref: ReactRef.t<handle>,
   embed: RescriptAtproto.VideoView.t,
-  setStatus: Bindings.BlueskyVideo.status => unit,
+  setStatus: BlueskyVideo.status => unit,
   setIsLoading: bool => unit,
   setIsActive: bool => unit,
   onPlaybackStart: bool => unit,

@@ -1,33 +1,33 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
   @as("type") kind?: [#labeler | #default],
   banner: Nullable.t<string>,
-  moderation?: Nullable.t<Bindings.ProfileModeration.ui>,
+  moderation?: Nullable.t<ProfileModeration.ui>,
   onSelectNewBanner?: Nullable.t<ProfileMediaUi.selection>,
 }
 
 type styles = {editButtonContainer: Style.t, bannerImage: Style.t, labelerBanner: Style.t}
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   editButtonContainer: Style.Object(
     dict{
-      "position": Bindings.JsValue.toUnknown("absolute"),
-      "width": Bindings.JsValue.toUnknown(24),
-      "height": Bindings.JsValue.toUnknown(24),
-      "bottom": Bindings.JsValue.toUnknown(8),
-      "right": Bindings.JsValue.toUnknown(24),
-      "borderRadius": Bindings.JsValue.toUnknown(12),
-      "alignItems": Bindings.JsValue.toUnknown("center"),
-      "justifyContent": Bindings.JsValue.toUnknown("center"),
+      "position": JsValue.toUnknown("absolute"),
+      "width": JsValue.toUnknown(24),
+      "height": JsValue.toUnknown(24),
+      "bottom": JsValue.toUnknown(8),
+      "right": JsValue.toUnknown(24),
+      "borderRadius": JsValue.toUnknown(12),
+      "alignItems": JsValue.toUnknown("center"),
+      "justifyContent": JsValue.toUnknown("center"),
     },
   ),
   bannerImage: Style.Object(
-    dict{"width": Bindings.JsValue.toUnknown("100%"), "height": Bindings.JsValue.toUnknown(150)},
+    dict{"width": JsValue.toUnknown("100%"), "height": JsValue.toUnknown(150)},
   ),
   labelerBanner: Style.Object(
-    dict{"backgroundColor": Bindings.JsValue.toUnknown(ProfileMediaUi.tempPurple)},
+    dict{"backgroundColor": JsValue.toUnknown(ProfileMediaUi.tempPurple)},
   ),
 })
 
@@ -65,23 +65,23 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
     [onSelectNewBanner],
   )
   switch onSelectNewBanner {
-  | Nullable.Value(select) if Bindings.JsValue.isTruthy(select) =>
+  | Nullable.Value(select) if JsValue.isTruthy(select) =>
     <>
       <ProfileMediaUi.EventStopper onKeyDown=true>
         <ProfileMediaUi.MenuRoot>
           <ConvoUi.Trigger label={l(Lingui.msgTag`Edit avatar`)}>
             {({props}: DmEmojiUi.triggerChild) =>
               React.jsxs(
-                Bindings.NativePressable.raw,
+                NativePressable.raw,
                 dict{
                   ...props,
-                  "testID": Bindings.JsValue.toUnknown("changeBannerBtn"),
-                  "children": Bindings.JsValue.toUnknown(
+                  "testID": JsValue.toUnknown("changeBannerBtn"),
+                  "children": JsValue.toUnknown(
                     React.array([
                       {
                         switch banner {
-                        | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
-                          <Bindings.ExpoImage.ProfilePhoto
+                        | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
+                          <ExpoImage.ProfilePhoto
                             testID="userBannerImage"
                             style=styles.bannerImage
                             source={{uri: uri}}
@@ -90,7 +90,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
                             useAppleWebpCodec=true
                           />
                         | _ =>
-                          <Bindings.NativeView
+                          <NativeView
                             testID="userBannerFallback"
                             style={Style.Array([
                               styles.bannerImage,
@@ -99,7 +99,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
                           />
                         }
                       },
-                      <Bindings.NativeView
+                      <NativeView
                         style={Style.Array([
                           styles.editButtonContainer,
                           Style.Object(t.atoms.bg_contrast_25),
@@ -110,12 +110,12 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
                         {React.jsx(
                           SvgIconCamera.\"Camera_Filled_Stroke2_Corner0_Rounded",
                           dict{
-                            "height": Bindings.JsValue.toUnknown(14),
-                            "width": Bindings.JsValue.toUnknown(14),
-                            "style": Bindings.JsValue.toUnknown(t.atoms.text),
+                            "height": JsValue.toUnknown(14),
+                            "width": JsValue.toUnknown(14),
+                            "style": JsValue.toUnknown(t.atoms.text),
                           },
                         )}
-                      </Bindings.NativeView>,
+                      </NativeView>,
                     ]),
                   ),
                 },
@@ -150,7 +150,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
                 />
               </ProfileMediaUi.MenuItem>
             </ConvoUi.Group>
-            {Bindings.JsValue.isTruthy(banner)
+            {JsValue.isTruthy(banner)
               ? <>
                   <ConvoUi.Divider />
                   <ConvoUi.Group>
@@ -176,7 +176,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
     </>
   | _ =>
     let fallback = () =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           styles.bannerImage,
           kind == Some(#labeler) ? styles.labelerBanner : Style.Object(t.atoms.bg_contrast_25),
@@ -184,13 +184,12 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
       />
     let isBlurred = () =>
       switch moderation {
-      | Nullable.Value(moderation) => moderation->Bindings.ProfileModeration.blur
+      | Nullable.Value(moderation) => moderation->ProfileModeration.blur
       | _ => false
       }
     switch banner {
-    | Nullable.Value(uri)
-      if Bindings.JsValue.isTruthy(uri) && !(isBlurred() && ProfileMediaUi.isAndroid) =>
-      <Bindings.ExpoImage.ProfilePhoto
+    | Nullable.Value(uri) if JsValue.isTruthy(uri) && !(isBlurred() && ProfileMediaUi.isAndroid) =>
+      <ExpoImage.ProfilePhoto
         style={Style.Array([styles.bannerImage, Style.Object(t.atoms.bg_contrast_25)])}
         contentFit=#cover
         source={{uri: uri}}

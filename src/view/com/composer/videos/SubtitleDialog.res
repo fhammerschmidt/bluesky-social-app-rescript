@@ -1,8 +1,8 @@
 module U = SubtitleUi
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
+module V = JsValue
+module View = NativeView
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module A = AltTextUi
 let \"MAX_ALT_TEXT" = U.maxAltTextValue
@@ -64,7 +64,7 @@ module Row = {
             style={Style.Array([Ui.flex1, Ui.leadingSnug, Ui.fontSemiBold, U.mb2xs])}
             numberOfLines=1.
           >
-            {React.string(file->Bindings.ExpoFileSystem.browserName)}
+            {React.string(file->ExpoFileSystem.browserName)}
           </Ui.Text>
           <select
             value=language
@@ -265,8 +265,8 @@ let \"SubtitleDialogBtn" = (props: U.dialogProps) => {
       color=#secondary
       variant=#ghost
       onPress={() => {
-        if Bindings.NativeApi.Keyboard.isVisible() {
-          Bindings.NativeApi.Keyboard.dismiss()
+        if NativeApi.Keyboard.isVisible() {
+          NativeApi.Keyboard.dismiss()
         }
         control->BadgeUi.openDialog
       }}

@@ -1,15 +1,15 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
 @module("#/lib/constants") external maxGraphemeLength: float = "MAX_GRAPHEME_LENGTH"
 @module("#/alf") @scope("atoms") external textRight: Style.t = "text_right"
 @get external borderColor: Ui.colorAtom => string = "borderColor"
 @val @scope("Math") external min: (float, float) => float = "min"
 
-module ProgressCircle = Bindings.NativeProgress.Circle
+module ProgressCircle = NativeProgress.Circle
 
-module ProgressPie = Bindings.NativeProgress.Pie
+module ProgressPie = NativeProgress.Pie
 
 module CounterText = {
   type props = {style: Style.t, maxFontSizeMultiplier: float, children: React.element}

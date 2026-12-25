@@ -1,10 +1,10 @@
-type bodyProps = {style?: Bindings.NativeStyle.t, onOpen?: unit => unit}
+type bodyProps = {style?: NativeStyle.t, onOpen?: unit => unit}
 let \"JoinRequestEmbedBody": React.component<bodyProps>
 
 type props = {
   code?: string,
   preview?: ChatInviteContext.preview,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   onOpen?: unit => unit,
 }
 

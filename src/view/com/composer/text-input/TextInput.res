@@ -1,12 +1,10 @@
 module U = ComposerTextInputUi
-module RichText = Bindings.RichText
-module Style = Bindings.NativeStyle
-module Input = Bindings.NativeTextInput
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Wrapper = Bindings.ExpoPasteInput.TextInputWrapper
-module StyledText = Bindings.NativeControls.StyledText
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module Input = NativeTextInput
+module V = JsValue
+module View = NativeView
+module Wrapper = ExpoPasteInput.TextInputWrapper
+module StyledText = NativeControls.StyledText
 module Link = ComposerTextInputUtil
 let a = U.atoms
 let styles = U.styles
@@ -24,7 +22,7 @@ let \"TextInput" = (allProps: U.props) => {
     onNewLink,
     onError,
   } = allProps
-  let props = Bindings.JsObject.omitOwnEnumerable(
+  let props = JsObject.omitOwnEnumerable(
     allProps,
     [
       "ref",
@@ -121,7 +119,7 @@ let \"TextInput" = (allProps: U.props) => {
     prevLength.current = newText->String.length
   }, (setRichText, autocompletePrefix, onPhotoPasted, onNewLink))
 
-  let onPaste = React.useCallback3((payload: Bindings.ExpoPasteInput.payload) =>
+  let onPaste = React.useCallback3((payload: ExpoPasteInput.payload) =>
     switch payload.kind {
     | "unsupported" => onError(l(Lingui.msgTag`Unsupported clipboard content`))->ignore
     | "images" =>

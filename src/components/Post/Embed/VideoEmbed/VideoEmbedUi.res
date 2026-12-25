@@ -1,5 +1,5 @@
 // App-specific composition contracts, not third-party native bindings.
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/state/preferences") external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
 
@@ -59,8 +59,8 @@ module HoverButton = {
     accessibilityLabel: string,
     accessibilityHint: string,
     onPress: unit => unit,
-    style: Bindings.NativeStyle.t,
-    hoverStyle: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
+    hoverStyle: NativeStyle.t,
     children: React.element,
   }
 

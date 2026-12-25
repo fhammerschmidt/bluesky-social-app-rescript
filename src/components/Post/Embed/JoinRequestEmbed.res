@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/state/queries/join-links")
 external isKnownJoinLinkPreview: option<ChatInviteContext.preview> => bool =
@@ -16,19 +16,19 @@ let \"JoinRequestEmbedBody" = React.component((props: bodyProps) => {
     RescriptUi.border,
     RescriptUi.roundedLg,
     Style.Object(theme.atoms.border_contrast_low),
-    Style.Object(dict{"height": Bindings.JsValue.toUnknown(140)}),
+    Style.Object(dict{"height": JsValue.toUnknown(140)}),
   ])
   let style = styleValue(props)
   switch status {
   | #loading =>
     React.jsx(ChatInviteLoading.\"Loading", {style: Style.Array([box, RescriptUi.pLg, style])})
   | #available =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([RescriptUi.justifyBetween, RescriptUi.pLg, RescriptUi.gapLg, box, style])}
     >
       {React.jsx(ChatInviteCard.\"Card", {size: #large})}
       {React.jsx(ChatInviteJoinButton.\"JoinButton", {onPress: ?props.onOpen})}
-    </Bindings.NativeView>
+    </NativeView>
   | _ =>
     React.jsx(
       ChatInviteUnavailable.\"Unavailable",
@@ -53,7 +53,7 @@ let \"JoinRequestEmbed" = React.component((props: props) => {
   | None => None
   }
   switch resolved {
-  | Some(code) if Bindings.JsValue.isTruthy(code) =>
+  | Some(code) if JsValue.isTruthy(code) =>
     React.jsx(
       ChatInviteRoot.\"Root",
       {

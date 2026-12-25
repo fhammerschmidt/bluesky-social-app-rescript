@@ -1,6 +1,6 @@
 // App-specific profile and analytics interop shared by post metadata.
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 
 @get external handle: Profile.view => string = "handle"
 @get external displayName: Profile.view => Nullable.t<string> = "displayName"

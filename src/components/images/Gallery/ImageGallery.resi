@@ -10,7 +10,7 @@ type props = {
 }
 
 type bleedProps = {children: React.element}
-type bleedContext = {bleedRef: React.ref<Null.t<Bindings.NativeView.node>>}
+type bleedContext = {bleedRef: React.ref<Null.t<NativeView.node>>}
 let \"GalleryBleed": React.component<bleedProps>
 let useGalleryBleed: unit => bleedContext
 let \"MIN_ASPECT_RATIO": float

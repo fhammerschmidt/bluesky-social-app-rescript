@@ -20,7 +20,7 @@ type input = {
   savedFeeds: Nullable.t<FeedQueries.savedResult>,
   isSavedFeedsPlaceholder: bool,
   savedFeedsError: Nullable.t<unknown>,
-  popularFeeds: Nullable.t<Bindings.ReactQuery.infiniteData<FeedQueries.popularPage>>,
+  popularFeeds: Nullable.t<ReactQuery.infiniteData<FeedQueries.popularPage>>,
   isPopularFeedsFetching: bool,
   popularFeedsError: Nullable.t<unknown>,
   isPopularFeedsFetchingNextPage: bool,
@@ -57,23 +57,22 @@ external maybeFeeds: FeedQueries.savedResult => Nullable.t<array<FeedQueries.sav
 @get external observedCount: FeedQueries.savedResult => int = "count"
 
 @get
-external maybePages: Bindings.ReactQuery.infiniteData<FeedQueries.popularPage> => Nullable.t<
+external maybePages: ReactQuery.infiniteData<FeedQueries.popularPage> => Nullable.t<
   array<FeedQueries.popularPage>,
 > = "pages"
 
 @module("#/lib/strings/errors") external cleanError: Nullable.t<string> => string = "cleanError"
 
 let savedPhase = (savedFeeds, placeholder, error) =>
-  if Bindings.JsValue.isTruthy(error) {
+  if JsValue.isTruthy(error) {
     SavedError(Nullable.getUnsafe(error))
   } else {
     switch savedFeeds {
-    | Nullable.Value(data)
-      if placeholder && !Bindings.JsValue.isTruthy(Array.length(observedFeeds(data))) =>
+    | Nullable.Value(data) if placeholder && !JsValue.isTruthy(Array.length(observedFeeds(data))) =>
       Placeholder(observedCount(data) == 0 ? 8 : observedCount(data))
     | Nullable.Value(data) =>
       switch maybeFeeds(data) {
-      | Value(feeds) if Bindings.JsValue.isTruthy(Array.length(feeds)) => SavedItems(data)
+      | Value(feeds) if JsValue.isTruthy(Array.length(feeds)) => SavedItems(data)
       | _ => NoSavedItems
       }
     | _ => placeholder ? Placeholder(8) : NoSavedItems
@@ -82,15 +81,12 @@ let savedPhase = (savedFeeds, placeholder, error) =>
 
 let optionalErrorString = (error: Nullable.t<unknown>) =>
   switch error {
-  | Nullable.Value(error) => Bindings.JsValue.methodToStringNullable(error)
+  | Nullable.Value(error) => JsValue.methodToStringNullable(error)
   | _ => Nullable.undefined
   }
 
 let discoverPhase = input => {
-  if (
-    Bindings.JsValue.isTruthy(input.popularFeedsError) ||
-    Bindings.JsValue.isTruthy(input.searchError)
-  ) {
+  if JsValue.isTruthy(input.popularFeedsError) || JsValue.isTruthy(input.searchError) {
     let message = switch optionalErrorString(input.popularFeedsError) {
     | Nullable.Value(text) => text
     | _ => optionalErrorString(input.searchError)->Nullable.toOption->Option.getOr("")
@@ -112,13 +108,13 @@ let discoverPhase = input => {
       | Nullable.Value(data) => maybePages(data)
       | _ => Nullable.undefined
       }
-    if input.isPopularFeedsFetching && !Bindings.JsValue.isTruthy(readPages()) {
+    if input.isPopularFeedsFetching && !JsValue.isTruthy(readPages()) {
       Loading
-    } else if !Bindings.JsValue.isTruthy(readPages()) {
+    } else if !JsValue.isTruthy(readPages()) {
       Empty
     } else {
       let pages = readPages()
-      PopularPages(Bindings.JsValue.isTruthy(pages) ? Nullable.getUnsafe(pages) : [])
+      PopularPages(JsValue.isTruthy(pages) ? Nullable.getUnsafe(pages) : [])
     }
   }
 }
@@ -158,12 +154,12 @@ let build = input => {
       ->Array.push(
         Error({
           key: "savedFeedsError",
-          error: cleanError(Bindings.JsValue.methodToStringNullable(error)),
+          error: cleanError(JsValue.methodToStringNullable(error)),
         }),
       )
       ->ignore
     | Placeholder(count) =>
-      let blanks = Bindings.JsArray.newSparse(count)
+      let blanks = JsArray.newSparse(count)
       blanks->Array.fill(0)
       blanks->Array.forEachWithIndex((_, i) =>
         slices
@@ -174,11 +170,11 @@ let build = input => {
       let noFollowing = observedFeeds(data)->Array.every(item => itemKind(item) !== "timeline")
       let pinned =
         observedFeeds(data)
-        ->Array.filter(item => Bindings.JsValue.isTruthy(SavedFeed.pinned(config(item))))
+        ->Array.filter(item => JsValue.isTruthy(SavedFeed.pinned(config(item))))
         ->Array.map(savedSlice)
       let unpinned =
         observedFeeds(data)
-        ->Array.filter(item => !Bindings.JsValue.isTruthy(SavedFeed.pinned(config(item))))
+        ->Array.filter(item => !JsValue.isTruthy(SavedFeed.pinned(config(item))))
         ->Array.map(savedSlice)
       for slice of Array.asIterable(pinned) {
         slices->Array.push(slice)->ignore

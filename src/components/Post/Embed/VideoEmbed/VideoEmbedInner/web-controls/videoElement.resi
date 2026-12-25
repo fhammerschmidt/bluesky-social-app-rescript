@@ -1,4 +1,4 @@
-type update = Bindings.ReactState.BoolUpdate.update
+type update = ReactState.BoolUpdate.update
 
 type result = {
   play: unit => unit,
@@ -14,4 +14,4 @@ type result = {
   canPlay: bool,
 }
 
-let useVideoElement: React.ref<Nullable.t<Bindings.BrowserVideo.element>> => result
+let useVideoElement: React.ref<Nullable.t<BrowserVideo.element>> => result

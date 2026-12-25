@@ -1,2 +1,2 @@
-let \"LinkDecorator": Bindings.TiptapModel.extension
-let extension: Bindings.TiptapModel.extension
+let \"LinkDecorator": TiptapModel.extension
+let extension: TiptapModel.extension

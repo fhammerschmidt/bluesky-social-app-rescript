@@ -1,7 +1,7 @@
 module U = VideoComposerUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module A = MessageItemUi
 
 type props = U.backdropProps
@@ -11,8 +11,8 @@ type signal = {aborted: bool}
 type context = {signal: signal}
 type queryOptions = {queryKey: array<string>, queryFn: context => promise<thumbnail>}
 type query = {data: Nullable.t<thumbnail>}
-let makeFile = Bindings.ExpoFileSystem.make
-let deleteFile = Bindings.ExpoFileSystem.delete
+let makeFile = ExpoFileSystem.make
+let deleteFile = ExpoFileSystem.delete
 
 @module("expo-video-thumbnails")
 external getThumbnailAsync: string => promise<thumbnail> = "getThumbnailAsync"
@@ -69,7 +69,7 @@ let \"VideoTranscodeBackdrop" = ({uri}: props) => {
   })
   switch thumbnail {
   | Nullable.Value(thumbnail) if V.isTruthy(thumbnail) =>
-    <A.AnimatedView style={Ui.flex1} entering={Bindings.Reanimated.fadeIn}>
+    <A.AnimatedView style={Ui.flex1} entering={Reanimated.fadeIn}>
       <Image
         style={Ui.flex1}
         source={thumbnail.uri}

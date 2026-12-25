@@ -1,3 +1,3 @@
-type props = {time: float, style?: Bindings.NativeStyle.t}
+type props = {time: float, style?: NativeStyle.t}
 let \"TimeIndicator": React.component<props>
 let make: React.component<props>

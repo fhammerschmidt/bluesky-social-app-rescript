@@ -1,7 +1,7 @@
 module U = VideoComposerUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
+module View = NativeView
+module Style = NativeStyle
 
 type props = {asset: U.asset, progress: float, clear: unit => unit}
 
@@ -12,7 +12,7 @@ let \"VideoTranscodeProgress" = ({asset, progress, clear}: props) => {
       <View style={Style.Array([Ui.flex1, t.atoms->U.bgContrast50, U.roundedMd, U.overflowHidden])}>
         {React.jsx(
           VideoTranscodeBackdrop.\"VideoTranscodeBackdrop",
-          {uri: asset->Bindings.ExpoImagePicker.uri},
+          {uri: asset->ExpoImagePicker.uri},
         )}
         <View
           style={Style.Array([

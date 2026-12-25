@@ -1,9 +1,9 @@
 module U = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 
-type file = Bindings.ExpoFileSystem.browserFile
+type file = ExpoFileSystem.browserFile
 type track = ComposerVideoTypes.captionsTrack
 type pickerProps = {onSelectFile: file => unit, disabled?: bool}
 

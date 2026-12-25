@@ -3,11 +3,11 @@ type route
 
 type props = {
   route: route,
-  navigation: Bindings.ReactNavigation.navigation,
+  navigation: ReactNavigation.navigation,
 }
 
 @get external route: props => route = "route"
-@get external navigation: props => Bindings.ReactNavigation.navigation = "navigation"
+@get external navigation: props => ReactNavigation.navigation = "navigation"
 @get external name: route => string = "name"
 @get external params: route => Nullable.t<starterPackParams> = "params"
 @get external packName: starterPackParams => Nullable.t<string> = "name"

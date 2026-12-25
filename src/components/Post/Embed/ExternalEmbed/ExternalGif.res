@@ -1,6 +1,5 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
-module Image = Bindings.ExpoImage.Animated
+module Style = NativeStyle
+module Image = ExpoImage.Animated
 
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -13,18 +12,18 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
   let externalEmbedsPrefs = ExternalMediaPrefs.useExternalEmbedsPrefs()
   let l = Lingui.useLingui().translate
   let consentDialogControl = BadgeUi.useDialogControl()
-  let (isPlayerActive, setIsPlayerActive) = Bindings.ReactState.useBoolState(false)
-  let (isPrefetched, setIsPrefetched) = Bindings.ReactState.useBoolState(false)
-  let (isAnimating, setIsAnimating) = Bindings.ReactState.BoolUpdate.useState(true)
+  let (isPlayerActive, setIsPlayerActive) = ReactState.useBoolState(false)
+  let (isPrefetched, setIsPrefetched) = ReactState.useBoolState(false)
+  let (isAnimating, setIsAnimating) = ReactState.BoolUpdate.useState(true)
   let imageRef = React.useRef(Nullable.null)
   let load = React.useCallback1(() => {
     setIsPlayerActive(true)
-    Bindings.ExpoImage.prefetchOne(params.playerUri)
-    ->Bindings.JsPromise.thenDo(_ => setIsPrefetched(true))
+    ExpoImage.prefetchOne(params.playerUri)
+    ->JsPromise.thenDo(_ => setIsPrefetched(true))
     ->ignore
   }, [params.playerUri])
   let onPlayPress = React.useCallback5(event => {
-    Bindings.NativeEvents.preventGestureDefault(event)
+    NativeEvents.preventGestureDefault(event)
     let preference =
       externalEmbedsPrefs
       ->Nullable.toOption
@@ -53,15 +52,15 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
   }, (consentDialogControl, externalEmbedsPrefs, isPlayerActive, load, params.source))
   <>
     <EmbedConsent control=consentDialogControl source=params.source onAccept=load />
-    <Bindings.NativePressable.GestureButton
+    <NativePressable.GestureButton
       style={Style.Array([
-        Style.Object(dict{"height": Bindings.JsValue.toUnknown(300)}),
+        Style.Object(dict{"height": JsValue.toUnknown(300)}),
         RescriptUi.wFull,
         RescriptUi.overflowHidden,
         Style.Object(
           dict{
-            "borderBottomLeftRadius": Bindings.JsValue.toUnknown(0),
-            "borderBottomRightRadius": Bindings.JsValue.toUnknown(0),
+            "borderBottomLeftRadius": JsValue.toUnknown(0),
+            "borderBottomRightRadius": JsValue.toUnknown(0),
           },
         ),
       ])}
@@ -74,7 +73,7 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
         source={{
           uri: !isPrefetched || (isWeb && !isAnimating) ? link.thumb : Some(params.playerUri),
         }}
-        style={Style.Object(dict{"flex": Bindings.JsValue.toUnknown(1)})}
+        style={Style.Object(dict{"flex": JsValue.toUnknown(1)})}
         ref=imageRef
         autoplay=isAnimating
         contentFit=#contain
@@ -92,15 +91,15 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
                     ? t.atoms->RescriptUi.bgContrast975
                     : t.atoms.bg,
                 ),
-                Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.3)}),
+                Style.Object(dict{"opacity": JsValue.toUnknown(0.3)}),
               ])}
             />
             {!isAnimating || !isPlayerActive
               ? <PlayButtonIcon />
-              : <Bindings.NativeControls.BareActivityIndicator size=#large color="white" />}
+              : <NativeControls.BareActivityIndicator size=#large color="white" />}
           </Fill>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativePressable.GestureButton>
+        : ReactElements.falseNode}
+    </NativePressable.GestureButton>
   </>
 })
 

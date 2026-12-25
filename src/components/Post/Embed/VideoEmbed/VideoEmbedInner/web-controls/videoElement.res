@@ -1,9 +1,8 @@
-module Video = Bindings.BrowserVideo
-module Timer = Bindings.Timer
-module State = Bindings.ReactState
+module Video = BrowserVideo
+module State = ReactState
 
 @module("#/env") external isWebSafari: bool = "IS_WEB_SAFARI"
-type logDetails = {message: Bindings.JsPromise.reason}
+type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external warn: (string, logDetails) => unit = "warn"
 
 type update = State.BoolUpdate.update
@@ -24,14 +23,14 @@ type result = {
 
 let wasInterrupted = error =>
   error
-  ->Bindings.JsPromise.rawMessageText
+  ->JsPromise.rawMessageText
   ->Option.mapOr(false, message =>
     message->String.includes("The play() request was interrupted by a call to pause()")
   )
 
 let userAgentBlocked = error =>
   error
-  ->Bindings.JsPromise.rawMessageText
+  ->JsPromise.rawMessageText
   ->Option.mapOr(false, message =>
     message->String.includes("The request is not allowed by the user agent")
   )
@@ -63,7 +62,7 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
     | Some(video) =>
       let bufferingTimeout = ref(None)
       let clearBufferingTimeout = () => {
-        if Bindings.JsValue.isTruthy(bufferingTimeout.contents) {
+        if JsValue.isTruthy(bufferingTimeout.contents) {
           Timer.clearOptionalTimeout(bufferingTimeout.contents)
         }
       }
@@ -96,7 +95,7 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
         videoRef.current->Nullable.toOption->Option.forEach(video => setMuted(Video.muted(video)))
       let handleError = () => setError(true)
 
-      let handleCanPlay = Bindings.NativeControl.createSelectedOptionalAwaitGuard(() => {
+      let handleCanPlay = NativeControl.createSelectedOptionalAwaitGuard(() => {
         clearBufferingTimeout()
         setBuffering(false)
         setCanPlay(true)
@@ -139,8 +138,8 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
         setBuffering(false)
         setError(false)
       }
-      let abortController = Bindings.Abort.make()
-      let signal = Bindings.Abort.signal(abortController)
+      let abortController = Abort.make()
+      let signal = Abort.signal(abortController)
       video->Video.addListener(#timeupdate, handleTimeUpdate, {Video.signal: signal})
       video->Video.addListener(#durationchange, handleDurationChange, {Video.signal: signal})
       video->Video.addListener(#play, handlePlay, {Video.signal: signal})
@@ -155,7 +154,7 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
       video->Video.addListener(#ended, handleEnded, {Video.signal: signal})
       Some(
         () => {
-          Bindings.Abort.abort(abortController)
+          Abort.abort(abortController)
           Timer.clearOptionalTimeout(bufferingTimeout.contents)
         },
       )
@@ -174,7 +173,7 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
       } else {
         Video.play(video)->Option.forEach(promise => {
           promise
-          ->Bindings.JsPromise.catchRaw(
+          ->JsPromise.catchRaw(
             error => {
               // Ignore the common interruption caused by racing a pause call.
               if !wasInterrupted(error) {

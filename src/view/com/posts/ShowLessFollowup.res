@@ -1,11 +1,10 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type props = {}
 
 let \"ShowLessFollowup" = React.component((_: props) => {
   let theme = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       Style.Object(theme.atoms.border_contrast_low),
       RescriptUi.borderT,
@@ -13,7 +12,7 @@ let \"ShowLessFollowup" = React.component((_: props) => {
       RescriptUi.pSm,
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Style.Object(theme.atoms.bg),
         Style.Object(theme.atoms.border_contrast_low),
@@ -27,10 +26,10 @@ let \"ShowLessFollowup" = React.component((_: props) => {
       {React.jsx(
         SvgIconCircleCheck.\"CircleCheck_Stroke2_Corner0_Rounded",
         dict{
-          "style": Bindings.JsValue.toUnknown(
+          "style": JsValue.toUnknown(
             Style.Array([Style.Object(RescriptUi.textContrastLow(theme.atoms))]),
           ),
-          "size": Bindings.JsValue.toUnknown("sm"),
+          "size": JsValue.toUnknown("sm"),
         },
       )}
       <RescriptUi.Text
@@ -45,8 +44,8 @@ let \"ShowLessFollowup" = React.component((_: props) => {
           Lingui.msgTag`Thank you for your feedback! It has been sent to the feed operator.`,
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"ShowLessFollowup"

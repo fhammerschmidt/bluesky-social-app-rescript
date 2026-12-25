@@ -1,5 +1,4 @@
 module T = ComposerDraftTypes
-module Lingui = Bindings.Lingui
 
 @module("./state/composer") external \"MAX_GALLERY_IMAGES": float = "MAX_GALLERY_IMAGES"
 
@@ -27,7 +26,7 @@ let useAddImagesWithCap = (currentCount, dispatchPostAction) => {
     } else {
       let partial = next->Array.length->Int.toFloat > remaining
       let result = if partial {
-        {accepted: next->Bindings.JsArray.slice(0., remaining)}
+        {accepted: next->JsArray.slice(0., remaining)}
       } else {
         {accepted: next}
       }

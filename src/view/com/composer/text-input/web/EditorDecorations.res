@@ -1,5 +1,5 @@
-module Model = Bindings.TiptapModel
-module D = Bindings.TiptapDecorations
+module Model = TiptapModel
+module D = TiptapDecorations
 
 // Stateless editor highlights are native ProseMirror decorations, never
 // stateful formatting in the actual document or outgoing RichText facets.

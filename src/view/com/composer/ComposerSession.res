@@ -1,5 +1,5 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
+module V = JsValue
 module Draft = DraftTypes
 
 type logger

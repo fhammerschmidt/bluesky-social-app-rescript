@@ -2,7 +2,7 @@ let \"NO_VIDEO": ComposerVideoTypes.idleState
 
 let createVideoState: (
   ComposerVideoTypes.asset,
-  Bindings.Abort.controller,
+  Abort.controller,
   VideoTelemetry.telemetry,
 ) => ComposerVideoTypes.state
 

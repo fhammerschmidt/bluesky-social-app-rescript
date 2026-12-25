@@ -1,7 +1,5 @@
-module Video = Bindings.BrowserVideo
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Video = BrowserVideo
+module Style = NativeStyle
 
 // Keep the exact existing constructors available to the error boundary.
 let \"HLSUnsupportedError" = VideoWebErrors.unsupportedConstructor
@@ -41,16 +39,16 @@ let \"VideoEmbedInnerWeb" = React.component((
 ) => {
   let containerRef = React.useRef(Nullable.null)
   let videoRef = React.useRef(Nullable.null)
-  let (focused, setFocused) = Bindings.ReactState.useBoolState(false)
-  let (hasSubtitleTrack, setHasSubtitleTrack) = Bindings.ReactState.useBoolState(false)
-  let (hlsLoading, setHlsLoading) = Bindings.ReactState.useBoolState(false)
+  let (focused, setFocused) = ReactState.useBoolState(false)
+  let (hasSubtitleTrack, setHasSubtitleTrack) = ReactState.useBoolState(false)
+  let (hlsLoading, setHlsLoading) = ReactState.useBoolState(false)
   let figId = React.useId()
   let l = Lingui.useLingui().translate
   let (isFullscreen, _) = UseFullscreen.useFullscreen(Some(containerRef))
   let isGif = RescriptAtproto.VideoView.presentation(embed) === Some("gif")
   let reportDialogMetadata = ReportDialogMetadataContext.useReportDialogMetadataContext()
   let playbackStartTrackedRef = React.useRef(false)
-  let (error, setError) = Bindings.ReactState.useNullStateValueSetter(Null.null)
+  let (error, setError) = ReactState.useNullStateValueSetter(Null.null)
   switch error {
   | Null.Value(error) => JsExn.throw(error)
   | _ => ()
@@ -76,7 +74,7 @@ let \"VideoEmbedInnerWeb" = React.component((
     None
   }, [lastKnownTime])
   let alt = RescriptAtproto.VideoView.alt(embed)
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([RescriptUi.flex1, RescriptUi.roundedMd, RescriptUi.overflowHidden])}
     accessibilityLabel={l(Lingui.msg({message: "Embedded video player"}))}
     accessibilityHint=""
@@ -138,7 +136,7 @@ let \"VideoEmbedInnerWeb" = React.component((
         | Some(alt) if JsValue.isTruthy(alt) =>
           <figcaption id=figId style=RescriptUi.srOnlyCss>{React.string(alt)}</figcaption>
         | Some(alt) => React.string(alt)
-        | None => Bindings.ReactElements.undefined
+        | None => ReactElements.undefined
         }}
       </figure>
       {!isFullscreen && !isGif
@@ -146,9 +144,9 @@ let \"VideoEmbedInnerWeb" = React.component((
           | Some(alt) if JsValue.isTruthy(alt) =>
             <VideoEmbedUi.AltBadge text=alt position=#"top-right" />
           | Some(alt) => React.string(alt)
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <VideoControls
         videoRef
         hlsRef
@@ -165,7 +163,7 @@ let \"VideoEmbedInnerWeb" = React.component((
         updateCuePositions
       />
     </div>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"VideoEmbedInnerWeb"

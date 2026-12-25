@@ -18,5 +18,5 @@ let complete: (
   array<ComposerDraftTypes.post>,
   Nullable.t<account>,
   navigation,
-  Bindings.Lingui.i18n,
+  Lingui.i18n,
 ) => unit

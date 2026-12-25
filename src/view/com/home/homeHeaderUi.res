@@ -8,13 +8,11 @@ type rawProps = dict<unknown>
 @get external tabBarAnchor: rawProps => Nullable.t<React.element> = "tabBarAnchor"
 
 @get
-external dragProgress: rawProps => Nullable.t<Bindings.Reanimated.sharedValue<float>> =
-  "dragProgress"
+external dragProgress: rawProps => Nullable.t<Reanimated.sharedValue<float>> = "dragProgress"
 
 @get
-external dragState: rawProps => Nullable.t<
-  Bindings.Reanimated.sharedValue<HomePagerUi.scrollState>,
-> = "dragState"
+external dragState: rawProps => Nullable.t<Reanimated.sharedValue<HomePagerUi.scrollState>> =
+  "dragState"
 
 type layoutProps = {children: React.element, tabBarAnchor: Nullable.t<React.element>}
 @get external children: rawProps => React.element = "children"
@@ -30,23 +28,23 @@ module TabBar = {
     onSelect: int => unit,
     testID: Nullable.t<string>,
     items: array<string>,
-    dragProgress: Nullable.t<Bindings.Reanimated.sharedValue<float>>,
-    dragState: Nullable.t<Bindings.Reanimated.sharedValue<HomePagerUi.scrollState>>,
+    dragProgress: Nullable.t<Reanimated.sharedValue<float>>,
+    dragState: Nullable.t<Reanimated.sharedValue<HomePagerUi.scrollState>>,
     transparent: bool,
   }
 
   @module("#/view/com/pager/TabBar") external make: React.component<props> = "TabBar"
 }
 
-type headerLayout = {onLayout: Bindings.NativeEvents.layoutEvent => unit}
+type headerLayout = {onLayout: NativeEvents.layoutEvent => unit}
 
 @module("#/state/shell/shell-layout")
 external useShellHeaderLayout: unit => headerLayout = "useShellHeaderLayout"
 
 @module("#/view/icons/useLogoVariant") external useLogoVariant: unit => string = "useLogoVariant"
 type gutters = (float, [#base])
-@module("#/alf") external useGutters: gutters => Bindings.NativeStyle.t = "useGutters"
-@module("#/lib/constants") external hitSlop10: Bindings.NativeEvents.hitSlop = "HITSLOP_10"
+@module("#/alf") external useGutters: gutters => NativeStyle.t = "useGutters"
+@module("#/lib/constants") external hitSlop10: NativeEvents.hitSlop = "HITSLOP_10"
 
 @send
 external navClick: (
@@ -67,14 +65,14 @@ module FeedLink = {
   type props = {
     testID?: string,
     to: feedTarget,
-    hitSlop: Bindings.NativeEvents.hitSlop,
+    hitSlop: NativeEvents.hitSlop,
     label: string,
     size: [#small],
     variant: [#ghost],
     color: [#secondary],
     shape: [#square],
     onPress: unit => unit,
-    style: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
     children: React.element,
   }
 
@@ -82,7 +80,7 @@ module FeedLink = {
 }
 
 @module("#/view/com/util/MainScrollProvider")
-external useHomeHeaderTransform: unit => Bindings.NativeStyle.t = "useHomeHeaderTransform"
+external useHomeHeaderTransform: unit => NativeStyle.t = "useHomeHeaderTransform"
 
 @module("#/components/Layout") external centerColumnWidth: float = "CENTER_COLUMN_WIDTH"
 

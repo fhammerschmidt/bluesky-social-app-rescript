@@ -1,4 +1,4 @@
-type author = Bindings.ProfileModeration.view
+type author = ProfileModeration.view
 type post = {author: author, uri: string}
 type iconProps = {post: post, linkDisabled?: bool}
 type labelProps = {post: post}

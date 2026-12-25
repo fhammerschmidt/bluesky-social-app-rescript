@@ -1,8 +1,7 @@
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module View = NativeView
+module V = JsValue
+module Style = NativeStyle
 module Ui = RescriptUi
-module Lingui = Bindings.Lingui
 
 type props = {onRemove: unit => unit, style?: Style.t}
 @module("#/alf") @scope("atoms") external absolute: Style.t = "absolute"

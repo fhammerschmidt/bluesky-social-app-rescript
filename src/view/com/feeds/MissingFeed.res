@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 // App-specific projections retaining the exact Button and ProfileCard props.
 module FeedButton = {
@@ -30,7 +29,7 @@ module CloseButton = {
 
 module CreatorLink = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
+    profile: ProfileModeration.view,
     onPress: unit => unit,
     children: React.element,
   }
@@ -40,8 +39,8 @@ module CreatorLink = {
 
 module CreatorAvatar = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
     disabledPreview: bool,
   }
 
@@ -49,7 +48,7 @@ module CreatorAvatar = {
 }
 
 module DialogInner = {
-  type props = {uri: string, @as("type") kind: [#feed | #list], error: Bindings.JsPromise.reason}
+  type props = {uri: string, @as("type") kind: [#feed | #list], error: JsPromise.reason}
 
   let make = React.component(({uri, kind, error}: props) => {
     let control = AfterReportUi.useDialogContext()
@@ -64,9 +63,9 @@ module DialogInner = {
       label={kind == #feed
         ? l(Lingui.msg({message: "Unavailable feed information"}))
         : l(Lingui.msg({message: "Deleted list"}))}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(500)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(500)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.fontBold, RescriptUi.text2xl])}>
           {kind == #feed
             ? Lingui.trans(Lingui.msg({message: "Could not connect to feed service"}))
@@ -95,14 +94,14 @@ module DialogInner = {
         </RescriptUi.Text>
         {switch (profile, moderationOpts) {
         | (Nullable.Value(profile), Value(moderationOpts)) =>
-          <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignStart])}>
+          <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignStart])}>
             <CreatorLink profile onPress={() => control->BadgeUi.close}>
               <ProfileCardUi.Header>
                 <CreatorAvatar profile moderationOpts disabledPreview=true />
                 <ProfileCardUi.NameAndHandle profile moderationOpts />
               </ProfileCardUi.Header>
             </CreatorLink>
-          </Bindings.NativeView>
+          </NativeView>
         | _ => React.null
         }}
         {if isProfileError {
@@ -144,7 +143,7 @@ module DialogInner = {
           React.null
         }}
         {switch error {
-        | Bindings.JsPromise.Error(e) =>
+        | JsPromise.Error(e) =>
           <>
             <RescriptUi.Text
               style={Style.Array([
@@ -167,7 +166,7 @@ module DialogInner = {
           </>
         | _ => React.null
         }}
-      </Bindings.NativeView>
+      </NativeView>
       {if DraftUi.isNative {
         <CloseButton
           label={l(Lingui.msg({message: "Close"}))}
@@ -191,7 +190,7 @@ type props = {
   style?: Style.t,
   hideTopBorder?: bool,
   uri: string,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
 }
 
 let \"MissingFeed" = React.component(({?style, ?hideTopBorder, uri, ?error}: props) => {
@@ -219,13 +218,13 @@ let \"MissingFeed" = React.component(({?style, ?hideTopBorder, uri, ?error}: pro
         style->Option.getOr(Style.Undefined),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
-        <Bindings.NativeView
+      <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
+        <NativeView
           style={Style.Array([
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(36),
-                "height": Bindings.JsValue.toUnknown(36),
+                "width": JsValue.toUnknown(36),
+                "height": JsValue.toUnknown(36),
               },
             ),
             Style.Object(t.atoms.bg_contrast_25),
@@ -237,10 +236,10 @@ let \"MissingFeed" = React.component(({?style, ?hideTopBorder, uri, ?error}: pro
         >
           {React.jsx(
             SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded",
-            dict{"size": Bindings.JsValue.toUnknown("lg")},
+            dict{"size": JsValue.toUnknown("lg")},
           )}
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.flex1])}>
           <RescriptUi.Text
             emoji=true
             style={Style.Array([
@@ -268,12 +267,12 @@ let \"MissingFeed" = React.component(({?style, ?hideTopBorder, uri, ?error}: pro
               ? Lingui.trans(Lingui.msg({message: "Click for information"}))
               : Lingui.trans(Lingui.msg({message: "Tap for information"}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     </FeedButton>
     <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
       {React.jsx(AfterReportUi.Handle.make, dict{})}
-      <DialogInner uri kind error={error->Option.getOr(Bindings.JsPromise.Undefined)} />
+      <DialogInner uri kind error={error->Option.getOr(JsPromise.Undefined)} />
     </BadgeUi.DialogOuter>
   </>
 })

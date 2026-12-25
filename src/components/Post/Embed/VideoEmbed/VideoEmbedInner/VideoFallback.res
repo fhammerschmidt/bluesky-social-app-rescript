@@ -1,11 +1,10 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type contentProps = {children: React.element}
 
 let \"Container" = React.component(({children}: contentProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flex1,
       Style.Object(t.atoms.bg_contrast_25),
@@ -19,7 +18,7 @@ let \"Container" = React.component(({children}: contentProps) => {
   >
     {children}
     <MediaInsetBorder />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"Text" = React.component(({children}: contentProps) => {
@@ -30,7 +29,7 @@ let \"Text" = React.component(({children}: contentProps) => {
       Style.Object(t.atoms.text_contrast_high),
       RescriptUi.textMd,
       RescriptUi.leadingSnug,
-      Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(300)}),
+      Style.Object(dict{"maxWidth": JsValue.toUnknown(300)}),
     ])}
   >
     {children}

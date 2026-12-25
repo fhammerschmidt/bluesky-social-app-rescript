@@ -1,9 +1,8 @@
 module U = TopicPickerUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
 module T = RecentTopics
 
 let arrow = SvgIconArrow.\"ArrowCornerDownRight_Stroke2_Corner3_Rounded"
@@ -317,7 +316,7 @@ let \"TopicButton" = ({did, ?value, disabled, onSelect}: props) => {
         hoverStyle=U.bgTransparent
         onPress={() => {
           if U.isNative {
-            Bindings.NativeApi.Keyboard.dismiss()
+            NativeApi.Keyboard.dismiss()
           }
           control->BadgeUi.openDialog
         }}

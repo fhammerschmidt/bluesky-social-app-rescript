@@ -1,9 +1,9 @@
 type themeColors = {custom: bool, accent: string, accentForeground: string}
 
 type primaryLinkProps = {
-  ref?: Bindings.ReactRef.t<Bindings.NativeView.node>,
+  ref?: ReactRef.t<NativeView.node>,
   tabIndex?: int,
-  onFocus?: Bindings.NativeEvents.focusEvent => unit,
+  onFocus?: NativeEvents.focusEvent => unit,
 }
 
 type cardProps = {
@@ -12,7 +12,7 @@ type cardProps = {
   onPress?: unit => unit,
   onLongPress?: unit => unit,
   themeColors: themeColors,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   linkProps?: primaryLinkProps,
   onEmbedInteractionCallback?: unit => unit,
   hideSubscribe?: bool,

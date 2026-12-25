@@ -1,7 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type actors = {actors: Nullable.t<array<Profile.view>>}
 type viewer = {knownLikers: Nullable.t<actors>}
@@ -45,7 +44,7 @@ let \"KnownLikers" = React.component((props: props) => {
       ->Array.slice(~start=0, ~end=2)
       ->Array.map(({actor, moderation}) => {
         let displayName = switch actor->PostUi.displayName {
-        | Nullable.Value(name) if Bindings.JsValue.isTruthy(name) => name
+        | Nullable.Value(name) if JsValue.isTruthy(name) => name
         | _ => actor->PostUi.handle
         }
         {

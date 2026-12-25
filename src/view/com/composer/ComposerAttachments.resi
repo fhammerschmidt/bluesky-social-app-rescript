@@ -12,7 +12,7 @@ type pillsProps = {
   thread: ComposerDraftTypes.thread,
   post: ComposerDraftTypes.post,
   dispatch: ComposerDraftTypes.action => unit,
-  bottomBarAnimatedStyle: Bindings.NativeStyle.t,
+  bottomBarAnimatedStyle: NativeStyle.t,
 }
 
 let \"ComposerEmbeds": React.component<embedProps>

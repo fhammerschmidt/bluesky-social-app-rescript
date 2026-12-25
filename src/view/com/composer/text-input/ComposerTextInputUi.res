@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module RichText = Bindings.RichText
 module Ui = RescriptUi
-type cursorPosition = Bindings.TiptapEditor.coords
+type cursorPosition = TiptapEditor.coords
 
 type api = {
   focus: unit => unit,

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 @tag("kind")
@@ -29,11 +29,11 @@ let make = (
 ) => {
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
-  let (isRefreshing, setIsRefreshing) = Bindings.ReactState.useBoolState(false)
+  let (isRefreshing, setIsRefreshing) = ReactState.useBoolState(false)
   let {currentAccount} = StarterPackCardUi.useSession()
   let moderationOpts = PostUi.useModerationOpts()
   let editListsDialogControl = BadgeUi.useDialogControl()
-  let (selectedProfile, setSelectedProfile) = Bindings.ProfileModeration.useEmptyProfileState()
+  let (selectedProfile, setSelectedProfile) = ProfileModeration.useEmptyProfileState()
   let {
     data,
     isFetching,
@@ -115,7 +115,7 @@ let make = (
     editListsDialogControl->BadgeUi.openDialog
   }, [editListsDialogControl])
 
-  let renderItem = Bindings.ReactState.useCallback9(({ListMembersUi.item: item}) =>
+  let renderItem = ReactState.useCallback9(({ListMembersUi.item: item}) =>
     switch item {
     | Empty(_) => renderEmptyState()
     | Error(_) =>
@@ -127,10 +127,10 @@ let make = (
       />
     | Loading(_) => <LoadingPlaceholder.ProfileCardFeed />
     | ListItem({listItem}) =>
-      let profile = Bindings.ProfileModeration.listItemProfile(listItem)
+      let profile = ProfileModeration.listItemProfile(listItem)
       switch moderationOpts {
       | Nullable.Value(moderationOpts) =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.pyMd,
             RescriptUi.pxXl,
@@ -146,7 +146,7 @@ let make = (
                 {switch isOwner {
                 | Nullable.Value(true) =>
                   <ListMembersUi.EditButton
-                    testID={"user-" ++ Bindings.ProfileModeration.handle(profile) ++ "-editBtn"}
+                    testID={"user-" ++ ProfileModeration.handle(profile) ++ "-editBtn"}
                     label={l(Lingui.msg({message: "Edit", context: "action"}))}
                     onPress={e => onPressEditMembership(e, profile)}
                     size=#small
@@ -156,16 +156,16 @@ let make = (
                       {Lingui.trans(Lingui.msg({message: "Edit", context: "action"}))}
                     </ProfileListSectionUi.ButtonText>
                   </ListMembersUi.EditButton>
-                | Value(false) => Bindings.ReactElements.falseNode
+                | Value(false) => ReactElements.falseNode
                 | Null => React.null
-                | Undefined => Bindings.ReactElements.undefined
+                | Undefined => ReactElements.undefined
                 }}
               </ProfileCardUi.Header>
               <ProfileCardUi.Labels profile moderationOpts />
               <ProfileCardUi.Description profile />
             </ProfileCardUi.Outer>
           </ProfileCardUi.Link>
-        </Bindings.NativeView>
+        </NativeView>
       | _ => React.null
       }
     }
@@ -193,7 +193,7 @@ let make = (
           />,
     (hasNextPage, error, isFetchingNextPage, fetchNextPage, isEmpty, headerOffset),
   )
-  <Bindings.NativeView ?testID ?style>
+  <NativeView ?testID ?style>
     <ListMembersUi.List
       testID={testID->Option.flatMap(id => id == "" ? None : Some(id ++ "-flatlist"))}
       ref=scrollElRef
@@ -213,18 +213,18 @@ let make = (
       refreshing=isRefreshing
       onRefresh={() => onRefresh()->ignore}
       headerOffset
-      contentContainerStyle={{minHeight: Bindings.NativeDimensions.get("window").height * 1.5}}
+      contentContainerStyle={{minHeight: NativeDimensions.get("window").height * 1.5}}
       onScrolledDownChange
       onEndReached={() => onEndReached()->ignore}
       onEndReachedThreshold=0.6
       removeClippedSubviews=true
       desktopFixedHeight={switch desktopFixedHeightOffset {
-      | Some(value) if Bindings.JsValue.isTruthy(value) => ListMembersUi.Number(value)
+      | Some(value) if JsValue.isTruthy(value) => ListMembersUi.Number(value)
       | _ => ListMembersUi.Enabled(true)
       }}
     />
     <UserAddRemoveListsDialog control=editListsDialogControl profile=selectedProfile />
-  </Bindings.NativeView>
+  </NativeView>
 }
 
 let \"ListMembers" = make

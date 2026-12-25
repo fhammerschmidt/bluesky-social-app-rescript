@@ -22,7 +22,7 @@ let themedColors = (view: StandardSiteEmbedView.t) =>
   | Nullable.Value(source) =>
     switch source.theme {
     | Nullable.Value({accentRGB: accent, accentForegroundRGB: foreground})
-      if Bindings.JsValue.isTruthy(accent) && Bindings.JsValue.isTruthy(foreground) =>
+      if JsValue.isTruthy(accent) && JsValue.isTruthy(foreground) =>
       Some((
         ColorGeneration.rgbToHex(accent.r, accent.g, accent.b),
         ColorGeneration.rgbToHex(foreground.r, foreground.g, foreground.b),
@@ -38,39 +38,33 @@ let \"StandardSiteThemeProvider" = React.component(({view, children}: props) => 
   | None => children
   | Some((accent, accentForeground)) =>
     let atomsOverride = dict{
-      "text_inverted": Bindings.JsValue.toUnknown(
-        dict{"color": Bindings.JsValue.toUnknown(accentForeground)},
-      ),
+      "text_inverted": JsValue.toUnknown(dict{"color": JsValue.toUnknown(accentForeground)}),
     }
     let paletteOverride = dict{
-      "contrast_975": Bindings.JsValue.toUnknown(ColorGeneration.darken(accent, 5.0)),
-      "contrast_900": Bindings.JsValue.toUnknown(accent),
-      "contrast_600": Bindings.JsValue.toUnknown(ColorGeneration.lighten(accent, 5.0)),
-      "contrast_300": Bindings.JsValue.toUnknown(accentForeground),
+      "contrast_975": JsValue.toUnknown(ColorGeneration.darken(accent, 5.0)),
+      "contrast_900": JsValue.toUnknown(accent),
+      "contrast_600": JsValue.toUnknown(ColorGeneration.lighten(accent, 5.0)),
+      "contrast_300": JsValue.toUnknown(accentForeground),
     }
     let oldThemes = themes(alf)
     let themeWithOverrides = theme =>
       dict{
         ...theme,
-        "atoms": Bindings.JsValue.toUnknown(dict{...atoms(theme), ...atomsOverride}),
-        "palette": Bindings.JsValue.toUnknown(dict{...palette(theme), ...paletteOverride}),
+        "atoms": JsValue.toUnknown(dict{...atoms(theme), ...atomsOverride}),
+        "palette": JsValue.toUnknown(dict{...palette(theme), ...paletteOverride}),
       }
     let updatedThemes = dict{
       ...oldThemes,
-      "lightPalette": Bindings.JsValue.toUnknown(
-        dict{...lightPalette(oldThemes), ...paletteOverride},
-      ),
-      "darkPalette": Bindings.JsValue.toUnknown(
-        dict{...darkPalette(oldThemes), ...paletteOverride},
-      ),
-      "dimPalette": Bindings.JsValue.toUnknown(dict{...dimPalette(oldThemes), ...paletteOverride}),
-      "light": Bindings.JsValue.toUnknown(themeWithOverrides(light(oldThemes))),
-      "dark": Bindings.JsValue.toUnknown(themeWithOverrides(dark(oldThemes))),
-      "dim": Bindings.JsValue.toUnknown(themeWithOverrides(dim(oldThemes))),
+      "lightPalette": JsValue.toUnknown(dict{...lightPalette(oldThemes), ...paletteOverride}),
+      "darkPalette": JsValue.toUnknown(dict{...darkPalette(oldThemes), ...paletteOverride}),
+      "dimPalette": JsValue.toUnknown(dict{...dimPalette(oldThemes), ...paletteOverride}),
+      "light": JsValue.toUnknown(themeWithOverrides(light(oldThemes))),
+      "dark": JsValue.toUnknown(themeWithOverrides(dark(oldThemes))),
+      "dim": JsValue.toUnknown(themeWithOverrides(dim(oldThemes))),
     }
     let value = dict{
       ...alf,
-      "themes": Bindings.JsValue.toUnknown(updatedThemes),
+      "themes": JsValue.toUnknown(updatedThemes),
       "theme": selectedTheme(updatedThemes, themeName(alf)),
     }
     React.jsx(React.Context.provider(context), {value, children})

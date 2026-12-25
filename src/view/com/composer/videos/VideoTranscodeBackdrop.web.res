@@ -1,6 +1,6 @@
 module U = VideoComposerUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module V = JsValue
+module Style = NativeStyle
 
 type props = U.backdropProps
 let \"RQKEY" = "video-thumbnail"

@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
-module View = Bindings.NativeView
+module Animated = Reanimated
+module View = NativeView
 
 type dimensions = MediaUtil.dimensions
 type animatedRef = Animated.animatedRef
@@ -54,7 +54,7 @@ let \"GalleryItem" = React.component((props: props) => {
   // native slice of the current thumbnail dimensions.
   let openLightboxAtIndex = switch onPress {
   | Some(callback) if JsValue.isTruthy(callback) =>
-    Some(() => callback(index, containerRefs, Bindings.JsArray.sliceAll(thumbDimsRef.current)))
+    Some(() => callback(index, containerRefs, JsArray.sliceAll(thumbDimsRef.current)))
   | _ => None
   }
   <Animated.StyledRefView
@@ -68,7 +68,7 @@ let \"GalleryItem" = React.component((props: props) => {
       onPreviewPress=openLightboxAtIndex
       style={RescriptUi.flex1}
     >
-      <Bindings.NativePressable.StaticImage
+      <NativePressable.StaticImage
         onPress=openLightboxAtIndex
         onPressIn={switch onPressIn {
         | Some(callback) if JsValue.isTruthy(callback) => Some(() => callback(index))
@@ -94,7 +94,7 @@ let \"GalleryItem" = React.component((props: props) => {
           : translate(Lingui.msg({message: "Image"}))}
         accessibilityHint=""
       >
-        <Bindings.ExpoImage.GridImage
+        <ExpoImage.GridImage
           source={{uri: image.thumb}}
           style={Style.Array([RescriptUi.flex1])}
           accessible=true
@@ -109,7 +109,7 @@ let \"GalleryItem" = React.component((props: props) => {
           useAppleWebpCodec=true
         />
         <InsetBorder style=insetBorderStyle />
-      </Bindings.NativePressable.StaticImage>
+      </NativePressable.StaticImage>
     </ImageContextMenu>
     {hasAlt
       ? <View.AccessibilityView

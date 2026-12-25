@@ -1,9 +1,9 @@
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module View = NativeView
+module V = JsValue
+module Style = NativeStyle
 module Ui = RescriptUi
 
-type asset = Bindings.ExpoImagePicker.asset
+type asset = ExpoImagePicker.asset
 type video = MediaVideoTypes.compressedVideo
 type previewProps = {asset: asset, video: video, isActivePost: bool, clear: unit => unit}
 type backdropProps = {uri: string}
@@ -11,9 +11,8 @@ type queryClient
 
 let aspectRatio = asset => {
   let raw =
-    V.isTruthy(asset->Bindings.ExpoImagePicker.width) &&
-    V.isTruthy(asset->Bindings.ExpoImagePicker.height)
-      ? Some(asset->Bindings.ExpoImagePicker.width /. asset->Bindings.ExpoImagePicker.height)
+    V.isTruthy(asset->ExpoImagePicker.width) && V.isTruthy(asset->ExpoImagePicker.height)
+      ? Some(asset->ExpoImagePicker.width /. asset->ExpoImagePicker.height)
       : None
   switch raw {
   | Some(ratio) if !Float.isNaN(ratio) => Math.max(ratio, 0.5)

@@ -1,5 +1,3 @@
-module RichText = Bindings.RichText
-
 let iterateTags = (textContent, emit) => {
   let regex = RichText.tagRegex
   while true {

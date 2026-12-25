@@ -1,12 +1,11 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
+module V = JsValue
+module Style = NativeStyle
+module View = NativeView
 module Input = ComposerTextInputUi
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 module Prompt = DraftUi.Prompt
-module Picker = Bindings.ExpoImagePicker
+module Picker = ExpoImagePicker
 
 type props = {
   composerState: T.state,
@@ -49,7 +48,7 @@ type props = {
   handleSelectDraft: DraftTypes.summary => unknown,
   saveCurrentDraft: unit => promise<DraftsButton.saveResult>,
   handleClearComposer: unit => unit,
-  onComposerPostPublish: Bindings.RichText.t => unit,
+  onComposerPostPublish: RichText.t => unit,
   scrollIntoView: View.node => unit,
   pollQuestionErrorKey: float,
   discardPromptControl: BadgeUi.dialogControl,
@@ -70,7 +69,7 @@ type atoms = {flex_1: Style.t, flex_grow: Style.t}
 
 let styles = values => Style.Array(values)
 
-let localStyles = Bindings.NativeApi.StyleSheet.create({
+let localStyles = NativeApi.StyleSheet.create({
   "stickyFooterWeb": web(
     Style.Object(dict{"position": V.toUnknown("sticky"), "bottom": V.toUnknown(0.)}),
   ),
@@ -186,7 +185,7 @@ let \"ComposerFrame" = (
   let footer =
     <>
       <SuggestedLanguage
-        text={activePost.richtext->Bindings.RichText.text}
+        text={activePost.richtext->RichText.text}
         replyToLanguages
         currentLanguages
         onAcceptSuggestedLanguage
@@ -219,7 +218,7 @@ let \"ComposerFrame" = (
       />
     </>
   <Portal>
-    <Bindings.NativeKeyboardController.AvoidingView
+    <NativeKeyboardController.AvoidingView
       testID="composePostView"
       behavior={isIOS ? #padding : #height}
       keyboardVerticalOffset
@@ -249,7 +248,7 @@ let \"ComposerFrame" = (
           canSaveDraft=allPostsWithinLimit
           hasPoll
           textLength={(thread.posts->Array.getUnsafe(0)).richtext
-          ->Bindings.RichText.text
+          ->RichText.text
           ->String.length
           ->Int.toFloat}
         >
@@ -413,7 +412,7 @@ let \"ComposerFrame" = (
         cancelButtonCta={l(Lingui.msg({message: "Keep editing"}))}
         onConfirm=handleConfirmSkipEmpty
       />
-    </Bindings.NativeKeyboardController.AvoidingView>
+    </NativeKeyboardController.AvoidingView>
   </Portal>
 }
 

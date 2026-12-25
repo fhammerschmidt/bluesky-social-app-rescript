@@ -1,4 +1,4 @@
-module V = Bindings.JsValue
+module V = JsValue
 
 @module("#/state/preferences/languages")
 external toPostLanguages: string => array<string> = "toPostLanguages"
@@ -13,10 +13,8 @@ type session = {
 }
 
 let useComposerLanguage = (primaryLanguage, replyLanguages): session => {
-  let (selectedPostLanguage, setSelectedPostLanguage) = Bindings.ReactState.useNullStringState(
-    Null.null,
-  )
-  let (replyToLanguages, setReplyToLanguages) = Bindings.ReactState.useStringArrayState(
+  let (selectedPostLanguage, setSelectedPostLanguage) = ReactState.useNullStringState(Null.null)
+  let (replyToLanguages, setReplyToLanguages) = ReactState.useStringArrayState(
     switch replyLanguages {
     | Some(languages) if V.isTruthy(languages) => languages
     | _ => []

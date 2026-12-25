@@ -8,9 +8,9 @@ let loadHls = () =>
   | Some(pending) => pending
   | None =>
     let pending =
-      Bindings.Hls.load()
-      ->Bindings.JsPromise.thenMap(imported => imported.default)
-      ->Bindings.JsPromise.catchMap(error => {
+      Hls.load()
+      ->JsPromise.thenMap(imported => imported.default)
+      ->JsPromise.catchMap(error => {
         promise := None
         JsExn.throw(error)
       })

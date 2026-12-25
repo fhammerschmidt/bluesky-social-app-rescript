@@ -1,6 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module D = DraftTypes
 module Lingui = Bindings.Lingui
 
@@ -244,7 +244,7 @@ module Admonition = {
 @module("react") external useMemo7: (unit => 'a, ('b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'a = "useMemo"
 @module("react") external useMemo8: (unit => 'a, ('b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'a = "useMemo"
 
-module View = Bindings.NativeView
+module View = NativeView
 
 module Pressable = {
   type props = {

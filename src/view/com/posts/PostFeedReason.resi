@@ -2,7 +2,7 @@ type reason
 
 type props = {
   reason: reason,
-  moderation?: Bindings.ProfileModeration.decision,
+  moderation?: ProfileModeration.decision,
   onOpenReposter?: unit => unit,
 }
 

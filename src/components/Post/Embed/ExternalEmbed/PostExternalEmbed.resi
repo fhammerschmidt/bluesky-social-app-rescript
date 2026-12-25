@@ -2,7 +2,7 @@ type props = {
   link: PostEmbedUi.link,
   onOpen?: unit => unit,
   post?: RescriptAtproto.PostView.t,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   hideAlt?: bool,
 }
 

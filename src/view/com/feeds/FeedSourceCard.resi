@@ -5,7 +5,7 @@ let listData: RescriptAtproto.Graph.listView => feedData
 type props = {
   feedUri: string,
   feedData?: feedData,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   showSaveBtn?: bool,
   showDescription?: bool,
   showLikes?: bool,
@@ -17,7 +17,7 @@ type props = {
 
 type withoutDataProps = {
   feedUri: string,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   showSaveBtn?: bool,
   showDescription?: bool,
   showLikes?: bool,
@@ -30,13 +30,13 @@ type withoutDataProps = {
 type loadedProps = {
   feedUri: string,
   feed?: Nullable.t<FeedSourceInfo.t>,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   showDescription?: bool,
   showLikes?: bool,
   showMinimalPlaceholder?: bool,
   hideTopBorder?: bool,
   link?: bool,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
 }
 
 let make: React.component<props>

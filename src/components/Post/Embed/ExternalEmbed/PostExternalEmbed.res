@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -45,7 +44,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
       ->Option.flatMap(prefs => ExternalMediaPrefs.get(prefs, params.source)) != Some(#hide)
     canShow || EmbedPlayer.exemptExternalEmbedSources->Set.has(params.source) ? Some(params) : None
   }, (link.uri, externalEmbedPrefs))
-  let hasMedia = Bindings.JsValue.isTruthy(imageUri) || Option.isSome(embedPlayerParams)
+  let hasMedia = JsValue.isTruthy(imageUri) || Option.isSome(embedPlayerParams)
   let onPress = () => {
     haptics.tap()
     onOpen->Option.forEach(callback => callback())
@@ -53,7 +52,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
   let onShareExternal = isNative
     ? Some(
         () => {
-          if Bindings.JsValue.isTruthy(link.uri) {
+          if JsValue.isTruthy(link.uri) {
             haptics.longPress()
             InviteLinkUi.shareUrl(link.uri)->ignore
           }
@@ -63,7 +62,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
   switch embedPlayerParams {
   | Some(params) if params.source == #tenor || params.source == #klipy =>
     let parsedAlt = GifDescription.parseAltFromGIFDescription(link.description)
-    <Bindings.NativeView.Styled style>
+    <NativeView.Styled style>
       <Gif
         params
         thumb=link.thumb
@@ -71,10 +70,10 @@ let \"ExternalEmbed" = React.component((props: props) => {
         isPreferredAltText=parsedAlt.isPreferred
         hideAlt=?hideAlt
       />
-    </Bindings.NativeView.Styled>
+    </NativeView.Styled>
   | _ =>
     <MediaLink
-      label={Bindings.JsValue.isTruthy(link.title)
+      label={JsValue.isTruthy(link.title)
         ? link.title
         : l(Lingui.msgTag`Open link to ${Lingui.Text(niceUrl)}`)}
       to=link.uri
@@ -85,7 +84,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
       onLongPress=onShareExternal
     >
       {({hovered, pressed}) =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.transitionColor,
             RescriptUi.flexCol,
@@ -101,35 +100,35 @@ let \"ExternalEmbed" = React.component((props: props) => {
           ])}
         >
           {switch imageUri {
-          | Some(uri) if Bindings.JsValue.isTruthy(uri) && Option.isNone(embedPlayerParams) =>
-            <Bindings.ExpoImage.LazyThumbnail
+          | Some(uri) if JsValue.isTruthy(uri) && Option.isNone(embedPlayerParams) =>
+            <ExpoImage.LazyThumbnail
               style={Style.Array([RescriptUi.aspectCard])}
               source={{uri: uri}}
               accessibilityIgnoresInvertColors=true
               loading=#lazy
               useAppleWebpCodec=true
             />
-          | _ => Bindings.ReactElements.undefined
+          | _ => ReactElements.undefined
           }}
           {switch embedPlayerParams {
-          | Some(params) if Bindings.JsValue.isTruthy(params.isGif) => <ExternalGif link params />
+          | Some(params) if JsValue.isTruthy(params.isGif) => <ExternalGif link params />
           | Some(params) => <ExternalPlayer link params post=?post />
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }}
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flex1,
               RescriptUi.ptSm,
-              Style.Object(dict{"gap": Bindings.JsValue.toUnknown(3)}),
+              Style.Object(dict{"gap": JsValue.toUnknown(3)}),
               hasMedia ? RescriptUi.borderT : Style.False,
               Style.Object(
                 hovered ? t.atoms->RescriptUi.borderContrastHigh : t.atoms.border_contrast_low,
               ),
             ])}
           >
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
-                Style.Object(dict{"gap": Bindings.JsValue.toUnknown(3)}),
+                Style.Object(dict{"gap": JsValue.toUnknown(3)}),
                 RescriptUi.pbXs,
                 RescriptUi.pxMd,
               ])}
@@ -137,8 +136,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
               {
                 let hideTitle =
                   embedPlayerParams->Option.mapOr(false, params =>
-                    Bindings.JsValue.isTruthy(params.isGif) ||
-                    Bindings.JsValue.isTruthy(params.dimensions)
+                    JsValue.isTruthy(params.isGif) || JsValue.isTruthy(params.dimensions)
                   )
                 !hideTitle
                   ? <RescriptUi.Text
@@ -150,36 +148,36 @@ let \"ExternalEmbed" = React.component((props: props) => {
                         RescriptUi.leadingSnug,
                       ])}
                     >
-                      {React.string(Bindings.JsValue.isTruthy(link.title) ? link.title : link.uri)}
+                      {React.string(JsValue.isTruthy(link.title) ? link.title : link.uri)}
                     </RescriptUi.Text>
-                  : Bindings.ReactElements.falseNode
+                  : ReactElements.falseNode
               }
-              {Bindings.JsValue.isTruthy(link.description)
+              {JsValue.isTruthy(link.description)
                 ? <RescriptUi.Text
                     emoji=true
-                    numberOfLines={Bindings.JsValue.isTruthy(link.thumb) ? 2.0 : 4.0}
+                    numberOfLines={JsValue.isTruthy(link.thumb) ? 2.0 : 4.0}
                     style={Style.Array([RescriptUi.textSm, RescriptUi.leadingSnug])}
                   >
                     {React.string(link.description)}
                   </RescriptUi.Text>
-                : Bindings.ReactElements.undefined}
-            </Bindings.NativeView>
-            <Bindings.NativeView style={Style.Array([RescriptUi.pxMd])}>
+                : ReactElements.undefined}
+            </NativeView>
+            <NativeView style={Style.Array([RescriptUi.pxMd])}>
               <Divider />
-              <Bindings.NativeView
+              <NativeView
                 style={Style.Array([
                   RescriptUi.flexRow,
                   RescriptUi.alignCenter,
                   RescriptUi.gap2xs,
                   RescriptUi.pbSm,
-                  Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(6)}),
+                  Style.Object(dict{"paddingTop": JsValue.toUnknown(6)}),
                 ])}
               >
                 {React.jsx(
                   SvgIconEarth.\"Earth_Stroke2_Corner0_Rounded",
                   dict{
-                    "size": Bindings.JsValue.toUnknown("xs"),
-                    "style": Bindings.JsValue.toUnknown(
+                    "size": JsValue.toUnknown("xs"),
+                    "style": JsValue.toUnknown(
                       Style.Array([
                         RescriptUi.transitionColor,
                         Style.Object(
@@ -204,10 +202,10 @@ let \"ExternalEmbed" = React.component((props: props) => {
                 >
                   {React.string(UrlHelpers.toNiceDomain(link.uri))}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
-        </Bindings.NativeView>}
+              </NativeView>
+            </NativeView>
+          </NativeView>
+        </NativeView>}
     </MediaLink>
   }
 })

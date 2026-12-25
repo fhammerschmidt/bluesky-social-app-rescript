@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module ContentHider = {
   type props = {
-    modui: option<Bindings.ProfileModeration.ui>,
+    modui: option<ProfileModeration.ui>,
     childContainerStyle: Style.t,
     children: React.element,
   }
