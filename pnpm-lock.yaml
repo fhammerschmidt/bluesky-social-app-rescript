@@ -979,6 +979,9 @@ importers:
       date-fns:
         specifier: 4.4.0
         version: 4.4.0
+      email-validator:
+        specifier: 2.0.4
+        version: 2.0.4
       eventemitter3:
         specifier: 5.0.4
         version: 5.0.4

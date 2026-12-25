@@ -12,7 +12,7 @@ external forInKeys: (dict<'a>, string => unit) => unit = "forInKeys"
 
 @module("./NativeControlNative")
 external createAwaitGuard: (
-  'input => promise<unit>,
+  'input => promise<'result>,
   unit => unit,
   JsPromise.reason => unit,
 ) => 'input => promise<unit> = "createAwaitGuard"
