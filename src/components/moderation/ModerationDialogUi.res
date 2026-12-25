@@ -11,6 +11,7 @@ module Button = {
     size: size,
     label: string,
     onPress: unit => unit,
+    style?: Style.t,
     children: React.element,
   }
 
@@ -38,7 +39,13 @@ module Close = {
 }
 
 module ScrollableInner = {
-  type props = {label: string, children: React.element}
+  type props = {
+    label: string,
+    style?: Style.t,
+    contentContainerStyle?: Style.t,
+    children: React.element,
+  }
+
   @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
 }
 
@@ -74,7 +81,7 @@ module InlineLinkText = {
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
 }
 
-type breakpoints = {gtMobile: bool}
+type breakpoints = {gtMobile: bool, gtPhone: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
 @module("#/alf") @scope("atoms") external myMd: Style.t = "my_md"
 
