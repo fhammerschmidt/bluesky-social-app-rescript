@@ -60,3 +60,6 @@ export function useUpdateModerationInboxSeenMutation(options?: {
 >
 
 export function isReportNotFound(error: unknown): boolean
+
+export function isSubjectNotFound(error: unknown): boolean
+export function appealErrorCode(error: unknown): string | undefined
