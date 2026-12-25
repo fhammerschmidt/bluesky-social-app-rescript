@@ -509,3 +509,7 @@ module LayoutCenter = {
 @module("#/alf") @scope("atoms") external p5xl: Style.t = "p_5xl"
 
 @module("#/alf") @scope("atoms") external borderT0: Style.t = "border_t_0"
+
+@module("#/alf") @scope("atoms") external mbXl: Style.t = "mb_xl"
+@module("#/alf") @scope("atoms") external py5xl: Style.t = "py_5xl"
+@module("#/alf") @scope("atoms") external pb2xs: Style.t = "pb_2xs"
