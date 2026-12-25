@@ -9,7 +9,7 @@ jest.mock('./VideoEmbedInnerWeb', () =>
   jest.requireActual('./VideoEmbedInnerWeb.tsx'),
 )
 jest.mock('./loadHls', () => ({loadHls: jest.fn()}))
-jest.mock('./bandwidth-estimate', () => ({get: jest.fn(), set: jest.fn()}))
+jest.mock('./bandwidthEstimate', () => ({get: jest.fn(), set: jest.fn()}))
 jest.mock('#/alf', () => ({atoms: {}}))
 jest.mock('#/components/AltBadgeWithDialog', () => ({
   AltBadgeWithDialog: () => null,

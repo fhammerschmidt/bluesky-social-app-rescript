@@ -153,3 +153,16 @@ external addPopState: (@as("popstate") _, unit => unit) => unit = "addEventListe
 
 @val @scope("window")
 external removePopState: (@as("popstate") _, unit => unit) => unit = "removeEventListener"
+
+@val @scope("document") external fullscreenElement: Nullable.t<node> = "fullscreenElement"
+
+@val @scope("document")
+external addFullscreenChange: (@as("fullscreenchange") _, unit => unit) => unit = "addEventListener"
+
+@val @scope("document")
+external removeFullscreenChange: (@as("fullscreenchange") _, unit => unit) => unit =
+  "removeEventListener"
+
+@val @scope("document") external exitFullscreen: unit => promise<unit> = "exitFullscreen"
+@send external requestFullscreen: node => promise<unit> = "requestFullscreen"
+@val @scope("window") external scrollY: float = "scrollY"
