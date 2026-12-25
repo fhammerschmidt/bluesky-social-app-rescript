@@ -401,3 +401,5 @@ type retryStaleQueryOptions<'key, 'result> = {
 @module("@tanstack/react-query")
 external useRetryStaleQuery: retryStaleQueryOptions<'key, 'result> => observedQueryResult<'result> =
   "useQuery"
+
+@get external fullNullableData: fullQueryResult<'result> => Nullable.t<'result> = "data"

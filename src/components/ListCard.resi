@@ -1,4 +1,9 @@
-type props = {view: RescriptAtproto.Graph.listView, showPinButton?: bool}
+type props = {
+  view: RescriptAtproto.Graph.listView,
+  showPinButton?: bool,
+  style?: Bindings.NativeStyle.t,
+}
+
 let make: React.component<props>
 let \"Default": React.component<props>
 let \"Link": React.component<dict<unknown>>

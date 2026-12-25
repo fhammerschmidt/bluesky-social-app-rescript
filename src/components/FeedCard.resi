@@ -42,6 +42,11 @@ type titleProps = {
 }
 
 let \"TitleAndByline": React.component<titleProps>
+
+module Byline: {
+  let make: React.component<titleProps>
+}
+
 type titlePlaceholderProps = {creator?: bool}
 let \"TitleAndBylinePlaceholder": React.component<titlePlaceholderProps>
 let \"Description": React.component<dict<unknown>>

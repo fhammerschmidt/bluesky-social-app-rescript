@@ -143,7 +143,7 @@ module Byline = {
   let make = \"TitleAndByline"
 }
 
-type props = {view: Graph.listView, showPinButton?: bool}
+type props = {view: Graph.listView, showPinButton?: bool, style?: Style.t}
 
 let \"Default" = React.component((props: props) => {
   let view = props.view
