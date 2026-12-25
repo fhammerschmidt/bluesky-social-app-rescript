@@ -176,3 +176,13 @@ type signalOptions = {signal: Abort.signal}
 @send
 external addAbortKeydown: (node, @as("keydown") _, keyboardEvent => unit, signalOptions) => unit =
   "addEventListener"
+
+@val @scope("document") external documentElement: node = "documentElement"
+@set external setScrollbarGutter: (cssStyle, string) => unit = "scrollbarGutter"
+@send external removeStyleProperty: (cssStyle, string) => string = "removeProperty"
+
+@val @scope("document")
+external addDocumentClick: (@as("click") _, unit => unit) => unit = "addEventListener"
+
+@val @scope("document")
+external removeDocumentClick: (@as("click") _, unit => unit) => unit = "removeEventListener"

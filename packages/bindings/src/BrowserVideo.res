@@ -43,3 +43,6 @@ external addCanPlayListener: (
   unit => promise<unit>,
   eventOptions,
 ) => unit = "addEventListener"
+
+@get @return(nullable) external fastSeekValue: element => option<float => unit> = "fastSeek"
+@send external fastSeek: (element, float) => unit = "fastSeek"
