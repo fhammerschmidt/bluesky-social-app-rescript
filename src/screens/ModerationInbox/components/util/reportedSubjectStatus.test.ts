@@ -1,4 +1,4 @@
-import {getReportedSubjectStatusLabels} from './reportedSubjectStatus'
+import {getReportedSubjectStatusLabels} from './reportedSubjectStatusLabels'
 
 describe('report subject status labels', () => {
   it('shows overlapping account and content states independently', () => {
