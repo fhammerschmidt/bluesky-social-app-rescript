@@ -137,11 +137,13 @@ export function createAwaitFinallyGuard<Result>(
   run: () => Promise<Result>,
   onError: (reason: unknown) => void,
   onFinally: () => void,
+  onSuccess?: (value: Result) => void,
 ): () => Promise<void> {
   return async () => {
     before()
     try {
-      await run()
+      const value = await run()
+      onSuccess?.(value)
     } catch (reason) {
       onError(reason)
     } finally {
