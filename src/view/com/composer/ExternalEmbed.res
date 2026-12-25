@@ -113,7 +113,7 @@ module AtCard = {
 }
 
 module StandardSiteEmbed = {
-  @module("#/components/Post/Embed/StandardSiteEmbed")
+  @module("#/components/Post/Embed/StandardSiteEmbed/StandardSiteEmbed")
   external make: React.component<cardProps> = "StandardSiteEmbed"
 }
 

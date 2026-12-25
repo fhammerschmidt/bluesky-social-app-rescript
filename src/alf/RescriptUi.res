@@ -62,6 +62,7 @@ module Text = {
 @module("#/alf") @scope("atoms") external underline: Style.t = "underline"
 @module("#/alf") external native: Style.t => Style.t = "native"
 @module("#/alf") external web: Style.t => Style.t = "web"
+@module("#/alf") external webProps: dict<unknown> => dict<unknown> = "web"
 
 type hitSlop = Bindings.NativeEvents.hitSlop
 @module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
