@@ -525,3 +525,5 @@ module LayoutCenter = {
 @module("#/alf") @scope("atoms") external pt5xl: Style.t = "pt_5xl"
 @get external bgContrast400: themeAtoms => colorAtom = "bg_contrast_400"
 @get external contrast0: palette => string = "contrast_0"
+
+@module("#/alf") @scope("atoms") external mtXl: Style.t = "mt_xl"

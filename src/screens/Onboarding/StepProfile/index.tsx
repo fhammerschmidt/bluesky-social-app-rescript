@@ -1,13 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import {View} from 'react-native'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Image as ExpoImage} from 'expo-image'
 import {ImageManipulator, SaveFormat} from 'expo-image-manipulator'
 import {
@@ -16,7 +7,6 @@ import {
   UIImagePickerPreferredAssetRepresentationMode,
 } from 'expo-image-picker'
 import {useLingui} from '@lingui/react/macro'
-import {Trans} from '@lingui/react/macro'
 
 import {IMAGE_SIZE_CONFIG_2K_1MB} from '#/lib/constants'
 import {usePhotoLibraryPermission} from '#/lib/hooks/usePermissions'
@@ -26,56 +16,19 @@ import {getUriSize} from '#/lib/media/uriSize'
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
 import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {
-  OnboardingControls,
-  OnboardingDescriptionText,
-  OnboardingPosition,
-  OnboardingTitleText,
-} from '#/screens/Onboarding/Layout'
 import {useOnboardingInternalState} from '#/screens/Onboarding/state'
-import {AvatarCircle} from '#/screens/Onboarding/StepProfile/AvatarCircle'
-import {AvatarCreatorCircle} from '#/screens/Onboarding/StepProfile/AvatarCreatorCircle'
-import {AvatarCreatorItems} from '#/screens/Onboarding/StepProfile/AvatarCreatorItems'
-import {
-  PlaceholderCanvas,
-  type PlaceholderCanvasRef,
-} from '#/screens/Onboarding/StepProfile/PlaceholderCanvas'
-import {atoms as a, useBreakpoints, useTheme} from '#/alf'
-import {Button, ButtonText} from '#/components/Button'
+import {type PlaceholderCanvasRef} from '#/screens/Onboarding/StepProfile/PlaceholderCanvas'
+import {useBreakpoints, useTheme} from '#/alf'
 import * as Dialog from '#/components/Dialog'
 import {useSheetWrapper} from '#/components/Dialog/sheet-wrapper'
-import {CircleInfo_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconCircleInfo'
-import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
-import {
-  type AvatarColor,
-  avatarColors,
-  type Emoji,
-  emojiItems,
-} from './OnboardingAvatarTypes'
+import {AvatarPresentation} from './AvatarPresentation'
+import {avatarColors, emojiItems} from './OnboardingAvatarTypes'
+import {type Avatar, useAvatar} from './onboardingAvatarUi'
 
-export interface Avatar {
-  image?: {
-    path: string
-    mime: string
-    size: number
-    width: number
-    height: number
-  }
-  backgroundColor: AvatarColor
-  placeholder: Emoji
-  useCreatedAvatar: boolean
-}
-
-interface IAvatarContext {
-  avatar: Avatar
-  setAvatar: React.Dispatch<React.SetStateAction<Avatar>>
-}
-
-const AvatarContext = createContext<IAvatarContext>({} as IAvatarContext)
-AvatarContext.displayName = 'AvatarContext'
-export const useAvatar = () => useContext(AvatarContext)
+export type {Avatar}
+export {useAvatar}
 
 const randomColor =
   avatarColors[Math.floor(Math.random() * avatarColors.length)]
@@ -254,119 +207,17 @@ export function StepProfile() {
   )
 
   return (
-    <AvatarContext.Provider value={value}>
-      <View style={[a.align_start]}>
-        <View style={[a.gap_sm]}>
-          <OnboardingPosition />
-          <OnboardingTitleText>
-            <Trans>Give your profile a face</Trans>
-          </OnboardingTitleText>
-          <OnboardingDescriptionText>
-            <Trans>
-              Help people know you're not a bot by uploading a picture or
-              creating an avatar.
-            </Trans>
-          </OnboardingDescriptionText>
-        </View>
-        <View
-          style={[a.w_full, a.align_center, {paddingTop: gtMobile ? 80 : 60}]}>
-          <AvatarCircle
-            openLibrary={openLibrary}
-            openCreator={creatorControl.open}
-          />
-
-          {error && (
-            <View
-              style={[
-                a.flex_row,
-                a.gap_sm,
-                a.align_center,
-                a.mt_xl,
-                a.py_md,
-                a.px_lg,
-                a.border,
-                a.rounded_md,
-                t.atoms.bg_contrast_25,
-                t.atoms.border_contrast_low,
-              ]}>
-              <CircleInfo_Stroke2_Corner0_Rounded size="sm" />
-              <Text style={[a.leading_snug]}>{error}</Text>
-            </View>
-          )}
-        </View>
-
-        <OnboardingControls.Portal>
-          <View style={[a.gap_md, gtMobile && a.flex_row_reverse]}>
-            <Button
-              testID="onboardingContinue"
-              color="primary"
-              size="large"
-              label={l`Continue to next step`}
-              onPress={onContinue}>
-              <ButtonText>
-                <Trans>Continue</Trans>
-              </ButtonText>
-            </Button>
-            <Button
-              testID="onboardingAvatarCreator"
-              color="primary_subtle"
-              size="large"
-              label={l`Open avatar creator`}
-              onPress={onSecondaryPress}>
-              <ButtonText>
-                {avatar.useCreatedAvatar ? (
-                  <Trans>Upload a photo instead</Trans>
-                ) : (
-                  <Trans>Create an avatar instead</Trans>
-                )}
-              </ButtonText>
-            </Button>
-          </View>
-        </OnboardingControls.Portal>
-      </View>
-      <Dialog.Outer
-        control={creatorControl}
-        nativeOptions={{preventExpansion: true}}>
-        <Dialog.Handle />
-        <Dialog.ScrollableInner
-          label={l`Avatar creator`}
-          style={[
-            {
-              width: 'auto',
-              maxWidth: 410,
-              marginHorizontal: 'auto',
-            },
-          ]}>
-          <View style={[a.align_center, {paddingTop: 20}]}>
-            <AvatarCreatorCircle avatar={avatar} />
-          </View>
-
-          <View style={[a.pt_3xl, a.gap_lg]}>
-            <AvatarCreatorItems
-              type="emojis"
-              avatar={avatar}
-              setAvatar={setAvatar}
-            />
-            <AvatarCreatorItems
-              type="colors"
-              avatar={avatar}
-              setAvatar={setAvatar}
-            />
-          </View>
-          <View style={[a.pt_4xl]}>
-            <Button
-              color="primary"
-              size="large"
-              label={l`Done`}
-              onPress={onDoneCreating}>
-              <ButtonText>
-                <Trans>Done</Trans>
-              </ButtonText>
-            </Button>
-          </View>
-        </Dialog.ScrollableInner>
-      </Dialog.Outer>
-      <PlaceholderCanvas ref={canvasRef} />
-    </AvatarContext.Provider>
+    <AvatarPresentation
+      value={value}
+      theme={t}
+      gtMobile={gtMobile}
+      error={error}
+      onContinue={onContinue}
+      openLibrary={openLibrary}
+      creatorControl={creatorControl}
+      onSecondaryPress={onSecondaryPress}
+      onDoneCreating={onDoneCreating}
+      canvasRef={canvasRef}
+    />
   )
 }

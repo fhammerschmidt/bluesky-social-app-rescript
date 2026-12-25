@@ -11,7 +11,16 @@ type avatar = {
 }
 
 type context = {avatar: avatar, setAvatar: (avatar => avatar) => unit}
-@module("#/screens/Onboarding/StepProfile/index") external useAvatar: unit => context = "useAvatar"
+// Preserve upstream's empty default object without pretending it contains an avatar.
+type emptyContext = {}
+
+@module("react")
+external createEmptyContext: emptyContext => React.Context.t<context> = "createContext"
+
+let avatarContext = createEmptyContext({})
+Bindings.ReactState.setContextDisplayName(avatarContext, "AvatarContext")
+let \"AvatarContext" = avatarContext
+let useAvatar = () => React.useContext(avatarContext)
 @get_index external getEmoji: (Catalog.emojiItems, Catalog.emojiName) => Catalog.emoji = ""
 @get external borderContrastHigh: Ui.themeAtoms => Style.t = "border_contrast_high"
 @get external contrast200: Ui.palette => string = "contrast_200"

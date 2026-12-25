@@ -131,3 +131,5 @@ let \"AvatarCreatorItems" = React.component((props: props) => {
     </View>
   </View>
 })
+
+let make = \"AvatarCreatorItems"

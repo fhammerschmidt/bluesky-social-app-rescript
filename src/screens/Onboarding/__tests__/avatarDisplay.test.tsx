@@ -57,7 +57,8 @@ jest.mock('#/alf', () => ({
   tokens: {gradients: {}},
   useTheme: () => mockTheme,
 }))
-jest.mock('#/screens/Onboarding/StepProfile/index', () => ({
+jest.mock('#/screens/Onboarding/StepProfile/onboardingAvatarUi', () => ({
+  ...jest.requireActual('#/screens/Onboarding/StepProfile/onboardingAvatarUi'),
   useAvatar: () => ({avatar: mockAvatar}),
 }))
 jest.mock('#/components/Button', () => ({

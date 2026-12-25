@@ -69,3 +69,5 @@ let \"AvatarCircle" = React.component((props: props) => {
     </View>
   </View>
 })
+
+let make = \"AvatarCircle"
