@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {onPress: unit => unit, onDismiss: unit => unit}
@@ -20,10 +20,10 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
     PostUi.metric(ax, "invite:followersPromo:dismiss", dict{})
     onDismiss()
   }
-  <Bindings.NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd])}>
+  <NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd])}>
     {/* Keep the two pressables siblings for native Android touch handling. */}
-    <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
-      <Bindings.NativePressable.Pressed
+    <NativeView style={Style.Array([RescriptUi.relative])}>
+      <NativePressable.Pressed
         accessibilityRole=#button
         accessibilityLabel={l(Lingui.msgTag`Find and invite friends`)}
         accessibilityHint={l(Lingui.msgTag`Opens the find and invite friends settings`)}
@@ -34,26 +34,26 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
           RescriptUi.wFull,
           Style.Object(
             dict{
-              "height": Bindings.JsValue.toUnknown(80.),
-              "borderRadius": Bindings.JsValue.toUnknown(16.),
-              "backgroundColor": Bindings.JsValue.toUnknown(t.palette.primary_50),
-              "paddingHorizontal": Bindings.JsValue.toUnknown(16.),
-              "paddingVertical": Bindings.JsValue.toUnknown(16.),
-              "opacity": Bindings.JsValue.toUnknown(pressed ? 0.85 : 1.),
+              "height": JsValue.toUnknown(80.),
+              "borderRadius": JsValue.toUnknown(16.),
+              "backgroundColor": JsValue.toUnknown(t.palette.primary_50),
+              "paddingHorizontal": JsValue.toUnknown(16.),
+              "paddingVertical": JsValue.toUnknown(16.),
+              "opacity": JsValue.toUnknown(pressed ? 0.85 : 1.),
             },
           ),
         ])}
       >
-        <Bindings.ExpoImage.ContainAsset
+        <ExpoImage.ContainAsset
           accessibilityIgnoresInvertColors=true
-          source={Bindings.ExpoImage.requireAsset(
+          source={ExpoImage.requireAsset(
             "../../../../assets/images/invite_friends_promo_banner.webp",
           )}
           style={Style.Object(
             dict{
-              "width": Bindings.JsValue.toUnknown(126.),
-              "height": Bindings.JsValue.toUnknown(64.),
-              "marginRight": Bindings.JsValue.toUnknown(16.),
+              "width": JsValue.toUnknown(126.),
+              "height": JsValue.toUnknown(64.),
+              "marginRight": JsValue.toUnknown(16.),
             },
           )}
           contentFit=#contain
@@ -65,16 +65,16 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
             RescriptUi.fontBold,
             Style.Object(
               dict{
-                "color": Bindings.JsValue.toUnknown(RescriptUi.primary700(t.palette)),
-                "lineHeight": Bindings.JsValue.toUnknown(19.5),
+                "color": JsValue.toUnknown(RescriptUi.primary700(t.palette)),
+                "lineHeight": JsValue.toUnknown(19.5),
               },
             ),
           ])}
         >
           {React.string(l(Lingui.msgTag`Import contacts or invite your friends`))}
         </RescriptUi.Text>
-      </Bindings.NativePressable.Pressed>
-      <Bindings.NativePressable.Pressed
+      </NativePressable.Pressed>
+      <NativePressable.Pressed
         accessibilityRole=#button
         accessibilityLabel={l(Lingui.msgTag`Dismiss`)}
         accessibilityHint={l(Lingui.msgTag`Hides the invite friends promo banner`)}
@@ -83,11 +83,11 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
         style={({pressed}) => Style.Array([
           Style.Object(
             dict{
-              "position": Bindings.JsValue.toUnknown("absolute"),
-              "top": Bindings.JsValue.toUnknown(8.),
-              "right": Bindings.JsValue.toUnknown(8.),
-              "padding": Bindings.JsValue.toUnknown(4.),
-              "opacity": Bindings.JsValue.toUnknown(pressed ? 0.5 : 1.),
+              "position": JsValue.toUnknown("absolute"),
+              "top": JsValue.toUnknown(8.),
+              "right": JsValue.toUnknown(8.),
+              "padding": JsValue.toUnknown(4.),
+              "opacity": JsValue.toUnknown(pressed ? 0.5 : 1.),
             },
           ),
         ])}
@@ -95,14 +95,14 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
         {React.jsx(
           SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded",
           dict{
-            "width": Bindings.JsValue.toUnknown(12.),
-            "height": Bindings.JsValue.toUnknown(12.),
-            "fill": Bindings.JsValue.toUnknown(RescriptUi.contrast500(t.palette)),
+            "width": JsValue.toUnknown(12.),
+            "height": JsValue.toUnknown(12.),
+            "fill": JsValue.toUnknown(RescriptUi.contrast500(t.palette)),
           },
         )}
-      </Bindings.NativePressable.Pressed>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+      </NativePressable.Pressed>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"FollowersPromoBanner"

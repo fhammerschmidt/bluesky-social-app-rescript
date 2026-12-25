@@ -1,11 +1,11 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type a11y = {screenReaderEnabled: bool}
 @module("#/state/a11y") external useA11y: unit => a11y = "useA11y"
 type dateOptions = {dateStyle: [#medium], timeStyle: [#short]}
 
 @module("#/lib/strings/time")
-external formatDateTime: (Bindings.Lingui.i18n, string, dateOptions) => string = "formatDateTime"
+external formatDateTime: (Lingui.i18n, string, dateOptions) => string = "formatDateTime"
 
 module DurationButton = {
   type props = {

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module PillText = {
   type props = {numberOfLines: float, emoji: bool, style: Style.t, children: React.element}
@@ -31,9 +31,8 @@ module PickerButton = {
 }
 
 @module("#/features/profileLinks/state")
-external useProfileViewLinks: Bindings.ProfileModeration.view => array<
-  ProfileLinkTypes.profileLink,
-> = "useProfileViewLinks"
+external useProfileViewLinks: ProfileModeration.view => array<ProfileLinkTypes.profileLink> =
+  "useProfileViewLinks"
 
 @module("#/components/moderation/ReportDialog")
 external useReportDialogControl: unit => BadgeUi.dialogControl = "useReportDialogControl"

@@ -1,6 +1,5 @@
 module Types = GifPickerTypes
-module V = Bindings.JsValue
-module Url = Bindings.Url
+module V = JsValue
 let \"RQKEY_ROOT" = "klipy-gif-service"
 let \"RQKEY_FEATURED" = [\"RQKEY_ROOT", "featured"]
 let \"RQKEY_SEARCH" = query => [\"RQKEY_ROOT", "search", query]
@@ -56,7 +55,7 @@ let createKlipyApi = urlFn =>
     let params = makeEmptyParams()
     params->setParam(
       "client_key",
-      Bindings.NativeApi.Platform.select({
+      NativeApi.Platform.select({
         ios: "bluesky-ios",
         android: "bluesky-android",
         defaultValue: "bluesky-web",

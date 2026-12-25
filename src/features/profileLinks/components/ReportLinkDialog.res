@@ -1,19 +1,19 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let iconSize = 32.
 
 let useReportableProfileLinks = profile =>
   ProfileLinkDialogUi.useProfileViewLinks(profile)->Array.filter(link =>
-    Bindings.JsValue.isTruthy(link.uri) && Bindings.JsValue.isTruthy(link.cid)
+    JsValue.isTruthy(link.uri) && JsValue.isTruthy(link.cid)
   )
 
 let linkRowLabel = (link: ProfileLinkTypes.profileLink) =>
   switch link.title {
-  | Some(title) if Bindings.JsValue.isTruthy(title) => title
+  | Some(title) if JsValue.isTruthy(title) => title
   | _ =>
     switch ProfileLinkProviders.getSupportProvider(link.url) {
-    | Some(provider) if Bindings.JsValue.isTruthy(provider.name) => provider.name
+    | Some(provider) if JsValue.isTruthy(provider.name) => provider.name
     | _ => ProfileLinkProviders.getLinkHost(link.url)
     }
   }
@@ -27,13 +27,13 @@ let linkRowIcon = React.component(({link}: iconProps) => {
   let globe = React.jsx(
     SvgIconGlobe.\"Globe_Stroke2_Corner0_Rounded",
     dict{
-      "size": Bindings.JsValue.toUnknown("lg"),
-      "style": Bindings.JsValue.toUnknown(t.atoms.text_contrast_medium),
+      "size": JsValue.toUnknown("lg"),
+      "style": JsValue.toUnknown(t.atoms.text_contrast_medium),
     },
   )
   switch provider {
   | Some(provider) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         RescriptUi.justifyCenter,
@@ -41,10 +41,10 @@ let linkRowIcon = React.component(({link}: iconProps) => {
         RescriptUi.border,
         Style.Object(
           dict{
-            "width": Bindings.JsValue.toUnknown(iconSize),
-            "height": Bindings.JsValue.toUnknown(iconSize),
-            "backgroundColor": Bindings.JsValue.toUnknown(palette.tintBg),
-            "borderColor": Bindings.JsValue.toUnknown(palette.tintBorder),
+            "width": JsValue.toUnknown(iconSize),
+            "height": JsValue.toUnknown(iconSize),
+            "backgroundColor": JsValue.toUnknown(palette.tintBg),
+            "borderColor": JsValue.toUnknown(palette.tintBorder),
           },
         ),
       ])}
@@ -52,31 +52,31 @@ let linkRowIcon = React.component(({link}: iconProps) => {
       {React.jsx(
         ProviderLogo.make,
         dict{
-          "provider": Bindings.JsValue.toUnknown(provider),
-          "size": Bindings.JsValue.toUnknown("md"),
-          "style": Bindings.JsValue.toUnknown(dict{"color": palette.tintText}),
+          "provider": JsValue.toUnknown(provider),
+          "size": JsValue.toUnknown("md"),
+          "style": JsValue.toUnknown(dict{"color": palette.tintText}),
         },
       )}
-    </Bindings.NativeView>
+    </NativeView>
   | None =>
     let faviconUrl = LinkFavicon.linkFaviconUrl(link, None)
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         RescriptUi.justifyCenter,
         Style.Object(
           dict{
-            "width": Bindings.JsValue.toUnknown(iconSize),
-            "height": Bindings.JsValue.toUnknown(iconSize),
+            "width": JsValue.toUnknown(iconSize),
+            "height": JsValue.toUnknown(iconSize),
           },
         ),
       ])}
     >
       {switch faviconUrl {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) => <LinkFavicon uri size=24. fallback=globe />
+      | Some(uri) if JsValue.isTruthy(uri) => <LinkFavicon uri size=24. fallback=globe />
       | _ => globe
       }}
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 
@@ -89,10 +89,10 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
   <BadgeUi.DialogScrollableInner
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(480.)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(480.)}))}
     label={l(Lingui.msgTag`Report a link`)}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.pbMd])}>
+    <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.pbMd])}>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.text2xl, RescriptUi.fontBold, RescriptUi.leadingTight])}
       >
@@ -107,8 +107,8 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
       >
         {Lingui.trans(Lingui.msgTag`Which link do you want to report?`)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-    <Bindings.NativeView>
+    </NativeView>
+    <NativeView>
       {React.array(
         links->Array.map(link => {
           let label = linkRowLabel(link)
@@ -119,7 +119,7 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
             onPress={() => onSelect(link)}
           >
             {({hovered, pressed}) =>
-              <Bindings.NativeView
+              <NativeView
                 style={Style.Array([
                   RescriptUi.flex1,
                   RescriptUi.flexRow,
@@ -131,7 +131,7 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
                 ])}
               >
                 {React.jsx(linkRowIcon, {link: link})}
-                <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+                <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
                   <RescriptUi.Text
                     emoji=true
                     numberOfLines=1.
@@ -153,21 +153,21 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
                   >
                     {React.string(ProfileLinkProviders.formatLinkUrl(link.url))}
                   </RescriptUi.Text>
-                </Bindings.NativeView>
+                </NativeView>
                 {React.jsx(
                   SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
                   dict{
-                    "size": Bindings.JsValue.toUnknown("md"),
-                    "style": Bindings.JsValue.toUnknown(
+                    "size": JsValue.toUnknown("md"),
+                    "style": JsValue.toUnknown(
                       hovered || pressed ? t.atoms.text : t.atoms->RescriptUi.textContrastLow,
                     ),
                   },
                 )}
-              </Bindings.NativeView>}
+              </NativeView>}
           </ProfileLinkDialogUi.PickerButton>
         }),
       )}
-    </Bindings.NativeView>
+    </NativeView>
     {React.jsx(AfterReportUi.Close.make, dict{})}
   </BadgeUi.DialogScrollableInner>
 })
@@ -199,8 +199,7 @@ let make = React.component(({control, links}: props) => {
     {switch reported {
     | Some(link) =>
       switch (link.uri, link.cid) {
-      | (Some(uri), Some(cid))
-        if Bindings.JsValue.isTruthy(uri) && Bindings.JsValue.isTruthy(cid) =>
+      | (Some(uri), Some(cid)) if JsValue.isTruthy(uri) && JsValue.isTruthy(cid) =>
         <ProfileLinkDialogUi.ReportDialog
           control=reportControl
           subject={{tag: #"app.bsky.actor.defs#profileLinkView", uri, cid, url: link.url}}

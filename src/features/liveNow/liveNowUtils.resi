@@ -1,6 +1,6 @@
 let getValidLiveStatusRecord: unknown => Null.t<LexiconBindings.liveStatusRecord>
 let getLiveLinkFromStatusRecord: unknown => string
-let displayDuration: (Bindings.Lingui.i18n, float) => string
+let displayDuration: (Lingui.i18n, float) => string
 type serviceNames = {names: array<string>, formatted: string}
 let getLiveServiceNames: Set.t<string> => serviceNames
 let getLiveNowHost: string => string

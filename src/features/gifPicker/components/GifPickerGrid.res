@@ -1,8 +1,8 @@
 module Types = GifPickerTypes
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
 module A = AddMembersFlowUi
 type listRef = React.ref<Nullable.t<A.listMethods>>
 
@@ -59,7 +59,7 @@ let impl = (
   ref,
 ) => {
   let {gtMobile} = Lists.useBreakpoints()
-  let {height} = Bindings.NativeDimensions.useWindowDimensions()
+  let {height} = NativeDimensions.useWindowDimensions()
   let numColumns = gtMobile ? 3 : 2
   let columns = Types.distributeIntoColumns(items, numColumns)
   let data = hasData ? [columns] : []
@@ -103,7 +103,7 @@ let impl = (
     stickyHeaderIndices={[0]}
     onEndReached
     onEndReachedThreshold=1.
-    keyboardDismissMode={Bindings.NativeApi.Platform.os == "web" ? #none : #"on-drag"}
+    keyboardDismissMode={NativeApi.Platform.os == "web" ? #none : #"on-drag"}
     listFooterComponent={hasData
       ? Some(
           React.jsx(

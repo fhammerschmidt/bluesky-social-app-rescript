@@ -3,7 +3,7 @@ type props = {
   shareUrl: string,
   handle: string,
   avatarUri?: string,
-  captureRef: Bindings.ReactRef.t<Bindings.ViewShot.instance>,
+  captureRef: ReactRef.t<ViewShot.instance>,
 }
 
 let \"ThemedQrCard": React.component<props>

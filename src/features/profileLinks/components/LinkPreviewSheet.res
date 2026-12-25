@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type onOpen = (ProfileLinkTypes.profileLink, RescriptUi.gestureEvent) => unit
@@ -14,29 +14,29 @@ let sheetInner = React.component(({link, onOpen, onReport}: innerProps) => {
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
   let copy = async () => {
-    let _ = await Bindings.ExpoClipboard.setStringAsync(link.url)
+    let _ = await ExpoClipboard.setStringAsync(link.url)
     control->BadgeUi.closeThen(() =>
       DmMessageActionUi.toastWithOptions(l(Lingui.msgTag`Link copied`), {kind: #success})
     )
   }
   <BadgeUi.DialogScrollableInner
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400.)}))}
     label={l(Lingui.msgTag`Link details`)}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
-      <Bindings.NativeView
+    <NativeView style={Style.Array([RescriptUi.gapLg])}>
+      <NativeView
         style={Style.Array([
           RescriptUi.pxMd,
           RescriptUi.roundedSm,
           RescriptUi.border,
           Style.Object(t.atoms.bg_contrast_25),
           Style.Object(t.atoms.border_contrast_low),
-          Style.Object(dict{"paddingVertical": Bindings.JsValue.toUnknown(10.)}),
+          Style.Object(dict{"paddingVertical": JsValue.toUnknown(10.)}),
         ])}
       >
         <LinkDestination url={link.url} />
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <ProfileLinkDialogUi.PreviewButton
           testID="profileLinkPreviewOpenBtn"
           label={l(Lingui.msgTag`Open link`)}
@@ -59,7 +59,7 @@ let sheetInner = React.component(({link, onOpen, onReport}: innerProps) => {
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Copy link`)}</BadgeUi.ButtonText>
         </ProfileLinkDialogUi.PreviewButton>
         {switch onReport {
-        | Some(onReport) if Bindings.JsValue.isTruthy(onReport) =>
+        | Some(onReport) if JsValue.isTruthy(onReport) =>
           <ProfileLinkDialogUi.PreviewButton
             testID="profileLinkPreviewReportBtn"
             label={l(Lingui.msgTag`Report link`)}
@@ -72,8 +72,8 @@ let sheetInner = React.component(({link, onOpen, onReport}: innerProps) => {
           </ProfileLinkDialogUi.PreviewButton>
         | _ => React.null
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
     {React.jsx(AfterReportUi.Close.make, dict{})}
   </BadgeUi.DialogScrollableInner>
 })

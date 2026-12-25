@@ -1,5 +1,4 @@
 module Lex = LexiconBindings
-module RichText = Bindings.RichText
 let editWindowMs = 5.0 *. 60000.0
 let minAccountAgeMs = 7.0 *. 24.0 *. 60.0 *. 60000.0
 let dayMs = 24.0 *. 60.0 *. 60000.0
@@ -34,7 +33,7 @@ type eligibility = {eligible: bool, daysLeft?: float}
 let getAccountEditEligibility = (accountCreatedAt, now): eligibility => {
   let now = currentTime(now)
   switch accountCreatedAt {
-  | Some(createdAt) if Bindings.JsValue.isTruthy(createdAt) =>
+  | Some(createdAt) if JsValue.isTruthy(createdAt) =>
     let createdAt = Date.fromString(createdAt)->Date.getTime
     if Float.isNaN(createdAt) {
       {eligible: true}
@@ -231,7 +230,7 @@ let withViewImageAltText = (embed, alts) => {
 }
 
 let canAddSelfLabels = (record: postRecord) => {
-  if Bindings.JsValue.isTruthy(record.labels) && !Lex.matches(Lex.selfLabels, record.labels) {
+  if JsValue.isTruthy(record.labels) && !Lex.matches(Lex.selfLabels, record.labels) {
     false
   } else {
     let media = getRecordMedia(record.embed)

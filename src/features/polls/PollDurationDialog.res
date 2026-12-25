@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let custom = "custom"
@@ -24,16 +24,16 @@ module Inner = {
     let (openedAt, _) = React.useState(() => Date.now())
     // Fixed at mount, rounded up to the next whole minute.
     let earliest = Math.floor(openedAt /. PollState.minute) *. PollState.minute +. PollState.minute
-    let (isCustom, setIsCustom) = Bindings.ReactState.useBoolState(
-      Bindings.JsObject.hasProperty(initialEnd, "endsAt"),
+    let (isCustom, setIsCustom) = ReactState.useBoolState(
+      JsObject.hasProperty(initialEnd, "endsAt"),
     )
-    let (duration, setDuration) = Bindings.ReactState.useFloatState(
-      Bindings.JsObject.hasProperty(initialEnd, "duration")
+    let (duration, setDuration) = ReactState.useFloatState(
+      JsObject.hasProperty(initialEnd, "duration")
         ? durationField(initialEnd)
         : PollState.pollDefaultDuration,
     )
-    let (pickedDate, setPickedDate) = Bindings.ReactState.useLazyOptionalDateState(() =>
-      Bindings.JsObject.hasProperty(initialEnd, "endsAt")
+    let (pickedDate, setPickedDate) = ReactState.useLazyOptionalDateState(() =>
+      JsObject.hasProperty(initialEnd, "endsAt")
         ? Some(
             Date.fromTime(
               Math.max(Date.getTime(Date.fromString(endsAtField(initialEnd))), earliest),
@@ -46,7 +46,7 @@ module Inner = {
     | None =>
       Date.fromTime(Math.ceil((openedAt +. duration) /. PollState.minute) *. PollState.minute)
     }
-    let (customError, setCustomError) = Bindings.ReactState.useOptionalVariantState(None)
+    let (customError, setCustomError) = ReactState.useOptionalVariantState(None)
     let closeWithEnd = end => BadgeUi.closeThen(control, () => onChangeEnd(end))
     let onDone = () =>
       if isCustom {
@@ -62,34 +62,34 @@ module Inner = {
       }
     <LanguagePickerUi.ScrollableInner
       label={l(Lingui.msgTag`Poll duration`)}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400.)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
+      <NativeView style={Style.Array([RescriptUi.gapLg])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textXl, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Poll duration`)}
         </RescriptUi.Text>
         <SettingsScreenUi.Toggle.Group
           kind=#radio
           label={l(Lingui.msgTag`Poll duration`)}
-          values={[isCustom ? custom : Bindings.JsValue.toString(duration)]}
+          values={[isCustom ? custom : JsValue.toString(duration)]}
           onChange={values => {
             setCustomError(None)
             switch values[0] {
             | Some(value) if value == custom => setIsCustom(true)
             | Some(value) =>
               setIsCustom(false)
-              setDuration(Bindings.JsValue.toNumber(value))
+              setDuration(JsValue.toNumber(value))
             | None =>
               setIsCustom(false)
               setDuration(Float.Constants.nan)
             }
           }}
         >
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+          <NativeView style={Style.Array([RescriptUi.gapSm])}>
             {PollState.pollDurations
             ->Array.map(option => {
               let label = formatPollDuration(option)
-              let value = Bindings.JsValue.toString(option)
+              let value = JsValue.toString(option)
               <PollControlsUi.RadioItem key=value highlightRow=true name=value label>
                 {({selected}) => <InviteLinkUi.RadioWithLabel label selected />}
               </PollControlsUi.RadioItem>
@@ -103,7 +103,7 @@ module Inner = {
                   label={l(Lingui.msgTag`Custom date and time`)} selected
                 />}
             </PollControlsUi.RadioItem>
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsScreenUi.Toggle.Group>
         {isCustom
           ? <EndDatePicker
@@ -117,19 +117,19 @@ module Inner = {
               }}
               minimumDate={Date.fromTime(earliest)}
             />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         {customError === Some(#past)
           ? <PollControlsUi.Admonition kind=#error>
               {Lingui.trans(Lingui.msgTag`Choose a time in the future.`)}
             </PollControlsUi.Admonition>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         {customError === Some(#skipped)
           ? <PollControlsUi.Admonition kind=#error>
               {Lingui.trans(
                 Lingui.msgTag`That time doesn’t exist in your time zone because of a clock change. Choose another time.`,
               )}
             </PollControlsUi.Admonition>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <PollControlsUi.SaveButton
           testID="pollDurationDoneBtn"
           label={l(Lingui.msgTag`Save poll duration`)}
@@ -139,7 +139,7 @@ module Inner = {
         >
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Done`)}</BadgeUi.ButtonText>
         </PollControlsUi.SaveButton>
-      </Bindings.NativeView>
+      </NativeView>
       <NuxDialogUi.Close />
     </LanguagePickerUi.ScrollableInner>
   })

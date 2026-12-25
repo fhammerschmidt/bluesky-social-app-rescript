@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type statusView = LiveStatusTypes.status
@@ -7,7 +7,7 @@ type config = {currentAccountAllowedHosts: Set.t<string>}
 @module("#/features/liveNow") external useLiveNowConfig: unit => config = "useLiveNowConfig"
 
 @module("#/features/liveNow")
-external useActorStatus: Bindings.ProfileModeration.view => statusView = "useActorStatus"
+external useActorStatus: ProfileModeration.view => statusView = "useActorStatus"
 
 @module("#/state/shell") external useTickEveryMinute: unit => float = "useTickEveryMinute"
 
@@ -124,8 +124,8 @@ module ProfileHeader = {
 
 module ProfileAvatar = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
     liveOverride: bool,
     disabledPreview: bool,
   }
@@ -135,8 +135,8 @@ module ProfileAvatar = {
 
 module ProfileNameAndHandle = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
   }
 
   @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
@@ -165,17 +165,17 @@ module Select = {
 }
 
 let isInvalid = (liveLinkError, linkMetaError) =>
-  liveLinkError != "" || Bindings.JsValue.isTruthy(linkMetaError)
+  liveLinkError != "" || JsValue.isTruthy(linkMetaError)
 
 let linkError = (liveLinkError, linkMetaError) =>
   <Admonition kind=#error>
     {liveLinkError != ""
       ? Lingui.trans(Lingui.msgTag`This is not a valid link`)
-      : React.string(SettingsUtilityUi.cleanError(Bindings.JsValue.toUnknown(linkMetaError)))}
+      : React.string(SettingsUtilityUi.cleanError(JsValue.toUnknown(linkMetaError)))}
   </Admonition>
 
 let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, onSubmitEditing) =>
-  <Bindings.NativeView>
+  <NativeView>
     <Label>{Lingui.trans(Lingui.msgTag`Live link`)}</Label>
     <FieldRoot isInvalid=isSourceInvalid>
       {React.jsx(
@@ -187,7 +187,7 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
           ~onChangeText=setLiveLink,
           ~onFocus=() => setLiveLinkError(""),
           ~onBlur=() => {
-            if !Bindings.JsValue.isTruthy(UrlHelpers.definitelyUrl(liveLink)) {
+            if !JsValue.isTruthy(UrlHelpers.definitelyUrl(liveLink)) {
               setLiveLinkError("Invalid URL")
             }
           },
@@ -200,12 +200,12 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
         ),
       )}
     </FieldRoot>
-  </Bindings.NativeView>
+  </NativeView>
 
 let errorBanner = error =>
-  Bindings.JsValue.isTruthy(error)
+  JsValue.isTruthy(error)
     ? <Admonition kind=#error>
-        {React.string(SettingsUtilityUi.cleanError(Bindings.JsValue.toUnknown(error)))}
+        {React.string(SettingsUtilityUi.cleanError(JsValue.toUnknown(error)))}
       </Admonition>
     : React.null
 

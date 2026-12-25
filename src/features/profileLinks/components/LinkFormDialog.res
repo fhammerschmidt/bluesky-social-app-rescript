@@ -1,5 +1,5 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let showCounterFrom = 20
 
@@ -54,19 +54,17 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
   let isEditing = current->Option.isSome
   let startingInput =
     current->Option.mapOr("", link => ProfileLinkProviders.formatLinkUrl(link.url))
-  let (input, setInput) = Bindings.ReactState.useStringState(startingInput)
-  let (touched, setTouched) = Bindings.ReactState.useBoolState(false)
-  let (title, setTitle) = Bindings.ReactState.StringUpdate.useState(
+  let (input, setInput) = ReactState.useStringState(startingInput)
+  let (touched, setTouched) = ReactState.useBoolState(false)
+  let (title, setTitle) = ReactState.StringUpdate.useState(
     current
     ->Option.flatMap(link => link.title)
     ->Nullable.fromOption
     ->Nullable.toOption
     ->Option.getOr(""),
   )
-  let (reachability, setReachability) = Bindings.ReactState.useVariantState(
-    (#unchecked: reachability),
-  )
-  let (error, setError) = Bindings.ReactState.useOptionalVariantState((None: option<linkError>))
+  let (reachability, setReachability) = ReactState.useVariantState((#unchecked: reachability))
+  let (error, setError) = ReactState.useOptionalVariantState((None: option<linkError>))
   let validation = ProfileLinkProviders.validateLinkInput(input)
   let provider = validation.provider
   let targetUrl = switch current {
@@ -77,33 +75,31 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
   React.useEffect4(() => {
     switch targetUrl {
     | Null.Value(url)
-      if Bindings.JsValue.isTruthy(url) &&
+      if JsValue.isTruthy(url) &&
       provider->Option.isNone &&
       !validation.isShortener &&
       !validation.isInsecure =>
       let cancelled = ref(false)
       ProfileLinkFormUi.getLinkMeta(url, 8000.)
-      ->Bindings.JsPromise.thenDo(
+      ->JsPromise.thenDo(
         meta => {
-          if !cancelled.contents && !Bindings.JsValue.isTruthy(meta.ProfileLinkFormUi.error) {
+          if !cancelled.contents && !JsValue.isTruthy(meta.ProfileLinkFormUi.error) {
             setReachability(#reachable)
             let title =
               meta.view
               ->Nullable.toOption
               ->Option.flatMap(view => view.external_->Nullable.toOption)
               ->Option.flatMap(ext => ext.title)
-              ->Option.filter(Bindings.JsValue.isTruthy)
+              ->Option.filter(JsValue.isTruthy)
               ->Option.orElse(meta.title)
             let suggestion = suggestTitle(title)
-            if Bindings.JsValue.isTruthy(suggestion) {
+            if JsValue.isTruthy(suggestion) {
               let previousAuto = autoTitle.current
               autoTitle.current = suggestion
               setTitle(
                 Modify(
                   prev =>
-                    Bindings.JsValue.isTruthy(prev->String.trim) && prev != previousAuto
-                      ? prev
-                      : suggestion,
+                    JsValue.isTruthy(prev->String.trim) && prev != previousAuto ? prev : suggestion,
                 ),
               )
             }
@@ -115,7 +111,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
     | _ => None
     }
   }, (targetUrl, provider, validation.isShortener, validation.isInsecure))
-  let nextTitle = Some(title->String.trim)->Option.filter(Bindings.JsValue.isTruthy)
+  let nextTitle = Some(title->String.trim)->Option.filter(JsValue.isTruthy)
   let isUnchanged = switch current {
   | Some(link) => targetUrl === Null.make(link.url) && nextTitle === link.title
   | None => false
@@ -125,14 +121,14 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
   let save = async () => {
     if canSave {
       switch targetUrl {
-      | Null.Value(url) if Bindings.JsValue.isTruthy(url) =>
+      | Null.Value(url) if JsValue.isTruthy(url) =>
         if validation.isShortener {
           setError(Some(#shortener))
           ax->PostUi.metric(
             "profile:links:rejected",
             dict{
-              "reason": Bindings.JsValue.toUnknown("shortener"),
-              "domain": Bindings.JsValue.toUnknown(ProfileLinkProviders.getLinkHost(url)),
+              "reason": JsValue.toUnknown("shortener"),
+              "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(url)),
             },
           )
         } else {
@@ -153,7 +149,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
             )
             let blocked = if needsCheck || needsIcon || isNewDestination {
               setReachability(#checking)
-              let (meta, uploaded, safelinkAction) = await Bindings.JsPromise.all3OptionalNullable((
+              let (meta, uploaded, safelinkAction) = await JsPromise.all3OptionalNullable((
                 needsCheck ? Some(ProfileLinkFormUi.getLinkMeta(url, 8000.)) : None,
                 needsIcon ? Some(uploadLinkIcon(url)) : None,
                 isNewDestination ? Some(Safelink.checkSafelink(url)) : None,
@@ -163,19 +159,19 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                 setError(Some(#blocked))
                 ax->PostUi.metric(
                   "profile:links:rejected",
-                  dict{"reason": Bindings.JsValue.toUnknown("safelink")},
+                  dict{"reason": JsValue.toUnknown("safelink")},
                 )
                 true
               } else if (
                 meta
                 ->Nullable.toOption
-                ->Option.mapOr(false, m => Bindings.JsValue.isTruthy(m.ProfileLinkFormUi.error))
+                ->Option.mapOr(false, m => JsValue.isTruthy(m.ProfileLinkFormUi.error))
               ) {
                 setReachability(#unreachable)
                 true
               } else {
                 switch uploaded {
-                | Nullable.Value(uploaded) if Bindings.JsValue.isTruthy(uploaded) =>
+                | Nullable.Value(uploaded) if JsValue.isTruthy(uploaded) =>
                   icon := Some(uploaded.icon)
                   iconUrl := Some(uploaded.previewUrl)
                 | _ => ()
@@ -189,11 +185,11 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               let saved = ProfileLinkFormUi.savedLink(
                 ~url,
                 ~title=?nextTitle,
-                ~icon=?icon.contents->Option.filter(Bindings.JsValue.isTruthy),
-                ~iconUrl=?iconUrl.contents->Option.filter(Bindings.JsValue.isTruthy),
+                ~icon=?icon.contents->Option.filter(JsValue.isTruthy),
+                ~iconUrl=?iconUrl.contents->Option.filter(JsValue.isTruthy),
                 ~uri=?current
                 ->Option.flatMap(link => link.uri)
-                ->Option.filter(Bindings.JsValue.isTruthy),
+                ->Option.filter(JsValue.isTruthy),
                 (),
               )
               control->BadgeUi.closeThen(() => onSave(saved))
@@ -223,11 +219,11 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
   }
   let closeInset = RescriptUi.isLiquidGlass ? RescriptUi.space2xl : RescriptUi.spaceXl
   let openSupportedSites = async () => {
-    await Bindings.NativeKeyboardController.dismiss()
+    await NativeKeyboardController.dismiss()
     supportedSitesControl->BadgeUi.openDialog
   }
   <BadgeUi.DialogScrollableInner
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(480)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(480)}))}
     label={isEditing ? l(Lingui.msgTag`Edit link`) : l(Lingui.msgTag`Add a link`)}
   >
     <BadgeUi.RoundCloseButton
@@ -241,8 +237,8 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
         RescriptUi.z10,
         Style.Object(
           dict{
-            "top": Bindings.JsValue.toUnknown(closeInset),
-            "right": Bindings.JsValue.toUnknown(closeInset),
+            "top": JsValue.toUnknown(closeInset),
+            "right": JsValue.toUnknown(closeInset),
           },
         ),
       ])}
@@ -251,14 +247,14 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
         icon={SvgIconTimesLarge.\"TimesLarge_Stroke2_Corner0_Rounded"}
       />
     </BadgeUi.RoundCloseButton>
-    <Bindings.NativeView style={Style.Array([RescriptUi.gap2xl, RescriptUi.mtSm])}>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+    <NativeView style={Style.Array([RescriptUi.gap2xl, RescriptUi.mtSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.text2xl,
             RescriptUi.fontBold,
             RescriptUi.leadingTight,
-            Style.Object(dict{"paddingRight": Bindings.JsValue.toUnknown(48)}),
+            Style.Object(dict{"paddingRight": JsValue.toUnknown(48)}),
           ])}
         >
           {isEditing
@@ -280,24 +276,24 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               "0": React.jsx(
                 ProfileLinkFormUi.inlineLink,
                 dict{
-                  "label": Bindings.JsValue.toUnknown(l(Lingui.msgTag`View all support sites`)),
-                  "style": Bindings.JsValue.toUnknown(
+                  "label": JsValue.toUnknown(l(Lingui.msgTag`View all support sites`)),
+                  "style": JsValue.toUnknown(
                     Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug]),
                   ),
                   ...ProfileLinkFormUi.createStaticClick(() => openSupportedSites()->ignore),
-                  "children": Bindings.JsValue.toUnknown(React.string("View all support sites")),
+                  "children": JsValue.toUnknown(React.string("View all support sites")),
                 },
               ),
             },
           )}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
-        <Bindings.NativeView>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapLg])}>
+        <NativeView>
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msg({message: "Link"}))}
           </ProfileLinkDialogUi.LabelText>
-          <TextFieldUi.Root isInvalid={Bindings.JsValue.isTruthy(errorText)}>
+          <TextFieldUi.Root isInvalid={JsValue.isTruthy(errorText)}>
             <TextFieldUi.Icon icon={SvgIconChainLink.\"ChainLink_Stroke2_Corner0_Rounded"} />
             <TextFieldUi.DialogInput
               testID="profileLinkUrlInput"
@@ -320,20 +316,20 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
             />
           </TextFieldUi.Root>
           {switch (errorText, provider) {
-          | (Some(text), _) if Bindings.JsValue.isTruthy(text) =>
+          | (Some(text), _) if JsValue.isTruthy(text) =>
             <RescriptUi.Text
               style={Style.Array([
                 RescriptUi.mtXs,
                 RescriptUi.textSm,
                 Style.Object(
-                  dict{"color": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.negative500)},
+                  dict{"color": JsValue.toUnknown(theme.palette->RescriptUi.negative500)},
                 ),
               ])}
             >
               {React.string(text)}
             </RescriptUi.Text>
           | (_, Some(provider)) if touched =>
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignStart,
@@ -344,12 +340,12 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               {React.jsx(
                 ProviderLogo.make,
                 dict{
-                  "provider": Bindings.JsValue.toUnknown(provider),
-                  "size": Bindings.JsValue.toUnknown("xs"),
-                  "style": Bindings.JsValue.toUnknown(
+                  "provider": JsValue.toUnknown(provider),
+                  "size": JsValue.toUnknown("xs"),
+                  "style": JsValue.toUnknown(
                     dict{
-                      "color": Bindings.JsValue.toUnknown(palette.tintText),
-                      "marginTop": Bindings.JsValue.toUnknown(2),
+                      "color": JsValue.toUnknown(palette.tintText),
+                      "marginTop": JsValue.toUnknown(2),
                     },
                   ),
                 },
@@ -359,7 +355,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                   RescriptUi.flex1,
                   RescriptUi.textSm,
                   RescriptUi.leadingSnug,
-                  Style.Object(dict{"color": Bindings.JsValue.toUnknown(palette.tintText)}),
+                  Style.Object(dict{"color": JsValue.toUnknown(palette.tintText)}),
                 ])}
               >
                 {Lingui.trans(
@@ -370,11 +366,11 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                   }),
                 )}
               </RescriptUi.Text>
-            </Bindings.NativeView>
+            </NativeView>
           | _ => React.null
           }}
-        </Bindings.NativeView>
-        <Bindings.NativeView>
+        </NativeView>
+        <NativeView>
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msg({message: "Title (optional)"}))}
           </ProfileLinkDialogUi.LabelText>
@@ -403,7 +399,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                   style={Style.Array([
                     RescriptUi.textSm,
                     Style.Object(theme.atoms->RescriptUi.textContrastLow),
-                    Style.Object(dict{"paddingRight": Bindings.JsValue.toUnknown(0)}),
+                    Style.Object(dict{"paddingRight": JsValue.toUnknown(0)}),
                   ])}
                 >
                   {React.string(
@@ -414,9 +410,9 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                 </TextFieldUi.SuffixText>
               : React.null}
           </TextFieldUi.Root>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+        </NativeView>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <ProfileLinkFormUi.SaveButton
           testID="profileLinkSaveBtn"
           label={reachability == #unreachable
@@ -430,9 +426,9 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
           color=#primary
           style={Style.Array([
             provider->Option.isSome
-              ? Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(palette.bg)})
+              ? Style.Object(dict{"backgroundColor": JsValue.toUnknown(palette.bg)})
               : Style.Undefined,
-            !canSave ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}) : Style.False,
+            !canSave ? Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}) : Style.False,
           ])}
           hoverStyle={provider->Option.map(_ => dict{"backgroundColor": palette.bgHover})}
         >
@@ -462,8 +458,8 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
           </ProfileLinkFormUi.RemoveButton>
         | None => React.null
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
     <SupportedSitesDialog control=supportedSitesControl />
   </BadgeUi.DialogScrollableInner>
 })

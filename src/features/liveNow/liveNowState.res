@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 let \"DEFAULT_ALLOWED_DOMAINS" = [
   "twitch.tv",
   "stream.place",
@@ -38,10 +36,7 @@ let useLiveNowConfig = () => {
       )
     )
     switch currentAccount {
-    | Some(account)
-      if Bindings.JsValue.isTruthy(account) &&
-      Bindings.JsValue.isTruthy(account.did) &&
-      !disabled => {
+    | Some(account) if JsValue.isTruthy(account) && JsValue.isTruthy(account.did) && !disabled => {
         canGoLive: true,
         currentAccountAllowedHosts: allowedHostsExceptionsByDid
         ->Map.get(account.did)
@@ -68,7 +63,7 @@ type status = LiveStatusTypes.status
 @get external disabled: status => option<bool> = "isDisabled"
 @get external expiresAt: status => option<string> = "expiresAt"
 @get external record: status => unknown = "record"
-@get external profileStatus: Bindings.ProfileModeration.view => Nullable.t<status> = "status"
+@get external profileStatus: ProfileModeration.view => Nullable.t<status> = "status"
 
 @obj
 external makeDefault: (
@@ -97,7 +92,7 @@ let isStatusValidForViewers = (status, config) =>
     false
   } else {
     switch status->statusUri {
-    | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+    | Some(uri) if JsValue.isTruthy(uri) =>
       try {
         let liveDid = uri->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.host
         switch LexiconBindings.asType(LexiconBindings.externalStatusEmbedView, status->embed) {
@@ -120,42 +115,42 @@ let isStatusValidForViewers = (status, config) =>
   }
 
 @module("#/state/cache/profile-shadow")
-external useMaybeProfileShadow: Nullable.t<Bindings.ProfileModeration.view> => Nullable.t<
-  Bindings.ProfileModeration.view,
+external useMaybeProfileShadow: Nullable.t<ProfileModeration.view> => Nullable.t<
+  ProfileModeration.view,
 > = "useMaybeProfileShadow"
 
-@get external filters: Bindings.ProfileModeration.ui => bool = "filter"
+@get external filters: ProfileModeration.ui => bool = "filter"
 
 let getStatus = profile =>
   switch profile {
   | Nullable.Value(profile)
-    if Bindings.JsValue.isTruthy(profile) && Bindings.JsObject.hasProperty(profile, "status") =>
+    if JsValue.isTruthy(profile) && JsObject.hasProperty(profile, "status") =>
     let status = profile->profileStatus
-    Bindings.JsValue.isTruthy(status) ? status : Nullable.undefined
+    JsValue.isTruthy(status) ? status : Nullable.undefined
   | _ => Nullable.undefined
   }
 
 let useActorStatus = actor => {
   let shadowed = useMaybeProfileShadow(actor)
-  let hasStatus = Bindings.JsValue.isTruthy(getStatus(shadowed))
+  let hasStatus = JsValue.isTruthy(getStatus(shadowed))
   let tick = PollCardUi.useTickEveryMinute(hasStatus)
   let config = useLiveNowConfig()
   let moderationOpts = PostUi.useModerationOpts()
   let moderation = React.useMemo2(() => {
     switch (actor, moderationOpts) {
     | (Nullable.Value(actor), Nullable.Value(opts))
-      if Bindings.JsValue.isTruthy(actor) &&
-      Bindings.JsObject.hasProperty(actor, "status") &&
-      Bindings.JsValue.isTruthy(actor->profileStatus) =>
-      Nullable.make(Bindings.ProfileModeration.moderateStatus(actor, opts))
+      if JsValue.isTruthy(actor) &&
+      JsObject.hasProperty(actor, "status") &&
+      JsValue.isTruthy(actor->profileStatus) =>
+      Nullable.make(ProfileModeration.moderateStatus(actor, opts))
     | _ => Nullable.undefined
     }
   }, (actor, moderationOpts))
   React.useMemo4(() => {
     // Keep an actual tick read in emitted JS: React Compiler otherwise removes the minute dependency.
-    let _ = Bindings.JsValue.isTruthy(tick)
+    let _ = JsValue.isTruthy(tick)
     let filtered = switch moderation {
-    | Nullable.Value(decision) => decision->Bindings.ProfileModeration.ui("contentList")->filters
+    | Nullable.Value(decision) => decision->ProfileModeration.ui("contentList")->filters
     | _ => false
     }
     if filtered {
@@ -165,7 +160,7 @@ let useActorStatus = actor => {
       | Nullable.Value(status) =>
         let isValid = isStatusValidForViewers(status, config)
         let isDisabled = switch status->disabled {
-        | Some(value) if Bindings.JsValue.isTruthy(value) => value
+        | Some(value) if JsValue.isTruthy(value) => value
         | _ => false
         }
         let isActive = LiveNowUtils.isStatusStillActive(status->expiresAt)
@@ -193,12 +188,12 @@ external getLinkMeta: string => promise<linkMeta> = "getLinkMeta"
 let useLiveLinkMetaQuery = url => {
   let liveNowConfig = useLiveNowConfig()
   let l = Lingui.useLingui().translate
-  Bindings.ReactQuery.useEnabledQuery({
-    enabled: Bindings.JsValue.isTruthy(url),
+  ReactQuery.useEnabledQuery({
+    enabled: JsValue.isTruthy(url),
     queryKey: ("link-meta", url),
     queryFn: async () => {
       switch url {
-      | Null.Value(url) if Bindings.JsValue.isTruthy(url) =>
+      | Null.Value(url) if JsValue.isTruthy(url) =>
         let host = LiveNowUtils.getLiveNowHost(url)
         if !LiveNowUtils.isAllowedLiveNowHost(host, liveNowConfig.currentAccountAllowedHosts) {
           let {formatted} = LiveNowUtils.getLiveServiceNames(
@@ -228,25 +223,25 @@ external liveStatusSchema: RescriptAtproto.Client.recordSchema<liveRecord> = "st
 
 type logger
 @get external logger: PostUi.analytics => logger = "logger"
-type logDetails = {safeMessage: Bindings.JsPromise.reason}
+type logDetails = {safeMessage: JsPromise.reason}
 @send external logError: (logger, string, logDetails) => unit = "error"
 type shadowUpdate = {status: option<status>}
 
 @module("#/state/cache/profile-shadow")
-external updateProfileShadow: (Bindings.ReactQuery.client, string, shadowUpdate) => unit =
+external updateProfileShadow: (ReactQuery.client, string, shadowUpdate) => unit =
   "updateProfileShadow"
 
 let useRemoveLiveStatusMutation = () => {
   let ax = PostUi.useAnalytics()
   let {?currentAccount} = BadgeUi.useSession()
   let pdsClient = usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let control = LiveViewerUi.useDialogContext()
   let l = Lingui.useLingui().translate
-  Bindings.ReactQuery.useSettledAction({
+  ReactQuery.useSettledAction({
     mutationFn: async () => {
       switch currentAccount {
-      | Some(account) if Bindings.JsValue.isTruthy(account) =>
+      | Some(account) if JsValue.isTruthy(account) =>
         let _ = await pdsClient->RescriptAtproto.Client.delete(
           liveStatusSchema,
           {repo: account.did, rkey: "self"},
@@ -260,7 +255,7 @@ let useRemoveLiveStatusMutation = () => {
       DmMessageActionUi.toast(l(Lingui.msgTag`You are no longer live`))
       control.close(() =>
         switch currentAccount {
-        | Some(account) if Bindings.JsValue.isTruthy(account) =>
+        | Some(account) if JsValue.isTruthy(account) =>
           updateProfileShadow(queryClient, account.did, {status: None})
         | _ => ()
         }

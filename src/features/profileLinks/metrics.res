@@ -8,9 +8,9 @@ let logProfileLinkChanges = (ax, before, after) => {
       ax->PostUi.metric(
         "profile:links:add",
         dict{
-          "linkUri": Bindings.JsValue.toUnknown(link.uri),
-          "domain": Bindings.JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-          "supportProvider": Bindings.JsValue.toUnknown(
+          "linkUri": JsValue.toUnknown(link.uri),
+          "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
+          "supportProvider": JsValue.toUnknown(
             ProfileLinkProviders.getSupportProvider(link.url)->Option.map(provider =>
               provider.name
             ),
@@ -24,9 +24,9 @@ let logProfileLinkChanges = (ax, before, after) => {
       ax->PostUi.metric(
         "profile:links:remove",
         dict{
-          "linkUri": Bindings.JsValue.toUnknown(link.uri),
-          "domain": Bindings.JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-          "supportProvider": Bindings.JsValue.toUnknown(
+          "linkUri": JsValue.toUnknown(link.uri),
+          "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
+          "supportProvider": JsValue.toUnknown(
             ProfileLinkProviders.getSupportProvider(link.url)->Option.map(provider =>
               provider.name
             ),

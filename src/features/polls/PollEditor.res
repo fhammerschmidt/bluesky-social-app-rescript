@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 // Cuts by grapheme, not UTF-16 code unit.
 let truncateOption = text => {
-  let graphemes = Bindings.Grapheme.split(text)->Array.fromIterable
+  let graphemes = Grapheme.split(text)->Array.fromIterable
   graphemes->Array.length <= PollState.pollOptionMaxGraphemes
     ? text
     : graphemes->Array.slice(~start=0, ~end=PollState.pollOptionMaxGraphemes)->Array.join("")
@@ -43,8 +43,8 @@ module PollOptionRow = {
   ) => {
     let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
-    let remaining = PollState.pollOptionMaxGraphemes - Bindings.Grapheme.count(option.text)
-    <Bindings.NativeView
+    let remaining = PollState.pollOptionMaxGraphemes - Grapheme.count(option.text)
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.alignCenter,
@@ -52,14 +52,13 @@ module PollOptionRow = {
         RescriptUi.pyXs,
         Style.Object(t.atoms.bg),
       ])}
-      onLayout={(e: Bindings.NativeEvents.sizeEvent) =>
-        onMeasure(Math.ceil(e.nativeEvent["layout"].height))}
+      onLayout={(e: NativeEvents.sizeEvent) => onMeasure(Math.ceil(e.nativeEvent["layout"].height))}
     >
       {AddMembersFlowUi.isWeb
-        ? <Bindings.NativeView testID={`pollOptionReorder-${Int.toString(position)}`}>
+        ? <NativeView testID={`pollOptionReorder-${Int.toString(position)}`}>
             {dragHandle}
-          </Bindings.NativeView>
-        : <Bindings.NativeView.ReorderHandle
+          </NativeView>
+        : <NativeView.ReorderHandle
             testID={`pollOptionReorder-${Int.toString(position)}`}
             accessible=true
             accessibilityLabel={l(Lingui.msgTag`Reorder option ${Number(Int.toFloat(position))}`)}
@@ -78,8 +77,8 @@ module PollOptionRow = {
             }}
           >
             {dragHandle}
-          </Bindings.NativeView.ReorderHandle>}
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+          </NativeView.ReorderHandle>}
+      <NativeView style={Style.Array([RescriptUi.flex1])}>
         <PollEditorUi.FieldRoot>
           <PollEditorUi.FieldInput
             testID={`pollOptionInput-${Int.toString(position)}`}
@@ -87,7 +86,7 @@ module PollOptionRow = {
             placeholder={l(Lingui.msgTag`Option ${Number(Int.toFloat(position))}`)}
             value=option.text
             style={textColor->Option.mapOr(Style.Undefined, color => Style.Object(
-              dict{"color": Bindings.JsValue.toUnknown(color)},
+              dict{"color": JsValue.toUnknown(color)},
             ))}
             autoFocus
             onChangeText={text => onChangeText(truncateOption(text))}
@@ -98,12 +97,12 @@ module PollOptionRow = {
                   e => {
                     let {nativeEvent} = e
                     if (
-                      !Ime.isIMEComposing(Bindings.JsValue.toUnknown(nativeEvent)) &&
+                      !Ime.isIMEComposing(JsValue.toUnknown(nativeEvent)) &&
                       AltTextUi.key(nativeEvent) == "Enter" &&
-                      (Bindings.JsValue.isTruthy(AltTextUi.metaKey(nativeEvent)) ||
-                      Bindings.JsValue.isTruthy(AltTextUi.ctrlKey(nativeEvent)))
+                      (JsValue.isTruthy(AltTextUi.metaKey(nativeEvent)) ||
+                      JsValue.isTruthy(AltTextUi.ctrlKey(nativeEvent)))
                     ) {
-                      Bindings.EventEmitter3.emitEmpty(
+                      EventEmitter3.emitEmpty(
                         TextInputWebEmitter.textInputWebEmitter,
                         "publish",
                       )->ignore
@@ -120,14 +119,14 @@ module PollOptionRow = {
                 )}
                 style={Style.Array([
                   Style.Object(RescriptUi.textContrastLow(t.atoms)),
-                  Style.Object(dict{"fontVariant": Bindings.JsValue.toUnknown(["tabular-nums"])}),
+                  Style.Object(dict{"fontVariant": JsValue.toUnknown(["tabular-nums"])}),
                 ])}
               >
                 {React.int(remaining)}
               </PollEditorUi.SuffixText>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </PollEditorUi.FieldRoot>
-      </Bindings.NativeView>
+      </NativeView>
       {canRemove
         ? <PollEditorUi.RoundButton
             testID={`removePollOptionBtn-${Int.toString(position)}`}
@@ -140,8 +139,8 @@ module PollOptionRow = {
           >
             <PollEditorUi.ButtonIcon icon={SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"} />
           </PollEditorUi.RoundButton>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   })
 }
 
@@ -149,7 +148,7 @@ type props = {
   poll: PollState.pollDraft,
   hasQuestion: bool,
   questionErrorKey?: float,
-  onErrorShown?: Bindings.NativeView.node => unit,
+  onErrorShown?: NativeView.node => unit,
   onAddOption: unit => unit,
   onRemoveOption: string => unit,
   onChangeOption: (string, string) => unit,
@@ -218,7 +217,7 @@ let \"PollEditor" = React.component((
     Some(canAddOption ? text : PollThemes.compositeColor(text, 0.3, button.bg))
   | _ => None
   }
-  let endLabel = Bindings.JsObject.hasProperty(poll.end, "duration")
+  let endLabel = JsObject.hasProperty(poll.end, "duration")
     ? l(
         Lingui.msgTag`Poll ends in ${Text(
           PollDurationDialog.formatPollDuration(PollDurationDialog.durationField(poll.end)),
@@ -235,10 +234,10 @@ let \"PollEditor" = React.component((
       )
   let {screenReaderEnabled} = PollEditorUi.useA11y()
   let canRemoveOption = poll.options->Array.length > PollState.pollMinOptions
-  let (knownOptionIds, setKnownOptionIds) = Bindings.ReactState.useLazySetState(() =>
+  let (knownOptionIds, setKnownOptionIds) = ReactState.useLazySetState(() =>
     poll.options->Array.map(option => option.id)->Set.fromArray
   )
-  let (autoFocusId, setAutoFocusId) = Bindings.ReactState.OptionalString.useLazyState(() =>
+  let (autoFocusId, setAutoFocusId) = ReactState.OptionalString.useLazyState(() =>
     hasQuestion ? poll.options[0]->Option.map(option => option.id) : None
   )
   switch poll.options->Array.find(option => !(knownOptionIds->Set.has(option.id))) {
@@ -247,8 +246,8 @@ let \"PollEditor" = React.component((
     setAutoFocusId(Set(addedOption.id))
   | None => ()
   }
-  let (focusedOptionId, setFocusedOptionId) = Bindings.ReactState.NullString.useState(Null.null)
-  let (wasScreenReaderEnabled, setWasScreenReaderEnabled) = Bindings.ReactState.useBoolState(
+  let (focusedOptionId, setFocusedOptionId) = ReactState.NullString.useState(Null.null)
+  let (wasScreenReaderEnabled, setWasScreenReaderEnabled) = ReactState.useBoolState(
     screenReaderEnabled,
   )
   if wasScreenReaderEnabled != screenReaderEnabled {
@@ -257,7 +256,7 @@ let \"PollEditor" = React.component((
   }
   let focusedIndex =
     poll.options->Array.findIndex(option => focusedOptionId === Null.Value(option.id))
-  let (rowHeights, setRowHeights) = Bindings.ReactState.useDictState(dict{})
+  let (rowHeights, setRowHeights) = ReactState.useDictState(dict{})
   let measuredHeights =
     poll.options->Array.flatMap(option =>
       rowHeights->Dict.get(option.id)->Option.mapOr([], height => [height])
@@ -271,7 +270,7 @@ let \"PollEditor" = React.component((
       ids->Array.removeInPlace(from)
       ids->Array.splice(~start=to, ~remove=0, ~insert=[optionId])
       onReorderOptions(ids)
-      Bindings.NativeApi.announceForAccessibility(
+      NativeApi.announceForAccessibility(
         l(Lingui.msgTag`Moved to position ${Number(Int.toFloat(to + 1))}`),
       )
     }
@@ -302,7 +301,7 @@ let \"PollEditor" = React.component((
         )}
     />
   }
-  let (mountErrorKey, _) = Bindings.ReactState.useFloatState(questionErrorKey)
+  let (mountErrorKey, _) = ReactState.useFloatState(questionErrorKey)
   let hasQuestionError = questionErrorKey > mountErrorKey
   let error = if hasEndPassed {
     Some(l(Lingui.msgTag`This poll’s end time has passed. Choose a new one.`))
@@ -323,7 +322,7 @@ let \"PollEditor" = React.component((
     | Null.Value(node) => onErrorShown->Option.forEach(f => f(node))
     | Null => ()
     }
-    Bindings.NativeApi.announceForAccessibility(message)
+    NativeApi.announceForAccessibility(message)
   })
   React.useEffect3(() => {
     if hasQuestionError {
@@ -333,7 +332,7 @@ let \"PollEditor" = React.component((
   }, (hasQuestionError, questionErrorKey, l))
   // Match the existing React Compiler cache for the rich duration value.
   let richEndLabel = React.useMemo3(() =>
-    Bindings.JsObject.hasProperty(poll.end, "duration")
+    JsObject.hasProperty(poll.end, "duration")
       ? Lingui.transWithComponents(
           Lingui.msgTag`Poll ends in <0>${Text(
             PollDurationDialog.formatPollDuration(PollDurationDialog.durationField(poll.end)),
@@ -367,7 +366,7 @@ let \"PollEditor" = React.component((
           },
         )
   , (i18n, poll.end, t.atoms.text))
-  <Bindings.NativeView
+  <NativeView
     testID="pollEditor"
     style={Style.Array([
       RescriptUi.mtMd,
@@ -378,7 +377,7 @@ let \"PollEditor" = React.component((
       Style.Object(t.atoms.border_contrast_low),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.justifyBetween])}
     >
       <PollEditorUi.DurationButton
@@ -388,7 +387,7 @@ let \"PollEditor" = React.component((
         size=#tiny
         variant=#ghost
         color=#secondary
-        style={Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown(-10.)})}
+        style={Style.Object(dict{"marginLeft": JsValue.toUnknown(-10.)})}
         onPress={() => BadgeUi.openDialog(durationControl)}
       >
         <RescriptUi.Text
@@ -411,10 +410,10 @@ let \"PollEditor" = React.component((
       >
         <PollEditorUi.ButtonIcon icon={SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"} />
       </PollEditorUi.RoundButton>
-    </Bindings.NativeView>
-    <Bindings.NativeView
+    </NativeView>
+    <NativeView
       style={Style.Object(
-        dict{"marginVertical": Bindings.JsValue.toUnknown(-.RescriptUi.gap(RescriptUi.gapXs))},
+        dict{"marginVertical": JsValue.toUnknown(-.RescriptUi.gap(RescriptUi.gapXs))},
       )}
     >
       {screenReaderEnabled
@@ -423,17 +422,15 @@ let \"PollEditor" = React.component((
             <React.Fragment key=option.id>
               {renderOption(
                 option,
-                <Bindings.NativeView style={Style.Array([RescriptUi.pxSm, RescriptUi.pyMd])}>
+                <NativeView style={Style.Array([RescriptUi.pxSm, RescriptUi.pyMd])}>
                   {React.jsx(
                     SvgIconDotGrid.\"DotGrid2x3_Stroke2_Corner0_Rounded",
                     dict{
-                      "size": Bindings.JsValue.toUnknown("lg"),
-                      "fill": Bindings.JsValue.toUnknown(
-                        RescriptUi.color(t.atoms.text_contrast_medium),
-                      ),
+                      "size": JsValue.toUnknown("lg"),
+                      "fill": JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
                     },
                   )}
-                </Bindings.NativeView>,
+                </NativeView>,
               )}
             </React.Fragment>
           )
@@ -444,26 +441,24 @@ let \"PollEditor" = React.component((
             itemHeight=rowHeight
             onReorder={options => onReorderOptions(options->Array.map(option => option.id))}
             renderItem={(option, dragHandle) =>
-              <Bindings.NativeView
-                style={Style.Array([RescriptUi.flex1, Style.Object(t.atoms.bg)])}
-              >
-                <Bindings.NativeView
+              <NativeView style={Style.Array([RescriptUi.flex1, Style.Object(t.atoms.bg)])}>
+                <NativeView
                   style={Style.Array([
                     RescriptUi.absolute,
                     Style.Object(
                       dict{
-                        "top": Bindings.JsValue.toUnknown(0.),
-                        "left": Bindings.JsValue.toUnknown(0.),
-                        "right": Bindings.JsValue.toUnknown(0.),
+                        "top": JsValue.toUnknown(0.),
+                        "left": JsValue.toUnknown(0.),
+                        "right": JsValue.toUnknown(0.),
                       },
                     ),
                   ])}
                 >
                   {renderOption(option, dragHandle)}
-                </Bindings.NativeView>
-              </Bindings.NativeView>}
+                </NativeView>
+              </NativeView>}
           />}
-    </Bindings.NativeView>
+    </NativeView>
     {poll.options->Array.length < PollState.pollMaxOptions
       ? <PollEditorUi.AddButton
           testID="addPollOptionBtn"
@@ -472,13 +467,13 @@ let \"PollEditor" = React.component((
           color=#primary_subtle
           disabled={!canAddOption}
           style={themeButton->Option.mapOr(Style.Undefined, button => Style.Object(
-            dict{"backgroundColor": Bindings.JsValue.toUnknown(button.bg)},
+            dict{"backgroundColor": JsValue.toUnknown(button.bg)},
           ))}
           hoverStyle={switch themeButton {
           | None => Style.Undefined
           | Some(button) =>
             canAddOption
-              ? Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(button.bgPressed)})
+              ? Style.Object(dict{"backgroundColor": JsValue.toUnknown(button.bgPressed)})
               : Style.False
           }}
           onPress=onAddOption
@@ -488,8 +483,8 @@ let \"PollEditor" = React.component((
             React.jsx(
               SvgIconPlus.\"PlusSmall_Stroke2_Corner0_Rounded",
               dict{
-                "size": Bindings.JsValue.toUnknown("sm"),
-                "fill": Bindings.JsValue.toUnknown(color),
+                "size": JsValue.toUnknown("sm"),
+                "fill": JsValue.toUnknown(color),
               },
             )
           | None =>
@@ -497,20 +492,20 @@ let \"PollEditor" = React.component((
           }}
           <PollEditorUi.ButtonText
             style={themeAddOptionText->Option.mapOr(Style.Undefined, color => Style.Object(
-              dict{"color": Bindings.JsValue.toUnknown(color)},
+              dict{"color": JsValue.toUnknown(color)},
             ))}
           >
             {Lingui.trans(Lingui.msgTag`Add option`)}
           </PollEditorUi.ButtonText>
         </PollEditorUi.AddButton>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     <PollColorBar value=poll.theme onChange=onChangeTheme />
     {switch error {
     | Some(error) =>
-      <Bindings.NativeView.RefChildren ref=errorRef>
+      <NativeView.RefChildren ref=errorRef>
         <PollControlsUi.Admonition kind=#error>{React.string(error)}</PollControlsUi.Admonition>
-      </Bindings.NativeView.RefChildren>
-    | None => Bindings.ReactElements.undefined
+      </NativeView.RefChildren>
+    | None => ReactElements.undefined
     }}
     <PollDurationDialog control=durationControl end=poll.end onChangeEnd />
     <DraftUi.Prompt.Basic
@@ -523,7 +518,7 @@ let \"PollEditor" = React.component((
       confirmButtonColor=#negative
       onConfirm=onRemove
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"PollEditor"

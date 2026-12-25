@@ -24,41 +24,41 @@ let optionOfNull = (value: Null.t<string>) =>
 let createWidgetTopicUrl = (link, input: topicInput) => {
   let rank = input.rank
   let recId = input.recId
-  let url = Bindings.Url.makeWithBase(link, "https://bsky.app")
-  let params = url->Bindings.Url.searchParams
-  params->Bindings.Url.set(src, refSrc)
-  params->Bindings.Url.set(rankParam, String.make(rank))
+  let url = Url.makeWithBase(link, "https://bsky.app")
+  let params = url->Url.searchParams
+  params->Url.set(src, refSrc)
+  params->Url.set(rankParam, String.make(rank))
   switch recId {
-  | Value(recId) if recId != "" => params->Bindings.Url.set(recIdParam, recId)
+  | Value(recId) if recId != "" => params->Url.set(recIdParam, recId)
   | _ => ()
   }
-  url->Bindings.Url.toString
+  url->Url.toString
 }
 
 let parseWidgetTopicClick = url => {
-  let params = url->Bindings.Url.searchParams
-  if params->Bindings.Url.get(src) != Null.make(refSrc) {
+  let params = url->Url.searchParams
+  if params->Url.get(src) != Null.make(refSrc) {
     None
   } else {
-    let rank = params->Bindings.Url.get(rankParam)->number
+    let rank = params->Url.get(rankParam)->number
     if !isInteger(rank) || rank < 1. {
       None
     } else {
       Some({
-        path: url->Bindings.Url.pathname,
+        path: url->Url.pathname,
         rank,
-        recId: params->Bindings.Url.get(recIdParam)->optionOfNull,
+        recId: params->Url.get(recIdParam)->optionOfNull,
       })
     }
   }
 }
 
 let parseWidgetExploreClick = url => {
-  let params = url->Bindings.Url.searchParams
-  if params->Bindings.Url.get(src) != Null.make(refSrc) || params->Bindings.Url.has(rankParam) {
+  let params = url->Url.searchParams
+  if params->Url.get(src) != Null.make(refSrc) || params->Url.has(rankParam) {
     None
   } else {
-    Some({size: params->Bindings.Url.get(sizeParam)->optionOfNull})
+    Some({size: params->Url.get(sizeParam)->optionOfNull})
   }
 }
 
@@ -67,14 +67,12 @@ let stripWidgetTopicParams = path => {
   if queryStart == -1 {
     path
   } else {
-    let params = path->String.slice(~start=queryStart + 1)->Bindings.Url.params
-    if params->Bindings.Url.get(src) != Null.make(refSrc) {
+    let params = path->String.slice(~start=queryStart + 1)->Url.params
+    if params->Url.get(src) != Null.make(refSrc) {
       path
     } else {
-      [src, rankParam, recIdParam, sizeParam]->Array.forEach(param =>
-        params->Bindings.Url.delete(param)
-      )
-      let query = params->Bindings.Url.paramsToString
+      [src, rankParam, recIdParam, sizeParam]->Array.forEach(param => params->Url.delete(param))
+      let query = params->Url.paramsToString
       path->String.slice(~start=0, ~end=queryStart) ++ if query == "" {
           ""
         } else {

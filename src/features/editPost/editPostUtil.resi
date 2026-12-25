@@ -5,7 +5,7 @@ type eligibility = {eligible: bool, daysLeft?: float}
 
 type postRecord = {
   text: string,
-  facets: option<array<Bindings.RichText.facet>>,
+  facets: option<array<RichText.facet>>,
   embed: Nullable.t<LexiconBindings.recordEmbed>,
   labels: Nullable.t<LexiconBindings.labelSet>,
 }

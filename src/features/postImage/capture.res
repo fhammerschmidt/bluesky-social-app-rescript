@@ -1,7 +1,7 @@
 type size = {width: float, height: float}
 
 let captureView = async (view, {width, height}: size) => {
-  let uri = await Bindings.ViewShot.captureRef(
+  let uri = await ViewShot.captureRef(
     view,
     {format: #png, result: #tmpfile, width, height, sizeUnit: #px},
   )
@@ -9,4 +9,4 @@ let captureView = async (view, {width, height}: size) => {
 }
 
 let releaseCapturedView = uri =>
-  Bindings.ViewShot.releaseCapture(uri->String.replaceRegExp(/^file:\/\//, ""))
+  ViewShot.releaseCapture(uri->String.replaceRegExp(/^file:\/\//, ""))

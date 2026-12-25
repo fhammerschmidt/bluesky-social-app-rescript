@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type haptics
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"

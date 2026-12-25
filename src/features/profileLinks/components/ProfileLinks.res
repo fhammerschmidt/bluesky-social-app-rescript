@@ -1,5 +1,5 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 // The row shows at most this many lines before folding into "+N".
@@ -27,9 +27,9 @@ let morePill = React.component(({count, onPress}: moreProps) => {
     onPress
     style={Style.Object(
       dict{
-        "paddingVertical": Bindings.JsValue.toUnknown(PillSize.pillVertical),
-        "paddingLeft": Bindings.JsValue.toUnknown(PillSize.pillLeft),
-        "paddingRight": Bindings.JsValue.toUnknown(PillSize.pillRightText),
+        "paddingVertical": JsValue.toUnknown(PillSize.pillVertical),
+        "paddingLeft": JsValue.toUnknown(PillSize.pillLeft),
+        "paddingRight": JsValue.toUnknown(PillSize.pillRightText),
       },
     )}
   >
@@ -44,9 +44,9 @@ type cappedProps = {items: array<rowItem>, expanded: bool, onExpand: unit => uni
 
 // Folded pills remain mounted out of flow so their size is known on expand.
 let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) => {
-  let (width, setWidth) = Bindings.ReactState.useFloatState(0.)
-  let (sizes, setSizes) = Bindings.ReactState.useDictState(dict{})
-  let (moreWidth, setMoreWidth) = Bindings.ReactState.useFloatUpdaterState(0.)
+  let (width, setWidth) = ReactState.useFloatState(0.)
+  let (sizes, setSizes) = ReactState.useDictState(dict{})
+  let (moreWidth, setMoreWidth) = ReactState.useFloatUpdaterState(0.)
   let measured =
     width > 0. &&
       items->Array.every(item =>
@@ -68,7 +68,7 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
     if rows->Array.length > maxRows {
       let kept = rows->Array.slice(~start=0, ~end=maxRows)
       let last = kept->Array.getUnsafe(maxRows - 1)
-      let pill = Bindings.JsValue.isTruthy(moreWidth) ? moreWidth : morePillGuess
+      let pill = JsValue.isTruthy(moreWidth) ? moreWidth : morePillGuess
       let used = () =>
         last->Array.reduce(0., (sum, key) => sum +. sizes->Dict.getUnsafe(key) +. gap)
       while last->Array.length > 0 && used() +. pill > width {
@@ -87,7 +87,7 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
   }
   // Ignore measurements within a physical pixel; otherwise folding can loop.
   let measure = key =>
-    (e: Bindings.NativeEvents.sizeEvent) => {
+    (e: NativeEvents.sizeEvent) => {
       let w = e.nativeEvent["layout"].width
       setSizes(prev =>
         switch prev->Dict.get(key)->Nullable.fromOption->Nullable.toOption {
@@ -100,7 +100,7 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
       )
     }
   // Reserve the widest +N seen, preventing oscillation as the count changes.
-  let measureMore = (e: Bindings.NativeEvents.sizeEvent) => {
+  let measureMore = (e: NativeEvents.sizeEvent) => {
     let w = e.nativeEvent["layout"].width
     setMoreWidth(prev => Math.max(prev, w))
   }
@@ -115,18 +115,18 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
       RescriptUi.alignCenter,
       Style.Object(
         dict{
-          "columnGap": Bindings.JsValue.toUnknown(gap),
-          "rowGap": Bindings.JsValue.toUnknown(gap),
+          "columnGap": JsValue.toUnknown(gap),
+          "rowGap": JsValue.toUnknown(gap),
         },
       ),
-      !measured ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0)}) : Style.False,
+      !measured ? Style.Object(dict{"opacity": JsValue.toUnknown(0)}) : Style.False,
     ])}
   >
     {items
     ->Array.map(item => {
       let inFold = folded->Option.mapOr(true, keys => keys->Set.has(item.key))
       if !inFold && !expanded {
-        <Bindings.NativeView
+        <NativeView
           key={`${item.key}:measure`}
           onLayout={measure(item.key)}
           pointerEvents=#none
@@ -134,15 +134,15 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
             RescriptUi.absolute,
             Style.Object(
               dict{
-                "left": Bindings.JsValue.toUnknown(0),
-                "top": Bindings.JsValue.toUnknown(0),
-                "opacity": Bindings.JsValue.toUnknown(0),
+                "left": JsValue.toUnknown(0),
+                "top": JsValue.toUnknown(0),
+                "opacity": JsValue.toUnknown(0),
               },
             ),
           ])}
         >
           {item.node}
-        </Bindings.NativeView>
+        </NativeView>
       } else {
         let entering = if !inFold {
           let index = revealIndex.contents
@@ -178,7 +178,7 @@ let cappedPillRow = React.component(({items, expanded, onExpand}: cappedProps) =
 })
 
 type rowProps = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   links: array<ProfileLinkTypes.profileLink>,
   germButton: option<React.element>,
   isOwnProfile: bool,
@@ -191,7 +191,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   let previewControl = BadgeUi.useDialogControl()
   let reportControl = ProfileLinkDialogUi.useReportDialogControl()
   let (activeLink, setActiveLink) = ProfileLinkDialogUi.useSelectedLink(Null.null)
-  let (expanded, setExpanded) = Bindings.ReactState.useBoolState(false)
+  let (expanded, setExpanded) = ReactState.useBoolState(false)
   let {onPress: followActiveLink} = ProfileLinkDialogUi.useLink({
     to: switch activeLink {
     | Null.Value(link) => link.url->Nullable.make->Nullable.toOption->Option.getOr("")
@@ -200,45 +200,45 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
     displayText: "",
     shouldProxy: true,
   })
-  Bindings.ReactNavigation.useFocusEffectCleanup(React.useCallback0(() => () => setExpanded(false)))
+  ReactNavigation.useFocusEffectCleanup(React.useCallback0(() => () => setExpanded(false)))
   let logClick = (link: ProfileLinkTypes.profileLink) =>
     ax->PostUi.metric(
       "profile:links:click",
       dict{
-        "profileDid": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.did),
-        "linkUri": Bindings.JsValue.toUnknown(link.uri),
-        "domain": Bindings.JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-        "supportProvider": Bindings.JsValue.toUnknown(
+        "profileDid": JsValue.toUnknown(profile->ProfileModeration.did),
+        "linkUri": JsValue.toUnknown(link.uri),
+        "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
+        "supportProvider": JsValue.toUnknown(
           ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
         ),
-        "isOwnProfile": Bindings.JsValue.toUnknown(isOwnProfile),
+        "isOwnProfile": JsValue.toUnknown(isOwnProfile),
       },
     )
   let showPreview = (link: ProfileLinkTypes.profileLink) => {
     ax->PostUi.metric(
       "profile:links:preview",
       dict{
-        "profileDid": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.did),
-        "linkUri": Bindings.JsValue.toUnknown(link.uri),
-        "domain": Bindings.JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-        "supportProvider": Bindings.JsValue.toUnknown(
+        "profileDid": JsValue.toUnknown(profile->ProfileModeration.did),
+        "linkUri": JsValue.toUnknown(link.uri),
+        "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
+        "supportProvider": JsValue.toUnknown(
           ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
         ),
-        "isOwnProfile": Bindings.JsValue.toUnknown(isOwnProfile),
+        "isOwnProfile": JsValue.toUnknown(isOwnProfile),
       },
     )
     setActiveLink(Null.make(link))
     previewControl->BadgeUi.openDialog
   }
-  let items = Row.buildProfileRow(links, Bindings.JsValue.isTruthy(germButton))->Array.map(item =>
+  let items = Row.buildProfileRow(links, JsValue.isTruthy(germButton))->Array.map(item =>
     switch item {
     | Row.Germ(_) => {key: Row.germKey, node: germButton->Option.getOr(React.null)}
     | Link({link, key}) =>
       let a11yActions = dict{
-        "accessibilityActions": Bindings.JsValue.toUnknown([
+        "accessibilityActions": JsValue.toUnknown([
           {ProfileLinkDialogUi.name: "showDetails", label: l(Lingui.msgTag`Show link details`)},
         ]),
-        "onAccessibilityAction": Bindings.JsValue.toUnknown(
+        "onAccessibilityAction": JsValue.toUnknown(
           (event: ProfileLinkDialogUi.accessibilityEvent) =>
             if event.nativeEvent["actionName"] == "showDetails" {
               showPreview(link)
@@ -250,7 +250,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
         node: <LinkHoverPreview url={link.url}>
           <LinkPill
             link
-            did={profile->Bindings.ProfileModeration.did}
+            did={profile->ProfileModeration.did}
             arrow=true
             opensLink=true
             hint={l(
@@ -279,7 +279,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   let reportSubject = switch activeLink {
   | Null.Value(link) =>
     switch (link.uri, link.cid) {
-    | (Some(uri), Some(cid)) if Bindings.JsValue.isTruthy(uri) && Bindings.JsValue.isTruthy(cid) =>
+    | (Some(uri), Some(cid)) if JsValue.isTruthy(uri) && JsValue.isTruthy(cid) =>
       Some({
         ProfileLinkDialogUi.ReportDialog.tag: #"app.bsky.actor.defs#profileLinkView",
         uri,
@@ -315,13 +315,13 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   </>
 })
 
-type props = {profile: Bindings.ProfileModeration.view, hidden: bool, germButton?: React.element}
+type props = {profile: ProfileModeration.view, hidden: bool, germButton?: React.element}
 
 // Row of link pills under the bio, hidden when moderation hides the bio.
 let make = React.component(({profile, hidden, ?germButton}: props) => {
   let ax = PostUi.useAnalytics()
   let {?currentAccount} = BadgeUi.useSession()
-  let did = profile->Bindings.ProfileModeration.did
+  let did = profile->ProfileModeration.did
   let isOwnProfile =
     currentAccount
     ->Nullable.fromOption
@@ -333,18 +333,18 @@ let make = React.component(({profile, hidden, ?germButton}: props) => {
     links
     ->Array.filter(link => ProfileLinkProviders.getSupportProvider(link.url)->Option.isSome)
     ->Array.length
-  let linkUris = links->Array.filterMap(link => link.uri->Option.filter(Bindings.JsValue.isTruthy))
+  let linkUris = links->Array.filterMap(link => link.uri->Option.filter(JsValue.isTruthy))
   let linkUrisKey = linkUris->Array.join(",")
   React.useEffect4(() => {
     if links->Array.length > 0 {
       ax->PostUi.metric(
         "profile:links:impression",
         dict{
-          "profileDid": Bindings.JsValue.toUnknown(did),
-          "linkCount": Bindings.JsValue.toUnknown(links->Array.length),
-          "supportLinkCount": Bindings.JsValue.toUnknown(supportLinkCount),
-          "linkUris": Bindings.JsValue.toUnknown(linkUris),
-          "isOwnProfile": Bindings.JsValue.toUnknown(isOwnProfile),
+          "profileDid": JsValue.toUnknown(did),
+          "linkCount": JsValue.toUnknown(links->Array.length),
+          "supportLinkCount": JsValue.toUnknown(supportLinkCount),
+          "linkUris": JsValue.toUnknown(linkUris),
+          "isOwnProfile": JsValue.toUnknown(isOwnProfile),
         },
       )
     }
@@ -352,8 +352,8 @@ let make = React.component(({profile, hidden, ?germButton}: props) => {
   }, (did, linkUrisKey, links->Array.length, supportLinkCount))
   if links->Array.length == 0 {
     switch germButton {
-    | Some(button) if Bindings.JsValue.isTruthy(button) =>
-      <Bindings.NativeView style={Style.Array([RescriptUi.flexRow])}>{button}</Bindings.NativeView>
+    | Some(button) if JsValue.isTruthy(button) =>
+      <NativeView style={Style.Array([RescriptUi.flexRow])}>{button}</NativeView>
     | _ => React.null
     }
   } else {

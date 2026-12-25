@@ -1,6 +1,6 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
-module Gesture = Bindings.GestureHandler
+module Animated = Reanimated
+module Style = NativeStyle
+module Gesture = GestureHandler
 
 type item = {key: string, label: string, node: React.element, ghost: React.element}
 
@@ -28,13 +28,13 @@ let usePlacement = (id, layout: Animated.sharedValue<rowLayout>) => {
     let l = layout->Animated.get
     let f = l.frames->Dict.getUnsafe(id)
     let offset = l.off->Dict.getUnsafe(id)
-    let o = Bindings.JsValue.isTruthy(offset) ? offset : {Types.x: 0., y: 0.}
+    let o = JsValue.isTruthy(offset) ? offset : {Types.x: 0., y: 0.}
     let duration = l.animate ? shiftMs : 0.
     Style.Object(
       dict{
-        "left": Bindings.JsValue.toUnknown(Bindings.JsValue.isTruthy(f) ? f.x : 0.),
-        "top": Bindings.JsValue.toUnknown(Bindings.JsValue.isTruthy(f) ? f.y : 0.),
-        "transform": Bindings.JsValue.toUnknown([
+        "left": JsValue.toUnknown(JsValue.isTruthy(f) ? f.x : 0.),
+        "top": JsValue.toUnknown(JsValue.isTruthy(f) ? f.y : 0.),
+        "transform": JsValue.toUnknown([
           dict{"translateX": withTiming(o.x, {Animated.duration: duration})},
           dict{"translateY": withTiming(o.y, {Animated.duration: duration})},
         ]),
@@ -47,7 +47,7 @@ type placedProps = {
   id: string,
   layout: Animated.sharedValue<rowLayout>,
   ready: bool,
-  onLayout: Bindings.NativeEvents.sizeEvent => unit,
+  onLayout: NativeEvents.sizeEvent => unit,
   children: React.element,
 }
 
@@ -58,7 +58,7 @@ let placed = React.component(({id, layout, ready, onLayout, children}: placedPro
     style={Style.Array([
       RescriptUi.absolute,
       style,
-      !ready ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0)}) : Style.False,
+      !ready ? Style.Object(dict{"opacity": JsValue.toUnknown(0)}) : Style.False,
     ])}
   >
     {children}
@@ -80,7 +80,7 @@ type pillProps = {
   ghostSize: Animated.sharedValue<Types.size>,
   settling: Animated.sharedValue<bool>,
   onBegin: string => unit,
-  onLayout: Bindings.NativeEvents.sizeEvent => unit,
+  onLayout: NativeEvents.sizeEvent => unit,
   playSelectionHaptic: unit => unit,
 }
 
@@ -115,7 +115,7 @@ let sortablePill = React.component((props: pillProps) => {
     @directive("'worklet'") () => {
       if !(settling->Animated.get) && activeKey->Animated.get == "" {
         let f = (layout->Animated.get).frames->Dict.getUnsafe(itemKey)
-        if Bindings.JsValue.isTruthy(f) {
+        if JsValue.isTruthy(f) {
           let cx = f.x +. f.w /. 2.
           let cy = f.y +. f.h /. 2.
           activeKey->Animated.set(itemKey)
@@ -151,8 +151,8 @@ let sortablePill = React.component((props: pillProps) => {
               let f = fr->Dict.getUnsafe(key)
               let at = pos->Dict.getUnsafe(key)
               if (
-                Bindings.JsValue.isTruthy(f) &&
-                Bindings.JsValue.isTruthy(at) &&
+                JsValue.isTruthy(f) &&
+                JsValue.isTruthy(at) &&
                 p.x >= at.x &&
                 p.x <= at.x +. f.w &&
                 p.y >= at.y &&
@@ -169,7 +169,7 @@ let sortablePill = React.component((props: pillProps) => {
             let tf = fr->Dict.getUnsafe(targetKey)
             let tp = pos->Dict.getUnsafe(targetKey)
             let mp = pos->Dict.getUnsafe(itemKey)
-            let midpointBlocked = if Bindings.JsValue.isTruthy(mp) && Math.abs(tp.y -. mp.y) < 1. {
+            let midpointBlocked = if JsValue.isTruthy(mp) && Math.abs(tp.y -. mp.y) < 1. {
               let cx = tp.x +. tf.w /. 2.
               (target > me && p.x < cx) || (target < me && p.x > cx)
             } else {
@@ -195,7 +195,7 @@ let sortablePill = React.component((props: pillProps) => {
                 for i in 0 to keys->Array.length - 1 {
                   let key = keys->Array.getUnsafe(i)
                   let s = fr->Dict.getUnsafe(key)
-                  if Bindings.JsValue.isTruthy(s) {
+                  if JsValue.isTruthy(s) {
                     let t = to->Dict.getUnsafe(key)
                     off->Dict.set(key, {Types.x: t.x -. s.x, y: t.y -. s.y})
                   }
@@ -219,11 +219,7 @@ let sortablePill = React.component((props: pillProps) => {
     onTouchesDown: @directive("'worklet'") e => {
       let touch = e.Gesture.changedTouches->Array.getUnsafe(0)
       let f = (layout->Animated.get).frames->Dict.getUnsafe(itemKey)
-      if (
-        !Bindings.JsValue.isTruthy(touch) ||
-        !Bindings.JsValue.isTruthy(f) ||
-        touch.x < f.w -. gripZone
-      ) {
+      if !JsValue.isTruthy(touch) || !JsValue.isTruthy(f) || touch.x < f.w -. gripZone {
         gestureManager->Gesture.fail(e.handlerTag)
       }
     },
@@ -245,10 +241,8 @@ let sortablePill = React.component((props: pillProps) => {
       style={Style.Array([
         RescriptUi.absolute,
         placement,
-        hidden || !ready
-          ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0)})
-          : Style.False,
-        RescriptUi.web(Style.Object(dict{"cursor": Bindings.JsValue.toUnknown("grab")})),
+        hidden || !ready ? Style.Object(dict{"opacity": JsValue.toUnknown(0)}) : Style.False,
+        RescriptUi.web(Style.Object(dict{"cursor": JsValue.toUnknown("grab")})),
       ])}
     >
       {children}
@@ -263,28 +257,26 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     dragStart: playDragStartHaptic,
     selection: playSelectionHaptic,
   } = SortablePillsNativeUi.useHaptics()
-  let (order, setOrder) = Bindings.ReactState.useLazyArrayState(() =>
-    items->Array.map(item => item.key)
-  )
-  let (activeKeyState, setActiveKeyState) = Bindings.ReactState.useNullStringState(Null.null)
-  let (sizes, setSizes) = Bindings.ReactState.useDictState(dict{})
-  let (rowWidth, setRowWidth) = Bindings.ReactState.useFloatState(0.)
+  let (order, setOrder) = ReactState.useLazyArrayState(() => items->Array.map(item => item.key))
+  let (activeKeyState, setActiveKeyState) = ReactState.useNullStringState(Null.null)
+  let (sizes, setSizes) = ReactState.useDictState(dict{})
+  let (rowWidth, setRowWidth) = ReactState.useFloatState(0.)
   let savedOrder = items->Array.map(item => item.key)
   let savedOrderKey = savedOrder->Array.join("\n")
-  let (syncedOrderKey, setSyncedOrderKey) = Bindings.ReactState.useStringState(savedOrderKey)
+  let (syncedOrderKey, setSyncedOrderKey) = ReactState.useStringState(savedOrderKey)
   if syncedOrderKey != savedOrderKey {
     setSyncedOrderKey(savedOrderKey)
     setOrder(savedOrder)
   }
   let effectiveOrder = Types.isSameSet(order, savedOrder) ? order : savedOrder
-  let renderOrder = Bindings.JsArray.fromArray(savedOrder)->Bindings.JsArray.sortDefault
+  let renderOrder = JsArray.fromArray(savedOrder)->JsArray.sortDefault
   let byKey = items->Array.map(item => (item.key, item))->Map.fromArray
   let active = switch activeKeyState {
-  | Null.Value(key) if Bindings.JsValue.isTruthy(key) => byKey->Map.get(key)
+  | Null.Value(key) if JsValue.isTruthy(key) => byKey->Map.get(key)
   | _ => None
   }
-  let layoutKeys = if Bindings.JsValue.isTruthy(trailing) {
-    let keys = Bindings.JsArray.fromArray(effectiveOrder)
+  let layoutKeys = if JsValue.isTruthy(trailing) {
+    let keys = JsArray.fromArray(effectiveOrder)
     keys->Array.push(Types.\"TRAILING")->ignore
     keys
   } else {
@@ -309,8 +301,8 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     None
   })
   let orderKey = effectiveOrder->Array.join("\n")
-  let hasTrailing = Bindings.JsValue.isTruthy(trailing)
-  Bindings.ReactState.useEffect8(() => {
+  let hasTrailing = JsValue.isTruthy(trailing)
+  ReactState.useEffect8(() => {
     if ready && activeKeyState == Null.null {
       let frames = Types.layoutFor(orderKey->String.split("\n"), sizes, rowWidth, hasTrailing)
       layout->Animated.set({
@@ -324,11 +316,11 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     None
   }, (ready, activeKeyState, orderKey, sizes, rowWidth, hasTrailing, layout, rowWidthSV))
   let onPillLayout = key =>
-    (e: Bindings.NativeEvents.sizeEvent) => {
+    (e: NativeEvents.sizeEvent) => {
       let {width, height} = e.nativeEvent["layout"]
       setSizes(prev => {
         let cur = prev->Dict.getUnsafe(key)
-        if Bindings.JsValue.isTruthy(cur) && cur.Types.w == width && cur.h == height {
+        if JsValue.isTruthy(cur) && cur.Types.w == width && cur.h == height {
           prev
         } else {
           let next = dict{...prev}
@@ -365,7 +357,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
         layoutFor(orderSV->Animated.get, frames, rowWidthSV->Animated.get, true)->Dict.getUnsafe(
           key,
         )
-      if Bindings.JsValue.isTruthy(f) && Bindings.JsValue.isTruthy(pos) {
+      if JsValue.isTruthy(f) && JsValue.isTruthy(pos) {
         let tx = pos.x +. f.w /. 2.
         let ty = pos.y +. f.h /. 2.
         let x = px->Animated.get
@@ -390,7 +382,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     let s = ghostSize->Animated.get
     Style.Object(
       dict{
-        "transform": Bindings.JsValue.toUnknown([
+        "transform": JsValue.toUnknown([
           dict{"translateX": px->Animated.get -. s.w /. 2.},
           dict{"translateY": py->Animated.get -. s.h /. 2.},
           dict{"scale": 1.06},
@@ -403,9 +395,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     let l = layout->Animated.get
     Style.Object(
       dict{
-        "height": Bindings.JsValue.toUnknown(
-          withTiming(l.height, {duration: l.animate ? shiftMs : 0.}),
-        ),
+        "height": JsValue.toUnknown(withTiming(l.height, {duration: l.animate ? shiftMs : 0.})),
       },
     )
   })
@@ -416,7 +406,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     {renderOrder
     ->Array.map(key =>
       switch byKey->Map.get(key) {
-      | Some(item) if Bindings.JsValue.isTruthy(item.node) =>
+      | Some(item) if JsValue.isTruthy(item.node) =>
         React.jsxKeyed(
           sortablePill,
           {
@@ -445,7 +435,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     )
     ->React.array}
     {switch trailing {
-    | Some(trailing) if Bindings.JsValue.isTruthy(trailing) =>
+    | Some(trailing) if JsValue.isTruthy(trailing) =>
       React.jsx(
         placed,
         {
@@ -466,21 +456,21 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
           RescriptUi.absolute,
           Style.Object(
             dict{
-              "left": Bindings.JsValue.toUnknown(0),
-              "top": Bindings.JsValue.toUnknown(0),
-              "zIndex": Bindings.JsValue.toUnknown(100),
+              "left": JsValue.toUnknown(0),
+              "top": JsValue.toUnknown(0),
+              "zIndex": JsValue.toUnknown(100),
             },
           ),
           SortablePillsNativeUi.isIos
             ? Style.Object(
                 dict{
-                  "shadowColor": Bindings.JsValue.toUnknown(t.palette->SortablePillsNativeUi.black),
-                  "shadowOffset": Bindings.JsValue.toUnknown({"width": 0, "height": 4}),
-                  "shadowOpacity": Bindings.JsValue.toUnknown(0.18),
-                  "shadowRadius": Bindings.JsValue.toUnknown(8),
+                  "shadowColor": JsValue.toUnknown(t.palette->SortablePillsNativeUi.black),
+                  "shadowOffset": JsValue.toUnknown({"width": 0, "height": 4}),
+                  "shadowOpacity": JsValue.toUnknown(0.18),
+                  "shadowRadius": JsValue.toUnknown(8),
                 },
               )
-            : Style.Object(dict{"elevation": Bindings.JsValue.toUnknown(6)}),
+            : Style.Object(dict{"elevation": JsValue.toUnknown(6)}),
           ghostStyle,
         ])}
       >

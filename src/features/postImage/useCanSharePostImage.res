@@ -8,7 +8,7 @@ let getQuotedRecord = post => {
   | _ =>
     switch LexiconBindings.asType(LexiconBindings.quoteWithMedia, embed) {
     | Nullable.Value(embed) => embed.record.record
-    | _ => Bindings.JsValue.toUnknown(Nullable.undefined)
+    | _ => JsValue.toUnknown(Nullable.undefined)
     }
   }
   LexiconBindings.asType(LexiconBindings.quotedRecord, record)
@@ -26,9 +26,9 @@ let getQuotedPostView = post =>
       postView(
         dict{
           ...quoteObject(record),
-          "$type": Bindings.JsValue.toUnknown("app.bsky.feed.defs#postView"),
+          "$type": JsValue.toUnknown("app.bsky.feed.defs#postView"),
           "record": record->LexiconBindings.quoteValue,
-          "embed": Bindings.JsValue.toUnknown(
+          "embed": JsValue.toUnknown(
             record->LexiconBindings.quoteEmbeds->Option.flatMap(embeds => embeds[0]),
           ),
         },
@@ -50,20 +50,20 @@ let getExternalView = post => {
 }
 
 let isBlurred = (moderation, context) =>
-  moderation->Bindings.ProfileModeration.ui(context)->Bindings.PostModeration.blur
+  moderation->ProfileModeration.ui(context)->PostModeration.blur
 
 // A captured image outlives moderation and logged-out visibility settings.
 let isShareable = (post, moderationOpts) => {
   let isLoggedInOnly = switch post
-  ->Bindings.PostModeration.author
-  ->Bindings.ProfileModeration.labels {
+  ->PostModeration.author
+  ->ProfileModeration.labels {
   | Nullable.Value(labels) => labels->Array.some(label => label.value === "!no-unauthenticated")
   | _ => false
   }
   if isLoggedInOnly {
     false
   } else {
-    let moderation = Bindings.PostModeration.moderatePost(post, moderationOpts)
+    let moderation = PostModeration.moderatePost(post, moderationOpts)
     if (
       isBlurred(moderation, "contentList") ||
       isBlurred(moderation, "contentView") ||
@@ -75,10 +75,10 @@ let isShareable = (post, moderationOpts) => {
       switch getExternalView(post) {
       | Nullable.Value(externalView)
         if externalView
-        ->Bindings.PostModeration.externalLabels
+        ->PostModeration.externalLabels
         ->Option.map(labels => labels->Array.length > 0)
         ->Option.getOr(false) =>
-        let decision = Bindings.PostModeration.moderateExternal(externalView, moderationOpts)
+        let decision = PostModeration.moderateExternal(externalView, moderationOpts)
         !(isBlurred(decision, "contentView") || isBlurred(decision, "contentMedia"))
       | _ => true
       }

@@ -1,11 +1,11 @@
-let qc = Bindings.ReactQuery.makeClient()
+let qc = ReactQuery.makeClient()
 let liveEventsQueryKey = ["live-events"]
 let \"DEFAULT_LIVE_EVENTS": LiveEventTypes.events = {feeds: []}
 
 let fetchLiveEvents = async () =>
   try {
-    let res = await Bindings.Fetch.fetchUrl(`${LiveEventContextUi.liveEventsUrl}/config`)
-    if res->Bindings.Fetch.ok {
+    let res = await Fetch.fetchUrl(`${LiveEventContextUi.liveEventsUrl}/config`)
+    if res->Fetch.ok {
       await LiveEventContextUi.json(res)
     } else {
       Null.null
@@ -20,7 +20,7 @@ external eventsView: LiveEventTypes.events => dict<unknown> = "%identity"
 external closeEvents: dict<unknown> => LiveEventTypes.events = "%identity"
 
 let withFeeds = (events, feeds) =>
-  closeEvents(dict{...eventsView(events), "feeds": Bindings.JsValue.toUnknown(feeds)})
+  closeEvents(dict{...eventsView(events), "feeds": JsValue.toUnknown(feeds)})
 
 // Native async functions assimilate returned Promises. Keep the original
 // queryFn's return (not return-await) and its observable microtask order.
@@ -59,7 +59,7 @@ let eventText = (f: LiveEventTypes.feed) => {
   ]
   ->Array.filterMap(value =>
     switch value {
-    | Value(v) if Bindings.JsValue.isTruthy(v) => Some(v)
+    | Value(v) if JsValue.isTruthy(v) => Some(v)
     | _ => None
     }
   )
@@ -77,7 +77,7 @@ let \"Provider" = React.component(({?children}: props) => {
     () => rawMutedWords->Nullable.toOption->Option.getOr([]),
     [rawMutedWords],
   )
-  let {data, refetch} = Bindings.ReactQuery.usePollingQuery(
+  let {data, refetch} = ReactQuery.usePollingQuery(
     {
       // Prefetching handles initial load.
       staleTime: 1000. *. 15.,
@@ -94,14 +94,14 @@ let \"Provider" = React.component(({?children}: props) => {
   })
   let ctx = React.useMemo4(() =>
     switch data {
-    | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) =>
+    | Nullable.Value(data) if JsValue.isTruthy(data) =>
       let skipMuteFilter = isBskyTeam || LiveEventContextUi.isDev
       let feeds = data.feeds->Array.filter(
         f => {
           if f.preview && !isBskyTeam {
             false
           } else if !skipMuteFilter && mutedWords->Array.length > 0 {
-            !Bindings.MutedWords.hasMutedWord({mutedWords, text: eventText(f)})
+            !MutedWords.hasMutedWord({mutedWords, text: eventText(f)})
           } else {
             true
           }
@@ -114,21 +114,21 @@ let \"Provider" = React.component(({?children}: props) => {
   , (data, isBskyTeam, isDevMode, mutedWords))
   React.jsx(
     context->React.Context.provider,
-    {value: Null.make(ctx), children: children->Option.getOr(Bindings.ReactElements.undefined)},
+    {value: Null.make(ctx), children: children->Option.getOr(ReactElements.undefined)},
   )
 })
 
 let prefetchLiveEvents = async () => {
   switch await fetchLiveEvents() {
-  | Value(data) if Bindings.JsValue.isTruthy(data) =>
-    qc->Bindings.ReactQuery.setQueryData(liveEventsQueryKey, data)->ignore
+  | Value(data) if JsValue.isTruthy(data) =>
+    qc->ReactQuery.setQueryData(liveEventsQueryKey, data)->ignore
   | _ => ()
   }
 }
 
 let useLiveEvents = () =>
   switch React.useContext(context) {
-  | Null.Value(ctx) if Bindings.JsValue.isTruthy(ctx) => ctx
+  | Null.Value(ctx) if JsValue.isTruthy(ctx) => ctx
   | _ => JsError.throwWithMessage("useLiveEventsContext must be used within a Provider")
   }
 
@@ -143,9 +143,9 @@ let useUserPreferencedLiveEvents = () => {
       data.hideAllFeeds
         ? []
         : events.feeds->Array.filter(f =>
-            if Bindings.JsValue.isTruthy(f) {
+            if JsValue.isTruthy(f) {
               switch LiveEventContextUi.feedId(f) {
-              | Nullable.Value(id) if Bindings.JsValue.isTruthy(id) =>
+              | Nullable.Value(id) if JsValue.isTruthy(id) =>
                 !(data.hiddenFeedIds->Array.includes(id))
               | _ => true
               }
@@ -163,7 +163,7 @@ let useActiveLiveEventFeedUris = () => {
   ->Array.filter(f => UrlHelpers.isBskyCustomFeedUrl(f.url))
   ->Array.map(f => {
     let uri = UrlHelpers.convertBskyAppUrlIfNeeded(f.url)
-    let parts = uri->String.split("/")->Array.filter(Bindings.JsValue.isTruthy)
+    let parts = uri->String.split("/")->Array.filter(JsValue.isTruthy)
     // Match the source's JS destructuring, including absent raw entries.
     let did = parts->Array.getUnsafe(1)
     let rkey = parts->Array.getUnsafe(3)

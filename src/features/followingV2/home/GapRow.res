@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 module Button = {
   type props = {
@@ -26,7 +25,7 @@ type props = {isOpen: bool, onFill: unit => promise<GapRowStatus.outcome>, hideT
 let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
-  let (status, setStatus) = Bindings.ReactState.useVariantState((#idle: GapRowStatus.t))
+  let (status, setStatus) = ReactState.useVariantState((#idle: GapRowStatus.t))
   let isFilling = status == #filling
   let onPress = async () => {
     if !isFilling {
@@ -36,7 +35,7 @@ let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
   }
   // Keep the same native host, even after the gap closes. Removing it in the
   // fill commit lets native list anchoring reuse another row's frame.
-  <Bindings.NativeView.Collapsable collapsable=false>
+  <NativeView.Collapsable collapsable=false>
     {isOpen
       ? <Button
           testID="followingGapBtn"
@@ -61,7 +60,7 @@ let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
         >
           {({hovered, pressed}) => <>
             <SubtleHover hover={(hovered || pressed) && !isFilling} native=true />
-            {isFilling ? <Loader size=#sm /> : Bindings.ReactElements.falseNode}
+            {isFilling ? <Loader size=#sm /> : ReactElements.falseNode}
             <RescriptUi.Text
               style={Style.Array([
                 RescriptUi.textMd,
@@ -75,8 +74,8 @@ let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
             </RescriptUi.Text>
           </>}
         </Button>
-      : Bindings.ReactElements.falseNode}
-  </Bindings.NativeView.Collapsable>
+      : ReactElements.falseNode}
+  </NativeView.Collapsable>
 })
 
 let make = \"GapRow"

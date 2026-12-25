@@ -1,13 +1,13 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type baseProps = {
   accessibilityLabel: option<string>,
   testID: option<string>,
   value: option<string>,
-  onChange: option<Bindings.NativeWeb.inputChange => unit>,
-  onFocus: option<Bindings.NativeWeb.focusEvent => unit>,
-  onBlur: option<Bindings.NativeWeb.focusEvent => unit>,
+  onChange: option<NativeWeb.inputChange => unit>,
+  onFocus: option<NativeWeb.focusEvent => unit>,
+  onBlur: option<NativeWeb.focusEvent => unit>,
   min: option<string>,
   max: option<string>,
   style: Style.t,
@@ -16,7 +16,7 @@ type baseProps = {
 let inputBase = React.component((
   {accessibilityLabel, testID, value, onChange, onFocus, onBlur, min, max, style}: baseProps,
 ) =>
-  Bindings.NativeWeb.createDateInput({
+  NativeWeb.createDateInput({
     kind: #"datetime-local",
     ariaLabel: accessibilityLabel,
     testID,
@@ -27,11 +27,11 @@ let inputBase = React.component((
     min,
     max,
     style: Style.Array([
-      Bindings.NativeApi.flattenStyle(style),
+      NativeApi.flattenStyle(style),
       Style.Object(
         dict{
-          "background": Bindings.JsValue.toUnknown("transparent"),
-          "border": Bindings.JsValue.toUnknown(0.),
+          "background": JsValue.toUnknown("transparent"),
+          "border": JsValue.toUnknown(0.),
         },
       ),
     ]),
@@ -43,7 +43,7 @@ type inputProps = {
   label: string,
   value: string,
   min: string,
-  onChange: Bindings.NativeWeb.inputChange => unit,
+  onChange: NativeWeb.inputChange => unit,
 }
 
 @module("#/components/forms/TextField")
@@ -65,8 +65,8 @@ module Icon = {
 
 // Local YYYY-MM-DDTHH:mm, not UTC.
 let toInputValue = date => {
-  let pad = number => Bindings.JsValue.toString(number)->String.padStart(2, "0")
-  let year = Bindings.JsValue.toString(Date.getFullYear(date))->String.padStart(4, "0")
+  let pad = number => JsValue.toString(number)->String.padStart(2, "0")
+  let year = JsValue.toString(Date.getFullYear(date))->String.padStart(4, "0")
   `${year}-${pad(Date.getMonth(date)->Int.toFloat +. 1.)}-${pad(
       Date.getDate(date)->Int.toFloat,
     )}T${pad(Date.getHours(date)->Int.toFloat)}:${pad(Date.getMinutes(date)->Int.toFloat)}`

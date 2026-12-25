@@ -1,4 +1,4 @@
-module Pointer = Bindings.BrowserPointer
+module Pointer = BrowserPointer
 module Lingui = Bindings.Lingui
 
 type item = {key: string, label: string, node: React.element, ghost: React.element}
@@ -15,7 +15,7 @@ let shiftMs = 180
 type drag = {key: string, pointerId: float, grabX: float, grabY: float, x: float, y: float}
 
 type hold = {
-  timer: Bindings.Timer.timeoutId,
+  timer: Timer.timeoutId,
   key: string,
   pointerId: float,
   startX: float,
@@ -32,14 +32,12 @@ external useDragState: Null.t<drag> => (Null.t<drag>, Null.t<drag> => unit) = "u
 // Move the rendered pills by CSS offsets while the DOM order remains fixed.
 let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: props) => {
   let l = Lingui.useLingui().translate
-  let (order, setOrder) = Bindings.ReactState.useLazyArrayState(() =>
-    items->Array.map(item => item.key)
-  )
+  let (order, setOrder) = ReactState.useLazyArrayState(() => items->Array.map(item => item.key))
   let (drag, setDrag) = useDragState(Null.null)
-  let (sizes, setSizes) = Bindings.ReactState.useDictState(dict{})
-  let (rowWidth, setRowWidth) = Bindings.ReactState.useFloatState(0.)
-  let (offsets, setOffsets) = Bindings.ReactState.useDictValueState(dict{})
-  let (liveOrder, setLiveOrder) = Bindings.ReactState.useNullArrayState(Null.null)
+  let (sizes, setSizes) = ReactState.useDictState(dict{})
+  let (rowWidth, setRowWidth) = ReactState.useFloatState(0.)
+  let (offsets, setOffsets) = ReactState.useDictValueState(dict{})
+  let (liveOrder, setLiveOrder) = ReactState.useNullArrayState(Null.null)
   // Pointer moves can arrive before React re-renders from pointer down.
   let dragRef = React.useRef((Null.null: Null.t<drag>))
   let startOrder = React.useRef([])
@@ -51,21 +49,21 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
   let suppressClick = React.useRef(false)
   let savedOrder = items->Array.map(item => item.key)
   let savedOrderKey = savedOrder->Array.join("\n")
-  let (syncedOrderKey, setSyncedOrderKey) = Bindings.ReactState.useStringState(savedOrderKey)
+  let (syncedOrderKey, setSyncedOrderKey) = ReactState.useStringState(savedOrderKey)
   if syncedOrderKey != savedOrderKey {
     setSyncedOrderKey(savedOrderKey)
     setOrder(savedOrder)
   }
   let effectiveOrder = Types.isSameSet(order, savedOrder) ? order : savedOrder
-  let renderOrder = Bindings.JsArray.fromArray(savedOrder)->Bindings.JsArray.sortDefault
+  let renderOrder = JsArray.fromArray(savedOrder)->JsArray.sortDefault
   let byKey = items->Array.map(item => (item.key, item))->Map.fromArray
   let active = switch drag {
   | Null.Value(drag) => byKey->Map.get(drag.key)
   | Null => None
   }
-  let hasTrailing = Bindings.JsValue.isTruthy(trailing)
+  let hasTrailing = JsValue.isTruthy(trailing)
   let layoutKeys = if hasTrailing {
-    let keys = Bindings.JsArray.fromArray(effectiveOrder)
+    let keys = JsArray.fromArray(effectiveOrder)
     keys->Array.push(Types.\"TRAILING")->ignore
     keys
   } else {
@@ -96,7 +94,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
                 let w = el->Pointer.offsetWidth
                 let h = el->Pointer.offsetHeight
                 let cur = next.contents->Dict.getUnsafe(key)
-                if !Bindings.JsValue.isTruthy(cur) || cur.Types.w != w || cur.h != h {
+                if !JsValue.isTruthy(cur) || cur.Types.w != w || cur.h != h {
                   let copy = dict{...next.contents}
                   copy->Dict.set(key, {Types.w, h})
                   next := copy
@@ -118,14 +116,14 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
   React.useEffect0(() => Some(
     () =>
       switch hold.current {
-      | Null.Value(h) => Bindings.Timer.clearTimeout(h.timer)
+      | Null.Value(h) => Timer.clearTimeout(h.timer)
       | Null => ()
       },
   ))
   let cancelHold = () =>
     switch hold.current {
     | Null.Value(h) =>
-      Bindings.Timer.clearTimeout(h.timer)
+      Timer.clearTimeout(h.timer)
       hold.current = Null.null
     | Null => ()
     }
@@ -153,7 +151,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
           if i.contents != me {
             let at = pos->Dict.getUnsafe(ord->Array.getUnsafe(i.contents))
             if (
-              Bindings.JsValue.isTruthy(at) &&
+              JsValue.isTruthy(at) &&
               p.x >= at.x &&
               p.x <= at.x +. at.w &&
               p.y >= at.y &&
@@ -171,7 +169,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
           let mp = pos->Dict.getUnsafe(drag.key)
           let cx = tp.x +. tp.w /. 2.
           let blockedByMidpoint =
-            Bindings.JsValue.isTruthy(mp) &&
+            JsValue.isTruthy(mp) &&
             Math.abs(tp.y -. mp.y) < 1. &&
             ((target > me && p.x < cx) || (target < me && p.x > cx))
           let blockedByLastSwap = switch lastSwap.current {
@@ -190,7 +188,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
             ->Dict.keysToArray
             ->Array.forEach(key => {
               let s = frames->Dict.getUnsafe(key)
-              if Bindings.JsValue.isTruthy(s) {
+              if JsValue.isTruthy(s) {
                 let at = to->Dict.getUnsafe(key)
                 shifted->Dict.set(key, {Types.x: at.x -. s.x, y: at.y -. s.y})
               }
@@ -209,7 +207,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
       Pointer.removeListener(#pointerup, onWindowUp)
       Pointer.removeListener(#pointercancel, onWindowUp)
       suppressClick.current = true
-      Bindings.Timer.setTimeout(() => suppressClick.current = false, 0.)->ignore
+      Timer.setTimeout(() => suppressClick.current = false, 0.)->ignore
       dragRef.current = Null.null
       let final = liveOrderRef.current
       setOffsets(dict{})
@@ -259,7 +257,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
             startY: clientY,
             lastX: clientX,
             lastY: clientY,
-            timer: Bindings.Timer.setTimeout(() => {
+            timer: Timer.setTimeout(() => {
               let h = hold.current
               hold.current = Null.null
               switch h {
@@ -363,7 +361,7 @@ let make = React.component(({items, onReorder, ?onDragStateChange, ?trailing}: p
     )
     ->React.array}
     {switch trailing {
-    | Some(trailing) if Bindings.JsValue.isTruthy(trailing) =>
+    | Some(trailing) if JsValue.isTruthy(trailing) =>
       <div ref={elementRef(Types.\"TRAILING")} style={placement(Types.\"TRAILING")}>{trailing}</div>
     | _ => React.null
     }}

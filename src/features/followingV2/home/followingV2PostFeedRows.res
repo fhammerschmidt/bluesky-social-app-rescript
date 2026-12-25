@@ -16,9 +16,7 @@ let plan = input => {
   let common = input.common
   // Restored pages are not yet visible if moderation has not selected them.
   let settled =
-    common.isFetched &&
-    !input.isRetryingError &&
-    (Bindings.JsValue.isTruthy(common.data) || common.isError)
+    common.isFetched && !input.isRetryingError && (JsValue.isTruthy(common.data) || common.isError)
   let rows = PostFeedRows.plan(common, PostFeedRows.phase(common, settled), (rows, data, kind) => {
     if common.isVideoFeed {
       PostFeedRows.appendVideoRows(
@@ -47,9 +45,7 @@ let plan = input => {
           )
         }
         switch gaps->Option.flatMap(gaps => gaps->Map.get(pageIndex)) {
-        | Some(gap)
-          if Bindings.JsValue.isTruthy(gap) &&
-          Bindings.JsValue.isTruthy(PostFeedRows.cursor(page)) =>
+        | Some(gap) if JsValue.isTruthy(gap) && JsValue.isTruthy(PostFeedRows.cursor(page)) =>
           // Keep the key stable as the gap fills, exactly as the TS screen did.
           rows
           ->Array.push(
@@ -66,8 +62,7 @@ let plan = input => {
     }
   })
   switch input.refreshError {
-  | Nullable.Value(error)
-    if Bindings.JsValue.isTruthy(error) && !(common.isError && common.isEmpty) =>
+  | Nullable.Value(error) if JsValue.isTruthy(error) && !(common.isError && common.isEmpty) =>
     rows->Array.unshift(PostFeedRows.RefreshError({key: "refreshError", error}))
   | _ => ()
   }

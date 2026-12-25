@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let swatchSize = 28.
@@ -30,7 +30,7 @@ let \"PollColorBar" = React.component(({value, onChange}: props) => {
           PollThemes.pollThemeColors->Dict.getUnsafe(theme :> string),
           isLight,
         ).line
-  <Bindings.NativeView.RadioGroup
+  <NativeView.RadioGroup
     accessibilityRole=#radiogroup
     accessibilityLabel={l(Lingui.msgTag`Poll color`)}
     accessibilityHint={l(Lingui.msgTag`Choose a color for this poll`)}
@@ -49,7 +49,7 @@ let \"PollColorBar" = React.component(({value, onChange}: props) => {
     )
     ->Array.map(theme => {
       let selected = theme == value
-      <Bindings.NativePressable.Radio
+      <NativePressable.Radio
         key={theme :> string}
         testID={`pollColor-${(theme :> string)}`}
         accessibilityRole=#radio
@@ -70,33 +70,31 @@ let \"PollColorBar" = React.component(({value, onChange}: props) => {
           RescriptUi.roundedFull,
           Style.Object(
             dict{
-              "width": Bindings.JsValue.toUnknown(slotSize),
-              "height": Bindings.JsValue.toUnknown(slotSize),
-              "borderWidth": Bindings.JsValue.toUnknown(ringWidth),
-              "borderColor": Bindings.JsValue.toUnknown(
-                selected ? swatchColor(value) : "transparent",
-              ),
-              "opacity": Bindings.JsValue.toUnknown(pressed ? 0.7 : 1.),
+              "width": JsValue.toUnknown(slotSize),
+              "height": JsValue.toUnknown(slotSize),
+              "borderWidth": JsValue.toUnknown(ringWidth),
+              "borderColor": JsValue.toUnknown(selected ? swatchColor(value) : "transparent"),
+              "opacity": JsValue.toUnknown(pressed ? 0.7 : 1.),
             },
           ),
         ])}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.roundedFull,
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(swatchSize),
-                "height": Bindings.JsValue.toUnknown(swatchSize),
-                "backgroundColor": Bindings.JsValue.toUnknown(swatchColor(theme)),
+                "width": JsValue.toUnknown(swatchSize),
+                "height": JsValue.toUnknown(swatchSize),
+                "backgroundColor": JsValue.toUnknown(swatchColor(theme)),
               },
             ),
           ])}
         />
-      </Bindings.NativePressable.Radio>
+      </NativePressable.Radio>
     })
     ->React.array}
-  </Bindings.NativeView.RadioGroup>
+  </NativeView.RadioGroup>
 })
 
 let make = \"PollColorBar"

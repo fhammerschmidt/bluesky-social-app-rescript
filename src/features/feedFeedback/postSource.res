@@ -51,7 +51,7 @@ let keysFor = (source: postSource) => {
   let keys = Set.make()
   let byDid = normalize(feedPost.post.uri->Ids.uriToString)
   byDid->Option.forEach(key => {
-    if Bindings.JsValue.isTruthy(key) {
+    if JsValue.isTruthy(key) {
       keys->Set.add(key)
     }
   })
@@ -59,7 +59,7 @@ let keysFor = (source: postSource) => {
   urip->AtUri.setHost(feedPost.post.author.handle)
   let byHandle = normalize(urip->AtUri.toString->AtUri.uriStringToString)
   byHandle->Option.forEach(key => {
-    if Bindings.JsValue.isTruthy(key) {
+    if JsValue.isTruthy(key) {
       keys->Set.add(key)
     }
   })
@@ -87,7 +87,7 @@ let stashPostSource = (source: postSource) => {
 
 let peek = uri => {
   let? Some(key) = normalize(uri)
-  let? Some(entry) = Bindings.JsValue.isTruthy(key) ? sources->Map.get(key) : None
+  let? Some(entry) = JsValue.isTruthy(key) ? sources->Map.get(key) : None
   if Date.now() -. entry.stashedAt > sourceTtlMs {
     None
   } else {

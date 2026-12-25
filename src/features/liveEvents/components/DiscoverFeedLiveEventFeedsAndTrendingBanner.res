@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module Inner = {
   type props = {key?: string, feed: LiveEventTypes.feed}
@@ -9,10 +9,8 @@ module Inner = {
     | Nullable.Value(_) => React.null
     | _ =>
       <>
-        <Bindings.NativeView
-          style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd, RescriptUi.pbXs])}
-        >
-          <Bindings.NativeView>
+        <NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd, RescriptUi.pbXs])}>
+          <NativeView>
             <LiveEventFeedCardWide feed metricContext=#discover />
             {LiveEventBannerUi.dismissButton(
               feed,
@@ -23,14 +21,14 @@ module Inner = {
                 RescriptUi.z10,
                 Style.Object(
                   dict{
-                    "top": Bindings.JsValue.toUnknown(6.),
-                    "right": Bindings.JsValue.toUnknown(6.),
+                    "top": JsValue.toUnknown(6.),
+                    "right": JsValue.toUnknown(6.),
                   },
                 ),
               ]),
             )}
-          </Bindings.NativeView>
-        </Bindings.NativeView>
+          </NativeView>
+        </NativeView>
       </>
     }
   })

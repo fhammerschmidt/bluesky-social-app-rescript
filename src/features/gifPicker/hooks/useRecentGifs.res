@@ -1,5 +1,5 @@
 module Types = GifPickerTypes
-module V = Bindings.JsValue
+module V = JsValue
 let maxRecentGifs = 20
 type storage
 @module("#/storage") external account: storage = "account"

@@ -5,8 +5,8 @@ let useInviteThemeKey = () => {
   )
   let themeKey = switch stored {
   | Nullable.Value(stored)
-    if Bindings.JsValue.isTruthy(stored) &&
-    Bindings.JsObject.hasProperty(Themes.\"INVITE_THEMES", stored :> string) => stored
+    if JsValue.isTruthy(stored) &&
+    JsObject.hasProperty(Themes.\"INVITE_THEMES", stored :> string) => stored
   | _ => #day
   }
   (themeKey, setThemeKey)

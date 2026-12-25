@@ -1,11 +1,11 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 // Android uses distinct system dialogs for the date and time.
 let \"EndDatePicker" = React.component(({value, onChange, minimumDate}: EndDatePickerUi.props) => {
   let t = RescriptUi.useTheme()
   let {translate: l, i18n} = Lingui.useLingui()
-  let (mode, setMode) = Bindings.ReactState.useNullVariantState(Null.null)
+  let (mode, setMode) = ReactState.useNullVariantState(Null.null)
   // Match the existing React Compiler cache for both formatted labels.
   let (dateText, timeText) = React.useMemo3(
     () => (
@@ -14,7 +14,7 @@ let \"EndDatePicker" = React.component(({value, onChange, minimumDate}: EndDateP
     ),
     (l, i18n, value),
   )
-  <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
+  <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
     <EndDatePickerUi.PickerButton
       testID="pollEndDateBtn"
       label={l(Lingui.msgTag`End date: ${Text(dateText)}`)}
@@ -40,10 +40,10 @@ let \"EndDatePicker" = React.component(({value, onChange, minimumDate}: EndDateP
     {switch mode {
     | Null.Null => React.null
     | Value(mode) =>
-      <Bindings.ExpoDateTimePicker.Dialog
+      <ExpoDateTimePicker.Dialog
         value
         mode
-        is24Hour={Bindings.ExpoLocalization.getCalendars()[0]
+        is24Hour={ExpoLocalization.getCalendars()[0]
         ->Option.flatMap(Nullable.toOption)
         ->Option.flatMap(calendar => Nullable.toOption(calendar.uses24hourClock))}
         minimumDate
@@ -55,7 +55,7 @@ let \"EndDatePicker" = React.component(({value, onChange, minimumDate}: EndDateP
         onDismiss={() => setMode(Null.null)}
       />
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"EndDatePicker"

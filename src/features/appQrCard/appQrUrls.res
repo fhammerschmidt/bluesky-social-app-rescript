@@ -51,12 +51,12 @@ let getPathType = pathname =>
   }
 
 let getAppQrOpenType = url => {
-  switch try Some(Bindings.Url.make(url)) catch {
+  switch try Some(Url.make(url)) catch {
   | _ => None
   } {
   | Some(parsed) =>
-    if parsed->Bindings.Url.searchParams->Bindings.Url.get("ref") == Null.make(appQrRef) {
-      Null.make(parsed->Bindings.Url.pathname->getPathType)
+    if parsed->Url.searchParams->Url.get("ref") == Null.make(appQrRef) {
+      Null.make(parsed->Url.pathname->getPathType)
     } else {
       Null.null
     }
@@ -65,11 +65,11 @@ let getAppQrOpenType = url => {
 }
 
 let getAppQrInstallType = referrer => {
-  let params = Bindings.Url.params(referrer)
-  if params->Bindings.Url.get("utm_source") != Null.make(appQrRef) {
+  let params = Url.params(referrer)
+  if params->Url.get("utm_source") != Null.make(appQrRef) {
     Null.null
   } else {
-    let path = switch params->Bindings.Url.get("utm_content") {
+    let path = switch params->Url.get("utm_content") {
     | Value(path) => path
     | Null => ""
     }

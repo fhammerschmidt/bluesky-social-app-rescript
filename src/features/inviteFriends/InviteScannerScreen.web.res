@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 // A direct web route displays the original native-only fallback.
@@ -15,7 +15,7 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
       </SettingsScreenUi.HeaderContent>
       <SettingsScreenUi.HeaderSlot />
     </SettingsScreenUi.HeaderOuter>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.alignCenter,
@@ -27,8 +27,8 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
       {React.jsx(
         SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
         dict{
-          "size": Bindings.JsValue.toUnknown("xl"),
-          "fill": Bindings.JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
+          "size": JsValue.toUnknown("xl"),
+          "fill": JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
         },
       )}
       <RescriptUi.Text
@@ -41,11 +41,11 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
           RescriptUi.textMd,
           RescriptUi.textCenter,
           Style.Object(t.atoms.text_contrast_medium),
-          Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(320.)}),
+          Style.Object(dict{"maxWidth": JsValue.toUnknown(320.)}),
         ])}
       >
         {React.string(l(Lingui.msgTag`Please use the Bluesky mobile app to scan a QR code.`))}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   </InviteFriendsUi.Screen>
 })

@@ -19,7 +19,7 @@ let layoutFor =
     let y = ref(0.)
     let rowH = ref(0.)
     let keys = if withTrailing {
-      let keys = Bindings.JsArray.fromArray(order)
+      let keys = JsArray.fromArray(order)
       keys->Array.push(\"TRAILING")->ignore
       keys
     } else {
@@ -30,7 +30,7 @@ let layoutFor =
       let key = keys->Array.getUnsafe(i.contents)
       i := i.contents + 1
       let s: size = sizes->Dict.getUnsafe(key)
-      if Bindings.JsValue.isTruthy(s) {
+      if JsValue.isTruthy(s) {
         if x.contents > 0. && x.contents +. s.w > rowWidth +. 0.5 {
           x := 0.
           y := y.contents +. rowH.contents +. \"GAP"
@@ -53,13 +53,13 @@ let rowHeightFor =
       let key = keys->Array.getUnsafe(i)
       let f = frames->Dict.getUnsafe(key)
       let frameHeight = f.h
-      let fh = if Bindings.JsValue.isTruthy(frameHeight) {
+      let fh = if JsValue.isTruthy(frameHeight) {
         frameHeight
       } else {
         switch sizes {
         | Nullable.Value(sizes) =>
           let size = sizes->Dict.getUnsafe(key)
-          let sizeHeight = Bindings.JsValue.isTruthy(size) ? size.h : 0.
+          let sizeHeight = JsValue.isTruthy(size) ? size.h : 0.
           Bindings.JsValue.isTruthy(sizeHeight) ? sizeHeight : 0.
         | _ => 0.
         }

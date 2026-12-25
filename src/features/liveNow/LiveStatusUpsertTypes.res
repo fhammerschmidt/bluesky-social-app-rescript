@@ -79,13 +79,13 @@ external upload: (Client.t, string, string) => promise<uploadResult> = "uploadBl
 external imageToThumb: string => promise<option<MediaImageTypes.composerImage>> = "imageToThumb"
 
 @module("#/state/cache/profile-shadow")
-external updateProfileShadow: (Bindings.ReactQuery.client, string, shadowUpdate) => unit =
+external updateProfileShadow: (ReactQuery.client, string, shadowUpdate) => unit =
   "updateProfileShadow"
 
 type details = {
   url: Nullable.t<string>,
   image: Nullable.t<string>,
-  safeMessage: Bindings.JsPromise.reason,
+  safeMessage: JsPromise.reason,
 }
 
 type logger
@@ -99,7 +99,7 @@ external createMutation: (
   unit => bool,
   unit => promise<option<MediaImageTypes.composerImage>>,
   MediaImageTypes.composerImage => promise<uploadResult>,
-  Bindings.JsPromise.reason => unit,
+  JsPromise.reason => unit,
   (BadgeUi.account, option<Blob.t>) => continuation,
 ) => unit => promise<result> = "createLiveStatusMutation"
 

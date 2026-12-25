@@ -1,15 +1,15 @@
 let checkSafelink = async url => {
-  let controller = Bindings.Abort.make()
-  let timeout = Bindings.Timer.setTimeout(() => controller->Bindings.Abort.abort, 5000.0)
+  let controller = Abort.make()
+  let timeout = Timer.setTimeout(() => controller->Abort.abort, 5000.0)
   try {
-    let res = await Bindings.Fetch.fetch(
+    let res = await Fetch.fetch(
       `https://go.bsky.app/safelink/check?u=${encodeURIComponent(url)}`,
-      {signal: controller->Bindings.Abort.signal},
+      {signal: controller->Abort.signal},
     )
-    if !(res->Bindings.Fetch.ok) {
+    if !(res->Fetch.ok) {
       #none
     } else {
-      switch await res->Bindings.Fetch.json {
+      switch await res->Fetch.json {
       | JSON.Object(body) =>
         switch body->Dict.get("action") {
         | Some(JSON.String("block")) => #block
@@ -23,6 +23,6 @@ let checkSafelink = async url => {
   } catch {
   | _ => #none
   } finally {
-    Bindings.Timer.clearTimeout(timeout)
+    Timer.clearTimeout(timeout)
   }
 }

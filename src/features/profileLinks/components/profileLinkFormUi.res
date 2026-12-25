@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type metaTitle = {title?: string}
 type metaView = {@as("external") external_: Nullable.t<metaTitle>}

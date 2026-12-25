@@ -1,9 +1,9 @@
-type mutedWord = Bindings.MutedWords.word
+type mutedWord = MutedWords.word
 type moderationPrefs = {mutedWords: Nullable.t<array<mutedWord>>}
 
 type preferences = {
   moderationPrefs: Nullable.t<moderationPrefs>,
-  liveEventPreferences: Nullable.t<Bindings.BskyLiveEvents.preferences>,
+  liveEventPreferences: Nullable.t<BskyLiveEvents.preferences>,
 }
 
 type query = {data: Nullable.t<preferences>, isLoading: bool}
@@ -24,7 +24,7 @@ external useOnAppStateChange: (
 
 // This is the wire shape asserted by the original TS JSON boundary; no
 // additional validation or reconstruction is introduced here.
-@send external json: Bindings.Fetch.response => promise<Null.t<LiveEventTypes.events>> = "json"
+@send external json: Fetch.response => promise<Null.t<LiveEventTypes.events>> = "json"
 
 @get external layouts: LiveEventTypes.feed => Nullable.t<LiveEventTypes.layouts> = "layouts"
 @get external wide: LiveEventTypes.layouts => Nullable.t<LiveEventTypes.layout> = "wide"
@@ -33,4 +33,4 @@ external useOnAppStateChange: (
 @get external feedTitle: LiveEventTypes.feed => Nullable.t<string> = "title"
 @get external feedId: LiveEventTypes.feed => Nullable.t<string> = "id"
 
-type eventPrefsQuery = {data: Bindings.BskyLiveEvents.preferences, isLoading: bool}
+type eventPrefsQuery = {data: BskyLiveEvents.preferences, isLoading: bool}

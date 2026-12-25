@@ -1,12 +1,11 @@
 // Keep the Following-v2 Home fork separate from legacy Home so future
 // feed-navigation changes remain independently reviewable.
-module Animated = Bindings.Reanimated
-module Lingui = Bindings.Lingui
+module Animated = Reanimated
 module Pager = HomePagerUi.Pager
 
 type homeMode = Demo | SignedIn | SignedOut
 
-let homeFeed = (allFeeds, index) => allFeeds->Bindings.JsArray.getNullable(index)
+let homeFeed = (allFeeds, index) => allFeeds->JsArray.getNullable(index)
 let feedType = feed => feed->String.split("|")->Array.getUnsafe(0)
 let hotFeed = () => `feedgen|${HomePagerUi.prodDefaultFeed("whats-hot")}`
 
@@ -17,7 +16,7 @@ module Ready = {
     let {i18n} = Lingui.useLingui()
     let ax = PostUi.useAnalytics()
     let allFeeds = React.useMemo1(
-      () => pinnedFeedInfos->Bindings.JsArray.map(feed => feed.FeedQueries.feedDescriptor),
+      () => pinnedFeedInfos->JsArray.map(feed => feed.FeedQueries.feedDescriptor),
       [pinnedFeedInfos],
     )
     let rawSelected = SelectedFeed.useSelectedFeed()
@@ -26,10 +25,10 @@ module Ready = {
     | None => homeFeed(allFeeds, 0)
     }
     let setSelectedFeed = SelectedFeed.useSetSelectedFeed()
-    let foundIndex = allFeeds->Bindings.JsArray.indexOfNullable(rawSelected)
+    let foundIndex = allFeeds->JsArray.indexOfNullable(rawSelected)
     let selectedIndex = foundIndex < 0 ? 0 : foundIndex
     let maybeSelectedFeed = homeFeed(allFeeds, selectedIndex)
-    let selectedFeedInfo = pinnedFeedInfos->Bindings.JsArray.getNullable(selectedIndex)
+    let selectedFeedInfo = pinnedFeedInfos->JsArray.getNullable(selectedIndex)
     let requestNotificationsPermission = HomePagerUi.useRequestNotificationsPermission()
     let title = switch selectedFeedInfo {
     | Nullable.Value(info) =>
@@ -46,7 +45,7 @@ module Ready = {
 
     let pagerRef = React.useRef(Nullable.null)
     // Mount and prefetch the pressed adjacent page until its scroll settles.
-    let (pressedIndex, setPressedIndex) = Bindings.ReactState.useEmptyIntState()
+    let (pressedIndex, setPressedIndex) = ReactState.useEmptyIntState()
     let lastPagerReportedIndex = React.useRef(selectedIndex)
     React.useLayoutEffect1(() => {
       if selectedIndex != lastPagerReportedIndex.current {
@@ -70,20 +69,20 @@ module Ready = {
             0.,
             dict{
               ...springDefaults,
-              "overshootClamping": Bindings.JsValue.toUnknown(true),
+              "overshootClamping": JsValue.toUnknown(true),
             },
           ),
         )
       }
     , [headerMode])
 
-    Bindings.ReactNavigation.useFocusEffectCleanup(
+    ReactNavigation.useFocusEffectCleanup(
       React.useCallback1(() => () => showHeader(), [showHeader]),
     )
-    Bindings.ReactNavigation.useFocusEffect(
+    ReactNavigation.useFocusEffect(
       HomePagerUi.useNonReactiveCallback(() => {
         switch Nullable.toOption(maybeSelectedFeed) {
-        | Some(feed) if Bindings.JsValue.isTruthy(feed) =>
+        | Some(feed) if JsValue.isTruthy(feed) =>
           ax->HomePagerUi.displayMetric({
             index: selectedIndex,
             feedType: feedType(feed),
@@ -104,7 +103,7 @@ module Ready = {
       setSelectedFeed(maybeFeed)
       setPressedIndex(None)
       switch Nullable.toOption(maybeFeed) {
-      | Some(feed) if Bindings.JsValue.isTruthy(feed) =>
+      | Some(feed) if JsValue.isTruthy(feed) =>
         ax->HomePagerUi.displayMetric({index, feedType: feedType(feed), feedUrl: feed})
       | _ => ()
       }
@@ -120,21 +119,21 @@ module Ready = {
 
     let (demoMode, _) = HomePagerUi.useDemoMode()
     let renderTabBar = React.useCallback3((props: HomePagerUi.tabBarProps) => {
-      let raw = Bindings.JsObject.omitOwnEnumerable(props, [])
+      let raw = JsObject.omitOwnEnumerable(props, [])
       let feeds = if demoMode {
-        Bindings.JsValue.toUnknown([
+        JsValue.toUnknown([
           {FeedNames.displayName: "Following", uri: FeedDefaultsUi.timeline.value},
           {displayName: "Discover", uri: HomePagerUi.discoverFeedUri},
         ])
       } else {
-        Bindings.JsValue.toUnknown(pinnedFeedInfos)
+        JsValue.toUnknown(pinnedFeedInfos)
       }
       React.jsxKeyed(
         HomeHeader.make,
         dict{
           ...raw,
-          "testID": Bindings.JsValue.toUnknown("homeScreenFeedTabs"),
-          "onPressSelected": Bindings.JsValue.toUnknown(onPressSelected),
+          "testID": JsValue.toUnknown("homeScreenFeedTabs"),
+          "onPressSelected": JsValue.toUnknown(onPressSelected),
           "feeds": feeds,
         },
         ~key="FEEDS_TAB_BAR",
@@ -156,7 +155,7 @@ module Ready = {
           isPageAdjacent=false
           feed="demo"
           renderEmptyState={renderCustomFeedEmptyState}
-          feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+          feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
         />
         <FollowingV2HomeUi.FeedPage
           testID="customFeedPage"
@@ -164,12 +163,12 @@ module Ready = {
           isPageAdjacent=false
           feed={hotFeed()}
           renderEmptyState={renderCustomFeedEmptyState}
-          feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+          feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
         />
       </HomePagerUi.DemoPager>
     | SignedIn =>
       <Pager
-        key={allFeeds->Bindings.JsArray.join(",")}
+        key={allFeeds->JsArray.join(",")}
         ref={pagerRef}
         testID="homeScreen"
         initialPage={selectedIndex}
@@ -180,7 +179,7 @@ module Ready = {
       >
         {if Array.length(pinnedFeedInfos) > 0 {
           pinnedFeedInfos
-          ->Bindings.JsArray.mapWithIndex((feedInfo, index) => {
+          ->JsArray.mapWithIndex((feedInfo, index) => {
             let feed = feedInfo.feedDescriptor
             let isPageFocused = maybeSelectedFeed === Nullable.make(feed)
             let isPageAdjacent =
@@ -224,7 +223,7 @@ module Ready = {
           isPageAdjacent=false
           feed={hotFeed()}
           renderEmptyState={renderCustomFeedEmptyState}
-          feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+          feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
         />
       </Pager>
     }
@@ -233,7 +232,7 @@ module Ready = {
   let make = \"HomeScreenReady"
 }
 
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -248,20 +247,20 @@ let readiness = (preferences, pinnedFeeds, isLoading) =>
   | _ => Waiting
   }
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   "loading": Style.Object(
     dict{
-      "height": Bindings.JsValue.toUnknown("100%"),
-      "alignContent": Bindings.JsValue.toUnknown("center"),
-      "justifyContent": Bindings.JsValue.toUnknown("center"),
-      "paddingBottom": Bindings.JsValue.toUnknown(100),
+      "height": JsValue.toUnknown("100%"),
+      "alignContent": JsValue.toUnknown("center"),
+      "justifyContent": JsValue.toUnknown("center"),
+      "paddingBottom": JsValue.toUnknown(100),
     },
   ),
 })
 
 let shouldShowSplash = currentAccount =>
-  if isWeb && !Bindings.JsValue.isTruthy(currentAccount) {
-    switch Bindings.Url.params(Bindings.BrowserLocation.search)->Bindings.Url.get("splash") {
+  if isWeb && !JsValue.isTruthy(currentAccount) {
+    switch Url.params(BrowserLocation.search)->Url.get("splash") {
     | Null.Value("true") => true
     | _ => false
     }
@@ -274,8 +273,8 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   let preferences = ProfileListScreenUi.usePreferencesQuery()->HomeScreenUi.preferencesData
   let currentAccount = BadgeUi.useSession()->HomeScreenUi.currentAccount
   let pinnedQuery = FeedQueries.usePinnedFeedsInfos()
-  let pinnedFeedInfos = pinnedQuery->Bindings.ReactQuery.fullDataObserved
-  let isLoading = pinnedQuery->Bindings.ReactQuery.fullLoadingObserved
+  let pinnedFeedInfos = pinnedQuery->ReactQuery.fullDataObserved
+  let isLoading = pinnedQuery->ReactQuery.fullLoadingObserved
 
   React.useEffect5(() => {
     if shouldShowSplash(currentAccount) {
@@ -283,16 +282,15 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
     } else {
       let params = props->HomeScreenUi.route->HomeScreenUi.params
       if (
-        Bindings.JsValue.isTruthy(currentAccount) &&
-        props->HomeScreenUi.route->HomeScreenUi.name == "Start"
+        JsValue.isTruthy(currentAccount) && props->HomeScreenUi.route->HomeScreenUi.name == "Start"
       ) {
         switch Nullable.toOption(params) {
         | Some(params)
-          if Bindings.JsValue.isTruthy(HomeScreenUi.packName(params)) &&
-          Bindings.JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
+          if JsValue.isTruthy(HomeScreenUi.packName(params)) &&
+          JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
           props
           ->HomeScreenUi.navigation
-          ->Bindings.ReactNavigation.navigateWithParams(
+          ->ReactNavigation.navigateWithParams(
             "StarterPack",
             {
               "rkey": HomeScreenUi.rkey(params),
@@ -320,8 +318,8 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
           Ready.make,
           dict{
             ...Bindings.JsObject.omitOwnEnumerable(props, []),
-            "preferences": Bindings.JsValue.toUnknown(preferences),
-            "pinnedFeedInfos": Bindings.JsValue.toUnknown(pinnedFeedInfos),
+            "preferences": JsValue.toUnknown(preferences),
+            "pinnedFeedInfos": JsValue.toUnknown(pinnedFeedInfos),
           },
         )}
       </HomeScreenUi.HeaderModeProvider>
@@ -329,7 +327,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   | Waiting =>
     <LayoutHeaderUi.Screen>
       <LayoutHeaderUi.Center style={styles["loading"]}>
-        <Bindings.NativeControls.BareActivityIndicator size=#large />
+        <NativeControls.BareActivityIndicator size=#large />
       </LayoutHeaderUi.Center>
     </LayoutHeaderUi.Screen>
   }

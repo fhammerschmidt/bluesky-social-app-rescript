@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module LazyViewShot = {
-  let make = Bindings.ReactElements.lazyModule(() => Bindings.ViewShot.loadCaptureModule())
+  let make = ReactElements.lazyModule(() => ViewShot.loadCaptureModule())
 }
 
 module Logo = {
@@ -43,29 +43,29 @@ type props = {
   shareUrl: string,
   handle: string,
   avatarUri?: string,
-  captureRef: Bindings.ReactRef.t<Bindings.ViewShot.instance>,
+  captureRef: ReactRef.t<ViewShot.instance>,
 }
 
 let \"ThemedQrCard" = React.component((
   {variant, shareUrl, handle, ?avatarUri, captureRef}: props,
 ) => {
   let t = RescriptUi.useTheme()
-  let avatarUri = avatarUri->Option.filter(Bindings.JsValue.isTruthy)
+  let avatarUri = avatarUri->Option.filter(JsValue.isTruthy)
   <LazyViewShot ref=captureRef>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(cardWidth),
-          "borderRadius": Bindings.JsValue.toUnknown(20.),
-          "backgroundColor": Bindings.JsValue.toUnknown(variant.gradientFrom),
-          "shadowColor": Bindings.JsValue.toUnknown(variant.shadowColor),
-          "shadowOpacity": Bindings.JsValue.toUnknown(0.5),
-          "shadowRadius": Bindings.JsValue.toUnknown(25.),
-          "shadowOffset": Bindings.JsValue.toUnknown({"width": 4., "height": 4.}),
+          "width": JsValue.toUnknown(cardWidth),
+          "borderRadius": JsValue.toUnknown(20.),
+          "backgroundColor": JsValue.toUnknown(variant.gradientFrom),
+          "shadowColor": JsValue.toUnknown(variant.shadowColor),
+          "shadowOpacity": JsValue.toUnknown(0.5),
+          "shadowRadius": JsValue.toUnknown(25.),
+          "shadowOffset": JsValue.toUnknown({"width": 4., "height": 4.}),
         },
       )}
     >
-      <Bindings.ExpoLinearGradient
+      <ExpoLinearGradient
         colors={[variant.gradientFrom, variant.gradientTo]}
         start={{x: 0.5, y: 0.}}
         end={{x: 0.5, y: 1.}}
@@ -73,35 +73,35 @@ let \"ThemedQrCard" = React.component((
           RescriptUi.alignCenter,
           Style.Object(
             dict{
-              "padding": Bindings.JsValue.toUnknown(cardGradientPadding),
-              "borderRadius": Bindings.JsValue.toUnknown(20.),
-              "overflow": Bindings.JsValue.toUnknown("hidden"),
+              "padding": JsValue.toUnknown(cardGradientPadding),
+              "borderRadius": JsValue.toUnknown(20.),
+              "overflow": JsValue.toUnknown("hidden"),
             },
           ),
         ])}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.alignCenter,
             RescriptUi.justifyCenter,
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(qrArea),
-                "height": Bindings.JsValue.toUnknown(qrArea),
-                "backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
-                "borderRadius": Bindings.JsValue.toUnknown(10.),
-                "overflow": Bindings.JsValue.toUnknown("hidden"),
+                "width": JsValue.toUnknown(qrArea),
+                "height": JsValue.toUnknown(qrArea),
+                "backgroundColor": JsValue.toUnknown(RescriptUi.white(t.palette)),
+                "borderRadius": JsValue.toUnknown(10.),
+                "overflow": JsValue.toUnknown("hidden"),
               },
             ),
           ])}
         >
-          <Bindings.StyledQrCode
+          <StyledQrCode
             data=shareUrl
             style={Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(qrArea),
-                "height": Bindings.JsValue.toUnknown(qrArea),
-                "backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
+                "width": JsValue.toUnknown(qrArea),
+                "height": JsValue.toUnknown(qrArea),
+                "backgroundColor": JsValue.toUnknown(RescriptUi.white(t.palette)),
               },
             )}
             pieceSize=qrPieceSize
@@ -140,53 +140,51 @@ let \"ThemedQrCard" = React.component((
               scale: 0.95,
               href: switch avatarUri {
               | Some(uri) => Uri({uri: uri})
-              | None => Asset(Bindings.StyledQrCode.requireAsset("../../../../assets/logo.png"))
+              | None => Asset(StyledQrCode.requireAsset("../../../../assets/logo.png"))
               },
             }}
           />
-          <Bindings.NativeView
+          <NativeView
             style={Style.Object(
               dict{
-                "position": Bindings.JsValue.toUnknown("absolute"),
-                "width": Bindings.JsValue.toUnknown(avatarWrapper),
-                "height": Bindings.JsValue.toUnknown(avatarWrapper),
-                "borderRadius": Bindings.JsValue.toUnknown(avatarWrapper /. 2.),
-                "backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
-                "overflow": Bindings.JsValue.toUnknown("hidden"),
-                "alignItems": Bindings.JsValue.toUnknown("center"),
-                "justifyContent": Bindings.JsValue.toUnknown("center"),
+                "position": JsValue.toUnknown("absolute"),
+                "width": JsValue.toUnknown(avatarWrapper),
+                "height": JsValue.toUnknown(avatarWrapper),
+                "borderRadius": JsValue.toUnknown(avatarWrapper /. 2.),
+                "backgroundColor": JsValue.toUnknown(RescriptUi.white(t.palette)),
+                "overflow": JsValue.toUnknown("hidden"),
+                "alignItems": JsValue.toUnknown("center"),
+                "justifyContent": JsValue.toUnknown("center"),
               },
             )}
           >
-            <Bindings.NativeView
+            <NativeView
               style={Style.Object(
                 dict{
-                  "width": Bindings.JsValue.toUnknown(avatarImage),
-                  "height": Bindings.JsValue.toUnknown(avatarImage),
-                  "borderRadius": Bindings.JsValue.toUnknown(avatarImage /. 2.),
-                  "borderWidth": Bindings.JsValue.toUnknown(avatarBorder),
-                  "borderColor": Bindings.JsValue.toUnknown(RescriptUi.white(t.palette)),
-                  "overflow": Bindings.JsValue.toUnknown("hidden"),
+                  "width": JsValue.toUnknown(avatarImage),
+                  "height": JsValue.toUnknown(avatarImage),
+                  "borderRadius": JsValue.toUnknown(avatarImage /. 2.),
+                  "borderWidth": JsValue.toUnknown(avatarBorder),
+                  "borderColor": JsValue.toUnknown(RescriptUi.white(t.palette)),
+                  "overflow": JsValue.toUnknown("hidden"),
                 },
               )}
             >
               {switch avatarUri {
               | Some(uri) =>
-                <Bindings.ExpoImage.Uri
+                <ExpoImage.Uri
                   source={{uri: uri}}
                   style={Style.Object(
                     dict{
-                      "width": Bindings.JsValue.toUnknown(avatarImage -. avatarBorder *. 2.),
-                      "height": Bindings.JsValue.toUnknown(avatarImage -. avatarBorder *. 2.),
-                      "borderRadius": Bindings.JsValue.toUnknown(
-                        (avatarImage -. avatarBorder *. 2.) /. 2.,
-                      ),
+                      "width": JsValue.toUnknown(avatarImage -. avatarBorder *. 2.),
+                      "height": JsValue.toUnknown(avatarImage -. avatarBorder *. 2.),
+                      "borderRadius": JsValue.toUnknown((avatarImage -. avatarBorder *. 2.) /. 2.),
                     },
                   )}
                   accessibilityIgnoresInvertColors=true
                 />
               | None =>
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Array([
                     RescriptUi.flex1,
                     RescriptUi.alignCenter,
@@ -194,20 +192,20 @@ let \"ThemedQrCard" = React.component((
                   ])}
                 >
                   <Logo allowVariants=false width={40.} fill=variant.qrPrimary />
-                </Bindings.NativeView>
+                </NativeView>
               }}
-            </Bindings.NativeView>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
+            </NativeView>
+          </NativeView>
+        </NativeView>
         <RescriptUi.EllipsizedText
           style={Style.Array([
             RescriptUi.fontMedium,
             RescriptUi.textMd,
             Style.Object(
               dict{
-                "color": Bindings.JsValue.toUnknown(variant.handleColor),
-                "paddingTop": Bindings.JsValue.toUnknown(12.),
-                "paddingBottom": Bindings.JsValue.toUnknown(2.),
+                "color": JsValue.toUnknown(variant.handleColor),
+                "paddingTop": JsValue.toUnknown(12.),
+                "paddingBottom": JsValue.toUnknown(2.),
               },
             ),
           ])}
@@ -216,7 +214,7 @@ let \"ThemedQrCard" = React.component((
         >
           {React.string(`@${handle}`)}
         </RescriptUi.EllipsizedText>
-      </Bindings.ExpoLinearGradient>
-    </Bindings.NativeView>
+      </ExpoLinearGradient>
+    </NativeView>
   </LazyViewShot>
 })

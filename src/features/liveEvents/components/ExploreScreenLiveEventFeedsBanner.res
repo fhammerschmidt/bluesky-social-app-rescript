@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let \"ExploreScreenLiveEventFeedsBanner" = React.component((
   _props: SettingsScreenUi.emptyProps,
@@ -7,7 +7,7 @@ let \"ExploreScreenLiveEventFeedsBanner" = React.component((
   let events = LiveEventContext.useLiveEvents()
   events.feeds
   ->Array.map(feed =>
-    <Bindings.NativeView
+    <NativeView
       key=feed.id
       style={Style.Array([
         RescriptUi.pLg,
@@ -16,7 +16,7 @@ let \"ExploreScreenLiveEventFeedsBanner" = React.component((
       ])}
     >
       <LiveEventFeedCardWide feed metricContext=#explore />
-    </Bindings.NativeView>
+    </NativeView>
   )
   ->React.array
 })

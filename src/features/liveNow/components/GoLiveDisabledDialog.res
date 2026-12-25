@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {control: BadgeUi.dialogControl, status: LiveDialogUi.appealStatus}
@@ -6,10 +6,10 @@ type props = {control: BadgeUi.dialogControl, status: LiveDialogUi.appealStatus}
 let dialogInner = (props: props) => {
   let {translate: l} = Lingui.useLingui()
   let client = LiveDialogUi.useFirstPartyProxyClient()
-  let (details, setDetails) = Bindings.ReactState.useStringState("")
-  let {mutate, isPending} = Bindings.ReactQuery.useAsyncAction({
+  let (details, setDetails) = ReactState.useStringState("")
+  let {mutate, isPending} = ReactQuery.useAsyncAction({
     mutationFn: async () => {
-      if !Bindings.JsValue.isTruthy(client->LiveDialogUi.clientDid) {
+      if !JsValue.isTruthy(client->LiveDialogUi.clientDid) {
         JsError.throwWithMessage("Not logged in")
       }
       let uri = switch props.status.uri {
@@ -46,12 +46,10 @@ let dialogInner = (props: props) => {
   let onSubmit = React.useCallback1(() => mutate(), [mutate])
   <BadgeUi.DialogScrollableInner
     label={l(Lingui.msgTag`Appeal livestream suspension`)}
-    style={Style.Array([
-      RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.)})),
-    ])}
+    style={Style.Array([RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400.)}))])}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
+    <NativeView style={Style.Array([RescriptUi.gapLg])}>
+      <NativeView style={Style.Array([RescriptUi.gapMd])}>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.flex1,
@@ -71,8 +69,8 @@ let dialogInner = (props: props) => {
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}>
           {Lingui.trans(Lingui.msgTag`This appeal will be sent to Bluesky's moderation service.`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapMd])}>
         <DmStatusUi.DialogInput
           label={l(Lingui.msgTag`Text input field`)}
           placeholder={l(
@@ -98,8 +96,8 @@ let dialogInner = (props: props) => {
             ? <LanguagePickerUi.ButtonIcon icon=SettingsUtilityUi.loaderIcon />
             : React.null}
         </LiveDialogUi.AppealButton>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
     {React.jsx(AfterReportUi.Close.make, dict{})}
   </BadgeUi.DialogScrollableInner>
 }

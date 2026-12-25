@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let hour = 60. *. 60. *. 1000.
 // Keeps fixture end times clear of the countdown's rounding down.
@@ -163,7 +163,7 @@ module State = {
   let make = React.component(({name, description, poll, ?onVote, ?children}: props) => {
     let t = RescriptUi.useTheme()
     let onVote = onVote->Option.getOr(_ => ())
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.gapMd,
         RescriptUi.pLg,
@@ -172,15 +172,15 @@ module State = {
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+      <NativeView style={Style.Array([RescriptUi.gapXs])}>
         <H3>{React.string(name)}</H3>
         <RescriptUi.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
           {React.string(description)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <PollCard poll onVote onClosePoll={() => ()} />
-      {children->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativeView>
+      {children->Option.getOr(ReactElements.undefined)}
+    </NativeView>
   })
 }
 
@@ -189,7 +189,7 @@ module ThemeState = {
 
   let make = React.component(({theme}: props) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.gapMd,
         RescriptUi.pLg,
@@ -198,17 +198,17 @@ module ThemeState = {
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+      <NativeView style={Style.Array([RescriptUi.gapXs])}>
         <H3>{React.string(`Theme: ${theme}`)}</H3>
         <RescriptUi.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
           {React.string("Before vote, then for a viewer who voted for “Dogs”.")}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <PollCard poll={makePoll({theme: theme})} onVote={_ => ()} />
       <PollCard
         poll={makePoll({theme, viewer: {isCreator: false, votedOption: 1.}})} onVote={_ => ()}
       />
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -256,7 +256,7 @@ let \"PollCardStorybook" = React.component((_props: SettingsScreenUi.emptyProps)
       endsAt: fromNow(60. *. 1000.),
     })
   )
-  <Bindings.NativeView style={Style.Array([RescriptUi.gapXl])}>
+  <NativeView style={Style.Array([RescriptUi.gapXl])}>
     {states
     ->Array.map(state =>
       <State key=state.name name=state.name description=state.description poll=state.poll />
@@ -276,5 +276,5 @@ let \"PollCardStorybook" = React.component((_props: SettingsScreenUi.emptyProps)
       description="Starts as “Less than an hour left” and switches to the final results within a minute of the poll ending, without a refresh."
       poll=endingSoon
     />
-  </Bindings.NativeView>
+  </NativeView>
 })

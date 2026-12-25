@@ -1,13 +1,13 @@
 module Types = LiveStatusUpsertTypes
 module Client = RescriptAtproto.Client
-module Value = Bindings.JsValue
+module Value = JsValue
 module Lingui = Bindings.Lingui
 
 let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, createdAt) => {
   let ax = PostUi.useAnalytics()
   let {?currentAccount} = BadgeUi.useSession()
   let pdsClient = Types.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let control = LiveViewerUi.useDialogContext()
   let l = Lingui.useLingui().translate
   let image = () =>
@@ -75,7 +75,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
           pdsClient,
           Types.getRecord,
           {repo, collection, rkey: "self"},
-        )->Bindings.JsPromise.catchToOption(_ => ())
+        )->JsPromise.catchToOption(_ => ())
         let swapRecord = switch existing {
         | Some(existing) if Value.isTruthy(existing) =>
           switch existing.cid {
@@ -103,7 +103,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
       }
     },
   )
-  Bindings.ReactQuery.useSuccessErrorMutation({
+  ReactQuery.useSuccessErrorMutation({
     mutationFn,
     onError: Some(error => logError("Failed to upsert live status", error)),
     onSuccess: ({Types.record: record, image}, _) => {
@@ -116,9 +116,9 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
         switch currentAccount {
         | Some(account) if Value.isTruthy(account) =>
           let expiresAt = Date.fromString(record.createdAt)
-          Bindings.JsDate.setMinutesFloat(
+          JsDate.setMinutesFloat(
             expiresAt,
-            Bindings.JsDate.getMinutesFloat(expiresAt) + record.durationMinutes,
+            JsDate.getMinutesFloat(expiresAt) + record.durationMinutes,
           )
           let expiresAt = RescriptAtproto.Syntax.toDatetimeString(expiresAt)
           let embed: option<Types.embedView> = switch (record.embed, image) {
