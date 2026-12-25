@@ -115,7 +115,7 @@ jest.mock('#/screens/ModerationInbox/Notice', () => ({
 jest.mock('#/screens/ModerationInbox/Report', () => ({
   ModerationInboxReportDetailsScreen: () => null,
 }))
-jest.mock('#/screens/ModerationInbox/Settings', () => ({
+jest.mock('#/screens/ModerationInbox/ModerationInboxSettings', () => ({
   ModerationInboxSettingsScreen: () => null,
 }))
 
