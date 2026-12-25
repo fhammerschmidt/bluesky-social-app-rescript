@@ -310,3 +310,50 @@ describe('usePointerHandlers (web)', () => {
     expect(onSettle).toHaveBeenCalledTimes(1)
   })
 })
+
+it('retains the cancel handle across render and reset', () => {
+  const {result, rerender} = setup()
+  const cancel = result.current
+  rerender({itemCount: 3, resetKey: 'next'})
+  expect(result.current).toBe(cancel)
+})
+
+it('preserves optional DOM method getter reads and actual receivers', () => {
+  setup()
+  const calls: string[] = []
+  Object.defineProperty(image, 'closest', {
+    get() {
+      calls.push('closest')
+      return function (this: FakeElement, selector: string) {
+        expect(this).toBe(image)
+        expect(selector).toBe('img, a')
+        return image
+      }
+    },
+  })
+  expect(
+    scroller.dispatch('dragstart', {target: image}).preventDefault,
+  ).toHaveBeenCalled()
+  dom.document.activeElement = button
+  Object.defineProperty(button, 'blur', {
+    get() {
+      calls.push('blur')
+      return function (this: FakeElement) {
+        expect(this).toBe(button)
+      }
+    },
+  })
+  Object.defineProperty(dom.window, 'getSelection', {
+    get() {
+      calls.push('getSelection')
+      return function (this: typeof dom.window) {
+        expect(this).toBe(dom.window)
+        return dom.selection
+      }
+    },
+  })
+  mouseDown(text)
+  drag(150)
+  expect(calls).toEqual(['closest', 'blur', 'getSelection'])
+  expect(dom.selection.removeAllRanges).toHaveBeenCalledTimes(1)
+})

@@ -62,3 +62,72 @@ external addWheelListener: (node, @as("wheel") _, wheelEvent => unit, passive) =
 @send
 external removeWheelListener: (node, @as("wheel") _, wheelEvent => unit) => unit =
   "removeEventListener"
+
+type cssStyle
+@get external style: node => cssStyle = "style"
+@set external setCursor: (cssStyle, string) => unit = "cursor"
+@set external setUserSelect: (cssStyle, string) => unit = "userSelect"
+@set external setTransform: (cssStyle, string) => unit = "transform"
+
+type mouseEvent = {
+  button: float,
+  defaultPrevented: bool,
+  target: Nullable.t<unknown>,
+  pageX: float,
+  timeStamp: float,
+}
+
+@send external preventMouseDefault: mouseEvent => unit = "preventDefault"
+@send external stopMousePropagation: mouseEvent => unit = "stopPropagation"
+@send external preventWheelDefault: wheelEvent => unit = "preventDefault"
+type closest = string => Nullable.t<node>
+@get @return(nullable) external closestValue: unknown => option<closest> = "closest"
+
+@val @scope("Reflect")
+external applyClosest: (closest, unknown, array<string>) => Nullable.t<node> = "apply"
+
+type blur = unit => unit
+@get @return(nullable) external blurValue: node => option<blur> = "blur"
+@val @scope("Reflect") external applyBlur: (blur, node, array<unknown>) => unit = "apply"
+type selection
+type windowObject
+type getSelection = unit => Nullable.t<selection>
+@val external globalWindow: windowObject = "window"
+
+@get @return(nullable)
+external selectionValue: windowObject => option<getSelection> = "getSelection"
+
+@val @scope("Reflect")
+external applySelection: (getSelection, windowObject, array<unknown>) => Nullable.t<selection> =
+  "apply"
+
+@send external removeAllRanges: selection => unit = "removeAllRanges"
+
+type mouseType = [#mousedown | #dragstart]
+type clickOnce = {once: bool, capture: bool}
+type capture = {capture: bool}
+@send external addMouseListener: (node, mouseType, mouseEvent => unit) => unit = "addEventListener"
+
+@send
+external removeMouseListener: (node, mouseType, mouseEvent => unit) => unit = "removeEventListener"
+
+@send
+external addClickListener: (node, @as("click") _, mouseEvent => unit, clickOnce) => unit =
+  "addEventListener"
+
+@send
+external removeClickListener: (node, @as("click") _, mouseEvent => unit, capture) => unit =
+  "removeEventListener"
+
+@val @scope("window")
+external addWindowMouseMove: (@as("mousemove") _, mouseEvent => unit) => unit = "addEventListener"
+
+@val @scope("window")
+external removeWindowMouseMove: (@as("mousemove") _, mouseEvent => unit) => unit =
+  "removeEventListener"
+
+@val @scope("window")
+external addWindowMouseUp: (@as("mouseup") _, unit => unit) => unit = "addEventListener"
+
+@val @scope("window")
+external removeWindowMouseUp: (@as("mouseup") _, unit => unit) => unit = "removeEventListener"
