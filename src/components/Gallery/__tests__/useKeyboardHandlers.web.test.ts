@@ -176,3 +176,10 @@ describe('useKeyboardHandlers (web)', () => {
     expect(onSettle.mock.calls).toEqual([[2]])
   })
 })
+
+it('retains the cancellation callback across render and reset', () => {
+  const {result, rerender} = setup()
+  const cancel = result.current
+  rerender({itemCount: 3, resetKey: 'next'})
+  expect(result.current).toBe(cancel)
+})

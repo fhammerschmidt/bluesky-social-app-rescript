@@ -17,3 +17,5 @@ external toUnknown: 'a => unknown = "%identity"
 
 @val @scope("String") external fromCharCode: int => string = "fromCharCode"
 @val external base64EncodeBinary: string => string = "btoa"
+
+@val @scope("Number") external isInteger: float => bool = "isInteger"

@@ -1,11 +1,11 @@
-import {ITEM_GAP} from '#/components/Gallery/const'
+import {ITEM_GAP} from '#/components/Gallery/galleryOffsets'
 import {
   getIndexForOffset,
   getMaxOffset,
   getOffsetForIndex,
   getRevealOffset,
   getTotalWidth,
-} from '#/components/Gallery/utils'
+} from '#/components/Gallery/galleryOffsets'
 
 function widths(...ws: number[]) {
   return new Map(ws.map((w, i) => [i, w]))
@@ -149,4 +149,32 @@ describe('getRevealOffset', () => {
     expect(getRevealOffset({...args, viewportWidth: 300})).toBe(108)
     expect(getRevealOffset({...args, viewportWidth: 500})).toBe(0)
   })
+})
+
+test('native fractional map indices and nullish values preserve number behavior', () => {
+  const map = new Map<number, number>([
+    [0, 0.25],
+    [1, -0],
+    [2, null as unknown as number],
+  ])
+  expect(getOffsetForIndex(map, 1.5)).toBe(16.25)
+  expect(getTotalWidth(map, 3)).toBe(16.25)
+  expect(
+    getRevealOffset({
+      itemWidths: map,
+      itemCount: 3,
+      index: NaN,
+      viewportWidth: 10,
+      currentOffset: -0,
+    }),
+  ).toBe(-0)
+  expect(
+    getRevealOffset({
+      itemWidths: map,
+      itemCount: 3,
+      index: 1.5,
+      viewportWidth: 10,
+      currentOffset: 3.75,
+    }),
+  ).toBe(3.75)
 })
