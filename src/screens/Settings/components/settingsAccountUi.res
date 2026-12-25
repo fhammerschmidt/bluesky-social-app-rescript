@@ -47,11 +47,6 @@ module BirthDateSettingsDialog = {
   external make: React.component<controlProps> = "BirthDateSettingsDialog"
 }
 
-module ChangeHandleDialog = {
-  @module("#/screens/Settings/components/ChangeHandleDialog")
-  external make: React.component<controlProps> = "ChangeHandleDialog"
-}
-
 module ChangePasswordDialog = {
   @module("#/screens/Settings/components/ChangePasswordDialog")
   external make: React.component<controlProps> = "ChangePasswordDialog"

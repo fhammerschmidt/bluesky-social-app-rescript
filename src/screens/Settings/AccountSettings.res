@@ -204,7 +204,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
     <SettingsAccountUi.BirthDateSettingsDialog control=birthdayControl />
-    <SettingsAccountUi.ChangeHandleDialog control=changeHandleControl />
+    <ChangeHandleDialog control=changeHandleControl />
     <SettingsAccountUi.ChangePasswordDialog control=changePasswordControl />
     <SettingsAccountUi.ExportCarDialog control=exportCarControl />
     <SettingsAccountUi.DeactivateAccountDialog control=deactivateAccountControl />

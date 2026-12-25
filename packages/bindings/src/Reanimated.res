@@ -596,3 +596,18 @@ module NativeExitView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@module("react-native-reanimated") external slideInLeft: builderSource = "SlideInLeft"
+@module("react-native-reanimated") external slideOutRight: builderSource = "SlideOutRight"
+
+module NativeAnimatedLayoutView = {
+  type props = {
+    entering: builder,
+    exiting: builder,
+    layout: option<builder>,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
