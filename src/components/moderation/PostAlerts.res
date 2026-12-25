@@ -58,10 +58,12 @@ let \"AdditionalLabels" = React.component(({labels, size, hasPrecedingPills}: ad
       Pills.\"LabelBase",
       {
         label: translate(
-          Lingui.plural(
-            labels->Array.length->Int.toFloat,
-            {one: "# label applied to your post", other: "# labels applied to your post"},
-          ),
+          Lingui.msg({
+            message: Lingui.pluralText(
+              labels->Array.length->Int.toFloat,
+              {one: "# label applied to your post", other: "# labels applied to your post"},
+            ),
+          }),
         ),
         cta: hasPrecedingPills
           ? translate(
@@ -70,10 +72,12 @@ let \"AdditionalLabels" = React.component(({labels, size, hasPrecedingPills}: ad
               }),
             )
           : translate(
-              Lingui.plural(
-                labels->Array.length->Int.toFloat,
-                {one: "# label applied", other: "# labels applied"},
-              ),
+              Lingui.msg({
+                message: Lingui.pluralText(
+                  labels->Array.length->Int.toFloat,
+                  {one: "# label applied", other: "# labels applied"},
+                ),
+              }),
             ),
         size,
         noBg: size === #sm,

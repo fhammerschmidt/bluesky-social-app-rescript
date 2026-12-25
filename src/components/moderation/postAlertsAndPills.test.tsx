@@ -2,10 +2,11 @@ import {type ComponentType, type ReactNode} from 'react'
 import {Text} from 'react-native'
 import {api} from '@bsky/sdk'
 import {LABELS, type ModerationCause, ModerationUI} from '@bsky/sdk/moderation'
-import {i18n} from '@lingui/core'
+import {i18n, setupI18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {act, render, screen} from '@testing-library/react-native'
 
+import {messages as de} from '#/locale/locales/de/messages'
 import * as actualPills from '#/components/Pills'
 import {type app, type com} from '#/lexicons'
 import {PostAlerts} from './PostAlerts'
@@ -313,5 +314,27 @@ describe('alerts', () => {
     expect(buttons()).toEqual(['muted'])
     expect(captured('description').cause).toBe(muted)
     expect(mockCapture).not.toHaveBeenCalledWith('labels', expect.anything())
+  })
+})
+
+describe('independent provider', () => {
+  const Alerts = PostAlerts
+  test('uses the provider plural catalog rather than the global locale', () => {
+    const local = setupI18n({locale: 'de', messages: {de}})
+    const translated = local._.bind(local)
+    const expectedLabel = translated('9WVWJP', {0: 1})
+    const expectedCta = translated('9iYtvw', {0: 1})
+    expect(expectedLabel).not.toBe('1 label applied to your post')
+    render(
+      <I18nProvider i18n={local}>
+        <Alerts
+          post={post([label('unshown')])}
+          modui={new ModerationUI()}
+          view="expanded"
+        />
+      </I18nProvider>,
+    )
+    expect(buttons()).toEqual([expectedLabel])
+    expect(screen.getByText(expectedCta)).toBeTruthy()
   })
 })

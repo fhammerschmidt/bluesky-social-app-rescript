@@ -191,3 +191,8 @@ module ArrayUpdate = {
   @unboxed type update<'a> = Set(array<'a>) | Modify(array<'a> => array<'a>)
   @module("react") external useState: array<'a> => (array<'a>, update<'a> => unit) = "useState"
 }
+
+// For plain non-function data values such as a selected SDK record, preserve
+// React's direct value setter rather than introducing a functional updater.
+@module("react")
+external useOptionalDataState: option<'a> => (option<'a>, option<'a> => unit) = "useState"
