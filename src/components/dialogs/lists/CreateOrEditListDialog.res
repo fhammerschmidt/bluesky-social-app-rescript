@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
 module RichText = Bindings.RichText
@@ -7,7 +7,7 @@ let \"DISPLAY_NAME_MAX_GRAPHEMES" = 64.0
 let \"DESCRIPTION_MAX_GRAPHEMES" = 300.0
 let curatePurpose = "app.bsky.graph.defs#curatelist"
 
-let truthyString = value => value->Option.filter(Bindings.JsValue.isTruthy)
+let truthyString = value => value->Option.filter(JsValue.isTruthy)
 
 let initialString = (existing, initial) =>
   truthyString(existing)->Option.orElse(truthyString(initial))->Option.getOr("")
@@ -67,13 +67,13 @@ module DialogInner = {
       isError: isUpdateListError,
       isPending: isUpdatingList,
     } = ListQueries.useListMetadataMutation()
-    let (imageError, setImageError) = Bindings.ReactState.useStringState("")
-    let (displayNameTooShort, setDisplayNameTooShort) = Bindings.ReactState.useBoolState(false)
+    let (imageError, setImageError) = ReactState.useStringState("")
+    let (displayNameTooShort, setDisplayNameTooShort) = ReactState.useBoolState(false)
     let initialDisplayName = initialString(
       list->Option.map(Graph.listName),
       initialValues->Option.flatMap(values => values.name),
     )
-    let (displayName, setDisplayName) = Bindings.ReactState.useStringState(initialDisplayName)
+    let (displayName, setDisplayName) = ReactState.useStringState(initialDisplayName)
     let listDescription =
       list->Option.flatMap(list => list->Graph.listDescription->Nullable.toOption)
     let inputDescription =
@@ -86,7 +86,7 @@ module DialogInner = {
       let text = listDescription->Option.orElse(inputDescription)->Option.getOr("")
       let facets = list->Option.flatMap(ProfileListMenuUi.descriptionFacets)
       switch facets {
-      | Some(facets) if text != "" && Bindings.JsValue.isTruthy(facets) =>
+      | Some(facets) if text != "" && JsValue.isTruthy(facets) =>
         // Serialize the display form then redetect unresolved facets from a blank state.
         let serialized = RichTextHelpers.richTextToString(
           RichText.make({text, facets: Some(facets)}),
@@ -104,7 +104,7 @@ module DialogInner = {
     | Some(avatar) => Nullable.make(avatar)
     | None => initialValues->Option.map(values => values.avatar)->Option.getOr(Nullable.undefined)
     }
-    let (listAvatar, setListAvatar) = Bindings.ReactState.useNullableStringState(initialAvatar)
+    let (listAvatar, setListAvatar) = ReactState.useNullableStringState(initialAvatar)
     let (newListAvatar, setNewListAvatar) = SelectDialogImage.useImageState()
     let hasInitialValuesForCreate = list->Option.isNone && initialValues->Option.isSome
     let dirty =
@@ -181,7 +181,7 @@ module DialogInner = {
         </ProfileEditFormUi.ButtonText>
       </ProfileEditFormUi.Button>
     , (onPressCancel, l))
-    let saveButton = Bindings.ReactState.useCallback8(() =>
+    let saveButton = ReactState.useCallback8(() =>
       <ProfileEditFormUi.SaveButton
         label={l(Lingui.msgTag`Save`)}
         onPress=onPressSave
@@ -206,7 +206,7 @@ module DialogInner = {
         </ProfileEditFormUi.ButtonText>
         {isCreatingList || isUpdatingList
           ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </ProfileEditFormUi.SaveButton>
     , (
       l,
@@ -245,13 +245,13 @@ module DialogInner = {
       RescriptUi.textSm,
       RescriptUi.mtXs,
       RescriptUi.fontBold,
-      Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette->RescriptUi.negative400)}),
+      Style.Object(dict{"color": JsValue.toUnknown(t.palette->RescriptUi.negative400)}),
     ])
     <CreateOrEditListUi.ScrollableInner
       label=title
       style={Style.Array([
         RescriptUi.overflowHidden,
-        RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(500)})),
+        RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(500)})),
       ])}
       contentContainerStyle={Style.Array([RescriptUi.px0, RescriptUi.pt0])}
       header={<ProfileEditFormUi.Header renderLeft=cancelButton renderRight=saveButton>
@@ -260,27 +260,25 @@ module DialogInner = {
     >
       {isUpdateListError
         ? <ProfileEditFormUi.ErrorMessage message={ProfileListUi.cleanError(updateListError)} />
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       {isCreateListError
         ? <ProfileEditFormUi.ErrorMessage message={ProfileListUi.cleanError(createListError)} />
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       {imageError != ""
         ? <ProfileEditFormUi.ErrorMessage message=imageError />
-        : Bindings.ReactElements.falseNode}
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.ptXl, RescriptUi.pxXl, RescriptUi.gapXl])}
-      >
-        <Bindings.NativeView>
+        : ReactElements.falseNode}
+      <NativeView style={Style.Array([RescriptUi.ptXl, RescriptUi.pxXl, RescriptUi.gapXl])}>
+        <NativeView>
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msgTag`List avatar`)}
           </ProfileLinkDialogUi.LabelText>
-          <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
+          <NativeView style={Style.Array([RescriptUi.alignStart])}>
             <CreateOrEditListUi.EditableAvatar
               size=80.0 avatar=listAvatar onSelectNewAvatar kind=#list
             />
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-        <Bindings.NativeView>
+          </NativeView>
+        </NativeView>
+        <NativeView>
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msgTag`List name`)}
           </ProfileLinkDialogUi.LabelText>
@@ -301,9 +299,9 @@ module DialogInner = {
                   ? Lingui.trans(Lingui.msgTag`List must have a name.`)
                   : React.null}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-        <Bindings.NativeView>
+            : ReactElements.falseNode}
+        </NativeView>
+        <NativeView>
           <ProfileLinkDialogUi.LabelText>
             {Lingui.trans(Lingui.msgTag`List description`)}
           </ProfileLinkDialogUi.LabelText>
@@ -321,9 +319,9 @@ module DialogInner = {
             ? <RescriptUi.Text style={errorStyle()}>
                 {descriptionWarning(\"DESCRIPTION_MAX_GRAPHEMES")}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+            : ReactElements.falseNode}
+        </NativeView>
+      </NativeView>
     </CreateOrEditListUi.ScrollableInner>
   }
 }
@@ -338,15 +336,15 @@ let make = (
 ) => {
   let l = Lingui.useLingui().translate
   let cancelControl = BadgeUi.useDialogControl()
-  let (dirty, setDirty) = Bindings.ReactState.useBoolState(false)
+  let (dirty, setDirty) = ReactState.useBoolState(false)
   React.useEffect1(() => {
     if AvatarReadOnlyUi.isWeb && dirty {
-      let abortController = Bindings.Abort.make()
-      Bindings.BrowserBeforeUnload.addEventListener(
-        evt => evt->Bindings.BrowserBeforeUnload.preventDefault,
-        {signal: abortController->Bindings.Abort.signal},
+      let abortController = Abort.make()
+      BrowserBeforeUnload.addEventListener(
+        evt => evt->BrowserBeforeUnload.preventDefault,
+        {signal: abortController->Abort.signal},
       )
-      Some(() => abortController->Bindings.Abort.abort)
+      Some(() => abortController->Abort.abort)
     } else {
       None
     }

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Graph = RescriptAtproto.Graph
 module Client = RescriptAtproto.Client
 

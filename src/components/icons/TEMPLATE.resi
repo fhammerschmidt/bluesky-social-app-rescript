@@ -1,4 +1,4 @@
-type iconProps = Bindings.NativeSvg.props
+type iconProps = NativeSvg.props
 type icon = React.component<iconProps>
 
 type singlePath = {

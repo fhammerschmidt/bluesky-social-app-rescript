@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type item<'a> = {item: 'a, index: int}
 
@@ -65,8 +65,7 @@ external refreshList: (unit => promise<unknown>, bool => unit, string) => promis
 @module("#/components/listNativeActions")
 external loadNextPage: (unit => promise<unknown>, bool, string) => promise<unit> = "loadNextPage"
 
-let combinedError = (resolveError, error) =>
-  Bindings.JsValue.isTruthy(resolveError) ? resolveError : error
+let combinedError = (resolveError, error) => JsValue.isTruthy(resolveError) ? resolveError : error
 
 let flattenPages = (data, items) =>
   switch data {

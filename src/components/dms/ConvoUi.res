@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
 
 type blockInfo = {

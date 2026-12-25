@@ -1,4 +1,4 @@
-module Browser = Bindings.BrowserNavigation
+module Browser = BrowserNavigation
 module JsValue = Bindings.JsValue
 @module("#/env") external isWebSafari: bool = "IS_WEB_SAFARI"
 
@@ -15,9 +15,7 @@ let whichByDistance = (itemWidths, currentIndex, distance, direction, itemCount)
   let remaining = ref(distance)
   let i = ref(currentIndex)
   while remaining.contents > 0. && i.contents >= 0. && i.contents < itemCount {
-    let w =
-      Bindings.JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) +
-        GalleryOffsets.\"ITEM_GAP"
+    let w = JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) + GalleryOffsets.\"ITEM_GAP"
     if remaining.contents > w {
       remaining := remaining.contents - w
       i := i.contents - direction
@@ -197,7 +195,7 @@ let usePointerHandlers = (
               }
               el->Browser.addClickListener(suppressClick, {once: true, capture: true})
               // Do not swallow a later real click if release happened elsewhere.
-              Bindings.Timer.setTimeout(
+              Timer.setTimeout(
                 () => el->Browser.removeClickListener(suppressClick, {capture: true}),
                 0.,
               )->ignore

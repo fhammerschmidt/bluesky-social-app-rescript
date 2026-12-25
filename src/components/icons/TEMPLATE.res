@@ -1,6 +1,5 @@
-module Svg = Bindings.NativeSvg
-module JsValue = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module Svg = NativeSvg
+module Style = NativeStyle
 
 type iconProps = Svg.props
 type icon = React.component<iconProps>

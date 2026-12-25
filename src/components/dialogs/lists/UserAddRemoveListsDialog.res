@@ -1,30 +1,30 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 module Empty = {
   @react.component
   let make = () => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.gap2xl,
         RescriptUi.platform({
-          web: Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(100)}),
-          native: Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(64)}),
+          web: Style.Object(dict{"paddingTop": JsValue.toUnknown(100)}),
+          native: Style.Object(dict{"paddingTop": JsValue.toUnknown(64)}),
         }),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignCenter])}>
+      <NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignCenter])}>
         {React.jsx(
           SvgIconBulletList.\"BulletList_Stroke2_Corner0_Rounded",
           dict{
-            "size": Bindings.JsValue.toUnknown("xl"),
-            "style": Bindings.JsValue.toUnknown(
+            "size": JsValue.toUnknown("xl"),
+            "style": JsValue.toUnknown(
               Style.Object(
                 dict{
-                  "color": Bindings.JsValue.toUnknown(
+                  "color": JsValue.toUnknown(
                     t.atoms.border_contrast_medium->MessageItemUi.borderColor,
                   ),
                 },
@@ -35,8 +35,8 @@ module Empty = {
         <RescriptUi.Text style={Style.Array([RescriptUi.textCenter])}>
           {Lingui.trans(Lingui.msgTag`You have no lists.`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   }
 }
 
@@ -50,10 +50,10 @@ module ListItem = {
   ) => {
     let l = Lingui.useLingui().translate
     let t = RescriptUi.useTheme()
-    let queryClient = Bindings.ReactQuery.useQueryClient()
+    let queryClient = ReactQuery.useQueryClient()
     let {currentAccount} = StarterPackCardUi.useSession()
     let {list, listItem} = listWithMembership
-    let isMember = Bindings.JsValue.isTruthy(listItem)
+    let isMember = JsValue.isTruthy(listItem)
     let {
       mutate: addMembership,
       isPending: isPendingAdd,
@@ -76,7 +76,7 @@ module ListItem = {
           })
         },
         onError: err => {
-          let err = Bindings.JsValue.toUnknown(err)
+          let err = JsValue.toUnknown(err)
           if !GroupChatJoinUi.isNetworkError(err) {
             StepSuggestedAccounts.logError("Failed to add to list", {safeMessage: err})
           }
@@ -102,7 +102,7 @@ module ListItem = {
           })
         },
         onError: err => {
-          let err = Bindings.JsValue.toUnknown(err)
+          let err = JsValue.toUnknown(err)
           if !GroupChatJoinUi.isNetworkError(err) {
             StepSuggestedAccounts.logError("Failed to remove from list", {safeMessage: err})
           }
@@ -120,7 +120,7 @@ module ListItem = {
           addMembership({listUri: list->Graph.listUri, actorDid: profile->Profile.did})
         } else {
           switch listItem {
-          | Nullable.Value(listItem) if listItem->Graph.listItemUri->Bindings.JsValue.isTruthy =>
+          | Nullable.Value(listItem) if listItem->Graph.listItemUri->JsValue.isTruthy =>
             removeMembership({
               listUri: list->Graph.listUri,
               actorDid: profile->Profile.did,
@@ -136,7 +136,7 @@ module ListItem = {
     | Nullable.Value(account) => creator->Graph.creatorDid == account.did
     | _ => false
     }
-    <Bindings.NativeView
+    <NativeView
       testID={"toggleBtn-" ++ Graph.listName(list)}
       style={Style.Array([
         RescriptUi.flexRow,
@@ -146,7 +146,7 @@ module ListItem = {
       ])}
     >
       <UserAddRemoveListsUi.Avatar size=40.0 avatar={list->Graph.listAvatar} kind=#list />
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+      <NativeView style={Style.Array([RescriptUi.flex1])}>
         <RescriptUi.Text
           style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold, RescriptUi.leadingSnug])}
           numberOfLines=1.0
@@ -171,7 +171,7 @@ module ListItem = {
                       )}`,
                     )
               )
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
           {list->Graph.listPurpose == "app.bsky.graph.defs#modlist"
             ? (
                 isCreator
@@ -182,9 +182,9 @@ module ListItem = {
                       )}`,
                     )
               )
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <UserAddRemoveListsUi.MembershipButton
         testID={"user-" ++ Profile.handle(profile) ++ "-addBtn"}
         label={isMember ? l(Lingui.msgTag`Remove`) : l(Lingui.msgTag`Add`)}
@@ -195,12 +195,12 @@ module ListItem = {
       >
         {isPending
           ? <ListAddRemoveUsersDialog.LoaderIcon icon=ListAddRemoveUsersDialog.loader />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <BadgeUi.ButtonText>
           {isMember ? Lingui.trans(Lingui.msgTag`Remove`) : Lingui.trans(Lingui.msgTag`Add`)}
         </BadgeUi.ButtonText>
       </UserAddRemoveListsUi.MembershipButton>
-    </Bindings.NativeView>
+    </NativeView>
   }
 }
 
@@ -247,7 +247,7 @@ module ListsContent = {
       }
     let onClose = () => control->BadgeUi.close
     let listHeader =
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.justifyBetween,
           RescriptUi.alignCenter,
@@ -280,11 +280,11 @@ module ListsContent = {
           color=#secondary
           size=#small
           shape=#round
-          style={Style.Object(dict{"margin": Bindings.JsValue.toUnknown(-8)})}
+          style={Style.Object(dict{"margin": JsValue.toUnknown(-8)})}
         >
           <LanguagePickerUi.ButtonIcon icon=SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded" />
         </UserAddRemoveListsUi.CloseButton>
-      </Bindings.NativeView>
+      </NativeView>
     let renderList = (items, renderItem, keyExtractor) =>
       <UserAddRemoveListsUi.FlatList
         data=items
@@ -296,12 +296,12 @@ module ListsContent = {
         listHeader
         listFooter={isFetchingNextPage
           ? Some(
-              <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.pyLg])}>
+              <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.pyLg])}>
                 <UserAddRemoveListsUi.Loader size=#lg />
-              </Bindings.NativeView>,
+              </NativeView>,
             )
           : None}
-        listEmpty={!isLoading && Bindings.JsValue.isTruthy(data) ? Some(<Empty />) : None}
+        listEmpty={!isLoading && JsValue.isTruthy(data) ? Some(<Empty />) : None}
         webInnerContentContainerStyle={Style.Array([DraftUi.py0])}
         style={RescriptUi.platform({
           web: Style.Array([RescriptUi.px2xl, RescriptUi.pbMd]),
@@ -312,9 +312,9 @@ module ListsContent = {
       renderList(
         [({}: loadingItem)],
         _ =>
-          <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, DraftUi.py2xl])}>
+          <NativeView style={Style.Array([RescriptUi.alignCenter, DraftUi.py2xl])}>
             <UserAddRemoveListsUi.Loader size=#xl />
-          </Bindings.NativeView>,
+          </NativeView>,
         _ => "lists_dialog_loader",
       )
     } else {

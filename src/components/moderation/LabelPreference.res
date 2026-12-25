@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type preference = UseLabelBehaviorDescription.preference
 type childProps = {children?: React.element}
@@ -86,7 +84,7 @@ let optimistic = variables =>
 
 module Outer = {
   let make = React.component((props: childProps) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.gapSm,
@@ -96,8 +94,8 @@ module Outer = {
         RescriptUi.flexWrap,
       ])}
     >
-      {props.children->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativeView>
+      {props.children->Option.getOr(ReactElements.undefined)}
+    </NativeView>
   )
 }
 
@@ -107,7 +105,7 @@ module Content = {
   let make = React.component(({name, description, ?children}: contentProps) => {
     let t = RescriptUi.useTheme()
     let {gtPhone} = ModerationDialogUi.useBreakpoints()
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.flex1])}>
+    <NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.flex1])}>
       <RescriptUi.Text
         emoji=true
         style={Style.Array([
@@ -123,8 +121,8 @@ module Content = {
       >
         {React.string(description)}
       </RescriptUi.Text>
-      {children->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativeView>
+      {children->Option.getOr(ReactElements.undefined)}
+    </NativeView>
   })
 }
 
@@ -137,7 +135,7 @@ let renderButton = (name, label) =>
       <ToggleText>{React.string(label)}</ToggleText>
     </ToggleButton>
   | Some(value) => React.string(value)
-  | None => Bindings.ReactElements.undefined
+  | None => ReactElements.undefined
   }
 
 module Buttons = {
@@ -145,7 +143,7 @@ module Buttons = {
     {name, values, onChange, ?ignoreLabel, ?warnLabel, ?hideLabel, ?disabled}: buttonsProps,
   ) => {
     let {translate: l} = Lingui.useLingui()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Style.Object(dict{"minHeight": JsValue.toUnknown(35)}),
         RescriptUi.wFull,
@@ -163,7 +161,7 @@ module Buttons = {
         {renderButton(#warn, warnLabel)}
         {renderButton(#hide, hideLabel)}
       </ToggleGroup>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -177,7 +175,7 @@ let \"GlobalLabelPreference" = React.component(({labelDefinition, ?disabled}: gl
   let savedPref = prefFor(preferences, identifier)
   let pref = optimistic(variables)->Option.orElse(savedPref)->Option.getOr(#warn)
   let allLabelStrings = UseGlobalLabelStrings.useGlobalLabelStrings()
-  let labelStrings = if Bindings.JsObject.hasProperty(allLabelStrings, identifier) {
+  let labelStrings = if JsObject.hasProperty(allLabelStrings, identifier) {
     globalStringsAt(allLabelStrings, identifier)
   } else {
     {name: identifier, description: `Labeled "${identifier}"`}
@@ -250,7 +248,7 @@ let \"LabelerLabelPreference" = React.component((
   <Outer>
     <Content name={labelStrings.name} description={labelStrings.description}>
       {cantConfigure
-        ? <Bindings.NativeView
+        ? <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.gapXs,
@@ -289,13 +287,13 @@ let \"LabelerLabelPreference" = React.component((
                 )
                 : React.null}
             </RescriptUi.Text>
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
+          </NativeView>
+        : ReactElements.falseNode}
     </Content>
     {showConfig
       ? <>
           {cantConfigure
-            ? <Bindings.NativeView
+            ? <NativeView
                 style={Style.Array([
                   Style.Object(dict{"minHeight": JsValue.toUnknown(35)}),
                   RescriptUi.pxMd,
@@ -315,7 +313,7 @@ let \"LabelerLabelPreference" = React.component((
                 >
                   {React.string(currentPrefLabel)}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
+              </NativeView>
             : <Buttons
                 name={String.toLowerCase(labelStrings.name)}
                 values={[pref :> string]}
@@ -326,6 +324,6 @@ let \"LabelerLabelPreference" = React.component((
                 hideLabel
               />}
         </>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </Outer>
 })

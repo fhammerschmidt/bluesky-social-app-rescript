@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
-module Animated = Bindings.Reanimated
-module Gesture = Bindings.GestureHandler
+module Style = NativeStyle
+module Animated = Reanimated
+module Gesture = GestureHandler
 
 type props<'item> = {
   data: array<'item>,
@@ -69,13 +69,13 @@ let \"SortableItem" = React.component((
     @directive("'worklet'") (startSlot, newSlot) => {
       if newSlot != startSlot {
         let cur = Animated.get(state)
-        let sorted = Bindings.JsArray.newSparse(itemCount)
+        let sorted = JsArray.newSparse(itemCount)
         for key of Dict.keysToArray(cur.slots)->Array.asIterable {
-          Bindings.JsArray.setAtNumber(sorted, Dict.getUnsafe(cur.slots, key), key)
+          JsArray.setAtNumber(sorted, Dict.getUnsafe(cur.slots, key), key)
         }
-        let movedKey = Bindings.JsArray.getAtNumber(sorted, startSlot)
-        Bindings.JsArray.spliceRemoveAt(sorted, startSlot, 1.)->ignore
-        Bindings.JsArray.spliceInsertAt(sorted, newSlot, 0., movedKey)->ignore
+        let movedKey = JsArray.getAtNumber(sorted, startSlot)
+        JsArray.spliceRemoveAt(sorted, startSlot, 1.)->ignore
+        JsArray.spliceInsertAt(sorted, newSlot, 0., movedKey)->ignore
         let nextSlots = dict{}
         for i in 0 to sorted->Array.length - 1 {
           Dict.set(nextSlots, Array.getUnsafe(sorted, i), Int.toFloat(i))
@@ -178,28 +178,28 @@ let \"SortableItem" = React.component((
       if s.activeKey == itemKey {
         Style.Object(
           dict{
-            "transform": Bindings.JsValue.toUnknown([
+            "transform": JsValue.toUnknown([
               dict{"translateY": s.dragStartSlot * itemHeight + Animated.get(dragY)},
               dict{"scale": spring(1.03, springConfig)},
             ]),
-            "zIndex": Bindings.JsValue.toUnknown(999),
+            "zIndex": JsValue.toUnknown(999),
             ...isIos
               ? dict{
-                  "shadowColor": Bindings.JsValue.toUnknown("#000"),
-                  "shadowOffset": Bindings.JsValue.toUnknown({"width": 0, "height": 1}),
-                  "shadowOpacity": Bindings.JsValue.toUnknown(spring(0.08, springConfig)),
-                  "shadowRadius": Bindings.JsValue.toUnknown(spring(4., springConfig)),
+                  "shadowColor": JsValue.toUnknown("#000"),
+                  "shadowOffset": JsValue.toUnknown({"width": 0, "height": 1}),
+                  "shadowOpacity": JsValue.toUnknown(spring(0.08, springConfig)),
+                  "shadowRadius": JsValue.toUnknown(spring(4., springConfig)),
                 }
-              : dict{"elevation": Bindings.JsValue.toUnknown(spring(3., springConfig))},
+              : dict{"elevation": JsValue.toUnknown(spring(3., springConfig))},
           },
         )
       } else {
         let inactive = isIos
           ? dict{
-              "shadowOpacity": Bindings.JsValue.toUnknown(spring(0., springConfig)),
-              "shadowRadius": Bindings.JsValue.toUnknown(spring(0., springConfig)),
+              "shadowOpacity": JsValue.toUnknown(spring(0., springConfig)),
+              "shadowRadius": JsValue.toUnknown(spring(0., springConfig)),
             }
-          : dict{"elevation": Bindings.JsValue.toUnknown(spring(0., springConfig))}
+          : dict{"elevation": JsValue.toUnknown(spring(0., springConfig))}
         let (translateY, scale) = if s.activeKey != "" {
           isFirstRender->Animated.set(false)
           let currentDragPos = Math.round(
@@ -226,11 +226,8 @@ let \"SortableItem" = React.component((
         }
         Style.Object(
           dict{
-            "transform": Bindings.JsValue.toUnknown([
-              dict{"translateY": translateY},
-              dict{"scale": scale},
-            ]),
-            "zIndex": Bindings.JsValue.toUnknown(0),
+            "transform": JsValue.toUnknown([dict{"translateY": translateY}, dict{"scale": scale}]),
+            "zIndex": JsValue.toUnknown(0),
             ...inactive,
           },
         )
@@ -246,19 +243,17 @@ let \"SortableItem" = React.component((
           RescriptUi.alignCenter,
           RescriptUi.pxSm,
           RescriptUi.pyMd,
-          RescriptUi.web(Style.Object(dict{"cursor": Bindings.JsValue.toUnknown("grab")})),
+          RescriptUi.web(Style.Object(dict{"cursor": JsValue.toUnknown("grab")})),
         ])}
         hitSlop={top: 8., bottom: 8., left: 8., right: 8.}
       >
         {React.jsx(
           SvgIconDotGrid.\"DotGrid2x3_Stroke2_Corner0_Rounded",
           dict{
-            "size": Bindings.JsValue.toUnknown("lg"),
-            "fill": Bindings.JsValue.toUnknown(theme.atoms.text_contrast_medium->RescriptUi.color),
-            "style": Bindings.JsValue.toUnknown(
-              RescriptUi.web(
-                Style.Object(dict{"pointerEvents": Bindings.JsValue.toUnknown("none")}),
-              ),
+            "size": JsValue.toUnknown("lg"),
+            "fill": JsValue.toUnknown(theme.atoms.text_contrast_medium->RescriptUi.color),
+            "style": JsValue.toUnknown(
+              RescriptUi.web(Style.Object(dict{"pointerEvents": JsValue.toUnknown("none")})),
             ),
           },
         )}
@@ -268,11 +263,11 @@ let \"SortableItem" = React.component((
     style={Style.Array([
       Style.Object(
         dict{
-          "position": Bindings.JsValue.toUnknown("absolute"),
-          "top": Bindings.JsValue.toUnknown(0),
-          "left": Bindings.JsValue.toUnknown(0),
-          "right": Bindings.JsValue.toUnknown(0),
-          "height": Bindings.JsValue.toUnknown(itemHeight),
+          "position": JsValue.toUnknown("absolute"),
+          "top": JsValue.toUnknown(0),
+          "left": JsValue.toUnknown(0),
+          "right": JsValue.toUnknown(0),
+          "height": JsValue.toUnknown(itemHeight),
         },
       ),
       animatedStyle,
@@ -402,9 +397,7 @@ let \"SortableList" = React.component((raw: props<'item>) => {
   <Animated.MeasuredListView
     ref=listRef
     style={Style.Array([
-      Style.Object(
-        dict{"height": Bindings.JsValue.toUnknown(Int.toFloat(Array.length(data)) * itemHeight)},
-      ),
+      Style.Object(dict{"height": JsValue.toUnknown(Int.toFloat(Array.length(data)) * itemHeight)}),
       Style.Object(theme.atoms.bg_contrast_25),
     ])}
   >

@@ -1,5 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module U = DmProfilePickerUi
 module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
@@ -22,7 +22,7 @@ let \"UserSearchInput" = ({value, onChangeText, onEscape, inputRef}: props) => {
   let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
   let interacted = hovered || focused
   React.jsxs(
-    Bindings.NativeView.raw,
+    NativeView.raw,
     dict{
       ...GroupChatJoinUi.webProps(
         dict{

@@ -1,10 +1,9 @@
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 
 type props = {
   moderation: Profile.decision,
   profile: Profile.view,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let renderCauses = causes =>
@@ -44,9 +43,9 @@ let \"ProfileHeaderAlerts" = React.component(({moderation, profile, ?style}: pro
           renderCauses(Moderation.informs(modui)),
           switch mutedOnlyReposts {
           | Nullable.Value(true) => React.jsx(Pills.\"MutedOnlyReposts", {size: #lg})
-          | Value(false) => Bindings.ReactElements.falseNode
+          | Value(false) => ReactElements.falseNode
           | Null => React.null
-          | Undefined => Bindings.ReactElements.undefined
+          | Undefined => ReactElements.undefined
           },
         ]),
       },

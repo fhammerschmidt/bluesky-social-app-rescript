@@ -1,5 +1,5 @@
 module Country = InternationalTelephoneCodes
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/locale/helpers") external regionName: (string, string) => string = "regionName"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -12,7 +12,7 @@ type item = {
   code: string,
   label: string,
   unicodeFlag: string,
-  svgFlag: Bindings.ExpoImage.asset,
+  svgFlag: ExpoImage.asset,
 }
 
 module Root = {

@@ -1,7 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module FeedView = RescriptAtproto.FeedView
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
 
 // Named card components mirror the original public API, with JSX-friendly
 // aliases for ReScript callers.
@@ -13,7 +12,7 @@ let createProfileFeedHref = ({feed}: hrefProps) => {
   let uri = RescriptAtproto.AtUri.make(feed->FeedView.uri)
   let creator = feed->FeedView.creator
   let handle = creator->FeedView.creatorHandle
-  let handleOrDid = Bindings.JsValue.isTruthy(handle) ? handle : creator->FeedView.creatorDid
+  let handleOrDid = JsValue.isTruthy(handle) ? handle : creator->FeedView.creatorDid
   `/profile/${handleOrDid}/feed/${uri->RescriptAtproto.AtUri.rkey}`
 }
 
@@ -23,8 +22,8 @@ let createProfileFeedHref = ({feed}: hrefProps) => {
 let \"Link" = React.component(props => {
   let view = linkView(props)
   let children = linkChildren(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["view", "children"])
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let rest = JsObject.omitOwnEnumerable(props, ["view", "children"])
+  let queryClient = ReactQuery.useQueryClient()
   let href = React.useMemo1(() => createProfileFeedHref({feed: view}), [view])
   React.useEffect2(() => {
     FeedSourceInfo.precacheFeedFromGeneratorView(queryClient, view)
@@ -33,9 +32,9 @@ let \"Link" = React.component(props => {
   React.jsx(
     RescriptUi.rawLink,
     dict{
-      "label": Bindings.JsValue.toUnknown(view->FeedView.displayName),
-      "to": Bindings.JsValue.toUnknown(href),
-      "style": Bindings.JsValue.toUnknown([RescriptUi.flexCol]),
+      "label": JsValue.toUnknown(view->FeedView.displayName),
+      "to": JsValue.toUnknown(href),
+      "style": JsValue.toUnknown([RescriptUi.flexCol]),
       ...rest,
       "children": children,
     },
@@ -45,9 +44,7 @@ let \"Link" = React.component(props => {
 type childrenProps = {children: React.element}
 
 let \"Outer" = React.component(({children}: childrenProps) =>
-  <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapSm])}>
-    {children}
-  </Bindings.NativeView>
+  <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapSm])}>{children}</NativeView>
 )
 
 module CardOuter = {
@@ -55,11 +52,9 @@ module CardOuter = {
 }
 
 let \"Header" = React.component(({children}: childrenProps) =>
-  <Bindings.NativeView
-    style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapSm])}
-  >
+  <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapSm])}>
     {children}
-  </Bindings.NativeView>
+  </NativeView>
 )
 
 module CardHeader = {
@@ -86,14 +81,14 @@ type avatarPlaceholderProps = {size?: float}
 let \"AvatarPlaceholder" = React.component(({?size}: avatarPlaceholderProps) => {
   let size = size->Option.getOr(40.0)
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       Style.Object(t.atoms.bg_contrast_25),
       Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(size),
-          "height": Bindings.JsValue.toUnknown(size),
-          "borderRadius": Bindings.JsValue.toUnknown(8),
+          "width": JsValue.toUnknown(size),
+          "height": JsValue.toUnknown(size),
+          "borderRadius": JsValue.toUnknown(8),
         },
       ),
     ])}
@@ -119,17 +114,17 @@ let \"TitleAndByline" = React.component((props: titleProps) => {
       },
     )
   , [t])
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+  <NativeView style={Style.Array([RescriptUi.flex1])}>
     {switch uri {
-    | Some(uri) if Bindings.JsValue.isTruthy(uri) && activeLiveEvents->Set.has(uri) =>
-      <Bindings.NativeView
+    | Some(uri) if JsValue.isTruthy(uri) && activeLiveEvents->Set.has(uri) =>
+      <NativeView
         style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gap2xs])}
       >
         {React.jsx(
           SvgIconLive.\"Live_Stroke2_Corner0_Rounded",
           dict{
-            "size": Bindings.JsValue.toUnknown("xs"),
-            "fill": Bindings.JsValue.toUnknown(liveColor),
+            "size": JsValue.toUnknown("xs"),
+            "fill": JsValue.toUnknown(liveColor),
           },
         )}
         <RescriptUi.Text
@@ -137,12 +132,12 @@ let \"TitleAndByline" = React.component((props: titleProps) => {
             RescriptUi.text2Xs,
             RescriptUi.fontMedium,
             RescriptUi.leadingSnug,
-            Style.Object(dict{"color": Bindings.JsValue.toUnknown(liveColor)}),
+            Style.Object(dict{"color": JsValue.toUnknown(liveColor)}),
           ])}
         >
           {Lingui.trans(Lingui.msg({message: "Happening now"}))}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
     | _ => React.null
     }}
     <RescriptUi.Text
@@ -168,7 +163,7 @@ let \"TitleAndByline" = React.component((props: titleProps) => {
       </RescriptUi.Text>
     | _ => React.null
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module Byline = {
@@ -179,34 +174,34 @@ type titlePlaceholderProps = {creator?: bool}
 
 let \"TitleAndBylinePlaceholder" = React.component(({?creator}: titlePlaceholderProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
-    <Bindings.NativeView
+  <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedXs,
         Style.Object(t.atoms->RescriptUi.bgContrast50),
         Style.Object(
           dict{
-            "width": Bindings.JsValue.toUnknown("60%"),
-            "height": Bindings.JsValue.toUnknown(14),
+            "width": JsValue.toUnknown("60%"),
+            "height": JsValue.toUnknown(14),
           },
         ),
       ])}
     />
     {creator->Option.getOr(false)
-      ? <Bindings.NativeView
+      ? <NativeView
           style={Style.Array([
             RescriptUi.roundedXs,
             Style.Object(t.atoms.bg_contrast_25),
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown("40%"),
-                "height": Bindings.JsValue.toUnknown(10),
+                "width": JsValue.toUnknown("40%"),
+                "height": JsValue.toUnknown(10),
               },
             ),
           ])}
         />
       : React.null}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 @get external description: dict<unknown> => option<string> = "description"
@@ -214,12 +209,12 @@ let \"TitleAndBylinePlaceholder" = React.component(({?creator}: titlePlaceholder
 
 let \"Description" = React.component(props => {
   let description = description(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["description"])
+  let rest = JsObject.omitOwnEnumerable(props, ["description"])
   let rt = React.useMemo1(() =>
     switch description {
-    | Some(description) if Bindings.JsValue.isTruthy(description) =>
-      let rt = Bindings.RichText.makeText({text: description})
-      rt->Bindings.RichText.detectFacetsWithoutResolution
+    | Some(description) if JsValue.isTruthy(description) =>
+      let rt = RichText.makeText({text: description})
+      rt->RichText.detectFacetsWithoutResolution
       Some(rt)
     | _ => None
     }
@@ -230,8 +225,8 @@ let \"Description" = React.component(props => {
     React.jsx(
       rawRichText,
       dict{
-        "value": Bindings.JsValue.toUnknown(rt),
-        "disableLinks": Bindings.JsValue.toUnknown(true),
+        "value": JsValue.toUnknown(rt),
+        "disableLinks": JsValue.toUnknown(true),
         ...rest,
       },
     )
@@ -242,33 +237,31 @@ type emptyProps = {}
 
 let \"DescriptionPlaceholder" = React.component((_: emptyProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
-    <Bindings.NativeView
+  <NativeView style={Style.Array([RescriptUi.gapXs])}>
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedXs,
         RescriptUi.wFull,
         Style.Object(t.atoms->RescriptUi.bgContrast50),
-        Style.Object(dict{"height": Bindings.JsValue.toUnknown(12)}),
+        Style.Object(dict{"height": JsValue.toUnknown(12)}),
       ])}
     />
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedXs,
         RescriptUi.wFull,
         Style.Object(t.atoms->RescriptUi.bgContrast50),
-        Style.Object(dict{"height": Bindings.JsValue.toUnknown(12)}),
+        Style.Object(dict{"height": JsValue.toUnknown(12)}),
       ])}
     />
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedXs,
         Style.Object(t.atoms->RescriptUi.bgContrast50),
-        Style.Object(
-          dict{"height": Bindings.JsValue.toUnknown(12), "width": Bindings.JsValue.toUnknown(100)},
-        ),
+        Style.Object(dict{"height": JsValue.toUnknown(12), "width": JsValue.toUnknown(100)}),
       ])}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 type likesProps = {count: float}
@@ -351,10 +344,7 @@ let \"SaveButtonInner" = React.component(props => {
   let pin = pin(props)
   let text = text(props)->Option.getOr(true)
   let onSavedFeedChange = onSavedFeedChange(props)
-  let buttonProps = Bindings.JsObject.omitOwnEnumerable(
-    props,
-    ["view", "pin", "text", "onSavedFeedChange"],
-  )
+  let buttonProps = JsObject.omitOwnEnumerable(props, ["view", "pin", "text", "onSavedFeedChange"])
   let l = Lingui.useLingui().translate
   let {data: preferences} = ProfileListScreenUi.usePreferencesQuery()
   let {
@@ -380,7 +370,7 @@ let \"SaveButtonInner" = React.component(props => {
   , (feeds, uri))
   let removePromptControl = DraftUi.usePromptControl()
   let isPending = isAddSavedFeedPending || isRemovePending
-  let toggleSave = Bindings.ReactState.useCallback8(e =>
+  let toggleSave = ReactState.useCallback8(e =>
     toggleFeedSave(
       {
         savedFeedConfig,
@@ -406,18 +396,14 @@ let \"SaveButtonInner" = React.component(props => {
     {React.jsx(
       RescriptUi.rawButton,
       dict{
-        "disabled": Bindings.JsValue.toUnknown(isPending),
-        "label": Bindings.JsValue.toUnknown(
-          l(Lingui.msg({message: "Add this feed to your feeds"})),
-        ),
-        "size": Bindings.JsValue.toUnknown("small"),
-        "variant": Bindings.JsValue.toUnknown("solid"),
-        "color": Bindings.JsValue.toUnknown(saved ? "secondary" : "primary"),
-        "onPress": Bindings.JsValue.toUnknown(e =>
-          saved ? onPromptRemoveFeed(e) : toggleSave(e)->ignore
-        ),
+        "disabled": JsValue.toUnknown(isPending),
+        "label": JsValue.toUnknown(l(Lingui.msg({message: "Add this feed to your feeds"}))),
+        "size": JsValue.toUnknown("small"),
+        "variant": JsValue.toUnknown("solid"),
+        "color": JsValue.toUnknown(saved ? "secondary" : "primary"),
+        "onPress": JsValue.toUnknown(e => saved ? onPromptRemoveFeed(e) : toggleSave(e)->ignore),
         ...buttonProps,
-        "children": Bindings.JsValue.toUnknown(
+        "children": JsValue.toUnknown(
           saved
             ? <>
                 {isPending
@@ -461,15 +447,15 @@ let \"SaveButton" = React.component(props => {
   let view = saveView(props)
   let pin = pin(props)
   let onSavedFeedChange = onSavedFeedChange(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["view", "pin", "onSavedFeedChange"])
+  let rest = JsObject.omitOwnEnumerable(props, ["view", "pin", "onSavedFeedChange"])
   let {hasSession} = ProfileHeaderActionsUi.useSession()
   hasSession
     ? React.jsx(
         \"SaveButtonInner",
         dict{
-          "view": Bindings.JsValue.toUnknown(view),
-          "pin": Bindings.JsValue.toUnknown(pin),
-          "onSavedFeedChange": Bindings.JsValue.toUnknown(onSavedFeedChange),
+          "view": JsValue.toUnknown(view),
+          "pin": JsValue.toUnknown(pin),
+          "onSavedFeedChange": JsValue.toUnknown(onSavedFeedChange),
           ...rest,
         },
       )
@@ -481,13 +467,13 @@ type props = {view: FeedView.t, onPress?: unit => unit, onSavedFeedChange?: save
 let \"Default" = React.component((props: props) => {
   let view = props.view
   let onSavedFeedChange = props.onSavedFeedChange
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["view", "onSavedFeedChange"])
+  let rest = JsObject.omitOwnEnumerable(props, ["view", "onSavedFeedChange"])
   React.jsx(
     \"Link",
     dict{
-      "view": Bindings.JsValue.toUnknown(view),
+      "view": JsValue.toUnknown(view),
       ...rest,
-      "children": Bindings.JsValue.toUnknown(
+      "children": JsValue.toUnknown(
         <CardOuter>
           <CardHeader>
             <CardAvatar src={view->FeedView.avatar} />
@@ -499,19 +485,19 @@ let \"Default" = React.component((props: props) => {
             {React.jsx(
               \"SaveButton",
               dict{
-                "view": Bindings.JsValue.toUnknown(view),
-                "pin": Bindings.JsValue.toUnknown(true),
-                "onSavedFeedChange": Bindings.JsValue.toUnknown(onSavedFeedChange),
+                "view": JsValue.toUnknown(view),
+                "pin": JsValue.toUnknown(true),
+                "onSavedFeedChange": JsValue.toUnknown(onSavedFeedChange),
               },
             )}
           </CardHeader>
           {React.jsx(
             \"Description",
-            dict{"description": Bindings.JsValue.toUnknown(view->FeedView.description)},
+            dict{"description": JsValue.toUnknown(view->FeedView.description)},
           )}
           <LikeCount
             count={switch view->FeedView.likeCount {
-            | Nullable.Value(count) if Bindings.JsValue.isTruthy(count) => count
+            | Nullable.Value(count) if JsValue.isTruthy(count) => count
             | _ => 0.0
             }}
           />

@@ -1,6 +1,6 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -17,11 +17,11 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
       currentAccount->Nullable.fromOption->Nullable.toOption->Option.map(account => account.did)
   let profileName = React.useMemo2(() => {
     let name = switch profile->Profile.displayName {
-    | Some(name) if Bindings.JsValue.isTruthy(name) => name
+    | Some(name) if JsValue.isTruthy(name) => name
     | _ => profile->Profile.handle
     }
     switch moderationOpts {
-    | Nullable.Value(opts) if Bindings.JsValue.isTruthy(opts) =>
+    | Nullable.Value(opts) if JsValue.isTruthy(opts) =>
       let moderation = Profile.moderate(profile, opts)
       DisplayNames.sanitizeDisplayName(name, Nullable.make(moderation->Profile.ui("displayName")))
     | _ => name
@@ -29,16 +29,16 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
   }, (moderationOpts, profile))
   <BadgeUi.DialogScrollableInner
     label={l(Lingui.msgTag`New user info dialog`)}
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
-      <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter])}>
-        <Bindings.NativeView
+    <NativeView style={Style.Array([RescriptUi.gapMd])}>
+      <NativeView style={Style.Array([RescriptUi.alignCenter])}>
+        <NativeView
           style={Style.Array([
             Style.Object(
               dict{
-                "height": Bindings.JsValue.toUnknown(60),
-                "width": Bindings.JsValue.toUnknown(64),
+                "height": JsValue.toUnknown(60),
+                "width": JsValue.toUnknown(64),
               },
             ),
           ])}
@@ -46,21 +46,19 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
           {React.jsx(
             SvgIconNewskie.\"Newskie",
             dict{
-              "width": Bindings.JsValue.toUnknown(64),
-              "height": Bindings.JsValue.toUnknown(64),
-              "fill": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.yellow),
-              "style": Bindings.JsValue.toUnknown(
-                Style.Array([RescriptUi.absolute, RescriptUi.inset0]),
-              ),
+              "width": JsValue.toUnknown(64),
+              "height": JsValue.toUnknown(64),
+              "fill": JsValue.toUnknown(theme.palette->RescriptUi.yellow),
+              "style": JsValue.toUnknown(Style.Array([RescriptUi.absolute, RescriptUi.inset0])),
             },
           )}
-        </Bindings.NativeView>
+        </NativeView>
         <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.textXl])}>
           {isMe
             ? Lingui.trans(Lingui.msgTag`Welcome, friend!`)
             : Lingui.trans(Lingui.msgTag`Say hello!`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.textMd, RescriptUi.textCenter, RescriptUi.leadingSnug])}
       >
@@ -69,21 +67,21 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
             i18n,
             profileName,
             isMe,
-            joinedViaStarterPack: Bindings.JsValue.isTruthy(profile->Profile.joinedViaStarterPack),
+            joinedViaStarterPack: JsValue.isTruthy(profile->Profile.joinedViaStarterPack),
             createdAt,
             now,
           }),
         )}
       </RescriptUi.Text>
       {switch profile->Profile.joinedViaStarterPack {
-      | Nullable.Value(starterPack) if Bindings.JsValue.isTruthy(starterPack) =>
+      | Nullable.Value(starterPack) if JsValue.isTruthy(starterPack) =>
         React.jsx(
           StarterPackCard.\"Link",
           {
             starterPack,
             onPress: () => control->BadgeUi.close,
-            children: Bindings.JsValue.toUnknown(
-              <Bindings.NativeView
+            children: JsValue.toUnknown(
+              <NativeView
                 style={Style.Array([
                   RescriptUi.wFull,
                   RescriptUi.mtSm,
@@ -94,7 +92,7 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
                 ])}
               >
                 <StarterPackCard.CardView starterPack />
-              </Bindings.NativeView>,
+              </NativeView>,
             ),
           },
         )
@@ -110,8 +108,8 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Close`)}</BadgeUi.ButtonText>
           </BadgeUi.SmallStyledButton>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
     {React.jsx(AfterReportUi.Close.make, dict{})}
   </BadgeUi.DialogScrollableInner>
 })
@@ -126,14 +124,14 @@ let make = React.component(({profile, ?disabled}: props) => {
   let (now, _) = React.useState(() => Date.now())
   let daysOld = React.useMemo2(() =>
     switch createdAt {
-    | Nullable.Value(createdAt) if Bindings.JsValue.isTruthy(createdAt) =>
-      Bindings.DateFns.differenceInSeconds(now, Date.fromString(createdAt)) /. 86400.
+    | Nullable.Value(createdAt) if JsValue.isTruthy(createdAt) =>
+      DateFns.differenceInSeconds(now, Date.fromString(createdAt)) /. 86400.
     | _ => Float.Constants.positiveInfinity
     }
   , (createdAt, now))
   switch createdAt {
-  | Nullable.Value(createdAt) if Bindings.JsValue.isTruthy(createdAt) && !(daysOld > 7.) =>
-    <Bindings.NativeView style={Style.Array([RescriptUi.pr2xs])}>
+  | Nullable.Value(createdAt) if JsValue.isTruthy(createdAt) && !(daysOld > 7.) =>
+    <NativeView style={Style.Array([RescriptUi.pr2xs])}>
       <BadgeUi.RenderBadgeButton
         disabled=?disabled
         label={l(Lingui.msgTag`This user is new here. Press for more info about when they joined.`)}
@@ -144,10 +142,10 @@ let make = React.component(({profile, ?disabled}: props) => {
           React.jsx(
             SvgIconNewskie.\"Newskie",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.yellow),
-              "style": Bindings.JsValue.toUnknown(
-                dict{"opacity": Bindings.JsValue.toUnknown(hovered || pressed ? 0.5 : 1.)},
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(theme.palette->RescriptUi.yellow),
+              "style": JsValue.toUnknown(
+                dict{"opacity": JsValue.toUnknown(hovered || pressed ? 0.5 : 1.)},
               ),
             },
           )}
@@ -156,7 +154,7 @@ let make = React.component(({profile, ?disabled}: props) => {
         {React.jsx(AfterReportUi.Handle.make, dict{})}
         {React.jsx(inner, {profile, createdAt, now})}
       </BadgeUi.DialogOuter>
-    </Bindings.NativeView>
+    </NativeView>
   | _ => React.null
   }
 })

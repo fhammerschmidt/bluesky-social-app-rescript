@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 // Match the loaded post's padding/avatar and line heights.
 let rowCount = 10.0
@@ -19,7 +19,7 @@ module PostControlsSkeleton = {
   external make: React.component<props> = "PostControlsSkeleton"
 }
 
-let width = value => Style.Object(dict{"width": Bindings.JsValue.toUnknown(value)})
+let width = value => Style.Object(dict{"width": JsValue.toUnknown(value)})
 
 module PostSkeleton = {
   type props = {index: int}
@@ -27,7 +27,7 @@ module PostSkeleton = {
   let \"PostSkeleton" = React.component(({index}: props) => {
     let theme = RescriptUi.useTheme()
     let variant = variants->Array.getUnsafe(mod(index, variants->Array.length))
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.borderT,
         RescriptUi.ptSm,
@@ -35,8 +35,8 @@ module PostSkeleton = {
         Style.Object(theme.atoms.border_contrast_low),
         Style.Object(
           dict{
-            "paddingLeft": Bindings.JsValue.toUnknown(18),
-            "paddingRight": Bindings.JsValue.toUnknown(15),
+            "paddingLeft": JsValue.toUnknown(18),
+            "paddingRight": JsValue.toUnknown(15),
           },
         ),
       ])}
@@ -44,7 +44,7 @@ module PostSkeleton = {
       <Skeleton.RowView
         style={Style.Array([
           RescriptUi.alignStart,
-          Style.Object(dict{"gap": Bindings.JsValue.toUnknown(10)}),
+          Style.Object(dict{"gap": JsValue.toUnknown(10)}),
         ])}
       >
         <Skeleton.Round size=avatarSize />
@@ -73,16 +73,16 @@ module PostSkeleton = {
               style={Style.Array([
                 RescriptUi.mtXs,
                 RescriptUi.wFull,
-                Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(16.0 / 9.0)}),
+                Style.Object(dict{"aspectRatio": JsValue.toUnknown(16.0 / 9.0)}),
               ])}
             />
-          | Some(false) => Bindings.ReactElements.falseNode
-          | None => Bindings.ReactElements.undefined
+          | Some(false) => ReactElements.falseNode
+          | None => ReactElements.undefined
           }}
           <PostControlsSkeleton />
         </Skeleton.Column>
       </Skeleton.RowView>
-    </Bindings.NativeView>
+    </NativeView>
   })
 
   let make = \"PostSkeleton"
@@ -92,7 +92,7 @@ type props = {}
 
 // The original TSX compiler cached this static fragment per mounted list.
 let \"PostFeedSkeleton" = React.component(@directive("'use memo'") (_: props) => <>
-  {Bindings.JsArray.fromLengthWithIndex({length: rowCount}, (_, index) =>
+  {JsArray.fromLengthWithIndex({length: rowCount}, (_, index) =>
     <PostSkeleton key={Int.toString(index)} index />
   )->React.array}
 </>)

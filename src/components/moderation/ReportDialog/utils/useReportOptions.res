@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type categoryKey = [
   | #childSafety
   | #violencePhysicalHarm

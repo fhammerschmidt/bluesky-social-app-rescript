@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 
 type externalEmbed = Post.externalView
@@ -21,10 +21,8 @@ let getAtmospherePostEmbedContent = (input: externalEmbed) => {
     | _ =>
       switch usable(AtmosphereContent.gallerySchema, data) {
       | Nullable.Value(view)
-        if Bindings.JsValue.isTruthy(AtmosphereContent.getGalleryImage(view)) &&
-        Bindings.JsValue.isTruthy(
-          AtmosphereContent.getAssociatedProfile(view.associatedProfiles),
-        ) =>
+        if JsValue.isTruthy(AtmosphereContent.getGalleryImage(view)) &&
+        JsValue.isTruthy(AtmosphereContent.getAssociatedProfile(view.associatedProfiles)) =>
         Some(AtmosphereContent.PostGallery({view: view}))
       | _ => None
       }
@@ -65,7 +63,7 @@ module PhotoCard = {
 
 type props = {
   content: AtmosphereContent.postContent,
-  @as("external") external_: Bindings.PostModeration.externalView,
+  @as("external") external_: PostModeration.externalView,
   moderation?: Profile.decision,
   onOpen?: unit => unit,
   style?: Style.t,
@@ -79,11 +77,11 @@ let \"AtmospherePostEmbed" = React.component((props: props) => {
   let moderation = moderationValue(props)
   let opts = PostUi.useModerationOpts()
   let decision = switch opts {
-  | Nullable.Value(opts) if Bindings.JsValue.isTruthy(opts) =>
+  | Nullable.Value(opts) if JsValue.isTruthy(opts) =>
     let contentDecision = AtmosphereModeration.moderatePostContent(content, opts)
-    let externalDecision = switch Bindings.PostModeration.externalLabels(external_) {
+    let externalDecision = switch PostModeration.externalLabels(external_) {
     | Some(labels) if labels->Array.length > 0 =>
-      Some(Bindings.PostModeration.moderateExternal(external_, opts))
+      Some(PostModeration.moderateExternal(external_, opts))
     | _ => None
     }
     Some(Profile.merge([Some(contentDecision), externalDecision]))
@@ -100,7 +98,7 @@ let \"AtmospherePostEmbed" = React.component((props: props) => {
       onKeyDown=false
       style={Style.Array([
         RescriptUi.mtSm,
-        RescriptUi.web(Style.Object(dict{"cursor": Bindings.JsValue.toUnknown("default")})),
+        RescriptUi.web(Style.Object(dict{"cursor": JsValue.toUnknown("default")})),
         styleValue(props),
       ])}
     >

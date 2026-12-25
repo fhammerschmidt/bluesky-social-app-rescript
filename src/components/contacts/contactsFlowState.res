@@ -1,6 +1,6 @@
 type countryCode = InternationalTelephoneCodes.countryCode
-type contact = Bindings.ExpoContacts.contact
-type matched = {profile: Bindings.ProfileModeration.view, contact: option<contact>}
+type contact = ExpoContacts.contact
+type matched = {profile: ProfileModeration.view, contact: option<contact>}
 
 @tag("step")
 type state =
@@ -85,14 +85,13 @@ module OpenState: {
   let submit = action =>
     asState(
       dict{
-        "step": Bindings.JsValue.toUnknown("2: verify number"),
+        "step": JsValue.toUnknown("2: verify number"),
         ...view(phonePayload(action)),
-        "lastSentAt": Bindings.JsValue.toUnknown(Null.null),
+        "lastSentAt": JsValue.toUnknown(Null.null),
       },
     )
 
-  let resend = state =>
-    asState(dict{...view(state), "lastSentAt": Bindings.JsValue.toUnknown(Date.make())})
+  let resend = state => asState(dict{...view(state), "lastSentAt": JsValue.toUnknown(Date.make())})
 
   let verify = (state, action) => GetContacts({
     token: verifiedPayload(action).token,
@@ -109,7 +108,7 @@ module OpenState: {
     asState(
       dict{
         ...view(state),
-        "contacts": Bindings.JsValue.toUnknown(contactsPayload(action).contacts),
+        "contacts": JsValue.toUnknown(contactsPayload(action).contacts),
       },
     )
 
@@ -123,7 +122,7 @@ module OpenState: {
     asState(
       dict{
         ...view(state),
-        "dismissedMatches": Bindings.JsValue.toUnknown(
+        "dismissedMatches": JsValue.toUnknown(
           Array.concat(
             dismissedMatches(state)->Set.fromArray->Set.toArray,
             [dismissedPayload(action).did],
@@ -136,7 +135,7 @@ module OpenState: {
     asState(
       dict{
         ...view(state),
-        "dismissedMatches": Bindings.JsValue.toUnknown(
+        "dismissedMatches": JsValue.toUnknown(
           dismissedMatches(state)->Array.filter(did => did != dismissedPayload(action).did),
         ),
       },
@@ -194,7 +193,7 @@ let \"FindContactsGoBackContext" = React.createContext(None)
 
 let useOnPressBackButton = () =>
   switch React.useContext(\"FindContactsGoBackContext") {
-  | Some(goBack) if Bindings.JsValue.isTruthy(goBack) =>
+  | Some(goBack) if JsValue.isTruthy(goBack) =>
     Some(
       evt => {
         evt->BadgeUi.preventDefault

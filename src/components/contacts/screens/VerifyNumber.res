@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type verificationError = {retryable: bool, isResendError: bool, message: string}
@@ -19,10 +19,10 @@ module OTPStatus = {
   ) => {
     let {translate: l} = Lingui.useLingui()
     let t = RescriptUi.useTheme()
-    let (time, setTime) = Bindings.ReactState.useFloatState(Date.now())
+    let (time, setTime) = ReactState.useFloatState(Date.now())
     React.useEffect0(() => {
-      let interval = Bindings.Timer.setInterval(() => setTime(Date.now()), 1000.)
-      Some(() => Bindings.Timer.clearInterval(interval))
+      let interval = Timer.setInterval(() => setTime(Date.now()), 1000.)
+      Some(() => Timer.clearInterval(interval))
     })
     let lastTime = switch lastCodeSentAt {
     | Nullable.Value(date) => Date.getTime(date)
@@ -53,9 +53,9 @@ module OTPStatus = {
       | Null.Null => (None, "", defaultColor, true, false)
       }
     }
-    <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter])}>
+    <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter])}>
       {text != ""
-        ? <Bindings.NativeView
+        ? <NativeView
             style={Style.Array([
               RescriptUi.gapXs,
               RescriptUi.flexRow,
@@ -68,17 +68,15 @@ module OTPStatus = {
               React.jsx(
                 icon,
                 dict{
-                  "size": Bindings.JsValue.toUnknown("xs"),
-                  "style": Bindings.JsValue.toUnknown(
-                    dict{"color": Bindings.JsValue.toUnknown(textColor)},
-                  ),
+                  "size": JsValue.toUnknown("xs"),
+                  "style": JsValue.toUnknown(dict{"color": JsValue.toUnknown(textColor)}),
                 },
               )
             | None => React.null
             }}
             <RescriptUi.Text
               style={Style.Array([
-                Style.Object(dict{"color": Bindings.JsValue.toUnknown(textColor)}),
+                Style.Object(dict{"color": JsValue.toUnknown(textColor)}),
                 RescriptUi.textSm,
                 RescriptUi.leadingSnug,
                 RescriptUi.textCenter,
@@ -86,7 +84,7 @@ module OTPStatus = {
             >
               {React.string(text)}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         : React.string(text)}
       {showRetryButton
         ? <FindContactsSettingsUi.Button
@@ -101,7 +99,7 @@ module OTPStatus = {
             />
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Retry`)}</BadgeUi.ButtonText>
           </FindContactsSettingsUi.Button>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       {showResendButton
         ? <FindContactsSettingsUi.Button
             size=#large
@@ -114,7 +112,7 @@ module OTPStatus = {
           >
             {isResendingCode
               ? <BadgeUi.SizedButtonIcon icon=SettingsUtilityUi.loaderIcon />
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
             <BadgeUi.ButtonText>
               {isWaiting
                 ? Lingui.transWithComponents(
@@ -124,20 +122,20 @@ module OTPStatus = {
                       ->String.padStart(2, "0"),
                     )}</0>`,
                     dict{
-                      "0": <Bindings.NativeControls.StyledText
+                      "0": <NativeControls.StyledText
                         style={Style.Object(
-                          dict{"fontVariant": Bindings.JsValue.toUnknown(["tabular-nums"])},
+                          dict{"fontVariant": JsValue.toUnknown(["tabular-nums"])},
                         )}
                       >
                         {React.null}
-                      </Bindings.NativeControls.StyledText>,
+                      </NativeControls.StyledText>,
                     },
                   )
                 : Lingui.trans(Lingui.msgTag`Resend code`)}
             </BadgeUi.ButtonText>
           </FindContactsSettingsUi.Button>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   })
 }
 
@@ -149,9 +147,9 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
   let ax = PostUi.useAnalytics()
   let client = ListQueryContext.useAppviewClient()
   let gutters = ContactVerificationUi.useGutters((0., #wide))
-  let (otpCode, setOtpCode) = Bindings.ReactState.useStringState("")
-  let (error, setError) = Bindings.ReactState.useNullRecordState(Null.null)
-  let (prevOtpCode, setPrevOtpCode) = Bindings.ReactState.useStringState(otpCode)
+  let (otpCode, setOtpCode) = ReactState.useStringState("")
+  let (error, setError) = ReactState.useNullRecordState(Null.null)
+  let (prevOtpCode, setPrevOtpCode) = ReactState.useStringState(otpCode)
   if otpCode !== prevOtpCode {
     setPrevOtpCode(otpCode)
     setError(Null.null)
@@ -168,7 +166,7 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
     (phoneCountryCode, phoneNumber),
   )
   let prettyNumber = React.useMemo1(() => PhoneNumber.prettyPhoneNumber(phone), [phone])
-  let {mutate: verifyNumber, isPending, isSuccess} = Bindings.ReactQuery.useLifecycleMutation({
+  let {mutate: verifyNumber, isPending, isSuccess} = ReactQuery.useLifecycleMutation({
     mutationFn: async code => {
       let data = await RescriptAtproto.Client.call(
         client,
@@ -178,14 +176,14 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
       data.token
     },
     onSuccess: async (token, _) => {
-      Bindings.Timer.setTimeout(
+      Timer.setTimeout(
         () => dispatch(ContactsFlowState.VerifySuccess({payload: {token: token}})),
         1000.,
       )->ignore
       PostUi.metric(
         ax,
         "contacts:phone:phoneVerified",
-        dict{"entryPoint": Bindings.JsValue.toUnknown(context)},
+        dict{"entryPoint": JsValue.toUnknown(context)},
       )
     },
     onMutate: () => setError(Null.null),
@@ -248,7 +246,7 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
       }
     },
   })
-  let {mutate: resendCode, isPending: isResendingCode} = Bindings.ReactQuery.useActionMutation({
+  let {mutate: resendCode, isPending: isResendingCode} = ReactQuery.useActionMutation({
     mutationFn: async () => {
       let _ = await RescriptAtproto.Client.call(
         client,
@@ -314,7 +312,7 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
       },
   })
   let onPressBack = ContactsFlowState.useOnPressBackButton()
-  <Bindings.NativeView style={Style.Array([RescriptUi.hFull])}>
+  <NativeView style={Style.Array([RescriptUi.hFull])}>
     <LayoutHeaderUi.Outer noBottomBorder=true>
       <LayoutHeaderUi.BackButton onPress=?onPressBack />
       <LayoutHeaderUi.Content />
@@ -334,9 +332,7 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
       contentContainerStyle={Style.Array([gutters, RescriptUi.ptSm, RescriptUi.flex1])}
       keyboardShouldPersistTaps=#always
     >
-      {context == #Onboarding
-        ? <OnboardingContactsUi.Position />
-        : Bindings.ReactElements.falseNode}
+      {context == #Onboarding ? <OnboardingContactsUi.Position /> : ReactElements.falseNode}
       <RescriptUi.Text style={Style.Array([RescriptUi.fontBold, RescriptUi.text3xl])}>
         {Lingui.trans(Lingui.msgTag`Verify phone number`)}
       </RescriptUi.Text>
@@ -350,15 +346,15 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
       >
         {Lingui.trans(Lingui.msgTag`Enter the 6-digit code sent to ${Lingui.Text(prettyNumber)}`)}
       </RescriptUi.Text>
-      <Bindings.NativeView style={Style.Array([RescriptUi.mt2xl])}>
+      <NativeView style={Style.Array([RescriptUi.mt2xl])}>
         <OTPInput
           label={l(Lingui.msgTag`Enter 6-digit code that was sent to your phone number`)}
           value=otpCode
           onChange=setOtpCode
           onComplete={Nullable.make(code => verifyNumber(code))}
         />
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.mtSm])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.mtSm])}>
         <OTPStatus
           error
           isPending
@@ -368,9 +364,9 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
           onRetry={() => verifyNumber(otpCode)}
           lastCodeSentAt={ContactsFlowState.lastSentAt(state)}
         />
-      </Bindings.NativeView>
+      </NativeView>
     </ContactVerificationUi.Content>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"VerifyNumber"

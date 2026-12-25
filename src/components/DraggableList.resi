@@ -6,8 +6,8 @@ type props<'item> = {
   onDragStart?: unit => unit,
   onDragEnd?: unit => unit,
   itemHeight: float,
-  scrollRef?: React.ref<Nullable.t<Bindings.Reanimated.scrollView>>,
-  scrollOffset?: Bindings.Reanimated.sharedValue<float>,
+  scrollRef?: React.ref<Nullable.t<Reanimated.scrollView>>,
+  scrollOffset?: Reanimated.sharedValue<float>,
 }
 
 let \"SortableList": React.component<props<'item>>

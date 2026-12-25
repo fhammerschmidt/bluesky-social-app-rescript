@@ -1,11 +1,9 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 type props = {altText: option<string>, isAltExpanded: bool, onToggleAltExpanded: unit => unit}
 type styles = {altWrap: Style.t}
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   altWrap: Style.Object(
     dict{"borderRadius": JsValue.toUnknown(12), "overflow": JsValue.toUnknown("hidden")},
   ),
@@ -14,14 +12,14 @@ let styles: styles = Bindings.NativeApi.StyleSheet.create({
 let \"Footer" = React.component(({altText, isAltExpanded, onToggleAltExpanded}: props) => {
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let sideInset = Math.max(insets.left, insets.right)
-  let screenHeight = Bindings.NativeSafeArea.useFrame().height
+  let screenHeight = NativeSafeArea.useFrame().height
   let isMomentumScrolling = React.useRef(false)
   switch altText {
   | Some(altText) if JsValue.isTruthy(altText) =>
     let maxHeight = screenHeight / 2.
-    <Bindings.NativeView.Styled
+    <NativeView.Styled
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.left0,
@@ -36,8 +34,8 @@ let \"Footer" = React.component(({altText, isAltExpanded, onToggleAltExpanded}: 
         ),
       ])}
     >
-      <Bindings.NativeView.Styled style={Style.Array([RescriptUi.mxMd, styles.altWrap])}>
-        <Bindings.ExpoBlur.Content
+      <NativeView.Styled style={Style.Array([RescriptUi.mxMd, styles.altWrap])}>
+        <ExpoBlur.Content
           intensity=16.
           tint=#dark
           style={Style.Array([
@@ -49,14 +47,14 @@ let \"Footer" = React.component(({altText, isAltExpanded, onToggleAltExpanded}: 
             }),
           ])}
         >
-          <Bindings.NativeView.MomentumScroll
+          <NativeView.MomentumScroll
             style={Style.Object(dict{"maxHeight": JsValue.toUnknown(maxHeight)})}
             scrollEnabled=isAltExpanded
             onMomentumScrollBegin={() => isMomentumScrolling.current = true}
             onMomentumScrollEnd={() => isMomentumScrolling.current = false}
             contentContainerStyle={Style.Array([RescriptUi.pxMd, RescriptUi.pySm])}
           >
-            <Bindings.NativeView.AccessibleButton
+            <NativeView.AccessibleButton
               accessibilityRole=#button
               accessibilityLabel={l(Lingui.msg({message: "Expand alt text"}))}
               accessibilityHint=""
@@ -74,7 +72,7 @@ let \"Footer" = React.component(({altText, isAltExpanded, onToggleAltExpanded}: 
                 numberOfLines={isAltExpanded ? None : Some(3)}
                 onPress={() => {
                   if !isMomentumScrolling.current {
-                    Bindings.NativeApi.LayoutAnimation.configureNextSpring({
+                    NativeApi.LayoutAnimation.configureNextSpring({
                       duration: 450.,
                       update: {kind: #spring, springDamping: 1.},
                     })
@@ -87,11 +85,11 @@ let \"Footer" = React.component(({altText, isAltExpanded, onToggleAltExpanded}: 
               >
                 {React.string(altText)}
               </RescriptUi.SelectableText>
-            </Bindings.NativeView.AccessibleButton>
-          </Bindings.NativeView.MomentumScroll>
-        </Bindings.ExpoBlur.Content>
-      </Bindings.NativeView.Styled>
-    </Bindings.NativeView.Styled>
+            </NativeView.AccessibleButton>
+          </NativeView.MomentumScroll>
+        </ExpoBlur.Content>
+      </NativeView.Styled>
+    </NativeView.Styled>
   | _ => React.null
   }
 })

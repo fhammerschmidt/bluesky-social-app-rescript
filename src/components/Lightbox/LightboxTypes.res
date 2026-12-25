@@ -3,8 +3,8 @@ type imageSource = {
   thumbUri: string,
   alt: option<string>,
   dimensions: Null.t<MediaUtil.dimensions>,
-  thumbRect: Null.t<Bindings.Reanimated.measuredDimensions>,
-  thumbRef: Nullable.t<Bindings.Reanimated.animatedRef>,
+  thumbRect: Null.t<Reanimated.measuredDimensions>,
+  thumbRef: Nullable.t<Reanimated.animatedRef>,
   thumbDimensions: Null.t<MediaUtil.dimensions>,
   thumbBorderRadius: option<float>,
   @as("type") type_: [#image | #"circle-avi" | #"rect-avi"],
@@ -41,7 +41,7 @@ type lightbox = {
 // Missing carousel refs are observably undefined at the native call boundary.
 type imagePress = (
   int,
-  array<Nullable.t<Bindings.Reanimated.animatedRef>>,
+  array<Nullable.t<Reanimated.animatedRef>>,
   array<Null.t<MediaUtil.dimensions>>,
   option<int => unit>,
 ) => unit
@@ -49,7 +49,7 @@ type imagePress = (
 // Native callers may omit the optional fourth callback argument altogether.
 type imagePressNoScroll = (
   int,
-  array<Nullable.t<Bindings.Reanimated.animatedRef>>,
+  array<Nullable.t<Reanimated.animatedRef>>,
   array<Null.t<MediaUtil.dimensions>>,
 ) => unit
 
@@ -72,9 +72,9 @@ type itemProps = {
   onLoad: MediaUtil.dimensions => unit,
   isScrollViewBeingDragged: bool,
   showControls: bool,
-  measureSafeArea: unit => Bindings.NativeSafeArea.frame,
+  measureSafeArea: unit => NativeSafeArea.frame,
   imageAspect: Nullable.t<float>,
   imageDimensions: Nullable.t<MediaUtil.dimensions>,
-  dismissSwipePan: Bindings.GestureHandler.panGesture,
-  transforms: Bindings.Reanimated.derivedValue<transforms>,
+  dismissSwipePan: GestureHandler.panGesture,
+  transforms: Reanimated.derivedValue<transforms>,
 }

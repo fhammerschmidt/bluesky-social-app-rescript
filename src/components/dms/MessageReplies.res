@@ -1,5 +1,3 @@
-module Timer = Bindings.Timer
-
 let \"MESSAGE_HIGHLIGHT_DURATION_MS" = 1500
 type highlightedMessage = {id: string, key: float}
 
@@ -40,7 +38,7 @@ let \"MessageRepliesProvider" = (props: props) => {
 
   let cancelTimeout = () =>
     switch clearHighlightTimeout.current {
-    | Null.Value(id) if Bindings.JsValue.isTruthy(id) => Timer.clearTimeout(id)
+    | Null.Value(id) if JsValue.isTruthy(id) => Timer.clearTimeout(id)
     | _ => ()
     }
 

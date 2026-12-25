@@ -4,9 +4,9 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-module Animated = Bindings.Reanimated
-module Gesture = Bindings.GestureHandler
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Gesture = GestureHandler
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 
 type props = LightboxTypes.itemProps
@@ -15,7 +15,7 @@ let maxOriginalImageZoom = 2.
 let minScreenZoom = 2.
 type styles = {loading: Style.t, image: Style.t}
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   loading: Style.Object(
     dict{
       "position": JsValue.toUnknown("absolute"),
@@ -33,8 +33,8 @@ let getZoomRectAfterDoubleTap =
     imageAspect: Nullable.t<float>,
     touchX,
     touchY,
-    screenSize: Bindings.NativeSafeArea.frame,
-  ): Bindings.NativeSafeArea.frame => {
+    screenSize: NativeSafeArea.frame,
+  ): NativeSafeArea.frame => {
     switch imageAspect->Nullable.toOption {
     | Some(imageAspect) if JsValue.isTruthy(imageAspect) =>
       // Zoom enough to remove black bars; the native ScrollView enforces the maximum.
@@ -93,11 +93,11 @@ module Content = {
     }: props,
   ) => {
     let scrollViewRef = Animated.useAnimatedScrollCallback()
-    let scrollEdgeRef = Bindings.ExpoScrollEdgeEffect.useScrollEdgeEffectRef()
-    let topInset = Bindings.NativeSafeArea.useInsets().top
-    let (scaled, setScaled) = Bindings.ReactState.useBoolState(false)
+    let scrollEdgeRef = ExpoScrollEdgeEffect.useScrollEdgeEffectRef()
+    let topInset = NativeSafeArea.useInsets().top
+    let (scaled, setScaled) = ReactState.useBoolState(false)
     let isDragging = Animated.useSharedValue(false)
-    let screenSizeDelayedForJSThreadOnly = Bindings.NativeSafeArea.useFrame()
+    let screenSizeDelayedForJSThreadOnly = NativeSafeArea.useFrame()
     let maxZoomScale = Math.max(
       minScreenZoom,
       switch imageDimensions->Nullable.toOption {
@@ -121,7 +121,7 @@ module Content = {
     })
     // Match the original React Compiler memo identities: RNGH re-registers
     // native gesture configs on identity changes and React reattaches changed refs.
-    let zoomTo = React.useCallback1((nextZoomRect: Bindings.NativeSafeArea.frame) => {
+    let zoomTo = React.useCallback1((nextZoomRect: NativeSafeArea.frame) => {
       scrollViewRef
       ->Animated.scrollCallbackCurrent
       ->Option.flatMap(Animated.getScrollResponder)
@@ -195,8 +195,8 @@ module Content = {
         "opacity": JsValue.toUnknown(typeof(imageAspect) === #undefined ? 0 : 1),
       },
     )
-    let (showLoader, setShowLoader) = Bindings.ReactState.useBoolState(false)
-    let (hasLoaded, setHasLoaded) = Bindings.ReactState.useBoolState(false)
+    let (showLoader, setShowLoader) = ReactState.useBoolState(false)
+    let (hasLoaded, setHasLoaded) = ReactState.useBoolState(false)
     Animated.useReactionWithPrevious(
       @directive("'worklet'") () => (transforms->Animated.getDerived).isResting && !hasLoaded,
       @directive("'worklet'") (show, prevShow) => {
@@ -219,7 +219,7 @@ module Content = {
       },
     )
     let mergedRef = React.useMemo2(
-      () => ReactRefInterop.mergeRefs([Bindings.ReactRef.Callback(scrollViewRef), scrollEdgeRef]),
+      () => ReactRefInterop.mergeRefs([ReactRef.Callback(scrollViewRef), scrollEdgeRef]),
       (scrollViewRef, scrollEdgeRef),
     )
     <>
@@ -236,11 +236,11 @@ module Content = {
           centerContent=true
         >
           {showLoader
-            ? <Bindings.NativeControls.SmallSpinner size=#small color="#FFF" style=styles.loading />
-            : Bindings.ReactElements.falseNode}
+            ? <NativeControls.SmallSpinner size=#small color="#FFF" style=styles.loading />
+            : ReactElements.falseNode}
           <Animated.StyledView style={Style.Array([imageCropStyle, imageLayoutStyle])}>
             <Animated.StyledView style={Style.Array([imageStyle, imageLayoutStyle])}>
-              <Bindings.ExpoImage.ZoomImage
+              <ExpoImage.ZoomImage
                 contentFit=#contain
                 source={{uri: imageSrc.uri}}
                 placeholderContentFit=#contain
@@ -272,7 +272,7 @@ module Content = {
         </Animated.ZoomScrollView>
       </Gesture.ComposedDetector>
       {RescriptUi.isLiquidGlass
-        ? <Bindings.ExpoScrollEdgeEffect
+        ? <ExpoScrollEdgeEffect
             edge=#top
             effect={showControls ? #soft : #hidden}
             pointerEvents=#none
@@ -282,7 +282,7 @@ module Content = {
               Style.Object(dict{"height": JsValue.toUnknown(topInset)}),
             ])}
           />
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
     </>
   })
 
@@ -290,9 +290,7 @@ module Content = {
 }
 
 let \"ImageItem" = React.component((props: props) =>
-  <Bindings.ExpoScrollEdgeEffect.Provider>
-    {React.jsx(Content.make, props)}
-  </Bindings.ExpoScrollEdgeEffect.Provider>
+  <ExpoScrollEdgeEffect.Provider>{React.jsx(Content.make, props)}</ExpoScrollEdgeEffect.Provider>
 )
 
 let make = React.memo(\"ImageItem")

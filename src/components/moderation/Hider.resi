@@ -9,7 +9,7 @@ type context = {
 }
 
 type outerProps = {
-  modui: Nullable.t<Bindings.ProfileModeration.ui>,
+  modui: Nullable.t<ProfileModeration.ui>,
   isContentVisibleInitialState?: bool,
   allowOverride?: bool,
   children?: React.element,

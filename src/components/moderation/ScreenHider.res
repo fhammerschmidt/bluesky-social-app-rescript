@@ -1,12 +1,10 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Navigation = Bindings.ReactNavigation
+module Style = NativeStyle
+module Navigation = ReactNavigation
 
 type props = {
   testID?: string,
   screenDescription: string,
-  modui: Bindings.ProfileModeration.ui,
+  modui: ProfileModeration.ui,
   style?: Style.t,
   containerStyle?: Style.t,
   children?: React.element,
@@ -35,9 +33,9 @@ let \"ScreenHider" = React.component((props: props) => {
   let blur = Moderation.firstBlur(modui)
   let desc = UseModerationCauseDescription.useModerationCauseDescription(Nullable.fromOption(blur))
   if !JsValue.isTruthy(blur) || override {
-    <Bindings.NativeView.TestChildrenView testID=props.testID style={rawStyle(props)}>
+    <NativeView.TestChildrenView testID=props.testID style={rawStyle(props)}>
       {rawChildren(props)}
-    </Bindings.NativeView.TestChildrenView>
+    </NativeView.TestChildrenView>
   } else {
     let isNoPwi = Moderation.hasNoPwi(modui)
     <Lists.CenteredView
@@ -51,8 +49,8 @@ let \"ScreenHider" = React.component((props: props) => {
       ])}
       sideBorders=true
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.mbMd])}>
-        <Bindings.NativeView
+      <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.mbMd])}>
+        <NativeView
           style={Style.Array([
             Style.Object(RescriptUi.bgContrast975(t.atoms)),
             RescriptUi.alignCenter,
@@ -73,8 +71,8 @@ let \"ScreenHider" = React.component((props: props) => {
               "fill": JsValue.toUnknown(RescriptUi.backgroundColor(t.atoms.bg)),
             },
           )}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.text4xl,
@@ -119,7 +117,7 @@ let \"ScreenHider" = React.component((props: props) => {
                 {React.string(desc.name)}
                 {React.string(". ")}
               </RescriptUi.Text>
-              <Bindings.NativeControls.TouchableWithoutFeedback
+              <NativeControls.TouchableWithoutFeedback
                 onPress={() => BadgeUi.openDialog(control)}
                 accessibilityRole=#button
                 accessibilityLabel={l(Lingui.msgTag`Learn more about this warning`)}
@@ -135,13 +133,13 @@ let \"ScreenHider" = React.component((props: props) => {
                 >
                   {Lingui.trans(Lingui.msgTag`Learn More`)}
                 </RescriptUi.Text>
-              </Bindings.NativeControls.TouchableWithoutFeedback>
+              </NativeControls.TouchableWithoutFeedback>
               <ModerationDetailsDialog control modcause=?blur />
             </>}
         {React.string(" ")}
       </RescriptUi.Text>
-      {isMobile ? <Bindings.NativeView style=RescriptUi.flex1 /> : Bindings.ReactElements.falseNode}
-      <Bindings.NativeView
+      {isMobile ? <NativeView style=RescriptUi.flex1 /> : ReactElements.falseNode}
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.justifyCenter,
@@ -169,7 +167,7 @@ let \"ScreenHider" = React.component((props: props) => {
             {Lingui.trans(Lingui.msgTag`Go back`)}
           </ModerationDialogUi.ButtonText>
         </ModerationDialogUi.Button>
-        {!Bindings.ProfileModeration.noOverride(modui)
+        {!ProfileModeration.noOverride(modui)
           ? <ModerationDialogUi.Button
               variant=#solid
               color=#secondary
@@ -182,8 +180,8 @@ let \"ScreenHider" = React.component((props: props) => {
                 {Lingui.trans(Lingui.msgTag`Show anyway`)}
               </ModerationDialogUi.ButtonText>
             </ModerationDialogUi.Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
     </Lists.CenteredView>
   }
 })

@@ -4,7 +4,7 @@ type props = {
   isGroupChat: bool,
   squaredTopCorner: bool,
   squaredBottomCorner: bool,
-  highlightSV: Bindings.Reanimated.sharedValue<float>,
+  highlightSV: Reanimated.sharedValue<float>,
 }
 
 let \"MessageItemEmbed": React.component<props>

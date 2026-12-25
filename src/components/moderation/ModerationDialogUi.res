@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type size = [#tiny | #small | #medium | #large]
 type color = [#primary | #primary_subtle | #secondary]
@@ -102,9 +102,7 @@ let sourceProfile = (label: UseLabelInfo.label, labeler: option<UseLabelInfo.lab
 
 let currentDid = () => {
   let {?currentAccount} = BadgeUi.useSession()
-  currentAccount->Option.flatMap(account =>
-    Bindings.JsValue.isTruthy(account) ? Some(account.did) : None
-  )
+  currentAccount->Option.flatMap(account => JsValue.isTruthy(account) ? Some(account.did) : None)
 }
 
 @get external expiration: UseLabelInfo.label => option<string> = "exp"

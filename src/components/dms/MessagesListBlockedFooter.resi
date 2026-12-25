@@ -1,7 +1,7 @@
 type props = {
-  recipient: Bindings.ProfileModeration.view,
+  recipient: ProfileModeration.view,
   convoId: string,
-  moderation: Bindings.ProfileModeration.decision,
+  moderation: ProfileModeration.decision,
   isGroup: bool,
 }
 

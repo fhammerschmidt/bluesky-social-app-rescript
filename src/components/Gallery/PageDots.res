@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Animated = Bindings.NativeAnimated
+module Style = NativeStyle
+module Animated = NativeAnimated
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 let dotSize = 8.
@@ -14,7 +12,7 @@ module Dot = {
   let \"PageDot" = React.component(({active, testID, label, onPress}: props) => {
     let t = RescriptUi.useTheme()
     let {reduceMotionEnabled} = RescriptUi.useA11y()
-    let (hovered, setHovered) = Bindings.ReactState.useBoolState(false)
+    let (hovered, setHovered) = ReactState.useBoolState(false)
     let width = React.useRef(Animated.value(active ? activeWidth : dotSize)).current
     React.useEffect3(() => {
       let target = active ? activeWidth : dotSize
@@ -52,7 +50,7 @@ module Dot = {
         ])}
       />
     if isWeb {
-      <Bindings.NativePressable.HoverDot
+      <NativePressable.HoverDot
         testID
         accessibilityRole=#button
         accessibilityLabel=label
@@ -63,11 +61,11 @@ module Dot = {
         style={Style.Array([RescriptUi.pSm, RescriptUi.pxXs, RescriptUi.roundedFull])}
       >
         {dot}
-      </Bindings.NativePressable.HoverDot>
+      </NativePressable.HoverDot>
     } else {
-      <Bindings.NativeView.Styled testID style={Style.Array([RescriptUi.pSm, RescriptUi.pxXs])}>
+      <NativeView.Styled testID style={Style.Array([RescriptUi.pSm, RescriptUi.pxXs])}>
         {dot}
-      </Bindings.NativeView.Styled>
+      </NativeView.Styled>
     }
   })
 
@@ -87,7 +85,7 @@ let \"PageDots" = React.component((props: props) => {
     React.null
   } else {
     let position = activeIndex + 1.
-    <Bindings.NativeView.PageDots
+    <NativeView.PageDots
       testID
       accessible={!isWeb}
       accessibilityRole={isWeb ? #group : #text}
@@ -109,7 +107,7 @@ let \"PageDots" = React.component((props: props) => {
       ])}
     >
       {React.array(
-        itemKeys->Bindings.JsArray.mapWithIndex((key, index) =>
+        itemKeys->JsArray.mapWithIndex((key, index) =>
           <Dot
             key
             active={Int.toFloat(index) === activeIndex}
@@ -126,7 +124,7 @@ let \"PageDots" = React.component((props: props) => {
           />
         ),
       )}
-    </Bindings.NativeView.PageDots>
+    </NativeView.PageDots>
   }
 })
 

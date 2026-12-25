@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -16,7 +16,7 @@ let \"SubtleHover" = React.component((props: props) => {
   | _ => None
   }
   let element =
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.inset0,
@@ -25,8 +25,8 @@ let \"SubtleHover" = React.component((props: props) => {
         Style.Object(RescriptUi.bgContrast50(t.atoms)),
         rawStyle(props),
         // Keep Safari's hover overlay on its own GPU layer to avoid layout shift.
-        RescriptUi.web(Style.Object(dict{"willChange": Bindings.JsValue.toUnknown("opacity")})),
-        Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(hover ? opacity : Some(0.0))}),
+        RescriptUi.web(Style.Object(dict{"willChange": JsValue.toUnknown("opacity")})),
+        Style.Object(dict{"opacity": JsValue.toUnknown(hover ? opacity : Some(0.0))}),
       ])}
     />
   if isWeb && web->Option.getOr(true) {

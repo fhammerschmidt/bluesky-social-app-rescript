@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps) => {
@@ -15,7 +15,7 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
     RescriptUi.roundedMd,
     RescriptUi.overflowHidden,
     Style.Object(t.atoms.bg_contrast_25),
-    Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(100.)}),
+    Style.Object(dict{"minHeight": JsValue.toUnknown(100.)}),
   ])
   <NuxDialogUi.PlainOuter control onClose>
     <NuxDialogUi.Handle />
@@ -23,42 +23,40 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
       label={l(Lingui.msgTag`Announcing verification on Bluesky`)}
       style={VerificationUi.scrollStyle(gtMobile)}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.alignStart, RescriptUi.gapXl])}>
-        <Bindings.NativeView style={NuxDialogUi.featureBadge(RescriptUi.primary25(t.palette))}>
+      <NativeView style={Style.Array([RescriptUi.alignStart, RescriptUi.gapXl])}>
+        <NativeView style={NuxDialogUi.featureBadge(RescriptUi.primary25(t.palette))}>
           {React.jsx(
             SvgIconSparkle.\"Sparkle_Stroke2_Corner0_Rounded",
             dict{
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.primary700(t.palette)),
-              "size": Bindings.JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(RescriptUi.primary700(t.palette)),
+              "size": JsValue.toUnknown("sm"),
             },
           )}
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.fontSemiBold,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(RescriptUi.primary700(t.palette))},
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.primary700(t.palette))}),
             ])}
           >
             {Lingui.trans(Lingui.msg({message: "New Feature"}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView style=illustrationStyle>
-          <Bindings.ExpoImage.AccessibleAsset
+        </NativeView>
+        <NativeView style=illustrationStyle>
+          <ExpoImage.AccessibleAsset
             accessibilityIgnoresInvertColors=true
-            source={Bindings.ExpoImage.requireAsset(
+            source={ExpoImage.requireAsset(
               "../../../../assets/images/initial_verification_announcement_1.png",
             )}
             style={Style.Array([
-              Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(353. /. 160.)}),
+              Style.Object(dict{"aspectRatio": JsValue.toUnknown(353. /. 160.)}),
             ])}
             alt={l(
               Lingui.msgTag`An illustration showing that Bluesky selects trusted verifiers, and trusted verifiers in turn verify individual user accounts.`,
             )}
             useAppleWebpCodec=true
           />
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.gapXs])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text2xl,
@@ -75,29 +73,29 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView style=illustrationStyle>
-          <Bindings.ExpoImage.AccessibleAsset
+        </NativeView>
+        <NativeView style=illustrationStyle>
+          <ExpoImage.AccessibleAsset
             accessibilityIgnoresInvertColors=true
-            source={Bindings.ExpoImage.requireAsset(
+            source={ExpoImage.requireAsset(
               "../../../../assets/images/initial_verification_announcement_2.png",
             )}
             style={Style.Array([
-              Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(353. /. 196.)}),
+              Style.Object(dict{"aspectRatio": JsValue.toUnknown(353. /. 196.)}),
             ])}
             alt={l(
               Lingui.msgTag`An mockup of a iPhone showing the Bluesky app open to the profile of a verified user with a blue checkmark next to their display name.`,
             )}
             useAppleWebpCodec=true
           />
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
-          <Bindings.NativeView
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
+          <NativeView
             style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
           >
             {React.jsx(
               SvgIconVerifierCheck.\"VerifierCheck",
-              dict{"width": Bindings.JsValue.toUnknown(14.)},
+              dict{"width": JsValue.toUnknown(14.)},
             )}
             <RescriptUi.Text
               style={Style.Array([
@@ -108,8 +106,8 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
             >
               {Lingui.trans(Lingui.msg({message: "Who can verify?"}))}
             </RescriptUi.Text>
-          </Bindings.NativeView>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+          </NativeView>
+          <NativeView style={Style.Array([RescriptUi.gapSm])}>
             <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug, RescriptUi.textMd])}>
               {Lingui.trans(
                 Lingui.msg({
@@ -132,9 +130,9 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
                 }),
               )}
             </RescriptUi.Text>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}>
+          </NativeView>
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}>
           <VerificationUi.Link
             overridePresentation=true
             to=VerificationUi.learnMoreUrl
@@ -147,7 +145,7 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
               PostUi.metric(
                 ax,
                 "verification:learn-more",
-                dict{"location": Bindings.JsValue.toUnknown("initialAnnouncementeNux")},
+                dict{"location": JsValue.toUnknown("initialAnnouncementeNux")},
               )}
           >
             <BadgeUi.ButtonText>
@@ -167,9 +165,9 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
                   {Lingui.trans(Lingui.msg({message: "Close"}))}
                 </BadgeUi.ButtonText>
               </NuxDialogUi.SolidButton>
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+            : ReactElements.falseNode}
+        </NativeView>
+      </NativeView>
       <NuxDialogUi.Close />
     </BadgeUi.DialogScrollableInner>
   </NuxDialogUi.PlainOuter>

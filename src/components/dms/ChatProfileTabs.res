@@ -1,11 +1,11 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module U = DmProfilePickerUi
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module View = NativeView
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
-module Animation = Bindings.Reanimated
+module Animation = Reanimated
 type props = {testID?: string, profiles: array<Profile.view>, onRemove?: string => unit}
 
 module Tab = {
@@ -38,7 +38,7 @@ module Tab = {
       ->Option.getOr(false)
     let onPressItem = React.useCallback1(did => onRemove->Option.forEach(f => f(did)), [onRemove])
     React.jsxs(
-      Bindings.NativeView.raw,
+      NativeView.raw,
       dict{
         "testID": JsValue.toUnknown(
           `${testID->Option.getOr("undefined")}-selector-${profile->Profile.did}`,
@@ -128,7 +128,7 @@ let \"ChatProfileTabs" = ({?testID, profiles, ?onRemove}: props) => {
     None
   }, (profiles, scrollElRef))
   React.jsx(
-    Bindings.NativeView.raw,
+    NativeView.raw,
     dict{
       "testID": JsValue.toUnknown(testID),
       "accessibilityRole": JsValue.toUnknown("list"),

@@ -1,5 +1,5 @@
 module S = InitiateChatFlowState
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 
 @tag("type")

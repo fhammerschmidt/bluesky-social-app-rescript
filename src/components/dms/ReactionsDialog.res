@@ -1,9 +1,7 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 module Actions = DmMessageActionUi
 module ReactionUi = DmReactionUi
 
@@ -99,7 +97,7 @@ module UserAvatar = {
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
 }
 
-module RowPressable = Bindings.NativePressable
+module RowPressable = NativePressable
 
 type rowProps = {
   control: BadgeUi.dialogControl,
@@ -138,9 +136,7 @@ let \"ReactionRow" = (props: rowProps) => {
     } else if (
       props.selected != "all" && !(remainingReactions->Array.some(r => r.value === reaction.value))
     ) {
-      Bindings.NativeApi.LayoutAnimation.configureNext(
-        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-      )
+      NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
       props.setSelected("all")
     }
     props.convo
@@ -203,9 +199,9 @@ let \"ReactionRow" = (props: rowProps) => {
 let \"ReactionRow" = React.component(\"ReactionRow")
 
 type tabLayout = {x: float, width: float}
-type nativeLayoutEvent = Bindings.NativeEvents.layoutEvent
+type nativeLayoutEvent = NativeEvents.layoutEvent
 
-module TabPressable = Bindings.NativePressable.Tab
+module TabPressable = NativePressable.Tab
 
 type tabProps = {
   index: int,
@@ -291,7 +287,7 @@ module DraggableScrollView = {
   external make: React.component<props> = "DraggableScrollView"
 }
 
-module TabList = Bindings.NativeView.Styled
+module TabList = NativeView.Styled
 
 type tabsProps = {
   groupedReactions?: array<reaction>,
@@ -367,7 +363,7 @@ let \"ReactionTabs" = React.component(\"ReactionTabs")
 
 let \"ReactionsDialog" = (props: props) => {
   let l = Lingui.useLingui().translate
-  let {height: screenHeight} = Bindings.NativeDimensions.useWindowDimensions()
+  let {height: screenHeight} = NativeDimensions.useWindowDimensions()
   let {currentAccount} = DmEmojiUi.useSession()
   let convo = Actions.useConvoActive()
   let (selected, setSelected) = ReactionUi.useStringState("all")

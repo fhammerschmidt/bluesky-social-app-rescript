@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 
 type props = {uri: string}
@@ -13,7 +13,7 @@ let keyExtractor = item => item.ProfileListUi.actor->Profile.did
 let make = React.component(({uri}: props) => {
   let l = Lingui.useLingui().translate
   let initialNumToRender = ProfileListUi.useInitialNumToRender()
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {
     data: resolvedUri,
     error: resolveError,
@@ -29,7 +29,7 @@ let make = React.component(({uri}: props) => {
     refetch,
   } = ProfileListUi.useLikedByQuery(resolvedUri->Nullable.toOption->Option.map(value => value.uri))
   let error = ProfileListUi.combinedError(resolveError, likedByError)
-  let isError = Bindings.JsValue.isTruthy(resolveError) || Bindings.JsValue.isTruthy(likedByError)
+  let isError = JsValue.isTruthy(resolveError) || JsValue.isTruthy(likedByError)
   let likes = React.useMemo1(
     () => ProfileListUi.flattenPages(data, page => page.ProfileListUi.likes),
     [data],

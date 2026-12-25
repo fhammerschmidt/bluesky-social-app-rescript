@@ -1,7 +1,7 @@
 type props = {
   direction: [#Forward | #Backward],
   enabledWeb?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   children: React.element,
 }
 

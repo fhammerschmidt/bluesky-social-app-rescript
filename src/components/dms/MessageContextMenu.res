@@ -1,10 +1,8 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 module Actions = DmMessageActionUi
 let \"EMOJI_REACTION_LIMIT" = Actions.emojiReactionLimit
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type props = Actions.menuProps
 
@@ -14,7 +12,7 @@ type languagePrefs = {primaryLanguage: string}
 @module("#/lib/hooks/useGoogleTranslate")
 external useGoogleTranslate: unit => (string, string) => promise<unit> = "useGoogleTranslate"
 
-@get external facets: DmLexicon.message => option<array<Bindings.RichText.facet>> = "facets"
+@get external facets: DmLexicon.message => option<array<RichText.facet>> = "facets"
 @module("expo-clipboard") external setStringAsync: string => promise<unknown> = "setStringAsync"
 @get external groupChatsDisable: PostUi.features => string = "GroupChatsDisable"
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -103,7 +101,7 @@ let \"MessageContextMenu" = (props: props) => {
   let reactionsAvailable = Actions.useReactionsAvailable(convo, props.moderationOpts)
   let onCopyMessage = React.useCallback3(() => {
     let str = RichTextHelpers.richTextToString(
-      Bindings.RichText.make({text: message.text, facets: message->facets}),
+      RichText.make({text: message.text, facets: message->facets}),
       true,
     )
     setStringAsync(str)->ignore
@@ -114,7 +112,7 @@ let \"MessageContextMenu" = (props: props) => {
     ax->PostUi.metric(
       "translate",
       dict{
-        "os": JsValue.toUnknown(Bindings.NativeApi.Platform.os),
+        "os": JsValue.toUnknown(NativeApi.Platform.os),
         "possibleSourceLanguages": JsValue.toUnknown([]),
         "expectedTargetLanguage": JsValue.toUnknown(langPrefs.primaryLanguage),
         "textLength": JsValue.toUnknown(message.text->String.length),

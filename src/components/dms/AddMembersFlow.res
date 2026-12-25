@@ -1,11 +1,9 @@
 module U = AddMembersFlowUi
 module S = AddMembersFlowState
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 module Picker = DmProfilePickerUi
 module Dm = DmRequestListUi
 module Settings = ConversationSettingsUi
@@ -55,9 +53,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     (convo->Settings.details).memberLimit -. Int.toFloat(memberListData->Array.length),
   )
   let onRemoveDid = React.useCallback2(did => {
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     dispatch(S.removeDid(state, did))
   }, (groupChatDids, groupChatProfiles))
   let items = U.useMemo9(
@@ -115,7 +111,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     if U.isWeb {
       U.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
+        | Nullable.Value(input) => input->NativeTextInput.focus
         | _ => ()
         }
       )->ignore
@@ -267,9 +263,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     title,
   ))
   let setGroupChatMembers = dids => {
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     dispatch(S.setMembers(state, items, dids))
   }
   <U.ToggleGroup

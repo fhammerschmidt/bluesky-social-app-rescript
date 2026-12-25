@@ -1,11 +1,11 @@
 type size = [#xs | #sm | #md | #lg | #xl]
 
 type props = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   interactive?: bool,
   inline?: bool,
   size: size,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   allowFontScaling?: bool,
 }
 

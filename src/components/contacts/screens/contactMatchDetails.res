@@ -1,4 +1,4 @@
-module Contact = Bindings.ExpoContacts
+module Contact = ExpoContacts
 
 let name = contact =>
   switch Contact.name(contact) {
@@ -14,7 +14,7 @@ let primaryPhone = contact =>
   switch Contact.phoneNumbers(contact)
   ->Nullable.toOption
   ->Option.flatMap(numbers =>
-    numbers->Array.find(phone => Bindings.JsValue.isTruthy(Contact.isPrimary(phone)))
+    numbers->Array.find(phone => JsValue.isTruthy(Contact.isPrimary(phone)))
   ) {
   | Some(phone) => Some(phone)
   | None =>

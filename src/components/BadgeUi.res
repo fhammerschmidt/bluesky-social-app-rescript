@@ -1,5 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type account = {did: string}

@@ -1,8 +1,7 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Animated = Bindings.Reanimated
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Animated = Reanimated
+module Profile = ProfileModeration
+module View = NativeView
 module Ui = RescriptUi
 
 type layout = {size: float, x: float, y: float, zIndex?: float, border?: bool}

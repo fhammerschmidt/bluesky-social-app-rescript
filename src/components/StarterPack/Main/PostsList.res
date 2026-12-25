@@ -1,23 +1,23 @@
 type props = {
-  ref?: Bindings.ReactRef.t<ProfileSectionUi.sectionRef>,
+  ref?: ReactRef.t<ProfileSectionUi.sectionRef>,
   listUri: string,
   headerHeight: float,
   scrollElRef: ProfileSectionUi.listRef,
 }
 
 let \"PostsListImpl" = ({listUri, headerHeight, scrollElRef}: props, ref) => {
-  let l = Bindings.Lingui.useLingui().translate
+  let l = Lingui.useLingui().translate
   StarterPackMainUi.useScrollToTop(ref, scrollElRef, headerHeight)
   let renderPostsEmpty = React.useCallback1(
     () =>
       <StarterPackMainUi.EmptyState
         icon={EmptyStateUi.componentIcon(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         iconSize=#"2xl"
-        message={l(Bindings.Lingui.msgTag`This feed is empty.`)}
+        message={l(Lingui.msgTag`This feed is empty.`)}
       />,
     [l],
   )
-  <Bindings.NativeView>
+  <NativeView>
     <StarterPackMainUi.PostFeed
       enabled=true
       feed={"list|" ++ listUri}
@@ -26,8 +26,8 @@ let \"PostsListImpl" = ({listUri, headerHeight, scrollElRef}: props, ref) => {
       renderEmptyState=renderPostsEmpty
       headerOffset=headerHeight
     />
-  </Bindings.NativeView>
+  </NativeView>
 }
 
-let \"PostsList" = Bindings.ReactState.forwardRefWithRefs(\"PostsListImpl")
+let \"PostsList" = ReactState.forwardRefWithRefs(\"PostsListImpl")
 let make = \"PostsList"

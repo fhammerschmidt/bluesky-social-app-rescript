@@ -1,6 +1,6 @@
-module Animated = Bindings.Reanimated
-module Gesture = Bindings.GestureHandler
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Gesture = GestureHandler
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 
 type props = LightboxTypes.itemProps
@@ -34,7 +34,7 @@ let initialTransform = createTransform()
 
 type styles = {container: Style.t, loading: Style.t}
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   container: Style.Object(
     dict{
       "height": JsValue.toUnknown("100%"),
@@ -58,7 +58,7 @@ let getScaledDimensions =
   @directive("'worklet'") (
     imageAspect: float,
     scale: float,
-    screenSize: Bindings.NativeSafeArea.frame,
+    screenSize: NativeSafeArea.frame,
   ): MediaUtil.dimensions => {
     let screenAspect = screenSize.width / screenSize.height
     if imageAspect > screenAspect {
@@ -92,7 +92,7 @@ let \"ImageItem" = React.component((
     transforms,
   }: props,
 ) => {
-  let (isScaled, setIsScaled) = Bindings.ReactState.useBoolState(false)
+  let (isScaled, setIsScaled) = ReactState.useBoolState(false)
   let committedTransform = Animated.useSharedValue(initialTransform)
   let panTranslation = Animated.useSharedValue({LightboxTransforms.x: 0., y: 0.})
   let pinchOrigin = Animated.useSharedValue({LightboxTransforms.x: 0., y: 0.})
@@ -124,7 +124,7 @@ let \"ImageItem" = React.component((
 
   // Android bumps against edges rather than overscrolling while pinching/panning.
   let getExtraTranslationToStayInBounds =
-    @directive("'worklet'") (candidateTransform, screenSize: Bindings.NativeSafeArea.frame) => {
+    @directive("'worklet'") (candidateTransform, screenSize: NativeSafeArea.frame) => {
       switch imageAspect->Nullable.toOption {
       | Some(imageAspect) if JsValue.isTruthy(imageAspect) =>
         let (nextTranslateX, nextTranslateY, nextScale) = readTransform(candidateTransform)
@@ -340,8 +340,8 @@ let \"ImageItem" = React.component((
       },
     )
   })
-  let (showLoader, setShowLoader) = Bindings.ReactState.useBoolState(false)
-  let (hasLoaded, setHasLoaded) = Bindings.ReactState.useBoolState(false)
+  let (showLoader, setShowLoader) = ReactState.useBoolState(false)
+  let (hasLoaded, setHasLoaded) = ReactState.useBoolState(false)
   Animated.useReactionWithPrevious(
     @directive("'worklet'") () => (transforms->Animated.getDerived).isResting && !hasLoaded,
     @directive("'worklet'") (show, prevShow) => {
@@ -363,11 +363,11 @@ let \"ImageItem" = React.component((
     >
       <Animated.StyledView style=containerStyle>
         {showLoader
-          ? <Bindings.NativeControls.SmallSpinner size=#small color="#FFF" style=styles.loading />
-          : Bindings.ReactElements.falseNode}
+          ? <NativeControls.SmallSpinner size=#small color="#FFF" style=styles.loading />
+          : ReactElements.falseNode}
         <Animated.StyledView style=imageCropStyle>
           <Animated.StyledView style=imageStyle>
-            <Bindings.ExpoImage.ZoomImage
+            <ExpoImage.ZoomImage
               contentFit=#contain
               source={{uri: imageSrc.uri}}
               placeholderContentFit=#contain

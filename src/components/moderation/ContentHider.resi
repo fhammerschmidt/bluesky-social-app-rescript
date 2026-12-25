@@ -2,12 +2,12 @@ type activeProps = {active: bool}
 
 type props = {
   testID?: string,
-  modui: Nullable.t<Bindings.ProfileModeration.ui>,
+  modui: Nullable.t<ProfileModeration.ui>,
   ignoreMute?: bool,
-  style?: Bindings.NativeStyle.t,
-  activeStyle?: Bindings.NativeStyle.t,
-  childContainerStyle?: Bindings.NativeStyle.t,
-  children?: Bindings.ReactElements.RenderChild.t<activeProps>,
+  style?: NativeStyle.t,
+  activeStyle?: NativeStyle.t,
+  childContainerStyle?: NativeStyle.t,
+  children?: ReactElements.RenderChild.t<activeProps>,
 }
 
 let \"ContentHider": React.component<props>

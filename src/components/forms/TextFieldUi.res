@@ -32,7 +32,7 @@ module DialogInput = {
 }
 
 module SuffixText = {
-  type props = {label: string, style?: Bindings.NativeStyle.t, children: React.element}
+  type props = {label: string, style?: NativeStyle.t, children: React.element}
   @module("#/components/forms/TextField") external make: React.component<props> = "SuffixText"
 }
 
@@ -47,7 +47,7 @@ module ControlledInput = {
     value: option<string>,
     onChangeText: string => unit,
     multiline?: bool,
-    style?: Bindings.NativeStyle.t,
+    style?: NativeStyle.t,
   }
 
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"

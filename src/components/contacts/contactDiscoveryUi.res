@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type context = [#Onboarding | #Standalone]
 
@@ -62,7 +62,7 @@ module FlowLink = {
 module DismissButton = {
   type props = {
     label: string,
-    hitSlop: Bindings.NativeEvents.hitSlop,
+    hitSlop: NativeEvents.hitSlop,
     onPress: unit => unit,
     style: Style.t,
     hoverStyle: Style.t,
@@ -76,7 +76,7 @@ module InfoButton = {
   type props = {
     label: string,
     onPress: unit => unit,
-    hitSlop: Bindings.NativeEvents.hitSlop,
+    hitSlop: NativeEvents.hitSlop,
     style: Style.t,
     children: React.element,
   }

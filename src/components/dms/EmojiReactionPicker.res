@@ -1,8 +1,6 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = DmEmojiUi.reactionProps
 type measurement = {x: Nullable.t<float>, y: Nullable.t<float>, width: Nullable.t<float>}
@@ -15,14 +13,14 @@ external useContextMenu: unit => context = "useContextMenuContext"
 @module("#/components/ContextMenu/context")
 external useMenuContext: unit => menuContext = "useContextMenuMenuContext"
 
-type layout = Bindings.NativeEvents.size
+type layout = NativeEvents.size
 @module("react") external useLayoutState: layout => (layout, layout => unit) = "useState"
 type spaces = {xs: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"
 type position = {x: float, y: float, height: float, width: float}
 
-module LayoutView = Bindings.NativeView.LayoutWithStyle
+module LayoutView = NativeView.LayoutWithStyle
 
 module Item = {
   type props = {
@@ -57,7 +55,7 @@ let \"EmojiReactionPicker" = (props: props) => {
   let {measurement, close} = useContextMenu()
   let {align, xOffset} = useMenuContext()
   let (layout, setLayout) = useLayoutState({width: 0.0, height: 0.0})
-  let {width: screenWidth} = Bindings.NativeDimensions.useWindowDimensions()
+  let {width: screenWidth} = NativeDimensions.useWindowDimensions()
   let position = React.useMemo5(() => {
     x: align == #left
       ? measured(measurement, m => m.x) +. xOffset

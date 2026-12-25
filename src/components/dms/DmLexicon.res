@@ -1,5 +1,5 @@
 module Lex = LexiconBindings
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type sender = {did: string}
 

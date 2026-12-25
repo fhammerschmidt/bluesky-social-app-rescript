@@ -1,6 +1,6 @@
 type props<'event, 'result> = {
-  icon: React.component<Bindings.NativeSvg.props>,
-  iconStyle?: Bindings.NativeStyle.t,
+  icon: React.component<NativeSvg.props>,
+  iconStyle?: NativeStyle.t,
   label: string,
   onPress?: 'event => 'result,
   testID?: string,

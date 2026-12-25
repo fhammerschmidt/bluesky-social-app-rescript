@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {iconStyle: Style.t, iconOffset?: float}
@@ -14,14 +14,14 @@ let \"InviteInfo" = React.component(({iconStyle, ?iconOffset}: props) => {
       onPress={ContactDiscoveryUi.openCallback(control)}
       hitSlop=RescriptUi.hitSlop20
       style={RescriptUi.android(
-        Style.Object(dict{"transform": Bindings.JsValue.toUnknown([{"translateY": iconOffset}])}),
+        Style.Object(dict{"transform": JsValue.toUnknown([{"translateY": iconOffset}])}),
       )}
     >
       {React.jsx(
         SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
         dict{
-          "style": Bindings.JsValue.toUnknown(iconStyle),
-          "size": Bindings.JsValue.toUnknown("sm"),
+          "style": JsValue.toUnknown(iconStyle),
+          "size": JsValue.toUnknown("sm"),
         },
       )}
     </ContactDiscoveryUi.InfoButton>

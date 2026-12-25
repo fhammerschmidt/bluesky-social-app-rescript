@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
@@ -23,15 +23,15 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
       style={NuxDialogUi.headerMaxWidth()}
       contentContainerStyle={NuxDialogUi.noPadding()}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.pt3xl])}>
-        <Bindings.ExpoLinearGradient.Background
+      <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.pt3xl])}>
+        <ExpoLinearGradient.Background
           colors={[RescriptUi.primary200(t.palette), RescriptUi.backgroundColor(t.atoms.bg)]}
           locations={[0., 1.]}
           start={{x: 0., y: 0.}}
           end={{x: 0., y: 1.}}
           style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.wFull,
             RescriptUi.ptSm,
@@ -39,26 +39,24 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
             RescriptUi.pb4xl,
           ])}
         >
-          <Bindings.ExpoImage.AccessibleAsset
+          <ExpoImage.AccessibleAsset
             accessibilityIgnoresInvertColors=true
-            source={Bindings.ExpoImage.requireAsset(
+            source={ExpoImage.requireAsset(
               "../../../../assets/images/find_friends_illustration.webp",
             )}
             style={Style.Array([
               RescriptUi.wFull,
-              Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(1278. /. 661.)}),
+              Style.Object(dict{"aspectRatio": JsValue.toUnknown(1278. /. 661.)}),
             ])}
             alt={l(
               Lingui.msgTag`An illustration depicting user avatars flowing from a contact book into the Bluesky app`,
             )}
             useAppleWebpCodec=true
           />
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.alignCenter, RescriptUi.pxXl, RescriptUi.gap5xl])}
-      >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
+        </NativeView>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.pxXl, RescriptUi.gap5xl])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text4xl,
@@ -85,7 +83,7 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <NuxDialogUi.Button
           label={l(Lingui.msgTag`Import Contacts`)}
           size=#large
@@ -102,7 +100,7 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
             {Lingui.trans(Lingui.msg({message: "Import Contacts"}))}
           </BadgeUi.ButtonText>
         </NuxDialogUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
       <NuxDialogUi.Close />
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>

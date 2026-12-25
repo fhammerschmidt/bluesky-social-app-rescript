@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type outerProps = {children?: React.element, style?: Style.t}
 type avatarProps = {avatar: Nullable.t<string>}
@@ -13,7 +11,7 @@ type defaultProps = {labeler: Profile.labeler, style?: Style.t}
 
 type linkProps = {
   labeler: Profile.labeler,
-  children: Bindings.ReactElements.RenderChild.t<RescriptUi.interaction>,
+  children: ReactElements.RenderChild.t<RescriptUi.interaction>,
 }
 
 type emptyProps = {}
@@ -45,7 +43,7 @@ module InternalLink = {
   type props = {
     to: route,
     label: string,
-    children: Bindings.ReactElements.RenderChild.t<RescriptUi.interaction>,
+    children: ReactElements.RenderChild.t<RescriptUi.interaction>,
   }
 
   @module("#/components/Link") external make: React.component<props> = "Link"
@@ -64,7 +62,7 @@ external useLabelerInfoQuery: {"did": string} => labelerQuery = "useLabelerInfoQ
 
 module Outer = {
   let make = React.component((props: outerProps) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.gapMd,
@@ -75,8 +73,8 @@ module Outer = {
         rawStyle(props),
       ])}
     >
-      {props.children->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativeView>
+      {props.children->Option.getOr(ReactElements.undefined)}
+    </NativeView>
   )
 }
 
@@ -125,7 +123,7 @@ let \"Description" = Description.make
 
 let \"RegionalNotice" = React.component((_props: emptyProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.alignCenter,
@@ -144,7 +142,7 @@ let \"RegionalNotice" = React.component((_props: emptyProps) => {
     <RescriptUi.Text style={Style.Array([RescriptUi.italic, RescriptUi.leadingSnug])}>
       {Lingui.trans(Lingui.msgTag`Required in your region`)}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module LikeCount = {
@@ -172,7 +170,7 @@ let \"LikeCount" = LikeCount.make
 module Content = {
   let make = React.component((props: childrenProps) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.flexRow,
@@ -181,9 +179,9 @@ module Content = {
         RescriptUi.justifyBetween,
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs, RescriptUi.flex1])}>
-        {props.children->Option.getOr(Bindings.ReactElements.undefined)}
-      </Bindings.NativeView>
+      <NativeView style={Style.Array([RescriptUi.gap2xs, RescriptUi.flex1])}>
+        {props.children->Option.getOr(ReactElements.undefined)}
+      </NativeView>
       {React.jsx(
         SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
         dict{
@@ -194,7 +192,7 @@ module Content = {
           ]),
         },
       )}
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -234,9 +232,9 @@ let \"Link" = React.component(({children, labeler}: linkProps) => {
 })
 
 let \"DefaultSkeleton" = React.component((_props: emptyProps) =>
-  <Bindings.NativeView>
+  <NativeView>
     <RescriptUi.Text>{React.string("Loading")}</RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 )
 
 let \"Loader" = React.component(({did, ?loading, ?error, component}: loaderProps) => {

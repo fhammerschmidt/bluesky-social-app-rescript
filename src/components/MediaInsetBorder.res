@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/env") external isHighDpi: bool = "IS_HIGH_DPI"
 
@@ -13,13 +13,13 @@ let \"MediaInsetBorder" = React.component((props: props) => {
   let opaque = props.opaque
   let theme = RescriptUi.useTheme()
   let isLight = RescriptUi.themeName(theme) == "light"
-  let sheet = Bindings.NativeApi.StyleSheet.value
+  let sheet = NativeApi.StyleSheet.value
   <Fill
     style={Style.Array([
       RescriptUi.roundedMd,
       Style.Object(
         dict{
-          "borderWidth": Bindings.JsValue.toUnknown(
+          "borderWidth": JsValue.toUnknown(
             RescriptUi.platformNativeWebNumber({
               native: sheet.hairlineWidth,
               // High-DPI web screens use a half-pixel border.
@@ -36,7 +36,7 @@ let \"MediaInsetBorder" = React.component((props: props) => {
                 ? theme.atoms.border_contrast_low
                 : RescriptUi.borderContrastHigh(theme.atoms),
             ),
-            Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.6)}),
+            Style.Object(dict{"opacity": JsValue.toUnknown(0.6)}),
           ]),
       RescriptUi.pointerEventsNone,
       // Clipping allows iOS to use native border rendering rather than an image.
@@ -44,7 +44,7 @@ let \"MediaInsetBorder" = React.component((props: props) => {
       style,
     ])}
   >
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
+    {children->Option.getOr(ReactElements.undefined)}
   </Fill>
 })
 

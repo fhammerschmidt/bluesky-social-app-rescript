@@ -1,17 +1,17 @@
-module Style = Bindings.NativeStyle
-module Ref = Bindings.ReactRef
-type context = {bleedRef: React.ref<Nullable.t<Bindings.NativeView.node>>}
+module Style = NativeStyle
+module Ref = ReactRef
+type context = {bleedRef: React.ref<Nullable.t<NativeView.node>>}
 let context = React.createContext({bleedRef: {React.current: Nullable.null}})
-Bindings.ReactState.setContextDisplayName(context, "GalleryBleedContext")
+ReactState.setContextDisplayName(context, "GalleryBleedContext")
 
 type nodeProps = {
-  ref: Ref.t<Bindings.NativeView.node>,
+  ref: Ref.t<NativeView.node>,
   style: Style.t,
 }
 
 @get external nodeProps: React.element => nodeProps = "props"
 @get @return(nullable) external optionalNodeProps: React.element => option<nodeProps> = "props"
-type cloneProps = {ref: Ref.callback<Bindings.NativeView.node>, style: Style.t}
+type cloneProps = {ref: Ref.callback<NativeView.node>, style: Style.t}
 type props = {children: React.element}
 
 /** The gallery measures itself against this host ref. */

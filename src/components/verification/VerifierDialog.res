@@ -1,9 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 module V = VerificationUi
-module View = Bindings.NativeView
+module View = NativeView
 
 type imageSource
 
@@ -22,7 +20,7 @@ module Image = {
   @module("expo-image") external make: React.component<props> = "Image"
 }
 
-module RNText = Bindings.NativeControls.Text
+module RNText = NativeControls.Text
 
 let \"Inner" = React.component((props: V.props) => {
   let t = Ui.useTheme()

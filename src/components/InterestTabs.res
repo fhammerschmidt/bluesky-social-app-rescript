@@ -1,8 +1,8 @@
 module U = InterestTabsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
 module Lingui = Bindings.Lingui
 
 let tab = React.component((props: U.tabProps) => {
@@ -86,11 +86,11 @@ let \"InterestTabs" = React.component((props: U.props) => {
   let t = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
   let listRef = React.useRef(Nullable.null)
-  let (totalWidth, setTotalWidth) = Bindings.ReactState.useFloatState(0.)
-  let (scrollX, setScrollX) = Bindings.ReactState.useFloatState(0.)
-  let (contentWidth, setContentWidth) = Bindings.ReactState.useFloatState(0.)
+  let (totalWidth, setTotalWidth) = ReactState.useFloatState(0.)
+  let (scrollX, setScrollX) = ReactState.useFloatState(0.)
+  let (contentWidth, setContentWidth) = ReactState.useFloatState(0.)
   let pendingTabOffsets = React.useRef([])
-  let (tabOffsets, setTabOffsets) = Bindings.ReactState.useArrayState([])
+  let (tabOffsets, setTabOffsets) = ReactState.useArrayState([])
 
   let scrollIntoViewIfNeeded = index =>
     switch tabOffsets->Array.getUnsafe(index) {

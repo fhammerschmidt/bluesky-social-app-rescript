@@ -1,7 +1,6 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type listRecord = {uri: string, name: string}
 type source = {@as("type") kind: string, list: listRecord}

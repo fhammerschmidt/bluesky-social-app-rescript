@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 // Preserve raw width/rest values from ALF's native style flattening.
 @module("#/alf") external flatten: Style.t => dict<unknown> = "flatten"
@@ -11,38 +11,38 @@ let \"Text" = React.component(({?blend, ?style}: textProps) => {
   let {fonts, flags, theme: t} = RescriptUi.useAlf()
   let flat = flatten(style->Option.getOr(Style.Undefined))
   let maxWidth = width(flat)
-  let flattened = Bindings.JsObject.omitOwnEnumerable(flat, ["width"])
+  let flattened = JsObject.omitOwnEnumerable(flat, ["width"])
   let normalized = RescriptUi.normalizeTextStyles(
     Style.Array([RescriptUi.textSm, RescriptUi.leadingSnug, Style.Object(flattened)]),
     {fontScale: fonts.scaleMultiplier, fontFamily: fonts.family, flags},
   )
   let lineHeight = lineHeight(normalized)->Option.getOr(14.0)
-  let rest = Bindings.JsObject.omitOwnEnumerable(normalized, ["lineHeight"])
-  <Bindings.NativeView
+  let rest = JsObject.omitOwnEnumerable(normalized, ["lineHeight"])
+  <NativeView
     style={Style.Array([
       RescriptUi.flexGrow,
       Style.Object(
         dict{
           "maxWidth": maxWidth,
-          "paddingVertical": Bindings.JsValue.toUnknown(lineHeight * 0.15),
+          "paddingVertical": JsValue.toUnknown(lineHeight * 0.15),
         },
       ),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedMd,
         Style.Object(t.atoms->RescriptUi.bgContrast50),
         Style.Object(
           dict{
-            "height": Bindings.JsValue.toUnknown(lineHeight * 0.7),
-            "opacity": Bindings.JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
+            "height": JsValue.toUnknown(lineHeight * 0.7),
+            "opacity": JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
           },
         ),
         Style.Object(rest),
       ])}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module TextLine = {
@@ -53,7 +53,7 @@ type circleProps = {children?: React.element, size: float, blend?: bool, style?:
 
 let \"Circle" = React.component(({?children, size, ?blend, ?style}: circleProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.justifyCenter,
       RescriptUi.alignCenter,
@@ -61,16 +61,16 @@ let \"Circle" = React.component(({?children, size, ?blend, ?style}: circleProps)
       Style.Object(t.atoms->RescriptUi.bgContrast50),
       Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(size),
-          "height": Bindings.JsValue.toUnknown(size),
-          "opacity": Bindings.JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
+          "width": JsValue.toUnknown(size),
+          "height": JsValue.toUnknown(size),
+          "opacity": JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
         },
       ),
       style->Option.getOr(Style.Undefined),
     ])}
   >
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
-  </Bindings.NativeView>
+    {children->Option.getOr(ReactElements.undefined)}
+  </NativeView>
 })
 
 module Round = {
@@ -81,15 +81,15 @@ type pillProps = {size: float, blend?: bool, style?: Style.t}
 
 let \"Pill" = React.component(({size, ?blend, ?style}: pillProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.roundedFull,
       Style.Object(t.atoms->RescriptUi.bgContrast50),
       Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(size * 1.618),
-          "height": Bindings.JsValue.toUnknown(size),
-          "opacity": Bindings.JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
+          "width": JsValue.toUnknown(size * 1.618),
+          "height": JsValue.toUnknown(size),
+          "opacity": JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0),
         },
       ),
       style->Option.getOr(Style.Undefined),
@@ -104,13 +104,11 @@ module RoundedPill = {
 // A rounded rectangle for images and square avatars.
 let \"Block" = React.component(({?blend, ?style}: textProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.roundedMd,
       Style.Object(t.atoms->RescriptUi.bgContrast50),
-      Style.Object(
-        dict{"opacity": Bindings.JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0)},
-      ),
+      Style.Object(dict{"opacity": JsValue.toUnknown(blend->Option.getOr(false) ? 0.6 : 1.0)}),
       style->Option.getOr(Style.Undefined),
     ])}
   />
@@ -123,11 +121,9 @@ module Box = {
 type layoutProps = {children?: React.element, style?: Style.t}
 
 let \"Col" = React.component(({?children, ?style}: layoutProps) =>
-  <Bindings.NativeView
-    style={Style.Array([RescriptUi.flexGrow, style->Option.getOr(Style.Undefined)])}
-  >
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
-  </Bindings.NativeView>
+  <NativeView style={Style.Array([RescriptUi.flexGrow, style->Option.getOr(Style.Undefined)])}>
+    {children->Option.getOr(ReactElements.undefined)}
+  </NativeView>
 )
 
 module Column = {
@@ -135,11 +131,9 @@ module Column = {
 }
 
 let \"Row" = React.component(({?children, ?style}: layoutProps) =>
-  <Bindings.NativeView
-    style={Style.Array([RescriptUi.flexRow, style->Option.getOr(Style.Undefined)])}
-  >
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
-  </Bindings.NativeView>
+  <NativeView style={Style.Array([RescriptUi.flexRow, style->Option.getOr(Style.Undefined)])}>
+    {children->Option.getOr(ReactElements.undefined)}
+  </NativeView>
 )
 
 module RowView = {

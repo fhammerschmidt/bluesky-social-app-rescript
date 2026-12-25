@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 type strongRef = {uri: string}
 let isStandardSitePublicationUri: strongRef => bool
 

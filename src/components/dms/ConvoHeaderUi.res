@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 type splitView = {isWithinSplitView: bool}
 
 @module("#/screens/Messages/components/splitView/context")

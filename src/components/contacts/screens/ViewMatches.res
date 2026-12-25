@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
-module Contacts = Bindings.ExpoContacts
+module Profile = ProfileModeration
+module Contacts = ExpoContacts
 
 @tag("type")
 type item =
@@ -133,10 +133,10 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
   let ax = PostUi.useAnalytics()
   let gutter = ContactVerificationUi.useGutters((0., #wide))
   let moderationOpts = ListQueryContext.useModerationOpts()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let pdsClient = AccountDataDialogsUi.usePdsClient()
   let client = ListQueryContext.useAppviewClient()
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let listRef = React.useRef(Nullable.null)
   let (search, setSearch) = React.useState(() => "")
   let {
@@ -156,14 +156,11 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
 
   let cumulativeFollowCount = React.useRef(0.)
   let onFollow = React.useCallback2(() => {
-    ax->PostUi.metric(
-      "contacts:matches:follow",
-      dict{"entryPoint": Bindings.JsValue.toUnknown(context)},
-    )
+    ax->PostUi.metric("contacts:matches:follow", dict{"entryPoint": JsValue.toUnknown(context)})
     cumulativeFollowCount.current = cumulativeFollowCount.current + 1.
   }, (ax, context))
 
-  let {mutate: followAll, isPending: isFollowingAll} = Bindings.ReactQuery.useActionMutation({
+  let {mutate: followAll, isPending: isFollowingAll} = ReactQuery.useActionMutation({
     mutationFn: async () => {
       for did of followableDids {
         FindContactsSettingsUi.updateProfileShadow(
@@ -189,8 +186,8 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
       ax->PostUi.metric(
         "contacts:matches:followAll",
         dict{
-          "followCount": Bindings.JsValue.toUnknown(Array.length(followableDids)),
-          "entryPoint": Bindings.JsValue.toUnknown(context),
+          "followCount": JsValue.toUnknown(Array.length(followableDids)),
+          "entryPoint": JsValue.toUnknown(context),
         },
       ),
     onSuccess: _ => {
@@ -214,7 +211,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
     () => buildItems(matches, contacts(state), search, searchFocused),
     (matches, contacts(state), search, searchFocused),
   )
-  let {mutate: dismissMatch} = Bindings.ReactQuery.useVariableLifecycleMutation({
+  let {mutate: dismissMatch} = ReactQuery.useVariableLifecycleMutation({
     mutationFn: async did => {
       let _ = await RescriptAtproto.Client.call(
         client,
@@ -223,10 +220,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
       )
     },
     onMutate: did => {
-      ax->PostUi.metric(
-        "contacts:matches:dismiss",
-        dict{"entryPoint": Bindings.JsValue.toUnknown(context)},
-      )
+      ax->PostUi.metric("contacts:matches:dismiss", dict{"entryPoint": JsValue.toUnknown(context)})
       dispatch(ContactsFlowState.Dismiss({payload: {did: did}}))
     },
     onSuccess: (_, did) => FindContactsQueries.optimisticRemoveMatch(queryClient, did),
@@ -292,7 +286,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
                 {Lingui.trans(Lingui.msg({message: "Follow all"}))}
               </BadgeUi.ButtonText>
             </FindContactsSettingsUi.Button>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </ContactMatchesPresentation.HeaderComponent>
     | ContactsHeader(_) =>
       <ContactMatchesPresentation.HeaderComponent
@@ -336,25 +330,23 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
     | Nullable.Value(list) => AddMembersFlowUi.scrollToOffset(list, {offset: 0., animated: false})
     | _ => ()
     }
-  <Bindings.NativeView style={Style.Array([RescriptUi.hFull])}>
+  <NativeView style={Style.Array([RescriptUi.hFull])}>
     {context == #Standalone
       ? <LayoutHeaderUi.Outer noBottomBorder=true>
           <LayoutHeaderUi.BackButton />
           <LayoutHeaderUi.Content />
           <LayoutHeaderUi.Slot />
         </LayoutHeaderUi.Outer>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {!isTotallyEmpty
-      ? <Bindings.NativeView
+      ? <NativeView
           style={Style.Array([
             gutter,
             RescriptUi.mbMd,
             context == #Onboarding ? Style.Array([RescriptUi.mtSm, RescriptUi.gapSm]) : Style.False,
           ])}
         >
-          {context == #Onboarding
-            ? <OnboardingContactsUi.Position />
-            : Bindings.ReactElements.falseNode}
+          {context == #Onboarding ? <OnboardingContactsUi.Position /> : ReactElements.falseNode}
           <SearchInput
             placeholder={l(Lingui.msgTag`Search contacts`)}
             value=search
@@ -372,8 +364,8 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
             }}
             onClearText={() => setSearch(_ => "")}
           />
-        </Bindings.NativeView>
-      : Bindings.ReactElements.falseNode}
+        </NativeView>
+      : ReactElements.falseNode}
     <List
       ref=listRef
       data=items
@@ -383,7 +375,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
       keyboardDismissMode=#interactive
       automaticallyAdjustKeyboardInsets=true
     />
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Style.Object(t.atoms.bg),
         Style.Object(t.atoms.border_contrast_low),
@@ -392,7 +384,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
         RescriptUi.alignStretch,
         gutter,
         RescriptUi.ptMd,
-        Style.Object(dict{"paddingBottom": Bindings.JsValue.toUnknown(insets.bottom + spaceMd)}),
+        Style.Object(dict{"paddingBottom": JsValue.toUnknown(insets.bottom + spaceMd)}),
       ])}
     >
       <FindContactsSettingsUi.Button
@@ -402,11 +394,9 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
             ax->PostUi.metric(
               "onboarding:contacts:nextPressed",
               dict{
-                "matchCount": Bindings.JsValue.toUnknown(Array.length(allMatches)),
-                "followCount": Bindings.JsValue.toUnknown(cumulativeFollowCount.current),
-                "dismissedMatchCount": Bindings.JsValue.toUnknown(
-                  Array.length(dismissedMatches(state)),
-                ),
+                "matchCount": JsValue.toUnknown(Array.length(allMatches)),
+                "followCount": JsValue.toUnknown(cumulativeFollowCount.current),
+                "dismissedMatchCount": JsValue.toUnknown(Array.length(dismissedMatches(state))),
               },
             )
           }
@@ -421,8 +411,8 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
             : Lingui.trans(Lingui.msg({message: "Done"}))}
         </BadgeUi.ButtonText>
       </FindContactsSettingsUi.Button>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"ViewMatches"

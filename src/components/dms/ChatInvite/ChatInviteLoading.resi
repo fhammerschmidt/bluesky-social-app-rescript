@@ -1,3 +1,3 @@
-type props = {style?: Bindings.NativeStyle.t}
+type props = {style?: NativeStyle.t}
 
 let \"Loading": React.component<props>

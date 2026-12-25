@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 
 type articleView = PublicationUtils.articleView
@@ -59,11 +59,11 @@ let getAssociatedProfile = profiles => {
 
 let getProfileName = (profile, moderationOpts) => {
   let name = switch Profile.displayName(profile) {
-  | Some(name) if Bindings.JsValue.isTruthy(name) => name
+  | Some(name) if JsValue.isTruthy(name) => name
   | _ => Handles.sanitizeHandle(Profile.handle(profile), None, None)
   }
   let moderation = switch moderationOpts {
-  | Some(opts) if Bindings.JsValue.isTruthy(opts) =>
+  | Some(opts) if JsValue.isTruthy(opts) =>
     Nullable.make(Profile.moderate(profile, opts)->Profile.ui("displayName"))
   | _ => Nullable.undefined
   }
@@ -74,7 +74,7 @@ let getProfileName = (profile, moderationOpts) => {
 
 let getProfileBanner = profile => {
   let banner = bannerValue(profile)
-  typeof(banner) == #string ? Some(Bindings.JsValue.toString(banner)) : None
+  typeof(banner) == #string ? Some(JsValue.toString(banner)) : None
 }
 
 // Every retained entry passed both lexicon predicates above this boundary.

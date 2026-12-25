@@ -1,9 +1,8 @@
-module Animated = Bindings.Reanimated
-module Gesture = Bindings.GestureHandler
+module Animated = Reanimated
+module Gesture = GestureHandler
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = {
   isFromSelf: bool,

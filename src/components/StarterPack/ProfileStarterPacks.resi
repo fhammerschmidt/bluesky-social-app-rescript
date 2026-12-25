@@ -1,10 +1,10 @@
 type props = {
-  ref?: Bindings.ReactRef.t<ProfileSectionUi.sectionRef>,
+  ref?: ReactRef.t<ProfileSectionUi.sectionRef>,
   scrollElRef: ProfileSectionUi.listRef,
   did: string,
   headerOffset: float,
   enabled?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   testID?: string,
   setScrollViewTag: ProfileSectionUi.tagSetter,
   isMe: bool,

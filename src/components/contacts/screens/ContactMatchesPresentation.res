@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module HeaderComponent = {
@@ -15,7 +15,7 @@ module HeaderComponent = {
   ) => {
     let gutter = ContactVerificationUi.useGutters((0., #wide))
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         gutter,
         RescriptUi.pbMd,
@@ -29,7 +29,7 @@ module HeaderComponent = {
           : RescriptUi.ptMd,
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.justifyBetween])}
       >
         <RescriptUi.Text
@@ -40,10 +40,10 @@ module HeaderComponent = {
         >
           {titleText}
         </RescriptUi.Text>
-        {children->Option.getOr(Bindings.ReactElements.undefined)}
-      </Bindings.NativeView>
+        {children->Option.getOr(ReactElements.undefined)}
+      </NativeView>
       {switch subtitleText {
-      | Some(text) if Bindings.JsValue.isTruthy(text) =>
+      | Some(text) if JsValue.isTruthy(text) =>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.textMd,
@@ -54,9 +54,9 @@ module HeaderComponent = {
           {text}
         </RescriptUi.Text>
       | Some(text) => text
-      | None => Bindings.ReactElements.undefined
+      | None => ReactElements.undefined
       }}
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -67,7 +67,7 @@ module SearchEmptyStateComponent = {
 
   let make = React.component(({query}: props) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.flexCol,
@@ -81,8 +81,8 @@ module SearchEmptyStateComponent = {
       {React.jsx(
         SvgIconMagnifyingGlass.\"MagnifyingGlassX_Stroke2_Corner0_Rounded_Large",
         dict{
-          "width": Bindings.JsValue.toUnknown(64),
-          "style": Bindings.JsValue.toUnknown([RescriptUi.textContrastLow(t.atoms)]),
+          "width": JsValue.toUnknown(64),
+          "style": JsValue.toUnknown([RescriptUi.textContrastLow(t.atoms)]),
         },
       )}
       <RescriptUi.Text
@@ -95,7 +95,7 @@ module SearchEmptyStateComponent = {
       >
         {Lingui.trans(Lingui.msgTag`No contacts with the name “${Lingui.Text(query)}” found`)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -106,22 +106,22 @@ module TotallyEmptyStateComponent = {
 
   let make = React.component((_props: props) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.flexCol,
         RescriptUi.alignCenter,
         RescriptUi.justifyCenter,
         RescriptUi.gapLg,
-        Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(140)}),
+        Style.Object(dict{"paddingTop": JsValue.toUnknown(140)}),
         RescriptUi.px5xl,
       ])}
     >
       {React.jsx(
         SvgIconPerson.\"PersonX_Stroke2_Corner0_Rounded_Large",
         dict{
-          "width": Bindings.JsValue.toUnknown(64),
-          "style": Bindings.JsValue.toUnknown([RescriptUi.textContrastLow(t.atoms)]),
+          "width": JsValue.toUnknown(64),
+          "style": JsValue.toUnknown([RescriptUi.textContrastLow(t.atoms)]),
         },
       )}
       <RescriptUi.Text
@@ -134,7 +134,7 @@ module TotallyEmptyStateComponent = {
       >
         {Lingui.trans(Lingui.msgTag`No contacts found`)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 

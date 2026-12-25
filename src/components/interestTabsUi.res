@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Events = Bindings.NativeEvents
+module View = NativeView
+module Events = NativeEvents
 
 type offset = {x: float, width: float}
 // Native indexed assignment intentionally creates sparse slots as measurements arrive.

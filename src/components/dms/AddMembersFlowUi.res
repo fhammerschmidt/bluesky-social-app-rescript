@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module State = AddMembersFlowState
 module Lingui = Bindings.Lingui
 
@@ -48,9 +48,9 @@ external useMemo15: (
 @module("#/alf") @scope("atoms") external contents: Style.t = "contents"
 @module("#/alf") @scope("atoms") external py0: Style.t = "py_0"
 @module("#/alf") @scope("atoms") external px0: Style.t = "px_0"
-type layoutEvent = Bindings.NativeEvents.sizeEvent
+type layoutEvent = NativeEvents.sizeEvent
 
-module LayoutView = Bindings.NativeView.Layout
+module LayoutView = NativeView.Layout
 
 module Button = {
   type props = {

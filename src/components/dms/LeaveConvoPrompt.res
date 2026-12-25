@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type props = {
   control: BadgeUi.dialogControl,
   convoId: string,

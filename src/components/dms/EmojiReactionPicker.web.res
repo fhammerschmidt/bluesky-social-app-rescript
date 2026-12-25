@@ -1,8 +1,8 @@
 module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 
 type props = DmEmojiUi.reactionProps
 type emoji = {@as("native") native_: string}
@@ -46,7 +46,7 @@ module PickerButtonItem = {
   @module("@radix-ui/react-dropdown-menu") external make: React.component<props> = "Item"
 }
 
-module Pressable = Bindings.NativePressable.Web
+module Pressable = NativePressable.Web
 
 @module("#/alf") external flatten: Style.t => Style.t = "flatten"
 let number = n => JsValue.toUnknown(n)

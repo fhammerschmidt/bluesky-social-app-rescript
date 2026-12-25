@@ -1,9 +1,9 @@
 type props = {
   testID?: string,
   screenDescription: string,
-  modui: Bindings.ProfileModeration.ui,
-  style?: Bindings.NativeStyle.t,
-  containerStyle?: Bindings.NativeStyle.t,
+  modui: ProfileModeration.ui,
+  style?: NativeStyle.t,
+  containerStyle?: NativeStyle.t,
   children?: React.element,
 }
 

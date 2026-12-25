@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 
 type props<'event, 'result> = {
-  icon: React.component<Bindings.NativeSvg.props>,
+  icon: React.component<NativeSvg.props>,
   iconStyle?: Style.t,
   label: string,
   onPress?: 'event => 'result,
@@ -12,7 +12,7 @@ type props<'event, 'result> = {
 @get external iconStyleValue: props<'event, 'result> => Style.t = "iconStyle"
 type styles = {root: Style.t, inner: Style.t, pressed: Style.t}
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   root: Style.Object(
     dict{
       "width": JsValue.toUnknown(44),
@@ -42,16 +42,13 @@ let \"CircleChromeButton" = React.component(@directive("'use memo'") (
   let label = props.label
   let onPress = props.onPress
   let testID = props.testID
-  let rest = Bindings.JsObject.omitOwnEnumerable(
-    props,
-    ["icon", "iconStyle", "label", "onPress", "testID"],
-  )
-  let style = (state: Bindings.NativePressable.pressedState) => Style.Array([
+  let rest = JsObject.omitOwnEnumerable(props, ["icon", "iconStyle", "label", "onPress", "testID"])
+  let style = (state: NativePressable.pressedState) => Style.Array([
     styles.root,
     state.pressed ? styles.pressed : Style.False,
   ])
   React.jsx(
-    Bindings.NativePressable.raw,
+    NativePressable.raw,
     dict{
       ...rest,
       "accessibilityRole": JsValue.toUnknown("button"),
@@ -62,7 +59,7 @@ let \"CircleChromeButton" = React.component(@directive("'use memo'") (
       "testID": JsValue.toUnknown(testID),
       "style": JsValue.toUnknown(style),
       "children": JsValue.toUnknown(
-        <Bindings.NativeView.Styled style=styles.inner>
+        <NativeView.Styled style=styles.inner>
           {React.jsx(
             icon,
             dict{
@@ -71,7 +68,7 @@ let \"CircleChromeButton" = React.component(@directive("'use memo'") (
               "style": JsValue.toUnknown(iconStyle),
             },
           )}
-        </Bindings.NativeView.Styled>,
+        </NativeView.Styled>,
       ),
     },
   )

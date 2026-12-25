@@ -1,8 +1,8 @@
 module Graph = RescriptAtproto.Graph
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
 module Picker = SearchablePeopleListState
 module P = DmProfilePickerUi
@@ -97,7 +97,7 @@ module UserResult = {
           toast(l(Lingui.msg({message: "Added to list"})))
           onChange->Option.forEach(f => f(#add, profile))
         },
-        onError: e => toastWithOptions(cleanError(Bindings.JsValue.toUnknown(e)), {kind: #error}),
+        onError: e => toastWithOptions(cleanError(JsValue.toUnknown(e)), {kind: #error}),
       }),
     )
     let {
@@ -109,7 +109,7 @@ module UserResult = {
           toast(l(Lingui.msg({message: "Removed from list"})))
           onChange->Option.forEach(f => f(#remove, profile))
         },
-        onError: e => toastWithOptions(cleanError(Bindings.JsValue.toUnknown(e)), {kind: #error}),
+        onError: e => toastWithOptions(cleanError(JsValue.toUnknown(e)), {kind: #error}),
       }),
     )
     let isMutating = isAddingPending || isRemovingPending

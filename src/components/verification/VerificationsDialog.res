@@ -1,10 +1,8 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module V = VerificationUi
-module View = Bindings.NativeView
+module View = NativeView
 
 type queryOptions = {did: string}
 type query = {data: Nullable.t<Profile.view>, error: Nullable.t<unknown>}

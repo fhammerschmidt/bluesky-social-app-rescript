@@ -1,8 +1,7 @@
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = {
   embed: DmLexicon.joinLink,
@@ -41,7 +40,7 @@ let cornerRadius = squared => JsValue.toUnknown(squared ? squaredBorderRadius : 
 
 let \"MessageItemInviteEmbed" = (props: props) => {
   let t = Ui.useTheme()
-  let screen = Bindings.NativeDimensions.useWindowDimensions()
+  let screen = NativeDimensions.useWindowDimensions()
   let convo = useConvoActive()
   let isFromSelf = props.isFromSelf
   let highlightSV = props.highlightSV

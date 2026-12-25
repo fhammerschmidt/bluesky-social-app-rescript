@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 module Context = ChatInviteContext
 module Ui = RescriptUi

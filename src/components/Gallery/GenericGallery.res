@@ -1,8 +1,6 @@
-module Style = Bindings.NativeStyle
-module Browser = Bindings.BrowserNavigation
-module Ref = Bindings.ReactRef
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module Browser = BrowserNavigation
+module Ref = ReactRef
 module Offsets = GalleryOffsets
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
@@ -18,7 +16,7 @@ module BlockDrawerGesture = {
 }
 
 type galleryRef = {scrollIntoView: float => unit}
-type size = Bindings.NativeEvents.size
+type size = NativeEvents.size
 
 type itemFocusProps = {
   focusRef: Ref.callback<unknown>,
@@ -38,7 +36,7 @@ type itemContext = {
 }
 
 let itemContext: React.Context.t<Null.t<itemContext>> = React.createContext(Null.null)
-Bindings.ReactState.setContextDisplayName(itemContext, "GalleryItemContext")
+ReactState.setContextDisplayName(itemContext, "GalleryItemContext")
 
 let \"Bleed" = Bleed.\"Bleed"
 let useGalleryBleed = Bleed.useGalleryBleed
@@ -82,15 +80,15 @@ let \"Root" = React.component((props: rootProps) => {
   let l = Lingui.useLingui().translate
   let {screenReaderEnabled, reduceMotionEnabled} = RescriptUi.useA11y()
 
-  let slides = Bindings.ReactElements.flattenChildren(children)->Array.filter(React.isValidElement)
-  let keys = slides->Array.map(slide => JsValue.toString(Bindings.ReactElements.key(slide)))
+  let slides = ReactElements.flattenChildren(children)->Array.filter(React.isValidElement)
+  let keys = slides->Array.map(slide => JsValue.toString(ReactElements.key(slide)))
   let keysSignature = keys->Array.join("\u0000")
   let itemCount = keys->Array.length->Int.toFloat
 
   let (sizes, setSizes) = React.useState((): Map.t<string, size> => Map.make())
-  let (focusIndex, setFocusIndex) = Bindings.ReactState.useFloatState(0.)
-  let (viewportWidth, setViewportWidth) = Bindings.ReactState.useFloatState(0.)
-  let (pageIndex, setPageIndex) = Bindings.ReactState.useFloatState(0.)
+  let (focusIndex, setFocusIndex) = ReactState.useFloatState(0.)
+  let (viewportWidth, setViewportWidth) = ReactState.useFloatState(0.)
+  let (pageIndex, setPageIndex) = ReactState.useFloatState(0.)
 
   let scrollRef = React.useRef(Nullable.null)
   let itemWidthsRef = React.useRef(Map.make())
@@ -105,11 +103,11 @@ let \"Root" = React.component((props: rootProps) => {
   let measure = useNonReactiveCallback(() => {
     switch (contentRef.current->Nullable.toOption, bleedRef.current->Nullable.toOption) {
     | (Some(content), Some(bleed)) =>
-      Bindings.NativeView.measureLayoutWithFailure(
+      NativeView.measureLayoutWithFailure(
         content,
         bleed,
         (x, _, w, _) => {
-          Bindings.NativeView.measureLayoutWithFailure(
+          NativeView.measureLayoutWithFailure(
             bleed,
             bleed,
             (_, _, bleedWidth, _) => {
@@ -142,7 +140,7 @@ let \"Root" = React.component((props: rootProps) => {
   let itemWidths = Map.make()
   let maxHeight = ref(0.)
   keys->Array.forEachWithIndex((key, index) => {
-    let size = sizes->Bindings.JsMap.getOptional(key)
+    let size = sizes->JsMap.getOptional(key)
     itemWidths->Map.set(Int.toFloat(index), size->Option.mapOr(0., size => size.width))->ignore
     maxHeight := Math.max(maxHeight.contents, size->Option.mapOr(0., size => size.height))
   })
@@ -158,7 +156,7 @@ let \"Root" = React.component((props: rootProps) => {
       let maxOffset = Offsets.getMaxOffset(itemWidths, itemCount, viewportWidth)
       for index in 1 to keys->Array.length - 1 {
         let offset = Math.min(Offsets.getOffsetForIndex(itemWidths, Int.toFloat(index)), maxOffset)
-        if Some(offset) !== offsets->Bindings.JsArray.at(-1) {
+        if Some(offset) !== offsets->JsArray.at(-1) {
           offsets->Array.push(offset)
         }
       }
@@ -238,7 +236,7 @@ let \"Root" = React.component((props: rootProps) => {
       }
     }
   })
-  Bindings.ReactState.useImperativeHandleRef(
+  ReactState.useImperativeHandleRef(
     externalRef,
     () => {scrollIntoView: scrollIntoView},
     [scrollIntoView],
@@ -254,10 +252,7 @@ let \"Root" = React.component((props: rootProps) => {
     )
     if isWeb {
       setFocusIndex(index)
-      let node =
-        focusNodesRef.current->Bindings.JsMap.getOptional(
-          keys->Bindings.JsArray.getNumberIndex(index),
-        )
+      let node = focusNodesRef.current->JsMap.getOptional(keys->JsArray.getNumberIndex(index))
       let active = Browser.activeElement
       let scrollNode = getScrollNode()
       let focusIsFree = switch active->Nullable.toOption {
@@ -285,7 +280,7 @@ let \"Root" = React.component((props: rootProps) => {
   let onItemLayout = useNonReactiveCallback((key, size: size) => {
     setSizes(
       prev =>
-        switch prev->Bindings.JsMap.getOptional(key) {
+        switch prev->JsMap.getOptional(key) {
         | Some(existing) if existing.width === size.width && existing.height === size.height => prev
         | _ =>
           let next = prev->Map.asIterable->Map.fromIterable
@@ -347,7 +342,7 @@ let \"Root" = React.component((props: rootProps) => {
       syncIndex(index)
     }
   }
-  let onScroll = (event: Bindings.NativeEvents.scrollEvent) => {
+  let onScroll = (event: NativeEvents.scrollEvent) => {
     let offset = event.nativeEvent.contentOffset.x
     if isWeb {
       scrollOffsetRef.current = offset
@@ -356,7 +351,7 @@ let \"Root" = React.component((props: rootProps) => {
       onScrollOffset(offset, userScrollingRef.current)
     }
   }
-  let onScrollEnd = (event: Bindings.NativeEvents.scrollEvent) => {
+  let onScrollEnd = (event: NativeEvents.scrollEvent) => {
     if !isWeb {
       onScrollOffset(event.nativeEvent.contentOffset.x, true)
     }
@@ -382,8 +377,8 @@ let \"Root" = React.component((props: rootProps) => {
     provider,
     {
       value: Null.Value(galleryContext),
-      children: <Bindings.NativeView.Styled style=RescriptUi.wFull>
-        <Bindings.NativeView.GalleryContent
+      children: <NativeView.Styled style=RescriptUi.wFull>
+        <NativeView.GalleryContent
           ref=contentRef
           testID
           style={Style.Array([
@@ -403,7 +398,7 @@ let \"Root" = React.component((props: rootProps) => {
           }}
         >
           <BlockDrawerGesture>
-            <Bindings.NativeView.GalleryScroll
+            <NativeView.GalleryScroll
               ref=scrollRef
               role=#group
               ariaRoleDescription={l(Lingui.msg({message: "carousel"}))}
@@ -450,7 +445,7 @@ let \"Root" = React.component((props: rootProps) => {
               ])}
             >
               {React.array(
-                slides->Bindings.JsArray.mapWithIndex((slide, index) => {
+                slides->JsArray.mapWithIndex((slide, index) => {
                   let itemKey = keys->Array.getUnsafe(index)
                   React.jsxKeyed(
                     itemProvider,
@@ -472,17 +467,17 @@ let \"Root" = React.component((props: rootProps) => {
                   )
                 }),
               )}
-            </Bindings.NativeView.GalleryScroll>
+            </NativeView.GalleryScroll>
           </BlockDrawerGesture>
-        </Bindings.NativeView.GalleryContent>
-        {footer->Option.getOr(Bindings.ReactElements.undefined)}
-      </Bindings.NativeView.Styled>,
+        </NativeView.GalleryContent>
+        {footer->Option.getOr(ReactElements.undefined)}
+      </NativeView.Styled>,
     },
   )
 })
 
 type itemProps = {
-  children: Bindings.ReactElements.RenderChild.t<itemFocusProps>,
+  children: ReactElements.RenderChild.t<itemFocusProps>,
   label?: string,
   testID?: string,
 }
@@ -512,8 +507,8 @@ let \"Item" = React.component((props: itemProps) => {
     Some(() => registerFocusNode(itemKey, Nullable.null))
   }
   let onFocus = () => onItemFocus(index)
-  let renderFocusTarget = Bindings.ReactElements.RenderChild.isRenderer(children)
-  let common: Bindings.NativeView.GallerySlide.props = {
+  let renderFocusTarget = ReactElements.RenderChild.isRenderer(children)
+  let common: NativeView.GallerySlide.props = {
     testID,
     collapsable: false,
     role: #group,
@@ -527,14 +522,14 @@ let \"Item" = React.component((props: itemProps) => {
       let {width, height} = event.nativeEvent["layout"]
       onItemLayout(itemKey, {width, height})
     },
-    children: Bindings.ReactElements.RenderChild.render(children, {focusRef, tabIndex, onFocus}),
+    children: ReactElements.RenderChild.render(children, {focusRef, tabIndex, onFocus}),
   }
   let {collapsable, role, ariaRoleDescription, ariaLabel, style, onLayout, children} = common
   if renderFocusTarget {
-    React.jsx(Bindings.NativeView.GallerySlide.make, common)
+    React.jsx(NativeView.GallerySlide.make, common)
   } else if isWeb {
     React.jsx(
-      Bindings.NativeView.GallerySlide.webFocusable,
+      NativeView.GallerySlide.webFocusable,
       {
         testID,
         collapsable,
@@ -551,7 +546,7 @@ let \"Item" = React.component((props: itemProps) => {
     )
   } else {
     React.jsx(
-      Bindings.NativeView.GallerySlide.focusable,
+      NativeView.GallerySlide.focusable,
       {
         testID,
         collapsable,

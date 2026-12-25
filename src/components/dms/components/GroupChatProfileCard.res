@@ -1,8 +1,8 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module U = DmProfilePickerUi
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module View = NativeView
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 type props = {profile: Profile.view, moderationOpts: Profile.options}

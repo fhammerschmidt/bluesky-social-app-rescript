@@ -3,12 +3,12 @@ module A = AddMembersFlowUi
 module S = InitiateChatFlowState
 module C = InitiateChatFlowCards
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 module P = DmProfilePickerUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Settings = ConversationSettingsUi
 let obj = fields => Style.Object(fields)
 let txt = React.string
@@ -97,9 +97,7 @@ let \"InitiateChatFlow" = (
   let newGroupChatTitle = l(Lingui.msg({message: "New group chat"}))
   let groupNameTitle = l(Lingui.msg({message: "Group name"}))
   let animate = () =>
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
   let onRemoveDid = React.useCallback2(did => {
     animate()
     dispatch(S.removeDid(state, did))
@@ -226,7 +224,7 @@ let \"InitiateChatFlow" = (
     if A.isWeb {
       A.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
+        | Nullable.Value(input) => input->NativeTextInput.focus
         | _ => ()
         }
       )->ignore

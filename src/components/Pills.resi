@@ -1,6 +1,6 @@
 type size = [#sm | #lg]
 type commonProps = {size?: size}
-type rowProps = {size?: size, style?: Bindings.NativeStyle.t, children: React.element}
+type rowProps = {size?: size, style?: NativeStyle.t, children: React.element}
 
 type labelProps = {
   cause: UseModerationCauseDescription.cause,

@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 
 type size = [#sm | #lg]
 type commonProps = {size?: size}
@@ -32,7 +30,7 @@ let \"Row" = React.component((props: rowProps) => {
     () => Style.Array([Style.Object(dict{"gap": JsValue.toUnknown(size === #lg ? 5 : 3)})]),
     [size],
   )
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.flexWrap,
@@ -42,7 +40,7 @@ let \"Row" = React.component((props: rowProps) => {
     ])}
   >
     {children}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module RenderButton = {
@@ -102,7 +100,7 @@ let \"LabelBase" = React.component((
     }}
   >
     {({hovered, pressed}) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.alignCenter,
@@ -111,7 +109,7 @@ let \"LabelBase" = React.component((
           hovered || pressed ? Style.Object(RescriptUi.bgContrast50(t.atoms)) : Style.False,
         ])}
       >
-        {icon->Option.getOr(Bindings.ReactElements.undefined)}
+        {icon->Option.getOr(ReactElements.undefined)}
         <RescriptUi.Text
           emoji=true
           style={Style.Array([
@@ -125,7 +123,7 @@ let \"LabelBase" = React.component((
         >
           {React.string(cta->Option.getOr(label))}
         </RescriptUi.Text>
-      </Bindings.NativeView>}
+      </NativeView>}
   </RenderButton>
 })
 
@@ -177,7 +175,7 @@ let \"Label" = React.component(({cause, ?size, ?disableDetailsDialog, ?noBg}: la
     )}
     {!JsValue.isTruthy(disableDetailsDialog)
       ? <ModerationDetailsDialog control modcause=cause />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </>
 })
 
@@ -193,7 +191,7 @@ let \"FollowsYou" = React.component(({?size}: commonProps) => {
       },
     ),
   ]), [size])
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       variantStyles,
       RescriptUi.justifyCenter,
@@ -203,7 +201,7 @@ let \"FollowsYou" = React.component(({?size}: commonProps) => {
     <RescriptUi.Text style={Style.Array([RescriptUi.textXs, RescriptUi.leadingTight])}>
       {Lingui.trans(Lingui.msgTag`Follows you`)}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 external labelBaseFromSpread: dict<unknown> => labelBaseProps = "%identity"
@@ -212,7 +210,7 @@ let \"MutedOnlyReposts" = React.component((props: commonProps) => {
   let t = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let size = props.size === Some(#lg) ? 16.0 : 12.0
-  let spread = Bindings.JsObject.omitOwnEnumerable(props, [])
+  let spread = JsObject.omitOwnEnumerable(props, [])
   React.jsx(
     \"LabelBase",
     labelBaseFromSpread(

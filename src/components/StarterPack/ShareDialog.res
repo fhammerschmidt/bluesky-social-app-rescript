@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 module ShareUi = StarterPackShareUi
-module View = Bindings.NativeView
+module View = NativeView
 
 type props = {
   starterPack: StarterPackQueryContext.pack,
@@ -22,14 +22,12 @@ let \"ShareDialogInner" = React.component((
   let imageUrl = StarterPackCardUi.getStarterPackOgCard(starterPack)
   let onShareLink = () =>
     switch link {
-    | Some(link) if Bindings.JsValue.isTruthy(link) =>
+    | Some(link) if JsValue.isTruthy(link) =>
       ax->PostUi.metric(
         "starterPack:share",
         dict{
-          "starterPack": Bindings.JsValue.toUnknown(
-            RescriptAtproto.StarterPackView.uri(starterPack),
-          ),
-          "shareType": Bindings.JsValue.toUnknown("link"),
+          "starterPack": JsValue.toUnknown(RescriptAtproto.StarterPackView.uri(starterPack)),
+          "shareType": JsValue.toUnknown("link"),
         },
       )
       BadgeUi.closeThen(control, () => InviteLinkUi.shareUrl(link)->ignore)
@@ -41,12 +39,12 @@ let \"ShareDialogInner" = React.component((
   }
   let web = ProfileFollowListUi.isWeb
   <ShareUi.ScrollableInner label={l(Lingui.msgTag`Share link dialog`)}>
-    {!Bindings.JsValue.isTruthy(imageLoaded) || !Bindings.JsValue.isTruthy(link)
+    {!JsValue.isTruthy(imageLoaded) || !JsValue.isTruthy(link)
       ? <View
           style={Style.Array([
             Ui.alignCenter,
             Ui.justifyCenter,
-            Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(350)}),
+            Style.Object(dict{"minHeight": JsValue.toUnknown(350)}),
           ])}
         >
           <AddMembersFlowUi.Loader size=#xl />
@@ -62,15 +60,15 @@ let \"ShareDialogInner" = React.component((
               )}
             </Ui.Text>
           </View>
-          <Bindings.ExpoImage.Uri
+          <ExpoImage.Uri
             source={{uri: imageUrl}}
             style={Style.Array([
               Ui.roundedSm,
               Ui.aspectCard,
               Style.Object(
                 dict{
-                  "transform": Bindings.JsValue.toUnknown([{"scale": gtMobile ? 0.85 : 1.}]),
-                  "marginTop": Bindings.JsValue.toUnknown(gtMobile ? -20 : 0),
+                  "transform": JsValue.toUnknown([{"scale": gtMobile ? 0.85 : 1.}]),
+                  "marginTop": JsValue.toUnknown(gtMobile ? -20 : 0),
                 },
               ),
             ])}

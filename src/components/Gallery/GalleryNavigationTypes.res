@@ -1,7 +1,7 @@
 type scrollOptions = {offset: float, animated?: bool}
 
 type navigationArgs = {
-  scrollRef: React.ref<Nullable.t<Bindings.BrowserNavigation.scrollHandle>>,
+  scrollRef: React.ref<Nullable.t<BrowserNavigation.scrollHandle>>,
   itemWidthsRef: React.ref<Map.t<float, float>>,
   currentIndexRef: React.ref<float>,
   scrollTo: scrollOptions => unit,
@@ -11,7 +11,7 @@ type navigationArgs = {
 }
 
 type scrollArgs = {
-  scrollRef: React.ref<Nullable.t<Bindings.BrowserNavigation.scrollHandle>>,
+  scrollRef: React.ref<Nullable.t<BrowserNavigation.scrollHandle>>,
   itemWidthsRef: React.ref<Map.t<float, float>>,
   currentIndexRef: React.ref<float>,
   itemCount: float,
@@ -19,8 +19,8 @@ type scrollArgs = {
   onNavigate: float => unit,
 }
 
-let node = (scrollRef: React.ref<Nullable.t<Bindings.BrowserNavigation.scrollHandle>>) =>
+let node = (scrollRef: React.ref<Nullable.t<BrowserNavigation.scrollHandle>>) =>
   switch scrollRef.current->Nullable.toOption {
-  | Some(handle) => handle->Bindings.BrowserNavigation.getScrollableNode
+  | Some(handle) => handle->BrowserNavigation.getScrollableNode
   | None => Nullable.undefined
   }

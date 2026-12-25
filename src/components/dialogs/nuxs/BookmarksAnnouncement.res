@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps) => {
@@ -15,37 +15,35 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
       style={NuxDialogUi.headerMaxWidth()}
       contentContainerStyle={NuxDialogUi.noPadding()}
     >
-      <Bindings.NativeView style={NuxDialogUi.marketingHeader()}>
-        <Bindings.ExpoLinearGradient.Background
+      <NativeView style={NuxDialogUi.marketingHeader()}>
+        <ExpoLinearGradient.Background
           colors={[RescriptUi.primary25(t.palette), t.palette.primary_100]}
           locations={[0., 1.]}
           start={{x: 0., y: 0.}}
           end={{x: 0., y: 1.}}
           style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
         >
           {React.jsx(
             SvgIconSparkle.\"Sparkle_Stroke2_Corner0_Rounded",
             dict{
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.primary800(t.palette)),
-              "size": Bindings.JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(RescriptUi.primary800(t.palette)),
+              "size": JsValue.toUnknown("sm"),
             },
           )}
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.fontSemiBold,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(RescriptUi.primary800(t.palette))},
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.primary800(t.palette))}),
             ])}
           >
             {Lingui.trans(Lingui.msg({message: "New Feature"}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={NuxDialogUi.previewContainer()}>
-          <Bindings.NativeView
+        </NativeView>
+        <NativeView style={NuxDialogUi.previewContainer()}>
+          <NativeView
             style={NuxDialogUi.previewFrame(
               333. /. 104.,
               NuxDialogUi.isWeb
@@ -55,9 +53,9 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
                 : NuxDialogUi.nativeShadow(t, None),
             )}
           >
-            <Bindings.ExpoImage.AccessibleAsset
+            <ExpoImage.AccessibleAsset
               accessibilityIgnoresInvertColors=true
-              source={Bindings.ExpoImage.requireAsset(
+              source={ExpoImage.requireAsset(
                 "../../../../assets/images/bookmarks_announcement_nux.webp",
               )}
               style={NuxDialogUi.previewAssetStyle(333. /. 104.)}
@@ -69,10 +67,10 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
               )}
               useAppleWebpCodec=true
             />
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView
+          </NativeView>
+        </NativeView>
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.pxXl,
@@ -81,7 +79,7 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
           RescriptUi.pbSm,
         ])}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text3xl,
@@ -107,7 +105,7 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {!NuxDialogUi.isWeb
           ? <NuxDialogUi.Button
               label={l(Lingui.msgTag`Close`)}
@@ -120,8 +118,8 @@ let \"BookmarksAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
                 {Lingui.trans(Lingui.msg({message: "Close"}))}
               </BadgeUi.ButtonText>
             </NuxDialogUi.Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
       <NuxDialogUi.Close />
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>

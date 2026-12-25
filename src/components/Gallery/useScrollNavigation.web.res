@@ -1,4 +1,4 @@
-module Browser = Bindings.BrowserNavigation
+module Browser = BrowserNavigation
 @module("#/env") external isWebSafari: bool = "IS_WEB_SAFARI"
 let scrollIdleMs = 150.
 
@@ -18,13 +18,13 @@ let useScrollNavigation = (
       None
     } else {
       switch GalleryNavigationTypes.node(scrollRef)->Nullable.toOption {
-      | Some(el) if Bindings.JsValue.isTruthy(el) =>
+      | Some(el) if JsValue.isTruthy(el) =>
         let isTouching = ref(false)
         let isUserScrolling = ref(false)
         let idleTimer = ref(None)
         let waitForIdle = () => {
-          Bindings.Timer.clearOptionalTimeout(idleTimer.contents)
-          idleTimer := Some(Bindings.Timer.setTimeout(() => {
+          Timer.clearOptionalTimeout(idleTimer.contents)
+          idleTimer := Some(Timer.setTimeout(() => {
               if !isTouching.contents {
                 isUserScrolling := false
               }
@@ -58,7 +58,7 @@ let useScrollNavigation = (
           }
         }
         let stopUserScrolling = () => {
-          Bindings.Timer.clearOptionalTimeout(idleTimer.contents)
+          Timer.clearOptionalTimeout(idleTimer.contents)
           isTouching := false
           isUserScrolling := false
         }

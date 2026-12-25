@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 module EmptyState = {
   type props = {testID: string, icon: TEMPLATE.icon, message: string}
   @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"

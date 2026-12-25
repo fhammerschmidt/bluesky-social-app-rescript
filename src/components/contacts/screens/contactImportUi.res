@@ -1,7 +1,7 @@
 type importInput = {token: string, contacts: array<string>}
 
 type importResult = {
-  matchesAndContactIndexes: array<RescriptAtproto.ContactMatch.t<Bindings.ProfileModeration.view>>,
+  matchesAndContactIndexes: array<RescriptAtproto.ContactMatch.t<ProfileModeration.view>>,
 }
 
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
@@ -13,13 +13,12 @@ type uploadResult = {blob: Nullable.t<RescriptAtproto.BlobRef.t>}
 external uploadBlob: (RescriptAtproto.Client.t, string, string) => promise<uploadResult> =
   "uploadBlob"
 
-type debugError = {safeMessage: Bindings.JsPromise.reason}
+type debugError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logDebug: (string, debugError) => unit = "debug"
 
 @module("#/alf")
-external iosAccess: option<Bindings.ExpoContacts.accessPrivileges> => option<
-  Bindings.ExpoContacts.accessPrivileges,
-> = "ios"
+external iosAccess: option<ExpoContacts.accessPrivileges> => option<ExpoContacts.accessPrivileges> =
+  "ios"
 
 type permissionDenied
 
@@ -27,7 +26,7 @@ type permissionDenied
 external permissionDenied: unit => permissionDenied = "PermissionDeniedError"
 
 @module("./PermissionDeniedError")
-external isPermissionDenied: Bindings.JsPromise.reason => bool = "isPermissionDenied"
+external isPermissionDenied: JsPromise.reason => bool = "isPermissionDenied"
 
 // Used only after a truthy blob check, retaining the native raw property read.
 @get external requiredBlob: uploadResult => RescriptAtproto.BlobRef.t = "blob"

@@ -6,9 +6,7 @@ let getOffsetForIndex = (itemWidths, index) => {
   let i = ref(0.)
   while i.contents < index {
     offset :=
-      offset.contents +
-      (Bindings.JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) +
-      \"ITEM_GAP")
+      offset.contents + (JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) + \"ITEM_GAP")
     i := i.contents + 1.
   }
   offset.contents
@@ -20,7 +18,7 @@ let getIndexForOffset = (itemWidths, offset, itemCount) => {
   let i = ref(0.)
   let found = ref(None)
   while i.contents < itemCount {
-    let w = Bindings.JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) + \"ITEM_GAP"
+    let w = JsMap.getOptional(itemWidths, i.contents)->Option.getOr(0.) + \"ITEM_GAP"
     if offset < accumulated.contents + w / 2. {
       found := Some(i.contents)
       break
@@ -39,7 +37,7 @@ let getTotalWidth = (itemWidths, itemCount) =>
     0.
   } else {
     getOffsetForIndex(itemWidths, itemCount - 1.) +
-    Bindings.JsMap.getOptional(itemWidths, itemCount - 1.)->Option.getOr(0.)
+    JsMap.getOptional(itemWidths, itemCount - 1.)->Option.getOr(0.)
   }
 
 let getMaxOffset = (itemWidths, itemCount, viewportWidth) =>
@@ -65,10 +63,10 @@ let getRevealOffset = props => {
   let index = indexValue(props)
   let viewportWidth = viewportValue(props)
   let currentOffset = offsetValue(props)
-  if !Bindings.JsValue.isInteger(index) || index < 0. || index >= itemCount {
+  if !JsValue.isInteger(index) || index < 0. || index >= itemCount {
     currentOffset
   } else {
-    let itemWidth = Bindings.JsMap.getOptional(itemWidths, index)->Option.getOr(0.)
+    let itemWidth = JsMap.getOptional(itemWidths, index)->Option.getOr(0.)
     let start = getOffsetForIndex(itemWidths, index)
     let end = start + itemWidth - viewportWidth
     let next = if itemWidth > viewportWidth || currentOffset > start {

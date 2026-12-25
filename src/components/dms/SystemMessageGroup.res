@@ -1,9 +1,7 @@
-module Animated = Bindings.Reanimated
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Animated = Reanimated
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = {
   item: GroupSystemMessages.item,
@@ -12,7 +10,7 @@ type props = {
   relatedProfiles: GetSystemMessageInfo.relatedProfiles,
 }
 
-module Pressable = Bindings.NativePressable.Expandable
+module Pressable = NativePressable.Expandable
 
 type rotate = {rotate: string}
 @get external groupItems: GroupSystemMessages.item => array<SystemMessageItem.item> = "items"

@@ -1,10 +1,10 @@
-module Contact = Bindings.ExpoContacts
+module Contact = ExpoContacts
 module Match = RescriptAtproto.ContactMatch
 
 // Preserve the original separate truthiness and field reads of the Expo object.
 let contactsWithPhoneNumbersOnly = contacts =>
   contacts->Array.filter(contact =>
-    Bindings.JsValue.isTruthy(Contact.phoneNumbers(contact)) &&
+    JsValue.isTruthy(Contact.phoneNumbers(contact)) &&
     Contact.phoneNumbers(contact)->Nullable.getUnsafe->Array.length > 0 &&
     Contact.contactType(contact) != "company"
   )
@@ -26,8 +26,8 @@ let normalizeContactBook = (contacts, countryCode, ownNumber) => {
       let number = numbers->Array.getUnsafe(numberIndex.contents)
       // Match the native field-read order, including checking digits only if
       // number is absent. The native SDK supplies ordinary string fields.
-      let hasNumber = Bindings.JsValue.isTruthy(Contact.number(number))
-      let hasDigits = !hasNumber && Bindings.JsValue.isTruthy(Contact.digits(number))
+      let hasNumber = JsValue.isTruthy(Contact.number(number))
+      let hasDigits = !hasNumber && JsValue.isTruthy(Contact.digits(number))
       if hasNumber || hasDigits {
         let raw = hasNumber
           ? Contact.number(number)->Nullable.getUnsafe
@@ -46,11 +46,7 @@ let normalizeContactBook = (contacts, countryCode, ownNumber) => {
   {phoneNumbers, indexToContactId}
 }
 
-let filterMatchedNumbers = (
-  contacts,
-  results: array<Match.t<Bindings.ProfileModeration.view>>,
-  mapping,
-) => {
+let filterMatchedNumbers = (contacts, results: array<Match.t<ProfileModeration.view>>, mapping) => {
   let filteredIds = Set.make()
   let i = ref(0)
   while i.contents < results->Array.length {
@@ -66,11 +62,7 @@ let filterMatchedNumbers = (
 
 type matched = ContactsFlowState.matched
 
-let getMatchedContacts = (
-  contacts,
-  results: array<Match.t<Bindings.ProfileModeration.view>>,
-  mapping,
-) => {
+let getMatchedContacts = (contacts, results: array<Match.t<ProfileModeration.view>>, mapping) => {
   let contactsById = contacts->Array.map(contact => (Contact.id(contact), contact))->Map.fromArray
   results->Array.map(result => {
     let contact =

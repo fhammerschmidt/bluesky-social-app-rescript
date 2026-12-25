@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 type props = {count: float, activeIndex: float}
 @get external countValue: props => float = "count"
 @get external activeIndexValue: props => float = "activeIndex"
@@ -13,7 +12,7 @@ type styles = {
   inactive: Style.t,
 }
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   root: Style.Object(
     dict{"borderRadius": JsValue.toUnknown(999), "overflow": JsValue.toUnknown("hidden")},
   ),
@@ -53,10 +52,10 @@ let \"PagerDots" = React.component(@directive("'use memo'") (props: props) => {
     React.null
   } else {
     let dots =
-      Bindings.JsArray.fromLength({length: count})
-      ->Bindings.JsArray.mapWithIndex((_, index) => {
+      JsArray.fromLength({length: count})
+      ->JsArray.mapWithIndex((_, index) => {
         let isActive = Int.toFloat(index) === activeIndex
-        <Bindings.NativeView
+        <NativeView
           key={Int.toString(index)}
           style={Style.Array([
             isActive ? styles.active : styles.inactive,
@@ -65,11 +64,9 @@ let \"PagerDots" = React.component(@directive("'use memo'") (props: props) => {
         />
       })
       ->React.array
-    <Bindings.NativeView.Styled style=styles.root>
-      <Bindings.ExpoBlur.Content intensity=20. tint=#dark style=styles.inner>
-        {dots}
-      </Bindings.ExpoBlur.Content>
-    </Bindings.NativeView.Styled>
+    <NativeView.Styled style=styles.root>
+      <ExpoBlur.Content intensity=20. tint=#dark style=styles.inner>{dots}</ExpoBlur.Content>
+    </NativeView.Styled>
   }
 })
 

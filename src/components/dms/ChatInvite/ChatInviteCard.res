@@ -1,11 +1,9 @@
 module Invite = ChatInviteUi
 module Context = ChatInviteContext
 module Lex = LexiconBindings
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = {size: [#large | #small]}
 

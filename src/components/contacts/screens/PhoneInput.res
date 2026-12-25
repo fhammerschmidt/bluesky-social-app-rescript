@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module ErrorText = {
@@ -9,7 +9,7 @@ module ErrorText = {
     <RescriptUi.Text
       style={Style.Array([
         RescriptUi.textMd,
-        Style.Object(dict{"color": Bindings.JsValue.toUnknown(RescriptUi.negative500(t.palette))}),
+        Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.negative500(t.palette))}),
         RescriptUi.leadingSnug,
         RescriptUi.mtMd,
       ])}
@@ -30,7 +30,7 @@ module LegalDisclaimer = {
       Style.Object(t.atoms.text_contrast_medium),
       RescriptUi.leadingSnug,
     ])
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+    <NativeView style={Style.Array([RescriptUi.gapXs])}>
       <RescriptUi.Text style={Style.Array([style, RescriptUi.fontMedium])}>
         {Lingui.trans(Lingui.msgTag`How we use your number:`)}
       </RescriptUi.Text>
@@ -74,7 +74,7 @@ module LegalDisclaimer = {
           },
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -89,21 +89,21 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
   let t = RescriptUi.useTheme()
   let client = ListQueryContext.useAppviewClient()
   let location = CountryAllowlist.useGeolocation()
-  let (countryCode, setCountryCode) = Bindings.ReactState.useLazyVariantState(() =>
+  let (countryCode, setCountryCode) = ReactState.useLazyVariantState(() =>
     switch ContactsFlowState.phoneCountryCode(state) {
     | Some(code) => code
     | None => InternationalTelephoneCodes.getDefaultCountry(Nullable.make(location))
     }
   )
-  let (phoneNumber, setPhoneNumber) = Bindings.ReactState.useStringState(
+  let (phoneNumber, setPhoneNumber) = ReactState.useStringState(
     ContactsFlowState.phoneNumber(state)->Option.getOr(""),
   )
   let gutters = ContactVerificationUi.useGutters((0., #wide))
-  let insets = Bindings.NativeSafeArea.useInsets()
-  let (error, setError) = Bindings.ReactState.useStringState("")
-  let (formatError, setFormatError) = Bindings.ReactState.useStringState("")
+  let insets = NativeSafeArea.useInsets()
+  let (error, setError) = ReactState.useStringState("")
+  let (formatError, setFormatError) = ReactState.useStringState("")
 
-  let {mutate: submit, isPending} = Bindings.ReactQuery.useLifecycleMutation({
+  let {mutate: submit, isPending} = ReactQuery.useLifecycleMutation({
     mutationFn: async ({phoneCountryCode, phoneNumber}: ContactsFlowState.phoneInput) => {
       let _ = await RescriptAtproto.Client.call(
         client,
@@ -116,11 +116,11 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
       PostUi.metric(
         ax,
         "contacts:phone:phoneEntered",
-        dict{"entryPoint": Bindings.JsValue.toUnknown(context)},
+        dict{"entryPoint": JsValue.toUnknown(context)},
       )
     },
     onMutate: () => {
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
       setError("")
       setFormatError("")
     },
@@ -170,7 +170,7 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
     }
   let paddingBottom = Math.max(insets.bottom, RescriptUi.spaceXl)
   let onPressBack = ContactsFlowState.useOnPressBackButton()
-  <Bindings.NativeView style={Style.Array([RescriptUi.hFull])}>
+  <NativeView style={Style.Array([RescriptUi.hFull])}>
     <LayoutHeaderUi.Outer noBottomBorder=true>
       <LayoutHeaderUi.BackButton onPress=?onPressBack />
       <LayoutHeaderUi.Content />
@@ -190,9 +190,7 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
       contentContainerStyle={Style.Array([gutters, RescriptUi.ptSm, RescriptUi.flex1])}
       keyboardShouldPersistTaps=#handled
     >
-      {context == #Onboarding
-        ? <OnboardingContactsUi.Position />
-        : Bindings.ReactElements.falseNode}
+      {context == #Onboarding ? <OnboardingContactsUi.Position /> : ReactElements.falseNode}
       <RescriptUi.Text style={Style.Array([RescriptUi.fontBold, RescriptUi.text3xl])}>
         {Lingui.trans(Lingui.msgTag`Verify phone number`)}
       </RescriptUi.Text>
@@ -208,17 +206,17 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
           Lingui.msgTag`We need to verify your number before we can look for your friends. A verification code will be sent to this number.`,
         )}
       </RescriptUi.Text>
-      <Bindings.NativeView style={Style.Array([RescriptUi.mt2xl])}>
+      <NativeView style={Style.Array([RescriptUi.mt2xl])}>
         <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`Phone number`)}</TextFieldUi.LabelText>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm, RescriptUi.alignCenter])}
         >
-          <Bindings.NativeView>
+          <NativeView>
             <InternationalPhoneCodeSelect
               value={Some(countryCode)} onChange={value => setCountryCode(value)}
             />
-          </Bindings.NativeView>
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+          </NativeView>
+          <NativeView style={Style.Array([RescriptUi.flex1])}>
             <TextFieldUi.Root isInvalid={formatError != "" || !enabled}>
               <TextFieldUi.PhoneNumberInput
                 label={l(Lingui.msgTag`Phone number`)}
@@ -251,31 +249,31 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
                 onSubmitEditing=onSubmitNumber
               />
             </TextFieldUi.Root>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+          </NativeView>
+        </NativeView>
+      </NativeView>
       {!enabled
         ? <ErrorText>
             {Lingui.trans(
               Lingui.msgTag`Support for this feature in your country has not been enabled yet! Please check back later.`,
             )}
           </ErrorText>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       {error != "" ? <ErrorText>{React.string(error)}</ErrorText> : React.string(error)}
       {formatError != ""
         ? <ErrorText>{React.string(formatError)}</ErrorText>
         : React.string(formatError)}
-      <Bindings.NativeView style={Style.Array([RescriptUi.mtAuto, RescriptUi.pyXl])}>
+      <NativeView style={Style.Array([RescriptUi.mtAuto, RescriptUi.pyXl])}>
         <LegalDisclaimer />
-      </Bindings.NativeView>
+      </NativeView>
     </ContactVerificationUi.Content>
-    <Bindings.NativeKeyboardController.PaddingView
+    <NativeKeyboardController.PaddingView
       behavior=#padding keyboardVerticalOffset={insets.top - paddingBottom + RescriptUi.spaceXl}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           gutters,
-          Style.Object(dict{"paddingBottom": Bindings.JsValue.toUnknown(paddingBottom)}),
+          Style.Object(dict{"paddingBottom": JsValue.toUnknown(paddingBottom)}),
         ])}
       >
         <FindContactsSettingsUi.Button
@@ -288,11 +286,11 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Send code`)}</BadgeUi.ButtonText>
           {isPending
             ? <BadgeUi.SizedButtonIcon icon=SettingsUtilityUi.loaderIcon />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </FindContactsSettingsUi.Button>
-      </Bindings.NativeView>
-    </Bindings.NativeKeyboardController.PaddingView>
-  </Bindings.NativeView>
+      </NativeView>
+    </NativeKeyboardController.PaddingView>
+  </NativeView>
 })
 
 let make = \"PhoneInput"

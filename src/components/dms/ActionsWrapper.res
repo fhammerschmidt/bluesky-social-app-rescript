@@ -1,9 +1,8 @@
-module Lingui = Bindings.Lingui
 module Actions = DmMessageActionUi
 
 type props = Actions.wrapperProps
 
-module AccessibleView = Bindings.NativeView.AccessibilityActions
+module AccessibleView = NativeView.AccessibilityActions
 
 let \"ActionsWrapper" = (props: props) => {
   let l = Lingui.useLingui().translate
