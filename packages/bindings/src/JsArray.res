@@ -48,3 +48,8 @@ type count = {length: float}
 
 @val @scope("Array")
 external fromLengthWithIndex: (count, (unknown, int) => 'a) => array<'a> = "from"
+
+// Native filter forwards the index and original array to the predicate.
+@send external filterWithSource: (array<'a>, ('a, int, array<'a>) => bool) => array<'a> = "filter"
+
+@get external rawLength: array<'a> => float = "length"
