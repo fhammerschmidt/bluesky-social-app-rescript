@@ -466,3 +466,6 @@ module DarkTheme = {
   type props = {theme: [#dark], children: React.element}
   @module("#/alf") external make: React.component<props> = "ThemeProvider"
 }
+
+@get external bgContrast975: themeAtoms => colorAtom = "bg_contrast_975"
+@module("#/lib/constants") external hitSlop30: Bindings.NativeEvents.hitSlop = "HITSLOP_30"

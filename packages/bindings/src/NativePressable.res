@@ -7,7 +7,7 @@ type props = {
   hitSlop?: E.hitSlop,
   style: NativeStyle.t,
   onPress: unit => unit,
-  children: React.element,
+  children?: React.element,
 }
 
 @module("react-native") external make: React.component<props> = "Pressable"
