@@ -1,4 +1,4 @@
-type view = {title: string, description: string}
+type view = Bindings.SdkModeration.externalView
 
 let moderateExternalView: (
   view,

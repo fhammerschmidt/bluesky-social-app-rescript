@@ -1,0 +1,54 @@
+module Profile = ProfileModeration
+
+type strongRef = {uri: string, cid: string}
+type label = {src: string, uri: string, val: string, cts: string, cid?: string, neg?: bool}
+
+type externalView = {
+  uri: string,
+  title: string,
+  description: string,
+  associatedRefs: option<array<strongRef>>,
+  associatedProfiles: option<array<Profile.view>>,
+  labels: option<array<label>>,
+}
+
+type mutedWord
+type mutedWordMatch
+type prefs = {mutedWords: array<mutedWord>, hiddenPosts: Nullable.t<array<string>>}
+@get external userDid: Profile.options => option<string> = "userDid"
+@get external prefs: Profile.options => prefs = "prefs"
+
+type muteWordParams = {
+  mutedWords: array<mutedWord>,
+  text: string,
+  facets: Nullable.t<array<RichText.facet>>,
+  outlineTags: Nullable.t<array<string>>,
+  languages: Nullable.t<array<string>>,
+  actor: option<Profile.view>,
+}
+
+@module("@bsky/sdk/moderation")
+external matchMuteWords: muteWordParams => option<array<mutedWordMatch>> = "matchMuteWords"
+
+@send
+external addMutedWord: (Profile.decision, option<array<mutedWordMatch>>) => unit = "addMutedWord"
+
+@send external addHidden: (Profile.decision, bool) => unit = "addHidden"
+
+@module("@bsky/sdk/moderation")
+external moderateExternalView: (externalView, Profile.options) => Profile.decision =
+  "moderateExternalView"
+
+// Copy the complete SDK-owned profile, including unknown enumerable fields and
+// symbols, while only replacing the discriminator. Projections stay private.
+module BasicProfile: {
+  let fromView: Profile.view => Profile.view
+} = {
+  external fields: Profile.view => dict<unknown> = "%identity"
+  external profileFromFields: dict<unknown> => Profile.view = "%identity"
+
+  let fromView = profile =>
+    profileFromFields(
+      dict{...fields(profile), "$type": JsValue.toUnknown("app.bsky.actor.defs#profileViewBasic")},
+    )
+}

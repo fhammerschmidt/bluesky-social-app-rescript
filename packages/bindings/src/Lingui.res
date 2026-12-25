@@ -98,3 +98,6 @@ type percentOptions = {style: [#percent]}
 // Native optional numeric interpolation, including an absent count, inside literal macro messages.
 @val @scope("String")
 external optionalNumericMacroTemplate: taggedTemplate<option<float>, string> = "raw"
+
+@module("@lingui/core/macro")
+external nullableTextMsgTag: taggedTemplate<Nullable.t<string>, descriptor> = "msg"

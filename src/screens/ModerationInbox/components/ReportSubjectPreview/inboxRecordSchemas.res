@@ -26,7 +26,7 @@ type listRecord = {
   labels: unknown,
 }
 
-type strongRef = {uri: string, cid: string}
+type strongRef = Bindings.SdkModeration.strongRef
 @module("#/lexicons") @scope(("app", "bsky", "feed")) external post: Schema.schema<post> = "post"
 
 @module("#/lexicons") @scope(("app", "bsky", "feed"))
