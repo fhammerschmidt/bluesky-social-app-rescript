@@ -11,7 +11,7 @@ import {
   useRemoveFeedMutation,
   useReplaceForYouWithDiscoverFeedMutation,
 } from '#/state/queries/preferences'
-import {useSetSelectedFeed} from '#/state/shell/selected-feed'
+import {useSetSelectedFeed} from '#/state/shell/selectedFeed'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {InlineLinkText} from '#/components/Link'
