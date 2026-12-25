@@ -1,3 +1,5 @@
+import {type ComponentType} from 'react'
+
 import {type VideoEmbedInnerWebProps} from './VideoEmbedInnerWeb.shared'
 
 export {
@@ -5,7 +7,5 @@ export {
   HLSUnsupportedError,
   VideoNotFoundError,
 } from './VideoEmbedInnerWeb.shared'
-
-export function VideoEmbedInnerWeb(_props: VideoEmbedInnerWebProps): never {
-  throw new Error('VideoEmbedInnerWeb may not be used on native.')
-}
+export const VideoEmbedInnerWeb: ComponentType<VideoEmbedInnerWebProps>
+export const make: typeof VideoEmbedInnerWeb

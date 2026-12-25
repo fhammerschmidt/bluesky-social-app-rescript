@@ -6,7 +6,7 @@ import {loadHls} from './loadHls'
 import {VideoEmbedInnerWeb} from './VideoEmbedInnerWeb'
 
 jest.mock('./VideoEmbedInnerWeb', () =>
-  jest.requireActual('./VideoEmbedInnerWeb.tsx'),
+  jest.requireActual('./VideoEmbedInnerWeb.res.js'),
 )
 jest.mock('./loadHls', () => ({loadHls: jest.fn()}))
 jest.mock('./bandwidthEstimate', () => ({get: jest.fn(), set: jest.fn()}))
@@ -24,13 +24,15 @@ jest.mock(
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),
 }))
-jest.mock('./web-controls/VideoControls', () => ({
-  Controls: ({hlsLoading}: {hlsLoading: boolean}) => {
+jest.mock('./web-controls/VideoControls', () => {
+  const Controls = ({hlsLoading}: {hlsLoading: boolean}) => {
+    const {createElement} = jest.requireActual<typeof import('react')>('react')
     const {Text: NativeText} =
-      require('react-native') as typeof import('react-native')
-    return <NativeText testID="loading">{String(hlsLoading)}</NativeText>
-  },
-}))
+      jest.requireActual<typeof import('react-native')>('react-native')
+    return createElement(NativeText, {testID: 'loading'}, String(hlsLoading))
+  }
+  return {Controls, make: Controls}
+})
 
 class Boundary extends Component<
   {children: React.ReactNode},

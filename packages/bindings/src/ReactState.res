@@ -181,3 +181,13 @@ module FloatUpdate = {
   @unboxed type update = Set(float) | Modify(float => float)
   @module("react") external useState: float => (float, update => unit) = "useState"
 }
+
+// React treats a function-valued state argument as an updater, so retain the
+// original lazy updater when storing a dynamically loaded class/function.
+@module("react")
+external useEmptyFunctionState: unit => (option<'fn>, (unit => 'fn) => unit) = "useState"
+
+module ArrayUpdate = {
+  @unboxed type update<'a> = Set(array<'a>) | Modify(array<'a> => array<'a>)
+  @module("react") external useState: array<'a> => (array<'a>, update<'a> => unit) = "useState"
+}

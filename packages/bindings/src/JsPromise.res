@@ -73,3 +73,9 @@ external all7: (
 ) => promise<('a, 'b, 'c, 'd, 'e, 'f, 'g)> = "all"
 
 @get @return(nullable) external rawMessageText: reason => option<string> = "message"
+
+@send
+external thenWithRejection: (promise<'a>, 'a => unit, reason => unit) => promise<unit> = "then"
+
+type causeOptions = {cause: reason}
+@new external errorWithCause: (string, causeOptions) => JsError.t = "Error"
