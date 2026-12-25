@@ -94,26 +94,31 @@ module Button = {
 }
 
 module TokenField = {
-  type props = {
+  type props<'result> = {
     testID?: string,
     autoFocus?: bool,
     value: string,
     onChangeText: string => unit,
-    onSubmitEditing?: unit => promise<unit>,
+    onSubmitEditing?: unit => 'result,
     editable?: bool,
   }
 
   @module("#/components/dialogs/EmailDialog/components/TokenField")
-  external make: React.component<props> = "TokenField"
+  external make: React.component<props<'result>> = "TokenField"
 }
 
 module PasswordField = {
   type props = {
     label: string,
-    placeholder: string,
+    placeholder?: string,
+    inputRef?: Bindings.NativeTextInput.inputRef,
+    testID?: string,
+    returnKeyType?: [#done],
+    clearButtonMode?: [#"while-editing"],
+    onSubmitEditing?: unit => unit,
     value: string,
     onChangeText: string => unit,
-    autoComplete: [#"new-password"],
+    autoComplete: [#"new-password" | #off],
     passwordRules: string,
   }
 

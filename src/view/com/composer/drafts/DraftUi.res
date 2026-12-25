@@ -93,7 +93,10 @@ module Prompt = {
     type props = {
       cta: string,
       onPress: unit => unit,
-      color?: [#primary | #secondary | #negative_subtle],
+      color?: [#primary | #secondary | #negative | #negative_subtle],
+      icon?: TEMPLATE.icon,
+      disabled?: bool,
+      shouldCloseOnPress?: bool,
     }
 
     @module("#/components/Prompt") external make: React.component<props> = "Action"

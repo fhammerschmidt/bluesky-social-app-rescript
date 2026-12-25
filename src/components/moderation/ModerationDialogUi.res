@@ -65,7 +65,7 @@ module Input = {
 }
 
 module Admonition = {
-  type props = {@as("type") kind: [#info | #error], style: Style.t, children: React.element}
+  type props = {@as("type") kind: [#info | #error | #tip], style: Style.t, children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
 }
 

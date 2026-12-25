@@ -592,11 +592,6 @@
       "count": 1
     }
   },
-  "src/screens/Settings/components/DeleteAccountDialog.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/screens/Signup/StepInfo/Policies.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
