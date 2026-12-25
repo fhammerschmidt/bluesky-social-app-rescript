@@ -1,9 +1,7 @@
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
-import * as SMS from 'expo-sms'
 import {type DidString} from '@atproto/syntax'
-import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Plural, Trans} from '@lingui/react/macro'
@@ -12,18 +10,14 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {wait} from '#/lib/async/wait'
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {
-  updateProfileShadow,
-  useProfileShadow,
-} from '#/state/cache/profile-shadow'
+import {updateProfileShadow} from '#/state/cache/profile-shadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {
   optimisticRemoveMatch,
   useMatchesPassthroughQuery,
 } from '#/state/queries/findContactsQueries'
-import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
+import {useAppviewClient, usePdsClient} from '#/state/session'
 import {List, type ListMethods} from '#/view/com/util/List'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {OnboardingPosition} from '#/screens/Onboarding/Layout'
 import {bulkWriteFollows} from '#/screens/Onboarding/util'
 import {atoms as a, tokens, useGutters, useTheme} from '#/alf'
@@ -31,19 +25,13 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {SearchInput} from '#/components/forms/SearchInput'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/SvgIconCheck'
-import {MagnifyingGlassX_Stroke2_Corner0_Rounded_Large as SearchFailedIcon} from '#/components/icons/SvgIconMagnifyingGlass'
-import {PersonX_Stroke2_Corner0_Rounded_Large as PersonXIcon} from '#/components/icons/SvgIconPerson'
 import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
-import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import * as Layout from '#/components/Layout'
 import {ListFooter} from '#/components/Lists'
 import {Loader} from '#/components/Loader'
-import * as ProfileCard from '#/components/ProfileCard'
 import * as Toast from '#/components/Toast'
-import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
-import type * as bsky from '#/types/bsky'
 import {InviteInfo} from '../components/InviteInfo'
 import {
   type Action,
@@ -51,6 +39,13 @@ import {
   type Match,
   type State,
 } from '../contactsFlowState'
+import {
+  Header,
+  SearchEmptyState,
+  TotallyEmptyState,
+} from './ContactMatchesPresentation'
+import {ContactItem} from './ContactsContactItem'
+import {MatchItem} from './ContactsMatchItem'
 
 type Item =
   | {
@@ -440,259 +435,4 @@ function keyExtractor(item: Item) {
     default:
       return item.type
   }
-}
-
-function MatchItem({
-  profile,
-  contact,
-  moderationOpts,
-  onRemoveSuggestion,
-  onFollow,
-}: {
-  profile: bsky.profile.AnyProfileView
-  contact?: Contact
-  moderationOpts?: ModerationOpts
-  onRemoveSuggestion: (did: string) => void
-  onFollow: () => void
-}) {
-  const gutter = useGutters([0, 'wide'])
-  const t = useTheme()
-  const {_} = useLingui()
-  const shadow = useProfileShadow(profile)
-
-  const contactName = useMemo(() => {
-    if (!contact) return null
-
-    const name = contact.name ?? contact.firstName ?? contact.lastName
-    if (name) return _(msg`Your contact ${name}`)
-    const phone =
-      contact.phoneNumbers?.find(p => p.isPrimary) ?? contact.phoneNumbers?.[0]
-    if (phone?.number) return phone.number
-    return null
-  }, [contact, _])
-
-  if (!moderationOpts) return null
-
-  return (
-    <View style={[gutter, a.py_md, a.border_t, t.atoms.border_contrast_low]}>
-      <ProfileCard.Header>
-        <ProfileCard.Avatar
-          profile={profile}
-          moderationOpts={moderationOpts}
-          size={48}
-        />
-        <View style={[a.flex_1]}>
-          <ProfileCard.Name
-            profile={profile}
-            moderationOpts={moderationOpts}
-            textStyle={[a.leading_tight]}
-          />
-          <ProfileCard.Handle
-            profile={profile}
-            textStyle={[contactName && a.text_xs]}
-          />
-          {contactName && (
-            <Text
-              emoji
-              style={[a.leading_snug, t.atoms.text_contrast_medium, a.text_xs]}
-              numberOfLines={1}>
-              {contactName}
-            </Text>
-          )}
-        </View>
-        <ProfileCard.FollowButton
-          profile={profile}
-          moderationOpts={moderationOpts}
-          logContext="FindContacts"
-          onFollow={onFollow}
-        />
-        {!shadow.viewer?.following && (
-          <Button
-            color="secondary"
-            variant="ghost"
-            label={_(msg`Remove suggestion`)}
-            onPress={() => onRemoveSuggestion(profile.did)}
-            hoverStyle={[a.bg_transparent, {opacity: 0.5}]}
-            hitSlop={8}>
-            <ButtonIcon icon={XIcon} />
-          </Button>
-        )}
-      </ProfileCard.Header>
-    </View>
-  )
-}
-
-function ContactItem({
-  contact,
-  context,
-}: {
-  contact: Contact
-  context: 'Onboarding' | 'Standalone'
-}) {
-  const gutter = useGutters([0, 'wide'])
-  const t = useTheme()
-  const {_} = useLingui()
-  const ax = useAnalytics()
-  const {currentAccount} = useSession()
-
-  const name = contact.name ?? contact.firstName ?? contact.lastName
-  const phone =
-    contact.phoneNumbers?.find(phone => phone.isPrimary) ??
-    contact.phoneNumbers?.[0]
-  const phoneNumber = phone?.number
-
-  return (
-    <View style={[gutter, a.py_md, a.border_t, t.atoms.border_contrast_low]}>
-      <ProfileCard.Header>
-        {contact.image ? (
-          <UserAvatar size={40} avatar={contact.image.uri} type="user" />
-        ) : (
-          <View
-            style={[
-              {width: 40, height: 40},
-              a.rounded_full,
-              a.justify_center,
-              a.align_center,
-              t.atoms.bg_contrast_400,
-            ]}>
-            <Text
-              style={[
-                a.text_lg,
-                a.font_semi_bold,
-                {color: t.palette.contrast_0},
-              ]}>
-              {name?.[0]?.toLocaleUpperCase()}
-            </Text>
-          </View>
-        )}
-        <Text
-          style={[
-            a.flex_1,
-            a.text_md,
-            a.font_medium,
-            !name && [t.atoms.text_contrast_medium, a.italic],
-          ]}
-          numberOfLines={2}>
-          {name ?? <Trans>No name</Trans>}
-        </Text>
-        {phoneNumber && currentAccount && (
-          <Button
-            label={_(msg`Invite ${name} to join Bluesky`)}
-            color="secondary"
-            size="small"
-            onPress={async () => {
-              ax.metric('contacts:matches:invite', {
-                entryPoint: context,
-              })
-              try {
-                await SMS.sendSMSAsync(
-                  [phoneNumber],
-                  _(
-                    msg`I'm on Bluesky as ${currentAccount.handle} - come find me! https://bsky.app/download`,
-                  ),
-                )
-              } catch (err) {
-                Toast.show(_(msg`Failed to launch SMS app`), {type: 'error'})
-                logger.error('Could not launch SMS', {safeMessage: err})
-              }
-            }}>
-            <ButtonText>
-              <Trans>Invite</Trans>
-            </ButtonText>
-          </Button>
-        )}
-      </ProfileCard.Header>
-    </View>
-  )
-}
-
-function Header({
-  titleText,
-  largeTitle,
-  subtitleText,
-  children,
-  hasContentAbove,
-}: {
-  titleText: React.ReactNode
-  largeTitle?: boolean
-  subtitleText?: React.ReactNode
-  children?: React.ReactNode
-  hasContentAbove?: boolean
-}) {
-  const gutter = useGutters([0, 'wide'])
-  const t = useTheme()
-
-  return (
-    <View
-      style={[
-        gutter,
-        a.pb_md,
-        a.gap_sm,
-        hasContentAbove
-          ? [a.pt_4xl, a.border_t, t.atoms.border_contrast_low]
-          : a.pt_md,
-      ]}>
-      <View style={[a.flex_row, a.align_center, a.justify_between]}>
-        <Text style={[largeTitle ? a.text_3xl : a.text_xl, a.font_bold]}>
-          {titleText}
-        </Text>
-        {children}
-      </View>
-      {subtitleText && (
-        <Text style={[a.text_md, t.atoms.text_contrast_medium, a.leading_snug]}>
-          {subtitleText}
-        </Text>
-      )}
-    </View>
-  )
-}
-
-function SearchEmptyState({query}: {query: string}) {
-  const t = useTheme()
-
-  return (
-    <View
-      style={[
-        a.flex_1,
-        a.flex_col,
-        a.align_center,
-        a.justify_center,
-        a.gap_lg,
-        a.pt_5xl,
-        a.px_5xl,
-      ]}>
-      <SearchFailedIcon width={64} style={[t.atoms.text_contrast_low]} />
-      <Text
-        style={[
-          a.text_md,
-          a.leading_snug,
-          t.atoms.text_contrast_medium,
-          a.text_center,
-        ]}>
-        <Trans>No contacts with the name “{query}” found</Trans>
-      </Text>
-    </View>
-  )
-}
-
-function TotallyEmptyState() {
-  const t = useTheme()
-
-  return (
-    <View
-      style={[
-        a.flex_1,
-        a.flex_col,
-        a.align_center,
-        a.justify_center,
-        a.gap_lg,
-        {paddingTop: 140},
-        a.px_5xl,
-      ]}>
-      <PersonXIcon width={64} style={[t.atoms.text_contrast_low]} />
-      <Text style={[a.text_xl, a.font_bold, a.leading_snug, a.text_center]}>
-        <Trans>No contacts found</Trans>
-      </Text>
-    </View>
-  )
 }
