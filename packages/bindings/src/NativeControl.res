@@ -15,15 +15,28 @@ external createAwaitGuard: (
   JsPromise.reason => unit,
 ) => 'input => promise<unit> = "createAwaitGuard"
 
-type awaitContinuation = {pending: promise<unit>}
+type awaitContinuation<'result> = {pending: promise<'result>, finish?: 'result => unit}
 
 @module("./NativeControlNative")
 external createAwaitChainGuard: (
   'input => unit,
   'input => promise<'value>,
-  ('input, 'value) => option<awaitContinuation>,
+  ('input, 'value) => option<awaitContinuation<'result>>,
   unit => unit,
   JsPromise.reason => unit,
+) => 'input => promise<unit> = "createAwaitChainGuard"
+
+// The preflight may return false before the native catch; the selected
+// continuation may consume the second awaited value. Existing void chains
+// retain their original unconditionally invoked, argument-free success hook.
+@module("./NativeControlNative")
+external createConditionalAwaitChainGuard: (
+  'input => bool,
+  'input => promise<'value>,
+  ('input, 'value) => option<awaitContinuation<'result>>,
+  unit => unit,
+  JsPromise.reason => unit,
+  @as(json`true`) _,
 ) => 'input => promise<unit> = "createAwaitChainGuard"
 
 type awaitTransform<'value, 'pending> = {pending: promise<'pending>, value: 'value}
