@@ -1,10 +1,5 @@
 module Style = Bindings.NativeStyle
 
-type deleteMutation = {mutateAsync: RescriptAtproto.AppPasswords.revoke => promise<unit>}
-
-@module("#/state/queries/app-passwords")
-external useAppPasswordDeleteMutation: unit => deleteMutation = "useAppPasswordDeleteMutation"
-
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 
 type dateOptions = {
@@ -28,13 +23,6 @@ module ErrorScreen = {
 module EmptyState = {
   type props = {icon: TEMPLATE.icon, message: string}
   @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
-module AddPasswordDialog = {
-  type props = {control: BadgeUi.dialogControl, passwords: array<string>}
-
-  @module("#/screens/Settings/components/AddAppPasswordDialog")
-  external make: React.component<props> = "AddAppPasswordDialog"
 }
 
 module Button = {

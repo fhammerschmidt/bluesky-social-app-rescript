@@ -66,3 +66,5 @@ module FalsyChild: {
 external flattenChildren: option<React.element> => array<React.element> = "default"
 
 @get external key: React.element => unknown = "key"
+
+@val external trueNode: React.element = "true"

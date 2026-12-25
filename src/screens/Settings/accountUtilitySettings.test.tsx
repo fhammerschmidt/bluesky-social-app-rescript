@@ -131,7 +131,7 @@ jest.mock('#/alf', () => ({
   },
   useTheme: () => mockTheme,
 }))
-jest.mock('#/state/queries/app-passwords', () => ({
+jest.mock('#/state/queries/appPasswordQueries', () => ({
   useAppPasswordsQuery: () => {
     mockUseContext(mockEpochContext)
     return {data: mockPasswords, error: mockError}
@@ -208,15 +208,16 @@ jest.mock('#/components/Prompt', () => ({
     return null
   },
 }))
-jest.mock('#/screens/Settings/components/AddAppPasswordDialog', () => ({
-  AddAppPasswordDialog: (props: {
+jest.mock('#/screens/Settings/components/AddAppPasswordDialog', () => {
+  const AddAppPasswordDialog = (props: {
     control: DialogControl
     passwords: string[]
   }) => {
     mockAdd(props)
     return null
-  },
-}))
+  }
+  return {AddAppPasswordDialog, make: AddAppPasswordDialog}
+})
 jest.mock('#/components/SendErrorReportDialog', () => ({
   SendErrorReportDialog: (props: {control: DialogControl}) => {
     mockReport(props)

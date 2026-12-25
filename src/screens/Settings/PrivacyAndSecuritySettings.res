@@ -26,7 +26,7 @@ type props = {key?: string}
 let \"PrivacyAndSecuritySettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let t = RescriptUi.useTheme()
-  let {data: appPasswords} = SettingsAccountUi.useAppPasswordsQuery()
+  let appPasswords = AppPasswordQueries.useAppPasswordsQuery()->Bindings.ReactQuery.fullNullableData
   let {currentAccount} = SettingsAccountUi.useSession()
   let {
     data: notificationDeclaration,
