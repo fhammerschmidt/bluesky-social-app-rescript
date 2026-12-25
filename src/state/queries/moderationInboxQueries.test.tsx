@@ -1,4 +1,5 @@
 import {type PropsWithChildren} from 'react'
+import {getMain, XrpcResponseError} from '@atproto/lex'
 import {i18n, setupI18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
@@ -40,7 +41,6 @@ jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockToast(...args),
 }))
 jest.mock('#/lib/strings/errors', () => ({isNetworkError: () => false}))
-jest.mock('#/lib/xrpc-error', () => ({matchXrpcError: () => undefined}))
 const local = setupI18n({locale: 'de', messages: {de}})
 const wrap = (client: QueryClient) =>
   function Wrapper({children}: PropsWithChildren) {
@@ -234,4 +234,20 @@ it('patches exactly the matched existing subject pages before invalidating accou
   expect(client.getQueryData(other)).toBe(data)
   result.unmount()
   client.clear()
+})
+
+it('recognizes NotFound only when declared by the real getReport method', () => {
+  const matching = new XrpcResponseError(
+    getMain(tools.ozone.inbox.getReport),
+    new Response(JSON.stringify({error: 'NotFound'}), {status: 404}),
+    {encoding: 'application/json', body: {error: 'NotFound'}},
+  )
+  const different = new XrpcResponseError(
+    getMain(tools.ozone.inbox.getActionedSubject),
+    new Response(JSON.stringify({error: 'NotFound'}), {status: 404}),
+    {encoding: 'application/json', body: {error: 'NotFound'}},
+  )
+  expect(Inbox.isReportNotFound(matching)).toBe(true)
+  expect(Inbox.isReportNotFound(different)).toBe(false)
+  expect(Inbox.isReportNotFound(new Error('NotFound'))).toBe(false)
 })

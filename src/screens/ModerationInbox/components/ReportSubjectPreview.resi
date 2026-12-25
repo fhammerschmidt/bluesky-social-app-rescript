@@ -1,6 +1,6 @@
 type props = {
   report: BskyRecordSnapshot.report,
-  enforcement: Nullable.t<InboxModerationTypes.enforcement>,
+  enforcement?: InboxModerationTypes.enforcement,
   allowOwnRecordSnapshot?: bool,
   allowReportRecordSnapshot?: bool,
 }

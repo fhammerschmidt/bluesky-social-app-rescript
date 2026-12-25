@@ -20,3 +20,5 @@ external toUnknown: 'a => unknown = "%identity"
 
 @val @scope("Number") external isInteger: float => bool = "isInteger"
 @val external globalIsNaN: 'a => bool = "isNaN"
+
+@val @scope("Number") external isSafeInteger: float => bool = "isSafeInteger"

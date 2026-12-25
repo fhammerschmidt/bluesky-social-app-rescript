@@ -85,3 +85,5 @@ let useUpdateModerationInboxNotificationPreferencesMutation: unit => Bindings.Re
 let useUpdateModerationInboxSeenMutation: option<
   seenOptions,
 > => Bindings.ReactQuery.variableMutationResult<seenInput, seenData>
+
+let isReportNotFound: unknown => bool

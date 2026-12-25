@@ -58,3 +58,5 @@ export function useUpdateModerationInboxSeenMutation(options?: {
   Error,
   tools.ozone.inbox.updateSeen.$InputBody
 >
+
+export function isReportNotFound(error: unknown): boolean
