@@ -101,6 +101,13 @@ external recordWithMediaSchema: Lex.schema<recordWithMediaView> = "view"
 
 let asGalleryImage = item => Lex.asType(galleryImageSchema, item)
 
+@send
+external filterGalleryImages: (array<galleryItem>, galleryItem => bool) => array<galleryImage> =
+  "filter"
+
+let galleryImages = items =>
+  filterGalleryImages(items, item => Lex.isType(galleryImageSchema, item))
+
 let parseEmbedRecordView = ({record}: recordView) =>
   if Lex.isType(postSchema, record) {
     Post({view: narrowedView(record)})
