@@ -44,3 +44,6 @@ external addLifecycleListener: (navigation, lifecycleEvent, unit => unit) => uni
 @send
 external removeLifecycleListener: (navigation, lifecycleEvent, unit => unit) => unit =
   "removeListener"
+
+@send external replaceParams: (navigation, 'params) => unit = "replaceParams"
+@send external setParams: (navigation, 'params) => unit = "setParams"

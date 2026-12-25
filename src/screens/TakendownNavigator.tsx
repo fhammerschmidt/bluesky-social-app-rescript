@@ -9,7 +9,7 @@ import {
   useLoggedOutViewControls,
 } from '#/state/shell/logged-out'
 import {LoggedOut} from '#/view/com/auth/LoggedOut'
-import {ModerationInboxScreen} from '#/screens/ModerationInbox'
+import {ModerationInboxScreen} from '#/screens/ModerationInbox/ModerationInboxScreen'
 import {ModerationInboxSettingsScreen} from '#/screens/ModerationInbox/ModerationInboxSettings'
 import {ModerationInboxNoticeDetailsScreen} from '#/screens/ModerationInbox/Notice'
 import {ModerationInboxReportDetailsScreen} from '#/screens/ModerationInbox/Report'
