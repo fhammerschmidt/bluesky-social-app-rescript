@@ -5,7 +5,7 @@ module Lingui = Bindings.Lingui
 
 type props = {
   report: BskyRecordSnapshot.report,
-  enforcement: Nullable.t<Types.enforcement>,
+  enforcement?: Types.enforcement,
   allowOwnRecordSnapshot?: bool,
   allowReportRecordSnapshot?: bool,
 }
@@ -61,9 +61,11 @@ let getSubjectLink = subject => {
   }
 }
 
-let \"ReportSubjectPreview" = React.component((
-  {report, enforcement, ?allowOwnRecordSnapshot, ?allowReportRecordSnapshot}: props,
-) => {
+@get external rawEnforcement: props => Nullable.t<Types.enforcement> = "enforcement"
+
+let \"ReportSubjectPreview" = React.component((props: props) => {
+  let {report, ?allowOwnRecordSnapshot, ?allowReportRecordSnapshot} = props
+  let enforcement = rawEnforcement(props)
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let session = BadgeUi.useSession()

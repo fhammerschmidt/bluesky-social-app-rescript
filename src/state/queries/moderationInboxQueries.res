@@ -422,3 +422,9 @@ let useUpdateModerationInboxSeenMutation = options => {
       },
   })
 }
+
+@module("#/lib/xrpc-error")
+external matchUnknownError: (unknown, Client.method<reportParams, reportData>) => option<string> =
+  "matchXrpcError"
+
+let isReportNotFound = error => matchUnknownError(error, getReport) === Some("NotFound")
