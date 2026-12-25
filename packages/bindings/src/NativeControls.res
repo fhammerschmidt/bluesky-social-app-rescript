@@ -175,3 +175,15 @@ module LabeledText = {
 
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+module TouchableWithoutFeedback = {
+  type props = {
+    onPress: unit => unit,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
+}
