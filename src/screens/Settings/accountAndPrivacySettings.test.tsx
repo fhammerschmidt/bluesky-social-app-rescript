@@ -151,12 +151,13 @@ jest.mock('#/components/dialogs/BirthDateSettings', () => ({
     return null
   },
 }))
-jest.mock('#/screens/Settings/components/ChangeHandleDialog', () => ({
-  ChangeHandleDialog: ({control}: {control: DialogControl}) => {
+jest.mock('#/screens/Settings/components/ChangeHandleDialog', () => {
+  const ChangeHandleDialog = ({control}: {control: DialogControl}) => {
     mockMounted('handle', control)
     return null
-  },
-}))
+  }
+  return {ChangeHandleDialog, make: ChangeHandleDialog}
+})
 jest.mock('#/screens/Settings/components/ChangePasswordDialog', () => ({
   ChangePasswordDialog: ({control}: {control: DialogControl}) => {
     mockMounted('password', control)

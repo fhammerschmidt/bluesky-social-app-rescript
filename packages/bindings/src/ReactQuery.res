@@ -468,3 +468,20 @@ external useBareActionMutation: bareActionOptions<'result> => bareActionMutation
   "useMutation"
 
 @get external fullRawError: fullQueryResult<'result> => unknown = "error"
+
+type keyedActionOptions<'result> = {
+  mutationKey: array<string>,
+  mutationFn: unit => promise<'result>,
+}
+
+type keyedActionMutationResult<'error> = {
+  mutate: unit => unit,
+  isPending: bool,
+  isSuccess: bool,
+  error: 'error,
+  reset: unit => unit,
+}
+
+@module("@tanstack/react-query")
+external useKeyedActionMutation: keyedActionOptions<'result> => keyedActionMutationResult<'error> =
+  "useMutation"
