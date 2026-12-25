@@ -82,7 +82,7 @@ jest.mock('#/components/atmosphere/PhotoCard', () => {
       createElement(View, {...props, testID: 'photoCard'}),
   }
 })
-jest.mock('./ExternalEmbed', () => {
+jest.mock('./ExternalEmbed/PostExternalEmbed', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')

@@ -9,3 +9,5 @@ export const GifEmbed: ComponentType<{
   hideAlt?: boolean
   minMobileAspectRatio?: number
 }>
+
+export const make: typeof GifEmbed

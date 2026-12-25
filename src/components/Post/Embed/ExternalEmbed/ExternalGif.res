@@ -103,3 +103,5 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
     </Bindings.NativePressable.GestureButton>
   </>
 })
+
+let make = \"ExternalGif"

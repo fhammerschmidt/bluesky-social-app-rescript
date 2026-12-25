@@ -51,7 +51,7 @@ import {
   parseEmbed,
 } from '#/types/bsky/post'
 import {ChatInviteEmbed} from './ChatInviteEmbed'
-import {ExternalEmbed} from './ExternalEmbed'
+import {ExternalEmbed} from './ExternalEmbed/PostExternalEmbed'
 import {ModeratedFeedEmbed} from './FeedEmbed'
 import {ImageEmbed} from './ImageEmbed'
 import {ModeratedListEmbed} from './ListEmbed'

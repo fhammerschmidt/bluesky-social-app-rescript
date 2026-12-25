@@ -7,3 +7,5 @@ export const ExternalPlayer: ComponentType<{
   params: EmbedPlayerParams
   post?: app.bsky.feed.defs.PostView
 }>
+
+export const make: typeof ExternalPlayer

@@ -7,7 +7,7 @@ module Body = {
   let make = React.component((props: bodyProps) => {
     let {status} = ChatInviteContext.useChatInvite()
     if status == #error {
-      <PostEmbedUi.ExternalEmbed link=props.link onOpen=?props.onOpen style={styleValue(props)} />
+      <PostExternalEmbed link=props.link onOpen=?props.onOpen style=?props.style />
     } else {
       React.jsx(
         JoinRequestEmbed.\"JoinRequestEmbedBody",

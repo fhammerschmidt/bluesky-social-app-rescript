@@ -84,3 +84,5 @@ let \"GifEmbed" = React.component((props: props) => {
     </Bindings.NativeView>
   </AutoSizedImage.Constrained>
 })
+
+let make = \"GifEmbed"

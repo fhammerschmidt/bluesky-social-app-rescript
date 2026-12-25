@@ -232,3 +232,5 @@ let \"ExternalPlayer" = React.component((props: props) => {
     </Animated.StyledRefView>
   </>
 })
+
+let make = \"ExternalPlayer"
