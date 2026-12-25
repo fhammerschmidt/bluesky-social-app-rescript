@@ -409,3 +409,20 @@ module StyledRefView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// A JS-thread measurement of the actual animated host ref.
+type measuredDimensions = {
+  x: float,
+  y: float,
+  width: float,
+  height: float,
+  pageX: float,
+  pageY: float,
+}
+
+type measuredHost
+@get @return(nullable) external animatedRefCurrent: animatedRef => option<measuredHost> = "current"
+
+@send
+external measureHost: (measuredHost, (float, float, float, float, float, float) => unit) => unit =
+  "measure"

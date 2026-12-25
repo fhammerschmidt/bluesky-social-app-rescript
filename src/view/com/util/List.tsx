@@ -23,7 +23,7 @@ import {shouldCenterNativeTabletContent} from '#/alf/breakpoints.shared'
 import {useDialogContext} from '#/components/Dialog/context'
 import {CENTER_COLUMN_WIDTH} from '#/components/Layout/const'
 import {ScrollbarOffsetContext} from '#/components/Layout/context'
-import {useLightboxIsOpenSharedValue} from '#/components/Lightbox/state'
+import {useLightboxIsOpenSharedValue} from '#/components/Lightbox/lightboxState'
 import {IS_IOS, IS_IPAD} from '#/env'
 import {FlatList_INTERNAL} from './Views'
 

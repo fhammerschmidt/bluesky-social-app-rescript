@@ -134,3 +134,11 @@ external useImperativeHandleEveryRenderRef: (ReactRef.t<'value>, unit => 'value)
 external forwardRefWithRefs: (('props, ReactRef.t<'value>) => React.element) => React.component<
   'props,
 > = "forwardRef"
+
+module NullUpdate = {
+  @unboxed
+  type update<'a> = | @as(null) Clear | Modify(Null.t<'a> => Null.t<'a>)
+
+  @module("react")
+  external useState: Null.t<'a> => (Null.t<'a>, update<'a> => unit) = "useState"
+}

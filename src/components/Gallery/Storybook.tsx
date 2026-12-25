@@ -11,7 +11,7 @@ import {Button, ButtonText} from '#/components/Button'
 import * as TextField from '#/components/forms/TextField'
 import * as Gallery from '#/components/Gallery'
 import {Gallery as ImageGallery} from '#/components/images/Gallery'
-import {useLightboxControls} from '#/components/Lightbox/state'
+import {useLightboxControls} from '#/components/Lightbox/lightboxState'
 import {H2, H3, Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
 

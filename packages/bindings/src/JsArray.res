@@ -24,3 +24,8 @@ type count = {length: float}
 @send external map: (array<'a>, 'a => 'b) => array<'b> = "map"
 
 @send external sliceAll: array<'a> => array<'a> = "slice"
+
+@send external mapWithIndex: (array<'a>, ('a, int) => 'b) => array<'b> = "map"
+
+// Native direct index with nullish absence; no bounds check or extra read.
+@get_index @return(nullable) external getOptional: (array<'a>, int) => option<'a> = ""
