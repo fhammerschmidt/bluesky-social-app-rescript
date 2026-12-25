@@ -48,9 +48,7 @@ let \"ProfileSubpageHeader" = React.component((
   let isLoading = isLoading->Option.getOr(false)
   <>
     <LayoutHeaderUi.Outer>
-      {canGoBack
-        ? <LayoutHeaderUi.BackButton />
-        : React.jsx(LayoutHeaderUi.MenuButton.make, dict{})}
+      {canGoBack ? <LayoutHeaderUi.BackButton /> : <LayoutHeaderUi.MenuButton />}
       <LayoutHeaderUi.Content />
       {children->Option.getOr(Bindings.ReactElements.undefined)}
     </LayoutHeaderUi.Outer>

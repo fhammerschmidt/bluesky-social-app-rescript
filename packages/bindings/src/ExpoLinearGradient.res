@@ -31,3 +31,20 @@ module Simple = {
   type props = {colors: array<string>, style: NativeStyle.t}
   @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
 }
+
+// Expo accepts the native coordinate tuples as well as object points.
+module TupleBackground = {
+  type point = (float, float)
+
+  type props = {
+    key?: string,
+    pointerEvents: [#none],
+    style: NativeStyle.t,
+    start: point,
+    end: point,
+    colors: array<string>,
+    locations: array<float>,
+  }
+
+  @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
+}

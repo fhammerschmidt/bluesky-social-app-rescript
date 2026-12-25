@@ -46,6 +46,9 @@ jest.mock('#/view/com/home/HomeHeaderLayoutMobile', () => ({
   get HomeHeaderLayoutMobile() {
     return mockMobile
   },
+  get make() {
+    return mockMobile
+  },
 }))
 jest.mock('#/alf', () => ({
   get atoms() {

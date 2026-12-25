@@ -47,3 +47,5 @@ external removeLifecycleListener: (navigation, lifecycleEvent, unit => unit) => 
 
 @send external replaceParams: (navigation, 'params) => unit = "replaceParams"
 @send external setParams: (navigation, 'params) => unit = "setParams"
+// Some navigation callers intentionally destructure the already-bound function.
+@get external navigateFunction: navigation => string => unknown = "navigate"

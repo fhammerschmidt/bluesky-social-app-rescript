@@ -192,7 +192,7 @@ let \"SearchScreenShell" = React.component((props: props) => {
         {showHeader
           ? <View style={Style.Object(dict{"marginBottom": V.toUnknown(U.xsSpace *. -1.)})}>
               <U.HeaderOuter noBottomBorder=true>
-                {navButton === #menu ? React.jsx(U.MenuButton.make, dict{}) : <U.BackButton />}
+                {navButton === #menu ? <U.MenuButton /> : <U.BackButton />}
                 <U.HeaderContent align=#left>
                   <U.TitleText>
                     {isExplore->Option.getOr(false)

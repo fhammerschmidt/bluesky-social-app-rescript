@@ -42,3 +42,6 @@ type count = {length: float}
 @send external filter: (array<'a>, 'a => bool) => array<'a> = "filter"
 @send external join: (array<string>, string) => string = "join"
 @send external some: (array<'a>, 'a => bool) => bool = "some"
+
+@val @scope("Array")
+external fromLengthWithIndex: (count, (unknown, int) => 'a) => array<'a> = "from"
