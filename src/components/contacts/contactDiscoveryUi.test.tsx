@@ -26,9 +26,10 @@ jest.mock('./screens/PhoneInput', () => {
   const PhoneInput = (props: unknown) => MockScreen('phone', props)
   return {PhoneInput, make: PhoneInput}
 })
-jest.mock('./screens/VerifyNumber', () => ({
-  VerifyNumber: (props: unknown) => MockScreen('verify', props),
-}))
+jest.mock('./screens/VerifyNumber', () => {
+  const VerifyNumber = (props: unknown) => MockScreen('verify', props)
+  return {VerifyNumber, make: VerifyNumber}
+})
 jest.mock('./screens/GetContacts', () => ({
   GetContacts: (props: unknown) => MockScreen('contacts', props),
 }))

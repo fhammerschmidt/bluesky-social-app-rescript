@@ -5,13 +5,13 @@ type props = {
   label: string,
   value: string,
   onChange: string => unit,
-  ref: Bindings.ReactRef.t<Bindings.NativeTextInput.target>,
+  ref?: Bindings.ReactRef.t<Bindings.NativeTextInput.target>,
   numberOfDigits?: float,
   onComplete: Nullable.t<string => unit>,
 }
 
 let \"OTPInput" = React.component((
-  {label, value, onChange, ref, ?numberOfDigits, onComplete}: props,
+  {label, value, onChange, ?ref, ?numberOfDigits, onComplete}: props,
 ) => {
   let numberOfDigits = numberOfDigits->Option.getOr(6.)
   let t = RescriptUi.useTheme()
@@ -109,9 +109,10 @@ let \"OTPInput" = React.component((
       accessibilityHint=""
       accessibilityRole=#text
       ref={ReactRefInterop.mergeRefs(
-        Bindings.JsValue.isTruthy(ref)
-          ? [ref, Bindings.ReactRef.Object(innerRef)]
-          : [Bindings.ReactRef.Object(innerRef)],
+        switch ref {
+        | Some(ref) if Bindings.JsValue.isTruthy(ref) => [ref, Bindings.ReactRef.Object(innerRef)]
+        | _ => [Bindings.ReactRef.Object(innerRef)]
+        },
       )}
       value
       onChangeText
@@ -151,3 +152,5 @@ let \"OTPInput" = React.component((
     />
   </Bindings.NativePressable>
 })
+
+let make = \"OTPInput"

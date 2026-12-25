@@ -46,6 +46,7 @@ type action =
 @get external step: state => string = "step"
 @get @return(nullable) external phoneCountryCode: state => option<countryCode> = "phoneCountryCode"
 @get @return(nullable) external phoneNumber: state => option<string> = "phoneNumber"
+@get external lastSentAt: state => Nullable.t<Date.t> = "lastSentAt"
 
 let useFindContactsFlowState: option<state> => (state, action => unit)
 let \"FindContactsGoBackContext": React.Context.t<option<unit => unit>>

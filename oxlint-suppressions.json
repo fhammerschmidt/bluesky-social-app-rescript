@@ -234,11 +234,6 @@
       "count": 1
     }
   },
-  "src/components/contacts/screens/VerifyNumber.tsx": {
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/components/dialogs/DeviceLocationRequestDialog.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

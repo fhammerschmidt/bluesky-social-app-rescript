@@ -11,7 +11,7 @@ let \"FindContactsFlow" = React.component((
           ? <PhoneInput state dispatch context onSkip=onCancel />
           : Bindings.ReactElements.falseNode,
         ContactsFlowState.step(state) == "2: verify number"
-          ? <ContactDiscoveryUi.VerifyNumber state dispatch context onSkip=onCancel />
+          ? <VerifyNumber state dispatch context onSkip=onCancel />
           : Bindings.ReactElements.falseNode,
         ContactsFlowState.step(state) == "3: get contacts"
           ? <ContactDiscoveryUi.GetContacts state dispatch onCancel context />
