@@ -503,3 +503,19 @@ module PointerContainer = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// An explicitly present optional test ID and web data attributes are forwarded unchanged.
+module TestPlaceholder = {
+  type props = {testID: Nullable.t<string>}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module DataView = {
+  type props = {
+    testID: Nullable.t<string>,
+    dataSet: dict<option<string>>,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
