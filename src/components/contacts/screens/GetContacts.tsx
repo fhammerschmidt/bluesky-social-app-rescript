@@ -15,7 +15,7 @@ import {uploadBlob} from '#/lib/api'
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
-import {findContactsStatusQueryKey} from '#/state/queries/find-contacts'
+import {findContactsStatusQueryKey} from '#/state/queries/findContactsQueries'
 import {useAppviewClient, usePdsClient} from '#/state/session'
 import {
   Context as OnboardingContext,

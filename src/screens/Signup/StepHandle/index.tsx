@@ -20,7 +20,7 @@ import {logger} from '#/logger'
 import {
   checkHandleAvailability,
   useHandleAvailabilityQuery,
-} from '#/state/queries/handle-availability'
+} from '#/state/queries/handleAvailability'
 import {useSignupContext} from '#/screens/Signup/state'
 import {atoms as a, native, useTheme} from '#/alf'
 import * as TextField from '#/components/forms/TextField'

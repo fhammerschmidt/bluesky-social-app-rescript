@@ -201,7 +201,7 @@ module StatusHeader = {
         while true {
           let page = await Client.call(
             client,
-            FindContactsSettingsUi.getMatchesMethod,
+            FindContactsQueries.getMatches,
             {limit: 100, cursor: cursor.contents},
           )
           cursor := page.cursor
@@ -316,8 +316,8 @@ module StatusFooter = {
         FindContactsSettingsUi.showToast(l(Lingui.msgTag`Contacts removed`))
         Query.setQueryData(
           queryClient,
-          FindContactsSettingsUi.findContactsStatusQueryKey,
-          ({syncStatus: Nullable.Undefined}: FindContactsSettingsUi.status),
+          FindContactsQueries.findContactsStatusQueryKey,
+          ({syncStatus: Nullable.Undefined}: FindContactsQueries.status),
         )->ignore
       },
       onError: err =>
@@ -430,7 +430,7 @@ module StatusFooter = {
 }
 
 module SyncStatus = {
-  type props = {info: FindContactsSettingsUi.syncStatus, refetchStatus: unit => promise<unknown>}
+  type props = {info: FindContactsQueries.syncStatus, refetchStatus: unit => promise<unknown>}
 
   let make = React.component(({info, refetchStatus}: props) => {
     let ax = PostUi.useAnalytics()
@@ -445,7 +445,7 @@ module SyncStatus = {
       fetchNextPage,
       isFetchingNextPage,
       refetch: refetchMatches,
-    } = FindContactsSettingsUi.useContactsMatchesQuery()
+    } = FindContactsQueries.useContactsMatchesQuery()
     let (isPTR, setIsPTR) = Bindings.ReactState.useBoolState(false)
     let onRefresh = () => {
       setIsPTR(true)
@@ -460,7 +460,7 @@ module SyncStatus = {
       },
       onMutate: async did => {
         PostUi.metric(ax, "contacts:settings:dismiss", dict{})
-        FindContactsSettingsUi.optimisticRemoveMatch(queryClient, did)
+        FindContactsQueries.optimisticRemoveMatch(queryClient, did)
       },
       onError: err => {
         refetchMatches()->ignore
@@ -513,7 +513,10 @@ type props = {key?: string}
 let \"FindContactsSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
-  let {data, error, refetch} = FindContactsSettingsUi.useContactsSyncStatusQuery()
+  let statusQuery = FindContactsQueries.useContactsSyncStatusQuery()
+  let data = Query.fullNullableData(statusQuery)
+  let error = Query.fullRawReason(statusQuery)
+  let refetch = Query.fullRefetch(statusQuery)
   let isFocused = Bindings.ReactNavigation.useIsFocused()
   let logPresented = React.useEffectEvent(() => {
     let status = data->Nullable.toOption->Option.flatMap(d => d.syncStatus->Nullable.toOption)

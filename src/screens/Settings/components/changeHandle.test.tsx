@@ -77,7 +77,7 @@ jest.mock('#/components/verification/verificationState', () => ({
     role: 'default',
   }),
 }))
-jest.mock('#/state/queries/handle', () => ({
+jest.mock('#/state/queries/handleQueries', () => ({
   useFetchDid: () => (domain: string) => {
     mockEvents.push(['resolve', domain])
     return Promise.resolve(mockDid)

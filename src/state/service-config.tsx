@@ -1,7 +1,7 @@
 import {createContext, useContext, useMemo} from 'react'
 
 import {useLanguagePrefs} from '#/state/preferences/languages'
-import {useServiceConfigQuery} from '#/state/queries/service-config'
+import {useServiceConfigQuery} from '#/state/queries/serviceConfig'
 import {device} from '#/storage'
 
 type TrendingContext = {

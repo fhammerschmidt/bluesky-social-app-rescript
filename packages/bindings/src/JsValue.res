@@ -22,3 +22,7 @@ external toUnknown: 'a => unknown = "%identity"
 @val external globalIsNaN: 'a => bool = "isNaN"
 
 @val @scope("Number") external isSafeInteger: float => bool = "isSafeInteger"
+
+// Invoke an already-read callback with its native receiver, without a second getter read.
+@val @scope("Reflect")
+external applyOne: ('arg => 'result, 'receiver, array<'arg>) => 'result = "apply"

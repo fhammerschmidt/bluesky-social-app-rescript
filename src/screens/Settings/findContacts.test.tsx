@@ -89,7 +89,11 @@ jest.mock('#/state/session', () => ({
   usePdsClient: () => mockPds,
   useAppviewClient: () => mockClient,
 }))
-jest.mock('#/state/queries/find-contacts', () => ({
+jest.mock('#/state/queries/findContactsQueries', () => ({
+  get getMatches() {
+    return jest.requireActual<typeof import('#/lexicons')>('#/lexicons').app
+      .bsky.contact.getMatches
+  },
   get findContactsStatusQueryKey() {
     return mockQueryKey
   },

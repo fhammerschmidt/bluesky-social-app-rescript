@@ -42,7 +42,7 @@ external all3OptionalNullable: (
 // Native async functions assimilate a returned Promise. The type checker can
 // represent a nested promise, but JavaScript always adopts its fulfillment.
 // This keeps the original return (not return-await) and microtask ordering.
-external assimilatedAsync: (unit => promise<promise<'a>>) => unit => promise<'a> = "%identity"
+external assimilatedAsync: ('input => promise<promise<'a>>) => 'input => promise<'a> = "%identity"
 
 // A native Promise instance, for an unboxed return-value-or-Promise union
 // that is assimilated by a native async function.

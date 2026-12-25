@@ -1,36 +1,10 @@
 module Style = Bindings.NativeStyle
 @get @return(nullable) external accountService: BadgeUi.account => option<string> = "service"
 @get @return(nullable) external accountHandle: BadgeUi.account => option<string> = "handle"
-type serviceInfo = {availableUserDomains: array<string>}
-
-type serviceQuery = {
-  data: Nullable.t<serviceInfo>,
-  error: unknown,
-  refetch: unit => promise<unknown>,
-}
-
-@module("#/state/queries/service")
-external useServiceQuery: string => serviceQuery = "useServiceQuery"
 
 @module("#/state/queries/useCurrentAccountProfile")
 external useCurrentAccountProfile: unit => option<Bindings.ProfileModeration.view> =
   "useCurrentAccountProfile"
-
-type mutationOptions = {onSuccess: string => unit}
-type updateInput = {handle: string}
-
-type mutation = {
-  mutate: updateInput => unit,
-  isPending: bool,
-  error: Bindings.JsPromise.reason,
-  isSuccess: bool,
-}
-
-@module("#/state/queries/handle")
-external useUpdateHandleMutation: mutationOptions => mutation = "useUpdateHandleMutation"
-
-@module("#/state/queries/handle")
-external useFetchDid: unit => string => promise<string> = "useFetchDid"
 
 @module("#/state/queries/profile") external profileKey: string => array<string> = "RQKEY"
 

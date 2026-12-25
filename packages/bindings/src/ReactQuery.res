@@ -107,6 +107,7 @@ type variableMutationResult<'variables, 'result> = {
   data: Nullable.t<'result>,
   variables: Nullable.t<'variables>,
   isPending: bool,
+  isSuccess: bool,
   isError: bool,
   error: Nullable.t<unknown>,
 }
@@ -512,3 +513,25 @@ external useOptimisticErrorMutation: optimisticErrorOptions<
 
 @get @return(nullable)
 external optionalInfinitePages: infiniteData<'page> => option<array<'page>> = "pages"
+
+type focusStaleOptions<'key, 'result> = {
+  refetchOnWindowFocus: bool,
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useFocusStaleQuery: focusStaleOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
+
+type syncQueryOptions<'key, 'result> = {queryKey: 'key, queryFn: unit => 'result}
+
+@module("@tanstack/react-query")
+external useSyncQuery: syncQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
+
+@get external fullRefetch: fullQueryResult<'result> => unit => promise<unknown> = "refetch"
+@get external fullRawReason: fullQueryResult<'result> => JsPromise.reason = "error"
+
+@get
+external mutationRawReason: variableMutationResult<'vars, 'result> => JsPromise.reason = "error"

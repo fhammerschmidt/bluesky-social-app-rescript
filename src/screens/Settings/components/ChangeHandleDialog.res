@@ -27,17 +27,19 @@ type verifyReason =
   | @as(undefined) Undefined
 
 let useChangeHandle = (refreshSession, control, account: option<BadgeUi.account>, queryClient) =>
-  ChangeHandleUi.useUpdateHandleMutation({
-    onSuccess: _ => {
-      account->Option.forEach(account =>
-        Query.invalidateQueries(
-          queryClient,
-          {queryKey: ChangeHandleUi.profileKey(account.did)},
-        )->ignore
-      )
-      refreshSession()->Bindings.JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
-    },
-  })
+  HandleQueries.useUpdateHandleMutation(
+    Nullable.make({
+      HandleQueries.onSuccess: _ => {
+        account->Option.forEach(account =>
+          Query.invalidateQueries(
+            queryClient,
+            {queryKey: ChangeHandleUi.profileKey(account.did)},
+          )->ignore
+        )
+        refreshSession()->Bindings.JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
+      },
+    }),
+  )
 
 module SuccessMessage = {
   type props = {text: string}
@@ -109,7 +111,7 @@ module ChangeHandleError = {
 }
 
 module ProvidedHandlePage = {
-  type props = {serviceInfo: ChangeHandleUi.serviceInfo, goToOwnHandle: unit => unit}
+  type props = {serviceInfo: Service.describeServer, goToOwnHandle: unit => unit}
 
   let make = React.component(({serviceInfo, goToOwnHandle}: props) => {
     let {translate: l} = Lingui.useLingui()
@@ -120,12 +122,9 @@ module ProvidedHandlePage = {
     let queryClient = Query.useQueryClient()
     let profile = ChangeHandleUi.useCurrentAccountProfile()
     let verification = VerificationState.useSimpleVerificationState({profile: ?profile})
-    let {mutate: changeHandle, isPending, error, isSuccess} = useChangeHandle(
-      refreshSession,
-      control,
-      account,
-      queryClient,
-    )
+    let mutation = useChangeHandle(refreshSession, control, account, queryClient)
+    let {mutate: changeHandle, isPending, isSuccess} = mutation
+    let error = Query.mutationRawReason(mutation)
     let host = serviceInfo.availableUserDomains->Array.getUnsafe(0)
     let validation = React.useMemo2(
       () => Handles.validateServiceHandle(subdomain, host),
@@ -263,14 +262,11 @@ module OwnHandlePage = {
     let (domain, setDomain) = Bindings.ReactState.useStringState("")
     let {refreshSession} = AccountSecurityUi.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
-    let fetchDid = ChangeHandleUi.useFetchDid()
+    let fetchDid = HandleQueries.useFetchDid()
     let queryClient = Query.useQueryClient()
-    let {mutate: changeHandle, isPending, error, isSuccess} = useChangeHandle(
-      refreshSession,
-      control,
-      currentAccount,
-      queryClient,
-    )
+    let mutation = useChangeHandle(refreshSession, control, currentAccount, queryClient)
+    let {mutate: changeHandle, isPending, isSuccess} = mutation
+    let error = Query.mutationRawReason(mutation)
     let verification: Query.keyedActionMutationResult<verifyReason> = Query.useKeyedActionMutation({
       mutationKey: ["verify-handle", domain],
       mutationFn: async () => {
@@ -552,9 +548,12 @@ module Inner = {
     let control = ComposerSettingsUi.useDialogContext()
     let {translate: l} = Lingui.useLingui()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
-    let {data: serviceInfo, error: serviceInfoError, refetch} = ChangeHandleUi.useServiceQuery(
+    let serviceQuery = Service.useServiceQuery(
       currentAccount->Option.flatMap(ChangeHandleUi.accountService)->Option.getOr(""),
     )
+    let serviceInfo = Query.fullNullableData(serviceQuery)
+    let serviceInfoError = Query.fullRawError(serviceQuery)
+    let refetch = Query.fullRefetch(serviceQuery)
     let (page, setPage) = Bindings.ReactState.useStringState("provided-handle")
     let cancelButton = React.useCallback2(() =>
       <ChangeHandleUi.Button
