@@ -66,7 +66,7 @@ jest.mock('#/env', () => ({
 jest.mock('#/components/contacts/countryAllowlist', () => ({
   useIsFindContactsFeatureEnabledBasedOnGeolocation: () => mockGeo,
 }))
-jest.mock('#/components/contacts/state', () => ({
+jest.mock('#/components/contacts/contactsFlowState', () => ({
   useFindContactsFlowState: () => [mockFlowState, mockFlowDispatch],
 }))
 jest.mock('#/components/Portal', () => ({

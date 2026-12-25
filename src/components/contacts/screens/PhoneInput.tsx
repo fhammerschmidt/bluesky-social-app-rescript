@@ -35,13 +35,17 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {useGeolocation} from '#/geolocation'
 import {app} from '#/lexicons'
+import {
+  type Action,
+  type State,
+  useOnPressBackButton,
+} from '../contactsFlowState'
 import {isFindContactsFeatureEnabled} from '../countryAllowlist'
 import {
   constructFullPhoneNumber,
   getCountryCodeFromPastedNumber,
   processPhoneNumber,
 } from '../phoneNumber'
-import {type Action, type State, useOnPressBackButton} from '../state'
 
 export function PhoneInput({
   state,

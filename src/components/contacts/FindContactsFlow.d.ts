@@ -1,4 +1,4 @@
-import {type Action, type State} from './state'
+import {type Action, type State} from './contactsFlowState'
 export function FindContactsFlow(props: {
   state: State
   dispatch: React.ActionDispatch<[Action]>

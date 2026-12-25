@@ -2,19 +2,21 @@ type props = {navigation: Bindings.ReactNavigation.navigation}
 
 let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
   let {translate: l} = Bindings.Lingui.useLingui()
-  let (state, dispatch) = OnboardingRootUi.useFindContactsFlowState()
+  let (state, dispatch) = ContactsFlowState.useFindContactsFlowState(None)
   let (transitionDirection, setTransitionDirection) = Bindings.ReactState.useVariantState(#Forward)
-  let overrideGoBack = state.step === "2: verify number"
+  let overrideGoBack = ContactsFlowState.step(state) === "2: verify number"
   Bindings.ReactNavigation.usePreventRemove(overrideGoBack, () => {
     setTransitionDirection(#Backward)
-    dispatch(OnboardingContactsUi.Back({}))
+    dispatch(ContactsFlowState.Back({}))
     Bindings.Timer.setTimeoutDefault(() => setTransitionDirection(#Forward))->ignore
   })
   ContactDiscoveryUi.useEnableMinimalShellMode()
   <SettingsScreenUi.Screen>
     {ContactDiscoveryUi.isNative
       ? <Bindings.Reanimated.LayoutConfig skipEntering=true skipExiting=true>
-          <OnboardingContactsUi.ScreenTransition key=state.step direction=transitionDirection>
+          <OnboardingContactsUi.ScreenTransition
+            key={ContactsFlowState.step(state)} direction=transitionDirection
+          >
             <FindContactsFlow
               state
               dispatch

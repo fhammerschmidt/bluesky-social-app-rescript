@@ -1,24 +1,19 @@
 module Style = Bindings.NativeStyle
 
 type context = [#Onboarding | #Standalone]
-type flowState = OnboardingContactsUi.flowState
-type flowAction = OnboardingContactsUi.flowAction
 
 type flowProps = {
-  state: flowState,
-  dispatch: flowAction => unit,
+  state: ContactsFlowState.state,
+  dispatch: ContactsFlowState.action => unit,
   onBack?: unit => unit,
   onCancel: unit => unit,
   context?: context,
 }
 
-@module("#/components/contacts/state")
-external goBackContext: React.Context.t<option<unit => unit>> = "FindContactsGoBackContext"
-
 module SkipScreen = {
   type props = {
-    state: flowState,
-    dispatch: flowAction => unit,
+    state: ContactsFlowState.state,
+    dispatch: ContactsFlowState.action => unit,
     context: context,
     onSkip: unit => unit,
   }
@@ -36,8 +31,8 @@ module VerifyNumber = {
 
 module GetContacts = {
   type props = {
-    state: flowState,
-    dispatch: flowAction => unit,
+    state: ContactsFlowState.state,
+    dispatch: ContactsFlowState.action => unit,
     context: context,
     onCancel: unit => unit,
   }
@@ -48,8 +43,8 @@ module GetContacts = {
 
 module ViewMatches = {
   type props = {
-    state: flowState,
-    dispatch: flowAction => unit,
+    state: ContactsFlowState.state,
+    dispatch: ContactsFlowState.action => unit,
     context: context,
     onNext: unit => unit,
   }

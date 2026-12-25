@@ -36,8 +36,8 @@ import {
   getMatchedContacts,
   normalizeContactBook,
 } from '../contacts'
+import {type Action, type State} from '../contactsFlowState'
 import {constructFullPhoneNumber} from '../phoneNumber'
-import {type Action, type State} from '../state'
 
 const MAX_UPLOAD_COUNT = 1000
 

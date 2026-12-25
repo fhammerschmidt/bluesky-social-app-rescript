@@ -10,8 +10,8 @@ import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {type app} from '#/lexicons'
 import * as contacts from './contacts'
+import {type Contact} from './contactsFlowState'
 import * as phone from './phoneNumber'
-import {type Contact} from './state'
 
 function capture<T>(fn: () => T) {
   try {

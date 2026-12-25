@@ -53,11 +53,6 @@ external findFriendsAnnouncement: string = "findFriendsAnnouncement"
 
 @module("#/alf") @scope("atoms") external mtSm: Style.t = "mt_sm"
 
-// These are projections of the actual independent contact flow. They forward
-// the existing raw state/action objects without rebuilding contact data.
-type flowState = {step: string}
-@tag("type") type flowAction = | @as("BACK") Back({})
-
 module ScreenTransition = {
   type props = {direction: [#Forward | #Backward], children: React.element}
 

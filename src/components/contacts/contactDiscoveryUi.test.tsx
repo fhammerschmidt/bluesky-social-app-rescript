@@ -11,9 +11,9 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {InviteInfo} from './components/InviteInfo'
+import {FindContactsGoBackContext, type State} from './contactsFlowState'
 import {FindContactsBannerNUX} from './FindContactsBannerNUX'
 import {FindContactsFlow} from './FindContactsFlow'
-import {FindContactsGoBackContext, type State} from './state'
 const mockChild = jest.fn(
   (_name: string, _props: unknown, _back: unknown) => {},
 )

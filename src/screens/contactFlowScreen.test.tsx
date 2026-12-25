@@ -5,7 +5,7 @@ import {I18nProvider} from '@lingui/react'
 import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as en} from '#/locale/locales/en/messages'
-import {type State} from '#/components/contacts/state'
+import {type State} from '#/components/contacts/contactsFlowState'
 import {FindContactsFlowScreen} from './FindContactsFlowScreen'
 let mockNative = true
 let mockState: State = {
@@ -28,7 +28,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/components/contacts/state', () => ({
+jest.mock('#/components/contacts/contactsFlowState', () => ({
   useFindContactsFlowState: () => [mockState, mockDispatch],
 }))
 jest.mock('@react-navigation/native', () => ({

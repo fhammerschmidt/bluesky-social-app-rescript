@@ -3,10 +3,7 @@ type status = {syncStatus: Nullable.t<syncStatus>}
 type matchesPage = {cursor: option<string>, matches: array<Bindings.ProfileModeration.view>}
 type getMatchesInput = {limit?: int, cursor: option<string>}
 
-type matchedContact = {
-  profile: Bindings.ProfileModeration.view,
-  contact?: Bindings.ExpoContacts.contact,
-}
+type matchedContact = ContactsFlowState.matched
 
 @unboxed type passthroughKey = Prefix(string) | Dids(array<string>)
 let findContactsStatusQueryKey: array<string>

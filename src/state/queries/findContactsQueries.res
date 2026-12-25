@@ -8,7 +8,7 @@ type syncStatus = {syncedAt: string, matchesCount: int}
 type status = {syncStatus: Nullable.t<syncStatus>}
 type matchesPage = {cursor: option<string>, matches: array<Profile.view>}
 type getMatchesInput = {limit?: int, cursor: option<string>}
-type matchedContact = {profile: Profile.view, contact?: Bindings.ExpoContacts.contact}
+type matchedContact = ContactsFlowState.matched
 
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external getSyncStatus: Client.method<dict<unknown>, status> = "getSyncStatus"
@@ -84,7 +84,7 @@ let findContactsMatchesPassthroughQueryKey = dids => [
   Dids(dids),
 ]
 
-let useMatchesPassthroughQuery = matches => {
+let useMatchesPassthroughQuery = (matches: array<matchedContact>) => {
   let dids = matches->Array.map(m => Profile.did(m.profile))
   let query = Query.useSyncQuery({
     queryKey: findContactsMatchesPassthroughQueryKey(dids),

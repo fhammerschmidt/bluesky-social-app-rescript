@@ -19,7 +19,7 @@ import {messages as en} from '#/locale/locales/en/messages'
 import {
   type Action,
   type State as ContactState,
-} from '#/components/contacts/state'
+} from '#/components/contacts/contactsFlowState'
 import * as State from '../state'
 import {StepFindContacts} from '../StepFindContacts'
 import {StepFindContactsIntro} from '../StepFindContactsIntro'
