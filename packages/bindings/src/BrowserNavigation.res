@@ -186,3 +186,19 @@ external addDocumentClick: (@as("click") _, unit => unit) => unit = "addEventLis
 
 @val @scope("document")
 external removeDocumentClick: (@as("click") _, unit => unit) => unit = "removeEventListener"
+
+type capturePassive = {capture: bool, passive: bool}
+
+@val @scope("document")
+external addDocumentScroll: (@as("scroll") _, unit => unit, capturePassive) => unit =
+  "addEventListener"
+
+@val @scope("document")
+external removeDocumentScroll: (@as("scroll") _, unit => unit, capture) => unit =
+  "removeEventListener"
+
+@val @scope("window")
+external addWindowResize: (@as("resize") _, unit => unit, passive) => unit = "addEventListener"
+
+@val @scope("window")
+external removeWindowResize: (@as("resize") _, unit => unit) => unit = "removeEventListener"

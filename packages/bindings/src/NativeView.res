@@ -444,3 +444,5 @@ module ModalAccessible = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+@send external boundingClientRect: node => NativeDimensions.rect = "getBoundingClientRect"
