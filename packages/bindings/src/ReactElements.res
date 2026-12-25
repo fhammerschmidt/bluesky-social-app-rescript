@@ -18,13 +18,18 @@ external lazyModule: (unit => promise<React.dynamicallyImportedModule<'props>>) 
 
 // An open React node may be a primitive, element, array or nullish value.
 // Function children are called only after the same native typeof guard used
-// by the render-prop APIs. Keep representation conversions private.
+// by the render-prop APIs. Keep unchecked representation projections private.
 module RenderChild: {
   type t<'props>
+  external node: React.element => t<'props> = "%identity"
+  external renderer: ('props => React.element) => t<'props> = "%identity"
   let render: (t<'props>, 'props) => React.element
   let isRenderer: t<'props> => bool
 } = {
   type t<'props>
+  // These typed injections preserve the two original JS child forms.
+  external node: React.element => t<'props> = "%identity"
+  external renderer: ('props => React.element) => t<'props> = "%identity"
   external asNode: t<'props> => React.element = "%identity"
   external asFunction: t<'props> => 'props => React.element = "%identity"
 
