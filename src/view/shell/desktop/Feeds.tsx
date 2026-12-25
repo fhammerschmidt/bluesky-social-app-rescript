@@ -11,7 +11,7 @@ import {
   type SavedFeedSourceInfo,
   usePinnedFeedsInfos,
 } from '#/state/queries/feedQueries'
-import {useSelectedFeed, useSetSelectedFeed} from '#/state/shell/selected-feed'
+import {useSelectedFeed, useSetSelectedFeed} from '#/state/shell/selectedFeed'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
 import {useInteractionState} from '#/components/hooks/useInteractionState'

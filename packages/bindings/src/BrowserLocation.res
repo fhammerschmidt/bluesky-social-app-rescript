@@ -4,3 +4,5 @@
 type location
 @val @scope("window") external location: location = "location"
 @set external setHref: (location, string) => unit = "href"
+@val @scope(("window", "location")) external pathname: string = "pathname"
+@val @scope(("window", "location")) external search: string = "search"
