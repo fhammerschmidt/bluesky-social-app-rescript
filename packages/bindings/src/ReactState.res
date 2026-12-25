@@ -148,3 +148,7 @@ external useLazyOptionalFloatState: (unit => option<float>) => (
   option<float>,
   option<float> => unit,
 ) = "useState"
+
+@module("react")
+external useImperativeHandleRef: (option<ReactRef.t<'value>>, unit => 'value, array<'dep>) => unit =
+  "useImperativeHandle"

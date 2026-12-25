@@ -30,7 +30,7 @@ import {
   useLogProfilePress,
 } from '#/components/atmosphere/metrics/context'
 import {getAtmosphereProvider} from '#/components/atmosphere/providers'
-import * as Gallery from '#/components/Gallery'
+import * as Gallery from '#/components/Gallery/GenericGallery'
 import {InlineLinkText, Link} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'

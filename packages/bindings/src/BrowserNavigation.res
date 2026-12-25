@@ -131,3 +131,13 @@ external addWindowMouseUp: (@as("mouseup") _, unit => unit) => unit = "addEventL
 
 @val @scope("window")
 external removeWindowMouseUp: (@as("mouseup") _, unit => unit) => unit = "removeEventListener"
+
+@val @scope("document") external body: node = "body"
+type focusOptions = {preventScroll: bool}
+type focus = focusOptions => unit
+@get @return(nullable) external focusValue: unknown => option<focus> = "focus"
+@val @scope("Reflect") external applyFocus: (focus, unknown, array<focusOptions>) => unit = "apply"
+type horizontalScrollOptions = {x: float, animated: bool}
+@send external scrollTo: (scrollHandle, horizontalScrollOptions) => unit = "scrollTo"
+
+@get @return(nullable) external scrollLeftOptional: node => option<float> = "scrollLeft"
