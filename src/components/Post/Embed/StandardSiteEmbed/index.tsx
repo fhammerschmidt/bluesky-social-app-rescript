@@ -10,22 +10,21 @@ import {niceDate} from '#/lib/strings/time'
 import {toNiceDomain} from '#/lib/strings/urlHelpers'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useBreakpoints, useTheme, utils, web} from '#/alf'
-import {ButtonIcon, ButtonText} from '#/components/Button'
 import {Divider} from '#/components/Divider'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {StandardSite} from '#/components/icons/community/SvgIconCommunityStandardSite'
-import {ArrowTopRight_Stroke2_Corner0_Rounded as ArrowTopRightIcon} from '#/components/icons/SvgIconArrow'
 import {Clock_Stroke2_Corner0_Rounded as Clock} from '#/components/icons/SvgIconClock'
 import {Link, type LinkProps} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
-import {matchStandardSiteHostByPublication} from '#/components/Post/Embed/StandardSiteEmbed/publishers'
 import {isStandardSitePublicationEmbed} from '#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils'
 import {StandardSiteMetaRow} from '#/components/Post/Embed/StandardSiteEmbed/StandardSiteMetaRow'
-import {StandardSiteThemeProvider} from '#/components/Post/Embed/StandardSiteEmbed/StandardSiteThemeProvider'
+import {SubscribeButton} from '#/components/Post/Embed/StandardSiteEmbed/StandardSiteSubscribeButton'
 import type * as ssTypes from '#/components/Post/Embed/StandardSiteEmbed/types'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
+
+export {SubscribeButton}
 
 const PUBLICATION_AVATAR_STYLE = {
   borderRadius: a.rounded_sm.borderRadius,
@@ -445,131 +444,6 @@ export function PublicationCard({
         )}
       </View>
     </View>
-  )
-}
-
-export function SubscribeButton({
-  preview,
-  view,
-  style,
-  linkProps,
-  onEmbedInteractionCallback,
-}: ssTypes.CommonProps &
-  ssTypes.PreviewProps &
-  ssTypes.PublicApiProps & {
-    style?: StyleProp<ViewStyle>
-    linkProps?: Pick<LinkProps, 'tabIndex' | 'onFocus'>
-  }) {
-  const ax = useAnalytics()
-  const {t: l} = useLingui()
-  const haptics = useHaptics()
-
-  const highlightedPublisher = matchStandardSiteHostByPublication(view)
-  const cta = highlightedPublisher
-    ? l`Subscribe on ${highlightedPublisher.name}`
-    : l`View publication`
-
-  /*
-   * The custom site theme paints the button background with `accent` and the
-   * text with `accentForeground`. Only honor it when that pairing clears WCAG
-   * AAA (4.5:1) for large text, which the button's bold label qualifies as.
-   * Otherwise we fall through to the default `secondary_inverted` styling,
-   * which is guaranteed to be legible.
-   */
-  const {accentRGB, accentForegroundRGB} = view.source?.theme || {}
-  let useCustomTheme = false
-  if (accentRGB && accentForegroundRGB) {
-    const accent = utils.rgbToHex(accentRGB.r, accentRGB.g, accentRGB.b)
-    const accentForeground = utils.rgbToHex(
-      accentForegroundRGB.r,
-      accentForegroundRGB.g,
-      accentForegroundRGB.b,
-    )
-    const ratio = utils.contrastRatio(accent, accentForeground)
-    useCustomTheme = ratio !== null && ratio >= 4.5
-  }
-
-  if (!view.source) return null
-
-  const publicationTitle = view.source.title
-  const label = highlightedPublisher
-    ? publicationTitle
-      ? l`Subscribe to ${publicationTitle} on ${highlightedPublisher.name}`
-      : l`Subscribe on ${highlightedPublisher.name}`
-    : publicationTitle
-      ? l`View ${publicationTitle}`
-      : l`View publication`
-
-  const onPress = () => {
-    haptics.tap()
-    onEmbedInteractionCallback?.()
-    if (highlightedPublisher) {
-      ax.metric('embed:standardSite:subscribe:press', {
-        url: view.source?.uri || '',
-      })
-    } else {
-      ax.metric('embed:standardSite:publicationCta:press', {
-        url: view.source?.uri || '',
-      })
-    }
-  }
-
-  const onLongPress = IS_NATIVE
-    ? () => {
-        if (view.source?.uri) {
-          haptics.longPress()
-          void shareUrl(view.source.uri)
-          if (highlightedPublisher) {
-            ax.metric('embed:standardSite:subscribe:longPress', {
-              url: view.source?.uri || '',
-            })
-          } else {
-            ax.metric('embed:standardSite:publicationCta:longPress', {
-              url: view.source?.uri || '',
-            })
-          }
-        }
-      }
-    : undefined
-
-  const button = (
-    <Link
-      shouldProxy
-      to={view.source.uri}
-      label={label}
-      size="small"
-      color="secondary_inverted"
-      tabIndex={linkProps?.tabIndex}
-      onFocus={linkProps?.onFocus}
-      style={[
-        style,
-        a.gap_sm,
-        preview ? a.pointer_events_none : a.pointer_events_auto,
-      ]}
-      onPress={onPress}
-      onLongPress={onLongPress}>
-      {highlightedPublisher ? (
-        <>
-          <View style={[a.flex_row, a.align_center, {gap: 7}]}>
-            <ButtonIcon icon={highlightedPublisher.Icon} size="md" />
-          </View>
-          <ButtonText>{cta}</ButtonText>
-        </>
-      ) : (
-        <>
-          <ButtonText>{cta}</ButtonText>
-          <ButtonIcon icon={ArrowTopRightIcon} />
-        </>
-      )}
-    </Link>
-  )
-
-  if (!useCustomTheme) {
-    return button
-  }
-
-  return (
-    <StandardSiteThemeProvider view={view}>{button}</StandardSiteThemeProvider>
   )
 }
 
