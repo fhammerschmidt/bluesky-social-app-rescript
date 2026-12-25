@@ -188,7 +188,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/state/queries/listMembersQueries', () => ({
   getAllListMembers: (client: object, uri: string) => mockGet(client, uri),
 }))
-jest.mock('#/screens/Onboarding/util', () => ({
+jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
   bulkWriteFollows: (
     pds: object,
     appview: object,

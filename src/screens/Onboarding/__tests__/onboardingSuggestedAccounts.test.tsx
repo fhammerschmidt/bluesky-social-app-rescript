@@ -102,7 +102,7 @@ jest.mock('#/state/cache/profile-shadow', () => ({
   updateProfileShadow: (client: QueryClient, did: string, data: object) =>
     mockShadow(client, did, data),
 }))
-jest.mock('#/screens/Onboarding/util', () => ({
+jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
   bulkWriteFollows: (pds: object, appview: object, dids: string[]) =>
     mockBulk(pds, appview, dids),
 }))
