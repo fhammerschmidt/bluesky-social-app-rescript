@@ -19,16 +19,11 @@ module SkipScreen = {
   }
 }
 
-module GetContacts = {
-  type props = {
-    state: ContactsFlowState.state,
-    dispatch: ContactsFlowState.action => unit,
-    context: context,
-    onCancel: unit => unit,
-  }
-
-  @module("#/components/contacts/screens/GetContacts")
-  external make: React.component<props> = "GetContacts"
+type getContactsProps = {
+  state: ContactsFlowState.state,
+  dispatch: ContactsFlowState.action => unit,
+  context: context,
+  onCancel: unit => unit,
 }
 
 module ViewMatches = {

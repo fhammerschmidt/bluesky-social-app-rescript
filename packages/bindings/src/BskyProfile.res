@@ -1,0 +1,14 @@
+// Open profile records can contain additional fields; update the original object.
+type record = {
+  mutable avatar?: RescriptAtproto.BlobRef.t,
+  mutable displayName?: string,
+  mutable createdAt?: string,
+}
+
+@module("@bsky/sdk")
+external upsertProfile: RescriptAtproto.Client.method<
+  Nullable.t<record> => promise<record>,
+  unknown,
+> = "upsertProfile"
+
+@set external setAvatar: (record, RescriptAtproto.BlobRef.t) => unit = "avatar"

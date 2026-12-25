@@ -64,7 +64,7 @@ let filterMatchedNumbers = (
   contacts->Array.filter(contact => !(filteredIds->Set.has(Contact.id(contact))))
 }
 
-type matched = {profile: Bindings.ProfileModeration.view, contact: option<Contact.contact>}
+type matched = ContactsFlowState.matched
 
 let getMatchedContacts = (
   contacts,
@@ -75,6 +75,6 @@ let getMatchedContacts = (
   results->Array.map(result => {
     let contact =
       mapping->Map.get(result.contactIndex)->Option.flatMap(id => contactsById->Map.get(id))
-    {profile: result.match, contact}
+    {ContactsFlowState.profile: result.match, contact}
   })
 }

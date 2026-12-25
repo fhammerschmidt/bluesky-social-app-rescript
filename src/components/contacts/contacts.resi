@@ -1,9 +1,6 @@
 type normalizedBook = {phoneNumbers: array<string>, indexToContactId: Map.t<int, string>}
 
-type matched = {
-  profile: Bindings.ProfileModeration.view,
-  contact: option<Bindings.ExpoContacts.contact>,
-}
+type matched = ContactsFlowState.matched
 
 let contactsWithPhoneNumbersOnly: array<Bindings.ExpoContacts.contact> => array<
   Bindings.ExpoContacts.contact,
