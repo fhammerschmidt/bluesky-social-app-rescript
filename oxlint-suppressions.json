@@ -509,11 +509,6 @@
       "count": 1
     }
   },
-  "src/screens/Onboarding/StepProfile/index.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

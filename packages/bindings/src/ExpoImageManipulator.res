@@ -16,3 +16,6 @@ type dimensions = {width: float, height: float}
 
 @module("expo-image-manipulator") @scope("SaveFormat")
 external jpeg: [#jpeg | #png | #webp] = "JPEG"
+
+@get external renderedHeight: imageRef => float = "height"
+@get external renderedWidth: imageRef => float = "width"

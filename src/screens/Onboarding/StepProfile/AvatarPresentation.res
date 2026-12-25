@@ -29,27 +29,27 @@ type props = {
   gtMobile: bool,
   error: string,
   onContinue: unit => promise<unit>,
-  openLibrary: unit => unknown,
+  openLibrary: unit => promise<unit>,
   creatorControl: BadgeUi.dialogControl,
   onSecondaryPress: unit => unit,
   onDoneCreating: unit => unit,
   canvasRef: React.ref<Null.t<PlaceholderCanvas.canvasRef>>,
 }
 
-let make = React.component((
-  {
+@get external openLibraryCallback: props => unit => unknown = "openLibrary"
+
+let make = React.component((props: props) => {
+  let {
     value,
     theme: t,
     gtMobile,
     error,
     onContinue,
-    openLibrary,
     creatorControl,
     onSecondaryPress,
     onDoneCreating,
     canvasRef,
-  }: props,
-) => {
+  } = props
   let {avatar, setAvatar} = value
   let {translate: l} = Lingui.useLingui()
   React.jsxs(
@@ -76,7 +76,10 @@ let make = React.component((
               Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(gtMobile ? 80 : 60)}),
             ])}
           >
-            <AvatarCircle openLibrary openCreator={openCreatorCallback(creatorControl)} />
+            <AvatarCircle
+              openLibrary={openLibraryCallback(props)}
+              openCreator={openCreatorCallback(creatorControl)}
+            />
             {error != ""
               ? <Bindings.NativeView
                   style={Style.Array([

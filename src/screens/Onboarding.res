@@ -70,7 +70,7 @@ let \"Onboarding" = React.component((_props: props) => {
                 | step =>
                   <OnboardingLayout>
                     {switch step {
-                    | #profile => <U.StepProfile />
+                    | #profile => <StepProfile />
                     | #interests => <U.StepInterests />
                     | #"suggested-accounts" => <U.StepSuggestedAccounts />
                     | #"suggested-starterpacks" => <StepSuggestedStarterpacks />

@@ -1,4 +1,4 @@
-type cameraImage = {path: string, mime: string, size: float, width: float, height: float}
+type cameraImage = MediaImageTypes.pickerImage
 
 let openPicker = PickerShared.openPicker
 let openUnifiedPicker = PickerShared.openUnifiedPicker
