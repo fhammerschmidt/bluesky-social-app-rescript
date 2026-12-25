@@ -173,7 +173,7 @@ jest.mock('#/view/com/home/HomeHeader', () => {
   const component = () => null
   return {HomeHeader: component, make: component}
 })
-jest.mock('#/features/followingV2/home/FeedPage', () => ({
+jest.mock('#/features/followingV2/home/FollowingV2FeedPage', () => ({
   FeedPage: () => null,
 }))
 jest.mock('#/view/com/posts/FollowingEmptyState', () => ({

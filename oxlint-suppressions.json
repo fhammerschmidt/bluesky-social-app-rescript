@@ -827,11 +827,6 @@
       "count": 1
     }
   },
-  "src/view/com/feeds/FeedPage.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "src/view/com/pager/Pager.tsx": {
     "typescript/no-explicit-any": {
       "count": 4
