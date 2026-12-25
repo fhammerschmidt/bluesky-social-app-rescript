@@ -566,3 +566,45 @@ external useVariableLifecycleMutation: variableLifecycleOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+// These getter projections preserve the original eager reads of TanStack tracked
+// query/mutation fields, and capture callback values rather than rebinding this.
+@get external fullDataObserved: fullQueryResult<'result> => Nullable.t<'result> = "data"
+@get external fullPlaceholderObserved: fullQueryResult<'result> => bool = "isPlaceholderData"
+@get external fullErrorObserved: fullQueryResult<'result> => Nullable.t<unknown> = "error"
+@get external fullRefetchObserved: fullQueryResult<'result> => unit => promise<unknown> = "refetch"
+
+@get
+external infiniteDataObserved: infiniteQueryResult<'page> => Nullable.t<infiniteData<'page>> =
+  "data"
+
+@get external infiniteErrorObserved: infiniteQueryResult<'page> => Nullable.t<unknown> = "error"
+
+@get
+external infiniteRefetchObserved: infiniteQueryResult<'page> => unit => promise<unknown> = "refetch"
+
+@get
+external infiniteFetchNextObserved: infiniteQueryResult<'page> => unit => promise<unknown> =
+  "fetchNextPage"
+
+@get
+external infiniteFetchingNextObserved: infiniteQueryResult<'page> => bool = "isFetchingNextPage"
+
+@get
+external variableDataObserved: variableMutationResult<'variables, 'result> => Nullable.t<'result> =
+  "data"
+
+@get
+external variableMutateObserved: variableMutationResult<'variables, 'result> => 'variables => unit =
+  "mutate"
+
+@get
+external variableResetObserved: variableMutationResult<'variables, 'result> => unit => unknown =
+  "reset"
+
+@get
+external variablePendingObserved: variableMutationResult<'variables, 'result> => bool = "isPending"
+
+@get
+external variableErrorObserved: variableMutationResult<'variables, 'result> => Nullable.t<unknown> =
+  "error"

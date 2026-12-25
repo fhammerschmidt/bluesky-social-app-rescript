@@ -206,3 +206,7 @@ external useLazyVariantState: (unit => ([> ] as 'a)) => ('a, 'a => unit) = "useS
 @module("react")
 external useCallback12: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l)) => 'fn =
   "useCallback"
+
+@module("react")
+external useMemo12: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l)) => 'result =
+  "useMemo"
