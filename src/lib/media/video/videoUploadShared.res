@@ -1,10 +1,10 @@
 module Client = RescriptAtproto.Client
-module Value = Bindings.JsValue
+module Value = JsValue
 module Lingui = Bindings.Lingui
 
 type tokenOptions = {
   client: Client.t,
-  dispatchUrl: option<Bindings.Url.input>,
+  dispatchUrl: option<Url.input>,
   aud: option<string>,
   lxm: string,
   exp: option<float>,
@@ -80,9 +80,9 @@ let getVideoUploadLimits = async (client, i18n) => {
   let limits = await Client.callWithoutParams(
     videoClient,
     getUploadLimits,
-  )->Bindings.JsPromise.catchMap(error =>
+  )->JsPromise.catchMap(error =>
     switch error {
-    | Bindings.JsPromise.Error(error) => JsExn.throw(uploadLimitError(JsError.message(error)))
+    | JsPromise.Error(error) => JsExn.throw(uploadLimitError(JsError.message(error)))
     | _ => JsExn.throw(error)
     }
   )

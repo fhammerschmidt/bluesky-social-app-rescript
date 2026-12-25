@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 
@@ -11,7 +11,7 @@ type dateOptions = {
 }
 
 @module("#/lib/strings/time")
-external formatDateTime: (Bindings.Lingui.i18n, string, dateOptions) => string = "formatDateTime"
+external formatDateTime: (Lingui.i18n, string, dateOptions) => string = "formatDateTime"
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 

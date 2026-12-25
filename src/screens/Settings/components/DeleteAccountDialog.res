@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Prompt = DraftUi.Prompt
 module Ui = DeleteAccountUi
 type props = {control: BadgeUi.dialogControl, deactivateDialogControl: BadgeUi.dialogControl}
@@ -14,21 +13,19 @@ module Inner = {
     let chatClient = AccountDataDialogsUi.useChatClient()
     let {?currentAccount} = BadgeUi.useSession()
     let {removeAccount} = Ui.useSessionApi()
-    let (emailState, setEmailState) = Bindings.ReactState.useVariantState(#default)
-    let (emailSentCount, setEmailSentCount) = Bindings.ReactState.IntUpdate.useState(0)
-    let (step, setStep) = Bindings.ReactState.useVariantState(#sendCode)
-    let (confirmCode, setConfirmCode) = Bindings.ReactState.useStringState("")
-    let (password, setPassword) = Bindings.ReactState.useStringState("")
-    let (error, setRawError) = Bindings.ReactState.useOptionalDataState(
-      Some(Bindings.JsValue.toUnknown("")),
-    )
+    let (emailState, setEmailState) = ReactState.useVariantState(#default)
+    let (emailSentCount, setEmailSentCount) = ReactState.IntUpdate.useState(0)
+    let (step, setStep) = ReactState.useVariantState(#sendCode)
+    let (confirmCode, setConfirmCode) = ReactState.useStringState("")
+    let (password, setPassword) = ReactState.useStringState("")
+    let (error, setRawError) = ReactState.useOptionalDataState(Some(JsValue.toUnknown("")))
     let setError = value => setRawError(typeof(value) == #undefined ? None : Some(value))
-    let clearError = () => setError(Bindings.JsValue.toUnknown(""))
+    let clearError = () => setError(JsValue.toUnknown(""))
     let sendEmail = React.useCallback4(() =>
       if emailState == #pending {
         Promise.resolve()
       } else {
-        Bindings.NativeControl.createAwaitFinallyGuardWithSuccess(
+        NativeControl.createAwaitFinallyGuardWithSuccess(
           () => (),
           () => {
             setEmailState(#pending)
@@ -45,20 +42,19 @@ module Inner = {
           () => setEmailState(#default),
           _ => {
             clearError()
-            setEmailSentCount(Bindings.ReactState.IntUpdate.Modify(count => count + 1))
+            setEmailSentCount(ReactState.IntUpdate.Modify(count => count + 1))
             setStep(#verifyCode)
           },
         )()
       }
     , (client, cleanError, emailState, setEmailState))
-    let confirmDeletion = Bindings.ReactState.useCallback9(() => {
+    let confirmDeletion = ReactState.useCallback9(() => {
       let token = ref("")
-      Bindings.NativeControl.createAwaitPairGuard(
+      NativeControl.createAwaitPairGuard(
         () => {
           clearError()
           switch currentAccount {
-          | Some(account)
-            if Bindings.JsValue.isTruthy(account) && Bindings.JsValue.isTruthy(account.did) => ()
+          | Some(account) if JsValue.isTruthy(account) && JsValue.isTruthy(account.did) => ()
           | _ => JsError.throwWithMessage("Invalid did")
           }
           let strippedCode = confirmCode->String.replaceRegExp(/\s/gu, "")
@@ -120,7 +116,7 @@ module Inner = {
     let handleSendEmail = React.useCallback1(() => sendEmail()->ignore, [sendEmail])
     let handleSubmitConfirmCode = React.useCallback0(() =>
       switch passwordRef.current {
-      | Nullable.Value(input) => Bindings.NativeTextInput.focus(input)
+      | Nullable.Value(input) => NativeTextInput.focus(input)
       | _ => ()
       }
     )
@@ -129,7 +125,7 @@ module Inner = {
       () => confirmDeletion()->ignore,
       [confirmDeletion],
     )
-    let safeAccount = currentAccount->Option.filter(Bindings.JsValue.isTruthy)
+    let safeAccount = currentAccount->Option.filter(JsValue.isTruthy)
     let currentHandle = Handles.sanitizeHandle(
       safeAccount->Option.flatMap(Ui.handle)->Option.getOr(""),
       Some("@"),
@@ -139,13 +135,13 @@ module Inner = {
       safeAccount->Option.flatMap(AccountSecurityUi.accountEmail)->Option.getOr("(no email)")
     let errorAdmonition = () =>
       switch error {
-      | Some(value) if Bindings.JsValue.isTruthy(value) =>
+      | Some(value) if JsValue.isTruthy(value) =>
         <ModerationDialogUi.Admonition style={Style.Array([RescriptUi.mtLg])} kind=#error>
           <RescriptUi.Text style={Style.Array([RescriptUi.flex1, RescriptUi.leadingSnug])}>
             {Ui.rawErrorNode(value)}
           </RescriptUi.Text>
         </ModerationDialogUi.Admonition>
-      | _ => Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(error))
+      | _ => ReactElements.FalsyChild.make(JsValue.toUnknown(error))
       }
     let emailSpan = () =>
       <Ui.Span style={Style.Array([RescriptUi.fontSemiBold, Style.Object(t.atoms.text)])} />
@@ -153,7 +149,7 @@ module Inner = {
       React.jsx(
         Ui.staticLink,
         dict{
-          "label": Bindings.JsValue.toUnknown(l(Lingui.msgTag`Click here to resend the email`)),
+          "label": JsValue.toUnknown(l(Lingui.msgTag`Click here to resend the email`)),
           ...DmStatusUi.createStaticClick(handleSendEmail),
         },
       )
@@ -192,9 +188,7 @@ module Inner = {
               "0": React.jsx(
                 Ui.staticLink,
                 dict{
-                  "label": Bindings.JsValue.toUnknown(
-                    l(Lingui.msgTag`Temporarily deactivate your account`),
-                  ),
+                  "label": JsValue.toUnknown(l(Lingui.msgTag`Temporarily deactivate your account`)),
                   ...DmStatusUi.createStaticClick(handleDeactivate),
                 },
               ),
@@ -217,14 +211,14 @@ module Inner = {
             )}
           </Prompt.Description>
         </Prompt.Content>
-        <Bindings.NativeView style={Style.Array([RescriptUi.mbXs])}>
+        <NativeView style={Style.Array([RescriptUi.mbXs])}>
           <TextFieldUi.LabelText>
             {Lingui.trans(Lingui.msgTag`Confirmation code`)}
           </TextFieldUi.LabelText>
           <AccountSecurityUi.TokenField
             value=confirmCode onChangeText=setConfirmCode onSubmitEditing=handleSubmitConfirmCode
           />
-        </Bindings.NativeView>
+        </NativeView>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.textSm,
@@ -243,11 +237,11 @@ module Inner = {
                 dict{"0": resendLink()},
               )}
           {React.string(" ")}
-          <Ui.Span style={Style.Object(dict{"top": Bindings.JsValue.toUnknown(1)})}>
+          <Ui.Span style={Style.Object(dict{"top": JsValue.toUnknown(1)})}>
             {emailState == #pending ? <Ui.Loader size=#xs /> : React.null}
           </Ui.Span>
         </RescriptUi.Text>
-        <Bindings.NativeView style={Style.Array([RescriptUi.mbXl])}>
+        <NativeView style={Style.Array([RescriptUi.mbXl])}>
           <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`Password`)}</TextFieldUi.LabelText>
           <AccountSecurityUi.PasswordField
             inputRef=passwordRef
@@ -261,7 +255,7 @@ module Inner = {
             onChangeText=setPassword
             onSubmitEditing=handleDeleteAccount
           />
-        </Bindings.NativeView>
+        </NativeView>
         <Prompt.Actions>
           <Prompt.Action
             color=#negative
@@ -290,8 +284,8 @@ module Inner = {
                 "1": React.jsx(
                   Ui.staticLink,
                   dict{
-                    "to": Bindings.JsValue.toUnknown("https://bsky.social/about/faq"),
-                    "label": Bindings.JsValue.toUnknown(l(Lingui.msgTag`AT Protocol FAQ`)),
+                    "to": JsValue.toUnknown("https://bsky.social/about/faq"),
+                    "label": JsValue.toUnknown(l(Lingui.msgTag`AT Protocol FAQ`)),
                   },
                 ),
               },

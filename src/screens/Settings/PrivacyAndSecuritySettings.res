@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Admonition = SettingsAccountUi.Admonition
 
@@ -26,7 +26,7 @@ type props = {key?: string}
 let \"PrivacyAndSecuritySettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let t = RescriptUi.useTheme()
-  let appPasswords = AppPasswordQueries.useAppPasswordsQuery()->Bindings.ReactQuery.fullNullableData
+  let appPasswords = AppPasswordQueries.useAppPasswordsQuery()->ReactQuery.fullNullableData
   let {currentAccount} = SettingsAccountUi.useSession()
   let {
     data: notificationDeclaration,
@@ -36,7 +36,7 @@ let \"PrivacyAndSecuritySettingsScreen" = React.component((_props: props) => {
   let hasEmail2FA =
     currentAccount
     ->Nullable.toOption
-    ->Option.mapOr(false, account => Bindings.JsValue.isTruthy(account.emailAuthFactor))
+    ->Option.mapOr(false, account => JsValue.isTruthy(account.emailAuthFactor))
   <SettingsScreenUi.Screen>
     <SettingsScreenUi.HeaderOuter>
       <SettingsScreenUi.BackButton />

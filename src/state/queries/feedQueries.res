@@ -18,24 +18,22 @@ type popularPage
 external pageFields: popularPage => dict<unknown> = "%identity"
 external pageFromFields: dict<unknown> => popularPage = "%identity"
 
-external infiniteFields: Bindings.ReactQuery.infiniteData<popularPage> => dict<unknown> =
-  "%identity"
+external infiniteFields: ReactQuery.infiniteData<popularPage> => dict<unknown> = "%identity"
 
-external infiniteFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<popularPage> =
-  "%identity"
+external infiniteFromFields: dict<unknown> => ReactQuery.infiniteData<popularPage> = "%identity"
 
 let filterPages = (data, predicate) =>
   infiniteFromFields(
     dict{
       ...infiniteFields(data),
-      "pages": Bindings.JsValue.toUnknown(
+      "pages": JsValue.toUnknown(
         data
-        ->Bindings.ReactQuery.infinitePages
+        ->ReactQuery.infinitePages
         ->Array.map(page =>
           pageFromFields(
             dict{
               ...pageFields(page),
-              "feeds": Bindings.JsValue.toUnknown(pageFeeds(page)->Array.filter(predicate)),
+              "feeds": JsValue.toUnknown(pageFeeds(page)->Array.filter(predicate)),
             },
           )
         ),
@@ -65,8 +63,7 @@ let preferenceFeeds = preferences =>
   }
 
 @module("#/state/preferences/moderation-opts")
-external useModerationOpts: unit => Nullable.t<Bindings.ProfileModeration.options> =
-  "useModerationOpts"
+external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "useModerationOpts"
 
 type options = {limit?: float, enabled?: bool}
 
@@ -87,18 +84,18 @@ external getPopularFeedGenerators: RescriptAtproto.Client.method<popularParams, 
 type selectArgs = {
   hasSession: bool,
   savedFeeds: array<RescriptAtproto.SavedFeed.t>,
-  moderationOpts: Nullable.t<Bindings.ProfileModeration.options>,
+  moderationOpts: Nullable.t<ProfileModeration.options>,
 }
 
 let useGetPopularFeedsQuery = (options: Nullable.t<options>) => {
   let {hasSession} = useSession()
   let client = useAppviewClient()
   let limit = switch options->Nullable.toOption->Option.flatMap(o => o.limit) {
-  | Some(limit) if Bindings.JsValue.isTruthy(limit) => limit
+  | Some(limit) if JsValue.isTruthy(limit) => limit
   | _ => 10.0
   }
   let {data: preferences} = usePreferencesQuery()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let moderationOpts = useModerationOpts()
   let rawSavedFeeds = preferenceFeeds(preferences)
   let selectArgs = React.useMemo3(() => {
@@ -116,14 +113,13 @@ let useGetPopularFeedsQuery = (options: Nullable.t<options>) => {
       } else {
         let alreadySaved =
           savedFeeds->Array.find(f => RescriptAtproto.SavedFeed.value(f) == uri)->Option.isSome
-        let decision = Bindings.ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
-        !alreadySaved &&
-        !(decision->Bindings.ProfileModeration.ui("contentList")->Bindings.ProfileModeration.filter)
+        let decision = ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
+        !alreadySaved && !(decision->ProfileModeration.ui("contentList")->ProfileModeration.filter)
       }
     })
   , [selectArgs])
-  let query = Bindings.ReactQuery.useInfiniteQuery({
-    enabled: Bindings.JsValue.isTruthy(moderationOpts) &&
+  let query = ReactQuery.useInfiniteQuery({
+    enabled: JsValue.isTruthy(moderationOpts) &&
     options->Nullable.toOption->Option.flatMap(o => o.enabled) != Some(false),
     queryKey: createGetPopularFeedsQueryKey(options),
     queryFn: async ({pageParam}) => {
@@ -141,12 +137,8 @@ let useGetPopularFeedsQuery = (options: Nullable.t<options>) => {
     select,
   })
   React.useEffect2(() => {
-    if (
-      !Bindings.ReactQuery.infiniteIsFetching(query) &&
-      Bindings.ReactQuery.infiniteHasNextPage(query)
-    ) {
-      let pages =
-        Bindings.ReactQuery.infiniteData(query)->Option.map(Bindings.ReactQuery.infinitePages)
+    if !ReactQuery.infiniteIsFetching(query) && ReactQuery.infiniteHasNextPage(query) {
+      let pages = ReactQuery.infiniteData(query)->Option.map(ReactQuery.infinitePages)
       let pageCount = pages->Option.map(Array.length)->Option.getOr(0)
       if lastPageCountRef.current == 0 || lastPageCountRef.current != pageCount {
         let count =
@@ -154,7 +146,7 @@ let useGetPopularFeedsQuery = (options: Nullable.t<options>) => {
           ->Option.getOr([])
           ->Array.reduce(0.0, (sum, page) => sum + pageFeeds(page)->Array.length->Int.toFloat)
         if count < limit && pageCount < 6 {
-          query->Bindings.ReactQuery.fetchNextPage->ignore
+          query->ReactQuery.fetchNextPage->ignore
           lastPageCountRef.current = pageCount
         }
       }
@@ -175,18 +167,18 @@ external searchPopularFeedGenerators: RescriptAtproto.Client.method<
 let useSearchPopularFeedsMutation = () => {
   let client = useAppviewClient()
   let moderationOpts = useModerationOpts()
-  Bindings.ReactQuery.useMutationWithVariables({
+  ReactQuery.useMutationWithVariables({
     mutationFn: async query => {
       let data = await client->RescriptAtproto.Client.call(
         searchPopularFeedGenerators,
         {limit: 10.0, query},
       )
-      if Bindings.JsValue.isTruthy(moderationOpts) {
+      if JsValue.isTruthy(moderationOpts) {
         pageFeeds(data)->Array.filter(feed =>
           !(
-            Bindings.ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
-            ->Bindings.ProfileModeration.ui("contentMedia")
-            ->Bindings.ProfileModeration.blur
+            ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
+            ->ProfileModeration.ui("contentMedia")
+            ->ProfileModeration.blur
           )
         )
       } else {
@@ -209,8 +201,8 @@ let usePopularFeedsSearch = (props: popularSearch) => {
   let query = props.query
   let client = useAppviewClient()
   let moderationOpts = useModerationOpts()
-  let enabled = enabled(props)->Option.getOr(Bindings.JsValue.isTruthy(moderationOpts))
-  Bindings.ReactQuery.useInfiniteQuery({
+  let enabled = enabled(props)->Option.getOr(JsValue.isTruthy(moderationOpts))
+  ReactQuery.useInfiniteQuery({
     enabled,
     queryKey: createPopularFeedsSearchQueryKey(query),
     queryFn: async ({pageParam}) =>
@@ -220,13 +212,13 @@ let usePopularFeedsSearch = (props: popularSearch) => {
       ),
     initialPageParam: None,
     getNextPageParam: pageCursor,
-    placeholderData: Bindings.ReactQuery.keepPreviousData,
+    placeholderData: ReactQuery.keepPreviousData,
     select: data =>
       filterPages(data, feed =>
         !(
-          Bindings.ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
-          ->Bindings.ProfileModeration.ui("contentMedia")
-          ->Bindings.ProfileModeration.blur
+          ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
+          ->ProfileModeration.ui("contentMedia")
+          ->ProfileModeration.blur
         )
       ),
   })
@@ -247,7 +239,7 @@ let pinnedSource = (info, savedFeed) =>
   pinnedSourceFromFields(
     dict{
       ...sourceFields(info),
-      "savedFeed": Bindings.JsValue.toUnknown(savedFeed),
+      "savedFeed": JsValue.toUnknown(savedFeed),
     },
   )
 
@@ -259,7 +251,7 @@ type placeholder = {
   route: FeedSourceInfo.route,
   cid: string,
   avatar: string,
-  description: Bindings.RichText.t,
+  description: RichText.t,
   creatorDid: string,
   creatorHandle: string,
   likeCount: int,
@@ -283,7 +275,7 @@ let emptySource = (displayName, uri, feedDescriptor, savedFeed) =>
     route: {href: "/", name: "Home", params: dict{}},
     cid: "",
     avatar: "",
-    description: Bindings.RichText.makeText({text: ""}),
+    description: RichText.makeText({text: ""}),
     creatorDid: "",
     creatorHandle: "",
     likeCount: 0,
@@ -298,7 +290,7 @@ let discoverStub = emptySource(
   `feedgen|${discoverFeedUri}`,
   savedFeedWithId(
     dict{
-      "id": Bindings.JsValue.toUnknown("pwi-discover"),
+      "id": JsValue.toUnknown("pwi-discover"),
       ...discoverSavedFeed,
     },
   ),
@@ -338,7 +330,7 @@ let usePinnedFeedsInfos = () => {
     ->Nullable.toOption
     ->Option.getOr([])
     ->Array.filter(RescriptAtproto.SavedFeed.pinned)
-  Bindings.ReactQuery.useStoredQuery({
+  ReactQuery.useStoredQuery({
     queryKey: createPinnedFeedInfosQueryKey(
       #pinned,
       pinnedItems->Array.map(RescriptAtproto.SavedFeed.value),
@@ -359,7 +351,7 @@ let usePinnedFeedsInfos = () => {
             getFeedGenerators,
             {feeds: pinnedFeeds->Array.map(RescriptAtproto.SavedFeed.value)},
           )
-          ->Bindings.JsPromise.thenDo(data =>
+          ->JsPromise.thenDo(data =>
             data.feeds->Array.forEach(feed =>
               resolved->Map.set(
                 RescriptAtproto.FeedView.uri(feed),
@@ -379,7 +371,7 @@ let usePinnedFeedsInfos = () => {
               FeedSourceInfo.getList,
               {list: RescriptAtproto.SavedFeed.value(list), limit: 1},
             )
-            ->Bindings.JsPromise.thenDo(({list}) =>
+            ->JsPromise.thenDo(({list}) =>
               resolved->Map.set(
                 RescriptAtproto.Graph.listUri(list),
                 FeedSourceInfo.hydrateList(list),
@@ -388,7 +380,7 @@ let usePinnedFeedsInfos = () => {
           )
         // Fail the whole query if feeds fail; tolerate individual list failures.
         await feedsPromise
-        let _ = await Bindings.JsPromise.allSettled(listsPromises)
+        let _ = await JsPromise.allSettled(listsPromises)
         pinnedItems->Array.filterMap(item =>
           switch resolved->Map.get(RescriptAtproto.SavedFeed.value(item)) {
           | Some(info) => Some(pinnedSource(info, item))
@@ -414,8 +406,8 @@ let useSavedFeeds = () => {
   let client = useAppviewClient()
   let {data: preferences, isLoading: isLoadingPrefs} = usePreferencesQuery()
   let savedItems = preferenceFeeds(preferences)->Nullable.toOption->Option.getOr([])
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useStoredQuery({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useStoredQuery({
     queryKey: createPinnedFeedInfosQueryKey(
       #saved,
       savedItems->Array.map(RescriptAtproto.SavedFeed.value),
@@ -438,7 +430,7 @@ let useSavedFeeds = () => {
           getFeedGenerators,
           {feeds: savedFeeds->Array.map(RescriptAtproto.SavedFeed.value)},
         )
-        ->Bindings.JsPromise.thenDo(data =>
+        ->JsPromise.thenDo(data =>
           data.feeds->Array.forEach(feed =>
             resolvedFeeds->Map.set(RescriptAtproto.FeedView.uri(feed), feed)
           )
@@ -452,11 +444,11 @@ let useSavedFeeds = () => {
           FeedSourceInfo.getList,
           {list: RescriptAtproto.SavedFeed.value(list), limit: 1},
         )
-        ->Bindings.JsPromise.thenDo(({list}) =>
+        ->JsPromise.thenDo(({list}) =>
           resolvedLists->Map.set(RescriptAtproto.Graph.listUri(list), list)
         )
       )
-      let _ = await Bindings.JsPromise.allSettled([feedsPromise, ...listsPromises])
+      let _ = await JsPromise.allSettled([feedsPromise, ...listsPromises])
       resolvedFeeds->Map.forEach(feed =>
         FeedSourceInfo.precacheFeed(queryClient, FeedSourceInfo.hydrateFeedGenerator(feed))
       )
@@ -482,12 +474,12 @@ let useSavedFeeds = () => {
 
 let useFeedInfo = (feedUri: option<string>) => {
   let client = useAppviewClient()
-  Bindings.ReactQuery.useStaleQuery({
+  ReactQuery.useStaleQuery({
     staleTime: FeedSourceInfo.infinity,
     queryKey: ("feedInfo", feedUri),
     queryFn: async () =>
       switch feedUri {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Some(uri) if JsValue.isTruthy(uri) =>
         let {view} = await client->RescriptAtproto.Client.call(
           FeedSourceInfo.getFeedGenerator,
           {feed: uri},

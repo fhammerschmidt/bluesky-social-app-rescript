@@ -23,7 +23,7 @@ let toAccumulatedPage = (page: page): Accumulate.response<RescriptAtproto.Graph.
 let useMyListsQuery = filter => {
   let {currentAccount} = ListQueryContext.useSession()
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useEnabledStaleQuery({
+  ReactQuery.useEnabledStaleQuery({
     staleTime: ListQueryContext.oneMinute,
     queryKey: \"RQKEY"(filter),
     queryFn: async () => {
@@ -33,21 +33,21 @@ let useMyListsQuery = filter => {
             getLists,
             {actor: accountDid(currentAccount), cursor, limit: 50},
           )
-          ->Bindings.JsPromise.thenMap(toAccumulatedPage)
+          ->JsPromise.thenMap(toAccumulatedPage)
         , None)]
       if filter == "all-including-subscribed" || filter == "mod" {
         promises
         ->Array.push(Accumulate.accumulate(cursor =>
             client
             ->RescriptAtproto.Client.call(getListMutes, {cursor, limit: 50})
-            ->Bindings.JsPromise.thenMap(toAccumulatedPage)
+            ->JsPromise.thenMap(toAccumulatedPage)
           , None))
         ->ignore
         promises
         ->Array.push(Accumulate.accumulate(cursor =>
             client
             ->RescriptAtproto.Client.call(getListBlocks, {cursor, limit: 50})
-            ->Bindings.JsPromise.thenMap(toAccumulatedPage)
+            ->JsPromise.thenMap(toAccumulatedPage)
           , None))
         ->ignore
       }
@@ -74,15 +74,15 @@ let useMyListsQuery = filter => {
       }
       lists
     },
-    enabled: Bindings.JsValue.isTruthy(currentAccount),
+    enabled: JsValue.isTruthy(currentAccount),
   })
 }
 
 let invalidate = (queryClient, filter) =>
   queryClient
-  ->Bindings.ReactQuery.invalidateQueries({
+  ->ReactQuery.invalidateQueries({
     queryKey: switch filter {
-    | Some(filter) if Bindings.JsValue.isTruthy(filter) => \"RQKEY"(filter)
+    | Some(filter) if JsValue.isTruthy(filter) => \"RQKEY"(filter)
     | _ => [rqkeyRoot]
     },
   })

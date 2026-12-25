@@ -1,1 +1,1 @@
-let richTextToString: (Bindings.RichText.t, bool) => string
+let richTextToString: (RichText.t, bool) => string

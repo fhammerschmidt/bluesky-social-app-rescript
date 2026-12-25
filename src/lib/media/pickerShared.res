@@ -1,5 +1,4 @@
-module Picker = Bindings.ExpoImagePicker
-module JsValue = Bindings.JsValue
+module Picker = ExpoImagePicker
 
 type pickerImage = {mime: string, height: float, width: float, path: string, size: float}
 type unifiedOptions = {selectionCountRemaining: float, videoMaxDurationMs: option<float>}
@@ -28,7 +27,7 @@ let openPicker = async options => {
     | Nullable.Value(mimeType) if String.startsWith(mimeType, "image/") => true
     | _ =>
       RescriptUi.Toast.show(
-        React.string(Bindings.Lingui.t`Only image files are supported`),
+        React.string(Lingui.t`Only image files are supported`),
         {kind: #warning},
       )
       false

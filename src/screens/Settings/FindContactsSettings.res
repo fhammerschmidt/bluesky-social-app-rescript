@@ -1,12 +1,12 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Query = Bindings.ReactQuery
-module Profile = Bindings.ProfileModeration
+module Query = ReactQuery
+module Profile = ProfileModeration
 module Client = RescriptAtproto.Client
 
 let isFollowing = profile =>
   switch Profile.viewer(profile) {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.following)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.following)
   | _ => false
   }
 
@@ -40,7 +40,7 @@ module Intro = {
     let inviteFriendsControl = BadgeUi.useDialogControl()
     let {data: isAvailable, isSuccess} = Query.useQuery({
       queryKey: ["contacts-available"],
-      queryFn: async () => await Bindings.ExpoContacts.isAvailableAsync(),
+      queryFn: async () => await ExpoContacts.isAvailableAsync(),
     })
     <FindContactsSettingsUi.Content contentContainerStyle={Style.Array([gutter, RescriptUi.gapLg])}>
       <HeroImage />
@@ -70,7 +70,7 @@ module Intro = {
           },
         )}
       </RescriptUi.Text>
-      {Bindings.JsValue.isTruthy(isAvailable)
+      {JsValue.isTruthy(isAvailable)
         ? <FindContactsSettingsUi.Link
             to={{screen: #FindContactsFlow}}
             label={l(Lingui.msgTag`Import contacts`)}
@@ -86,7 +86,7 @@ module Intro = {
             Lingui.msgTag`Contact sync is not available on this device, as the app is unable to access your contacts.`,
           )}
         </AppPasswordUi.ErrorAdmonition>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <FindContactsSettingsUi.Button
         label={l(Lingui.msgTag`Share my profile`)}
         size=#large
@@ -95,7 +95,7 @@ module Intro = {
           PostUi.metric(
             ax,
             "invite:dialog:open",
-            dict{"logContext": Bindings.JsValue.toUnknown("FindContactsSettings")},
+            dict{"logContext": JsValue.toUnknown("FindContactsSettings")},
           )
           BadgeUi.openDialog(inviteFriendsControl)
         }}
@@ -122,9 +122,9 @@ module MatchItem = {
     let {translate: l} = Lingui.useLingui()
     let ax = PostUi.useAnalytics()
     let shadow = ProfileCardUi.useProfileShadow(profile)
-    let radius = Bindings.JsValue.toUnknown(FindContactsSettingsUi.borderRadiusLg)
-    <Bindings.NativeView style={Style.Array([RescriptUi.pxXl])}>
-      <Bindings.NativeView
+    let radius = JsValue.toUnknown(FindContactsSettingsUi.borderRadiusLg)
+    <NativeView style={Style.Array([RescriptUi.pxXl])}>
+      <NativeView
         style={Style.Array([
           RescriptUi.pMd,
           RescriptUi.borderT,
@@ -165,7 +165,7 @@ module MatchItem = {
                 onPress={() => dismissMatch(Profile.did(profile))}
                 hoverStyle={Style.Array([
                   RescriptUi.bgTransparent,
-                  Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}),
+                  Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}),
                 ])}
                 hitSlop={FindContactsSettingsUi.Button.Pixels(8.)}
               >
@@ -173,10 +173,10 @@ module MatchItem = {
                   icon=SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"
                 />
               </FindContactsSettingsUi.Button>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </ProfileCardUi.Header>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   })
 }
 
@@ -210,20 +210,20 @@ module StatusHeader = {
             if (
               Some(did) != currentAccount->Option.map(account => account.did) &&
               !BlockedAndMuted.isBlockedOrBlocking(profile) &&
-              !Bindings.JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
+              !JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
               !isFollowing(profile)
             ) {
               didsToFollow->Array.push(did)->ignore
             }
           }
-          if !Bindings.JsValue.isTruthy(cursor.contents) {
+          if !JsValue.isTruthy(cursor.contents) {
             break
           }
         }
         PostUi.metric(
           ax,
           "contacts:settings:followAll",
-          dict{"followCount": Bindings.JsValue.toUnknown(didsToFollow->Array.length)},
+          dict{"followCount": JsValue.toUnknown(didsToFollow->Array.length)},
         )
         let uris = await Wait.wait(
           500.,
@@ -244,7 +244,7 @@ module StatusHeader = {
     if !(numMatches > 0) {
       React.null
     } else if isPending {
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           FindContactsSettingsUi.py3xl,
@@ -252,9 +252,9 @@ module StatusHeader = {
         ])}
       >
         <SettingsActivityUi.Loader size=#xl />
-      </Bindings.NativeView>
+      </NativeView>
     } else {
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.ptXl,
           RescriptUi.pxXl,
@@ -286,13 +286,13 @@ module StatusHeader = {
               style={Style.Array([RescriptUi.px0, RescriptUi.py0, FindContactsSettingsUi.rounded0])}
               hoverStyle={Style.Array([
                 RescriptUi.bgTransparent,
-                Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}),
+                Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}),
               ])}
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Follow all`)}</BadgeUi.ButtonText>
             </FindContactsSettingsUi.Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
     }
   })
 }
@@ -340,12 +340,12 @@ module StatusFooter = {
           )
         },
     })
-    <Bindings.NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyXl, RescriptUi.gap4xl])}>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
+    <NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyXl, RescriptUi.gap4xl])}>
+      <NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Contacts imported`)}
         </RescriptUi.Text>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+        <NativeView style={Style.Array([RescriptUi.gap2xs])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.textSm,
@@ -368,7 +368,7 @@ module StatusFooter = {
               )}`,
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <FindContactsSettingsUi.Link
           label={l(Lingui.msgTag`Resync contacts`)}
           to={{screen: #FindContactsFlow}}
@@ -379,7 +379,7 @@ module StatusFooter = {
             PostUi.metric(
               ax,
               "contacts:settings:resync",
-              dict{"daysSinceLastSync": Bindings.JsValue.toUnknown(daysSinceLastSync)},
+              dict{"daysSinceLastSync": JsValue.toUnknown(daysSinceLastSync)},
             )
           }}
           size=#small
@@ -391,8 +391,8 @@ module StatusFooter = {
           />
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Resync contacts`)}</BadgeUi.ButtonText>
         </FindContactsSettingsUi.Link>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapXs, RescriptUi.alignStart])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Delete contacts`)}
         </RescriptUi.Text>
@@ -424,8 +424,8 @@ module StatusFooter = {
             {Lingui.trans(Lingui.msgTag`Remove all contacts`)}
           </BadgeUi.ButtonText>
         </FindContactsSettingsUi.Button>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   })
 }
 
@@ -446,11 +446,11 @@ module SyncStatus = {
       isFetchingNextPage,
       refetch: refetchMatches,
     } = FindContactsQueries.useContactsMatchesQuery()
-    let (isPTR, setIsPTR) = Bindings.ReactState.useBoolState(false)
+    let (isPTR, setIsPTR) = ReactState.useBoolState(false)
     let onRefresh = () => {
       setIsPTR(true)
       Promise.all([refetchStatus(), refetchMatches()])
-      ->Bindings.JsPromise.finallyDo(() => setIsPTR(false))
+      ->JsPromise.finallyDo(() => setIsPTR(false))
       ->ignore
     }
     let {mutate: dismissMatch} = Query.useOptimisticErrorMutation({
@@ -478,7 +478,7 @@ module SyncStatus = {
     let numProfiles = profiles->Array.length
     let isAnyUnfollowed = profiles->Array.some(profile => !isFollowing(profile))
     let renderItem = React.useCallback3(
-      ({item, index}: Bindings.NativeControls.FlatList.item<Profile.view>) =>
+      ({item, index}: NativeControls.FlatList.item<Profile.view>) =>
         switch moderationOpts {
         | Nullable.Value(moderationOpts) =>
           <MatchItem
@@ -517,20 +517,20 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
   let data = Query.fullNullableData(statusQuery)
   let error = Query.fullRawReason(statusQuery)
   let refetch = Query.fullRefetch(statusQuery)
-  let isFocused = Bindings.ReactNavigation.useIsFocused()
+  let isFocused = ReactNavigation.useIsFocused()
   let logPresented = React.useEffectEvent(() => {
     let status = data->Nullable.toOption->Option.flatMap(d => d.syncStatus->Nullable.toOption)
     PostUi.metric(
       ax,
       "contacts:settings:presented",
       dict{
-        "hasPreviouslySynced": Bindings.JsValue.toUnknown(Bindings.JsValue.isTruthy(status)),
-        "matchCount": Bindings.JsValue.toUnknown(status->Option.map(s => s.matchesCount)),
+        "hasPreviouslySynced": JsValue.toUnknown(JsValue.isTruthy(status)),
+        "matchCount": JsValue.toUnknown(status->Option.map(s => s.matchesCount)),
       },
     )
   })
   React.useEffect2(() => {
-    if Bindings.JsValue.isTruthy(data) && isFocused {
+    if JsValue.isTruthy(data) && isFocused {
       logPresented()
     }
     None
@@ -547,20 +547,19 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
     </SettingsScreenUi.HeaderOuter>
     {ContactDiscoveryUi.isNative
       ? switch data {
-        | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) =>
+        | Nullable.Value(data) if JsValue.isTruthy(data) =>
           switch data.syncStatus->Nullable.toOption {
-          | Some(info) if Bindings.JsValue.isTruthy(info) =>
-            <SyncStatus info refetchStatus=refetch />
+          | Some(info) if JsValue.isTruthy(info) => <SyncStatus info refetchStatus=refetch />
           | _ => <Intro />
           }
-        | _ if Bindings.JsValue.isTruthy(error) =>
+        | _ if JsValue.isTruthy(error) =>
           <FindContactsSettingsUi.ErrorScreen
             title={l(Lingui.msgTag`Error getting the latest data.`)}
             message={AccountSecurityUi.cleanError(error)}
             onPressTryAgain=refetch
           />
         | _ =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flex1,
               RescriptUi.justifyCenter,
@@ -568,7 +567,7 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
             ])}
           >
             <SettingsActivityUi.Loader size=#xl />
-          </Bindings.NativeView>
+          </NativeView>
         }
       : <FindContactsSettingsUi.ErrorScreen
           title={l(Lingui.msgTag`Not available on this platform.`)}

@@ -1,13 +1,13 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Elements = Bindings.ReactElements
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
+module Elements = ReactElements
 module Lingui = Bindings.Lingui
 
 type itemContext = {destructive: bool, withinGroup: bool}
 let itemContext = React.createContext({destructive: false, withinGroup: false})
-itemContext->Bindings.ReactState.setContextDisplayName("SettingsListItemContext")
+itemContext->ReactState.setContextDisplayName("SettingsListItemContext")
 
 module ItemProvider = {
   let make = React.Context.provider(itemContext)
@@ -226,9 +226,8 @@ type linkItemProps = {
 }
 
 @get
-external linkChildren: linkItemProps => Bindings.ReactElements.RenderChild.t<
-  RescriptUi.interaction,
-> = "children"
+external linkChildren: linkItemProps => ReactElements.RenderChild.t<RescriptUi.interaction> =
+  "children"
 
 @get external linkContentStyle: linkItemProps => Style.t = "contentContainerStyle"
 @get external linkChevronColor: linkItemProps => Nullable.t<string> = "chevronColor"
@@ -239,7 +238,7 @@ module LinkItemComponent = {
     let destructive = props.destructive->Option.getOr(false)
     let contentStyle = linkContentStyle(props)
     let color = linkChevronColor(props)
-    let rest = Bindings.JsObject.omitOwnEnumerable(
+    let rest = JsObject.omitOwnEnumerable(
       props,
       ["children", "destructive", "contentContainerStyle", "chevronColor"],
     )
@@ -275,7 +274,7 @@ type pressableItemProps = {
 }
 
 @get
-external pressableChildren: pressableItemProps => Bindings.ReactElements.RenderChild.t<
+external pressableChildren: pressableItemProps => ReactElements.RenderChild.t<
   RescriptUi.interaction,
 > = "children"
 
@@ -288,7 +287,7 @@ module PressableItemComponent = {
     let destructive = props.destructive->Option.getOr(false)
     let contentStyle = pressableContentStyle(props)
     let hoverStyle = pressableHoverStyle(props)
-    let rest = Bindings.JsObject.omitOwnEnumerable(
+    let rest = JsObject.omitOwnEnumerable(
       props,
       ["children", "destructive", "contentContainerStyle", "hoverStyle"],
     )
@@ -312,7 +311,7 @@ module PressableItemComponent = {
 module ItemTextComponent = {
   let make = React.component((props: itemTextProps) => {
     let style = rawTextStyle(props)
-    let rest = Bindings.JsObject.omitOwnEnumerable(props, ["style"])
+    let rest = JsObject.omitOwnEnumerable(props, ["style"])
     let t = Ui.useTheme()
     let {destructive, withinGroup} = React.useContext(itemContext)
     let content = React.jsx(

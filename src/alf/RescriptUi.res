@@ -1,6 +1,6 @@
 // App-specific ALF and Typography interop, deliberately separate from native
 // and third-party bindings in the bindings workspace.
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type colorAtom = dict<unknown>
 
@@ -68,7 +68,7 @@ module Text = {
 @module("#/alf") external web: Style.t => Style.t = "web"
 @module("#/alf") external webProps: dict<unknown> => dict<unknown> = "web"
 
-type hitSlop = Bindings.NativeEvents.hitSlop
+type hitSlop = NativeEvents.hitSlop
 @module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
 type interaction = {hovered: bool, focused: bool, pressed: bool}
 
@@ -175,8 +175,7 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external absolute: Style.t = "absolute"
 
 @module("#/alf")
-external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanimated.builder> =
-  "native"
+external nativeAnimation: Reanimated.builder => option<Reanimated.builder> = "native"
 
 @get external positive500: palette => string = "positive_500"
 @get external negative500: palette => string = "negative_500"
@@ -189,8 +188,7 @@ external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanima
 @module("#/alf") @scope("atoms") external justifyBetween: Style.t = "justify_between"
 
 @module("#/alf")
-external nativeHitSlop: Bindings.NativeEvents.hitSlop => option<Bindings.NativeEvents.hitSlop> =
-  "native"
+external nativeHitSlop: NativeEvents.hitSlop => option<NativeEvents.hitSlop> = "native"
 
 @get external primary200: palette => string = "primary_200"
 @get external primary900: palette => string = "primary_900"
@@ -473,7 +471,7 @@ module DarkTheme = {
 }
 
 @get external bgContrast975: themeAtoms => colorAtom = "bg_contrast_975"
-@module("#/lib/constants") external hitSlop30: Bindings.NativeEvents.hitSlop = "HITSLOP_30"
+@module("#/lib/constants") external hitSlop30: NativeEvents.hitSlop = "HITSLOP_30"
 
 @module("#/alf") @scope("atoms") external mbXs: Style.t = "mb_xs"
 
@@ -499,7 +497,7 @@ module Heading2 = {
 module LayoutCenter = {
   type props = {
     style?: Style.t,
-    onLayout?: Bindings.NativeEvents.sizeEvent => unit,
+    onLayout?: NativeEvents.sizeEvent => unit,
     children: React.element,
   }
 

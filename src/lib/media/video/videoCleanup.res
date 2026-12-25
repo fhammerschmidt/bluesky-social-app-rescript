@@ -1,7 +1,7 @@
-module Fs = Bindings.ExpoFileSystem
+module Fs = ExpoFileSystem
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isNative: bool = "IS_NATIVE"
-type details = {safeMessage: Bindings.JsPromise.reason}
+type details = {safeMessage: JsPromise.reason}
 type listing = {items: array<Fs.directoryItem>}
 @module("#/logger") @scope("logger") external warn: (string, details) => unit = "warn"
 
@@ -13,7 +13,7 @@ let getCompressorOutputRoot = () => isIos ? Fs.makeDirectory3(Fs.document, "..",
 // Call only when no upload is in flight, as in the original implementation.
 let purgeCompressedVideos = () => {
   if isNative {
-    let items = Bindings.NativeControl.tryCatchSync(
+    let items = NativeControl.tryCatchSync(
       () => {
         let root = getCompressorOutputRoot()
         Fs.directoryExists(root) ? Some({items: Fs.list(root)}) : None
@@ -27,7 +27,7 @@ let purgeCompressedVideos = () => {
       for item of items {
         switch item {
         | Fs.ListedFile(file) if isLegacyCompressedVideo(Fs.name(file :> Fs.file)) =>
-          Bindings.NativeControl.tryCatchSync(
+          NativeControl.tryCatchSync(
             () => Fs.delete(file :> Fs.file),
             error => warn("Failed to delete compressed video", {safeMessage: error}),
           )

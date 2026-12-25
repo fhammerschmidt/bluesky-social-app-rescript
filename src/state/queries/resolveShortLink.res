@@ -8,7 +8,7 @@ let \"RQKEY" = code => [rqkeyRoot, code]
 type props = {code: string}
 
 let useResolvedStarterPackShortLink = ({code}: props) =>
-  Bindings.ReactQuery.useRetryStaleQuery({
+  ReactQuery.useRetryStaleQuery({
     queryKey: \"RQKEY"(code),
     queryFn: async () => {
       let uri = rootUri ++ code
@@ -16,6 +16,6 @@ let useResolvedStarterPackShortLink = ({code}: props) =>
       StarterPack.parseStarterPackUri(Nullable.make(res))
     },
     retry: 1,
-    enabled: Bindings.JsValue.isTruthy(code),
+    enabled: JsValue.isTruthy(code),
     staleTime: oneHour,
   })

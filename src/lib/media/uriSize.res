@@ -1,4 +1,4 @@
-module File = Bindings.ExpoFileSystem
+module File = ExpoFileSystem
 
 let getUriSize = uri => {
   let file = File.make(uri)

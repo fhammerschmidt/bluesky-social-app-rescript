@@ -1,11 +1,9 @@
-let \"Album": Bindings.ExpoMediaLibrary.albumApi
-let \"Asset": Bindings.ExpoMediaLibrary.assetApi
+let \"Album": ExpoMediaLibrary.albumApi
+let \"Asset": ExpoMediaLibrary.assetApi
 
 let requestPermissionsAsync: (
   option<bool>,
-  option<array<Bindings.ExpoMediaLibrary.granularPermission>>,
-) => promise<Bindings.ExpoMediaLibrary.permissionResponse>
+  option<array<ExpoMediaLibrary.granularPermission>>,
+) => promise<ExpoMediaLibrary.permissionResponse>
 
-let usePermissions: option<
-  Bindings.ExpoMediaLibrary.permissionOptions,
-> => Bindings.ExpoMediaLibrary.permissionAccess
+let usePermissions: option<ExpoMediaLibrary.permissionOptions> => ExpoMediaLibrary.permissionAccess

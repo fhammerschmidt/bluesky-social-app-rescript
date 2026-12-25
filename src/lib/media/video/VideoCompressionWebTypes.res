@@ -1,6 +1,6 @@
-module Bunny = Bindings.MediaBunny
+module Bunny = MediaBunny
 module Helpers = VideoCompressionWebHelpers
-module Blob = Bindings.BrowserMedia
+module Blob = BrowserMedia
 module Types = MediaVideoTypes
 module Abort = Bindings.Abort
 
@@ -43,7 +43,7 @@ type decision =
   | Skip({reason: VideoTelemetry.skipReason})
   | Encode({
       run: unit => promise<Types.compressedVideo>,
-      failed: Bindings.JsPromise.reason => VideoTelemetry.skipReason,
+      failed: JsPromise.reason => VideoTelemetry.skipReason,
     })
 
 type fallback = {
@@ -55,23 +55,23 @@ type loaded = {
   shouldProbe: unit => bool,
   probe: unit => promise<VideoTelemetry.metadata>,
   probed: VideoTelemetry.metadata => unit,
-  probeFailed: Bindings.JsPromise.reason => unit,
+  probeFailed: JsPromise.reason => unit,
   choose: unit => decision,
   fallback: VideoTelemetry.skipReason => fallback,
 }
 
 type plan = {
   file: unit => Nullable.t<Blob.blob>,
-  fetch: unit => promise<Bindings.Fetch.response>,
-  readBlob: Bindings.Fetch.response => promise<Blob.blob>,
+  fetch: unit => promise<Fetch.response>,
+  readBlob: Fetch.response => promise<Blob.blob>,
   loaded: Blob.blob => loaded,
 }
 
 @module("./videoCompressionWebControl")
 external createWebCompressor: (
-  (Bindings.ExpoImagePicker.asset, Nullable.t<Types.compressionOptions>) => plan
+  (ExpoImagePicker.asset, Nullable.t<Types.compressionOptions>) => plan
 ) => (
-  Bindings.ExpoImagePicker.asset,
+  ExpoImagePicker.asset,
   Nullable.t<Types.compressionOptions>,
 ) => promise<Types.compressedVideo> = "createWebCompressor"
 
@@ -79,7 +79,7 @@ external createWebCompressor: (
 @module("#/lib/constants") external maxSize: float = "VIDEO_MAX_SIZE"
 
 type logger
-type reasonDetails = {safeMessage: Bindings.JsPromise.reason}
+type reasonDetails = {safeMessage: JsPromise.reason}
 type startDetails = {uri: string, hasWebCodecs: bool}
 type fetchedDetails = {size: float, mimeType: string, isGif: bool, minSizeForCompression: float}
 

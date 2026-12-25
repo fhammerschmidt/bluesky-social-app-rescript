@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module PrefSelector = {
@@ -63,7 +63,7 @@ let \"ExternalMediaPreferencesScreen" = React.component((_props: props) =>
           <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msg({message: "Enable media players for"}))}
           </SettingsList.ItemTextComponent>
-          <Bindings.NativeView style={Style.Array([SettingsFeedUi.mtSm, RescriptUi.wFull])}>
+          <NativeView style={Style.Array([SettingsFeedUi.mtSm, RescriptUi.wFull])}>
             {nativeDivider()}
             {EmbedPlayer.externalEmbedLabels
             ->SettingsFeedUi.labelEntries
@@ -77,7 +77,7 @@ let \"ExternalMediaPreferencesScreen" = React.component((_props: props) =>
               </React.Fragment>
             )
             ->React.array}
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsList.GroupComponent>
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>

@@ -9,9 +9,9 @@ type uriArgs = {did: string, rkey: string}
 
 let createStarterPackLinkFromAndroidReferrer = referrerQueryString =>
   try {
-    let url = Bindings.Url.make("http://throwaway.com/?" ++ referrerQueryString)
-    let params = url->Bindings.Url.searchParams
-    switch (params->Bindings.Url.get("utm_content"), params->Bindings.Url.get("utm_source")) {
+    let url = Url.make("http://throwaway.com/?" ++ referrerQueryString)
+    let params = url->Url.searchParams
+    switch (params->Url.get("utm_content"), params->Url.get("utm_source")) {
     | (Value(content), Value("bluesky")) if content != "" =>
       switch content->String.split("_") {
       | ["starterpack", name, rkey] => Null.make(`at://${name}/app.bsky.graph.starterpack/${rkey}`)
@@ -40,8 +40,8 @@ let parseStarterPackUri = uri =>
           }
         }
       } else {
-        let url = Bindings.Url.make(uri)
-        switch url->Bindings.Url.pathname->String.split("/") {
+        let url = Url.make(uri)
+        switch url->Url.pathname->String.split("/") {
         | [_, "starter-pack" | "start", name, rkey] if name != "" && rkey != "" =>
           Null.make({name, rkey})
         | _ => Null.null

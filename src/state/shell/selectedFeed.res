@@ -14,18 +14,18 @@ external saveFeed: (
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 let stateContext = React.createContext((Nullable.null: Nullable.t<string>))
-Bindings.ReactState.setContextDisplayName(stateContext, "SelectedFeedStateContext")
+ReactState.setContextDisplayName(stateContext, "SelectedFeedStateContext")
 let setContext = React.createContext((_: Nullable.t<string>) => ())
-Bindings.ReactState.setContextDisplayName(setContext, "SelectedFeedSetContext")
+ReactState.setContextDisplayName(setContext, "SelectedFeedSetContext")
 
 let storageKey = "lastSelectedHomeFeed"
 
-let nonempty = value => value->Option.filter(Bindings.JsValue.isTruthy)
+let nonempty = value => value->Option.filter(JsValue.isTruthy)
 
 let explicitFeed = () =>
-  if Bindings.BrowserLocation.pathname == "/" {
-    Bindings.Url.params(Bindings.BrowserLocation.search)
-    ->Bindings.Url.get("feed")
+  if BrowserLocation.pathname == "/" {
+    Url.params(BrowserLocation.search)
+    ->Url.get("feed")
     ->Null.toOption
     ->nonempty
   } else {
@@ -36,8 +36,8 @@ let browserFeed = () =>
   switch explicitFeed() {
   | Some(_) as feed => feed
   | None =>
-    Bindings.BrowserStorage.sessionStorage
-    ->Bindings.BrowserStorage.getItem(storageKey)
+    BrowserStorage.sessionStorage
+    ->BrowserStorage.getItem(storageKey)
     ->Null.toOption
     ->nonempty
   }
@@ -69,19 +69,19 @@ let \"Provider" = React.component((props: props) => {
     | Some(account) => accountDid(account)
     | None => Nullable.undefined
     }
-  let (state, setState) = Bindings.ReactState.useLazyNullableStringState(() =>
+  let (state, setState) = ReactState.useLazyNullableStringState(() =>
     getInitialFeed(did()->Nullable.toOption)
   )
   let save = React.useCallback1(feed => {
     setState(feed)
     if isWeb {
       try {
-        Bindings.BrowserStorage.sessionStorage->Bindings.BrowserStorage.setItem(storageKey, feed)
+        BrowserStorage.sessionStorage->BrowserStorage.setItem(storageKey, feed)
       } catch {
       | _ => ()
       }
     }
-    if Bindings.JsValue.isTruthy(did()) {
+    if JsValue.isTruthy(did()) {
       accountStorage->saveFeed((did(), #lastSelectedHomeFeed), feed)
     }
   }, [did()])

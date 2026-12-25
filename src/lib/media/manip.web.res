@@ -1,4 +1,4 @@
-module Canvas = Bindings.BrowserCanvas
+module Canvas = BrowserCanvas
 module BrowserMedia = Bindings.BrowserMedia
 
 type downloadOptions = MediaImageTypes.downloadOptions
@@ -28,7 +28,7 @@ let createResizedImage = (dataUri, {width, height, quality, mode}) =>
     Canvas.addImageLoadListener(img, #load, () => {
       let canvas = Canvas.createElement(#canvas)
       switch Canvas.getContext(canvas, #"2d") {
-      | Some(context) if Bindings.JsValue.isTruthy(context) =>
+      | Some(context) if JsValue.isTruthy(context) =>
         let scale = if mode == #cover {
           Canvas.imageWidth(img) < Canvas.imageHeight(img)
             ? width / Canvas.imageWidth(img)
@@ -46,7 +46,7 @@ let createResizedImage = (dataUri, {width, height, quality, mode}) =>
         Canvas.setHeight(canvas, h)
         Canvas.drawImage(context, Canvas.Image(img), 0., 0., w, h)
         resolve(Canvas.toDataURLQuality(canvas, "image/jpeg", quality))
-      | _ => reject(Bindings.JsValue.toUnknown(JsError.make("Failed to resize image")))
+      | _ => reject(JsValue.toUnknown(JsError.make("Failed to resize image")))
       }
     })
     Canvas.addImageErrorListener(img, #error, event => reject(Canvas.imageError(event)))
@@ -80,7 +80,7 @@ let doResize = async (dataUri, options: MediaImageTypes.compressionOptions) => {
     }
   }
   switch newDataUri.contents {
-  | Some(path) if Bindings.JsValue.isTruthy(path) =>
+  | Some(path) if JsValue.isTruthy(path) =>
     let resized: resizedImage = {
       path,
       mime: "image/jpeg",
@@ -104,16 +104,16 @@ let compressIfNeeded = async (image: MediaImageTypes.pickerImage, options) => {
 }
 
 let downloadAndResize = async (options: downloadOptions) => {
-  let controller = Bindings.Abort.make()
+  let controller = Abort.make()
   let timeout = options.timeout
-  let timer = Bindings.Timer.setTimeout(
-    () => Bindings.Abort.abort(controller),
-    Bindings.JsValue.isTruthy(timeout) ? timeout : 5000.,
+  let timer = Timer.setTimeout(
+    () => Abort.abort(controller),
+    JsValue.isTruthy(timeout) ? timeout : 5000.,
   )
   // Retain original fetch semantics, including no AbortSignal argument.
-  let response = await Bindings.Fetch.fetchUrl(options.uri)
-  let body = await Bindings.Fetch.blob(response)
-  Bindings.Timer.clearTimeout(timer)
+  let response = await Fetch.fetchUrl(options.uri)
+  let body = await Fetch.blob(response)
+  Timer.clearTimeout(timer)
   let dataUri = await MediaUtil.blobToDataUri(body)
   Some(await doResize(dataUri, {maxDimension: options.maxDimension, maxSize: options.maxSize}))
 }
@@ -143,7 +143,7 @@ let saveBytesToDisk = async (filename, bytes, mimeType) => {
   let url = Canvas.createObjectURL(blob)
   downloadUrl(url, filename)
   // Firefox requires a small delay.
-  Bindings.Timer.setTimeout(() => Canvas.revokeObjectURL(url), 100.)->ignore
+  Timer.setTimeout(() => Canvas.revokeObjectURL(url), 100.)->ignore
   true
 }
 

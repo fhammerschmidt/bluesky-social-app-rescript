@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type feedViewPreferences = {
   hideReplies: Nullable.t<bool>,

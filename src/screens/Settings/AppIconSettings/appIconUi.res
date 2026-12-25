@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isInternal: bool = "IS_INTERNAL"
-type assetOptions = {ios: Bindings.ExpoImage.asset, android: Bindings.ExpoImage.asset}
+type assetOptions = {ios: ExpoImage.asset, android: ExpoImage.asset}
 type styleOptions = {ios: Style.t, android: Style.t}
-@module("#/alf") external platformAsset: assetOptions => Bindings.ExpoImage.asset = "platform"
+@module("#/alf") external platformAsset: assetOptions => ExpoImage.asset = "platform"
 @module("#/alf") external platformStyle: styleOptions => Style.t = "platform"
 @module("#/alf") @scope("atoms") external curveContinuous: Style.t = "curve_continuous"
 @module("#/alf") @scope("atoms") external pLg: Style.t = "p_lg"

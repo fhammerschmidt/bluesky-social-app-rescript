@@ -14,7 +14,7 @@ let \"Email2FAToggle" = React.component((_props: SettingsScreenUi.emptyProps) =>
     <SettingsPrivacyControlsUi.DisableEmail2FADialog control=disableDialogControl />
     <SettingsList.BadgeButtonComponent
       label={switch currentAccount {
-      | Nullable.Value(account) if Bindings.JsValue.isTruthy(account.emailAuthFactor) =>
+      | Nullable.Value(account) if JsValue.isTruthy(account.emailAuthFactor) =>
         l(Lingui.msgTag`Change`)
       | _ => l(Lingui.msgTag`Enable`)
       }}

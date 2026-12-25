@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type name = NotificationPreferencesUi.name
@@ -24,10 +24,7 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
   let {mutate} = NotificationPreferencesUi.useNotificationSettingsUpdateMutation()
   let channels = React.useMemo1(() => {
     let arr = []
-    if (
-      Bindings.JsObject.hasProperty(preference, "list") &&
-      NotificationPreferencesUi.list(preference)
-    ) {
+    if JsObject.hasProperty(preference, "list") && NotificationPreferencesUi.list(preference) {
       arr->Array.push("list")->ignore
     }
     if NotificationPreferencesUi.push(preference) {
@@ -39,19 +36,16 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
     let newPreference = dict{
       ...preference,
       ...Bindings.JsObject.hasProperty(preference, "list")
-        ? dict{"list": Bindings.JsValue.toUnknown(change->Array.includes("list"))}
+        ? dict{"list": JsValue.toUnknown(change->Array.includes("list"))}
         : dict{},
-      "push": Bindings.JsValue.toUnknown(change->Array.includes("push")),
+      "push": JsValue.toUnknown(change->Array.includes("push")),
     }
     let metrics = dict{
-      "name": Bindings.JsValue.toUnknown(name :> string),
-      "push": Bindings.JsValue.toUnknown(NotificationPreferencesUi.push(newPreference)),
+      "name": JsValue.toUnknown(name :> string),
+      "push": JsValue.toUnknown(NotificationPreferencesUi.push(newPreference)),
     }
-    if Bindings.JsObject.hasProperty(newPreference, "list") {
-      metrics->Dict.set(
-        "list",
-        Bindings.JsValue.toUnknown(NotificationPreferencesUi.list(newPreference)),
-      )
+    if JsObject.hasProperty(newPreference, "list") {
+      metrics->Dict.set("list", JsValue.toUnknown(NotificationPreferencesUi.list(newPreference)))
     }
     ax->PostUi.metric("activityPreference:changeChannels", metrics)
     mutate(updateOthers(name, syncOthers, newPreference))
@@ -62,24 +56,24 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
     | Some("follows") => "follows"
     | _ => JsError.throwWithMessage("Invalid filter")
     }
-    let newPreference = dict{...preference, "include": Bindings.JsValue.toUnknown(change)}
+    let newPreference = dict{...preference, "include": JsValue.toUnknown(change)}
     ax->PostUi.metric(
       "activityPreference:changeFilter",
       dict{
-        "name": Bindings.JsValue.toUnknown(name :> string),
-        "value": Bindings.JsValue.toUnknown(change),
+        "name": JsValue.toUnknown(name :> string),
+        "value": JsValue.toUnknown(change),
       },
     )
     mutate(updateOthers(name, syncOthers, newPreference))
   }
-  <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+  <NativeView style={Style.Array([RescriptUi.gapSm])}>
     <SettingsScreenUi.Toggle.Group
       kind=#checkbox
       label={l(Lingui.msgTag`Select your preferred notification channels`)}
       values=channels
       onChange=onChangeChannels
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <SettingsActivityUi.RadioItem
           label={l(Lingui.msgTag`Receive push notifications`)}
           name="push"
@@ -103,7 +97,7 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
           </SettingsScreenUi.Toggle.LabelText>
           <SettingsScreenUi.Toggle.Platform />
         </SettingsActivityUi.RadioItem>
-        {allowDisableInApp && Bindings.JsObject.hasProperty(preference, "list")
+        {allowDisableInApp && JsObject.hasProperty(preference, "list")
           ? <SettingsActivityUi.RadioItem
               label={l(Lingui.msgTag`Receive in-app notifications`)}
               name="list"
@@ -128,9 +122,9 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
               <SettingsScreenUi.Toggle.Platform />
             </SettingsActivityUi.RadioItem>
           : React.null}
-      </Bindings.NativeView>
+      </NativeView>
     </SettingsScreenUi.Toggle.Group>
-    {Bindings.JsObject.hasProperty(preference, "include")
+    {JsObject.hasProperty(preference, "include")
       ? <>
           <SettingsList.DividerComponent />
           <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.textMd])}>
@@ -145,7 +139,7 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
             onChange=onChangeFilter
             disabled={channels->Array.length == 0}
           >
-            <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+            <NativeView style={Style.Array([RescriptUi.gapSm])}>
               <NotificationPreferencesUi.FilterItem
                 highlightRow=true label={l(Lingui.msgTag`Everyone`)} name="all"
               >
@@ -160,11 +154,11 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
                     label={l(Lingui.msgTag`People I follow`)} selected
                   />}
               </NotificationPreferencesUi.FilterItem>
-            </Bindings.NativeView>
+            </NativeView>
           </SettingsActivityUi.RadioGroup>
         </>
       : React.null}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module InnerComponent = {
@@ -182,16 +176,16 @@ let \"PreferenceControls" = React.component((
   {name, ?syncOthers, ?preference, ?allowDisableInApp}: props,
 ) =>
   switch preference {
-  | Some(preference) if Bindings.JsValue.isTruthy(preference) =>
+  | Some(preference) if JsValue.isTruthy(preference) =>
     <InnerComponent
       name syncOthers preference allowDisableInApp={allowDisableInApp->Option.getOr(true)}
     />
   | _ =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([RescriptUi.wFull, SettingsActivityUi.pt5xl, RescriptUi.alignCenter])}
     >
       <SettingsActivityUi.Loader size=#xl />
-    </Bindings.NativeView>
+    </NativeView>
   }
 )
 

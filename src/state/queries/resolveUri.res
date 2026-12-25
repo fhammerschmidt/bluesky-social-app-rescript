@@ -1,4 +1,4 @@
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 module AtUri = RescriptAtproto.AtUri
 
 let rqkeyRoot = "resolved-did"
@@ -25,7 +25,7 @@ let resolvedDidQueryOptions = (client, getUnstableProfile, didOrHandle): Query.i
     queryKey: \"RQKEY"(didOrHandle->Option.getOr("")),
     queryFn: async () => {
       switch didOrHandle {
-      | Some(didOrHandle) if Bindings.JsValue.isTruthy(didOrHandle) =>
+      | Some(didOrHandle) if JsValue.isTruthy(didOrHandle) =>
         if String.startsWith(didOrHandle, "did:") {
           didOrHandle
         } else {
@@ -38,19 +38,19 @@ let resolvedDidQueryOptions = (client, getUnstableProfile, didOrHandle): Query.i
     },
     initialData: () =>
       switch didOrHandle {
-      | Some(didOrHandle) if Bindings.JsValue.isTruthy(didOrHandle) =>
+      | Some(didOrHandle) if JsValue.isTruthy(didOrHandle) =>
         getUnstableProfile(didOrHandle)
         ->Nullable.toOption
-        ->Option.map(Bindings.ProfileModeration.did)
+        ->Option.map(ProfileModeration.did)
       | _ => None
       },
-    enabled: Bindings.JsValue.isTruthy(didOrHandle),
+    enabled: JsValue.isTruthy(didOrHandle),
   })
 
 type resolvedUri = {did: string, uri: AtUri.uriString}
 
 let useResolveUriQuery = uri => {
-  let uri = uri->Nullable.toOption->Option.filter(Bindings.JsValue.isTruthy)->Option.getOr("")
+  let uri = uri->Nullable.toOption->Option.filter(JsValue.isTruthy)->Option.getOr("")
   let urip = AtUri.make(uri)
   let host = AtUri.host(urip)
   let client = ListQueryContext.useAppviewClient()

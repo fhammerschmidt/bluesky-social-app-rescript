@@ -1,18 +1,17 @@
-let noPermissionResponse: Bindings.ExpoMediaLibrary.permissionResponse = {
-  status: Bindings.ExpoMediaLibrary.undetermined,
+let noPermissionResponse: ExpoMediaLibrary.permissionResponse = {
+  status: ExpoMediaLibrary.undetermined,
   canAskAgain: true,
   granted: false,
   expires: Never,
 }
 
-let unavailable = () =>
-  Bindings.JsPromise.rejectError(JsError.make("Media library is unavailable on web"))
+let unavailable = () => JsPromise.rejectError(JsError.make("Media library is unavailable on web"))
 
 let create = (_name, _assetRefs) => unavailable()
 let get = _title => unavailable()
-let \"Album": Bindings.ExpoMediaLibrary.albumApi = {create, get}
+let \"Album": ExpoMediaLibrary.albumApi = {create, get}
 
-let \"Asset": Bindings.ExpoMediaLibrary.assetApi = {
+let \"Asset": ExpoMediaLibrary.assetApi = {
   create: (_filePath, _album) => unavailable(),
 }
 

@@ -2,9 +2,6 @@ type photoPermission = {requestPhotoAccessIfNeeded: unit => promise<bool>}
 type videoPermission = {requestVideoAccessIfNeeded: unit => promise<bool>}
 type cameraPermission = {requestCameraAccessIfNeeded: unit => promise<option<bool>>}
 
-module ExpoMediaLibrary = Bindings.ExpoMediaLibrary
-module ExpoCamera = Bindings.ExpoCamera
-
 @module("#/env") external isWeb: bool = "IS_WEB"
 // The app's Alert module retains the platform-specific implementation.
 type alertButton = {text: string, style?: [#cancel], onPress?: unit => promise<unit>}
@@ -18,7 +15,7 @@ let openPermissionAlert = permission =>
     `Bluesky does not have permission to access your ${permission}.`,
     [
       {text: "Cancel", style: #cancel},
-      {text: "Open Settings", onPress: () => Bindings.NativeApi.Linking.openSettings()},
+      {text: "Open Settings", onPress: () => NativeApi.Linking.openSettings()},
     ],
   )
 
@@ -30,7 +27,7 @@ let requestLibraryAccess = async (response, requestPermission, permission) => {
     switch response {
     | Nullable.Value(res) if ExpoMediaLibrary.granted(res) => true
     | Nullable.Value(res)
-      if Bindings.JsValue.isTruthy(res) &&
+      if JsValue.isTruthy(res) &&
       ExpoMediaLibrary.status(res) != #undetermined &&
       !ExpoMediaLibrary.canAskAgain(res) =>
       openPermissionAlert(permission)
@@ -72,7 +69,7 @@ let useCameraPermission = () => {
     switch response {
     | Nullable.Value(res) if ExpoCamera.granted(res) => Some(true)
     | Nullable.Value(res)
-      if Bindings.JsValue.isTruthy(res) &&
+      if JsValue.isTruthy(res) &&
       ExpoCamera.status(res) != #undetermined &&
       !ExpoCamera.canAskAgain(res) =>
       openPermissionAlert("camera")

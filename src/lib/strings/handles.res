@@ -1,6 +1,3 @@
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-
 // Regex from the Go implementation:
 // https://github.com/bluesky-social/indigo/blob/main/atproto/syntax/handle.go#L10
 let validateRegex = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/

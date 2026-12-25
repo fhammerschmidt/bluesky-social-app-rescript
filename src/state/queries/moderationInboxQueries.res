@@ -1,8 +1,6 @@
-module Q = Bindings.ReactQuery
+module Q = ReactQuery
 module Client = RescriptAtproto.Client
 module Types = InboxModerationTypes
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
 
 type account = {did: string}
 type session = {currentAccount: Nullable.t<account>, hasSession: bool}
@@ -108,13 +106,13 @@ external putNotificationPreferences: Client.method<preferenceInput, preferencesD
 external updateSeen: Client.method<seenInput, seenData> = "updateSeen"
 
 @module("#/lib/strings/errors")
-external isNetworkError: Bindings.JsPromise.reason => bool = "isNetworkError"
+external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
 @module("#/lib/xrpc-error")
-external matchXrpcError: (Bindings.JsPromise.reason, Client.method<'a, 'b>) => option<string> =
+external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"
 
-type safeLog = {safeMessage: Bindings.JsPromise.reason}
+type safeLog = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, safeLog) => unit = "error"
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
@@ -278,12 +276,12 @@ let useModerationInboxCacheMutation = () => {
     | Some(updatedSubject) if JsValue.isTruthy(updatedSubject) =>
       let subject = if (
         Types.hasDid(updatedSubject.Types.subject) &&
-        typeof(Bindings.JsObject.get(JsValue.toUnknown(updatedSubject.subject), "did")) == #string
+        typeof(JsObject.get(JsValue.toUnknown(updatedSubject.subject), "did")) == #string
       ) {
         Some(Types.did(updatedSubject.subject))
       } else if (
         Types.hasUri(updatedSubject.subject) &&
-        typeof(Bindings.JsObject.get(JsValue.toUnknown(updatedSubject.subject), "uri")) == #string
+        typeof(JsObject.get(JsValue.toUnknown(updatedSubject.subject), "uri")) == #string
       ) {
         Some(Types.uri(updatedSubject.subject))
       } else {

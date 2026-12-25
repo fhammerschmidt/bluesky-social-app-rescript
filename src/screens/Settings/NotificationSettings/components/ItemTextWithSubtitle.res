@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module SkeletonText = {
   type props = {style: Style.t}
@@ -19,9 +19,7 @@ let \"ItemTextWithSubtitle" = React.component((
 ) => {
   let t = RescriptUi.useTheme()
   let bold = bold->Option.getOr(false)
-  <Bindings.NativeView
-    style={Style.Array([RescriptUi.flex1, bold ? RescriptUi.gapXs : RescriptUi.gap2xs])}
-  >
+  <NativeView style={Style.Array([RescriptUi.flex1, bold ? RescriptUi.gapXs : RescriptUi.gap2xs])}>
     <SettingsList.ItemTextComponent
       style={bold ? Style.Array([RescriptUi.fontSemiBold, textLg]) : Style.False}
     >
@@ -31,7 +29,7 @@ let \"ItemTextWithSubtitle" = React.component((
       ? <SkeletonText
           style={Style.Array([
             RescriptUi.textSm,
-            Style.Object(dict{"width": Bindings.JsValue.toUnknown(120)}),
+            Style.Object(dict{"width": JsValue.toUnknown(120)}),
           ])}
         />
       : <RescriptUi.Text
@@ -43,7 +41,7 @@ let \"ItemTextWithSubtitle" = React.component((
         >
           {subtitleText}
         </RescriptUi.Text>}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ItemTextWithSubtitle"

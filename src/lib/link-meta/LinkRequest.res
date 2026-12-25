@@ -4,10 +4,10 @@ type inspected<'result> = {value: 'result}
 type plan<'result, 'body> =
   | Immediate({value: 'result})
   | Request({
-      fetch: unit => promise<Bindings.Fetch.response>,
-      inspect: Bindings.Fetch.response => option<inspected<'result>>,
+      fetch: unit => promise<Fetch.response>,
+      inspect: Fetch.response => option<inspected<'result>>,
       finish: 'body => 'result,
-      onError: Bindings.JsPromise.reason => 'result,
+      onError: JsPromise.reason => 'result,
       cleanup: unit => unit,
     })
 

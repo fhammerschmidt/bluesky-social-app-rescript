@@ -1,4 +1,4 @@
-module Compressor = Bindings.BlueskyImageCompressor
+module Compressor = BlueskyImageCompressor
 type logger
 type metrics = {width: float, height: float, size: float, quality: float}
 @module("#/logger") external logger: logger = "logger"

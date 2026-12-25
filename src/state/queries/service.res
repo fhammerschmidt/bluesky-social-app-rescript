@@ -9,14 +9,14 @@ let \"RQKEY" = serviceUrl => ["service", serviceUrl]
 
 let isValidUrl = url =>
   try {
-    Bindings.Url.make(url)->ignore
+    Url.make(url)->ignore
     true
   } catch {
   | _ => false
   }
 
 let useServiceQuery = serviceUrl =>
-  Bindings.ReactQuery.useEnabledQuery({
+  ReactQuery.useEnabledQuery({
     queryKey: \"RQKEY"(serviceUrl),
     queryFn: async () =>
       await Client.callWithoutParams(createServiceClient(serviceUrl), describeServer),

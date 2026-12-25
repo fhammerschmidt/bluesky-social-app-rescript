@@ -1,4 +1,4 @@
-type pack = RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>
+type pack = RescriptAtproto.StarterPackView.t<ProfileModeration.view>
 type page = {starterPacks: array<pack>, cursor: option<string>}
 type membershipEntry = {starterPack: pack, listItem: Nullable.t<RescriptAtproto.Graph.listItemView>}
 type membershipPage = {starterPacksWithMembership: array<membershipEntry>, cursor: option<string>}
@@ -18,14 +18,14 @@ external getStarterPacksWithMembership: RescriptAtproto.Client.method<params, me
 
 let useActorStarterPacksQuery = ({did, enabled}: queryProps) => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     queryKey: \"RQKEY"(did),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(
         getActorStarterPacks,
         {actor: did, limit: 10, cursor: pageParam},
       ),
-    enabled: Bindings.JsValue.isTruthy(did) && enabled->Option.getOr(true),
+    enabled: JsValue.isTruthy(did) && enabled->Option.getOr(true),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
   })
@@ -33,29 +33,29 @@ let useActorStarterPacksQuery = ({did, enabled}: queryProps) => {
 
 let useActorStarterPacksWithMembershipsQuery = ({did, enabled}: queryProps) => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     queryKey: \"RQKEY_WITH_MEMBERSHIP"(did),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(
         getStarterPacksWithMembership,
         {actor: did, limit: 10, cursor: pageParam},
       ),
-    enabled: Bindings.JsValue.isTruthy(did) && enabled->Option.getOr(true),
+    enabled: JsValue.isTruthy(did) && enabled->Option.getOr(true),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
   })
 }
 
-type invalidateProps = {queryClient: Bindings.ReactQuery.client, did: string}
+type invalidateProps = {queryClient: ReactQuery.client, did: string}
 
 let invalidateActorStarterPacksQuery = async ({queryClient, did}: invalidateProps) => {
-  let _ = await queryClient->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY"(Some(did))})
+  let _ = await queryClient->ReactQuery.invalidateQueries({queryKey: \"RQKEY"(Some(did))})
 }
 
 let invalidateActorStarterPacksWithMembershipQuery = async (
   {queryClient, did}: invalidateProps,
 ) => {
-  let _ = await queryClient->Bindings.ReactQuery.invalidateQueries({
+  let _ = await queryClient->ReactQuery.invalidateQueries({
     queryKey: \"RQKEY_WITH_MEMBERSHIP"(Some(did)),
   })
 }

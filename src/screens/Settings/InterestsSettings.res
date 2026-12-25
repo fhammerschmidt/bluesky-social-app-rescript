@@ -1,8 +1,7 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Ui = InterestsSettingsUi
 module Header = LayoutHeaderUi
-module Q = Bindings.ReactQuery
+module Q = ReactQuery
 type buttonProps = {interest: Interests.interest}
 
 module InterestButtonComponent = {
@@ -19,7 +18,7 @@ module InterestButtonComponent = {
       ),
       [t],
     )
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedFull,
         RescriptUi.pyMd,
@@ -37,9 +36,7 @@ module InterestButtonComponent = {
       <RescriptUi.Text
         selectable=false
         style={Style.Array([
-          Style.Object(
-            dict{"color": Bindings.JsValue.toUnknown(RescriptUi.contrast900(t.palette))},
-          ),
+          Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.contrast900(t.palette))}),
           RescriptUi.fontSemiBold,
           ctx.selected ? textSelected : Style.Object(dict{}),
         ])}
@@ -47,9 +44,9 @@ module InterestButtonComponent = {
         {names
         ->Dict.get(interest :> string)
         ->Option.map(React.string)
-        ->Option.getOr(Bindings.ReactElements.undefined)}
+        ->Option.getOr(ReactElements.undefined)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   })
 
   let make = \"InterestButton"
@@ -69,19 +66,19 @@ module Inner = {
       () => preferences.interests.tags->Nullable.toOption->Option.getOr([]),
       [preferences.interests.tags],
     )
-    let (interests, setInterests) = Bindings.ReactState.useStringArrayState(preselectedInterests)
+    let (interests, setInterests) = ReactState.useStringArrayState(preselectedInterests)
     let saveInterests = React.useMemo5(() =>
-      Bindings.Debounce.unary(
+      Debounce.unary(
         interests => {
           let noEdits =
             interests->Array.length == preselectedInterests->Array.length &&
               preselectedInterests->Array.every(
-                pre => interests->Array.find(value => value == pre)->Bindings.JsValue.isTruthy,
+                pre => interests->Array.find(value => value == pre)->JsValue.isTruthy,
               )
           if noEdits {
             Promise.resolve()
           } else {
-            Bindings.NativeControl.createAwaitTransformGuard(
+            NativeControl.createAwaitTransformGuard(
               interests => {
                 setIsSaving(true)
                 interests
@@ -89,7 +86,7 @@ module Inner = {
               interests =>
                 RescriptAtproto.Client.call(
                   pdsClient,
-                  Bindings.BskyPreferences.setInterestsPref,
+                  BskyPreferences.setInterestsPref,
                   {tags: interests},
                 ),
               (interests, _) => {
@@ -100,7 +97,7 @@ module Inner = {
                   old => Ui.patch(old, interests, updatedAt),
                 )->ignore
                 {
-                  Bindings.NativeControl.pending: Promise.all([
+                  NativeControl.pending: Promise.all([
                     Q.resetQueries(qc, {queryKey: Ui.starterPacksKey()}),
                     Q.resetQueries(qc, {queryKey: Ui.feedsKey()}),
                     Q.resetQueries(qc, {queryKey: Ui.discoverKey({})}),
@@ -135,19 +132,19 @@ module Inner = {
         ? <Ui.Tip kind=#tip>
             {Lingui.trans(Lingui.msgTag`We recommend selecting at least two interests.`)}
           </Ui.Tip>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <Ui.Group
         values=interests
         onChange=onChangeInterests
         label={l(Lingui.msgTag`Select your interests from the options below`)}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.flexWrap, RescriptUi.gapSm])}
         >
           {Interests.interests
           ->Array.map(interest =>
             switch names->Dict.get(interest :> string) {
-            | Some(name) if Bindings.JsValue.isTruthy(name) =>
+            | Some(name) if JsValue.isTruthy(name) =>
               <Ui.GroupItem key={interest :> string} name=interest label=name>
                 <InterestButtonComponent interest />
               </Ui.GroupItem>
@@ -155,7 +152,7 @@ module Inner = {
             }
           )
           ->React.array}
-        </Bindings.NativeView>
+        </NativeView>
       </Ui.Group>
     </>
   })
@@ -168,7 +165,7 @@ let make = () => {
   let t = RescriptUi.useTheme()
   let gutters = Ui.useGutters([#base])
   let {data: preferences} = Ui.usePreferencesQuery()
-  let (isSaving, setIsSaving) = Bindings.ReactState.useBoolState(false)
+  let (isSaving, setIsSaving) = ReactState.useBoolState(false)
   <Header.Screen>
     <Header.Outer>
       <Header.BackButton />
@@ -178,7 +175,7 @@ let make = () => {
       <Header.Slot>{isSaving ? <Ui.Loader /> : Bindings.ReactElements.falseNode}</Header.Slot>
     </Header.Outer>
     <SettingsScreenUi.Content>
-      <Bindings.NativeView style={Style.Array([gutters, RescriptUi.gapLg])}>
+      <NativeView style={Style.Array([gutters, RescriptUi.gapLg])}>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.flex1,
@@ -193,16 +190,16 @@ let make = () => {
         </RescriptUi.Text>
         <Ui.Divider />
         {switch preferences {
-        | Nullable.Value(preferences) if Bindings.JsValue.isTruthy(preferences) =>
+        | Nullable.Value(preferences) if JsValue.isTruthy(preferences) =>
           <Inner preferences setIsSaving />
         | _ =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyCenter, RescriptUi.pLg])}
           >
             <Ui.Loader size=#xl />
-          </Bindings.NativeView>
+          </NativeView>
         }}
-      </Bindings.NativeView>
+      </NativeView>
     </SettingsScreenUi.Content>
   </Header.Screen>
 }

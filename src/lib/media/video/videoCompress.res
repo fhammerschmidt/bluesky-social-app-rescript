@@ -1,5 +1,5 @@
-module Compressor = Bindings.BlueskyVideoCompressor
-module Picker = Bindings.ExpoImagePicker
+module Compressor = BlueskyVideoCompressor
+module Picker = ExpoImagePicker
 
 type options = MediaVideoTypes.compressionOptions
 
@@ -8,14 +8,14 @@ type decision =
   | Skip({value: MediaVideoTypes.compressedVideo})
   | Encode({
       run: unit => promise<MediaVideoTypes.compressedVideo>,
-      failed: Bindings.JsPromise.reason => MediaVideoTypes.compressedVideo,
+      failed: JsPromise.reason => MediaVideoTypes.compressedVideo,
     })
 
 type plan = {
   shouldProbe: unit => bool,
   probe: unit => promise<Compressor.metadata>,
   probed: Compressor.metadata => unit,
-  probeFailed: Bindings.JsPromise.reason => unit,
+  probeFailed: JsPromise.reason => unit,
   choose: unit => decision,
 }
 
@@ -26,7 +26,7 @@ external createNativeCompressor: ((Picker.asset, Nullable.t<options>) => plan) =
 ) => promise<MediaVideoTypes.compressedVideo> = "createNativeCompressor"
 
 type logger
-type details = {safeMessage: Bindings.JsPromise.reason}
+type details = {safeMessage: JsPromise.reason}
 @module("#/logger") external logger: logger = "logger"
 @send external debug: (logger, string, details) => unit = "debug"
 @send external error: (logger, string, details) => unit = "error"
@@ -45,7 +45,7 @@ let mimeType = asset =>
 
 let compressVideo = createNativeCompressor((file, options) => {
   let (onProgress, signal, onProbe) = switch options {
-  | Nullable.Value(options) if Bindings.JsValue.isTruthy(options) => (
+  | Nullable.Value(options) if JsValue.isTruthy(options) => (
       options.onProgress,
       options.signal,
       options.onProbe,
@@ -54,7 +54,7 @@ let compressVideo = createNativeCompressor((file, options) => {
   }
   {
     shouldProbe: () =>
-      Bindings.JsValue.isTruthy(onProbe) && Picker.mimeType(file) !== Nullable.make("image/gif"),
+      JsValue.isTruthy(onProbe) && Picker.mimeType(file) !== Nullable.make("image/gif"),
     probe: () => Compressor.probe(Picker.uri(file)),
     probed: metadata =>
       switch onProbe {
@@ -110,7 +110,7 @@ let compressVideo = createNativeCompressor((file, options) => {
               ),
             failed: reason => {
               let aborted = switch signal {
-              | Nullable.Value(signal) => Bindings.Abort.aborted(signal)
+              | Nullable.Value(signal) => Abort.aborted(signal)
               | _ => false
               }
               if (

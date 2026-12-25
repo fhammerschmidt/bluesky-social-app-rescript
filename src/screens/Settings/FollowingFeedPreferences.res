@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let lookup = (prefs: Nullable.t<SettingsFeedUi.feedViewPreferences>, field) =>
@@ -13,10 +13,10 @@ let effective = (
   field: SettingsFeedUi.feedViewPreferences => Nullable.t<bool>,
 ) =>
   switch lookup(variables, field) {
-  | Nullable.Value(value) => Bindings.JsValue.isTruthy(value)
+  | Nullable.Value(value) => JsValue.isTruthy(value)
   | _ =>
     switch preferences {
-    | Nullable.Value(prefs) => lookup(prefs.feedViewPrefs, field)->Bindings.JsValue.isTruthy
+    | Nullable.Value(prefs) => lookup(prefs.feedViewPrefs, field)->JsValue.isTruthy
     | _ => false
     }
   }

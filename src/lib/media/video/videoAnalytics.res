@@ -8,8 +8,7 @@ let loopRestartWindowSeconds = 1.5
 let loopSeamWindowMs = 2000.0
 
 let hasPlaybackStarted = progressSeconds =>
-  Bindings.JsValue.isFiniteNumber(progressSeconds) &&
-  progressSeconds >= playbackStartThresholdSeconds
+  JsValue.isFiniteNumber(progressSeconds) && progressSeconds >= playbackStartThresholdSeconds
 
 type heldReason = [#paused | #buffering]
 
@@ -53,7 +52,7 @@ type options = {
   enabled?: bool,
 }
 
-type held = {endReason: heldReason, timer: Bindings.Timer.timeoutId}
+type held = {endReason: heldReason, timer: Timer.timeoutId}
 @val @scope("performance") external performanceNow: unit => float = "now"
 @get external holdCallback: options => Nullable.t<bool => unit> = "onHoldResolved"
 
@@ -66,7 +65,7 @@ let createPlaybackDurationTracker = (options: options): tracker => {
   }
   let playbackSessionId = switch options.playbackSessionId {
   | Some(id) => id
-  | None => Bindings.Nanoid.nonSecure()
+  | None => Nanoid.nonSecure()
   }
   let enabled = options.enabled->Option.getOr(true)
   let onHoldResolved = holdCallback(options)
@@ -113,7 +112,7 @@ let createPlaybackDurationTracker = (options: options): tracker => {
     switch held.contents {
     | None => ()
     | Some(current) =>
-      Bindings.Timer.clearTimeout(current.timer)
+      Timer.clearTimeout(current.timer)
       held := None
       emit(
         switch endReason {
@@ -132,7 +131,7 @@ let createPlaybackDurationTracker = (options: options): tracker => {
     if held.contents->Option.isNone {
       held := Some({
         endReason,
-        timer: Bindings.Timer.setTimeout(() => release(None), loopSeamWindowMs),
+        timer: Timer.setTimeout(() => release(None), loopSeamWindowMs),
       })
     }
   }
@@ -156,7 +155,7 @@ let createPlaybackDurationTracker = (options: options): tracker => {
     }
   }
   let observeProgress = positionSeconds => {
-    if !eligible() || !Bindings.JsValue.isFiniteNumber(positionSeconds) {
+    if !eligible() || !JsValue.isFiniteNumber(positionSeconds) {
       resetObservation()
     } else {
       let observedAt = now()
@@ -176,7 +175,7 @@ let createPlaybackDurationTracker = (options: options): tracker => {
         let wasHeld = held.contents->Option.isSome
         switch held.contents {
         | Some(current) =>
-          Bindings.Timer.clearTimeout(current.timer)
+          Timer.clearTimeout(current.timer)
           held := None
         | None => ()
         }

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type account = {
   did: string,
@@ -11,7 +11,7 @@ type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
 type profileQueryOptions = {did: option<string>}
-type profileQuery = {data: Nullable.t<Bindings.ProfileModeration.view>}
+type profileQuery = {data: Nullable.t<ProfileModeration.view>}
 
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"

@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = AccountSecurityUi
 type props = {control: BadgeUi.dialogControl}
 
@@ -10,25 +9,21 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
   let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
   let pdsClient = AccountDataDialogsUi.usePdsClient()
   let {refreshSession} = Ui.useSessionApi()
-  let (stage, setStage) = Bindings.ReactState.useVariantState(#Email)
-  let (confirmationCode, setConfirmationCode) = Bindings.ReactState.useStringState("")
-  let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
-  let (error, setError) = Bindings.ReactState.useStringState("")
+  let (stage, setStage) = ReactState.useVariantState(#Email)
+  let (confirmationCode, setConfirmationCode) = ReactState.useStringState("")
+  let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
+  let (error, setError) = ReactState.useStringState("")
   let onSendEmail = () => {
     setError("")
     setIsProcessing(true)
-    Bindings.NativeControl.createAwaitGuard(
+    NativeControl.createAwaitGuard(
       () => RescriptAtproto.Client.callWithoutParams(pdsClient, Ui.requestEmailUpdate),
       () => {
         setStage(#ConfirmCode)
         setIsProcessing(false)
       },
       reason => {
-        setError(
-          SettingsUtilityUi.cleanError(
-            Bindings.JsValue.toUnknown(Bindings.JsPromise.stringify(reason)),
-          ),
-        )
+        setError(SettingsUtilityUi.cleanError(JsValue.toUnknown(JsPromise.stringify(reason))))
         setIsProcessing(false)
       },
     )()
@@ -45,8 +40,8 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
     setError("")
     setIsProcessing(true)
     switch currentAccount->Option.flatMap(Ui.accountEmail) {
-    | Some(email) if Bindings.JsValue.isTruthy(email) =>
-      Bindings.NativeControl.createAwaitPairGuard(
+    | Some(email) if JsValue.isTruthy(email) =>
+      NativeControl.createAwaitPairGuard(
         () => {
           let token = String.trim(confirmationCode)
           let token = switch Password.checkAndFormatResetCode(token) {
@@ -71,7 +66,7 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
       )()
     | _ =>
       let close = async () => {
-        Bindings.NativeControl.tryCatchSync(() => {
+        NativeControl.tryCatchSync(() => {
           BadgeUi.close(control)
           setIsProcessing(false)
         }, errorHandler)
@@ -82,7 +77,7 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
   let email = currentAccount->Option.flatMap(Ui.accountEmail)
   let emailText = () =>
     switch email {
-    | Some(email) if Bindings.JsValue.isTruthy(email) => email
+    | Some(email) if JsValue.isTruthy(email) => email
     | _ => "(no email)"
     }
   let size = gtMobile ? #small : #large
@@ -97,9 +92,7 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
     <Ui.ScrollableInner
       accessibilityDescribedBy="dialog-description" accessibilityLabelledBy="dialog-title"
     >
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.relative, RescriptUi.gapMd, RescriptUi.wFull])}
-      >
+      <NativeView style={Style.Array([RescriptUi.relative, RescriptUi.gapMd, RescriptUi.wFull])}>
         <RescriptUi.Text
           nativeID="dialog-title"
           style={Style.Array([
@@ -121,11 +114,9 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
                 Lingui.msgTag`To disable the email 2FA method, please verify your access to the email address.`,
               )}
         </Ui.Paragraph>
-        {Bindings.JsValue.isTruthy(error)
-          ? <Ui.ErrorMessage message=error />
-          : Bindings.ReactElements.undefined}
+        {JsValue.isTruthy(error) ? <Ui.ErrorMessage message=error /> : ReactElements.undefined}
         {if stage == #Email {
-          <Bindings.NativeView style=buttonRowStyle>
+          <NativeView style=buttonRowStyle>
             <Ui.Button
               testID="sendEmailButton"
               variant=#solid
@@ -140,7 +131,7 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
               </BadgeUi.ButtonText>
               {isProcessing
                 ? <ModerationDialogUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </Ui.Button>
             <Ui.Button
               testID="haveCodeButton"
@@ -153,10 +144,10 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`I have a code`)}</BadgeUi.ButtonText>
             </Ui.Button>
-          </Bindings.NativeView>
+          </NativeView>
         } else {
-          <Bindings.NativeView>
-            <Bindings.NativeView style={Style.Array([RescriptUi.mbMd])}>
+          <NativeView>
+            <NativeView style={Style.Array([RescriptUi.mbMd])}>
               <TextFieldUi.LabelText>
                 {Lingui.trans(Lingui.msgTag`Confirmation code`)}
               </TextFieldUi.LabelText>
@@ -168,8 +159,8 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
                 onSubmitEditing=onConfirmDisable
                 editable={!isProcessing}
               />
-            </Bindings.NativeView>
-            <Bindings.NativeView style=buttonRowStyle>
+            </NativeView>
+            <NativeView style=buttonRowStyle>
               <Ui.Button
                 testID="resendCodeBtn"
                 variant=#ghost
@@ -193,17 +184,15 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
                 <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Confirm`)}</BadgeUi.ButtonText>
                 {isProcessing
                   ? <ModerationDialogUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
               </Ui.Button>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
+            </NativeView>
+          </NativeView>
         }}
         {!gtMobile && Ui.isNative
-          ? <Bindings.NativeView
-              style={Style.Object(dict{"height": Bindings.JsValue.toUnknown(40)})}
-            />
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          ? <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(40)})} />
+          : ReactElements.falseNode}
+      </NativeView>
     </Ui.ScrollableInner>
   </Ui.Outer>
 })

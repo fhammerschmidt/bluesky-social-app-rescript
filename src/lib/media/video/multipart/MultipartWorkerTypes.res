@@ -6,7 +6,7 @@ type partArgs = {
   part: part,
   chunk: Uint8Array.t,
   onProgress: float => unit,
-  signal: Bindings.Abort.signal,
+  signal: Abort.signal,
 }
 
 type uploadPart = partArgs => promise<result>
@@ -16,7 +16,7 @@ type retryArgs = {
   chunk: Uint8Array.t,
   uploadPart: uploadPart,
   maxAttempts: float,
-  signal: Bindings.Abort.signal,
+  signal: Abort.signal,
   onProgress: float => unit,
 }
 
@@ -50,7 +50,7 @@ type options = {
   uploadPart: uploadPart,
   totalBytes: float,
   setProgress: float => unit,
-  signal: Bindings.Abort.signal,
+  signal: Abort.signal,
   concurrency?: float,
   maxAttempts?: float,
 }
@@ -63,4 +63,4 @@ type failure = {reason: MultipartUtils.reason}
 
 // Both unions cover every native JS value. Refine class discrimination
 // without inspecting or changing the raw rejection representation.
-external workerReason: Bindings.JsPromise.reason => MultipartUtils.reason = "%identity"
+external workerReason: JsPromise.reason => MultipartUtils.reason = "%identity"

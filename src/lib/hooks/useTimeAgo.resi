@@ -7,7 +7,7 @@ type rounding = [#up | #down]
 type dateDiff = {value: float, unit: dateDiffUnit, earlier: Date.t, later: Date.t}
 type futureOptions = {future?: bool}
 type callbackOptions = {format?: dateDiffFormat}
-type formatOptions = {diff: dateDiff, format?: dateDiffFormat, i18n: Bindings.Lingui.i18n}
+type formatOptions = {diff: dateDiff, format?: dateDiffFormat, i18n: Lingui.i18n}
 let dateDiff: (dateInput, dateInput, option<rounding>) => dateDiff
 let formatDateDiff: formatOptions => string
 
@@ -17,4 +17,4 @@ let useGetTimeAgo: option<futureOptions> => (
   Nullable.t<callbackOptions>,
 ) => string
 
-let formatTimeAgo: (Bindings.Lingui.i18n, string) => string
+let formatTimeAgo: (Lingui.i18n, string) => string

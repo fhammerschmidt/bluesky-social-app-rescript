@@ -1,4 +1,4 @@
-type profile = Bindings.ProfileModeration.view
+type profile = ProfileModeration.view
 type starterPack = RescriptAtproto.StarterPackView.t<profile>
 type member = ActorStarterPacksQueries.membershipEntry
 type page = ActorStarterPacksQueries.membershipPage
@@ -8,12 +8,12 @@ external pageFields: page => dict<unknown> = "%identity"
 external pageFromFields: dict<unknown> => page = "%identity"
 external packFields: starterPack => dict<unknown> = "%identity"
 external listFields: RescriptAtproto.Graph.listView => dict<unknown> = "%identity"
-external dataFields: Bindings.ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
-external dataFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<page> = "%identity"
+external dataFields: ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
+external dataFromFields: dict<unknown> => ReactQuery.infiniteData<page> = "%identity"
 
 let updateStarterMembership = (queryClient, actorDid, listUri, update) => {
   queryClient
-  ->Bindings.ReactQuery.updateQueryData(
+  ->ReactQuery.updateQueryData(
     ActorStarterPacksQueries.\"RQKEY_WITH_MEMBERSHIP"(Some(actorDid)),
     old =>
       switch old {
@@ -22,12 +22,12 @@ let updateStarterMembership = (queryClient, actorDid, listUri, update) => {
           dataFromFields(
             dict{
               ...dataFields(data),
-              "pages": Bindings.JsValue.toUnknown(
+              "pages": JsValue.toUnknown(
                 data.pages->Array.map(page =>
                   pageFromFields(
                     dict{
                       ...pageFields(page),
-                      "starterPacksWithMembership": Bindings.JsValue.toUnknown(
+                      "starterPacksWithMembership": JsValue.toUnknown(
                         page.starterPacksWithMembership->Array.map(
                           member => {
                             let pack = member.starterPack
@@ -57,7 +57,7 @@ let otherSamples = (pack, actorDid) =>
   RescriptAtproto.StarterPackView.listItemsSample(pack)
   ->Nullable.toOption
   ->Option.map(samples =>
-    samples->Array.filter(item => Bindings.ProfileModeration.did(item.subject) != actorDid)
+    samples->Array.filter(item => ProfileModeration.did(item.subject) != actorDid)
   )
 
 let addStarterMember = (queryClient, actorDid, listUri, subject, uri) =>
@@ -71,17 +71,17 @@ let addStarterMember = (queryClient, actorDid, listUri, subject, uri) =>
     memberFromFields(
       dict{
         ...memberFields(member),
-        "starterPack": Bindings.JsValue.toUnknown(
+        "starterPack": JsValue.toUnknown(
           dict{
             ...packFields(pack),
-            "listItemsSample": Bindings.JsValue.toUnknown(samples),
-            "list": Bindings.JsValue.toUnknown(
-              dict{...listFields(list), "listItemCount": Bindings.JsValue.toUnknown(count)},
+            "listItemsSample": JsValue.toUnknown(samples),
+            "list": JsValue.toUnknown(
+              dict{...listFields(list), "listItemCount": JsValue.toUnknown(count)},
             ),
           },
         ),
         // The original creates a separate listItem object from the sample head.
-        "listItem": Bindings.JsValue.toUnknown({RescriptAtproto.StarterPackView.uri, subject}),
+        "listItem": JsValue.toUnknown({RescriptAtproto.StarterPackView.uri, subject}),
       },
     )
   })
@@ -95,26 +95,26 @@ let removeStarterMember = (queryClient, actorDid, listUri) =>
     memberFromFields(
       dict{
         ...memberFields(member),
-        "starterPack": Bindings.JsValue.toUnknown(
+        "starterPack": JsValue.toUnknown(
           dict{
             ...packFields(pack),
-            "listItemsSample": Bindings.JsValue.toUnknown(otherSamples(pack, actorDid)),
-            "list": Bindings.JsValue.toUnknown(
-              dict{...listFields(list), "listItemCount": Bindings.JsValue.toUnknown(count)},
+            "listItemsSample": JsValue.toUnknown(otherSamples(pack, actorDid)),
+            "list": JsValue.toUnknown(
+              dict{...listFields(list), "listItemCount": JsValue.toUnknown(count)},
             ),
           },
         ),
-        "listItem": Bindings.JsValue.toUnknown(Nullable.undefined),
+        "listItem": JsValue.toUnknown(Nullable.undefined),
       },
     )
   })
 
-let delayedInvalidate = (queryClient, listUri) => Bindings.Timer.setTimeout(() => {
+let delayedInvalidate = (queryClient, listUri) => Timer.setTimeout(() => {
     queryClient
-    ->Bindings.ReactQuery.invalidateQueries({queryKey: ListMembersQueries.\"RQKEY"(listUri)})
+    ->ReactQuery.invalidateQueries({queryKey: ListMembersQueries.\"RQKEY"(listUri)})
     ->ignore
     queryClient
-    ->Bindings.ReactQuery.invalidateQueries({queryKey: ListMembersQueries.\"RQKEY_ALL"(listUri)})
+    ->ReactQuery.invalidateQueries({queryKey: ListMembersQueries.\"RQKEY_ALL"(listUri)})
     ->ignore
   }, 1000.0)->ignore
 
@@ -126,7 +126,7 @@ external listItemSchema: RescriptAtproto.Client.recordSchema<record> = "listitem
 type addOptions = {
   subject?: profile,
   onSuccess?: RescriptAtproto.Client.writeRef => unit,
-  onError?: Bindings.JsPromise.reason => unit,
+  onError?: JsPromise.reason => unit,
 }
 
 type addVariables = {listUri: string, actorDid: string}
@@ -138,10 +138,10 @@ let useListMembershipAddMutation = (options: option<addOptions>) => {
   let onError = options.onError
   let {currentAccount} = ListQueryContext.useSession()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useSuccessErrorMutation({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useSuccessErrorMutation({
     mutationFn: async ({listUri, actorDid}: addVariables) => {
-      if !Bindings.JsValue.isTruthy(currentAccount) {
+      if !JsValue.isTruthy(currentAccount) {
         JsError.throwWithMessage("Not signed in")
       }
       await pdsClient->RescriptAtproto.Client.createDefault(
@@ -156,7 +156,7 @@ let useListMembershipAddMutation = (options: option<addOptions>) => {
     onSuccess: (data, variables) => {
       delayedInvalidate(queryClient, variables.listUri)
       switch subject {
-      | Some(subject) if Bindings.JsValue.isTruthy(subject) =>
+      | Some(subject) if JsValue.isTruthy(subject) =>
         addStarterMember(
           queryClient,
           variables.actorDid,
@@ -177,7 +177,7 @@ let useListMembershipAddMutation = (options: option<addOptions>) => {
 
 type removeOptions = {
   onSuccess?: Nullable.t<unit> => unit,
-  onError?: Bindings.JsPromise.reason => unit,
+  onError?: JsPromise.reason => unit,
 }
 
 type removeVariables = {listUri: string, actorDid: string, membershipUri: string}
@@ -188,8 +188,8 @@ let useListMembershipRemoveMutation = (options: option<removeOptions>) => {
   let onError = options.onError
   let {currentAccount} = ListQueryContext.useSession()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useSuccessErrorMutation({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useSuccessErrorMutation({
     mutationFn: async ({membershipUri}: removeVariables) => {
       let account = switch currentAccount {
       | Nullable.Value(account) => account

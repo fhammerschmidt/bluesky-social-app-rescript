@@ -7,34 +7,34 @@ let openPicker = PickerShared.openPicker
 let openUnifiedPicker = PickerShared.openUnifiedPicker
 
 let openCamera = async customOptions => {
-  let response = await Bindings.ExpoImagePicker.launchCamera(
+  let response = await ExpoImagePicker.launchCamera(
     dict{
-      "mediaTypes": Bindings.JsValue.toUnknown("images"),
+      "mediaTypes": JsValue.toUnknown("images"),
       ...customOptions,
     },
   )
-  if Bindings.ExpoImagePicker.canceled(response) {
+  if ExpoImagePicker.canceled(response) {
     None
   } else {
-    let asset = Bindings.ExpoImagePicker.requiredAssets(response)->Array.getUnsafe(0)
+    let asset = ExpoImagePicker.requiredAssets(response)->Array.getUnsafe(0)
     let image: nativeCameraImage = {
-      path: Bindings.ExpoImagePicker.uri(asset),
-      mime: Bindings.ExpoImagePicker.mimeType(asset)->Nullable.toOption->Option.getOr("image/jpeg"),
-      size: Bindings.ExpoImagePicker.fileSize(asset)->Nullable.toOption->Option.getOr(0.),
-      width: Bindings.ExpoImagePicker.width(asset),
-      height: Bindings.ExpoImagePicker.height(asset),
+      path: ExpoImagePicker.uri(asset),
+      mime: ExpoImagePicker.mimeType(asset)->Nullable.toOption->Option.getOr("image/jpeg"),
+      size: ExpoImagePicker.fileSize(asset)->Nullable.toOption->Option.getOr(0.),
+      width: ExpoImagePicker.width(asset),
+      height: ExpoImagePicker.height(asset),
     }
     Some(image :> cameraImage)
   }
 }
 
 let openCropper = async options => {
-  let item = await Bindings.BlueskyImageCropTool.openCropper(
+  let item = await BlueskyImageCropTool.openCropper(
     dict{
-      "doneButtonText": Bindings.JsValue.toUnknown(Bindings.Lingui.t`Done`),
-      "cancelButtonText": Bindings.JsValue.toUnknown(Bindings.Lingui.t`Cancel`),
+      "doneButtonText": JsValue.toUnknown(Lingui.t`Done`),
+      "cancelButtonText": JsValue.toUnknown(Lingui.t`Cancel`),
       ...options,
-      "format": Bindings.JsValue.toUnknown("jpeg"),
+      "format": JsValue.toUnknown("jpeg"),
     },
   )
   let image: nativeCameraImage = {

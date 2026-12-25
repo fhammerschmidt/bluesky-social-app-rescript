@@ -1,4 +1,4 @@
-module V = Bindings.JsValue
+module V = JsValue
 @val @scope("Reflect") external has: (unknown, string) => bool = "has"
 @get external isComposing: unknown => unknown = "isComposing"
 @get external keyCode: unknown => unknown = "keyCode"

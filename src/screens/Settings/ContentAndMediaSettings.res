@@ -9,9 +9,8 @@ type query = {data: Nullable.t<prefs>}
 external usePreferencesQuery: unit => query = "usePreferencesQuery"
 
 @module("#/state/queries/preferences")
-external useSetHidePostViewCountsMutation: unit => Bindings.ReactQuery.callbackMutationResult<
-  bool,
-> = "useSetHidePostViewCountsMutation"
+external useSetHidePostViewCountsMutation: unit => ReactQuery.callbackMutationResult<bool> =
+  "useSetHidePostViewCountsMutation"
 
 @get external postViewCountsEnable: PostUi.features => string = "PostViewCountsEnable"
 type logger
@@ -64,7 +63,7 @@ let toggleRow = (icon, title) =>
     <Toggle.Platform />
   </SettingsList.ItemComponent>
 
-let settingsContext = () => dict{"context": Bindings.JsValue.toUnknown("settings")}
+let settingsContext = () => dict{"context": JsValue.toUnknown("settings")}
 
 type props = {key?: string}
 
@@ -85,12 +84,12 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
       {
         onError: error => {
           showToast(l(Lingui.msgTag`There was an issue saving your preference. Please try again.`))
-          if !isNetworkError(Bindings.JsValue.toUnknown(error)) {
+          if !isNetworkError(JsValue.toUnknown(error)) {
             ax
             ->analyticsLogger
             ->logError(
               "Failed to save post view count preference",
-              {safeMessage: Bindings.JsValue.toUnknown(error)},
+              {safeMessage: JsValue.toUnknown(error)},
             )
           }
         },
@@ -158,7 +157,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
                   prefs.bskyAppState.hidePostViewCounts !== Nullable.make(true)
                 | _ => true
                 }}
-                disabled={!Bindings.JsValue.isTruthy(preferences) || isSavingViewCounts}
+                disabled={!JsValue.isTruthy(preferences) || isSavingViewCounts}
                 onChange=onHidePostViewCountsChange
               >
                 {toggleRow(
@@ -185,7 +184,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
         <Toggle.Item
           name="disable_autoplay"
           label={l(Lingui.msgTag`Autoplay videos and GIFs`)}
-          value={!Bindings.JsValue.isTruthy(autoplayDisabledPref)}
+          value={!JsValue.isTruthy(autoplayDisabledPref)}
           onChange={value => setAutoplayDisabledPref(!value)}
         >
           {toggleRow(
@@ -199,7 +198,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
               <Toggle.Item
                 name="show_trending_topics"
                 label={l(Lingui.msgTag`Enable trending topics`)}
-                value={!Bindings.JsValue.isTruthy(trendingDisabled)}
+                value={!JsValue.isTruthy(trendingDisabled)}
                 onChange={value => {
                   let hide = !value
                   ax->PostUi.metric(
@@ -217,7 +216,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
               <Toggle.Item
                 name="show_trending_videos"
                 label={l(Lingui.msgTag`Enable trending videos in your Discover feed`)}
-                value={!Bindings.JsValue.isTruthy(trendingVideoDisabled)}
+                value={!JsValue.isTruthy(trendingVideoDisabled)}
                 onChange={value => {
                   let hide = !value
                   ax->PostUi.metric(

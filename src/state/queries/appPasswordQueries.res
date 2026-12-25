@@ -1,4 +1,4 @@
-module Q = Bindings.ReactQuery
+module Q = ReactQuery
 module Client = RescriptAtproto.Client
 module Passwords = RescriptAtproto.AppPasswords
 let \"RQKEY" = () => ["app-passwords"]

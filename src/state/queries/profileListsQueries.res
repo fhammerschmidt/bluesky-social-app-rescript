@@ -3,8 +3,8 @@ type page
 @get external pageCursor: page => option<string> = "cursor"
 external pageFields: page => dict<unknown> = "%identity"
 external pageFromFields: dict<unknown> => page = "%identity"
-external dataFields: Bindings.ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
-external dataFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<page> = "%identity"
+external dataFields: ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
+external dataFromFields: dict<unknown> => ReactQuery.infiniteData<page> = "%identity"
 let \"RQKEY_ROOT" = "profile-lists"
 let \"RQKEY" = did => [\"RQKEY_ROOT", did]
 type params = {actor: string, limit: int, cursor: option<string>}
@@ -18,9 +18,9 @@ let useProfileListsQuery = (did, options: Nullable.t<options>) => {
   let moderationOpts = ListQueryContext.useModerationOpts()
   let enabled =
     options->Nullable.toOption->Option.flatMap(o => o.enabled) !== Some(false) &&
-      Bindings.JsValue.isTruthy(moderationOpts)
+      JsValue.isTruthy(moderationOpts)
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     queryKey: \"RQKEY"(did),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(
@@ -34,26 +34,24 @@ let useProfileListsQuery = (did, options: Nullable.t<options>) => {
       dataFromFields(
         dict{
           ...dataFields(data),
-          "pages": Bindings.JsValue.toUnknown(
+          "pages": JsValue.toUnknown(
             data
-            ->Bindings.ReactQuery.infinitePages
+            ->ReactQuery.infinitePages
             ->Array.map(page =>
               pageFromFields(
                 dict{
                   ...pageFields(page),
-                  "lists": Bindings.JsValue.toUnknown(
+                  "lists": JsValue.toUnknown(
                     pageLists(page)->Array.filter(list => {
-                      let decision = Bindings.ProfileModeration.moderateUserListOptional(
+                      let decision = ProfileModeration.moderateUserListOptional(
                         list,
                         moderationOpts,
                       )
                       !(
                         decision
-                        ->Bindings.ProfileModeration.ui("contentList")
-                        ->Bindings.ProfileModeration.filters
-                        ->Array.some(
-                          cause => Bindings.ProfileModeration.causeType(cause) != "muted",
-                        )
+                        ->ProfileModeration.ui("contentList")
+                        ->ProfileModeration.filters
+                        ->Array.some(cause => ProfileModeration.causeType(cause) != "muted")
                       )
                     }),
                   ),

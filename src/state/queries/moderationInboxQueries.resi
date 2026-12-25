@@ -44,25 +44,19 @@ type appealInput = {
   action?: AccountActions.reference,
 }
 
-let useModerationInboxReportsQuery: filter => Bindings.ReactQuery.infiniteQueryResult<reportsPage>
+let useModerationInboxReportsQuery: filter => ReactQuery.infiniteQueryResult<reportsPage>
 
-let useModerationInboxReportQuery: reportQueryParams => Bindings.ReactQuery.observedQueryResult<
-  reportData,
->
+let useModerationInboxReportQuery: reportQueryParams => ReactQuery.observedQueryResult<reportData>
 
-let useModerationInboxActionedSubjectsQuery: filter => Bindings.ReactQuery.infiniteQueryResult<
-  subjectsPage,
->
+let useModerationInboxActionedSubjectsQuery: filter => ReactQuery.infiniteQueryResult<subjectsPage>
 
-let useModerationInboxAccountStatusQuery: unit => Bindings.ReactQuery.observedQueryResult<
-  accountStatus,
->
+let useModerationInboxAccountStatusQuery: unit => ReactQuery.observedQueryResult<accountStatus>
 
-let useModerationInboxSubjectQuery: subjectQueryParams => Bindings.ReactQuery.infiniteQueryResult<
+let useModerationInboxSubjectQuery: subjectQueryParams => ReactQuery.infiniteQueryResult<
   InboxModerationTypes.detail,
 >
 
-let useAppealModerationInboxSubjectMutation: string => Bindings.ReactQuery.variableMutationResult<
+let useAppealModerationInboxSubjectMutation: string => ReactQuery.variableMutationResult<
   appealInput,
   InboxModerationTypes.actionedSubject,
 >
@@ -71,20 +65,21 @@ let useModerationInboxCacheMutation: unit => option<
   InboxModerationTypes.actionedSubject,
 > => promise<unit>
 
-let useModerationInboxUnreadCountQuery: unit => Bindings.ReactQuery.observedQueryResult<unreadData>
+let useModerationInboxUnreadCountQuery: unit => ReactQuery.observedQueryResult<unreadData>
 
-let useModerationInboxNotificationPreferencesQuery: unit => Bindings.ReactQuery.observedQueryResult<
+let useModerationInboxNotificationPreferencesQuery: unit => ReactQuery.observedQueryResult<
   preferencesData,
 >
 
-let useUpdateModerationInboxNotificationPreferencesMutation: unit => Bindings.ReactQuery.variableMutationResult<
+let useUpdateModerationInboxNotificationPreferencesMutation: unit => ReactQuery.variableMutationResult<
   preferenceInput,
   preferencesData,
 >
 
-let useUpdateModerationInboxSeenMutation: option<
-  seenOptions,
-> => Bindings.ReactQuery.variableMutationResult<seenInput, seenData>
+let useUpdateModerationInboxSeenMutation: option<seenOptions> => ReactQuery.variableMutationResult<
+  seenInput,
+  seenData,
+>
 
 let isReportNotFound: unknown => bool
 

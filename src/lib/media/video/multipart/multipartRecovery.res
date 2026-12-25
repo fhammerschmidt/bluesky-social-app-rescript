@@ -1,7 +1,7 @@
 module Api = MultipartApiTypes
 module Types = MultipartRecoveryTypes
 module Abort = Bindings.Abort
-module Value = Bindings.JsValue
+module Value = JsValue
 
 let throwIfAborted = signal =>
   if Abort.aborted(signal) {
@@ -33,7 +33,7 @@ let abortUploadWithRetry = (jobId, token) => {
   let maxAttempts = Int.toFloat(Constants.\"MULTIPART_ABORT_ATTEMPTS")
   Types.retryWithCleanup(maxAttempts, attempt => {
     let controller = Abort.make()
-    let timer = Bindings.Timer.setTimeout(
+    let timer = Timer.setTimeout(
       () => Abort.abort(controller),
       Int.toFloat(Constants.\"MULTIPART_ABORT_TIMEOUT_MS"),
     )
@@ -48,7 +48,7 @@ let abortUploadWithRetry = (jobId, token) => {
               ),
             )
           : None,
-      cleanup: () => Bindings.Timer.clearTimeout(timer),
+      cleanup: () => Timer.clearTimeout(timer),
     }
   })
 }
@@ -58,7 +58,7 @@ let abortThenRethrowOrResolve = async (jobId, token, cause) => {
   let result = await abortUploadWithRetry(jobId, token)
   if Api.state(result) == "aborted" {
     switch cause {
-    | Bindings.JsPromise.Error(_) => JsExn.throw(cause)
+    | JsPromise.Error(_) => JsExn.throw(cause)
     | _ =>
       JsExn.throw(
         Api.multipartErrorOptional(
@@ -140,12 +140,12 @@ let createTokenProvider = (client, dispatchUrl, signal): Types.tokenProvider => 
         let exp = VideoUploadShared.serviceAuthExp(None)
         let pending =
           retryAuth({client, dispatchUrl, exp, signal})
-          ->Bindings.JsPromise.thenMap(nextToken => {
+          ->JsPromise.thenMap(nextToken => {
             token := Some(nextToken)
             expiresAt := exp * 1000.
             nextToken
           })
-          ->Bindings.JsPromise.finallyDo(() => refresh := None)
+          ->JsPromise.finallyDo(() => refresh := None)
         refresh := Some(pending)
         pending
       }

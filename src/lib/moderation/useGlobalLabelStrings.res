@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type strings = {lang?: string, mutable name: string, description: string}
 type globalLabelStrings = dict<strings>
 

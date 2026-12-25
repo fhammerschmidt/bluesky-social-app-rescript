@@ -1,10 +1,10 @@
 module Types = MultipartApiTypes
-module Value = Bindings.JsValue
+module Value = JsValue
 let \"MultipartUploadError" = Types.multipartErrorClass
 
 let aborted = signal =>
   switch signal {
-  | Nullable.Value(signal) => Bindings.Abort.aborted(signal)
+  | Nullable.Value(signal) => Abort.aborted(signal)
   | _ => false
   }
 
@@ -32,14 +32,13 @@ let request = Types.createRequest((options: Types.requestOptions) => {
         dict{"Authorization": `Bearer ${token}`, "Content-Type": "application/json"}
       | _ => dict{"Authorization": `Bearer ${token}`}
       }
-      Bindings.Fetch.fetchJsonRequest(
+      Fetch.fetchJsonRequest(
         url,
         {
           method,
           headers,
           body: switch body {
-          | Some(body) if Value.isTruthy(body) =>
-            Some(Bindings.JsObject.stringify(Value.toUnknown(body)))
+          | Some(body) if Value.isTruthy(body) => Some(JsObject.stringify(Value.toUnknown(body)))
           | _ => None
           },
           signal,
@@ -54,13 +53,13 @@ let request = Types.createRequest((options: Types.requestOptions) => {
     },
     finish: (response, text) => {
       let data = if Value.isTruthy(text) {
-        try Nullable.make(Bindings.JsObject.parseUnknown(text)) catch {
+        try Nullable.make(JsObject.parseUnknown(text)) catch {
         | _ => Nullable.undefined
         }
       } else {
         Nullable.undefined
       }
-      if !Bindings.Fetch.ok(response) {
+      if !Fetch.ok(response) {
         let errorCode = () =>
           switch data {
           | Nullable.Value(data) => Types.code(data)
@@ -78,7 +77,7 @@ let request = Types.createRequest((options: Types.requestOptions) => {
           | _ => `Video service returned ${Value.toString(Bindings.Fetch.status(response))}`
           }
         }
-        JsExn.throw(Types.multipartError(message, errorCode(), Bindings.Fetch.status(response)))
+        JsExn.throw(Types.multipartError(message, errorCode(), Fetch.status(response)))
       }
       data
     },

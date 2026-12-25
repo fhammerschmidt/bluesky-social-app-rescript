@@ -1,36 +1,36 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Animation = Bindings.Reanimated
+module Animation = Reanimated
 module JsValue = Bindings.JsValue
 
 let \"CopyButton" = React.component(raw => {
   let style = InviteTextButtonUi.style(raw)
   let value = InviteTextButtonUi.value(raw)
   let onPressProp = InviteTextButtonUi.onPress(raw)
-  let props = Bindings.JsObject.omitOwnEnumerable(raw, ["style", "value", "onPress"])
-  let (hasBeenCopied, setHasBeenCopied) = Bindings.ReactState.useBoolState(false)
+  let props = JsObject.omitOwnEnumerable(raw, ["style", "value", "onPress"])
+  let (hasBeenCopied, setHasBeenCopied) = ReactState.useBoolState(false)
   let t = RescriptUi.useTheme()
   let isReducedMotionEnabled = Animation.useReducedMotion()
   React.useEffect2(() => {
     if hasBeenCopied {
-      let timeout = Bindings.Timer.setTimeout(
+      let timeout = Timer.setTimeout(
         () => setHasBeenCopied(false),
         isReducedMotionEnabled ? 2000. : 100.,
       )
-      Some(() => Bindings.Timer.clearTimeout(timeout))
+      Some(() => Timer.clearTimeout(timeout))
     } else {
       None
     }
   }, (hasBeenCopied, isReducedMotionEnabled))
   let onPress = React.useCallback2(evt => {
-    Bindings.ExpoClipboard.setStringAsync(value)->ignore
+    ExpoClipboard.setStringAsync(value)->ignore
     setHasBeenCopied(true)
     switch onPressProp {
     | Nullable.Value(f) => f(evt)->ignore
     | _ => ()
     }
   }, (value, onPressProp))
-  <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
+  <NativeView style={Style.Array([RescriptUi.relative])}>
     {hasBeenCopied
       ? <Animation.View
           entering={Animation.zoomIn->Animation.duration(100.)}
@@ -67,5 +67,5 @@ let \"CopyButton" = React.component(raw => {
         ...props,
       },
     )}
-  </Bindings.NativeView>
+  </NativeView>
 })

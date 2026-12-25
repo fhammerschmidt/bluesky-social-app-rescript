@@ -1,10 +1,8 @@
-let \"Album" = Bindings.ExpoMediaLibrary.albums
-let \"Asset" = Bindings.ExpoMediaLibrary.assets
+let \"Album" = ExpoMediaLibrary.albums
+let \"Asset" = ExpoMediaLibrary.assets
 
-let Bindings.ExpoMediaLibrary.RequestPermissions(
+let ExpoMediaLibrary.RequestPermissions(
   requestPermissionsAsync,
-) = Bindings.ExpoMediaLibrary.requestPermissions
+) = ExpoMediaLibrary.requestPermissions
 
-let Bindings.ExpoMediaLibrary.UsePermissions(
-  usePermissions,
-) = Bindings.ExpoMediaLibrary.usePermissions
+let ExpoMediaLibrary.UsePermissions(usePermissions) = ExpoMediaLibrary.usePermissions

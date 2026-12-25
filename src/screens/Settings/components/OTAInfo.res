@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 @val external dev: bool = "__DEV__"
 
 let \"OTAInfo" = React.component((_props: SettingsScreenUi.emptyProps) => {
@@ -11,20 +9,20 @@ let \"OTAInfo" = React.component((_props: SettingsScreenUi.emptyProps) => {
     isFetching: isFetchingInfo,
     isError: isErrorInfo,
     refetch,
-  } = Bindings.ReactQuery.useQueryWithStatus({
+  } = ReactQuery.useQueryWithStatus({
     queryKey: ["ota-info"],
     queryFn: async () => {
-      let status = await Bindings.ExpoUpdates.checkForUpdateAsync()
+      let status = await ExpoUpdates.checkForUpdateAsync()
       status.isAvailable
     },
   })
   let {
     mutate: fetchAndLaunchUpdate,
     isPending: isPendingUpdate,
-  } = Bindings.ReactQuery.useActionWithErrorMutation({
+  } = ReactQuery.useActionWithErrorMutation({
     mutationFn: async () => {
-      let _ = await Bindings.ExpoUpdates.fetchUpdateAsync()
-      let _ = await Bindings.ExpoUpdates.reloadAsync({
+      let _ = await ExpoUpdates.fetchUpdateAsync()
+      let _ = await ExpoUpdates.reloadAsync({
         reloadScreenOptions: OtaInfoUi.splash(t.scheme),
       })
     },
@@ -34,7 +32,7 @@ let \"OTAInfo" = React.component((_props: SettingsScreenUi.emptyProps) => {
         {kind: #error},
       ),
   })
-  if !Bindings.ExpoUpdates.isEnabled || dev {
+  if !ExpoUpdates.isEnabled || dev {
     React.null
   } else {
     let available = isAvailable->Option.getOr(false)

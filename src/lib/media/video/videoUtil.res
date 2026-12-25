@@ -5,16 +5,16 @@ type clientOptions = {service: string, headers?: dict<string>}
 external createLexClient: clientOptions => RescriptAtproto.Client.t = "createLexClient"
 
 let createVideoEndpointUrl = (route, params) => {
-  let url = Bindings.Url.make(videoService)
-  Bindings.Url.setPathname(url, route)
+  let url = Url.make(videoService)
+  Url.setPathname(url, route)
   switch params {
-  | Nullable.Value(params) if Bindings.JsValue.isTruthy(params) =>
-    Bindings.NativeControl.forInKeys(params, key =>
-      Bindings.Url.set(Bindings.Url.searchParams(url), key, Dict.getUnsafe(params, key))
+  | Nullable.Value(params) if JsValue.isTruthy(params) =>
+    NativeControl.forInKeys(params, key =>
+      Url.set(Url.searchParams(url), key, Dict.getUnsafe(params, key))
     )
   | _ => ()
   }
-  Bindings.Url.href(url)
+  Url.href(url)
 }
 
 // A non-refreshing single-use client scoped to the video service.

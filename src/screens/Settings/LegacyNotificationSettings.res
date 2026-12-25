@@ -1,9 +1,9 @@
-type props = {navigation: Bindings.ReactNavigation.navigation}
+type props = {navigation: ReactNavigation.navigation}
 
 let \"LegacyNotificationSettingsScreen" = React.component(({navigation}: props) => {
-  Bindings.ReactNavigation.useFocusEffect(
+  ReactNavigation.useFocusEffect(
     React.useCallback1(
-      () => navigation->Bindings.ReactNavigation.replace("NotificationSettings"),
+      () => navigation->ReactNavigation.replace("NotificationSettings"),
       [navigation],
     ),
   )

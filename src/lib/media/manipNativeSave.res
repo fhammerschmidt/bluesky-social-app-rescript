@@ -1,12 +1,12 @@
-module File = Bindings.ExpoFileSystem
+module File = ExpoFileSystem
 
 type logger
 @module("#/logger") external logger: logger = "logger"
-type saveError = {message: Bindings.JsPromise.reason}
+type saveError = {message: JsPromise.reason}
 @send external logError: (logger, string, saveError) => unit = "error"
 
 @module("#/lib/strings/errors")
-external isCancelledError: Bindings.JsPromise.reason => bool = "isCancelledError"
+external isCancelledError: JsPromise.reason => bool = "isCancelledError"
 
 @module("#/env") external isIos: bool = "IS_IOS"
 
@@ -15,7 +15,7 @@ type devicePlan = {
   shareTemp: (string, string, string) => promise<unit>,
   pickDirectory: unit => promise<File.directory>,
   writeFile: (File.directory, string, string, string) => promise<unit>,
-  failed: Bindings.JsPromise.reason => bool,
+  failed: JsPromise.reason => bool,
 }
 
 @module("./manipNativeControl")
@@ -26,7 +26,7 @@ let saveToDevice = createSaveToDevice({
   isIos: () => isIos,
   shareTemp: (filename, encoded, mimeType) =>
     ManipNativeFile.withTempFile(filename, encoded, async tmpFileUrl =>
-      await Bindings.ExpoSharing.shareAsync(tmpFileUrl, {uti: mimeType})
+      await ExpoSharing.shareAsync(tmpFileUrl, {uti: mimeType})
     ),
   pickDirectory: () => File.pickDirectory(),
   writeFile: (directory, filename, encoded, mimeType) => {

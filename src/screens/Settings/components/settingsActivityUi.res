@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type declaration = {allowSubscriptions: option<string>}
 type declarationData = {value: declaration}

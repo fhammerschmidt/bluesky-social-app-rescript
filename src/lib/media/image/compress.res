@@ -11,7 +11,7 @@ let compressImage = (image, opts) =>
   limit(() =>
     CompressToFit.compressToFit(
       switch image->transformed {
-      | Nullable.Value(meta) if Bindings.JsValue.isTruthy(meta) => meta
+      | Nullable.Value(meta) if JsValue.isTruthy(meta) => meta
       | _ => image->source
       },
       opts,

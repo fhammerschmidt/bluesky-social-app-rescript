@@ -17,14 +17,14 @@ let \"RQKEY_ALL" = uri => [rqkeyRootAll, uri]
 let useListMembersQuery = (uri, limit) => {
   let client = ListQueryContext.useAppviewClient()
   let limit = limit->Option.getOr(30.0)
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     staleTime: ListQueryContext.oneMinute,
     queryKey: \"RQKEY"(uri->Nullable.toOption->Option.getOr("")),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(getList, {list: uri, limit, cursor: pageParam}),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    enabled: Bindings.JsValue.isTruthy(uri),
+    enabled: JsValue.isTruthy(uri),
   })
 }
 
@@ -43,16 +43,14 @@ let fetchAllListMembers = async (client, uri) => {
     listItems->Array.pushMany(res.items->Array.slice(~start=0, ~end=remaining))
     cursor := res.cursor
     switch cursor.contents {
-    | Some(value) if Bindings.JsValue.isTruthy(value) =>
+    | Some(value) if JsValue.isTruthy(value) =>
       if listItems->Array.length < starterPackMaxSize && seenCursors->Set.has(value) {
         JsError.throwWithMessage("Repeated cursor while fetching list members")
       }
       seenCursors->Set.add(value)
     | _ => ()
     }
-    if (
-      !Bindings.JsValue.isTruthy(cursor.contents) || listItems->Array.length >= starterPackMaxSize
-    ) {
+    if !JsValue.isTruthy(cursor.contents) || listItems->Array.length >= starterPackMaxSize {
       break
     }
   }
@@ -63,37 +61,37 @@ let getAllListMembers = (client, uri) => fetchAllListMembers(client, Nullable.ma
 
 let useAllListMembersQuery = uri => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useEnabledStaleQuery({
+  ReactQuery.useEnabledStaleQuery({
     staleTime: ListQueryContext.oneMinute,
     queryKey: \"RQKEY_ALL"(uri->Nullable.toOption->Option.getOr("")),
-    queryFn: Bindings.JsPromise.assimilatedAsync(async () => fetchAllListMembers(client, uri)),
-    enabled: Bindings.JsValue.isTruthy(uri),
+    queryFn: JsPromise.assimilatedAsync(async () => fetchAllListMembers(client, uri)),
+    enabled: JsValue.isTruthy(uri),
   })
 }
 
-type invalidateProps = {queryClient: Bindings.ReactQuery.client, uri: string}
+type invalidateProps = {queryClient: ReactQuery.client, uri: string}
 
 let invalidateListMembersQuery = async ({queryClient, uri}: invalidateProps) => {
   let _ = await Promise.all([
-    queryClient->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)}),
-    queryClient->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY_ALL"(uri)}),
+    queryClient->ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)}),
+    queryClient->ReactQuery.invalidateQueries({queryKey: \"RQKEY_ALL"(uri)}),
   ])
 }
 
 @get
-external cachedPages: Bindings.ReactQuery.infiniteData<page> => Nullable.t<array<page>> = "pages"
+external cachedPages: ReactQuery.infiniteData<page> => Nullable.t<array<page>> = "pages"
 
 let matchingItems = (items, did) =>
   LazyIterator.fromArray(items)->LazyIterator.filterMap(item => {
-    let subject = Bindings.ProfileModeration.listItemSubjectProfile(item)
-    Bindings.ProfileModeration.did(subject) == did ? Some(subject) : None
+    let subject = ProfileModeration.listItemSubjectProfile(item)
+    ProfileModeration.did(subject) == did ? Some(subject) : None
   })
 
 let matchingPage = (page: page, did) =>
   LazyIterator.concatenate([
     () => {
-      let creator = Bindings.ProfileModeration.listCreatorProfile(page.list)
-      LazyIterator.fromArray(Bindings.ProfileModeration.did(creator) == did ? [creator] : [])
+      let creator = ProfileModeration.listCreatorProfile(page.list)
+      LazyIterator.fromArray(ProfileModeration.did(creator) == did ? [creator] : [])
     },
     () => matchingItems(page.items, did),
   ])
@@ -104,16 +102,13 @@ let findAllProfilesInQueryData = (queryClient, did) =>
   // original JS generator's lazy query/page/item traversal.
   LazyIterator.concatenate([
     () => {
-      let queries: array<(
-        Bindings.ReactQuery.queryKey,
-        Nullable.t<Bindings.ReactQuery.infiniteData<page>>,
-      )> =
-        queryClient->Bindings.ReactQuery.getQueriesData({queryKey: [rqkeyRoot]})
+      let queries: array<(ReactQuery.queryKey, Nullable.t<ReactQuery.infiniteData<page>>)> =
+        queryClient->ReactQuery.getQueriesData({queryKey: [rqkeyRoot]})
       LazyIterator.fromArray(queries)->LazyIterator.flatMap(((_, data)) =>
         switch data {
         | Nullable.Value(data) =>
           switch cachedPages(data) {
-          | Nullable.Value(pages) if Bindings.JsValue.isTruthy(pages) =>
+          | Nullable.Value(pages) if JsValue.isTruthy(pages) =>
             LazyIterator.fromArray(pages)->LazyIterator.flatMap(page => matchingPage(page, did))
           | _ => LazyIterator.fromArray([])
           }
@@ -123,13 +118,13 @@ let findAllProfilesInQueryData = (queryClient, did) =>
     },
     () => {
       let queries: array<(
-        Bindings.ReactQuery.queryKey,
+        ReactQuery.queryKey,
         Nullable.t<array<RescriptAtproto.Graph.listItemView>>,
       )> =
-        queryClient->Bindings.ReactQuery.getQueriesData({queryKey: [rqkeyRootAll]})
+        queryClient->ReactQuery.getQueriesData({queryKey: [rqkeyRootAll]})
       LazyIterator.fromArray(queries)->LazyIterator.flatMap(((_, data)) =>
         switch data {
-        | Nullable.Value(items) if Bindings.JsValue.isTruthy(items) => matchingItems(items, did)
+        | Nullable.Value(items) if JsValue.isTruthy(items) => matchingItems(items, did)
         | _ => LazyIterator.fromArray([])
         }
       )

@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let copy = (value, message) => {
-  Bindings.ExpoClipboard.setStringAsync(value)->ignore
+  ExpoClipboard.setStringAsync(value)->ignore
   GrowthbookUi.showToast(message, {kind: #success})
 }
 
@@ -10,23 +10,22 @@ module FeatureValue = {
 
   let make = React.component(({value}: props) => {
     let t = RescriptUi.useTheme()
-    let (label, color) = if value === Bindings.JsValue.toUnknown(true) {
+    let (label, color) = if value === JsValue.toUnknown(true) {
       ("true", RescriptUi.positive500(t.palette))
-    } else if value === Bindings.JsValue.toUnknown(false) {
+    } else if value === JsValue.toUnknown(false) {
       ("false", RescriptUi.negative500(t.palette))
     } else if (
-      value === Bindings.JsValue.toUnknown(Nullable.null) ||
-        value === Bindings.JsValue.toUnknown(Nullable.undefined)
+      value === JsValue.toUnknown(Nullable.null) || value === JsValue.toUnknown(Nullable.undefined)
     ) {
       ("null", RescriptUi.contrast500(t.palette))
     } else {
-      (Bindings.JsObject.stringify(value), RescriptUi.contrast700(t.palette))
+      (JsObject.stringify(value), RescriptUi.contrast700(t.palette))
     }
     <RescriptUi.Text
       style={Style.Array([
         RescriptUi.textSm,
         RescriptUi.fontBold,
-        Style.Object(dict{"color": Bindings.JsValue.toUnknown(color)}),
+        Style.Object(dict{"color": JsValue.toUnknown(color)}),
       ])}
     >
       {React.string(label)}
@@ -40,7 +39,7 @@ module FeatureRow = {
   let make = React.component(({name, featureKey, isRefreshing}: props) => {
     let t = RescriptUi.useTheme()
     let {value} = FeatureBindings.evalFeature(FeatureBindings.features, featureKey)
-    <Bindings.NativePressable
+    <NativePressable
       accessibilityRole=#button
       accessibilityLabel="Copy feature flag key"
       accessibilityHint="Copies the feature flag key to the clipboard"
@@ -55,7 +54,7 @@ module FeatureRow = {
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+      <NativeView style={Style.Array([RescriptUi.flex1])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textSm, RescriptUi.fontBold])}>
           {React.string(name)}
         </RescriptUi.Text>
@@ -64,9 +63,9 @@ module FeatureRow = {
         >
           {React.string(featureKey)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       {isRefreshing ? <GrowthbookUi.Loader size=#sm /> : <FeatureValue value />}
-    </Bindings.NativePressable>
+    </NativePressable>
   })
 }
 
@@ -82,7 +81,7 @@ module CurrentProfile = {
     | Nullable.Value(account) =>
       switch (profile, moderationOpts) {
       | (Nullable.Value(profile), Nullable.Value(moderationOpts)) =>
-        <Bindings.NativePressable.NativeHitSlop
+        <NativePressable.NativeHitSlop
           accessibilityRole=#button
           accessibilityLabel="Copy DID"
           accessibilityHint="Copies your DID to the clipboard"
@@ -94,7 +93,7 @@ module CurrentProfile = {
             <GrowthbookUi.Avatar profile moderationOpts disabledPreview=true />
             <AdvancedSearchAutocompleteUi.NameAndHandle profile moderationOpts />
           </DmProfilePickerUi.Header>
-        </Bindings.NativePressable.NativeHitSlop>
+        </NativePressable.NativeHitSlop>
       | _ => React.null
       }
     | _ =>
@@ -117,7 +116,7 @@ module RefreshButton = {
       ->Promise.thenResolve(_ =>
         GrowthbookUi.showToast("Refreshed feature flags", {kind: #success})->ignore
       )
-      ->Bindings.JsPromise.catchRaw(_ =>
+      ->JsPromise.catchRaw(_ =>
         GrowthbookUi.showToast("Failed to refresh feature flags", {kind: #error})->ignore
       )
       ->Promise.finally(() => setIsRefreshing(false))
@@ -139,7 +138,7 @@ module RefreshButton = {
 module Inner = {
   let make = React.component((_props: SettingsScreenUi.emptyProps) => {
     let t = RescriptUi.useTheme()
-    let (isRefreshing, setIsRefreshing) = Bindings.ReactState.useBoolState(false)
+    let (isRefreshing, setIsRefreshing) = ReactState.useBoolState(false)
     <GrowthbookUi.ScrollableInner
       label="GrowthBook features"
       header={<GrowthbookUi.Header>
@@ -147,7 +146,7 @@ module Inner = {
         <GrowthbookUi.Close />
       </GrowthbookUi.Header>}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.gapSm,
           RescriptUi.pbLg,
@@ -158,8 +157,8 @@ module Inner = {
         ])}
       >
         <CurrentProfile />
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.pbLg,
           RescriptUi.mbLg,
@@ -168,15 +167,15 @@ module Inner = {
         ])}
       >
         <RefreshButton isRefreshing setIsRefreshing />
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapMd])}>
         {FeatureBindings.keys
         ->Dict.toArray
         ->Array.map(((name, featureKey)) =>
           <FeatureRow key=featureKey name featureKey isRefreshing />
         )
         ->React.array}
-      </Bindings.NativeView>
+      </NativeView>
     </GrowthbookUi.ScrollableInner>
   })
 }

@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 let updateLabels = (record: SettingsAutomationUi.profileRecord, wasAdded: ref<bool>) => {
   let labels = switch LexiconBindings.asMatch(
@@ -20,7 +20,7 @@ let updateLabels = (record: SettingsAutomationUi.profileRecord, wasAdded: ref<bo
   if labels.values->Array.length == 0 {
     record->Dict.delete("labels")
   } else {
-    record->Dict.set("labels", Bindings.JsValue.toUnknown(labels))
+    record->Dict.set("labels", JsValue.toUnknown(labels))
   }
   record
 }
@@ -31,7 +31,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
   let t = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
   let {translate: l} = Lingui.useLingui()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let {currentAccount} = SettingsAccountUi.useSession()
   let {data: profile} = SettingsAccountUi.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
@@ -49,7 +49,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
       let wasAdded = ref(false)
       ax->PostUi.metric(
         "bot:label:toggle",
-        dict{"state": Bindings.JsValue.toUnknown(isBotLabeled ? "remove" : "add")},
+        dict{"state": JsValue.toUnknown(isBotLabeled ? "remove" : "add")},
       )
       updateProfile.mutate(
         {
@@ -71,10 +71,10 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
         {
           onSuccess: () => {
             queryClient
-            ->Bindings.ReactQuery.resetQueries({queryKey: [SettingsAutomationUi.feedKey]})
+            ->ReactQuery.resetQueries({queryKey: [SettingsAutomationUi.feedKey]})
             ->ignore
             queryClient
-            ->Bindings.ReactQuery.invalidateQueries({queryKey: [SettingsAutomationUi.threadKey]})
+            ->ReactQuery.invalidateQueries({queryKey: [SettingsAutomationUi.threadKey]})
             ->ignore
           },
         },
@@ -92,12 +92,10 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
       <SettingsScreenUi.HeaderSlot />
     </SettingsScreenUi.HeaderOuter>
     <SettingsScreenUi.Content>
-      <Bindings.NativeView
-        style={Style.Array([SettingsAutomationUi.pXl, SettingsAutomationUi.gapXl])}
-      >
+      <NativeView style={Style.Array([SettingsAutomationUi.pXl, SettingsAutomationUi.gapXl])}>
         {switch profile {
         | Nullable.Value(profile) =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.justifyCenter,
@@ -109,8 +107,8 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
               Style.Object(t.atoms.border_contrast_low),
               Style.Object(
                 dict{
-                  "height": Bindings.JsValue.toUnknown(160),
-                  "paddingRight": Bindings.JsValue.toUnknown(20),
+                  "height": JsValue.toUnknown(160),
+                  "paddingRight": JsValue.toUnknown(20),
                 },
               ),
             ])}
@@ -120,16 +118,16 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
               avatar={Profile.avatar(profile)}
               kind={profile
               ->Profile.associated
-              ->Option.map(associated => Bindings.JsValue.isTruthy(associated.labeler))
+              ->Option.map(associated => JsValue.isTruthy(associated.labeler))
               ->Option.getOr(false)
                 ? #labeler
                 : #user}
             />
-            <Bindings.NativeView>
-              <Bindings.NativeView
+            <NativeView>
+              <NativeView
                 style={Style.Array([RescriptUi.flexRow, SettingsAutomationUi.alignBaseline])}
               >
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Array([
                     RescriptUi.flexRow,
                     RescriptUi.alignCenter,
@@ -148,7 +146,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
                   >
                     {React.string(
                       switch Profile.displayName(profile) {
-                      | Some(name) if Bindings.JsValue.isTruthy(name) => name
+                      | Some(name) if JsValue.isTruthy(name) => name
                       | _ => Profile.handle(profile)
                       },
                     )}
@@ -157,24 +155,22 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
                     ? React.jsx(
                         VerificationCheck.make,
                         dict{
-                          "verifier": Bindings.JsValue.toUnknown(verification.role == #verifier),
-                          "size": Bindings.JsValue.toUnknown("sm"),
+                          "verifier": JsValue.toUnknown(verification.role == #verifier),
+                          "size": JsValue.toUnknown("sm"),
                         },
                       )
                     : React.null}
-                  <Bindings.NativeView
+                  <NativeView
                     style={Style.Object(
                       dict{
-                        "top": Bindings.JsValue.toUnknown(
-                          SettingsAutomationUi.platformOffset({ios: -1.}),
-                        ),
+                        "top": JsValue.toUnknown(SettingsAutomationUi.platformOffset({ios: -1.})),
                       },
                     )}
                   >
                     <BotBadge profile alwaysShow=true width=17. />
-                  </Bindings.NativeView>
-                </Bindings.NativeView>
-              </Bindings.NativeView>
+                  </NativeView>
+                </NativeView>
+              </NativeView>
               <RescriptUi.Text
                 style={Style.Array([
                   RescriptUi.textMd,
@@ -186,11 +182,11 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
                 {React.string("@")}
                 {React.string(Profile.handle(profile))}
               </RescriptUi.Text>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
+            </NativeView>
+          </NativeView>
         | _ => React.null
         }}
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.text2xl, SettingsAutomationUi.fontBold])}>
             {Lingui.trans(Lingui.msg({message: "Add automation label to account"}))}
           </RescriptUi.Text>
@@ -201,7 +197,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <SettingsScreenUi.Toggle.Item
           name="automation_label"
           disabled={!canToggle || updateProfile.isPending}
@@ -217,15 +213,15 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
             Style.Object(SettingsAutomationUi.bgContrast50(t.atoms)),
           ])}
         >
-          <Bindings.NativeView style={Style.Array([SettingsAutomationUi.prXs])}>
+          <NativeView style={Style.Array([SettingsAutomationUi.prXs])}>
             {React.jsx(
               SvgIconBot.\"Bot_Filled_Corner0_Rounded",
               dict{
-                "width": Bindings.JsValue.toUnknown(24),
-                "fill": Bindings.JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
+                "width": JsValue.toUnknown(24),
+                "fill": JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
               },
             )}
-          </Bindings.NativeView>
+          </NativeView>
           <SettingsScreenUi.Toggle.LabelText
             style={Style.Array([RescriptUi.flex1, RescriptUi.textMd, RescriptUi.fontMedium])}
           >
@@ -233,7 +229,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
           </SettingsScreenUi.Toggle.LabelText>
           <SettingsScreenUi.Toggle.Platform />
         </SettingsScreenUi.Toggle.Item>
-      </Bindings.NativeView>
+      </NativeView>
     </SettingsScreenUi.Content>
   </SettingsScreenUi.Screen>
 })

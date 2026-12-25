@@ -1,7 +1,7 @@
 module Lingui = Bindings.Lingui
 
 // Keep Metro asset requires inside their original lazy platform callbacks.
-@val external requireAsset: string => Bindings.ExpoImage.asset = "require"
+@val external requireAsset: string => ExpoImage.asset = "require"
 
 let useAppIconSets = () => {
   let {translate: l} = Lingui.useLingui()

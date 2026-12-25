@@ -7,11 +7,11 @@ type page = {listsWithMembership: array<member>, cursor: option<string>}
 type keyArgs = {actor: string}
 let createListsWithMembershipQueryKey: keyArgs => (string, keyArgs, dict<unknown>)
 type queryProps = {actor: Nullable.t<string>, enabled?: bool}
-let useListsWithMembershipQuery: queryProps => Bindings.ReactQuery.infiniteQueryResult<page>
+let useListsWithMembershipQuery: queryProps => ReactQuery.infiniteQueryResult<page>
 type partialSubject = {did: string, handle: string, displayName: Nullable.t<string>}
 
 type updateProps = {
-  queryClient: Bindings.ReactQuery.client,
+  queryClient: ReactQuery.client,
   actor: string,
   listUri: string,
   membershipUri: string,
@@ -19,5 +19,5 @@ type updateProps = {
 }
 
 let updateListMembershipOptimistically: updateProps => unit
-type removeProps = {queryClient: Bindings.ReactQuery.client, actor: string, listUri: string}
+type removeProps = {queryClient: ReactQuery.client, actor: string, listUri: string}
 let removeListMembershipOptimistically: removeProps => unit

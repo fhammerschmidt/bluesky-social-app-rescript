@@ -13,9 +13,9 @@ type profileRecord
 @set external setRecordLabels: (profileRecord, LexiconBindings.selfLabels) => unit = "labels"
 
 type profileUpdate = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   updates: profileRecord => profileRecord,
-  checkCommitted: Nullable.t<Bindings.ProfileModeration.view> => bool,
+  checkCommitted: Nullable.t<ProfileModeration.view> => bool,
 }
 
 type profileMutation = {mutate: profileUpdate => unit, isPending: bool}

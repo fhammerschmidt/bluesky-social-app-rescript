@@ -33,14 +33,14 @@ let delay = (ms, signal) =>
   Promise.make((resolve, reject) => {
     let timer = ref(None)
     let onAbort = () => {
-      timer.contents->Option.forEach(timer => Bindings.Timer.clearTimeout(timer))
+      timer.contents->Option.forEach(timer => Timer.clearTimeout(timer))
       reject(Api.abortError())
     }
-    timer := Some(Bindings.Timer.setTimeout(() => {
-        Bindings.Abort.removeEventListener(signal, "abort", onAbort)
+    timer := Some(Timer.setTimeout(() => {
+        Abort.removeEventListener(signal, "abort", onAbort)
         resolve()
       }, ms))
-    Bindings.Abort.addEventListener(signal, "abort", onAbort, {once: true})
+    Abort.addEventListener(signal, "abort", onAbort, {once: true})
   })
 
 let retryDelayMs = attempt => {

@@ -1,5 +1,5 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Style = NativeStyle
 
 type props = {
   isExpanded: bool,
@@ -20,21 +20,21 @@ let webAccordion = React.component(({isExpanded, ?duration, ?style, ?children}: 
     let targetHeight = isExpanded ? heightValue->Animated.get : 0.
     Style.Object(
       dict{
-        "height": Bindings.JsValue.toUnknown(
+        "height": JsValue.toUnknown(
           withTiming(targetHeight, {duration, easing: \"Easing".out(\"Easing".cubic)}),
         ),
-        "overflow": Bindings.JsValue.toUnknown("hidden"),
+        "overflow": JsValue.toUnknown("hidden"),
       },
     )
   })
-  let onLayout = (e: Bindings.NativeEvents.sizeEvent) =>
+  let onLayout = (e: NativeEvents.sizeEvent) =>
     if heightValue->Animated.get == 0. {
       heightValue->Animated.set(e.nativeEvent["layout"].height)
     }
   <Animated.StyledView style={Style.Array([animatedStyle, style->Option.getOr(Style.Undefined)])}>
-    <Bindings.NativeView.Layout onLayout>
-      {children->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativeView.Layout>
+    <NativeView.Layout onLayout>
+      {children->Option.getOr(ReactElements.undefined)}
+    </NativeView.Layout>
   </Animated.StyledView>
 })
 
@@ -49,7 +49,7 @@ let mobileAccordion = React.component(({isExpanded, ?duration, ?style, ?children
       exiting={Animated.fadeOutUp->Animated.duration(duration /. 2.)}
       pointerEvents={isIos ? #auto : #"box-none"}
     >
-      {children->Option.getOr(Bindings.ReactElements.undefined)}
+      {children->Option.getOr(ReactElements.undefined)}
     </Animated.AccordionView>
   }
 )

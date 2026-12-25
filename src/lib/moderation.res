@@ -7,7 +7,7 @@ let \"OTHER_SELF_LABELS": array<selfLabel> = [#"graphic-media"]
 let \"SELF_LABELS" = Array.concat(\"ADULT_CONTENT_LABELS", \"OTHER_SELF_LABELS")
 
 @get external listUri: Cause.sourceList => string = "uri"
-@get external filters: Bindings.ProfileModeration.ui => array<Cause.cause> = "filters"
+@get external filters: ProfileModeration.ui => array<Cause.cause> = "filters"
 @get_index external filterAt: (array<Cause.cause>, int) => Cause.cause = ""
 @send external at: (array<Cause.cause>, int) => Nullable.t<Cause.cause> = "at"
 @send external findIndexRaw: (array<Cause.cause>, Cause.cause => bool) => int = "findIndex"
@@ -43,7 +43,7 @@ type labelerTitle = {displayName: Nullable.t<string>, handle: string}
 
 let getLabelingServiceTitle = (profile: labelerTitle) =>
   switch profile.displayName {
-  | Nullable.Value(name) if Bindings.JsValue.isTruthy(name) =>
+  | Nullable.Value(name) if JsValue.isTruthy(name) =>
     DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
   | _ => Handles.sanitizeHandle(profile.handle, Some("@"), None)
   }
@@ -81,7 +81,7 @@ let isAppLabeler = labeler => appLabelers->Array.includes(labelerDid(labeler))
 
 type labelerPreference = {did: string}
 type prefs = {labelers: array<labelerPreference>}
-@get external prefs: Bindings.ProfileModeration.options => prefs = "prefs"
+@get external prefs: ProfileModeration.options => prefs = "prefs"
 
 @unboxed
 type subscription = App(bool) | Subscribed(labelerPreference)
@@ -106,7 +106,7 @@ let useLabelSubject = (props: labelProps) => {
     let uri = label.uri
     {
       subject: switch label->cid {
-      | Nullable.Value(cid) if Bindings.JsValue.isTruthy(cid) => {uri, cid}
+      | Nullable.Value(cid) if JsValue.isTruthy(cid) => {uri, cid}
       | _ => {did: uri}
       },
     }
@@ -117,14 +117,14 @@ let unique = (value, index, array) =>
   array->findIndexRaw(item => getModerationCauseKey(item) == getModerationCauseKey(value)) == index
 
 // App-owned cause projections retain the exact SDK array and first element.
-@get external blurs: Bindings.ProfileModeration.ui => array<Cause.cause> = "blurs"
+@get external blurs: ProfileModeration.ui => array<Cause.cause> = "blurs"
 @get_index external rawBlurAt: (array<Cause.cause>, int) => option<Cause.cause> = ""
 let firstBlur = ui => rawBlurAt(blurs(ui), 0)
 
 @get external downgraded: Cause.cause => option<bool> = "downgraded"
 
 let getBlurrableFilter = ui =>
-  filters(ui)->Array.find(cause => !Bindings.JsValue.isTruthy(downgraded(cause)))
+  filters(ui)->Array.find(cause => !JsValue.isTruthy(downgraded(cause)))
 
 @get external rawDefinition: Cause.cause => Info.definition = "labelDef"
 
@@ -133,8 +133,8 @@ let hasNoPwi = ui =>
   ->Array.find(cause =>
     cause.kind == "label" && rawDefinition(cause).identifier == "!no-unauthenticated"
   )
-  ->Bindings.JsValue.isTruthy
+  ->JsValue.isTruthy
 
-@get external alerts: Bindings.ProfileModeration.ui => array<Cause.cause> = "alerts"
-@get external informs: Bindings.ProfileModeration.ui => array<Cause.cause> = "informs"
-@get external inform: Bindings.ProfileModeration.ui => bool = "inform"
+@get external alerts: ProfileModeration.ui => array<Cause.cause> = "alerts"
+@get external informs: ProfileModeration.ui => array<Cause.cause> = "informs"
+@get external inform: ProfileModeration.ui => bool = "inform"

@@ -1,4 +1,4 @@
-type pack = RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>
+type pack = RescriptAtproto.StarterPackView.t<ProfileModeration.view>
 type getPackParams = {starterPack: Nullable.t<string>}
 type getPackResult = {starterPack: pack}
 
@@ -10,7 +10,7 @@ external getStarterPack: RescriptAtproto.Client.method<getPackParams, getPackRes
 external until: (
   int,
   float,
-  (Nullable.t<'result>, Bindings.JsPromise.reason) => bool,
+  (Nullable.t<'result>, JsPromise.reason) => bool,
   unit => promise<'result>,
 ) => promise<bool> = "until"
 

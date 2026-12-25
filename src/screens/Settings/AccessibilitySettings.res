@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Toggle = SettingsScreenUi.Toggle
 
@@ -64,7 +64,7 @@ let \"AccessibilitySettingsScreen" = React.component((_props: props) => {
           <Toggle.Item
             name="large_alt_badge"
             label={l(Lingui.msgTag`Display larger alt text badges`)}
-            value={Bindings.JsValue.isTruthy(largeAltBadgeEnabled)}
+            value={JsValue.isTruthy(largeAltBadgeEnabled)}
             onChange={value => setLargeAltBadgeEnabled(value)}
             style={Style.Array([RescriptUi.wFull])}
           >

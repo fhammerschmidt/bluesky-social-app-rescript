@@ -12,14 +12,14 @@ type rawConfig = {
 external getConfig: Client.method<unit, rawConfig> = "getConfig"
 
 let toServiceConfig = (data: rawConfig): serviceConfig => {
-  checkEmailConfirmed: Bindings.JsValue.isTruthy(data.checkEmailConfirmed),
-  topicsEnabled: Bindings.JsValue.isTruthy(data.topicsEnabled),
+  checkEmailConfirmed: JsValue.isTruthy(data.checkEmailConfirmed),
+  topicsEnabled: JsValue.isTruthy(data.topicsEnabled),
   liveNow: data.liveNow->Nullable.toOption->Option.getOr([]),
 }
 
 let useServiceConfigQuery = () => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useFocusStaleQuery({
+  ReactQuery.useFocusStaleQuery({
     refetchOnWindowFocus: true,
     staleTime: HandleQueries.fiveMinutes,
     queryKey: ["service-config"],

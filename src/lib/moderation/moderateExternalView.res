@@ -1,7 +1,7 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 
-type view = Bindings.SdkModeration.externalView
+type view = SdkModeration.externalView
 type prefs = {mutedWords: array<unknown>}
 type options = {texts: array<string>}
 @get external prefs: Profile.options => prefs = "prefs"
@@ -24,8 +24,7 @@ let getRenderedTexts = (view: view) => {
           switch Lex.asMatch(Lex.externalGalleryViewImage, item) {
           | Nullable.Value(image) =>
             switch image.alt {
-            | Nullable.Value(alt) if Bindings.JsValue.isTruthy(alt) =>
-              texts->Array.push(alt)->ignore
+            | Nullable.Value(alt) if JsValue.isTruthy(alt) => texts->Array.push(alt)->ignore
             | _ => ()
             }
           | _ => ()

@@ -161,7 +161,7 @@ let nestedView = value =>
 @get external aspectRatioValue: viewImage => aspectRatio = "aspectRatio"
 
 let aspectRatioIfPositiveHeight = (image: viewImage) =>
-  if Bindings.JsValue.isTruthy(image.aspectRatio) && aspectRatioValue(image).height > 0. {
+  if JsValue.isTruthy(image.aspectRatio) && aspectRatioValue(image).height > 0. {
     Some(aspectRatioValue(image).width / aspectRatioValue(image).height)
   } else {
     None

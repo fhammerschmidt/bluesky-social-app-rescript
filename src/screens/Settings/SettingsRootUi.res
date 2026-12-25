@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 type session = {accounts: array<BadgeUi.account>, currentAccount: Nullable.t<BadgeUi.account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 @get external handle: BadgeUi.account => string = "handle"

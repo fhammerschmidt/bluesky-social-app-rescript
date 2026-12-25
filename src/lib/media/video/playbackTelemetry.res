@@ -24,7 +24,7 @@ let createPlaybackTelemetry = (playback: playback): telemetry => {
   let sawPlaying = ref(false)
   let end = outcome =>
     switch span.contents {
-    | Some(current) if Bindings.JsValue.isTruthy(current) =>
+    | Some(current) if JsValue.isTruthy(current) =>
       SentrySpan.setAttribute(current, "outcome", outcome)
       SentrySpan.end(current)
       span := None
@@ -33,7 +33,7 @@ let createPlaybackTelemetry = (playback: playback): telemetry => {
   {
     activated: opts => {
       switch span.contents {
-      | Some(current) if Bindings.JsValue.isTruthy(current) => ()
+      | Some(current) if JsValue.isTruthy(current) => ()
       | _ =>
         activatedAt := Date.now()
         sawReady := false
@@ -55,25 +55,25 @@ let createPlaybackTelemetry = (playback: playback): telemetry => {
     },
     ready: () =>
       switch span.contents {
-      | Some(current) if Bindings.JsValue.isTruthy(current) && !sawReady.contents =>
+      | Some(current) if JsValue.isTruthy(current) && !sawReady.contents =>
         sawReady := true
         SentrySpan.setAttribute(current, "timeToReadyMs", Date.now() - activatedAt.contents)
       | _ => ()
       },
     playing: () =>
       switch span.contents {
-      | Some(current) if Bindings.JsValue.isTruthy(current) && !sawPlaying.contents =>
+      | Some(current) if JsValue.isTruthy(current) && !sawPlaying.contents =>
         sawPlaying := true
         SentrySpan.setAttribute(current, "timeToFirstPlayMs", Date.now() - activatedAt.contents)
       | _ => ()
       },
     error: error =>
       switch span.contents {
-      | Some(current) if Bindings.JsValue.isTruthy(current) =>
+      | Some(current) if JsValue.isTruthy(current) =>
         SentrySpan.setAttribute(
           current,
           "errorMessage",
-          Bindings.JsValue.toString(error)->String.slice(~start=0, ~end=256),
+          JsValue.toString(error)->String.slice(~start=0, ~end=256),
         )
         end(#error)
       | _ => ()

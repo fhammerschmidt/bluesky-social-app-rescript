@@ -1,8 +1,8 @@
 type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress-error-fallback"]
 
-type errorValue = Bindings.JsPromise.reason
+type errorValue = JsPromise.reason
 
-type asset = Bindings.ExpoImagePicker.asset
+type asset = ExpoImagePicker.asset
 
 type metadata = {
   mimeType: string,
@@ -38,7 +38,7 @@ type event = [
   | #"video:upload:abandoned"
 ]
 
-type options = {asset: asset, signal: Bindings.Abort.signal, metric: 'a. (event, 'a) => unit}
+type options = {asset: asset, signal: Abort.signal, metric: 'a. (event, 'a) => unit}
 
 type telemetry = {
   uploadId: string,

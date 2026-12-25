@@ -1,1 +1,1 @@
-let isEmailMaybeInvalid: (string, Bindings.Tldts.t) => bool
+let isEmailMaybeInvalid: (string, Tldts.t) => bool

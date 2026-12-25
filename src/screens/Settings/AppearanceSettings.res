@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type colorMode = [#light | #system | #dark]
@@ -50,7 +50,7 @@ module AppearanceToggle = {
         <SettingsList.ItemIconComponent icon />
         <SettingsList.ItemTextComponent>{React.string(title)}</SettingsList.ItemTextComponent>
         {switch description {
-        | Some(description) if Bindings.JsValue.isTruthy(description) =>
+        | Some(description) if JsValue.isTruthy(description) =>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.textSm,
@@ -94,7 +94,7 @@ let \"AppearanceSettingsScreen" = React.component((_props: props) => {
   let onChangeDarkTheme = React.useCallback1(value => setDarkTheme(value), [setDarkTheme])
   let onChangeFontFamily = React.useCallback1(value => fonts.setFontFamily(value), [fonts])
   let onChangeFontScale = React.useCallback1(value => fonts.setFontScale(value), [fonts])
-  <Bindings.Reanimated.LayoutConfig skipExiting=true skipEntering=true>
+  <Reanimated.LayoutConfig skipExiting=true skipEntering=true>
     <SettingsScreenUi.Screen testID="preferencesThreadsScreen">
       <SettingsScreenUi.HeaderOuter>
         <SettingsScreenUi.BackButton />
@@ -119,9 +119,9 @@ let \"AppearanceSettingsScreen" = React.component((_props: props) => {
             onChange=onChangeAppearance
           />
           {colorMode != #light
-            ? <Bindings.Reanimated.OptionalTransitionView
-                entering={RescriptUi.nativeAnimation(Bindings.Reanimated.fadeInUp)}
-                exiting={RescriptUi.nativeAnimation(Bindings.Reanimated.fadeOutUp)}
+            ? <Reanimated.OptionalTransitionView
+                entering={RescriptUi.nativeAnimation(Reanimated.fadeInUp)}
+                exiting={RescriptUi.nativeAnimation(Reanimated.fadeOutUp)}
               >
                 <AppearanceToggle
                   title={l(Lingui.msgTag`Dark theme`)}
@@ -133,10 +133,10 @@ let \"AppearanceSettingsScreen" = React.component((_props: props) => {
                   value={darkTheme->Nullable.toOption->Option.getOr(#dim)}
                   onChange=onChangeDarkTheme
                 />
-              </Bindings.Reanimated.OptionalTransitionView>
+              </Reanimated.OptionalTransitionView>
             : React.null}
-          <Bindings.Reanimated.LayoutTransitionView
-            layout={RescriptUi.nativeAnimation(Bindings.Reanimated.linearTransition)}
+          <Reanimated.LayoutTransitionView
+            layout={RescriptUi.nativeAnimation(Reanimated.linearTransition)}
           >
             <SettingsList.DividerComponent />
             <AppearanceToggle
@@ -163,9 +163,9 @@ let \"AppearanceSettingsScreen" = React.component((_props: props) => {
               value=fonts.scale
               onChange=onChangeFontScale
             />
-          </Bindings.Reanimated.LayoutTransitionView>
+          </Reanimated.LayoutTransitionView>
         </SettingsList.ContainerComponent>
       </SettingsScreenUi.Content>
     </SettingsScreenUi.Screen>
-  </Bindings.Reanimated.LayoutConfig>
+  </Reanimated.LayoutConfig>
 })

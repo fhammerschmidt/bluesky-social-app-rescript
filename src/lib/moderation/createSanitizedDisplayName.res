@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 @get external displayName: Profile.view => Nullable.t<string> = "displayName"
 @get external handle: Profile.view => string = "handle"
 

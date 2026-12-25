@@ -1,9 +1,9 @@
-type profile = Bindings.ProfileModeration.view
+type profile = ProfileModeration.view
 
 type referenceListRecord = {
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<Bindings.RichText.facet>>,
+  descriptionFacets: option<array<RichText.facet>>,
   avatar: unit,
   createdAt: string,
   purpose: [#"app.bsky.graph.defs#referencelist"],
@@ -33,7 +33,7 @@ external applyWrites: RescriptAtproto.Client.method<applyWritesParams, unknown> 
 type listProps = {
   name: string,
   description?: string,
-  descriptionFacets?: array<Bindings.RichText.facet>,
+  descriptionFacets?: array<RichText.facet>,
   profiles: array<profile>,
   client: RescriptAtproto.Client.t,
 }
@@ -65,7 +65,7 @@ let createStarterPackList = async (props: listProps) => {
       purpose: #"app.bsky.graph.defs#referencelist",
     },
   )
-  if !Bindings.JsValue.isTruthy(list) {
+  if !JsValue.isTruthy(list) {
     JsError.throwWithMessage("List creation failed")
   }
   let chunks = RescriptAtproto.CommonWeb.chunkArray(profiles, 200)
@@ -76,7 +76,7 @@ let createStarterPackList = async (props: listProps) => {
         repo: RescriptAtproto.Client.assertDid(client),
         writes: profilesChunk->Array.map(profile =>
           createListItem(
-            Bindings.ProfileModeration.did(profile),
+            ProfileModeration.did(profile),
             RescriptAtproto.AtUri.uriStringToString(list.uri),
           )
         ),
@@ -107,10 +107,10 @@ type generateOptions = {
 }
 
 let useGenerateStarterPackMutation = ({onSuccess, onError}: generateOptions) => {
-  let l = Bindings.Lingui.useLingui().translate
+  let l = Lingui.useLingui().translate
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useAsyncSuccessErrorMutation({
+  ReactQuery.useAsyncSuccessErrorMutation({
     mutationFn: async () => {
       let profile = ref(Nullable.undefined)
       let profiles = ref(Nullable.undefined)
@@ -133,8 +133,8 @@ let useGenerateStarterPackMutation = ({onSuccess, onError}: generateOptions) => 
             )
             profiles := Nullable.make(
               actors->Array.filter(actor =>
-                switch Bindings.ProfileModeration.viewer(actor) {
-                | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.following)
+                switch ProfileModeration.viewer(actor) {
+                | Nullable.Value(viewer) => JsValue.isTruthy(viewer.following)
                 | _ => false
                 }
               ),
@@ -144,10 +144,7 @@ let useGenerateStarterPackMutation = ({onSuccess, onError}: generateOptions) => 
       ])
       let (profile, profiles) = switch (profile.contents, profiles.contents) {
       | (Nullable.Value(profile), Value(profiles))
-        if Bindings.JsValue.isTruthy(profile) && Bindings.JsValue.isTruthy(profiles) => (
-          profile,
-          profiles,
-        )
+        if JsValue.isTruthy(profile) && JsValue.isTruthy(profiles) => (profile, profiles)
       | _ => JsError.throwWithMessage("ERROR_DATA")
       }
       if profiles->Array.length < 7 {
@@ -155,8 +152,8 @@ let useGenerateStarterPackMutation = ({onSuccess, onError}: generateOptions) => 
       }
       let displayName = Helpers.enforceLen(
         Nullable.make(
-          switch Bindings.ProfileModeration.displayName(profile) {
-          | Some(name) if Bindings.JsValue.isTruthy(name) =>
+          switch ProfileModeration.displayName(profile) {
+          | Some(name) if JsValue.isTruthy(name) =>
             DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
           | _ =>
             `@${Handles.sanitizeHandle(Bindings.ProfileModeration.handle(profile), None, None)}`
@@ -166,9 +163,7 @@ let useGenerateStarterPackMutation = ({onSuccess, onError}: generateOptions) => 
         Some(true),
         None,
       )
-      let starterPackName = l(
-        Bindings.Lingui.msgTag`${Bindings.Lingui.Text(displayName)}'s Starter Pack`,
-      )
+      let starterPackName = l(Lingui.msgTag`${Bindings.Lingui.Text(displayName)}'s Starter Pack`)
       let list = await createStarterPackList({name: starterPackName, profiles, client: pdsClient})
       await pdsClient->RescriptAtproto.Client.createDefault(
         starterPackSchema,

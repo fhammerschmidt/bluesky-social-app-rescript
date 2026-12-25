@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = AccountDataDialogsUi
 type props = {control: BadgeUi.dialogControl}
 
@@ -12,7 +11,7 @@ let \"ExportCarDialog" = React.component(({control}: props) => {
   let (loading, setLoading): (
     option<[#repo | #chat]>,
     option<[#repo | #chat]> => unit,
-  ) = Bindings.ReactState.useOptionalVariantState(None)
+  ) = ReactState.useOptionalVariantState(None)
   let success = saved => {
     if saved {
       SettingsUtilityUi.showToast(l(Lingui.msgTag`File saved successfully!`))
@@ -26,8 +25,8 @@ let \"ExportCarDialog" = React.component(({control}: props) => {
   }
   let download = React.useCallback3(() =>
     switch currentAccount {
-    | Some(account) if Bindings.JsValue.isTruthy(account) =>
-      Bindings.NativeControl.createAwaitPairGuard(
+    | Some(account) if JsValue.isTruthy(account) =>
+      NativeControl.createAwaitPairGuard(
         () => {
           setLoading(Some(#repo))
           RescriptAtproto.Client.call(pdsClient, Ui.getRepo, {did: account.did})
@@ -41,8 +40,8 @@ let \"ExportCarDialog" = React.component(({control}: props) => {
   , (l, currentAccount, pdsClient))
   let downloadChatData = React.useCallback3(() =>
     switch currentAccount {
-    | Some(account) if Bindings.JsValue.isTruthy(account) =>
-      Bindings.NativeControl.createAwaitPairGuard(
+    | Some(account) if JsValue.isTruthy(account) =>
+      NativeControl.createAwaitPairGuard(
         () => {
           setLoading(Some(#chat))
           RescriptAtproto.Client.callWithoutParams(chatClient, Ui.exportAccountData)
@@ -59,9 +58,9 @@ let \"ExportCarDialog" = React.component(({control}: props) => {
     <Ui.ScrollableInner
       accessibilityDescribedBy="dialog-description"
       accessibilityLabelledBy="dialog-title"
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(500)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(500)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.relative, RescriptUi.wFull])}>
+      <NativeView style={Style.Array([RescriptUi.relative, RescriptUi.wFull])}>
         <RescriptUi.Text
           nativeID="dialog-title"
           style={Style.Array([RescriptUi.mbSm, RescriptUi.text2xl, RescriptUi.fontBold])}
@@ -156,7 +155,7 @@ let \"ExportCarDialog" = React.component(({control}: props) => {
             },
           )}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <ModerationDialogUi.Close />
     </Ui.ScrollableInner>
   </BadgeUi.DialogOuter>

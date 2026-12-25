@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type innerProps = {notificationDeclaration: SettingsActivityUi.declarationData}
@@ -20,7 +20,7 @@ let \"Inner" = React.component(({notificationDeclaration}: innerProps) => {
     onChange={values =>
       mutate({tag: "app.bsky.notification.declaration", allowSubscriptions: values[0]})}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+    <NativeView style={Style.Array([RescriptUi.gapSm])}>
       <SettingsActivityUi.RadioItem
         label={l(Lingui.msgTag`Anyone who follows me`)} name="followers" style=itemStyle
       >
@@ -47,7 +47,7 @@ let \"Inner" = React.component(({notificationDeclaration}: innerProps) => {
           {Lingui.trans(Lingui.msg({context: "enable for", message: "No one"}))}
         </SettingsScreenUi.Toggle.LabelText>
       </SettingsActivityUi.RadioItem>
-    </Bindings.NativeView>
+    </NativeView>
   </SettingsActivityUi.RadioGroup>
 })
 
@@ -87,13 +87,13 @@ let \"ActivityPrivacySettingsScreen" = React.component((_props: props) => {
             )}
           />
         </SettingsList.ItemComponent>
-        <Bindings.NativeView style={Style.Array([SettingsAccountUi.pxXl, SettingsActivityUi.ptMd])}>
+        <NativeView style={Style.Array([SettingsAccountUi.pxXl, SettingsActivityUi.ptMd])}>
           {if isError {
             <SettingsActivityUi.Error kind=#error>
               {Lingui.trans(Lingui.msg({message: "Failed to load preference."}))}
             </SettingsActivityUi.Error>
           } else if isPending {
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.wFull,
                 SettingsActivityUi.pt5xl,
@@ -101,11 +101,11 @@ let \"ActivityPrivacySettingsScreen" = React.component((_props: props) => {
               ])}
             >
               <SettingsActivityUi.Loader size=#xl />
-            </Bindings.NativeView>
+            </NativeView>
           } else {
             <InnerComponent notificationDeclaration=data />
           }}
-        </Bindings.NativeView>
+        </NativeView>
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
   </SettingsScreenUi.Screen>

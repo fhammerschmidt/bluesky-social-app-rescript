@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 module Strings = UseGlobalLabelStrings
 
 type label = {val: string, src: string, uri: string}
@@ -85,11 +84,11 @@ let getLabelStrings = (locale, globals, def: definition) => {
     name: def.identifier,
     description: `Labeled "${def.identifier}"`,
   }
-  if !Bindings.JsValue.isTruthy(def.definedBy) {
+  if !JsValue.isTruthy(def.definedBy) {
     globals->hasKey(def.identifier) ? globals->stringAtKey(def.identifier) : fallback()
   } else {
     switch def.locales->Array.find(strings =>
-      Bindings.LanguageMatch.basicFilter(locale, strings->lang)->Array.length > 0
+      LanguageMatch.basicFilter(locale, strings->lang)->Array.length > 0
     ) {
     | Some(strings) => strings
     | None =>

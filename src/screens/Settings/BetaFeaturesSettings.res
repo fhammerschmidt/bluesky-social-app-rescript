@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module SettingsUi = SettingsScreenUi
 module Header = LayoutHeaderUi
 
@@ -11,15 +10,15 @@ let make = () => {
   let isBetaUser = BetaPreferences.useIsBetaUser()
   let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
   let {mutateAsync: setIsBetaUser} = BetaFeaturesUi.useSetIsBetaUserMutation()
-  let (isPending, setIsPending) = Bindings.ReactState.useBoolState(false)
+  let (isPending, setIsPending) = ReactState.useBoolState(false)
   let feedbackControl = BadgeUi.useDialogControl()
-  let (betaFeatures, setBetaFeatures) = Bindings.ReactState.useLazyArrayState(() =>
+  let (betaFeatures, setBetaFeatures) = ReactState.useLazyArrayState(() =>
     BetaFeaturesUi.getTargetedFeatures(i18n)
   )
   React.useEffect1(() => {
     let cancelled = ref(false)
     BetaFeaturesUi.refresh({strategy: #"prefer-fresh-gates"})
-    ->Bindings.JsPromise.thenDo(_ => {
+    ->JsPromise.thenDo(_ => {
       if !cancelled.contents {
         setBetaFeatures(BetaFeaturesUi.getTargetedFeatures(i18n))
       }
@@ -29,7 +28,7 @@ let make = () => {
   }, [i18n])
   let feedbackFeatureKeys = betaFeatures->Array.map(feature => feature.BetaFeaturesUi.key)
   let onChange = next =>
-    Bindings.NativeControl.createAwaitGuard(
+    NativeControl.createAwaitGuard(
       () => {
         setIsPending(true)
         setIsBetaUser(next)
@@ -48,10 +47,8 @@ let make = () => {
           ax,
           "betaFeatures:toggle",
           dict{
-            "enabled": Bindings.JsValue.toUnknown(next),
-            "betaFeatureKeys": Bindings.JsValue.toUnknown(
-              betaFeatures->Array.map(feature => feature.key),
-            ),
+            "enabled": JsValue.toUnknown(next),
+            "betaFeatureKeys": JsValue.toUnknown(betaFeatures->Array.map(feature => feature.key)),
           },
         )
         setIsPending(false)
@@ -77,7 +74,7 @@ let make = () => {
     PostUi.metric(
       ax,
       "betaFeatures:feedback:open",
-      dict{"betaFeatureKeys": Bindings.JsValue.toUnknown(feedbackFeatureKeys)},
+      dict{"betaFeatureKeys": JsValue.toUnknown(feedbackFeatureKeys)},
     )
     BadgeUi.openDialog(feedbackControl)
   }
@@ -100,7 +97,7 @@ let make = () => {
           onChange={value => onChange(value)->ignore}
         >
           <SettingsList.ItemComponent>
-            <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+            <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
               <SettingsList.ItemTextComponent style={Style.Array([RescriptUi.fontSemiBold])}>
                 {Lingui.trans(Lingui.msgTag`Enable beta features`)}
               </SettingsList.ItemTextComponent>
@@ -115,11 +112,11 @@ let make = () => {
                   Lingui.msgTag`Get early access to experimental features we’re testing.`,
                 )}
               </RescriptUi.Text>
-            </Bindings.NativeView>
+            </NativeView>
             <SettingsUi.Toggle.Platform />
           </SettingsList.ItemComponent>
         </SettingsUi.Toggle.Item>
-        <Bindings.NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.gapMd])}>
+        <NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.gapMd])}>
           <SettingsUi.Info kind=#info>
             {React.string(
               BetaFeaturesUi.isWeb
@@ -151,15 +148,15 @@ let make = () => {
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Share feedback`)}</BadgeUi.ButtonText>
           </BetaFeaturesUi.Button>
           {if betaFeatures->Array.length < 1 {
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapXs, RescriptUi.py5xl])}
             >
               {React.jsx(
                 SvgIconBeaker.\"Beaker_Stroke2_Corner2_Rounded",
                 dict{
-                  "size": Bindings.JsValue.toUnknown("4xl"),
-                  "fill": Bindings.JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
-                  "style": Bindings.JsValue.toUnknown([RescriptUi.mbMd]),
+                  "size": JsValue.toUnknown("4xl"),
+                  "fill": JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
+                  "style": JsValue.toUnknown([RescriptUi.mbMd]),
                 },
               )}
               <RescriptUi.Text
@@ -177,16 +174,16 @@ let make = () => {
               >
                 {Lingui.trans(Lingui.msgTag`Check back later!`)}
               </RescriptUi.Text>
-            </Bindings.NativeView>
+            </NativeView>
           } else {
             <>
               <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
                 {Lingui.trans(Lingui.msgTag`Current beta features`)}
               </RescriptUi.Text>
-              <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+              <NativeView style={Style.Array([RescriptUi.gapSm])}>
                 {betaFeatures
                 ->Array.map(feature =>
-                  <Bindings.NativeView
+                  <NativeView
                     key={feature.key}
                     style={Style.Array([
                       RescriptUi.pMd,
@@ -214,15 +211,15 @@ let make = () => {
                     >
                       {feature.description
                       ->Option.map(React.string)
-                      ->Option.getOr(Bindings.ReactElements.undefined)}
+                      ->Option.getOr(ReactElements.undefined)}
                     </RescriptUi.Text>
-                  </Bindings.NativeView>
+                  </NativeView>
                 )
                 ->React.array}
-              </Bindings.NativeView>
+              </NativeView>
             </>
           }}
-        </Bindings.NativeView>
+        </NativeView>
       </SettingsList.ContainerComponent>
     </SettingsUi.Content>
     <BetaFeaturesFeedbackDialog control=feedbackControl betaFeatures />

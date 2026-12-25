@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 type interests = {tags: Nullable.t<array<string>>}
 type preferences = {interests: interests}
 type query = {data: Nullable.t<preferences>}
@@ -69,16 +69,16 @@ external fromFields: dict<unknown> => preferences = "%identity"
 
 let patch = (old, tags, updatedAt) =>
   switch old {
-  | Nullable.Value(old) if Bindings.JsValue.isTruthy(old) =>
+  | Nullable.Value(old) if JsValue.isTruthy(old) =>
     Nullable.make(
       fromFields(
         dict{
           ...fields(old),
-          "interests": Bindings.JsValue.toUnknown(
+          "interests": JsValue.toUnknown(
             dict{
               ...interestFields(old.interests),
-              "tags": Bindings.JsValue.toUnknown(tags),
-              "updatedAt": Bindings.JsValue.toUnknown(updatedAt),
+              "tags": JsValue.toUnknown(tags),
+              "updatedAt": JsValue.toUnknown(updatedAt),
             },
           ),
         },

@@ -38,8 +38,8 @@ module Loader = {
 
 module Avatar = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
     disabledPreview: bool,
   }
 
