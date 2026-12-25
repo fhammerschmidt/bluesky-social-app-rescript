@@ -441,3 +441,73 @@ external withSpring: (float, springConfig) => float = "withSpring"
 
 @module("react-native-reanimated")
 external withTimingFinished: (float, timingConfig, option<bool> => unit) => float = "withTiming"
+
+// These are the existing RN native ScrollView methods, including the callable
+// ref object used by React's ref merge. Preserve the underlying native pointer.
+type scrollResponder
+type zoomRect = {x: float, y: float, width: float, height: float, animated: bool}
+type zoomScrollEvent = {zoomScale: Nullable.t<float>}
+
+type zoomScrollHandlers = {
+  onScroll: zoomScrollEvent => unit,
+  onBeginDrag: unit => unit,
+  onEndDrag: unit => unit,
+}
+
+@module("react-native-reanimated")
+external useAnimatedScrollCallback: unit => ReactRef.callback<scrollView> = "useAnimatedRef"
+
+@get @return(nullable)
+external scrollCallbackCurrent: ReactRef.callback<scrollView> => option<scrollView> = "current"
+
+@send @return(nullable)
+external getScrollResponder: scrollView => option<scrollResponder> = "getScrollResponder"
+
+@send external scrollResponderZoomTo: (scrollResponder, zoomRect) => unit = "scrollResponderZoomTo"
+
+@module("react-native-reanimated")
+external useAnimatedZoomScrollHandler: zoomScrollHandlers => scrollHandler =
+  "useAnimatedScrollHandler"
+
+module ZoomScrollView = {
+  type animatedProps = {bounces: bool}
+
+  type props = {
+    ref: ReactRef.callback<scrollView>,
+    pinchGestureEnabled: bool,
+    showsHorizontalScrollIndicator: bool,
+    showsVerticalScrollIndicator: bool,
+    maximumZoomScale: float,
+    onScroll: scrollHandler,
+    style: NativeStyle.t,
+    animatedProps: animatedProps,
+    centerContent: bool,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "ScrollView"
+}
+
+module HardwareRefView = {
+  type props = {
+    ref: animatedRef,
+    style: NativeStyle.t,
+    renderToHardwareTextureAndroid: bool,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+@module("react-native-worklets")
+external scheduleOnRN1: ('a => unit, 'a) => unit = "scheduleOnRN"
+
+@module("react-native-reanimated")
+external springDefaults: dict<unknown> = "Reanimated3DefaultSpringConfig"
+
+type springAnimatableFn<'a> = ('a, dict<unknown>) => 'a
+
+@module("react-native-reanimated")
+external withSpringAnimatableValue: springAnimatableFn<'a> = "withSpring"

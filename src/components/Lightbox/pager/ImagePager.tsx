@@ -52,7 +52,7 @@ import {
   type LightboxTransforms,
   type Transform,
 } from '../types'
-import ImageItem from './ImageItem/ImageItem'
+import {make as ImageItem} from './ImageItem/ImageItem'
 
 type Rect = {x: number; y: number; width: number; height: number}
 /**
