@@ -54,7 +54,6 @@
     "libphonenumber-js": "1.13.1",
     "lodash.debounce": "4.0.8",
     "nanoid": "5.1.11",
-    "react-keyed-flatten-children": "5.1.2",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "3.5.1",
     "react-native-keyboard-controller": "1.25.0",

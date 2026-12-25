@@ -1036,9 +1036,6 @@ importers:
       nanoid:
         specifier: 5.1.11
         version: 5.1.11
-      react-keyed-flatten-children:
-        specifier: 5.1.2
-        version: 5.1.2(react-is@19.2.6)(react@19.3.0)
       react-native:
         specifier: 0.88.1
         version: 0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
