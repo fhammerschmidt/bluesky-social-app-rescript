@@ -26,16 +26,11 @@ type getContactsProps = {
   onCancel: unit => unit,
 }
 
-module ViewMatches = {
-  type props = {
-    state: ContactsFlowState.state,
-    dispatch: ContactsFlowState.action => unit,
-    context: context,
-    onNext: unit => unit,
-  }
-
-  @module("#/components/contacts/screens/ViewMatches")
-  external make: React.component<props> = "ViewMatches"
+type viewMatchesProps = {
+  state: ContactsFlowState.state,
+  dispatch: ContactsFlowState.action => unit,
+  context: context,
+  onNext: unit => unit,
 }
 
 type nux = {completed: bool}

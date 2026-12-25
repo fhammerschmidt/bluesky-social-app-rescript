@@ -44,7 +44,7 @@ module Button = {
 
   type props<'result> = {
     label: string,
-    color: [#primary | #secondary | #negative_subtle | #secondary_inverted],
+    color: [#primary | #secondary | #negative_subtle | #secondary_inverted | #primary_subtle],
     size?: [#small | #large],
     variant?: [#ghost],
     style?: Style.t,

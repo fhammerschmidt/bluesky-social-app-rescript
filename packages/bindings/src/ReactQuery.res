@@ -549,3 +549,16 @@ external useLifecycleMutation: lifecycleMutationOptions<
   'result,
   'success,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+type variableLifecycleOptions<'variables, 'result> = {
+  onMutate: 'variables => unit,
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useVariableLifecycleMutation: variableLifecycleOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
