@@ -68,9 +68,10 @@ jest.mock('#/components/moderation/ContentHider', () => {
     React.createElement(React.Fragment, null, children)
   return {ContentHider, make: ContentHider}
 })
-jest.mock('#/components/moderation/PostAlerts', () => ({
-  PostAlerts: () => null,
-}))
+jest.mock('#/components/moderation/PostAlerts', () => {
+  const PostAlerts = () => null
+  return {PostAlerts, make: PostAlerts}
+})
 
 beforeEach(() => {
   mockStatus = undefined

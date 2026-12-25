@@ -52,3 +52,5 @@ module BasicProfile: {
       dict{...fields(profile), "$type": JsValue.toUnknown("app.bsky.actor.defs#profileViewBasic")},
     )
 }
+
+@get external postLabels: RescriptAtproto.PostView.t => Nullable.t<array<label>> = "labels"

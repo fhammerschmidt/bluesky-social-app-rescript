@@ -60,9 +60,10 @@ jest.mock('#/components/Typography', () => ({
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
 jest.mock('#/components/Button', () => ({ButtonText: () => null}))
 jest.mock('#/components/Link', () => ({Link: () => null}))
-jest.mock('#/components/moderation/PostAlerts', () => ({
-  PostAlerts: () => null,
-}))
+jest.mock('#/components/moderation/PostAlerts', () => {
+  const PostAlerts = () => null
+  return {PostAlerts, make: PostAlerts}
+})
 jest.mock('#/components/moderation/ContentHider', () => {
   const {Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
