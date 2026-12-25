@@ -86,7 +86,10 @@ jest.mock('#/view/com/util/MainScrollProvider', () => ({
 }))
 // These are direct imports of the not-yet-mounted ready component.
 jest.mock('#/view/com/feeds/FeedPage', () => ({FeedPage: jest.fn()}))
-jest.mock('#/view/com/home/HomeHeader', () => ({HomeHeader: jest.fn()}))
+jest.mock('#/view/com/home/HomeHeader', () => {
+  const component = jest.fn()
+  return {HomeHeader: component, make: component}
+})
 jest.mock('#/view/com/pager/Pager', () => ({Pager: jest.fn()}))
 jest.mock('#/view/com/posts/CustomFeedEmptyState', () => ({
   CustomFeedEmptyState: jest.fn(),

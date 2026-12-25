@@ -57,6 +57,11 @@ module Slot = {
 }
 
 module Center = {
-  type props = {style?: Bindings.NativeStyle.t, children: React.element}
+  type props = {
+    style?: Bindings.NativeStyle.t,
+    onLayout?: Bindings.NativeEvents.layoutEvent => unit,
+    children: React.element,
+  }
+
   @module("#/components/Layout") external make: React.component<props> = "Center"
 }
