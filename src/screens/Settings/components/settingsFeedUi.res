@@ -57,16 +57,6 @@ module ThreadRadioItem = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
 }
 
-type embedPreference = [#show | #hide]
-
-@module("#/state/preferences")
-external useExternalEmbedsPrefs: unit => Nullable.t<dict<embedPreference>> =
-  "useExternalEmbedsPrefs"
-
-@module("#/state/preferences")
-external useSetExternalEmbedPref: unit => (EmbedPlayer.source, embedPreference) => unit =
-  "useSetExternalEmbedPref"
-
 // The known labels object is defined in EmbedPlayer; Object.entries maintains insertion order.
 @val @scope("Object")
 external labelEntries: EmbedPlayer.labels => array<(EmbedPlayer.source, string)> = "entries"

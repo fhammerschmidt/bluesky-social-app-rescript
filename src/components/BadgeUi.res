@@ -36,6 +36,8 @@ module DialogButton = {
     onPress: unit => unit,
     color: [#primary | #secondary],
     size: [#large],
+    variant?: [#ghost],
+    onAccessibilityEscape?: unit => unit,
     children: React.element,
   }
 

@@ -338,3 +338,24 @@ module VideoBackground = {
 
   @module("expo-image") external make: React.component<props> = "ImageBackground"
 }
+
+module Animated = {
+  type handle
+  type source = {uri: option<string>}
+
+  type props = {
+    source: source,
+    style: NativeStyle.t,
+    ref: React.ref<Nullable.t<handle>>,
+    autoplay: bool,
+    contentFit: [#contain],
+    accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    cachePolicy: [#disk | #"memory-disk"],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+  @send external startAnimating: handle => promise<unit> = "startAnimating"
+  @send external stopAnimating: handle => promise<unit> = "stopAnimating"
+}

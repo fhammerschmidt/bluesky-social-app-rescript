@@ -53,7 +53,7 @@ type labels = {
 }
 
 type dimensions = {height: float, width: float}
-type videoSource = {src: string, @as("type") format: string}
+type videoSource = Bindings.ExpoBlueskyGifView.source
 
 type params = {
   @as("type") type_: playerType,

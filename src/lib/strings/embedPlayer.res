@@ -131,7 +131,7 @@ let externalEmbedLabels: labels = {
 let exemptExternalEmbedSources: Set.t<source> = Set.fromArray([#tenor, #klipy])
 
 type dimensions = {height: float, width: float}
-type videoSource = {src: string, @as("type") format: string}
+type videoSource = Bindings.ExpoBlueskyGifView.source
 
 type params = {
   @as("type") type_: playerType,
@@ -162,7 +162,7 @@ type aspectInput = {@as("type") type_: playerType, hasThumb: bool, width: float}
 type aspect = {aspectRatio?: float, height?: float}
 
 let gifVideoSources = (encoding: gifEncoding) => {
-  let sources = []
+  let sources: array<videoSource> = []
   switch encoding.webm {
   | Some(src) if JsValue.isTruthy(src) => sources->Array.push({src, format: "video/webm"})
   | _ => ()

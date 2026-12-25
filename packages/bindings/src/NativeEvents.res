@@ -32,3 +32,6 @@ type accessibilityAction = {name: [#activate], label: string}
 
 type contentOffset = {x: float, y: float}
 type scrollEvent = {nativeEvent: {contentOffset: contentOffset}}
+
+type gestureResponderEvent
+@send external preventGestureDefault: gestureResponderEvent => unit = "preventDefault"

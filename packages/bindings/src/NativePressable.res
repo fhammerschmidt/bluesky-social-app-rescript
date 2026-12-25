@@ -307,3 +307,16 @@ module LabelAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module GestureButton = {
+  type props = {
+    style: NativeStyle.t,
+    onPress: NativeEvents.gestureResponderEvent => unit,
+    accessibilityRole: [#button],
+    accessibilityHint: string,
+    accessibilityLabel: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
