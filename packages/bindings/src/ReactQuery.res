@@ -353,6 +353,10 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
 
 @get external isLoadingObserved: observedQueryResult<'result> => bool = "isLoading"
+@get external observedError: observedQueryResult<'result> => Nullable.t<unknown> = "error"
+@get external observedDataNullable: observedQueryResult<'result> => Nullable.t<'result> = "data"
+@get external observedRefetch: observedQueryResult<'result> => unit => promise<unknown> = "refetch"
+@get external isRefetchingObserved: observedQueryResult<'result> => bool = "isRefetching"
 
 // Initial cache data and selected observations preserve the original query
 // options object's field shape. TanStack queryOptions is an identity helper.
