@@ -41,6 +41,9 @@ type count = {length: float}
 @send external indexOfNullable: (array<'a>, Nullable.t<'a>) => int = "indexOf"
 @send external filter: (array<'a>, 'a => bool) => array<'a> = "filter"
 @send external join: (array<string>, string) => string = "join"
+// Native find returns the original raw value, without option boxing or normalization.
+@send external findRaw: (array<'a>, 'a => bool) => Nullable.t<'a> = "find"
+
 @send external some: (array<'a>, 'a => bool) => bool = "some"
 
 @val @scope("Array")
