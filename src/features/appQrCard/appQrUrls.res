@@ -18,15 +18,14 @@ let getAppQrContext = (routeName, params: Nullable.t<params>) =>
     let rkey = params.rkey
     switch name {
     | Value(name) if name->Type.typeof == #string && name != "" =>
-      if routeName == "PostThread" {
+      switch routeName {
+      | "PostThread" =>
         switch rkey {
         | Value(rkey) if rkey->Type.typeof == #string && rkey != "" => Null.make(Post({name, rkey}))
         | _ => Null.null
         }
-      } else if routeName == "Profile" {
-        Null.make(Profile({name: name}))
-      } else {
-        Null.null
+      | "Profile" => Null.make(Profile({name: name}))
+      | _ => Null.null
       }
     | _ => Null.null
     }

@@ -31,6 +31,10 @@ Prefer using the latest features available for each of these libraries (exact ve
 - Use descriptive local names when they carry domain meaning, such as `theme`
   for `RescriptUi.useTheme()` instead of `t`. Reserve `t` for the conventional
   primary module type; short loop indices and mathematical variables are fine.
+- Prefer exhaustive switch expressions over long if/else-if chains that
+  discriminate the same value or mutually exclusive domain states. Keep ordered
+  heterogeneous predicates as conditionals when switching would change
+  evaluation, short-circuiting, or getter semantics.
 - In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
   to guide inference; omit repeated module qualification on subsequent branches
   when the inferred type is unambiguous.

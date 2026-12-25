@@ -3,6 +3,16 @@ module Lingui = Bindings.Lingui
 module Prompt = DraftUi.Prompt
 type status = [#good | #warning | #atRisk]
 
+type accountPhase =
+  | TakenDown
+  | Suspended
+  | RiskWithEnforcement
+  | RiskWithEnforcementAndStrikes
+  | RiskUnconfirmed
+  | GoodStanding
+  | ActiveStrikes
+  | ModerationActions
+
 type props = {
   status: status,
   enforcement?: AccountData.accountEnforcement,
@@ -14,7 +24,7 @@ type props = {
 let \"AccountStatus" = React.component((
   {status, ?enforcement, ?hasActiveStrikes, ?autoOpen, ?onAutoOpen}: props,
 ) => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let {i18n, translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
   let markSeen = ModerationInboxQueries.useUpdateModerationInboxSeenMutation(Some({silent: true}))
@@ -55,10 +65,10 @@ let \"AccountStatus" = React.component((
     ? SvgIconCircle.\"CircleCheck_Stroke2_Corner0_Rounded"
     : SvgIconCircle.\"CircleInfo_Stroke2_Corner0_Rounded"
   let iconColor = isSerious
-    ? RescriptUi.negative500(t.palette)
+    ? RescriptUi.negative500(theme.palette)
     : isGood
-    ? RescriptUi.positive500(t.palette)
-    : RescriptUi.yellow(t.palette)
+    ? RescriptUi.positive500(theme.palette)
+    : RescriptUi.yellow(theme.palette)
   let renderIcon = size =>
     React.jsx(
       icon,
@@ -67,51 +77,57 @@ let \"AccountStatus" = React.component((
         "style": Bindings.JsValue.toUnknown(dict{"color": Bindings.JsValue.toUnknown(iconColor)}),
       },
     )
-  let title = if isTakenDown {
-    l(Lingui.msgTag`Your account has been suspended`)
-  } else if isSuspended {
-    l(Lingui.msgTag`Your account is temporarily suspended`)
-  } else if status == #atRisk && Bindings.JsValue.isTruthy(enforcement) {
+  let phase = switch (isTakenDown, isSuspended, status, hasActiveStrikes) {
+  | (true, _, _, _) => TakenDown
+  | (_, true, _, _) => Suspended
+  | (_, _, #atRisk, hasActiveStrikes) if Bindings.JsValue.isTruthy(enforcement) =>
+    hasActiveStrikes ? RiskWithEnforcementAndStrikes : RiskWithEnforcement
+  | (_, _, #atRisk, _) => RiskUnconfirmed
+  | (_, _, #good, _) => GoodStanding
+  | (_, _, _, true) => ActiveStrikes
+  | _ => ModerationActions
+  }
+  let title = switch phase {
+  | TakenDown => l(Lingui.msgTag`Your account has been suspended`)
+  | Suspended => l(Lingui.msgTag`Your account is temporarily suspended`)
+  | RiskWithEnforcement | RiskWithEnforcementAndStrikes =>
     l(Lingui.msgTag`Your account is at risk of permanent suspension`)
-  } else if status == #atRisk {
-    l(Lingui.msgTag`Your account may be suspended or at risk of suspension`)
-  } else if isGood {
-    l(Lingui.msgTag`Your account is in good standing`)
-  } else if hasActiveStrikes {
-    l(Lingui.msgTag`Your account has strikes against it`)
-  } else {
-    l(Lingui.msgTag`Your account has moderation actions`)
+  | RiskUnconfirmed => l(Lingui.msgTag`Your account may be suspended or at risk of suspension`)
+  | GoodStanding => l(Lingui.msgTag`Your account is in good standing`)
+  | ActiveStrikes => l(Lingui.msgTag`Your account has strikes against it`)
+  | ModerationActions => l(Lingui.msgTag`Your account has moderation actions`)
   }
   let description = Lingui.trans(
-    if isTakenDown {
+    switch phase {
+    | TakenDown =>
       Lingui.msg({
         message: "Your account is suspended on Bluesky. See your notices for details and available appeal options.",
       })
-    } else if isSuspended {
+    | Suspended =>
       Lingui.msg({
         message: "Your account is temporarily suspended on Bluesky. See your notices for details and available appeal options.",
       })
-    } else if status == #atRisk && Bindings.JsValue.isTruthy(enforcement) && hasActiveStrikes {
+    | RiskWithEnforcementAndStrikes =>
       Lingui.msg({
         message: "We’ve taken action on your account for violating our Community Guidelines. Your record now carries enough strikes that another violation could lead to permanent suspension.",
       })
-    } else if status == #atRisk && Bindings.JsValue.isTruthy(enforcement) {
+    | RiskWithEnforcement =>
       Lingui.msg({
         message: "Further violations of our Community Guidelines could lead to permanent suspension.",
       })
-    } else if status == #atRisk {
+    | RiskUnconfirmed =>
       Lingui.msg({
         message: "Your account may already be suspended or at risk of suspension. See your notices for details.",
       })
-    } else if isGood {
+    | GoodStanding =>
       Lingui.msg({
         message: "There are no restrictions on your account. Repeated or serious violations of our Community Guidelines will lead to suspension.",
       })
-    } else if hasActiveStrikes {
+    | ActiveStrikes =>
       Lingui.msg({
         message: "We’ve taken action on your account for violating our Community Guidelines, and strikes have been added to your record. More violations will lead to stronger enforcement, including suspension.",
       })
-    } else {
+    | ModerationActions =>
       Lingui.msg({message: "We’ve taken action on your account. See your notices for details."})
     },
   )
@@ -158,7 +174,7 @@ let \"AccountStatus" = React.component((
         RescriptUi.justifyBetween,
         RescriptUi.gapSm,
         RescriptUi.borderB,
-        Style.Object(t.atoms.border_contrast_low),
+        Style.Object(theme.atoms.border_contrast_low),
       ])}
     >
       {renderIcon("md")}
@@ -171,7 +187,7 @@ let \"AccountStatus" = React.component((
         SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
         dict{
           "size": Bindings.JsValue.toUnknown("md"),
-          "style": Bindings.JsValue.toUnknown([t.atoms.text_contrast_medium]),
+          "style": Bindings.JsValue.toUnknown([theme.atoms.text_contrast_medium]),
         },
       )}
     </Bindings.NativePressable>

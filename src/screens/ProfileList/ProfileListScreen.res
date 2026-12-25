@@ -59,10 +59,10 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
     }
   }, (isCurateList, queryClient, list))
   let onCurrentPageSelected = React.useCallback1(index =>
-    if index == 0 {
-      scrollSectionToTop(feedSectionRef)
-    } else if index == 1 {
-      scrollSectionToTop(aboutSectionRef)
+    switch index {
+    | 0 => scrollSectionToTop(feedSectionRef)
+    | 1 => scrollSectionToTop(aboutSectionRef)
+    | _ => ()
     }
   , [feedSectionRef])
   let renderHeader = React.useCallback3(
