@@ -19,7 +19,7 @@ type client
 @module("#/state/session") external usePdsClient: unit => client = "usePdsClient"
 @module("#/state/session") external useAppviewClient: unit => client = "useAppviewClient"
 
-@module("#/screens/Onboarding/util")
+@module("#/screens/Onboarding/onboardingFollow")
 external bulkWriteFollows: (client, client, array<string>) => promise<Map.t<string, string>> =
   "bulkWriteFollows"
 

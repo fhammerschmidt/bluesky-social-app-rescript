@@ -468,3 +468,16 @@ module TestChildrenView = {
   type props = {testID: option<string>, style: NativeStyle.t, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// A layout callback used only to trigger visibility measurement; callers do
+// not consume the native layout event.
+module VisibilityLayout = {
+  type props = {
+    ref: React.ref<Nullable.t<node>>,
+    onLayout: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

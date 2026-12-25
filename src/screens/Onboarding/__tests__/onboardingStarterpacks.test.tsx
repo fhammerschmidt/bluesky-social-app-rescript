@@ -102,17 +102,14 @@ jest.mock('#/components/Loader', () => ({
   Loader: () => <MockView testID="loader" />,
 }))
 jest.mock(
-  '#/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard',
-  () => ({
-    StarterPackCard: (props: {
-      view: unknown
-      recId?: string
-      position: number
-    }) => {
+  '#/screens/Onboarding/StepSuggestedStarterpacks/OnboardingStarterPackCard',
+  () => {
+    const make = (props: {view: unknown; recId?: string; position: number}) => {
       mockCard(props)
       return <MockView testID={`pack-${props.position}`} />
-    },
-  }),
+    }
+    return {StarterPackCard: make, make}
+  },
 )
 jest.mock('#/components/icons/nano', () => ({
   withNanoGlyph: (Icon: unknown) => Icon,

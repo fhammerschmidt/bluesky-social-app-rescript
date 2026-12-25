@@ -10,7 +10,7 @@ external dismissMatchMethod: Client.method<dismissInput, unit> = "dismissMatch"
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external removeDataMethod: Client.method<dict<unknown>, unit> = "removeData"
 
-@module("#/screens/Onboarding/util")
+@module("#/screens/Onboarding/onboardingFollow")
 external bulkWriteFollows: (Client.t, Client.t, array<string>) => promise<Map.t<string, string>> =
   "bulkWriteFollows"
 

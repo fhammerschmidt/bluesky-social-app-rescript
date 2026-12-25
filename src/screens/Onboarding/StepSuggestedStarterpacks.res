@@ -9,13 +9,6 @@ module Profile = Bindings.ProfileModeration
 module Loader = AddMembersFlowUi.Loader
 module ButtonText = BadgeUi.ButtonText
 
-module Card = {
-  type props = {view: Pack.t<Profile.view>, recId: option<string>, position: int}
-
-  @module("#/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard")
-  external make: React.component<props> = "StarterPackCard"
-}
-
 type packs = {starterPacks: array<Pack.t<Profile.view>>, recId: option<string>}
 type queryOptions = {enabled: bool, overrideInterests: array<string>}
 
@@ -106,7 +99,7 @@ let make = React.component((_props: props) => {
             React.array(
               data.starterPacks->Array.mapWithIndex((starterPack, position) =>
                 <View style={Style.Array([Ui.pbLg])} key={Pack.uri(starterPack)}>
-                  <Card view=starterPack recId=data.recId position />
+                  <OnboardingStarterPackCard view=starterPack recId=data.recId position />
                 </View>
               ),
             )

@@ -328,7 +328,9 @@ jest.mock('#/state/shell/progress-guide', () => ({
 jest.mock('#/view/com/profile/ProfileSubpageHeader', () => ({
   ProfileSubpageHeader: () => null,
 }))
-jest.mock('#/screens/Onboarding/util', () => ({bulkWriteFollows: jest.fn()}))
+jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
+  bulkWriteFollows: jest.fn(),
+}))
 jest.mock('#/components/dialogs/lists/CreateListFromStarterPackDialog', () => ({
   CreateListFromStarterPackDialog: () => null,
 }))

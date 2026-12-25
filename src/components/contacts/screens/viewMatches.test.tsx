@@ -54,7 +54,7 @@ jest.mock('#/lib/async/wait', () => ({
     return promise
   },
 }))
-jest.mock('#/screens/Onboarding/util', () => ({
+jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
   bulkWriteFollows: (pds: unknown, app: unknown, dids: string[]) => {
     mockEvents.push(['bulk', pds === mockPds, app === mockAppview, dids])
     if (mockFailure) return mockReject(mockFailure)

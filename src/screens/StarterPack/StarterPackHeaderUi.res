@@ -16,7 +16,7 @@ external useProgressGuideControls: unit => progressControls = "useProgressGuideC
 
 type packReference = {uri: string, cid: string}
 
-@module("#/screens/Onboarding/util")
+@module("#/screens/Onboarding/onboardingFollow")
 external bulkWriteFollows: (
   RescriptAtproto.Client.t,
   RescriptAtproto.Client.t,

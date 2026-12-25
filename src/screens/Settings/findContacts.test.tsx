@@ -125,7 +125,7 @@ jest.mock('#/state/cache/profile-shadow', () => ({
   updateProfileShadow: (_client: unknown, did: string, update: unknown) =>
     mockEvents.push(['shadow', did, update]),
 }))
-jest.mock('#/screens/Onboarding/util', () => ({
+jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
   bulkWriteFollows: (pds: unknown, appview: unknown, dids: string[]) => {
     mockEvents.push(['bulk', pds === mockPds, appview === mockClient, dids])
     return Promise.resolve(new Map([['did:plc:one', 'synthetic-uri']]))
