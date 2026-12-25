@@ -2,12 +2,16 @@ module Style = Bindings.NativeStyle
 module Profile = Bindings.ProfileModeration
 module Lex = LexiconBindings
 
-type externalEmbed = {data: unknown, @as("external") external_: PublicationUtils.externalLink}
+type externalEmbed = Post.externalView
+@get external dataValue: externalEmbed => unknown = "data"
+@get external externalLinkValue: externalEmbed => PublicationUtils.externalLink = "external"
 
 let usable = (schema, data) =>
   Lex.isType(schema, data) ? Lex.asMatch(schema, data) : Nullable.undefined
 
-let getAtmospherePostEmbedContent = ({data, external_}: externalEmbed) => {
+let getAtmospherePostEmbedContent = (input: externalEmbed) => {
+  let data = dataValue(input)
+  let external_ = externalLinkValue(input)
   switch usable(AtmosphereContent.articleSchema, data) {
   | Nullable.Value(view) =>
     Some(AtmosphereContent.PostArticle({view: PublicationUtils.withPostLinkThumb(view, external_)}))

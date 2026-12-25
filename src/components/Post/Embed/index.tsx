@@ -2,18 +2,12 @@ import {useCallback, useMemo} from 'react'
 import {View} from 'react-native'
 import {type $Typed} from '@atproto/lex'
 import {AtUri} from '@atproto/syntax'
-import {
-  mergeModUIResults,
-  moderatePost,
-  moderateViewExternal,
-} from '@bsky/sdk/moderation'
+import {moderatePost} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {getEmbedCreator} from '#/lib/atCardCreator'
 import {makeProfileLink} from '#/lib/routes/links'
-import {getChatInviteCodeFromUrl} from '#/lib/strings/urlHelpers'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {unstableCacheProfileView} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
@@ -25,24 +19,15 @@ import {
   useHasThreadItemPostNumber,
 } from '#/screens/PostThread/components/ThreadItemPostNumber'
 import {atoms as a, useTheme} from '#/alf'
-import {
-  AtmospherePostEmbed,
-  getAtmospherePostEmbedContent,
-} from '#/components/atmosphere/AtmospherePostEmbed'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {GalleryBleed} from '#/components/images/Gallery/ImageGallery'
 import {ContentHider} from '#/components/moderation/ContentHider'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
-import {AtCard} from '#/components/Post/Embed/AtCard/AtCard'
-import {getAtCardProvider} from '#/components/Post/Embed/AtCard/atCardProviders'
-import {StandardSiteEmbed} from '#/components/Post/Embed/StandardSiteEmbed/StandardSiteEmbed'
-import {isStandardSiteEmbed} from '#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils'
 import {RichText} from '#/components/RichText'
 import {Embed as StarterPackCard} from '#/components/StarterPack/StarterPackCard'
 import {SubtleHover} from '#/components/SubtleHover'
 import {Text} from '#/components/Typography'
-import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {
@@ -50,14 +35,11 @@ import {
   type EmbedType,
   parseEmbed,
 } from '#/types/bsky/post'
-import {ChatInviteEmbed} from './ChatInviteEmbed'
-import {ExternalEmbed} from './ExternalEmbed/PostExternalEmbed'
 import {ModeratedFeedEmbed} from './FeedEmbed'
-import {ImageEmbed} from './ImageEmbed'
 import {ModeratedListEmbed} from './ListEmbed'
+import {MediaEmbed} from './PostMediaEmbed'
 import {PostPlaceholder as PostPlaceholderText} from './PostPlaceholder'
 import {type CommonProps, type EmbedProps, PostEmbedViewContext} from './types'
-import {VideoEmbed} from './VideoEmbed/VideoEmbed'
 
 export {PostEmbedViewContext} from './types'
 
@@ -97,132 +79,6 @@ export function Embed({embed: rawEmbed, ...rest}: EmbedProps) {
       return null
     }
   }
-}
-
-function MediaEmbed({
-  embed,
-  ...rest
-}: CommonProps & {
-  embed: TEmbed
-}) {
-  const ax = useAnalytics()
-  switch (embed.type) {
-    case 'images':
-    case 'gallery': {
-      return (
-        <ContentHider
-          modui={rest.moderation?.ui('contentMedia')}
-          activeStyle={[a.mt_sm]}>
-          <ImageEmbed embed={embed} {...rest} />
-        </ContentHider>
-      )
-    }
-    case 'link': {
-      if (ax.features.enabled(ax.features.AtmosphereScreenEnable)) {
-        const content = getAtmospherePostEmbedContent(embed.view)
-        if (content) {
-          return (
-            <AtmospherePostEmbed
-              {...rest}
-              content={content}
-              external={embed.view.external}
-            />
-          )
-        }
-      }
-      const atProvider = getAtCardProvider(embed.view.external.uri)
-      if (atProvider || isStandardSiteEmbed(embed.view.external)) {
-        return (
-          <ExternalCardEmbed
-            embed={embed}
-            Card={atProvider ? AtCard : StandardSiteEmbed}
-            {...rest}
-          />
-        )
-      }
-      const chatInviteCode = getChatInviteCodeFromUrl(embed.view.external.uri)
-      if (chatInviteCode) {
-        return (
-          <ContentHider
-            modui={rest.moderation?.ui('contentMedia')}
-            activeStyle={[a.mt_sm]}>
-            <ChatInviteEmbed
-              code={chatInviteCode}
-              link={embed.view.external}
-              onOpen={rest.onOpen}
-              style={rest.style}
-            />
-          </ContentHider>
-        )
-      }
-      return (
-        <ContentHider
-          modui={rest.moderation?.ui('contentMedia')}
-          activeStyle={[a.mt_sm]}>
-          <ExternalEmbed
-            link={embed.view.external}
-            onOpen={rest.onOpen}
-            post={rest.post}
-            style={[a.mt_sm, rest.style]}
-          />
-        </ContentHider>
-      )
-    }
-    case 'video': {
-      return (
-        <ContentHider
-          modui={rest.moderation?.ui('contentMedia')}
-          activeStyle={[a.mt_sm]}>
-          <VideoEmbed embed={embed.view} post={rest.post} />
-        </ContentHider>
-      )
-    }
-    default: {
-      return null
-    }
-  }
-}
-
-/*
- * Renders rich external cards (AtCard, StandardSiteEmbed), respecting any
- * moderation labels attached to the `viewExternal` itself. The SDK's
- * `moderatePost` only covers post-level labels, so the external view's labels
- * produce their own decision, merged into the card's `ContentHider` alongside
- * the post-level media moderation.
- */
-function ExternalCardEmbed({
-  embed,
-  Card,
-  ...rest
-}: CommonProps & {
-  embed: EmbedType<'link'>
-  Card: typeof AtCard | typeof StandardSiteEmbed
-}) {
-  const postModerationDecision = rest.moderation
-  const moderationOpts = useModerationOpts()
-  const external = embed.view.external
-
-  /*
-   * The card is both the "content" and the "media" of the embed, so merge
-   * the two contexts: label defs with `blurs: content` act on `contentView`,
-   * while defs with `blurs: media` act on `contentMedia`.
-   */
-  const moduis = [postModerationDecision?.ui('contentMedia')]
-  if (moderationOpts && external.labels?.length) {
-    const decision = moderateViewExternal(external, moderationOpts)
-    moduis.push(decision.ui('contentView'), decision.ui('contentMedia'))
-  }
-
-  return (
-    <ContentHider modui={mergeModUIResults(...moduis)} activeStyle={[a.mt_sm]}>
-      <Card
-        view={external}
-        authorDid={getEmbedCreator(rest.post?.record, external.uri)}
-        onEmbedInteractionCallback={rest.onOpen}
-        style={[a.mt_sm, rest.style]}
-      />
-    </ContentHider>
-  )
 }
 
 function RecordEmbed({

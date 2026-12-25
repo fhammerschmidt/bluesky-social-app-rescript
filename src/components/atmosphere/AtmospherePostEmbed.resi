@@ -1,4 +1,4 @@
-type externalEmbed = {data: unknown, @as("external") external_: PublicationUtils.externalLink}
+type externalEmbed = Post.externalView
 let getAtmospherePostEmbedContent: externalEmbed => option<AtmosphereContent.postContent>
 
 type props = {

@@ -86,7 +86,8 @@ jest.mock('./ExternalEmbed/PostExternalEmbed', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')
-  return {ExternalEmbed: () => createElement(View, {testID: 'externalEmbed'})}
+  const ExternalEmbed = () => createElement(View, {testID: 'externalEmbed'})
+  return {ExternalEmbed, make: ExternalEmbed}
 })
 jest.mock('./AtCard/AtCard', () => {
   const {View} =
