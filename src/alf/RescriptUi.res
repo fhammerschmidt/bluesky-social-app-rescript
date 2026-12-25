@@ -486,3 +486,18 @@ type mobileStyle = {android: Style.t, ios: Style.t}
 type allPlatformStyles = {android: Style.t, ios: Style.t, web: Style.t}
 @module("#/alf") external allPlatformStyles: allPlatformStyles => Style.t = "platform"
 @module("#/alf/util/dimensions") external useNativeFontScale: unit => float = "useNativeFontScale"
+
+module Heading2 = {
+  type props = {accessibilityRole?: [#header], style: Style.t, children: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "H2"
+}
+
+module LayoutCenter = {
+  type props = {
+    style?: Style.t,
+    onLayout?: Bindings.NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Layout") external make: React.component<props> = "Center"
+}
