@@ -15,6 +15,8 @@ type props = {
   accessible?: bool,
   accessibilityLabel?: string,
   accessibilityHint?: string,
+  accessibilityElementsHidden?: bool,
+  importantForAccessibility?: [#auto | #yes | #no | #"no-hide-descendants"],
   onLayout?: E.sizeEvent => unit,
 }
 

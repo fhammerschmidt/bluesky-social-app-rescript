@@ -23,6 +23,19 @@ let parsedUri = subject =>
     None
   }
 
+type reportRow = {
+  id: float,
+  src: string,
+  isRead: bool,
+  status: string,
+  subject: subject,
+  updatedAt: string,
+  lastActionTaken?: string,
+}
+
+type reportSummary = {subject: subject, status: string, createdAt: string, updatedAt: string}
+type resolution = {outcome: string, resolvedAt: Nullable.t<string>, actionTaken?: string}
+
 type action = {
   id: float,
   @as("type") kind: string,
