@@ -41,3 +41,7 @@ let firstBlur: Bindings.ProfileModeration.ui => option<UseModerationCauseDescrip
 
 let getBlurrableFilter: Bindings.ProfileModeration.ui => option<UseModerationCauseDescription.cause>
 let hasNoPwi: Bindings.ProfileModeration.ui => bool
+
+let alerts: Bindings.ProfileModeration.ui => array<UseModerationCauseDescription.cause>
+let informs: Bindings.ProfileModeration.ui => array<UseModerationCauseDescription.cause>
+let inform: Bindings.ProfileModeration.ui => bool

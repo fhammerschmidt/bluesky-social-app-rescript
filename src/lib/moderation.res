@@ -134,3 +134,7 @@ let hasNoPwi = ui =>
     cause.kind == "label" && rawDefinition(cause).identifier == "!no-unauthenticated"
   )
   ->Bindings.JsValue.isTruthy
+
+@get external alerts: Bindings.ProfileModeration.ui => array<Cause.cause> = "alerts"
+@get external informs: Bindings.ProfileModeration.ui => array<Cause.cause> = "informs"
+@get external inform: Bindings.ProfileModeration.ui => bool = "inform"
