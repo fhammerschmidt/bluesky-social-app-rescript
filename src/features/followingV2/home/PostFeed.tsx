@@ -42,9 +42,11 @@ import {ComposerPrompt} from '#/view/com/feeds/ComposerPrompt'
 import {DiscoverFallbackHeader} from '#/view/com/posts/DiscoverFallbackHeader'
 import {FeedShutdownMsg} from '#/view/com/posts/FeedShutdownMsg'
 import {PostFeedErrorMessage} from '#/view/com/posts/PostFeedErrorMessage'
+import {track} from '#/view/com/posts/postFeedImpressions'
 import {PostFeedItem} from '#/view/com/posts/PostFeedItem'
 import {
   getItemsForFeedback as feedbackItems,
+  getPostPosition as feedPostPosition,
   isThreadChildAt as threadChildAt,
   isThreadParentAt as threadParentAt,
 } from '#/view/com/posts/postFeedRows'
@@ -67,7 +69,6 @@ import {
 import {RepliesFeedLimited} from '#/components/feeds/RepliesFeedLimited'
 import {FeedTrendingTopicsInterstitial} from '#/components/interstitials/FeedTrendingTopics'
 import {TrendingVideos as TrendingVideosInterstitial} from '#/components/interstitials/TrendingVideos'
-import {isStandardSiteEmbed} from '#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils'
 import {PostFeedSkeleton} from '#/components/PostFeedSkeleton'
 import {RichText} from '#/components/RichText'
 import {useAnalytics} from '#/analytics'
@@ -75,13 +76,8 @@ import {IS_IOS, IS_NATIVE, IS_WEB} from '#/env'
 import {useFeedFeedbackContext} from '#/features/feedFeedback'
 import {isFollowingV2Eligible} from '#/features/followingV2/eligibility'
 import {DiscoverFeedLiveEventFeedsAndTrendingBanner} from '#/features/liveEvents/components/DiscoverFeedLiveEventFeedsAndTrendingBanner'
-import {
-  isStatusStillActive,
-  isStatusValidForViewers,
-  useLiveNowConfig,
-} from '#/features/liveNow'
+import {useLiveNowConfig} from '#/features/liveNow'
 import {app} from '#/lexicons'
-import * as bsky from '#/types/bsky'
 import {plan as planFollowingV2} from './followingV2PostFeedRows'
 import {GapRow} from './GapRow'
 import {mixSamples} from './mixSamples'
@@ -1006,154 +1002,26 @@ let PostFeed = ({
 
   // Helper to calculate position in feed (count only root posts, not interstitials or thread replies)
   const getPostPosition = useNonReactiveCallback(
-    (type: FeedRow['type'], key: string) => {
-      // Calculate position: find the row index in feedItems, then calculate position
-      const rowIndex = feedItems.findIndex(
-        row => row.type === 'sliceItem' && row.key === key,
-      )
-
-      if (rowIndex >= 0) {
-        let position = 0
-        for (let i = 0; i < rowIndex && i < feedItems.length; i++) {
-          const row = feedItems[i]
-          if (row.type === 'sliceItem') {
-            // Only count root posts (indexInSlice === 0), not thread replies
-            if (row.indexInSlice === 0) {
-              position++
-            }
-          } else if (row.type === 'videoGridRow') {
-            // Count each video in the grid row
-            position += row.items.length
-          }
-        }
-        return position
-      }
-    },
+    (_type: FeedRow['type'], key: string) => feedPostPosition(feedItems, key),
   )
 
   const onItemSeen = useCallback(
     (item: FeedRow) => {
       feedFeedback.onItemSeen(item)
       onTopRowSeen(item)
-
-      // Events that should fire exactly once for every new post, regardless of
-      // its position within a slice or video grid row.
-      const onPostSeen = (post: app.bsky.feed.defs.PostView) => {
-        if (seenPerPostUrisRef.current.has(post.uri)) return
-        seenPerPostUrisRef.current.add(post.uri)
-
-        // Standard site embed view tracking
-        if (
-          bsky.isType(app.bsky.embed.external.view, post.embed) &&
-          isStandardSiteEmbed(post.embed.external)
-        ) {
-          ax.metric('embed:standardSite:view', {url: post.embed.external.uri})
-        }
-
-        // Photo embed impression tracking
-        if (
-          bsky.isType(app.bsky.embed.images.view, post.embed) ||
-          bsky.isType(app.bsky.embed.gallery.view, post.embed)
-        ) {
-          const totalImages = bsky.isType(
-            app.bsky.embed.gallery.view,
-            post.embed,
-          )
-            ? post.embed.items.filter(item =>
-                bsky.isType(app.bsky.embed.gallery.viewImage, item),
-              ).length
-            : post.embed.images.length
-          const useExpandedLayout = bsky.isType(
-            app.bsky.embed.gallery.view,
-            post.embed,
-          )
-            ? totalImages > 4
-            : ax.features.enabled(ax.features.PostGalleryEmbedEnable)
-          const layout =
-            totalImages === 1
-              ? 'single'
-              : useExpandedLayout
-                ? 'carousel'
-                : 'grid'
-
-          ax.metric('post:photoEmbed:impression', {
-            layout,
-            totalImages,
-            postUri: post.uri,
-            postAuthorDid: post.author.did,
-            feedDescriptor: feedFeedback.feedDescriptor || feed,
-          })
-        }
-      }
-
-      // Track post:view events
-      if (item.type === 'sliceItem') {
-        const slice = item.slice
-        const indexInSlice = item.indexInSlice
-        const postItem = slice.items[indexInSlice]
-        const post = postItem.post
-
-        onPostSeen(post)
-
-        // Track the post selected by the feed once it is actually visible.
-        if (
-          post.uri === slice.feedPostUri &&
-          !seenPostUrisRef.current.has(post.uri)
-        ) {
-          seenPostUrisRef.current.add(post.uri)
-
-          const position = getPostPosition(
-            'sliceItem',
-            slice.items[0]._reactKey,
-          )
-
-          ax.metric('post:view', {
-            uri: post.uri,
-            authorDid: post.author.did,
-            isReply: !!postItem.record.reply,
-            logContext: 'FeedItem',
-            feedDescriptor: feedFeedback.feedDescriptor || feed,
-            position,
-          })
-        }
-
-        // Live status tracking (existing code)
-        const actor = post.author
-        if (
-          actor.status &&
-          isStatusValidForViewers(actor.status, liveNowConfig) &&
-          isStatusStillActive(actor.status.expiresAt)
-        ) {
-          if (!seenActorWithStatusRef.current.has(actor.did)) {
-            seenActorWithStatusRef.current.add(actor.did)
-            ax.metric('live:view:post', {
-              subject: actor.did,
-              feed,
-            })
-          }
-        }
-      } else if (item.type === 'videoGridRow') {
-        // Track each video in the grid row
-        for (let i = 0; i < item.items.length; i++) {
-          const postItem = item.items[i]
-          const post = postItem.post
-
-          if (!seenPostUrisRef.current.has(post.uri)) {
-            seenPostUrisRef.current.add(post.uri)
-
-            const position = getPostPosition('videoGridRow', item.key)
-
-            ax.metric('post:view', {
-              uri: post.uri,
-              authorDid: post.author.did,
-              isReply: !!postItem.record.reply,
-              logContext: 'FeedItem',
-              feedDescriptor: feedFeedback.feedDescriptor || feed,
-              position,
-            })
-          }
-        }
-      }
+      track(
+        {
+          feedFeedback,
+          feed,
+          liveNowConfig,
+          getPostPosition,
+          ax,
+          seenActorWithStatusRef,
+          seenPostUrisRef,
+          seenPerPostUrisRef,
+        },
+        item,
+      )
     },
     [feedFeedback, onTopRowSeen, feed, liveNowConfig, getPostPosition, ax],
   )

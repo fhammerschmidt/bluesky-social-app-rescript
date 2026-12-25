@@ -57,3 +57,8 @@ export type PlanInput = {
 }
 
 export function planLegacy(input: PlanInput): FeedRow[]
+
+export function getPostPosition(
+  rows: (FeedRow | FollowingV2Row)[],
+  key: string,
+): number | undefined

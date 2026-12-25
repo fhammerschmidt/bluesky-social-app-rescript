@@ -91,3 +91,13 @@ let phase: (input, bool) => phase
 let appendInterstitials: (array<row>, input, feedKind, composerPrompt, float) => unit
 let plan: (input, phase, (array<row>, data, feedKind) => unit) => array<row>
 let planLegacy: input => array<row>
+
+@get external items: slice => array<item> = "items"
+@get external itemKey: item => string = "_reactKey"
+@get external post: item => RescriptAtproto.PostView.t = "post"
+@get external feedPostUri: slice => string = "feedPostUri"
+@get external sliceForRow: row => slice = "slice"
+@get external indexInSlice: row => float = "indexInSlice"
+@get external rowKey: row => string = "key"
+@get external videoItems: row => array<item> = "items"
+let getPostPosition: (array<row>, string) => option<float>
