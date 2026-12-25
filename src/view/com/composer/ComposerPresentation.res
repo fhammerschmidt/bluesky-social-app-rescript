@@ -1,13 +1,12 @@
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Ui = RescriptUi
-module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
-module View = Bindings.NativeView
-module Indicator = Bindings.NativeControls.BareActivityIndicator
+module Animated = Reanimated
+module View = NativeView
+module Indicator = NativeControls.BareActivityIndicator
 module Text = Ui.Text
 module Admonition = AltTextUi.Admonition
-module ProgressCircle = Bindings.NativeProgress.Circle
+module ProgressCircle = NativeProgress.Circle
 
 type atoms = {
   flex_row: Style.t,
@@ -78,7 +77,7 @@ module Drafts = {
 let styles = values => Style.Array(values)
 let object = props => Style.Object(props)
 
-let postBtnStyle = Bindings.NativeApi.StyleSheet.create({
+let postBtnStyle = NativeApi.StyleSheet.create({
   "postBtn": object(
     dict{
       "borderRadius": V.toUnknown(20.),

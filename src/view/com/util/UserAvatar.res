@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let \"DefaultAvatar" = AvatarReadOnly.\"DefaultAvatar"
@@ -14,17 +14,17 @@ type editableProps = {
 
 type editStyles = {editButtonContainer: Style.t}
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   editButtonContainer: Style.Object(
     dict{
-      "position": Bindings.JsValue.toUnknown("absolute"),
-      "width": Bindings.JsValue.toUnknown(24),
-      "height": Bindings.JsValue.toUnknown(24),
-      "bottom": Bindings.JsValue.toUnknown(0),
-      "right": Bindings.JsValue.toUnknown(0),
-      "borderRadius": Bindings.JsValue.toUnknown(12),
-      "alignItems": Bindings.JsValue.toUnknown("center"),
-      "justifyContent": Bindings.JsValue.toUnknown("center"),
+      "position": JsValue.toUnknown("absolute"),
+      "width": JsValue.toUnknown(24),
+      "height": JsValue.toUnknown(24),
+      "bottom": JsValue.toUnknown(0),
+      "right": JsValue.toUnknown(0),
+      "borderRadius": JsValue.toUnknown(12),
+      "alignItems": JsValue.toUnknown("center"),
+      "justifyContent": JsValue.toUnknown("center"),
     },
   ),
 })
@@ -41,11 +41,9 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
   let circular = kind != #algo && kind != #list
   let aviStyle = React.useMemo2(() => Style.Object(
     dict{
-      "width": Bindings.JsValue.toUnknown(size),
-      "height": Bindings.JsValue.toUnknown(size),
-      "borderRadius": Bindings.JsValue.toUnknown(
-        circular ? Math.floor(size /. 2.) : size > 32. ? 8. : 3.,
-      ),
+      "width": JsValue.toUnknown(size),
+      "height": JsValue.toUnknown(size),
+      "borderRadius": JsValue.toUnknown(circular ? Math.floor(size /. 2.) : size > 32. ? 8. : 3.),
     },
   ), (circular, size))
   let onOpenCamera = React.useCallback2(
@@ -75,16 +73,16 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
       <ConvoUi.Trigger label={l(Lingui.msgTag`Edit avatar`)}>
         {({props}: DmEmojiUi.triggerChild) =>
           React.jsxs(
-            Bindings.NativePressable.raw,
+            NativePressable.raw,
             dict{
               ...props,
-              "testID": Bindings.JsValue.toUnknown("changeAvatarBtn"),
-              "children": Bindings.JsValue.toUnknown(
+              "testID": JsValue.toUnknown("changeAvatarBtn"),
+              "children": JsValue.toUnknown(
                 React.array([
                   {
                     switch avatar {
-                    | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
-                      <Bindings.ExpoImage.EditableAvatar
+                    | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
+                      <ExpoImage.EditableAvatar
                         testID="userAvatarImage"
                         style=aviStyle
                         source={{uri: uri}}
@@ -93,7 +91,7 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
                     | _ => <AvatarReadOnly.Fallback kind shape=Nullable.undefined size />
                     }
                   },
-                  <Bindings.NativeView
+                  <NativeView
                     style={Style.Array([
                       styles.editButtonContainer,
                       Style.Object(t.atoms.bg_contrast_25),
@@ -104,12 +102,12 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
                     {React.jsx(
                       SvgIconCamera.\"Camera_Filled_Stroke2_Corner0_Rounded",
                       dict{
-                        "height": Bindings.JsValue.toUnknown(14),
-                        "width": Bindings.JsValue.toUnknown(14),
-                        "style": Bindings.JsValue.toUnknown(t.atoms.text),
+                        "height": JsValue.toUnknown(14),
+                        "width": JsValue.toUnknown(14),
+                        "style": JsValue.toUnknown(t.atoms.text),
                       },
                     )}
-                  </Bindings.NativeView>,
+                  </NativeView>,
                 ]),
               ),
             },
@@ -144,7 +142,7 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
             />
           </ProfileMediaUi.MenuItem>
         </ConvoUi.Group>
-        {Bindings.JsValue.isTruthy(avatar)
+        {JsValue.isTruthy(avatar)
           ? <>
               <ConvoUi.Divider />
               <ConvoUi.Group>
@@ -174,9 +172,9 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
 let \"EditableUserAvatar" = React.memo(React.component(\"EditableUserAvatar"))
 
 let avatarLabel = profile => {
-  let name = switch profile->Bindings.ProfileModeration.displayName {
-  | Some(name) if Bindings.JsValue.isTruthy(name) => name
-  | _ => Handles.sanitizeHandle(profile->Bindings.ProfileModeration.handle, None, None)
+  let name = switch profile->ProfileModeration.displayName {
+  | Some(name) if JsValue.isTruthy(name) => name
+  | _ => Handles.sanitizeHandle(profile->ProfileModeration.handle, None, None)
   }
   DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
 }
@@ -189,7 +187,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   let disableLink = AvatarPreviewUi.disableLink(raw)
   let onBeforePress = AvatarPreviewUi.onBeforePress(raw)
   let live = AvatarPreviewUi.live(raw)
-  let props = Bindings.JsObject.omitOwnEnumerable(
+  let props = JsObject.omitOwnEnumerable(
     raw,
     [
       "moderation",
@@ -203,7 +201,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   )
   let ax = PostUi.useAnalytics()
   let l = Lingui.useLingui().translate
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let status = LiveNowState.useActorStatus(Nullable.make(profile))
   let liveControl = BadgeUi.useDialogControl()
   let haptics = ProfileHeaderShellUi.useHaptics()
@@ -220,8 +218,8 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
       ax,
       "live:card:open",
       dict{
-        "subject": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.did),
-        "from": Bindings.JsValue.toUnknown("post"),
+        "subject": JsValue.toUnknown(profile->ProfileModeration.did),
+        "from": JsValue.toUnknown("post"),
       },
     )
     liveControl->BadgeUi.openDialog
@@ -229,26 +227,20 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   let avatarEl = React.jsx(
     AvatarPreviewUi.rawAvatar,
     dict{
-      "avatar": Bindings.JsValue.toUnknown(profile->Bindings.ProfileModeration.avatar),
-      "moderation": Bindings.JsValue.toUnknown(moderation),
-      "type": Bindings.JsValue.toUnknown(PostUi.avatarKind(profile)),
-      "live": Bindings.JsValue.toUnknown(
-        status->LiveStatusTypes.isActive ? Nullable.make(true) : live,
-      ),
+      "avatar": JsValue.toUnknown(profile->ProfileModeration.avatar),
+      "moderation": JsValue.toUnknown(moderation),
+      "type": JsValue.toUnknown(PostUi.avatarKind(profile)),
+      "live": JsValue.toUnknown(status->LiveStatusTypes.isActive ? Nullable.make(true) : live),
       ...props,
     },
   )
   let linkStyle = switch AvatarPreviewUi.kind(props) {
   | Nullable.Value(#algo | #list) =>
-    Style.Object(
-      dict{"borderRadius": Bindings.JsValue.toUnknown(AvatarPreviewUi.size(props) > 32. ? 8 : 3)},
-    )
+    Style.Object(dict{"borderRadius": JsValue.toUnknown(AvatarPreviewUi.size(props) > 32. ? 8 : 3)})
   | _ => RescriptUi.roundedFull
   }
-  <AvatarPreviewUi.ProfileHoverCard
-    did={profile->Bindings.ProfileModeration.did} disable=disableHoverCard
-  >
-    {if Bindings.JsValue.isTruthy(disableNavigation) {
+  <AvatarPreviewUi.ProfileHoverCard did={profile->ProfileModeration.did} disable=disableHoverCard>
+    {if JsValue.isTruthy(disableNavigation) {
       avatarEl
     } else {
       switch status->LiveStatusTypes.asActive {
@@ -265,14 +257,14 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
             control=liveControl profile status embed={active->LiveStatusTypes.activeEmbed}
           />
         </>
-      | _ if Bindings.JsValue.isTruthy(disableLink) => avatarEl
+      | _ if JsValue.isTruthy(disableLink) => avatarEl
       | _ =>
         <AvatarPreviewUi.Link
           label={l(Lingui.msgTag`${Lingui.Text(avatarLabel(profile))}'s avatar`)}
           accessibilityHint={l(Lingui.msgTag`Opens this profile`)}
           to={AvatarPreviewUi.makeProfileLink({
-            did: profile->Bindings.ProfileModeration.did,
-            handle: profile->Bindings.ProfileModeration.handle,
+            did: profile->ProfileModeration.did,
+            handle: profile->ProfileModeration.handle,
           })}
           onPress
           style=linkStyle

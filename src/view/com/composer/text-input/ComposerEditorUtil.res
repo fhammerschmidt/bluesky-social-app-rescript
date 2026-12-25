@@ -1,7 +1,6 @@
-module RichText = Bindings.RichText
-module Model = Bindings.TiptapModel
-module Browser = Bindings.BrowserMedia
-module V = Bindings.JsValue
+module Model = TiptapModel
+module Browser = BrowserMedia
+module V = JsValue
 
 let escapeHTML = value =>
   value
@@ -101,8 +100,8 @@ let getImageOrVideoFromUri = (items, callback) => {
     if kind == "text/plain" {
       item->Browser.getAsString(async value => {
         if MediaUtil.isUriImage(value) {
-          let response = await Bindings.Fetch.fetchUrl(value)
-          let blob = await response->Bindings.Fetch.blob
+          let response = await Fetch.fetchUrl(value)
+          let blob = await response->Fetch.blob
           if blob->Browser.blobType->String.startsWith("image/") {
             convert(blob, callback)
           }

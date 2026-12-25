@@ -1,8 +1,8 @@
 type props = {
   embed: Post.embed,
-  moderation?: Bindings.ProfileModeration.decision,
+  moderation?: ProfileModeration.decision,
   onOpen?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   viewContext?: [#ThreadHighlighted | #Feed | #ChatMessage],
   isWithinQuote?: bool,
   allowNestedQuotes?: bool,

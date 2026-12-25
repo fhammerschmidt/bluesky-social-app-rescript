@@ -1,1 +1,1 @@
-let textInputWebEmitter = Bindings.EventEmitter3.make()
+let textInputWebEmitter = EventEmitter3.make()

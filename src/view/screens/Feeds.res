@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 let keyExtractor = item => FeedsListSlices.key(item)
 
-let styles = Bindings.NativeApi.StyleSheet.create({
-  "contentContainer": Style.Object(dict{"paddingBottom": Bindings.JsValue.toUnknown(100)}),
+let styles = NativeApi.StyleSheet.create({
+  "contentContainer": Style.Object(dict{"paddingBottom": JsValue.toUnknown(100)}),
 })
 
 type props = {}
@@ -14,8 +14,8 @@ let \"FeedsScreen" = React.component((_: props) => {
   let theme = RescriptUi.useTheme()
   let {openComposer} = ProfileListScreenUi.useOpenComposer()
   let {isMobile} = ProfileSubpageHeaderUi.useWebMediaQueries()
-  let (query, setQuery) = Bindings.ReactState.useStringState("")
-  let (isPTR, setIsPTR) = Bindings.ReactState.useBoolState(false)
+  let (query, setQuery) = ReactState.useStringState("")
+  let (isPTR, setIsPTR) = ReactState.useBoolState(false)
   let saved = FeedQueries.useSavedFeeds()
   let savedFeeds = Query.fullDataObserved(saved)
   let isSavedFeedsPlaceholder = Query.fullPlaceholderObserved(saved)
@@ -39,10 +39,7 @@ let \"FeedsScreen" = React.component((_: props) => {
   let {hasSession} = BadgeUi.useSession()
   let listRef = React.useRef(Nullable.null)
   let isUserSearching = String.length(query) > 1
-  let debouncedSearch = React.useMemo1(
-    () => Bindings.Debounce.effect(q => search(q), 500),
-    [search],
-  )
+  let debouncedSearch = React.useMemo1(() => Debounce.effect(q => search(q), 500), [search])
   let onPressCompose = React.useCallback1(
     () => openComposer({logContext: #Fab})->ignore,
     [openComposer],
@@ -68,8 +65,8 @@ let \"FeedsScreen" = React.component((_: props) => {
   let onPullToRefresh = React.useCallback3(async () => {
     setIsPTR(true)
     let _ = await Promise.all([
-      refetchSavedFeeds()->Bindings.JsPromise.catchToOption(_ => ()),
-      refetchPopularFeeds()->Bindings.JsPromise.catchToOption(_ => ()),
+      refetchSavedFeeds()->JsPromise.catchToOption(_ => ()),
+      refetchPopularFeeds()->JsPromise.catchToOption(_ => ()),
     ])
     setIsPTR(false)
   }, (setIsPTR, refetchSavedFeeds, refetchPopularFeeds))
@@ -79,7 +76,7 @@ let \"FeedsScreen" = React.component((_: props) => {
         isPopularFeedsFetching ||
         isUserSearching ||
         !hasNextPopularFeedsPage ||
-        Bindings.JsValue.isTruthy(popularFeedsError)
+        JsValue.isTruthy(popularFeedsError)
       )
     ) {
       fetchNextPopularFeedsPage()->ignore
@@ -91,7 +88,7 @@ let \"FeedsScreen" = React.component((_: props) => {
     hasNextPopularFeedsPage,
     fetchNextPopularFeedsPage,
   ))
-  let items = Bindings.ReactState.useMemo12(() =>
+  let items = ReactState.useMemo12(() =>
     FeedsListSlices.build({
       hasSession,
       savedFeeds,
@@ -149,81 +146,79 @@ let \"FeedsScreen" = React.component((_: props) => {
     }
   }, (searchBarIndex, isMobile))
   let border = ProfileSubpageHeaderUi.border(pal)
-  let renderItem = Bindings.ReactState.useCallback8(({item}: FeedsScreenUi.renderItemProps) =>
+  let renderItem = ReactState.useCallback8(({item}: FeedsScreenUi.renderItemProps) =>
     switch item {
     | FeedsListSlices.Error({error}) => <FeedsScreenUi.ErrorMessage message=error />
     | PopularFeedsLoadingMore(_) =>
-      <Bindings.NativeView style=FeedsScreenUi.p10>
-        <Bindings.NativeControls.BareActivityIndicator size=#large />
-      </Bindings.NativeView>
+      <NativeView style=FeedsScreenUi.p10>
+        <NativeControls.BareActivityIndicator size=#large />
+      </NativeView>
     | SavedFeedsHeader(_) => <FeedsListRows.SavedHeader />
     | SavedFeedNoResults(_) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           ProfileSubpageHeaderUi.border(pal),
-          Style.Object(dict{"borderBottomWidth": Bindings.JsValue.toUnknown(1)}),
+          Style.Object(dict{"borderBottomWidth": JsValue.toUnknown(1)}),
         ])}
       >
         <NoSavedFeedsOfAnyType />
-      </Bindings.NativeView>
+      </NativeView>
     | SavedFeedPlaceholder(_) => <FeedsListRows.Placeholder />
     | SavedFeed({savedFeed}) => <FeedsListRows.OrFollowing savedFeed />
     | PopularFeedsHeader(_) =>
       <>
         <FeedsListRows.AboutHeader />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Object(
             dict{
-              "paddingHorizontal": Bindings.JsValue.toUnknown(12),
-              "paddingBottom": Bindings.JsValue.toUnknown(4),
+              "paddingHorizontal": JsValue.toUnknown(12),
+              "paddingBottom": JsValue.toUnknown(4),
             },
           )}
         >
           {React.jsx(
             SearchInput.\"SearchInput",
             dict{
-              "placeholder": Bindings.JsValue.toUnknown(translate(Lingui.msgTag`Search feeds`)),
-              "value": Bindings.JsValue.toUnknown(query),
-              "onChangeText": Bindings.JsValue.toUnknown(onChangeQuery),
-              "onClearText": Bindings.JsValue.toUnknown(onPressCancelSearch),
-              "onSubmitEditing": Bindings.JsValue.toUnknown(onSubmitQuery),
-              "onFocus": Bindings.JsValue.toUnknown(() => onChangeSearchFocus(true)),
-              "onBlur": Bindings.JsValue.toUnknown(() => onChangeSearchFocus(false)),
+              "placeholder": JsValue.toUnknown(translate(Lingui.msgTag`Search feeds`)),
+              "value": JsValue.toUnknown(query),
+              "onChangeText": JsValue.toUnknown(onChangeQuery),
+              "onClearText": JsValue.toUnknown(onPressCancelSearch),
+              "onSubmitEditing": JsValue.toUnknown(onSubmitQuery),
+              "onFocus": JsValue.toUnknown(() => onChangeSearchFocus(true)),
+              "onBlur": JsValue.toUnknown(() => onChangeSearchFocus(false)),
             },
           )}
-        </Bindings.NativeView>
+        </NativeView>
       </>
     | PopularFeedsLoading(_) => <FeedCardSkeleton.List />
     | PopularFeed({feed}) =>
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.pxLg, RescriptUi.ptLg, RescriptUi.gapLg])}
-      >
+      <NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.ptLg, RescriptUi.gapLg])}>
         <FeedCard view=feed />
         <ProfileSectionUi.Divider />
-      </Bindings.NativeView>
+      </NativeView>
     | PopularFeedsNoResults(_) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Object(
           dict{
-            "paddingHorizontal": Bindings.JsValue.toUnknown(16),
-            "paddingTop": Bindings.JsValue.toUnknown(10),
-            "paddingBottom": Bindings.JsValue.toUnknown("150%"),
+            "paddingHorizontal": JsValue.toUnknown(16),
+            "paddingTop": JsValue.toUnknown(10),
+            "paddingBottom": JsValue.toUnknown("150%"),
           },
         )}
       >
         <RescriptUi.LegacyText kind=#lg style=pal.textLight>
           {Lingui.trans(Lingui.msgTag`No results found for "${Lingui.Text(query)}"`)}
         </RescriptUi.LegacyText>
-      </Bindings.NativeView>
+      </NativeView>
     | NoFollowingFeed(_) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           ProfileSubpageHeaderUi.border(pal),
-          Style.Object(dict{"borderBottomWidth": Bindings.JsValue.toUnknown(1)}),
+          Style.Object(dict{"borderBottomWidth": JsValue.toUnknown(1)}),
         ])}
       >
         <NoFollowingFeed />
-      </Bindings.NativeView>
+      </NativeView>
     | SavedFeedsLoadMore(_) => React.null
     }
   , (
@@ -254,7 +249,7 @@ let \"FeedsScreen" = React.component((_: props) => {
             shape=#round
             style={Style.Array([
               RescriptUi.justifyCenter,
-              Style.Object(dict{"right": Bindings.JsValue.toUnknown(-3)}),
+              Style.Object(dict{"right": JsValue.toUnknown(-3)}),
             ])}
           >
             <InterestTabsUi.ButtonIcon
@@ -286,15 +281,15 @@ let \"FeedsScreen" = React.component((_: props) => {
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.white),
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(theme.palette->RescriptUi.white),
             },
           )}
           accessibilityRole=#button
           accessibilityLabel={translate(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </LayoutHeaderUi.Screen>
 })
 

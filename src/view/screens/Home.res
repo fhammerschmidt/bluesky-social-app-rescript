@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -13,20 +13,20 @@ let readiness = (preferences, pinnedFeeds, isLoading) =>
   | _ => Waiting
   }
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   "loading": Style.Object(
     dict{
-      "height": Bindings.JsValue.toUnknown("100%"),
-      "alignContent": Bindings.JsValue.toUnknown("center"),
-      "justifyContent": Bindings.JsValue.toUnknown("center"),
-      "paddingBottom": Bindings.JsValue.toUnknown(100),
+      "height": JsValue.toUnknown("100%"),
+      "alignContent": JsValue.toUnknown("center"),
+      "justifyContent": JsValue.toUnknown("center"),
+      "paddingBottom": JsValue.toUnknown(100),
     },
   ),
 })
 
 let shouldShowSplash = currentAccount =>
-  if isWeb && !Bindings.JsValue.isTruthy(currentAccount) {
-    switch Bindings.Url.params(Bindings.BrowserLocation.search)->Bindings.Url.get("splash") {
+  if isWeb && !JsValue.isTruthy(currentAccount) {
+    switch Url.params(BrowserLocation.search)->Url.get("splash") {
     | Null.Value("true") => true
     | _ => false
     }
@@ -39,8 +39,8 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   let preferences = ProfileListScreenUi.usePreferencesQuery()->HomeScreenUi.preferencesData
   let currentAccount = BadgeUi.useSession()->HomeScreenUi.currentAccount
   let pinnedQuery = FeedQueries.usePinnedFeedsInfos()
-  let pinnedFeedInfos = pinnedQuery->Bindings.ReactQuery.fullDataObserved
-  let isLoading = pinnedQuery->Bindings.ReactQuery.fullLoadingObserved
+  let pinnedFeedInfos = pinnedQuery->ReactQuery.fullDataObserved
+  let isLoading = pinnedQuery->ReactQuery.fullLoadingObserved
 
   React.useEffect5(() => {
     if shouldShowSplash(currentAccount) {
@@ -48,16 +48,15 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
     } else {
       let params = props->HomeScreenUi.route->HomeScreenUi.params
       if (
-        Bindings.JsValue.isTruthy(currentAccount) &&
-        props->HomeScreenUi.route->HomeScreenUi.name == "Start"
+        JsValue.isTruthy(currentAccount) && props->HomeScreenUi.route->HomeScreenUi.name == "Start"
       ) {
         switch Nullable.toOption(params) {
         | Some(params)
-          if Bindings.JsValue.isTruthy(HomeScreenUi.packName(params)) &&
-          Bindings.JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
+          if JsValue.isTruthy(HomeScreenUi.packName(params)) &&
+          JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
           props
           ->HomeScreenUi.navigation
-          ->Bindings.ReactNavigation.navigateWithParams(
+          ->ReactNavigation.navigateWithParams(
             "StarterPack",
             {
               "rkey": HomeScreenUi.rkey(params),
@@ -85,8 +84,8 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
           HomeScreenReady.make,
           dict{
             ...Bindings.JsObject.omitOwnEnumerable(props, []),
-            "preferences": Bindings.JsValue.toUnknown(preferences),
-            "pinnedFeedInfos": Bindings.JsValue.toUnknown(pinnedFeedInfos),
+            "preferences": JsValue.toUnknown(preferences),
+            "pinnedFeedInfos": JsValue.toUnknown(pinnedFeedInfos),
           },
         )}
       </HomeScreenUi.HeaderModeProvider>
@@ -94,7 +93,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   | Waiting =>
     <LayoutHeaderUi.Screen>
       <LayoutHeaderUi.Center style={styles["loading"]}>
-        <Bindings.NativeControls.BareActivityIndicator size=#large />
+        <NativeControls.BareActivityIndicator size=#large />
       </LayoutHeaderUi.Center>
     </LayoutHeaderUi.Screen>
   }

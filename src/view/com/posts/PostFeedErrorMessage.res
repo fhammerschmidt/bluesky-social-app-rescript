@@ -1,8 +1,7 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module SavedFeed = RescriptAtproto.SavedFeed
 module Palette = ProfileSubpageHeaderUi
-module Navigation = Bindings.ReactNavigation
+module Navigation = ReactNavigation
 
 type knownError = [
   | #Block
@@ -30,7 +29,7 @@ type knownErrorConstants = {
 
 type props = {
   feedDesc: string,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
   onPressTryAgain: unit => unit,
   savedFeedConfig?: RescriptAtproto.SavedFeed.t,
 }
@@ -48,23 +47,23 @@ let \"KnownError": knownErrorConstants = {
   unknown: #Unknown,
 }
 
-@get external errorValue: props => Bindings.JsPromise.reason = "error"
+@get external errorValue: props => JsPromise.reason = "error"
 @get external savedFeedValue: props => Nullable.t<SavedFeed.t> = "savedFeedConfig"
 
 @module("#/lib/xrpc-error")
-external getErrorName: Bindings.JsPromise.reason => option<string> = "getErrorName"
+external getErrorName: JsPromise.reason => option<string> = "getErrorName"
 
 @module("#/lib/xrpc-error")
-external getErrorStatus: Bindings.JsPromise.reason => option<float> = "getErrorStatus"
+external getErrorStatus: JsPromise.reason => option<float> = "getErrorStatus"
 
 @module("#/lib/strings/errors")
-external cleanError: Bindings.JsPromise.reason => string = "cleanError"
+external cleanError: JsPromise.reason => string = "cleanError"
 
-@send external rawToString: Bindings.JsPromise.reason => string = "toString"
-@get external rawMessage: Bindings.JsPromise.reason => Bindings.JsPromise.reason = "message"
-@get external rawMessageText: Bindings.JsPromise.reason => string = "message"
+@send external rawToString: JsPromise.reason => string = "toString"
+@get external rawMessage: JsPromise.reason => JsPromise.reason = "message"
+@get external rawMessageText: JsPromise.reason => string = "message"
 @module("#/view/com/util/Toast") external toast: (string, [#"exclamation-circle"]) => unit = "show"
-type logDetails = {message: Bindings.JsPromise.reason}
+type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 type profileRoute = {name: string}
 
@@ -92,7 +91,7 @@ let safeParseFeedgenUri = uri =>
   }
 
 let detectKnownError = (feedDesc, error) =>
-  if !Bindings.JsValue.isTruthy(error) {
+  if !JsValue.isTruthy(error) {
     None
   } else if (
     getErrorName(error) === Some("BlockedActor") || getErrorName(error) === Some("BlockedByActor")
@@ -102,7 +101,7 @@ let detectKnownError = (feedDesc, error) =>
     Some(#FeedTooManyRequests)
   } else {
     let message = switch error {
-    | Bindings.JsPromise.String(message) => message
+    | JsPromise.String(message) => message
     | _ => rawToString(error)
     }
     if String.includes(message, "FeedSignedInOnly") {
@@ -130,7 +129,7 @@ module FeedgenErrorMessage = {
   type props = {
     feedDesc: string,
     knownError: knownError,
-    rawError: Bindings.JsPromise.reason,
+    rawError: JsPromise.reason,
     savedFeedConfig: Nullable.t<SavedFeed.t>,
   }
 
@@ -181,10 +180,10 @@ module FeedgenErrorMessage = {
       [removePromptControl],
     )
     let onRemoveFeed = React.useMemo3(() =>
-      Bindings.NativeControl.createSelectedAwaitGuard(
+      NativeControl.createSelectedAwaitGuard(
         _ =>
           switch savedFeedConfig {
-          | Nullable.Value(config) if Bindings.JsValue.isTruthy(config) =>
+          | Nullable.Value(config) if JsValue.isTruthy(config) =>
             Some({
               start: () => removeFeed(config),
               onSuccess: () => (),
@@ -210,64 +209,64 @@ module FeedgenErrorMessage = {
       | #FeedgenBadResponse
       | #FeedgenOffline
       | #FeedgenUnknown =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Object(
             dict{
-              "flexDirection": Bindings.JsValue.toUnknown("row"),
-              "alignItems": Bindings.JsValue.toUnknown("center"),
-              "gap": Bindings.JsValue.toUnknown(10.),
+              "flexDirection": JsValue.toUnknown("row"),
+              "alignItems": JsValue.toUnknown("center"),
+              "gap": JsValue.toUnknown(10.),
             },
           )}
         >
           {if knownError == #FeedgenDoesNotExist {
-            if Bindings.JsValue.isTruthy(savedFeedConfig) {
+            if JsValue.isTruthy(savedFeedConfig) {
               <LegacyButton
                 kind=#inverted label={translate(Lingui.msgTag`Remove feed`)} onPress=onRemoveFeed
               />
             } else {
-              Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(savedFeedConfig))
+              ReactElements.FalsyChild.make(JsValue.toUnknown(savedFeedConfig))
             }
           } else {
-            Bindings.ReactElements.falseNode
+            ReactElements.falseNode
           }}
           <LegacyButton
             kind=#"default-light"
             label={translate(Lingui.msgTag`View profile`)}
             onPress=onViewProfile
           />
-        </Bindings.NativeView>
-      | #Block | #Unknown | #FeedTooManyRequests => Bindings.ReactElements.undefined
+        </NativeView>
+      | #Block | #Unknown | #FeedTooManyRequests => ReactElements.undefined
       }
     , (knownError, onViewProfile, onRemoveFeed, translate, savedFeedConfig))
     let serverMessage = switch rawError {
-    | Bindings.JsPromise.Null | Undefined => Bindings.JsPromise.Undefined
+    | JsPromise.Null | Undefined => JsPromise.Undefined
     | _ => rawMessage(rawError)
     }
     <>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           Palette.border(palette),
           Palette.viewLight(palette),
           Style.Object(
             dict{
-              "borderTopWidth": Bindings.JsValue.toUnknown(1.),
-              "paddingHorizontal": Bindings.JsValue.toUnknown(20.),
-              "paddingVertical": Bindings.JsValue.toUnknown(18.),
-              "gap": Bindings.JsValue.toUnknown(12.),
+              "borderTopWidth": JsValue.toUnknown(1.),
+              "paddingHorizontal": JsValue.toUnknown(20.),
+              "paddingVertical": JsValue.toUnknown(18.),
+              "gap": JsValue.toUnknown(12.),
             },
           ),
         ])}
       >
         <RescriptUi.LegacyText style={palette.text}>{React.string(message)}</RescriptUi.LegacyText>
-        {Bindings.JsValue.isTruthy(serverMessage)
+        {JsValue.isTruthy(serverMessage)
           ? <RescriptUi.LegacyText style={palette.textLight}>
               {Lingui.trans(
                 Lingui.msgTag`Message from server: ${Lingui.Text(rawMessageText(rawError))}`,
               )}
             </RescriptUi.LegacyText>
-          : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(serverMessage))}
+          : ReactElements.FalsyChild.make(JsValue.toUnknown(serverMessage))}
         {cta}
-      </Bindings.NativeView>
+      </NativeView>
       <DraftUi.Prompt.Basic
         control=removePromptControl
         title={translate(Lingui.msgTag`Remove feed?`)}
@@ -297,7 +296,7 @@ let \"PostFeedErrorMessage" = React.component((props: props) => {
       icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded"
       iconSize=#"2xl"
       message={translate(Lingui.msgTag`Posts hidden`)}
-      style={Style.Object(dict{"paddingVertical": Bindings.JsValue.toUnknown(40.)})}
+      style={Style.Object(dict{"paddingVertical": JsValue.toUnknown(40.)})}
     />
   | _ =>
     <ListMembersUi.ErrorMessage

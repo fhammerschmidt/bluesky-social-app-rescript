@@ -1,9 +1,8 @@
 module U = ComposerSettingsUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module View = NativeView
+module V = JsValue
+module Style = NativeStyle
 type label = Moderation.selfLabel
 type props = {labels: array<label>, lockedLabels?: array<label>, onChange: array<label> => unit}
 
@@ -210,7 +209,7 @@ let \"LabelsBtn" = ({labels, ?lockedLabels, onChange}: props) => {
       size=#small
       testID="labelsBtn"
       onPress={() => {
-        Bindings.NativeApi.Keyboard.dismiss()
+        NativeApi.Keyboard.dismiss()
         control->BadgeUi.openDialog
       }}
       label={l(Lingui.msg({message: "Content warnings"}))}

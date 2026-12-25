@@ -1,7 +1,5 @@
-module Hls = Bindings.Hls
-module Video = Bindings.BrowserVideo
-module JsValue = Bindings.JsValue
-module State = Bindings.ReactState
+module Video = BrowserVideo
+module State = ReactState
 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
@@ -118,7 +116,7 @@ let useHLS = ({playlist, setHasSubtitleTrack, setError, videoRef, setHlsLoading}
     let cancelled = ref(false)
     setHlsLoading(true)
     LoadHls.loadHls()
-    ->Bindings.JsPromise.thenWithRejection(
+    ->JsPromise.thenWithRejection(
       loaded => {
         if !cancelled.contents {
           setConstructor(() => loaded)
@@ -129,8 +127,8 @@ let useHLS = ({playlist, setHasSubtitleTrack, setError, videoRef, setHlsLoading}
         if !cancelled.contents {
           setHlsLoading(false)
           let error = switch reason {
-          | Bindings.JsPromise.Error(error) => error
-          | _ => Bindings.JsPromise.errorWithCause("Failed to load video player", {cause: reason})
+          | JsPromise.Error(error) => error
+          | _ => JsPromise.errorWithCause("Failed to load video player", {cause: reason})
           }
           setError(error)
         }
@@ -284,7 +282,7 @@ let useHLS = ({playlist, setHasSubtitleTrack, setError, videoRef, setHlsLoading}
   React.useEffect3(() => {
     switch videoRef.current->Nullable.toOption {
     | Some(video) if hasLowQualityFragmentAtStart =>
-      let abortController = Bindings.Abort.make()
+      let abortController = Abort.make()
       Video.addListener(
         video,
         #ended,
@@ -293,13 +291,13 @@ let useHLS = ({playlist, setHasSubtitleTrack, setError, videoRef, setHlsLoading}
           Video.setCurrentTime(video, 0.)
           switch Video.play(video) {
           | Some(pending) if JsValue.isTruthy(pending) =>
-            pending->Bindings.JsPromise.catchRaw(_ => ())->ignore
+            pending->JsPromise.catchRaw(_ => ())->ignore
           | _ => ()
           }
         },
-        {signal: Bindings.Abort.signal(abortController)},
+        {signal: Abort.signal(abortController)},
       )
-      Some(() => Bindings.Abort.abort(abortController))
+      Some(() => Abort.abort(abortController))
     | _ => None
     }
   }, (videoRef, flushOnLoop, hasLowQualityFragmentAtStart))

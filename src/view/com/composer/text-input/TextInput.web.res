@@ -1,14 +1,14 @@
 module U = ComposerTextInputUi
 module RichText = Bindings.RichText
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module A = Bindings.Reanimated
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
+module A = Reanimated
 module UI = RescriptUi
-module Model = Bindings.TiptapModel
-module Editor = Bindings.TiptapEditor
-module Browser = Bindings.BrowserMedia
-module Emitter = Bindings.EventEmitter3
+module Model = TiptapModel
+module Editor = TiptapEditor
+module Browser = BrowserMedia
+module Emitter = EventEmitter3
 module Convert = ComposerEditorUtil
 module Link = ComposerTextInputUtil
 module Lingui = Bindings.Lingui
@@ -36,7 +36,7 @@ module Portal = {
   @module("#/components/Portal") external make: React.component<props> = "Portal"
 }
 
-let webStyles = Bindings.NativeApi.StyleSheet.create({
+let webStyles = NativeApi.StyleSheet.create({
   "container": Style.Object(
     dict{
       "flex": unknown(1.),
@@ -227,7 +227,7 @@ let \"TextInput" = (
             if state.selection.empty {
               let cursorPosition = state.selection.anchor.pos
               let textBefore = state.doc->Model.textBetween(0, cursorPosition, "\n")
-              let graphemes = textBefore->Bindings.Grapheme.split->Array.fromIterable
+              let graphemes = textBefore->Grapheme.split->Array.fromIterable
               switch graphemes->Array.get(graphemes->Array.length - 1) {
               | Some(lastGrapheme) if lastGrapheme != "\n" && lastGrapheme->String.length > 1 =>
                 switch editorSlot.contents {

@@ -1,6 +1,6 @@
 type props = {
-  author: Bindings.ProfileModeration.view,
-  moderation: Nullable.t<Bindings.ProfileModeration.decision>,
+  author: ProfileModeration.view,
+  moderation: Nullable.t<ProfileModeration.decision>,
   postHref: string,
   postUri: string,
   timestamp: string,
@@ -10,7 +10,7 @@ type props = {
   showAvatar?: bool,
   avatarSize?: float,
   onOpenAuthor?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"PostMeta": React.component<props>

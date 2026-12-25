@@ -1,16 +1,15 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type themeColors = {custom: bool, accent: string, accentForeground: string}
 
 type primaryLinkProps = {
-  ref?: Bindings.ReactRef.t<Bindings.NativeView.node>,
+  ref?: ReactRef.t<NativeView.node>,
   tabIndex?: int,
-  onFocus?: Bindings.NativeEvents.focusEvent => unit,
+  onFocus?: NativeEvents.focusEvent => unit,
 }
 
 @send
-external callFocus: (primaryLinkProps, Bindings.NativeEvents.focusEvent) => unknown = "onFocus"
+external callFocus: (primaryLinkProps, NativeEvents.focusEvent) => unknown = "onFocus"
 
 type cardProps = {
   view: StandardSiteEmbedView.t,
@@ -58,9 +57,7 @@ module MediaInsetBorder = {
   external make: React.component<props> = "MediaInsetBorder"
 }
 
-let publicationAvatarStyle = Style.Object(
-  dict{"borderRadius": Bindings.JsValue.toUnknown(roundedSmRadius)},
-)
+let publicationAvatarStyle = Style.Object(dict{"borderRadius": JsValue.toUnknown(roundedSmRadius)})
 
 let firstCodePoint = text =>
   switch String.codePointAt(text, 0) {
@@ -81,22 +78,22 @@ module PublicationIcon = {
     switch view.source {
     | Nullable.Value(source) =>
       let icon = switch source.icon {
-      | Some(avatar) if Bindings.JsValue.isTruthy(avatar) =>
-        <Bindings.NativeView>
+      | Some(avatar) if JsValue.isTruthy(avatar) =>
+        <NativeView>
           <Avatar noBorder=true kind=#labeler size avatar extraAviStyle=publicationAvatarStyle />
           <MediaInsetBorder opaque=true style={Style.Array([RescriptUi.roundedSm])} />
-        </Bindings.NativeView>
+        </NativeView>
       | _ =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.alignCenter,
             RescriptUi.justifyCenter,
             RescriptUi.roundedSm,
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(size),
-                "height": Bindings.JsValue.toUnknown(size),
-                "backgroundColor": Bindings.JsValue.toUnknown(themeColors.accent),
+                "width": JsValue.toUnknown(size),
+                "height": JsValue.toUnknown(size),
+                "backgroundColor": JsValue.toUnknown(themeColors.accent),
               },
             ),
           ])}
@@ -106,16 +103,16 @@ module PublicationIcon = {
             style={Style.Array([
               RescriptUi.textXl,
               RescriptUi.fontBold,
-              Style.Object(dict{"color": Bindings.JsValue.toUnknown(themeColors.accentForeground)}),
+              Style.Object(dict{"color": JsValue.toUnknown(themeColors.accentForeground)}),
             ])}
           >
             {React.string(firstCodePoint(source.title))}
           </RescriptUi.Text>
           <MediaInsetBorder opaque=true style={Style.Array([RescriptUi.roundedSm])} />
-        </Bindings.NativeView>
+        </NativeView>
       }
-      <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
-        <Bindings.NativeView
+      <NativeView style={Style.Array([RescriptUi.relative])}>
+        <NativeView
           style={Style.Array([
             RescriptUi.absolute,
             RescriptUi.roundedFull,
@@ -125,10 +122,10 @@ module PublicationIcon = {
             Style.Object(t.atoms.bg),
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(16),
-                "height": Bindings.JsValue.toUnknown(16),
-                "top": Bindings.JsValue.toUnknown(-6),
-                "left": Bindings.JsValue.toUnknown(-6),
+                "width": JsValue.toUnknown(16),
+                "height": JsValue.toUnknown(16),
+                "top": JsValue.toUnknown(-6),
+                "left": JsValue.toUnknown(-6),
               },
             ),
           ])}
@@ -136,21 +133,21 @@ module PublicationIcon = {
           {React.jsx(
             SvgIconCommunityStandardSite.\"StandardSite",
             dict{
-              "size": Bindings.JsValue.toUnknown("xs"),
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
+              "size": JsValue.toUnknown("xs"),
+              "fill": JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
             },
           )}
           <MediaInsetBorder />
-        </Bindings.NativeView>
+        </NativeView>
         {icon}
-      </Bindings.NativeView>
+      </NativeView>
     | _ => React.null
     }
   })
 }
 
 let labelForPublication = (source: StandardSiteEmbedView.source, l) =>
-  Bindings.JsValue.isTruthy(source.title)
+  JsValue.isTruthy(source.title)
     ? l(Lingui.msgTag`View ${Lingui.Text(source.title)}`)
     : l(Lingui.msgTag`View publication`)
 
@@ -194,7 +191,7 @@ let \"PublicationCard" = React.component((props: cardProps) => {
       | _ => ()
       }
     }
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedLg,
         RescriptUi.overflowHidden,
@@ -213,28 +210,26 @@ let \"PublicationCard" = React.component((props: cardProps) => {
       {React.jsx(
         rawLink,
         dict{
-          "shouldProxy": Bindings.JsValue.toUnknown(true),
-          "to": Bindings.JsValue.toUnknown(source.uri),
-          "label": Bindings.JsValue.toUnknown(labelForPublication(source, l)),
-          "onPress": Bindings.JsValue.toUnknown(onPress),
-          "onLongPress": Bindings.JsValue.toUnknown(onLongPress),
+          "shouldProxy": JsValue.toUnknown(true),
+          "to": JsValue.toUnknown(source.uri),
+          "label": JsValue.toUnknown(labelForPublication(source, l)),
+          "onPress": JsValue.toUnknown(onPress),
+          "onLongPress": JsValue.toUnknown(onLongPress),
           ...RescriptUi.webProps(
             dict{
-              "onMouseEnter": Bindings.JsValue.toUnknown(onInteract),
-              "onMouseLeave": Bindings.JsValue.toUnknown(onInteractOut),
+              "onMouseEnter": JsValue.toUnknown(onInteract),
+              "onMouseLeave": JsValue.toUnknown(onInteractOut),
             },
           ),
-          "ref": Bindings.JsValue.toUnknown(linkProps->Option.flatMap(p => p.ref)),
-          "tabIndex": Bindings.JsValue.toUnknown(linkProps->Option.flatMap(p => p.tabIndex)),
-          "onFocus": Bindings.JsValue.toUnknown(onFocus),
-          "onBlur": Bindings.JsValue.toUnknown(onInteractOut),
-          "style": Bindings.JsValue.toUnknown(
-            Style.Array([RescriptUi.absolute, RescriptUi.inset0]),
-          ),
-          "children": Bindings.JsValue.toUnknown(<></>),
+          "ref": JsValue.toUnknown(linkProps->Option.flatMap(p => p.ref)),
+          "tabIndex": JsValue.toUnknown(linkProps->Option.flatMap(p => p.tabIndex)),
+          "onFocus": JsValue.toUnknown(onFocus),
+          "onBlur": JsValue.toUnknown(onInteractOut),
+          "style": JsValue.toUnknown(Style.Array([RescriptUi.absolute, RescriptUi.inset0])),
+          "children": JsValue.toUnknown(<></>),
         },
       )}
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.justifyBetween,
@@ -243,7 +238,7 @@ let \"PublicationCard" = React.component((props: cardProps) => {
           gtPhone ? Style.Array([RescriptUi.flexRow, RescriptUi.gapSm]) : Style.False,
         ])}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.wFull,
             RescriptUi.flexRow,
@@ -253,7 +248,7 @@ let \"PublicationCard" = React.component((props: cardProps) => {
           ])}
         >
           <PublicationIcon view size=40.0 interacted themeColors />
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+          <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
             <RescriptUi.Text
               emoji=true
               numberOfLines=1.0
@@ -267,9 +262,9 @@ let \"PublicationCard" = React.component((props: cardProps) => {
               {React.string(source.title)}
             </RescriptUi.Text>
             <StandardSiteMetaRow preview=?preview kind=#publication view />
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-        {gtPhone && !Bindings.JsValue.isTruthy(hideSubscribe)
+          </NativeView>
+        </NativeView>
+        {gtPhone && !JsValue.isTruthy(hideSubscribe)
           ? <StandardSiteSubscribeButton
               preview=?preview
               view
@@ -277,11 +272,11 @@ let \"PublicationCard" = React.component((props: cardProps) => {
               linkProps=?subscribeLinkProps
               onEmbedInteractionCallback=?onEmbedInteractionCallback
             />
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pointerEventsNone])}>
-        {Bindings.JsValue.isTruthy(view.description)
-          ? <Bindings.NativeView style={Style.Array([RescriptUi.ptSm])}>
+          : ReactElements.falseNode}
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pointerEventsNone])}>
+        {JsValue.isTruthy(view.description)
+          ? <NativeView style={Style.Array([RescriptUi.ptSm])}>
               <RescriptUi.Text
                 emoji=true
                 numberOfLines=3.0
@@ -289,10 +284,10 @@ let \"PublicationCard" = React.component((props: cardProps) => {
               >
                 {React.string(view.description)}
               </RescriptUi.Text>
-            </Bindings.NativeView>
-          : Bindings.ReactElements.falseNode}
+            </NativeView>
+          : ReactElements.falseNode}
         {!gtPhone
-          ? <Bindings.NativeView style={Style.Array([RescriptUi.ptSm])}>
+          ? <NativeView style={Style.Array([RescriptUi.ptSm])}>
               <StandardSiteSubscribeButton
                 preview=?preview
                 view
@@ -300,10 +295,10 @@ let \"PublicationCard" = React.component((props: cardProps) => {
                 linkProps=?subscribeLinkProps
                 onEmbedInteractionCallback=?onEmbedInteractionCallback
               />
-            </Bindings.NativeView>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+            </NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
+    </NativeView>
   | _ => React.null
   }
 })
@@ -333,7 +328,7 @@ let \"PublicationFooter" = React.component((
   } = UseInteractionState.useInteractionState()
   switch view.source {
   | Nullable.Value(source) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.alignCenter,
@@ -343,8 +338,8 @@ let \"PublicationFooter" = React.component((
         RescriptUi.overflowHidden,
         Style.Object(
           dict{
-            "borderBottomLeftRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
-            "borderBottomRightRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
+            "borderBottomLeftRadius": JsValue.toUnknown(roundedLgRadius),
+            "borderBottomRightRadius": JsValue.toUnknown(roundedLgRadius),
           },
         ),
         gtPhone ? Style.Array([RescriptUi.flexRow, RescriptUi.gapSm]) : Style.False,
@@ -355,30 +350,30 @@ let \"PublicationFooter" = React.component((
       {React.jsx(
         rawLink,
         dict{
-          "shouldProxy": Bindings.JsValue.toUnknown(true),
-          "to": Bindings.JsValue.toUnknown(source.uri),
-          "label": Bindings.JsValue.toUnknown(labelForPublication(source, l)),
-          "onPress": Bindings.JsValue.toUnknown(onPress),
-          "onLongPress": Bindings.JsValue.toUnknown(onLongPress),
-          "style": Bindings.JsValue.toUnknown(
+          "shouldProxy": JsValue.toUnknown(true),
+          "to": JsValue.toUnknown(source.uri),
+          "label": JsValue.toUnknown(labelForPublication(source, l)),
+          "onPress": JsValue.toUnknown(onPress),
+          "onLongPress": JsValue.toUnknown(onLongPress),
+          "style": JsValue.toUnknown(
             Style.Array([
               RescriptUi.absolute,
               RescriptUi.inset0,
-              RescriptUi.web(Style.Object(dict{"outline": Bindings.JsValue.toUnknown(0)})),
+              RescriptUi.web(Style.Object(dict{"outline": JsValue.toUnknown(0)})),
             ]),
           ),
           ...RescriptUi.webProps(
             dict{
-              "onMouseEnter": Bindings.JsValue.toUnknown(onInteract),
-              "onMouseLeave": Bindings.JsValue.toUnknown(onInteractOut),
+              "onMouseEnter": JsValue.toUnknown(onInteract),
+              "onMouseLeave": JsValue.toUnknown(onInteractOut),
             },
           ),
-          "onFocus": Bindings.JsValue.toUnknown(onInteract),
-          "onBlur": Bindings.JsValue.toUnknown(onInteractOut),
-          "children": Bindings.JsValue.toUnknown(<></>),
+          "onFocus": JsValue.toUnknown(onInteract),
+          "onBlur": JsValue.toUnknown(onInteractOut),
+          "children": JsValue.toUnknown(<></>),
         },
       )}
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           RescriptUi.flexRow,
@@ -389,7 +384,7 @@ let \"PublicationFooter" = React.component((
         ])}
       >
         <PublicationIcon view size=32.0 interacted themeColors />
-        <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+        <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
           <RescriptUi.Text
             emoji=true
             numberOfLines=1.0
@@ -404,8 +399,8 @@ let \"PublicationFooter" = React.component((
             {React.string(source.title)}
           </RescriptUi.Text>
           <StandardSiteMetaRow preview=?preview kind=#publication view />
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       <StandardSiteSubscribeButton
         preview=?preview
         view
@@ -415,7 +410,7 @@ let \"PublicationFooter" = React.component((
         ])}
         onEmbedInteractionCallback=?onEmbedInteractionCallback
       />
-    </Bindings.NativeView>
+    </NativeView>
   | _ => React.null
   }
 })

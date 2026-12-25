@@ -1,6 +1,4 @@
 module View = StandardSiteEmbedView
-module Url = Bindings.Url
-module JsValue = Bindings.JsValue
 
 type publisher = {host: string, name: string, @as("Icon") icon: TEMPLATE.icon}
 

@@ -4,7 +4,7 @@ type props = {
   scrollElRef: ProfileSectionUi.listRef,
   headerOffset: float,
   enabled?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   testID?: string,
   setScrollViewTag: ProfileSectionUi.tagSetter,
 }

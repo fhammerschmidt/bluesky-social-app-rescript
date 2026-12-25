@@ -8,7 +8,7 @@ type value = {
 }
 
 let context: React.Context.t<Null.t<value>> = React.createContext(Null.null)
-Bindings.ReactState.setContextDisplayName(context, "ActiveVideoWebContext")
+ReactState.setContextDisplayName(context, "ActiveVideoWebContext")
 
 module ContextProvider = {
   let make = React.Context.provider(context)
@@ -20,9 +20,9 @@ let \"Provider" = React.component(({children}: providerProps) => {
   if !isWeb {
     JsError.throwWithMessage("ActiveVideoWebContext may only be used on web.")
   }
-  let (activeViewId, setActiveViewId) = Bindings.ReactState.useNullStringState(Null.null)
+  let (activeViewId, setActiveViewId) = ReactState.useNullStringState(Null.null)
   let activeViewLocationRef = React.useRef(Float.Constants.positiveInfinity)
-  let windowHeight = Bindings.NativeDimensions.useWindowDimensions().height
+  let windowHeight = NativeDimensions.useWindowDimensions().height
   // Position changes need not render the provider.
   let manuallySetRef = React.useRef(false)
   let activeViewIdRef = React.useRef(activeViewId)

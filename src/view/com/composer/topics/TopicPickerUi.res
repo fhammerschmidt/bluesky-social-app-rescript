@@ -1,6 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Icon = TEMPLATE
 
 @module("#/alf") @scope("atoms") external bgTransparent: Style.t = "bg_transparent"
@@ -29,7 +29,7 @@ type topicInput = {value: string}
 external matches: topicInput => bool = "matches"
 
 @module("#/view/com/util/numeric/format")
-external formatCount: (Bindings.Lingui.i18n, float) => string = "formatCount"
+external formatCount: (Lingui.i18n, float) => string = "formatCount"
 
 module HeaderButton = {
   type props = {
@@ -130,7 +130,7 @@ module Text = {
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
 
-module Spinner = Bindings.NativeControls.ActivityIndicator
+module Spinner = NativeControls.ActivityIndicator
 
 module Pressable = {
   type props = {

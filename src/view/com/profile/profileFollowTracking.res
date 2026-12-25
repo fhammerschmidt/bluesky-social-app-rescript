@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type kind = Followers | Following
 type pageTracking = {did: option<string>, mutable page: int}
@@ -23,15 +23,14 @@ let usePagination = (kind, ax, pageLength, resolvedDid, itemCount, sort, sortEna
       tracking.current = {did: resolvedDid, page: count}
     } else {
       switch resolvedDid {
-      | Some(did)
-        if Bindings.JsValue.isTruthy(did) && count >= 3 && count > tracking.current.page =>
+      | Some(did) if JsValue.isTruthy(did) && count >= 3 && count > tracking.current.page =>
         ax->PostUi.metric(
           paginationMetric(kind),
           dict{
-            "contextProfileDid": Bindings.JsValue.toUnknown(did),
-            "itemCount": Bindings.JsValue.toUnknown(itemCount),
-            "page": Bindings.JsValue.toUnknown(count),
-            "sort": Bindings.JsValue.toUnknown(sortEnabled ? Some(sort) : None),
+            "contextProfileDid": JsValue.toUnknown(did),
+            "itemCount": JsValue.toUnknown(itemCount),
+            "page": JsValue.toUnknown(count),
+            "sort": JsValue.toUnknown(sortEnabled ? Some(sort) : None),
           },
         )
       | _ => ()
@@ -44,13 +43,13 @@ let usePagination = (kind, ax, pageLength, resolvedDid, itemCount, sort, sortEna
 
 let useView = (kind, ax, resolvedDid, isMe, sort, sortEnabled) => React.useEffect5(() => {
     switch resolvedDid {
-    | Some(did) if Bindings.JsValue.isTruthy(did) =>
+    | Some(did) if JsValue.isTruthy(did) =>
       ax->PostUi.metric(
         viewMetric(kind),
         dict{
-          "contextProfileDid": Bindings.JsValue.toUnknown(did),
-          "isOwnProfile": Bindings.JsValue.toUnknown(isMe),
-          "sort": Bindings.JsValue.toUnknown(sortEnabled ? Some(sort) : None),
+          "contextProfileDid": JsValue.toUnknown(did),
+          "isOwnProfile": JsValue.toUnknown(isMe),
+          "sort": JsValue.toUnknown(sortEnabled ? Some(sort) : None),
         },
       )
     | _ => ()
@@ -71,14 +70,14 @@ let useSeen = (ax, items, resolvedDid, sort, sortEnabled) => {
       let position = items->Array.findIndex(profile => profile->Profile.did === did) + 1
       if position != 0 {
         let props = dict{
-          "profileDid": Bindings.JsValue.toUnknown(did),
-          "position": Bindings.JsValue.toUnknown(position),
+          "profileDid": JsValue.toUnknown(did),
+          "position": JsValue.toUnknown(position),
         }
         // Original spread omits the context property only when undefined.
         resolvedDid->Option.forEach(did =>
-          props->Dict.set("contextProfileDid", Bindings.JsValue.toUnknown(did))
+          props->Dict.set("contextProfileDid", JsValue.toUnknown(did))
         )
-        props->Dict.set("sort", Bindings.JsValue.toUnknown(sortEnabled ? Some(sort) : None))
+        props->Dict.set("sort", JsValue.toUnknown(sortEnabled ? Some(sort) : None))
         ax->PostUi.metric("profileCard:seen", props)
       }
     }

@@ -1,10 +1,9 @@
 module U = DraftUi
 module Ui = RescriptUi
 module D = DraftTypes
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module View = U.View
-module Lingui = Bindings.Lingui
 @module("./state/queries") external useDraftsQuery: unit => D.query = "useDraftsQuery"
 
 @module("./state/queries")
@@ -80,7 +79,7 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
     None
   }, (onDraftListOpen, isDataReady, draftCount, ax))
   let handleSelectDraft = React.useCallback2(summary => {
-    Bindings.NativeApi.Keyboard.dismiss()
+    NativeApi.Keyboard.dismiss()
     control->BadgeUi.closeThen(() => onSelectDraft(summary))
   }, (control, onSelectDraft))
   let handleDeleteDraft = React.useCallback2((summary: D.summary) => {

@@ -4,7 +4,7 @@ type linkProps = {
   uri: string,
   hasQuote: bool,
   onRemove: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"ExternalEmbedGif": React.component<gifProps>

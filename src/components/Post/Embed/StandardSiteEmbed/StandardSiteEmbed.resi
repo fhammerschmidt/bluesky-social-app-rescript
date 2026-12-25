@@ -2,7 +2,7 @@ type props = {
   view: StandardSiteEmbedView.t,
   preview?: bool,
   onEmbedInteractionCallback?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"StandardSiteEmbed": React.component<props>

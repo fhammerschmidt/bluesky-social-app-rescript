@@ -11,12 +11,7 @@ let getAspectRatio = ratio => {
   } else {
     let width = width(ratio)
     let height = height(ratio)
-    if (
-      Bindings.JsValue.isTruthy(width) &&
-      width > 0. &&
-      Bindings.JsValue.isTruthy(height) &&
-      height > 0.
-    ) {
+    if JsValue.isTruthy(width) && width > 0. && JsValue.isTruthy(height) && height > 0. {
       Some(width / height)
     } else {
       None
@@ -43,7 +38,7 @@ let getContentHeight = props => {
   let gtMobile = gtMobileValue(props)
   if isWithinChat {
     120.
-  } else if Bindings.JsValue.isTruthy(isWithinQuote) {
+  } else if JsValue.isTruthy(isWithinQuote) {
     gtMobile ? 220. : gtPhone ? 190. : 150.
   } else {
     gtMobile ? 300. : gtPhone ? 260. : 200.

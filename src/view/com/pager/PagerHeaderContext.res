@@ -1,9 +1,9 @@
-type context = {scrollY: Bindings.Reanimated.sharedValue<float>, headerHeight: float}
+type context = {scrollY: Reanimated.sharedValue<float>, headerHeight: float}
 let \"PagerHeaderContext" = React.createContext((Null.null: Null.t<context>))
-\"PagerHeaderContext"->Bindings.ReactElements.setContextDisplayName("PagerHeaderContext")
+\"PagerHeaderContext"->ReactElements.setContextDisplayName("PagerHeaderContext")
 
 type props = {
-  scrollY: Bindings.Reanimated.sharedValue<float>,
+  scrollY: Reanimated.sharedValue<float>,
   headerHeight: float,
   children: React.element,
 }

@@ -81,7 +81,7 @@ type postAction =
   | @as("embed_add_video")
   EmbedAddVideo({
       asset: Video.asset,
-      abortController: Bindings.Abort.controller,
+      abortController: Abort.controller,
       telemetry: VideoTelemetry.telemetry,
     })
   | @as("embed_remove_video") EmbedRemoveVideo({})

@@ -1,6 +1,6 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Navigation = Bindings.ReactNavigation
+module Navigation = ReactNavigation
 
 type props = {name: string}
 
@@ -22,7 +22,7 @@ let make = React.component(({name}: props) => {
   let initialNumToRender = ProfileListUi.useInitialNumToRender()
   let currentDid = ProfileFollowListUi.userDid()
   let isSortEnabled = ProfileFollowListUi.useSortEnabled(ax)
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {
     data: resolvedDid,
     isLoading: isDidLoading,
@@ -39,7 +39,7 @@ let make = React.component(({name}: props) => {
     error,
     refetch,
   } = ProfileFollowListUi.useProfileFollowersQuery(resolvedDid, {sort: sort})
-  let isError = Bindings.JsValue.isTruthy(resolveError) || Bindings.JsValue.isTruthy(error)
+  let isError = JsValue.isTruthy(resolveError) || JsValue.isTruthy(error)
   let followers = React.useMemo1(
     () => ProfileListUi.flattenPages(data, page => page.ProfileFollowListUi.followers),
     [data],
@@ -61,7 +61,7 @@ let make = React.component(({name}: props) => {
     () =>
       ProfileListUi.loadNextPage(
         fetchNextPage,
-        isFetchingNextPage || !hasNextPage || Bindings.JsValue.isTruthy(error),
+        isFetchingNextPage || !hasNextPage || JsValue.isTruthy(error),
         "Failed to load more followers",
       ),
     (isFetchingNextPage, hasNextPage, error, fetchNextPage),
@@ -80,7 +80,7 @@ let make = React.component(({name}: props) => {
   // Mirror the native settings' geolocation and feature gates exactly.
   let features = ax->PostUi.features
   let followerCount = followers->Array.length
-  let showFollowersPromo = Bindings.ReactState.useMemo8(
+  let showFollowersPromo = ReactState.useMemo8(
     () =>
       ProfileFollowListUi.isNative &&
       isMe &&
@@ -109,7 +109,7 @@ let make = React.component(({name}: props) => {
           onPress={() => navigation->Navigation.navigate("FindContactsSettings")}
           onDismiss={() => setFollowersPromoDismissed(Some(true))}
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {followers->Array.length < 1
       ? <Lists.Placeholder
           isLoading={isDidLoading || isFollowersLoading}

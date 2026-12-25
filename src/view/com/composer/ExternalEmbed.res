@@ -1,6 +1,6 @@
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
+module V = JsValue
+module View = NativeView
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type gifProps = {onRemove: unit => unit, gif: GifPickerTypes.gif}

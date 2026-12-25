@@ -1,4 +1,3 @@
-module RichText = Bindings.RichText
 type groups = {domain?: string}
 @get external groups: RegExp.Result.t => option<groups> = "groups"
 

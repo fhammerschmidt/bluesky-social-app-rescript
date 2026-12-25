@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 // Keep the native SDK records and unique object sentinels in the list itself.
 // The private narrowing occurs only after the four pointer-identity checks.
@@ -18,7 +17,7 @@ let loadMoreErrorItem = sentinelItem({reactKey: "__load_more_error__"})
 
 let keyExtractor = item =>
   switch item->reactKey {
-  | Some(key) if Bindings.JsValue.isTruthy(key) => key
+  | Some(key) if JsValue.isTruthy(key) => key
   | _ => item->uri
   }
 
@@ -38,8 +37,8 @@ let \"ProfileFeedgens" = React.component((
 ) => {
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
-  let {height} = Bindings.NativeDimensions.useWindowDimensions()
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
+  let {height} = NativeDimensions.useWindowDimensions()
   let opts = React.useMemo1(() => {ProfileFeedgensQueries.enabled: enabled}, [enabled])
   let {
     data,
@@ -61,7 +60,7 @@ let \"ProfileFeedgens" = React.component((
       }
     )
   let {data: preferences} = ProfileListScreenUi.usePreferencesQuery()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let {currentAccount} = StarterPackCardUi.useSession()
   let isSelf = switch currentAccount {
   | Nullable.Value(account) => account.did == did
@@ -75,7 +74,7 @@ let \"ProfileFeedgens" = React.component((
       prefix->Array.concat([empty])
     } else {
       switch data {
-      | Nullable.Value(data) if Bindings.JsValue.isTruthy(data.pages) =>
+      | Nullable.Value(data) if JsValue.isTruthy(data.pages) =>
         let items = {contents: prefix}
         for page of data.pages {
           items := items.contents->Array.concat(viewItems(ProfileFeedgensQueries.pageFeeds(page)))
@@ -85,14 +84,14 @@ let \"ProfileFeedgens" = React.component((
       }
     }
   }, (isError, isEmpty, isPending, data))
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let onScrollToTop = React.useCallback4(() => {
     ProfileSectionUi.scrollToTop(scrollElRef, headerOffset)
     queryClient
-    ->Bindings.ReactQuery.invalidateQueries({queryKey: ProfileFeedgensQueries.\"RQKEY"(did)})
+    ->ReactQuery.invalidateQueries({queryKey: ProfileFeedgensQueries.\"RQKEY"(did)})
     ->ignore
   }, (scrollElRef, queryClient, headerOffset, did))
-  Bindings.ReactState.useImperativeHandleEveryRender(ref, () => {
+  ReactState.useImperativeHandleEveryRender(ref, () => {
     ProfileSectionUi.scrollToTop: onScrollToTop,
   })
   let onRefresh = React.useCallback2(
@@ -109,56 +108,51 @@ let \"ProfileFeedgens" = React.component((
     (isFetchingNextPage, hasNextPage, isError, fetchNextPage),
   )
   let onPressRetryLoadMore = React.useCallback1(() => fetchNextPage()->ignore, [fetchNextPage])
-  let renderItem = Bindings.ReactState.useCallback8(
-    ({Bindings.NativeControls.FlatList.item: item, index}) =>
-      if item === empty {
-        <ProfilePagedCardsUi.EmptyState
-          style={Style.Object(dict{"width": Bindings.JsValue.toUnknown("100%")})}
-          icon=SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded"
-          message={isSelf
-            ? l(Lingui.msgTag`You haven't made any custom feeds yet.`)
-            : l(Lingui.msgTag`No custom feeds yet`)}
-          textStyle={Style.Array([
-            Style.Object(t.atoms.text_contrast_medium),
-            RescriptUi.fontMedium,
-          ])}
-          button={isSelf
-            ? Some({
-                EmptyStateUi.label: l(Lingui.msgTag`Browse custom feeds`),
-                text: l(Lingui.msgTag`Browse custom feeds`),
-                onPress: () => navigation->Bindings.ReactNavigation.navigate("Feeds"),
-                size: #small,
-                color: #secondary,
-              })
-            : None}
-        />
-      } else if item === errorItem {
-        <ListMembersUi.ErrorMessage
-          message={ProfileListUi.cleanError(error)} onPressTryAgain={Some(refetch)}
-        />
-      } else if item === loadMoreErrorItem {
-        <ListMembersUi.LoadMoreRetryBtn
-          label={l(Lingui.msgTag`There was an issue fetching your lists. Tap here to try again.`)}
-          onPress=onPressRetryLoadMore
-        />
-      } else if item === loading {
-        <ProfilePagedCardsUi.Skeleton />
-      } else if Bindings.JsValue.isTruthy(preferences) {
-        <Bindings.NativeView
-          style={Style.Array([
-            index != 0 || AvatarReadOnlyUi.isWeb ? RescriptUi.borderT : Style.False,
-            Style.Object(t.atoms.border_contrast_low),
-            RescriptUi.pxLg,
-            RescriptUi.pyLg,
-          ])}
-        >
-          <ProfilePagedCardsUi.FeedCard view={asView(item)} />
-        </Bindings.NativeView>
-      } else {
-        React.null
-      },
-    (l, t, error, refetch, onPressRetryLoadMore, preferences, navigation, isSelf),
-  )
+  let renderItem = ReactState.useCallback8(({NativeControls.FlatList.item: item, index}) =>
+    if item === empty {
+      <ProfilePagedCardsUi.EmptyState
+        style={Style.Object(dict{"width": JsValue.toUnknown("100%")})}
+        icon=SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded"
+        message={isSelf
+          ? l(Lingui.msgTag`You haven't made any custom feeds yet.`)
+          : l(Lingui.msgTag`No custom feeds yet`)}
+        textStyle={Style.Array([Style.Object(t.atoms.text_contrast_medium), RescriptUi.fontMedium])}
+        button={isSelf
+          ? Some({
+              EmptyStateUi.label: l(Lingui.msgTag`Browse custom feeds`),
+              text: l(Lingui.msgTag`Browse custom feeds`),
+              onPress: () => navigation->ReactNavigation.navigate("Feeds"),
+              size: #small,
+              color: #secondary,
+            })
+          : None}
+      />
+    } else if item === errorItem {
+      <ListMembersUi.ErrorMessage
+        message={ProfileListUi.cleanError(error)} onPressTryAgain={Some(refetch)}
+      />
+    } else if item === loadMoreErrorItem {
+      <ListMembersUi.LoadMoreRetryBtn
+        label={l(Lingui.msgTag`There was an issue fetching your lists. Tap here to try again.`)}
+        onPress=onPressRetryLoadMore
+      />
+    } else if item === loading {
+      <ProfilePagedCardsUi.Skeleton />
+    } else if JsValue.isTruthy(preferences) {
+      <NativeView
+        style={Style.Array([
+          index != 0 || AvatarReadOnlyUi.isWeb ? RescriptUi.borderT : Style.False,
+          Style.Object(t.atoms.border_contrast_low),
+          RescriptUi.pxLg,
+          RescriptUi.pyLg,
+        ])}
+      >
+        <ProfilePagedCardsUi.FeedCard view={asView(item)} />
+      </NativeView>
+    } else {
+      React.null
+    }
+  , (l, t, error, refetch, onPressRetryLoadMore, preferences, navigation, isSelf))
   React.useEffect3(() => {
     if ProfileFollowListUi.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
@@ -181,11 +175,9 @@ let \"ProfileFeedgens" = React.component((
           />,
     (hasNextPage, error, isFetchingNextPage, headerOffset, fetchNextPage, isEmpty),
   )
-  <Bindings.NativeView ?testID ?style>
+  <NativeView ?testID ?style>
     <ProfilePagedCardsUi.List
-      testID={testID->Option.flatMap(id =>
-        Bindings.JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None
-      )}
+      testID={testID->Option.flatMap(id => JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None)}
       ref=scrollElRef
       data=items
       keyExtractor
@@ -200,7 +192,7 @@ let \"ProfileFeedgens" = React.component((
       onEndReached
       contentContainerStyle={{minHeight: height + headerOffset}}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ProfileFeedgens"

@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type tabs = FeedTabs | WithExploreTail
 
 let \"HomeHeader" = React.component((props: HomeHeaderUi.rawProps) => {
@@ -7,11 +5,10 @@ let \"HomeHeader" = React.component((props: HomeHeaderUi.rawProps) => {
   let onSelectProp = HomeHeaderUi.onSelect(props)
   let {hasSession} = BadgeUi.useSession()
   let {i18n, translate} = Lingui.useLingui()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let tabs = React.useMemo2(() =>
     if (
-      hasSession &&
-      feeds->Bindings.JsArray.some(tab => tab.FeedNames.uri != FeedDefaultsUi.timeline.value)
+      hasSession && feeds->JsArray.some(tab => tab.FeedNames.uri != FeedDefaultsUi.timeline.value)
     ) {
       FeedTabs
     } else {
@@ -19,14 +16,14 @@ let \"HomeHeader" = React.component((props: HomeHeaderUi.rawProps) => {
     }
   , (feeds, hasSession))
   let items = React.useMemo4(() => {
-    let names = feeds->Bindings.JsArray.map(feed => FeedNames.getLocalizedFeedName(feed, i18n))
+    let names = feeds->JsArray.map(feed => FeedNames.getLocalizedFeedName(feed, i18n))
     switch tabs {
     | FeedTabs => names
     | WithExploreTail => names->Array.concat([translate(Lingui.msgTag`Feeds ✨`)])
     }
   }, (i18n, translate, tabs, feeds))
   let onPressFeedsLink = React.useCallback1(
-    () => navigation->Bindings.ReactNavigation.navigate("Feeds"),
+    () => navigation->ReactNavigation.navigate("Feeds"),
     [navigation],
   )
   let itemCount = Array.length(items)
@@ -43,7 +40,7 @@ let \"HomeHeader" = React.component((props: HomeHeaderUi.rawProps) => {
 
   <HomeHeaderLayout tabBarAnchor={HomeHeaderUi.tabBarAnchor(props)}>
     <HomeHeaderUi.TabBar
-      key={items->Bindings.JsArray.join(",")}
+      key={items->JsArray.join(",")}
       onPressSelected={HomeHeaderUi.onPressSelected(props)}
       selectedPage={HomeHeaderUi.selectedPage(props)}
       onSelect

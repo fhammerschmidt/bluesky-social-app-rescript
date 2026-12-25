@@ -1,7 +1,6 @@
 module U = ComposerSettingsUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module V = JsValue
+module Style = NativeStyle
 
 type allowSetting = ComposerDraftTypes.allowSetting
 
@@ -131,8 +130,8 @@ let \"ThreadgateBtn" = (
   let (tooltipWasShown, _) = useBoolState(!threadgateNudged)
   React.useEffect1(() => {
     if !threadgateNudged {
-      let timeout = Bindings.Timer.setTimeout(() => setShowTooltip(true), 1000.)
-      Some(() => Bindings.Timer.clearTimeout(timeout))
+      let timeout = Timer.setTimeout(() => setShowTooltip(true), 1000.)
+      Some(() => Timer.clearTimeout(timeout))
     } else {
       None
     }
@@ -147,8 +146,8 @@ let \"ThreadgateBtn" = (
   let (persist, setPersist) = useBoolState(false)
   let onPress = () => {
     ax->PostUi.metric("composer:threadgate:open", dict{"nudged": V.toUnknown(tooltipWasShown)})
-    if isNative && Bindings.NativeApi.Keyboard.isVisible() {
-      Bindings.NativeApi.Keyboard.dismiss()
+    if isNative && NativeApi.Keyboard.isVisible() {
+      NativeApi.Keyboard.dismiss()
     }
     setShowTooltip(false)
     setThreadgateNudged(true)

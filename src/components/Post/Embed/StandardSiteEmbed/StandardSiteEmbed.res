@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -31,7 +30,7 @@ let publicationUrl = (view: StandardSiteEmbedView.t) =>
   switch view.source {
   | Nullable.Value(source) =>
     switch source.uri {
-    | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) => uri
+    | Nullable.Value(uri) if JsValue.isTruthy(uri) => uri
     | _ => ""
     }
   | _ => ""
@@ -46,7 +45,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
   let haptics = ProfileLinkDialogUi.useHaptics()
   let niceUrl = UrlHelpers.toNiceDomain(view.uri)
   let imageUri = view.thumb
-  let hasMedia = Bindings.JsValue.isTruthy(imageUri)
+  let hasMedia = JsValue.isTruthy(imageUri)
   let isStandard = StandardSiteEmbedUtils.isStandardSiteEmbed(view)
   let isStandardPublication = StandardSiteEmbedUtils.isStandardSitePublicationEmbed(view)
   let defaultTheme: StandardSitePublicationCard.themeColors = {
@@ -65,7 +64,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
     onIn: onInteract,
     onOut: onInteractOut,
   } = UseInteractionState.useInteractionState()
-  let metric = (kind, url) => PostUi.metric(ax, kind, dict{"url": Bindings.JsValue.toUnknown(url)})
+  let metric = (kind, url) => PostUi.metric(ax, kind, dict{"url": JsValue.toUnknown(url)})
   let onPress = () => {
     haptics.tap()
     onEmbedInteractionCallback->Option.forEach(f => f())
@@ -74,7 +73,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
   let onLongPress = isNative
     ? Some(
         () => {
-          if Bindings.JsValue.isTruthy(view.uri) {
+          if JsValue.isTruthy(view.uri) {
             haptics.longPress()
             InviteLinkUi.shareUrl(view.uri)->ignore
             metric("embed:standardSite:article:longPress", view.uri)
@@ -91,7 +90,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
     ? Some(
         () => {
           let uri = publicationUrl(view)
-          if Bindings.JsValue.isTruthy(uri) {
+          if JsValue.isTruthy(uri) {
             haptics.longPress()
             InviteLinkUi.shareUrl(uri)->ignore
             metric("embed:standardSite:publication:longPress", uri)
@@ -99,7 +98,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
         },
       )
     : None
-  if Bindings.JsValue.isTruthy(isStandardPublication) {
+  if JsValue.isTruthy(isStandardPublication) {
     <StandardSitePublicationCard.Card
       preview=?preview
       view
@@ -110,8 +109,8 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
       onEmbedInteractionCallback=?onEmbedInteractionCallback
     />
   } else {
-    let sourcePresent = Bindings.JsValue.isTruthy(view.source)
-    <Bindings.NativeView
+    let sourcePresent = JsValue.isTruthy(view.source)
+    <NativeView
       style={Style.Array([
         RescriptUi.flexCol,
         RescriptUi.roundedLg,
@@ -131,42 +130,42 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
       {React.jsx(
         rawLink,
         dict{
-          "peek": Bindings.JsValue.toUnknown(true),
-          "shouldProxy": Bindings.JsValue.toUnknown(true),
-          "to": Bindings.JsValue.toUnknown(view.uri),
-          "label": Bindings.JsValue.toUnknown(
-            Bindings.JsValue.isTruthy(view.title)
+          "peek": JsValue.toUnknown(true),
+          "shouldProxy": JsValue.toUnknown(true),
+          "to": JsValue.toUnknown(view.uri),
+          "label": JsValue.toUnknown(
+            JsValue.isTruthy(view.title)
               ? view.title
               : l(Lingui.msgTag`Open link to ${Lingui.Text(niceUrl)}`),
           ),
-          "onPress": Bindings.JsValue.toUnknown(onPress),
-          "onLongPress": Bindings.JsValue.toUnknown(onLongPress),
-          "style": Bindings.JsValue.toUnknown(Style.Array([RescriptUi.roundedLg])),
+          "onPress": JsValue.toUnknown(onPress),
+          "onLongPress": JsValue.toUnknown(onLongPress),
+          "style": JsValue.toUnknown(Style.Array([RescriptUi.roundedLg])),
           ...RescriptUi.webProps(
             dict{
-              "onMouseEnter": Bindings.JsValue.toUnknown(onInteract),
-              "onMouseLeave": Bindings.JsValue.toUnknown(onInteractOut),
+              "onMouseEnter": JsValue.toUnknown(onInteract),
+              "onMouseLeave": JsValue.toUnknown(onInteractOut),
             },
           ),
-          "onFocus": Bindings.JsValue.toUnknown(onInteract),
-          "onBlur": Bindings.JsValue.toUnknown(onInteractOut),
-          "children": Bindings.JsValue.toUnknown((interaction: RescriptUi.interaction) =>
-            <Bindings.NativeView
+          "onFocus": JsValue.toUnknown(onInteract),
+          "onBlur": JsValue.toUnknown(onInteractOut),
+          "children": JsValue.toUnknown((interaction: RescriptUi.interaction) =>
+            <NativeView
               style={Style.Array([
                 RescriptUi.wFull,
                 RescriptUi.overflowHidden,
                 // The outer container cannot clip the peek lift. Round each half.
                 Style.Object(
                   dict{
-                    "borderTopLeftRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
-                    "borderTopRightRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
+                    "borderTopLeftRadius": JsValue.toUnknown(roundedLgRadius),
+                    "borderTopRightRadius": JsValue.toUnknown(roundedLgRadius),
                   },
                 ),
                 !sourcePresent
                   ? Style.Object(
                       dict{
-                        "borderBottomLeftRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
-                        "borderBottomRightRadius": Bindings.JsValue.toUnknown(roundedLgRadius),
+                        "borderBottomLeftRadius": JsValue.toUnknown(roundedLgRadius),
+                        "borderBottomRightRadius": JsValue.toUnknown(roundedLgRadius),
                       },
                     )
                   : Style.False,
@@ -178,17 +177,17 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
               ])}
             >
               {switch imageUri {
-              | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
-                <Bindings.ExpoImage.LazyThumbnail
+              | Some(uri) if JsValue.isTruthy(uri) =>
+                <ExpoImage.LazyThumbnail
                   style={Style.Array([RescriptUi.aspectCard])}
                   source={{uri: uri}}
                   accessibilityIgnoresInvertColors=true
                   loading=#lazy
                   useAppleWebpCodec=true
                 />
-              | _ => Bindings.ReactElements.undefined
+              | _ => ReactElements.undefined
               }}
-              <Bindings.NativeView
+              <NativeView
                 style={Style.Array([
                   RescriptUi.flex1,
                   RescriptUi.ptSm,
@@ -198,19 +197,19 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
                       ? t.atoms->RescriptUi.borderContrastHigh
                       : t.atoms.border_contrast_low,
                   ),
-                  Style.Object(dict{"gap": Bindings.JsValue.toUnknown(3)}),
+                  Style.Object(dict{"gap": JsValue.toUnknown(3)}),
                   flagStyle(isStandard, RescriptUi.ptMd),
                 ])}
               >
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Array([
                     RescriptUi.pbXs,
                     RescriptUi.pxMd,
-                    Style.Object(dict{"gap": Bindings.JsValue.toUnknown(3)}),
+                    Style.Object(dict{"gap": JsValue.toUnknown(3)}),
                     flagStyle(
                       isStandard,
                       Style.Array([
-                        Style.Object(dict{"gap": Bindings.JsValue.toUnknown(5)}),
+                        Style.Object(dict{"gap": JsValue.toUnknown(5)}),
                         RescriptUi.pbSm,
                       ]),
                     ),
@@ -228,31 +227,30 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
                   >
                     {React.string(view.title)}
                   </RescriptUi.Text>
-                  {Bindings.JsValue.isTruthy(view.description)
+                  {JsValue.isTruthy(view.description)
                     ? <RescriptUi.Text
                         emoji=true
-                        numberOfLines={Bindings.JsValue.isTruthy(view.thumb) ? 2.0 : 4.0}
+                        numberOfLines={JsValue.isTruthy(view.thumb) ? 2.0 : 4.0}
                         style={Style.Array([RescriptUi.textSm, RescriptUi.leadingSnug])}
                       >
                         {React.string(view.description)}
                       </RescriptUi.Text>
-                    : Bindings.ReactElements.undefined}
+                    : ReactElements.undefined}
                   {switch isStandard {
-                  | None => Bindings.ReactElements.undefined
-                  | Some(false) => Bindings.ReactElements.falseNode
+                  | None => ReactElements.undefined
+                  | Some(false) => ReactElements.falseNode
                   | Some(true)
-                    if Bindings.JsValue.isTruthy(view.createdAt) ||
-                    Bindings.JsValue.isTruthy(view.readingTime) =>
-                    <Bindings.NativeView
+                    if JsValue.isTruthy(view.createdAt) || JsValue.isTruthy(view.readingTime) =>
+                    <NativeView
                       style={Style.Array([
                         RescriptUi.flexRow,
                         RescriptUi.alignCenter,
                         RescriptUi.gapMd,
-                        Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(2)}),
+                        Style.Object(dict{"paddingTop": JsValue.toUnknown(2)}),
                       ])}
                     >
                       {switch view.createdAt {
-                      | Some(date) if Bindings.JsValue.isTruthy(date) =>
+                      | Some(date) if JsValue.isTruthy(date) =>
                         <RescriptUi.Text
                           style={Style.Array([
                             RescriptUi.textXs,
@@ -263,11 +261,11 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
                           {React.string(niceDate(i18n, date, #long, #none))}
                         </RescriptUi.Text>
                       | Some(date) => React.string(date)
-                      | None => Bindings.ReactElements.undefined
+                      | None => ReactElements.undefined
                       }}
                       {switch view.readingTime {
-                      | Some(time) if Bindings.JsValue.isTruthy(time) =>
-                        <Bindings.NativeView
+                      | Some(time) if JsValue.isTruthy(time) =>
+                        <NativeView
                           style={Style.Array([
                             RescriptUi.flexRow,
                             RescriptUi.alignCenter,
@@ -277,8 +275,8 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
                           {React.jsx(
                             SvgIconClock.\"Clock_Stroke2_Corner0_Rounded",
                             dict{
-                              "size": Bindings.JsValue.toUnknown("xs"),
-                              "style": Bindings.JsValue.toUnknown(t.atoms.text_contrast_medium),
+                              "size": JsValue.toUnknown("xs"),
+                              "style": JsValue.toUnknown(t.atoms.text_contrast_medium),
                             },
                           )}
                           <RescriptUi.Text
@@ -300,30 +298,30 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
                               ),
                             )}
                           </RescriptUi.Text>
-                        </Bindings.NativeView>
+                        </NativeView>
                       | Some(time) => React.float(time)
-                      | None => Bindings.ReactElements.undefined
+                      | None => ReactElements.undefined
                       }}
-                    </Bindings.NativeView>
+                    </NativeView>
                   | Some(true) =>
-                    view.readingTime->Option.mapOr(Bindings.ReactElements.undefined, React.float)
+                    view.readingTime->Option.mapOr(ReactElements.undefined, React.float)
                   }}
-                </Bindings.NativeView>
-              </Bindings.NativeView>
+                </NativeView>
+              </NativeView>
               {!sourcePresent
-                ? <Bindings.NativeView style={Style.Array([RescriptUi.pxMd])}>
+                ? <NativeView style={Style.Array([RescriptUi.pxMd])}>
                     <Divider />
-                    <Bindings.NativeView style={Style.Array([RescriptUi.pySm])}>
+                    <NativeView style={Style.Array([RescriptUi.pySm])}>
                       <StandardSiteMetaRow preview=?preview view />
-                    </Bindings.NativeView>
-                  </Bindings.NativeView>
-                : Bindings.ReactElements.falseNode}
-            </Bindings.NativeView>
+                    </NativeView>
+                  </NativeView>
+                : ReactElements.falseNode}
+            </NativeView>
           ),
         },
       )}
       {sourcePresent
-        ? <Bindings.NativeView>
+        ? <NativeView>
             <Divider />
             <StandardSitePublicationCard.Footer
               preview=?preview
@@ -334,9 +332,9 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
               interactedOuter=interacted
               onEmbedInteractionCallback=?onEmbedInteractionCallback
             />
-          </Bindings.NativeView>
-        : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(view.source))}
-    </Bindings.NativeView>
+          </NativeView>
+        : ReactElements.FalsyChild.make(JsValue.toUnknown(view.source))}
+    </NativeView>
   }
 })
 

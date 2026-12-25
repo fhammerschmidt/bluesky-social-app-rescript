@@ -1,6 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 
 type props = {uri: string, href: string, numberOfLines?: float, style: Style.t}
 

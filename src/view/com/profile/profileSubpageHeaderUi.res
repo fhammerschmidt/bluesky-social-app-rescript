@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type paletteColors = {text: string}
 type palette = {text: Style.t, textLight: Style.t, colors: paletteColors}

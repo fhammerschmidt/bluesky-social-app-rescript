@@ -1,10 +1,9 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
-module Picker = Bindings.ExpoImagePicker
-module View = Bindings.NativeView
+module V = JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
+module Picker = ExpoImagePicker
+module View = NativeView
 module Input = ComposerTextInputUi
 module Ref = ComposerAutocompleteUi
 
@@ -26,7 +25,7 @@ type props = {
   onClearVideo: string => unit,
   onSelectVideo: (string, Picker.asset) => unknown,
   onError: string => unit,
-  onPublish: Bindings.RichText.t => unit,
+  onPublish: RichText.t => unit,
   pollQuestionErrorKey?: float,
   onPollErrorShown?: View.node => unit,
 }
@@ -56,15 +55,14 @@ type atoms = {
 @module("#/state/gallery") external pasteImage: string => promise<T.image> = "pasteImage"
 
 @module("./videos/metadata")
-external getVideoMetadata: Bindings.ExpoFileSystem.browserFile => promise<Picker.asset> =
-  "getVideoMetadata"
+external getVideoMetadata: ExpoFileSystem.browserFile => promise<Picker.asset> = "getVideoMetadata"
 
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
 let styles = values => Style.Array(values)
 
-let localStyles = Bindings.NativeApi.StyleSheet.create({
+let localStyles = NativeApi.StyleSheet.create({
   "inactivePost": Style.Object(dict{"opacity": V.toUnknown(0.5)}),
 })
 
@@ -175,10 +173,10 @@ let \"ComposerPost" = (
         let mimeType = uri->String.slice(~start=5)->String.split(";")->Array.getUnsafe(0)
         if supportedMimes->Array.includes(mimeType) {
           let name = `pasted.${mimeToExt(mimeType)}`
-          let file = await Bindings.Fetch.fetchUrl(uri)
-          ->Promise.then(res => res->Bindings.Fetch.blob)
-          ->Bindings.BrowserMedia.thenFile(blob =>
-            Bindings.BrowserMedia.fileFromBlobs([blob], name, {mime: mimeType})
+          let file = await Fetch.fetchUrl(uri)
+          ->Promise.then(res => res->Fetch.blob)
+          ->BrowserMedia.thenFile(blob =>
+            BrowserMedia.fileFromBlobs([blob], name, {mime: mimeType})
           )
           onSelectVideo(post.id, await getVideoMetadata(file))->ignore
         } else {
@@ -332,7 +330,7 @@ let \"ComposerPost" = (
     | Some(poll) if V.isTruthy(poll) =>
       <PollEditor
         poll
-        hasQuestion={PollState.hasVisibleText(richtext->Bindings.RichText.text)}
+        hasQuestion={PollState.hasVisibleText(richtext->RichText.text)}
         questionErrorKey=pollQuestionErrorKey
         onErrorShown=?onPollErrorShown
         onAddOption={() => dispatchPost(T.PollAddOption({}))}

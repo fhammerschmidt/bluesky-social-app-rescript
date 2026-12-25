@@ -1,8 +1,6 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Picker = Bindings.ExpoImagePicker
-module Abort = Bindings.Abort
-module Lingui = Bindings.Lingui
+module V = JsValue
+module Picker = ExpoImagePicker
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -85,7 +83,7 @@ let start = (asset, postId, composerDispatch, pdsClient, dispatchUrl, i18n, prep
     asset,
     videoAction => dispatchVideoAction(composerDispatch, postId, videoAction),
     pdsClient,
-    Bindings.Url.String(dispatchUrl),
+    Url.String(dispatchUrl),
     prepared.abortController->Abort.signal,
     i18n,
     prepared.telemetry,
@@ -122,7 +120,7 @@ let startRestored = (
     if isWeb && videoInfo.captions->Array.length > 0 {
       let captionTracks = videoInfo.captions->Array.map(c => {
         ComposerVideoTypes.lang: c.lang,
-        file: Bindings.BrowserMedia.fileFromText(
+        file: BrowserMedia.fileFromText(
           [c.content],
           "caption-" ++ c.lang ++ ".vtt",
           {mime: "text/vtt"},

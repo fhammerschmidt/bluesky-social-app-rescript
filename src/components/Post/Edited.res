@@ -1,9 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 
-type author = Bindings.ProfileModeration.view
+type author = ProfileModeration.view
 type post = {author: author, uri: string}
 type iconProps = {post: post, linkDisabled?: bool}
 type labelProps = {post: post}
@@ -18,7 +16,7 @@ let makeEditHistoryLink = post =>
     ["post", post.uri->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.rkey, "edit-history"],
   )
 
-module TooltipView = Bindings.NativeView.Tooltip
+module TooltipView = NativeView.Tooltip
 
 let pencil = (~width, ~fill, ~hidden=false, ()) => {
   let props = dict{"width": JsValue.toUnknown(width), "fill": JsValue.toUnknown(fill)}
@@ -80,7 +78,7 @@ let \"EditedLabel" = React.component((props: labelProps) => {
   >
     {state => {
       let active = state.hovered || state.focused || state.pressed
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           Ui.flexRow,
           Ui.alignCenter,
@@ -98,7 +96,7 @@ let \"EditedLabel" = React.component((props: labelProps) => {
         >
           {Lingui.trans(Lingui.msg({message: "Edited"}))}
         </Ui.Text>
-      </Bindings.NativeView>
+      </NativeView>
     }}
   </Ui.RenderLink>
 })

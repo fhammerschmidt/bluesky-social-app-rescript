@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Graph = RescriptAtproto.Graph
 
 // FlatList receives the original native list objects and three distinct
@@ -22,7 +21,7 @@ let errorItem = sentinelItem({reactKey: "__error__"})
 
 let keyExtractor = item =>
   switch item->uri {
-  | Some(uri) if Bindings.JsValue.isTruthy(uri) => uri
+  | Some(uri) if JsValue.isTruthy(uri) => uri
   | _ => item->reactKey
   }
 
@@ -40,7 +39,7 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let moderationOpts = PostUi.useModerationOpts()
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {data, isFetching, isFetched, isError, error, refetch} = MyListsQueries.useMyListsQuery(
     filter :> string,
   )
@@ -52,7 +51,7 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
     }
   let items = React.useMemo6(() => {
     let prefix = isError && isEmpty ? [errorItem] : []
-    if (!isFetched && isFetching) || !Bindings.JsValue.isTruthy(moderationOpts) {
+    if (!isFetched && isFetching) || !JsValue.isTruthy(moderationOpts) {
       prefix->Array.concat([loading])
     } else if isEmpty {
       prefix->Array.concat([empty])
@@ -75,9 +74,9 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
     () => ProfileListUi.refreshList(refetch, setIsPTRing, "Failed to refresh lists"),
     (refetch, setIsPTRing),
   )
-  let renderItemInner = React.useCallback5(({Bindings.NativeControls.FlatList.item: item, index}) =>
+  let renderItemInner = React.useCallback5(({NativeControls.FlatList.item: item, index}) =>
     if item === empty {
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.alignCenter,
@@ -86,15 +85,15 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
           RescriptUi.pt3xl,
         ])}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.alignCenter,
             RescriptUi.justifyCenter,
             RescriptUi.roundedFull,
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(64),
-                "height": Bindings.JsValue.toUnknown(64),
+                "width": JsValue.toUnknown(64),
+                "height": JsValue.toUnknown(64),
               },
             ),
           ])}
@@ -102,11 +101,11 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
           {React.jsx(
             SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("2xl"),
-              "fill": Bindings.JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
+              "size": JsValue.toUnknown("2xl"),
+              "fill": JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
             },
           )}
-        </Bindings.NativeView>
+        </NativeView>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.textCenter,
@@ -114,27 +113,27 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
             RescriptUi.textSm,
             RescriptUi.leadingSnug,
             Style.Object(t.atoms.text_contrast_medium),
-            Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(200)}),
+            Style.Object(dict{"maxWidth": JsValue.toUnknown(200)}),
           ])}
         >
           {React.string(emptyText)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
     } else if item === errorItem {
       <ListMembersUi.ErrorMessage
         message={ProfileListUi.cleanError(error)} onPressTryAgain={Some(onRefresh)}
       />
     } else if item === loading {
-      <Bindings.NativeView style={Style.Object(dict{"padding": Bindings.JsValue.toUnknown(20)})}>
-        <Bindings.NativeControls.BareActivityIndicator />
-      </Bindings.NativeView>
+      <NativeView style={Style.Object(dict{"padding": JsValue.toUnknown(20)})}>
+        <NativeControls.BareActivityIndicator />
+      </NativeView>
     } else {
       // Only SDK records remain after the three sentinel identity guards.
       let list = asList(item)
       switch renderItem {
-      | Some(render) if Bindings.JsValue.isTruthy(render) => render(list, index)
+      | Some(render) if JsValue.isTruthy(render) => render(list, index)
       | _ =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             index != 0 ? RescriptUi.borderT : Style.False,
             Style.Object(t.atoms.border_contrast_low),
@@ -143,30 +142,30 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
           ])}
         >
           <MyListsUi.ListCard view=list />
-        </Bindings.NativeView>
+        </NativeView>
       }
     }
   , (t, renderItem, error, onRefresh, emptyText))
   let listTestID =
-    testID->Option.flatMap(id => Bindings.JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None)
+    testID->Option.flatMap(id => JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None)
   if inline {
-    <Bindings.NativeView ?testID ?style>
+    <NativeView ?testID ?style>
       {items->Array.length > 0
-        ? <Bindings.NativeControls.FlatList
+        ? <NativeControls.FlatList
             testID=listTestID
             data=items
             keyExtractor
             renderItem=renderItemInner
-            refreshControl={<Bindings.NativeControls.RefreshControl
+            refreshControl={<NativeControls.RefreshControl
               refreshing=isPTRing onRefresh tintColor=pal.colors.text titleColor=pal.colors.text
             />}
             contentContainerStyle={Style.Array([MyListsUi.contentContainer])}
             removeClippedSubviews=true
           />
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   } else {
-    <Bindings.NativeView ?testID ?style>
+    <NativeView ?testID ?style>
       {items->Array.length > 0
         ? <MyListsUi.List
             testID=listTestID
@@ -180,8 +179,8 @@ let \"MyLists" = React.component(({filter, ?inline, ?style, ?renderItem, ?testID
             desktopFixedHeight=true
             sideBorders=false
           />
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   }
 })
 

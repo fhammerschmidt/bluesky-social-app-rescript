@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type elapsed = {timeElapsed: string}
 
 type props = {

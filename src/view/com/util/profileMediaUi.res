@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Image = MediaImageTypes
 
 type selection = Null.t<Image.pickerImage> => unknown
@@ -37,8 +37,8 @@ external openBannerLibrary: libraryOptions => promise<unit> = "openBannerLibrary
 
 let openCamera = async (aspect, onSelect, requestPermission) => {
   if (await requestPermission())->Option.getOr(false) {
-    switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown(aspect)}) {
-    | Some(image) if Bindings.JsValue.isTruthy(image) =>
+    switch await Picker.openCamera(dict{"aspect": JsValue.toUnknown(aspect)}) {
+    | Some(image) if JsValue.isTruthy(image) =>
       switch onSelect {
       | Nullable.Value(select) =>
         select(Null.Value(await compressIfNeeded(image :> Image.pickerImage, sizeConfig)))->ignore
@@ -117,8 +117,8 @@ external openAvatarLibrary: avatarLibraryOptions => promise<unit> = "openAvatarL
 
 let openAvatarCamera = async (onSelect, requestPermission) => {
   if (await requestPermission())->Option.getOr(false) {
-    switch await Picker.openCamera(dict{"aspect": Bindings.JsValue.toUnknown([1, 1])}) {
-    | Some(image) if Bindings.JsValue.isTruthy(image) =>
+    switch await Picker.openCamera(dict{"aspect": JsValue.toUnknown([1, 1])}) {
+    | Some(image) if JsValue.isTruthy(image) =>
       onSelect(Null.Value(await compressIfNeeded(image :> Image.pickerImage, sizeConfig)))->ignore
     | _ => ()
     }

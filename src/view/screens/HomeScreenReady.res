@@ -1,5 +1,4 @@
-module Animated = Bindings.Reanimated
-module Lingui = Bindings.Lingui
+module Animated = Reanimated
 module Pager = HomePagerUi.Pager
 
 type homeMode = Demo | SignedIn | SignedOut
@@ -7,17 +6,17 @@ type homeMode = Demo | SignedIn | SignedOut
 let useHomeFeedParams =
   @directive("'use no memo'") preferences => {
     let mergeEnabled = preferences->HomePagerUi.feedViewPrefs->HomePagerUi.mergeEnabled
-    let mergeFeedEnabled = Bindings.JsValue.isTruthy(mergeEnabled)
+    let mergeFeedEnabled = JsValue.isTruthy(mergeEnabled)
     let savedFeeds = FeedDefaultsUi.savedFeeds(preferences)
     // The original production React Compiler keys these two values independently.
     let mergeFeedSources = React.useMemo2(() =>
-      if Bindings.JsValue.isTruthy(mergeEnabled) {
+      if JsValue.isTruthy(mergeEnabled) {
         savedFeeds
-        ->Bindings.JsArray.filter(feed =>
+        ->JsArray.filter(feed =>
           RescriptAtproto.SavedFeed.kind(feed) == "feed" ||
             RescriptAtproto.SavedFeed.kind(feed) == "list"
         )
-        ->Bindings.JsArray.map(RescriptAtproto.SavedFeed.value)
+        ->JsArray.map(RescriptAtproto.SavedFeed.value)
       } else {
         []
       }
@@ -28,7 +27,7 @@ let useHomeFeedParams =
     )
   }
 
-let homeFeed = (allFeeds, index) => allFeeds->Bindings.JsArray.getNullable(index)
+let homeFeed = (allFeeds, index) => allFeeds->JsArray.getNullable(index)
 let feedType = feed => feed->String.split("|")->Array.getUnsafe(0)
 let hotFeed = () => `feedgen|${HomePagerUi.prodDefaultFeed("whats-hot")}`
 
@@ -38,7 +37,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   let {i18n} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
   let allFeeds = React.useMemo1(
-    () => pinnedFeedInfos->Bindings.JsArray.map(feed => feed.FeedQueries.feedDescriptor),
+    () => pinnedFeedInfos->JsArray.map(feed => feed.FeedQueries.feedDescriptor),
     [pinnedFeedInfos],
   )
   let rawSelected = SelectedFeed.useSelectedFeed()
@@ -47,10 +46,10 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   | None => homeFeed(allFeeds, 0)
   }
   let setSelectedFeed = SelectedFeed.useSetSelectedFeed()
-  let foundIndex = allFeeds->Bindings.JsArray.indexOfNullable(rawSelected)
+  let foundIndex = allFeeds->JsArray.indexOfNullable(rawSelected)
   let selectedIndex = foundIndex < 0 ? 0 : foundIndex
   let maybeSelectedFeed = homeFeed(allFeeds, selectedIndex)
-  let selectedFeedInfo = pinnedFeedInfos->Bindings.JsArray.getNullable(selectedIndex)
+  let selectedFeedInfo = pinnedFeedInfos->JsArray.getNullable(selectedIndex)
   let requestNotificationsPermission = HomePagerUi.useRequestNotificationsPermission()
   let title = switch selectedFeedInfo {
   | Nullable.Value(info) =>
@@ -67,7 +66,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
 
   let pagerRef = React.useRef(Nullable.null)
   // Mount and prefetch the pressed adjacent page until its scroll settles.
-  let (pressedIndex, setPressedIndex) = Bindings.ReactState.useEmptyIntState()
+  let (pressedIndex, setPressedIndex) = ReactState.useEmptyIntState()
   let lastPagerReportedIndex = React.useRef(selectedIndex)
   React.useLayoutEffect1(() => {
     if selectedIndex != lastPagerReportedIndex.current {
@@ -91,20 +90,18 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
           0.,
           dict{
             ...springDefaults,
-            "overshootClamping": Bindings.JsValue.toUnknown(true),
+            "overshootClamping": JsValue.toUnknown(true),
           },
         ),
       )
     }
   , [headerMode])
 
-  Bindings.ReactNavigation.useFocusEffectCleanup(
-    React.useCallback1(() => () => showHeader(), [showHeader]),
-  )
-  Bindings.ReactNavigation.useFocusEffect(
+  ReactNavigation.useFocusEffectCleanup(React.useCallback1(() => () => showHeader(), [showHeader]))
+  ReactNavigation.useFocusEffect(
     HomePagerUi.useNonReactiveCallback(() => {
       switch Nullable.toOption(maybeSelectedFeed) {
-      | Some(feed) if Bindings.JsValue.isTruthy(feed) =>
+      | Some(feed) if JsValue.isTruthy(feed) =>
         ax->HomePagerUi.displayMetric({
           index: selectedIndex,
           feedType: feedType(feed),
@@ -125,7 +122,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     setSelectedFeed(maybeFeed)
     setPressedIndex(None)
     switch Nullable.toOption(maybeFeed) {
-    | Some(feed) if Bindings.JsValue.isTruthy(feed) =>
+    | Some(feed) if JsValue.isTruthy(feed) =>
       ax->HomePagerUi.displayMetric({index, feedType: feedType(feed), feedUrl: feed})
     | _ => ()
     }
@@ -141,21 +138,21 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
 
   let (demoMode, _) = HomePagerUi.useDemoMode()
   let renderTabBar = React.useCallback3((props: HomePagerUi.tabBarProps) => {
-    let raw = Bindings.JsObject.omitOwnEnumerable(props, [])
+    let raw = JsObject.omitOwnEnumerable(props, [])
     let feeds = if demoMode {
-      Bindings.JsValue.toUnknown([
+      JsValue.toUnknown([
         {FeedNames.displayName: "Following", uri: FeedDefaultsUi.timeline.value},
         {displayName: "Discover", uri: HomePagerUi.discoverFeedUri},
       ])
     } else {
-      Bindings.JsValue.toUnknown(pinnedFeedInfos)
+      JsValue.toUnknown(pinnedFeedInfos)
     }
     React.jsxKeyed(
       HomeHeader.make,
       dict{
         ...raw,
-        "testID": Bindings.JsValue.toUnknown("homeScreenFeedTabs"),
-        "onPressSelected": Bindings.JsValue.toUnknown(onPressSelected),
+        "testID": JsValue.toUnknown("homeScreenFeedTabs"),
+        "onPressSelected": JsValue.toUnknown(onPressSelected),
         "feeds": feeds,
       },
       ~key="FEEDS_TAB_BAR",
@@ -178,7 +175,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
         isPageAdjacent=false
         feed="demo"
         renderEmptyState={renderCustomFeedEmptyState}
-        feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+        feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
       />
       <HomePagerUi.FeedPage
         testID="customFeedPage"
@@ -186,12 +183,12 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
         isPageAdjacent=false
         feed={hotFeed()}
         renderEmptyState={renderCustomFeedEmptyState}
-        feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+        feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
       />
     </HomePagerUi.DemoPager>
   | SignedIn =>
     <Pager
-      key={allFeeds->Bindings.JsArray.join(",")}
+      key={allFeeds->JsArray.join(",")}
       ref={pagerRef}
       testID="homeScreen"
       initialPage={selectedIndex}
@@ -202,7 +199,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     >
       {if Array.length(pinnedFeedInfos) > 0 {
         pinnedFeedInfos
-        ->Bindings.JsArray.mapWithIndex((feedInfo, index) => {
+        ->JsArray.mapWithIndex((feedInfo, index) => {
           let feed = feedInfo.feedDescriptor
           let isPageFocused = maybeSelectedFeed === Nullable.make(feed)
           let isPageAdjacent =
@@ -247,7 +244,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
         isPageAdjacent=false
         feed={hotFeed()}
         renderEmptyState={renderCustomFeedEmptyState}
-        feedInfo={pinnedFeedInfos->Bindings.JsArray.getNullable(0)}
+        feedInfo={pinnedFeedInfos->JsArray.getNullable(0)}
       />
     </Pager>
   }

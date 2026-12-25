@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
-module View = Bindings.NativeView
-module Pressable = Bindings.NativePressable.DynamicImage
+module Animated = Reanimated
+module View = NativeView
+module Pressable = NativePressable.DynamicImage
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
@@ -139,7 +139,7 @@ let \"AutoSizedImage" = React.component((props: props) => {
         Style.Object(theme.atoms.bg_contrast_25),
       ])}
     >
-      <Bindings.ExpoImage.SizedImage
+      <ExpoImage.SizedImage
         contentFit={isContain ? #contain : #cover}
         style={Style.Array([RescriptUi.wFull, RescriptUi.hFull])}
         source={image.thumb}
@@ -201,8 +201,8 @@ let \"AutoSizedImage" = React.component((props: props) => {
                 },
               )}
             </View.AccessibilityView>
-          | Some(false) => Bindings.ReactElements.falseNode
-          | None => Bindings.ReactElements.undefined
+          | Some(false) => ReactElements.falseNode
+          | None => ReactElements.undefined
           }}
           {hasAlt
             ? <View.AccessibilityView
@@ -229,7 +229,7 @@ let \"AutoSizedImage" = React.component((props: props) => {
                   {Lingui.trans(Lingui.msg({message: "ALT"}))}
                 </RescriptUi.Text>
               </View.AccessibilityView>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </View.AccessibilityView>
       } else {
         React.null

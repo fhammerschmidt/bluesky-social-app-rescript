@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/lib/routes/links") @variadic
 external makeProfileLink: (AvatarPreviewUi.profileLink, array<string>) => string = "makeProfileLink"
@@ -30,9 +29,7 @@ let \"ViewFullThread" = React.component(({uri}: props) => {
   <Link
     style={Style.Array([
       RescriptUi.flexRow,
-      Style.Object(
-        dict{"gap": Bindings.JsValue.toUnknown(10), "paddingLeft": Bindings.JsValue.toUnknown(18)},
-      ),
+      Style.Object(dict{"gap": JsValue.toUnknown(10), "paddingLeft": JsValue.toUnknown(18)}),
     ])}
     to=href
     label={translate(Lingui.msgTag`View full thread`)}
@@ -41,18 +38,16 @@ let \"ViewFullThread" = React.component(({uri}: props) => {
       {/* Offset the hover overlay to align with the content's uneven padding. */}
       <SubtleHover
         hover=hovered
-        style={Style.Object(
-          dict{"top": Bindings.JsValue.toUnknown(8), "bottom": Bindings.JsValue.toUnknown(-5)},
-        )}
+        style={Style.Object(dict{"top": JsValue.toUnknown(8), "bottom": JsValue.toUnknown(-5)})}
       />
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
-          Style.Object(dict{"width": Bindings.JsValue.toUnknown(42)}),
+          Style.Object(dict{"width": JsValue.toUnknown(42)}),
         ])}
       >
-        <Bindings.NativeSvg.StringRoot width="4" height="40">
-          <Bindings.NativeSvg.StringLine
+        <NativeSvg.StringRoot width="4" height="40">
+          <NativeSvg.StringLine
             x1="2"
             y1="0"
             x2="2"
@@ -66,25 +61,25 @@ let \"ViewFullThread" = React.component(({uri}: props) => {
             }
             strokeWidth="2"
           />
-          <Bindings.NativeSvg.StringCircle
+          <NativeSvg.StringCircle
             cx="2" cy="22" r="1.5" fill={RescriptUi.contrast200(theme.palette)}
           />
-          <Bindings.NativeSvg.StringCircle
+          <NativeSvg.StringCircle
             cx="2" cy="28" r="1.5" fill={RescriptUi.contrast200(theme.palette)}
           />
-          <Bindings.NativeSvg.StringCircle
+          <NativeSvg.StringCircle
             cx="2" cy="34" r="1.5" fill={RescriptUi.contrast200(theme.palette)}
           />
-        </Bindings.NativeSvg.StringRoot>
-      </Bindings.NativeView>
+        </NativeSvg.StringRoot>
+      </NativeView>
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.textMd,
           Style.Object(theme.atoms.text_link),
           Style.Object(
             dict{
-              "paddingTop": Bindings.JsValue.toUnknown(18),
-              "paddingBottom": Bindings.JsValue.toUnknown(4),
+              "paddingTop": JsValue.toUnknown(18),
+              "paddingBottom": JsValue.toUnknown(4),
             },
           ),
         ])}

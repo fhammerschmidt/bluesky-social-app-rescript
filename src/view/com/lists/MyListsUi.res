@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type filter = [#all | #curate | #mod | #"all-including-subscribed"]
 
@@ -14,7 +14,7 @@ module List = {
     testID: option<string>,
     data: array<'a>,
     keyExtractor: 'a => string,
-    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    renderItem: NativeControls.FlatList.item<'a> => React.element,
     refreshing: bool,
     onRefresh: unit => 'result,
     contentContainerStyle: Style.t,

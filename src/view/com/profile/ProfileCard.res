@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type props = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   noBorder?: bool,
   logContext?: [#ProfileCard | #StarterPackProfilesList],
   position?: float,
@@ -16,7 +16,7 @@ let \"ProfileCardWithFollowBtn" = React.component((
   let moderationOpts = PostUi.useModerationOpts()
   switch moderationOpts {
   | Nullable.Value(moderationOpts) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.pyMd,
         RescriptUi.pxXl,
@@ -33,7 +33,7 @@ let \"ProfileCardWithFollowBtn" = React.component((
         contextProfileDid
         onPress
       />
-    </Bindings.NativeView>
+    </NativeView>
   | _ => React.null
   }
 })

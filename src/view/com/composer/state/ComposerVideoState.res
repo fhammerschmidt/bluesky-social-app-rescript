@@ -1,5 +1,4 @@
-module Abort = Bindings.Abort
-module V = Bindings.JsValue
+module V = JsValue
 module Progress = VideoProgress
 module T = ComposerVideoTypes
 type asset = ComposerVideoTypes.asset
@@ -13,7 +12,7 @@ type jobStatus = T.jobStatus
 let noopController = Abort.make()
 noopController->Abort.abort
 
-let \"NO_VIDEO": idleState = Bindings.JsObject.freeze({
+let \"NO_VIDEO": idleState = JsObject.freeze({
   T.status: #idle,
   progress: 0.,
   abortController: noopController,

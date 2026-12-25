@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 let attieAccountDid = "did:plc:v7lt2fu7igydcjszoexxrvl2"
@@ -40,7 +39,7 @@ type props = {
 
 @get external styleValue: props => Style.t = "style"
 
-let nonempty = value => value->Option.filter(Bindings.JsValue.isTruthy)
+let nonempty = value => value->Option.filter(JsValue.isTruthy)
 
 let \"AtCard" = React.component((props: props) => {
   let {view, ?authorDid, ?preview, ?onEmbedInteractionCallback} = props
@@ -51,8 +50,7 @@ let \"AtCard" = React.component((props: props) => {
   let haptics = ProfileLinkDialogUi.useHaptics()
   let {data: authorProfile, isError: authorLookupFailed} = useProfileQuery({did: authorDid})
   let showAttieAccount =
-    !Bindings.JsValue.isTruthy(authorDid) ||
-    (authorLookupFailed && !Bindings.JsValue.isTruthy(authorProfile))
+    !JsValue.isTruthy(authorDid) || (authorLookupFailed && !JsValue.isTruthy(authorProfile))
   let {data: attieProfile} = useProfileQuery({did: showAttieAccount ? Some(attieAccountDid) : None})
   let displayedProfile = showAttieAccount ? attieProfile : authorProfile
   let name = displayedProfile->Nullable.toOption->Option.flatMap(Profile.displayName)->nonempty
@@ -96,7 +94,7 @@ let \"AtCard" = React.component((props: props) => {
       testID="atCard"
       shouldProxy=true
       to=view.uri
-      label={Bindings.JsValue.isTruthy(view.title)
+      label={JsValue.isTruthy(view.title)
         ? l(Lingui.msgTag`Visit ${Lingui.Text(view.title)} on ${Lingui.Text(provider.name)}`)
         : l(Lingui.msgTag`Visit site on ${Lingui.Text(provider.name)}`)}
       onPress
@@ -116,7 +114,7 @@ let \"AtCard" = React.component((props: props) => {
     >
       {({hovered, focused, pressed}) => {
         let active = hovered || focused || pressed
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.wFull,
             RescriptUi.roundedLg,
@@ -125,8 +123,8 @@ let \"AtCard" = React.component((props: props) => {
           ])}
         >
           {switch view.thumb {
-          | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
-            <Bindings.ExpoImage.LazyThumbnail
+          | Some(uri) if JsValue.isTruthy(uri) =>
+            <ExpoImage.LazyThumbnail
               style=RescriptUi.aspectCard
               source={{uri: uri}}
               accessibilityIgnoresInvertColors=true
@@ -134,9 +132,9 @@ let \"AtCard" = React.component((props: props) => {
               useAppleWebpCodec=true
             />
           | Some(uri) => React.string(uri)
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }}
-          <Bindings.NativeView style={Style.Array([RescriptUi.pMd, RescriptUi.gapXs])}>
+          <NativeView style={Style.Array([RescriptUi.pMd, RescriptUi.gapXs])}>
             <RescriptUi.Text
               emoji=true
               numberOfLines=3.0
@@ -144,18 +142,18 @@ let \"AtCard" = React.component((props: props) => {
             >
               {React.string(view.title)}
             </RescriptUi.Text>
-            {Bindings.JsValue.isTruthy(view.description)
+            {JsValue.isTruthy(view.description)
               ? <RescriptUi.Text
                   emoji=true
-                  numberOfLines={Bindings.JsValue.isTruthy(view.thumb) ? 3.0 : 4.0}
+                  numberOfLines={JsValue.isTruthy(view.thumb) ? 3.0 : 4.0}
                   style={Style.Array([RescriptUi.textSm, RescriptUi.leadingSnug])}
                 >
                   {React.string(view.description)}
                 </RescriptUi.Text>
               : React.string(view.description)}
-          </Bindings.NativeView>
+          </NativeView>
           <Divider />
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.alignCenter,
               RescriptUi.justifyBetween,
@@ -164,7 +162,7 @@ let \"AtCard" = React.component((props: props) => {
               gtPhone ? Style.Array([RescriptUi.flexRow, RescriptUi.gapSm]) : Style.False,
             ])}
           >
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.wFull,
                 RescriptUi.flexRow,
@@ -182,7 +180,7 @@ let \"AtCard" = React.component((props: props) => {
                 size=32.0
                 kind=#user
               />
-              <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+              <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
                 <RescriptUi.Text
                   emoji=true
                   numberOfLines=1.0
@@ -193,7 +191,7 @@ let \"AtCard" = React.component((props: props) => {
                     Style.Object(t.atoms.text),
                   ])}
                 >
-                  {displayedName->Option.mapOr(Bindings.ReactElements.undefined, React.string)}
+                  {displayedName->Option.mapOr(ReactElements.undefined, React.string)}
                 </RescriptUi.Text>
                 <RescriptUi.Text
                   numberOfLines=1.0
@@ -203,13 +201,13 @@ let \"AtCard" = React.component((props: props) => {
                     Style.Object(t.atoms.text_contrast_medium),
                   ])}
                 >
-                  {Bindings.JsValue.isTruthy(displayedHandle)
+                  {JsValue.isTruthy(displayedHandle)
                     ? React.string(l(Lingui.optionalTextMsgTag`@${displayedHandle}`))
-                    : authorDid->Option.mapOr(Bindings.ReactElements.undefined, React.string)}
+                    : authorDid->Option.mapOr(ReactElements.undefined, React.string)}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
-            </Bindings.NativeView>
-            <Bindings.NativeView
+              </NativeView>
+            </NativeView>
+            <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignCenter,
@@ -220,7 +218,7 @@ let \"AtCard" = React.component((props: props) => {
                 RescriptUi.pySm,
                 Style.Object(
                   dict{
-                    "backgroundColor": Bindings.JsValue.toUnknown(
+                    "backgroundColor": JsValue.toUnknown(
                       active ? provider.hoverColor : provider.backgroundColor,
                     ),
                   },
@@ -231,21 +229,21 @@ let \"AtCard" = React.component((props: props) => {
               {React.jsx(
                 provider.ctaIcon,
                 dict{
-                  "size": Bindings.JsValue.toUnknown("md"),
-                  "fill": Bindings.JsValue.toUnknown("#ffffff"),
+                  "size": JsValue.toUnknown("md"),
+                  "fill": JsValue.toUnknown("#ffffff"),
                 },
               )}
               <RescriptUi.Text
                 style={Style.Array([
                   RescriptUi.fontBold,
-                  Style.Object(dict{"color": Bindings.JsValue.toUnknown("#ffffff")}),
+                  Style.Object(dict{"color": JsValue.toUnknown("#ffffff")}),
                 ])}
               >
                 {React.string(l(Lingui.msgTag`Visit site`))}
               </RescriptUi.Text>
-            </Bindings.NativeView>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
+            </NativeView>
+          </NativeView>
+        </NativeView>
       }}
     </CardLink>
   }

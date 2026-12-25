@@ -1,6 +1,6 @@
-module Animated = Bindings.Reanimated
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module V = JsValue
+module Style = NativeStyle
 module T = ComposerDraftTypes
 
 type cancelRef = {onPressCancel: unit => unit}
@@ -11,7 +11,7 @@ type scrollOptions = {scrollViewRef: React.ref<Nullable.t<Animated.scrollView>>,
 type scrollTracker = {
   scrollHandler: Animated.scrollHandler,
   onScrollViewContentSizeChange: (float, float) => unit,
-  onScrollViewLayout: Bindings.NativeEvents.layoutEvent => unit,
+  onScrollViewLayout: NativeEvents.layoutEvent => unit,
   topBarAnimatedStyle: Style.t,
   bottomBarAnimatedStyle: Style.t,
 }
@@ -33,7 +33,7 @@ let useScrollTracker = ({scrollViewRef, stickyBottom}: scrollOptions): scrollTra
   let contentHeight = Animated.useSharedValue(0.)
   let timing = Animated.withTimingNoConfigValue
   let interpolateColor = Animated.interpolateColorValue
-  let styleSheet = Bindings.NativeApi.StyleSheet.value
+  let styleSheet = NativeApi.StyleSheet.value
   let hasScrolledToTop = Animated.useDerivedValue(@directive("'worklet'") () =>
     timing(contentOffset->Animated.get == 0. ? 1. : 0.)
   )
@@ -98,7 +98,7 @@ let useScrollTracker = ({scrollViewRef, stickyBottom}: scrollOptions): scrollTra
     (_width, height) => Animated.scheduleOnUI1(onScrollViewContentSizeChangeUIThread, height),
     [onScrollViewContentSizeChangeUIThread],
   )
-  let onScrollViewLayout = React.useCallback1((evt: Bindings.NativeEvents.layoutEvent) =>
+  let onScrollViewLayout = React.useCallback1((evt: NativeEvents.layoutEvent) =>
     showHideBottomBorder({
       newScrollViewHeight: evt.nativeEvent.layout.height,
     })
@@ -141,7 +141,7 @@ let useScrollTracker = ({scrollViewRef, stickyBottom}: scrollOptions): scrollTra
 @module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
 
 let useKeyboardVerticalOffset = () => {
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let offset = insets.bottom *. -1.
   if isIPad || !isIOS {
     offset
@@ -155,7 +155,7 @@ let useKeyboardVerticalOffset = () => {
 }
 
 let isEmptyPost = (post: T.post) =>
-  post.richtext->Bindings.RichText.text->String.trim->String.length == 0 &&
+  post.richtext->RichText.text->String.trim->String.length == 0 &&
   !V.isTruthy(post.embed.media) &&
   !V.isTruthy(post.embed.link) &&
   !V.isTruthy(post.embed.quote) &&
@@ -167,7 +167,7 @@ let useHideKeyboardOnBackground = () => {
   let appState = useAppState()
   React.useEffect1(() => {
     if isIOS && appState == "inactive" {
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
     }
     None
   }, [appState])
@@ -179,7 +179,7 @@ let useHideKeyboardOnBackground = () => {
 
 type navigation = {
   scrollViewRef: React.ref<Nullable.t<Animated.scrollView>>,
-  scrollIntoView: Bindings.NativeView.node => unit,
+  scrollIntoView: NativeView.node => unit,
   scrollTracker: scrollTracker,
   keyboardVerticalOffset: float,
 }
@@ -192,9 +192,9 @@ let useComposerScrollNavigation = (
   let scrollViewRef = Animated.useAnimatedRef()
   let scrollIntoView = target => {
     if isWeb {
-      switch Bindings.NativeView.scrollIntoViewMethod(target) {
+      switch NativeView.scrollIntoViewMethod(target) {
       | Some(method) =>
-        method->Bindings.NativeView.callScrollIntoView(target, {behavior: #smooth, block: #center})
+        method->NativeView.callScrollIntoView(target, {behavior: #smooth, block: #center})
       | None => ()
       }
     } else {
@@ -202,7 +202,7 @@ let useComposerScrollNavigation = (
       | Nullable.Value(scrollView) if V.isTruthy(scrollView) =>
         switch Animated.getInnerViewRef(scrollView) {
         | Nullable.Value(content) if V.isTruthy(content) =>
-          target->Bindings.NativeView.measureLayout(content, (_x, y, _width, height) => {
+          target->NativeView.measureLayout(content, (_x, y, _width, height) => {
             scrollView->Animated.measure((_x2, _y2, _width2, viewportHeight) =>
               scrollView->Animated.scrollToOffset({
                 y: Math.max(0., y +. height /. 2. -. viewportHeight /. 2.),
@@ -234,13 +234,13 @@ let useComposerScrollNavigation = (
       | Nullable.Value(scrollView) =>
         switch Animated.getScrollableNode(scrollView) {
         | Nullable.Value(el) if V.isTruthy(el) =>
-          let onWheel = (event: Bindings.BrowserMedia.wheelEvent) => {
+          let onWheel = (event: BrowserMedia.wheelEvent) => {
             if !(Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
-              Bindings.BrowserMedia.preventWheelDefault(event)
+              BrowserMedia.preventWheelDefault(event)
             }
           }
-          el->Bindings.BrowserMedia.addWheelListener("wheel", onWheel, {passive: false})
-          Some(() => el->Bindings.BrowserMedia.removeWheelListener("wheel", onWheel))
+          el->BrowserMedia.addWheelListener("wheel", onWheel, {passive: false})
+          Some(() => el->BrowserMedia.removeWheelListener("wheel", onWheel))
         | _ => None
         }
       | _ => None

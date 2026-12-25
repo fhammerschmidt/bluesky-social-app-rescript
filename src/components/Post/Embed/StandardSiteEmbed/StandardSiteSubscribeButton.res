@@ -1,11 +1,10 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 type focusProps = {
   tabIndex?: int,
-  onFocus?: Bindings.NativeEvents.focusEvent => unit,
+  onFocus?: NativeEvents.focusEvent => unit,
 }
 
 type props = {
@@ -26,7 +25,7 @@ module SubscribeLink = {
     size: [#small],
     color: [#secondary_inverted],
     tabIndex: option<int>,
-    onFocus: option<Bindings.NativeEvents.focusEvent => unit>,
+    onFocus: option<NativeEvents.focusEvent => unit>,
     style: Style.t,
     onPress: unit => unit,
     onLongPress: option<unit => unit>,
@@ -50,7 +49,7 @@ let publicationUrl = (view: StandardSiteEmbedView.t) =>
   switch view.source {
   | Nullable.Value(source) =>
     switch source.uri {
-    | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) => uri
+    | Nullable.Value(uri) if JsValue.isTruthy(uri) => uri
     | _ => ""
     }
   | _ => ""
@@ -80,7 +79,7 @@ let \"SubscribeButton" = React.component((props: props) => {
     let publicationTitle = source.title
     let label = switch highlightedPublisher {
     | Some(highlightedPublisher) =>
-      Bindings.JsValue.isTruthy(publicationTitle)
+      JsValue.isTruthy(publicationTitle)
         ? l(
             Lingui.msgTag`Subscribe to ${Lingui.Text(publicationTitle)} on ${Lingui.Text(
               highlightedPublisher.name,
@@ -88,7 +87,7 @@ let \"SubscribeButton" = React.component((props: props) => {
           )
         : l(Lingui.msgTag`Subscribe on ${Lingui.Text(highlightedPublisher.name)}`)
     | None =>
-      Bindings.JsValue.isTruthy(publicationTitle)
+      JsValue.isTruthy(publicationTitle)
         ? l(Lingui.msgTag`View ${Lingui.Text(publicationTitle)}`)
         : l(Lingui.msgTag`View publication`)
     }
@@ -96,7 +95,7 @@ let \"SubscribeButton" = React.component((props: props) => {
       PostUi.metric(
         ax,
         Option.isSome(highlightedPublisher) ? subscribe : other,
-        dict{"url": Bindings.JsValue.toUnknown(publicationUrl(view))},
+        dict{"url": JsValue.toUnknown(publicationUrl(view))},
       )
     let onPress = () => {
       haptics.tap()
@@ -109,7 +108,7 @@ let \"SubscribeButton" = React.component((props: props) => {
             switch view.source {
             | Nullable.Value(source) =>
               switch source.uri {
-              | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
+              | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
                 haptics.longPress()
                 InviteLinkUi.shareUrl(uri)->ignore
                 metric(
@@ -135,9 +134,7 @@ let \"SubscribeButton" = React.component((props: props) => {
         style={Style.Array([
           style,
           RescriptUi.gapSm,
-          Bindings.JsValue.isTruthy(preview)
-            ? RescriptUi.pointerEventsNone
-            : RescriptUi.pointerEventsAuto,
+          JsValue.isTruthy(preview) ? RescriptUi.pointerEventsNone : RescriptUi.pointerEventsAuto,
         ])}
         onPress
         onLongPress
@@ -145,15 +142,15 @@ let \"SubscribeButton" = React.component((props: props) => {
         {switch highlightedPublisher {
         | Some(highlightedPublisher) =>
           <>
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignCenter,
-                Style.Object(dict{"gap": Bindings.JsValue.toUnknown(7)}),
+                Style.Object(dict{"gap": JsValue.toUnknown(7)}),
               ])}
             >
               <ButtonIcon icon=highlightedPublisher.icon size=#md />
-            </Bindings.NativeView>
+            </NativeView>
             <ButtonText>{React.string(cta)}</ButtonText>
           </>
         | None =>

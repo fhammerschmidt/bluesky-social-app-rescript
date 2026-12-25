@@ -1,7 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 @module("#/lib/constants") external maxAltTextValue: float = "MAX_ALT_TEXT"
 let \"MAX_ALT_TEXT" = maxAltTextValue
 @module("#/lib/constants") external hitslop10: Ui.hitSlop = "HITSLOP_10"
@@ -123,7 +123,7 @@ module Admonition = {
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
 }
 
-module Touchable = Bindings.NativeControls.TouchableOpacity
+module Touchable = NativeControls.TouchableOpacity
 
 module GifEmbed = {
   type props = {
@@ -156,7 +156,7 @@ module Image = {
 }
 
 let truncationWarning = (t: Ui.theme, i18n) =>
-  <Bindings.NativeView style={Style.Array([InitiateChatFlowUi.pbSm, Ui.flexRow, Ui.gapXs])}>
+  <NativeView style={Style.Array([InitiateChatFlowUi.pbSm, Ui.flexRow, Ui.gapXs])}>
     {React.jsx(
       SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
       dict{"fill": V.toUnknown(t.palette->negative500)},
@@ -177,7 +177,7 @@ let truncationWarning = (t: Ui.theme, i18n) =>
         }),
       )}
     </Ui.Text>
-  </Bindings.NativeView>
+  </NativeView>
 
 module AccessibleText = {
   type props = {style: Style.t, accessible: bool, children: React.element}

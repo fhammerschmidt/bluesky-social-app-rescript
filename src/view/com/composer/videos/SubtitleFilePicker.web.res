@@ -1,7 +1,7 @@
 module U = SubtitleUi
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module View = Bindings.NativeView
+module V = JsValue
+module View = NativeView
 module Lingui = Bindings.Lingui
 
 type props = U.pickerProps
@@ -30,8 +30,8 @@ let \"SubtitleFilePicker" = ({onSelectFile, ?disabled}: props) => {
     | Some(selectedFile) if V.isTruthy(selectedFile) =>
       // Some browsers omit the MIME type; preserve the original extension fallback.
       if (
-        selectedFile->Bindings.ExpoFileSystem.browserMimeType == "text/vtt" ||
-          selectedFile->Bindings.ExpoFileSystem.browserName->String.endsWith(".vtt")
+        selectedFile->ExpoFileSystem.browserMimeType == "text/vtt" ||
+          selectedFile->ExpoFileSystem.browserName->String.endsWith(".vtt")
       ) {
         onSelectFile(selectedFile)
       } else {

@@ -1,6 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type profile = {did: string}
 
@@ -34,7 +33,7 @@ let \"PostRepliedTo" = React.component((props: props) => {
   } else {
     switch props.parentAuthor {
     | None => None
-    | Some(author) if !Bindings.JsValue.isTruthy(author) => None
+    | Some(author) if !JsValue.isTruthy(author) => None
     | Some(author) =>
       let did = switch author {
       | Did(did) => did

@@ -1,7 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
 @module("#/lib/constants") external maxAltText: float = "MAX_ALT_TEXT"
 @module("#/alf") @scope("atoms") external flexColReverse: Style.t = "flex_col_reverse"
 @module("#/alf") @scope("atoms") external mrXs: Style.t = "mr_xs"

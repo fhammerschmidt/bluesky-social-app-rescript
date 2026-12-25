@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module State = Bindings.ReactState
+module Style = NativeStyle
+module State = ReactState
 @module("#/env") external isSafari: bool = "IS_WEB_SAFARI"
 @module("#/env") external isTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
@@ -25,7 +23,7 @@ let \"VolumeControl" = React.component((
   let onVolumeChange = React.useCallback3((event: ReactEvent.Form.t) => {
     drawFocus()
     let vol = sliderVolumeToVideoVolume(
-      event->Bindings.BrowserInput.target->Bindings.BrowserInput.value->JsValue.toNumber,
+      event->BrowserInput.target->BrowserInput.value->JsValue.toNumber,
     )
     setVolume(State.FloatUpdate.Set(vol))
     changeMuted(State.BoolUpdate.Set(vol === 0.))
@@ -41,13 +39,13 @@ let \"VolumeControl" = React.component((
       changeMuted(State.BoolUpdate.Modify(previous => !previous))
     }
   }, (drawFocus, setVolume, isZeroVolume, changeMuted))
-  <Bindings.NativeView.Interactive
+  <NativeView.Interactive
     onPointerEnter=onHover onPointerLeave=onEndHover style={Style.Array([RescriptUi.relative])}
   >
     {hovered && !isTouchDevice
-      ? <Bindings.Reanimated.View
-          entering={Bindings.Reanimated.fadeIn->Bindings.Reanimated.duration(100.)}
-          exiting={Bindings.Reanimated.fadeOut->Bindings.Reanimated.duration(100.)}
+      ? <Reanimated.View
+          entering={Reanimated.fadeIn->Reanimated.duration(100.)}
+          exiting={Reanimated.fadeOut->Reanimated.duration(100.)}
           style={Style.Array([
             RescriptUi.absolute,
             RescriptUi.wFull,
@@ -56,7 +54,7 @@ let \"VolumeControl" = React.component((
             ),
           ])}
         >
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flex1,
               RescriptUi.mbXs,
@@ -67,7 +65,7 @@ let \"VolumeControl" = React.component((
               RescriptUi.alignCenter,
             ])}
           >
-            {Bindings.BrowserInput.range({
+            {BrowserInput.range({
               type_: #range,
               min: 0.,
               max: 100.,
@@ -80,9 +78,9 @@ let \"VolumeControl" = React.component((
               onChange: onVolumeChange,
               orient: #vertical,
             })}
-          </Bindings.NativeView>
-        </Bindings.Reanimated.View>
-      : Bindings.ReactElements.falseNode}
+          </NativeView>
+        </Reanimated.View>
+      : ReactElements.falseNode}
     <ControlButton
       active={muted || volume === 0.}
       activeLabel={l(Lingui.msg({message: "Unmute", context: "video"}))}
@@ -91,7 +89,7 @@ let \"VolumeControl" = React.component((
       inactiveIcon=SvgIconSpeaker.\"SpeakerVolumeFull_Stroke2_Corner0_Rounded"
       onPress=onPressMute
     />
-  </Bindings.NativeView.Interactive>
+  </NativeView.Interactive>
 })
 
 let make = \"VolumeControl"

@@ -1,13 +1,9 @@
-type errorReason = Bindings.JsPromise.reason
+type errorReason = JsPromise.reason
 let hasPendingVideo: array<ComposerDraftTypes.post> => bool
 let publishedTopicValues: array<ComposerDraftTypes.post> => array<string>
 let reportPublishedVideos: array<ComposerDraftTypes.post> => unit
 
-let publishErrorMessage: (
-  errorReason,
-  array<ComposerDraftTypes.post>,
-  Bindings.Lingui.i18n,
-) => string
+let publishErrorMessage: (errorReason, array<ComposerDraftTypes.post>, Lingui.i18n) => string
 
 let reportPublishMetrics: (
   ComposerClose.analytics,

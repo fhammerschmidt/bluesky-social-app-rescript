@@ -1,6 +1,6 @@
 module PostView = RescriptAtproto.PostView
 module Lexicon = LexiconBindings
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type postRecord = {embed: unknown, text: string}
 
@@ -15,21 +15,17 @@ external postSchema: Lexicon.schema<postRecord> = "post"
 
 type props = {
   post: PostView.t,
-  modui: Bindings.ProfileModeration.ui,
+  modui: ProfileModeration.ui,
   additionalCauses?: array<UseModerationCauseDescription.cause>,
 }
 
-let \"POST_META_NO_CONTENT_OFFSET" = Style.Object(
-  dict{"paddingTop": Bindings.JsValue.toUnknown(10)},
-)
+let \"POST_META_NO_CONTENT_OFFSET" = Style.Object(dict{"paddingTop": JsValue.toUnknown(10)})
 
-let \"POST_EMBED_NO_CONTENT_OFFSET" = Style.Object(
-  dict{"paddingTop": Bindings.JsValue.toUnknown(6)},
-)
+let \"POST_EMBED_NO_CONTENT_OFFSET" = Style.Object(dict{"paddingTop": JsValue.toUnknown(6)})
 
 let galleryOffsetRequired = (post, enabled) => {
   let embed = validatedRecord(post).embed
-  let (images, gallery, recordWithMedia) = if Bindings.JsValue.isTruthy(embed) {
+  let (images, gallery, recordWithMedia) = if JsValue.isTruthy(embed) {
     (
       Lexicon.asType(Lexicon.images, embed),
       Lexicon.asType(Lexicon.gallery, embed),
@@ -43,7 +39,7 @@ let galleryOffsetRequired = (post, enabled) => {
   | _ => Some(false)
   }
   let? Some(hasImages) = switch gallery {
-  | Nullable.Value(gallery) => gallery.items->Bindings.JsArray.rawLength <= 1. ? None : Some(true)
+  | Nullable.Value(gallery) => gallery.items->JsArray.rawLength <= 1. ? None : Some(true)
   | _ => Some(hasImages)
   }
   switch recordWithMedia {
@@ -54,7 +50,7 @@ let galleryOffsetRequired = (post, enabled) => {
       Some(hasImages)
     }
     if Lexicon.isType(Lexicon.gallery, embed.media) {
-      galleryItems(embed.media)->Bindings.JsArray.rawLength <= 1. ? None : Some(true)
+      galleryItems(embed.media)->JsArray.rawLength <= 1. ? None : Some(true)
     } else {
       Some(hasImages)
     }
@@ -63,7 +59,7 @@ let galleryOffsetRequired = (post, enabled) => {
 }
 
 @get external postRaw: props => PostView.t = "post"
-@get external moduiRaw: props => Bindings.ProfileModeration.ui = "modui"
+@get external moduiRaw: props => ProfileModeration.ui = "modui"
 
 @get
 external additionalCausesRaw: props => Nullable.t<array<UseModerationCauseDescription.cause>> =
@@ -83,23 +79,23 @@ let maybeApplyGalleryOffsetStyles = (placement, props: props) => {
     | None | Some(false) => Style.Undefined
     | Some(true) =>
       let hasLabels =
-        Bindings.JsValue.isTruthy(Bindings.ProfileModeration.alert(modui)) &&
+        JsValue.isTruthy(ProfileModeration.alert(modui)) &&
         Moderation.alerts(modui)
-        ->Bindings.JsArray.filterWithSource(Moderation.unique)
-        ->Bindings.JsArray.rawLength > 0.
+        ->JsArray.filterWithSource(Moderation.unique)
+        ->JsArray.rawLength > 0.
       let hasLabels = if Moderation.inform(modui) {
         hasLabels ||
         Moderation.informs(modui)
-        ->Bindings.JsArray.filterWithSource(Moderation.unique)
-        ->Bindings.JsArray.rawLength > 0.
+        ->JsArray.filterWithSource(Moderation.unique)
+        ->JsArray.rawLength > 0.
       } else {
         hasLabels
       }
       let hasLabels = switch additionalCauses {
-      | Nullable.Value(causes) => Bindings.JsValue.isTruthy(causes->Array.length) || hasLabels
+      | Nullable.Value(causes) => JsValue.isTruthy(causes->Array.length) || hasLabels
       | _ => hasLabels
       }
-      if !Bindings.JsValue.isTruthy(validatedRecord(post).text) && !hasLabels {
+      if !JsValue.isTruthy(validatedRecord(post).text) && !hasLabels {
         if placement === #meta {
           \"POST_META_NO_CONTENT_OFFSET"
         } else {

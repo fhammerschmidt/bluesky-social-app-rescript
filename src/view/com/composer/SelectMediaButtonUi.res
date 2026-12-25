@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type assetType = [#video | #image | #gif]
-type asset = Bindings.ExpoImagePicker.asset
+type asset = ExpoImagePicker.asset
 
 @module("./videos/metadata") external hasWebCodecs: unit => bool = "hasWebCodecs"
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -15,8 +15,8 @@ type asset = Bindings.ExpoImagePicker.asset
 external maxGalleryImages: float = "MAX_GALLERY_IMAGES"
 
 @module("#/components/Dialog/sheet-wrapper")
-external useSheetWrapper: unit => promise<Bindings.ExpoImagePicker.result> => promise<
-  Bindings.ExpoImagePicker.result,
+external useSheetWrapper: unit => promise<ExpoImagePicker.result> => promise<
+  ExpoImagePicker.result,
 > = "useSheetWrapper"
 
 type toastOptions = {@as("type") kind: [#error]}

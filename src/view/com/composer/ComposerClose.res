@@ -1,7 +1,7 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Keyboard = Bindings.NativeApi.Keyboard
-module BackHandler = Bindings.NativeApi.BackHandler
+module V = JsValue
+module Keyboard = NativeApi.Keyboard
+module BackHandler = NativeApi.BackHandler
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isIPad: bool = "IS_IPAD"
@@ -47,15 +47,14 @@ let hasEmbedOrPollContent = (post: T.post) =>
 let useDiscard = (posts: array<T.post>, ax, onClose) => React.useCallback3(() => {
     let hasContent =
       posts->Array.some(post =>
-        post.richtext->Bindings.RichText.text->String.trim->String.length > 0 ||
-          hasEmbedOrPollContent(post)
+        post.richtext->RichText.text->String.trim->String.length > 0 || hasEmbedOrPollContent(post)
       )
     discardMetric(
       ax,
       {
         logContext: #ComposerClose,
         hadContent: hasContent,
-        textLength: (posts->Array.getUnsafe(0)).richtext->Bindings.RichText.text->String.length,
+        textLength: (posts->Array.getUnsafe(0)).richtext->RichText.text->String.length,
       },
     )
     onClose()->ignore
@@ -73,7 +72,7 @@ let useClearComposer = (composerDispatch, initInteractionSettings) =>
 type viewStyles = {paddingTop: float, paddingBottom: float}
 
 let useViewStyles = (): viewStyles => {
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   React.useMemo2(() => {
     paddingTop: isAndroid || isIPad ? insets.top : 0.,
     paddingBottom: insets.bottom,
@@ -118,7 +117,7 @@ let useCancel = (
   ))
 
 let useCancelHandle = (cancelRef, onPressCancel, closeAllDialogs) => {
-  Bindings.ReactState.useImperativeHandleEveryRender(cancelRef, () => {
+  ReactState.useImperativeHandleEveryRender(cancelRef, () => {
     ComposerLifecycle.onPressCancel: onPressCancel,
   })
   React.useEffect2(() =>

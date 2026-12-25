@@ -1,12 +1,12 @@
 module U = ComposerReplyToUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lex = LexiconBindings
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-module Pressable = Bindings.NativePressable.StyledAction
-module Thumbnail = Bindings.ExpoImage.Thumbnail
+module View = NativeView
+module Pressable = NativePressable.StyledAction
+module Thumbnail = ExpoImage.Thumbnail
 
 let a = U.atoms
 let styles = values => Style.Array(values)
@@ -177,7 +177,7 @@ let \"ComposerReplyTo" = ({replyTo}: props) => {
   let (showFull, setShowFull) = React.useState(() => false)
   let onPress = React.useCallback0(() => {
     setShowFull(prev => !prev)
-    Bindings.NativeApi.LayoutAnimation.configureNextSpring({
+    NativeApi.LayoutAnimation.configureNextSpring({
       duration: 350.,
       update: {kind: #spring, springDamping: 0.7},
     })

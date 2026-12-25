@@ -1,7 +1,6 @@
 module Client = RescriptAtproto.Client
 module Lex = LexiconBindings
-module V = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module V = JsValue
 
 type threadItem = {value: unknown}
 type response = {thread: array<threadItem>}
@@ -186,7 +185,7 @@ let complete = (
   | _ => notifyPost(postUri, postSuccessData, onPost, onPostSuccess)
   }
   onClose()->ignore
-  Bindings.Timer.setTimeout(
+  Timer.setTimeout(
     () => showConfirmation(posts->Array.length, replyTo, postUri, currentAccount, navigation, i18n),
     500.,
   )->ignore

@@ -1,5 +1,3 @@
-module RichText = Bindings.RichText
-
 type linkFacetMatch = {rt: RichText.t, facet: RichText.facet}
 
 // Existing URL/domain heuristic. Preserve the original expression and policy.

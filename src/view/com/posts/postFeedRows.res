@@ -13,7 +13,7 @@ type row =
   | @as("loadMoreError") LoadMoreError({key: string})
   | @as("refreshError") RefreshError({key: string, error: JsError.t})
   | @as("feedShutdownMsg") FeedShutdownMsg({key: string})
-  | @as("description") Description({key: string, value: Bindings.RichText.t})
+  | @as("description") Description({key: string, value: RichText.t})
   | @as("videoGridRowPlaceholder") VideoGridRowPlaceholder({key: string})
   | @as("interstitialFollows") InterstitialFollows({key: string})
   | @as("interstitialProgressGuide") InterstitialProgressGuide({key: string})
@@ -64,13 +64,13 @@ let getItemsForFeedback = row =>
   if rowKind(row) == "sliceItem" {
     rowSlice(row)
     ->items
-    ->Bindings.JsArray.map(item => {
+    ->JsArray.map(item => {
       item,
       feedContext: context(rowSlice(row)),
       reqId: reqId(rowSlice(row)),
     })
   } else if rowKind(row) == "videoGridRow" {
-    rowItems(row)->Bindings.JsArray.mapWithIndex((item, index) => {
+    rowItems(row)->JsArray.mapWithIndex((item, index) => {
       item,
       feedContext: rowContexts(row)->Array.getUnsafe(index),
       reqId: rowReqIds(row)->Array.getUnsafe(index),
@@ -120,55 +120,41 @@ let appendSliceRows = (
       }),
     )
     ->ignore
-  } else if (
-    items(slice)->Bindings.JsArray.some(item => blockedAuthors->Array.includes(authorDid(item)))
-  ) {
+  } else if items(slice)->JsArray.some(item => blockedAuthors->Array.includes(authorDid(item))) {
     ()
   } else if isIncomplete(slice) && length(items(slice)) >= 3.0 {
     let beforeLast = length(items(slice)) - 2.0
     let last = length(items(slice)) - 1.0
     rows
     ->Array.push(
-      sliceItem(
-        pressedUris,
-        slice,
-        0.0,
-        itemKey(items(slice)->Bindings.JsArray.getAtNumber(0.0)),
-        false,
-      ),
+      sliceItem(pressedUris, slice, 0.0, itemKey(items(slice)->JsArray.getAtNumber(0.0)), false),
     )
     ->ignore
     rows
     ->Array.push(
       SliceViewFullThread({
         key: `${sliceKey(slice)}-viewFullThread`,
-        uri: itemUri(items(slice)->Bindings.JsArray.getAtNumber(0.0)),
+        uri: itemUri(items(slice)->JsArray.getAtNumber(0.0)),
       }),
     )
     ->ignore
-    let key = itemKey(items(slice)->Bindings.JsArray.getAtNumber(beforeLast))
-    let parentDid = switch parentAuthor(items(slice)->Bindings.JsArray.getAtNumber(beforeLast)) {
+    let key = itemKey(items(slice)->JsArray.getAtNumber(beforeLast))
+    let parentDid = switch parentAuthor(items(slice)->JsArray.getAtNumber(beforeLast)) {
     | Nullable.Value(author) => Nullable.make(author.did)
     | _ => Nullable.undefined
     }
     let showReplyTo =
-      parentDid !== Nullable.make(authorDid(items(slice)->Bindings.JsArray.getAtNumber(beforeLast)))
+      parentDid !== Nullable.make(authorDid(items(slice)->JsArray.getAtNumber(beforeLast)))
     rows->Array.push(sliceItem(pressedUris, slice, beforeLast, key, showReplyTo))->ignore
     rows
     ->Array.push(
-      sliceItem(
-        pressedUris,
-        slice,
-        last,
-        itemKey(items(slice)->Bindings.JsArray.getAtNumber(last)),
-        false,
-      ),
+      sliceItem(pressedUris, slice, last, itemKey(items(slice)->JsArray.getAtNumber(last)), false),
     )
     ->ignore
   } else {
     let i = ref(0.0)
     while i.contents < length(items(slice)) {
-      let key = itemKey(items(slice)->Bindings.JsArray.getAtNumber(i.contents))
+      let key = itemKey(items(slice)->JsArray.getAtNumber(i.contents))
       rows->Array.push(sliceItem(pressedUris, slice, i.contents, key, i.contents == 0.0))->ignore
       i := i.contents + 1.0
     }
@@ -185,9 +171,9 @@ let appendVideoRows = (
   let videos = []
   for page of pages {
     for slice of slices(page) {
-      switch items(slice)->Bindings.JsArray.findRaw(item => itemUri(item) == feedPostUri(slice)) {
+      switch items(slice)->JsArray.findRaw(item => itemUri(item) == feedPostUri(slice)) {
       | Nullable.Value(item)
-        if Bindings.JsValue.isTruthy(item) &&
+        if JsValue.isTruthy(item) &&
         LexiconBindings.isType(
           LexiconBindings.videoView,
           RescriptAtproto.PostView.embed(post(item)),
@@ -201,12 +187,12 @@ let appendVideoRows = (
   let rows = []
   let index = ref(0.0)
   while index.contents < length(videos) {
-    let video = videos->Bindings.JsArray.getAtNumber(index.contents)
+    let video = videos->JsArray.getAtNumber(index.contents)
     let rowItem = {item: video.item, feedContext: video.feedContext, reqId: video.reqId}
     if Float.mod(index.contents, columns) == 0.0 {
       rows->Array.push([rowItem])->ignore
     } else {
-      rows->Bindings.JsArray.getAtNumber(length(rows) - 1.0)->Array.push(rowItem)->ignore
+      rows->JsArray.getAtNumber(length(rows) - 1.0)->Array.push(rowItem)->ignore
     }
     index := index.contents + 1.0
   }
@@ -214,11 +200,11 @@ let appendVideoRows = (
     output
     ->Array.push(
       VideoGridRow({
-        key: row->Bindings.JsArray.map(r => itemKey(r.item))->Bindings.JsArray.join("-"),
-        items: row->Bindings.JsArray.map(r => r.item),
+        key: row->JsArray.map(r => itemKey(r.item))->JsArray.join("-"),
+        items: row->JsArray.map(r => r.item),
         sourceFeedUri,
-        feedContexts: row->Bindings.JsArray.map(r => r.feedContext),
-        reqIds: row->Bindings.JsArray.map(r => r.reqId),
+        feedContexts: row->JsArray.map(r => r.feedContext),
+        reqIds: row->JsArray.map(r => r.reqId),
       }),
     )
     ->ignore
@@ -232,7 +218,7 @@ type trendingIndices = {topics: float, accounts: float, videos: float}
 type ageAssuranceBannerState = {visible: bool}
 
 type input = {
-  description: Nullable.t<Bindings.RichText.t>,
+  description: Nullable.t<RichText.t>,
   isFetched: bool,
   isError: bool,
   isEmpty: bool,
@@ -297,7 +283,7 @@ let phase = (input, settled) =>
     Empty
   } else {
     switch input.data {
-    | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) => Content(data)
+    | Nullable.Value(data) if JsValue.isTruthy(data) => Content(data)
     | _ => FetchedWithoutData
     }
   }
@@ -319,7 +305,7 @@ let appendInterstitials = (rows, input, kind, composerPrompt, index: float) => {
     switch kind {
     | Discover =>
       if index == 0.0 {
-        if Bindings.JsValue.isTruthy(input.showProgressInterstitial) {
+        if JsValue.isTruthy(input.showProgressInterstitial) {
           rows->Array.push(InterstitialProgressGuide({key: interstitialKey(input, index)}))->ignore
         } else if input.isCurrentFeedAtStartupSelected && visible(input.ageAssuranceBannerState) {
           rows
@@ -373,11 +359,7 @@ let appendInterstitials = (rows, input, kind, composerPrompt, index: float) => {
 
 // The original description row is the one row whose key precedes its tag.
 @obj
-external descriptionRow: (
-  ~key: string,
-  ~\"type": [#description],
-  ~value: Bindings.RichText.t,
-) => row = ""
+external descriptionRow: (~key: string, ~\"type": [#description], ~value: RichText.t) => row = ""
 
 let plan = (input, phase, appendContent) => {
   let kind = classifyFeed(input)
@@ -406,7 +388,7 @@ let plan = (input, phase, appendContent) => {
   | _ => ()
   }
   switch input.description {
-  | Nullable.Value(description) if Bindings.JsValue.isTruthy(Bindings.RichText.text(description)) =>
+  | Nullable.Value(description) if JsValue.isTruthy(RichText.text(description)) =>
     rows->Array.unshift(
       descriptionRow(~key="description", ~\"type"=#description, ~value=description),
     )
@@ -464,7 +446,7 @@ let getPostPosition = (rows, key) => {
     let position = ref(0.0)
     let i = ref(0.0)
     while i.contents < Int.toFloat(rowIndex) && i.contents < length(rows) {
-      switch rows->Bindings.JsArray.getAtNumber(i.contents) {
+      switch rows->JsArray.getAtNumber(i.contents) {
       | SliceItem({indexInSlice}) if indexInSlice == 0.0 => position := position.contents + 1.0
       | VideoGridRow({items}) => position := position.contents + length(items)
       | _ => ()

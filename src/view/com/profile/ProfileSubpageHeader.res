@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
@@ -16,17 +16,17 @@ type props = {
 let \"ProfileSubpageHeader" = React.component((
   {?isLoading, href, title, avatar, isOwner, purpose, creator, avatarType, ?children}: props,
 ) => {
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let l = Lingui.useLingui().translate
   let {isMobile} = ProfileSubpageHeaderUi.useWebMediaQueries()
   let {openLightbox} = ProfileHeaderShellUi.useLightboxControls()
   let pal = ProfileSubpageHeaderUi.usePalette("default")
-  let canGoBack = navigation->Bindings.ReactNavigation.canGoBack
-  let aviRef = Bindings.Reanimated.useViewAnimatedRef()
+  let canGoBack = navigation->ReactNavigation.canGoBack
+  let aviRef = Reanimated.useViewAnimatedRef()
   let onPressAvi = React.useCallback3(() =>
     switch avatar {
     // TODO && !(view.moderation.avatar.blur && view.moderation.avatar.noOverride)
-    | Nullable.Value(avatar) if Bindings.JsValue.isTruthy(avatar) =>
+    | Nullable.Value(avatar) if JsValue.isTruthy(avatar) =>
       openLightbox({
         images: [
           {
@@ -50,48 +50,48 @@ let \"ProfileSubpageHeader" = React.component((
     <LayoutHeaderUi.Outer>
       {canGoBack ? <LayoutHeaderUi.BackButton /> : <LayoutHeaderUi.MenuButton />}
       <LayoutHeaderUi.Content />
-      {children->Option.getOr(Bindings.ReactElements.undefined)}
+      {children->Option.getOr(ReactElements.undefined)}
     </LayoutHeaderUi.Outer>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Object(
         dict{
-          "flexDirection": Bindings.JsValue.toUnknown("row"),
-          "alignItems": Bindings.JsValue.toUnknown("flex-start"),
-          "gap": Bindings.JsValue.toUnknown(10),
-          "paddingTop": Bindings.JsValue.toUnknown(14),
-          "paddingBottom": Bindings.JsValue.toUnknown(14),
-          "paddingHorizontal": Bindings.JsValue.toUnknown(isMobile ? 12 : 14),
+          "flexDirection": JsValue.toUnknown("row"),
+          "alignItems": JsValue.toUnknown("flex-start"),
+          "gap": JsValue.toUnknown(10),
+          "paddingTop": JsValue.toUnknown(14),
+          "paddingBottom": JsValue.toUnknown(14),
+          "paddingHorizontal": JsValue.toUnknown(isMobile ? 12 : 14),
         },
       )}
     >
-      <Bindings.Reanimated.BareRefView ref=aviRef collapsable=false>
-        <Bindings.NativePressable.Image
+      <Reanimated.BareRefView ref=aviRef collapsable=false>
+        <NativePressable.Image
           testID={Some("headerAviButton")}
           onPress={Some(onPressAvi)}
           accessibilityRole=#image
           accessibilityLabel={Some(l(Lingui.msgTag`View the avatar`))}
           accessibilityHint=""
-          style={Style.Object(dict{"width": Bindings.JsValue.toUnknown(58)})}
+          style={Style.Object(dict{"width": JsValue.toUnknown(58)})}
         >
           {switch avatarType {
           | #"starter-pack" =>
             React.jsx(
               SvgIconStarterPack.\"StarterPackMultiPathLarge",
               dict{
-                "width": Bindings.JsValue.toUnknown(58),
-                "gradient": Bindings.JsValue.toUnknown("sky"),
+                "width": JsValue.toUnknown(58),
+                "gradient": JsValue.toUnknown("sky"),
               },
             )
           | (#user | #algo | #list | #labeler) as kind =>
             <ProfileSubpageHeaderUi.UserAvatar kind size=58. avatar />
           }}
-        </Bindings.NativePressable.Image>
-      </Bindings.Reanimated.BareRefView>
-      <Bindings.NativeView
+        </NativePressable.Image>
+      </Reanimated.BareRefView>
+      <NativeView
         style={Style.Object(
           dict{
-            "flex": Bindings.JsValue.toUnknown(1),
-            "gap": Bindings.JsValue.toUnknown(4),
+            "flex": JsValue.toUnknown(1),
+            "gap": JsValue.toUnknown(4),
           },
         )}
       >
@@ -99,7 +99,7 @@ let \"ProfileSubpageHeader" = React.component((
           ? <LoadingPlaceholder
               width={Number(200.)}
               height={Number(32.)}
-              style={Style.Object(dict{"marginVertical": Bindings.JsValue.toUnknown(6)})}
+              style={Style.Object(dict{"marginVertical": JsValue.toUnknown(6)})}
             />
           : <ProfileSubpageHeaderUi.TextLink
               testID="headerTitle"
@@ -107,7 +107,7 @@ let \"ProfileSubpageHeader" = React.component((
               href
               style={Style.Array([
                 pal.text,
-                Style.Object(dict{"fontWeight": Bindings.JsValue.toUnknown("600")}),
+                Style.Object(dict{"fontWeight": JsValue.toUnknown("600")}),
               ])}
               text={title->Nullable.toOption->Option.getOr("")}
               onPress=ProfileSubpageHeaderUi.emitSoftReset
@@ -115,11 +115,11 @@ let \"ProfileSubpageHeader" = React.component((
             />}
         {switch creator {
         | Nullable.Value(creator) if !isLoading =>
-          let owner = Bindings.JsValue.isTruthy(isOwner)
+          let owner = JsValue.isTruthy(isOwner)
           let creatorLink = () =>
             <ProfileSubpageHeaderUi.TextLink
               text={Handles.sanitizeHandle(
-                Bindings.JsValue.isTruthy(creator.handle) ? creator.handle : "",
+                JsValue.isTruthy(creator.handle) ? creator.handle : "",
                 Some("@"),
                 None,
               )}
@@ -156,8 +156,8 @@ let \"ProfileSubpageHeader" = React.component((
           </ProfileSubpageHeaderUi.Text>
         | _ => <LoadingPlaceholder width={Number(50.)} height={Number(8.)} />
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   </>
 })
 

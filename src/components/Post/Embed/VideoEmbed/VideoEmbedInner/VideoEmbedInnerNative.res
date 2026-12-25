@@ -1,12 +1,10 @@
-module Video = Bindings.BlueskyVideo
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Video = BlueskyVideo
+module Style = NativeStyle
 
 type handle = {togglePlayback: unit => unit}
 
 type props = {
-  ref: Bindings.ReactRef.t<handle>,
+  ref: ReactRef.t<handle>,
   embed: RescriptAtproto.VideoView.t,
   setStatus: Video.status => unit,
   setIsLoading: bool => unit,
@@ -28,7 +26,7 @@ module ControlButton = {
 
   let \"VideoControlButton" = React.component((props: props) => {
     let {onPress, children, label, accessibilityHint} = props
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.roundedFull,
@@ -46,7 +44,7 @@ module ControlButton = {
         props.style->Option.getOr(Style.Undefined),
       ])}
     >
-      <Bindings.NativePressable
+      <NativePressable
         onPress
         style=RescriptUi.flex1
         accessibilityLabel=label
@@ -55,8 +53,8 @@ module ControlButton = {
         hitSlop=RescriptUi.hitSlop30
       >
         {children}
-      </Bindings.NativePressable>
-    </Bindings.NativeView>
+      </NativePressable>
+    </NativeView>
   })
 
   let make = \"VideoControlButton"
@@ -78,8 +76,8 @@ module VideoPresentationControls = {
     let t = RescriptUi.useTheme()
     let (muted, _) = VideoVolumeContext.useVideoMuteState()
     let showTime = !JsValue.globalIsNaN(timeRemaining)
-    <Bindings.NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
-      <Bindings.NativePressable
+    <NativeView style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
+      <NativePressable
         onPress=enterFullscreen
         style=RescriptUi.flex1
         accessibilityLabel={l(Lingui.msg({message: "Video"}))}
@@ -106,7 +104,7 @@ module VideoPresentationControls = {
         ? <TimeIndicator
             time=timeRemaining style={Style.Object(dict{"left": JsValue.toUnknown(33)})}
           />
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <ControlButton
         onPress=toggleMuted
         label={muted
@@ -125,7 +123,7 @@ module VideoPresentationControls = {
           },
         )}
       </ControlButton>
-    </Bindings.NativeView>
+    </NativeView>
   })
 
   let make = \"VideoPresentationControls"
@@ -154,9 +152,9 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
   // Manual play is not autoplay. Mute/fullscreen state is the native player's.
   let userStartedPlaybackRef = React.useRef(false)
   let fullscreenRef = React.useRef(false)
-  let (isPlaying, setIsPlaying) = Bindings.ReactState.useBoolState(false)
-  let (timeRemaining, setTimeRemaining) = Bindings.ReactState.useFloatState(0.)
-  let (error, setError) = Bindings.ReactState.useEmptyStringState()
+  let (isPlaying, setIsPlaying) = ReactState.useBoolState(false)
+  let (timeRemaining, setTimeRemaining) = ReactState.useFloatState(0.)
+  let (error, setError) = ReactState.useEmptyStringState()
   let togglePlayback = () => {
     if !isPlaying {
       userStartedPlaybackRef.current = true
@@ -167,7 +165,7 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
     }
   }
   // The original handle follows the current render's playback closure.
-  Bindings.ReactState.useImperativeHandleEveryRenderRef(forwardedRef, () => {
+  ReactState.useImperativeHandleEveryRenderRef(forwardedRef, () => {
     togglePlayback: togglePlayback,
   })
   switch error {
@@ -179,7 +177,7 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
   let beginMuted = isGif || (autoplayDisabled ? false : muted)
   let mutedRef = React.useRef(beginMuted)
   let alt = embed->RescriptAtproto.VideoView.alt
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.relative])}>
+  <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.relative])}>
     <Video
       url={embed->RescriptAtproto.VideoView.playlist}
       autoplay
@@ -191,7 +189,7 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
         mutedRef.current = e.nativeEvent.isMuted
         onPlaybackModeChange->Option.forEach(f => f({muted: e.nativeEvent.isMuted}))
         if !isGif {
-          setMuted(Bindings.ReactState.BoolUpdate.Set(e.nativeEvent.isMuted))
+          setMuted(ReactState.BoolUpdate.Set(e.nativeEvent.isMuted))
         }
       }}
       onFullscreenChange={e => {
@@ -275,12 +273,12 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
           | Some(alt) if JsValue.isTruthy(alt) =>
             <VideoEmbedUi.AltBadge text=alt position=#"top-right" />
           | Some(alt) => React.string(alt)
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }}
         </>}
     <MediaInsetBorder />
     <KeepAwake enabled=isPlaying />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"VideoEmbedInnerNative"

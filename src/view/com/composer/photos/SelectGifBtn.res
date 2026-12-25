@@ -1,7 +1,7 @@
 module Types = GifPickerTypes
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 type props = {onClose?: unit => unit, onSelectGif: Types.gif => unit, disabled?: bool}
 
@@ -31,7 +31,7 @@ let \"SelectGifBtn" = ({?onClose, onSelectGif, ?disabled}: props) => {
   let t = Ui.useTheme()
   let onPressSelectGif = React.useCallback2(() => {
     ax->PostUi.metric("composer:gif:open", dict{})
-    Bindings.NativeApi.Keyboard.dismiss()
+    NativeApi.Keyboard.dismiss()
     control->BadgeUi.openDialog
   }, (ax, control))
   <>

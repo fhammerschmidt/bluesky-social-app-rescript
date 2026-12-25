@@ -1,10 +1,9 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Picker = Bindings.ExpoImagePicker
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module V = JsValue
+module Picker = ExpoImagePicker
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
+module View = NativeView
 module Video = ComposerVideoState
 
 type inputRef = React.ref<Nullable.t<ComposerTextInputUi.api>>
@@ -133,9 +132,7 @@ let \"ComposerFooter" = (
   let features = ax->PostUi.features
   let isPollsEnabled = features->PostUi.enabled(features->pollsEnable)
   let hasPoll = V.isTruthy(post.poll)
-  let (selectedAssetsType, setSelectedAssetsType) = Bindings.ReactState.useOptionalVariantState(
-    None,
-  )
+  let (selectedAssetsType, setSelectedAssetsType) = ReactState.useOptionalVariantState(None)
   let media = post.embed.media
   let kind = switch media {
   | Nullable.Value(value) => T.mediaKind(value)
@@ -185,10 +182,10 @@ let \"ComposerFooter" = (
             selectedImages->Array.push(composerImage)->ignore
           })
           ->Promise.all
-          ->Bindings.JsPromise.catchRaw(e =>
+          ->JsPromise.catchRaw(e =>
             logger->logError(
               "createComposerImage failed",
-              {"safeMessage": Bindings.JsPromise.errorMessage(e)},
+              {"safeMessage": JsPromise.errorMessage(e)},
             )
           )
           onImageAdd(selectedImages)
@@ -214,7 +211,7 @@ let \"ComposerFooter" = (
     ])}
   >
     <View style={styles([a.flex_row, a.align_center])}>
-      <Bindings.Reanimated.LayoutConfig skipEntering=true skipExiting=true>
+      <Reanimated.LayoutConfig skipEntering=true skipExiting=true>
         {switch video {
         | Nullable.Value(video) if V.isTruthy(video) && video->Video.status != "done" =>
           <VideoToolbar state=video />
@@ -233,7 +230,7 @@ let \"ComposerFooter" = (
               <PollButton
                 onPress={() => {
                   dispatch(T.PollAdd({}))
-                  if !PollState.hasVisibleText(post.richtext->Bindings.RichText.text) {
+                  if !PollState.hasVisibleText(post.richtext->RichText.text) {
                     switch textInputRef.current {
                     | Nullable.Value(input) => input.focus()
                     | _ => ()
@@ -276,7 +273,7 @@ let \"ComposerFooter" = (
             }}
           </Toolbar>
         }}
-      </Bindings.Reanimated.LayoutConfig>
+      </Reanimated.LayoutConfig>
     </View>
     <View style={styles([a.flex_row, a.align_center, a.justify_between])}>
       {if showAddButton {

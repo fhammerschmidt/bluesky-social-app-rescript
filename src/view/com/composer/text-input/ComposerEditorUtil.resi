@@ -1,7 +1,4 @@
-let richTextToEditorJson: (
-  Bindings.RichText.t,
-  array<Bindings.TiptapModel.extension>,
-) => Bindings.TiptapModel.json
+let richTextToEditorJson: (RichText.t, array<TiptapModel.extension>) => TiptapModel.json
 
-let editorJsonToText: (Bindings.TiptapModel.json, option<bool>) => string
-let getImageOrVideoFromUri: (Bindings.BrowserMedia.transferItems, string => unit) => unit
+let editorJsonToText: (TiptapModel.json, option<bool>) => string
+let getImageOrVideoFromUri: (BrowserMedia.transferItems, string => unit) => unit

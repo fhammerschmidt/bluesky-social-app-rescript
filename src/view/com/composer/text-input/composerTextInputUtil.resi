@@ -1,4 +1,4 @@
-type linkFacetMatch = {rt: Bindings.RichText.t, facet: Bindings.RichText.facet}
+type linkFacetMatch = {rt: RichText.t, facet: RichText.facet}
 
 let suggestLinkCardUri: (
   bool,

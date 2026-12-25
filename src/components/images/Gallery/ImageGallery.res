@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
+module Style = NativeStyle
+module Animated = Reanimated
 
 type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
 
@@ -31,7 +29,7 @@ external metricsPostContextValue: props => option<LightboxTypes.postContext> = "
 @send external scrollIntoView: (galleryRef, int) => unit = "scrollIntoView"
 
 type focusProps = {
-  focusRef: Bindings.ReactRef.callback<unknown>,
+  focusRef: ReactRef.callback<unknown>,
   tabIndex: option<int>,
   onFocus: unit => unit,
 }
@@ -55,7 +53,7 @@ module Item = {
 type bleedProps = {children: React.element}
 @module("#/components/Gallery/GenericGallery") external bleed: React.component<bleedProps> = "Bleed"
 let \"GalleryBleed" = bleed
-type bleedContext = {bleedRef: React.ref<Null.t<Bindings.NativeView.node>>}
+type bleedContext = {bleedRef: React.ref<Null.t<NativeView.node>>}
 type useGalleryBleedFn = unit => bleedContext
 
 @module("#/components/Gallery/GenericGallery")
@@ -115,15 +113,15 @@ let \"Gallery" = React.component((props: props) => {
     }
   )
   let debouncedSwipeMetric = React.useMemo1(
-    () => Bindings.Debounce.indexPair(emitSwipeMetric, 200),
+    () => Debounce.indexPair(emitSwipeMetric, 200),
     [emitSwipeMetric],
   )
   let postUri = metricsPostContext->Option.map(context => context.postUri)
   let postAuthorDid = metricsPostContext->Option.map(context => context.postAuthorDid)
   let feedDescriptor = metricsPostContext->Option.flatMap(context => context.feedDescriptor)
-  let imagesSignature = images->Bindings.JsArray.map(image => image.thumb)->Array.join("\n")
+  let imagesSignature = images->JsArray.map(image => image.thumb)->Array.join("\n")
   React.useEffect5(
-    () => Some(() => Bindings.Debounce.cancelIndexPair(debouncedSwipeMetric)),
+    () => Some(() => Debounce.cancelIndexPair(debouncedSwipeMetric)),
     (debouncedSwipeMetric, postUri, postAuthorDid, feedDescriptor, imagesSignature),
   )
 
@@ -156,9 +154,9 @@ let \"Gallery" = React.component((props: props) => {
   }, [images->Array.length])
 
   if screenReaderEnabled {
-    <Bindings.NativeView.Styled style={Style.Array([RescriptUi.relative, RescriptUi.gapSm])}>
+    <NativeView.Styled style={Style.Array([RescriptUi.relative, RescriptUi.gapSm])}>
       {React.array(
-        images->Bindings.JsArray.mapWithIndex((image, index) =>
+        images->JsArray.mapWithIndex((image, index) =>
           <AutoSizedImage
             key={image.thumb ++ JsValue.toString(index)}
             crop={viewContext === Some(#ThreadHighlighted)
@@ -180,7 +178,7 @@ let \"Gallery" = React.component((props: props) => {
           />
         ),
       )}
-    </Bindings.NativeView.Styled>
+    </NativeView.Styled>
   } else {
     React.jsx(
       Root.make,
@@ -190,7 +188,7 @@ let \"Gallery" = React.component((props: props) => {
           Lingui.msgTag`Image gallery, ${Lingui.Number(Int.toFloat(images->Array.length))} images`,
         ),
         onIndexChange: (index, previousIndex) => debouncedSwipeMetric(previousIndex, index),
-        children: images->Bindings.JsArray.mapWithIndex((image, index) => {
+        children: images->JsArray.mapWithIndex((image, index) => {
           let openLightboxAtIndex = switch onPress {
           | Some(callback) if JsValue.isTruthy(callback) =>
             Some(

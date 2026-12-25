@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module LegacyText = {
   type props = {@as("type") kind: [#lg], style: Style.t, children: React.element}
@@ -10,17 +10,17 @@ module InfoCircle = {
   @module("#/lib/icons") external make: React.component<props> = "InfoCircleIcon"
 }
 
-let errorContainer = Bindings.NativeApi.StyleSheet.create({
+let errorContainer = NativeApi.StyleSheet.create({
   "errorContainer": Style.Object(
     dict{
-      "flexDirection": Bindings.JsValue.toUnknown("row"),
-      "alignItems": Bindings.JsValue.toUnknown("center"),
-      "gap": Bindings.JsValue.toUnknown(4),
-      "borderRadius": Bindings.JsValue.toUnknown(8),
-      "marginTop": Bindings.JsValue.toUnknown(8),
-      "paddingVertical": Bindings.JsValue.toUnknown(14),
-      "paddingHorizontal": Bindings.JsValue.toUnknown(14),
-      "borderWidth": Bindings.JsValue.toUnknown(Bindings.NativeApi.StyleSheet.value.hairlineWidth),
+      "flexDirection": JsValue.toUnknown("row"),
+      "alignItems": JsValue.toUnknown("center"),
+      "gap": JsValue.toUnknown(4),
+      "borderRadius": JsValue.toUnknown(8),
+      "marginTop": JsValue.toUnknown(8),
+      "paddingVertical": JsValue.toUnknown(14),
+      "paddingHorizontal": JsValue.toUnknown(14),
+      "borderWidth": JsValue.toUnknown(NativeApi.StyleSheet.value.hairlineWidth),
     },
   ),
 })["errorContainer"]
@@ -30,7 +30,7 @@ type props = {children: React.element}
 let \"PostPlaceholder" = React.component(({children}: props) => {
   let theme = RescriptUi.useTheme()
   let palette = ProfileSubpageHeaderUi.usePalette("default")
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       errorContainer,
       RescriptUi.border,
@@ -39,5 +39,5 @@ let \"PostPlaceholder" = React.component(({children}: props) => {
   >
     <InfoCircle size=18.0 style=palette.text />
     <LegacyText kind=#lg style=palette.text>{children}</LegacyText>
-  </Bindings.NativeView>
+  </NativeView>
 })

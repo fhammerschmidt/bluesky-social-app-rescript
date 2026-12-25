@@ -1,10 +1,9 @@
 module U = DraftUi
 module Ui = RescriptUi
 module D = DraftTypes
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module View = U.View
-module Lingui = Bindings.Lingui
 
 @module("./state/storage")
 external loadMediaFromLocal: string => promise<string> = "loadMediaFromLocal"

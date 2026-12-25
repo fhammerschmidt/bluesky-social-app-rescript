@@ -29,7 +29,7 @@ type hlsDiagnostic = {
 }
 
 type fragmentDiagnostic = {
-  sn: Bindings.Hls.fragmentNumber,
+  sn: Hls.fragmentNumber,
   level: int,
   @as("type") kind: string,
   start: float,

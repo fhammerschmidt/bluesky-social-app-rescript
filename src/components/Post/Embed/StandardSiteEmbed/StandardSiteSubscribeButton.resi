@@ -1,12 +1,12 @@
 type focusProps = {
   tabIndex?: int,
-  onFocus?: Bindings.NativeEvents.focusEvent => unit,
+  onFocus?: NativeEvents.focusEvent => unit,
 }
 
 type props = {
   view: StandardSiteEmbedView.t,
   preview?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   linkProps?: focusProps,
   onEmbedInteractionCallback?: unit => unit,
 }

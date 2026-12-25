@@ -1,5 +1,5 @@
 type props = {
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   children?: React.element,
   onKeyDown?: bool,
 }

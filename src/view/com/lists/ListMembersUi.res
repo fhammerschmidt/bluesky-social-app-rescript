@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module ErrorMessage = {
   type props<'result> = {message: string, onPressTryAgain: option<unit => 'result>}

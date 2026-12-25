@@ -1,8 +1,8 @@
 type props = {
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   hideTopBorder?: bool,
   uri: string,
-  error?: Bindings.JsPromise.reason,
+  error?: JsPromise.reason,
 }
 
 let \"MissingFeed": React.component<props>

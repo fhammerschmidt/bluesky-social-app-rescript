@@ -1,7 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 
 type props = {onPress: Ui.gestureEvent => unit, style: Style.t}
 
@@ -15,9 +13,7 @@ let \"ShowMoreTextButton" = React.component((props: props) => {
   let onPressProp = props.onPress
   let style = props.style
   let onPress = React.useCallback1(event => {
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     onPressProp(event)
   }, [onPressProp])
   let textStyle = React.useMemo1(

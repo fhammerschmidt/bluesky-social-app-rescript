@@ -8,7 +8,7 @@ type props = {
   threadgateAllowUISettings: array<allowSetting>,
   onChangeThreadgateAllowUISettings: array<allowSetting> => unit,
   hasPoll?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"ThreadgateBtn": React.component<props>

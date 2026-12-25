@@ -1,9 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Profile = ProfileModeration
+module View = NativeView
 
 type props = {
   author: Profile.view,

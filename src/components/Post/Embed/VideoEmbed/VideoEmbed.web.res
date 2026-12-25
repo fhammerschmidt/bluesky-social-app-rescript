@@ -1,5 +1,5 @@
 module Shared = VideoEmbedShared
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = Shared.props
@@ -36,7 +36,7 @@ module VideoError = {
       | Fatal(error) => VideoWebErrors.detail(error)
       | Error(error) =>
         let name = JsError.name(error)
-        Bindings.JsValue.isTruthy(name) ? name : "Error"
+        JsValue.isTruthy(name) ? name : "Error"
       | _ => "Unknown"
       }
       (true, text, errorClass)
@@ -46,7 +46,7 @@ module VideoError = {
     | Unsupported(error) => JsError.message(error :> JsError.t)
     | Fatal(error) => JsError.message(error :> JsError.t)
     | Error(error) => JsError.message(error)
-    | _ => Bindings.JsValue.toString(error)
+    | _ => JsValue.toString(error)
     }
     let presentation = Shared.presentation(embed)
     let playlist = embed->RescriptAtproto.VideoView.playlist
@@ -69,7 +69,7 @@ module VideoError = {
     }, (ax, presentation, playlist, errorClass, errorMessage))
     <Shared.FallbackContainer>
       <Shared.FallbackText>{React.string(text)}</Shared.FallbackText>
-      {showRetryButton ? <Shared.FallbackRetry onPress=retry /> : Bindings.ReactElements.falseNode}
+      {showRetryButton ? <Shared.FallbackRetry onPress=retry /> : ReactElements.falseNode}
     </Shared.FallbackContainer>
   })
 }
@@ -86,8 +86,8 @@ module VideoEmbedInner = {
       sendPosition,
       currentActiveView,
     } = ActiveVideoWebContext.useActiveVideoWeb()
-    let (onScreen, setOnScreen) = Bindings.ReactState.useBoolState(false)
-    let (meaningfullyVisible, setMeaningfullyVisible) = Bindings.ReactState.useBoolState(false)
+    let (onScreen, setOnScreen) = ReactState.useBoolState(false)
+    let (meaningfullyVisible, setMeaningfullyVisible) = ReactState.useBoolState(false)
     let (isFullscreen, _) = UseFullscreen.useFullscreen(None)
     let lastKnownTime = React.useRef(None)
     let impressionTracked = React.useRef(false)
@@ -121,7 +121,7 @@ module VideoEmbedInner = {
     React.useEffect3(() => {
       switch elementRef.current->Nullable.toOption {
       | Some(element) if !isFullscreen =>
-        let observer = Bindings.IntersectionObserver.makeViewport(
+        let observer = IntersectionObserver.makeViewport(
           entries => {
             switch entries->Array.get(0) {
             | Some(entry) =>
@@ -135,12 +135,12 @@ module VideoEmbedInner = {
           },
           {threshold: 0.5},
         )
-        Bindings.IntersectionObserver.observeDom(observer, element)
-        Some(() => Bindings.IntersectionObserver.disconnect(observer))
+        IntersectionObserver.observeDom(observer, element)
+        Some(() => IntersectionObserver.disconnect(observer))
       | _ => None
       }
     }, (sendPosition, isFullscreen, gif))
-    let (key, setKey) = Bindings.ReactState.useFloatState(0.0)
+    let (key, setKey) = ReactState.useFloatState(0.0)
     let renderError = React.useCallback2(
       error => <VideoError embed error retry={() => setKey(key + 1.0)} />,
       (key, embed),
@@ -148,7 +148,7 @@ module VideoEmbedInner = {
     let getErrorMetadata = React.useCallback0(error => VideoWebErrors.metadata(error))
     let aspect = Shared.aspectRatio(embed)
     let constrained = Shared.constrainedAspect(aspect)
-    let (containerWidth, setContainerWidth) = Bindings.ReactState.useFloatState(0.0)
+    let (containerWidth, setContainerWidth) = ReactState.useFloatState(0.0)
     let cardWidth = containerWidth * Math.min(aspect->Option.getOr(1.0), 1.0)
     let fullBleed =
       Option.isNone(aspect) ||
@@ -175,10 +175,10 @@ module VideoEmbedInner = {
         onClick={ReactEvent.Mouse.stopPropagation}
       >
         {if !fullBleed {
-          Bindings.ReactElements.falseNode
+          ReactElements.falseNode
         } else {
           switch thumbnail {
-          | Some(thumbnail) if Bindings.JsValue.isTruthy(thumbnail) =>
+          | Some(thumbnail) if JsValue.isTruthy(thumbnail) =>
             <>
               <div
                 ariaHidden=true
@@ -209,10 +209,10 @@ module VideoEmbedInner = {
               />
             </>
           | Some(value) => React.string(value)
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }
         }}
-        <Shared.ErrorBoundary key={Bindings.JsValue.toString(key)} renderError getErrorMetadata>
+        <Shared.ErrorBoundary key={JsValue.toString(key)} renderError getErrorMetadata>
           <VideoViewport.NearScreen>
             <VideoEmbedInnerWeb
               embed
@@ -240,7 +240,7 @@ module VideoEmbedInner = {
           </VideoViewport.NearScreen>
         </Shared.ErrorBoundary>
       </div>
-    <Bindings.NativeView.LayoutWithStyle
+    <NativeView.LayoutWithStyle
       style={Style.Array([RescriptUi.ptXs])}
       onLayout={e => setContainerWidth(e.nativeEvent["layout"].width)}
     >
@@ -255,7 +255,7 @@ module VideoEmbedInner = {
           <MediaInsetBorder />
         </AutoSizedImage.Constrained>
       </VideoViewport.Observer>
-    </Bindings.NativeView.LayoutWithStyle>
+    </NativeView.LayoutWithStyle>
   })
 }
 

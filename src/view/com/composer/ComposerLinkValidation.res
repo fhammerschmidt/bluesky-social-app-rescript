@@ -1,6 +1,5 @@
 module T = ComposerDraftTypes
-module V = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module V = JsValue
 module Lex = LexiconBindings
 
 @module("#/lib/api/resolve") @instanceOf("EmbeddingDisabledError")
@@ -150,7 +149,7 @@ let reportDraftSaved = (ax, posts: array<T.post>, isNewDraft) => {
   ax->draftSaveMetric({
     isNewDraft,
     hasText: posts->Array.some(post =>
-      post.T.richtext->Bindings.RichText.text->String.trim->String.length > 0
+      post.T.richtext->RichText.text->String.trim->String.length > 0
     ),
     hasImages: posts->Array.some(post =>
       switch post.embed.media {
@@ -173,7 +172,7 @@ let reportDraftSaved = (ax, posts: array<T.post>, isNewDraft) => {
     hasQuote: posts->Array.some(post => V.isTruthy(post.embed.quote)),
     hasLink: posts->Array.some(post => V.isTruthy(post.embed.link)),
     postCount: posts->Array.length,
-    textLength: (posts->Array.getUnsafe(0)).richtext->Bindings.RichText.text->String.length,
+    textLength: (posts->Array.getUnsafe(0)).richtext->RichText.text->String.length,
   })
 }
 
@@ -190,14 +189,13 @@ let validatePublishPolls = (posts: array<T.post>, composerDispatch, setPollQuest
   } else {
     switch posts->Array.find(post =>
       switch post.poll {
-      | Some(poll) if V.isTruthy(poll) =>
-        !PollState.hasVisibleText(post.richtext->Bindings.RichText.text)
+      | Some(poll) if V.isTruthy(poll) => !PollState.hasVisibleText(post.richtext->RichText.text)
       | _ => false
       }
     ) {
     | Some(post) =>
       composerDispatch(T.FocusPost({postId: post.id}))->ignore
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
       setPollQuestionErrorKey(key => key +. 1.)
       false
     | None => true

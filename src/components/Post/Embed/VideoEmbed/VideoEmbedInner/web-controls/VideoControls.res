@@ -1,16 +1,13 @@
-module Video = Bindings.BrowserVideo
-module Browser = Bindings.BrowserNavigation
-module Timer = Bindings.Timer
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Video = BrowserVideo
+module Browser = BrowserNavigation
+module Style = NativeStyle
 @module("#/env") external isFirefox: bool = "IS_WEB_FIREFOX"
 @module("#/env") external isMobileIos: bool = "IS_WEB_MOBILE_IOS"
 @module("#/env") external isTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
 type props = {
   videoRef: React.ref<Nullable.t<Video.element>>,
-  hlsRef: React.ref<Nullable.t<Bindings.Hls.instance>>,
+  hlsRef: React.ref<Nullable.t<Hls.instance>>,
   active: bool,
   setActive: unit => unit,
   focused: bool,
@@ -59,7 +56,7 @@ let \"Controls" = React.component((props: props) => {
   let {state: hovered, onIn: onHover, onOut: onEndHover} = UseInteractionState.useInteractionState()
   let (isFullscreen, toggleFullscreen) = UseFullscreen.useFullscreen(Some(fullscreenRef))
   let {state: hasFocus, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
-  let (interactingViaKeypress, setInteractingViaKeypress) = Bindings.ReactState.useBoolState(false)
+  let (interactingViaKeypress, setInteractingViaKeypress) = ReactState.useBoolState(false)
   let showSpinner = hlsLoading || buffering
   let {
     state: volumeHovered,
@@ -119,20 +116,14 @@ let \"Controls" = React.component((props: props) => {
   React.useEffect2(() => {
     hlsRef.current
     ->Nullable.toOption
-    ->Option.forEach(
-      hls => hls->Bindings.Hls.config->Bindings.Hls.setMaxMaxBufferLength(focused ? 30. : 10.),
-    )
+    ->Option.forEach(hls => hls->Hls.config->Hls.setMaxMaxBufferLength(focused ? 30. : 10.))
     None
   }, (hlsRef, focused))
   React.useEffect4(() => {
     hlsRef.current
     ->Nullable.toOption
     ->Option.forEach(
-      hls =>
-        Bindings.Hls.setSubtitleTrack(
-          hls,
-          hasSubtitleTrack && subtitlesEnabled && canPlay ? 0 : -1,
-        ),
+      hls => Hls.setSubtitleTrack(hls, hasSubtitleTrack && subtitlesEnabled && canPlay ? 0 : -1),
     )
     None
   }, (hasSubtitleTrack, subtitlesEnabled, hlsRef, canPlay))
@@ -209,7 +200,7 @@ let \"Controls" = React.component((props: props) => {
       onSeek(Numbers.clamp(currentTime + 5., 0., duration))
     }
   }, (onSeek, videoRef))
-  let (showCursor, setShowCursor) = Bindings.ReactState.useBoolState(true)
+  let (showCursor, setShowCursor) = ReactState.useBoolState(true)
   let cursorTimeoutRef = React.useRef(None)
   let onPointerMoveEmptySpace = React.useCallback1(() => {
     setShowCursor(true)
@@ -286,7 +277,7 @@ let \"Controls" = React.component((props: props) => {
       onBlur={_ => onBlur()}
       onKeyDown
     >
-      <Bindings.NativePressable
+      <NativePressable
         accessibilityRole=#button
         onPointerEnter=onPointerMoveEmptySpace
         onPointerMove=onPointerMoveEmptySpace
@@ -309,8 +300,8 @@ let \"Controls" = React.component((props: props) => {
       />
       {!showControls && !focused && duration > 0.
         ? <TimeIndicator time={Math.floor(duration - currentTime)} />
-        : Bindings.ReactElements.falseNode}
-      <Bindings.NativeView
+        : ReactElements.falseNode}
+      <NativeView
         style={Style.Array([
           RescriptUi.flexShrink0,
           RescriptUi.wFull,
@@ -340,8 +331,8 @@ let \"Controls" = React.component((props: props) => {
               togglePlayPause
               drawFocus
             />
-          : Bindings.ReactElements.falseNode}
-        <Bindings.NativeView
+          : ReactElements.falseNode}
+        <NativeView
           style={Style.Array([
             RescriptUi.flex1,
             RescriptUi.pxXs,
@@ -359,7 +350,7 @@ let \"Controls" = React.component((props: props) => {
             inactiveIcon=SvgIconPlay.\"Play_Filled_Corner0_Rounded"
             onPress=onPressPlayPause
           />
-          <Bindings.NativeView style=RescriptUi.flex1 />
+          <NativeView style=RescriptUi.flex1 />
           {Math.round(duration) > 0.
             ? <RescriptUi.Text
                 style={Style.Array([
@@ -376,7 +367,7 @@ let \"Controls" = React.component((props: props) => {
                 {React.string(" / ")}
                 {React.string(FormatTime.formatTime(duration))}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
           {hasSubtitleTrack
             ? <ControlButton
                 active=subtitlesEnabled
@@ -386,7 +377,7 @@ let \"Controls" = React.component((props: props) => {
                 inactiveIcon=SvgIconCC.\"CC_Stroke2_Corner0_Rounded"
                 onPress=onPressSubtitles
               />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
           <VolumeControl
             muted
             changeMuted
@@ -404,11 +395,11 @@ let \"Controls" = React.component((props: props) => {
                 inactiveIcon=SvgIconArrowsDiagonal.\"ArrowsDiagonalOut_Stroke2_Corner0_Rounded"
                 onPress=onPressFullscreen
               />
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+            : ReactElements.falseNode}
+        </NativeView>
+      </NativeView>
       {showSpinner || error
-        ? <Bindings.NativeView
+        ? <NativeView
             pointerEvents=#none
             style={Style.Array([
               RescriptUi.absolute,
@@ -419,7 +410,7 @@ let \"Controls" = React.component((props: props) => {
           >
             {showSpinner
               ? <VideoEmbedUi.Loader fill={t.palette->RescriptUi.white} size=#lg />
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
             {error
               ? <RescriptUi.Text
                   style={Style.Object(
@@ -428,9 +419,9 @@ let \"Controls" = React.component((props: props) => {
                 >
                   {Lingui.trans(Lingui.msg({message: "An error occurred"}))}
                 </RescriptUi.Text>
-              : Bindings.ReactElements.falseNode}
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
+          </NativeView>
+        : ReactElements.falseNode}
     </div>
   }
 })

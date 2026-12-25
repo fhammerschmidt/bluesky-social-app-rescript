@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 module InfoCircle = {
   type props = {size: float, style: Style.t, strokeWidth: float}
@@ -15,32 +14,32 @@ type props = {}
 
 let \"DiscoverFallbackHeader" = React.component((_: props) => {
   let palette = ProfileSubpageHeaderUi.usePalette("default")
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       Style.Object(
         dict{
-          "flexDirection": Bindings.JsValue.toUnknown("row"),
-          "alignItems": Bindings.JsValue.toUnknown("center"),
-          "paddingVertical": Bindings.JsValue.toUnknown(12),
-          "paddingHorizontal": Bindings.JsValue.toUnknown(12),
-          "borderTopWidth": Bindings.JsValue.toUnknown(1),
+          "flexDirection": JsValue.toUnknown("row"),
+          "alignItems": JsValue.toUnknown("center"),
+          "paddingVertical": JsValue.toUnknown(12),
+          "paddingHorizontal": JsValue.toUnknown(12),
+          "borderTopWidth": JsValue.toUnknown(1),
         },
       ),
       ProfileSubpageHeaderUi.border(palette),
       ProfileSubpageHeaderUi.viewLight(palette),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(68),
-          "paddingLeft": Bindings.JsValue.toUnknown(12),
+          "width": JsValue.toUnknown(68),
+          "paddingLeft": JsValue.toUnknown(12),
         },
       )}
     >
       <InfoCircle size=36.0 style=palette.textLight strokeWidth=1.5 />
-    </Bindings.NativeView>
-    <Bindings.NativeView style={Style.Object(dict{"flex": Bindings.JsValue.toUnknown(1)})}>
+    </NativeView>
+    <NativeView style={Style.Object(dict{"flex": JsValue.toUnknown(1)})}>
       <RescriptUi.LegacyText kind=#md style=palette.text>
         {Lingui.transWithComponents(
           Lingui.msg({
@@ -56,8 +55,8 @@ let \"DiscoverFallbackHeader" = React.component((_: props) => {
           },
         )}
       </RescriptUi.LegacyText>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"DiscoverFallbackHeader"

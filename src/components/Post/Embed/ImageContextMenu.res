@@ -7,11 +7,11 @@ type props = {
   aspectRatio: option<float>,
   borderRadius?: float,
   onPreviewPress: option<unit => unit>,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   children: React.element,
 }
 
-@get external styleValue: props => Bindings.NativeStyle.t = "style"
+@get external styleValue: props => NativeStyle.t = "style"
 @module("#/env") external isIos: bool = "IS_IOS"
 
 /** iOS peek-and-menu; on other platforms leave the children unchanged. */
@@ -36,7 +36,7 @@ let \"ImageContextMenu" = React.component((props: props) => {
           uri: fullsizeUri,
           thumbUri,
           aspectRatio: switch aspectRatio {
-          | Some(ratio) if Bindings.JsValue.isTruthy(ratio) && ratio > 0. => ratio
+          | Some(ratio) if JsValue.isTruthy(ratio) && ratio > 0. => ratio
           | _ => 1.
           },
         })}

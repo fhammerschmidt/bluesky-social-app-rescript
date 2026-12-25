@@ -1,1 +1,1 @@
-let textInputWebEmitter: Bindings.EventEmitter3.t
+let textInputWebEmitter: EventEmitter3.t

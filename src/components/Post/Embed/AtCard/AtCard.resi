@@ -3,7 +3,7 @@ type props = {
   authorDid?: string,
   preview?: bool,
   onEmbedInteractionCallback?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"AtCard": React.component<props>

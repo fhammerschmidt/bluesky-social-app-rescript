@@ -1,7 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 @unboxed
 type dimension =
@@ -29,7 +28,7 @@ let number = JsValue.toUnknown
 let text = JsValue.toUnknown
 let style = fields => Style.Object(fields)
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   loadingPlaceholder: style(dict{"borderRadius": number(6.0)}),
   post: style(
     dict{

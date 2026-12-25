@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type emptyProps = {}
@@ -13,7 +13,7 @@ type interaction = {hovered: Nullable.t<bool>, pressed: Nullable.t<bool>}
 let \"FollowingFeed" = React.component((_: emptyProps) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flex1,
       RescriptUi.pxLg,
@@ -23,16 +23,16 @@ let \"FollowingFeed" = React.component((_: emptyProps) => {
     ])}
   >
     <FeedCard.CardHeader>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.justifyCenter,
           Style.Object(
             dict{
-              "width": Bindings.JsValue.toUnknown(28),
-              "height": Bindings.JsValue.toUnknown(28),
-              "borderRadius": Bindings.JsValue.toUnknown(3),
-              "backgroundColor": Bindings.JsValue.toUnknown(theme.palette.primary_500),
+              "width": JsValue.toUnknown(28),
+              "height": JsValue.toUnknown(28),
+              "borderRadius": JsValue.toUnknown(3),
+              "backgroundColor": JsValue.toUnknown(theme.palette.primary_500),
             },
           ),
         ])}
@@ -40,25 +40,25 @@ let \"FollowingFeed" = React.component((_: emptyProps) => {
         {React.jsx(
           SvgIconFilterTimeline.\"FilterTimeline_Stroke2_Corner0_Rounded",
           dict{
-            "style": Bindings.JsValue.toUnknown(
+            "style": JsValue.toUnknown(
               Style.Array([
                 Style.Object(
                   dict{
-                    "width": Bindings.JsValue.toUnknown(18),
-                    "height": Bindings.JsValue.toUnknown(18),
+                    "width": JsValue.toUnknown(18),
+                    "height": JsValue.toUnknown(18),
                   },
                 ),
               ]),
             ),
-            "fill": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.white),
+            "fill": JsValue.toUnknown(theme.palette->RescriptUi.white),
           },
         )}
-      </Bindings.NativeView>
+      </NativeView>
       <FeedCard.Byline
         title={translate(Lingui.msg({message: "Following", context: "feed-name"}))}
       />
     </FeedCard.CardHeader>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"SavedFeed" = React.component(({savedFeed}: savedProps) => {
@@ -75,7 +75,7 @@ let \"SavedFeed" = React.component(({savedFeed}: savedProps) => {
   let rowStyle = interaction => {
     let hovered = observedHovered(interaction)
     let pressed = observedPressed(interaction)
-    let overlay = if Bindings.JsValue.isTruthy(hovered) || Bindings.JsValue.isTruthy(pressed) {
+    let overlay = if JsValue.isTruthy(hovered) || JsValue.isTruthy(pressed) {
       Style.Object(theme.atoms.bg_contrast_25)
     } else {
       switch pressed {
@@ -90,23 +90,21 @@ let \"SavedFeed" = React.component(({savedFeed}: savedProps) => {
     React.jsx(
       SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
       dict{
-        "size": Bindings.JsValue.toUnknown("sm"),
-        "fill": Bindings.JsValue.toUnknown(
-          theme.atoms->RescriptUi.textContrastLow->RescriptUi.color,
-        ),
+        "size": JsValue.toUnknown("sm"),
+        "fill": JsValue.toUnknown(theme.atoms->RescriptUi.textContrastLow->RescriptUi.color),
       },
     )
   switch savedFeed {
   | FeedQueries.Feed(_) =>
     let testID = `saved-feed-${RescriptAtproto.FeedView.displayName(generatorView(savedFeed))}`
-    let raw = Bindings.JsObject.omitOwnEnumerable(savedFeed, [])
+    let raw = JsObject.omitOwnEnumerable(savedFeed, [])
     React.jsx(
       FeedCard.\"Link",
       dict{
-        "testID": Bindings.JsValue.toUnknown(testID),
+        "testID": JsValue.toUnknown(testID),
         ...raw,
-        "children": Bindings.JsValue.toUnknown((interaction: interaction) =>
-          <Bindings.NativeView style={rowStyle(interaction)}>
+        "children": JsValue.toUnknown((interaction: interaction) =>
+          <NativeView style={rowStyle(interaction)}>
             <FeedCard.CardHeader>
               <FeedCard.CardAvatar
                 src={RescriptAtproto.FeedView.avatar(generatorView(savedFeed))} size=28.
@@ -116,20 +114,20 @@ let \"SavedFeed" = React.component(({savedFeed}: savedProps) => {
               />
               {chevron()}
             </FeedCard.CardHeader>
-          </Bindings.NativeView>
+          </NativeView>
         ),
       },
     )
   | List(_) =>
     let testID = `saved-feed-${RescriptAtproto.Graph.listName(listView(savedFeed))}`
-    let raw = Bindings.JsObject.omitOwnEnumerable(savedFeed, [])
+    let raw = JsObject.omitOwnEnumerable(savedFeed, [])
     React.jsx(
       ListCard.\"Link",
       dict{
-        "testID": Bindings.JsValue.toUnknown(testID),
+        "testID": JsValue.toUnknown(testID),
         ...raw,
-        "children": Bindings.JsValue.toUnknown((interaction: interaction) =>
-          <Bindings.NativeView style={rowStyle(interaction)}>
+        "children": JsValue.toUnknown((interaction: interaction) =>
+          <NativeView style={rowStyle(interaction)}>
             <FeedCard.CardHeader>
               <FeedCard.CardAvatar
                 src={RescriptAtproto.Graph.listAvatar(listView(savedFeed))} size=28.
@@ -137,7 +135,7 @@ let \"SavedFeed" = React.component(({savedFeed}: savedProps) => {
               <ListCard.Byline title={RescriptAtproto.Graph.listName(listView(savedFeed))} />
               {chevron()}
             </FeedCard.CardHeader>
-          </Bindings.NativeView>
+          </NativeView>
         ),
       },
     )
@@ -154,7 +152,7 @@ let \"FeedOrFollowing" = React.component(({savedFeed}: savedProps) =>
 
 let \"SavedFeedPlaceholder" = React.component((_: emptyProps) => {
   let theme = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flex1,
       RescriptUi.pxLg,
@@ -167,7 +165,7 @@ let \"SavedFeedPlaceholder" = React.component((_: emptyProps) => {
       {React.jsx(FeedCard.\"AvatarPlaceholder", {size: 28.})}
       {React.jsx(FeedCard.\"TitleAndBylinePlaceholder", {})}
     </FeedCard.CardHeader>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"FeedsSavedHeader" = React.component((_: emptyProps) => {
@@ -183,16 +181,16 @@ let \"FeedsSavedHeader" = React.component((_: emptyProps) => {
     ])
   } else {
     Style.Array([
-      Style.Object(dict{"flexDirection": Bindings.JsValue.toUnknown("row-reverse")}),
+      Style.Object(dict{"flexDirection": JsValue.toUnknown("row-reverse")}),
       RescriptUi.pLg,
       RescriptUi.gapMd,
       RescriptUi.borderB,
       Style.Object(theme.atoms.border_contrast_low),
     ])
   }
-  <Bindings.NativeView style>
+  <NativeView style>
     <IconCircle icon=SvgIconListSparkle.\"ListSparkle_Stroke2_Corner0_Rounded" size=#lg />
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
+    <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
       <RescriptUi.LegacyText
         style={Style.Array([
           RescriptUi.flex1,
@@ -206,8 +204,8 @@ let \"FeedsSavedHeader" = React.component((_: emptyProps) => {
       <RescriptUi.LegacyText style={Style.Array([Style.Object(theme.atoms.text_contrast_high)])}>
         {Lingui.trans(Lingui.msgTag`All the feeds you've saved, right in one place.`)}
       </RescriptUi.LegacyText>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let \"FeedsAboutHeader" = React.component((_: emptyProps) => {
@@ -222,16 +220,16 @@ let \"FeedsAboutHeader" = React.component((_: emptyProps) => {
     ])
   } else {
     Style.Array([
-      Style.Object(dict{"flexDirection": Bindings.JsValue.toUnknown("row-reverse")}),
+      Style.Object(dict{"flexDirection": JsValue.toUnknown("row-reverse")}),
       RescriptUi.pLg,
       RescriptUi.gapMd,
     ])
   }
-  <Bindings.NativeView style>
+  <NativeView style>
     <IconCircle
       icon=SvgIconListMagnifyingGlass.\"ListMagnifyingGlass_Stroke2_Corner0_Rounded" size=#lg
     />
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
+    <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
       <RescriptUi.LegacyText
         style={Style.Array([
           RescriptUi.flex1,
@@ -247,8 +245,8 @@ let \"FeedsAboutHeader" = React.component((_: emptyProps) => {
           Lingui.msgTag`Choose your own timeline! Feeds built by the community help you find content you love.`,
         )}
       </RescriptUi.LegacyText>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 module OrFollowing = {

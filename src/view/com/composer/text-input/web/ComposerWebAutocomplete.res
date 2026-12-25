@@ -1,13 +1,11 @@
 module U = ComposerAutocompleteUi
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module Renderer = Bindings.TiptapRenderer
-module Tippy = Bindings.Tippy
-module View = Bindings.NativeView
-module Pressable = Bindings.NativePressable.HoverAction
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
+module Style = NativeStyle
+module V = JsValue
+module Renderer = TiptapRenderer
+module View = NativeView
+module Pressable = NativePressable.HoverAction
 let a = U.atoms
 let styles = values => Style.Array(values)
 
