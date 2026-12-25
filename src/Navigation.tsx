@@ -106,7 +106,7 @@ import {MessagesConversationSettingsScreen} from '#/screens/Messages/Conversatio
 import {MessagesInboxScreen} from '#/screens/Messages/Inbox'
 import {MessagesJoinRequestsScreen} from '#/screens/Messages/JoinRequests'
 import {MessagesSettingsScreen} from '#/screens/Messages/Settings'
-import {ModerationScreen} from '#/screens/Moderation'
+import {ModerationScreen} from '#/screens/Moderation/ModerationScreen'
 import {Screen as ModerationVerificationSettings} from '#/screens/Moderation/VerificationSettings'
 import {ModerationInboxScreen} from '#/screens/ModerationInbox'
 import {ModerationInboxNoticeDetailsScreen} from '#/screens/ModerationInbox/Notice'
