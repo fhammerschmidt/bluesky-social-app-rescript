@@ -1,7 +1,7 @@
 module Profile = Bindings.ProfileModeration
 module Lex = LexiconBindings
 
-type view = {title: string, description: string}
+type view = Bindings.SdkModeration.externalView
 type prefs = {mutedWords: array<unknown>}
 type options = {texts: array<string>}
 @get external prefs: Profile.options => prefs = "prefs"
@@ -12,7 +12,7 @@ type options = {texts: array<string>}
 external moderate: (view, Profile.options, options) => Profile.decision = "moderateExternalView"
 
 /** The title and description, and any gallery image alt text. */
-let getRenderedTexts = view => {
+let getRenderedTexts = (view: view) => {
   let texts = [`${view.title} ${view.description}`]
   if view->has("items") {
     let iterator = view->items->Array.values
