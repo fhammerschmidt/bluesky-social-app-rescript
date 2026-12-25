@@ -31,3 +31,9 @@ type count = {length: float}
 @get_index @return(nullable) external getOptional: (array<'a>, int) => option<'a> = ""
 @get_index external getNumberIndex: (array<'a>, float) => 'a = ""
 @send external forEachWithIndex: (array<'a>, ('a, int) => unit) => unit = "forEach"
+
+// Native numeric indices preserve the arithmetic/result of JavaScript pointer and animation calculations.
+@get_index external getAtNumber: (array<'a>, float) => 'a = ""
+@set_index external setAtNumber: (array<'a>, float, 'a) => unit = ""
+@send external spliceRemoveAt: (array<'a>, float, float) => array<'a> = "splice"
+@send external spliceInsertAt: (array<'a>, float, float, 'a) => array<'a> = "splice"

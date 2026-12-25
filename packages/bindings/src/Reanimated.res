@@ -615,3 +615,40 @@ module NativeAnimatedLayoutView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// Native draggable-list worklet callables and optional default frame activation.
+@module("react-native-reanimated")
+external useFrameCallbackDefault: (unit => unit) => frameCallback = "useFrameCallback"
+
+type springPreset
+type presetSpringFn = (float, springPreset) => float
+
+@module("react-native-reanimated")
+external reanimated3DefaultSpringConfig: springPreset = "Reanimated3DefaultSpringConfig"
+
+@module("react-native-reanimated") external withPresetSpringValue: presetSpringFn = "withSpring"
+type timingFinishedFn = (float, timingConfig, option<bool> => unit) => float
+@module("react-native-reanimated") external withTimingFinishedValue: timingFinishedFn = "withTiming"
+type measureScrollFn = React.ref<Nullable.t<scrollView>> => Nullable.t<measuredDimensions>
+type measureListFn = animatedRef => Nullable.t<measuredDimensions>
+@module("react-native-reanimated") external measureScrollValue: measureScrollFn = "measure"
+@module("react-native-reanimated") external measureListValue: measureListFn = "measure"
+
+module MeasuredListView = {
+  type props = {ref: animatedRef, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module DragHandleView = {
+  type props = {
+    testID: string,
+    style: NativeStyle.t,
+    hitSlop: NativeEvents.hitSlop,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

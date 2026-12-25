@@ -187,22 +187,21 @@ jest.mock('#/components/DraggableList', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
-    SortableList: (p: Props) => {
-      mockList = p
-      return R.createElement(
-        View,
-        {},
-        (p.data as Feed[]).map(f =>
-          R.createElement(
-            R.Fragment,
-            {key: f.id},
-            (p.renderItem as RenderItem)(f, mockDragHandle),
-          ),
+  const make = (p: Props) => {
+    mockList = p
+    return R.createElement(
+      View,
+      {},
+      (p.data as Feed[]).map(f =>
+        R.createElement(
+          R.Fragment,
+          {key: f.id},
+          (p.renderItem as RenderItem)(f, mockDragHandle),
         ),
-      )
-    },
+      ),
+    )
   }
+  return {make, SortableList: make}
 })
 jest.mock('#/components/Admonition', () => ({
   Admonition:
@@ -349,12 +348,29 @@ async function run(Component: typeof SavedFeeds, s: Scenario) {
   if (s.action === 'reorder') {
     const keyExtractor = mockList.keyExtractor
     const pinned = mockList.data
+    const callbacks = [
+      mockList.onDragStart,
+      mockList.onDragEnd,
+      mockList.onReorder,
+      mockList.renderItem,
+    ]
     const start = mockList.onDragStart as () => void
     const stop = mockList.onDragEnd as () => void
     act(start)
     during = snapshot()
     stableDragDependencies =
-      keyExtractor === mockList.keyExtractor && pinned === mockList.data
+      keyExtractor === mockList.keyExtractor &&
+      pinned === mockList.data &&
+      callbacks.every(
+        (callback, i) =>
+          callback ===
+          [
+            mockList.onDragStart,
+            mockList.onDragEnd,
+            mockList.onReorder,
+            mockList.renderItem,
+          ][i],
+      )
     act(stop)
     const callback = mockList.onReorder as (feeds: Feed[]) => void
     const reordered = [...(mockList.data as Feed[])].reverse()

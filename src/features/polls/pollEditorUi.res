@@ -7,18 +7,6 @@ type dateOptions = {dateStyle: [#medium], timeStyle: [#short]}
 @module("#/lib/strings/time")
 external formatDateTime: (Bindings.Lingui.i18n, string, dateOptions) => string = "formatDateTime"
 
-module SortableList = {
-  type props = {
-    data: array<PollState.pollOptionDraft>,
-    keyExtractor: PollState.pollOptionDraft => string,
-    itemHeight: float,
-    onReorder: array<PollState.pollOptionDraft> => unit,
-    renderItem: (PollState.pollOptionDraft, React.element) => React.element,
-  }
-
-  @module("#/components/DraggableList") external make: React.component<props> = "SortableList"
-}
-
 module DurationButton = {
   type props = {
     testID: string,

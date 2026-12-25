@@ -109,3 +109,13 @@ type dismissPanConfig = {
 
 @module("react-native-gesture-handler")
 external useDismissPanGesture: dismissPanConfig => panGesture = "usePanGesture"
+
+type sortablePanConfig = {
+  onActivate: unit => unit,
+  onUpdate: dragEvent => unit,
+  onDeactivate: unit => unit,
+  onFinalize: unit => unit,
+}
+
+@module("react-native-gesture-handler")
+external useSortablePanGesture: sortablePanConfig => panGesture = "usePanGesture"

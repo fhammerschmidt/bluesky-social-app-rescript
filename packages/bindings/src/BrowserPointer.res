@@ -29,3 +29,6 @@ type resizeObserver
 @send external releasePointerCapture: (element, float) => unit = "releasePointerCapture"
 type horizontalRect = {left: float, width: float}
 @send external horizontalRect: Dom.element => horizontalRect = "getBoundingClientRect"
+
+// Native pointer capture uses the original event target, including method receiver.
+@get external directTarget: ReactEvent.Pointer.t => element = "target"

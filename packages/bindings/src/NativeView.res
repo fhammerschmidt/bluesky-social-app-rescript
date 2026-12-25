@@ -491,3 +491,15 @@ module LiveRegion = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module PointerContainer = {
+  type props = {
+    style: NativeStyle.t,
+    onPointerMove: ReactEvent.Pointer.t => unit,
+    onPointerUp: unit => unit,
+    onPointerCancel: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
