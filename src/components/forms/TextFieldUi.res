@@ -52,3 +52,18 @@ module ControlledInput = {
 
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
+
+module PhoneNumberInput = {
+  type props = {
+    label: string,
+    value: string,
+    onChangeText: string => unit,
+    placeholder: Null.t<string>,
+    keyboardType: option<[#"number-pad" | #"phone-pad"]>,
+    autoComplete: [#tel],
+    returnKeyType: option<[#next]>,
+    onSubmitEditing: unit => unit,
+  }
+
+  @module("#/components/forms/TextField") external make: React.component<props> = "Input"
+}

@@ -19,11 +19,6 @@ module SkipScreen = {
   }
 }
 
-module PhoneInput = {
-  @module("#/components/contacts/screens/PhoneInput")
-  external make: React.component<SkipScreen.props> = "PhoneInput"
-}
-
 module VerifyNumber = {
   @module("#/components/contacts/screens/VerifyNumber")
   external make: React.component<SkipScreen.props> = "VerifyNumber"

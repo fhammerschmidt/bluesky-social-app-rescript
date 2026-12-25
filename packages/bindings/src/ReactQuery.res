@@ -535,3 +535,17 @@ external useSyncQuery: syncQueryOptions<'key, 'result> => fullQueryResult<'resul
 
 @get
 external mutationRawReason: variableMutationResult<'vars, 'result> => JsPromise.reason = "error"
+
+type lifecycleMutationOptions<'variables, 'result, 'success> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => 'success,
+  onMutate: unit => unit,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useLifecycleMutation: lifecycleMutationOptions<
+  'variables,
+  'result,
+  'success,
+> => variableMutationResult<'variables, 'result> = "useMutation"

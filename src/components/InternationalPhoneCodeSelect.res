@@ -98,3 +98,5 @@ let \"InternationalPhoneCodeSelect" = React.component(({value, onChange}: props)
     />
   </PhoneCountryUi.Root>
 })
+
+let make = \"InternationalPhoneCodeSelect"

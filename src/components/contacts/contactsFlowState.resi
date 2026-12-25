@@ -44,6 +44,8 @@ type action =
   | @as("DISMISS_MATCH_FAILED") DismissFailed({payload: dismissed})
 
 @get external step: state => string = "step"
+@get @return(nullable) external phoneCountryCode: state => option<countryCode> = "phoneCountryCode"
+@get @return(nullable) external phoneNumber: state => option<string> = "phoneNumber"
 
 let useFindContactsFlowState: option<state> => (state, action => unit)
 let \"FindContactsGoBackContext": React.Context.t<option<unit => unit>>
