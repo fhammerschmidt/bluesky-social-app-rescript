@@ -321,3 +321,6 @@ module ZoomImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+@module("expo-image") @scope("Image")
+external clearMemoryCache: unit => promise<bool> = "clearMemoryCache"

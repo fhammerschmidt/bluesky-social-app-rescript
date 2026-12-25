@@ -63,3 +63,6 @@ type constructor<'input, 'result>
 
 @val @scope("Reflect")
 external construct: (constructor<'input, 'result>, array<'input>) => 'result = "construct"
+
+@set_index external setNumeric: (dict<'a>, int, 'a) => unit = ""
+@get_index external getNullableNumeric: (dict<Null.t<'a>>, int) => Nullable.t<'a> = ""

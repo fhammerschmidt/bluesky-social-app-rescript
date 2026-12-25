@@ -290,7 +290,7 @@ let \"ImageItem" = React.component((
   )
 
   let containerStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
-    let {scaleAndMoveTransform, isHidden} = transforms->Animated.get
+    let {scaleAndMoveTransform, isHidden} = transforms->Animated.getDerived
     // Matrix multiplication applies the in-progress adjustments in reverse order.
     let t = createTransform()
     prependPan(t, panTranslation->Animated.get)->ignore
@@ -320,7 +320,7 @@ let \"ImageItem" = React.component((
     )
   })
   let imageCropStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
-    let {cropFrameTransform, borderRadius} = transforms->Animated.get
+    let {cropFrameTransform, borderRadius} = transforms->Animated.getDerived
     Style.Object(
       dict{
         "flex": JsValue.toUnknown(1),
@@ -331,7 +331,7 @@ let \"ImageItem" = React.component((
     )
   })
   let imageStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
-    let {cropContentTransform} = transforms->Animated.get
+    let {cropContentTransform} = transforms->Animated.getDerived
     Style.Object(
       dict{
         "flex": JsValue.toUnknown(1),
@@ -343,7 +343,7 @@ let \"ImageItem" = React.component((
   let (showLoader, setShowLoader) = Bindings.ReactState.useBoolState(false)
   let (hasLoaded, setHasLoaded) = Bindings.ReactState.useBoolState(false)
   Animated.useReactionWithPrevious(
-    @directive("'worklet'") () => (transforms->Animated.get).isResting && !hasLoaded,
+    @directive("'worklet'") () => (transforms->Animated.getDerived).isResting && !hasLoaded,
     @directive("'worklet'") (show, prevShow) => {
       if !JsValue.isTruthy(prevShow) && show {
         Animated.scheduleOnRNBool(setShowLoader, true)

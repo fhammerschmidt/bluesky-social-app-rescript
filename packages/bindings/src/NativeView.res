@@ -41,6 +41,7 @@ module Styled = {
     testID?: string,
     @as("aria-hidden") ariaHidden?: bool,
     accessibilityRole?: [#tablist],
+    pointerEvents?: [#auto | #none | #"box-none"],
     style: NativeStyle.t,
     children: React.element,
   }
@@ -426,4 +427,16 @@ module ExpandableScroll = {
   }
 
   @module("react-native") external make: React.component<props> = "ScrollView"
+}
+
+module ModalAccessible = {
+  type props = {
+    style: NativeStyle.t,
+    @as("aria-modal") ariaModal: bool,
+    accessibilityViewIsModal: bool,
+    @as("aria-hidden") ariaHidden: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
 }

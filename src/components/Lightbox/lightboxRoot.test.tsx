@@ -39,13 +39,13 @@ jest.mock('#/lib/media/manip', () => ({
   shareImageModal: (input: {uri: string}) => mockShare(input),
   saveImageToMediaLibrary: (input: {uri: string}) => mockDownload(input),
 }))
-jest.mock('./pager/ImagePager', () => ({
-  __esModule: true,
-  default: (props: PagerProps) => {
+jest.mock('./pager/ImagePager', () => {
+  const ImagePager = (props: PagerProps) => {
     mockPager(props)
     return null
-  },
-}))
+  }
+  return {__esModule: true, default: ImagePager, make: ImagePager}
+})
 jest.mock('#/alf', () => ({
   ThemeProvider: ({children}: {children: ReactNode}) => children,
   useTheme: () => ({palette: {white: '#fff'}}),

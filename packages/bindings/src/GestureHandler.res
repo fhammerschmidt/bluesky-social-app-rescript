@@ -95,3 +95,17 @@ module ComposedDetector = {
   type props = {gesture: composedGesture, children: React.element}
   @module("react-native-gesture-handler") external make: React.component<props> = "GestureDetector"
 }
+
+type dismissEvent = {translationX: float, translationY: float, velocityY: float}
+
+type dismissPanConfig = {
+  enabled: bool,
+  activeOffsetY: array<float>,
+  failOffsetX: array<float>,
+  maxPointers: float,
+  onUpdate: dismissEvent => unit,
+  onDeactivate: dismissEvent => unit,
+}
+
+@module("react-native-gesture-handler")
+external useDismissPanGesture: dismissPanConfig => panGesture = "usePanGesture"

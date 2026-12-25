@@ -158,3 +158,21 @@ external useNullRectState: Null.t<NativeDimensions.rect> => (
   Null.t<NativeDimensions.rect>,
   Null.t<NativeDimensions.rect> => unit,
 ) = "useState"
+
+module IntUpdate = {
+  @unboxed type update = Set(int) | Modify(int => int)
+  @module("react") external useState: int => (int, update => unit) = "useState"
+}
+
+module BoolUpdate = {
+  @unboxed type update = Set(bool) | Modify(bool => bool)
+  @module("react") external useState: bool => (bool, update => unit) = "useState"
+}
+
+// For nullable record state, and for state that starts null but is updated
+// directly by a native callback supplying only the non-null record.
+@module("react")
+external useNullRecordState: Null.t<'a> => (Null.t<'a>, Null.t<'a> => unit) = "useState"
+
+@module("react")
+external useNullStateValueSetter: Null.t<'a> => (Null.t<'a>, 'a => unit) = "useState"

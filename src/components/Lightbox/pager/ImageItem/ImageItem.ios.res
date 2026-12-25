@@ -155,7 +155,7 @@ module Content = {
     let doubleTap = Gesture.useTapGesture(doubleTapConfig)
     let composedGesture = Gesture.useExclusivePanTaps(dismissSwipePan, doubleTap, singleTap)
     let containerStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
-      let {scaleAndMoveTransform, isHidden} = transforms->Animated.get
+      let {scaleAndMoveTransform, isHidden} = transforms->Animated.getDerived
       Style.Object(
         dict{
           "flex": JsValue.toUnknown(1),
@@ -166,7 +166,7 @@ module Content = {
     })
     let imageCropStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
       let screenSize = measureSafeArea()
-      let {cropFrameTransform, borderRadius} = transforms->Animated.get
+      let {cropFrameTransform, borderRadius} = transforms->Animated.getDerived
       Style.Object(
         dict{
           "overflow": JsValue.toUnknown("hidden"),
@@ -179,7 +179,7 @@ module Content = {
       )
     })
     let imageStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => {
-      let {cropContentTransform} = transforms->Animated.get
+      let {cropContentTransform} = transforms->Animated.getDerived
       Style.Object(
         dict{
           "transform": JsValue.toUnknown(cropContentTransform),
@@ -198,7 +198,7 @@ module Content = {
     let (showLoader, setShowLoader) = Bindings.ReactState.useBoolState(false)
     let (hasLoaded, setHasLoaded) = Bindings.ReactState.useBoolState(false)
     Animated.useReactionWithPrevious(
-      @directive("'worklet'") () => (transforms->Animated.get).isResting && !hasLoaded,
+      @directive("'worklet'") () => (transforms->Animated.getDerived).isResting && !hasLoaded,
       @directive("'worklet'") (show, prevShow) => {
         if !JsValue.isTruthy(prevShow) && show {
           Animated.scheduleOnRNBool(setShowLoader, true)

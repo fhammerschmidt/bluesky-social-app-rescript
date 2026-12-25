@@ -30,3 +30,4 @@ type count = {length: float}
 // Native direct index with nullish absence; no bounds check or extra read.
 @get_index @return(nullable) external getOptional: (array<'a>, int) => option<'a> = ""
 @get_index external getNumberIndex: (array<'a>, float) => 'a = ""
+@send external forEachWithIndex: (array<'a>, ('a, int) => unit) => unit = "forEach"
