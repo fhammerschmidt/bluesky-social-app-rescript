@@ -5,7 +5,7 @@ import {
   type TextInputProps,
 } from 'react-native'
 
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {atoms as a, extractPadding, useAlf, web} from '#/alf'
 import {normalizeTextStyles} from '#/alf/typography'
 import {IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB} from '#/env'

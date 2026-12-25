@@ -27,7 +27,7 @@ import {useScrollEdgeEffectRef} from '@bsky.app/expo-scroll-edge-effect'
 import {RichText} from '@bsky/sdk/richtext'
 
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {ScrollProvider} from '#/lib/ScrollContext'
 import {shortenLinks, stripInvalidMentions} from '#/lib/strings/richTextManip'
 import {

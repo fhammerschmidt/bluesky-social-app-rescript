@@ -253,3 +253,19 @@ module FocusableImage = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module HoverDot = {
+  type props = {
+    testID: string,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    onHoverIn: unit => unit,
+    onHoverOut: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

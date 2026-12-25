@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {
   applyFonts,
   atoms as a,

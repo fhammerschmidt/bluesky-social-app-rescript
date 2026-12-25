@@ -16,8 +16,6 @@ type props = {
 
 @get @return(nullable) external onPressValue: props => option<LightboxTypes.imagePress> = "onPress"
 @get @return(nullable) external onPressInValue: props => option<int => unit> = "onPressIn"
-type a11y = {screenReaderEnabled: bool}
-@module("#/state/a11y") external useA11y: unit => a11y = "useA11y"
 
 @module("#/state/preferences/large-alt-badge")
 external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
@@ -84,7 +82,7 @@ let \"Gallery" = React.component((props: props) => {
   let metricsPostContext = metricsPostContextValue(props)
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let {screenReaderEnabled} = useA11y()
+  let {screenReaderEnabled} = RescriptUi.useA11y()
   let largeAltBadge = useLargeAltBadgeEnabled()
   let bps = RescriptUi.useBreakpoints()
   let contentHeight = GallerySizing.getContentHeight({

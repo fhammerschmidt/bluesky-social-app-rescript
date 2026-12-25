@@ -41,6 +41,7 @@ jest.mock('#/view/shell/BlockDrawerGesture', () => ({
 jest.mock('#/alf', () => ({
   atoms: {
     w_full: {width: '100%'},
+    overflow_hidden: {overflow: 'hidden'},
     align_start: {alignItems: 'flex-start'},
     align_stretch: {alignItems: 'stretch'},
     self_start: {alignSelf: 'flex-start'},
@@ -1249,6 +1250,34 @@ describe('Gallery.Bleed', () => {
       </Gallery.Bleed>,
     )
     expect(seen?.current).toBeTruthy()
+  })
+
+  it('merges the child ref and cleanup with the shared bleed ref', () => {
+    let seen: ReturnType<typeof Gallery.useGalleryBleed>['bleedRef'] | undefined
+    function Probe() {
+      seen = Gallery.useGalleryBleed().bleedRef
+      return null
+    }
+    const cleanup = jest.fn<void, []>()
+    const onRef = jest.fn((node: React.ComponentRef<typeof View> | null) =>
+      node ? cleanup : undefined,
+    )
+    const style = {margin: 17}
+    const {unmount} = render(
+      <Gallery.Bleed>
+        <View testID="bleed" ref={onRef} style={style}>
+          <Probe />
+        </View>
+      </Gallery.Bleed>,
+    )
+    expect(onRef).toHaveBeenCalledWith(seen?.current)
+    expect(flat(screen.getByTestId('bleed').props.style)).toMatchObject({
+      margin: 17,
+      overflow: 'hidden',
+    })
+    unmount()
+    expect(cleanup).toHaveBeenCalledTimes(1)
+    expect(seen?.current).toBeNull()
   })
 
   it('does not listen for layout itself', () => {

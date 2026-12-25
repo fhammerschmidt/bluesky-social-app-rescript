@@ -35,7 +35,7 @@ import {
   useScrollEdgeEffectRef,
 } from '@bsky.app/expo-scroll-edge-effect'
 
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {atoms as a} from '#/alf'
 import {IS_LIQUID_GLASS} from '#/env'
 import {
