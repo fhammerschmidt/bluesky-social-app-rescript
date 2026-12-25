@@ -116,14 +116,14 @@ jest.mock('#/components/atmosphere/AtmospherePostEmbed', () => ({
     return mockCreateElement(MockView, {testID: 'atmosphere'})
   },
 }))
-jest.mock('#/components/Post/Embed/AtCard/providers', () => ({
+jest.mock('#/components/Post/Embed/AtCard/atCardProviders', () => ({
   getAtCardProvider: (uri: string) => mockProvider(uri),
 }))
 jest.mock(
   '#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils',
   () => ({isStandardSiteEmbed: (view: Data | undefined) => mockStandard(view)}),
 )
-jest.mock('#/components/Post/Embed/AtCard', () => ({
+jest.mock('#/components/Post/Embed/AtCard/AtCard', () => ({
   AtCard: (props: Data) => {
     mockAtCard(props)
     return mockCreateElement(MockView, {testID: 'atcard'})
