@@ -164,3 +164,14 @@ module SmallSpinner = {
   type props = {size: [#small], color: string, style: NativeStyle.t}
   @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }
+
+module LabeledText = {
+  type props = {
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Text"
+}
