@@ -176,3 +176,8 @@ external useNullRecordState: Null.t<'a> => (Null.t<'a>, Null.t<'a> => unit) = "u
 
 @module("react")
 external useNullStateValueSetter: Null.t<'a> => (Null.t<'a>, 'a => unit) = "useState"
+
+module FloatUpdate = {
+  @unboxed type update = Set(float) | Modify(float => float)
+  @module("react") external useState: float => (float, update => unit) = "useState"
+}

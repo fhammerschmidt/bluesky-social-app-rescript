@@ -44,7 +44,7 @@ module StyledText = {
 
 // Native ActivityIndicator permits a completely unlabelled default indicator.
 module BareActivityIndicator = {
-  type props = {style?: NativeStyle.t}
+  type props = {style?: NativeStyle.t, size?: [#small | #large], color?: string}
   @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }
 

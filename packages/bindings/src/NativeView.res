@@ -12,6 +12,9 @@ type props = {
   children?: React.element,
   testID?: string,
   pointerEvents?: [#none | #"box-none" | #auto],
+  accessible?: bool,
+  accessibilityLabel?: string,
+  accessibilityHint?: string,
   onLayout?: E.sizeEvent => unit,
 }
 

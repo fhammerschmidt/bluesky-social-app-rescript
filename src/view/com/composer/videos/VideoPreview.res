@@ -4,19 +4,6 @@ module View = Bindings.NativeView
 module Style = Bindings.NativeStyle
 
 type props = U.previewProps
-type videoView
-
-module Video = {
-  type props = {
-    url: string,
-    autoplay: bool,
-    beginMuted: bool,
-    forceTakeover: bool,
-    ref: React.ref<Null.t<videoView>>,
-  }
-
-  @module("@bsky.app/video") external make: React.component<props> = "BlueskyVideoView"
-}
 
 module Image = {
   type source = {uri: string}
@@ -56,7 +43,7 @@ let \"VideoPreview" = ({asset, video, clear, isActivePost}: props) => {
                     cachePolicy=#none
                     contentFit=#contain
                   />
-                : <Video
+                : <Bindings.BlueskyVideo
                     url={video.uri}
                     autoplay={!autoplayDisabled}
                     beginMuted=true

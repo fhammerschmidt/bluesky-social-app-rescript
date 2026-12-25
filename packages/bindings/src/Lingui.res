@@ -29,6 +29,9 @@ type interpolation = Number(float) | Text(string)
 
 @module("@lingui/core/macro") external msgTag: taggedTemplate<interpolation, descriptor> = "msg"
 
+@module("@lingui/core/macro")
+external optionalTextMsgTag: taggedTemplate<option<string>, descriptor> = "msg"
+
 // The descriptor macros emit the same id/message/values that the JSX
 // macro passes to Lingui's runtime Trans component.
 @module("@lingui/react") external transComponent: React.component<descriptor> = "Trans"
