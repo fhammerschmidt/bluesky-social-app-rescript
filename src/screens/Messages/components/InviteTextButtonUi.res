@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 // The runtime Button accepts an open JS props object and either a render
 // function or a React node. Narrow the function branch with native typeof.

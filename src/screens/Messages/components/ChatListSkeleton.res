@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module S = DmRequestListUi
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 type variant = {name: string, handle: string, lines: array<string>}
 
 let variants = [

@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external roundedXs: Style.t = "rounded_xs"
@@ -13,7 +13,7 @@ module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external mySm: Style.t = "my_sm"
 @module("#/alf") @scope("atoms") external pLg: Style.t = "p_lg"
 
-module PointerView = Bindings.NativeView.Interactive
+module PointerView = NativeView.Interactive
 
 module SubtleHover = {
   type props = {hover: bool}

@@ -1,7 +1,7 @@
 module U = OnboardingRootUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Portal = U.Portal
 module Transition = U.Transition
 
@@ -26,7 +26,7 @@ let \"Onboarding" = React.component((_props: props) => {
   let probablySpeaksEnglish = React.useMemo1(
     () =>
       contentLanguages->Array.length === 0 ||
-        Bindings.LanguageMatch.basicFilterMany("en", contentLanguages)->Array.length > 0,
+        LanguageMatch.basicFilterMany("en", contentLanguages)->Array.length > 0,
     [contentLanguages],
   )
   // Starter packs are currently geared toward English-speaking accounts.

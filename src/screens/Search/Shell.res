@@ -1,14 +1,14 @@
 module U = SearchShellUi
 module Q = SearchQueryManager
-module V = Bindings.JsValue
+module V = JsValue
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module State = Bindings.ReactState
-module Nav = Bindings.ReactNavigation
+module Style = NativeStyle
+module View = NativeView
+module State = ReactState
+module Nav = ReactNavigation
 module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
-module Profile = Bindings.ProfileModeration
+module Animated = Reanimated
+module Profile = ProfileModeration
 
 module AdvancedSearch = {
   let make = AdvancedSearchDialog.\"AdvancedSearchDialog"
@@ -46,7 +46,7 @@ let \"SearchScreenShell" = React.component((props: props) => {
   let textInput = React.useRef(Nullable.null)
   let {translate: l} = Lingui.useLingui()
   let {currentAccount} = U.useSession()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let isFocused = Nav.useIsFocused()
   U.useViewportZoomLock({enabled: isFocused})
 
@@ -140,20 +140,20 @@ let \"SearchScreenShell" = React.component((props: props) => {
   })
   Nav.useFocusEffectCleanup(React.useCallback1(() => U.listenSoftReset(onSoftReset), [onSoftReset]))
   let onShareSearch = React.useCallback4(() => {
-    let url = Bindings.Url.make("https://bsky.app")
-    url->Bindings.Url.setPathname("/search")
+    let url = Url.make("https://bsky.app")
+    url->Url.setPathname("/search")
     if query !== "" {
-      url->Bindings.Url.searchParams->Bindings.Url.set("q", query)
+      url->Url.searchParams->Url.set("q", query)
     }
     SearchParams.definedFilterParams(filters)
     ->Dict.toArray
-    ->Array.forEach(((key, value)) => url->Bindings.Url.searchParams->Bindings.Url.set(key, value))
+    ->Array.forEach(((key, value)) => url->Url.searchParams->Url.set(key, value))
     ax->PostUi.metric(
       "search:shareLink:press",
       dict{"filterCount": V.toUnknown(SearchParams.countActiveFilters(filters))},
     )
-    Bindings.ExpoClipboard.setStringAsync(url->Bindings.Url.toString)
-    ->Bindings.BrowserMedia.thenWithRejection(
+    ExpoClipboard.setStringAsync(url->Url.toString)
+    ->BrowserMedia.thenWithRejection(
       _ => U.showToast(l(Lingui.msg({message: "Copied link to clipboard"})), {kind: #success}),
       _ => U.showToast(l(Lingui.msg({message: "Failed to copy link"})), {kind: #error}),
     )

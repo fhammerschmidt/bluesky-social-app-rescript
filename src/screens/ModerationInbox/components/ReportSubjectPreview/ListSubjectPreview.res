@@ -1,7 +1,6 @@
 module AtUri = RescriptAtproto.AtUri
 module Graph = RescriptAtproto.Graph
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
 module Preview = RecordSubjectPreviewUi
 type props = Preview.props
 
@@ -26,9 +25,8 @@ let \"ListSubjectPreview" = React.component((props: props) => {
     Nullable.make(Profile.moderateUserList(view, opts))
   | _ => creatorModeration
   }
-  let available = matches && Bindings.JsValue.isTruthy(moderation)
-  let isLoading =
-    query.isPending || creatorQuery.isPending || (matches && !Bindings.JsValue.isTruthy(opts))
+  let available = matches && JsValue.isTruthy(moderation)
+  let isLoading = query.isPending || creatorQuery.isPending || (matches && !JsValue.isTruthy(opts))
   let listName = if available {
     switch record {
     | Nullable.Value(record) => Some(record.name)
@@ -38,7 +36,7 @@ let \"ListSubjectPreview" = React.component((props: props) => {
     None
   }
   let title = switch listName {
-  | Some(listName) if Bindings.JsValue.isTruthy(listName) =>
+  | Some(listName) if JsValue.isTruthy(listName) =>
     l(
       Lingui.msgTag`List “${Lingui.Text(
         DisplayNames.sanitizeDisplayName(listName, Nullable.undefined),
@@ -74,7 +72,7 @@ let \"ListSubjectPreview" = React.component((props: props) => {
   }
   metadataText->Array.push(l(Lingui.msgTag`By ${Lingui.Text(name)}`))->ignore
   switch record {
-  | Nullable.Value(record) if Bindings.JsValue.isTruthy(record.createdAt) =>
+  | Nullable.Value(record) if JsValue.isTruthy(record.createdAt) =>
     let date = Lingui.dateWithOptions(i18n, Date.fromString(record.createdAt), {dateStyle: #medium})
     metadataText->Array.push(l(Lingui.msgTag`Created ${Lingui.Text(date)}`))->ignore
   | _ => ()
@@ -82,7 +80,7 @@ let \"ListSubjectPreview" = React.component((props: props) => {
   let content = Preview.descriptionContent(available, Lingui.msgTag`List unavailable`, description)
   if Preview.shouldSnapshot(props, isLoading, available) {
     let liveLabels = switch view {
-    | Nullable.Value(view) => Bindings.SdkModeration.listLabels(view)
+    | Nullable.Value(view) => SdkModeration.listLabels(view)
     | _ => Nullable.undefined
     }
     let liveCid = switch view {

@@ -1,5 +1,3 @@
-module JsObject = Bindings.JsObject
-module JsValue = Bindings.JsValue
 type accountPreview = {handle: option<string>, profile: unknown}
 type state = [#none | #suspended | #takendown]
 type accountEnforcement = {state: state, expiresAt: option<string>}
@@ -60,7 +58,7 @@ let getAccountEnforcement = data => {
       let expiresAt =
         JsObject.hasProperty(value, "expiresAt") &&
         typeof(JsObject.get(value, "expiresAt")) == #string &&
-        JsValue.isFiniteNumber(Bindings.JsDate.parse(stringProperty(value, "expiresAt")))
+        JsValue.isFiniteNumber(JsDate.parse(stringProperty(value, "expiresAt")))
           ? Some(stringProperty(value, "expiresAt"))
           : None
       Some({state: stateProperty(value, "state"), expiresAt})

@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Prompt = DraftUi.Prompt
 type status = [#good | #warning | #atRisk]
 
@@ -32,19 +31,19 @@ let \"AccountStatus" = React.component((
   let didAutoOpen = React.useRef(false)
   let autoOpen = autoOpen->Option.getOr(false)
   let hasActiveStrikes = hasActiveStrikes->Option.getOr(false)
-  let enforcement = enforcement->Option.filter(Bindings.JsValue.isTruthy)
+  let enforcement = enforcement->Option.filter(JsValue.isTruthy)
   let onPress = () => {
     PostUi.metric(
       ax,
       "moderation:inbox:viewAccountStatus",
-      dict{"status": Bindings.JsValue.toUnknown(status)},
+      dict{"status": JsValue.toUnknown(status)},
     )
     BadgeUi.openDialog(control)
     markSeen.mutate({sections: ["accountStatus"]})
   }
   let openFromLink = React.useEffectEvent(() => {
     onPress()
-    onAutoOpen->Option.filter(Bindings.JsValue.isTruthy)->Option.forEach(callback => callback())
+    onAutoOpen->Option.filter(JsValue.isTruthy)->Option.forEach(callback => callback())
   })
   React.useEffect1(() => {
     if !autoOpen {
@@ -73,14 +72,14 @@ let \"AccountStatus" = React.component((
     React.jsx(
       icon,
       dict{
-        "size": Bindings.JsValue.toUnknown(size),
-        "style": Bindings.JsValue.toUnknown(dict{"color": Bindings.JsValue.toUnknown(iconColor)}),
+        "size": JsValue.toUnknown(size),
+        "style": JsValue.toUnknown(dict{"color": JsValue.toUnknown(iconColor)}),
       },
     )
   let phase = switch (isTakenDown, isSuspended, status, hasActiveStrikes) {
   | (true, _, _, _) => TakenDown
   | (_, true, _, _) => Suspended
-  | (_, _, #atRisk, hasActiveStrikes) if Bindings.JsValue.isTruthy(enforcement) =>
+  | (_, _, #atRisk, hasActiveStrikes) if JsValue.isTruthy(enforcement) =>
     hasActiveStrikes ? RiskWithEnforcementAndStrikes : RiskWithEnforcement
   | (_, _, #atRisk, _) => RiskUnconfirmed
   | (_, _, #good, _) => GoodStanding
@@ -132,7 +131,7 @@ let \"AccountStatus" = React.component((
     },
   )
   let scheduledEnd = switch enforcement->Option.flatMap(enforcement => enforcement.expiresAt) {
-  | Some(expiresAt) if isSuspended && Bindings.JsValue.isTruthy(expiresAt) =>
+  | Some(expiresAt) if isSuspended && JsValue.isTruthy(expiresAt) =>
     Some(
       Lingui.trans(
         Lingui.msgTag`Scheduled end: ${Lingui.Text(
@@ -162,7 +161,7 @@ let \"AccountStatus" = React.component((
     None
   }
   <>
-    <Bindings.NativePressable
+    <NativePressable
       accessibilityRole=#button
       accessibilityLabel={l(Lingui.msgTag`Show account status`)}
       accessibilityHint=""
@@ -186,18 +185,18 @@ let \"AccountStatus" = React.component((
       {React.jsx(
         SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
         dict{
-          "size": Bindings.JsValue.toUnknown("md"),
-          "style": Bindings.JsValue.toUnknown([theme.atoms.text_contrast_medium]),
+          "size": JsValue.toUnknown("md"),
+          "style": JsValue.toUnknown([theme.atoms.text_contrast_medium]),
         },
       )}
-    </Bindings.NativePressable>
+    </NativePressable>
     <Prompt.Outer control>
       <Prompt.Content>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.pyLg, RescriptUi.alignCenter, RescriptUi.justifyCenter])}
         >
           {renderIcon("4xl")}
-        </Bindings.NativeView>
+        </NativeView>
         <Prompt.Title>{React.string(title)}</Prompt.Title>
         <Prompt.Description>{description}</Prompt.Description>
         {switch scheduledEnd {

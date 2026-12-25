@@ -1,5 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module V = Bindings.JsValue
+module Profile = ProfileModeration
+module V = JsValue
 
 type storage
 type key = [#searchTermHistory | #searchAccountHistory]

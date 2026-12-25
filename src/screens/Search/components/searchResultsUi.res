@@ -1,10 +1,9 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Ui = RescriptUi
 
 @module("#/state/queries/unstableProfileCache")
-external cacheProfile: (Bindings.ReactQuery.client, Profile.view) => unit =
-  "unstableCacheProfileView"
+external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
 
 module ProfileLink = {
   type props = {

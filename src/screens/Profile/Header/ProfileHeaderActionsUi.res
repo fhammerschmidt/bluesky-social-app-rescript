@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 @module("#/state/queries/profile")
 external useProfileBlockMutationQueue: Profile.view => (
@@ -29,10 +29,10 @@ module DebugFieldDisplay = {
 module Description = {
   type props = {
     testID: string,
-    style: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
     numberOfLines: int,
     selectable?: bool,
-    value: Bindings.RichText.t,
+    value: RichText.t,
     enableTags: bool,
     authorHandle: string,
     shouldProxyLinks: bool,

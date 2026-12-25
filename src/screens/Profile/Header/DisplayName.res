@@ -1,17 +1,17 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type props = {profile: Profile.view, moderation: Profile.decision}
 
 let make = React.component(({profile, moderation}: props) => {
   let theme = RescriptUi.useTheme()
   let {gtMobile} = RescriptUi.useBreakpoints()
-  let displayName = profile->Profile.displayName->Option.filter(Bindings.JsValue.isTruthy)
+  let displayName = profile->Profile.displayName->Option.filter(JsValue.isTruthy)
   let name = switch displayName {
   | Some(name) => name
   | None => Handles.sanitizeHandle(profile->Profile.handle, None, None)
   }
-  <Bindings.NativeView>
+  <NativeView>
     <RescriptUi.Text
       emoji=true
       testID="profileHeaderDisplayName"
@@ -34,7 +34,7 @@ let make = React.component(({profile, moderation}: props) => {
       />
       {React.string(" ")}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"ProfileHeaderDisplayName" = make

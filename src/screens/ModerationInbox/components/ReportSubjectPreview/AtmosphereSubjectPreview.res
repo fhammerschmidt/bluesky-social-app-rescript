@@ -1,8 +1,7 @@
 module AtUri = RescriptAtproto.AtUri
-module Profile = Bindings.ProfileModeration
-module Moderation = Bindings.SdkModeration
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Moderation = SdkModeration
+module Style = NativeStyle
 
 type props = {report: BskyRecordSnapshot.report, uri: AtUri.t, subjectLabel: string}
 
@@ -56,7 +55,7 @@ let \"AtmosphereSubjectPreview" = React.component(({report, uri, subjectLabel}: 
       >
         {React.string(record.title)}
       </RescriptUi.Text>
-      {if Bindings.JsValue.isTruthy(record.description) {
+      {if JsValue.isTruthy(record.description) {
         <RescriptUi.Text emoji=true numberOfLines=3.0 style={Style.Array([RescriptUi.textMd])}>
           {Lingui.trans(Lingui.nullableTextMsgTag`Description: “${record.description}”`)}
         </RescriptUi.Text>
@@ -72,7 +71,7 @@ let \"AtmosphereSubjectPreview" = React.component(({report, uri, subjectLabel}: 
   <PreviewContent
     testID="moderationInboxAtmospherePreview"
     title=subjectLabel
-    loading={Option.isSome(record) && (query.isPending || !Bindings.JsValue.isTruthy(opts))}
+    loading={Option.isSome(record) && (query.isPending || !JsValue.isTruthy(opts))}
     moderation={moderation
     ->Nullable.toOption
     ->Option.map(value => Profile.ui(value, "contentView"))

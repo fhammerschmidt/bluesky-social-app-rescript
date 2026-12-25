@@ -1,4 +1,4 @@
-module V = Bindings.JsValue
+module V = JsValue
 
 type tab = [#user | #profile | #feed | #latest]
 type route = {name: string, params: Nullable.t<dict<unknown>>}
@@ -19,7 +19,7 @@ let getTabIndex = tab =>
 
 let scrollToTopWeb = () =>
   if isWeb {
-    Bindings.BrowserMedia.scrollTo(0., 0.)
+    BrowserMedia.scrollTo(0., 0.)
   }
 
 let withoutSearchParams = routeParams => {

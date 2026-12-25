@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Post = RescriptAtproto.PostView
 
 @module("#/logger") @scope("logger") external logInfo: string => unit = "info"
@@ -79,7 +79,7 @@ type feedQuery = {data: Nullable.t<feedData>, isLoading: bool, error: Nullable.t
 external usePostFeedQuery: (string, feedParams) => feedQuery = "usePostFeedQuery"
 
 @module("#/state/queries/post-feed")
-external queryKey: (string, feedParams) => Bindings.ReactQuery.queryKey = "RQKEY"
+external queryKey: (string, feedParams) => ReactQuery.queryKey = "RQKEY"
 
 @module("#/lib/routes/links")
 external makeCustomFeedLink: (string, string, option<string>, [#explore]) => string =

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module SavedFeed = RescriptAtproto.SavedFeed
 module Header = LayoutHeaderUi
@@ -10,37 +10,33 @@ let \"CustomFeedHeaderSkeleton" = React.component((_: emptyProps) => {
   <Header.Outer>
     <Header.BackButton />
     <Header.Content>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           RescriptUi.roundedSm,
           Style.Object(t.atoms.bg_contrast_25),
-          Style.Object(dict{"height": Bindings.JsValue.toUnknown(40)}),
+          Style.Object(dict{"height": JsValue.toUnknown(40)}),
         ])}
       />
     </Header.Content>
     <Header.Slot>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.justifyCenter,
           RescriptUi.alignCenter,
           RescriptUi.roundedFull,
           Style.Object(t.atoms.bg_contrast_25),
-          Style.Object(
-            dict{"height": Bindings.JsValue.toUnknown(34), "width": Bindings.JsValue.toUnknown(34)},
-          ),
+          Style.Object(dict{"height": JsValue.toUnknown(34), "width": JsValue.toUnknown(34)}),
         ])}
       >
         {React.jsx(
           SvgIconPin.\"Pin_Stroke2_Corner0_Rounded",
           dict{
-            "size": Bindings.JsValue.toUnknown("lg"),
-            "fill": Bindings.JsValue.toUnknown(
-              t.atoms->RescriptUi.textContrastLow->RescriptUi.color,
-            ),
+            "size": JsValue.toUnknown("lg"),
+            "fill": JsValue.toUnknown(t.atoms->RescriptUi.textContrastLow->RescriptUi.color),
           },
         )}
-      </Bindings.NativeView>
+      </NativeView>
     </Header.Slot>
   </Header.Outer>
 })
@@ -63,24 +59,20 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
   let haptics = ProfileHeaderActionsUi.useHaptics()
   let {data: preferences} = ProfileListScreenUi.usePreferencesQuery()
   let initialLikeUri = switch CustomFeedHeaderUi.likeUri(info) {
-  | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) => uri
+  | Nullable.Value(uri) if JsValue.isTruthy(uri) => uri
   | _ => ""
   }
-  let (likeUri, setLikeUri) = Bindings.ReactState.useStringState(initialLikeUri)
+  let (likeUri, setLikeUri) = ReactState.useStringState(initialLikeUri)
   let baseLikes = switch FeedSourceInfo.likeCount(info) {
-  | Nullable.Value(count) if Bindings.JsValue.isTruthy(count) => count
+  | Nullable.Value(count) if JsValue.isTruthy(count) => count
   | _ => 0.
   }
   let likeCount =
     baseLikes + if (
-      Bindings.JsValue.isTruthy(likeUri) &&
-      !Bindings.JsValue.isTruthy(CustomFeedHeaderUi.likeUri(info))
+      JsValue.isTruthy(likeUri) && !JsValue.isTruthy(CustomFeedHeaderUi.likeUri(info))
     ) {
       1.
-    } else if (
-      !Bindings.JsValue.isTruthy(likeUri) &&
-      Bindings.JsValue.isTruthy(CustomFeedHeaderUi.likeUri(info))
-    ) {
+    } else if !JsValue.isTruthy(likeUri) && JsValue.isTruthy(CustomFeedHeaderUi.likeUri(info)) {
       -1.
     } else {
       0.
@@ -103,10 +95,8 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
       feeds->Array.find(f => SavedFeed.value(f) == FeedSourceInfo.uri(info))
     )
   let feedState = switch savedFeedConfig {
-  | Some(config) if Bindings.JsValue.isTruthy(config) =>
-    Bindings.JsValue.isTruthy(SavedFeed.pinned(config))
-      ? SavedPinned(config)
-      : SavedUnpinned(config)
+  | Some(config) if JsValue.isTruthy(config) =>
+    JsValue.isTruthy(SavedFeed.pinned(config)) ? SavedPinned(config) : SavedUnpinned(config)
   | _ => Unsaved
   }
   let isPinned = switch feedState {
@@ -123,8 +113,8 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
   | SavedUnpinned(_) | SavedPinned(_) => SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"
   }
   let metric = event =>
-    ax->PostUi.metric(event, dict{"feedUrl": Bindings.JsValue.toUnknown(FeedSourceInfo.uri(info))})
-  let onToggleSaved = Bindings.NativeControl.createAwaitGuard(
+    ax->PostUi.metric(event, dict{"feedUrl": JsValue.toUnknown(FeedSourceInfo.uri(info))})
+  let onToggleSaved = NativeControl.createAwaitGuard(
     () => {
       haptics.confirm()
       switch feedState {
@@ -150,20 +140,17 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
         ),
         {kind: #error},
       )
-      ProfileListMenuUi.logError(
-        "Failed to update feeds",
-        {message: Bindings.JsValue.toUnknown(err)},
-      )
+      ProfileListMenuUi.logError("Failed to update feeds", {message: JsValue.toUnknown(err)})
     },
   )
   let onTogglePinned = () => {
     let pinned = ref(true)
-    Bindings.NativeControl.createAwaitGuard(
+    NativeControl.createAwaitGuard(
       () => {
         haptics.confirm()
         switch feedState {
         | SavedUnpinned(config) | SavedPinned(config) =>
-          pinned := !Bindings.JsValue.isTruthy(SavedFeed.pinned(config))
+          pinned := !JsValue.isTruthy(SavedFeed.pinned(config))
           updateSavedFeeds([SavedFeed.withPinned(config, pinned.contents)])
         | Unsaved =>
           addSavedFeeds([{SavedFeed.kind: #feed, value: FeedSourceInfo.uri(info), pinned: true}])
@@ -187,10 +174,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
           l(Lingui.msgTag`There was an issue contacting the server`),
           {kind: #error},
         )
-        ProfileListMenuUi.logError(
-          "Failed to toggle pinned feed",
-          {message: Bindings.JsValue.toUnknown(e)},
-        )
+        ProfileListMenuUi.logError("Failed to toggle pinned feed", {message: JsValue.toUnknown(e)})
       },
     )()
   }
@@ -213,7 +197,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
           Style.Array([
             CustomFeedHeaderUi.sticky,
             RescriptUi.z10,
-            Style.Object(dict{"top": Bindings.JsValue.toUnknown(0)}),
+            Style.Object(dict{"top": JsValue.toUnknown(0)}),
           ]),
         ),
       ])}
@@ -222,7 +206,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
         <Header.BackButton />
         <Header.Content align=#left>
           {isTrending
-            ? <Bindings.NativeView
+            ? <NativeView
                 style={Style.Array([
                   RescriptUi.flex1,
                   RescriptUi.flexRow,
@@ -230,11 +214,11 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                   RescriptUi.gapSm,
                 ])}
               >
-                <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+                <NativeView style={Style.Array([RescriptUi.flex1])}>
                   <RescriptUi.Text style={titleStyle()} numberOfLines=2. emoji=true>
                     {React.string(FeedSourceInfo.displayName(info))}
                   </RescriptUi.Text>
-                </Bindings.NativeView>
+                </NativeView>
                 <CustomFeedHeaderUi.Button
                   label={l(Lingui.msgTag`Open feed info screen`)}
                   size=#medium
@@ -247,24 +231,22 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                     icon=SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded"
                   />
                 </CustomFeedHeaderUi.Button>
-              </Bindings.NativeView>
+              </NativeView>
             : <CustomFeedHeaderUi.RenderButton
                 label={l(Lingui.msgTag`Open feed info screen`)}
                 style={Style.Array([
                   RescriptUi.justifyStart,
                   Style.Object(
                     dict{
-                      "paddingVertical": Bindings.JsValue.toUnknown(
-                        ContactDiscoveryUi.isWeb ? 2 : 4,
-                      ),
-                      "paddingRight": Bindings.JsValue.toUnknown(8),
+                      "paddingVertical": JsValue.toUnknown(ContactDiscoveryUi.isWeb ? 2 : 4),
+                      "paddingRight": JsValue.toUnknown(8),
                     },
                   ),
                 ])}
                 onPress=openInfo
               >
                 {({pressed, hovered}) => <>
-                  <Bindings.NativeView
+                  <NativeView
                     style={Style.Array([
                       RescriptUi.absolute,
                       RescriptUi.inset0,
@@ -273,19 +255,17 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                       Style.Object(t.atoms.bg_contrast_25),
                       Style.Object(
                         dict{
-                          "opacity": Bindings.JsValue.toUnknown(0),
-                          "left": Bindings.JsValue.toUnknown(ContactDiscoveryUi.isWeb ? -2 : -4),
-                          "right": Bindings.JsValue.toUnknown(0),
+                          "opacity": JsValue.toUnknown(0),
+                          "left": JsValue.toUnknown(ContactDiscoveryUi.isWeb ? -2 : -4),
+                          "right": JsValue.toUnknown(0),
                         },
                       ),
-                      pressed
-                        ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(1)})
-                        : Style.False,
+                      pressed ? Style.Object(dict{"opacity": JsValue.toUnknown(1)}) : Style.False,
                       hovered
                         ? Style.Object(
                             dict{
-                              "opacity": Bindings.JsValue.toUnknown(1),
-                              "transform": Bindings.JsValue.toUnknown([
+                              "opacity": JsValue.toUnknown(1),
+                              "transform": JsValue.toUnknown([
                                 dict{"scaleX": 1.01},
                                 dict{"scaleY": 1.1},
                               ]),
@@ -294,7 +274,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                         : Style.False,
                     ])}
                   />
-                  <Bindings.NativeView
+                  <NativeView
                     style={Style.Array([
                       RescriptUi.flex1,
                       RescriptUi.flexRow,
@@ -303,19 +283,17 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                     ])}
                   >
                     {switch FeedSourceInfo.avatar(info) {
-                    | Nullable.Value(avatar) if Bindings.JsValue.isTruthy(avatar) =>
+                    | Nullable.Value(avatar) if JsValue.isTruthy(avatar) =>
                       <CustomFeedDialogUi.UserAvatar
                         size=36. kind=#algo avatar={Nullable.make(avatar)}
                       />
-                    | raw => Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(raw))
+                    | raw => ReactElements.FalsyChild.make(JsValue.toUnknown(raw))
                     }}
-                    <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+                    <NativeView style={Style.Array([RescriptUi.flex1])}>
                       <RescriptUi.Text style={titleStyle()} numberOfLines=2. emoji=true>
                         {React.string(FeedSourceInfo.displayName(info))}
                       </RescriptUi.Text>
-                      <Bindings.NativeView
-                        style={Style.Array([RescriptUi.flexRow, RescriptUi.gap2xs])}
-                      >
+                      <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gap2xs])}>
                         <RescriptUi.Text
                           style={Style.Array([
                             RescriptUi.flexShrink,
@@ -334,25 +312,23 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                           )}
                         </RescriptUi.Text>
                         {likeCount > 0.
-                          ? <Bindings.NativeView
+                          ? <NativeView
                               style={Style.Array([
                                 RescriptUi.flexRow,
                                 RescriptUi.alignCenter,
-                                Style.Object(dict{"gap": Bindings.JsValue.toUnknown(2)}),
+                                Style.Object(dict{"gap": JsValue.toUnknown(2)}),
                               ])}
                             >
                               {React.jsx(
                                 SvgIconHeart2.\"Heart2_Filled_Stroke2_Corner0_Rounded",
                                 dict{
-                                  "size": Bindings.JsValue.toUnknown("xs"),
-                                  "fill": Bindings.JsValue.toUnknown(
-                                    Bindings.JsValue.isTruthy(likeUri)
+                                  "size": JsValue.toUnknown("xs"),
+                                  "fill": JsValue.toUnknown(
+                                    JsValue.isTruthy(likeUri)
                                       ? AvatarReadOnlyUi.pink(t.palette)
                                       : t.atoms->RescriptUi.textContrastLow->RescriptUi.color,
                                   ),
-                                  "style": Bindings.JsValue.toUnknown([
-                                    dict{"width": 14, "height": 14},
-                                  ]),
+                                  "style": JsValue.toUnknown([dict{"width": 14, "height": 14}]),
                                 },
                               )}
                               <RescriptUi.Text
@@ -365,20 +341,18 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                               >
                                 {React.string(TopicPickerUi.formatCount(i18n, likeCount))}
                               </RescriptUi.Text>
-                            </Bindings.NativeView>
+                            </NativeView>
                           : React.null}
-                      </Bindings.NativeView>
-                    </Bindings.NativeView>
+                      </NativeView>
+                    </NativeView>
                     {React.jsx(
                       SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded",
                       dict{
-                        "size": Bindings.JsValue.toUnknown("md"),
-                        "fill": Bindings.JsValue.toUnknown(
-                          t.atoms.text_contrast_high->RescriptUi.color,
-                        ),
+                        "size": JsValue.toUnknown("md"),
+                        "fill": JsValue.toUnknown(t.atoms.text_contrast_high->RescriptUi.color),
                       },
                     )}
-                  </Bindings.NativeView>
+                  </NativeView>
                 </>}
               </CustomFeedHeaderUi.RenderButton>}
         </Header.Content>
@@ -393,19 +367,17 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                         RescriptUi.rawButton,
                         dict{
                           ...props,
-                          "label": Bindings.JsValue.toUnknown(
-                            l(Lingui.msgTag`Open feed options menu`),
-                          ),
-                          "size": Bindings.JsValue.toUnknown("small"),
-                          "variant": Bindings.JsValue.toUnknown("ghost"),
-                          "shape": Bindings.JsValue.toUnknown("square"),
-                          "color": Bindings.JsValue.toUnknown("secondary"),
-                          "children": Bindings.JsValue.toUnknown(
+                          "label": JsValue.toUnknown(l(Lingui.msgTag`Open feed options menu`)),
+                          "size": JsValue.toUnknown("small"),
+                          "variant": JsValue.toUnknown("ghost"),
+                          "shape": JsValue.toUnknown("square"),
+                          "color": JsValue.toUnknown("secondary"),
+                          "children": JsValue.toUnknown(
                             React.jsx(
                               SvgIconPin.\"Pin_Filled_Corner0_Rounded",
                               dict{
-                                "size": Bindings.JsValue.toUnknown("lg"),
-                                "fill": Bindings.JsValue.toUnknown(t.palette.primary_500),
+                                "size": JsValue.toUnknown("lg"),
+                                "fill": JsValue.toUnknown(t.palette.primary_500),
                               },
                             ),
                           ),
@@ -463,8 +435,8 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
             ? RescriptUi.web(
                 Style.Object(
                   dict{
-                    "width": Bindings.JsValue.toUnknown("auto"),
-                    "minWidth": Bindings.JsValue.toUnknown(450),
+                    "width": JsValue.toUnknown("auto"),
+                    "minWidth": JsValue.toUnknown(450),
                   },
                 ),
               )
@@ -504,7 +476,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
             ),
           }}
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </>
 })
 

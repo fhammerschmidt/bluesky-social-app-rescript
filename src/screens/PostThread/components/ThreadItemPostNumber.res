@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 // Map Android font scales to the inline badge's baseline offset.
 let androidInlineOffsets = [
@@ -54,7 +53,7 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
   let shouldRender = useHasThreadItemPostNumber(value)
   switch getNumbering(value) {
   | (Some(index), Some(count)) if shouldRender =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flexShrink0,
         RescriptUi.roundedFull,
@@ -63,8 +62,8 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
         RescriptUi.ios(RescriptUi.py2xs),
         Style.Object(
           dict{
-            "paddingLeft": Bindings.JsValue.toUnknown(5),
-            "paddingRight": Bindings.JsValue.toUnknown(5),
+            "paddingLeft": JsValue.toUnknown(5),
+            "paddingRight": JsValue.toUnknown(5),
           },
         ),
         inline
@@ -72,14 +71,14 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
               // Native inline views align their bottom to the text baseline.
               android: Style.Object(
                 dict{
-                  "transform": Bindings.JsValue.toUnknown([
+                  "transform": JsValue.toUnknown([
                     {"translateY": getAndroidInlineOffset(nativeFontScale)},
                   ]),
                 },
               ),
               ios: Style.Object(
                 dict{
-                  "transform": Bindings.JsValue.toUnknown([
+                  "transform": JsValue.toUnknown([
                     {
                       "translateY": RescriptUi.atomPaddingBottom(RescriptUi.py2xs) +
                       RescriptUi.atomFontSize(RescriptUi.textXs) *
@@ -92,7 +91,7 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
               // Keep the badge at its usual height even with emoji-only text.
               web: Style.Object(
                 dict{
-                  "lineHeight": Bindings.JsValue.toUnknown(
+                  "lineHeight": JsValue.toUnknown(
                     RescriptUi.atomFontSize(RescriptUi.textXs) *
                     RescriptUi.atomLineHeight(RescriptUi.leadingNormal),
                   ),
@@ -101,13 +100,13 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
             })
           : Style.Object(
               dict{
-                "top": Bindings.JsValue.toUnknown(-2),
-                "marginBottom": Bindings.JsValue.toUnknown(-2),
+                "top": JsValue.toUnknown(-2),
+                "marginBottom": JsValue.toUnknown(-2),
               },
             ),
       ])}
     >
-      <Bindings.NativeControls.LabeledText
+      <NativeControls.LabeledText
         accessibilityLabel={translate(
           Lingui.msg({
             message: Lingui.macroTemplate`Post ${Lingui.Number(index)} of ${Lingui.Number(count)}`,
@@ -120,7 +119,7 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
           RescriptUi.textXs,
           RescriptUi.fontMedium,
           Style.Object(t.atoms.text_contrast_medium),
-          Style.Object(dict{"fontVariant": Bindings.JsValue.toUnknown(["tabular-nums"])}),
+          Style.Object(dict{"fontVariant": JsValue.toUnknown(["tabular-nums"])}),
         ])}
       >
         {Lingui.trans(
@@ -130,8 +129,8 @@ let \"ThreadItemPostNumber" = React.component(({value, ?inline}: props) => {
             comment: "Badge indicating post count in a thread, e.g., the 3rd post of 5 total is '3/5'",
           }),
         )}
-      </Bindings.NativeControls.LabeledText>
-    </Bindings.NativeView>
+      </NativeControls.LabeledText>
+    </NativeView>
   | _ => React.null
   }
 })

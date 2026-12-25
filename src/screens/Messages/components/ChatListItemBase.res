@@ -1,12 +1,10 @@
 module U = ChatListItemUi
 module Dm = DmRequestListUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 module Lex = LexiconBindings
-module View = Bindings.NativeView
+module View = NativeView
 let obj = fields => Style.Object(fields)
 let color = css => Style.Object(css)
 let styleIf = (enabled, style) => enabled ? style : Style.False

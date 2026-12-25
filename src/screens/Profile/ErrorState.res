@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 @module("#/alf") @scope("atoms") external leadingNormal: Style.t = "leading_normal"
@@ -22,25 +22,25 @@ module BackButton = {
 let make = (~error: string) => {
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let onPressBack = React.useCallback1(() => {
-    if navigation->Bindings.ReactNavigation.canGoBack {
-      navigation->Bindings.ReactNavigation.goBack
+    if navigation->ReactNavigation.canGoBack {
+      navigation->ReactNavigation.goBack
     } else {
-      navigation->Bindings.ReactNavigation.dispatch(
+      navigation->ReactNavigation.dispatch(
         ProfileHeaderShellUi.getHomeNavigationAction(
-          navigation->Bindings.ReactNavigation.getState,
+          navigation->ReactNavigation.getState,
           #navigate,
         ),
       )
     }
   }, [navigation])
-  <Bindings.NativeView style={Style.Array([RescriptUi.pxXl])}>
+  <NativeView style={Style.Array([RescriptUi.pxXl])}>
     {React.jsx(
       SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
       dict{
-        "width": Bindings.JsValue.toUnknown(48.),
-        "style": Bindings.JsValue.toUnknown(
+        "width": JsValue.toUnknown(48.),
+        "style": JsValue.toUnknown(
           Style.Array([Style.Object(t.atoms->RescriptUi.textContrastLow)]),
         ),
       },
@@ -67,7 +67,7 @@ let make = (~error: string) => {
         Lingui.msgTag`This moderation service is unavailable. See below for more details. If this issue persists, contact us.`,
       )}
     </RescriptUi.Text>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.relative,
         RescriptUi.pyMd,
@@ -80,10 +80,8 @@ let make = (~error: string) => {
       <RescriptUi.Text style={Style.Array([RescriptUi.textMd, leadingNormal])}>
         {React.string(error)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-    <Bindings.NativeView
-      style={Style.Object(dict{"flexDirection": Bindings.JsValue.toUnknown("row")})}
-    >
+    </NativeView>
+    <NativeView style={Style.Object(dict{"flexDirection": JsValue.toUnknown("row")})}>
       <BackButton
         size=#small
         color=#secondary
@@ -94,8 +92,8 @@ let make = (~error: string) => {
       >
         <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Go Back`)}</BadgeUi.ButtonText>
       </BackButton>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 }
 
 let \"ErrorState" = make

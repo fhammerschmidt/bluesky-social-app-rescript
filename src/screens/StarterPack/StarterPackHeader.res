@@ -1,14 +1,14 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module HeaderUi = StarterPackHeaderUi
 
 let joinedCountForPlural = starterPack =>
   Pack.joinedAllTimeCount(starterPack)
   ->Nullable.toOption
-  ->Option.filter(Bindings.JsValue.isTruthy)
+  ->Option.filter(JsValue.isTruthy)
   ->Option.getOr(0.)
 
 @react.component
@@ -22,18 +22,18 @@ let make = (
   let {currentAccount, hasSession} = HeaderUi.useSession()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let setActiveStarterPack = StarterPackLandingUi.useSetActiveStarterPack()
   let {requestSwitchToAccount} = HeaderUi.useLoggedOutViewControls()
   let {captureAction} = HeaderUi.useProgressGuideControls()
-  let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
+  let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
   let record = Pack.record(starterPack)
   let creator = HeaderUi.creatorLink(starterPack)
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let isOwn = creator->Nullable.toOption->Option.map(creator => creator.did) == currentDid
   let joinedAllTimeCount = Pack.joinedAllTimeCount(starterPack)->Nullable.toOption->Option.getOr(0.)
   let ax = PostUi.useAnalytics()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   React.useEffect4(() => {
     let onFocus = () =>
       if !hasSession {
@@ -43,19 +43,19 @@ let make = (
       if !hasSession {
         setActiveStarterPack(None)
       }
-    Bindings.ReactNavigation.addLifecycleListener(navigation, #focus, onFocus)->ignore
-    Bindings.ReactNavigation.addLifecycleListener(navigation, #beforeRemove, onBeforeRemove)->ignore
+    ReactNavigation.addLifecycleListener(navigation, #focus, onFocus)->ignore
+    ReactNavigation.addLifecycleListener(navigation, #beforeRemove, onBeforeRemove)->ignore
     Some(
       () => {
-        Bindings.ReactNavigation.removeLifecycleListener(navigation, #focus, onFocus)
-        Bindings.ReactNavigation.removeLifecycleListener(navigation, #beforeRemove, onBeforeRemove)
+        ReactNavigation.removeLifecycleListener(navigation, #focus, onFocus)
+        ReactNavigation.removeLifecycleListener(navigation, #beforeRemove, onBeforeRemove)
       },
     )
   }, (hasSession, navigation, setActiveStarterPack, Pack.uri(starterPack)))
   let onFollowAll = () =>
     HeaderUi.followStarterPackMembers(
       () => {
-        if Bindings.JsValue.isTruthy(Pack.list(starterPack)) {
+        if JsValue.isTruthy(Pack.list(starterPack)) {
           setIsProcessing(true)
           true
         } else {
@@ -73,11 +73,11 @@ let make = (
           let profile = Profile.listItemSubjectProfile(item)
           Some(Profile.did(profile)) != currentDid &&
           !BlockedAndMuted.isBlockedOrBlocking(profile) &&
-          !Bindings.JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
+          !JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
           !(
             Profile.viewer(profile)
             ->Nullable.toOption
-            ->Option.mapOr(false, viewer => Bindings.JsValue.isTruthy(viewer.following))
+            ->Option.mapOr(false, viewer => JsValue.isTruthy(viewer.following))
           )
         })
         ->Array.map(item => Profile.did(Profile.listItemSubjectProfile(item))),
@@ -124,9 +124,9 @@ let make = (
           ax,
           "starterPack:followAll",
           dict{
-            "logContext": Bindings.JsValue.toUnknown("StarterPackProfilesList"),
-            "starterPack": Bindings.JsValue.toUnknown(Pack.uri(starterPack)),
-            "count": Bindings.JsValue.toUnknown(Array.length(dids)),
+            "logContext": JsValue.toUnknown("StarterPackProfilesList"),
+            "starterPack": JsValue.toUnknown(Pack.uri(starterPack)),
+            "count": JsValue.toUnknown(Array.length(dids)),
           },
         )
       },
@@ -134,8 +134,8 @@ let make = (
   switch LexiconBindings.asType(LexiconBindings.starterPack, record) {
   | Nullable.Value(record) =>
     let richText = switch record.description {
-    | Nullable.Value(description) if Bindings.JsValue.isTruthy(description) =>
-      Some(Bindings.RichText.make({text: description, facets: HeaderUi.descriptionFacets(record)}))
+    | Nullable.Value(description) if JsValue.isTruthy(description) =>
+      Some(RichText.make({text: description, facets: HeaderUi.descriptionFacets(record)}))
     | _ => None
     }
     <>
@@ -150,7 +150,7 @@ let make = (
         avatarType=#"starter-pack"
       >
         {hasSession
-          ? <Bindings.NativeView style={Style.Array([Ui.flexRow, Ui.gapSm, Ui.alignCenter])}>
+          ? <NativeView style={Style.Array([Ui.flexRow, Ui.gapSm, Ui.alignCenter])}>
               {isOwn
                 ? <HeaderUi.Button
                     label={l(Lingui.msgTag`Share this Starter Pack`)}
@@ -176,14 +176,14 @@ let make = (
                     </BadgeUi.ButtonText>
                     {isProcessing
                       ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-                      : Bindings.ReactElements.falseNode}
+                      : ReactElements.falseNode}
                   </HeaderUi.Button>}
               <StarterPackOverflowMenu routeParams starterPack onOpenShareDialog />
-            </Bindings.NativeView>
+            </NativeView>
           : React.null}
       </ProfileSubpageHeader>
       {!hasSession || Option.isSome(richText) || joinedAllTimeCount >= 25.
-        ? <Bindings.NativeView style={Style.Array([Ui.pxLg, Ui.ptMd, Ui.pbSm, Ui.gapMd])}>
+        ? <NativeView style={Style.Array([Ui.pxLg, Ui.ptMd, Ui.pbSm, Ui.gapMd])}>
             {switch richText {
             | Some(value) => <ProfileListMenuUi.RichText value style={Style.Array([Ui.textMd])} />
             | None => React.null
@@ -204,12 +204,12 @@ let make = (
                 </HeaderUi.Button>
               : React.null}
             {joinedAllTimeCount >= 25.
-              ? <Bindings.NativeView style={Style.Array([Ui.flexRow, Ui.alignCenter, Ui.gapXs])}>
+              ? <NativeView style={Style.Array([Ui.flexRow, Ui.alignCenter, Ui.gapXs])}>
                   {React.jsx(
                     SvgIconTrending.\"Trending3_Stroke2_Corner1_Rounded",
                     dict{
-                      "width": Bindings.JsValue.toUnknown(16),
-                      "style": Bindings.JsValue.toUnknown(
+                      "width": JsValue.toUnknown(16),
+                      "style": JsValue.toUnknown(
                         dict{"color": Ui.color(t.atoms.text_contrast_medium)},
                       ),
                     },
@@ -231,9 +231,9 @@ let make = (
                       }),
                     )}
                   </Ui.Text>
-                </Bindings.NativeView>
+                </NativeView>
               : React.null}
-          </Bindings.NativeView>
+          </NativeView>
         : React.null}
     </>
   | _ => React.null

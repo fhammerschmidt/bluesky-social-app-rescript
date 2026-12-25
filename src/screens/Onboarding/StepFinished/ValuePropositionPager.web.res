@@ -1,11 +1,11 @@
 module U = ValuePropositionPagerShared
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-module Image = Bindings.ExpoImage.AccessibleAsset
-module Avatar = Bindings.ExpoImage.AccessibleString
+module View = NativeView
+module Image = ExpoImage.AccessibleAsset
+module Avatar = ExpoImage.AccessibleString
 
 type props = U.props
 

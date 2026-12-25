@@ -1,12 +1,9 @@
 module Composer = ComposerEmbedUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
-module RichText = Bindings.RichText
+module Style = NativeStyle
+module View = NativeView
 module Lex = LexiconBindings
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module AtUri = RescriptAtproto.AtUri
 
 @tag("type")
@@ -296,9 +293,7 @@ type props = {embed: option<messageEmbedState>, setEmbed: option<string> => unit
 let \"MessageInputEmbed" = (props: props) => {
   let setEmbed = props.setEmbed
   let onRemove = React.useCallback1(() => {
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     setEmbed(None)
   }, [setEmbed])
   switch props.embed {

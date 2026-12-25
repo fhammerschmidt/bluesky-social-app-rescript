@@ -1,6 +1,5 @@
 module AtUri = RescriptAtproto.AtUri
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
 
 let useReportSubjectLabel = subject => {
   let {i18n} = Lingui.useLingui()
@@ -8,7 +7,7 @@ let useReportSubjectLabel = subject => {
   let uri = InboxModerationTypes.parsedUri(subject)
   let subjectDid =
     InboxModerationTypes.hasDid(subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "did")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(subject), "did")) == #string
       ? Some(InboxModerationTypes.did(subject))
       : None
   let collection = uri->Option.map(AtUri.collection)

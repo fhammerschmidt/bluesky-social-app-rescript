@@ -1,5 +1,5 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module SavedFeed = RescriptAtproto.SavedFeed
 
 type props = {preferences: ProfileListScreenUi.preferences}
@@ -33,7 +33,7 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
     let _ = await overwriteSavedFeeds(toSave)
   }, (overwriteSavedFeeds, savedFeeds))
   <Lists.CenteredView sideBorders=true style={Style.Array([Lists.hFullVh])}>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         Lists.hFullVh,
@@ -41,14 +41,12 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
         RescriptUi.pxXl,
         Style.Object(
           dict{
-            "paddingTop": Bindings.JsValue.toUnknown(headerOffset + FeedDefaultsUi.py3xlPaddingTop),
+            "paddingTop": JsValue.toUnknown(headerOffset + FeedDefaultsUi.py3xlPaddingTop),
           },
         ),
       ])}
     >
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapSm, RescriptUi.pbXl])}
-      >
+      <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapSm, RescriptUi.pbXl])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textXl, RescriptUi.fontSemiBold])}>
           {Lingui.trans(Lingui.msgTag`Whoops!`)}
         </RescriptUi.Text>
@@ -57,15 +55,15 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
             RescriptUi.textMd,
             RescriptUi.textCenter,
             RescriptUi.leadingSnug,
-            Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(340)}),
+            Style.Object(dict{"maxWidth": JsValue.toUnknown(340)}),
           ])}
         >
           {Lingui.trans(
             Lingui.msgTag`Looks like you unpinned all your feeds. But don't worry, you can add some below 😄`,
           )}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.gapMd,
@@ -102,8 +100,8 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
             {React.string(l(Lingui.msgTag`Browse other feeds`))}
           </BadgeUi.ButtonText>
         </FeedDefaultsUi.Link>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   </Lists.CenteredView>
 })
 

@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type linkOptions = {to: string, displayText: string, onPress: unit => unit}
 type linkAction = {onPress: Ui.gestureEvent => unit}

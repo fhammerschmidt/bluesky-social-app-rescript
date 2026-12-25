@@ -1,10 +1,10 @@
 module U = ExploreRecommendationsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
-module Query = Bindings.ReactQuery
+module V = JsValue
+module Query = ReactQuery
 module Post = RescriptAtproto.PostView
 
 let cardWidth = 100.
@@ -110,7 +110,7 @@ let \"ExploreTrendingVideos" = React.component(() => {
   let {data, isLoading, error} = U.usePostFeedQuery(feedDesc, feedParams)
   let queryClient = Query.useQueryClient()
   // Refetch on tab change only when no other observer is using the query.
-  Bindings.ReactNavigation.useFocusEffectCleanup(() =>
+  ReactNavigation.useFocusEffectCleanup(() =>
     () => {
       let query =
         queryClient->Query.getQueryCache->Query.find({queryKey: U.queryKey(feedDesc, feedParams)})
@@ -125,7 +125,7 @@ let \"ExploreTrendingVideos" = React.component(() => {
   } else {
     <View style={Style.Array([Ui.pbXl])}>
       <SearchHistoryUi.BlockDrawerGesture>
-        <Bindings.NativeControls.ScrollView
+        <NativeControls.ScrollView
           horizontal=true
           showsHorizontalScrollIndicator=false
           decelerationRate=#fast
@@ -163,7 +163,7 @@ let \"ExploreTrendingVideos" = React.component(() => {
                   </U.PlainText>
                 }}
           </View>
-        </Bindings.NativeControls.ScrollView>
+        </NativeControls.ScrollView>
       </SearchHistoryUi.BlockDrawerGesture>
     </View>
   }

@@ -1,5 +1,5 @@
 module Panel = DmInfoPanelUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 let context: React.Context.t<Null.t<BadgeUi.dialogControl>> = React.createContext(Null.null)
 let useInviteLinkDialog = () => React.useContext(context)
 

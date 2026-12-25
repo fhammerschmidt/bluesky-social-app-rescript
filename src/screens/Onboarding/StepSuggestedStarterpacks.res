@@ -1,11 +1,11 @@
 module U = OnboardingContactsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
+module View = NativeView
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Loader = AddMembersFlowUi.Loader
 module ButtonText = BadgeUi.ButtonText
 

@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 module JsValue = Bindings.JsValue
 
@@ -74,7 +74,7 @@ external systemMessage: Lex.schema<system> = "systemMessageView"
 
 @new external jsDate: string => Date.t = "Date"
 
-type focusEvent = Bindings.NativeEvents.focusEvent
+type focusEvent = NativeEvents.focusEvent
 type longPressEvent = {currentTarget: unknown}
 @module("#/components/Menu") external useMenuControl: unit => ConvoUi.menuControl = "useMenuControl"
 @get external isOpen: ConvoUi.menuControl => bool = "isOpen"
@@ -104,7 +104,7 @@ type breakpoints = {gtMobile: bool}
 @module("#/alf") @scope("atoms") external hFull: Style.t = "h_full"
 @module("#/alf") @scope("atoms") external mr2xs: Style.t = "mr_2xs"
 
-module FocusView = Bindings.NativeView.Interactive
+module FocusView = NativeView.Interactive
 
 module GestureAction = {
   type action = {threshold: float, color: string, icon: TEMPLATE.icon, action: unit => unit}

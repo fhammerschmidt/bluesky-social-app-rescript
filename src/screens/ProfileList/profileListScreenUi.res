@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type preferences
 type preferencesQuery = {data: Nullable.t<preferences>}
@@ -27,7 +27,7 @@ module Content = {
 
 module Center = {
   type props = {
-    onLayout: Bindings.NativeEvents.layoutEvent => unit,
+    onLayout: NativeEvents.layoutEvent => unit,
     style: Style.t,
     children: React.element,
   }
@@ -41,7 +41,7 @@ module Loader = {
 }
 
 module HiderOuter = {
-  type props = {modui: Bindings.ProfileModeration.ui, allowOverride: bool, children: React.element}
+  type props = {modui: ProfileModeration.ui, allowOverride: bool, children: React.element}
   @module("#/components/moderation/Hider") external make: React.component<props> = "Outer"
 }
 

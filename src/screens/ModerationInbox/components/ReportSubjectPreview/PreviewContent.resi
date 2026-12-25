@@ -8,7 +8,7 @@ type props = {
   children?: React.element,
   metadataText?: array<string>,
   loading?: bool,
-  moderation: Nullable.t<Bindings.ProfileModeration.ui>,
+  moderation: Nullable.t<ProfileModeration.ui>,
   to?: linkTarget,
   openLabel?: string,
   openTestID?: string,

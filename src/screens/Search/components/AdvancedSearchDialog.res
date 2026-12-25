@@ -1,10 +1,10 @@
 module U = AdvancedSearchDialogUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
+module View = NativeView
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
-module State = Bindings.ReactState
+module State = ReactState
 module Utils = AdvancedSearchUtils
 module D = BadgeUi
 
@@ -385,7 +385,7 @@ let \"AdvancedSearchDialog" = React.component((props: props) => {
   let filtersActive = SearchParams.hasActiveFilters(filters)
   let stateKey = React.useMemo2(
     () =>
-      Bindings.JsObject.stringify(
+      JsObject.stringify(
         JsValue.toUnknown(
           [q]->Array.concat(
             SearchParams.\"FILTER_PARAM_KEYS"->Array.map(

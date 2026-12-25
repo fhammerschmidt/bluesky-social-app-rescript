@@ -1,5 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {profile: Profile.view, moderation: Profile.decision, disableTaps?: bool}
@@ -15,27 +15,26 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
   let viewer = profile->Profile.viewer->Nullable.toOption
   let blockHide =
     viewer->Option.mapOr(false, viewer =>
-      Bindings.JsValue.isTruthy(viewer->Profile.blocking) ||
-      Bindings.JsValue.isTruthy(viewer->Profile.blockedBy)
+      JsValue.isTruthy(viewer->Profile.blocking) || JsValue.isTruthy(viewer->Profile.blockedBy)
     )
   let pronouns = profile->Profile.pronouns->Option.map(String.trim)
   let showPronouns =
-    Bindings.JsValue.isTruthy(pronouns) &&
+    JsValue.isTruthy(pronouns) &&
     !blockHide &&
     !(moderation->Profile.ui("profileView")->Profile.blur)
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.gapSm,
       RescriptUi.alignCenter,
-      Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown("100%")}),
+      Style.Object(dict{"maxWidth": JsValue.toUnknown("100%")}),
     ])}
-    pointerEvents={Bindings.JsValue.isTruthy(disableTaps) ? #none : isIos ? #auto : #"box-none"}
+    pointerEvents={JsValue.isTruthy(disableTaps) ? #none : isIos ? #auto : #"box-none"}
   >
     <NewskieDialog profile disabled=?disableTaps />
-    {viewer->Option.mapOr(false, viewer => Bindings.JsValue.isTruthy(viewer->Profile.followedBy)) &&
+    {viewer->Option.mapOr(false, viewer => JsValue.isTruthy(viewer->Profile.followedBy)) &&
       !blockHide
-      ? <Bindings.NativeView
+      ? <NativeView
           style={Style.Array([
             Style.Object(theme.atoms->RescriptUi.bgContrast50),
             RescriptUi.roundedXs,
@@ -46,14 +45,14 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
           <RescriptUi.Text style={Style.Array([Style.Object(theme.atoms.text), RescriptUi.textSm])}>
             {Lingui.trans(Lingui.msgTag`Follows you`)}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-      : Bindings.ReactElements.undefined}
-    <Bindings.NativeView
+        </NativeView>
+      : ReactElements.undefined}
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.flexShrink,
         RescriptUi.alignCenter,
-        Style.Object(dict{"gap": Bindings.JsValue.toUnknown(10)}),
+        Style.Object(dict{"gap": JsValue.toUnknown(10)}),
       ])}
     >
       <RescriptUi.Text
@@ -70,9 +69,7 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
                 RescriptUi.roundedXs,
                 Style.Object(
                   dict{
-                    "borderColor": Bindings.JsValue.toUnknown(
-                      theme.palette->RescriptUi.contrast200,
-                    ),
+                    "borderColor": JsValue.toUnknown(theme.palette->RescriptUi.contrast200),
                   },
                 ),
               ])
@@ -84,9 +81,9 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
           RescriptUi.web(
             Style.Object(
               dict{
-                "wordBreak": Bindings.JsValue.toUnknown("break-all"),
-                "direction": Bindings.JsValue.toUnknown("ltr"),
-                "unicodeBidi": Bindings.JsValue.toUnknown("isolate"),
+                "wordBreak": JsValue.toUnknown("break-all"),
+                "direction": JsValue.toUnknown("ltr"),
+                "unicodeBidi": JsValue.toUnknown("isolate"),
               },
             ),
           ),
@@ -107,19 +104,15 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
               RescriptUi.flexShrink0,
               RescriptUi.textMd,
               RescriptUi.leadingSnug,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.contrast600)},
-              ),
-              RescriptUi.web(
-                Style.Object(dict{"unicodeBidi": Bindings.JsValue.toUnknown("isolate")}),
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(theme.palette->RescriptUi.contrast600)}),
+              RescriptUi.web(Style.Object(dict{"unicodeBidi": JsValue.toUnknown("isolate")})),
             ])}
           >
             {React.string(pronouns->Option.getOr(""))}
           </RescriptUi.Text>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
+  </NativeView>
 })
 
 let \"ProfileHeaderHandle" = make

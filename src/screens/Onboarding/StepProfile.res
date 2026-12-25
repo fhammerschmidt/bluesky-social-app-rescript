@@ -2,8 +2,8 @@ module Lingui = Bindings.Lingui
 module Avatar = OnboardingAvatarUi
 module Catalog = OnboardingAvatarTypes
 module Image = MediaImageTypes
-module PickerApi = Bindings.ExpoImagePicker
-module Manipulator = Bindings.ExpoImageManipulator
+module PickerApi = ExpoImagePicker
+module Manipulator = ExpoImageManipulator
 
 let useAvatar = Avatar.useAvatar
 
@@ -21,9 +21,9 @@ module SheetWrapper: {
 }
 
 @module("#/lib/strings/errors")
-external isCancelledError: Bindings.JsPromise.reason => bool = "isCancelledError"
+external isCancelledError: JsPromise.reason => bool = "isCancelledError"
 
-type cropLog = {error: Bindings.JsPromise.reason}
+type cropLog = {error: JsPromise.reason}
 @module("#/logger") @scope("logger") external logCropError: (string, cropLog) => unit = "error"
 
 type libraryOperations = {
@@ -32,7 +32,7 @@ type libraryOperations = {
   pick: unit => promise<array<Image.pickerImage>>,
   shouldCrop: unit => bool,
   crop: Image.pickerImage => promise<Image.pickerImage>,
-  onCropError: Bindings.JsPromise.reason => unit,
+  onCropError: JsPromise.reason => unit,
   compress: Image.pickerImage => promise<Image.pickerImage>,
   shouldPrefetch: unit => bool,
   prefetch: Image.pickerImage => promise<bool>,
@@ -59,7 +59,7 @@ let \"StepProfile" = React.component((_props: props) => {
   let {requestPhotoAccessIfNeeded} = UsePermissions.usePhotoLibraryPermission()
   let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
   let creatorControl = BadgeUi.useDialogControl()
-  let (error, setError) = Bindings.ReactState.useStringState("")
+  let (error, setError) = ReactState.useStringState("")
   let {state, dispatch} = State.useOnboardingInternalState()
 
   let initial: Avatar.avatar = {
@@ -69,14 +69,14 @@ let \"StepProfile" = React.component((_props: props) => {
     ->Nullable.toOption
     ->Option.mapOr(Catalog.emojiItems.at, creator => {
       let emoji = creator.emoji
-      Bindings.JsValue.isTruthy(emoji) ? emoji : Catalog.emojiItems.at
+      JsValue.isTruthy(emoji) ? emoji : Catalog.emojiItems.at
     }),
     backgroundColor: state.profileStepResults.creatorState
     ->Nullable.fromOption
     ->Nullable.toOption
     ->Option.mapOr(randomColor, creator => {
       let color = creator.backgroundColor
-      Bindings.JsValue.isTruthy(color) ? color : randomColor
+      JsValue.isTruthy(color) ? color : randomColor
     }),
     useCreatedAvatar: state.profileStepResults.isCreatedAvatar,
   }
@@ -92,18 +92,18 @@ let \"StepProfile" = React.component((_props: props) => {
       sheetWrapper,
       PickerApi.launchImageLibraryOpen(
         dict{
-          "exif": Bindings.JsValue.toUnknown(false),
-          "shouldDownloadFromNetwork": Bindings.JsValue.toUnknown(true),
-          "mediaTypes": Bindings.JsValue.toUnknown(["images"]),
-          "quality": Bindings.JsValue.toUnknown(1),
+          "exif": JsValue.toUnknown(false),
+          "shouldDownloadFromNetwork": JsValue.toUnknown(true),
+          "mediaTypes": JsValue.toUnknown(["images"]),
+          "quality": JsValue.toUnknown(1),
           ...opts,
-          "legacy": Bindings.JsValue.toUnknown(true),
-          "preferredAssetRepresentationMode": Bindings.JsValue.toUnknown(PickerApi.automaticMode),
+          "legacy": JsValue.toUnknown(true),
+          "preferredAssetRepresentationMode": JsValue.toUnknown(PickerApi.automaticMode),
         },
       ),
     )
     switch PickerApi.assets(response)->Nullable.toOption->Option.flatMap(assets => assets[0]) {
-    | Some(asset) if Bindings.JsValue.isTruthy(asset) =>
+    | Some(asset) if JsValue.isTruthy(asset) =>
       try {
         let context = Manipulator.manipulate(PickerApi.uri(asset))
         let rendered = await Manipulator.renderAsync(context)
@@ -133,7 +133,7 @@ let \"StepProfile" = React.component((_props: props) => {
       avatar.image->Nullable.fromOption->Nullable.toOption->Option.map(image => image.path)
     // If the canvas never mounted, awaiting the missing capture still leaves
     // the same async continuation and onboarding can proceed with no image.
-    let imageUri = if !Bindings.JsValue.isTruthy(imageUri) || avatar.useCreatedAvatar {
+    let imageUri = if !JsValue.isTruthy(imageUri) || avatar.useCreatedAvatar {
       await (
         switch canvasRef.current {
         | Null.Value(canvas) => canvas.capture()
@@ -144,7 +144,7 @@ let \"StepProfile" = React.component((_props: props) => {
       imageUri
     }
     switch imageUri {
-    | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+    | Some(uri) if JsValue.isTruthy(uri) =>
       dispatch(
         State.SetProfileStepResults({
           image: avatar.image,
@@ -174,17 +174,14 @@ let \"StepProfile" = React.component((_props: props) => {
       requestPermission: requestPhotoAccessIfNeeded,
       beforePicker: () => setError(""),
       pick: () =>
-        SheetWrapper.wrap(
-          sheetWrapper,
-          openPicker(dict{"aspect": Bindings.JsValue.toUnknown([1, 1])}),
-        ),
+        SheetWrapper.wrap(sheetWrapper, openPicker(dict{"aspect": JsValue.toUnknown([1, 1])})),
       shouldCrop: () => !ContactDiscoveryUi.isWeb,
       crop: image =>
         Picker.openCropper(
           dict{
-            "imageUri": Bindings.JsValue.toUnknown(image.path),
-            "shape": Bindings.JsValue.toUnknown("circle"),
-            "aspectRatio": Bindings.JsValue.toUnknown(1. / 1.),
+            "imageUri": JsValue.toUnknown(image.path),
+            "shape": JsValue.toUnknown("circle"),
+            "aspectRatio": JsValue.toUnknown(1. / 1.),
           },
         ),
       onCropError: reason => {
@@ -194,7 +191,7 @@ let \"StepProfile" = React.component((_props: props) => {
       },
       compress: image => Manip.compressIfNeeded(image, ProfileMediaUi.sizeConfig),
       shouldPrefetch: () => AccountSecurityUi.isNative,
-      prefetch: image => Bindings.ExpoImage.prefetchOne(image.path),
+      prefetch: image => ExpoImage.prefetchOne(image.path),
       finish: image => setAvatar(prev => Avatar.Updates.setPhoto(prev, image)),
     })
   , (requestPhotoAccessIfNeeded, setAvatar, openPicker, setError, sheetWrapper))

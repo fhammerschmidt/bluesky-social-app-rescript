@@ -2,13 +2,13 @@
 // only their typed projections needed by the inbox previews are declared here.
 module Schema = LexiconBindings
 
-type strongRef = Bindings.SdkModeration.strongRef
+type strongRef = SdkModeration.strongRef
 type reply = {parent: strongRef}
 
 type post = {
   reply: Nullable.t<reply>,
   text: string,
-  facets: Nullable.t<array<Bindings.RichText.facet>>,
+  facets: Nullable.t<array<RichText.facet>>,
   tags: Nullable.t<array<string>>,
   langs: Nullable.t<array<string>>,
   createdAt: string,

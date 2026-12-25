@@ -1,9 +1,8 @@
 module AtUri = RescriptAtproto.AtUri
 module Post = RescriptAtproto.PostView
-module Profile = Bindings.ProfileModeration
-module Moderation = Bindings.SdkModeration
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
+module Moderation = SdkModeration
+module Style = NativeStyle
 
 type props = {
   report: BskyRecordSnapshot.report,
@@ -112,7 +111,7 @@ let \"PostSubjectPreview" = React.component((
   }
   let moderation = switch (post, moderationOpts) {
   | (Nullable.Value(post), Nullable.Value(opts)) =>
-    Nullable.make(Bindings.PostModeration.moderatePost(post, opts))
+    Nullable.make(PostModeration.moderatePost(post, opts))
   | _ => Nullable.undefined
   }
   if isEdited && !isOwnPost {
@@ -126,14 +125,14 @@ let \"PostSubjectPreview" = React.component((
           facets: record.facets,
           outlineTags: record.tags,
           languages: record.langs,
-          actor: post->Nullable.toOption->Option.map(Bindings.PostModeration.author),
+          actor: post->Nullable.toOption->Option.map(PostModeration.author),
         }),
       )
     | _ => ()
     }
   }
-  let hasPost = Bindings.JsValue.isTruthy(post)
-  let hasModeration = Bindings.JsValue.isTruthy(moderation)
+  let hasPost = JsValue.isTruthy(post)
+  let hasModeration = JsValue.isTruthy(moderation)
   let canOpenPost =
     currentAccount->Option.flatMap(BadgeUi.accountStatus) !== Some("takendown") &&
     hasPost &&
@@ -149,18 +148,18 @@ let \"PostSubjectPreview" = React.component((
     hasModeration &&
     record
     ->Nullable.toOption
-    ->Option.map(record => Bindings.JsValue.isTruthy(record.reply))
+    ->Option.map(record => JsValue.isTruthy(record.reply))
     ->Option.getOr(false)
   ) {
-    Bindings.JsValue.isTruthy(parentName)
+    JsValue.isTruthy(parentName)
       ? l(Lingui.optionalTextMsgTag`Reply to ${parentName}`)
       : l(Lingui.msgTag`Reply`)
   } else {
     subjectLabel
   }
-  let isLoading = postQuery.isPending || (hasPost && !Bindings.JsValue.isTruthy(moderationOpts))
+  let isLoading = postQuery.isPending || (hasPost && !JsValue.isTruthy(moderationOpts))
   let text = switch record {
-  | Nullable.Value(record) if Bindings.JsValue.isTruthy(record.text) =>
+  | Nullable.Value(record) if JsValue.isTruthy(record.text) =>
     <RescriptUi.Text emoji=true numberOfLines=2.0 style={Style.Array([RescriptUi.textMd])}>
       {Lingui.trans(Lingui.msgTag`“${Lingui.Text(record.text)}”`)}
     </RescriptUi.Text>
@@ -183,9 +182,7 @@ let \"PostSubjectPreview" = React.component((
     }
     <BskyRecordSnapshotPreview report uri subjectLabel liveLabels liveCid=?liveCid />
   } else {
-    <Bindings.NativeView
-      testID="moderationInboxPostPreview" style={Style.Array([RescriptUi.gapSm])}
-    >
+    <NativeView testID="moderationInboxPostPreview" style={Style.Array([RescriptUi.gapSm])}>
       <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
         {React.string(title)}
       </RescriptUi.Text>
@@ -202,7 +199,7 @@ let \"PostSubjectPreview" = React.component((
                 ContentHider.make,
                 {
                   modui: Nullable.make(modui),
-                  children: Bindings.ReactElements.RenderChild.node(
+                  children: ReactElements.RenderChild.node(
                     React.array([
                       <PostAlerts
                         post
@@ -239,14 +236,14 @@ let \"PostSubjectPreview" = React.component((
               {posted(i18n, record)}
             </RescriptUi.Text>
             {canOpenPost
-              ? <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
+              ? <NativeView style={Style.Array([RescriptUi.alignStart])}>
                   <PreviewContent.OpenLink
                     testID="moderationInboxOpenPost"
                     to={PreviewContent.Route({
                       screen: "PostThread",
                       params: dict{
-                        "name": Bindings.JsValue.toUnknown(AtUri.host(uri)),
-                        "rkey": Bindings.JsValue.toUnknown(AtUri.rkey(uri)),
+                        "name": JsValue.toUnknown(AtUri.host(uri)),
+                        "rkey": JsValue.toUnknown(AtUri.rkey(uri)),
                       },
                     })}
                     label={l(Lingui.msgTag`Open post`)}
@@ -257,7 +254,7 @@ let \"PostSubjectPreview" = React.component((
                       {Lingui.trans(Lingui.msgTag`Open post`)}
                     </ModerationDialogUi.ButtonText>
                   </PreviewContent.OpenLink>
-                </Bindings.NativeView>
+                </NativeView>
               : React.null}
           </>
         | _ =>
@@ -277,7 +274,7 @@ let \"PostSubjectPreview" = React.component((
           </>
         }
       }}
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 

@@ -1,10 +1,10 @@
 module U = ExploreTrendingUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
-module Trend = Bindings.TrendView
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
+module Profile = ProfileModeration
+module Trend = TrendView
 module Lingui = Bindings.Lingui
 
 let useRankWidth = () => {
@@ -51,8 +51,8 @@ let \"TrendRow" = React.component((props: rowProps) => {
   let description = React.useMemo1(() =>
     switch trend.description {
     | Nullable.Value(description) if description !== "" =>
-      let rt = Bindings.RichText.makeText({text: description})
-      rt->Bindings.RichText.detectFacetsWithoutResolution
+      let rt = RichText.makeText({text: description})
+      rt->RichText.detectFacetsWithoutResolution
       Some(rt)
     | _ => None
     }
@@ -64,7 +64,7 @@ let \"TrendRow" = React.component((props: rowProps) => {
     to=trend.link
     onPress
     style={Style.Array([SearchResultsUi.borderB, Style.Object(t.atoms.border_contrast_low)])}
-    pressableComponent=Bindings.NativeControls.pressableComponent
+    pressableComponent=NativeControls.pressableComponent
   >
     {({hovered, pressed}) => <>
       <U.SubtleHover hover={hovered || pressed} native=true />
@@ -244,7 +244,7 @@ module Inner = {
             />
           </Container>
           {showLoading
-            ? Bindings.JsArray.fromLength({length: topicCount})
+            ? JsArray.fromLength({length: topicCount})
               ->Array.mapWithIndex((_, index) => <Skeleton key={Int.toString(index)} />)
               ->React.array
             : switch trending {

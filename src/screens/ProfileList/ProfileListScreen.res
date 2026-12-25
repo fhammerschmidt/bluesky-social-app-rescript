@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
 
@@ -10,7 +10,7 @@ type loadedProps = {
   route: route,
   uri: string,
   list: Graph.listView,
-  moderationOpts: Bindings.ProfileModeration.options,
+  moderationOpts: ProfileModeration.options,
   preferences: ProfileListScreenUi.preferences,
 }
 
@@ -23,14 +23,14 @@ let scrollSectionToTop = (ref: React.ref<Null.t<ProfileSectionUi.sectionRef>>) =
 let loaded = React.component(({route, uri, list, moderationOpts, preferences}: loadedProps) => {
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let {openComposer} = ProfileListScreenUi.useOpenComposer()
   let {currentAccount} = StarterPackCardUi.useSession()
   let {rkey} = route.params
   let feedSectionRef = React.useRef(Null.null)
   let aboutSectionRef = React.useRef(Null.null)
   let isCurateList = Graph.listPurpose(list) == "app.bsky.graph.defs#curatelist"
-  let isScreenFocused = Bindings.ReactNavigation.useIsFocused()
+  let isScreenFocused = ReactNavigation.useIsFocused()
   // The original optional findIndex comparison is true when labels are absent.
   let isHidden = switch Graph.listLabels(list) {
   | Nullable.Value(labels) => labels->Array.findIndex(label => label.Graph.value == "!hide") != -1
@@ -40,13 +40,13 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   | Nullable.Value(account) => account.did == list->Graph.listCreator->Graph.creatorDid
   | _ => false
   }
-  let scrollElRef: ProfileSectionUi.listRef = Bindings.Reanimated.useAnimatedNodeRef()
+  let scrollElRef: ProfileSectionUi.listRef = Reanimated.useAnimatedNodeRef()
   let addUserDialogControl = BadgeUi.useDialogControl()
   let sectionTitlesCurate = [l(Lingui.msgTag`Posts`), l(Lingui.msgTag`People`)]
   // modlist only
-  let (headerHeight, setHeaderHeight) = Bindings.ReactState.useNullFloatState(Null.null)
+  let (headerHeight, setHeaderHeight) = ReactState.useNullFloatState(Null.null)
   let moderation = React.useMemo2(
-    () => Bindings.ProfileModeration.moderateUserList(list, moderationOpts),
+    () => ProfileModeration.moderateUserList(list, moderationOpts),
     (list, moderationOpts),
   )
   ProfileListScreenUi.useSetTitle(isHidden ? l(Lingui.msgTag`List Hidden`) : list->Graph.listName)
@@ -77,8 +77,8 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
       icon={React.jsx(
         SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
         dict{
-          "size": Bindings.JsValue.toUnknown("lg"),
-          "fill": Bindings.JsValue.toUnknown(t.palette->RescriptUi.white),
+          "size": JsValue.toUnknown("lg"),
+          "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
         },
       )}
       accessibilityRole=#button
@@ -86,14 +86,14 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
       accessibilityHint=""
     />
   <ProfileListScreenUi.HiderOuter
-    modui={moderation->Bindings.ProfileModeration.ui("contentView")} allowOverride=isOwner
+    modui={moderation->ProfileModeration.ui("contentView")} allowOverride=isOwner
   >
     <LiveViewerUi.Hider.Mask>
       <ListHiddenScreen list preferences />
     </LiveViewerUi.Hider.Mask>
     <LiveViewerUi.Hider.Content>
       {isCurateList
-        ? <Bindings.NativeView style={Style.Array([ProfileListScreenUi.utilScreenOuter])}>
+        ? <NativeView style={Style.Array([ProfileListScreenUi.utilScreenOuter])}>
             {React.jsxs(
               ProfileListScreenUi.pager,
               {
@@ -124,8 +124,8 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
               },
             )}
             {renderFab()}
-          </Bindings.NativeView>
-        : <Bindings.NativeView style={Style.Array([ProfileListScreenUi.utilScreenOuter])}>
+          </NativeView>
+        : <NativeView style={Style.Array([ProfileListScreenUi.utilScreenOuter])}>
             <ProfileListScreenUi.Center
               onLayout={evt => setHeaderHeight(Null.make(evt.nativeEvent.layout.height))}
               style={Style.Array([
@@ -146,10 +146,10 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
                 onPressAddUser={addUserDialogControl->ConvoUi.openControl}
                 headerHeight={ProfileListScreenUi.isWeb ? 0. : height}
               />
-            | Null => Bindings.ReactElements.falseNode
+            | Null => ReactElements.falseNode
             }}
             {renderFab()}
-          </Bindings.NativeView>}
+          </NativeView>}
       <ListAddRemoveUsersDialog control=addUserDialogControl list onChange=onChangeMembers />
     </LiveViewerUi.Hider.Content>
   </ProfileListScreenUi.HiderOuter>
@@ -183,7 +183,7 @@ let inner = React.component(({route}: props) => {
     resolvedUri->Nullable.toOption->Option.map(value => value.ProfileListUi.uri),
   )
   let moderationOpts = PostUi.useModerationOpts()
-  if Bindings.JsValue.isTruthy(resolveError) {
+  if JsValue.isTruthy(resolveError) {
     errorView(
       React.string(
         l(
@@ -193,7 +193,7 @@ let inner = React.component(({route}: props) => {
         ),
       ),
     )
-  } else if Bindings.JsValue.isTruthy(listError) {
+  } else if JsValue.isTruthy(listError) {
     switch listError {
     | Nullable.Value(error) => errorView(React.string(ProfileListScreenUi.cleanError(error)))
     | _ => React.null

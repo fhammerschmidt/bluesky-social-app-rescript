@@ -1,8 +1,6 @@
 module Request = RequestUi
 module Menu = ConvoUi
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Actions = DmMessageActionUi
 module ButtonText = BadgeUi.ButtonText
 

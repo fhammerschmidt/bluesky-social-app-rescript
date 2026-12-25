@@ -1,9 +1,9 @@
 module U = ExploreRecommendationsUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module V = JsValue
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
 
 type page = {actors: array<Profile.view>}
@@ -72,8 +72,8 @@ let \"SuggestedAccountsTabBar" = React.component((props: tabProps) => {
   let sorted =
     interestsDisplayNames
     ->Dict.keysToArray
-    ->Bindings.JsArray.sort(U.boostPopular(Interests.popularInterests))
-    ->Bindings.JsArray.sort(U.boostInterests(personalizedInterests))
+    ->JsArray.sort(U.boostPopular(Interests.popularInterests))
+    ->JsArray.sort(U.boostInterests(personalizedInterests))
   let hideDefaultTab = hideDefaultTab->Option.getOr(false)
   <U.InterestTabs
     interests={hideDefaultTab ? sorted : ["all"]->Array.concat(sorted)}

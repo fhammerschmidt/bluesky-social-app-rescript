@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
 
@@ -13,11 +13,11 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
   let isModList = purpose == "app.bsky.graph.defs#modlist"
   let viewer = list->Graph.listViewer
   let isBlocking = switch viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.blocked)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.blocked)
   | _ => false
   }
   let isMuting = switch viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.muted)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.muted)
   | _ => false
   }
   let haptics = ProfileListMenuUi.useHaptics()
@@ -33,7 +33,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
   } = ProfileListMenuUi.useUpdateSavedFeedsMutation()
   let isPending = isAddSavedFeedPending || isUpdatingSavedFeeds
   let uri = Graph.listUri(list)
-  let config = Bindings.JsValue.isTruthy(preferences)
+  let config = JsValue.isTruthy(preferences)
     ? preferences
       ->ProfileListMenuUi.savedFeeds
       ->Option.flatMap(feeds =>
@@ -90,8 +90,8 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
 
   let descriptionRT = React.useMemo1(() =>
     switch Graph.listDescription(list) {
-    | Nullable.Value(text) if Bindings.JsValue.isTruthy(text) =>
-      Some(Bindings.RichText.make({text, facets: list->ProfileListMenuUi.descriptionFacets}))
+    | Nullable.Value(text) if JsValue.isTruthy(text) =>
+      Some(RichText.make({text, facets: list->ProfileListMenuUi.descriptionFacets}))
     | _ => None
     }
   , [list])
@@ -103,9 +103,9 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
   <>
     <ProfileSubpageHeader
       href={ProfileListMenuUi.makeListLink(
-        Bindings.JsValue.isTruthy(creator.handle)
+        JsValue.isTruthy(creator.handle)
           ? creator.handle
-          : Bindings.JsValue.isTruthy(creator.did)
+          : JsValue.isTruthy(creator.did)
           ? creator.did
           : "",
         rkey,
@@ -133,7 +133,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
                   ? ProfileEditFormUi.loaderIcon
                   : SvgIconPin.\"Pin_Stroke2_Corner0_Rounded"}
               />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
           <ProfileListSectionUi.ButtonText>
             {isPinned
               ? Lingui.trans(Lingui.msgTag`Unpin`)
@@ -153,7 +153,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
           >
             {isBlockPending
               ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
             <ProfileListSectionUi.ButtonText>
               {Lingui.trans(Lingui.msgTag`Unblock`)}
             </ProfileListSectionUi.ButtonText>
@@ -170,7 +170,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
           >
             {isMutePending
               ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
             <ProfileListSectionUi.ButtonText>
               {Lingui.trans(Lingui.msgTag`Unmute`)}
             </ProfileListSectionUi.ButtonText>
@@ -185,11 +185,11 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
     </ProfileSubpageHeader>
     {switch descriptionRT {
     | Some(value) =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.pxLg, RescriptUi.ptSm, RescriptUi.pbSm, RescriptUi.gapMd])}
       >
         <ProfileListMenuUi.RichText value style={Style.Array([RescriptUi.textMd])} />
-      </Bindings.NativeView>
+      </NativeView>
     | None => React.null
     }}
   </>

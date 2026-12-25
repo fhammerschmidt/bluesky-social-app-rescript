@@ -1,5 +1,5 @@
-module SafeAreaView = Bindings.NativeSafeArea.Edged
-module AnimationConfig = Bindings.Reanimated.LayoutConfig
+module SafeAreaView = NativeSafeArea.Edged
+module AnimationConfig = Reanimated.LayoutConfig
 
 type props = {flowState: ContactsFlowState.state, flowDispatch: ContactsFlowState.action => unit}
 
@@ -8,7 +8,7 @@ let \"StepFindContacts" = React.component((props: props) => {
   let {dispatch} = State.useOnboardingInternalState()
   let ax = PostUi.useAnalytics()
   Once.useCallOnce(Some(() => PostUi.metric(ax, "onboarding:contacts:begin", dict{})))(None)
-  let (transitionDirection, setTransitionDirection) = Bindings.ReactState.useVariantState(#Forward)
+  let (transitionDirection, setTransitionDirection) = ReactState.useVariantState(#Forward)
   let isFinalStep = ContactsFlowState.step(flowState) === "4: view matches"
   let onSkip = React.useCallback3(() => {
     if !isFinalStep {
@@ -21,7 +21,7 @@ let \"StepFindContacts" = React.component((props: props) => {
     if canGoBack {
       setTransitionDirection(#Backward)
       flowDispatch(ContactsFlowState.Back({}))
-      Bindings.Timer.setTimeoutDefault(() => setTransitionDirection(#Forward))->ignore
+      Timer.setTimeoutDefault(() => setTransitionDirection(#Forward))->ignore
     } else {
       dispatch(State.Prev({}))
     }

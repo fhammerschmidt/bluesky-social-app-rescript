@@ -180,7 +180,7 @@ let reducer = (state: state, action: action) => {
 type context = {state: state, dispatch: action => unit}
 let context = React.createContext((Null.null: Null.t<context>))
 let \"Context" = context
-context->Bindings.ReactState.setContextDisplayName("OnboardingContext")
+context->ReactState.setContextDisplayName("OnboardingContext")
 
 type internalState = {state: state, dispatch: action => unit}
 

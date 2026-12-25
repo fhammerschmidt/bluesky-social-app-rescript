@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module S = DmRequestListUi
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 type props = {convo: S.outgoing}
 
 let \"OutgoingRequestListItem" = ({convo: convoView}: props) => {

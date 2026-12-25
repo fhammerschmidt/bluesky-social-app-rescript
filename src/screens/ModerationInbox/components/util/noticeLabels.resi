@@ -1,9 +1,9 @@
 type result = {
-  header: Bindings.Lingui.descriptor,
-  blockHeader: Bindings.Lingui.descriptor,
+  header: Lingui.descriptor,
+  blockHeader: Lingui.descriptor,
   date: Nullable.t<string>,
   appealResolved: bool,
-  appealSummary: Bindings.Lingui.descriptor,
+  appealSummary: Lingui.descriptor,
 }
 
 let getNoticeLabels: InboxModerationTypes.detail => result

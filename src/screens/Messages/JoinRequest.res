@@ -1,11 +1,9 @@
 module Landing = JoinRequestUi
 module Invite = ChatInviteUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 module Lex = LexiconBindings
 
 let getBackgroundImage = (themeName, gtMobile) =>

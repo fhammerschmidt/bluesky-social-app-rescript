@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module NativeInput = Bindings.NativeTextInput
+module Style = NativeStyle
+module Profile = ProfileModeration
+module NativeInput = NativeTextInput
 module Sift = Bindings.Sift
 module Item = AutocompleteItemTypes
 
-type inputRef = Bindings.ReactRef.t<NativeInput.target>
+type inputRef = ReactRef.t<NativeInput.target>
 
 // Keep the public open TextField props, including unrecognized enumerable keys.
 // Read only the keys this wrapper actually owns; the rest is forwarded unchanged.
@@ -18,10 +18,10 @@ external onSelectProfile: props => option<(Profile.view, int) => unit> = "onSele
 @get external value: props => option<string> = "value"
 
 @get @return(nullable)
-external onFocus: props => option<Bindings.NativeEvents.focusEvent => unit> = "onFocus"
+external onFocus: props => option<NativeEvents.focusEvent => unit> = "onFocus"
 
 @get @return(nullable)
-external onBlur: props => option<Bindings.NativeEvents.focusEvent => unit> = "onBlur"
+external onBlur: props => option<NativeEvents.focusEvent => unit> = "onBlur"
 
 @get @return(nullable) external onChangeText: props => option<string => unit> = "onChangeText"
 @get external inputRef: props => inputRef = "ref"

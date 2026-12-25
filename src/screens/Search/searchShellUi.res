@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module Input = Bindings.NativeTextInput
+module Style = NativeStyle
+module Profile = ProfileModeration
+module Input = NativeTextInput
 module Ui = RescriptUi
 
 type account = {did: string}
@@ -29,8 +29,7 @@ type toastOptions = {@as("type") kind: [#success | #error]}
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 @module("#/alf")
-external nativeAnimation: Bindings.Reanimated.builder => option<Bindings.Reanimated.builder> =
-  "native"
+external nativeAnimation: Reanimated.builder => option<Reanimated.builder> = "native"
 
 @module("#/alf") @scope(("tokens", "space")) external xsSpace: float = "xs"
 @module("#/alf") @scope("atoms") external hidden: Style.t = "hidden"

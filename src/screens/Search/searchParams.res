@@ -1,4 +1,4 @@
-module V = Bindings.JsValue
+module V = JsValue
 
 type filterKey = [
   | #author
@@ -45,7 +45,7 @@ let \"FILTER_PARAM_KEYS": array<filterKey> = [
   #from,
 ]
 
-type routeValue = Bindings.JsPromise.reason
+type routeValue = JsPromise.reason
 
 @get_index external readValue: (unknown, string) => routeValue = ""
 @get_index external readFilter: (filters, filterKey) => Nullable.t<string> = ""
@@ -56,7 +56,7 @@ let readSearchFilters = routeParams => {
   | Nullable.Value(params) if V.isTruthy(params) =>
     \"FILTER_PARAM_KEYS"->Array.forEach(key =>
       switch readValue(params, key :> string) {
-      | Bindings.JsPromise.String(value) if value != "" && value != "undefined" =>
+      | JsPromise.String(value) if value != "" && value != "undefined" =>
         filters->Dict.set(key :> string, value)
       | _ => ()
       }
@@ -77,7 +77,7 @@ let serializeHistoryEntry = (q, filters) =>
   if !hasActiveFilters(filters) {
     q
   } else {
-    Bindings.JsObject.stringify(V.toUnknown({q, filters}))
+    JsObject.stringify(V.toUnknown({q, filters}))
   }
 
 @val @scope("JSON") external parseHistory: string => routeValue = "parse"
@@ -85,9 +85,9 @@ let serializeHistoryEntry = (q, filters) =>
 let parseHistoryEntry = stored =>
   try {
     switch parseHistory(stored) {
-    | Bindings.JsPromise.Object(obj) =>
+    | JsPromise.Object(obj) =>
       switch readValue(V.toUnknown(obj), "q") {
-      | Bindings.JsPromise.String(q) => {
+      | JsPromise.String(q) => {
           q,
           filters: readSearchFilters(
             Nullable.make(V.toUnknown(readValue(V.toUnknown(obj), "filters"))),

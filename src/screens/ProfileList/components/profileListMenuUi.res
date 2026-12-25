@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type mutation<'a> = {mutateAsync: 'a => promise<unknown>, isPending: bool}
 

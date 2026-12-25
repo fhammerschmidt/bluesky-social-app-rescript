@@ -14,15 +14,15 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
   let {translate: l} = Lingui.useLingui()
   let {hasSession} = StarterPackHeaderUi.useSession()
   let {openComposer} = ProfileListScreenUi.useOpenComposer()
-  let isScreenFocused = Bindings.ReactNavigation.useIsFocused()
+  let isScreenFocused = ReactNavigation.useIsFocused()
   let t = RescriptUi.useTheme()
   ProfileListScreenUi.useSetTitle(FeedSourceInfo.displayName(feedInfo))
   let feed = "feedgen|" ++ FeedSourceInfo.uri(feedInfo)
-  let (hasNew, setHasNew) = Bindings.ReactState.useBoolState(false)
-  let (isScrolledDown, setIsScrolledDown) = Bindings.ReactState.useBoolState(false)
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let (hasNew, setHasNew) = ReactState.useBoolState(false)
+  let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
+  let queryClient = ReactQuery.useQueryClient()
   let feedFeedback = CustomFeedUi.useFeedFeedback(feedInfo, hasSession, #feed)
-  let scrollElRef: ProfileSectionUi.listRef = Bindings.Reanimated.useAnimatedNodeRef()
+  let scrollElRef: ProfileSectionUi.listRef = Reanimated.useAnimatedNodeRef()
   let onScrollToTop = React.useCallback4(() => {
     switch scrollElRef.current {
     | Nullable.Value(list) =>
@@ -76,7 +76,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
       ? <ProfileSectionUi.LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Load new posts`)} showIndicator=hasNew
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {hasSession
       ? <ProfileListScreenUi.Fab
           testID="composeFAB"
@@ -84,15 +84,15 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(t.palette->RescriptUi.white),
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
             },
           )}
           accessibilityRole=#button
           accessibilityLabel={l(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </>
 })
 
@@ -103,7 +103,7 @@ let intermediate = React.component(({feedUri, feedParams}: intermediateProps) =>
   let {data: info} = FeedSourceInfo.useFeedSourceInfoQuery({uri: feedUri})
   switch (preferences, info) {
   | (Nullable.Value(preferences), Nullable.Value(feedInfo))
-    if Bindings.JsValue.isTruthy(preferences) && Bindings.JsValue.isTruthy(feedInfo) =>
+    if JsValue.isTruthy(preferences) && JsValue.isTruthy(feedInfo) =>
     React.jsx(\"CustomFeedScreenInner", {preferences, feedInfo, feedParams})
   | _ =>
     <CustomFeedUi.Content>
@@ -120,7 +120,7 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
   let feedCacheKey = route.params.feedCacheKey
   // The original TS React Compiler memoizes this object by the route key.
   let feedParams: option<CustomFeedUi.feedParams> = React.useMemo1(() =>
-    if Bindings.JsValue.isTruthy(feedCacheKey) {
+    if JsValue.isTruthy(feedCacheKey) {
       Some({CustomFeedUi.feedCacheKey: feedCacheKey})
     } else {
       None
@@ -137,11 +137,11 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
     (rkey, handleOrDid),
   )
   let query = ResolveUri.useResolveUriQuery(Nullable.make(uri))
-  let error = Bindings.ReactQuery.observedError(query)
-  let resolvedUri = Bindings.ReactQuery.observedDataNullable(query)
-  let refetch = Bindings.ReactQuery.observedRefetch(query)
-  let isRefetching = Bindings.ReactQuery.isRefetchingObserved(query)
-  if Bindings.JsValue.isTruthy(error) && !isRefetching {
+  let error = ReactQuery.observedError(query)
+  let resolvedUri = ReactQuery.observedDataNullable(query)
+  let refetch = ReactQuery.observedRefetch(query)
+  let isRefetching = ReactQuery.isRefetchingObserved(query)
+  if JsValue.isTruthy(error) && !isRefetching {
     <LayoutHeaderUi.Screen testID="customFeedScreenError">
       <CustomFeedUi.ErrorScreen
         showHeader=true
@@ -152,7 +152,7 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
     </LayoutHeaderUi.Screen>
   } else {
     switch resolvedUri {
-    | Nullable.Value(resolvedUri) if Bindings.JsValue.isTruthy(resolvedUri) =>
+    | Nullable.Value(resolvedUri) if JsValue.isTruthy(resolvedUri) =>
       <LayoutHeaderUi.Screen testID="customFeedScreen">
         {React.jsx(
           intermediate,

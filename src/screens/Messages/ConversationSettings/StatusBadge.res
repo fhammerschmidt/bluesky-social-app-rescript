@@ -1,7 +1,7 @@
 module U = ConversationSettingsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module JsValue = Bindings.JsValue
 type props = {label: string, style?: Style.t, pressableProps?: dict<unknown>}
 
@@ -29,7 +29,7 @@ let \"StatusBadge" = ({label, ?style, ?pressableProps}: props) => {
   switch pressableProps {
   | Some(pressableProps) =>
     React.jsx(
-      Bindings.NativePressable.raw,
+      NativePressable.raw,
       dict{
         "style": JsValue.toUnknown(badgeStyle),
         ...pressableProps,

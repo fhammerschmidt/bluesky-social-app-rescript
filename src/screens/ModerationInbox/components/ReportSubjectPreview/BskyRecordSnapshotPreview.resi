@@ -2,7 +2,7 @@ type props = {
   report: BskyRecordSnapshot.report,
   uri: RescriptAtproto.AtUri.t,
   subjectLabel: string,
-  liveLabels: Nullable.t<array<Bindings.SdkModeration.label>>,
+  liveLabels: Nullable.t<array<SdkModeration.label>>,
   liveCid?: string,
 }
 

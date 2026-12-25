@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type listRef = React.ref<Nullable.t<AddMembersFlowUi.listMethods>>
 type sectionRef = {scrollToTop: unit => unit}
@@ -17,13 +17,11 @@ external findListNativeTag: AddMembersFlowUi.listMethods => Null.t<float> = "fin
 @module("#/alf") @scope(("tokens", "borderRadius")) external radiusMd: float = "md"
 
 @module("#/state/queries/post-feed")
-external feedKey: string => Bindings.ReactQuery.queryKey = "RQKEY"
+external feedKey: string => ReactQuery.queryKey = "RQKEY"
 
 @module("#/state/queries/util")
-external truncateAndInvalidate: (
-  Bindings.ReactQuery.client,
-  Bindings.ReactQuery.queryKey,
-) => promise<unit> = "truncateAndInvalidate"
+external truncateAndInvalidate: (ReactQuery.client, ReactQuery.queryKey) => promise<unit> =
+  "truncateAndInvalidate"
 
 let scrollToTop = (scrollElRef: listRef, headerHeight) =>
   switch scrollElRef.current {
@@ -49,7 +47,7 @@ let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter
 // Keep the full app-owned empty-state button/icon and post-feed ref objects intact.
 type emptyStateButton = EmptyStateUi.button<RescriptUi.gestureEvent => unit>
 type postFeedHandle = {refreshFeed: unit => promise<unit>}
-type postFeedRef = Bindings.ReactRef.t<postFeedHandle>
+type postFeedRef = ReactRef.t<postFeedHandle>
 
 type emptyStateProps = {
   style: Style.t,
@@ -135,5 +133,4 @@ module Divider = {
 }
 
 @get
-external labelCreatorViewer: UseLabelInfo.creator => Nullable.t<Bindings.ProfileModeration.viewer> =
-  "viewer"
+external labelCreatorViewer: UseLabelInfo.creator => Nullable.t<ProfileModeration.viewer> = "viewer"

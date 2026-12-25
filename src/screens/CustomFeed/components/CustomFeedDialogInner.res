@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
@@ -38,14 +38,14 @@ let \"DialogInner" = React.component((
     mutateAsync: unlikeFeed,
     isPending: isUnlikePending,
   } = ProfileHeaderLabelerUi.useUnlikeMutation()
-  let isLiked = Bindings.JsValue.isTruthy(likeUri)
+  let isLiked = JsValue.isTruthy(likeUri)
   let uri = FeedSourceInfo.uri(info)
   let feedRkey = React.useMemo1(
     () => RescriptAtproto.AtUri.make(uri)->RescriptAtproto.AtUri.rkey,
     [uri],
   )
   let metric = event =>
-    ax->PostUi.metric(event, dict{"feedUrl": Bindings.JsValue.toUnknown(FeedSourceInfo.uri(info))})
+    ax->PostUi.metric(event, dict{"feedUrl": JsValue.toUnknown(FeedSourceInfo.uri(info))})
   let onLikeError = reason => {
     ProfileListMenuUi.showErrorToast(
       l(
@@ -53,14 +53,11 @@ let \"DialogInner" = React.component((
       ),
       {kind: #error},
     )
-    ProfileListMenuUi.logError(
-      "Failed to toggle like",
-      {message: Bindings.JsValue.toUnknown(reason)},
-    )
+    ProfileListMenuUi.logError("Failed to toggle like", {message: JsValue.toUnknown(reason)})
   }
   let onToggleLiked = () => {
-    if isLiked && Bindings.JsValue.isTruthy(likeUri) {
-      Bindings.NativeControl.createAwaitFinallyGuardWithSuccess(
+    if isLiked && JsValue.isTruthy(likeUri) {
+      NativeControl.createAwaitFinallyGuardWithSuccess(
         () => (),
         () => {
           haptics.tap()
@@ -74,7 +71,7 @@ let \"DialogInner" = React.component((
         },
       )()->ignore
     } else {
-      Bindings.NativeControl.createAwaitFinallyGuardWithSuccess(
+      NativeControl.createAwaitFinallyGuardWithSuccess(
         () => (),
         () => {
           haptics.tap()
@@ -93,7 +90,7 @@ let \"DialogInner" = React.component((
     haptics.tap()
     metric("feed:share")
     switch onOpenShareSheet {
-    | Some(openShareSheet) if Bindings.JsValue.isTruthy(openShareSheet) =>
+    | Some(openShareSheet) if JsValue.isTruthy(openShareSheet) =>
       BadgeUi.closeThen(control, openShareSheet)
     | _ => InviteLinkUi.shareUrl(UrlHelpers.toShareUrl(CustomFeedDialogUi.route(info).href))->ignore
     }
@@ -102,12 +99,10 @@ let \"DialogInner" = React.component((
     () => BadgeUi.openDialog(reportDialogControl),
     [reportDialogControl],
   )
-  <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
-    <Bindings.NativeView
-      style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapMd])}
-    >
+  <NativeView style={Style.Array([RescriptUi.gapMd])}>
+    <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapMd])}>
       <CustomFeedDialogUi.UserAvatar kind=#algo size=48. avatar={FeedSourceInfo.avatar(info)} />
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
         <RescriptUi.Text
           style={Style.Array([RescriptUi.text2xl, RescriptUi.fontBold, RescriptUi.leadingTight])}
           numberOfLines=2.
@@ -157,7 +152,7 @@ let \"DialogInner" = React.component((
             },
           )}
         </RescriptUi.Text>
-      </Bindings.NativeView>
+      </NativeView>
       <CustomFeedDialogUi.Button
         label={l(Lingui.msgTag`Share this feed`)}
         size=#small
@@ -170,12 +165,12 @@ let \"DialogInner" = React.component((
           icon=SvgIconArrowOutOfBox.\"ArrowOutOfBoxModified_Stroke2_Corner2_Rounded" size=#lg
         />
       </CustomFeedDialogUi.Button>
-    </Bindings.NativeView>
+    </NativeView>
     <ProfileListMenuUi.RichText
       value={CustomFeedDialogUi.description(info)} style={Style.Array([RescriptUi.textMd])}
     />
     {typeof(likeCount) == #number && likeCount > 0.
-      ? <Bindings.NativeView
+      ? <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm, RescriptUi.alignCenter])}
         >
           <RescriptUi.InlineLinkText
@@ -194,12 +189,12 @@ let \"DialogInner" = React.component((
               )}`,
             )}
           </RescriptUi.InlineLinkText>
-        </Bindings.NativeView>
+        </NativeView>
       : React.null}
     {hasSession
       ? <>
           {!isTrending
-            ? <Bindings.NativeView
+            ? <NativeView
                 style={Style.Array([
                   RescriptUi.flexRow,
                   RescriptUi.gapSm,
@@ -219,8 +214,8 @@ let \"DialogInner" = React.component((
                     ? React.jsx(
                         SvgIconHeart2.\"Heart2_Filled_Stroke2_Corner0_Rounded",
                         dict{
-                          "size": Bindings.JsValue.toUnknown("sm"),
-                          "fill": Bindings.JsValue.toUnknown(AvatarReadOnlyUi.pink(t.palette)),
+                          "size": JsValue.toUnknown("sm"),
+                          "fill": JsValue.toUnknown(AvatarReadOnlyUi.pink(t.palette)),
                         },
                       )
                     : <CustomFeedDialogUi.ButtonIcon
@@ -249,11 +244,11 @@ let \"DialogInner" = React.component((
                     icon=SvgIconPin.\"Pin_Stroke2_Corner0_Rounded" position=#right
                   />
                 </CustomFeedDialogUi.Button>
-              </Bindings.NativeView>
+              </NativeView>
             : React.null}
-          <Bindings.NativeView style={Style.Array([RescriptUi.ptXs, RescriptUi.gapLg])}>
+          <NativeView style={Style.Array([RescriptUi.ptXs, RescriptUi.gapLg])}>
             <ProfileSectionUi.Divider />
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignCenter,
@@ -278,20 +273,20 @@ let \"DialogInner" = React.component((
                   icon=SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded" position=#right
                 />
               </CustomFeedDialogUi.Button>
-            </Bindings.NativeView>
+            </NativeView>
             {switch CustomFeedDialogUi.view(info) {
-            | Nullable.Value(view) if Bindings.JsValue.isTruthy(view) =>
+            | Nullable.Value(view) if JsValue.isTruthy(view) =>
               <ProfileListMenuUi.ReportDialog
                 control=reportDialogControl
                 showSuccessToast=true
                 subject={CustomFeedDialogUi.FeedReportSubject.make(view)}
               />
-            | view => Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(view))
+            | view => ReactElements.FalsyChild.make(JsValue.toUnknown(view))
             }}
-          </Bindings.NativeView>
+          </NativeView>
         </>
       : React.null}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"DialogInner"

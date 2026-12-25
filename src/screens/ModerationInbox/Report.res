@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Q = ModerationInboxQueries
 module Header = LayoutHeaderUi
 module ScreenUi = ModerationInboxScreenUi
@@ -65,14 +64,14 @@ module ReportDetails = {
       }
     }
     let note = report.reason
-    <Bindings.NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
+    <NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
       <ReportActionSummary report={summaryReport(report)} resolution />
       <ContentBlock header={l(Lingui.msgTag`What you reported`)}>
         <ReportSubjectPreview
           report={subjectPreviewReport(report)} allowReportRecordSnapshot=true
         />
         <ReportedSubjectStatus report={statusReport(report)} />
-        <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+        <NativeView style={Style.Array([RescriptUi.gap2xs])}>
           <RescriptUi.Text
             style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
           >
@@ -81,10 +80,10 @@ module ReportDetails = {
           <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textMd])}>
             {React.string(reasonLabel)}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {switch note {
-        | Some(note) if Bindings.JsValue.isTruthy(note) =>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+        | Some(note) if JsValue.isTruthy(note) =>
+          <NativeView style={Style.Array([RescriptUi.gap2xs])}>
             <RescriptUi.Text
               style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
             >
@@ -93,11 +92,11 @@ module ReportDetails = {
             <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textMd])}>
               {Lingui.trans(Lingui.msgTag`“${Lingui.Text(note)}”`)}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         | _ => React.null
         }}
       </ContentBlock>
-    </Bindings.NativeView>
+    </NativeView>
   })
 
   let make = \"ReportDetails"
@@ -113,34 +112,34 @@ let \"ModerationInboxReportDetailsScreen" = React.component(({route}: props) => 
   let moderationService = RescriptAtproto.Identifiers.isValidDid(route.params.moderationService)
     ? Some(route.params.moderationService)
     : None
-  let parsedId = Bindings.JsValue.toNumber(route.params.id)
-  let id = Bindings.JsValue.isSafeInteger(parsedId) && parsedId > 0.0 ? Some(parsedId) : None
+  let parsedId = JsValue.toNumber(route.params.id)
+  let id = JsValue.isSafeInteger(parsedId) && parsedId > 0.0 ? Some(parsedId) : None
   let reportQuery = Q.useModerationInboxReportQuery({?moderationService, ?id})
   let {data: labeler} = ScreenUi.useLabelerInfoQuery({
     did: moderationService,
     enabled: Option.isSome(id),
   })
   let serviceName = ScreenUi.serviceName(moderationService, labeler, moderationOpts, l)
-  let isLoading = !reportQuery.isError && !Bindings.JsValue.isTruthy(reportQuery.data)
-  let notFound = Q.isReportNotFound(Bindings.JsValue.toUnknown(reportQuery.error))
+  let isLoading = !reportQuery.isError && !JsValue.isTruthy(reportQuery.data)
+  let notFound = Q.isReportNotFound(JsValue.toUnknown(reportQuery.error))
   let canMarkSeen =
     hasSession &&
-    Bindings.JsValue.isTruthy(moderationService) &&
+    JsValue.isTruthy(moderationService) &&
     Option.isSome(id) &&
     !reportQuery.isError &&
-    Bindings.JsValue.isTruthy(reportQuery.data)
-  Bindings.ReactNavigation.useFocusEffect(React.useCallback2(() => {
+    JsValue.isTruthy(reportQuery.data)
+  ReactNavigation.useFocusEffect(React.useCallback2(() => {
       if canMarkSeen {
         markSeen({sections: ["reports"]})
         ()
       }
     }, (canMarkSeen, markSeen)))
-  Bindings.ReactNavigation.useFocusEffect(React.useCallback4(() => {
-      if Bindings.JsValue.isTruthy(moderationService) && Option.isSome(id) && !notFound {
+  ReactNavigation.useFocusEffect(React.useCallback4(() => {
+      if JsValue.isTruthy(moderationService) && Option.isSome(id) && !notFound {
         PostUi.metric(ax, "moderation:inbox:viewReport", dict{})
       }
     }, (ax, moderationService, id, notFound)))
-  if !Bindings.JsValue.isTruthy(moderationService) || Option.isNone(id) || notFound {
+  if !JsValue.isTruthy(moderationService) || Option.isNone(id) || notFound {
     <ScreenUi.NotFound />
   } else {
     <Header.Screen testID="moderationInboxReportDetailsScreen">
@@ -155,7 +154,7 @@ let \"ModerationInboxReportDetailsScreen" = React.component(({route}: props) => 
             >
               {serviceName
               ->Option.map(React.string)
-              ->Option.getOr(Bindings.ReactElements.undefined)}
+              ->Option.getOr(ReactElements.undefined)}
             </RescriptUi.Text>
           </Header.SubtitleText>
         </Header.Content>
@@ -168,16 +167,16 @@ let \"ModerationInboxReportDetailsScreen" = React.component(({route}: props) => 
       >
         {if reportQuery.isError {
           <ListMembersUi.ErrorMessage
-            message={ScreenUi.cleanError(Bindings.JsValue.toUnknown(reportQuery.error))}
+            message={ScreenUi.cleanError(JsValue.toUnknown(reportQuery.error))}
             onPressTryAgain={Some(() => reportQuery.refetch()->ignore)}
           />
         } else {
           switch reportQuery.data {
           | Nullable.Value(data) => <ReportDetails data />
           | _ =>
-            <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.p5xl])}>
+            <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.p5xl])}>
               <SettingsActivityUi.Loader size=#xl />
-            </Bindings.NativeView>
+            </NativeView>
           }
         }}
       </ScreenUi.Content>

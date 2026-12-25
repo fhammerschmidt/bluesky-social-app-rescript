@@ -1,10 +1,8 @@
 module Request = RequestUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 
 type props = {convoState: Util.convoState}
 type inviterProps = {profile: Profile.view, moderationOpts: Profile.options}

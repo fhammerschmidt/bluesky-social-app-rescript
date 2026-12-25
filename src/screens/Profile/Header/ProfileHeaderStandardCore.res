@@ -1,10 +1,10 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
   profile: Profile.view,
-  descriptionRT: Null.t<Bindings.RichText.t>,
+  descriptionRT: Null.t<RichText.t>,
   moderationOpts: Profile.options,
   hideBackButton?: bool,
   isPlaceholderProfile?: bool,
@@ -21,9 +21,9 @@ type buttonsProps = {
 let isBlocked = profile =>
   switch profile->Profile.viewer {
   | Nullable.Value(viewer) =>
-    Bindings.JsValue.isTruthy(viewer->Profile.blocking) ||
-    Bindings.JsValue.isTruthy(viewer->Profile.blockedBy) ||
-    Bindings.JsValue.isTruthy(viewer->Profile.blockingByList)
+    JsValue.isTruthy(viewer->Profile.blocking) ||
+    JsValue.isTruthy(viewer->Profile.blockedBy) ||
+    JsValue.isTruthy(viewer->Profile.blockingByList)
   | _ => false
   }
 
@@ -49,11 +49,8 @@ let useProfileHeaderCore = (
   )
   let (_, queueUnblock) = ProfileHeaderActionsUi.useProfileBlockMutationQueue(profile)
   let unblockPromptControl = DraftUi.usePromptControl()
-  let (showSuggestedFollows, setShowSuggestedFollows) = Bindings.ReactState.useBoolState(false)
-  let (
-    hasSeenAllSuggestedFollows,
-    setHasSeenAllSuggestedFollows,
-  ) = Bindings.ReactState.useBoolState(false)
+  let (showSuggestedFollows, setShowSuggestedFollows) = ReactState.useBoolState(false)
+  let (hasSeenAllSuggestedFollows, setHasSeenAllSuggestedFollows) = ReactState.useBoolState(false)
   let isBlockedUser = isBlocked(profile)
   let onRequestHide = () => {
     setHasSeenAllSuggestedFollows(true)
@@ -69,7 +66,7 @@ let useProfileHeaderCore = (
       hideBackButton={hideBackButton->Option.getOr(false)}
       isPlaceholderProfile=?isPlaceholderProfile
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.pxLg,
           RescriptUi.ptMd,
@@ -78,9 +75,9 @@ let useProfileHeaderCore = (
         ])}
         pointerEvents
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
-            Style.Object(dict{"paddingLeft": Bindings.JsValue.toUnknown(90)}),
+            Style.Object(dict{"paddingLeft": JsValue.toUnknown(90)}),
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
             RescriptUi.justifyEnd,
@@ -100,8 +97,8 @@ let useProfileHeaderCore = (
               onUnfollow: () => setShowSuggestedFollows(false),
             },
           )}
-        </Bindings.NativeView>
-        <Bindings.NativeView
+        </NativeView>
+        <NativeView
           style={Style.Array([
             RescriptUi.flexCol,
             RescriptUi.gapXs,
@@ -111,13 +108,13 @@ let useProfileHeaderCore = (
         >
           <DisplayName profile moderation />
           <Handle profile moderation />
-        </Bindings.NativeView>
-        {!Bindings.JsValue.isTruthy(isPlaceholderProfile) && !isBlockedUser
-          ? <Bindings.NativeView style={RescriptUi.gapMd}>
+        </NativeView>
+        {!JsValue.isTruthy(isPlaceholderProfile) && !isBlockedUser
+          ? <NativeView style={RescriptUi.gapMd}>
               <ProfileHeaderMetrics profile />
               {switch descriptionRT {
               | Null.Value(value) if !(moderation->Profile.ui("profileView")->Profile.blur) =>
-                <Bindings.NativeView pointerEvents=#auto>
+                <NativeView pointerEvents=#auto>
                   <ProfileHeaderActionsUi.Description
                     testID="profileHeaderDescription"
                     style={Style.Array([RescriptUi.textMd])}
@@ -128,19 +125,17 @@ let useProfileHeaderCore = (
                     authorHandle={profile->Profile.handle}
                     shouldProxyLinks=true
                   />
-                </Bindings.NativeView>
-              | _ => Bindings.ReactElements.undefined
+                </NativeView>
+              | _ => ReactElements.undefined
               }}
               {
-                let hidden = Bindings.JsValue.isTruthy(
-                  moderation->Profile.ui("profileView")->Profile.blur,
-                )
+                let hidden = JsValue.isTruthy(moderation->Profile.ui("profileView")->Profile.blur)
                 let germButton = ProfileHeaderActionsUi.germButton(profile, viewerDid)
                 <ProfileLinks profile hidden germButton=?germButton />
               }
               {!isMe &&
               !isBlockedUser &&
-              Bindings.JsValue.isTruthy(
+              JsValue.isTruthy(
                 KnownFollowers.shouldShowKnownFollowers(
                   switch profile->Profile.viewer {
                   | Nullable.Value(viewer) => viewer->Profile.knownFollowers
@@ -148,7 +143,7 @@ let useProfileHeaderCore = (
                   },
                 ),
               )
-                ? <Bindings.NativeView
+                ? <NativeView
                     style={Style.Array([
                       RescriptUi.flexRow,
                       RescriptUi.alignCenter,
@@ -156,12 +151,12 @@ let useProfileHeaderCore = (
                     ])}
                   >
                     <KnownFollowers profile moderationOpts />
-                  </Bindings.NativeView>
-                : Bindings.ReactElements.falseNode}
-            </Bindings.NativeView>
-          : Bindings.ReactElements.falseNode}
+                  </NativeView>
+                : ReactElements.falseNode}
+            </NativeView>
+          : ReactElements.falseNode}
         <ProfileHeaderActionsUi.DebugFieldDisplay subject=profile />
-      </Bindings.NativeView>
+      </NativeView>
       <DraftUi.Prompt.Basic
         control=unblockPromptControl
         title={l(Lingui.msgTag`Unblock Account?`)}
@@ -170,7 +165,7 @@ let useProfileHeaderCore = (
         )}
         onConfirm={() => unblockAccount(queueUnblock, l)->ignore}
         confirmButtonCta={switch profile->Profile.viewer {
-        | Nullable.Value(viewer) if Bindings.JsValue.isTruthy(viewer->Profile.blocking) =>
+        | Nullable.Value(viewer) if JsValue.isTruthy(viewer->Profile.blocking) =>
           l(Lingui.msgTag`Unblock`)
         | _ => l(Lingui.msgTag`Block`)
         }}

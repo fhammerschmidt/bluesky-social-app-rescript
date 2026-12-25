@@ -1,5 +1,4 @@
 module Types = InboxModerationTypes
-module Lingui = Bindings.Lingui
 type props = {item: Types.actionedSubject, unread: bool}
 
 let \"YourAccountRow" = React.component(({item, unread}: props) => {
@@ -23,14 +22,14 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
   }
   let newerAction = switch (appeal, action) {
   | (Some(appeal), Some(action))
-    if appeal.state == "resolved" && Bindings.JsValue.isTruthy(appeal.resolvedAt) =>
-    Bindings.JsDate.parse(action.createdAt) >
-    Bindings.JsDate.parse(appeal.resolvedAt->Nullable.toOption->Option.getOr(""))
+    if appeal.state == "resolved" && JsValue.isTruthy(appeal.resolvedAt) =>
+    JsDate.parse(action.createdAt) >
+    JsDate.parse(appeal.resolvedAt->Nullable.toOption->Option.getOr(""))
   | _ => false
   }
   let resolvedAppeal = switch appeal {
   | Some(appeal) =>
-    appeal.state == "resolved" && Bindings.JsValue.isTruthy(appeal.resolvedAt) && !newerAction
+    appeal.state == "resolved" && JsValue.isTruthy(appeal.resolvedAt) && !newerAction
   | None => false
   }
   let outcome = appeal->Option.flatMap(appeal => appeal.outcome)
@@ -38,17 +37,17 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
     resolvedAppeal &&
     outcome === Some("approved") &&
     appeal->Option.flatMap(appeal => appeal.resolutionAction) === Some("takedownReversed") && (
-      isAccount ? !Bindings.JsValue.isTruthy(status) : item.enforcement.state != "removed"
+      isAccount ? !JsValue.isTruthy(status) : item.enforcement.state != "removed"
     )
   let unchangedSuspension =
     isAccount &&
-    Bindings.JsValue.isTruthy(status) &&
+    JsValue.isTruthy(status) &&
     resolvedAppeal &&
     outcome === Some("denied") &&
     appeal->Option.flatMap(appeal => appeal.appealedAction) === Some("takedown")
   let fallbackToAppeal =
     resolvedAppeal &&
-    !Bindings.JsValue.isTruthy(status) &&
+    !JsValue.isTruthy(status) &&
     item.enforcement.state != "removed" &&
     switch action {
     | None => true
@@ -88,12 +87,12 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
   }
   let subject = if (
     Types.hasDid(item.subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(item.subject), "did")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(item.subject), "did")) == #string
   ) {
     Some(Types.did(item.subject))
   } else if (
     Types.hasUri(item.subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(item.subject), "uri")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(item.subject), "uri")) == #string
   ) {
     Some(Types.uri(item.subject))
   } else {
@@ -118,10 +117,9 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
     }
   }
   switch (subject, rowTitle) {
-  | (Some(subject), Some(rowTitle))
-    if Bindings.JsValue.isTruthy(subject) && Bindings.JsValue.isTruthy(rowTitle) =>
+  | (Some(subject), Some(rowTitle)) if JsValue.isTruthy(subject) && JsValue.isTruthy(rowTitle) =>
     let useAppealDate = restored || unchangedSuspension || fallbackToAppeal
-    let dateEnd = if Bindings.JsValue.isTruthy(status) || useAppealDate {
+    let dateEnd = if JsValue.isTruthy(status) || useAppealDate {
       None
     } else {
       action->Option.flatMap(action =>
@@ -136,13 +134,12 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
     } else {
       switch appealStatus {
       | Some(_) => appealStatus
-      | None =>
-        Bindings.JsValue.isTruthy(status) ? None : labels->Option.flatMap(labels => labels.summary)
+      | None => JsValue.isTruthy(status) ? None : labels->Option.flatMap(labels => labels.summary)
       }
     }
     let date = if useAppealDate {
       appeal->Option.flatMap(appeal => appeal.resolvedAt->Nullable.toOption)->Option.getOr("")
-    } else if Bindings.JsValue.isTruthy(status) {
+    } else if JsValue.isTruthy(status) {
       item.updatedAt
     } else {
       switch action->Option.flatMap(action => Types.nullableCreatedAt(action)->Nullable.toOption) {
@@ -154,15 +151,15 @@ let \"YourAccountRow" = React.component(({item, unread}: props) => {
       subject=rowTitle
       action=?summary
       date={Date.fromString(date)}
-      dateEnd=?{dateEnd->Option.filter(Bindings.JsValue.isTruthy)->Option.map(Date.fromString)}
-      dateLabel=?{Bindings.JsValue.isTruthy(status) && !useAppealDate
+      dateEnd=?{dateEnd->Option.filter(JsValue.isTruthy)->Option.map(Date.fromString)}
+      dateLabel=?{JsValue.isTruthy(status) && !useAppealDate
         ? Some(l(Lingui.msgTag`Updated`))
         : None}
       to={PreviewContent.Route({
         screen: "ModerationInboxNoticeDetails",
         params: dict{
-          "moderationService": Bindings.JsValue.toUnknown(item.src),
-          "subject": Bindings.JsValue.toUnknown(subject),
+          "moderationService": JsValue.toUnknown(item.src),
+          "subject": JsValue.toUnknown(subject),
         },
       })}
       unread

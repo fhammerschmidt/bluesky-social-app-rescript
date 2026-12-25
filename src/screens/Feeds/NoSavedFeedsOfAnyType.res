@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 type props = {onAddRecommendedFeeds?: unit => unit}
 
@@ -13,7 +13,7 @@ let \"NoSavedFeedsOfAnyType" = React.component(({?onAddRecommendedFeeds}: props)
       FeedDefaultsUi.recommended->Array.map(FeedDefaultsUi.SavedRecord.withId),
     )
   }
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.flexWrap,
@@ -26,7 +26,7 @@ let \"NoSavedFeedsOfAnyType" = React.component(({?onAddRecommendedFeeds}: props)
       style={Style.Array([
         RescriptUi.leadingSnug,
         Style.Object(t.atoms.text_contrast_medium),
-        Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(310)}),
+        Style.Object(dict{"maxWidth": JsValue.toUnknown(310)}),
       ])}
     >
       {Lingui.trans(
@@ -43,7 +43,7 @@ let \"NoSavedFeedsOfAnyType" = React.component(({?onAddRecommendedFeeds}: props)
       <InterestTabsUi.ButtonIcon icon=SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded" />
       <BadgeUi.ButtonText>{React.string(l(Lingui.msgTag`Use recommended`))}</BadgeUi.ButtonText>
     </FeedDefaultsUi.Button>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"NoSavedFeedsOfAnyType"

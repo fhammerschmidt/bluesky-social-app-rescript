@@ -1,12 +1,11 @@
 module U = ValuePropositionPagerShared
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-module Pager = Bindings.NativePager
-module Image = Bindings.ExpoImage.AccessibleAsset
-module Avatar = Bindings.ExpoImage.AccessibleString
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
+module Pager = NativePager
+module Image = ExpoImage.AccessibleAsset
+module Avatar = ExpoImage.AccessibleString
 
 type props = U.props
 
@@ -49,7 +48,7 @@ module Page = {
 
 let \"ValuePropositionPager" = React.component(({step, setStep, ?avatarUri}: props) => {
   let t = Ui.useTheme()
-  let (activePage, setActivePage) = Bindings.ReactState.useIntState(step)
+  let (activePage, setActivePage) = ReactState.useIntState(step)
   let pagerRef = React.useRef(Null.null)
   if step != activePage {
     setActivePage(step)

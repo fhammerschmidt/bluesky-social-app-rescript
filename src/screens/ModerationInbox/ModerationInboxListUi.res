@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Q = ModerationInboxQueries
 type routeParams = {status?: string, tab: Nullable.t<string>}
 type route = {params: Nullable.t<routeParams>}
@@ -95,7 +95,7 @@ module EmptyState = {
   @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
 }
 
-type logError = {error: Bindings.JsPromise.reason}
+type logError = {error: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 @get external actionId: InboxModerationTypes.action => Nullable.t<float> = "id"
 @get external reportCount: Q.unreadCounts => Nullable.t<float> = "reports"

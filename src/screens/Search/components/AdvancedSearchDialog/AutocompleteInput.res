@@ -1,9 +1,6 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Sift = Bindings.Sift
-module Browser = Bindings.BrowserMedia
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Browser = BrowserMedia
+module View = NativeView
 module Ui = RescriptUi
 module Field = AdvancedSearchFieldUi
 module Auto = AdvancedSearchAutocompleteUi
@@ -17,8 +14,8 @@ let renderItem = props => React.jsx(Auto.itemProfile, dict{...props})
 let \"AutocompleteInput" = React.component((props: props) => {
   let t = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let (focused, setFocused) = Bindings.ReactState.useBoolState(false)
-  let (dismissedByScroll, setDismissedByScroll) = Bindings.ReactState.useBoolState(false)
+  let (focused, setFocused) = ReactState.useBoolState(false)
+  let (dismissedByScroll, setDismissedByScroll) = ReactState.useBoolState(false)
   let sift = Sift.useSift({
     offset: Auto.pXs->Auto.padding,
     placement: #"bottom-start",
@@ -41,8 +38,8 @@ let \"AutocompleteInput" = React.component((props: props) => {
   }, [showDropdown])
 
   let targetProps = sift->Sift.targetProps
-  let anchorRef = targetProps->Bindings.JsObject.getOwnValue(Bindings.JsObject.String("ref"))
-  let comboboxProps = targetProps->Bindings.JsObject.omitOwnEnumerable(["ref"])
+  let anchorRef = targetProps->JsObject.getOwnValue(JsObject.String("ref"))
+  let comboboxProps = targetProps->JsObject.omitOwnEnumerable(["ref"])
   <View style={Style.Array([Ui.relative])}>
     <Field.TextRoot>
       {React.jsx(

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type headerProps = {
@@ -16,16 +16,15 @@ let \"LabelerListHeader" = React.component((
   let l = Lingui.useLingui().translate
   let centerStyle = Style.Array([RescriptUi.wFull, RescriptUi.alignCenter, ProfileSectionUi.py4xl])
   if isLabelerLoading {
-    <Bindings.NativeView style=centerStyle>
+    <NativeView style=centerStyle>
       <AddMembersFlowUi.Loader size=#xl />
-    </Bindings.NativeView>
+    </NativeView>
   } else {
     switch labelerInfo {
-    | Nullable.Value(labeler) if !Bindings.JsValue.isTruthy(labelerError) =>
+    | Nullable.Value(labeler) if !JsValue.isTruthy(labelerError) =>
       let creator = labeler.creator
       let isBlocking = switch creator->ProfileSectionUi.labelCreatorViewer {
-      | Nullable.Value(viewer) =>
-        Bindings.JsValue.isTruthy(viewer->Bindings.ProfileModeration.blocking)
+      | Nullable.Value(viewer) => JsValue.isTruthy(viewer->ProfileModeration.blocking)
       | _ => false
       }
       let descStyle = Style.Array([
@@ -39,14 +38,14 @@ let \"LabelerListHeader" = React.component((
         RescriptUi.leadingSnug,
         RescriptUi.textSm,
       ])
-      <Bindings.NativeView style={Style.Array([RescriptUi.pyXl])}>
+      <NativeView style={Style.Array([RescriptUi.pyXl])}>
         <RescriptUi.Text style=descStyle>
           {Lingui.trans(
             Lingui.msgTag`Labels are annotations on users and content. They can be used to hide, warn, and categorize the network.`,
           )}
         </RescriptUi.Text>
         {isBlocking
-          ? <Bindings.NativeView
+          ? <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.gapSm,
@@ -57,10 +56,8 @@ let \"LabelerListHeader" = React.component((
               {React.jsx(
                 SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
                 dict{
-                  "size": Bindings.JsValue.toUnknown("sm"),
-                  "fill": Bindings.JsValue.toUnknown(
-                    t.atoms.text_contrast_medium->RescriptUi.color,
-                  ),
+                  "size": JsValue.toUnknown("sm"),
+                  "fill": JsValue.toUnknown(t.atoms.text_contrast_medium->RescriptUi.color),
                 },
               )}
               <RescriptUi.Text style=descStyle>
@@ -68,7 +65,7 @@ let \"LabelerListHeader" = React.component((
                   Lingui.msgTag`Blocking does not prevent this labeler from placing labels on your account.`,
                 )}
               </RescriptUi.Text>
-            </Bindings.NativeView>
+            </NativeView>
           : React.null}
         {!hasValues
           ? <RescriptUi.Text style=statusStyle>
@@ -83,19 +80,17 @@ let \"LabelerListHeader" = React.component((
             )}
           </RescriptUi.Text>
           : React.null}
-      </Bindings.NativeView>
+      </NativeView>
     | _ =>
       let error = switch labelerError {
       | Nullable.Value(error) =>
         let msg = ProfileSectionUi.errorString(error)
-        Bindings.JsValue.isTruthy(msg)
-          ? msg
-          : l(Lingui.msgTag`Something went wrong, please try again.`)
+        JsValue.isTruthy(msg) ? msg : l(Lingui.msgTag`Something went wrong, please try again.`)
       | _ => l(Lingui.msgTag`Something went wrong, please try again.`)
       }
-      <Bindings.NativeView style=centerStyle>
+      <NativeView style=centerStyle>
         <ErrorState error />
-      </Bindings.NativeView>
+      </NativeView>
     }
   }
 })
@@ -109,7 +104,7 @@ type props = {
   isLabelerLoading: bool,
   labelerInfo: Nullable.t<UseLabelInfo.labeler>,
   labelerError: Nullable.t<unknown>,
-  moderationOpts: Bindings.ProfileModeration.options,
+  moderationOpts: ProfileModeration.options,
   scrollElRef: ProfileSectionUi.listRef,
   headerHeight: float,
   isFocused: bool,
@@ -136,7 +131,7 @@ let \"ProfileLabelsSection" = React.component((
     () => ProfileSectionUi.scrollToTop(scrollElRef, headerHeight),
     (scrollElRef, headerHeight),
   )
-  Bindings.ReactState.useImperativeHandleEveryRender(Some(ref), () => {
+  ReactState.useImperativeHandleEveryRender(Some(ref), () => {
     ProfileSectionUi.scrollToTop: onScrollToTop,
   })
   ProfileSectionUi.useScrollTag(isFocused, scrollElRef, setScrollViewTag)
@@ -147,7 +142,7 @@ let \"ProfileLabelsSection" = React.component((
   }
   let labelValues = React.useMemo3(() =>
     switch labelerInfo {
-    | Nullable.Value(labeler) if !isLabelerLoading && !Bindings.JsValue.isTruthy(labelerError) =>
+    | Nullable.Value(labeler) if !isLabelerLoading && !JsValue.isTruthy(labelerError) =>
       let defs = ProfileSectionUi.interpretLabelValueDefinitions(labeler)
       let values = ProfileSectionUi.labelValues(labeler)["labelValues"]
       values
@@ -162,7 +157,7 @@ let \"ProfileLabelsSection" = React.component((
     ({item, index}: ProfileListUi.item<UseLabelInfo.definition>) =>
       switch labelerInfo {
       | Nullable.Value(labeler) =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             Style.Object(t.atoms.bg_contrast_25),
             index == 0
@@ -170,8 +165,8 @@ let \"ProfileLabelsSection" = React.component((
                   RescriptUi.overflowHidden,
                   Style.Object(
                     dict{
-                      "borderTopLeftRadius": Bindings.JsValue.toUnknown(ProfileSectionUi.radiusMd),
-                      "borderTopRightRadius": Bindings.JsValue.toUnknown(ProfileSectionUi.radiusMd),
+                      "borderTopLeftRadius": JsValue.toUnknown(ProfileSectionUi.radiusMd),
+                      "borderTopRightRadius": JsValue.toUnknown(ProfileSectionUi.radiusMd),
                     },
                   ),
                 ])
@@ -181,12 +176,8 @@ let \"ProfileLabelsSection" = React.component((
                   RescriptUi.overflowHidden,
                   Style.Object(
                     dict{
-                      "borderBottomLeftRadius": Bindings.JsValue.toUnknown(
-                        ProfileSectionUi.radiusMd,
-                      ),
-                      "borderBottomRightRadius": Bindings.JsValue.toUnknown(
-                        ProfileSectionUi.radiusMd,
-                      ),
+                      "borderBottomLeftRadius": JsValue.toUnknown(ProfileSectionUi.radiusMd),
+                      "borderBottomRightRadius": JsValue.toUnknown(ProfileSectionUi.radiusMd),
                     },
                   ),
                 ])
@@ -199,12 +190,12 @@ let \"ProfileLabelsSection" = React.component((
             labelDefinition=item
             labelerDid={labeler.creator.did}
           />
-        </Bindings.NativeView>
+        </NativeView>
       | _ => React.null
       },
     (labelerInfo, isSubscribed, numItems, t),
   )
-  <Bindings.NativeView>
+  <NativeView>
     <ProfileSectionUi.LabelList
       ref=scrollElRef
       data=labelValues
@@ -220,7 +211,7 @@ let \"ProfileLabelsSection" = React.component((
         height={Nullable.make(headerHeight +. 180.)} style=DraftUi.borderTransparent
       />}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ProfileLabelsSection"

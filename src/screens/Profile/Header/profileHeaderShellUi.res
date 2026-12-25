@@ -1,17 +1,15 @@
-module Profile = Bindings.ProfileModeration
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Animated = Reanimated
+module Style = NativeStyle
 
-@module("#/lib/constants") external backHitslop: Bindings.NativeEvents.hitSlop = "BACK_HITSLOP"
+@module("#/lib/constants") external backHitslop: NativeEvents.hitSlop = "BACK_HITSLOP"
 type haptics = {tap: unit => unit}
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
 
 // State and action objects are owned by the active app navigator.
 @module("#/lib/routes/navigation")
-external getHomeNavigationAction: (
-  Bindings.ReactNavigation.state,
-  [#navigate],
-) => Bindings.ReactNavigation.action = "getHomeNavigationAction"
+external getHomeNavigationAction: (ReactNavigation.state, [#navigate]) => ReactNavigation.action =
+  "getHomeNavigationAction"
 
 type imageKind = [#image | #"circle-avi" | #"rect-avi"]
 type dimensions = {width: float, height: float}
@@ -36,7 +34,7 @@ module BackButton = {
   type props = {
     testID: string,
     onPress: unit => unit,
-    hitSlop: Bindings.NativeEvents.hitSlop,
+    hitSlop: NativeEvents.hitSlop,
     label: string,
     style: Style.t,
     children: RescriptUi.interaction => React.element,

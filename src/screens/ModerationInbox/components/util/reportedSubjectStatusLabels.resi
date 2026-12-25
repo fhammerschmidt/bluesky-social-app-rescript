@@ -1,3 +1,1 @@
-let getReportedSubjectStatusLabels: InboxModerationTypes.reportStatus => array<
-  Bindings.Lingui.descriptor,
->
+let getReportedSubjectStatusLabels: InboxModerationTypes.reportStatus => array<Lingui.descriptor>

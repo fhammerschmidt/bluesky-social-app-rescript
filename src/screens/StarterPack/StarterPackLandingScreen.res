@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Profile = ProfileModeration
+module View = NativeView
 
 type appClipMessage = {
   action: [#present | #store],
@@ -12,19 +12,17 @@ type appClipMessage = {
 }
 
 let postAppClipMessage = (message: appClipMessage) =>
-  Bindings.BrowserAppClip.postMessage(
-    Bindings.JsObject.stringify(Bindings.JsValue.toUnknown(message)),
-  )
+  BrowserAppClip.postMessage(JsObject.stringify(JsValue.toUnknown(message)))
 
 module AnimatedPressable = {
-  let make = Bindings.Reanimated.createAnimatedLayoutPressable(Bindings.Reanimated.pressable)
+  let make = Reanimated.createAnimatedLayoutPressable(Reanimated.pressable)
 }
 
 module ClipOverlay = {
   @react.component
   let make = (~visible, ~setIsVisible) =>
     if !visible {
-      Bindings.ReactElements.undefined
+      ReactElements.undefined
     } else {
       <AnimatedPressable
         accessibilityRole=#button
@@ -33,37 +31,32 @@ module ClipOverlay = {
           Ui.inset0,
           Style.Object(
             dict{
-              "backgroundColor": Bindings.JsValue.toUnknown("rgba(0, 0, 0, 0.95)"),
-              "zIndex": Bindings.JsValue.toUnknown(1),
+              "backgroundColor": JsValue.toUnknown("rgba(0, 0, 0, 0.95)"),
+              "zIndex": JsValue.toUnknown(1),
             },
           ),
         ])}
-        entering=Bindings.Reanimated.fadeIn
-        exiting=Bindings.Reanimated.fadeOut
+        entering=Reanimated.fadeIn
+        exiting=Reanimated.fadeOut
         onPress={() => setIsVisible(BadgeUi.Value(false))}
       >
         <View
           style={Style.Array([
             Ui.flex1,
             Ui.pxLg,
-            Style.Object(dict{"marginTop": Bindings.JsValue.toUnknown(250)}),
+            Style.Object(dict{"marginTop": JsValue.toUnknown(250)}),
           ])}
         >
           {/* Webkit needs this to have a zindex of 2. */}
-          <View
-            style={Style.Array([
-              Ui.gapMd,
-              Style.Object(dict{"zIndex": Bindings.JsValue.toUnknown(2)}),
-            ])}
-          >
+          <View style={Style.Array([Ui.gapMd, Style.Object(dict{"zIndex": JsValue.toUnknown(2)})])}>
             <Ui.Text
               style={Style.Array([
                 Ui.fontSemiBold,
                 Ui.text4xl,
                 Style.Object(
                   dict{
-                    "lineHeight": Bindings.JsValue.toUnknown(40),
-                    "color": Bindings.JsValue.toUnknown("white"),
+                    "lineHeight": JsValue.toUnknown(40),
+                    "color": JsValue.toUnknown("white"),
                   },
                 ),
               ])}
@@ -73,7 +66,7 @@ module ClipOverlay = {
             <Ui.Text
               style={Style.Array([
                 Ui.textLg,
-                Style.Object(dict{"color": Bindings.JsValue.toUnknown("white")}),
+                Style.Object(dict{"color": JsValue.toUnknown("white")}),
               ])}
             >
               {React.string(
@@ -118,7 +111,7 @@ module LandingScreenLoaded = {
     let isClip = activeStarterPack->Option.flatMap(pack => pack.isClip)
     let onContinue = () => setScreenState(JoinRequestUi.createAccount)
     let onJoinPress = () => {
-      if Bindings.JsValue.isTruthy(isClip) {
+      if JsValue.isTruthy(isClip) {
         setAppClipOverlayVisible(BadgeUi.Value(true))
         postAppClipMessage({action: #present})
       } else if StarterPackLandingUi.isWebMobileAndroid {
@@ -129,7 +122,7 @@ module LandingScreenLoaded = {
       PostUi.metric(
         ax,
         "starterPack:ctaPress",
-        dict{"starterPack": Bindings.JsValue.toUnknown(Pack.uri(starterPack))},
+        dict{"starterPack": JsValue.toUnknown(Pack.uri(starterPack))},
       )
     }
     let onJoinWithoutPress = () =>
@@ -140,8 +133,8 @@ module LandingScreenLoaded = {
         setActiveStarterPack(None)
         setScreenState(JoinRequestUi.createAccount)
       }
-    let white = Style.Object(dict{"color": Bindings.JsValue.toUnknown("white")})
-    let pointerNone = Style.Object(dict{"pointerEvents": Bindings.JsValue.toUnknown("none")})
+    let white = Style.Object(dict{"color": JsValue.toUnknown("white")})
+    let pointerNone = Style.Object(dict{"pointerEvents": JsValue.toUnknown("none")})
     let borderLow = Style.Object(t.atoms.border_contrast_low)
     let listStyle = isTabletOrDesktop
       ? Style.Array([Ui.border, Ui.roundedMd, borderLow])
@@ -162,7 +155,7 @@ module LandingScreenLoaded = {
             Ui.py2xl,
             isTabletOrDesktop ? Style.Array([Ui.mt2xl, Ui.roundedMd]) : Style.False,
             switch isClip {
-            | Some(true) => Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(100)})
+            | Some(true) => Style.Object(dict{"paddingTop": JsValue.toUnknown(100)})
             | Some(false) => Style.False
             | None => Style.Undefined
             },
@@ -207,10 +200,8 @@ module LandingScreenLoaded = {
               {React.jsx(
                 SvgIconTrending.\"Trending3_Stroke2_Corner1_Rounded",
                 dict{
-                  "width": Bindings.JsValue.toUnknown(16),
-                  "style": Bindings.JsValue.toUnknown(
-                    dict{"color": Ui.color(t.atoms.text_contrast_medium)},
-                  ),
+                  "width": JsValue.toUnknown(16),
+                  "style": JsValue.toUnknown(dict{"color": Ui.color(t.atoms.text_contrast_medium)}),
                 },
               )}
               <Ui.Text
@@ -247,7 +238,7 @@ module LandingScreenLoaded = {
                   ->Array.filter(item =>
                     !(
                       Profile.associated(item.subject)->Option.mapOr(false, a =>
-                        Bindings.JsValue.isTruthy(a.labeler)
+                        JsValue.isTruthy(a.labeler)
                       )
                     )
                   )
@@ -263,7 +254,7 @@ module LandingScreenLoaded = {
                   ->React.array}
                 </View>
               </View>
-            | _ => Bindings.ReactElements.falseNode
+            | _ => ReactElements.falseNode
             }}
             {switch feeds {
             | Nullable.Value(feeds) if feeds->Array.length > 0 =>
@@ -324,8 +315,7 @@ module LandingScreenLoaded = {
                   Nullable.make(Profile.handle(creator)),
                   Nullable.make(rkey),
                 ) {
-                | Null.Value(uri) =>
-                  Bindings.BrowserLocation.setHref(Bindings.BrowserLocation.location, uri)
+                | Null.Value(uri) => BrowserLocation.setHref(BrowserLocation.location, uri)
                 | Null.Null => ()
                 }
               }
@@ -339,7 +329,7 @@ module LandingScreenLoaded = {
             name="apple-itunes-app"
             content="app-id=xyz.blueskyweb.app, app-clip-bundle-id=xyz.blueskyweb.app.AppClip, app-clip-display=card"
           />
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
     </View>
   }
 }
@@ -369,9 +359,7 @@ module Landing = {
       }
     }
     React.useEffect4(() => {
-      if (
-        isError || (Bindings.JsValue.isTruthy(starterPack) && !Bindings.JsValue.isTruthy(isValid))
-      ) {
+      if isError || (JsValue.isTruthy(starterPack) && !JsValue.isTruthy(isValid)) {
         setScreenState(StarterPackLandingUi.loginOrCreateAccount)
       }
       None

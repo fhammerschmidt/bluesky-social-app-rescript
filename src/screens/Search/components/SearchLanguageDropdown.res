@@ -2,7 +2,7 @@ module U = LanguagePickerUi
 module Ui = RescriptUi
 module Menu = U.Menu
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Dropdown = AdvancedSearchDropdown
 

@@ -1,5 +1,5 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/lib/constants") external maxPronouns: int = "MAX_PRONOUNS"
 
@@ -36,25 +36,25 @@ let limitWarning = \"MAX_PRONOUNS" =>
   )
 
 // Draw the check at 10pt, centered within the usual icon dimensions.
-let smallCheckIcon = React.component((props: Bindings.NativeSvg.props) => {
-  let width = props->Dict.getUnsafe("width")->Bindings.JsValue.toNumberValue
+let smallCheckIcon = React.component((props: NativeSvg.props) => {
+  let width = props->Dict.getUnsafe("width")->JsValue.toNumberValue
   let rest = dict{...props}
   rest->Dict.delete("width")
-  rest->Dict.set("width", Bindings.JsValue.toUnknown(10))
-  <Bindings.NativeView
+  rest->Dict.set("width", JsValue.toUnknown(10))
+  <NativeView
     style={Style.Array([
       RescriptUi.alignCenter,
       RescriptUi.justifyCenter,
       Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(width),
-          "height": Bindings.JsValue.toUnknown(width),
+          "width": JsValue.toUnknown(width),
+          "height": JsValue.toUnknown(width),
         },
       ),
     ])}
   >
     {React.jsx(SvgIconCheck.\"CheckThick_Stroke2_Corner0_Rounded", rest)}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 type innerProps = {pronouns: string, onSave: string => unit}
@@ -63,9 +63,9 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
   let control = AfterReportUi.useDialogContext()
   let {translate: l, i18n} = Lingui.useLingui()
   let theme = RescriptUi.useTheme()
-  let (pronouns, setPronouns) = Bindings.ReactState.useStringState(initialPronouns)
+  let (pronouns, setPronouns) = ReactState.useStringState(initialPronouns)
   let isEditing = initialPronouns != ""
-  let length = Bindings.Grapheme.count(pronouns)
+  let length = Grapheme.count(pronouns)
   let tooLong = length > maxPronouns
   let suggestions = \"PRONOUN_SUGGESTIONS"->Array.map(s => i18n->Lingui.translate(s))
   let picked =
@@ -76,7 +76,7 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
     }
   let closeInset = RescriptUi.isLiquidGlass ? RescriptUi.space2xl : RescriptUi.spaceXl
   <BadgeUi.DialogScrollableInner
-    style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(480)}))}
+    style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(480)}))}
     label={isEditing ? l(Lingui.msgTag`Edit pronouns`) : l(Lingui.msgTag`Add pronouns`)}
   >
     <BadgeUi.RoundCloseButton
@@ -90,22 +90,22 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
         RescriptUi.z10,
         Style.Object(
           dict{
-            "top": Bindings.JsValue.toUnknown(closeInset),
-            "right": Bindings.JsValue.toUnknown(closeInset),
+            "top": JsValue.toUnknown(closeInset),
+            "right": JsValue.toUnknown(closeInset),
           },
         ),
       ])}
     >
       <BadgeUi.SizedButtonIcon icon={SvgIconTimesLarge.\"TimesLarge_Stroke2_Corner0_Rounded"} />
     </BadgeUi.RoundCloseButton>
-    <Bindings.NativeView style={Style.Array([RescriptUi.gap2xl, RescriptUi.mtSm])}>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+    <NativeView style={Style.Array([RescriptUi.gap2xl, RescriptUi.mtSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.text2xl,
             RescriptUi.fontBold,
             RescriptUi.leadingTight,
-            Style.Object(dict{"paddingRight": Bindings.JsValue.toUnknown(48)}),
+            Style.Object(dict{"paddingRight": JsValue.toUnknown(48)}),
           ])}
         >
           {isEditing
@@ -121,9 +121,9 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
         >
           {Lingui.trans(Lingui.msgTag`Your pronouns show next to your handle on your profile.`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
-        <Bindings.NativeView.AriaGroup
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapMd])}>
+        <NativeView.AriaGroup
           role=#group
           label={l(Lingui.msgTag`Pronouns`)}
           style={Style.Array([RescriptUi.flexRow, RescriptUi.flexWrap, RescriptUi.gapSm])}
@@ -139,7 +139,7 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
               size=#small
               color={selected ? #secondary_inverted : #secondary}
               style={selected
-                ? Some(Style.Object(dict{"paddingLeft": Bindings.JsValue.toUnknown(12)}))
+                ? Some(Style.Object(dict{"paddingLeft": JsValue.toUnknown(12)}))
                 : None}
               onPress={() =>
                 setPronouns(PronounSuggestions.togglePronoun(pronouns, index, suggestions))}
@@ -147,7 +147,7 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
             >
               {selected
                 ? <BadgeUi.SizedButtonIcon icon=smallCheckIcon size=#xs />
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
               <BadgeUi.StyledButtonText
                 style={Style.Array([!selected ? Style.Object(theme.atoms.text) : Style.False])}
               >
@@ -156,8 +156,8 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
             </BadgeUi.CheckboxPill>
           })
           ->React.array}
-        </Bindings.NativeView.AriaGroup>
-        <Bindings.NativeView>
+        </NativeView.AriaGroup>
+        <NativeView>
           <TextFieldUi.Root isInvalid=tooLong>
             <TextFieldUi.DialogInput
               testID="editProfilePronounsInput"
@@ -183,20 +183,18 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
                     tooLong
                       ? Style.Object(
                           dict{
-                            "color": Bindings.JsValue.toUnknown(
-                              theme.palette->RescriptUi.negative400,
-                            ),
+                            "color": JsValue.toUnknown(theme.palette->RescriptUi.negative400),
                           },
                         )
                       : Style.Object(theme.atoms->RescriptUi.textContrastLow),
-                    Style.Object(dict{"paddingRight": Bindings.JsValue.toUnknown(0)}),
+                    Style.Object(dict{"paddingRight": JsValue.toUnknown(0)}),
                   ])}
                 >
                   {React.int(length)}
                   {React.string("/")}
                   {React.int(maxPronouns)}
                 </TextFieldUi.SuffixText>
-              : Bindings.ReactElements.falseNode}
+              : ReactElements.falseNode}
           </TextFieldUi.Root>
           {tooLong
             ? <RescriptUi.Text
@@ -206,17 +204,17 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
                   RescriptUi.fontSemiBold,
                   Style.Object(
                     dict{
-                      "color": Bindings.JsValue.toUnknown(theme.palette->RescriptUi.negative400),
+                      "color": JsValue.toUnknown(theme.palette->RescriptUi.negative400),
                     },
                   ),
                 ])}
               >
                 {limitWarning(maxPronouns->Int.toFloat)}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+            : ReactElements.falseNode}
+        </NativeView>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <BadgeUi.SaveButton
           testID="editProfilePronounsDoneBtn"
           label={l(Lingui.msgTag`Done`)}
@@ -225,7 +223,7 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
           size=#large
           color=#primary
           style={Style.Array([
-            tooLong ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}) : Style.False,
+            tooLong ? Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}) : Style.False,
           ])}
         >
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Done`)}</BadgeUi.ButtonText>
@@ -242,9 +240,9 @@ let inner = React.component(({pronouns: initialPronouns, onSave}: innerProps) =>
                 {Lingui.trans(Lingui.msgTag`Remove pronouns`)}
               </BadgeUi.ButtonText>
             </BadgeUi.DialogButton>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
+    </NativeView>
   </BadgeUi.DialogScrollableInner>
 })
 

@@ -18,7 +18,7 @@ let \"ProfileFollowersScreen" = React.component(({route}: ProfileScreenUi.props)
               {Lingui.trans(
                 Lingui.msg({
                   message: Lingui.pluralText(
-                    ProfileScreenUi.count(profile->Bindings.ProfileModeration.followersCount),
+                    ProfileScreenUi.count(profile->ProfileModeration.followersCount),
                     {one: "# follower", other: "# followers"},
                   ),
                 }),
@@ -26,7 +26,7 @@ let \"ProfileFollowersScreen" = React.component(({route}: ProfileScreenUi.props)
             </LayoutHeaderUi.SubtitleText>
           </>
         | Null => React.null
-        | Undefined => Bindings.ReactElements.undefined
+        | Undefined => ReactElements.undefined
         }}
       </LayoutHeaderUi.Content>
       <LayoutHeaderUi.Slot />

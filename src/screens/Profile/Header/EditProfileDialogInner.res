@@ -1,7 +1,7 @@
 module Lingui = Bindings.Lingui
 
 type props = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   onUpdate: option<unit => unit>,
   setDirty: bool => unit,
   onPressCancel: unit => unit,
@@ -9,7 +9,7 @@ type props = {
 
 let initialString = value =>
   switch value {
-  | Some(value) if Bindings.JsValue.isTruthy(value) => value
+  | Some(value) if JsValue.isTruthy(value) => value
   | _ => ""
   }
 
@@ -29,57 +29,57 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     isError: isUpdateProfileError,
   } = ProfileEditStateUi.useProfileUpdateMutation()
   // Lock the whole transaction, even before React re-renders the disabled button.
-  let (isSaving, setIsSaving) = Bindings.ReactState.useBoolState(false)
+  let (isSaving, setIsSaving) = ReactState.useBoolState(false)
   let isSavingRef = React.useRef(false)
-  let (imageError, setImageError) = Bindings.ReactState.useStringState("")
-  let initialDisplayName = initialString(profile->Bindings.ProfileModeration.displayName)
-  let (displayName, setDisplayName) = Bindings.ReactState.useStringState(initialDisplayName)
-  let initialDescription = initialString(profile->Bindings.ProfileModeration.description)
-  let (description, setDescription) = Bindings.ReactState.useStringState(initialDescription)
-  let initialPronouns = initialString(profile->Bindings.ProfileModeration.pronouns)
-  let (pronouns, setPronouns) = Bindings.ReactState.useStringState(initialPronouns)
+  let (imageError, setImageError) = ReactState.useStringState("")
+  let initialDisplayName = initialString(profile->ProfileModeration.displayName)
+  let (displayName, setDisplayName) = ReactState.useStringState(initialDisplayName)
+  let initialDescription = initialString(profile->ProfileModeration.description)
+  let (description, setDescription) = ReactState.useStringState(initialDescription)
+  let initialPronouns = initialString(profile->ProfileModeration.pronouns)
+  let (pronouns, setPronouns) = ReactState.useStringState(initialPronouns)
   let pronounsControl = BadgeUi.useDialogControl()
-  let (userBanner, setUserBanner) = Bindings.ReactState.useNullableStringState(
-    profile->Bindings.ProfileModeration.banner,
+  let (userBanner, setUserBanner) = ReactState.useNullableStringState(
+    profile->ProfileModeration.banner,
   )
-  let (userAvatar, setUserAvatar) = Bindings.ReactState.useNullableStringState(
-    profile->Bindings.ProfileModeration.avatar,
+  let (userAvatar, setUserAvatar) = ReactState.useNullableStringState(
+    profile->ProfileModeration.avatar,
   )
   let (newUserBanner, setNewUserBanner) = SelectDialogImage.useImageState()
   let (newUserAvatar, setNewUserAvatar) = SelectDialogImage.useImageState()
   let linksEnabled = ProfileEditStateUi.useCanEditProfileLinks()
   let {data: storedLinks} = ProfileEditStateUi.useOwnProfileLinksQuery(
-    profile->Bindings.ProfileModeration.did,
+    profile->ProfileModeration.did,
     {"enabled": linksEnabled},
   )
   let writeProfileLinks = ProfileEditStateUi.useWriteProfileLinks()
   let setOwnProfileLinksCache = ProfileEditStateUi.useSetOwnProfileLinksCache()
-  let (editedLinks, setEditedLinks) = Bindings.ReactState.useEmptyArrayState()
+  let (editedLinks, setEditedLinks) = ReactState.useEmptyArrayState()
   let links = switch editedLinks {
   | Some(links) => Nullable.make(links)
   | None => storedLinks
   }
-  let linksLoaded = Bindings.JsValue.isTruthy(storedLinks)
+  let linksLoaded = JsValue.isTruthy(storedLinks)
   React.useEffect2(() => {
     switch storedLinks {
     | Nullable.Value(storedLinks) if linksEnabled =>
       PostUi.metric(
         ax,
         "profile:links:editorOpen",
-        dict{"linkCount": Bindings.JsValue.toUnknown(storedLinks->Array.length)},
+        dict{"linkCount": JsValue.toUnknown(storedLinks->Array.length)},
       )
     | _ => ()
     }
     None
   }, (linksEnabled, linksLoaded))
-  let (isDraggingLinks, setIsDraggingLinks) = Bindings.ReactState.useBoolState(false)
+  let (isDraggingLinks, setIsDraggingLinks) = ReactState.useBoolState(false)
   let sheetDragWasDisabled = React.useRef(false)
   let profileDirty =
     displayName != initialDisplayName ||
     description != initialDescription ||
     pronouns != initialPronouns ||
-    userAvatar !== profile->Bindings.ProfileModeration.avatar ||
-    userBanner !== profile->Bindings.ProfileModeration.banner
+    userAvatar !== profile->ProfileModeration.avatar ||
+    userBanner !== profile->ProfileModeration.banner
   let linksDirty = switch (editedLinks, storedLinks) {
   | (Some(edited), Nullable.Value(stored)) => !ProfileEditStateUi.sameProfileLinks(edited, stored)
   | _ => false
@@ -196,7 +196,7 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     setPronouns,
     linksEnabled,
     links,
-    did: profile->Bindings.ProfileModeration.did,
+    did: profile->ProfileModeration.did,
     setEditedLinks,
     onDragStateChange: dragging => {
       setIsDraggingLinks(dragging)

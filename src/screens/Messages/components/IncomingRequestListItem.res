@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module S = DmRequestListUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 
 module ChatList = {
   let make = ChatListItem.\"ChatListItem"

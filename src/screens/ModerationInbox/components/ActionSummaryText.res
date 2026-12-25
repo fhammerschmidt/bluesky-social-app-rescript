@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 type props = {header: string, children?: React.element, date?: Date.t}
 
 module Heading = {
@@ -10,7 +9,7 @@ module Heading = {
 let \"ActionSummaryText" = React.component(({header, ?children, ?date}: props) => {
   let t = RescriptUi.useTheme()
   let {i18n} = Lingui.useLingui()
-  <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+  <NativeView style={Style.Array([RescriptUi.gapXs])}>
     <Heading
       accessibilityRole=#header
       style={Style.Array([RescriptUi.textXl, RescriptUi.fontSemiBold, RescriptUi.leadingTight])}
@@ -18,7 +17,7 @@ let \"ActionSummaryText" = React.component(({header, ?children, ?date}: props) =
       {React.string(header)}
     </Heading>
     {switch children {
-    | Some(children) if Bindings.JsValue.isTruthy(children) =>
+    | Some(children) if JsValue.isTruthy(children) =>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.textMd, Style.Object(t.atoms.text_contrast_high)])}
       >
@@ -27,7 +26,7 @@ let \"ActionSummaryText" = React.component(({header, ?children, ?date}: props) =
     | _ => React.null
     }}
     {switch date {
-    | Some(date) if Bindings.JsValue.isTruthy(date) =>
+    | Some(date) if JsValue.isTruthy(date) =>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_medium)])}
       >
@@ -37,7 +36,7 @@ let \"ActionSummaryText" = React.component(({header, ?children, ?date}: props) =
       </RescriptUi.Text>
     | _ => React.null
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ActionSummaryText"

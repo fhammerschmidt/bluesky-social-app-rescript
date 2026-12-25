@@ -1,10 +1,9 @@
 module U = SearchAutocompleteInputUi
-module Sift = Bindings.Sift
-module Native = Bindings.NativeView
-module Input = Bindings.NativeTextInput
-module Ref = Bindings.ReactRef
-module V = Bindings.JsValue
-module O = Bindings.JsObject
+module Native = NativeView
+module Input = NativeTextInput
+module Ref = ReactRef
+module V = JsValue
+module O = JsObject
 module Item = AutocompleteItemTypes
 
 type props = U.props
@@ -32,9 +31,9 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
     ])
 
   let navigation = U.useNavigation()
-  let (focused, setFocused) = Bindings.ReactState.useBoolState(false)
+  let (focused, setFocused) = ReactState.useBoolState(false)
   // Escape dismisses without blurring; a keystroke or refocus reopens.
-  let (dismissed, setDismissed) = Bindings.ReactState.useBoolState(false)
+  let (dismissed, setDismissed) = ReactState.useBoolState(false)
   let inputRef = React.useRef(Nullable.null)
   let sift = Sift.useSift({offset: U.pSm->AdvancedSearchAutocompleteUi.padding, placement: #bottom})
   let active = focused && !dismissed

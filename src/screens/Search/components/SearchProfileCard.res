@@ -1,8 +1,8 @@
 module U = SearchResultsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Profile = ProfileModeration
+module View = NativeView
 module Lingui = Bindings.Lingui
 
 type props = {profile: Profile.view, moderationOpts: Profile.options, onPress: option<unit => unit>}
@@ -11,7 +11,7 @@ let \"SearchProfileCard" = React.component((props: props) => {
   let {profile, moderationOpts, onPress: onPressInner} = props
   let t = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let qc = Bindings.ReactQuery.useQueryClient()
+  let qc = ReactQuery.useQueryClient()
   let onPress = React.useCallback3(() => {
     U.cacheProfile(qc, profile)
     onPressInner->Option.forEach(f => f())

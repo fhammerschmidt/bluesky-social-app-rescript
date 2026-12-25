@@ -40,7 +40,7 @@ type saveArgs = {
   storedLinks: Nullable.t<array<ProfileLinkTypes.profileLink>>,
   writeProfileLinks: writeProfileLinks,
   updateProfileMutation: updateMutation,
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   displayName: string,
   description: string,
   pronouns: string,
@@ -51,8 +51,8 @@ type saveArgs = {
   setOwnProfileLinksCache: setOwnProfileLinksCache,
   control: BadgeUi.dialogControl,
   onUpdate: option<unit => unit>,
-  l: Bindings.Lingui.descriptor => string,
-  i18n: Bindings.Lingui.i18n,
+  l: Lingui.descriptor => string,
+  i18n: Lingui.i18n,
 }
 
 @module("./profileEditNativeActions")

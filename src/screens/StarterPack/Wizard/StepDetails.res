@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
+module View = NativeView
 type props = {}
 
 let nameLength = (state: StarterPackWizardState.state) =>
@@ -20,9 +20,9 @@ let \"StepDetails" = React.component((_props: props) => {
   })
   let name = switch currentProfile {
   | Nullable.Value(profile) =>
-    switch Bindings.ProfileModeration.displayName(profile) {
-    | Some(name) if Bindings.JsValue.isTruthy(name) => name
-    | _ => Bindings.ProfileModeration.handle(profile)
+    switch ProfileModeration.displayName(profile) {
+    | Some(name) if JsValue.isTruthy(name) => name
+    | _ => ProfileModeration.handle(profile)
     }
   | _ => ""
   }
@@ -32,8 +32,8 @@ let \"StepDetails" = React.component((_props: props) => {
         {React.jsx(
           SvgIconBrandsStarterPack.\"StarterPackMultiPathLarge",
           dict{
-            "width": Bindings.JsValue.toUnknown(90.),
-            "gradient": Bindings.JsValue.toUnknown("sky"),
+            "width": JsValue.toUnknown(90.),
+            "gradient": JsValue.toUnknown("sky"),
           },
         )}
         <Ui.Text style={Style.Array([Ui.fontSemiBold, Ui.text3Xl])}>
@@ -51,7 +51,7 @@ let \"StepDetails" = React.component((_props: props) => {
         </TextFieldUi.LabelText>
         <TextFieldUi.Root>
           <TextFieldUi.ControlledInput
-            label={Bindings.JsValue.isTruthy(name)
+            label={JsValue.isTruthy(name)
               ? l(Lingui.msgTag`${Lingui.Text(name)}’s Starter Pack`)
               : l(Lingui.msgTag`My Starter Pack`)}
             value=state.name
@@ -80,13 +80,13 @@ let \"StepDetails" = React.component((_props: props) => {
         </TextFieldUi.LabelText>
         <TextFieldUi.Root>
           <TextFieldUi.ControlledInput
-            label={Bindings.JsValue.isTruthy(name)
+            label={JsValue.isTruthy(name)
               ? l(Lingui.msgTag`${Lingui.Text(name)}'s favorite feeds and people - join me!`)
               : l(Lingui.msgTag`My favorite feeds and people - join me!`)}
             value=state.description
             onChangeText={description => dispatch(SetDescription({description: description}))}
             multiline=true
-            style={Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(150.)})}
+            style={Style.Object(dict{"minHeight": JsValue.toUnknown(150.)})}
           />
         </TextFieldUi.Root>
       </View>

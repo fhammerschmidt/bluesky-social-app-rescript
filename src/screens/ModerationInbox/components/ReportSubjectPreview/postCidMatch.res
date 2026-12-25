@@ -58,13 +58,13 @@ let postCidMatch = (post, subjectCid) =>
         {strict: false},
       )->Nullable.toOption
     let embed = switch Schema.asType(Schema.recordWithMedia, record.embed) {
-    | Nullable.Value(embed) => Bindings.JsValue.toUnknown(embed.media)
+    | Nullable.Value(embed) => JsValue.toUnknown(embed.media)
     | _ => record.embed
     }
     matchesEmbed(embed, subjectCid) ? Some(#embed) : None
   }
 
 let isEditedSinceReport = (post, subjectCid, reportRecord) =>
-  Bindings.JsValue.isTruthy(editedAt(post)) &&
+  JsValue.isTruthy(editedAt(post)) &&
   Post.cid(post) != subjectCid &&
   Schema.matches(InboxRecordSchemas.post, reportRecord)

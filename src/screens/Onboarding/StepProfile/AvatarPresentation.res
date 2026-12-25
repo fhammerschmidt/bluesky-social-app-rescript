@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module Title = {
@@ -57,8 +57,8 @@ let make = React.component((props: props) => {
     {
       value,
       children: React.array([
-        <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+        <NativeView style={Style.Array([RescriptUi.alignStart])}>
+          <NativeView style={Style.Array([RescriptUi.gapSm])}>
             <OnboardingContactsUi.Position />
             <Title>{Lingui.trans(Lingui.msg({message: "Give your profile a face"}))}</Title>
             <OnboardingContactsUi.Description>
@@ -68,12 +68,12 @@ let make = React.component((props: props) => {
                 }),
               )}
             </OnboardingContactsUi.Description>
-          </Bindings.NativeView>
-          <Bindings.NativeView
+          </NativeView>
+          <NativeView
             style={Style.Array([
               RescriptUi.wFull,
               RescriptUi.alignCenter,
-              Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(gtMobile ? 80 : 60)}),
+              Style.Object(dict{"paddingTop": JsValue.toUnknown(gtMobile ? 80 : 60)}),
             ])}
           >
             <AvatarCircle
@@ -81,7 +81,7 @@ let make = React.component((props: props) => {
               openCreator={openCreatorCallback(creatorControl)}
             />
             {error != ""
-              ? <Bindings.NativeView
+              ? <NativeView
                   style={Style.Array([
                     RescriptUi.flexRow,
                     RescriptUi.gapSm,
@@ -97,16 +97,16 @@ let make = React.component((props: props) => {
                 >
                   {React.jsx(
                     SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
-                    dict{"size": Bindings.JsValue.toUnknown("sm")},
+                    dict{"size": JsValue.toUnknown("sm")},
                   )}
                   <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug])}>
                     {React.string(error)}
                   </RescriptUi.Text>
-                </Bindings.NativeView>
+                </NativeView>
               : React.string(error)}
-          </Bindings.NativeView>
+          </NativeView>
           <OnboardingContactsUi.Controls>
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.gapMd,
                 gtMobile ? RescriptUi.flexRowReverse : Style.False,
@@ -136,9 +136,9 @@ let make = React.component((props: props) => {
                     : Lingui.trans(Lingui.msg({message: "Create an avatar instead"}))}
                 </BadgeUi.ButtonText>
               </Button>
-            </Bindings.NativeView>
+            </NativeView>
           </OnboardingContactsUi.Controls>
-        </Bindings.NativeView>,
+        </NativeView>,
         <BadgeUi.DialogOuter control=creatorControl nativeOptions={{preventExpansion: true}}>
           <ModerationDialogUi.Handle />
           <BadgeUi.DialogScrollableInner
@@ -146,26 +146,26 @@ let make = React.component((props: props) => {
             style={Style.Array([
               Style.Object(
                 dict{
-                  "width": Bindings.JsValue.toUnknown("auto"),
-                  "maxWidth": Bindings.JsValue.toUnknown(410),
-                  "marginHorizontal": Bindings.JsValue.toUnknown("auto"),
+                  "width": JsValue.toUnknown("auto"),
+                  "maxWidth": JsValue.toUnknown(410),
+                  "marginHorizontal": JsValue.toUnknown("auto"),
                 },
               ),
             ])}
           >
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.alignCenter,
-                Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(20)}),
+                Style.Object(dict{"paddingTop": JsValue.toUnknown(20)}),
               ])}
             >
               <AvatarCreatorCircle avatar />
-            </Bindings.NativeView>
-            <Bindings.NativeView style={Style.Array([RescriptUi.pt3xl, RescriptUi.gapLg])}>
+            </NativeView>
+            <NativeView style={Style.Array([RescriptUi.pt3xl, RescriptUi.gapLg])}>
               <AvatarCreatorItems kind=#emojis avatar setAvatar />
               <AvatarCreatorItems kind=#colors avatar setAvatar />
-            </Bindings.NativeView>
-            <Bindings.NativeView style={Style.Array([RescriptUi.pt4xl])}>
+            </NativeView>
+            <NativeView style={Style.Array([RescriptUi.pt4xl])}>
               <Button
                 color=#primary size=#large label={l(Lingui.msgTag`Done`)} onPress=onDoneCreating
               >
@@ -173,7 +173,7 @@ let make = React.component((props: props) => {
                   {Lingui.trans(Lingui.msg({message: "Done"}))}
                 </BadgeUi.ButtonText>
               </Button>
-            </Bindings.NativeView>
+            </NativeView>
           </BadgeUi.DialogScrollableInner>
         </BadgeUi.DialogOuter>,
         <PlaceholderCanvas ref=canvasRef />,

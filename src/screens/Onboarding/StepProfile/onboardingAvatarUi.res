@@ -1,6 +1,6 @@
 module Catalog = OnboardingAvatarTypes
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type avatar = {
   image: option<State.image>,
@@ -17,7 +17,7 @@ type emptyContext = {}
 external createEmptyContext: emptyContext => React.Context.t<context> = "createContext"
 
 let avatarContext = createEmptyContext({})
-Bindings.ReactState.setContextDisplayName(avatarContext, "AvatarContext")
+ReactState.setContextDisplayName(avatarContext, "AvatarContext")
 let \"AvatarContext" = avatarContext
 let useAvatar = () => React.useContext(avatarContext)
 @get_index external getEmoji: (Catalog.emojiItems, Catalog.emojiName) => Catalog.emoji = ""
@@ -29,18 +29,18 @@ let useAvatar = () => React.useContext(avatarContext)
 @module("#/alf") @scope("atoms") external inset0: Style.t = "inset_0"
 
 let sizeStyle = size => Style.Object(
-  dict{"height": Bindings.JsValue.toUnknown(size), "width": Bindings.JsValue.toUnknown(size)},
+  dict{"height": JsValue.toUnknown(size), "width": JsValue.toUnknown(size)},
 )
 
-let colorStyle = color => dict{"color": Bindings.JsValue.toUnknown(color)}
+let colorStyle = color => dict{"color": JsValue.toUnknown(color)}
 
 let icon = (component, size, color) =>
   React.jsx(
     component,
     dict{
-      "height": Bindings.JsValue.toUnknown(size),
-      "width": Bindings.JsValue.toUnknown(size),
-      "style": Bindings.JsValue.toUnknown(colorStyle(color)),
+      "height": JsValue.toUnknown(size),
+      "width": JsValue.toUnknown(size),
+      "style": JsValue.toUnknown(colorStyle(color)),
     },
   )
 
@@ -79,8 +79,8 @@ module Updates: {
     asAvatar(
       dict{
         ...fields(prev),
-        "image": Bindings.JsValue.toUnknown(None),
-        "useCreatedAvatar": Bindings.JsValue.toUnknown(true),
+        "image": JsValue.toUnknown(None),
+        "useCreatedAvatar": JsValue.toUnknown(true),
       },
     )
 
@@ -88,14 +88,14 @@ module Updates: {
     asAvatar(
       dict{
         ...fields(prev),
-        "image": Bindings.JsValue.toUnknown(image),
-        "useCreatedAvatar": Bindings.JsValue.toUnknown(false),
+        "image": JsValue.toUnknown(image),
+        "useCreatedAvatar": JsValue.toUnknown(false),
       },
     )
 
   let selectEmoji = (prev, emoji) =>
-    asAvatar(dict{...fields(prev), "placeholder": Bindings.JsValue.toUnknown(emoji)})
+    asAvatar(dict{...fields(prev), "placeholder": JsValue.toUnknown(emoji)})
 
   let selectColor = (prev, color) =>
-    asAvatar(dict{...fields(prev), "backgroundColor": Bindings.JsValue.toUnknown(color)})
+    asAvatar(dict{...fields(prev), "backgroundColor": JsValue.toUnknown(color)})
 }

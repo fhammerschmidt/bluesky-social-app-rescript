@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 @module("#/alf") @scope("atoms") external mtXl: Style.t = "mt_xl"
 @module("#/alf") @scope("atoms") external mt4xl: Style.t = "mt_4xl"

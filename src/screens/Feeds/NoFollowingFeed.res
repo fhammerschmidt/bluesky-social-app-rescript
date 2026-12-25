@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {onAddFeed?: unit => unit}
@@ -8,12 +8,12 @@ let \"NoFollowingFeed" = React.component(({?onAddFeed}: props) => {
   let {translate: l} = Lingui.useLingui()
   let {mutateAsync: addSavedFeeds} = FeedDefaultsUi.useAdd()
   let addRecommendedFeeds = e => {
-    Bindings.NativeEvents.preventGestureDefault(e)
+    NativeEvents.preventGestureDefault(e)
     addSavedFeeds([FeedDefaultsUi.SavedRecord.pin(FeedDefaultsUi.timeline)])->ignore
     onAddFeed->Nullable.fromOption->Nullable.toOption->Option.forEach(f => f())
     false
   }
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.flexWrap,
@@ -39,7 +39,7 @@ let \"NoFollowingFeed" = React.component(({?onAddFeed}: props) => {
         },
       )}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"NoFollowingFeed"

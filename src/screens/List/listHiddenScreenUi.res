@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @module("#/lib/hooks/useGoBack") external useGoBack: unit => unit => unit = "useGoBack"
 

@@ -1,7 +1,7 @@
 module AtUri = RescriptAtproto.AtUri
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type props = {report: BskyRecordSnapshot.report, uri: AtUri.t, allowReportRecordSnapshot?: bool}
 
@@ -17,8 +17,8 @@ let link = (screen, uri, available) =>
         PreviewContent.Route({
           screen,
           params: dict{
-            "name": Bindings.JsValue.toUnknown(AtUri.host(uri)),
-            "rkey": Bindings.JsValue.toUnknown(AtUri.rkey(uri)),
+            "name": JsValue.toUnknown(AtUri.host(uri)),
+            "rkey": JsValue.toUnknown(AtUri.rkey(uri)),
           },
         }),
       )
@@ -35,10 +35,10 @@ let descriptionContent = (available, unavailable, description) =>
     <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
       {Lingui.trans(unavailable)}
     </RescriptUi.Text>
-  } else if Bindings.JsValue.isTruthy(description) {
+  } else if JsValue.isTruthy(description) {
     <RescriptUi.Text emoji=true numberOfLines=3.0 style={Style.Array([RescriptUi.textMd])}>
       {Lingui.trans(Lingui.nullableTextMsgTag`Description: “${description}”`)}
     </RescriptUi.Text>
   } else {
-    Bindings.ReactElements.undefined
+    ReactElements.undefined
   }

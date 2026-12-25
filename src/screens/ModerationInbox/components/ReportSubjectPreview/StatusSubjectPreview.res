@@ -1,8 +1,7 @@
 module AtUri = RescriptAtproto.AtUri
-module Profile = Bindings.ProfileModeration
-module Moderation = Bindings.SdkModeration
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Moderation = SdkModeration
+module Style = NativeStyle
 module Preview = RecordSubjectPreviewUi
 type props = Preview.props
 
@@ -25,7 +24,7 @@ let \"StatusSubjectPreview" = React.component((props: props) => {
     status.uri === Some(AtUri.uriStringToString(AtUri.toString(uri))) &&
     InboxModerationTypes.hasCid(report.subject) &&
     status.cid === InboxModerationTypes.optionalCid(report.subject) &&
-    !Bindings.JsValue.isTruthy(status.isDisabled)
+    !JsValue.isTruthy(status.isDisabled)
   | _ => false
   }
   let moderation = switch (profile, opts) {
@@ -33,8 +32,8 @@ let \"StatusSubjectPreview" = React.component((props: props) => {
     Nullable.make(Profile.moderateStatus(profile, opts))
   | _ => creatorModeration
   }
-  let available = matches && Bindings.JsValue.isTruthy(moderation)
-  let isLoading = query.isPending || (matches && !Bindings.JsValue.isTruthy(opts))
+  let available = matches && JsValue.isTruthy(moderation)
+  let isLoading = query.isPending || (matches && !JsValue.isTruthy(opts))
   let record = LexiconBindings.asMatch(LexiconBindings.liveStatusRecord, report.record)
   let metadataText = [l(Lingui.msgTag`Status by ${Lingui.Text(name)}`)]
   switch record {
@@ -52,13 +51,13 @@ let \"StatusSubjectPreview" = React.component((props: props) => {
   | Nullable.Value(record) if available && record.status == InboxRecordSchemas.liveValue =>
     let liveTitle = l(Lingui.msgTag`Live status`)
     switch record.embed {
-    | Some(embed) if Bindings.JsValue.isTruthy(embed) =>
+    | Some(embed) if JsValue.isTruthy(embed) =>
       switch LexiconBindings.asMatch(LexiconBindings.externalStatusEmbed, embed) {
       | Nullable.Value(embed) =>
         // Invalid embed URLs do not become navigation destinations.
         try {
-          let url = Bindings.Url.make(embed.externalData.uri)
-          if Bindings.Url.protocol(url) == "https:" || Bindings.Url.protocol(url) == "http:" {
+          let url = Url.make(embed.externalData.uri)
+          if Url.protocol(url) == "https:" || Url.protocol(url) == "http:" {
             l(Lingui.msgTag`Live link: “${Lingui.Text(Bindings.Url.hostname(url))}”`)
           } else {
             liveTitle
@@ -93,7 +92,7 @@ let \"StatusSubjectPreview" = React.component((props: props) => {
       moderation={Preview.moderationUi(moderation)}
       metadataText
     >
-      {!available || !Bindings.JsValue.isTruthy(record)
+      {!available || !JsValue.isTruthy(record)
         ? <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
             {Lingui.trans(Lingui.msgTag`Status unavailable`)}
           </RescriptUi.Text>

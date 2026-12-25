@@ -1,11 +1,11 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
   profile: Profile.view,
   labeler: Profile.labeler,
-  descriptionRT: Null.t<Bindings.RichText.t>,
+  descriptionRT: Null.t<RichText.t>,
   moderationOpts: Profile.options,
   hideBackButton?: bool,
   isPlaceholderProfile?: bool,
@@ -15,7 +15,7 @@ type buttonsProps = {profile: Profile.view}
 
 let stringOr = (value, fallback) =>
   switch value {
-  | Some(value) if Bindings.JsValue.isTruthy(value) => value
+  | Some(value) if JsValue.isTruthy(value) => value
   | _ => fallback
   }
 
@@ -53,10 +53,10 @@ let useProfileLabelerCore = (
   | Some(viewer) => stringOr(viewer->Profile.labelerLike, "")
   | None => ""
   }
-  let (likeUri, setLikeUri) = Bindings.ReactState.useStringState(initialLikeUri)
-  let (likeCount, setLikeCount) = Bindings.ReactState.useFloatUpdaterState(
+  let (likeUri, setLikeUri) = ReactState.useStringState(initialLikeUri)
+  let (likeCount, setLikeCount) = ReactState.useFloatUpdaterState(
     switch labeler->Profile.labelerLikeCount {
-    | Nullable.Value(count) if Bindings.JsValue.isTruthy(count) => count
+    | Nullable.Value(count) if JsValue.isTruthy(count) => count
     | _ => 0.
     },
   )
@@ -72,10 +72,10 @@ let useProfileLabelerCore = (
     hideBackButton={hideBackButton->Option.getOr(false)}
     isPlaceholderProfile=?isPlaceholderProfile
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd, RescriptUi.pbSm])} pointerEvents
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.justifyEnd,
@@ -86,8 +86,8 @@ let useProfileLabelerCore = (
         pointerEvents
       >
         {React.jsx(buttons, {profile: profile})}
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.flexCol,
           RescriptUi.gap2xs,
@@ -97,13 +97,13 @@ let useProfileLabelerCore = (
       >
         <DisplayName profile moderation />
         <Handle profile moderation />
-      </Bindings.NativeView>
-      {!Bindings.JsValue.isTruthy(isPlaceholderProfile)
-        ? <Bindings.NativeView style={RescriptUi.gapMd}>
-            {isSelf ? <ProfileHeaderMetrics profile /> : Bindings.ReactElements.falseNode}
+      </NativeView>
+      {!JsValue.isTruthy(isPlaceholderProfile)
+        ? <NativeView style={RescriptUi.gapMd}>
+            {isSelf ? <ProfileHeaderMetrics profile /> : ReactElements.falseNode}
             {switch descriptionRT {
             | Null.Value(value) if !(moderation->Profile.ui("profileView")->Profile.blur) =>
-              <Bindings.NativeView pointerEvents=#auto>
+              <NativeView pointerEvents=#auto>
                 <ProfileHeaderActionsUi.Description
                   testID="profileHeaderDescription"
                   style={Style.Array([RescriptUi.textMd])}
@@ -113,18 +113,16 @@ let useProfileLabelerCore = (
                   authorHandle={profile->Profile.handle}
                   shouldProxyLinks=true
                 />
-              </Bindings.NativeView>
-            | _ => Bindings.ReactElements.undefined
+              </NativeView>
+            | _ => ReactElements.undefined
             }}
             {
-              let hidden = Bindings.JsValue.isTruthy(
-                moderation->Profile.ui("profileView")->Profile.blur,
-              )
+              let hidden = JsValue.isTruthy(moderation->Profile.ui("profileView")->Profile.blur)
               let germButton = ProfileHeaderActionsUi.germButton(profile, viewerDid)
               <ProfileLinks profile hidden germButton=?germButton />
             }
             {!Moderation.isAppLabeler(Moderation.Did(profile->Profile.did))
-              ? <Bindings.NativeView
+              ? <NativeView
                   style={Style.Array([
                     RescriptUi.flexRow,
                     RescriptUi.gapXs,
@@ -140,17 +138,17 @@ let useProfileLabelerCore = (
                     disabled={!hasSession || isLikePending || isUnlikePending}
                     onPress=onToggleLiked
                   >
-                    {Bindings.JsValue.isTruthy(likeUri)
+                    {JsValue.isTruthy(likeUri)
                       ? React.jsx(
                           SvgIconHeart2.\"Heart2_Filled_Stroke2_Corner0_Rounded",
                           dict{
-                            "fill": Bindings.JsValue.toUnknown(t.palette->RescriptUi.negative400),
+                            "fill": JsValue.toUnknown(t.palette->RescriptUi.negative400),
                           },
                         )
                       : React.jsx(
                           SvgIconHeart2.\"Heart2_Stroke2_Corner0_Rounded",
                           dict{
-                            "fill": Bindings.JsValue.toUnknown(
+                            "fill": JsValue.toUnknown(
                               t.atoms.text_contrast_medium->RescriptUi.color,
                             ),
                           },
@@ -164,7 +162,7 @@ let useProfileLabelerCore = (
                             name: {
                               let creator = labeler->Profile.labelerCreator
                               let handle = creator->Profile.handle
-                              Bindings.JsValue.isTruthy(handle) ? handle : creator->Profile.did
+                              JsValue.isTruthy(handle) ? handle : creator->Profile.did
                             },
                           },
                         }}
@@ -193,11 +191,11 @@ let useProfileLabelerCore = (
                             )}
                           </RescriptUi.Text>}
                       </ProfileHeaderLabelerUi.LikedByLink>
-                    : Bindings.ReactElements.falseNode}
-                </Bindings.NativeView>
-              : Bindings.ReactElements.falseNode}
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+                    : ReactElements.falseNode}
+                </NativeView>
+              : ReactElements.falseNode}
+          </NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   </ProfileHeaderShell>
 }

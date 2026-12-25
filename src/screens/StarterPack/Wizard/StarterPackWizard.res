@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
 module Graph = RescriptAtproto.Graph
 module Pack = RescriptAtproto.StarterPackView
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 module WizardUi = StarterPackWizardUi
 module State = StarterPackWizardState
 
@@ -14,9 +14,9 @@ module Container = {
     let l = Lingui.useLingui().translate
     let (state, dispatch) = State.useWizardState()
     if state.currentStep == #Profiles || state.currentStep == #Feeds {
-      <Bindings.NativeView style={Style.Array([Ui.flex1])}>{children}</Bindings.NativeView>
+      <NativeView style={Style.Array([Ui.flex1])}>{children}</NativeView>
     } else {
-      <Bindings.NativeKeyboardController.AwareScrollView
+      <NativeKeyboardController.AwareScrollView
         style={Style.Array([Ui.flex1])} keyboardShouldPersistTaps=#handled
       >
         {children}
@@ -29,14 +29,14 @@ module Container = {
               style={Style.Array([
                 Ui.mxXl,
                 Ui.mbLg,
-                Style.Object(dict{"marginTop": Bindings.JsValue.toUnknown(35.)}),
+                Style.Object(dict{"marginTop": JsValue.toUnknown(35.)}),
               ])}
               onPress={() => dispatch(State.Next({}))}
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Next`)}</BadgeUi.ButtonText>
             </WizardUi.FooterButton>
           : React.null}
-      </Bindings.NativeKeyboardController.AwareScrollView>
+      </NativeKeyboardController.AwareScrollView>
     }
   }
 }
@@ -65,7 +65,7 @@ module Inner = {
       onSuccess,
     }: innerProps,
   ) => {
-    let navigation = Bindings.ReactNavigation.useNavigation()
+    let navigation = ReactNavigation.useNavigation()
     let ax = PostUi.useAnalytics()
     let l = Lingui.useLingui().translate
     let (state, dispatch) = State.useWizardState()
@@ -78,7 +78,7 @@ module Inner = {
       currentStarterPack->Nullable.toOption->Option.map(Pack.uri)->Nullable.fromOption,
     )
     React.useEffect1(() => {
-      Bindings.ReactNavigation.setGestureEnabled(navigation, {"gestureEnabled": false})
+      ReactNavigation.setGestureEnabled(navigation, {"gestureEnabled": false})
       None
     }, [navigation])
 
@@ -113,13 +113,13 @@ module Inner = {
       ax->PostUi.metric(
         "starterPack:create",
         dict{
-          "setName": Bindings.JsValue.toUnknown(stateName(state)->Option.isSome),
-          "setDescription": Bindings.JsValue.toUnknown(stateDescription(state)->Option.isSome),
-          "profilesCount": Bindings.JsValue.toUnknown(state.profiles->Array.length),
-          "feedsCount": Bindings.JsValue.toUnknown(state.feeds->Array.length),
+          "setName": JsValue.toUnknown(stateName(state)->Option.isSome),
+          "setDescription": JsValue.toUnknown(stateDescription(state)->Option.isSome),
+          "profilesCount": JsValue.toUnknown(state.profiles->Array.length),
+          "feedsCount": JsValue.toUnknown(state.feeds->Array.length),
         },
       )
-      Bindings.ExpoImage.prefetch([
+      ExpoImage.prefetch([
         StarterPack.getStarterPackOgCard(
           Did(Profile.did(currentProfile->Nullable.getUnsafe)),
           Some(rkey),
@@ -127,13 +127,13 @@ module Inner = {
       ])->ignore
       dispatch(State.SetProcessing({processing: false}))
       if fromDialog {
-        Bindings.ReactNavigation.goBack(navigation)
+        ReactNavigation.goBack(navigation)
         switch onSuccess {
         | Some(callback) => callback()->ignore
         | None => ()
         }
       } else {
-        Bindings.ReactNavigation.replaceWithParams(
+        ReactNavigation.replaceWithParams(
           navigation,
           "StarterPack",
           ({name: Profile.handle(profile), rkey, isNew: true}: replaceParams),
@@ -141,10 +141,10 @@ module Inner = {
       }
     }
     let onSuccessEdit = () =>
-      if Bindings.ReactNavigation.canGoBack(navigation) {
-        Bindings.ReactNavigation.goBack(navigation)
+      if ReactNavigation.canGoBack(navigation) {
+        ReactNavigation.goBack(navigation)
       } else {
-        Bindings.ReactNavigation.replaceWithParams(
+        ReactNavigation.replaceWithParams(
           navigation,
           "StarterPack",
           (
@@ -199,12 +199,9 @@ module Inner = {
       if state.currentStep == #Feeds {
         submit()
       } else {
-        let keyboardVisible = Bindings.NativeApi.Keyboard.isVisible()
-        Bindings.NativeApi.Keyboard.dismiss()
-        Bindings.Timer.setTimeout(
-          () => dispatch(State.Next({})),
-          keyboardVisible ? 16. : 0.,
-        )->ignore
+        let keyboardVisible = NativeApi.Keyboard.isVisible()
+        NativeApi.Keyboard.dismiss()
+        Timer.setTimeout(() => dispatch(State.Next({})), keyboardVisible ? 16. : 0.)->ignore
       }
     }
     let isEditEnabled =
@@ -247,7 +244,7 @@ module Inner = {
             ->Option.mapOr([], items =>
               items->Array.filterMap(
                 item =>
-                  Bindings.JsValue.isTruthy(Graph.subjectOptedOut(item))
+                  JsValue.isTruthy(Graph.subjectOptedOut(item))
                     ? Some(item->Graph.listItemSubject->Graph.subjectDid)
                     : None,
               )
@@ -294,11 +291,11 @@ let \"Wizard" = React.component(({route}: props) => {
   let listItems = listResult.data
   let profileResult = WizardUi.useProfileQuery({did: Some(profileDid)})
   let profile = profileResult.data
-  let isEdit = Bindings.JsValue.isTruthy(params.rkey)
+  let isEdit = JsValue.isTruthy(params.rkey)
   let isReady =
-    (!isEdit || (Bindings.JsValue.isTruthy(starterPack) && Bindings.JsValue.isTruthy(listItems))) &&
-    Bindings.JsValue.isTruthy(profile) &&
-    Bindings.JsValue.isTruthy(moderationOpts)
+    (!isEdit || (JsValue.isTruthy(starterPack) && JsValue.isTruthy(listItems))) &&
+    JsValue.isTruthy(profile) &&
+    JsValue.isTruthy(moderationOpts)
   if !isReady {
     <LayoutHeaderUi.Screen>
       <Lists.Placeholder
@@ -326,9 +323,7 @@ let \"Wizard" = React.component(({route}: props) => {
     <LayoutHeaderUi.Screen
       minimalShell=true
       testID="starterPackWizardScreen"
-      style={Ui.web(
-        Style.Array([Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(0)}), Ui.flex1]),
-      )}
+      style={Ui.web(Style.Array([Style.Object(dict{"minHeight": JsValue.toUnknown(0)}), Ui.flex1]))}
     >
       <State starterPack listItems targetProfile=profile>
         <Inner

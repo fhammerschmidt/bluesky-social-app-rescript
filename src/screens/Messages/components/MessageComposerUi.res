@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Ui = RescriptUi
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isIos: bool = "IS_IOS"
@@ -35,7 +35,7 @@ type navigation
 @send external setParams: (navigation, routeParams) => unit = "setParams"
 
 // The composer exposes native JS method receivers and a mutable ref.
-type node = Bindings.NativeView.node
+type node = NativeView.node
 type inputElement
 type input
 type composerApi = {input: Nullable.t<input>}
@@ -56,7 +56,7 @@ external useComposerInternalApiRef: unit => React.ref<Nullable.t<composerApi>> =
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
-type anchorRef = Bindings.NativeView.anchorRef
+type anchorRef = NativeView.anchorRef
 @module("#/alf") external nativeRef: anchorRef => option<anchorRef> = "native"
 type spaces = {sm: float, lg: float}
 type tokens = {space: spaces}
@@ -81,7 +81,7 @@ type platformStyle = {native: Style.t, web: Style.t}
 @module("#/alf") @scope("atoms") external left0: Style.t = "left_0"
 @module("#/alf") @scope("atoms") external right0: Style.t = "right_0"
 
-module AnchorView = Bindings.NativeView.Anchor
+module AnchorView = NativeView.Anchor
 
 module GlassContainer = {
   type props = {style: Style.t, spacing: float, children: React.element}

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module SavedFeed = RescriptAtproto.SavedFeed
 
@@ -8,7 +8,7 @@ type headerControls = {
   gtMobile: bool,
   overwriteSavedFeeds: array<SavedFeed.t> => promise<unit>,
   isOverwritePending: bool,
-  navigation: Bindings.ReactNavigation.navigation,
+  navigation: ReactNavigation.navigation,
 }
 
 let useHeaderControls = () => {
@@ -18,7 +18,7 @@ let useHeaderControls = () => {
   let mutation = FeedDefaultsUi.useOverwrite()
   let overwriteSavedFeeds = FeedDefaultsUi.overwriteAsync(mutation)
   let isOverwritePending = FeedDefaultsUi.overwritePending(mutation)
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   {theme, translate, gtMobile, overwriteSavedFeeds, isOverwritePending, navigation}
 }
 
@@ -36,9 +36,9 @@ let useDraftView = preferences => {
   let draft = SavedFeedsDraft.useSavedFeedsDraft(preferences)
   let hasUnsavedChanges = draft.currentFeeds !== FeedDefaultsUi.savedFeeds(preferences)
   let pinnedFeeds =
-    draft.currentFeeds->Array.filter(feed => Bindings.JsValue.isTruthy(SavedFeed.pinned(feed)))
+    draft.currentFeeds->Array.filter(feed => JsValue.isTruthy(SavedFeed.pinned(feed)))
   let unpinnedFeeds =
-    draft.currentFeeds->Array.filter(feed => !Bindings.JsValue.isTruthy(SavedFeed.pinned(feed)))
+    draft.currentFeeds->Array.filter(feed => !JsValue.isTruthy(SavedFeed.pinned(feed)))
   let missingFollowing = draft.currentFeeds->Array.every(feed => SavedFeed.kind(feed) != "timeline")
   let following = if Array.length(pinnedFeeds) + Array.length(unpinnedFeeds) == 0 {
     NoSavedFeeds
@@ -72,14 +72,14 @@ let move = (pinned, unpinned, setCurrentFeeds, from, to) => {
   let second = Array.getUnsafe(next, from)
   next->Array.setUnsafe(from, first)
   next->Array.setUnsafe(to, second)
-  setCurrentFeeds(Bindings.ReactState.ArrayUpdate.Set(combine(next, unpinned)))
+  setCurrentFeeds(ReactState.ArrayUpdate.Set(combine(next, unpinned)))
 }
 
 type layoutMode =
   | Accessible
   | Sortable({
       scrollRef: SavedFeedsScreenUi.scrollRef,
-      scrollOffset: Bindings.Reanimated.sharedValue<float>,
+      scrollOffset: Reanimated.sharedValue<float>,
       isDragging: bool,
       setIsDragging: bool => unit,
     })
@@ -88,9 +88,9 @@ type sortableRowsProps = {
   pinnedFeeds: array<SavedFeed.t>,
   unpinnedFeeds: array<SavedFeed.t>,
   currentFeeds: array<SavedFeed.t>,
-  setCurrentFeeds: Bindings.ReactState.ArrayUpdate.update<SavedFeed.t> => unit,
+  setCurrentFeeds: ReactState.ArrayUpdate.update<SavedFeed.t> => unit,
   scrollRef: SavedFeedsScreenUi.scrollRef,
-  scrollOffset: Bindings.Reanimated.sharedValue<float>,
+  scrollOffset: Reanimated.sharedValue<float>,
   setIsDragging: bool => unit,
 }
 
@@ -115,7 +115,7 @@ let \"SavedFeedsSortableRows" = React.component(@directive("'use memo'") (
     onDragStart={() => setIsDragging(true)}
     onDragEnd={() => setIsDragging(false)}
     onReorder={reordered =>
-      setCurrentFeeds(Bindings.ReactState.ArrayUpdate.Set(combine(reordered, unpinnedFeeds)))}
+      setCurrentFeeds(ReactState.ArrayUpdate.Set(combine(reordered, unpinnedFeeds)))}
     renderItem={(feed, dragHandle) =>
       <SavedFeedRows.Pinned feed currentFeeds setCurrentFeeds dragHandle />}
   />
@@ -143,14 +143,14 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
     if invalidCount > 0 {
       Promise.resolve()
     } else {
-      Bindings.NativeControl.createAwaitGuard(
+      NativeControl.createAwaitGuard(
         () => overwriteSavedFeeds(currentFeeds),
         () => {
           ProfileListMenuUi.showToast(l(Lingui.msg({message: "Feeds updated!", context: "toast"})))
-          if Bindings.ReactNavigation.canGoBack(navigation) {
-            Bindings.ReactNavigation.goBack(navigation)
+          if ReactNavigation.canGoBack(navigation) {
+            ReactNavigation.goBack(navigation)
           } else {
-            Bindings.ReactNavigation.navigate(navigation, "Feeds")
+            ReactNavigation.navigate(navigation, "Feeds")
           }
         },
         e => {
@@ -160,7 +160,7 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
           )
           ProfileListMenuUi.logError(
             "Failed to toggle pinned feed",
-            {message: Bindings.JsValue.toUnknown(e)},
+            {message: JsValue.toUnknown(e)},
           )
         },
       )()
@@ -168,13 +168,13 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
   }
   let onAddRecommendedFeeds = () =>
     setCurrentFeeds(
-      Bindings.ReactState.ArrayUpdate.Set(
+      ReactState.ArrayUpdate.Set(
         FeedDefaultsUi.recommended->Array.map(FeedDefaultsUi.SavedRecord.withId),
       ),
     )
   let onAddFeed = () =>
     setCurrentFeeds(
-      Bindings.ReactState.ArrayUpdate.Modify(
+      ReactState.ArrayUpdate.Modify(
         feeds => {
           let next = []
           for feed of Array.asIterable(feeds) {
@@ -186,11 +186,11 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
       ),
     )
   let pinnedRows = if Array.length(pinnedFeeds) == 0 {
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pLg])}>
+    <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pLg])}>
       <SavedFeedRowsUi.Admonition kind=#info>
         {Lingui.trans(Lingui.msgTag`You don't have any pinned feeds.`)}
       </SavedFeedRowsUi.Admonition>
-    </Bindings.NativeView>
+    </NativeView>
   } else {
     switch mode {
     | Accessible =>
@@ -228,11 +228,11 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
     }
   }
   let unpinnedRows = if Array.length(unpinnedFeeds) == 0 {
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pLg])}>
+    <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.pLg])}>
       <SavedFeedRowsUi.Admonition kind=#info>
         {Lingui.trans(Lingui.msgTag`You don't have any saved feeds.`)}
       </SavedFeedRowsUi.Admonition>
-    </Bindings.NativeView>
+    </NativeView>
   } else {
     React.array(
       unpinnedFeeds->Array.map(feed =>
@@ -249,12 +249,12 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
     <SavedFeedRows.InvalidNotice invalidCount removedCount=removedInvalidCount />,
     switch following {
     | NoSavedFeeds =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([Style.Object(t.atoms.border_contrast_low), RescriptUi.borderB])}
       >
         <NoSavedFeedsOfAnyType onAddRecommendedFeeds />
-      </Bindings.NativeView>
-    | MissingFollowing | HasFollowing => Bindings.ReactElements.falseNode
+      </NativeView>
+    | MissingFollowing | HasFollowing => ReactElements.falseNode
     },
     <SavedFeedRows.SectionHeader>
       {Lingui.trans(Lingui.msgTag`Pinned Feeds`)}
@@ -262,18 +262,18 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
     pinnedRows,
     switch following {
     | MissingFollowing =>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([Style.Object(t.atoms.border_contrast_low), RescriptUi.borderB])}
       >
         <NoFollowingFeed onAddFeed />
-      </Bindings.NativeView>
-    | NoSavedFeeds | HasFollowing => Bindings.ReactElements.falseNode
+      </NativeView>
+    | NoSavedFeeds | HasFollowing => ReactElements.falseNode
     },
     <SavedFeedRows.SectionHeader>
       {Lingui.trans(Lingui.msgTag`Saved Feeds`)}
     </SavedFeedRows.SectionHeader>,
     unpinnedRows,
-    <Bindings.NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.pyXl])}>
+    <NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.pyXl])}>
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.textSm,
@@ -299,7 +299,7 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
           },
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>,
+    </NativeView>,
   ]
   <LayoutHeaderUi.Screen>
     <LayoutHeaderUi.Outer>
@@ -340,10 +340,10 @@ type readyProps = {preferences: ProfileListScreenUi.preferences}
 
 let \"SavedFeedsInner" = React.component(({preferences}: readyProps) => {
   let header = useHeaderControls()
-  let scrollRef = Bindings.Reanimated.useAnimatedRef()
-  let scrollOffset = Bindings.Reanimated.useScrollOffset(scrollRef)
+  let scrollRef = Reanimated.useAnimatedRef()
+  let scrollOffset = Reanimated.useScrollOffset(scrollRef)
   let draftView = useDraftView(preferences)
-  let (isDragging, setIsDragging) = Bindings.ReactState.useBoolState(false)
+  let (isDragging, setIsDragging) = ReactState.useBoolState(false)
   React.jsx(
     \"SavedFeedsShared",
     {header, draftView, mode: Sortable({scrollRef, scrollOffset, isDragging, setIsDragging})},
@@ -367,12 +367,12 @@ let \"SavedFeeds" = React.component((_: props) => {
   let {data: preferences} = ProfileListScreenUi.usePreferencesQuery()
   let {screenReaderEnabled} = RescriptUi.useA11y()
   let state = switch preferences {
-  | Nullable.Value(prefs) if Bindings.JsValue.isTruthy(prefs) =>
+  | Nullable.Value(prefs) if JsValue.isTruthy(prefs) =>
     screenReaderEnabled ? AccessibleReady(prefs) : SortableReady(prefs)
   | _ => Waiting
   }
   switch state {
-  | Waiting => <Bindings.NativeView />
+  | Waiting => <NativeView />
   | SortableReady(preferences) => React.jsx(\"SavedFeedsInner", {preferences: preferences})
   | AccessibleReady(preferences) => React.jsx(\"SavedFeedsA11y", {preferences: preferences})
   }

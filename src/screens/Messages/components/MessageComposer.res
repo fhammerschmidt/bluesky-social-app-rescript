@@ -1,10 +1,8 @@
 module C = MessageComposerUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Animated = Bindings.Reanimated
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Animated = Reanimated
+module View = NativeView
 module Ui = RescriptUi
-module Lingui = Bindings.Lingui
 
 let minHeight = 40.0
 let \"MAX_DM_GRAPHEME_LENGTH" = C.maxDmGraphemeLength
@@ -22,8 +20,8 @@ type props = {
 type containerProps = {children: React.element}
 
 let \"ComposerContainer" = (props: containerProps) => {
-  let {bottom: bottomInset} = Bindings.NativeSafeArea.useInsets()
-  let {progress} = Bindings.NativeKeyboardController.useAnimation()
+  let {bottom: bottomInset} = NativeSafeArea.useInsets()
+  let {progress} = NativeKeyboardController.useAnimation()
   let t = Ui.useTheme()
   let horizontalPadding = MessageComposerLayout.getMessageComposerHorizontalPadding(bottomInset)
   let interpolate = Animated.interpolateWithConfigValue
@@ -197,7 +195,7 @@ let \"MessageComposer" = (props: props) => {
   let route = C.useRoute()
   let navigation = C.useNavigation()
   let pendingText = route.params.text
-  let stagePendingText = Bindings.ReactState.useStringEffectEvent(pending =>
+  let stagePendingText = ReactState.useStringEffectEvent(pending =>
     withApi(composerInternalApiRef, composerApi => {
       let nextText = text != "" ? `${text}\n${pending}` : pending
       composerApi->C.clear
@@ -227,7 +225,7 @@ let \"MessageComposer" = (props: props) => {
   }, (editable, composerInternalApiRef))
   let blur = C.useNonReactiveCallback(() => withInput(composerInternalApiRef, C.blur))
   let \"IS_ANDROID" = C.isAndroid
-  Bindings.NativeKeyboardController.useHandler({
+  NativeKeyboardController.useHandler({
     onEnd: @directive("'worklet'") evt => {
       if \"IS_ANDROID" && evt.progress == 0.0 {
         Animated.scheduleOnRN(blur)
@@ -281,7 +279,7 @@ let \"MessageComposer" = (props: props) => {
   let handleSubmit = () => {
     if C.isIos {
       isFlushingAutocorrectSuggestion.current = true
-      Bindings.Timer.setTimeout(() => {
+      Timer.setTimeout(() => {
         if isFlushingAutocorrectSuggestion.current {
           isFlushingAutocorrectSuggestion.current = false
           onSubmit(text, messageEmbed, replyTo)
@@ -338,7 +336,7 @@ let \"MessageComposer" = (props: props) => {
                 <C.EmojiTrigger label={l(Lingui.msg({message: "Open emoji picker"}))}>
                   {({props: triggerProps, state, control}) =>
                     React.jsx(
-                      Bindings.NativePressable.raw,
+                      NativePressable.raw,
                       dict{
                         ...triggerProps,
                         "style": JsValue.toUnknown(

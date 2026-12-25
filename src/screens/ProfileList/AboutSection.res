@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
@@ -15,7 +15,7 @@ let \"AboutSection" = React.component((
   let l = Lingui.useLingui().translate
   let {currentAccount} = StarterPackCardUi.useSession()
   let {gtMobile} = RescriptUi.useBreakpoints()
-  let (isScrolledDown, setIsScrolledDown) = Bindings.ReactState.useBoolState(false)
+  let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
   let creatorDid = list->RescriptAtproto.Graph.listCreator->RescriptAtproto.Graph.creatorDid
   let isOwner = switch currentAccount {
   | Nullable.Value(account) => creatorDid == account.did
@@ -25,14 +25,14 @@ let \"AboutSection" = React.component((
     () => ProfileSectionUi.scrollToTop(scrollElRef, headerHeight),
     (scrollElRef, headerHeight),
   )
-  Bindings.ReactState.useImperativeHandleEveryRender(ref, () => {
+  ReactState.useImperativeHandleEveryRender(ref, () => {
     ProfileSectionUi.scrollToTop: onScrollToTop,
   })
   let renderHeader = React.useCallback4(() =>
     if !isOwner {
-      <Bindings.NativeView />
+      <NativeView />
     } else {
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array(
           gtMobile
             ? [RescriptUi.pxLg, RescriptUi.pyMd, RescriptUi.flexRowReverse]
@@ -53,11 +53,11 @@ let \"AboutSection" = React.component((
             {Lingui.trans(Lingui.msgTag`Add people`)}
           </ProfileListSectionUi.ButtonText>
         </ProfileListSectionUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
     }
   , (isOwner, l, onPressAddUser, gtMobile))
   let renderEmptyState = React.useCallback3(() =>
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapXl, RescriptUi.alignCenter])}>
+    <NativeView style={Style.Array([RescriptUi.gapXl, RescriptUi.alignCenter])}>
       <ProfileListSectionUi.EmptyState
         icon=SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded"
         message={l(Lingui.msgTag`This list is empty.`)}
@@ -77,10 +77,10 @@ let \"AboutSection" = React.component((
               {Lingui.trans(Lingui.msgTag`Start adding people!`)}
             </ProfileListSectionUi.ButtonText>
           </ProfileListSectionUi.Button>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
   , (l, isOwner, onPressAddUser))
-  <Bindings.NativeView>
+  <NativeView>
     <ListMembers
       testID="listItems"
       list={list->RescriptAtproto.Graph.listUri}
@@ -94,8 +94,8 @@ let \"AboutSection" = React.component((
       ? <ProfileSectionUi.LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Scroll to top`)} showIndicator=false
         />
-      : Bindings.ReactElements.falseNode}
-  </Bindings.NativeView>
+      : ReactElements.falseNode}
+  </NativeView>
 })
 
 let make = \"AboutSection"

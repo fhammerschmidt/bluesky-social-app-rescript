@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 
 let renderItem = ({item, index}: ProfileListUi.item<Profile.view>) =>
@@ -10,7 +10,7 @@ let \"ProfileKnownFollowersScreen" = React.component(({route}: ProfileScreenUi.p
   let l = Lingui.useLingui().translate
   let initialNumToRender = ProfileListUi.useInitialNumToRender()
   let name = route.params.name
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {
     data: resolvedDid,
     isLoading: isDidLoading,
@@ -30,14 +30,14 @@ let \"ProfileKnownFollowersScreen" = React.component(({route}: ProfileScreenUi.p
   let onEndReached = () =>
     ProfileListUi.loadNextPage(
       fetchNextPage,
-      isFetchingNextPage || !hasNextPage || Bindings.JsValue.isTruthy(error),
+      isFetchingNextPage || !hasNextPage || JsValue.isTruthy(error),
       "Failed to load more followers",
     )
   let followers = React.useMemo1(
     () => ProfileListUi.flattenPages(data, page => page.ProfileListUi.followers),
     [data],
   )
-  let isError = Bindings.JsValue.isTruthy(ProfileListUi.combinedError(resolveError, error))
+  let isError = JsValue.isTruthy(ProfileListUi.combinedError(resolveError, error))
   <LayoutHeaderUi.Screen>
     <ViewHeader title={l(Lingui.msgTag`Followers you know`)} />
     {followers->Array.length < 1

@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 @get external cid: FeedSourceInfo.t => string = "cid"
 @get external view: FeedSourceInfo.t => Nullable.t<RescriptAtproto.FeedView.t> = "view"
-@get external description: FeedSourceInfo.t => Bindings.RichText.t = "description"
+@get external description: FeedSourceInfo.t => RichText.t = "description"
 @get external route: FeedSourceInfo.t => FeedSourceInfo.route = "route"
 
 @module("#/lib/routes/links")
@@ -42,5 +42,5 @@ module FeedReportSubject: {
   external fields: RescriptAtproto.FeedView.t => dict<unknown> = "%identity"
 
   let make = view =>
-    dict{...fields(view), "$type": Bindings.JsValue.toUnknown("app.bsky.feed.defs#generatorView")}
+    dict{...fields(view), "$type": JsValue.toUnknown("app.bsky.feed.defs#generatorView")}
 }

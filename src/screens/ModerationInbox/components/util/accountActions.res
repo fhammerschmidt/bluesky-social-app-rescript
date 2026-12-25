@@ -1,5 +1,4 @@
 module Types = InboxModerationTypes
-module JsValue = Bindings.JsValue
 
 let isAppealDecision = (action: Types.action) =>
   switch action.kind {

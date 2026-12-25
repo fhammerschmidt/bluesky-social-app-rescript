@@ -1,6 +1,5 @@
 module Q = ModerationInboxQueries
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = ModerationInboxListUi
 module Header = LayoutHeaderUi
 module Types = InboxModerationTypes
@@ -68,10 +67,8 @@ module YourReports = {
     let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
     let ax = PostUi.useAnalytics()
-    let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
-    let (filter, setFilter): (Q.filter, Q.filter => unit) = Bindings.ReactState.useVariantState(
-      #all,
-    )
+    let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
+    let (filter, setFilter): (Q.filter, Q.filter => unit) = ReactState.useVariantState(#all)
     let reportsQuery = Q.useModerationInboxReportsQuery(filter)
     let unreadCountQuery = Q.useModerationInboxUnreadCountQuery()
     let markSeen = Q.useUpdateModerationInboxSeenMutation(None)
@@ -85,18 +82,18 @@ module YourReports = {
     let isEmpty =
       typeof(reportsQuery.data) != #undefined &&
       reports->Array.length == 0 &&
-      !Bindings.JsValue.isTruthy(reportsQuery.error)
+      !JsValue.isTruthy(reportsQuery.error)
     let hideFilterMenu = isEmpty && filter == #all
-    let onRefresh = Bindings.NativeControl.createAwaitFinallyGuard(
+    let onRefresh = NativeControl.createAwaitFinallyGuard(
       () => setIsPTRing(true),
       () => Promise.all([reportsQuery.refetch(), unreadCountQuery.refetch()]),
       error => Ui.logError("Failed to refresh moderation inbox reports", {error: error}),
       () => setIsPTRing(false),
     )
-    let onEndReached = Bindings.NativeControl.createSelectedAwaitGuard(_ =>
+    let onEndReached = NativeControl.createSelectedAwaitGuard(_ =>
       reportsQuery.isFetchingNextPage ||
       !reportsQuery.hasNextPage ||
-      Bindings.JsValue.isTruthy(reportsQuery.error)
+      JsValue.isTruthy(reportsQuery.error)
         ? None
         : Some({
             start: () => reportsQuery.fetchNextPage(),
@@ -107,7 +104,7 @@ module YourReports = {
     )
     let listHeader =
       <RescriptUi.LayoutCenter>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
@@ -117,7 +114,7 @@ module YourReports = {
             RescriptUi.pySm,
             RescriptUi.borderB,
             Style.Object(t.atoms.border_contrast_low),
-            Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(48)}),
+            Style.Object(dict{"minHeight": JsValue.toUnknown(48)}),
           ])}
         >
           <FilterMenu tab=#reports filter setFilter />
@@ -125,27 +122,22 @@ module YourReports = {
             ? React.jsx(
                 Ui.simpleInlineLink,
                 dict{
-                  "label": Bindings.JsValue.toUnknown(l(Lingui.msgTag`Mark all reports as read`)),
-                  "style": Bindings.JsValue.toUnknown([
-                    RescriptUi.textMd,
-                    Style.Object(t.atoms.text),
-                  ]),
+                  "label": JsValue.toUnknown(l(Lingui.msgTag`Mark all reports as read`)),
+                  "style": JsValue.toUnknown([RescriptUi.textMd, Style.Object(t.atoms.text)]),
                   ...DmStatusUi.createStaticClick(() => {
                     PostUi.metric(
                       ax,
                       "moderation:inbox:markAllAsRead",
-                      dict{"tab": Bindings.JsValue.toUnknown("reports")},
+                      dict{"tab": JsValue.toUnknown("reports")},
                     )
                     markSeen.mutate({sections: ["reports"]})
                     ()
                   }),
-                  "children": Bindings.JsValue.toUnknown(
-                    Lingui.trans(Lingui.msgTag`Mark all as read`),
-                  ),
+                  "children": JsValue.toUnknown(Lingui.trans(Lingui.msgTag`Mark all as read`)),
                 },
               )
-            : Bindings.ReactElements.undefined}
-        </Bindings.NativeView>
+            : ReactElements.undefined}
+        </NativeView>
       </RescriptUi.LayoutCenter>
     <Ui.List
       data=reports
@@ -156,7 +148,7 @@ module YourReports = {
       listHeaderComponent={hideFilterMenu || isLoading ? None : Some(listHeader)}
       listEmptyComponent={isLoading
         ? Some(
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flex1,
                 RescriptUi.alignCenter,
@@ -164,7 +156,7 @@ module YourReports = {
               ])}
             >
               <SettingsActivityUi.Loader size=#xl />
-            </Bindings.NativeView>,
+            </NativeView>,
           )
         : isEmpty
         ? Some(
@@ -180,7 +172,7 @@ module YourReports = {
         style=RescriptUi.borderT0
         isFetchingNextPage=reportsQuery.isFetchingNextPage
         hasNextPage=reportsQuery.hasNextPage
-        error={ModerationInboxScreenUi.cleanError(Bindings.JsValue.toUnknown(reportsQuery.error))}
+        error={ModerationInboxScreenUi.cleanError(JsValue.toUnknown(reportsQuery.error))}
         onRetry=reportsQuery.fetchNextPage
       />}
       onEndReached={() => onEndReached()->ignore}
@@ -200,10 +192,8 @@ module YourAccount = {
     let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
     let ax = PostUi.useAnalytics()
-    let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
-    let (filter, setFilter): (Q.filter, Q.filter => unit) = Bindings.ReactState.useVariantState(
-      #all,
-    )
+    let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
+    let (filter, setFilter): (Q.filter, Q.filter => unit) = ReactState.useVariantState(#all)
     let actionedSubjectsQuery = Q.useModerationInboxActionedSubjectsQuery(filter)
     let invalidateInbox = Q.useModerationInboxCacheMutation()
     let accountStatusQuery = Q.useModerationInboxAccountStatusQuery()
@@ -220,19 +210,19 @@ module YourAccount = {
     let isEmpty =
       typeof(actionedSubjectsQuery.data) != #undefined &&
       subjects->Array.length == 0 &&
-      !Bindings.JsValue.isTruthy(actionedSubjectsQuery.error)
+      !JsValue.isTruthy(actionedSubjectsQuery.error)
     let hideFilterMenu = isEmpty && filter == #all
     let hasUnread = accountCount(unreadCountQuery) > 0.0
-    let onRefresh = Bindings.NativeControl.createAwaitFinallyGuard(
+    let onRefresh = NativeControl.createAwaitFinallyGuard(
       () => setIsPTRing(true),
       () => invalidateInbox(None),
       error => Ui.logError("Failed to refresh moderation inbox account", {error: error}),
       () => setIsPTRing(false),
     )
-    let onEndReached = Bindings.NativeControl.createSelectedAwaitGuard(_ =>
+    let onEndReached = NativeControl.createSelectedAwaitGuard(_ =>
       actionedSubjectsQuery.isFetchingNextPage ||
       !actionedSubjectsQuery.hasNextPage ||
-      Bindings.JsValue.isTruthy(actionedSubjectsQuery.error)
+      JsValue.isTruthy(actionedSubjectsQuery.error)
         ? None
         : Some({
             start: () => actionedSubjectsQuery.fetchNextPage(),
@@ -244,7 +234,7 @@ module YourAccount = {
     let listHeader =
       <RescriptUi.LayoutCenter>
         {!hideFilterMenu
-          ? <Bindings.NativeView
+          ? <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignCenter,
@@ -254,7 +244,7 @@ module YourAccount = {
                 RescriptUi.pySm,
                 RescriptUi.borderB,
                 Style.Object(t.atoms.border_contrast_low),
-                Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(48)}),
+                Style.Object(dict{"minHeight": JsValue.toUnknown(48)}),
               ])}
             >
               <FilterMenu tab=#account filter setFilter />
@@ -262,44 +252,37 @@ module YourAccount = {
                 ? React.jsx(
                     Ui.simpleInlineLink,
                     dict{
-                      "label": Bindings.JsValue.toUnknown(
-                        l(Lingui.msgTag`Mark all actions as read`),
-                      ),
-                      "style": Bindings.JsValue.toUnknown([
-                        RescriptUi.textMd,
-                        Style.Object(t.atoms.text),
-                      ]),
+                      "label": JsValue.toUnknown(l(Lingui.msgTag`Mark all actions as read`)),
+                      "style": JsValue.toUnknown([RescriptUi.textMd, Style.Object(t.atoms.text)]),
                       ...DmStatusUi.createStaticClick(() => {
                         PostUi.metric(
                           ax,
                           "moderation:inbox:markAllAsRead",
-                          dict{"tab": Bindings.JsValue.toUnknown("account")},
+                          dict{"tab": JsValue.toUnknown("account")},
                         )
                         markSeen.mutate({sections: ["subjects", "accountStatus"]})
                         ()
                       }),
-                      "children": Bindings.JsValue.toUnknown(
-                        Lingui.trans(Lingui.msgTag`Mark all as read`),
-                      ),
+                      "children": JsValue.toUnknown(Lingui.trans(Lingui.msgTag`Mark all as read`)),
                     },
                   )
-                : Bindings.ReactElements.undefined}
-            </Bindings.NativeView>
-          : Bindings.ReactElements.undefined}
+                : ReactElements.undefined}
+            </NativeView>
+          : ReactElements.undefined}
         {switch accountStanding {
         | Some(status) =>
           <AccountStatus
             status
             enforcement=?{AccountData.getAccountEnforcement(
-              Bindings.JsValue.toUnknown(accountStatusQuery.data),
+              JsValue.toUnknown(accountStatusQuery.data),
             )}
             hasActiveStrikes=?{AccountData.getHasActiveStrikes(
-              Bindings.JsValue.toUnknown(accountStatusQuery.data),
+              JsValue.toUnknown(accountStatusQuery.data),
             )}
             autoOpen=autoOpenStatus
             onAutoOpen=onStatusOpened
           />
-        | None => Bindings.ReactElements.undefined
+        | None => ReactElements.undefined
         }}
       </RescriptUi.LayoutCenter>
     <Ui.List
@@ -314,7 +297,7 @@ module YourAccount = {
       listHeaderComponent={Some(listHeader)}
       listEmptyComponent={isLoading
         ? Some(
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flex1,
                 RescriptUi.alignCenter,
@@ -322,7 +305,7 @@ module YourAccount = {
               ])}
             >
               <SettingsActivityUi.Loader size=#xl />
-            </Bindings.NativeView>,
+            </NativeView>,
           )
         : isEmpty
         ? Some(
@@ -338,9 +321,7 @@ module YourAccount = {
         style=RescriptUi.borderT0
         isFetchingNextPage=actionedSubjectsQuery.isFetchingNextPage
         hasNextPage=actionedSubjectsQuery.hasNextPage
-        error={ModerationInboxScreenUi.cleanError(
-          Bindings.JsValue.toUnknown(actionedSubjectsQuery.error),
-        )}
+        error={ModerationInboxScreenUi.cleanError(JsValue.toUnknown(actionedSubjectsQuery.error))}
         onRetry=actionedSubjectsQuery.fetchNextPage
       />}
       onEndReached={() => onEndReached()->ignore}
@@ -357,9 +338,9 @@ module YourAccount = {
 let make = () => {
   let {translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let route = Ui.useRoute()
-  let isFocused = Bindings.ReactNavigation.useIsFocused()
+  let isFocused = ReactNavigation.useIsFocused()
   let params = route.params->Nullable.toOption
   let showAccountStatus = params->Option.flatMap(p => p.status) === Some("open")
   let routeTab = showAccountStatus
@@ -383,20 +364,15 @@ let make = () => {
     currentPage.current = index
     let tab = index == 1 ? "account" : "reports"
     if showAccountStatus && tab == "reports" {
-      Bindings.ReactNavigation.replaceParams(navigation, {"tab": tab})
+      ReactNavigation.replaceParams(navigation, {"tab": tab})
     } else {
-      Bindings.ReactNavigation.setParams(navigation, {"tab": tab})
+      ReactNavigation.setParams(navigation, {"tab": tab})
     }
   }
   let unreadCountQuery = Q.useModerationInboxUnreadCountQuery()
-  Bindings.ReactNavigation.useFocusEffect(
+  ReactNavigation.useFocusEffect(
     React.useCallback2(
-      () =>
-        PostUi.metric(
-          ax,
-          "moderation:inbox:view",
-          dict{"tab": Bindings.JsValue.toUnknown(routeTab)},
-        ),
+      () => PostUi.metric(ax, "moderation:inbox:view", dict{"tab": JsValue.toUnknown(routeTab)}),
       (ax, routeTab),
     ),
   )
@@ -433,16 +409,16 @@ let make = () => {
           {React.jsx(
             Ui.tabBar,
             dict{
-              "testID": Bindings.JsValue.toUnknown("moderationInboxTabs"),
-              "items": Bindings.JsValue.toUnknown([
+              "testID": JsValue.toUnknown("moderationInboxTabs"),
+              "items": JsValue.toUnknown([
                 l(Lingui.msgTag`Your reports`),
                 l(Lingui.msgTag`Your account`),
               ]),
-              "unread": Bindings.JsValue.toUnknown([
+              "unread": JsValue.toUnknown([
                 reportCount(unreadCountQuery) > 0.0,
                 accountCount(unreadCountQuery) > 0.0,
               ]),
-              "align": Bindings.JsValue.toUnknown("left"),
+              "align": JsValue.toUnknown("left"),
               ...props,
             },
           )}
@@ -451,8 +427,7 @@ let make = () => {
       <YourReports />
       <YourAccount
         autoOpenStatus={showAccountStatus && isFocused}
-        onStatusOpened={() =>
-          Bindings.ReactNavigation.replaceParams(navigation, {"tab": "account"})}
+        onStatusOpened={() => ReactNavigation.replaceParams(navigation, {"tab": "account"})}
       />
     </Ui.Pager>
   </Header.Screen>

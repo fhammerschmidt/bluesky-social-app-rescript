@@ -1,4 +1,4 @@
-type profile = Bindings.ProfileModeration.view
+type profile = ProfileModeration.view
 type feed = RescriptAtproto.FeedView.t
 type pack = RescriptAtproto.StarterPackView.t<profile>
 type step = [#Details | #Profiles | #Feeds]
@@ -37,7 +37,7 @@ type context = (state, action => unit)
 // Match the original context's deliberately empty fallback outside the provider.
 external emptyState: dict<unknown> => state = "%identity"
 let context: React.Context.t<context> = React.createContext((emptyState(dict{}), _ => ()))
-context->Bindings.ReactState.setContextDisplayName("StarterPackWizardStateContext")
+context->ReactState.setContextDisplayName("StarterPackWizardStateContext")
 let useWizardState = () => React.useContext(context)
 type toastOptions = {@as("type") kind: [#info]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
@@ -59,13 +59,13 @@ let reducer = (state: state, action: action) =>
   | AddProfile({profile}) =>
     if state.profiles->Array.length->Int.toFloat >= state.profileLimit {
       toast(
-        Bindings.Lingui.msgTag`You may only add up to ${Bindings.Lingui.Text(
+        Lingui.msgTag`You may only add up to ${Bindings.Lingui.Text(
           Bindings.Lingui.pluralOtherText(
             state.profileLimit,
             {other: `${String.make(state.profileLimit)} profiles`},
           ),
         )}`
-        ->Bindings.Lingui.message
+        ->Lingui.message
         ->Option.getOr(""),
         {kind: #info},
       )
@@ -76,14 +76,14 @@ let reducer = (state: state, action: action) =>
   | RemoveProfile({profileDid}) => {
       ...state,
       profiles: state.profiles->Array.filter(profile =>
-        Bindings.ProfileModeration.did(profile) !== profileDid
+        ProfileModeration.did(profile) !== profileDid
       ),
     }
   | AddFeed({feed}) =>
     if state.feeds->Array.length >= 3 {
       toast(
-        Bindings.Lingui.msgTag`You may only add up to 3 feeds`
-        ->Bindings.Lingui.message
+        Lingui.msgTag`You may only add up to 3 feeds`
+        ->Lingui.message
         ->Option.getOr(""),
         {kind: #info},
       )
@@ -120,7 +120,7 @@ let \"Provider" = React.component(({starterPack, listItems, targetProfile, child
   let profileLimit = Math.min(configuredProfileLimit, maxSize)
   let createInitialState = _ => {
     let targetDid = switch Nullable.make(targetProfile) {
-    | Nullable.Value(profile) => Some(Bindings.ProfileModeration.did(profile))
+    | Nullable.Value(profile) => Some(ProfileModeration.did(profile))
     | _ => None
     }
     let initial = {
@@ -147,10 +147,8 @@ let \"Provider" = React.component(({starterPack, listItems, targetProfile, child
           ->Nullable.toOption
           ->Option.mapOr([], items =>
             items
-            ->Array.filter(
-              item => !Bindings.JsValue.isTruthy(RescriptAtproto.Graph.subjectOptedOut(item)),
-            )
-            ->Array.map(Bindings.ProfileModeration.listItemSubjectProfile)
+            ->Array.filter(item => !JsValue.isTruthy(RescriptAtproto.Graph.subjectOptedOut(item)))
+            ->Array.map(ProfileModeration.listItemSubjectProfile)
           ),
           feeds: RescriptAtproto.StarterPackView.feeds(pack)->Nullable.toOption->Option.getOr([]),
         }

@@ -1,8 +1,8 @@
 module U = OnboardingAvatarUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module View = NativeView
+module Style = NativeStyle
+module V = JsValue
 
 type props = {avatar: U.avatar, size?: float}
 

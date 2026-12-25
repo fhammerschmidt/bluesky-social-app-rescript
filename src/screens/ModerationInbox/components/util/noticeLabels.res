@@ -1,6 +1,4 @@
 module Types = InboxModerationTypes
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
 module AtUri = RescriptAtproto.AtUri
 
 type result = {
@@ -30,7 +28,7 @@ let getNoticeLabels = (data: Types.detail) => {
   | Some(appeal) if appeal.state == "resolved" =>
     switch (appeal.resolvedAt, latestDecision) {
     | (Nullable.Value(resolvedAt), Some(decision)) if JsValue.isTruthy(resolvedAt) =>
-      Bindings.JsDate.parse(resolvedAt) >= Bindings.JsDate.parse(decision.createdAt)
+      JsDate.parse(resolvedAt) >= JsDate.parse(decision.createdAt)
     | _ => true
     }
   | _ => false
@@ -87,9 +85,7 @@ let getNoticeLabels = (data: Types.detail) => {
       if JsValue.isTruthy(expiresAt) =>
       let hours = Math.max(
         0.0,
-        Math.round(
-          (Bindings.JsDate.parse(expiresAt) - Bindings.JsDate.parse(createdAt)) / 3_600_000.0,
-        ),
+        Math.round((JsDate.parse(expiresAt) - JsDate.parse(createdAt)) / 3_600_000.0),
       )
       Lingui.msgTag`Your account was temporarily suspended for ${Lingui.Text(
         Lingui.pluralText(hours, {one: "# hour", other: "# hours"}),
