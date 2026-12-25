@@ -17,14 +17,6 @@ module OnboardingLayout = {
   let make = Layout.\"Layout"
 }
 
-module StepContacts = {
-  let make = StepFindContacts.\"StepFindContacts"
-}
-
-module StepContactsIntro = {
-  let make = StepFindContactsIntro.\"StepFindContactsIntro"
-}
-
 type props = {key?: string}
 
 let \"Onboarding" = React.component((_props: props) => {
@@ -74,7 +66,7 @@ let \"Onboarding" = React.component((_props: props) => {
                 {switch state.activeStep {
                 // Contact flow intentionally sits outside the normal layout.
                 | #"find-contacts" =>
-                  <StepContacts flowState=contactsFlowState flowDispatch=contactsFlowDispatch />
+                  <StepFindContacts flowState=contactsFlowState flowDispatch=contactsFlowDispatch />
                 | step =>
                   <OnboardingLayout>
                     {switch step {
@@ -82,7 +74,7 @@ let \"Onboarding" = React.component((_props: props) => {
                     | #interests => <U.StepInterests />
                     | #"suggested-accounts" => <U.StepSuggestedAccounts />
                     | #"suggested-starterpacks" => <StepSuggestedStarterpacks />
-                    | #"find-contacts-intro" => <StepContactsIntro />
+                    | #"find-contacts-intro" => <StepFindContactsIntro />
                     | #finished => <U.StepFinished />
                     | _ => React.null
                     }}
