@@ -20,7 +20,7 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {
   optimisticRemoveMatch,
   useMatchesPassthroughQuery,
-} from '#/state/queries/find-contacts'
+} from '#/state/queries/findContactsQueries'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {UserAvatar} from '#/view/com/util/UserAvatar'

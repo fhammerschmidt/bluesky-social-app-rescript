@@ -10,7 +10,7 @@ const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
   '#/state/queries/activity-subscriptions',
   '#/state/queries/explore-feed-previews',
-  '#/state/queries/find-contacts',
+  '#/state/queries/findContactsQueries',
   '#/state/queries/known-followers',
   '#/state/queries/messages/conversation',
   '#/state/queries/messages/list-conversation-requests',

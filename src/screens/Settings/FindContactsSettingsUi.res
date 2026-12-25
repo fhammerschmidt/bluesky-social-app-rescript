@@ -2,37 +2,10 @@ module Style = Bindings.NativeStyle
 module Profile = Bindings.ProfileModeration
 module Client = RescriptAtproto.Client
 module Q = Bindings.ReactQuery
-type syncStatus = {syncedAt: string, matchesCount: int}
-type status = {syncStatus: Nullable.t<syncStatus>}
-type matchesPage = {cursor: option<string>, matches: array<Profile.view>}
-
-type statusQuery = {
-  data: Nullable.t<status>,
-  error: Bindings.JsPromise.reason,
-  refetch: unit => promise<unknown>,
-}
-
-@module("#/state/queries/find-contacts")
-external useContactsSyncStatusQuery: unit => statusQuery = "useContactsSyncStatusQuery"
-
-@module("#/state/queries/find-contacts")
-external useContactsMatchesQuery: unit => Q.infiniteQueryResult<matchesPage> =
-  "useContactsMatchesQuery"
-
-@module("#/state/queries/find-contacts")
-external optimisticRemoveMatch: (Q.client, string) => unit = "optimisticRemoveMatch"
-
-@module("#/state/queries/find-contacts")
-external findContactsStatusQueryKey: array<string> = "findContactsStatusQueryKey"
-
 type dismissInput = {subject: string}
-type getMatchesInput = {limit: int, cursor: option<string>}
 
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external dismissMatchMethod: Client.method<dismissInput, unit> = "dismissMatch"
-
-@module("#/lexicons") @scope(("app", "bsky", "contact"))
-external getMatchesMethod: Client.method<getMatchesInput, matchesPage> = "getMatches"
 
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external removeDataMethod: Client.method<dict<unknown>, unit> = "removeData"
