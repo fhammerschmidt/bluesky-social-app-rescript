@@ -1,6 +1,6 @@
 import {type CountryCode} from '#/lib/internationalTelephoneCodes'
 import {type app} from '#/lexicons'
-import {type Contact, type Match} from './state'
+import {type Contact, type Match} from './contactsFlowState'
 export function contactsWithPhoneNumbersOnly(contacts: Contact[]): Contact[]
 export function normalizeContactBook(
   contacts: Contact[],

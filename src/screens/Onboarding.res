@@ -53,7 +53,7 @@ let \"Onboarding" = React.component((_props: props) => {
     }),
     State.createInitialOnboardingState,
   )
-  let (contactsFlowState, contactsFlowDispatch) = U.useFindContactsFlowState()
+  let (contactsFlowState, contactsFlowDispatch) = ContactsFlowState.useFindContactsFlowState(None)
   let value: State.context = React.useMemo2(
     (): State.context => {state, dispatch},
     (state, dispatch),

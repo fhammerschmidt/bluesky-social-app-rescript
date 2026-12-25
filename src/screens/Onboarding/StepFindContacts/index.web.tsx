@@ -1,4 +1,4 @@
-import {type Action, type State} from '#/components/contacts/state'
+import {type Action, type State} from '#/components/contacts/contactsFlowState'
 
 export function StepFindContacts(_props: {
   flowState: State

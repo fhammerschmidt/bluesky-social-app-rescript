@@ -45,7 +45,12 @@ import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 import {InviteInfo} from '../components/InviteInfo'
-import {type Action, type Contact, type Match, type State} from '../state'
+import {
+  type Action,
+  type Contact,
+  type Match,
+  type State,
+} from '../contactsFlowState'
 
 type Item =
   | {

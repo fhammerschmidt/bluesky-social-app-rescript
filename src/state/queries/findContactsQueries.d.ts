@@ -5,7 +5,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query'
 
-import {type Match} from '#/components/contacts/state'
+import {type Match} from '#/components/contacts/contactsFlowState'
 import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 export const findContactsStatusQueryKey: string[]

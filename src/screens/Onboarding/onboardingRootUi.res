@@ -9,10 +9,6 @@ type prefs = {contentLanguages: array<string>}
 
 @get external importContactsDisable: PostUi.features => string = "ImportContactsOnboardingDisable"
 
-@module("#/components/contacts/state")
-external useFindContactsFlowState: unit => (U.flowState, U.flowAction => unit) =
-  "useFindContactsFlowState"
-
 module Portal = {
   type props = {children: React.element}
   @module("#/components/Portal") external make: React.component<props> = "Portal"
