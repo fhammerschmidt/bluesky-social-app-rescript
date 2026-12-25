@@ -76,6 +76,7 @@ module Anchor = {
 
 module Interactive = {
   type props = {
+    testID?: string,
     onMouseEnter?: unit => unit,
     onMouseLeave?: unit => unit,
     onFocus?: E.focusEvent => unit,

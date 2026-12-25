@@ -166,3 +166,13 @@ external removeFullscreenChange: (@as("fullscreenchange") _, unit => unit) => un
 @val @scope("document") external exitFullscreen: unit => promise<unit> = "exitFullscreen"
 @send external requestFullscreen: node => promise<unit> = "requestFullscreen"
 @val @scope("window") external scrollY: float = "scrollY"
+
+type classList
+@get external classList: Dom.element => classList = "classList"
+@send external addClass: (classList, string) => unit = "add"
+@send external removeClass: (classList, string) => unit = "remove"
+type signalOptions = {signal: Abort.signal}
+
+@send
+external addAbortKeydown: (node, @as("keydown") _, keyboardEvent => unit, signalOptions) => unit =
+  "addEventListener"

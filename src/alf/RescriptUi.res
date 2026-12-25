@@ -469,3 +469,5 @@ module DarkTheme = {
 
 @get external bgContrast975: themeAtoms => colorAtom = "bg_contrast_975"
 @module("#/lib/constants") external hitSlop30: Bindings.NativeEvents.hitSlop = "HITSLOP_30"
+
+@module("#/alf") @scope("atoms") external mbXs: Style.t = "mb_xs"

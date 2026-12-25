@@ -70,11 +70,6 @@ external matchError: (unknown, method) => option<string> = "matchXrpcError"
 type warning = {status: string, convoId: option<string>}
 @module("#/logger") @scope("logger") external warn: (string, warning) => unit = "warn"
 @module("#/components/Toast") external toast: string => unit = "show"
-type interaction = {state: bool, onIn: unit => unit, onOut: unit => unit}
-
-@module("#/components/hooks/useInteractionState")
-external useInteractionState: unit => interaction = "useInteractionState"
-
 @module("#/alf") @scope("atoms") external mb2xs: Style.t = "mb_2xs"
 @module("#/alf") @scope("atoms") external text3xl: Style.t = "text_3xl"
 @module("#/alf") @scope("atoms") external textLg: Style.t = "text_lg"

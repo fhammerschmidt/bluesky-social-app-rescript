@@ -21,3 +21,11 @@ type resizeObserver
 @new external resizeObserver: (unit => unit) => resizeObserver = "ResizeObserver"
 @send external observe: (resizeObserver, Dom.element) => unit = "observe"
 @send external disconnect: resizeObserver => unit = "disconnect"
+
+@instanceOf("Element") type element = private Dom.element
+@unboxed type target = Element(element) | Other(dict<unknown>)
+@get external target: ReactEvent.Pointer.t => target = "target"
+@send external setPointerCapture: (element, float) => unit = "setPointerCapture"
+@send external releasePointerCapture: (element, float) => unit = "releasePointerCapture"
+type horizontalRect = {left: float, width: float}
+@send external horizontalRect: Dom.element => horizontalRect = "getBoundingClientRect"

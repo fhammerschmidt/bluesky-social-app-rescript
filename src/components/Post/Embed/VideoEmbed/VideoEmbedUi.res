@@ -52,3 +52,18 @@ module AltBadge = {
   @module("#/components/AltBadgeWithDialog")
   external make: React.component<props> = "AltBadgeWithDialog"
 }
+
+module HoverButton = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    style: Bindings.NativeStyle.t,
+    hoverStyle: Bindings.NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("#/view/com/util/PressableWithHover")
+  external make: React.component<props> = "PressableWithHover"
+}
