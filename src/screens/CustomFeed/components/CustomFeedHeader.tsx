@@ -1,17 +1,12 @@
-import {useCallback, useMemo, useState} from 'react'
+import {useState} from 'react'
 import {View} from 'react-native'
-import {AtUri} from '@atproto/syntax'
-import {Plural, Trans, useLingui} from '@lingui/react/macro'
+import {useLingui} from '@lingui/react/macro'
 
-import {TRENDING_HANDLE} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
-import {makeCustomFeedLink, makeProfileLink} from '#/lib/routes/links'
-import {shareUrl} from '#/lib/sharing'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
 import {type FeedSourceFeedInfo} from '#/state/queries/feedQueries'
-import {useLikeMutation, useUnlikeMutation} from '#/state/queries/like'
 import {
   useAddSavedFeedsMutation,
   usePreferencesQuery,
@@ -22,16 +17,10 @@ import {useSession} from '#/state/session'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {Button, ButtonIcon} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {Divider} from '#/components/Divider'
-import {ArrowOutOfBoxModified_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/SvgIconArrowOutOfBox'
-import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfoIcon} from '#/components/icons/SvgIconCircleInfo'
 import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/SvgIconDotGrid'
-import {
-  Heart2_Filled_Stroke2_Corner0_Rounded as HeartFilledIcon,
-  Heart2_Stroke2_Corner0_Rounded as HeartIcon,
-} from '#/components/icons/SvgIconHeart2'
+import {Heart2_Filled_Stroke2_Corner0_Rounded as HeartFilledIcon} from '#/components/icons/SvgIconHeart2'
 import {
   Pin_Filled_Corner0_Rounded as PinFilledIcon,
   Pin_Stroke2_Corner0_Rounded as PinIcon,
@@ -40,18 +29,13 @@ import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimes'
 import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/SvgIconTrash'
 import * as Layout from '#/components/Layout'
-import {InlineLinkText} from '#/components/Link'
 import * as Menu from '#/components/Menu'
-import {
-  ReportDialog,
-  useReportDialogControl,
-} from '#/components/moderation/ReportDialog'
-import {RichText} from '#/components/RichText'
 import {ShareSheet} from '#/components/ShareDialog/ShareSheet'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
+import {DialogInner} from './CustomFeedDialogInner'
 
 export function CustomFeedHeaderSkeleton() {
   const t = useTheme()
@@ -436,227 +420,5 @@ export function CustomFeedHeader({
         />
       )}
     </>
-  )
-}
-
-function DialogInner({
-  info,
-  likeUri,
-  setLikeUri,
-  likeCount,
-  isPinned,
-  isTrending,
-  onTogglePinned,
-  isFeedStateChangePending,
-  onOpenShareSheet,
-}: {
-  info: FeedSourceFeedInfo
-  likeUri: string
-  setLikeUri: (uri: string) => void
-  likeCount: number
-  isPinned: boolean
-  isTrending: boolean
-  onTogglePinned: () => void
-  isFeedStateChangePending: boolean
-  /**
-   * Opens the share sheet, once this dialog has closed. Unset where the sheet
-   * is off, to share with the system share sheet instead.
-   */
-  onOpenShareSheet?: () => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const ax = useAnalytics()
-  const {hasSession} = useSession()
-  const haptics = useHaptics()
-  const control = Dialog.useDialogContext()
-  const reportDialogControl = useReportDialogControl()
-  const {mutateAsync: likeFeed, isPending: isLikePending} = useLikeMutation()
-  const {mutateAsync: unlikeFeed, isPending: isUnlikePending} =
-    useUnlikeMutation()
-
-  const isLiked = !!likeUri
-  const feedRkey = useMemo(() => new AtUri(info.uri).rkey, [info.uri])
-
-  const onToggleLiked = async () => {
-    /*
-     * Hoisted out of the `try`: React Compiler cannot lower a logical
-     * expression in a test position there, and the `else` below rules out
-     * splitting this into nested ifs.
-     */
-    const shouldUnlike = isLiked && likeUri
-    try {
-      haptics.tap()
-
-      if (shouldUnlike) {
-        await unlikeFeed({uri: likeUri})
-        setLikeUri('')
-        ax.metric('feed:unlike', {feedUrl: info.uri})
-      } else {
-        const res = await likeFeed({uri: info.uri, cid: info.cid})
-        setLikeUri(res.uri)
-        ax.metric('feed:like', {feedUrl: info.uri})
-      }
-    } catch (err) {
-      Toast.show(
-        l`There was an issue contacting the server, please check your internet connection and try again.`,
-        {
-          type: 'error',
-        },
-      )
-      logger.error('Failed to toggle like', {message: err})
-    }
-  }
-
-  const onPressShare = useCallback(() => {
-    haptics.tap()
-    ax.metric('feed:share', {feedUrl: info.uri})
-    if (onOpenShareSheet) {
-      control.close(onOpenShareSheet)
-      return
-    }
-    const url = toShareUrl(info.route.href)
-    void shareUrl(url)
-  }, [ax, info, haptics, control, onOpenShareSheet])
-
-  const onPressReport = useCallback(() => {
-    reportDialogControl.open()
-  }, [reportDialogControl])
-
-  return (
-    <View style={[a.gap_md]}>
-      <View style={[a.flex_row, a.align_center, a.gap_md]}>
-        <UserAvatar type="algo" size={48} avatar={info.avatar} />
-
-        <View style={[a.flex_1, a.gap_2xs]}>
-          <Text
-            style={[a.text_2xl, a.font_bold, a.leading_tight]}
-            numberOfLines={2}
-            emoji>
-            {info.displayName}
-          </Text>
-          <Text
-            style={[a.text_sm, a.leading_relaxed, t.atoms.text_contrast_medium]}
-            numberOfLines={1}>
-            <Trans>
-              By{' '}
-              <InlineLinkText
-                label={l`View ${info.creatorHandle}'s profile`}
-                to={makeProfileLink({
-                  did: info.creatorDid,
-                  handle: info.creatorHandle,
-                })}
-                style={[a.text_sm, a.underline, t.atoms.text_contrast_medium]}
-                numberOfLines={1}
-                onPress={() => control.close()}>
-                {info.creatorHandle === TRENDING_HANDLE
-                  ? l`Bluesky`
-                  : sanitizeHandle(info.creatorHandle, '@')}
-              </InlineLinkText>
-            </Trans>
-          </Text>
-        </View>
-
-        <Button
-          label={l`Share this feed`}
-          size="small"
-          variant="ghost"
-          color="secondary"
-          shape="round"
-          onPress={onPressShare}>
-          <ButtonIcon icon={ShareIcon} size="lg" />
-        </Button>
-      </View>
-      <RichText value={info.description} style={[a.text_md]} />
-
-      {typeof likeCount === 'number' && likeCount > 0 ? (
-        <View style={[a.flex_row, a.gap_sm, a.align_center]}>
-          <InlineLinkText
-            label={l`View users who like this feed`}
-            to={makeCustomFeedLink(info.creatorDid, feedRkey, 'liked-by')}
-            style={[a.underline, t.atoms.text_contrast_medium]}
-            onPress={() => control.close()}>
-            <Trans>
-              Liked by <Plural value={likeCount} one="# user" other="# users" />
-            </Trans>
-          </InlineLinkText>
-        </View>
-      ) : null}
-      {hasSession ? (
-        <>
-          {!isTrending ? (
-            <View style={[a.flex_row, a.gap_sm, a.align_center, a.pt_sm]}>
-              <Button
-                disabled={isLikePending || isUnlikePending}
-                label={l`Like this feed`}
-                size="small"
-                color="secondary"
-                onPress={() => void onToggleLiked()}
-                style={[a.flex_1]}>
-                {isLiked ? (
-                  <HeartFilledIcon size="sm" fill={t.palette.pink} />
-                ) : (
-                  <ButtonIcon icon={HeartIcon} />
-                )}
-
-                <ButtonText>
-                  {isLiked ? <Trans>Unlike</Trans> : <Trans>Like</Trans>}
-                </ButtonText>
-              </Button>
-              <Button
-                disabled={isFeedStateChangePending}
-                label={isPinned ? l`Unpin feed` : l`Pin feed`}
-                size="small"
-                color={isPinned ? 'secondary' : 'primary'}
-                onPress={onTogglePinned}
-                style={[a.flex_1]}>
-                <ButtonText>
-                  {isPinned ? (
-                    <Trans>Unpin feed</Trans>
-                  ) : (
-                    <Trans>Pin feed</Trans>
-                  )}
-                </ButtonText>
-                <ButtonIcon icon={PinIcon} position="right" />
-              </Button>
-            </View>
-          ) : null}
-
-          <View style={[a.pt_xs, a.gap_lg]}>
-            <Divider />
-
-            <View
-              style={[a.flex_row, a.align_center, a.gap_sm, a.justify_between]}>
-              <Text style={[a.italic, t.atoms.text_contrast_medium]}>
-                <Trans>Something wrong? Let us know.</Trans>
-              </Text>
-
-              <Button
-                label={l`Report feed`}
-                size="small"
-                variant="solid"
-                color="secondary"
-                onPress={onPressReport}>
-                <ButtonText>
-                  <Trans>Report feed</Trans>
-                </ButtonText>
-                <ButtonIcon icon={CircleInfoIcon} position="right" />
-              </Button>
-            </View>
-
-            {info.view && (
-              <ReportDialog
-                control={reportDialogControl}
-                showSuccessToast
-                subject={{
-                  ...info.view,
-                  $type: 'app.bsky.feed.defs#generatorView',
-                }}
-              />
-            )}
-          </View>
-        </>
-      ) : null}
-    </View>
   )
 }
