@@ -446,3 +446,16 @@ module ModalAccessible = {
 }
 
 @send external boundingClientRect: node => NativeDimensions.rect = "getBoundingClientRect"
+
+module EventBoundary = {
+  type props = {
+    style: option<NativeStyle.t>,
+    children: option<React.element>,
+    onStartShouldSetResponder: E.propagationEvent => bool,
+    onTouchEnd: E.propagationEvent => unit,
+    onClick: E.propagationEvent => unit,
+    onKeyDown: option<E.propagationEvent => unit>,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

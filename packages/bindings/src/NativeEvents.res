@@ -35,3 +35,7 @@ type scrollEvent = {nativeEvent: {contentOffset: contentOffset}}
 
 type gestureResponderEvent
 @send external preventGestureDefault: gestureResponderEvent => unit = "preventDefault"
+
+// Native and web host events exposing the same propagation API.
+type propagationEvent
+@send external stopPropagation: propagationEvent => unit = "stopPropagation"

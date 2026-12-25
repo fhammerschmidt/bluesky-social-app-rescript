@@ -988,17 +988,6 @@
       "count": 1
     }
   },
-  "src/view/com/util/EventStopper.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-call": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/view/com/util/Link.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

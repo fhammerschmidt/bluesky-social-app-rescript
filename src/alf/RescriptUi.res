@@ -477,3 +477,12 @@ type mobileStyle = {android: Style.t, ios: Style.t}
 @module("#/alf") external platformMobileStyle: mobileStyle => Style.t = "platform"
 
 @module("#/alf") @scope("atoms") external mb2xl: Style.t = "mb_2xl"
+
+@module("#/alf") @scope("atoms") external py2xs: Style.t = "py_2xs"
+@module("#/alf") @scope("atoms") external leadingNormal: Style.t = "leading_normal"
+@get external atomPaddingBottom: Style.t => float = "paddingBottom"
+@get external atomFontSize: Style.t => float = "fontSize"
+@get external atomLineHeight: Style.t => float = "lineHeight"
+type allPlatformStyles = {android: Style.t, ios: Style.t, web: Style.t}
+@module("#/alf") external allPlatformStyles: allPlatformStyles => Style.t = "platform"
+@module("#/alf/util/dimensions") external useNativeFontScale: unit => float = "useNativeFontScale"
