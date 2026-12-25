@@ -43,3 +43,6 @@ module UserAvatar = {
 }
 
 @get external border: palette => Style.t = "border"
+
+@get external viewLight: palette => Style.t = "viewLight"
+@get external link: palette => Style.t = "link"

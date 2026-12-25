@@ -529,8 +529,11 @@ module LayoutCenter = {
 @module("#/alf") @scope("atoms") external mtXl: Style.t = "mt_xl"
 
 module LegacyText = {
-  type props = {@as("type") kind?: [#lg], style: Style.t, children: React.element}
+  type props = {@as("type") kind?: [#lg | #md], style: Style.t, children: React.element}
   @module("#/view/com/util/text/Text") external make: React.component<props> = "Text"
 }
 
 @module("#/alf") @scope("atoms") external sticky: Style.t = "sticky"
+
+@module("#/alf") @scope("atoms") external py3xl: Style.t = "py_3xl"
+@module("#/alf") @scope("atoms") external text5xl: Style.t = "text_5xl"

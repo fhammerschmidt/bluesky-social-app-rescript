@@ -88,3 +88,13 @@ module StringPath = {
 
   @module("react-native-svg") external make: React.component<props> = "Path"
 }
+
+module StringRoot = {
+  type props = {width: string, height: string, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+module StringLine = {
+  type props = {x1: string, y1: string, x2: string, y2: string, stroke: string, strokeWidth: string}
+  @module("react-native-svg") external make: React.component<props> = "Line"
+}

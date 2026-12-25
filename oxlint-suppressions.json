@@ -862,11 +862,6 @@
       "count": 2
     }
   },
-  "src/view/com/posts/FeedShutdownMsg.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/view/com/posts/PostFeedErrorMessage.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
