@@ -23,7 +23,13 @@ module Select = {
   type item = {label: string, value: string}
 
   module Root = {
-    type props = {value: string, onValueChange: string => unit, children: React.element}
+    type props = {
+      value: string,
+      onValueChange: string => unit,
+      disabled?: bool,
+      children: React.element,
+    }
+
     @module("#/components/Select") external make: React.component<props> = "Root"
   }
 
@@ -33,7 +39,8 @@ module Select = {
   }
 
   module ValueText = {
-    @module("#/components/Select") external make: React.component<emptyProps> = "ValueText"
+    type props = {placeholder?: string}
+    @module("#/components/Select") external make: React.component<props> = "ValueText"
   }
 
   module Icon = {

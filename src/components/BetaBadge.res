@@ -4,22 +4,9 @@ module Profile = Bindings.ProfileModeration
 module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
 
-type preferencesState = {isBetaUser: Nullable.t<bool>}
-type preferences = {bskyAppState: Nullable.t<preferencesState>}
-type query = {data: Nullable.t<preferences>}
-
-@module("#/state/queries/preferences")
-external usePreferencesQuery: unit => query = "usePreferencesQuery"
-
 let useIsBetaBadgeVisible = profile => {
   let {?currentAccount} = BadgeUi.useSession()
-  let {data} = usePreferencesQuery()
-  let isBetaUser =
-    data
-    ->Nullable.toOption
-    ->Option.flatMap(p => p.bskyAppState->Nullable.toOption)
-    ->Option.flatMap(state => state.isBetaUser->Nullable.toOption)
-    ->Option.getOr(false)
+  let isBetaUser = BetaPreferences.useIsBetaUser()
   let isSelf =
     currentAccount->Option.map(account => account.did == Profile.did(profile))->Option.getOr(false)
   isSelf && isBetaUser
