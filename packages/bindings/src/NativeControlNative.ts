@@ -36,8 +36,8 @@ export function raiseReason(reason: unknown): never {
 
 /** Native await/catch preserves arbitrary rejection values and callback turns.
  * The callbacks contain policy; this helper does not inspect the reason. */
-export function createAwaitGuard<Input>(
-  run: (input: Input) => Promise<void>,
+export function createAwaitGuard<Input, Result>(
+  run: (input: Input) => Promise<Result>,
   onSuccess: () => void,
   onFailure: (reason: unknown) => void,
 ): (input: Input) => Promise<void> {
