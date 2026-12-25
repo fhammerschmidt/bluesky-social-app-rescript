@@ -47,7 +47,7 @@ type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 
 module Text = {
   type props = {
-    style: Style.t,
+    style?: Style.t,
     children: React.element,
     numberOfLines?: float,
     testID?: string,
@@ -455,4 +455,14 @@ module SelectableText = {
   }
 
   @module("#/components/Typography") external make: React.component<props> = "Text"
+}
+
+@module("#/alf") @scope("atoms") external fixed: Style.t = "fixed"
+@module("#/alf") @scope("atoms") external transitionColor: Style.t = "transition_color"
+@module("#/alf") @scope("atoms") external srOnlyCss: JsxDOMStyle.t = "sr_only"
+@module("#/alf") external flattenCss: array<Style.t> => JsxDOMStyle.t = "flatten"
+
+module DarkTheme = {
+  type props = {theme: [#dark], children: React.element}
+  @module("#/alf") external make: React.component<props> = "ThemeProvider"
 }

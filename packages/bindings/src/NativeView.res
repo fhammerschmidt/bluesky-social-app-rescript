@@ -416,3 +416,14 @@ module Trigger = {
   type props = {ref: React.ref<Nullable.t<node>>, collapsable: bool, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module ExpandableScroll = {
+  type props = {
+    style: NativeStyle.t,
+    scrollEnabled: bool,
+    contentContainerStyle: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}

@@ -1,15 +1,15 @@
 module Style = Bindings.NativeStyle
 module JsValue = Bindings.JsValue
 
-type props<'event> = {
+type props<'event, 'result> = {
   icon: React.component<Bindings.NativeSvg.props>,
   iconStyle?: Style.t,
   label: string,
-  onPress?: 'event => unit,
+  onPress?: 'event => 'result,
   testID?: string,
 }
 
-@get external iconStyleValue: props<'event> => Style.t = "iconStyle"
+@get external iconStyleValue: props<'event, 'result> => Style.t = "iconStyle"
 type styles = {root: Style.t, inner: Style.t, pressed: Style.t}
 
 let styles: styles = Bindings.NativeApi.StyleSheet.create({
@@ -34,7 +34,9 @@ let styles: styles = Bindings.NativeApi.StyleSheet.create({
   pressed: Style.Object(dict{"opacity": JsValue.toUnknown(0.85)}),
 })
 
-let \"CircleChromeButton" = React.component(@directive("'use memo'") (props: props<'event>) => {
+let \"CircleChromeButton" = React.component(@directive("'use memo'") (
+  props: props<'event, 'result>,
+) => {
   let icon = props.icon
   let iconStyle = iconStyleValue(props)
   let label = props.label

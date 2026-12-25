@@ -1,0 +1,8 @@
+type navigator
+type clipboard
+type shareOptions = {url: string}
+@val external navigator: navigator = "navigator"
+@get external shareValue: navigator => unknown = "share"
+@get external clipboard: navigator => clipboard = "clipboard"
+@send external share: (navigator, shareOptions) => promise<unit> = "share"
+@send external writeText: (clipboard, string) => promise<unit> = "writeText"

@@ -281,3 +281,26 @@ module BackdropAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module LightboxBackground = {
+  type props<'result> = {
+    accessibilityHint: option<string>,
+    accessibilityLabel: string,
+    onPress: unit => 'result,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props<'result>> = "Pressable"
+}
+
+module LabelAction = {
+  type props = {
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
