@@ -17,7 +17,7 @@ let \"FindContactsFlow" = React.component((
           ? <GetContacts state dispatch onCancel context />
           : Bindings.ReactElements.falseNode,
         ContactsFlowState.step(state) == "4: view matches"
-          ? <ContactDiscoveryUi.ViewMatches state dispatch context onNext=onCancel />
+          ? <ViewMatches state dispatch context onNext=onCancel />
           : Bindings.ReactElements.falseNode,
       ]),
     },

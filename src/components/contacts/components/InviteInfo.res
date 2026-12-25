@@ -75,3 +75,5 @@ let \"InviteInfo" = React.component(({iconStyle, ?iconOffset}: props) => {
     </BadgeUi.DialogOuter>
   </>
 })
+
+let make = \"InviteInfo"

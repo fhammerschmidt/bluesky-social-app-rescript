@@ -34,9 +34,10 @@ jest.mock('./screens/GetContacts', () => {
   const GetContacts = (props: unknown) => MockScreen('contacts', props)
   return {GetContacts, make: GetContacts}
 })
-jest.mock('./screens/ViewMatches', () => ({
-  ViewMatches: (props: unknown) => MockScreen('matches', props),
-}))
+jest.mock('./screens/ViewMatches', () => {
+  const ViewMatches = (props: unknown) => MockScreen('matches', props)
+  return {ViewMatches, make: ViewMatches}
+})
 let mockWeb = false
 let mockLocation: {countryCode: string} = {countryCode: 'DE'}
 let mockNux: {completed: boolean} | undefined
