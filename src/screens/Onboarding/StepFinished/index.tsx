@@ -1,12 +1,8 @@
 import {useCallback, useState} from 'react'
-import {View} from 'react-native'
 import {TID} from '@atproto/common-web'
 import {type Un$Typed} from '@atproto/lex'
 import {type AtUriString, toDatetimeString} from '@atproto/syntax'
 import {overwriteSavedFeeds, setInterestsPref, upsertProfile} from '@bsky/sdk'
-import {msg} from '@lingui/core/macro'
-import {useLingui} from '@lingui/react'
-import {Trans} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {uploadBlob} from '#/lib/api'
@@ -29,24 +25,12 @@ import {
   useSetActiveStarterPack,
 } from '#/state/shell/landing'
 import {useProgressGuideControls} from '#/state/shell/progress-guide'
-import {
-  OnboardingControls,
-  OnboardingHeaderSlot,
-} from '#/screens/Onboarding/Layout'
 import {bulkWriteFollows} from '#/screens/Onboarding/onboardingFollow'
-import {
-  type OnboardingState,
-  useOnboardingInternalState,
-} from '#/screens/Onboarding/state'
-import {atoms as a, useBreakpoints} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/icons/SvgIconArrow'
-import {Loader} from '#/components/Loader'
+import {useOnboardingInternalState} from '#/screens/Onboarding/state'
 import {useAnalytics} from '#/analytics'
-import {IS_WEB} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {ValuePropositionPager} from './ValuePropositionPager'
+import {ValueProposition} from './ValueProposition'
 
 export function StepFinished() {
   const {state, dispatch} = useOnboardingInternalState()
@@ -253,104 +237,5 @@ export function StepFinished() {
       saving={saving}
       state={state}
     />
-  )
-}
-
-function ValueProposition({
-  finishOnboarding,
-  saving,
-  state,
-}: {
-  finishOnboarding: () => void
-  saving: boolean
-  state: OnboardingState
-}) {
-  const [subStep, setSubStep] = useState<0 | 1 | 2>(0)
-  const {_} = useLingui()
-  const ax = useAnalytics()
-  const {gtMobile} = useBreakpoints()
-
-  const onPress = () => {
-    if (subStep === 2) {
-      finishOnboarding() // has its own metrics
-    } else if (subStep === 1) {
-      setSubStep(2)
-      ax.metric('onboarding:valueProp:stepTwo:nextPressed', {})
-    } else if (subStep === 0) {
-      setSubStep(1)
-      ax.metric('onboarding:valueProp:stepOne:nextPressed', {})
-    }
-  }
-
-  return (
-    <>
-      {!gtMobile && (
-        <OnboardingHeaderSlot.Portal>
-          <Button
-            disabled={saving}
-            variant="ghost"
-            color="secondary"
-            size="small"
-            label={_(msg`Skip introduction and start using your account`)}
-            onPress={() => {
-              ax.metric('onboarding:valueProp:skipPressed', {})
-              finishOnboarding()
-            }}
-            style={[a.bg_transparent]}>
-            <ButtonText>
-              <Trans>Skip</Trans>
-            </ButtonText>
-          </Button>
-        </OnboardingHeaderSlot.Portal>
-      )}
-
-      <ValuePropositionPager
-        step={subStep}
-        setStep={ss => setSubStep(ss)}
-        avatarUri={state.profileStepResults.imageUri}
-      />
-
-      <OnboardingControls.Portal>
-        <View style={gtMobile && [a.gap_md, a.flex_row]}>
-          {gtMobile && (IS_WEB ? subStep !== 2 : true) && (
-            <Button
-              disabled={saving}
-              color="secondary"
-              size="large"
-              label={_(msg`Skip introduction and start using your account`)}
-              onPress={() => finishOnboarding()}>
-              <ButtonText>
-                <Trans>Skip</Trans>
-              </ButtonText>
-            </Button>
-          )}
-          <Button
-            testID="onboardingFinish"
-            disabled={saving}
-            key={state.activeStep} // remove focus state on nav
-            color="primary"
-            size="large"
-            label={
-              subStep === 2
-                ? _(msg`Complete onboarding and start using your account`)
-                : _(msg`Next`)
-            }
-            onPress={onPress}>
-            <ButtonText>
-              {saving ? (
-                <Trans>Finalizing</Trans>
-              ) : subStep === 2 ? (
-                <Trans>Let's go!</Trans>
-              ) : (
-                <Trans>Next</Trans>
-              )}
-            </ButtonText>
-            {subStep === 2 && (
-              <ButtonIcon icon={saving ? Loader : ArrowRight} />
-            )}
-          </Button>
-        </View>
-      </OnboardingControls.Portal>
-    </>
   )
 }
