@@ -28,6 +28,9 @@ Prefer using the latest features available for each of these libraries (exact ve
   (e.g. `Style`) only when a frequently repeated long name genuinely improves
   readability. For JSX, use the existing qualified module directly when it
   exposes `make`; do not alias it merely to mimic a TypeScript import.
+- Use descriptive local names when they carry domain meaning, such as `theme`
+  for `RescriptUi.useTheme()` instead of `t`. Reserve `t` for the conventional
+  primary module type; short loop indices and mathematical variables are fine.
 - In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
   to guide inference; omit repeated module qualification on subsequent branches
   when the inferred type is unambiguous.
