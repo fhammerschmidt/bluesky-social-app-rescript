@@ -83,7 +83,7 @@ let getVideoUploadLimits = async (client, i18n) => {
   )->Bindings.JsPromise.catchMap(error =>
     switch error {
     | Bindings.JsPromise.Error(error) => JsExn.throw(uploadLimitError(JsError.message(error)))
-    | _ => Bindings.NativeControl.raiseReason(error)
+    | _ => JsExn.throw(error)
     }
   )
   if !Value.isTruthy(limits.canUpload) {

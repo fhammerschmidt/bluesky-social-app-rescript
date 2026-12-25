@@ -314,38 +314,36 @@ module Gallery = {
           ),
         ])
     let img = imgs->Array.getUnsafe(index)
-    let shareImage = Bindings.NativeControl.createSelectedAwaitGuard(_ => {
+    let shareImage = async _ => {
       let url = img.uri
       if (
         typeof(Sharing.navigator) !== #undefined &&
         Bindings.JsObject.hasProperty(Sharing.navigator, "share") &&
         JsValue.isTruthy(Sharing.shareValue(Sharing.navigator))
       ) {
-        Some({
-          start: () => Sharing.share(Sharing.navigator, {url: url}),
-          onSuccess: () => (),
-          onFailure: _ => (),
-        })
+        try {
+          (await Sharing.share(Sharing.navigator, {url: url}))->ignore
+        } catch {
+        | _ => ()
+        }
       } else if (
         typeof(Sharing.navigator) !== #undefined &&
           JsValue.isTruthy(Sharing.clipboard(Sharing.navigator))
       ) {
-        Some({
-          start: () => Sharing.writeText(Sharing.clipboard(Sharing.navigator), url),
-          onSuccess: () =>
-            RescriptUi.Toast.showDefault(
-              React.string(l(Lingui.msg({message: "Link copied to clipboard"}))),
-            ),
-          onFailure: _ =>
-            RescriptUi.Toast.show(
-              React.string(l(Lingui.msg({message: "Failed to copy link"}))),
-              {kind: #error},
-            ),
-        })
-      } else {
-        None
+        try {
+          (await Sharing.writeText(Sharing.clipboard(Sharing.navigator), url))->ignore
+          RescriptUi.Toast.showDefault(
+            React.string(l(Lingui.msg({message: "Link copied to clipboard"}))),
+          )->ignore
+        } catch {
+        | _ =>
+          RescriptUi.Toast.show(
+            React.string(l(Lingui.msg({message: "Failed to copy link"}))),
+            {kind: #error},
+          )->ignore
+        }
       }
-    })
+    }
     <Bindings.NativeView.Styled style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
       <Bindings.NativeView.Styled
         style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter, RescriptUi.alignCenter])}

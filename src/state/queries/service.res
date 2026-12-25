@@ -8,13 +8,12 @@ external describeServer: Client.method<unit, describeServer> = "describeServer"
 let \"RQKEY" = serviceUrl => ["service", serviceUrl]
 
 let isValidUrl = url =>
-  Bindings.NativeControl.tryCatchSync(
-    () => {
-      Bindings.Url.make(url)->ignore
-      true
-    },
-    _ => false,
-  )
+  try {
+    Bindings.Url.make(url)->ignore
+    true
+  } catch {
+  | _ => false
+  }
 
 let useServiceQuery = serviceUrl =>
   Bindings.ReactQuery.useEnabledQuery({

@@ -205,7 +205,7 @@ let useHLS = ({playlist, setHasSubtitleTrack, setError, videoRef, setHlsLoading}
     switch (videoRef.current->Nullable.toOption, constructor) {
     | (Some(video), Some(constructor)) =>
       if !Hls.isSupported(constructor) || !canPlayBskyVideoCodecs() {
-        Bindings.NativeControl.raiseReason(VideoWebErrors.unsupported())
+        JsExn.throw(VideoWebErrors.unsupported())
       }
       let latestEstimate = BandwidthEstimate.get()
       let hls = Hls.construct(

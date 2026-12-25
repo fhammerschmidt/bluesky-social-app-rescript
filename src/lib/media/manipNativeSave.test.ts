@@ -281,6 +281,33 @@ test('native byte iteration and iOS share preserve encoding, UTI and custom iter
   ])
 })
 
+test('native byte iterator closes on an arbitrary raw coercion throw and keeps iterator receiver', async () => {
+  const bytes = new Uint8Array([0])
+  const raw = {
+    get RE_EXN_ID() {
+      throw Error('must not inspect native exception')
+    },
+  }
+  const close = jest.fn(() => ({done: true}))
+  const byte = {
+    valueOf() {
+      // oxlint-disable-next-line typescript/only-throw-error -- exercise native arbitrary throw identity
+      throw raw
+    },
+  }
+  Object.defineProperty(bytes, Symbol.iterator, {
+    value: function (this: Uint8Array) {
+      expect(this).toBe(bytes)
+      return {next: () => ({done: false, value: byte}), return: close}
+    },
+  })
+  await expect(
+    saveBytesToDisk('a.bin', bytes, 'application/octet-stream'),
+  ).rejects.toBe(raw)
+  expect(close).toHaveBeenCalledTimes(1)
+  expect(mockTrace).toEqual([])
+})
+
 test('Android writes exact base64 and treats cancellation differently from error', async () => {
   mockIos = false
   expect(await saveToDevice('a.txt', 'YQ==', 'text/plain')).toBe(true)

@@ -114,9 +114,9 @@ let saveImageToMediaLibrary = createSaveImage({
 
 let saveBytesToDisk = async (filename, bytes, mimeType) => {
   let binary = ref("")
-  Bindings.NativeControl.forOfBytes(bytes, byte =>
+  for byte of Bindings.JsBytes.asIterable(bytes) {
     binary := binary.contents ++ Bindings.JsValue.fromCharCode(byte)
-  )
+  }
   let encoded = Bindings.JsValue.base64EncodeBinary(binary.contents)
   await ManipNativeSave.saveToDevice(filename, encoded, mimeType)
 }

@@ -104,10 +104,10 @@ let uploadParts = async (options: Types.options) => {
     }
   )
   switch failure {
-  | Some(failure) => Bindings.NativeControl.raiseReason(failure.reason)
+  | Some(failure) => JsExn.throw(failure.reason)
   | None =>
     switch failures[0] {
-    | Some(failure) => Bindings.NativeControl.raiseReason(failure.reason)
+    | Some(failure) => JsExn.throw(failure.reason)
     | None => results
     }
   }

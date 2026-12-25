@@ -239,6 +239,29 @@ describe('selected feed provider', () => {
     ])
   })
 
+  test('an ignored browser storage error never inspects arbitrary raw exception properties', () => {
+    mockWeb = true
+    const {result} = renderHook(useFeed, {wrapper: api.Provider})
+    const getExceptionId = jest.fn(() => {
+      throw Error('must not inspect native exception')
+    })
+    const raw = Object.defineProperty({}, 'RE_EXN_ID', {get: getExceptionId})
+    Object.defineProperty(globalThis, 'sessionStorage', {
+      configurable: true,
+      get() {
+        // oxlint-disable-next-line typescript/only-throw-error -- exercise arbitrary ignored raw exception
+        throw raw
+      },
+    })
+    mockTrace.length = 0
+    act(() => result.current.set('demo'))
+    expect(result.current.feed).toBe('demo')
+    expect(getExceptionId).not.toHaveBeenCalled()
+    expect(mockTrace).toEqual([
+      ['account.set', ['did:plc:a', 'lastSelectedHomeFeed'], 'demo'],
+    ])
+  })
+
   test('does not swallow native account persistence errors', () => {
     const {result} = renderHook(useFeed, {wrapper: api.Provider})
     const failure = new Error('account storage failed')

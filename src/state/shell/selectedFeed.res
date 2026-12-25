@@ -75,11 +75,11 @@ let \"Provider" = React.component((props: props) => {
   let save = React.useCallback1(feed => {
     setState(feed)
     if isWeb {
-      Bindings.NativeControl.tryCatchSync(
-        () =>
-          Bindings.BrowserStorage.sessionStorage->Bindings.BrowserStorage.setItem(storageKey, feed),
-        _ => (),
-      )
+      try {
+        Bindings.BrowserStorage.sessionStorage->Bindings.BrowserStorage.setItem(storageKey, feed)
+      } catch {
+      | _ => ()
+      }
     }
     if Bindings.JsValue.isTruthy(did()) {
       accountStorage->saveFeed((did(), #lastSelectedHomeFeed), feed)

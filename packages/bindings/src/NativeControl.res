@@ -6,8 +6,6 @@ external tryCatchSync: (unit => 'a, JsPromise.reason => 'a) => 'a = "tryCatchSyn
 @module("./NativeControlNative")
 external forInKeys: (dict<'a>, string => unit) => unit = "forInKeys"
 
-@module("./NativeControlNative") external raiseReason: 'reason => 'a = "raiseReason"
-
 @new external typeError: string => JsError.t = "TypeError"
 
 @module("./NativeControlNative")
@@ -39,11 +37,6 @@ external createAwaitTransformGuard: (
   ('context, JsPromise.reason) => 'result,
   'context => unit,
 ) => 'input => promise<'result> = "createAwaitTransformGuard"
-
-// Uint8Array is not an iterable type in the pinned compiler; retain the
-// native Symbol.iterator semantics rather than bypassing a custom iterator.
-@module("./NativeControlNative")
-external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfBytes"
 
 // Select outside the catch; execute only the chosen native await inside it.
 // A missing selection resolves immediately, without manufacturing an await turn.

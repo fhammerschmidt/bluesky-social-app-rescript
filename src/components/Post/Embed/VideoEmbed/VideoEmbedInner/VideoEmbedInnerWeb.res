@@ -52,7 +52,7 @@ let \"VideoEmbedInnerWeb" = React.component((
   let playbackStartTrackedRef = React.useRef(false)
   let (error, setError) = Bindings.ReactState.useNullStateValueSetter(Null.null)
   switch error {
-  | Null.Value(error) => Bindings.NativeControl.raiseReason(error)
+  | Null.Value(error) => JsExn.throw(error)
   | _ => ()
   }
   let {hlsRef, loop, updateCuePositions} = VideoHlsLifecycle.useHLS({

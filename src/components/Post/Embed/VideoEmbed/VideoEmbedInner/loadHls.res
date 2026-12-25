@@ -12,7 +12,7 @@ let loadHls = () =>
       ->Bindings.JsPromise.thenMap(imported => imported.default)
       ->Bindings.JsPromise.catchMap(error => {
         promise := None
-        Bindings.NativeControl.raiseReason(error)
+        JsExn.throw(error)
       })
     promise := Some(pending)
     pending

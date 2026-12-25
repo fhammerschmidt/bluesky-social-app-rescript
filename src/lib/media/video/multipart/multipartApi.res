@@ -50,7 +50,7 @@ let request = Types.createRequest((options: Types.requestOptions) => {
       if aborted(signal) {
         JsExn.throw(Types.abortError())
       }
-      Bindings.NativeControl.raiseReason(error)
+      JsExn.throw(error)
     },
     finish: (response, text) => {
       let data = if Value.isTruthy(text) {
