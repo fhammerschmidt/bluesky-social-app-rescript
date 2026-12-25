@@ -106,7 +106,10 @@ jest.mock('#/view/com/pager/Pager', () => ({
     return mockCreateElement(MockView, {testID: props.testID})
   },
 }))
-jest.mock('#/view/com/home/HomeHeader', () => ({HomeHeader: () => null}))
+jest.mock('#/view/com/home/HomeHeader', () => {
+  const component = () => null
+  return {HomeHeader: component, make: component}
+})
 jest.mock('#/view/com/feeds/FeedPage', () => ({FeedPage: () => null}))
 jest.mock('#/view/com/posts/FollowingEmptyState', () => ({
   FollowingEmptyState: () => null,

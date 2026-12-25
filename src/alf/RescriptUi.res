@@ -532,3 +532,5 @@ module LegacyText = {
   type props = {@as("type") kind?: [#lg], style: Style.t, children: React.element}
   @module("#/view/com/util/text/Text") external make: React.component<props> = "Text"
 }
+
+@module("#/alf") @scope("atoms") external sticky: Style.t = "sticky"

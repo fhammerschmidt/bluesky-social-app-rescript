@@ -71,9 +71,6 @@ module DemoPager = {
   @module("#/view/com/pager/Pager") external make: React.component<props> = "Pager"
 }
 
-@module("#/view/com/home/HomeHeader")
-external header: React.component<dict<unknown>> = "HomeHeader"
-
 type pageProps = {
   key?: string,
   testID: string,

@@ -151,7 +151,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
       Bindings.JsValue.toUnknown(pinnedFeedInfos)
     }
     React.jsxKeyed(
-      HomePagerUi.header,
+      HomeHeader.make,
       dict{
         ...raw,
         "testID": Bindings.JsValue.toUnknown("homeScreenFeedTabs"),
