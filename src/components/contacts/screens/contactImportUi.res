@@ -28,3 +28,6 @@ external permissionDenied: unit => permissionDenied = "PermissionDeniedError"
 
 @module("./PermissionDeniedError")
 external isPermissionDenied: Bindings.JsPromise.reason => bool = "isPermissionDenied"
+
+// Used only after a truthy blob check, retaining the native raw property read.
+@get external requiredBlob: uploadResult => RescriptAtproto.BlobRef.t = "blob"

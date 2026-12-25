@@ -199,3 +199,7 @@ external useOptionalDataState: option<'a> => (option<'a>, option<'a> => unit) = 
 
 @module("react")
 external useLazyVariantState: (unit => ([> ] as 'a)) => ('a, 'a => unit) = "useState"
+
+@module("react")
+external useCallback12: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l)) => 'fn =
+  "useCallback"

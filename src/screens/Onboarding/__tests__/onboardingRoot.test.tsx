@@ -106,9 +106,10 @@ jest.mock('#/screens/Onboarding/StepFindContactsIntro', () => {
   const make = mockScreen('find-contacts-intro')
   return {StepFindContactsIntro: make, make}
 })
-jest.mock('#/screens/Onboarding/StepFinished', () => ({
-  StepFinished: mockScreen('finished'),
-}))
+jest.mock('#/screens/Onboarding/StepFinished', () => {
+  const make = mockScreen('finished')
+  return {StepFinished: make, make}
+})
 const mockForwardedFlow = jest.fn(
   (_props: {
     flowState: typeof mockFlowState
