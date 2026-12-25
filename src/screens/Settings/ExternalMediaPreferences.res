@@ -5,8 +5,8 @@ module PrefSelector = {
   type props = {source: EmbedPlayer.source, label: string}
 
   let make = React.component(({source, label}: props) => {
-    let setExternalEmbedPref = SettingsFeedUi.useSetExternalEmbedPref()
-    let sources = SettingsFeedUi.useExternalEmbedsPrefs()
+    let setExternalEmbedPref = ExternalMediaPrefs.useSetExternalEmbedPref()
+    let sources = ExternalMediaPrefs.useExternalEmbedsPrefs()
     let isShown =
       sources->Nullable.toOption->Option.flatMap(prefs => prefs->Dict.get(source :> string)) ==
         Some(#show)

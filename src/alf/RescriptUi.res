@@ -474,3 +474,5 @@ module DarkTheme = {
 
 type mobileStyle = {android: Style.t, ios: Style.t}
 @module("#/alf") external platformMobileStyle: mobileStyle => Style.t = "platform"
+
+@module("#/alf") @scope("atoms") external mb2xl: Style.t = "mb_2xl"
