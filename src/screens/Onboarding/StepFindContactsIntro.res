@@ -79,3 +79,5 @@ let \"StepFindContactsIntro" = React.component((_props: props) => {
     </U.Controls>
   </View>
 })
+
+let make = \"StepFindContactsIntro"

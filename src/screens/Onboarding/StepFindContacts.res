@@ -38,3 +38,5 @@ let \"StepFindContacts" = React.component((props: props) => {
     </AnimationConfig>
   </SafeAreaView>
 })
+
+let make = \"StepFindContacts"

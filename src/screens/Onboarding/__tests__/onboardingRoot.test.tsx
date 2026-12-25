@@ -102,9 +102,10 @@ jest.mock('#/screens/Onboarding/StepSuggestedStarterpacks', () => {
   const make = mockScreen('suggested-starterpacks')
   return {make, StepSuggestedStarterpacks: make}
 })
-jest.mock('#/screens/Onboarding/StepFindContactsIntro', () => ({
-  StepFindContactsIntro: mockScreen('find-contacts-intro'),
-}))
+jest.mock('#/screens/Onboarding/StepFindContactsIntro', () => {
+  const make = mockScreen('find-contacts-intro')
+  return {StepFindContactsIntro: make, make}
+})
 jest.mock('#/screens/Onboarding/StepFinished', () => ({
   StepFinished: mockScreen('finished'),
 }))
@@ -116,15 +117,14 @@ const mockForwardedFlow = jest.fn(
 )
 jest.mock('#/screens/Onboarding/StepFindContacts', () => {
   const Step = mockScreen('find-contacts')
-  return {
-    StepFindContacts: (props: {
-      flowState: typeof mockFlowState
-      flowDispatch: typeof mockFlowDispatch
-    }) => {
-      mockForwardedFlow(props)
-      return <Step />
-    },
+  const make = (props: {
+    flowState: typeof mockFlowState
+    flowDispatch: typeof mockFlowDispatch
+  }) => {
+    mockForwardedFlow(props)
+    return <Step />
   }
+  return {StepFindContacts: make, make}
 })
 jest.mock('#/logger', () => ({logger: {debug: () => {}}}))
 beforeEach(() => {
