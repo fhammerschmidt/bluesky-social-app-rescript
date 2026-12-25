@@ -435,3 +435,24 @@ type accessibility = {screenReaderEnabled: bool, reduceMotionEnabled: bool}
 @get external contrast300: palette => string = "contrast_300"
 @module("#/alf") @scope("atoms") external pxXs: Style.t = "px_xs"
 @module("#/alf") @scope("atoms") external selfStretch: Style.t = "self_stretch"
+@module("#/alf") @scope("atoms") external top0: Style.t = "top_0"
+@module("#/alf") @scope("atoms") external left0: Style.t = "left_0"
+@module("#/alf") @scope("atoms") external right0: Style.t = "right_0"
+@module("#/alf") @scope("atoms") external bottom0: Style.t = "bottom_0"
+@module("#/alf") @scope("atoms") external pointerEventsBoxNone: Style.t = "pointer_events_box_none"
+@module("#/alf") @scope("atoms") external mxMd: Style.t = "mx_md"
+@module("#/alf") @scope(("tokens", "space")) external spaceMd: float = "md"
+
+module SelectableText = {
+  type props = {
+    emoji: bool,
+    selectable: bool,
+    style: Style.t,
+    numberOfLines: option<int>,
+    onPress: unit => unit,
+    onLongPress: option<unit => unit>,
+    children: React.element,
+  }
+
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}

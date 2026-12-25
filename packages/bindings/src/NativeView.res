@@ -387,3 +387,32 @@ module GallerySlide = {
 
   @module("react-native") external webFocusable: React.component<webFocusProps> = "View"
 }
+
+module MomentumScroll = {
+  type props = {
+    style: NativeStyle.t,
+    scrollEnabled: bool,
+    onMomentumScrollBegin: unit => unit,
+    onMomentumScrollEnd: unit => unit,
+    contentContainerStyle: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}
+
+module AccessibleButton = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module Trigger = {
+  type props = {ref: React.ref<Nullable.t<node>>, collapsable: bool, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}

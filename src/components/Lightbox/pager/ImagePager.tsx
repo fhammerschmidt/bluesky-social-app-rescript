@@ -45,8 +45,8 @@ import {type Lightbox} from '#/components/Lightbox/lightboxState'
 import {measureThumb} from '#/components/Lightbox/measureThumb'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS, IS_IPAD, IS_LIQUID_GLASS} from '#/env'
-import {Footer} from '../chrome/Footer'
-import {Header} from '../chrome/Header'
+import {Footer} from '../chrome/LightboxFooter'
+import {Header} from '../chrome/LightboxHeader'
 import {
   type ImageSource,
   type LightboxTransforms,
