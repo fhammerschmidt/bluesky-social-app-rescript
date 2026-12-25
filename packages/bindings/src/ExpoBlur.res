@@ -8,3 +8,8 @@ type props = {
 }
 
 @module("expo-blur") external make: React.component<props> = "BlurView"
+
+module Content = {
+  type props = {intensity: float, tint: [#dark], style: NativeStyle.t, children: React.element}
+  @module("expo-blur") external make: React.component<props> = "BlurView"
+}
