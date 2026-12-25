@@ -12,13 +12,6 @@ type props = {
   additionalCauses?: array<UseModerationCauseDescription.cause>,
 }
 
-// Include the application's own moderation-cause variant alongside SDK
-// causes. This app-level projection preserves the SDK-owned raw objects.
-@get external alerts: Profile.ui => array<UseModerationCauseDescription.cause> = "alerts"
-@get external informs: Profile.ui => array<UseModerationCauseDescription.cause> = "informs"
-@get external blurs: Profile.ui => array<UseModerationCauseDescription.cause> = "blurs"
-@get external inform: Profile.ui => bool = "inform"
-
 @get
 external postLabels: RescriptAtproto.PostView.t => Nullable.t<array<UseLabelInfo.label>> = "labels"
 
@@ -109,15 +102,15 @@ let \"PostAlerts" = React.component((props: props) => {
     currentAccount->Option.flatMap(account => JsValue.isTruthy(account) ? Some(account.did) : None)
   let expanded = view === Some(#expanded)
   let size = expanded ? #lg : #sm
-  let alerts = uniqueCauses(alerts(modui))
-  let informs = uniqueCauses(informs(modui))
+  let alerts = uniqueCauses(Moderation.alerts(modui))
+  let informs = uniqueCauses(Moderation.informs(modui))
   // Expanded own-post views expose labels that aren't already visible.
   let allLabels = switch ownedPost(props) {
   | Some(post) if expanded && Some(RescriptAtproto.PostView.authorDid(post)) === currentDid =>
     postLabels(post)->Nullable.toOption->Option.map(Array.copy)->Option.getOr([])
   | _ => []
   }
-  let shownCauses = Array.concat(Array.concat(alerts, informs), blurs(modui))
+  let shownCauses = Array.concat(Array.concat(alerts, informs), Moderation.blurs(modui))
   let additionalLabels =
     Moderation.filterUserFacingLabels(allLabels, currentDid)->Array.filter(label =>
       shownCauses->Array.every(
@@ -132,7 +125,7 @@ let \"PostAlerts" = React.component((props: props) => {
   let additionalCount = additional->Option.map(Array.length)->Option.getOr(0)
   if (
     !JsValue.isTruthy(Profile.alert(modui)) &&
-    !JsValue.isTruthy(inform(modui)) &&
+    !JsValue.isTruthy(Moderation.inform(modui)) &&
     additionalCount == 0 &&
     Array.length(additionalLabels) == 0
   ) {

@@ -109,3 +109,5 @@ external merge: array<option<decision>> => decision = "merge"
 
 @module("@bsky/sdk/moderation") @variadic
 external mergeUi: array<option<ui>> => ui = "mergeModUIResults"
+
+@get external mutedOnlyReposts: viewer => Nullable.t<bool> = "mutedOnlyReposts"
