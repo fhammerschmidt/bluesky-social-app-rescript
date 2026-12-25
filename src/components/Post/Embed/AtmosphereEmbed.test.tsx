@@ -97,7 +97,7 @@ jest.mock('./AtCard/AtCard', () => {
 jest.mock('./AtCard/atCardProviders', () => ({
   getAtCardProvider: () => (mockAtProvider ? {} : undefined),
 }))
-jest.mock('./StandardSiteEmbed', () => {
+jest.mock('./StandardSiteEmbed/StandardSiteEmbed', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')

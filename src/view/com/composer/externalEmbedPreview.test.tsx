@@ -129,12 +129,15 @@ jest.mock('#/components/Post/Embed/AtCard/AtCard', () => ({
     return mockCreateElement(MockView, {testID: 'atcard'})
   },
 }))
-jest.mock('#/components/Post/Embed/StandardSiteEmbed', () => ({
-  StandardSiteEmbed: (props: Data) => {
-    mockStandardCard(props)
-    return mockCreateElement(MockView, {testID: 'standard'})
-  },
-}))
+jest.mock(
+  '#/components/Post/Embed/StandardSiteEmbed/StandardSiteEmbed',
+  () => ({
+    StandardSiteEmbed: (props: Data) => {
+      mockStandardCard(props)
+      return mockCreateElement(MockView, {testID: 'standard'})
+    },
+  }),
+)
 jest.mock('#/components/Post/Embed/JoinRequestEmbed', () => ({
   JoinRequestEmbed: (props: Data) => {
     mockJoin(props)
