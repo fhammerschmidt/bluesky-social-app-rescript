@@ -108,7 +108,7 @@ jest.mock('./SystemMessageItem', () => ({
     <MockText>{item.key}</MockText>
   ),
 }))
-jest.mock('#/components/Post/Embed', () => ({
+jest.mock('#/components/Post/Embed/PostEmbed', () => ({
   PostEmbedViewContext: {ChatMessage: 'chat'},
   Embed: (p: {embed: unknown}) => {
     mockEmbed(p)

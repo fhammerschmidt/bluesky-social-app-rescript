@@ -109,7 +109,7 @@ type parsedQuote
 
 module QuoteEmbed = {
   type props = {embed: parsedQuote, linkDisabled: bool}
-  @module("#/components/Post/Embed") external make: React.component<props> = "QuoteEmbed"
+  @module("#/components/Post/Embed/PostEmbed") external make: React.component<props> = "QuoteEmbed"
 }
 
 type viewImage = {

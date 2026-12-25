@@ -126,7 +126,7 @@ jest.mock('#/components/Post/Embed/ExternalEmbed/PostExternalEmbed', () => {
   const ExternalEmbed = mockComponent('external')
   return {ExternalEmbed, make: ExternalEmbed}
 })
-jest.mock('#/components/Post/Embed', () => ({
+jest.mock('#/components/Post/Embed/PostEmbed', () => ({
   QuoteEmbed: mockComponent('quote'),
 }))
 // Isolate the query service, retaining its exact real schema predicates.

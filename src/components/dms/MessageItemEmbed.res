@@ -21,10 +21,10 @@ module Embed = {
     style: Style.t,
   }
 
-  @module("#/components/Post/Embed") external make: React.component<props> = "Embed"
+  @module("#/components/Post/Embed/PostEmbed") external make: React.component<props> = "Embed"
 }
 
-@module("#/components/Post/Embed") @scope("PostEmbedViewContext")
+@module("#/components/Post/Embed/PostEmbed") @scope("PostEmbedViewContext")
 external chatMessage: string = "ChatMessage"
 
 let borderRadius = 20.0

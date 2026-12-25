@@ -45,7 +45,7 @@ import {Heart2_Stroke2_Corner0_Rounded as LikeIcon} from '#/components/icons/Svg
 import {Play_Filled_Corner0_Rounded as PlayIcon} from '#/components/icons/SvgIconPlay'
 import {Repost_Stroke2_Corner2_Rounded as RepostIcon} from '#/components/icons/SvgIconRepost'
 import {ConstrainedImage} from '#/components/images/AutoSizedImage'
-import {Embed, PostEmbedViewContext} from '#/components/Post/Embed'
+import {Embed, PostEmbedViewContext} from '#/components/Post/Embed/PostEmbed'
 import {Text} from '#/components/Typography'
 import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import {useSimpleVerificationState} from '#/components/verification/verificationState'
