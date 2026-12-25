@@ -142,10 +142,14 @@ jest.mock('#/components/Button', () => {
     ),
   }
 })
-jest.mock('#/components/moderation/ModerationDetailsDialog', () => ({
-  ModerationDetailsDialog: () => null,
-  useModerationDetailsDialogControl: () => ({open: jest.fn()}),
-}))
+jest.mock('#/components/moderation/ModerationDetailsDialog', () => {
+  const Dialog = () => null
+  return {
+    ModerationDetailsDialog: Dialog,
+    make: Dialog,
+    useModerationDetailsDialogControl: () => ({open: jest.fn()}),
+  }
+})
 jest.mock('#/lib/moderation/useModerationCauseDescription', () => ({
   useModerationCauseDescription: () => ({name: 'Content warning'}),
 }))

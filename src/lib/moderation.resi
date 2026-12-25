@@ -35,3 +35,6 @@ let unique: (
   int,
   array<UseModerationCauseDescription.cause>,
 ) => bool
+
+let blurs: Bindings.ProfileModeration.ui => array<UseModerationCauseDescription.cause>
+let firstBlur: Bindings.ProfileModeration.ui => option<UseModerationCauseDescription.cause>

@@ -459,3 +459,9 @@ module EventBoundary = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// Preserve explicitly undefined host props when forwarding an open child.
+module TestChildrenView = {
+  type props = {testID: option<string>, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
