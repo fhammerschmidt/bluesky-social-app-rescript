@@ -30,18 +30,6 @@ module FeedbackProvider = {
   @module("#/features/feedFeedback") external make: React.component<props> = "FeedFeedbackProvider"
 }
 
-module Header = {
-  type props = {info: FeedSourceInfo.t, isTrending: bool}
-
-  @module("#/screens/CustomFeed/components/CustomFeedHeader")
-  external make: React.component<props> = "CustomFeedHeader"
-}
-
-module HeaderSkeleton = {
-  @module("#/screens/CustomFeed/components/CustomFeedHeader")
-  external make: React.component<emptyProps> = "CustomFeedHeaderSkeleton"
-}
-
 module PostFeedSkeleton = {
   @module("#/components/PostFeedSkeleton")
   external make: React.component<emptyProps> = "PostFeedSkeleton"

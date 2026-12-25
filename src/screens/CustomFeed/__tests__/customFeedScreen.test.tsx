@@ -184,13 +184,17 @@ jest.mock('#/components/Layout', () => {
 jest.mock('#/screens/CustomFeed/components/CustomFeedHeader', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const RN = jest.requireActual<typeof import('react-native')>('react-native')
+  const make = (p: Record<string, unknown>) => {
+    mockHeaderProps = p
+    return R.createElement(RN.View, {testID: 'header'})
+  }
+  const skeleton = () => R.createElement(RN.View, {testID: 'header-skeleton'})
   return {
-    CustomFeedHeader: (p: Record<string, unknown>) => {
-      mockHeaderProps = p
-      return R.createElement(RN.View, {testID: 'header'})
-    },
-    CustomFeedHeaderSkeleton: () =>
-      R.createElement(RN.View, {testID: 'header-skeleton'}),
+    make,
+    CustomFeedHeader: make,
+    Skeleton: {make: skeleton},
+    Skeleton$make: skeleton,
+    CustomFeedHeaderSkeleton: skeleton,
   }
 })
 jest.mock('#/components/PostFeedSkeleton', () => {
