@@ -66,6 +66,10 @@ Prefer using the latest features available for each of these libraries (exact ve
   bindings in `rescript-atproto`. Reuse existing definitions; keep app-only
   imports, private representation adapters and dependency-specific projections
   local rather than introduce dependency cycles.
+- The app compiler opens `Bindings`; use binding modules directly instead of
+  redundant `Bindings.` qualification or same-name aliases. Qualify explicitly
+  when a local module shadows a binding or disambiguation is useful. Avoid
+  binding module names that collide with application or stdlib modules.
 - Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
   original evaluation order and null/undefined/error semantics. Do not restyle
   unrelated code.

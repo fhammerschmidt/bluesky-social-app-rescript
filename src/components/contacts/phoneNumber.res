@@ -1,5 +1,5 @@
 module Country = InternationalTelephoneCodes
-module Phone = Bindings.PhoneNumber
+module Phone = LibPhoneNumber
 module Lingui = Bindings.Lingui
 
 // The libphonenumber API supplies its own closed country-code set. AC and TA
