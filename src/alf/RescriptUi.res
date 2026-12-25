@@ -52,6 +52,7 @@ module Text = {
     numberOfLines?: float,
     testID?: string,
     emoji?: bool,
+    selectable?: bool,
     accessibilityLabel?: string,
     accessibilityHint?: string,
   }
@@ -513,3 +514,7 @@ module LayoutCenter = {
 @module("#/alf") @scope("atoms") external mbXl: Style.t = "mb_xl"
 @module("#/alf") @scope("atoms") external py5xl: Style.t = "py_5xl"
 @module("#/alf") @scope("atoms") external pb2xs: Style.t = "pb_2xs"
+
+@get external bgContrast900: themeAtoms => colorAtom = "bg_contrast_900"
+@get external textInverted: themeAtoms => colorAtom = "text_inverted"
+@get external contrast900: palette => string = "contrast_900"

@@ -9,3 +9,5 @@ external uriToString: uriString => string = "%identity"
 // The SDK predicate explicitly handles arbitrary unknown input.
 @module("@atproto/syntax")
 external isValidDidUnknown: unknown => bool = "isValidDid"
+
+@module("@atproto/syntax") external currentDatetimeString: unit => string = "currentDatetimeString"
