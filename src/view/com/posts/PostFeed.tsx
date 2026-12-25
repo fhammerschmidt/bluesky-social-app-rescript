@@ -46,6 +46,13 @@ import {truncateAndInvalidate} from '#/state/queries/util'
 import {useSession} from '#/state/session'
 import {useProgressGuide} from '#/state/shell/progress-guide'
 import {useSelectedFeed} from '#/state/shell/selectedFeed'
+import {
+  appendSliceRows,
+  appendVideoRows,
+  getItemsForFeedback as feedbackItems,
+  isThreadChildAt as threadChildAt,
+  isThreadParentAt as threadParentAt,
+} from '#/view/com/posts/postFeedRows'
 import {List, type ListRef} from '#/view/com/util/List'
 import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
 import {type VideoFeedSourceContext} from '#/screens/VideoFeed/types'
@@ -85,7 +92,7 @@ import {PostFeedItem} from './PostFeedItem'
 import {ShowLessFollowup} from './ShowLessFollowup'
 import {ViewFullThread} from './ViewFullThread'
 
-type FeedRow =
+export type FeedRow =
   | {
       type: 'loading'
       key: string
@@ -178,21 +185,7 @@ export function getItemsForFeedback(feedRow: FeedRow): {
   feedContext: string | undefined
   reqId: string | undefined
 }[] {
-  if (feedRow.type === 'sliceItem') {
-    return feedRow.slice.items.map(item => ({
-      item,
-      feedContext: feedRow.slice.feedContext,
-      reqId: feedRow.slice.reqId,
-    }))
-  } else if (feedRow.type === 'videoGridRow') {
-    return feedRow.items.map((item, i) => ({
-      item,
-      feedContext: feedRow.feedContexts[i],
-      reqId: feedRow.reqIds[i],
-    }))
-  } else {
-    return []
-  }
+  return feedbackItems(feedRow)
 }
 
 export type PostFeedRef = {
@@ -437,19 +430,6 @@ let PostFeed = ({
   )
 
   const feedItems: FeedRow[] = useMemo(() => {
-    // wraps a slice item, and replaces it with a showLessFollowup item
-    // if the user has pressed show less on it
-    const sliceItem = (row: Extract<FeedRow, {type: 'sliceItem'}>) => {
-      if (hasPressedShowLessUris.has(row.slice.items[row.indexInSlice]?.uri)) {
-        return {
-          type: 'showLessFollowup',
-          key: row.key,
-        } as const
-      } else {
-        return row
-      }
-    }
-
     let feedKind: 'following' | 'discover' | 'profile' | 'thevids' | undefined
     if (feedType === 'following') {
       feedKind = 'following'
@@ -486,61 +466,13 @@ let PostFeed = ({
         let sliceIndex = -1
 
         if (isVideoFeed) {
-          const videos: {
-            item: FeedPostSliceItem
-            feedContext: string | undefined
-            reqId: string | undefined
-          }[] = []
-          for (const page of data.pages) {
-            for (const slice of page.slices) {
-              const item = slice.items.find(
-                item => item.uri === slice.feedPostUri,
-              )
-              if (
-                item &&
-                bsky.isType(app.bsky.embed.video.view, item.post.embed) &&
-                !blockedOrMutedAuthors.includes(item.post.author.did)
-              ) {
-                videos.push({
-                  item,
-                  feedContext: slice.feedContext,
-                  reqId: slice.reqId,
-                })
-              }
-            }
-          }
-
-          const rows: {
-            item: FeedPostSliceItem
-            feedContext: string | undefined
-            reqId: string | undefined
-          }[][] = []
-          for (let i = 0; i < videos.length; i++) {
-            const video = videos[i]
-            const item = video.item
-            const rowItem = {
-              item,
-              feedContext: video.feedContext,
-              reqId: video.reqId,
-            }
-            if (i % videoGridColumns === 0) {
-              rows.push([rowItem])
-            } else {
-              rows[rows.length - 1].push(rowItem)
-            }
-          }
-
-          for (const row of rows) {
-            sliceIndex++
-            arr.push({
-              type: 'videoGridRow',
-              key: row.map(r => r.item._reactKey).join('-'),
-              items: row.map(r => r.item),
-              sourceFeedUri: feedUriOrActorDid,
-              feedContexts: row.map(r => r.feedContext),
-              reqIds: row.map(r => r.reqId),
-            })
-          }
+          appendVideoRows(
+            arr,
+            data.pages,
+            videoGridColumns,
+            feedUriOrActorDid,
+            blockedOrMutedAuthors,
+          )
         } else {
           for (const page of data?.pages) {
             for (const slice of page.slices) {
@@ -635,68 +567,14 @@ let PostFeed = ({
                 }
               }
 
-              if (slice.isFallbackMarker) {
-                arr.push({
-                  type: 'fallbackMarker',
-                  key:
-                    'sliceFallbackMarker-' + sliceIndex + '-' + lastFetchedAt,
-                })
-              } else if (
-                slice.items.some(item =>
-                  blockedOrMutedAuthors.includes(item.post.author.did),
-                )
-              ) {
-                // skip
-              } else if (slice.isIncompleteThread && slice.items.length >= 3) {
-                const beforeLast = slice.items.length - 2
-                const last = slice.items.length - 1
-                arr.push(
-                  sliceItem({
-                    type: 'sliceItem',
-                    key: slice.items[0]._reactKey,
-                    slice: slice,
-                    indexInSlice: 0,
-                    showReplyTo: false,
-                  }),
-                )
-                arr.push({
-                  type: 'sliceViewFullThread',
-                  key: slice._reactKey + '-viewFullThread',
-                  uri: slice.items[0].uri,
-                })
-                arr.push(
-                  sliceItem({
-                    type: 'sliceItem',
-                    key: slice.items[beforeLast]._reactKey,
-                    slice: slice,
-                    indexInSlice: beforeLast,
-                    showReplyTo:
-                      slice.items[beforeLast].parentAuthor?.did !==
-                      slice.items[beforeLast].post.author.did,
-                  }),
-                )
-                arr.push(
-                  sliceItem({
-                    type: 'sliceItem',
-                    key: slice.items[last]._reactKey,
-                    slice: slice,
-                    indexInSlice: last,
-                    showReplyTo: false,
-                  }),
-                )
-              } else {
-                for (let i = 0; i < slice.items.length; i++) {
-                  arr.push(
-                    sliceItem({
-                      type: 'sliceItem',
-                      key: slice.items[i]._reactKey,
-                      slice: slice,
-                      indexInSlice: i,
-                      showReplyTo: i === 0,
-                    }),
-                  )
-                }
-              }
+              appendSliceRows(
+                arr,
+                slice,
+                sliceIndex,
+                lastFetchedAt,
+                blockedOrMutedAuthors,
+                hasPressedShowLessUris,
+              )
             }
           }
         }
@@ -1211,15 +1089,9 @@ const styles = StyleSheet.create({
 })
 
 export function isThreadParentAt<T>(arr: Array<T>, i: number) {
-  if (arr.length === 1) {
-    return false
-  }
-  return i < arr.length - 1
+  return threadParentAt(arr, i)
 }
 
 export function isThreadChildAt<T>(arr: Array<T>, i: number) {
-  if (arr.length === 1) {
-    return false
-  }
-  return i > 0
+  return threadChildAt(arr, i)
 }
