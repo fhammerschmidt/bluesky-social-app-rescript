@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type interest = [
   | #animals
   | #art

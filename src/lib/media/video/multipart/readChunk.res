@@ -1,4 +1,4 @@
-module File = Bindings.ExpoFileSystem
+module File = ExpoFileSystem
 type chunkReader = {read: (float, float) => promise<Uint8Array.t>, close: unit => unit}
 
 // Seek and read synchronously: concurrent uploads share a single native handle.

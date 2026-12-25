@@ -1,8 +1,8 @@
-type compressedVideo = Bindings.BlueskyVideoCompressor.result
+type compressedVideo = BlueskyVideoCompressor.result
 
 type compressionOptions = {
   onProgress: Nullable.t<float => unit>,
-  signal: Nullable.t<Bindings.Abort.signal>,
+  signal: Nullable.t<Abort.signal>,
   onProbe: Nullable.t<VideoTelemetry.metadata => unit>,
 }
 

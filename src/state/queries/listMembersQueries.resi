@@ -7,12 +7,9 @@ type page = {
 let \"RQKEY": string => array<string>
 let \"RQKEY_ALL": string => array<string>
 
-let useListMembersQuery: (
-  Nullable.t<string>,
-  option<float>,
-) => Bindings.ReactQuery.infiniteQueryResult<page>
+let useListMembersQuery: (Nullable.t<string>, option<float>) => ReactQuery.infiniteQueryResult<page>
 
-let useAllListMembersQuery: Nullable.t<string> => Bindings.ReactQuery.observedQueryResult<
+let useAllListMembersQuery: Nullable.t<string> => ReactQuery.observedQueryResult<
   array<RescriptAtproto.Graph.listItemView>,
 >
 
@@ -21,10 +18,10 @@ let getAllListMembers: (
   string,
 ) => promise<array<RescriptAtproto.Graph.listItemView>>
 
-type invalidateProps = {queryClient: Bindings.ReactQuery.client, uri: string}
+type invalidateProps = {queryClient: ReactQuery.client, uri: string}
 let invalidateListMembersQuery: invalidateProps => promise<unit>
 
 let findAllProfilesInQueryData: (
-  Bindings.ReactQuery.client,
+  ReactQuery.client,
   string,
-) => IterableIterator.t<Bindings.ProfileModeration.view, unit, unit>
+) => IterableIterator.t<ProfileModeration.view, unit, unit>

@@ -11,7 +11,7 @@ type t =
       route: route,
       avatar: Nullable.t<string>,
       displayName: string,
-      description: Bindings.RichText.t,
+      description: RichText.t,
       creatorDid: string,
       creatorHandle: string,
       likeCount: Nullable.t<float>,
@@ -27,7 +27,7 @@ type t =
       route: route,
       cid: string,
       avatar: Nullable.t<string>,
-      description: Bindings.RichText.t,
+      description: RichText.t,
       creatorDid: string,
       creatorHandle: string,
       displayName: string,
@@ -40,7 +40,7 @@ type t =
 @get external creatorDid: t => string = "creatorDid"
 @get external displayName: t => string = "displayName"
 @get external avatar: t => Nullable.t<string> = "avatar"
-@get external description: t => Nullable.t<Bindings.RichText.t> = "description"
+@get external description: t => Nullable.t<RichText.t> = "description"
 @get external likeCount: t => Nullable.t<float> = "likeCount"
 
 let isFeedSourceFeedInfo = feed => kind(feed) == #feed
@@ -67,9 +67,9 @@ let richDescription = (text, facets) => {
   | Some(facets) => facets->Array.slice(~start=0, ~end=facets->Array.length)
   | None => []
   }
-  let description = Bindings.RichText.make({text, facets: Some(copiedFacets)})
-  if !Bindings.JsValue.isTruthy(facets) {
-    Bindings.RichText.detectFacetsWithoutResolution(description)
+  let description = RichText.make({text, facets: Some(copiedFacets)})
+  if !JsValue.isTruthy(facets) {
+    RichText.detectFacetsWithoutResolution(description)
   }
   description
 }
@@ -79,7 +79,7 @@ let hydrateFeedGenerator = view => {
   let route = routeForUri(uri)
   let description = richDescription(
     RescriptAtproto.FeedView.description(view),
-    Bindings.RichText.feedDescriptionFacets(view),
+    RichText.feedDescriptionFacets(view),
   )
   let creator = RescriptAtproto.FeedView.creator(view)
   let name = RescriptAtproto.FeedView.displayName(view)
@@ -90,10 +90,10 @@ let hydrateFeedGenerator = view => {
     cid: RescriptAtproto.FeedView.cid(view),
     route,
     avatar: RescriptAtproto.FeedView.avatar(view),
-    displayName: Bindings.JsValue.isTruthy(name)
+    displayName: JsValue.isTruthy(name)
       ? DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
-      : Bindings.Lingui.global->Bindings.Lingui.translate(
-          Bindings.Lingui.msgTag`Feed by ${Bindings.Lingui.Text(
+      : Lingui.global->Lingui.translate(
+          Lingui.msgTag`Feed by ${Bindings.Lingui.Text(
             Handles.sanitizeHandle(
               RescriptAtproto.FeedView.creatorHandle(creator),
               Some("@"),
@@ -119,7 +119,7 @@ let hydrateList = view => {
   let route = routeForUri(uri)
   let description = richDescription(
     RescriptAtproto.Graph.listDescription(view),
-    Bindings.RichText.listDescriptionFacets(view),
+    RichText.listDescriptionFacets(view),
   )
   let creator = RescriptAtproto.Graph.listCreator(view)
   let name = RescriptAtproto.Graph.listName(view)
@@ -133,10 +133,10 @@ let hydrateList = view => {
     description,
     creatorDid: RescriptAtproto.Graph.creatorDid(creator),
     creatorHandle: RescriptAtproto.Graph.creatorHandle(creator),
-    displayName: Bindings.JsValue.isTruthy(name)
+    displayName: JsValue.isTruthy(name)
       ? DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
-      : Bindings.Lingui.global->Bindings.Lingui.translate(
-          Bindings.Lingui.msgTag`User List by ${Bindings.Lingui.Text(
+      : Lingui.global->Lingui.translate(
+          Lingui.msgTag`User List by ${Bindings.Lingui.Text(
             Handles.sanitizeHandle(RescriptAtproto.Graph.creatorHandle(creator), Some("@"), None),
           )}`,
         ),
@@ -173,7 +173,7 @@ external getList: RescriptAtproto.Client.method<listParams, listResult> = "getLi
 let useFeedSourceInfoQuery = ({uri} as props: queryProps) => {
   let kind = getFeedTypeFromUri(uri)
   let client = useAppviewClient()
-  Bindings.ReactQuery.useQueryWithError({
+  ReactQuery.useQueryWithError({
     staleTime: infinity,
     queryKey: feedSourceInfoQueryKey(props),
     queryFn: async () =>
@@ -188,13 +188,12 @@ let useFeedSourceInfoQuery = ({uri} as props: queryProps) => {
 }
 
 @module("#/state/queries/resolveUri")
-external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
-  "precacheResolvedUri"
+external precacheResolvedUri: (ReactQuery.client, string, string) => unit = "precacheResolvedUri"
 
 let precacheFeed = (queryClient, hydratedFeed) => {
   precacheResolvedUri(queryClient, creatorHandle(hydratedFeed), creatorDid(hydratedFeed))
   queryClient
-  ->Bindings.ReactQuery.setQueryData(feedSourceInfoQueryKey({uri: uri(hydratedFeed)}), hydratedFeed)
+  ->ReactQuery.setQueryData(feedSourceInfoQueryKey({uri: uri(hydratedFeed)}), hydratedFeed)
   ->ignore
 }
 
@@ -206,7 +205,7 @@ let precacheList = (queryClient, list) => {
     RescriptAtproto.Graph.creatorDid(creator),
   )
   queryClient
-  ->Bindings.ReactQuery.setQueryData(ListQueryKeys.key(RescriptAtproto.Graph.listUri(list)), list)
+  ->ReactQuery.setQueryData(ListQueryKeys.key(RescriptAtproto.Graph.listUri(list)), list)
   ->ignore
 }
 

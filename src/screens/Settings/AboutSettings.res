@@ -1,13 +1,13 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let clearImageCache = async () => {
-  let freeSpaceBefore = Bindings.ExpoFileSystem.availableDiskSpace
+  let freeSpaceBefore = ExpoFileSystem.availableDiskSpace
   // Reclaim full-resolution picker/manipulator and compressed-upload leftovers.
   SettingsUtilityUi.purgeTemporaryImageFiles()
   SettingsUtilityUi.purgeCompressedVideos()
-  (await Bindings.ExpoImage.clearDiskCache())->ignore
-  let freeSpaceAfter = Bindings.ExpoFileSystem.availableDiskSpace
+  (await ExpoImage.clearDiskCache())->ignore
+  let freeSpaceAfter = ExpoFileSystem.availableDiskSpace
   (freeSpaceBefore -. freeSpaceAfter) *. -1.
 }
 
@@ -27,7 +27,7 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
   let {
     mutate: onClearImageCache,
     isPending: isClearingImageCache,
-  } = Bindings.ReactQuery.useSimpleActionMutation({
+  } = ReactQuery.useSimpleActionMutation({
     mutationFn: clearImageCache,
     onSuccess: sizeDiffBytes =>
       SettingsUtilityUi.showToast(
@@ -122,7 +122,7 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
             )
           }}
           onPress={() => {
-            Bindings.ExpoClipboard.setStringAsync(
+            ExpoClipboard.setStringAsync(
               `Build version: ${SettingsUtilityUi.appVersion}; Bundle info: ${SettingsUtilityUi.appMetadata}; Bundle date: ${Bindings.JsValue.toString(
                   SettingsUtilityUi.bundleDate,
                 )}; Platform: ${Bindings.NativeApi.Platform.os}; Platform version: ${Bindings.JsValue.toString(

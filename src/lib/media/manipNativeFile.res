@@ -1,29 +1,25 @@
-module File = Bindings.ExpoFileSystem
+module File = ExpoFileSystem
 
 let normalizePath = path => path->String.startsWith("/") ? `file://${path}` : path
 
 let safeDelete = path => {
   let normalizedPath = normalizePath(path)
-  Bindings.NativeControl.tryCatchSync(
+  NativeControl.tryCatchSync(
     () => {
       let info = File.info(normalizedPath)
-      if Bindings.JsValue.isTruthy(info.isDirectory) {
+      if JsValue.isTruthy(info.isDirectory) {
         File.directoryFromUri(normalizedPath)->File.deleteDirectory
       } else if info.exists {
         File.make(normalizedPath)->File.delete
       }
     },
-    reason => Bindings.JsValue.consoleError("Failed to delete file", reason),
+    reason => JsValue.consoleError("Failed to delete file", reason),
   )
 }
 
 let getImageDim = path =>
   Promise.make((resolve, reject) =>
-    Bindings.NativeApi.Image.getSize(
-      path,
-      (width, height) => resolve({MediaUtil.width, height}),
-      reject,
-    )
+    NativeApi.Image.getSize(path, (width, height) => resolve({MediaUtil.width, height}), reject)
   )
 
 let moveToPermanentPath = async (path, ext, destinationDirectory) => {
@@ -32,7 +28,7 @@ let moveToPermanentPath = async (path, ext, destinationDirectory) => {
   | Some(directory) => directory
   | None => File.cache
   }
-  let filename = Bindings.NativeUuid.v4()
+  let filename = NativeUuid.v4()
   let destination = File.makeChildFile(directory, filename ++ ext)
   await File.copy(File.make(normalizePath(path)), destination)
   safeDelete(path)
@@ -55,10 +51,7 @@ let prepareShareDirectory = () => {
 
 let withTempFile = async (filename, encoded, callback) => {
   // A directory keeps the original filename rather than a random string.
-  let directory = File.makeDirectory(
-    File.cache,
-    Bindings.JsValue.toString(Bindings.NativeUuid.v4()),
-  )
+  let directory = File.makeDirectory(File.cache, JsValue.toString(NativeUuid.v4()))
   File.createDirectory(directory, {intermediates: true})
   try {
     let file = File.makeChildFile(directory, filename)
@@ -78,6 +71,6 @@ let mimeToExt = dict{
 
 let extFromMime = mimeType =>
   switch mimeType {
-  | Nullable.Value(mimeType) if Bindings.JsValue.isTruthy(mimeType) => mimeToExt->Dict.get(mimeType)
+  | Nullable.Value(mimeType) if JsValue.isTruthy(mimeType) => mimeToExt->Dict.get(mimeType)
   | _ => None
   }

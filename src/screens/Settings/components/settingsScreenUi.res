@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type childrenProps = {children: React.element}
 type emptyProps = {key?: string}

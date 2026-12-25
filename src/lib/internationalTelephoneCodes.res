@@ -246,8 +246,8 @@ type countryCode = [
   | #XK
 ]
 
-type entry = {code: string, unicodeFlag: string, svgFlag: Bindings.ExpoImage.asset}
-@val external requireFlag: string => Bindings.ExpoImage.asset = "require"
+type entry = {code: string, unicodeFlag: string, svgFlag: ExpoImage.asset}
+@val external requireFlag: string => ExpoImage.asset = "require"
 
 let \"INTERNATIONAL_TELEPHONE_CODES": dict<entry> = dict{
   "AD": {
@@ -1481,10 +1481,7 @@ let getDefaultCountry = (location: Nullable.t<location>) =>
     switch location.countryCode {
     | Nullable.Value(code) =>
       let normalized = code->String.toUpperCase
-      if (
-        normalized != "" &&
-          Bindings.JsObject.hasProperty(\"INTERNATIONAL_TELEPHONE_CODES", normalized)
-      ) {
+      if normalized != "" && JsObject.hasProperty(\"INTERNATIONAL_TELEPHONE_CODES", normalized) {
         knownCountryCode(normalized)
       } else {
         #US

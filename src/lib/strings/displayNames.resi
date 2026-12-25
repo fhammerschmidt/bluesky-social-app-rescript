@@ -1,4 +1,4 @@
-type moderation = Bindings.ProfileModeration.ui
+type moderation = ProfileModeration.ui
 
 type displayIdentity = {
   handle: Nullable.t<string>,

@@ -1,7 +1,6 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Animation = Bindings.Reanimated
-module Query = Bindings.ReactQuery
+module Style = NativeStyle
+module Animation = Reanimated
+module Query = ReactQuery
 type props = {control: BadgeUi.dialogControl}
 
 @module("./DidMismatchErrorNative") @instanceOf("DidMismatchError")
@@ -36,7 +35,7 @@ let useChangeHandle = (refreshSession, control, account: option<BadgeUi.account>
             {queryKey: ChangeHandleUi.profileKey(account.did)},
           )->ignore
         )
-        refreshSession()->Bindings.JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
+        refreshSession()->JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
       },
     }),
   )
@@ -47,7 +46,7 @@ module SuccessMessage = {
   let make = React.component(({text}: props) => {
     let {gtMobile} = VerificationUi.useBreakpoints()
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.gapMd,
@@ -59,36 +58,34 @@ module SuccessMessage = {
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
-          Style.Object(
-            dict{"height": Bindings.JsValue.toUnknown(20), "width": Bindings.JsValue.toUnknown(20)},
-          ),
+          Style.Object(dict{"height": JsValue.toUnknown(20), "width": JsValue.toUnknown(20)}),
           RescriptUi.roundedFull,
           RescriptUi.alignCenter,
           RescriptUi.justifyCenter,
           Style.Object(
-            dict{"backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.positive500(t.palette))},
+            dict{"backgroundColor": JsValue.toUnknown(RescriptUi.positive500(t.palette))},
           ),
         ])}
       >
         <ChangeHandleUi.Check fill={RescriptUi.white(t.palette)} size=#xs />
-      </Bindings.NativeView>
+      </NativeView>
       <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
         {React.string(text)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
 module ChangeHandleError = {
-  type props = {error: Bindings.JsPromise.reason}
+  type props = {error: JsPromise.reason}
 
   let make = React.component(({error}: props) => {
     let {translate: l} = Lingui.useLingui()
     let fallback = l(Lingui.msgTag`Failed to change handle. Please try again.`)
     let message = switch error {
-    | Bindings.JsPromise.Error(err) =>
+    | JsPromise.Error(err) =>
       if String.startsWith(JsError.message(err), "Handle already taken") {
         l(Lingui.msgTag`Handle already taken. Please try a different one.`)
       } else if JsError.message(err) == "Reserved handle" {
@@ -115,7 +112,7 @@ module ProvidedHandlePage = {
 
   let make = React.component(({serviceInfo, goToOwnHandle}: props) => {
     let {translate: l} = Lingui.useLingui()
-    let (subdomain, setSubdomain) = Bindings.ReactState.useStringState("")
+    let (subdomain, setSubdomain) = ReactState.useStringState("")
     let {refreshSession} = AccountSecurityUi.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
     let account = BadgeUi.useSession()->BadgeUi.currentAccount
@@ -133,17 +130,17 @@ module ProvidedHandlePage = {
     let isInvalid =
       !validation.handleChars || !validation.hyphenStartOrEnd || !validation.totalLength
     <Animation.LayoutConfig skipEntering=true>
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd])}>
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd])}>
         {isSuccess
           ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
               <SuccessMessage text={l(Lingui.msgTag`Handle changed!`)} />
             </Animation.View>
-          : Bindings.ReactElements.falseNode}
-        {Bindings.JsValue.isTruthy(error)
+          : ReactElements.falseNode}
+        {JsValue.isTruthy(error)
           ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
               <ChangeHandleError error />
             </Animation.View>
-          : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(error))}
+          : ReactElements.FalsyChild.make(JsValue.toUnknown(error))}
         <Animation.LayoutTransitionView
           layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
           style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd])}
@@ -164,8 +161,8 @@ module ProvidedHandlePage = {
                   },
                 )}
               </ChangeHandleUi.Admonition>
-            : Bindings.ReactElements.falseNode}
-          <Bindings.NativeView>
+            : ReactElements.falseNode}
+          <NativeView>
             <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`New handle`)}</TextFieldUi.LabelText>
             <TextFieldUi.Root isInvalid>
               <TextFieldUi.Icon icon=SvgIconAt.\"At_Stroke2_Corner0_Rounded" />
@@ -180,14 +177,12 @@ module ProvidedHandlePage = {
               />
               <TextFieldUi.SuffixText
                 label=host
-                style={Style.Array([
-                  Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown("40%")}),
-                ])}
+                style={Style.Array([Style.Object(dict{"maxWidth": JsValue.toUnknown("40%")})])}
               >
                 {React.string(host)}
               </TextFieldUi.SuffixText>
             </TextFieldUi.Root>
-          </Bindings.NativeView>
+          </NativeView>
           <RescriptUi.Text>
             {Lingui.transWithComponents(
               Lingui.msgTag`Your full handle will be <0>@${Lingui.Text(
@@ -245,7 +240,7 @@ module ProvidedHandlePage = {
             />
           </ChangeHandleUi.Button>
         </Animation.LayoutTransitionView>
-      </Bindings.NativeView>
+      </NativeView>
     </Animation.LayoutConfig>
   })
 }
@@ -258,8 +253,8 @@ module OwnHandlePage = {
     let t = RescriptUi.useTheme()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
     let currentDid = currentAccount->Option.map(account => account.did)
-    let (dnsPanel, setDNSPanel) = Bindings.ReactState.useBoolState(true)
-    let (domain, setDomain) = Bindings.ReactState.useStringState("")
+    let (dnsPanel, setDNSPanel) = ReactState.useBoolState(true)
+    let (domain, setDomain) = ReactState.useStringState("")
     let {refreshSession} = AccountSecurityUi.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
     let fetchDid = HandleQueries.useFetchDid()
@@ -291,18 +286,18 @@ module OwnHandlePage = {
       RescriptUi.border,
       Style.Object(t.atoms.border_contrast_low),
     ])
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapLg])}>
+    <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapLg])}>
       {isSuccess
         ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
             <SuccessMessage text={l(Lingui.msgTag`Handle changed!`)} />
           </Animation.View>
-        : Bindings.ReactElements.falseNode}
-      {Bindings.JsValue.isTruthy(error)
+        : ReactElements.falseNode}
+      {JsValue.isTruthy(error)
         ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
             <ChangeHandleError error />
           </Animation.View>
-        : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(error))}
-      {Bindings.JsValue.isTruthy(verifyError)
+        : ReactElements.FalsyChild.make(JsValue.toUnknown(error))}
+      {JsValue.isTruthy(verifyError)
         ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
             <ChangeHandleUi.Admonition kind=#error>
               {switch verifyError {
@@ -316,12 +311,12 @@ module OwnHandlePage = {
               }}
             </ChangeHandleUi.Admonition>
           </Animation.View>
-        : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(verifyError))}
+        : ReactElements.FalsyChild.make(JsValue.toUnknown(verifyError))}
       <Animation.LayoutTransitionView
         layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
         style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd, RescriptUi.overflowHidden])}
       >
-        <Bindings.NativeView>
+        <NativeView>
           <TextFieldUi.LabelText>
             {Lingui.trans(Lingui.msgTag`Enter the domain you want to use`)}
           </TextFieldUi.LabelText>
@@ -340,7 +335,7 @@ module OwnHandlePage = {
               autoCorrect=false
             />
           </TextFieldUi.Root>
-        </Bindings.NativeView>
+        </NativeView>
         <ChangeHandleUi.Segmented.Root
           label={l(Lingui.msgTag`Choose domain verification method`)}
           kind=#tabs
@@ -363,11 +358,11 @@ module OwnHandlePage = {
               <RescriptUi.Text>
                 {Lingui.trans(Lingui.msgTag`Add the following DNS record to your domain:`)}
               </RescriptUi.Text>
-              <Bindings.NativeView style={cardStyle()}>
+              <NativeView style={cardStyle()}>
                 <RescriptUi.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
                   {Lingui.trans(Lingui.msgTag`Host:`)}
                 </RescriptUi.Text>
-                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                <NativeView style={Style.Array([RescriptUi.pyXs])}>
                   <ChangeHandleUi.CopyButton
                     color=#secondary
                     value="_atproto"
@@ -383,23 +378,23 @@ module OwnHandlePage = {
                       icon=SvgIconSquareBehindSquare4.\"SquareBehindSquare4_Stroke2_Corner0_Rounded"
                     />
                   </ChangeHandleUi.CopyButton>
-                </Bindings.NativeView>
+                </NativeView>
                 <RescriptUi.Text
                   style={Style.Array([RescriptUi.mtXs, Style.Object(t.atoms.text_contrast_medium)])}
                 >
                   {Lingui.trans(Lingui.msgTag`Type:`)}
                 </RescriptUi.Text>
-                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                <NativeView style={Style.Array([RescriptUi.pyXs])}>
                   <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
                     {React.string("TXT")}
                   </RescriptUi.Text>
-                </Bindings.NativeView>
+                </NativeView>
                 <RescriptUi.Text
                   style={Style.Array([RescriptUi.mtXs, Style.Object(t.atoms.text_contrast_medium)])}
                 >
                   {Lingui.trans(Lingui.msgTag`Value:`)}
                 </RescriptUi.Text>
-                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                <NativeView style={Style.Array([RescriptUi.pyXs])}>
                   <ChangeHandleUi.CopyButton
                     color=#secondary
                     value={"did=" ++ currentDid->Option.getOr("undefined")}
@@ -416,29 +411,29 @@ module OwnHandlePage = {
                       icon=SvgIconSquareBehindSquare4.\"SquareBehindSquare4_Stroke2_Corner0_Rounded"
                     />
                   </ChangeHandleUi.CopyButton>
-                </Bindings.NativeView>
-              </Bindings.NativeView>
+                </NativeView>
+              </NativeView>
               <RescriptUi.Text>
                 {Lingui.trans(Lingui.msgTag`This should create a domain record at:`)}
               </RescriptUi.Text>
-              <Bindings.NativeView style={cardStyle()}>
+              <NativeView style={cardStyle()}>
                 <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
                   {React.string("_atproto.")}
                   {React.string(domain)}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
+              </NativeView>
             </>
           : <>
               <RescriptUi.Text>
                 {Lingui.trans(Lingui.msgTag`Upload a text file to:`)}
               </RescriptUi.Text>
-              <Bindings.NativeView style={cardStyle()}>
+              <NativeView style={cardStyle()}>
                 <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
                   {React.string("https://")}
                   {React.string(domain)}
                   {React.string("/.well-known/atproto-did")}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
+              </NativeView>
               <RescriptUi.Text>
                 {Lingui.trans(Lingui.msgTag`That contains the following:`)}
               </RescriptUi.Text>
@@ -472,7 +467,7 @@ module OwnHandlePage = {
           >
             <SuccessMessage text={l(Lingui.msgTag`Domain verified!`)} />
           </Animation.NativeAnimatedLayoutView>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <Animation.LayoutTransitionView
         layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
       >
@@ -490,7 +485,7 @@ module OwnHandlePage = {
               },
             )}
           </ChangeHandleUi.Admonition>
-        | Some(_) => Bindings.ReactElements.falseNode
+        | Some(_) => ReactElements.falseNode
         | None => React.null
         }}
         <ChangeHandleUi.Button
@@ -537,7 +532,7 @@ module OwnHandlePage = {
           </ChangeHandleUi.ButtonText>
         </ChangeHandleUi.Button>
       </Animation.LayoutTransitionView>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -554,7 +549,7 @@ module Inner = {
     let serviceInfo = Query.fullNullableData(serviceQuery)
     let serviceInfoError = Query.fullRawError(serviceQuery)
     let refetch = Query.fullRefetch(serviceQuery)
-    let (page, setPage) = Bindings.ReactState.useStringState("provided-handle")
+    let (page, setPage) = ReactState.useStringState("provided-handle")
     let cancelButton = React.useCallback2(() =>
       <ChangeHandleUi.Button
         label={l(Lingui.msgTag`Cancel`)}
@@ -578,10 +573,8 @@ module Inner = {
       </ChangeHandleUi.Header>}
       contentContainerStyle={Style.Array([RescriptUi.pt0, RescriptUi.px0])}
     >
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.flex1, RescriptUi.ptLg, RescriptUi.pxXl])}
-      >
-        {Bindings.JsValue.isTruthy(serviceInfoError)
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.ptLg, RescriptUi.pxXl])}>
+        {JsValue.isTruthy(serviceInfoError)
           ? <ChangeHandleUi.ErrorScreen
               title={l(Lingui.msgTag`Oops!`)}
               message={l(Lingui.msgTag`There was an issue fetching your service info`)}
@@ -589,7 +582,7 @@ module Inner = {
               onPressTryAgain=refetch
             />
           : switch serviceInfo {
-            | Nullable.Value(serviceInfo) if Bindings.JsValue.isTruthy(serviceInfo) =>
+            | Nullable.Value(serviceInfo) if JsValue.isTruthy(serviceInfo) =>
               <Animation.LayoutConfig skipEntering=true skipExiting=true>
                 {page == "provided-handle"
                   ? <Animation.OptionalTransitionView
@@ -608,7 +601,7 @@ module Inner = {
                     </Animation.OptionalTransitionView>}
               </Animation.LayoutConfig>
             | _ =>
-              <Bindings.NativeView
+              <NativeView
                 style={Style.Array([
                   RescriptUi.flex1,
                   RescriptUi.justifyCenter,
@@ -617,9 +610,9 @@ module Inner = {
                 ])}
               >
                 <SettingsActivityUi.Loader size=#xl />
-              </Bindings.NativeView>
+              </NativeView>
             }}
-      </Bindings.NativeView>
+      </NativeView>
     </ChangeHandleUi.ScrollableInner>
   })
 }

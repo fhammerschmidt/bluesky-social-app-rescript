@@ -7,25 +7,24 @@ let unstableProfileViewCacheQueryKey = didOrHandle => [
 
 // Keep the original open profile object under both raw string keys.
 let unstableCacheProfileView = (queryClient, profile) => {
-  Bindings.ReactQuery.setQueryData(
+  ReactQuery.setQueryData(
     queryClient,
-    unstableProfileViewCacheQueryKey(Bindings.ProfileModeration.handle(profile)),
+    unstableProfileViewCacheQueryKey(ProfileModeration.handle(profile)),
     profile,
   )->ignore
-  Bindings.ReactQuery.setQueryData(
+  ReactQuery.setQueryData(
     queryClient,
-    unstableProfileViewCacheQueryKey(Bindings.ProfileModeration.did(profile)),
+    unstableProfileViewCacheQueryKey(ProfileModeration.did(profile)),
     profile,
   )->ignore
 }
 
-type cache = {getUnstableProfile: string => Nullable.t<Bindings.ProfileModeration.view>}
+type cache = {getUnstableProfile: string => Nullable.t<ProfileModeration.view>}
 
 let useUnstableProfileViewCache = () => {
-  let qc = Bindings.ReactQuery.useQueryClient()
+  let qc = ReactQuery.useQueryClient()
   let getUnstableProfile = React.useCallback1(
-    didOrHandle =>
-      Bindings.ReactQuery.getQueryData(qc, unstableProfileViewCacheQueryKey(didOrHandle)),
+    didOrHandle => ReactQuery.getQueryData(qc, unstableProfileViewCacheQueryKey(didOrHandle)),
     [qc],
   )
   {getUnstableProfile: getUnstableProfile}

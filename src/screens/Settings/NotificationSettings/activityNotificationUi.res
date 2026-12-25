@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type page = {subscriptions: array<Profile.view>}
 type subscriptions = {pages: array<page>}
@@ -18,7 +18,7 @@ type activityQuery = {
 external useActivitySubscriptionsQuery: unit => activityQuery = "useActivitySubscriptionsQuery"
 
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
-type errorDetails = {message: Bindings.JsPromise.reason}
+type errorDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, errorDetails) => unit = "error"
 
 @module("#/state/cache/profile-shadow")

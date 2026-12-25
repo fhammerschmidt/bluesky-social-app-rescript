@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {key?: string}
@@ -24,7 +24,7 @@ let \"ThreadPreferencesScreen" = React.component((_props: props) => {
           <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msg({message: "Sort replies"}))}
           </SettingsList.ItemTextComponent>
-          <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}>
+          <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}>
             <RescriptUi.Text
               style={Style.Array([RescriptUi.flex1, Style.Object(t.atoms.text_contrast_medium)])}
             >
@@ -33,10 +33,10 @@ let \"ThreadPreferencesScreen" = React.component((_props: props) => {
             <SettingsActivityUi.RadioGroup
               kind=#radio
               label={l(Lingui.msgTag`Sort replies by`)}
-              values={Bindings.JsValue.isTruthy(sort) ? [Some(sort)] : []}
+              values={JsValue.isTruthy(sort) ? [Some(sort)] : []}
               onChange={values => setSort(SettingsFeedUi.normalizeSort(values[0]))}
             >
-              <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.flex1])}>
+              <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.flex1])}>
                 <SettingsFeedUi.ThreadRadioItem
                   name="top" label={l(Lingui.msgTag`Top replies first`)}
                 >
@@ -61,9 +61,9 @@ let \"ThreadPreferencesScreen" = React.component((_props: props) => {
                     {Lingui.trans(Lingui.msg({message: "Newest replies first"}))}
                   </SettingsFeedUi.ThreadRadioLabel>
                 </SettingsFeedUi.ThreadRadioItem>
-              </Bindings.NativeView>
+              </NativeView>
             </SettingsActivityUi.RadioGroup>
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsList.GroupComponent>
         <SettingsList.GroupComponent>
           <SettingsList.ItemIconComponent icon=SvgIconTree.\"Tree_Stroke2_Corner0_Rounded" />

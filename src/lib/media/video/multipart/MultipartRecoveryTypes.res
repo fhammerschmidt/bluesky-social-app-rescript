@@ -27,17 +27,17 @@ type statusArgs = {jobId: string, token: string, signal: Abort.signal}
 
 type authArgs = {
   client: Client.t,
-  dispatchUrl: Bindings.Url.input,
+  dispatchUrl: Url.input,
   exp: float,
   signal: Abort.signal,
 }
 
 @module("#/lib/strings/errors") external shouldRetryError: unknown => bool = "shouldRetryError"
 
-@unboxed type tokenReturn = Immediate(string) | Awaited(Bindings.JsPromise.nativePromise<string>)
+@unboxed type tokenReturn = Immediate(string) | Awaited(JsPromise.nativePromise<string>)
 // Both cases are native async return values; the Promise case is adopted,
 // not awaited and rebuilt. The native .then/.finally chain is a real Promise.
-external tokenPromise: promise<string> => Bindings.JsPromise.nativePromise<string> = "%identity"
+external tokenPromise: promise<string> => JsPromise.nativePromise<string> = "%identity"
 
 external assimilate: (option<bool> => promise<tokenReturn>) => option<bool> => promise<string> =
   "%identity"

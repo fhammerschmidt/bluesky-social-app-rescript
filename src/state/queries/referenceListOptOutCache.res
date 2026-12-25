@@ -21,10 +21,10 @@ let updateWith = (current, next) => {
       listFromFields(
         dict{
           ...listFields(list),
-          "viewer": Bindings.JsValue.toUnknown(
+          "viewer": JsValue.toUnknown(
             dict{
               ...viewer,
-              "referenceListOptOut": Bindings.JsValue.toUnknown(next()),
+              "referenceListOptOut": JsValue.toUnknown(next()),
             },
           ),
         },

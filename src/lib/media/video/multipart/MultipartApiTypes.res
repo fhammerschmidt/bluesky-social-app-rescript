@@ -30,9 +30,9 @@ type requestOptions = {
 type never
 
 type requestPlan = {
-  fetch: unit => promise<Bindings.Fetch.response>,
-  onFetchError: Bindings.JsPromise.reason => never,
-  finish: (Bindings.Fetch.response, string) => Nullable.t<unknown>,
+  fetch: unit => promise<Fetch.response>,
+  onFetchError: JsPromise.reason => never,
+  finish: (Fetch.response, string) => Nullable.t<unknown>,
 }
 
 @module("./multipartRequestNative")

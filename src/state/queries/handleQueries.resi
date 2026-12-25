@@ -6,7 +6,7 @@ let resolveHandle: RescriptAtproto.Client.method<handleInput, resolved>
 let useFetchHandle: unit => string => promise<string>
 let useFetchDid: unit => string => promise<string>
 
-let useUpdateHandleMutation: Nullable.t<options> => Bindings.ReactQuery.variableMutationResult<
+let useUpdateHandleMutation: Nullable.t<options> => ReactQuery.variableMutationResult<
   handleInput,
   unit,
 >

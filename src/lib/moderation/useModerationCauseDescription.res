@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 module Info = UseLabelInfo
 
 type sourceList = {name: string}
@@ -121,7 +120,7 @@ let useModerationCauseDescription = (cause: Nullable.t<cause>) => {
           labeler->Option.map(l => Handles.sanitizeHandle(l.creator.handle, Some("@"), None))
         let sourceDisplayName = labeler->Option.flatMap(l => l.creator.displayName)
         let (source, sourceDisplayName) = switch source {
-        | Some(source) if Bindings.JsValue.isTruthy(source) => (source, sourceDisplayName)
+        | Some(source) if JsValue.isTruthy(source) => (source, sourceDisplayName)
         | _ =>
           cause.label.src == moderationDid
             ? ("moderation.bsky.app", Some("Bluesky Moderation Service"))

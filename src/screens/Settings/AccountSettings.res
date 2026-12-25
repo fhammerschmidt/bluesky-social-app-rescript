@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {key?: string}
@@ -41,16 +41,16 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
             <>
               <SettingsList.BadgeTextComponent style={Style.Array([RescriptUi.flex1])}>
                 {switch account.email {
-                | Nullable.Value(email) if Bindings.JsValue.isTruthy(email) => React.string(email)
+                | Nullable.Value(email) if JsValue.isTruthy(email) => React.string(email)
                 | _ => Lingui.trans(Lingui.msg({message: "(no email)"}))
                 }}
               </SettingsList.BadgeTextComponent>
-              {Bindings.JsValue.isTruthy(account.emailConfirmed)
+              {JsValue.isTruthy(account.emailConfirmed)
                 ? React.jsx(
                     SvgIconShield.\"ShieldCheck_Stroke2_Corner0_Rounded",
                     dict{
-                      "fill": Bindings.JsValue.toUnknown(t.palette.primary_500),
-                      "size": Bindings.JsValue.toUnknown("md"),
+                      "fill": JsValue.toUnknown(t.palette.primary_500),
+                      "size": JsValue.toUnknown("md"),
                     },
                   )
                 : React.null}
@@ -59,7 +59,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
           }}
         </SettingsList.ItemComponent>
         {switch currentAccount {
-        | Nullable.Value(account) if !Bindings.JsValue.isTruthy(account.emailConfirmed) =>
+        | Nullable.Value(account) if !JsValue.isTruthy(account.emailConfirmed) =>
           <SettingsList.PressableItemComponent
             label={l(Lingui.msgTag`Verify your email`)}
             onPress={() =>
@@ -68,14 +68,10 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
               SettingsAccountUi.myXs,
               SettingsAccountUi.mxLg,
               SettingsAccountUi.roundedMd,
-              Style.Object(
-                dict{"backgroundColor": Bindings.JsValue.toUnknown(t.palette.primary_50)},
-              ),
+              Style.Object(dict{"backgroundColor": JsValue.toUnknown(t.palette.primary_50)}),
             ])}
             hoverStyle={Style.Array([
-              Style.Object(
-                dict{"backgroundColor": Bindings.JsValue.toUnknown(t.palette.primary_100)},
-              ),
+              Style.Object(dict{"backgroundColor": JsValue.toUnknown(t.palette.primary_100)}),
             ])}
             contentContainerStyle={Style.Array([
               SettingsAccountUi.roundedMd,
@@ -87,7 +83,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
             />
             <SettingsList.ItemTextComponent
               style={Style.Array([
-                Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette.primary_500)}),
+                Style.Object(dict{"color": JsValue.toUnknown(t.palette.primary_500)}),
                 RescriptUi.fontSemiBold,
               ])}
             >

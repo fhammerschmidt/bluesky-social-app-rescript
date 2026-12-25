@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let \"AlgoVisibilityOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
@@ -15,7 +15,7 @@ let \"AlgoVisibilityOptOut" = React.component((_props: SettingsScreenUi.emptyPro
   | _ => false
   }
   let canToggle = !isQueryPending && !updateContentVisibility.isPending
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
+  <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
     <SettingsScreenUi.Toggle.Item
       name="algorithmic_visibility"
       disabled={!canToggle}
@@ -40,7 +40,7 @@ let \"AlgoVisibilityOptOut" = React.component((_props: SettingsScreenUi.emptyPro
         }),
       )}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"AlgoVisibilityOptOut"

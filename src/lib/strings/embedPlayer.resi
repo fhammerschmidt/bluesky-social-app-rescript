@@ -53,7 +53,7 @@ type labels = {
 }
 
 type dimensions = {height: float, width: float}
-type videoSource = Bindings.ExpoBlueskyGifView.source
+type videoSource = ExpoBlueskyGifView.source
 
 type params = {
   @as("type") type_: playerType,
@@ -84,10 +84,10 @@ let getEmbedPlayerMediaType: playerType => [#video | #audio | #gif | #other]
 let parseEmbedPlayerFromUrl: string => option<params>
 let getPlayerAspect: aspectInput => aspect
 let getGifDims: (float, float, float) => dimensions
-let getGiphyMetaUri: Bindings.Url.t => option<string>
+let getGiphyMetaUri: Url.t => option<string>
 let gifVideoSources: gifEncoding => array<videoSource>
-let parseTenorGif: Bindings.Url.t => gifResult
-let isTenorGifUri: Bindings.Url.input => bool
-let parseKlipyGif: Bindings.Url.t => gifResult
-let isKlipyGifUri: Bindings.Url.input => bool
-let isGifEmbed: Bindings.Url.input => bool
+let parseTenorGif: Url.t => gifResult
+let isTenorGifUri: Url.input => bool
+let parseKlipyGif: Url.t => gifResult
+let isKlipyGifUri: Url.input => bool
+let isGifEmbed: Url.input => bool

@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 let avatarKind = profile =>
   switch Profile.associated(profile) {
-  | Some(associated) if Bindings.JsValue.isTruthy(associated.labeler) => #labeler
+  | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
   | _ => #user
   }
 
@@ -18,11 +18,11 @@ module ProfilePreview = {
     let moderationOpts = ListQueryContext.useModerationOpts()
     let live = LiveNowState.useActorStatus(Nullable.make(profile))->LiveStatusTypes.isActive
     switch moderationOpts {
-    | Nullable.Value(moderationOpts) if Bindings.JsValue.isTruthy(moderationOpts) =>
+    | Nullable.Value(moderationOpts) if JsValue.isTruthy(moderationOpts) =>
       let moderation = Profile.moderate(profile, moderationOpts)
       let displayName = DisplayNames.sanitizeDisplayName(
         switch Profile.displayName(profile) {
-        | Some(name) if Bindings.JsValue.isTruthy(name) => name
+        | Some(name) if JsValue.isTruthy(name) => name
         | _ => Handles.sanitizeHandle(Profile.handle(profile), None, None)
         },
         Nullable.make(Profile.ui(moderation, "displayName")),
@@ -35,7 +35,7 @@ module ProfilePreview = {
           kind={avatarKind(shadow)}
           live
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.gapXs,
@@ -58,7 +58,7 @@ module ProfilePreview = {
             {React.string(displayName)}
           </RescriptUi.Text>
           <ProfileBadges profile=shadow size=#xl interactive=true />
-        </Bindings.NativeView>
+        </NativeView>
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.textMd,
@@ -111,17 +111,17 @@ module AccountRow = {
     let removePromptControl = DraftUi.usePromptControl()
     let {removeAccount} = SettingsRootUi.useSessionApi()
     let live = LiveNowState.useActorStatus(profile->Nullable.fromOption)->LiveStatusTypes.isActive
-    <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
+    <NativeView style={Style.Array([RescriptUi.relative])}>
       <SettingsList.PressableItemComponent
         onPress={() =>
-          if !Bindings.JsValue.isTruthy(pendingDid) {
+          if !JsValue.isTruthy(pendingDid) {
             onPressSwitchAccount(account, #Settings)
           }}
         label={l(Lingui.msgTag`Switch account`)}
       >
         {switch (moderationOpts, profile) {
         | (Nullable.Value(moderationOpts), Some(profile))
-          if Bindings.JsValue.isTruthy(moderationOpts) && Bindings.JsValue.isTruthy(profile) =>
+          if JsValue.isTruthy(moderationOpts) && JsValue.isTruthy(profile) =>
           <SettingsRootUi.Avatar
             size=28.
             avatar={Profile.avatar(profile)}
@@ -131,9 +131,7 @@ module AccountRow = {
             hideLiveBadge=true
           />
         | _ =>
-          <Bindings.NativeView
-            style={Style.Array([Style.Object(dict{"width": Bindings.JsValue.toUnknown(28)})])}
-          />
+          <NativeView style={Style.Array([Style.Object(dict{"width": JsValue.toUnknown(28)})])} />
         }}
         <SettingsList.ItemTextComponent
           numberOfLines=1. style={Style.Array([SettingsRootUi.pr2xl, RescriptUi.leadingSnug])}
@@ -142,24 +140,24 @@ module AccountRow = {
         </SettingsList.ItemTextComponent>
         {pendingDid == Nullable.make(account.did)
           ? <SettingsList.ItemIconComponent icon=AccountDataDialogsUi.loaderIcon />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </SettingsList.PressableItemComponent>
-      {!Bindings.JsValue.isTruthy(pendingDid)
+      {!JsValue.isTruthy(pendingDid)
         ? <SettingsRootUi.MenuRoot>
             <ConvoUi.Trigger label={l(Lingui.msgTag`Account options`)}>
               {({props, state}: DmEmojiUi.triggerChild) =>
                 React.jsx(
-                  Bindings.NativePressable.raw,
+                  NativePressable.raw,
                   dict{
                     ...props,
-                    "hitSlop": Bindings.JsValue.toUnknown(FindContactsSettingsUi.hitSlop10),
-                    "style": Bindings.JsValue.toUnknown(
+                    "hitSlop": JsValue.toUnknown(FindContactsSettingsUi.hitSlop10),
+                    "style": JsValue.toUnknown(
                       Style.Array([
                         RescriptUi.absolute,
                         Style.Object(
                           dict{
-                            "top": Bindings.JsValue.toUnknown(10),
-                            "right": Bindings.JsValue.toUnknown(SettingsRootUi.spaceLg),
+                            "top": JsValue.toUnknown(10),
+                            "right": JsValue.toUnknown(SettingsRootUi.spaceLg),
                           },
                         ),
                         RescriptUi.pXs,
@@ -169,7 +167,7 @@ module AccountRow = {
                           : Style.False,
                       ]),
                     ),
-                    "children": Bindings.JsValue.toUnknown(
+                    "children": JsValue.toUnknown(
                       <SettingsRootUi.Dots size=#md style={Style.Object(t.atoms.text)} />,
                     ),
                   },
@@ -185,7 +183,7 @@ module AccountRow = {
               </ConvoUi.Item>
             </SettingsRootUi.MenuOuter>
           </SettingsRootUi.MenuRoot>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <SettingsRootUi.PromptBasic
         control=removePromptControl
         title={l(Lingui.msgTag`Remove from quick access?`)}
@@ -201,7 +199,7 @@ module AccountRow = {
         confirmButtonCta={l(Lingui.msgTag`Remove`)}
         confirmButtonColor=#negative
       />
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -216,7 +214,7 @@ module DevOptions = {
       ["policyUpdateDebugOverride"],
     )
     let onboardingDispatch = SettingsRootUi.useOnboardingDispatch()
-    let navigation = Bindings.ReactNavigation.useNavigation()
+    let navigation = ReactNavigation.useNavigation()
     let {mutate: deleteChatDeclarationRecord} = SettingsRootUi.useDeleteActorDeclaration()
     let {
       tryApplyUpdate,
@@ -227,10 +225,10 @@ module DevOptions = {
     let (actyNotifNudged, setActyNotifNudged) = SettingsRootUi.useActivitySubscriptionsNudged()
     let growthbookControl = BadgeUi.useDialogControl()
     let resetOnboarding = () => {
-      Bindings.ReactNavigation.dispatch(
+      ReactNavigation.dispatch(
         navigation,
         ProfileHeaderShellUi.getHomeNavigationAction(
-          Bindings.ReactNavigation.getState(navigation),
+          ReactNavigation.getState(navigation),
           #navigate,
         ),
       )
@@ -250,13 +248,13 @@ module DevOptions = {
         #reminders,
         dict{
           ...SettingsRootUi.getReminders(#reminders),
-          "lastEmailConfirm": Bindings.JsValue.toUnknown(Date.toISOString(lastEmailConfirm)),
+          "lastEmailConfirm": JsValue.toUnknown(Date.toISOString(lastEmailConfirm)),
         },
       )->ignore
       FindContactsSettingsUi.showToast(l(Lingui.msgTag`You probably want to restart the app now.`))
     }
     let onPressApplyOta = () =>
-      Bindings.NativeApi.Alert.prompt(
+      NativeApi.Alert.prompt(
         "Apply OTA",
         "Enter the channel for the OTA you wish to apply.",
         [
@@ -269,13 +267,13 @@ module DevOptions = {
           },
         ],
         #"plain-text",
-        Bindings.JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
+        JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
           ? currentChannel
           : Some("pull-request-"),
       )
     <>
       <SettingsList.PressableItemComponent
-        onPress={() => Bindings.ReactNavigation.navigate(navigation, "Log")}
+        onPress={() => ReactNavigation.navigate(navigation, "Log")}
         label={l(Lingui.msgTag`Open system log`)}
       >
         <SettingsList.ItemTextComponent>
@@ -292,7 +290,7 @@ module DevOptions = {
       </SettingsList.PressableItemComponent>
       <SettingsRootUi.GrowthbookDialog control=growthbookControl />
       <SettingsList.PressableItemComponent
-        onPress={() => Bindings.ReactNavigation.navigate(navigation, "Debug")}
+        onPress={() => ReactNavigation.navigate(navigation, "Debug")}
         label={l(Lingui.msgTag`Open storybook page`)}
       >
         <SettingsList.ItemTextComponent>
@@ -300,7 +298,7 @@ module DevOptions = {
         </SettingsList.ItemTextComponent>
       </SettingsList.PressableItemComponent>
       <SettingsList.PressableItemComponent
-        onPress={() => Bindings.ReactNavigation.navigate(navigation, "DebugMod")}
+        onPress={() => ReactNavigation.navigate(navigation, "DebugMod")}
         label={l(Lingui.msgTag`Open moderation debug page`)}
       >
         <SettingsList.ItemTextComponent>
@@ -338,7 +336,7 @@ module DevOptions = {
               {Lingui.trans(Lingui.msgTag`Reset activity subscription nudge`)}
             </SettingsList.ItemTextComponent>
           </SettingsList.PressableItemComponent>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <SettingsList.PressableItemComponent
         onPress={() => clearAllStorage()->ignore} label={l(Lingui.msgTag`Clear all storage data`)}
       >
@@ -355,8 +353,7 @@ module DevOptions = {
             </SettingsList.ItemTextComponent>
           </SettingsList.PressableItemComponent>
         : React.null}
-      {ContactDiscoveryUi.isNative &&
-      Bindings.JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
+      {ContactDiscoveryUi.isNative && JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
         ? <SettingsList.PressableItemComponent
             onPress={() => restoreDefaultChannel()->ignore}
             label={l(Lingui.msgTag`Unapply Pull Request`)}
@@ -367,11 +364,11 @@ module DevOptions = {
           </SettingsList.PressableItemComponent>
         : React.null}
       <SettingsList.DividerComponent />
-      <Bindings.NativeView style={Style.Array([SettingsRootUi.pXl, RescriptUi.gapMd])}>
+      <NativeView style={Style.Array([SettingsRootUi.pXl, RescriptUi.gapMd])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textLg, RescriptUi.fontSemiBold])}>
           {React.string("PolicyUpdate202508 Debug")}
         </RescriptUi.Text>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
@@ -380,15 +377,15 @@ module DevOptions = {
           ])}
         >
           <SettingsRootUi.Button
-            onPress={() => setOverride(Some(!Bindings.JsValue.isTruthy(override)))}
+            onPress={() => setOverride(Some(!JsValue.isTruthy(override)))}
             label="Toggle"
-            color={Bindings.JsValue.isTruthy(override) ? #primary : #secondary}
+            color={JsValue.isTruthy(override) ? #primary : #secondary}
             size=#small
             style={Style.Array([RescriptUi.flex1])}
           >
             <BadgeUi.ButtonText>
               {React.string(
-                Bindings.JsValue.isTruthy(override) ? "Disable debug mode" : "Enable debug mode",
+                JsValue.isTruthy(override) ? "Disable debug mode" : "Enable debug mode",
               )}
             </BadgeUi.ButtonText>
           </SettingsRootUi.Button>
@@ -401,7 +398,7 @@ module DevOptions = {
               )
               RescriptAtproto.Client.call(
                 pdsClient,
-                Bindings.BskyPreferences.removeNuxs,
+                BskyPreferences.removeNuxs,
                 [SettingsRootUi.policyUpdateId],
               )->ignore
               SettingsRootUi.showInfo("Done", {kind: #info})
@@ -409,12 +406,12 @@ module DevOptions = {
             label="Reset policy update nux"
             color=#secondary
             size=#small
-            disabled={!Bindings.JsValue.isTruthy(override)}
+            disabled={!JsValue.isTruthy(override)}
           >
             <BadgeUi.ButtonText>{React.string("Reset state")}</BadgeUi.ButtonText>
           </SettingsRootUi.Button>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       <SettingsList.DividerComponent />
     </>
   })
@@ -431,7 +428,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
     ->Nullable.toOption
     ->Option.flatMap(data => SettingsRootUi.unreadTotal(data.unreadCounts))
     ->Option.getOr(0.)
-  let reducedMotion = Bindings.Reanimated.useReducedMotion()
+  let reducedMotion = Reanimated.useReducedMotion()
   let {logoutEveryAccount} = SettingsRootUi.useSessionApi()
   let {accounts, currentAccount} = SettingsRootUi.useSession()
   let switchAccountControl = BadgeUi.useDialogControl()
@@ -444,14 +441,12 @@ let \"SettingsScreen" = React.component((_props: props) => {
     ->Array.map(SettingsRootUi.handle),
   })
   let {pendingDid, onPressSwitchAccount} = SettingsRootUi.useAccountSwitcher()
-  let (showAccounts, setShowAccounts) = Bindings.ReactState.BoolUpdate.useState(false)
-  let (showDevOptions, setShowDevOptions) = Bindings.ReactState.BoolUpdate.useState(false)
+  let (showAccounts, setShowAccounts) = ReactState.BoolUpdate.useState(false)
+  let (showDevOptions, setShowDevOptions) = ReactState.BoolUpdate.useState(false)
   let findContactsEnabled = SettingsRootUi.useContactsEnabled()
   let animate = () =>
     if !reducedMotion {
-      Bindings.NativeApi.LayoutAnimation.configureNext(
-        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-      )
+      NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     }
   <SettingsScreenUi.Screen>
     <SettingsScreenUi.HeaderOuter>
@@ -468,7 +463,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
         <SettingsRootUi.AgeNotice
           style={Style.Array([RescriptUi.pxLg, SettingsRootUi.ptXs, SettingsRootUi.pbXl])}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.pxXl,
             RescriptUi.ptMd,
@@ -476,15 +471,14 @@ let \"SettingsScreen" = React.component((_props: props) => {
             RescriptUi.wFull,
             RescriptUi.gap2xs,
             RescriptUi.alignCenter,
-            Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(160)}),
+            Style.Object(dict{"minHeight": JsValue.toUnknown(160)}),
           ])}
         >
           {switch profile {
-          | Nullable.Value(profile) if Bindings.JsValue.isTruthy(profile) =>
-            <ProfilePreview profile />
-          | _ => Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(profile))
+          | Nullable.Value(profile) if JsValue.isTruthy(profile) => <ProfilePreview profile />
+          | _ => ReactElements.FalsyChild.make(JsValue.toUnknown(profile))
           }}
-        </Bindings.NativeView>
+        </NativeView>
         {accounts->Array.length > 1
           ? <>
               <SettingsList.PressableItemComponent
@@ -535,7 +529,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
                     ->React.array}
                     <AddAccountRow />
                   </>
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </>
           : <AddAccountRow />}
         <SettingsList.DividerComponent />
@@ -607,7 +601,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
                 {Lingui.trans(Lingui.msgTag`Find and invite friends`)}
               </SettingsList.ItemTextComponent>
             </SettingsList.LinkItemComponent>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <SettingsList.LinkItemComponent
           to={SettingsList.Path("/settings/appearance")} label={l(Lingui.msgTag`Appearance`)}
         >
@@ -645,7 +639,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
           </SettingsList.ItemTextComponent>
         </SettingsList.LinkItemComponent>
         <SettingsList.PressableItemComponent
-          onPress={() => Bindings.NativeApi.Linking.openURL(SettingsRootUi.helpDeskUrl)->ignore}
+          onPress={() => NativeApi.Linking.openURL(SettingsRootUi.helpDeskUrl)->ignore}
           label={l(Lingui.msgTag`Help`)}
           accessibilityHint={l(Lingui.msgTag`Opens helpdesk in browser`)}
         >
@@ -694,9 +688,9 @@ let \"SettingsScreen" = React.component((_props: props) => {
                   {Lingui.trans(Lingui.msgTag`Developer options`)}
                 </SettingsList.ItemTextComponent>
               </SettingsList.PressableItemComponent>
-              {showDevOptions ? <DevOptions /> : Bindings.ReactElements.falseNode}
+              {showDevOptions ? <DevOptions /> : ReactElements.falseNode}
             </>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
     <SettingsRootUi.PromptBasic

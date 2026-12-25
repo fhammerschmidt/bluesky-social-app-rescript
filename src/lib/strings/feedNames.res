@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type feedNameSource = {displayName: string, uri: string}
 type savedFeed = {value: string}
 @module("#/lib/constants") external timelineSavedFeed: savedFeed = "TIMELINE_SAVED_FEED"

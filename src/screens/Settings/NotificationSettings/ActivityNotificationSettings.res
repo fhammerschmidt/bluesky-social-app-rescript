@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 let activitySubscription = profile =>
   switch Profile.viewer(profile) {
@@ -24,7 +24,7 @@ module ActivitySubscriptionCard = {
       | _ => l(Lingui.msgTag`None`)
       }
     }, (l, activitySubscription(profile)))
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         SettingsList.pyMd,
         SettingsAccountUi.pxXl,
@@ -35,7 +35,7 @@ module ActivitySubscriptionCard = {
       <VerificationUi.CardOuter>
         <VerificationUi.CardHeader>
           <ActivityNotificationUi.CardAvatar profile moderationOpts />
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+          <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
             <ActivityNotificationUi.CardNameAndHandle profile moderationOpts inline=true />
             <RescriptUi.Text
               style={Style.Array([
@@ -45,7 +45,7 @@ module ActivitySubscriptionCard = {
             >
               {React.string(preview)}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
           <ActivityNotificationUi.EditButton
             label={l(
               Lingui.msgTag`Edit notifications from ${Lingui.Text(
@@ -66,7 +66,7 @@ module ActivitySubscriptionCard = {
         </VerificationUi.CardHeader>
       </VerificationUi.CardOuter>
       <ActivityNotificationUi.SubscribeDialog control profile moderationOpts includeProfile=true />
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -107,7 +107,7 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
   let onEndReached = React.useCallback4(() => {
     if !(isFetchingNextPage || !hasNextPage || isSubscriptionsError) {
       fetchNextPage()
-      ->Bindings.JsPromise.catchRaw(
+      ->JsPromise.catchRaw(
         error =>
           ActivityNotificationUi.logError(
             "Failed to load more activity subscriptions",
@@ -142,31 +142,29 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
           />
         </SettingsList.ItemComponent>
         {isPreferencesError
-          ? <Bindings.NativeView
-              style={Style.Array([SettingsAccountUi.pxXl, SettingsActivityUi.ptMd])}
-            >
+          ? <NativeView style={Style.Array([SettingsAccountUi.pxXl, SettingsActivityUi.ptMd])}>
               <SettingsActivityUi.Error kind=#error>
                 {Lingui.trans(Lingui.msg({message: "Failed to load notification settings."}))}
               </SettingsActivityUi.Error>
-            </Bindings.NativeView>
-          : <Bindings.NativeView style={Style.Array([SettingsAccountUi.pxXl])}>
+            </NativeView>
+          : <NativeView style={Style.Array([SettingsAccountUi.pxXl])}>
               <PreferenceControls
                 name=#subscribedPost
                 preference=?{preferences
                 ->Nullable.toOption
                 ->Option.flatMap(data => data->Dict.get("subscribedPost"))}
               />
-            </Bindings.NativeView>}
+            </NativeView>}
       </SettingsList.ContainerComponent>}
       data=items
       keyExtractor
       renderItem
       onEndReached
       onEndReachedThreshold=4.
-      listEmptyComponent={Bindings.JsValue.isTruthy(error)
+      listEmptyComponent={JsValue.isTruthy(error)
         ? None
         : Some(
-            <Bindings.NativeView style={Style.Array([SettingsAccountUi.pxXl, SettingsList.pyMd])}>
+            <NativeView style={Style.Array([SettingsAccountUi.pxXl, SettingsList.pyMd])}>
               {!isPending
                 ? <ActivityNotificationUi.TipOuter kind=#tip>
                     <SettingsAccountUi.Admonition.Row>
@@ -178,19 +176,19 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
                               message: "Enable notifications for an account by visiting their profile and pressing the <0>bell icon</0> <1/>.",
                             }),
                             dict{
-                              "0": <Bindings.NativeControls.StyledText
+                              "0": <NativeControls.StyledText
                                 style={Style.Array([
                                   RescriptUi.fontSemiBold,
                                   Style.Object(t.atoms.text_contrast_high),
                                 ])}
                               >
                                 {React.null}
-                              </Bindings.NativeControls.StyledText>,
+                              </NativeControls.StyledText>,
                               "1": React.jsx(
                                 SvgIconBellRinging.\"BellRinging_Filled_Corner0_Rounded",
                                 dict{
-                                  "size": Bindings.JsValue.toUnknown("xs"),
-                                  "style": Bindings.JsValue.toUnknown(t.atoms.text_contrast_high),
+                                  "size": JsValue.toUnknown("xs"),
+                                  "style": JsValue.toUnknown(t.atoms.text_contrast_high),
                                 },
                               ),
                             },
@@ -215,7 +213,7 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
                       </SettingsAccountUi.Admonition.Content>
                     </SettingsAccountUi.Admonition.Row>
                   </ActivityNotificationUi.TipOuter>
-                : <Bindings.NativeView
+                : <NativeView
                     style={Style.Array([
                       RescriptUi.flex1,
                       RescriptUi.alignCenter,
@@ -223,8 +221,8 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
                     ])}
                   >
                     <ActivityNotificationUi.Loader size=#lg />
-                  </Bindings.NativeView>}
-            </Bindings.NativeView>,
+                  </NativeView>}
+            </NativeView>,
           )}
       listFooterComponent={React.jsx(
         Lists.\"ListFooter",

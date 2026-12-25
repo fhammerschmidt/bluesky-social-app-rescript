@@ -1,1 +1,1 @@
-let mergeRefs: array<Bindings.ReactRef.t<'a>> => Bindings.ReactRef.callback<'a>
+let mergeRefs: array<ReactRef.t<'a>> => ReactRef.callback<'a>

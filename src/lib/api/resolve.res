@@ -4,7 +4,7 @@ module Client = RescriptAtproto.Client
 module AtUri = RescriptAtproto.AtUri
 module Pack = RescriptAtproto.StarterPackView
 module Url = Bindings.Url
-module Value = Bindings.JsValue
+module Value = JsValue
 
 let \"EmbeddingDisabledError" = Api.embeddingDisabledErrorClass
 

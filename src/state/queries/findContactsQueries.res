@@ -1,6 +1,6 @@
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 module Client = RescriptAtproto.Client
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 let rqKeyRoot = "find-contacts"
 let findContactsStatusQueryKey = [rqKeyRoot, "sync-status"]
 let findContactsGetMatchesQueryKey = [rqKeyRoot, "matches"]
@@ -50,12 +50,12 @@ module OpenCache: {
     asData(
       dict{
         ...view(old),
-        "pages": Bindings.JsValue.toUnknown(
+        "pages": JsValue.toUnknown(
           old.pages->Array.map(page =>
             asPage(
               dict{
                 ...view(page),
-                "matches": Bindings.JsValue.toUnknown(
+                "matches": JsValue.toUnknown(
                   page.matches->Array.filter(match => Profile.did(match) != did),
                 ),
               },
@@ -69,8 +69,7 @@ module OpenCache: {
 let optimisticRemoveMatch = (queryClient, did) => {
   Query.updateQueryData(queryClient, findContactsGetMatchesQueryKey, old =>
     switch old {
-    | Nullable.Value(old) if Bindings.JsValue.isTruthy(old) =>
-      Nullable.make(OpenCache.remove(old, did))
+    | Nullable.Value(old) if JsValue.isTruthy(old) => Nullable.make(OpenCache.remove(old, did))
     | _ => old
     }
   )->ignore
@@ -104,7 +103,7 @@ let findAllProfilesInQueryData = (queryClient, did) =>
         switch data {
         | Nullable.Value(data) =>
           switch Query.optionalInfinitePages(data) {
-          | Some(pages) if Bindings.JsValue.isTruthy(pages) =>
+          | Some(pages) if JsValue.isTruthy(pages) =>
             LazyIterator.fromArray(pages)->LazyIterator.flatMap(page =>
               LazyIterator.fromArray(page.matches)->LazyIterator.filterMap(
                 match => Profile.did(match) == did ? Some(match) : None,
@@ -123,7 +122,7 @@ let findAllProfilesInQueryData = (queryClient, did) =>
       )> = Query.getQueriesData(queryClient, {queryKey: [rqKeyRoot, "passthrough"]})
       LazyIterator.fromArray(queries)->LazyIterator.flatMap(((_, data)) =>
         switch data {
-        | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) =>
+        | Nullable.Value(data) if JsValue.isTruthy(data) =>
           LazyIterator.fromArray(data)->LazyIterator.filterMap(match =>
             Profile.did(match.profile) == did ? Some(match.profile) : None
           )

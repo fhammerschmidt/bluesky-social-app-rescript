@@ -1,4 +1,4 @@
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 module Client = RescriptAtproto.Client
 let handleQueryKeyRoot = "handle"
 let fetchHandleQueryKey = handleOrDid => [handleQueryKeyRoot, handleOrDid]
@@ -11,7 +11,7 @@ type options = {onSuccess?: string => unit}
 @get @return(nullable) external getOnSuccess: options => option<string => unit> = "onSuccess"
 
 @module("#/lexicons") @scope(("app", "bsky", "actor"))
-external getProfile: Client.method<actorInput, Bindings.ProfileModeration.view> = "getProfile"
+external getProfile: Client.method<actorInput, ProfileModeration.view> = "getProfile"
 
 @module("#/lexicons") @scope(("com", "atproto", "identity"))
 external updateHandle: Client.method<handleInput, unit> = "updateHandle"
@@ -35,7 +35,7 @@ let useFetchHandle = () => {
           queryFn: () => Client.call(client, getProfile, {actor: handleOrDid}),
         },
       )
-      Bindings.ProfileModeration.handle(data)
+      ProfileModeration.handle(data)
     } else {
       handleOrDid
     }
@@ -55,7 +55,7 @@ let useUpdateHandleMutation = (options: Nullable.t<options>) => {
       | Nullable.Value(options) =>
         options
         ->getOnSuccess
-        ->Option.forEach(f => Bindings.JsValue.applyOne(f, options, [vars.handle])->ignore)
+        ->Option.forEach(f => JsValue.applyOne(f, options, [vars.handle])->ignore)
       | _ => ()
       }
       Query.invalidateQueries(queryClient, {queryKey: fetchHandleQueryKey(vars.handle)})->ignore
@@ -67,7 +67,7 @@ let useFetchDid = () => {
   let queryClient = Query.useQueryClient()
   let client = ListQueryContext.useAppviewClient()
   React.useCallback2(
-    Bindings.JsPromise.assimilatedAsync(async handleOrDid =>
+    JsPromise.assimilatedAsync(async handleOrDid =>
       Query.fetchStaleQuery(
         queryClient,
         {

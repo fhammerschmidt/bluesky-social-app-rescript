@@ -28,16 +28,16 @@ let isUriImage = uri => /\.(jpg|jpeg|png|webp).*$/->RegExp.test(uri)
 
 let blobToDataUri = blob =>
   Promise.make((resolve, reject) => {
-    let reader = Bindings.BrowserMedia.fileReader()
-    Bindings.BrowserMedia.setReaderLoadEnd(reader, () => {
-      if typeof(Bindings.BrowserMedia.readerResult(reader)) == #string {
-        resolve(Bindings.BrowserMedia.readerStringResult(reader))
+    let reader = BrowserMedia.fileReader()
+    BrowserMedia.setReaderLoadEnd(reader, () => {
+      if typeof(BrowserMedia.readerResult(reader)) == #string {
+        resolve(BrowserMedia.readerStringResult(reader))
       } else {
-        reject(Bindings.JsValue.toUnknown(JsError.make("Failed to read blob")))
+        reject(JsValue.toUnknown(JsError.make("Failed to read blob")))
       }
     })
-    Bindings.BrowserMedia.setReaderError(reader, reject)
-    Bindings.BrowserMedia.readAsDataUrl(reader, blob)
+    BrowserMedia.setReaderError(reader, reject)
+    BrowserMedia.readAsDataUrl(reader, blob)
   })
 
 // Capture groups rather than lookbehinds for older Safari.

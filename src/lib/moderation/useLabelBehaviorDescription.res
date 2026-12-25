@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type definition = UseLabelInfo.definition
 type preference = [#ignore | #hide | #warn]
 

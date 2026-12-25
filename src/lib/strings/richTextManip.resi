@@ -1,2 +1,2 @@
-let shortenLinks: Bindings.RichText.t => Bindings.RichText.t
-let stripInvalidMentions: Bindings.RichText.t => Bindings.RichText.t
+let shortenLinks: RichText.t => RichText.t
+let stripInvalidMentions: RichText.t => RichText.t

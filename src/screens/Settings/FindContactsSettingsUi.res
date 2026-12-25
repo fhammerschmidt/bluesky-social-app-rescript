@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Client = RescriptAtproto.Client
-module Q = Bindings.ReactQuery
+module Q = ReactQuery
 type dismissInput = {subject: string}
 
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
@@ -88,7 +88,7 @@ module FollowButton = {
 module List = {
   type props = {
     data: array<Profile.view>,
-    renderItem: Bindings.NativeControls.FlatList.item<Profile.view> => React.element,
+    renderItem: NativeControls.FlatList.item<Profile.view> => React.element,
     @as("ListHeaderComponent") listHeaderComponent: React.element,
     @as("ListFooterComponent") listFooterComponent: React.element,
     onRefresh: unit => unit,

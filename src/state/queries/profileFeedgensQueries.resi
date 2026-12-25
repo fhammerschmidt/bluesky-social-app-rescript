@@ -4,7 +4,4 @@ let \"RQKEY_ROOT": string
 let \"RQKEY": string => array<string>
 type options = {enabled: option<bool>}
 
-let useProfileFeedgensQuery: (
-  string,
-  Nullable.t<options>,
-) => Bindings.ReactQuery.infiniteQueryResult<page>
+let useProfileFeedgensQuery: (string, Nullable.t<options>) => ReactQuery.infiniteQueryResult<page>

@@ -1,6 +1,6 @@
 module Types = LinkMetaTypes
 module Url = Bindings.Url
-module Value = Bindings.JsValue
+module Value = JsValue
 
 let likelyTypes: Types.likelyTypes = {
   html: 0,
@@ -72,9 +72,9 @@ let getLinkMeta = LinkRequest.create((url, timeout, onFetchStart) => {
           (Url.protocol(urlp) == "https:" || Url.protocol(urlp) == "http:") &&
           Url.hostname(urlp) != "bsky.app" &&
           !String.endsWith(Url.hostname(urlp), ".bsky.app")
-        let controller = Bindings.Abort.make()
-        let timer = Bindings.Timer.setTimeout(
-          () => Bindings.Abort.abort(controller),
+        let controller = Abort.make()
+        let timer = Timer.setTimeout(
+          () => Abort.abort(controller),
           Value.isTruthy(timeout) ? timeout : 5000.,
         )
         LinkRequest.Request({
@@ -82,9 +82,9 @@ let getLinkMeta = LinkRequest.create((url, timeout, onFetchStart) => {
             if isExternalUrl {
               onFetchStart->Option.forEach(start => start())
             }
-            Bindings.Fetch.fetch(
+            Fetch.fetch(
               Types.proxy("") ++ Url.encodeURIComponent(url.contents),
-              {signal: Bindings.Abort.signal(controller)},
+              {signal: Abort.signal(controller)},
             )
           },
           inspect: _ => None,
@@ -110,13 +110,13 @@ let getLinkMeta = LinkRequest.create((url, timeout, onFetchStart) => {
             Types.setError(
               meta,
               switch error {
-              | Bindings.JsPromise.Error(error) => Bindings.JsPromise.errorToString(error)
+              | JsPromise.Error(error) => JsPromise.errorToString(error)
               | _ => "Failed to fetch link"
               },
             )
             meta
           },
-          cleanup: () => Bindings.Timer.clearTimeout(timer),
+          cleanup: () => Timer.clearTimeout(timer),
         })
       }
     }

@@ -3,8 +3,8 @@ type page
 @get external pageCursor: page => option<string> = "cursor"
 external pageFields: page => dict<unknown> = "%identity"
 external pageFromFields: dict<unknown> => page = "%identity"
-external dataFields: Bindings.ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
-external dataFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<page> = "%identity"
+external dataFields: ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
+external dataFromFields: dict<unknown> => ReactQuery.infiniteData<page> = "%identity"
 let \"RQKEY_ROOT" = "profile-feedgens"
 let \"RQKEY" = did => [\"RQKEY_ROOT", did]
 type params = {actor: string, limit: int, cursor: option<string>}
@@ -16,7 +16,7 @@ type options = {enabled: option<bool>}
 
 let likes = feed =>
   switch RescriptAtproto.FeedView.likeCount(feed) {
-  | Nullable.Value(count) if Bindings.JsValue.isTruthy(count) => count
+  | Nullable.Value(count) if JsValue.isTruthy(count) => count
   | _ => 0.0
   }
 
@@ -24,9 +24,9 @@ let useProfileFeedgensQuery = (did, options: Nullable.t<options>) => {
   let moderationOpts = ListQueryContext.useModerationOpts()
   let enabled =
     options->Nullable.toOption->Option.flatMap(o => o.enabled) !== Some(false) &&
-      Bindings.JsValue.isTruthy(moderationOpts)
+      JsValue.isTruthy(moderationOpts)
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     queryKey: \"RQKEY"(did),
     queryFn: async ({pageParam}) => {
       let data = await client->RescriptAtproto.Client.call(
@@ -43,24 +43,19 @@ let useProfileFeedgensQuery = (did, options: Nullable.t<options>) => {
       dataFromFields(
         dict{
           ...dataFields(data),
-          "pages": Bindings.JsValue.toUnknown(
+          "pages": JsValue.toUnknown(
             data.pages->Array.map(page =>
               pageFromFields(
                 dict{
                   ...pageFields(page),
-                  "feeds": Bindings.JsValue.toUnknown(
+                  "feeds": JsValue.toUnknown(
                     pageFeeds(page)->Array.filter(feed => {
-                      let decision = Bindings.ProfileModeration.moderateFeedGenerator(
-                        feed,
-                        moderationOpts,
-                      )
+                      let decision = ProfileModeration.moderateFeedGenerator(feed, moderationOpts)
                       !(
                         decision
-                        ->Bindings.ProfileModeration.ui("contentList")
-                        ->Bindings.ProfileModeration.filters
-                        ->Array.some(
-                          cause => Bindings.ProfileModeration.causeType(cause) != "muted",
-                        )
+                        ->ProfileModeration.ui("contentList")
+                        ->ProfileModeration.filters
+                        ->Array.some(cause => ProfileModeration.causeType(cause) != "muted")
                       )
                     }),
                   ),

@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Select = SettingsScreenUi.Select
 let maxFeedbackLength = 300
 
@@ -21,8 +20,8 @@ module DialogInner = {
     let ax = PostUi.useAnalytics()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
     let control = ComposerSettingsUi.useDialogContext()
-    let (feedback, setFeedback) = Bindings.ReactState.useStringState("")
-    let (selectedKey, setSelectedKey) = Bindings.ReactState.useStringState("")
+    let (feedback, setFeedback) = ReactState.useStringState("")
+    let (selectedKey, setSelectedKey) = ReactState.useStringState("")
     let selectedFeatureKey = if betaFeatures->Array.length == 1 {
       betaFeatures->Array.get(0)->Option.map(feature => feature.BetaFeaturesUi.key)
     } else {
@@ -30,7 +29,7 @@ module DialogInner = {
       ->Array.find(feature => feature.BetaFeaturesUi.key == selectedKey)
       ->Option.map(feature => feature.key)
     }
-    let {mutate: onSubmit, isPending} = Bindings.ReactQuery.useSuccessErrorMutation({
+    let {mutate: onSubmit, isPending} = ReactQuery.useSuccessErrorMutation({
       mutationFn: betaFeatureKey => {
         let enabled =
           BetaFeaturesUi.getSentryClient()
@@ -57,8 +56,8 @@ module DialogInner = {
           ax,
           "betaFeatures:feedback:submit",
           dict{
-            "betaFeatureKeys": Bindings.JsValue.toUnknown([betaFeatureKey]),
-            "feedbackLength": Bindings.JsValue.toUnknown(String.length(String.trim(feedback))),
+            "betaFeatureKeys": JsValue.toUnknown([betaFeatureKey]),
+            "feedbackLength": JsValue.toUnknown(String.length(String.trim(feedback))),
           },
         )
         BadgeUi.closeThen(control, () => {
@@ -79,15 +78,13 @@ module DialogInner = {
     })
     let remaining = maxFeedbackLength - String.length(feedback)
     let canSubmit =
-      Bindings.JsValue.isTruthy(selectedFeatureKey) &&
-      String.length(String.trim(feedback)) > 0 &&
-      !isPending
+      JsValue.isTruthy(selectedFeatureKey) && String.length(String.trim(feedback)) > 0 && !isPending
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msgTag`Share feedback`)}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+      <NativeView style={Style.Array([RescriptUi.gapLg])}>
+        <NativeView style={Style.Array([RescriptUi.gapXs])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.text2xl, RescriptUi.fontSemiBold])}>
             {React.string(l(Lingui.msgTag`Share feedback`))}
           </RescriptUi.Text>
@@ -106,7 +103,7 @@ module DialogInner = {
               },
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {betaFeatures->Array.length > 1
           ? <Select.Root
               value={selectedFeatureKey->Option.getOr("")}
@@ -130,22 +127,22 @@ module DialogInner = {
                   </Select.Item>}
               />
             </Select.Root>
-          : Bindings.ReactElements.falseNode}
-        <Bindings.NativeView>
+          : ReactElements.falseNode}
+        <NativeView>
           <TextFieldUi.Root>
             <BetaFeaturesUi.DialogInput
               multiline=true
               autoFocus=true
               numberOfLines=5.0
               label={l(Lingui.msgTag`Share your thoughts…`)}
-              style={Style.Object(dict{"paddingRight": Bindings.JsValue.toUnknown(60)})}
+              style={Style.Object(dict{"paddingRight": JsValue.toUnknown(60)})}
               value=feedback
               maxLength=maxFeedbackLength
               onChangeText={value =>
                 setFeedback(value->String.slice(~start=0, ~end=maxFeedbackLength))}
             />
           </TextFieldUi.Root>
-          <Bindings.NativeView
+          <NativeView
             accessible=true
             accessibilityLabel={Lingui.pluralText(
               Int.toFloat(remaining),
@@ -160,16 +157,16 @@ module DialogInner = {
               RescriptUi.pbSm,
               Style.Object(
                 dict{
-                  "bottom": Bindings.JsValue.toUnknown(0),
-                  "right": Bindings.JsValue.toUnknown(0),
+                  "bottom": JsValue.toUnknown(0),
+                  "right": JsValue.toUnknown(0),
                 },
               ),
             ])}
           >
             <BetaFeaturesUi.CharProgress count={String.length(feedback)} max=maxFeedbackLength />
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+          </NativeView>
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           <BetaFeaturesUi.Button
             label={l(Lingui.msgTag`Submit`)}
             size=#large
@@ -177,7 +174,7 @@ module DialogInner = {
             disabled={!canSubmit}
             onPress={() =>
               switch selectedFeatureKey {
-              | Some(key) if Bindings.JsValue.isTruthy(key) => onSubmit(key)
+              | Some(key) if JsValue.isTruthy(key) => onSubmit(key)
               | _ => ()
               }}
           >
@@ -195,8 +192,8 @@ module DialogInner = {
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Cancel`)}</BadgeUi.ButtonText>
           </BetaFeaturesUi.Button>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     </BadgeUi.DialogScrollableInner>
   })
 

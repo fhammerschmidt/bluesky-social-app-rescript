@@ -4,13 +4,13 @@ type chunkReader = {read: (float, float) => promise<Uint8Array.t>, close: unit =
 let createChunkReader = (video: MediaVideoTypes.compressedVideo) => {
   let bytesPromise = ref(None)
   let getBytes = () =>
-    if Bindings.JsValue.isTruthy(video.bytes) {
+    if JsValue.isTruthy(video.bytes) {
       Promise.resolve(video->rawBytes)
     } else {
       switch bytesPromise.contents {
       | Some(bytes) => bytes
       | None =>
-        let bytes = Bindings.Fetch.fetchUrl(video.uri)->Promise.then(Bindings.Fetch.arrayBuffer)
+        let bytes = Fetch.fetchUrl(video.uri)->Promise.then(Fetch.arrayBuffer)
         bytesPromise := Some(bytes)
         bytes
       }
@@ -18,7 +18,7 @@ let createChunkReader = (video: MediaVideoTypes.compressedVideo) => {
   {
     read: async (offset, size) => {
       let buffer = await getBytes()
-      Bindings.JsBytes.viewRange(buffer, offset, size)
+      JsBytes.viewRange(buffer, offset, size)
     },
     close: () => (),
   }

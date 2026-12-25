@@ -6,7 +6,7 @@ module Api = MultipartApiTypes
 type options = {
   video: MediaVideoTypes.compressedVideo,
   client: Client.t,
-  dispatchUrl: Bindings.Url.input,
+  dispatchUrl: Url.input,
   setProgress: float => unit,
   signal: Abort.signal,
 }
@@ -33,7 +33,7 @@ type finishPlan = {
   status: string => promise<Api.status>,
   inspect: Api.status => action,
   afterResend: bool => MultipartWorkerTypes.decision,
-  recover: (string, Bindings.JsPromise.reason) => promise<Job.status>,
+  recover: (string, JsPromise.reason) => promise<Job.status>,
 }
 
 @module("./multipartWorkerNative")
@@ -44,7 +44,7 @@ external createFinishRecovery: (finishOptions => finishPlan) => finishOptions =>
 type transferPlan = {
   run: unit => promise<array<MultipartWorkerTypes.result>>,
   checkAbort: unit => unit,
-  recover: (string, Bindings.JsPromise.reason) => promise<Job.status>,
+  recover: (string, JsPromise.reason) => promise<Job.status>,
   finish: unit => promise<Job.status>,
   cleanup: unit => unit,
 }

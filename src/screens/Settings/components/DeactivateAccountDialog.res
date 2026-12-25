@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Prompt = DraftUi.Prompt
 type props = {control: BadgeUi.dialogControl}
 
@@ -9,10 +8,10 @@ module Inner = {
     let {translate: l} = Lingui.useLingui()
     let client = AccountDataDialogsUi.usePdsClient()
     let {logoutCurrentAccount} = AccountDataDialogsUi.useSessionApi()
-    let (pending, setPending) = Bindings.ReactState.useBoolState(false)
-    let (error, setError) = Bindings.ReactState.useEmptyStringState()
+    let (pending, setPending) = ReactState.useBoolState(false)
+    let (error, setError) = ReactState.useEmptyStringState()
     let handleDeactivate = React.useCallback5(
-      Bindings.NativeControl.createAwaitGuard(
+      NativeControl.createAwaitGuard(
         () => {
           setPending(true)
           RescriptAtproto.Client.call(client, AccountDataDialogsUi.deactivateAccount, {})
@@ -22,10 +21,10 @@ module Inner = {
           setPending(false)
         },
         reason => {
-          let message = Bindings.JsPromise.rawMessage(reason)
+          let message = JsPromise.rawMessage(reason)
           setError(
             Some(
-              message === Bindings.JsValue.toUnknown("Bad token scope")
+              message === JsValue.toUnknown("Bad token scope")
                 ? l(
                     Lingui.msgTag`You're signed in with an App Password. Please sign in with your main password to continue deactivating your account.`,
                   )
@@ -45,11 +44,9 @@ module Inner = {
           Lingui.msgTag`Your profile, posts, feeds, and lists will no longer be visible to other Bluesky users. You can reactivate your account at any time by logging in.`,
         )}
       </Prompt.Description>
-      <Bindings.NativeView style={Style.Array([RescriptUi.pbXl])}>
+      <NativeView style={Style.Array([RescriptUi.pbXl])}>
         <InterestsSettingsUi.Divider />
-        <Bindings.NativeView
-          style={Style.Array([RescriptUi.gapSm, RescriptUi.ptLg, RescriptUi.pbXl])}
-        >
+        <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.ptLg, RescriptUi.pbXl])}>
           <RescriptUi.Text
             style={Style.Array([
               Style.Object(t.atoms.text_contrast_medium),
@@ -70,9 +67,9 @@ module Inner = {
               Lingui.msgTag`If you're trying to change your handle or email, do so before you deactivate.`,
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <InterestsSettingsUi.Divider />
-      </Bindings.NativeView>
+      </NativeView>
       <Prompt.Actions>
         <AccountDataDialogsUi.DeactivateButton
           color=#negative
@@ -85,13 +82,13 @@ module Inner = {
             ? <AccountDataDialogsUi.LoadingIcon
                 icon=AccountDataDialogsUi.loaderIcon position=#right
               />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </AccountDataDialogsUi.DeactivateButton>
         <Prompt.Cancel />
       </Prompt.Actions>
       {switch error {
-      | Some(error) if Bindings.JsValue.isTruthy(error) =>
-        <Bindings.NativeView
+      | Some(error) if JsValue.isTruthy(error) =>
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.gapSm,
@@ -104,16 +101,16 @@ module Inner = {
           {React.jsx(
             SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("md"),
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.negative400(t.palette)),
+              "size": JsValue.toUnknown("md"),
+              "fill": JsValue.toUnknown(RescriptUi.negative400(t.palette)),
             },
           )}
           <RescriptUi.Text style={Style.Array([RescriptUi.flex1, RescriptUi.leadingSnug])}>
             {React.string(error)}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
       | Some(error) => React.string(error)
-      | None => Bindings.ReactElements.undefined
+      | None => ReactElements.undefined
       }}
     </>
   })

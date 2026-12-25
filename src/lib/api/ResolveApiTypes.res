@@ -62,7 +62,7 @@ type previewExternalLink = {
 type resolvedLink = {@as("type") tag: [#record | #"chat-invite" | #"external"]}
 
 @unboxed
-type returned = Immediate(resolvedLink) | Awaited(Bindings.JsPromise.nativePromise<externalLink>)
+type returned = Immediate(resolvedLink) | Awaited(JsPromise.nativePromise<externalLink>)
 
 external assimilate: ((clients, string) => promise<returned>) => (
   clients,

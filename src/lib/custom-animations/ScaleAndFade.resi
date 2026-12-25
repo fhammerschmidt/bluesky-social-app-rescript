@@ -1,2 +1,2 @@
-let \"ScaleAndFadeIn": Bindings.Reanimated.layoutWorklet
-let \"ScaleAndFadeOut": Bindings.Reanimated.layoutWorklet
+let \"ScaleAndFadeIn": Reanimated.layoutWorklet
+let \"ScaleAndFadeOut": Reanimated.layoutWorklet

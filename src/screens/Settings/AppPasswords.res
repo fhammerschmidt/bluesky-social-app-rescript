@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module AppPasswordCard = {
@@ -15,7 +15,7 @@ module AppPasswordCard = {
         l(Lingui.msg({message: "App password deleted", context: "toast"})),
       )
     }, (deleteMutation, appPassword.name, l))
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.wFull,
         RescriptUi.border,
@@ -26,7 +26,7 @@ module AppPasswordCard = {
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           SettingsFeedUi.justifyBetween,
@@ -35,7 +35,7 @@ module AppPasswordCard = {
           RescriptUi.gapSm,
         ])}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+        <NativeView style={Style.Array([RescriptUi.gapXs])}>
           <RescriptUi.Text
             style={Style.Array([
               Style.Object(t.atoms.text),
@@ -62,7 +62,7 @@ module AppPasswordCard = {
               )}`,
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <SettingsUtilityUi.Button
           label={l(Lingui.msgTag`Delete app password`)}
           variant=#ghost
@@ -74,9 +74,9 @@ module AppPasswordCard = {
         >
           <VerificationUi.ButtonIcon icon=SvgIconTrash.\"Trash_Stroke2_Corner2_Rounded" />
         </SettingsUtilityUi.Button>
-      </Bindings.NativeView>
-      {Bindings.JsValue.isTruthy(appPassword.privileged)
-        ? <Bindings.NativeView
+      </NativeView>
+      {JsValue.isTruthy(appPassword.privileged)
+        ? <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.gapSm,
@@ -87,15 +87,13 @@ module AppPasswordCard = {
             {React.jsx(
               SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded",
               dict{
-                "style": Bindings.JsValue.toUnknown([
-                  {"color": SettingsUtilityUi.yellow(t.palette)},
-                ]),
+                "style": JsValue.toUnknown([{"color": SettingsUtilityUi.yellow(t.palette)}]),
               },
             )}
             <RescriptUi.Text style={Style.Object(t.atoms.text_contrast_high)}>
               {Lingui.trans(Lingui.msg({message: "Allows access to direct messages"}))}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         : React.null}
       <SettingsUtilityUi.DeletePrompt
         control=deleteControl
@@ -109,7 +107,7 @@ module AppPasswordCard = {
         confirmButtonCta={l(Lingui.msgTag`Delete`)}
         confirmButtonColor=#negative
       />
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -118,8 +116,8 @@ type props = {key?: string}
 let \"AppPasswordsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let query = AppPasswordQueries.useAppPasswordsQuery()
-  let appPasswords = Bindings.ReactQuery.fullNullableData(query)
-  let error = Bindings.ReactQuery.fullRawError(query)
+  let appPasswords = ReactQuery.fullNullableData(query)
+  let error = ReactQuery.fullRawError(query)
   let createAppPasswordControl = BadgeUi.useDialogControl()
   <SettingsScreenUi.Screen testID="AppPasswordsScreen">
     <SettingsScreenUi.HeaderOuter>
@@ -132,7 +130,7 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
       <SettingsScreenUi.HeaderSlot />
     </SettingsScreenUi.HeaderOuter>
     <SettingsScreenUi.Content>
-      {Bindings.JsValue.isTruthy(error)
+      {JsValue.isTruthy(error)
         ? <SettingsUtilityUi.ErrorScreen
             title={l(Lingui.msgTag`Oops!`)}
             message={l(Lingui.msgTag`There was an issue fetching your app passwords`)}
@@ -164,33 +162,33 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
               </SettingsUtilityUi.Button>
             </SettingsList.ItemComponent>
             <SettingsList.DividerComponent />
-            <Bindings.Reanimated.LayoutConfig skipEntering=true skipExiting=true>
+            <Reanimated.LayoutConfig skipEntering=true skipExiting=true>
               {switch appPasswords {
               | Nullable.Value(passwords) if passwords->Array.length > 0 =>
-                <Bindings.NativeView style={Style.Array([RescriptUi.overflowHidden])}>
+                <NativeView style={Style.Array([RescriptUi.overflowHidden])}>
                   {passwords
                   ->Array.map(appPassword =>
-                    <Bindings.Reanimated.View
+                    <Reanimated.View
                       key=appPassword.name
                       style=RescriptUi.wFull
-                      entering=Bindings.Reanimated.fadeIn
-                      exiting=Bindings.Reanimated.fadeOut
-                      layout={Bindings.Reanimated.linearTransition->Bindings.Reanimated.delay(150.)}
+                      entering=Reanimated.fadeIn
+                      exiting=Reanimated.fadeOut
+                      layout={Reanimated.linearTransition->Reanimated.delay(150.)}
                     >
                       <SettingsList.ItemComponent>
                         <AppPasswordCard appPassword />
                       </SettingsList.ItemComponent>
-                    </Bindings.Reanimated.View>
+                    </Reanimated.View>
                   )
                   ->React.array}
-                </Bindings.NativeView>
+                </NativeView>
               | Nullable.Value(_) =>
                 <SettingsUtilityUi.EmptyState
                   icon=SvgIconGrowth.\"Growth_Stroke2_Corner0_Rounded"
                   message={l(Lingui.msgTag`No app passwords yet`)}
                 />
               | _ =>
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Array([
                     RescriptUi.flex1,
                     RescriptUi.justifyCenter,
@@ -199,9 +197,9 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
                   ])}
                 >
                   <SettingsActivityUi.Loader size=#xl />
-                </Bindings.NativeView>
+                </NativeView>
               }}
-            </Bindings.Reanimated.LayoutConfig>
+            </Reanimated.LayoutConfig>
           </SettingsList.ContainerComponent>}
     </SettingsScreenUi.Content>
     <AddAppPasswordDialog

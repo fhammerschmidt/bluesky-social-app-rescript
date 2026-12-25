@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Client = RescriptAtproto.Client
 
 @module("#/lexicons") @scope(("com", "atproto", "server"))
@@ -18,7 +18,7 @@ type sessionApi = {removeAccount: BadgeUi.account => unit}
 type cleanedError = {raw?: string, clean?: string}
 
 @module("#/lib/hooks/useCleanError")
-external useCleanError: unit => Bindings.JsPromise.reason => cleanedError = "useCleanError"
+external useCleanError: unit => JsPromise.reason => cleanedError = "useCleanError"
 
 type logInfo = {message: string}
 @module("#/logger") @scope("logger") external logError: (unknown, logInfo) => unit = "error"
@@ -45,12 +45,12 @@ external rawErrorNode: unknown => React.element = "%identity"
 
 let rawMessage = (reason, result: cleanedError) =>
   switch result.raw {
-  | Some(raw) if Bindings.JsValue.isTruthy(raw) => Bindings.JsValue.toUnknown(raw)
-  | _ => Bindings.JsValue.toUnknown(reason)
+  | Some(raw) if JsValue.isTruthy(raw) => JsValue.toUnknown(raw)
+  | _ => JsValue.toUnknown(reason)
   }
 
 let cleanMessage = (reason, result: cleanedError) =>
   switch result.clean {
-  | Some(clean) if Bindings.JsValue.isTruthy(clean) => Bindings.JsValue.toUnknown(clean)
+  | Some(clean) if JsValue.isTruthy(clean) => JsValue.toUnknown(clean)
   | _ => rawMessage(reason, result)
   }

@@ -1,6 +1,3 @@
-type view = Bindings.SdkModeration.externalView
+type view = SdkModeration.externalView
 
-let moderateExternalView: (
-  view,
-  Bindings.ProfileModeration.options,
-) => Bindings.ProfileModeration.decision
+let moderateExternalView: (view, ProfileModeration.options) => ProfileModeration.decision

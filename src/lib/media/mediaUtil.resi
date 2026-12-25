@@ -14,5 +14,5 @@ let extractDataUriMime: string => string
 let getResizedDimensions: (dimensions, float) => dimensions
 let getDataUriSize: string => float
 let isUriImage: string => bool
-let blobToDataUri: Bindings.BrowserMedia.blob => promise<string>
+let blobToDataUri: BrowserMedia.blob => promise<string>
 let convertCdnPreset: (string, imgproxyPreset) => string

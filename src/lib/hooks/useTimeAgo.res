@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 @unboxed
 type dateInput = Number(float) | Text(string) | Date(Date.t)
 

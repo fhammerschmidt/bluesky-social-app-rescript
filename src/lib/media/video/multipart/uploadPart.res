@@ -2,7 +2,7 @@ module Types = MultipartWorkerTypes
 module Api = MultipartApiTypes
 module Xhr = Bindings.Xhr
 module Abort = Bindings.Abort
-module Value = Bindings.JsValue
+module Value = JsValue
 
 let sendPart = (jobId, token, args: Types.partArgs) => {
   let part = args.part
@@ -37,13 +37,13 @@ let sendPart = (jobId, token, args: Types.partArgs) => {
         }
       }
       Xhr.addProgressListener(Xhr.upload(xhr), #progress, event => onProgress(event.loaded))
-      Xhr.onError(xhr, () => rejectOnce(Bindings.NativeControl.typeError("Network request failed")))
+      Xhr.onError(xhr, () => rejectOnce(NativeControl.typeError("Network request failed")))
       Xhr.onTimeout(xhr, () =>
-        rejectOnce(Bindings.NativeControl.typeError("Multipart part upload timed out"))
+        rejectOnce(NativeControl.typeError("Multipart part upload timed out"))
       )
       Xhr.onAbort(xhr, () => rejectOnce(Api.abortError() :> JsError.t))
       Xhr.onLoad(xhr, () => {
-        let data = try Bindings.JsObject.parseUnknown(Xhr.responseText(xhr)) catch {
+        let data = try JsObject.parseUnknown(Xhr.responseText(xhr)) catch {
         | _ => Value.toUnknown(dict{})
         }
         if Xhr.status(xhr) < 200. || Xhr.status(xhr) >= 300. {

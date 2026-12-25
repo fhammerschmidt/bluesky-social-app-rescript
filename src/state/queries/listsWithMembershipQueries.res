@@ -11,8 +11,8 @@ external memberFields: member => dict<unknown> = "%identity"
 external memberFromFields: dict<unknown> => member = "%identity"
 external pageFields: page => dict<unknown> = "%identity"
 external pageFromFields: dict<unknown> => page = "%identity"
-external dataFields: Bindings.ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
-external dataFromFields: dict<unknown> => Bindings.ReactQuery.infiniteData<page> = "%identity"
+external dataFields: ReactQuery.infiniteData<page> => dict<unknown> = "%identity"
+external dataFromFields: dict<unknown> => ReactQuery.infiniteData<page> = "%identity"
 type keyArgs = {actor: string}
 
 @module("#/state/queries/util")
@@ -30,7 +30,7 @@ let useListsWithMembershipQuery = (props: queryProps) => {
   let actor = props.actor
   let enabled = props.enabled->Option.getOr(true)
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useInfiniteQuery({
+  ReactQuery.useInfiniteQuery({
     queryKey: createListsWithMembershipQueryKey({
       actor: actor->Nullable.toOption->Option.getOr(""),
     }),
@@ -39,7 +39,7 @@ let useListsWithMembershipQuery = (props: queryProps) => {
         getListsWithMembership,
         {actor, limit: 50, cursor: pageParam},
       ),
-    enabled: Bindings.JsValue.isTruthy(actor) && enabled,
+    enabled: JsValue.isTruthy(actor) && enabled,
     initialPageParam: None,
     getNextPageParam: pageCursor,
   })
@@ -47,26 +47,26 @@ let useListsWithMembershipQuery = (props: queryProps) => {
 
 let updateMembership = (queryClient, actor, listUri, listItem) => {
   queryClient
-  ->Bindings.ReactQuery.updateQueryData(createListsWithMembershipQueryKey({actor: actor}), old =>
+  ->ReactQuery.updateQueryData(createListsWithMembershipQueryKey({actor: actor}), old =>
     switch old {
     | Nullable.Value(data) =>
       Nullable.make(
         dataFromFields(
           dict{
             ...dataFields(data),
-            "pages": Bindings.JsValue.toUnknown(
+            "pages": JsValue.toUnknown(
               data.pages->Array.map(page =>
                 pageFromFields(
                   dict{
                     ...pageFields(page),
-                    "listsWithMembership": Bindings.JsValue.toUnknown(
+                    "listsWithMembership": JsValue.toUnknown(
                       members(page)->Array.map(
                         member =>
                           RescriptAtproto.Graph.listUri(list(member)) == listUri
                             ? memberFromFields(
                                 dict{
                                   ...memberFields(member),
-                                  "listItem": Bindings.JsValue.toUnknown(listItem),
+                                  "listItem": JsValue.toUnknown(listItem),
                                 },
                               )
                             : member,
@@ -88,7 +88,7 @@ let updateMembership = (queryClient, actor, listUri, listItem) => {
 type partialSubject = {did: string, handle: string, displayName: Nullable.t<string>}
 
 type updateProps = {
-  queryClient: Bindings.ReactQuery.client,
+  queryClient: ReactQuery.client,
   actor: string,
   listUri: string,
   membershipUri: string,
@@ -105,7 +105,7 @@ let updateListMembershipOptimistically = (
     Nullable.make({RescriptAtproto.StarterPackView.uri: membershipUri, subject}),
   )
 
-type removeProps = {queryClient: Bindings.ReactQuery.client, actor: string, listUri: string}
+type removeProps = {queryClient: ReactQuery.client, actor: string, listUri: string}
 
 let removeListMembershipOptimistically = ({queryClient, actor, listUri}: removeProps) =>
   updateMembership(queryClient, actor, listUri, Nullable.undefined)

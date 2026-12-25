@@ -1,4 +1,4 @@
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 let timing = Animated.withTimingNoConfigValue
 
 let \"ScaleAndFadeIn" =

@@ -1,6 +1,3 @@
-module JsObject = Bindings.JsObject
-module JsValue = Bindings.JsValue
-
 // The SDK keeps extension fields on the original raw external object.
 // Only a valid publisher-supplied DID adds or replaces this field.
 let withCreator = (external_: dict<unknown>, creator) =>

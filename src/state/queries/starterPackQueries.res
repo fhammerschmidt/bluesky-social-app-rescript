@@ -16,13 +16,11 @@ let rqkey = ({uri, did, rkey}: keyArgs) =>
 
 let useStarterPackQuery = ({uri, did, rkey}: keyArgs) => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useEnabledStaleQuery({
-    queryKey: rqkey(
-      Bindings.JsValue.isTruthy(uri) ? {uri, did: None, rkey: None} : {uri: None, did, rkey},
-    ),
+  ReactQuery.useEnabledStaleQuery({
+    queryKey: rqkey(JsValue.isTruthy(uri) ? {uri, did: None, rkey: None} : {uri: None, did, rkey}),
     queryFn: async () => {
       let atUri = switch uri {
-      | Some(atUri) if Bindings.JsValue.isTruthy(atUri) =>
+      | Some(atUri) if JsValue.isTruthy(atUri) =>
         if atUri->String.startsWith("at://") {
           Nullable.make(atUri)
         } else {
@@ -40,16 +38,15 @@ let useStarterPackQuery = ({uri, did, rkey}: keyArgs) => {
       )
       result.starterPack
     },
-    enabled: Bindings.JsValue.isTruthy(uri) ||
-    (Bindings.JsValue.isTruthy(did) && Bindings.JsValue.isTruthy(rkey)),
+    enabled: JsValue.isTruthy(uri) || (JsValue.isTruthy(did) && JsValue.isTruthy(rkey)),
     staleTime: fiveMinutes,
   })
 }
 
-type invalidation = {queryClient: Bindings.ReactQuery.client, did: string, rkey: string}
+type invalidation = {queryClient: ReactQuery.client, did: string, rkey: string}
 
 let invalidateStarterPack = async ({queryClient, did, rkey}: invalidation) => {
-  let _ = await queryClient->Bindings.ReactQuery.invalidateQueries({
+  let _ = await queryClient->ReactQuery.invalidateQueries({
     queryKey: rqkey({uri: None, did: Some(did), rkey: Some(rkey)}),
   })
 }
@@ -60,7 +57,7 @@ let invalidateStarterPack = async ({queryClient, did, rkey}: invalidation) => {
 
 type optOutProps = {
   starterPack: pack,
-  onError: Bindings.JsPromise.reason => unit,
+  onError: JsPromise.reason => unit,
   onSuccess: Nullable.t<[#optOut | #undo] => unit>,
 }
 
@@ -79,7 +76,7 @@ let updateOptOut = (current, next) =>
         packFromFields(
           dict{
             ...packFields(pack),
-            "list": Bindings.JsValue.toUnknown(
+            "list": JsValue.toUnknown(
               ReferenceListOptOutCache.updateWith(
                 RescriptAtproto.StarterPackView.listView(pack),
                 next,
@@ -109,7 +106,7 @@ let observedOptOut = (value: Nullable.t<StarterPackQueryContext.getPackResult>) 
 
 let useReferenceListOptOutMutation = (props: optOutProps) => {
   let {starterPack, onError} = props
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let parsed = StarterPack.parseStarterPackUri(
@@ -120,7 +117,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
     did: Some(requiredParsedName(parsed)),
     rkey: Some(requiredParsedRkey(parsed)),
   })
-  Bindings.ReactQuery.useOptimisticMutation({
+  ReactQuery.useOptimisticMutation({
     mutationFn: async (variables: optOutVariables) => {
       let list = switch RescriptAtproto.StarterPackView.listView(starterPack) {
       | Nullable.Value(list) => list
@@ -129,7 +126,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       let reference = variables.referenceListOptOut
       let nextOptOut = ref(Nullable.undefined)
       switch reference {
-      | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
         let _ = await pdsClient->RescriptAtproto.Client.delete(
           ReferenceListOptOutCache.recordSchema,
           {
@@ -151,14 +148,14 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
         5,
         1000.0,
         (value, error) => {
-          if Bindings.JsValue.isTruthy(error) {
+          if JsValue.isTruthy(error) {
             false
           } else {
             let observed = observedOptOut(value)
             // AppView ignores duplicate records. Trust the indexed viewer state.
-            let observedState = Bindings.JsValue.isTruthy(reference)
-              ? !Bindings.JsValue.isTruthy(observed)
-              : Bindings.JsValue.isTruthy(observed)
+            let observedState = JsValue.isTruthy(reference)
+              ? !JsValue.isTruthy(observed)
+              : JsValue.isTruthy(observed)
             if observedState {
               nextOptOut := observed
             }
@@ -174,12 +171,12 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       {referenceListOptOut: nextOptOut.contents, didObserveRequestedState}
     },
     onMutate: async (variables: optOutVariables) => {
-      await queryClient->Bindings.ReactQuery.cancelQueries({queryKey: queryKey})
-      let previous = queryClient->Bindings.ReactQuery.getQueryData(queryKey)
+      await queryClient->ReactQuery.cancelQueries({queryKey: queryKey})
+      let previous = queryClient->ReactQuery.getQueryData(queryKey)
       queryClient
-      ->Bindings.ReactQuery.updateQueryData(queryKey, current =>
+      ->ReactQuery.updateQueryData(queryKey, current =>
         updateOptOut(current, () =>
-          Bindings.JsValue.isTruthy(variables.referenceListOptOut)
+          JsValue.isTruthy(variables.referenceListOptOut)
             ? Nullable.undefined
             : Nullable.make(
                 `at://${RescriptAtproto.Client.assertDid(
@@ -193,7 +190,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
     },
     onSuccess: (result: optOutResult, variables: optOutVariables) => {
       queryClient
-      ->Bindings.ReactQuery.updateQueryData(queryKey, current =>
+      ->ReactQuery.updateQueryData(queryKey, current =>
         updateOptOut(current, () => result.referenceListOptOut)
       )
       ->ignore
@@ -203,21 +200,21 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       })->ignore
       switch props.onSuccess {
       | Nullable.Value(cb) =>
-        cb(Bindings.JsValue.isTruthy(variables.referenceListOptOut) ? #undo : #optOut)->ignore
+        cb(JsValue.isTruthy(variables.referenceListOptOut) ? #undo : #optOut)->ignore
       | _ => ()
       }
     },
     onError: (error, _, context: Nullable.t<optOutContext>) => {
       switch context {
       | Nullable.Value({previous: Nullable.Value(previous)}) =>
-        queryClient->Bindings.ReactQuery.setQueryData(queryKey, previous)->ignore
+        queryClient->ReactQuery.setQueryData(queryKey, previous)->ignore
       | _ => ()
       }
       onError(error)->ignore
     },
     onSettled: data =>
       queryClient
-      ->Bindings.ReactQuery.invalidateWithRefetchType({
+      ->ReactQuery.invalidateWithRefetchType({
         queryKey,
         refetchType: switch data {
         | Nullable.Value(result) if !result.didObserveRequestedState => #none
@@ -265,9 +262,9 @@ let precacheStarterPack = (queryClient, starterPack: pack) => {
         packFromFields(
           dict{
             ...packFields(starterPack),
-            "$type": Bindings.JsValue.toUnknown("app.bsky.graph.defs#starterPackView"),
-            "list": Bindings.JsValue.toUnknown(list),
-            "feeds": Bindings.JsValue.toUnknown(feeds),
+            "$type": JsValue.toUnknown("app.bsky.graph.defs#starterPackView"),
+            "list": JsValue.toUnknown(list),
+            "feeds": JsValue.toUnknown(feeds),
           },
         ),
       )
@@ -276,7 +273,7 @@ let precacheStarterPack = (queryClient, starterPack: pack) => {
     switch view {
     | Some(view) =>
       queryClient
-      ->Bindings.ReactQuery.setQueryData(
+      ->ReactQuery.setQueryData(
         rqkey({uri: Some(RescriptAtproto.StarterPackView.uri(starterPack)), did: None, rkey: None}),
         view,
       )
@@ -287,7 +284,7 @@ let precacheStarterPack = (queryClient, starterPack: pack) => {
   }
 }
 
-type profile = Bindings.ProfileModeration.view
+type profile = ProfileModeration.view
 type feed = RescriptAtproto.FeedView.t
 
 type createParams = {
@@ -308,16 +305,16 @@ type editParams = {
 
 type createCallbacks = {
   onSuccess: RescriptAtproto.Client.writeRef => unit,
-  onError: Bindings.JsPromise.reason => unit,
+  onError: JsPromise.reason => unit,
 }
 
-type completionCallbacks = {onSuccess: unit => unit, onError: Bindings.JsPromise.reason => unit}
+type completionCallbacks = {onSuccess: unit => unit, onError: JsPromise.reason => unit}
 type feedRef = {uri: string}
 
 type createRecord = {
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<Bindings.RichText.facet>>,
+  descriptionFacets: option<array<RichText.facet>>,
   list: option<string>,
   feeds: option<array<feedRef>>,
   createdAt: string,
@@ -333,17 +330,17 @@ let invalidateActorStarterPacks = (queryClient, pdsClient) =>
   })
 
 let useCreateStarterPackMutation = ({onSuccess, onError}: createCallbacks) => {
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useAsyncSuccessErrorMutation({
+  ReactQuery.useAsyncSuccessErrorMutation({
     mutationFn: async ({name, description, feeds, profiles}: createParams) => {
       // The appview resolves mentions; the public fallback works while logged out.
       let descriptionFacets = switch description {
-      | Some(description) if Bindings.JsValue.isTruthy(description) =>
-        let rt = Bindings.RichText.makeText({text: description})
-        let _ = await rt->Bindings.RichText.detectFacets(appviewClient)
-        Bindings.RichText.facets(rt)
+      | Some(description) if JsValue.isTruthy(description) =>
+        let rt = RichText.makeText({text: description})
+        let _ = await rt->RichText.detectFacets(appviewClient)
+        RichText.facets(rt)
       | _ => None
       }
       let listRes = await GenerateStarterPack.createStarterPackList({
@@ -414,7 +411,7 @@ type editedRecord = {
   @as("$type") tag: [#"app.bsky.graph.starterpack"],
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<Bindings.RichText.facet>>,
+  descriptionFacets: option<array<RichText.facet>>,
   list: option<string>,
   feeds: Nullable.t<array<feed>>,
   createdAt: string,
@@ -445,18 +442,18 @@ let chunks50 = items =>
   )
 
 let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => {
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useAsyncSuccessErrorMutation({
+  ReactQuery.useAsyncSuccessErrorMutation({
     mutationFn: async (
       {name, description, feeds, profiles, currentStarterPack, currentListItems}: editParams,
     ) => {
       let descriptionFacets = switch description {
-      | Some(description) if Bindings.JsValue.isTruthy(description) =>
-        let rt = Bindings.RichText.makeText({text: description})
-        let _ = await rt->Bindings.RichText.detectFacets(appviewClient)
-        Bindings.RichText.facets(rt)
+      | Some(description) if JsValue.isTruthy(description) =>
+        let rt = RichText.makeText({text: description})
+        let _ = await rt->RichText.detectFacets(appviewClient)
+        RichText.facets(rt)
       | _ => None
       }
       let record = switch LexiconBindings.asType(
@@ -471,8 +468,8 @@ let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => 
           Nullable.make(subjectDid(item)) !== RescriptAtproto.Client.did(pdsClient) &&
             !(
               profiles->Array.some(profile =>
-                Bindings.ProfileModeration.did(profile) == subjectDid(item) &&
-                  Bindings.JsValue.isTruthy(Bindings.ProfileModeration.did(profile))
+                ProfileModeration.did(profile) == subjectDid(item) &&
+                  JsValue.isTruthy(ProfileModeration.did(profile))
               )
             )
         )
@@ -497,9 +494,7 @@ let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => 
       let addedProfiles =
         profiles->Array.filter(profile =>
           !(
-            currentListItems->Array.some(item =>
-              subjectDid(item) == Bindings.ProfileModeration.did(profile)
-            )
+            currentListItems->Array.some(item => subjectDid(item) == ProfileModeration.did(profile))
           )
         )
       if addedProfiles->Array.length > 0 {
@@ -513,7 +508,7 @@ let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => 
                 collection: #"app.bsky.graph.listitem",
                 value: {
                   tag: #"app.bsky.graph.listitem",
-                  subject: Bindings.ProfileModeration.did(profile),
+                  subject: ProfileModeration.did(profile),
                   list: listUri(currentStarterPack),
                   createdAt: Date.make()->Date.toISOString,
                 },
@@ -586,12 +581,12 @@ external listSchema: RescriptAtproto.Client.recordSchema<unknown> = "list"
 let useDeleteStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => {
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useAsyncSuccessErrorMutation({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useAsyncSuccessErrorMutation({
     mutationFn: async ({?listUri, rkey}: deleteParams) => {
       let did = RescriptAtproto.Client.assertDid(pdsClient)
       switch listUri {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Some(uri) if JsValue.isTruthy(uri) =>
         let _ = await pdsClient->RescriptAtproto.Client.delete(
           listSchema,
           {repo: did, rkey: uri->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.rkeySafe},
@@ -605,16 +600,16 @@ let useDeleteStarterPackMutation = ({onSuccess, onError}: completionCallbacks) =
         did: RescriptAtproto.Client.assertDid(pdsClient),
         rkey,
       })->RescriptAtproto.AtUri.uriStringToString
-      if Bindings.JsValue.isTruthy(uri) {
+      if JsValue.isTruthy(uri) {
         await StarterPackQueryContext.whenAppViewReady(appviewClient, uri, (value, _) =>
           switch value {
-          | Nullable.Value(result) => !Bindings.JsValue.isTruthy(result.starterPack)
+          | Nullable.Value(result) => !JsValue.isTruthy(result.starterPack)
           | _ => true
           }
         )
       }
       switch listUri {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Some(uri) if JsValue.isTruthy(uri) =>
         await ListMembersQueries.invalidateListMembersQuery({queryClient, uri})
       | _ => ()
       }

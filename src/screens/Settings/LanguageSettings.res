@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Select = SettingsScreenUi.Select
 module Toggle = SettingsScreenUi.Toggle
@@ -19,7 +19,7 @@ external sanitizeAppLanguageSetting: string => string = "sanitizeAppLanguageSett
 
 let dedupedLanguages =
   LanguagePickerUi.languages->Array.filterWithIndex((lang, i) =>
-    Bindings.JsValue.isTruthy(lang.code2) &&
+    JsValue.isTruthy(lang.code2) &&
     LanguagePickerUi.languages->Array.findIndex(l => l.code2 == lang.code2) == i
   )
 
@@ -35,23 +35,21 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let langPrefs = useLanguagePrefs()
   let setLangPrefs = useLanguagePrefsApi()
-  let (contentLanguages, setLocalContentLanguages) = Bindings.ReactState.useStringArrayState(
+  let (contentLanguages, setLocalContentLanguages) = ReactState.useStringArrayState(
     langPrefs.contentLanguages,
   )
   let setContentLanguages = React.useCallback1(languages => {
     setLocalContentLanguages(languages)
-    Bindings.NativeView.requestAnimationFrame(
-      () => setLangPrefs.setContentLanguages(languages),
-    )->ignore
+    NativeView.requestAnimationFrame(() => setLangPrefs.setContentLanguages(languages))->ignore
   }, [setLangPrefs])
   let contentLanguagePrefsControl = BadgeUi.useDialogControl()
   let onChangePrimaryLanguage = React.useCallback2(value => {
-    if Bindings.JsValue.isTruthy(value) && langPrefs.primaryLanguage != value {
+    if JsValue.isTruthy(value) && langPrefs.primaryLanguage != value {
       setLangPrefs.setPrimaryLanguage(value)
     }
   }, (langPrefs, setLangPrefs))
   let onChangeAppLanguage = React.useCallback2(value => {
-    if Bindings.JsValue.isTruthy(value) && langPrefs.appLanguage != value {
+    if JsValue.isTruthy(value) && langPrefs.appLanguage != value {
       setLangPrefs.setAppLanguage(sanitizeAppLanguageSetting(value))
     }
   }, (langPrefs, setLangPrefs))
@@ -83,7 +81,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
           <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msg({message: "App language"}))}
           </SettingsList.ItemTextComponent>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapMd, RescriptUi.wFull])}>
+          <NativeView style={Style.Array([RescriptUi.gapMd, RescriptUi.wFull])}>
             <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug])}>
               {Lingui.trans(
                 Lingui.msg({message: "Select which language to use for the app's user interface."}),
@@ -106,14 +104,14 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                 })}
               />
             </Select.Root>
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsList.GroupComponent>
         <SettingsList.DividerComponent />
         <SettingsList.GroupComponent iconInset=false>
           <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msg({message: "Primary language"}))}
           </SettingsList.ItemTextComponent>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapMd, RescriptUi.wFull])}>
+          <NativeView style={Style.Array([RescriptUi.gapMd, RescriptUi.wFull])}>
             <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug])}>
               {Lingui.trans(
                 Lingui.msg({
@@ -134,19 +132,19 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                   Select.label: LanguagePickerUi.languageName(lang, langPrefs.appLanguage),
                   value: lang.code2,
                 })
-                ->Bindings.JsArray.sort((a, b) =>
-                  a.label->Bindings.JsString.localeCompareWithLocale(b.label, langPrefs.appLanguage)
+                ->JsArray.sort((a, b) =>
+                  a.label->JsString.localeCompareWithLocale(b.label, langPrefs.appLanguage)
                 )}
               />
             </Select.Root>
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsList.GroupComponent>
         <SettingsList.DividerComponent />
         <SettingsList.GroupComponent iconInset=false>
           <SettingsList.ItemTextComponent>
             {Lingui.trans(Lingui.msg({message: "Content languages"}))}
           </SettingsList.ItemTextComponent>
-          <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
+          <NativeView style={Style.Array([RescriptUi.gapMd])}>
             <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug])}>
               {Lingui.trans(
                 Lingui.msg({
@@ -161,10 +159,10 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                   )}
                 </SettingsScreenUi.Info>
               : React.null}
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.wFull,
-                RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)})),
+                RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)})),
               ])}
             >
               <Toggle.Group
@@ -198,7 +196,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                   </SettingsScreenUi.Button>
                 </Toggle.PanelGroup>
               </Toggle.Group>
-            </Bindings.NativeView>
+            </NativeView>
             <LanguageSelectDialog
               control=contentLanguagePrefsControl
               titleText={Lingui.trans(Lingui.msg({message: "Select content languages"}))}
@@ -213,7 +211,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                 setRecentLanguages(recent => [...recent, ...languages]->Set.fromArray->Set.toArray)
               }}
             />
-          </Bindings.NativeView>
+          </NativeView>
         </SettingsList.GroupComponent>
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>

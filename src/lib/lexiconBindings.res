@@ -106,14 +106,12 @@ type starterPackRecord = {
 external starterPack: schema<starterPackRecord> = "starterpack"
 
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
-external starterPackView: schema<
-  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
-> = "starterPackView"
+external starterPackView: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
+  "starterPackView"
 
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
-external starterPackViewBasic: schema<
-  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
-> = "starterPackViewBasic"
+external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
+  "starterPackViewBasic"
 
 @set external setLabelValues: (selfLabels, array<label>) => unit = "values"
 
@@ -137,7 +135,7 @@ external externalStatusEmbed: schema<externalStatusEmbed> = "main"
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external externalStatusEmbedView: schema<externalStatusEmbed> = "view"
 
-type shareExternalView = {@as("external") externalData: Bindings.PostModeration.externalView}
+type shareExternalView = {@as("external") externalData: PostModeration.externalView}
 type quoteEnvelope = {record: unknown}
 type quoteWithMedia = {record: quoteEnvelope, media: unknown}
 type quotedRecord

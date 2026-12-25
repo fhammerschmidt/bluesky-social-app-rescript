@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Client = RescriptAtproto.Client
 @module("#/state/session") external usePdsClient: unit => Client.t = "usePdsClient"
 @module("#/state/session") external useChatClient: unit => Client.t = "useChatClient"
@@ -18,10 +18,10 @@ external getRepo: Client.method<repoInput, Uint8Array.t> = "getRepo"
 external exportAccountData: Client.method<unit, Uint8Array.t> = "exportAccountData"
 
 type logMessage = {message: string}
-type logReason = {message: Bindings.JsPromise.reason}
+type logReason = {message: JsPromise.reason}
 
 @module("#/logger") @scope("logger")
-external logDeactivate: (Bindings.JsPromise.reason, logMessage) => unit = "error"
+external logDeactivate: (JsPromise.reason, logMessage) => unit = "error"
 
 @module("#/logger") @scope("logger") external logExport: (string, logReason) => unit = "error"
 type toastError = {@as("type") kind: [#error]}

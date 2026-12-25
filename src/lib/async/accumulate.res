@@ -10,7 +10,7 @@ let accumulate = async (fn: fetchFn<'a>, pageLimit) => {
     let res = await fn(cursor.contents)
     cursor := res.cursor
     acc := acc.contents->Array.concat(res.items)
-    if !Bindings.JsValue.isTruthy(cursor.contents) {
+    if !JsValue.isTruthy(cursor.contents) {
       break
     }
     i := i.contents +. 1.0

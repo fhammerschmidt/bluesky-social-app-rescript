@@ -1,12 +1,12 @@
-let loadMediaBunny: unit => promise<Bindings.MediaBunny.module_>
-type videoCodecInfo = {codec: Bindings.MediaBunny.videoCodec, useWebM: bool}
-type audioCodecInfo = {codec: Bindings.MediaBunny.audioEncodeCodec}
+let loadMediaBunny: unit => promise<MediaBunny.module_>
+type videoCodecInfo = {codec: MediaBunny.videoCodec, useWebM: bool}
+type audioCodecInfo = {codec: MediaBunny.audioEncodeCodec}
 type dimensions = {width: float, height: float}
-let probeWithMediaBunny: Bindings.BrowserMedia.blob => promise<VideoTelemetry.metadata>
+let probeWithMediaBunny: BrowserMedia.blob => promise<VideoTelemetry.metadata>
 let findEncodableVideoCodec: (float, float) => promise<Null.t<videoCodecInfo>>
 
 let findEncodableAudioCodec: (
-  Nullable.t<Bindings.MediaBunny.audioTrack>,
+  Nullable.t<MediaBunny.audioTrack>,
   bool,
 ) => promise<Null.t<audioCodecInfo>>
 

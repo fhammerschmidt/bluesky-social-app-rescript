@@ -1,6 +1,4 @@
 module Analytics = VideoAnalytics
-module JsValue = Bindings.JsValue
-module JsObject = Bindings.JsObject
 
 type context = [#embed | #immersiveFeed]
 
@@ -47,7 +45,7 @@ let isVideoWatchInteraction = (interaction: looseInteraction) =>
 // Unknown, zero and nonfinite durations are not included.
 let toVideoDurationMs = seconds =>
   switch seconds {
-  | Some(seconds) if Bindings.JsValue.isFiniteNumber(seconds) && seconds > 0.0 =>
+  | Some(seconds) if JsValue.isFiniteNumber(seconds) && seconds > 0.0 =>
     let ms = Math.round(seconds *. 1000.0)
     ms > 0.0 ? Some(ms) : None
   | _ => None

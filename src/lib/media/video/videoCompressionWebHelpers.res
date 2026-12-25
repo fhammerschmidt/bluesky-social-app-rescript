@@ -1,5 +1,5 @@
-module Bunny = Bindings.MediaBunny
-module Blob = Bindings.BrowserMedia
+module Bunny = MediaBunny
+module Blob = BrowserMedia
 
 @module("./mediabunny") external loadMediaBunny: unit => promise<Bunny.module_> = "loadMediaBunny"
 
@@ -26,12 +26,12 @@ let probeWithMediaBunny = createMediaProbe(loadMediaBunny, (module_, blob) => {
     video: () => Bunny.primaryVideoTrack(input),
     requireVideo: video =>
       switch video {
-      | Nullable.Value(video) if Bindings.JsValue.isTruthy(video) => video
+      | Nullable.Value(video) if JsValue.isTruthy(video) => video
       | _ => JsExn.throw(JsError.make("No video track found"))
       },
     audio: () => Bunny.primaryAudioTrack(input),
     stats: video =>
-      Bindings.JsPromise.all7((
+      JsPromise.all7((
         Bunny.codec(video),
         Bunny.codedWidth(video),
         Bunny.codedHeight(video),
@@ -44,7 +44,7 @@ let probeWithMediaBunny = createMediaProbe(loadMediaBunny, (module_, blob) => {
     complete: (audio, (codec, width, height, rotation, isHDR, stats, duration)) => {
       let mimeType = Blob.blobType(blob)
       {
-        mimeType: Bindings.JsValue.isTruthy(mimeType) ? mimeType : "video/mp4",
+        mimeType: JsValue.isTruthy(mimeType) ? mimeType : "video/mp4",
         codec: codec->Nullable.toOption->Option.getOr("unknown"),
         width,
         height,
@@ -110,7 +110,7 @@ let findEncodableAudioCodec = async (audioTrack, useWebM) => {
   let module_ = await loadMediaBunny()
   let canEncodeAudio = Bunny.audioEncoder(module_)
   switch audioTrack {
-  | Nullable.Value(audioTrack) if Bindings.JsValue.isTruthy(audioTrack) =>
+  | Nullable.Value(audioTrack) if JsValue.isTruthy(audioTrack) =>
     let canDecode = await Bunny.canDecode(audioTrack)
     logger->debugAudioSource(
       "compress: checking audio source",

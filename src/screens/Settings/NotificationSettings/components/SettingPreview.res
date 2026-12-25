@@ -5,12 +5,11 @@ type props = {preference?: NotificationPreferencesUi.preference}
 let \"SettingPreview" = React.component(({?preference}: props) => {
   let {translate: l} = Lingui.useLingui()
   switch preference {
-  | Some(preference) if Bindings.JsValue.isTruthy(preference) =>
+  | Some(preference) if JsValue.isTruthy(preference) =>
     React.string(
-      if Bindings.JsObject.hasProperty(preference, "include") {
+      if JsObject.hasProperty(preference, "include") {
         let list =
-          Bindings.JsObject.hasProperty(preference, "list") &&
-          NotificationPreferencesUi.list(preference)
+          JsObject.hasProperty(preference, "list") && NotificationPreferencesUi.list(preference)
         if NotificationPreferencesUi.includeValue(preference) === Some("all") {
           switch (list, NotificationPreferencesUi.push(preference)) {
           | (true, true) => l(Lingui.msgTag`In-app, push, everyone`)

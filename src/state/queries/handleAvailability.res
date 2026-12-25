@@ -1,5 +1,5 @@
 module Client = RescriptAtproto.Client
-module Query = Bindings.ReactQuery
+module Query = ReactQuery
 type keyOptions = {handle: string, domain: string, serviceDid: string}
 @unboxed type key = Prefix(string) | Details(keyOptions)
 
@@ -45,7 +45,7 @@ let checkHandleAvailability = async (handle, targetDid, {?email, ?birthDate}: ex
         JsExn.throw(
           JsError.make(
             "Unexpected result of `checkHandleAvailability`: " ++
-            Bindings.JsValue.toString(Bindings.JsObject.stringify(data.result)),
+            JsValue.toString(JsObject.stringify(data.result)),
           ),
         )
       }
@@ -54,7 +54,7 @@ let checkHandleAvailability = async (handle, targetDid, {?email, ?birthDate}: ex
     let client = Service.createServiceClient(publicService)
     try {
       let data = await Client.call(client, HandleQueries.resolveHandle, {handle: handle})
-      Bindings.JsValue.isTruthy(data.did) ? Unavailable({}) : Available({})
+      JsValue.isTruthy(data.did) ? Unavailable({}) : Available({})
     } catch {
     | _ => Available({})
     }
@@ -93,7 +93,7 @@ let useHandleAvailabilityQuery = (
           | Available(_) => "signup:handleAvailable"
           | Unavailable(_) => "signup:handleTaken"
           },
-          dict{"typeahead": Bindings.JsValue.toUnknown(true)},
+          dict{"typeahead": JsValue.toUnknown(true)},
         )
         res
       },

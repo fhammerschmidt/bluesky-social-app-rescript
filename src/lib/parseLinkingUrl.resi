@@ -1,1 +1,1 @@
-let parseLinkingUrl: string => Bindings.Url.t
+let parseLinkingUrl: string => Url.t

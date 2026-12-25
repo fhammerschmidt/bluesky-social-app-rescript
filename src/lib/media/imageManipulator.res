@@ -1,4 +1,4 @@
-module Image = Bindings.ExpoImageManipulator
+module Image = ExpoImageManipulator
 
 let renderImage = async (source, manipulate, saveOptions) => {
   let context = Image.manipulate(source)

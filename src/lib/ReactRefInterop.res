@@ -1,9 +1,9 @@
-module Ref = Bindings.ReactRef
+module Ref = ReactRef
 
 let assignRef = (ref, value) =>
   switch ref {
   | Ref.Callback(callback) => callback(value)
-  | Object(ref) if Bindings.JsValue.isTruthy(ref) =>
+  | Object(ref) if JsValue.isTruthy(ref) =>
     ref.current = value
     None
   | _ => None

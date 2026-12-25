@@ -2,7 +2,7 @@ let bskyAppHost: string
 let bskyHostingEndswith: string
 let chatInviteCodeRegex: RegExp.t
 
-let canParseUrl: (Bindings.Url.input, option<Bindings.Url.input>) => bool
+let canParseUrl: (Url.input, option<Url.input>) => bool
 let isValidDomain: string => bool
 let makeRecordUri: (string, string, string) => RescriptAtproto.AtUri.uriString
 let toNiceDomain: string => string
@@ -33,11 +33,11 @@ let postUriToRelativePath: (string, Nullable.t<postOptions>) => option<string>
 let linkRequiresWarning: (string, string) => bool
 let labelToDomain: string => option<string>
 let isPossiblyAUrl: string => bool
-let splitApexDomain: (string, Bindings.Tldts.t) => (string, string)
+let splitApexDomain: (string, Tldts.t) => (string, string)
 let createBskyAppAbsoluteUrl: string => string
 let createProxiedUrl: string => string
 let isShortLink: string => bool
 let shortLinkToHref: string => string
-let getHostnameFromUrl: Bindings.Url.input => Null.t<string>
-let getServiceAuthAudFromUrl: Bindings.Url.input => Null.t<string>
+let getHostnameFromUrl: Url.input => Null.t<string>
+let getServiceAuthAudFromUrl: Url.input => Null.t<string>
 let definitelyUrl: string => Null.t<string>

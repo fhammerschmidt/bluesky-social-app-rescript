@@ -1,9 +1,9 @@
-module Bunny = Bindings.MediaBunny
-module Blob = Bindings.BrowserMedia
+module Bunny = MediaBunny
+module Blob = BrowserMedia
 module JsValue = Bindings.JsValue
 module Web = VideoCompressionWebTypes
 module Helpers = VideoCompressionWebHelpers
-module Picker = Bindings.ExpoImagePicker
+module Picker = ExpoImagePicker
 module Abort = Bindings.Abort
 module Constants = VideoCompressionConstants
 
@@ -126,11 +126,11 @@ let doCompression = Web.createWebEncoder(Helpers.loadMediaBunny, (blob, original
             | _ => ()
             }
             Web.logger->Web.debugMessage("compress: starting conversion")
-            let startTime = Bindings.Timer.performanceNow()
+            let startTime = Timer.performanceNow()
             {
               run: () => Bunny.execute(conversion),
               complete: () => {
-                let elapsed = Bindings.Timer.performanceNow() - startTime
+                let elapsed = Timer.performanceNow() - startTime
                 let bytes = switch Bunny.buffer(target) {
                 | Nullable.Value(bytes) if JsValue.isTruthy(bytes) => bytes
                 | _ =>
@@ -190,8 +190,8 @@ let compressVideo = Web.createWebCompressor((asset, options) => {
   {
     // Prefer original File over re-fetching its possibly revoked blob URL.
     file: () => Picker.blobFile(asset),
-    fetch: () => Bindings.Fetch.fetchUrl(Picker.uri(asset)),
-    readBlob: response => Bindings.Fetch.blob(response),
+    fetch: () => Fetch.fetchUrl(Picker.uri(asset)),
+    readBlob: response => Fetch.blob(response),
     loaded: blob => {
       let isGif = Blob.blobType(blob) === "image/gif"
       let hasCodecs = Web.hasWebCodecs()

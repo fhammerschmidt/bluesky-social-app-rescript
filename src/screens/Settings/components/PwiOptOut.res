@@ -1,10 +1,10 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let hasOptOut = profile =>
   switch profile {
   | Nullable.Value(profile) =>
-    switch Bindings.ProfileModeration.labels(profile) {
+    switch ProfileModeration.labels(profile) {
     | Nullable.Value(labels) => labels->Array.some(label => label.value == "!no-unauthenticated")
     | _ => false
     }
@@ -20,7 +20,7 @@ let \"PwiOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
   })
   let updateProfile = SettingsPrivacyControlsUi.useProfileUpdateMutation()
   let isOptedOut = hasOptOut(profile)
-  let canToggle = Bindings.JsValue.isTruthy(profile) && !updateProfile.isPending
+  let canToggle = JsValue.isTruthy(profile) && !updateProfile.isPending
   let onToggleOptOut = React.useCallback2((_ignored: bool) =>
     switch profile {
     | Nullable.Value(profile) =>
@@ -47,7 +47,7 @@ let \"PwiOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
             labels.values->Array.push({LexiconBindings.val: "!no-unauthenticated"})->ignore
           }
           if labels.values->Array.length == 0 {
-            if !Bindings.JsObject.deleteProperty(existing, "labels") {
+            if !JsObject.deleteProperty(existing, "labels") {
               JsError.TypeError.throwWithMessage("Cannot delete property 'labels' of #<Object>")
             }
           } else {
@@ -56,12 +56,12 @@ let \"PwiOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
           existing
         },
         checkCommitted: profile =>
-          Bindings.JsValue.isTruthy(profile) && hasOptOut(profile) == wasAdded.contents,
+          JsValue.isTruthy(profile) && hasOptOut(profile) == wasAdded.contents,
       })
     | _ => ()
     }
   , (updateProfile, profile))
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
+  <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
     <SettingsScreenUi.Toggle.Item
       name="logged_out_visibility"
       disabled={!canToggle || updateProfile.isPending}
@@ -86,7 +86,7 @@ let \"PwiOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
         }),
       )}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"PwiOptOut"

@@ -1,15 +1,15 @@
 let useCurrentAppIcon = () => {
   let sets = UseAppIconSets.useAppIconSets()
-  let (currentAppIcon, setCurrentAppIcon) = Bindings.DynamicAppIcon.useIconState(() =>
-    Bindings.DynamicAppIcon.getAppIcon()
+  let (currentAppIcon, setCurrentAppIcon) = DynamicAppIcon.useIconState(() =>
+    DynamicAppIcon.getAppIcon()
   )
-  Bindings.ReactNavigation.useFocusEffect(
-    React.useCallback0(() => setCurrentAppIcon(Bindings.DynamicAppIcon.getAppIcon())),
+  ReactNavigation.useFocusEffect(
+    React.useCallback0(() => setCurrentAppIcon(DynamicAppIcon.getAppIcon())),
   )
   React.useMemo2(() => {
     let matches = icon =>
       switch currentAppIcon {
-      | Bindings.DynamicAppIcon.Name(name) => icon.AppIconTypes.id == name
+      | DynamicAppIcon.Name(name) => icon.AppIconTypes.id == name
       | Failed => false
       }
     switch sets.defaults->Array.find(matches) {

@@ -1,6 +1,6 @@
-module B = Bindings.BrowserCanvas
-module V = Bindings.JsValue
-module Blob = Bindings.BrowserMedia
+module B = BrowserCanvas
+module V = JsValue
+module Blob = BrowserMedia
 
 let releaseCanvas = canvas => {
   canvas->B.setWidth(0.)
@@ -49,7 +49,7 @@ let decodeWithImage = async (blob, source: MediaImageTypes.imageMeta) => {
 external normalizeDecode: promise<decodeReturn> => promise<B.bitmap> = "%identity"
 
 let decodeRaw = async (source: MediaImageTypes.imageMeta) => {
-  let blob = await (await Bindings.Fetch.fetchUrl(source.path))->Bindings.Fetch.blob
+  let blob = await (await Fetch.fetchUrl(source.path))->Fetch.blob
   if blob->Blob.blobType == "image/svg+xml" {
     Pending(decodeWithImage(blob, source))
   } else {

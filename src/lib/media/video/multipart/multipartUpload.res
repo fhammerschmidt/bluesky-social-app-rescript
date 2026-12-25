@@ -2,7 +2,7 @@ module Types = MultipartUploadTypes
 module Api = MultipartApiTypes
 module Abort = Bindings.Abort
 module Recovery = MultipartRecovery
-module Value = Bindings.JsValue
+module Value = JsValue
 
 let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions) => {
   let jobId = options.jobId
@@ -98,10 +98,10 @@ let uploadVideoMultipart = Types.createSessionUpload((options: Types.options) =>
       let jobId = Api.jobId(session)
       let abortOnCancel = () => {
         tokenProvider.get(None)
-        ->Bindings.JsPromise.thenMap(currentToken =>
+        ->JsPromise.thenMap(currentToken =>
           MultipartApi.abortUpload(jobId, currentToken, Nullable.undefined)
         )
-        ->Bindings.JsPromise.catchRaw(_ => ())
+        ->JsPromise.catchRaw(_ => ())
         ->ignore
       }
       Abort.addEventListener(signal, "abort", abortOnCancel, {once: true})

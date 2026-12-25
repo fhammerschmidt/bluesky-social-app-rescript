@@ -1,5 +1,4 @@
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 
 type list = {uri: string}
 

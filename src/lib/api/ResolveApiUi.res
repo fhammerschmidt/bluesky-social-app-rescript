@@ -98,4 +98,4 @@ external resolveExternalNative: (
   meta => option<promise<option<MediaImageTypes.composerImage>>>,
   (meta, option<MediaImageTypes.composerImage>) => Types.externalLink,
   unit => unit,
-) => Bindings.JsPromise.nativePromise<Types.externalLink> = "resolveExternalNative"
+) => JsPromise.nativePromise<Types.externalLink> = "resolveExternalNative"

@@ -5,14 +5,14 @@ let enforceLen = (str, len, ellipsis, mode) => {
   if str->String.length->Int.toFloat > len {
     if ellipsis->Option.getOr(false) {
       switch mode->Option.getOr("end") {
-      | "end" => str->Bindings.JsString.slice(0., len) ++ "…"
+      | "end" => str->JsString.slice(0., len) ++ "…"
       | "middle" =>
         let half = Math.floor(len /. 2.)
-        str->Bindings.JsString.slice(0., half) ++ "…" ++ str->Bindings.JsString.sliceFrom(-.half)
-      | _ => str->Bindings.JsString.slice(0., len)
+        str->JsString.slice(0., half) ++ "…" ++ str->JsString.sliceFrom(-.half)
+      | _ => str->JsString.slice(0., len)
       }
     } else {
-      str->Bindings.JsString.slice(0., len)
+      str->JsString.slice(0., len)
     }
   } else {
     str
@@ -29,7 +29,7 @@ type lengthProps = {text: lengthText, maxCount: float}
 
 let isOverMaxGraphemeCount = (props: lengthProps) =>
   switch props.text {
-  | String(text) => text->Bindings.Grapheme.count->Int.toFloat > props.maxCount
+  | String(text) => text->Grapheme.count->Int.toFloat > props.maxCount
   | RichText(text) =>
     (text :> RichText.t)->RichTextManip.shortenLinks->RichText.graphemeLength->Int.toFloat >
       props.maxCount

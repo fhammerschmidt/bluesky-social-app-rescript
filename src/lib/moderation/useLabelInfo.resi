@@ -22,7 +22,7 @@ type labelInfo = {
 @module("#/state/preferences")
 external useLabelDefinitions: unit => labelDefinitions = "useLabelDefinitions"
 
-@get external locale: Bindings.Lingui.i18n => string = "locale"
+@get external locale: Lingui.i18n => string = "locale"
 let getDefinition: (dict<array<definition>>, label) => definition
 
 let getLabelStrings: (

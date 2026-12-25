@@ -1,1 +1,1 @@
-let getUserDisplayName: Bindings.ProfileModeration.view => string
+let getUserDisplayName: ProfileModeration.view => string

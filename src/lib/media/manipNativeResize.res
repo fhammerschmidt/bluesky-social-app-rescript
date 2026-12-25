@@ -1,5 +1,5 @@
-module File = Bindings.ExpoFileSystem
-module Image = Bindings.ExpoImageManipulator
+module File = ExpoFileSystem
+module Image = ExpoImageManipulator
 module NativeFile = ManipNativeFile
 
 type downloadOptions = MediaImageTypes.downloadOptions
@@ -8,22 +8,22 @@ type downloadRequest = {uri: string, destName: string, timeout: float}
 type downloadContext = {
   request: downloadRequest,
   tempDir: File.directory,
-  controller: Bindings.Abort.controller,
+  controller: Abort.controller,
   timedOut: ref<bool>,
-  timeoutId: Bindings.Timer.timeoutId,
+  timeoutId: Timer.timeoutId,
 }
 
 // Download into a temporary directory to keep the response MIME-derived file
 // extension. The native control catches/rethrows the original rejection value.
-let runDownload = Bindings.NativeControl.createAwaitTransformGuard(
+let runDownload = NativeControl.createAwaitTransformGuard(
   (request: downloadRequest): downloadContext => {
     let tempDir = File.makeDirectory(File.cache, `${request.destName}-download`)
     File.createDirectory(tempDir, {intermediates: true})
-    let controller = Bindings.Abort.make()
+    let controller = Abort.make()
     let timedOut = ref(false)
-    let timeoutId = Bindings.Timer.setTimeout(() => {
+    let timeoutId = Timer.setTimeout(() => {
       timedOut := true
-      Bindings.Abort.abort(controller)
+      Abort.abort(controller)
     }, request.timeout)
     {request, tempDir, controller, timedOut, timeoutId}
   },
@@ -33,18 +33,18 @@ let runDownload = Bindings.NativeControl.createAwaitTransformGuard(
       context.tempDir,
       {
         idempotent: true,
-        signal: Bindings.Abort.signal(context.controller),
+        signal: Abort.signal(context.controller),
       },
     ),
   (context, downloaded) => {
     let ext = NativeFile.extFromMime(File.fileMimeType(downloaded))
     let cache = File.cache
     let filename = switch ext {
-    | Some(ext) if Bindings.JsValue.isTruthy(ext) => `${context.request.destName}.${ext}`
+    | Some(ext) if JsValue.isTruthy(ext) => `${context.request.destName}.${ext}`
     | _ => `${context.request.destName}.bin`
     }
     let destination = File.makeChildFile(cache, filename)
-    {Bindings.NativeControl.pending: File.move(downloaded, destination), value: destination}
+    {NativeControl.pending: File.move(downloaded, destination), value: destination}
   },
   (_, destination) => NativeFile.normalizePath(File.uri(destination)),
   (context, reason) => {
@@ -55,7 +55,7 @@ let runDownload = Bindings.NativeControl.createAwaitTransformGuard(
     }
   },
   context => {
-    Bindings.Timer.clearTimeout(context.timeoutId)
+    Timer.clearTimeout(context.timeoutId)
     NativeFile.safeDelete(File.directoryUri(context.tempDir))
   },
 )
@@ -91,7 +91,7 @@ let doResize = async (localUri, options: MediaImageTypes.compressionOptions) => 
       let resizeRes = await ImageManipulator.renderImage(
         localUri,
         Nullable.make(context =>
-          Bindings.JsValue.toUnknown(Image.resize(context, newDimensions :> Image.dimensions))
+          JsValue.toUnknown(Image.resize(context, newDimensions :> Image.dimensions))
         ),
         Nullable.make({Image.format: Image.jpeg, compress: qualityPercentage / 100.}),
       )
@@ -152,24 +152,20 @@ let compressIfNeeded = async (image: MediaImageTypes.pickerImage, options) => {
 }
 
 let downloadAndResize = async (options: downloadOptions) => {
-  let valid = Bindings.NativeControl.tryCatchSync(
+  let valid = NativeControl.tryCatchSync(
     () => {
-      Bindings.Url.make(options.uri)->ignore
+      Url.make(options.uri)->ignore
       true
     },
     reason => {
-      Bindings.JsValue.consoleError3("Invalid URI", options.uri, reason)
+      JsValue.consoleError3("Invalid URI", options.uri, reason)
       false
     },
   )
   if !valid {
     None
   } else {
-    let path = await downloadImage(
-      options.uri,
-      Bindings.JsValue.toString(Bindings.NativeUuid.v4()),
-      options.timeout,
-    )
+    let path = await downloadImage(options.uri, JsValue.toString(NativeUuid.v4()), options.timeout)
     try {
       let image = await doResize(
         path,

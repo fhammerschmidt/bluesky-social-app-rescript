@@ -1,19 +1,16 @@
-module Abort = Bindings.Abort
-module JsValue = Bindings.JsValue
-
 type phase = [#compress | #upload | #processing]
 type outcome = [#ok | #error | #cancelled]
 type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress-error-fallback"]
 
 // Catch values can be any JavaScript shape. Known Error instances get native
 // instanceof discrimination without representing foreign values as ReScript exn.
-type errorValue = Bindings.JsPromise.reason
+type errorValue = JsPromise.reason
 
 @val external toString: 'a => string = "String"
 
 let errorClass = e =>
   switch e {
-  | Bindings.JsPromise.Error(e) =>
+  | JsPromise.Error(e) =>
     let name = JsError.name(e)
     JsValue.isTruthy(name) ? name : "Error"
   | _ => "Unknown"
@@ -21,11 +18,11 @@ let errorClass = e =>
 
 let errorMessage = e =>
   switch e {
-  | Bindings.JsPromise.Error(e) => JsError.message(e)
+  | JsPromise.Error(e) => JsError.message(e)
   | _ => toString(e)
   }->String.slice(~start=0, ~end=256)
 
-type asset = Bindings.ExpoImagePicker.asset
+type asset = ExpoImagePicker.asset
 
 type metadata = {
   mimeType: string,
@@ -210,7 +207,7 @@ external withActiveSpan: (span, unit => span) => span = "withActiveSpan"
 @send external setOutcome: (span, string, outcome) => unit = "setAttribute"
 
 let compressEngine =
-  Bindings.NativeApi.Platform.os === "web"
+  NativeApi.Platform.os === "web"
     ? "web:mediabunny@1.66.5"
     : "native:@bsky.app/video-compressor@0.3.3"
 
@@ -218,7 +215,7 @@ let createVideoTelemetry = (options: options): telemetry => {
   let asset = options.asset
   let signal = options.signal
   let metric = options.metric
-  let uploadId = Bindings.Nanoid.nonSecure()
+  let uploadId = Nanoid.nonSecure()
   let engine = compressEngine
   let startedAt = Date.now()
   let phase = ref(None)
@@ -234,11 +231,11 @@ let createVideoTelemetry = (options: options): telemetry => {
       {
         uploadId,
         engine,
-        sourceMime: asset->Bindings.ExpoImagePicker.mimeType->Nullable.getOr("unknown"),
-        bytes: asset->Bindings.ExpoImagePicker.fileSize->Nullable.getOr(0.0),
-        duration: asset->Bindings.ExpoImagePicker.duration->Nullable.getOr(0.0),
-        width: asset->Bindings.ExpoImagePicker.nullableWidth->Nullable.getOr(0.0),
-        height: asset->Bindings.ExpoImagePicker.nullableHeight->Nullable.getOr(0.0),
+        sourceMime: asset->ExpoImagePicker.mimeType->Nullable.getOr("unknown"),
+        bytes: asset->ExpoImagePicker.fileSize->Nullable.getOr(0.0),
+        duration: asset->ExpoImagePicker.duration->Nullable.getOr(0.0),
+        width: asset->ExpoImagePicker.nullableWidth->Nullable.getOr(0.0),
+        height: asset->ExpoImagePicker.nullableHeight->Nullable.getOr(0.0),
       }: parentAttributes
     ),
   })
@@ -312,11 +309,11 @@ let createVideoTelemetry = (options: options): telemetry => {
           {
             uploadId,
             engine,
-            sourceMimeType: asset->Bindings.ExpoImagePicker.mimeType,
-            sourceBytes: asset->Bindings.ExpoImagePicker.fileSize,
-            sourceDurationMs: asset->Bindings.ExpoImagePicker.duration->Nullable.toOption,
-            sourceWidth: asset->Bindings.ExpoImagePicker.nullableWidth,
-            sourceHeight: asset->Bindings.ExpoImagePicker.nullableHeight,
+            sourceMimeType: asset->ExpoImagePicker.mimeType,
+            sourceBytes: asset->ExpoImagePicker.fileSize,
+            sourceDurationMs: asset->ExpoImagePicker.duration->Nullable.toOption,
+            sourceWidth: asset->ExpoImagePicker.nullableWidth,
+            sourceHeight: asset->ExpoImagePicker.nullableHeight,
           }: pickedPayload
         ),
       )
@@ -329,7 +326,7 @@ let createVideoTelemetry = (options: options): telemetry => {
           {
             uploadId,
             engine,
-            sourceBytes: asset->Bindings.ExpoImagePicker.fileSize,
+            sourceBytes: asset->ExpoImagePicker.fileSize,
           }: compressStartedPayload
         ),
       )
@@ -380,7 +377,7 @@ let createVideoTelemetry = (options: options): telemetry => {
           {
             uploadId,
             engine,
-            bytesIn: asset->Bindings.ExpoImagePicker.fileSize,
+            bytesIn: asset->ExpoImagePicker.fileSize,
             bytesOut: video.size,
             outputMimeType: video.mimeType,
             elapsedMs: Date.now() -. phaseStartedAt.contents,

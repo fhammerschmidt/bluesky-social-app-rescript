@@ -1,6 +1,5 @@
 module AtUri = RescriptAtproto.AtUri
 module Identifier = RescriptAtproto.Identifiers
-module JsValue = Bindings.JsValue
 
 type section = [#reports | #subjects | #accountStatus]
 

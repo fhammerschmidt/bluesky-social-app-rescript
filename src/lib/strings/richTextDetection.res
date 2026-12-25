@@ -15,8 +15,7 @@ let detectLinkables = text => {
       let matchIndex = ref(match_->RegExp.Result.index)
       let matchValue = ref(match_->RegExp.Result.fullMatch)
       switch match_->groups->Option.flatMap(groups => groups.domain) {
-      | Some(domain) if Bindings.JsValue.isTruthy(domain) && !UrlHelpers.isValidDomain(domain) =>
-        continue
+      | Some(domain) if JsValue.isTruthy(domain) && !UrlHelpers.isValidDomain(domain) => continue
       | _ => ()
       }
 

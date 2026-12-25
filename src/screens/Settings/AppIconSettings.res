@@ -1,19 +1,16 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 let iconName = result =>
   switch result {
-  | Bindings.DynamicAppIcon.Name(name) if name != "" && name != "DEFAULT" => name
+  | DynamicAppIcon.Name(name) if name != "" && name != "DEFAULT" => name
   | _ => "default_light"
   }
 
 let setAppIcon = icon =>
-  Bindings.DynamicAppIcon.setAppIcon(
-    icon == "default_light" ? Nullable.null : Nullable.make(icon),
-  )->iconName
+  DynamicAppIcon.setAppIcon(icon == "default_light" ? Nullable.null : Nullable.make(icon))->iconName
 
 let confirmAndroid = (l, title, onPress) =>
-  Bindings.NativeApi.Alert.alert(
+  NativeApi.Alert.alert(
     title,
     l(Lingui.msgTag`The app will be restarted`),
     [
@@ -33,15 +30,15 @@ module Group = {
       maxSelections=1
       onChange={values =>
         switch values[0] {
-        | Some(value) if Bindings.JsValue.isTruthy(value) => onChange(value)
+        | Some(value) if JsValue.isTruthy(value) => onChange(value)
         | _ => ()
         }}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.flex1, RescriptUi.roundedMd, RescriptUi.overflowHidden])}
       >
         {children}
-      </Bindings.NativeView>
+      </NativeView>
     </AppIconUi.Group>
   )
 }
@@ -54,7 +51,7 @@ module Row = {
     let {translate: l} = Lingui.useLingui()
     <AppIconUi.Row label={l(Lingui.msgTag`Set app icon to ${Lingui.Text(icon.name)}`)} name=icon.id>
       {({hovered, pressed}) =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flex1,
             RescriptUi.pMd,
@@ -69,7 +66,7 @@ module Row = {
         >
           {children}
           <SettingsActivityUi.Radio />
-        </Bindings.NativeView>}
+        </NativeView>}
     </AppIconUi.Row>
   })
 }
@@ -98,7 +95,7 @@ module AppIcon = {
     let size = size->Option.getOr(50.)
     let {translate: l} = Lingui.useLingui()
     // The original image shortcut changes the native icon without updating this screen's radio state.
-    let change = () => Bindings.DynamicAppIcon.setAppIcon(Nullable.make(icon.id))->ignore
+    let change = () => DynamicAppIcon.setAppIcon(Nullable.make(icon.id))->ignore
     <AppIconUi.Pressable
       accessibilityLabel=icon.name
       accessibilityHint={l(Lingui.msgTag`Changes app icon`)}
@@ -125,8 +122,8 @@ let \"AppIconSettingsScreen" = React.component((_props: props) => {
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let sets = UseAppIconSets.useAppIconSets()
-  let (currentAppIcon, setCurrentAppIcon) = Bindings.ReactState.useLazyStringState(() =>
-    Bindings.DynamicAppIcon.getAppIcon()->iconName
+  let (currentAppIcon, setCurrentAppIcon) = ReactState.useLazyStringState(() =>
+    DynamicAppIcon.getAppIcon()->iconName
   )
   let onSetAppIcon = icon => {
     if AppIconUi.isAndroid {

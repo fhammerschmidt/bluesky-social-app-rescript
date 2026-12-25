@@ -1,7 +1,5 @@
 let \"RQKEY": string => array<string>
 
-let useMyListsQuery: string => Bindings.ReactQuery.observedQueryResult<
-  array<RescriptAtproto.Graph.listView>,
->
+let useMyListsQuery: string => ReactQuery.observedQueryResult<array<RescriptAtproto.Graph.listView>>
 
-let invalidate: (Bindings.ReactQuery.client, option<string>) => unit
+let invalidate: (ReactQuery.client, option<string>) => unit

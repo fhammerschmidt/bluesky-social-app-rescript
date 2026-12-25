@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
@@ -12,7 +12,7 @@ let getPermission = async () =>
   if isWeb {
     Nullable.null
   } else {
-    let response = await Bindings.ExpoNotifications.getPermissionsAsync()
+    let response = await ExpoNotifications.getPermissionsAsync()
     Nullable.make(response)
   }
 
@@ -21,7 +21,7 @@ let requestPermission = async (permissions, queryClient) => {
     switch permissions {
     | Nullable.Value(permissions) if permissions.Bindings.ExpoNotifications.canAskAgain =>
       // Explicit defaults are needed when provideAppNotificationSettings is passed.
-      let response = await Bindings.ExpoNotifications.requestPermissionsAsync({
+      let response = await ExpoNotifications.requestPermissionsAsync({
         ios: {
           allowAlert: true,
           allowBadge: true,
@@ -29,19 +29,19 @@ let requestPermission = async (permissions, queryClient) => {
           provideAppNotificationSettings: true,
         },
       })
-      queryClient->Bindings.ReactQuery.setQueryData(rqkey, response)->ignore
+      queryClient->ReactQuery.setQueryData(rqkey, response)->ignore
     | _ =>
       if isAndroid {
         try {
-          await Bindings.NativeApi.Linking.sendIntent(
+          await NativeApi.Linking.sendIntent(
             "android.settings.APP_NOTIFICATION_SETTINGS",
             [{key: "android.provider.extra.APP_PACKAGE", value: "xyz.blueskyweb.app"}],
           )
         } catch {
-        | _ => Bindings.NativeApi.Linking.openSettings()->ignore
+        | _ => NativeApi.Linking.openSettings()->ignore
         }
       } else if isIos {
-        Bindings.NativeApi.Linking.openSettings()->ignore
+        NativeApi.Linking.openSettings()->ignore
       }
     }
   }
@@ -70,7 +70,7 @@ type props = {key?: string}
 
 let \"NotificationSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let {data: settings, isError} = NotificationPreferencesUi.useDefaultNotificationSettingsQuery()
   let {
     data: chatSettings,
@@ -87,7 +87,7 @@ let \"NotificationSettingsScreen" = React.component((_props: props) => {
   let chatDialogControl = BadgeUi.useDialogControl()
   let chatRequestDialogControl = BadgeUi.useDialogControl()
   let miscDialogControl = BadgeUi.useDialogControl()
-  let {data: permissions, refetch} = Bindings.ReactQuery.useNullableQueryWithRefetch({
+  let {data: permissions, refetch} = ReactQuery.useNullableQueryWithRefetch({
     queryKey: rqkey,
     queryFn: getPermission,
   })
@@ -129,13 +129,13 @@ let \"NotificationSettingsScreen" = React.component((_props: props) => {
         | _ => React.null
         }}
         {isError
-          ? <Bindings.NativeView style={Style.Array([SettingsAccountUi.pxLg, RescriptUi.pbMd])}>
+          ? <NativeView style={Style.Array([SettingsAccountUi.pxLg, RescriptUi.pbMd])}>
               <SettingsActivityUi.Error kind=#error>
                 {Lingui.trans(Lingui.msg({message: "Failed to load notification settings."}))}
               </SettingsActivityUi.Error>
-            </Bindings.NativeView>
+            </NativeView>
           : React.null}
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           {row(
             likeDialogControl,
             l(Lingui.msgTag`Settings for like notifications`),
@@ -243,7 +243,7 @@ let \"NotificationSettingsScreen" = React.component((_props: props) => {
             settings,
             #starterpackJoined,
           )}
-        </Bindings.NativeView>
+        </NativeView>
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
     <NotificationSettingsDialog

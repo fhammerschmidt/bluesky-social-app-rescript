@@ -68,7 +68,7 @@ let liveStatusRecord: schema<liveStatusRecord>
 let externalStatusEmbed: schema<externalStatusEmbed>
 let externalStatusEmbedView: schema<externalStatusEmbed>
 
-type shareExternalView = {@as("external") externalData: Bindings.PostModeration.externalView}
+type shareExternalView = {@as("external") externalData: PostModeration.externalView}
 type quoteEnvelope = {record: unknown}
 type quoteWithMedia = {record: quoteEnvelope, media: unknown}
 type quotedRecord
@@ -82,11 +82,9 @@ let quotedRecord: schema<quotedRecord>
 let generatorView: schema<RescriptAtproto.FeedView.t>
 
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
-external starterPackView: schema<
-  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
-> = "starterPackView"
+external starterPackView: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
+  "starterPackView"
 
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
-external starterPackViewBasic: schema<
-  RescriptAtproto.StarterPackView.t<Bindings.ProfileModeration.view>,
-> = "starterPackViewBasic"
+external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
+  "starterPackViewBasic"

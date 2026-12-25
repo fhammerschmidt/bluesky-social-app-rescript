@@ -1,12 +1,10 @@
-module Url = Bindings.Url
-module JsValue = Bindings.JsValue
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/env") external isWebSafari: bool = "IS_WEB_SAFARI"
 @val external isDev: bool = "__DEV__"
 
 let iframeHost = if isWeb {
-  Bindings.BrowserLocation.host == "localhost:8100" ? "http://localhost:8100" : "https://bsky.app"
-} else if isDev && !JsValue.isTruthy(Bindings.ProcessEnv.jestWorkerId) {
+  BrowserLocation.host == "localhost:8100" ? "http://localhost:8100" : "https://bsky.app"
+} else if isDev && !JsValue.isTruthy(ProcessEnv.jestWorkerId) {
   "http://localhost:8100"
 } else {
   "https://bsky.app"
@@ -131,7 +129,7 @@ let externalEmbedLabels: labels = {
 let exemptExternalEmbedSources: Set.t<source> = Set.fromArray([#tenor, #klipy])
 
 type dimensions = {height: float, width: float}
-type videoSource = Bindings.ExpoBlueskyGifView.source
+type videoSource = ExpoBlueskyGifView.source
 
 type params = {
   @as("type") type_: playerType,
@@ -325,8 +323,7 @@ let getPlayerAspect = ({type_, hasThumb, width}: aspectInput): aspect => {
   } else {
     switch type_ {
     | #youtube_short => {
-        aspectRatio: 9.0 /.
-        16.0 *. (Bindings.NativeDimensions.get("window").height < 600.0 ? 1.75 : 1.5),
+        aspectRatio: 9.0 /. 16.0 *. (NativeDimensions.get("window").height < 600.0 ? 1.75 : 1.5),
       }
     | #spotify_album
     | #apple_music_album
@@ -404,7 +401,7 @@ let parseYoutube = (url, parts, shortHost) => {
 }
 
 let parseTwitch = parts => {
-  let parent = isWeb ? Bindings.BrowserLocation.hostname : "localhost"
+  let parent = isWeb ? BrowserLocation.hostname : "localhost"
   let channelOrVideo = part(parts, 1)
   let clipOrId = part(parts, 2)
   if channelOrVideo == Some("videos") {

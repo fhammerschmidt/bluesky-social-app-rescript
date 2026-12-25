@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = AccountSecurityUi
 type props = {control: BadgeUi.dialogControl}
 
@@ -12,10 +11,10 @@ module Inner = {
     let client = AccountDataDialogsUi.usePdsClient()
     let {logoutCurrentAccount} = Ui.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
-    let (stage, setStage) = Bindings.ReactState.useVariantState(#RequestCode)
-    let (resetCode, setResetCode) = Bindings.ReactState.useStringState("")
-    let (newPassword, setNewPassword) = Bindings.ReactState.useStringState("")
-    let (error, setError) = Bindings.ReactState.useStringState("")
+    let (stage, setStage) = ReactState.useVariantState(#RequestCode)
+    let (resetCode, setResetCode) = ReactState.useStringState("")
+    let (newPassword, setNewPassword) = ReactState.useStringState("")
+    let (error, setError) = ReactState.useStringState("")
     let requestTitle = l(Lingui.msgTag`Change your password`)
     let requestMessage = l(
       Lingui.msgTag`If you want to change your password, we will send you a code to verify that this is your account.`,
@@ -30,11 +29,10 @@ module Inner = {
       )
     let onRequestCode = () =>
       switch currentAccount->Option.flatMap(Ui.accountEmail) {
-      | Some(email)
-        if Bindings.JsValue.isTruthy(email) && Bindings.EmailValidator.validate(email) =>
+      | Some(email) if JsValue.isTruthy(email) && EmailValidator.validate(email) =>
         setError("")
         setIsProcessing(true)
-        Bindings.NativeControl.createAwaitGuard(
+        NativeControl.createAwaitGuard(
           () => RescriptAtproto.Client.call(client, Ui.requestPasswordReset, {email: email}),
           () => {
             setStage(#ChangePassword)
@@ -61,7 +59,7 @@ module Inner = {
           l(Lingui.msgTag`You have entered an invalid code. It should look like XXXXX-XXXXX.`),
         )
         Promise.resolve()
-      | Valid(_) if !Bindings.JsValue.isTruthy(newPassword) =>
+      | Valid(_) if !JsValue.isTruthy(newPassword) =>
         setError(l(Lingui.msgTag`Please enter a password. It must be at least 8 characters long.`))
         Promise.resolve()
       | Valid(_) if String.length(newPassword) < 8 =>
@@ -70,7 +68,7 @@ module Inner = {
       | Valid(formattedCode) =>
         setError("")
         setIsProcessing(true)
-        Bindings.NativeControl.createAwaitGuard(
+        NativeControl.createAwaitGuard(
           () =>
             RescriptAtproto.Client.call(
               client,
@@ -105,19 +103,17 @@ module Inner = {
       }
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msgTag`Change password dialog`)}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXl])}>
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      <NativeView style={Style.Array([RescriptUi.gapXl])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.fontBold, RescriptUi.text2xl])}>
             {React.string(stage == #RequestCode ? requestTitle : changeTitle)}
           </RescriptUi.Text>
-          {Bindings.JsValue.isTruthy(error)
-            ? <Bindings.NativeView
-                style={Style.Array([RescriptUi.roundedSm, RescriptUi.overflowHidden])}
-              >
+          {JsValue.isTruthy(error)
+            ? <NativeView style={Style.Array([RescriptUi.roundedSm, RescriptUi.overflowHidden])}>
                 <Ui.ErrorMessage message=error />
-              </Bindings.NativeView>
+              </NativeView>
             : React.null}
           <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}>
             {React.string(stage == #RequestCode ? requestMessage : changeMessage)}
@@ -133,16 +129,16 @@ module Inner = {
               Lingui.msgTag`Changing your password will sign you out. You’ll need to sign in again with your new password.`,
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {stage == #ChangePassword
-          ? <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
-              <Bindings.NativeView>
+          ? <NativeView style={Style.Array([RescriptUi.gapMd])}>
+              <NativeView>
                 <TextFieldUi.LabelText>
                   {Lingui.trans(Lingui.msgTag`Confirmation code`)}
                 </TextFieldUi.LabelText>
                 <Ui.TokenField value=resetCode onChangeText=setResetCode />
-              </Bindings.NativeView>
-              <Bindings.NativeView>
+              </NativeView>
+              <NativeView>
                 <TextFieldUi.LabelText>
                   {Lingui.trans(Lingui.msgTag`New password`)}
                 </TextFieldUi.LabelText>
@@ -154,10 +150,10 @@ module Inner = {
                   autoComplete=#"new-password"
                   passwordRules="minlength: 8;"
                 />
-              </Bindings.NativeView>
-            </Bindings.NativeView>
-          : Bindings.ReactElements.falseNode}
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+              </NativeView>
+            </NativeView>
+          : ReactElements.falseNode}
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           {stage == #RequestCode
             ? <>
                 <Ui.Button
@@ -172,7 +168,7 @@ module Inner = {
                   </BadgeUi.ButtonText>
                   {isProcessing
                     ? <ModerationDialogUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-                    : Bindings.ReactElements.falseNode}
+                    : ReactElements.falseNode}
                 </Ui.Button>
                 <Ui.Button
                   label={l(Lingui.msgTag`Already have a code?`)}
@@ -195,7 +191,7 @@ module Inner = {
                     >
                       <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Cancel`)}</BadgeUi.ButtonText>
                     </Ui.Button>
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
               </>
             : <>
                 <Ui.Button
@@ -210,7 +206,7 @@ module Inner = {
                   </BadgeUi.ButtonText>
                   {isProcessing
                     ? <ModerationDialogUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-                    : Bindings.ReactElements.falseNode}
+                    : ReactElements.falseNode}
                 </Ui.Button>
                 <Ui.Button
                   label={l(Lingui.msgTag`Back`)}
@@ -225,8 +221,8 @@ module Inner = {
                   <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Back`)}</BadgeUi.ButtonText>
                 </Ui.Button>
               </>}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
       <ModerationDialogUi.Close />
     </BadgeUi.DialogScrollableInner>
   })
@@ -235,13 +231,13 @@ module Inner = {
 }
 
 let \"ChangePasswordDialog" = React.component(({control}: props) => {
-  let {height} = Bindings.NativeDimensions.useWindowDimensions()
-  let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
+  let {height} = NativeDimensions.useWindowDimensions()
+  let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
   <Ui.OuterWithOptions
     control
     preventDismiss=isProcessing
     nativeOptions={RescriptUi.android(
-      Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(height / 2.0)}),
+      Style.Object(dict{"minHeight": JsValue.toUnknown(height / 2.0)}),
     )}
   >
     <ModerationDialogUi.Handle />

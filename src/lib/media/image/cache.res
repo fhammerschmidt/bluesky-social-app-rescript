@@ -1,4 +1,4 @@
-module File = Bindings.ExpoFileSystem
+module File = ExpoFileSystem
 @module("#/env") external isNative: bool = "IS_NATIVE"
 let imageCacheDirectory = ref(Nullable.undefined)
 
@@ -20,7 +20,7 @@ let moveIfNecessary = async from => {
   switch cacheDir {
   | Null.Value(cacheDir) if !(from->String.startsWith(cacheDir->File.directoryUri)) =>
     let source = File.make(from->String.startsWith("/") ? "file://" ++ from : from)
-    let destination = File.makeChildFile(cacheDir, Bindings.Nanoid.nonSecureWithSize(36))
+    let destination = File.makeChildFile(cacheDir, Nanoid.nonSecureWithSize(36))
     cacheDir->File.createDirectory({idempotent: true, intermediates: true})
     await source->File.move(destination)
     destination->File.uri

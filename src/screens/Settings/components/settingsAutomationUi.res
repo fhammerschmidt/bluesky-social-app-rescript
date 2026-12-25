@@ -1,11 +1,11 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type profileRecord = dict<unknown>
 
 type update = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   updates: profileRecord => profileRecord,
-  checkCommitted: Nullable.t<Bindings.ProfileModeration.view> => bool,
+  checkCommitted: Nullable.t<ProfileModeration.view> => bool,
 }
 
 type mutationCallbacks = {onSuccess: unit => unit}

@@ -47,7 +47,7 @@ let uploadParts = async (options: Types.options) => {
   let maxAttempts =
     options.maxAttempts->Option.getOr(Int.toFloat(Constants.\"MULTIPART_MAX_ATTEMPTS"))
   let reportPartProgress = AggregateProgress.createProgressAggregator(totalBytes, setProgress)
-  let results = Bindings.JsArray.newSparse(Array.length(parts))
+  let results = JsArray.newSparse(Array.length(parts))
   let workerController = Abort.make()
   let abortWorkers = () => Abort.abort(workerController)
   Abort.addEventListener(signal, "abort", abortWorkers, {once: true})
@@ -78,19 +78,17 @@ let uploadParts = async (options: Types.options) => {
       }
     }
   }
-  let workers = Bindings.JsArray.fromLengthWith(
+  let workers = JsArray.fromLengthWith(
     {length: Math.min(concurrency, Int.toFloat(Array.length(parts)))},
     worker,
   )
-  let settled: array<
-    Bindings.JsPromise.settlement<unit>,
-  > = await Bindings.JsPromise.allSettledTyped(
+  let settled: array<JsPromise.settlement<unit>> = await JsPromise.allSettledTyped(
     workers->Array.map(worker => Types.awaitWorker(worker, abortWorkers)),
   )
   Abort.removeEventListener(signal, "abort", abortWorkers)
   let failures = settled->Array.filterMap(result =>
     switch result {
-    | Bindings.JsPromise.Rejected({reason}) => Some({Types.reason: Types.workerReason(reason)})
+    | JsPromise.Rejected({reason}) => Some({Types.reason: Types.workerReason(reason)})
     | _ => None
     }
   )

@@ -1,5 +1,3 @@
-module RichText = Bindings.RichText
-
 let hasFacets = rt =>
   switch rt->RichText.facets {
   | Some(facets) => facets->Array.length > 0
@@ -51,7 +49,7 @@ let stripInvalidMentions = rt => {
       let filtered = facets->Array.filter(facet => {
         let mention = LexiconBindings.findType(LexiconBindings.mention, facet.features)
         switch mention {
-        | Nullable.Value(mention) => Bindings.JsValue.isTruthy(mention.did)
+        | Nullable.Value(mention) => JsValue.isTruthy(mention.did)
         | _ => true
         }
       })

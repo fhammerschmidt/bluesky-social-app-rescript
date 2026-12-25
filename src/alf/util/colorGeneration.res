@@ -13,7 +13,7 @@ let hexPattern = /^([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/
 // supports let unwrap without changing that public representation.
 let hexToRgbOption = hex =>
   try {
-    if typeof(Bindings.JsValue.toUnknown(hex)) != #string {
+    if typeof(JsValue.toUnknown(hex)) != #string {
       None
     } else {
       let h = hex->String.startsWith("#") ? hex->String.slice(~start=1) : hex

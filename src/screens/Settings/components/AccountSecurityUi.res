@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Client = RescriptAtproto.Client
 @get @return(nullable) external accountEmail: BadgeUi.account => option<string> = "email"
 
@@ -25,16 +25,14 @@ external requestEmailUpdate: Client.method<unit, unknown> = "requestEmailUpdate"
 external updateEmail: Client.method<updateInput, unit> = "updateEmail"
 
 @module("#/lib/xrpc-error")
-external matchError: (
-  Bindings.JsPromise.reason,
-  Client.method<'params, 'result>,
-) => option<string> = "matchXrpcError"
+external matchError: (JsPromise.reason, Client.method<'params, 'result>) => option<string> =
+  "matchXrpcError"
 
 @module("#/lib/strings/errors")
-external isNetworkError: Bindings.JsPromise.reason => bool = "isNetworkError"
+external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-let cleanError = reason => SettingsUtilityUi.cleanError(Bindings.JsValue.toUnknown(reason))
-type logError = {safeMessage: Bindings.JsPromise.reason}
+let cleanError = reason => SettingsUtilityUi.cleanError(JsValue.toUnknown(reason))
+type logError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 type successToast = {@as("type") kind: [#success]}
 @module("#/components/Toast") external showSuccess: (string, successToast) => unit = "show"
@@ -111,7 +109,7 @@ module PasswordField = {
   type props = {
     label: string,
     placeholder?: string,
-    inputRef?: Bindings.NativeTextInput.inputRef,
+    inputRef?: NativeTextInput.inputRef,
     testID?: string,
     returnKeyType?: [#done],
     clearButtonMode?: [#"while-editing"],

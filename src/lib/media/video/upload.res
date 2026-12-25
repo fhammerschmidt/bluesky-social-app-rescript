@@ -1,9 +1,9 @@
 type options = {
   video: MediaVideoTypes.compressedVideo,
   client: RescriptAtproto.Client.t,
-  dispatchUrl: Bindings.Url.input,
-  signal: Bindings.Abort.signal,
-  i18n: Bindings.Lingui.i18n,
+  dispatchUrl: Url.input,
+  signal: Abort.signal,
+  i18n: Lingui.i18n,
   setProgress: float => unit,
 }
 

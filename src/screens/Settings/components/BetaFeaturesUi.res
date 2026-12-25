@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 type feature = {key: string, name: string, description?: string}
 type accountStorage
 @module("#/storage") external accountStorage: accountStorage = "account"
@@ -21,13 +21,13 @@ type feedbackOptions = {captureContext: context}
 @module("#/logger/sentry/lib") @scope("Sentry")
 external captureFeedback: (feedback, feedbackOptions) => unknown = "captureFeedback"
 
-type logError = {safeMessage: Bindings.JsPromise.reason}
+type logError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 type errorToast = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showError: (string, errorToast) => unit = "show"
 
 @module("#/analytics/features")
-external getTargetedFeatures: Bindings.Lingui.i18n => array<feature> = "getTargetedFeatures"
+external getTargetedFeatures: Lingui.i18n => array<feature> = "getTargetedFeatures"
 
 type betaMutation = {mutateAsync: bool => promise<unit>}
 

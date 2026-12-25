@@ -8,11 +8,11 @@ let safeDelete = NativeFile.safeDelete
 
 let shareImageModal = async options => {
   let uri = options["uri"]
-  if await Bindings.ExpoSharing.isAvailable() {
+  if await ExpoSharing.isAvailable() {
     let shareDirectory = NativeFile.prepareShareDirectory()
     let downloadedPath = await ManipNativeResize.downloadImage(
       uri,
-      Bindings.JsValue.toString(Bindings.NativeUuid.v4()),
+      JsValue.toString(NativeUuid.v4()),
       15000.,
     )
     let jpegUri = ref(None)
@@ -23,7 +23,7 @@ let shareImageModal = async options => {
         downloadedPath,
         Nullable.undefined,
         Nullable.make({
-          Bindings.ExpoImageManipulator.format: Bindings.ExpoImageManipulator.jpeg,
+          ExpoImageManipulator.format: ExpoImageManipulator.jpeg,
           compress: 1.,
         }),
       )
@@ -31,16 +31,16 @@ let shareImageModal = async options => {
       jpegUri := Some(uri)
       let path = await NativeFile.moveToPermanentPath(uri, ".jpg", Some(shareDirectory))
       imagePath := Some(path)
-      await Bindings.ExpoSharing.shareAsync(path, {mimeType: "image/jpeg", uti: "image/jpeg"})
+      await ExpoSharing.shareAsync(path, {mimeType: "image/jpeg", uti: "image/jpeg"})
       didShare := true
     } finally {
       safeDelete(downloadedPath)
       switch jpegUri.contents {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) => safeDelete(uri)
+      | Some(uri) if JsValue.isTruthy(uri) => safeDelete(uri)
       | _ => ()
       }
       switch imagePath.contents {
-      | Some(path) if Bindings.JsValue.isTruthy(path) && !didShare.contents => safeDelete(path)
+      | Some(path) if JsValue.isTruthy(path) && !didShare.contents => safeDelete(path)
       | _ => ()
       }
     }
@@ -49,7 +49,7 @@ let shareImageModal = async options => {
 
 type logger
 @module("#/logger") external logger: logger = "logger"
-type reason = Bindings.JsPromise.reason
+type reason = JsPromise.reason
 type logInfo = {safeMessage: reason}
 type logError = {message: string}
 @unboxed type logMessage = Error(JsError.t) | Text(string)
@@ -61,13 +61,10 @@ type albumPlan = {
   download: string => promise<string>,
   move: string => promise<string>,
   isAndroid: unit => bool,
-  getAlbum: unit => promise<Null.t<Bindings.ExpoMediaLibrary.album>>,
-  createAssetInAlbum: (
-    string,
-    Bindings.ExpoMediaLibrary.album,
-  ) => promise<Bindings.ExpoMediaLibrary.asset>,
-  createAlbum: string => promise<Bindings.ExpoMediaLibrary.album>,
-  createAsset: string => promise<Bindings.ExpoMediaLibrary.asset>,
+  getAlbum: unit => promise<Null.t<ExpoMediaLibrary.album>>,
+  createAssetInAlbum: (string, ExpoMediaLibrary.album) => promise<ExpoMediaLibrary.asset>,
+  createAlbum: string => promise<ExpoMediaLibrary.album>,
+  createAsset: string => promise<ExpoMediaLibrary.asset>,
   assetFailed: reason => unit,
   albumFailed: reason => unit,
   failed: reason => unit,
@@ -79,7 +76,7 @@ external createSaveImage: albumPlan => {"uri": string} => promise<unit> = "creat
 
 // The SDK distinguishes one argument from two; preserve both call forms.
 @module("./mediaLibrary") @scope("Asset")
-external createAsset: string => promise<Bindings.ExpoMediaLibrary.asset> = "create"
+external createAsset: string => promise<ExpoMediaLibrary.asset> = "create"
 
 let albumName = "Bluesky"
 
@@ -88,7 +85,7 @@ let saveImageToMediaLibrary = createSaveImage({
   download: uri =>
     ManipNativeResize.downloadImage(
       MediaUtil.convertCdnPreset(uri, #download),
-      Bindings.JsValue.toString(Bindings.NativeUuid.v4()),
+      JsValue.toString(NativeUuid.v4()),
       20000.,
     ),
   move: path => NativeFile.moveToPermanentPath(path, ".jpg", None),
@@ -104,8 +101,8 @@ let saveImageToMediaLibrary = createSaveImage({
     error(
       logger,
       switch reason {
-      | Bindings.JsPromise.Error(err) => Error(err)
-      | _ => Text(Bindings.JsPromise.stringify(reason))
+      | JsPromise.Error(err) => Error(err)
+      | _ => Text(JsPromise.stringify(reason))
       },
       {message: "Failed to save image to media library"},
     ),
@@ -114,9 +111,9 @@ let saveImageToMediaLibrary = createSaveImage({
 
 let saveBytesToDisk = async (filename, bytes, mimeType) => {
   let binary = ref("")
-  for byte of Bindings.JsBytes.asIterable(bytes) {
-    binary := binary.contents ++ Bindings.JsValue.fromCharCode(byte)
+  for byte of JsBytes.asIterable(bytes) {
+    binary := binary.contents ++ JsValue.fromCharCode(byte)
   }
-  let encoded = Bindings.JsValue.base64EncodeBinary(binary.contents)
+  let encoded = JsValue.base64EncodeBinary(binary.contents)
   await ManipNativeSave.saveToDevice(filename, encoded, mimeType)
 }

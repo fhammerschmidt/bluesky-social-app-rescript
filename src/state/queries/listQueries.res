@@ -5,7 +5,7 @@ type getListResult = FeedSourceInfo.listResult
 external until: (
   int,
   float,
-  (Nullable.t<'result>, Bindings.JsPromise.reason) => bool,
+  (Nullable.t<'result>, JsPromise.reason) => bool,
   unit => promise<'result>,
 ) => promise<bool> = "until"
 
@@ -21,17 +21,17 @@ let \"RQKEY" = ListQueryKeys.key
 
 let useListQuery = uri => {
   let client = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useEnabledStaleQuery({
+  ReactQuery.useEnabledStaleQuery({
     staleTime: ListQueryContext.oneMinute,
     queryKey: \"RQKEY"(
       switch uri {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) => uri
+      | Some(uri) if JsValue.isTruthy(uri) => uri
       | _ => ""
       },
     ),
     queryFn: async () => {
       let uri = switch uri {
-      | Some(uri) if Bindings.JsValue.isTruthy(uri) => uri
+      | Some(uri) if JsValue.isTruthy(uri) => uri
       | _ => JsError.throwWithMessage("URI not provided")
       }
       let {list} = await client->RescriptAtproto.Client.call(
@@ -40,13 +40,13 @@ let useListQuery = uri => {
       )
       list
     },
-    enabled: Bindings.JsValue.isTruthy(uri),
+    enabled: JsValue.isTruthy(uri),
   })
 }
 
 type optOutProps = {
   list: listView,
-  onError: Bindings.JsPromise.reason => unit,
+  onError: JsPromise.reason => unit,
   onSuccess?: [#optOut | #undo] => unit,
 }
 
@@ -69,15 +69,15 @@ let observedOptOut = result =>
 let useReferenceListOptOutMutation = (props: optOutProps) => {
   let {list, onError} = props
   let onSuccess = props.onSuccess
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useOptimisticMutation({
+  ReactQuery.useOptimisticMutation({
     mutationFn: async (variables: optOutVariables) => {
       let reference = variables.referenceListOptOut
       let nextOptOut = ref(Nullable.undefined)
       switch reference {
-      | Nullable.Value(uri) if Bindings.JsValue.isTruthy(uri) =>
+      | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
         let _ = await pdsClient->RescriptAtproto.Client.delete(
           ReferenceListOptOutCache.recordSchema,
           {
@@ -99,13 +99,13 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
         5,
         1000.0,
         (value, error) => {
-          if Bindings.JsValue.isTruthy(error) {
+          if JsValue.isTruthy(error) {
             false
           } else {
             let observed = observedOptOut(value)
-            let observedState = Bindings.JsValue.isTruthy(reference)
-              ? !Bindings.JsValue.isTruthy(observed)
-              : Bindings.JsValue.isTruthy(observed)
+            let observedState = JsValue.isTruthy(reference)
+              ? !JsValue.isTruthy(observed)
+              : JsValue.isTruthy(observed)
             if observedState {
               nextOptOut := observed
             }
@@ -122,13 +122,13 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
     },
     onMutate: async (variables: optOutVariables) => {
       let queryKey = \"RQKEY"(RescriptAtproto.Graph.listUri(list))
-      await queryClient->Bindings.ReactQuery.cancelQueries({queryKey: queryKey})
-      let previous = queryClient->Bindings.ReactQuery.getQueryData(queryKey)
+      await queryClient->ReactQuery.cancelQueries({queryKey: queryKey})
+      let previous = queryClient->ReactQuery.getQueryData(queryKey)
       queryClient
-      ->Bindings.ReactQuery.updateQueryData(queryKey, current =>
+      ->ReactQuery.updateQueryData(queryKey, current =>
         ReferenceListOptOutCache.update(
           current,
-          Bindings.JsValue.isTruthy(variables.referenceListOptOut)
+          JsValue.isTruthy(variables.referenceListOptOut)
             ? Nullable.undefined
             : Nullable.make(
                 `at://${RescriptAtproto.Client.assertDid(
@@ -142,14 +142,12 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
     },
     onSuccess: (result: optOutResult, variables: optOutVariables) => {
       queryClient
-      ->Bindings.ReactQuery.updateQueryData(
-        \"RQKEY"(RescriptAtproto.Graph.listUri(list)),
-        current => ReferenceListOptOutCache.update(current, result.referenceListOptOut),
+      ->ReactQuery.updateQueryData(\"RQKEY"(RescriptAtproto.Graph.listUri(list)), current =>
+        ReferenceListOptOutCache.update(current, result.referenceListOptOut)
       )
       ->ignore
       switch onSuccess {
-      | Some(cb) =>
-        cb(Bindings.JsValue.isTruthy(variables.referenceListOptOut) ? #undo : #optOut)->ignore
+      | Some(cb) => cb(JsValue.isTruthy(variables.referenceListOptOut) ? #undo : #optOut)->ignore
       | None => ()
       }
     },
@@ -157,7 +155,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
       switch context {
       | Nullable.Value({previous: Nullable.Value(previous)}) =>
         queryClient
-        ->Bindings.ReactQuery.setQueryData(\"RQKEY"(RescriptAtproto.Graph.listUri(list)), previous)
+        ->ReactQuery.setQueryData(\"RQKEY"(RescriptAtproto.Graph.listUri(list)), previous)
         ->ignore
       | _ => ()
       }
@@ -165,7 +163,7 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
     },
     onSettled: data =>
       queryClient
-      ->Bindings.ReactQuery.invalidateWithRefetchType({
+      ->ReactQuery.invalidateWithRefetchType({
         queryKey: \"RQKEY"(RescriptAtproto.Graph.listUri(list)),
         refetchType: switch data {
         | Nullable.Value(result) if !result.didObserveRequestedState => #none
@@ -188,7 +186,7 @@ type listRecord = {
   purpose: string,
   mutable name: string,
   mutable description: string,
-  mutable descriptionFacets: option<array<Bindings.RichText.facet>>,
+  mutable descriptionFacets: option<array<RichText.facet>>,
   mutable avatar: Nullable.t<blobRef>,
   createdAt: string,
 }
@@ -200,7 +198,7 @@ type createParams = {
   purpose: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<Bindings.RichText.facet>>,
+  descriptionFacets: option<array<RichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 
@@ -215,7 +213,7 @@ let accountOrThrow = account =>
 let invalidateOwnedLists = (queryClient, currentAccount) => {
   MyListsQueries.invalidate(queryClient, None)
   queryClient
-  ->Bindings.ReactQuery.invalidateQueries({
+  ->ReactQuery.invalidateQueries({
     queryKey: ProfileListsQueries.\"RQKEY"(requiredAccountDid(currentAccount)),
   })
   ->ignore
@@ -223,10 +221,10 @@ let invalidateOwnedLists = (queryClient, currentAccount) => {
 
 let useListCreateMutation = () => {
   let {currentAccount} = ListQueryContext.useSession()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useSuccessMutation({
+  ReactQuery.useSuccessMutation({
     mutationFn: async (params: createParams) => {
       let _ = accountOrThrow(currentAccount)
       if (
@@ -269,7 +267,7 @@ type metadataParams = {
   uri: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<Bindings.RichText.facet>>,
+  descriptionFacets: option<array<RichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 
@@ -283,8 +281,8 @@ let useListMetadataMutation = () => {
   let {currentAccount} = ListQueryContext.useSession()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useSuccessMutation({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useSuccessMutation({
     mutationFn: async (params: metadataParams) => {
       let parsed = RescriptAtproto.AtUri.make(params.uri)
       let hostname = RescriptAtproto.AtUri.hostname(parsed)
@@ -327,10 +325,10 @@ let useListMetadataMutation = () => {
     onSuccess: (_, variables) => {
       invalidateOwnedLists(queryClient, currentAccount)
       queryClient
-      ->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY"(variables.uri)})
+      ->ReactQuery.invalidateQueries({queryKey: \"RQKEY"(variables.uri)})
       ->ignore
       queryClient
-      ->Bindings.ReactQuery.invalidateQueries({queryKey: [FeedQueries.\"FEED_INFO_RQKEY_ROOT"]})
+      ->ReactQuery.invalidateQueries({queryKey: [FeedQueries.\"FEED_INFO_RQKEY_ROOT"]})
       ->ignore
     },
   })
@@ -358,8 +356,8 @@ let useListDeleteMutation = () => {
   let {currentAccount} = ListQueryContext.useSession()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
-  Bindings.ReactQuery.useSuccessMutation({
+  let queryClient = ReactQuery.useQueryClient()
+  ReactQuery.useSuccessMutation({
     mutationFn: async ({uri}: uriProps) =>
       switch currentAccount {
       | Nullable.Value(account) =>
@@ -377,7 +375,7 @@ let useListDeleteMutation = () => {
               ->Array.map(record => RescriptAtproto.AtUri.uriStringToString(record.uri)),
             )
           cursor := res.cursor
-          if !Bindings.JsValue.isTruthy(cursor.contents) {
+          if !JsValue.isTruthy(cursor.contents) {
             break
           }
         }
@@ -399,7 +397,7 @@ let useListDeleteMutation = () => {
             {repo: account.did, writes},
           )
         }
-        await whenAppViewReady(appviewClient, uri, (value, _) => !Bindings.JsValue.isTruthy(value))
+        await whenAppViewReady(appviewClient, uri, (value, _) => !JsValue.isTruthy(value))
       | _ => ()
       },
     onSuccess: (_, _) => invalidateOwnedLists(queryClient, currentAccount),
@@ -409,37 +407,37 @@ let useListDeleteMutation = () => {
 type muteProps = {uri: string, mute: bool}
 
 let useListMuteMutation = () => {
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  Bindings.ReactQuery.useSuccessMutation({
+  ReactQuery.useSuccessMutation({
     mutationFn: async ({uri, mute}: muteProps) => {
       let _ = await appviewClient->RescriptAtproto.Client.call(
-        mute ? Bindings.GraphActions.muteActorList : Bindings.GraphActions.unmuteActorList,
+        mute ? GraphActions.muteActorList : GraphActions.unmuteActorList,
         {list: uri},
       )
       await whenAppViewReady(appviewClient, uri, (value, _) => {
         let muted = switch rawViewer(value) {
-        | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.muted)
+        | Nullable.Value(viewer) => JsValue.isTruthy(viewer.muted)
         | _ => false
         }
         muted == mute
       })
     },
     onSuccess: (_, {uri}) =>
-      queryClient->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)})->ignore,
+      queryClient->ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)})->ignore,
   })
 }
 
 type blockProps = {uri: string, block: bool}
 
 let useListBlockMutation = () => {
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  Bindings.ReactQuery.useSuccessMutation({
+  ReactQuery.useSuccessMutation({
     mutationFn: async ({uri, block}: blockProps) => {
       let _ = await pdsClient->RescriptAtproto.Client.call(
-        block ? Bindings.GraphActions.blockActorList : Bindings.GraphActions.unblockActorList,
+        block ? GraphActions.blockActorList : GraphActions.unblockActorList,
         {list: uri},
       )
       await whenAppViewReady(appviewClient, uri, (value, _) => {
@@ -447,10 +445,10 @@ let useListBlockMutation = () => {
         | Nullable.Value(viewer) => viewer.blocked
         | _ => Nullable.undefined
         }
-        block ? typeof(blocked) == #string : !Bindings.JsValue.isTruthy(blocked)
+        block ? typeof(blocked) == #string : !JsValue.isTruthy(blocked)
       })
     },
     onSuccess: (_, {uri}) =>
-      queryClient->Bindings.ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)})->ignore,
+      queryClient->ReactQuery.invalidateQueries({queryKey: \"RQKEY"(uri)})->ignore,
   })
 }

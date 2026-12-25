@@ -1,7 +1,7 @@
 @module("#/lib/hooks/useOTAUpdates")
-external splash: [#light | #dark] => Bindings.ExpoUpdates.reloadScreen = "splash"
+external splash: [#light | #dark] => ExpoUpdates.reloadScreen = "splash"
 
-@get external errorMessage: Bindings.JsPromise.reason => string = "message"
+@get external errorMessage: JsPromise.reason => string = "message"
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
 

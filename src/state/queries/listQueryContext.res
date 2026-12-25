@@ -9,7 +9,6 @@ external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 
 @module("#/state/preferences/moderation-opts")
-external useModerationOpts: unit => Nullable.t<Bindings.ProfileModeration.options> =
-  "useModerationOpts"
+external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "useModerationOpts"
 
 @get external accountHandle: account => string = "handle"
