@@ -8,3 +8,7 @@ type timeoutId
 
 @val external requestFrame: (float => unit) => float = "requestAnimationFrame"
 @val external clearOptionalTimeout: option<timeoutId> => unit = "clearTimeout"
+
+type intervalId
+@val external setInterval: (unit => unit, float) => intervalId = "setInterval"
+@val external clearInterval: intervalId => unit = "clearInterval"

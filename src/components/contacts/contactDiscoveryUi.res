@@ -19,11 +19,6 @@ module SkipScreen = {
   }
 }
 
-module VerifyNumber = {
-  @module("#/components/contacts/screens/VerifyNumber")
-  external make: React.component<SkipScreen.props> = "VerifyNumber"
-}
-
 module GetContacts = {
   type props = {
     state: ContactsFlowState.state,

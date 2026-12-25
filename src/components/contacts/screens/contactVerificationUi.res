@@ -27,3 +27,9 @@ module Content = {
 
   @module("#/components/Layout") external make: React.component<props> = "Content"
 }
+
+type verifyRequest = {code: string, phone: string}
+type verification = {token: string}
+
+@module("#/lexicons") @scope(("app", "bsky", "contact"))
+external verifyPhone: RescriptAtproto.Client.method<verifyRequest, verification> = "verifyPhone"
