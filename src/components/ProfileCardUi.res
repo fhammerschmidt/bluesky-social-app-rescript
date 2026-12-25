@@ -24,8 +24,8 @@ module UserAvatar = {
     @as("type") kind: [#labeler | #user],
     size: float,
     avatar: Nullable.t<string>,
-    moderation: Profile.ui,
-    noBorder: bool,
+    moderation?: Profile.ui,
+    noBorder?: bool,
   }
 
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
@@ -67,7 +67,7 @@ module Header = {
 }
 
 module Avatar = {
-  type props = {profile: Profile.view, moderationOpts: Profile.options}
+  type props = {profile: Profile.view, moderationOpts: Profile.options, size?: float}
   @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
 }
 
@@ -84,4 +84,9 @@ module Labels = {
 module Description = {
   type props = {profile: Profile.view}
   @module("#/components/ProfileCard") external make: React.component<props> = "Description"
+}
+
+module Handle = {
+  type props = {profile: Profile.view, textStyle?: Bindings.NativeStyle.t}
+  @module("#/components/ProfileCard") external make: React.component<props> = "Handle"
 }

@@ -30,3 +30,11 @@ type response = {data: array<contact>}
 
 @module("expo-contacts/legacy")
 external getContactsAsync: contactOptions => promise<response> = "getContactsAsync"
+
+@get external name: contact => Nullable.t<string> = "name"
+@get external firstNameLabel: contact => Nullable.t<string> = "firstName"
+@get external lastNameLabel: contact => Nullable.t<string> = "lastName"
+@get external isPrimary: phone => option<bool> = "isPrimary"
+type image
+@get external image: contact => Nullable.t<image> = "image"
+@get external imageUri: image => Nullable.t<string> = "uri"

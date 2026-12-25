@@ -42,7 +42,7 @@ module ErrorScreen = {
 module Button = {
   @unboxed type hitSlop = Pixels(float) | Insets(dict<unknown>)
 
-  type props = {
+  type props<'result> = {
     label: string,
     color: [#primary | #secondary | #negative_subtle | #secondary_inverted],
     size?: [#small | #large],
@@ -50,12 +50,12 @@ module Button = {
     style?: Style.t,
     hoverStyle?: Style.t,
     hitSlop?: hitSlop,
-    onPress: unit => unit,
+    onPress: unit => 'result,
     disabled?: bool,
     children: React.element,
   }
 
-  @module("#/components/Button") external make: React.component<props> = "Button"
+  @module("#/components/Button") external make: React.component<props<'result>> = "Button"
 }
 
 module Link = {
