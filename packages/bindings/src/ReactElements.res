@@ -22,13 +22,16 @@ external lazyModule: (unit => promise<React.dynamicallyImportedModule<'props>>) 
 module RenderChild: {
   type t<'props>
   let render: (t<'props>, 'props) => React.element
+  let isRenderer: t<'props> => bool
 } = {
   type t<'props>
   external asNode: t<'props> => React.element = "%identity"
   external asFunction: t<'props> => 'props => React.element = "%identity"
 
+  let isRenderer = child => typeof(child) == #function
+
   let render = (child, props) =>
-    if typeof(child) == #function {
+    if isRenderer(child) {
       asFunction(child)(props)
     } else {
       asNode(child)
@@ -53,3 +56,8 @@ module FalsyChild: {
   external asNode: unknown => React.element = "%identity"
   let make = value => !JsValue.isTruthy(value) ? asNode(value) : React.null
 }
+
+@module("react-keyed-flatten-children")
+external flattenChildren: option<React.element> => array<React.element> = "default"
+
+@get external key: React.element => unknown = "key"

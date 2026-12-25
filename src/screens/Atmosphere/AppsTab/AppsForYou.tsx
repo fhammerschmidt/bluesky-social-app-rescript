@@ -18,7 +18,7 @@ import {
 import {atoms as a} from '#/alf'
 import {AppListCard} from '#/components/atmosphere/apps/AppListCard'
 import {getAppMetric} from '#/components/atmosphere/apps/utils'
-import * as Gallery from '#/components/Gallery'
+import * as Gallery from '#/components/Gallery/GenericGallery'
 
 /** How many apps each list section shows. */
 const SECTION_SIZE = 5

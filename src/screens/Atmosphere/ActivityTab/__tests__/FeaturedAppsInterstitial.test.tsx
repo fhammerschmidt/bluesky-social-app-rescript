@@ -66,7 +66,7 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/components/atmosphere/apps/AppDialog', () => ({
   AppDialog: () => null,
 }))
-jest.mock('#/components/Gallery', () => {
+jest.mock('#/components/Gallery/GenericGallery', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

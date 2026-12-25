@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import {act, fireEvent, render, screen} from '@testing-library/react-native'
 
-import * as Gallery from '#/components/Gallery'
+import * as Gallery from '#/components/Gallery/GenericGallery'
 
 const mockEnv = {IS_WEB: false, IS_ANDROID: false}
 const mockA11y = {screenReaderEnabled: false, reduceMotionEnabled: true}
@@ -284,6 +284,27 @@ describe('Gallery.PageDots', () => {
       scrollBy(216)
       expectPosition(1)
       expect(onIndexChange.mock.calls).toEqual([[2, 0]])
+    },
+  )
+
+  it.each([undefined, null])(
+    'treats a nullish native scrollLeft getter as zero (%s)',
+    scrollLeft => {
+      mockEnv.IS_WEB = true
+      const getter = jest.fn(() => scrollLeft)
+      jest
+        .spyOn(ScrollView.prototype, 'getScrollableNode')
+        .mockReturnValueOnce({
+          get scrollLeft() {
+            return getter()
+          },
+        })
+      const onIndexChange = jest.fn()
+      threeCards({footer: dots, onIndexChange})
+      fireEvent.press(screen.getByRole('button', {name: 'Show item 3 of 3'}))
+      expect(scrollTo).toHaveBeenLastCalledWith({x: 316, animated: false})
+      expect(onIndexChange.mock.calls).toEqual([[2, 0]])
+      expect(getter).toHaveBeenCalledTimes(1)
     },
   )
 
@@ -1169,6 +1190,15 @@ describe('Gallery ref', () => {
     expect(ref.current).not.toBeNull()
     unmount()
     expect(ref.current).toBeNull()
+  })
+
+  it('preserves the imperative handle and callback identity after remeasurement', () => {
+    const ref = createRef<Gallery.GalleryRef>()
+    threeCards({ref})
+    const original = ref.current
+    layout('gallery', 300, 100)
+    expect(ref.current).toBe(original)
+    expect(ref.current?.scrollIntoView).toBe(original?.scrollIntoView)
   })
 
   it('supports callback refs', () => {

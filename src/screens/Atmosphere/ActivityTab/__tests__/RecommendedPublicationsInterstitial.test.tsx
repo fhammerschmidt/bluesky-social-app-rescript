@@ -38,7 +38,7 @@ jest.mock('#/components/Skeleton', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {Block: View, Col: View, Text: View, Row: View, Circle: View}
 })
-jest.mock('#/components/Gallery', () => ({
+jest.mock('#/components/Gallery/GenericGallery', () => ({
   Root: ({children}: {children: React.ReactNode}) => children,
   Item: ({children}: {children: (focusProps: object) => React.ReactNode}) =>
     children({}),

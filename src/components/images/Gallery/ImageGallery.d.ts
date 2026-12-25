@@ -5,7 +5,10 @@ import {type PostEmbedViewContext} from '#/components/Post/Embed/types'
 import {type app} from '#/lexicons'
 
 export {MAX_ASPECT_RATIO, MIN_ASPECT_RATIO} from './gallerySizing'
-export {Bleed as GalleryBleed, useGalleryBleed} from '#/components/Gallery'
+export {
+  Bleed as GalleryBleed,
+  useGalleryBleed,
+} from '#/components/Gallery/GenericGallery'
 
 interface GalleryProps {
   images: app.bsky.embed.images.ViewImage[]

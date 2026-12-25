@@ -21,7 +21,7 @@ import {
 import {getAppMetric} from '#/components/atmosphere/apps/utils'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
 import {type AtmosphereInterstitial} from '#/components/atmosphere/metrics/types'
-import * as Gallery from '#/components/Gallery'
+import * as Gallery from '#/components/Gallery/GenericGallery'
 import {Window_Stroke2_Corner2_Rounded as AppsIcon} from '#/components/icons/SvgIconWindow'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import * as Skeleton from '#/components/Skeleton'

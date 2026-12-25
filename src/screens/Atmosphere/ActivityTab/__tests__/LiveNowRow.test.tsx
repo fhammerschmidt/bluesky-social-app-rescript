@@ -71,7 +71,7 @@ jest.mock('#/components/Link', () => {
     InlineLinkText: Text,
   }
 })
-jest.mock('#/components/Gallery', () => ({
+jest.mock('#/components/Gallery/GenericGallery', () => ({
   Bleed: ({children}: {children: React.ReactNode}) => children,
   Root: ({children}: {children: React.ReactNode}) => children,
   Item: ({children}: {children: (props: object) => React.ReactNode}) =>

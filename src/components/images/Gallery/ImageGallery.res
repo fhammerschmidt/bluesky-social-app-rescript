@@ -44,21 +44,21 @@ module Root = {
     children: array<React.element>,
   }
 
-  @module("#/components/Gallery") external make: React.component<props> = "Root"
+  @module("#/components/Gallery/GenericGallery") external make: React.component<props> = "Root"
 }
 
 module Item = {
   type props = {label: string, children: focusProps => React.element}
-  @module("#/components/Gallery") external make: React.component<props> = "Item"
+  @module("#/components/Gallery/GenericGallery") external make: React.component<props> = "Item"
 }
 
 type bleedProps = {children: React.element}
-@module("#/components/Gallery") external bleed: React.component<bleedProps> = "Bleed"
+@module("#/components/Gallery/GenericGallery") external bleed: React.component<bleedProps> = "Bleed"
 let \"GalleryBleed" = bleed
 type bleedContext = {bleedRef: React.ref<Null.t<Bindings.NativeView.node>>}
 type useGalleryBleedFn = unit => bleedContext
 
-@module("#/components/Gallery")
+@module("#/components/Gallery/GenericGallery")
 external primitiveUseGalleryBleed: useGalleryBleedFn = "useGalleryBleed"
 
 let useGalleryBleed = primitiveUseGalleryBleed

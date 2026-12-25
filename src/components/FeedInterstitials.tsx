@@ -23,7 +23,7 @@ import {
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import * as FeedCard from '#/components/FeedCard'
-import * as Gallery from '#/components/Gallery'
+import * as Gallery from '#/components/Gallery/GenericGallery'
 import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/icons/SvgIconArrow'
 import {Hashtag_Stroke2_Corner0_Rounded as Hashtag} from '#/components/icons/SvgIconHashtag'
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/SvgIconTimes'

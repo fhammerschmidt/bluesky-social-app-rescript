@@ -311,3 +311,79 @@ module PageDots = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+@send
+external measureLayoutWithFailure: (node, node, layoutMeasurement, unit => unit) => unit =
+  "measureLayout"
+
+module GalleryContent = {
+  type props = {
+    ref: React.ref<Nullable.t<node>>,
+    testID: option<string>,
+    style: NativeStyle.t,
+    onLayout: E.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module GalleryScroll = {
+  type props = {
+    ref: React.ref<Nullable.t<BrowserNavigation.scrollHandle>>,
+    role: [#group],
+    @as("aria-roledescription") ariaRoleDescription: string,
+    @as("aria-label") ariaLabel: string,
+    horizontal: bool,
+    pagingEnabled: bool,
+    overScrollMode: [#auto],
+    snapToOffsets: option<array<float>>,
+    snapToEnd: bool,
+    decelerationRate: option<[#fast]>,
+    showsHorizontalScrollIndicator: bool,
+    directionalLockEnabled: bool,
+    nestedScrollEnabled: bool,
+    alwaysBounceVertical: bool,
+    scrollEventThrottle: float,
+    onScroll: E.scrollEvent => unit,
+    onScrollBeginDrag: unit => unit,
+    onScrollEndDrag: E.scrollEvent => unit,
+    onMomentumScrollBegin: unit => unit,
+    onMomentumScrollEnd: E.scrollEvent => unit,
+    style: NativeStyle.t,
+    contentContainerStyle: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}
+
+module GallerySlide = {
+  type props = {
+    testID: option<string>,
+    collapsable: bool,
+    role: [#group],
+    @as("aria-roledescription") ariaRoleDescription: string,
+    @as("aria-label") ariaLabel: option<string>,
+    style: NativeStyle.t,
+    onLayout: E.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+
+  type focusProps = {
+    ...props,
+    ref: ReactRef.callback<unknown>,
+    tabIndex: option<int>,
+  }
+
+  @module("react-native") external focusable: React.component<focusProps> = "View"
+
+  type webFocusProps = {
+    ...focusProps,
+    onFocus: unit => unit,
+  }
+
+  @module("react-native") external webFocusable: React.component<webFocusProps> = "View"
+}

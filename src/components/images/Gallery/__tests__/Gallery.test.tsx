@@ -4,7 +4,7 @@ import {act, fireEvent, render, screen} from '@testing-library/react-native'
 import {
   Bleed,
   useGalleryBleed as usePrimitiveGalleryBleed,
-} from '#/components/Gallery'
+} from '#/components/Gallery/GenericGallery'
 import {
   Gallery,
   GalleryBleed,
@@ -123,7 +123,7 @@ jest.mock(
   '#/components/images/Gallery/maybeApplyGalleryOffsetStyles',
   () => ({}),
 )
-jest.mock('#/components/Gallery', () => {
+jest.mock('#/components/Gallery/GenericGallery', () => {
   const {createElement, useImperativeHandle} =
     require('react') as typeof import('react')
   const {View} = require('react-native') as typeof import('react-native')
