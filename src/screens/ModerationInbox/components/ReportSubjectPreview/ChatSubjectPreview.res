@@ -1,6 +1,5 @@
 module Lingui = Bindings.Lingui
 type props = {report: BskyRecordSnapshot.report}
-@get external convoId: InboxModerationTypes.subject => string = "convoId"
 
 let \"ChatSubjectPreview" = React.component(({report}: props) => {
   let {translate: l} = Lingui.useLingui()
@@ -8,7 +7,7 @@ let \"ChatSubjectPreview" = React.component(({report}: props) => {
   let conversation =
     InboxModerationTypes.hasConvo(report.subject) &&
     typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(report.subject), "convoId")) == #string
-      ? Some(convoId(report.subject))
+      ? Some(InboxModerationTypes.convoId(report.subject))
       : None
   let to = switch conversation {
   | Some(conversation) if Bindings.JsValue.isTruthy(conversation) =>

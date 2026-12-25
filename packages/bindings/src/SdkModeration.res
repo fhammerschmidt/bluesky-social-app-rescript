@@ -69,3 +69,12 @@ external makeDecision: unit => Profile.decision = "ModerationDecision"
 @send external setDid: (Profile.decision, string) => unit = "setDid"
 @send external setIsMe: (Profile.decision, bool) => unit = "setIsMe"
 @send external addLabel: (Profile.decision, [#content], label, Profile.options) => unit = "addLabel"
+
+type statusView = {
+  uri: option<string>,
+  cid: option<string>,
+  isDisabled: option<bool>,
+  labels: Nullable.t<array<label>>,
+}
+
+@get external profileStatus: Profile.view => Nullable.t<statusView> = "status"

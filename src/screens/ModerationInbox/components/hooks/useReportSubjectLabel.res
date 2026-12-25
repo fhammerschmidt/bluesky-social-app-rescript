@@ -1,24 +1,15 @@
 module AtUri = RescriptAtproto.AtUri
 module Profile = Bindings.ProfileModeration
 module Lingui = Bindings.Lingui
-@get external subjectDid: InboxModerationTypes.subject => string = "did"
 
 let useReportSubjectLabel = subject => {
   let {i18n} = Lingui.useLingui()
   let moderationOpts = PostUi.useModerationOpts()
-  let uri = if (
-    InboxModerationTypes.hasUri(subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "uri")) == #string &&
-    AtUri.isUriString(InboxModerationTypes.uri(subject), {strict: false})
-  ) {
-    Some(AtUri.make(InboxModerationTypes.uri(subject)))
-  } else {
-    None
-  }
+  let uri = InboxModerationTypes.parsedUri(subject)
   let subjectDid =
     InboxModerationTypes.hasDid(subject) &&
     typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "did")) == #string
-      ? Some(subjectDid(subject))
+      ? Some(InboxModerationTypes.did(subject))
       : None
   let collection = uri->Option.map(AtUri.collection)
   let isStarterPack = collection === Some("app.bsky.graph.starterpack")

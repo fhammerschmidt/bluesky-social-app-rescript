@@ -2,12 +2,26 @@
 type subject
 @get external uri: subject => string = "uri"
 @get external cid: subject => string = "cid"
+@get external optionalCid: subject => option<string> = "cid"
+@get external did: subject => string = "did"
+@get external convoId: subject => string = "convoId"
 let hasCid = (subject: subject) => Bindings.JsObject.hasProperty(subject, "cid")
 let matchesCid = (subject, expected) => hasCid(subject) && cid(subject) == expected
 let hasDid = (subject: subject) => Bindings.JsObject.hasProperty(subject, "did")
 let hasUri = (subject: subject) => Bindings.JsObject.hasProperty(subject, "uri")
 let hasConvo = (subject: subject) => Bindings.JsObject.hasProperty(subject, "convoId")
 let hasMessage = (subject: subject) => Bindings.JsObject.hasProperty(subject, "messageId")
+
+let parsedUri = subject =>
+  if (
+    hasUri(subject) &&
+    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "uri")) == #string &&
+    RescriptAtproto.AtUri.isUriString(uri(subject), {strict: false})
+  ) {
+    Some(RescriptAtproto.AtUri.make(uri(subject)))
+  } else {
+    None
+  }
 
 type action = {
   id: float,
