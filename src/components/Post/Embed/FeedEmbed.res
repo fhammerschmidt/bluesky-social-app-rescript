@@ -26,7 +26,7 @@ let \"FeedEmbed" = React.component(({embed}: props) => {
             <FeedCard.CardAvatar src={view->FeedView.avatar} size=48.0 />
             <FeedCard.Byline
               title={view->FeedView.displayName}
-              creator={Nullable.make(Profile.feedCreatorProfile(view))}
+              creator={Profile.feedCreatorProfile(view)}
               uri={view->FeedView.uri}
             />
           </FeedCard.CardHeader>

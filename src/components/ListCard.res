@@ -64,12 +64,18 @@ module HiderOuter = {
 
 type titleProps = {
   title: string,
-  creator: Nullable.t<Profile.view>,
+  creator?: Profile.view,
   purpose?: string,
-  modUi: Nullable.t<Profile.ui>,
+  modUi?: Profile.ui,
 }
 
-let \"TitleAndByline" = React.component(({title, creator, ?purpose, modUi}: titleProps) => {
+@get external bylineCreator: titleProps => Nullable.t<Profile.view> = "creator"
+@get external bylineModeration: titleProps => Nullable.t<Profile.ui> = "modUi"
+
+let \"TitleAndByline" = React.component((props: titleProps) => {
+  let {title, ?purpose} = props
+  let creator = bylineCreator(props)
+  let modUi = bylineModeration(props)
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let {currentAccount} = StarterPackCardUi.useSession()
@@ -163,11 +169,11 @@ let \"Default" = React.component((props: props) => {
             <FeedCard.CardAvatar src={view->Graph.listAvatar} />
             <Byline
               title={view->Graph.listName}
-              creator={Nullable.make(Profile.listCreatorProfile(view))}
+              creator={Profile.listCreatorProfile(view)}
               purpose={view->Graph.listPurpose}
-              modUi={switch moderation {
-              | Nullable.Value(decision) => Nullable.make(decision->Profile.ui("contentView"))
-              | _ => Nullable.undefined
+              modUi=?{switch moderation {
+              | Nullable.Value(decision) => Some(decision->Profile.ui("contentView"))
+              | _ => None
               }}
             />
             {showPinButton->Option.getOr(false) && view->Graph.listPurpose == curateList

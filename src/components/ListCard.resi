@@ -12,12 +12,17 @@ let createProfileListHref: hrefProps => string
 
 type titleProps = {
   title: string,
-  creator: Nullable.t<Bindings.ProfileModeration.view>,
+  creator?: Bindings.ProfileModeration.view,
   purpose?: string,
-  modUi: Nullable.t<Bindings.ProfileModeration.ui>,
+  modUi?: Bindings.ProfileModeration.ui,
 }
 
 let \"TitleAndByline": React.component<titleProps>
+
+module Byline: {
+  let make: React.component<titleProps>
+}
+
 let \"Avatar": React.component<FeedCard.avatarProps>
 let \"AvatarPlaceholder": React.component<FeedCard.avatarPlaceholderProps>
 let \"Description": React.component<dict<unknown>>

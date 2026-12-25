@@ -100,9 +100,13 @@ let \"AvatarPlaceholder" = React.component(({?size}: avatarPlaceholderProps) => 
   />
 })
 
-type titleProps = {title: string, creator: Nullable.t<Profile.view>, uri?: string}
+type titleProps = {title: string, creator?: Profile.view, uri?: string}
 
-let \"TitleAndByline" = React.component(({title, creator, ?uri}: titleProps) => {
+@get external creatorValue: titleProps => Nullable.t<Profile.view> = "creator"
+
+let \"TitleAndByline" = React.component((props: titleProps) => {
+  let {title, ?uri} = props
+  let creator = creatorValue(props)
   let t = RescriptUi.useTheme()
   let activeLiveEvents = LiveEventContext.useActiveLiveEventFeedUris()
   let liveColor = React.useMemo1(() =>
@@ -489,7 +493,7 @@ let \"Default" = React.component((props: props) => {
             <CardAvatar src={view->FeedView.avatar} />
             <Byline
               title={view->FeedView.displayName}
-              creator={Nullable.make(Profile.feedCreatorProfile(view))}
+              creator={Profile.feedCreatorProfile(view)}
               uri={view->FeedView.uri}
             />
             {React.jsx(

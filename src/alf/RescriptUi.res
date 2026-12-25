@@ -527,3 +527,8 @@ module LayoutCenter = {
 @get external contrast0: palette => string = "contrast_0"
 
 @module("#/alf") @scope("atoms") external mtXl: Style.t = "mt_xl"
+
+module LegacyText = {
+  type props = {@as("type") kind?: [#lg], style: Style.t, children: React.element}
+  @module("#/view/com/util/text/Text") external make: React.component<props> = "Text"
+}

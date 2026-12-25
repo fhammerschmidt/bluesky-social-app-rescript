@@ -12,10 +12,8 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {s} from '#/lib/styles'
 import {
-  type SavedFeedItem,
   useGetPopularFeedsQuery,
   useSavedFeeds,
   useSearchPopularFeedsMutation,
@@ -33,17 +31,17 @@ import {Divider} from '#/components/Divider'
 import * as FeedCard from '#/components/FeedCard'
 import {FeedCardListSkeleton} from '#/components/FeedCardSkeleton'
 import {SearchInput} from '#/components/forms/SearchInput'
-import {IconCircle} from '#/components/IconCircle'
-import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRight} from '#/components/icons/SvgIconChevron'
 import {EditBig_Stroke2_Corner2_Rounded as EditBigIcon} from '#/components/icons/SvgIconEditBig'
-import {FilterTimeline_Stroke2_Corner0_Rounded as FilterTimeline} from '#/components/icons/SvgIconFilterTimeline'
-import {ListMagnifyingGlass_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconListMagnifyingGlass'
-import {ListSparkle_Stroke2_Corner0_Rounded} from '#/components/icons/SvgIconListSparkle'
 import {SettingsGear2_Stroke2_Corner0_Rounded as Gear} from '#/components/icons/SvgIconSettingsGear2'
 import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
-import * as ListCard from '#/components/ListCard'
-import {IS_NATIVE, IS_WEB} from '#/env'
+import {IS_NATIVE} from '#/env'
+import {
+  FeedOrFollowing,
+  FeedsAboutHeader,
+  FeedsSavedHeader,
+  SavedFeedPlaceholder,
+} from './Feeds/feedsListRows'
 import {
   build as buildFeedListSlices,
   type FlatlistSlice,
@@ -348,192 +346,6 @@ export function FeedsScreen(_props: Props) {
         />
       )}
     </Layout.Screen>
-  )
-}
-
-function FeedOrFollowing({savedFeed}: {savedFeed: SavedFeedItem}) {
-  return savedFeed.type === 'timeline' ? (
-    <FollowingFeed />
-  ) : (
-    <SavedFeed savedFeed={savedFeed} />
-  )
-}
-
-function FollowingFeed() {
-  const t = useTheme()
-  const {_} = useLingui()
-  return (
-    <View
-      style={[
-        a.flex_1,
-        a.px_lg,
-        a.py_md,
-        a.border_b,
-        t.atoms.border_contrast_low,
-      ]}>
-      <FeedCard.Header>
-        <View
-          style={[
-            a.align_center,
-            a.justify_center,
-            {
-              width: 28,
-              height: 28,
-              borderRadius: 3,
-              backgroundColor: t.palette.primary_500,
-            },
-          ]}>
-          <FilterTimeline
-            style={[
-              {
-                width: 18,
-                height: 18,
-              },
-            ]}
-            fill={t.palette.white}
-          />
-        </View>
-        <FeedCard.TitleAndByline
-          title={_(msg({message: 'Following', context: 'feed-name'}))}
-        />
-      </FeedCard.Header>
-    </View>
-  )
-}
-
-function SavedFeed({
-  savedFeed,
-}: {
-  savedFeed: SavedFeedItem & {type: 'feed' | 'list'}
-}) {
-  const t = useTheme()
-  const {i18n} = useLingui()
-
-  const commonStyle = [
-    a.w_full,
-    a.flex_1,
-    a.px_lg,
-    a.py_md,
-    a.border_b,
-    t.atoms.border_contrast_low,
-  ]
-
-  return savedFeed.type === 'feed' ? (
-    <FeedCard.Link
-      testID={`saved-feed-${savedFeed.view.displayName}`}
-      {...savedFeed}>
-      {({hovered, pressed}) => (
-        <View
-          style={[commonStyle, (hovered || pressed) && t.atoms.bg_contrast_25]}>
-          <FeedCard.Header>
-            <FeedCard.Avatar src={savedFeed.view.avatar} size={28} />
-            <FeedCard.TitleAndByline
-              title={getLocalizedFeedName(savedFeed.view, i18n)}
-            />
-
-            <ChevronRight size="sm" fill={t.atoms.text_contrast_low.color} />
-          </FeedCard.Header>
-        </View>
-      )}
-    </FeedCard.Link>
-  ) : (
-    <ListCard.Link testID={`saved-feed-${savedFeed.view.name}`} {...savedFeed}>
-      {({hovered, pressed}) => (
-        <View
-          style={[commonStyle, (hovered || pressed) && t.atoms.bg_contrast_25]}>
-          <ListCard.Header>
-            <ListCard.Avatar src={savedFeed.view.avatar} size={28} />
-            <ListCard.TitleAndByline title={savedFeed.view.name} />
-
-            <ChevronRight size="sm" fill={t.atoms.text_contrast_low.color} />
-          </ListCard.Header>
-        </View>
-      )}
-    </ListCard.Link>
-  )
-}
-
-function SavedFeedPlaceholder() {
-  const t = useTheme()
-  return (
-    <View
-      style={[
-        a.flex_1,
-        a.px_lg,
-        a.py_md,
-        a.border_b,
-        t.atoms.border_contrast_low,
-      ]}>
-      <FeedCard.Header>
-        <FeedCard.AvatarPlaceholder size={28} />
-        <FeedCard.TitleAndBylinePlaceholder />
-      </FeedCard.Header>
-    </View>
-  )
-}
-
-function FeedsSavedHeader() {
-  const t = useTheme()
-
-  return (
-    <View
-      style={
-        IS_WEB
-          ? [
-              a.flex_row,
-              a.px_md,
-              a.py_lg,
-              a.gap_md,
-              a.border_b,
-              t.atoms.border_contrast_low,
-            ]
-          : [
-              {flexDirection: 'row-reverse'},
-              a.p_lg,
-              a.gap_md,
-              a.border_b,
-              t.atoms.border_contrast_low,
-            ]
-      }>
-      <IconCircle icon={ListSparkle_Stroke2_Corner0_Rounded} size="lg" />
-      <View style={[a.flex_1, a.gap_xs]}>
-        <Text style={[a.flex_1, a.text_2xl, a.font_bold, t.atoms.text]}>
-          <Trans>My Feeds</Trans>
-        </Text>
-        <Text style={[t.atoms.text_contrast_high]}>
-          <Trans>All the feeds you've saved, right in one place.</Trans>
-        </Text>
-      </View>
-    </View>
-  )
-}
-
-function FeedsAboutHeader() {
-  const t = useTheme()
-
-  return (
-    <View
-      style={
-        IS_WEB
-          ? [a.flex_row, a.px_md, a.pt_lg, a.pb_lg, a.gap_md]
-          : [{flexDirection: 'row-reverse'}, a.p_lg, a.gap_md]
-      }>
-      <IconCircle
-        icon={ListMagnifyingGlass_Stroke2_Corner0_Rounded}
-        size="lg"
-      />
-      <View style={[a.flex_1, a.gap_sm]}>
-        <Text style={[a.flex_1, a.text_2xl, a.font_bold, t.atoms.text]}>
-          <Trans>Discover New Feeds</Trans>
-        </Text>
-        <Text style={[t.atoms.text_contrast_high]}>
-          <Trans>
-            Choose your own timeline! Feeds built by the community help you find
-            content you love.
-          </Trans>
-        </Text>
-      </View>
-    </View>
   )
 }
 
