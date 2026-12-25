@@ -485,3 +485,30 @@ type keyedActionMutationResult<'error> = {
 @module("@tanstack/react-query")
 external useKeyedActionMutation: keyedActionOptions<'result> => keyedActionMutationResult<'error> =
   "useMutation"
+
+type actionSuccessErrorOptions<'result> = {
+  mutationFn: unit => promise<'result>,
+  onSuccess: 'result => unit,
+  onError: JsPromise.reason => unit,
+}
+
+type actionSuccessResult = {mutate: unit => unit, isPending: bool, isSuccess: bool}
+
+@module("@tanstack/react-query")
+external useActionWithSuccessAndError: actionSuccessErrorOptions<'result> => actionSuccessResult =
+  "useMutation"
+
+type optimisticErrorOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onMutate: 'variables => promise<unit>,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useOptimisticErrorMutation: optimisticErrorOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+@get @return(nullable)
+external optionalInfinitePages: infiniteData<'page> => option<array<'page>> = "pages"

@@ -570,20 +570,6 @@
       "count": 1
     }
   },
-  "src/screens/Settings/FindContactsSettings.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-floating-promises": {
-      "count": 3
-    },
-    "typescript/no-misused-promises": {
-      "count": 1
-    },
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/screens/Signup/StepInfo/Policies.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
