@@ -1,9 +1,7 @@
 module Style = Bindings.NativeStyle
 module Lingui = Bindings.Lingui
-module U = RescriptUi
-module Ui = ChangeHandleUi
 module Animation = Bindings.Reanimated
-module Q = Bindings.ReactQuery
+module Query = Bindings.ReactQuery
 type props = {control: BadgeUi.dialogControl}
 
 @module("./DidMismatchErrorNative") @instanceOf("DidMismatchError")
@@ -29,10 +27,13 @@ type verifyReason =
   | @as(undefined) Undefined
 
 let useChangeHandle = (refreshSession, control, account: option<BadgeUi.account>, queryClient) =>
-  Ui.useUpdateHandleMutation({
+  ChangeHandleUi.useUpdateHandleMutation({
     onSuccess: _ => {
       account->Option.forEach(account =>
-        Q.invalidateQueries(queryClient, {queryKey: Ui.profileKey(account.did)})->ignore
+        Query.invalidateQueries(
+          queryClient,
+          {queryKey: ChangeHandleUi.profileKey(account.did)},
+        )->ignore
       )
       refreshSession()->Bindings.JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
     },
@@ -43,16 +44,16 @@ module SuccessMessage = {
 
   let make = React.component(({text}: props) => {
     let {gtMobile} = VerificationUi.useBreakpoints()
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     <Bindings.NativeView
       style={Style.Array([
-        U.flex1,
-        U.gapMd,
-        U.flexRow,
-        U.justifyCenter,
-        U.alignCenter,
-        gtMobile ? U.pxMd : U.pxSm,
-        U.pyXs,
+        RescriptUi.flex1,
+        RescriptUi.gapMd,
+        RescriptUi.flexRow,
+        RescriptUi.justifyCenter,
+        RescriptUi.alignCenter,
+        gtMobile ? RescriptUi.pxMd : RescriptUi.pxSm,
+        RescriptUi.pyXs,
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
@@ -61,17 +62,19 @@ module SuccessMessage = {
           Style.Object(
             dict{"height": Bindings.JsValue.toUnknown(20), "width": Bindings.JsValue.toUnknown(20)},
           ),
-          U.roundedFull,
-          U.alignCenter,
-          U.justifyCenter,
+          RescriptUi.roundedFull,
+          RescriptUi.alignCenter,
+          RescriptUi.justifyCenter,
           Style.Object(
-            dict{"backgroundColor": Bindings.JsValue.toUnknown(U.positive500(t.palette))},
+            dict{"backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.positive500(t.palette))},
           ),
         ])}
       >
-        <Ui.Check fill={U.white(t.palette)} size=#xs />
+        <ChangeHandleUi.Check fill={RescriptUi.white(t.palette)} size=#xs />
       </Bindings.NativeView>
-      <U.Text style={Style.Array([U.textMd])}>{React.string(text)}</U.Text>
+      <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
+        {React.string(text)}
+      </RescriptUi.Text>
     </Bindings.NativeView>
   })
 }
@@ -101,12 +104,12 @@ module ChangeHandleError = {
       }
     | _ => fallback
     }
-    <Ui.Admonition kind=#error>{React.string(message)}</Ui.Admonition>
+    <ChangeHandleUi.Admonition kind=#error>{React.string(message)}</ChangeHandleUi.Admonition>
   })
 }
 
 module ProvidedHandlePage = {
-  type props = {serviceInfo: Ui.serviceInfo, goToOwnHandle: unit => unit}
+  type props = {serviceInfo: ChangeHandleUi.serviceInfo, goToOwnHandle: unit => unit}
 
   let make = React.component(({serviceInfo, goToOwnHandle}: props) => {
     let {translate: l} = Lingui.useLingui()
@@ -114,8 +117,8 @@ module ProvidedHandlePage = {
     let {refreshSession} = AccountSecurityUi.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
     let account = BadgeUi.useSession()->BadgeUi.currentAccount
-    let queryClient = Q.useQueryClient()
-    let profile = Ui.useCurrentAccountProfile()
+    let queryClient = Query.useQueryClient()
+    let profile = ChangeHandleUi.useCurrentAccountProfile()
     let verification = VerificationState.useSimpleVerificationState({profile: ?profile})
     let {mutate: changeHandle, isPending, error, isSuccess} = useChangeHandle(
       refreshSession,
@@ -131,7 +134,7 @@ module ProvidedHandlePage = {
     let isInvalid =
       !validation.handleChars || !validation.hyphenStartOrEnd || !validation.totalLength
     <Animation.LayoutConfig skipEntering=true>
-      <Bindings.NativeView style={Style.Array([U.flex1, U.gapMd])}>
+      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd])}>
         {isSuccess
           ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
               <SuccessMessage text={l(Lingui.msgTag`Handle changed!`)} />
@@ -143,31 +146,31 @@ module ProvidedHandlePage = {
             </Animation.View>
           : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(error))}
         <Animation.LayoutTransitionView
-          layout={U.nativeAnimation(Animation.linearTransition)}
-          style={Style.Array([U.flex1, U.gapMd])}
+          layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
+          style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd])}
         >
           {verification.isVerified && verification.role == #default
-            ? <Ui.Admonition kind=#error>
+            ? <ChangeHandleUi.Admonition kind=#error>
                 {Lingui.transWithComponents(
                   Lingui.msg({
                     message: "You are verified. You will lose your verification status if you change your handle. <0>Learn more.</0>",
                   }),
                   dict{
-                    "0": <Ui.InlineLinkText
+                    "0": <ChangeHandleUi.InlineLinkText
                       label={l(
                         Lingui.msg({message: "Learn more", context: "english-only-resource"}),
                       )}
-                      to=Ui.verificationAnnouncement
+                      to=ChangeHandleUi.verificationAnnouncement
                     />,
                   },
                 )}
-              </Ui.Admonition>
+              </ChangeHandleUi.Admonition>
             : Bindings.ReactElements.falseNode}
           <Bindings.NativeView>
             <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`New handle`)}</TextFieldUi.LabelText>
             <TextFieldUi.Root isInvalid>
               <TextFieldUi.Icon icon=SvgIconAt.\"At_Stroke2_Corner0_Rounded" />
-              <Ui.Input
+              <ChangeHandleUi.Input
                 editable={!isPending}
                 value=subdomain
                 onChangeText={text => setSubdomain(text)}
@@ -186,15 +189,19 @@ module ProvidedHandlePage = {
               </TextFieldUi.SuffixText>
             </TextFieldUi.Root>
           </Bindings.NativeView>
-          <U.Text>
+          <RescriptUi.Text>
             {Lingui.transWithComponents(
               Lingui.msgTag`Your full handle will be <0>@${Lingui.Text(
                 Handles.createFullHandle(subdomain, host),
               )}</0>`,
-              dict{"0": <Ui.TextPlaceholder style={Style.Array([U.fontSemiBold])} />},
+              dict{
+                "0": <ChangeHandleUi.TextPlaceholder
+                  style={Style.Array([RescriptUi.fontSemiBold])}
+                />,
+              },
             )}
-          </U.Text>
-          <Ui.Button
+          </RescriptUi.Text>
+          <ChangeHandleUi.Button
             label={l(Lingui.msgTag`Save new handle`)}
             variant=#solid
             size=#large
@@ -206,34 +213,38 @@ module ProvidedHandlePage = {
               }}
           >
             {isPending
-              ? <Ui.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-              : <Ui.ButtonText>{Lingui.trans(Lingui.msgTag`Save`)}</Ui.ButtonText>}
-          </Ui.Button>
-          <U.Text style={Style.Array([U.leadingSnug])}>
+              ? <ChangeHandleUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
+              : <ChangeHandleUi.ButtonText>
+                  {Lingui.trans(Lingui.msgTag`Save`)}
+                </ChangeHandleUi.ButtonText>}
+          </ChangeHandleUi.Button>
+          <RescriptUi.Text style={Style.Array([RescriptUi.leadingSnug])}>
             {Lingui.transWithComponents(
               Lingui.msgTag`If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>`,
               dict{
-                "0": <Ui.InlineLinkText
+                "0": <ChangeHandleUi.InlineLinkText
                   label={l(Lingui.msg({message: "Learn more", context: "english-only-resource"}))}
                   to="https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial"
-                  style={Style.Array([U.fontSemiBold])}
+                  style={Style.Array([RescriptUi.fontSemiBold])}
                   disableMismatchWarning=true
                 />,
               },
             )}
-          </U.Text>
-          <Ui.Button
+          </RescriptUi.Text>
+          <ChangeHandleUi.Button
             label={l(Lingui.msgTag`I have my own domain`)}
             variant=#outline
             color=#primary
             size=#large
             onPress=goToOwnHandle
           >
-            <Ui.ButtonText>{Lingui.trans(Lingui.msgTag`I have my own domain`)}</Ui.ButtonText>
-            <Ui.ButtonIcon
+            <ChangeHandleUi.ButtonText>
+              {Lingui.trans(Lingui.msgTag`I have my own domain`)}
+            </ChangeHandleUi.ButtonText>
+            <ChangeHandleUi.ButtonIcon
               icon=SvgIconArrow.\"ArrowRight_Stroke2_Corner0_Rounded" position=#right
             />
-          </Ui.Button>
+          </ChangeHandleUi.Button>
         </Animation.LayoutTransitionView>
       </Bindings.NativeView>
     </Animation.LayoutConfig>
@@ -245,22 +256,22 @@ module OwnHandlePage = {
 
   let make = React.component(({goToServiceHandle}: props) => {
     let {translate: l} = Lingui.useLingui()
-    let t = U.useTheme()
+    let t = RescriptUi.useTheme()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
     let currentDid = currentAccount->Option.map(account => account.did)
     let (dnsPanel, setDNSPanel) = Bindings.ReactState.useBoolState(true)
     let (domain, setDomain) = Bindings.ReactState.useStringState("")
     let {refreshSession} = AccountSecurityUi.useSessionApi()
     let control = ComposerSettingsUi.useDialogContext()
-    let fetchDid = Ui.useFetchDid()
-    let queryClient = Q.useQueryClient()
+    let fetchDid = ChangeHandleUi.useFetchDid()
+    let queryClient = Query.useQueryClient()
     let {mutate: changeHandle, isPending, error, isSuccess} = useChangeHandle(
       refreshSession,
       control,
       currentAccount,
       queryClient,
     )
-    let verification: Q.keyedActionMutationResult<verifyReason> = Q.useKeyedActionMutation({
+    let verification: Query.keyedActionMutationResult<verifyReason> = Query.useKeyedActionMutation({
       mutationKey: ["verify-handle", domain],
       mutationFn: async () => {
         let did = await fetchDid(domain)
@@ -279,12 +290,12 @@ module OwnHandlePage = {
     } = verification
     let cardStyle = () => Style.Array([
       Style.Object(t.atoms.bg_contrast_25),
-      U.roundedSm,
-      U.pMd,
-      U.border,
+      RescriptUi.roundedSm,
+      RescriptUi.pMd,
+      RescriptUi.border,
       Style.Object(t.atoms.border_contrast_low),
     ])
-    <Bindings.NativeView style={Style.Array([U.flex1, U.gapLg])}>
+    <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapLg])}>
       {isSuccess
         ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
             <SuccessMessage text={l(Lingui.msgTag`Handle changed!`)} />
@@ -297,7 +308,7 @@ module OwnHandlePage = {
         : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(error))}
       {Bindings.JsValue.isTruthy(verifyError)
         ? <Animation.View entering=Animation.fadeIn exiting=Animation.fadeOut>
-            <Ui.Admonition kind=#error>
+            <ChangeHandleUi.Admonition kind=#error>
               {switch verifyError {
               | Mismatch(err) =>
                 Lingui.trans(
@@ -307,12 +318,12 @@ module OwnHandlePage = {
                 )
               | _ => Lingui.trans(Lingui.msgTag`Failed to verify handle. Please try again.`)
               }}
-            </Ui.Admonition>
+            </ChangeHandleUi.Admonition>
           </Animation.View>
         : Bindings.ReactElements.FalsyChild.make(Bindings.JsValue.toUnknown(verifyError))}
       <Animation.LayoutTransitionView
-        layout={U.nativeAnimation(Animation.linearTransition)}
-        style={Style.Array([U.flex1, U.gapMd, U.overflowHidden])}
+        layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
+        style={Style.Array([RescriptUi.flex1, RescriptUi.gapMd, RescriptUi.overflowHidden])}
       >
         <Bindings.NativeView>
           <TextFieldUi.LabelText>
@@ -320,7 +331,7 @@ module OwnHandlePage = {
           </TextFieldUi.LabelText>
           <TextFieldUi.Root>
             <TextFieldUi.Icon icon=SvgIconAt.\"At_Stroke2_Corner0_Rounded" />
-            <Ui.Input
+            <ChangeHandleUi.Input
               label={l(Lingui.msgTag`New handle`)}
               placeholder={l(Lingui.msgTag`e.g. alice.com`)}
               editable={!isPending}
@@ -334,139 +345,159 @@ module OwnHandlePage = {
             />
           </TextFieldUi.Root>
         </Bindings.NativeView>
-        <Ui.Segmented.Root
+        <ChangeHandleUi.Segmented.Root
           label={l(Lingui.msgTag`Choose domain verification method`)}
           kind=#tabs
           value={dnsPanel ? #dns : #file}
           onChange={values => setDNSPanel(values == #dns)}
         >
-          <Ui.Segmented.Item value=#dns label={l(Lingui.msgTag`DNS Panel`)}>
-            <Ui.Segmented.ItemText>{Lingui.trans(Lingui.msgTag`DNS Panel`)}</Ui.Segmented.ItemText>
-          </Ui.Segmented.Item>
-          <Ui.Segmented.Item value=#file label={l(Lingui.msgTag`No DNS Panel`)}>
-            <Ui.Segmented.ItemText>
+          <ChangeHandleUi.Segmented.Item value=#dns label={l(Lingui.msgTag`DNS Panel`)}>
+            <ChangeHandleUi.Segmented.ItemText>
+              {Lingui.trans(Lingui.msgTag`DNS Panel`)}
+            </ChangeHandleUi.Segmented.ItemText>
+          </ChangeHandleUi.Segmented.Item>
+          <ChangeHandleUi.Segmented.Item value=#file label={l(Lingui.msgTag`No DNS Panel`)}>
+            <ChangeHandleUi.Segmented.ItemText>
               {Lingui.trans(Lingui.msgTag`No DNS Panel`)}
-            </Ui.Segmented.ItemText>
-          </Ui.Segmented.Item>
-        </Ui.Segmented.Root>
+            </ChangeHandleUi.Segmented.ItemText>
+          </ChangeHandleUi.Segmented.Item>
+        </ChangeHandleUi.Segmented.Root>
         {dnsPanel
           ? <>
-              <U.Text>
+              <RescriptUi.Text>
                 {Lingui.trans(Lingui.msgTag`Add the following DNS record to your domain:`)}
-              </U.Text>
+              </RescriptUi.Text>
               <Bindings.NativeView style={cardStyle()}>
-                <U.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
+                <RescriptUi.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
                   {Lingui.trans(Lingui.msgTag`Host:`)}
-                </U.Text>
-                <Bindings.NativeView style={Style.Array([U.pyXs])}>
-                  <Ui.CopyButton
+                </RescriptUi.Text>
+                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                  <ChangeHandleUi.CopyButton
                     color=#secondary
                     value="_atproto"
                     label={l(Lingui.msgTag`Copy host`)}
-                    style={Style.Array([U.bgTransparent])}
-                    hoverStyle={Style.Array([U.bgTransparent])}
-                    hitSlop=Ui.hitSlop10
+                    style={Style.Array([RescriptUi.bgTransparent])}
+                    hoverStyle={Style.Array([RescriptUi.bgTransparent])}
+                    hitSlop=ChangeHandleUi.hitSlop10
                   >
-                    <U.Text style={Style.Array([U.textMd, U.flex1])}>
+                    <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.flex1])}>
                       {React.string("_atproto")}
-                    </U.Text>
-                    <Ui.ButtonIcon
+                    </RescriptUi.Text>
+                    <ChangeHandleUi.ButtonIcon
                       icon=SvgIconSquareBehindSquare4.\"SquareBehindSquare4_Stroke2_Corner0_Rounded"
                     />
-                  </Ui.CopyButton>
+                  </ChangeHandleUi.CopyButton>
                 </Bindings.NativeView>
-                <U.Text style={Style.Array([U.mtXs, Style.Object(t.atoms.text_contrast_medium)])}>
+                <RescriptUi.Text
+                  style={Style.Array([RescriptUi.mtXs, Style.Object(t.atoms.text_contrast_medium)])}
+                >
                   {Lingui.trans(Lingui.msgTag`Type:`)}
-                </U.Text>
-                <Bindings.NativeView style={Style.Array([U.pyXs])}>
-                  <U.Text style={Style.Array([U.textMd])}>{React.string("TXT")}</U.Text>
+                </RescriptUi.Text>
+                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                  <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
+                    {React.string("TXT")}
+                  </RescriptUi.Text>
                 </Bindings.NativeView>
-                <U.Text style={Style.Array([U.mtXs, Style.Object(t.atoms.text_contrast_medium)])}>
+                <RescriptUi.Text
+                  style={Style.Array([RescriptUi.mtXs, Style.Object(t.atoms.text_contrast_medium)])}
+                >
                   {Lingui.trans(Lingui.msgTag`Value:`)}
-                </U.Text>
-                <Bindings.NativeView style={Style.Array([U.pyXs])}>
-                  <Ui.CopyButton
+                </RescriptUi.Text>
+                <Bindings.NativeView style={Style.Array([RescriptUi.pyXs])}>
+                  <ChangeHandleUi.CopyButton
                     color=#secondary
                     value={"did=" ++ currentDid->Option.getOr("undefined")}
                     label={l(Lingui.msgTag`Copy TXT record value`)}
-                    style={Style.Array([U.bgTransparent])}
-                    hoverStyle={Style.Array([U.bgTransparent])}
-                    hitSlop=Ui.hitSlop10
+                    style={Style.Array([RescriptUi.bgTransparent])}
+                    hoverStyle={Style.Array([RescriptUi.bgTransparent])}
+                    hitSlop=ChangeHandleUi.hitSlop10
                   >
-                    <U.Text style={Style.Array([U.textMd, U.flex1])}>
+                    <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.flex1])}>
                       {React.string("did=")}
                       {currentDid->Option.map(React.string)->Option.getOr(React.null)}
-                    </U.Text>
-                    <Ui.ButtonIcon
+                    </RescriptUi.Text>
+                    <ChangeHandleUi.ButtonIcon
                       icon=SvgIconSquareBehindSquare4.\"SquareBehindSquare4_Stroke2_Corner0_Rounded"
                     />
-                  </Ui.CopyButton>
+                  </ChangeHandleUi.CopyButton>
                 </Bindings.NativeView>
               </Bindings.NativeView>
-              <U.Text>{Lingui.trans(Lingui.msgTag`This should create a domain record at:`)}</U.Text>
+              <RescriptUi.Text>
+                {Lingui.trans(Lingui.msgTag`This should create a domain record at:`)}
+              </RescriptUi.Text>
               <Bindings.NativeView style={cardStyle()}>
-                <U.Text style={Style.Array([U.textMd])}>
+                <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
                   {React.string("_atproto.")}
                   {React.string(domain)}
-                </U.Text>
+                </RescriptUi.Text>
               </Bindings.NativeView>
             </>
           : <>
-              <U.Text>{Lingui.trans(Lingui.msgTag`Upload a text file to:`)}</U.Text>
+              <RescriptUi.Text>
+                {Lingui.trans(Lingui.msgTag`Upload a text file to:`)}
+              </RescriptUi.Text>
               <Bindings.NativeView style={cardStyle()}>
-                <U.Text style={Style.Array([U.textMd])}>
+                <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
                   {React.string("https://")}
                   {React.string(domain)}
                   {React.string("/.well-known/atproto-did")}
-                </U.Text>
+                </RescriptUi.Text>
               </Bindings.NativeView>
-              <U.Text>{Lingui.trans(Lingui.msgTag`That contains the following:`)}</U.Text>
-              <Ui.CopyButton
+              <RescriptUi.Text>
+                {Lingui.trans(Lingui.msgTag`That contains the following:`)}
+              </RescriptUi.Text>
+              <ChangeHandleUi.CopyButton
                 value={currentDid->Option.getOr("")}
                 label={l(Lingui.msgTag`Copy DID`)}
                 size=#large
                 shape=#rectangular
                 color=#secondary
                 style={Style.Array([
-                  U.pxMd,
-                  U.border,
+                  RescriptUi.pxMd,
+                  RescriptUi.border,
                   Style.Object(t.atoms.border_contrast_low),
                   Style.Object(t.atoms.bg_contrast_25),
                 ])}
               >
-                <U.Text style={Style.Array([U.textMd, U.flex1])}>
+                <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.flex1])}>
                   {currentDid->Option.map(React.string)->Option.getOr(React.null)}
-                </U.Text>
-                <Ui.ButtonIcon
+                </RescriptUi.Text>
+                <ChangeHandleUi.ButtonIcon
                   icon=SvgIconSquareBehindSquare4.\"SquareBehindSquare4_Stroke2_Corner0_Rounded"
                 />
-              </Ui.CopyButton>
+              </ChangeHandleUi.CopyButton>
             </>}
       </Animation.LayoutTransitionView>
       {isVerified
         ? <Animation.NativeAnimatedLayoutView
             entering=Animation.fadeIn
             exiting=Animation.fadeOut
-            layout={U.nativeAnimation(Animation.linearTransition)}
+            layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
           >
             <SuccessMessage text={l(Lingui.msgTag`Domain verified!`)} />
           </Animation.NativeAnimatedLayoutView>
         : Bindings.ReactElements.falseNode}
-      <Animation.LayoutTransitionView layout={U.nativeAnimation(Animation.linearTransition)}>
-        {switch currentAccount->Option.flatMap(Ui.accountHandle) {
+      <Animation.LayoutTransitionView
+        layout={RescriptUi.nativeAnimation(Animation.linearTransition)}
+      >
+        {switch currentAccount->Option.flatMap(ChangeHandleUi.accountHandle) {
         | Some(handle) if String.endsWith(handle, ".bsky.social") =>
-          <Ui.Admonition kind=#info style={Style.Array([U.mbMd])}>
+          <ChangeHandleUi.Admonition kind=#info style={Style.Array([RescriptUi.mbMd])}>
             {Lingui.transWithComponents(
               Lingui.msgTag`Your current handle <0>${Lingui.Text(
                 Handles.sanitizeHandle(handle, Some("@"), None),
               )}</0> will automatically remain reserved for you. You can switch back to it at any time from this account.`,
-              dict{"0": <Ui.TextPlaceholder style={Style.Array([U.fontSemiBold])} />},
+              dict{
+                "0": <ChangeHandleUi.TextPlaceholder
+                  style={Style.Array([RescriptUi.fontSemiBold])}
+                />,
+              },
             )}
-          </Ui.Admonition>
+          </ChangeHandleUi.Admonition>
         | Some(_) => Bindings.ReactElements.falseNode
         | None => React.null
         }}
-        <Ui.Button
+        <ChangeHandleUi.Button
           label={isVerified
             ? l(Lingui.msgTag`Update to ${Lingui.Text(domain)}`)
             : dnsPanel
@@ -484,29 +515,31 @@ module OwnHandlePage = {
             }}
         >
           {isPending || isVerifyPending
-            ? <Ui.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
-            : <Ui.ButtonText>
+            ? <ChangeHandleUi.ButtonIcon icon=AccountDataDialogsUi.loaderIcon />
+            : <ChangeHandleUi.ButtonText>
                 {isVerified
                   ? Lingui.trans(Lingui.msgTag`Update to ${Lingui.Text(domain)}`)
                   : dnsPanel
                   ? Lingui.trans(Lingui.msgTag`Verify DNS Record`)
                   : Lingui.trans(Lingui.msgTag`Verify Text File`)}
-              </Ui.ButtonText>}
-        </Ui.Button>
-        <Ui.Button
+              </ChangeHandleUi.ButtonText>}
+        </ChangeHandleUi.Button>
+        <ChangeHandleUi.Button
           label={l(Lingui.msgTag`Use default provider`)}
           accessibilityHint={l(Lingui.msgTag`Returns to previous page`)}
           onPress=goToServiceHandle
           variant=#outline
           color=#secondary
           size=#large
-          style={Style.Array([U.mtSm])}
+          style={Style.Array([RescriptUi.mtSm])}
         >
-          <Ui.ButtonIcon icon=SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded" position=#left />
-          <Ui.ButtonText>
+          <ChangeHandleUi.ButtonIcon
+            icon=SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded" position=#left
+          />
+          <ChangeHandleUi.ButtonText>
             {Lingui.trans(Lingui.msgTag`Nevermind, create a handle for me`)}
-          </Ui.ButtonText>
-        </Ui.Button>
+          </ChangeHandleUi.ButtonText>
+        </ChangeHandleUi.Button>
       </Animation.LayoutTransitionView>
     </Bindings.NativeView>
   })
@@ -519,34 +552,38 @@ module Inner = {
     let control = ComposerSettingsUi.useDialogContext()
     let {translate: l} = Lingui.useLingui()
     let currentAccount = BadgeUi.useSession()->BadgeUi.currentAccount
-    let {data: serviceInfo, error: serviceInfoError, refetch} = Ui.useServiceQuery(
-      currentAccount->Option.flatMap(Ui.accountService)->Option.getOr(""),
+    let {data: serviceInfo, error: serviceInfoError, refetch} = ChangeHandleUi.useServiceQuery(
+      currentAccount->Option.flatMap(ChangeHandleUi.accountService)->Option.getOr(""),
     )
     let (page, setPage) = Bindings.ReactState.useStringState("provided-handle")
     let cancelButton = React.useCallback2(() =>
-      <Ui.Button
+      <ChangeHandleUi.Button
         label={l(Lingui.msgTag`Cancel`)}
         onPress={() => BadgeUi.close(control)}
         size=#small
         color=#primary
         variant=#ghost
-        style={Style.Array([U.roundedFull])}
+        style={Style.Array([RescriptUi.roundedFull])}
       >
-        <Ui.ButtonText style={Style.Array([U.textMd])}>
+        <ChangeHandleUi.ButtonText style={Style.Array([RescriptUi.textMd])}>
           {Lingui.trans(Lingui.msgTag`Cancel`)}
-        </Ui.ButtonText>
-      </Ui.Button>
+        </ChangeHandleUi.ButtonText>
+      </ChangeHandleUi.Button>
     , (control, l))
-    <Ui.ScrollableInner
+    <ChangeHandleUi.ScrollableInner
       label={l(Lingui.msgTag`Change Handle`)}
-      header={<Ui.Header renderLeft=cancelButton>
-        <Ui.HeaderText>{Lingui.trans(Lingui.msgTag`Change Handle`)}</Ui.HeaderText>
-      </Ui.Header>}
-      contentContainerStyle={Style.Array([U.pt0, U.px0])}
+      header={<ChangeHandleUi.Header renderLeft=cancelButton>
+        <ChangeHandleUi.HeaderText>
+          {Lingui.trans(Lingui.msgTag`Change Handle`)}
+        </ChangeHandleUi.HeaderText>
+      </ChangeHandleUi.Header>}
+      contentContainerStyle={Style.Array([RescriptUi.pt0, RescriptUi.px0])}
     >
-      <Bindings.NativeView style={Style.Array([U.flex1, U.ptLg, U.pxXl])}>
+      <Bindings.NativeView
+        style={Style.Array([RescriptUi.flex1, RescriptUi.ptLg, RescriptUi.pxXl])}
+      >
         {Bindings.JsValue.isTruthy(serviceInfoError)
-          ? <Ui.ErrorScreen
+          ? <ChangeHandleUi.ErrorScreen
               title={l(Lingui.msgTag`Oops!`)}
               message={l(Lingui.msgTag`There was an issue fetching your service info`)}
               details={SettingsUtilityUi.cleanError(serviceInfoError)}
@@ -558,28 +595,33 @@ module Inner = {
                 {page == "provided-handle"
                   ? <Animation.OptionalTransitionView
                       key=page
-                      entering={U.nativeAnimation(Animation.slideInLeft)}
-                      exiting={U.nativeAnimation(Animation.slideOutLeft)}
+                      entering={RescriptUi.nativeAnimation(Animation.slideInLeft)}
+                      exiting={RescriptUi.nativeAnimation(Animation.slideOutLeft)}
                     >
                       <ProvidedHandlePage serviceInfo goToOwnHandle={() => setPage("own-handle")} />
                     </Animation.OptionalTransitionView>
                   : <Animation.OptionalTransitionView
                       key=page
-                      entering={U.nativeAnimation(Animation.slideInRight)}
-                      exiting={U.nativeAnimation(Animation.slideOutRight)}
+                      entering={RescriptUi.nativeAnimation(Animation.slideInRight)}
+                      exiting={RescriptUi.nativeAnimation(Animation.slideOutRight)}
                     >
                       <OwnHandlePage goToServiceHandle={() => setPage("provided-handle")} />
                     </Animation.OptionalTransitionView>}
               </Animation.LayoutConfig>
             | _ =>
               <Bindings.NativeView
-                style={Style.Array([U.flex1, U.justifyCenter, U.alignCenter, U.py4xl])}
+                style={Style.Array([
+                  RescriptUi.flex1,
+                  RescriptUi.justifyCenter,
+                  RescriptUi.alignCenter,
+                  RescriptUi.py4xl,
+                ])}
               >
                 <SettingsActivityUi.Loader size=#xl />
               </Bindings.NativeView>
             }}
       </Bindings.NativeView>
-    </Ui.ScrollableInner>
+    </ChangeHandleUi.ScrollableInner>
   })
 }
 
