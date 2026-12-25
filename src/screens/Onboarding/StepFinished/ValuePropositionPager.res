@@ -88,3 +88,5 @@ let \"ValuePropositionPager" = React.component(({step, setStep, ?avatarUri}: pro
     </Pager>
   </View>
 })
+
+let make = \"ValuePropositionPager"
