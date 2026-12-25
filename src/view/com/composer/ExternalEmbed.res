@@ -99,7 +99,7 @@ module AtmospherePostEmbed = {
 
 type provider
 
-@module("#/components/Post/Embed/AtCard/providers")
+@module("#/components/Post/Embed/AtCard/atCardProviders")
 external getAtCardProvider: string => Nullable.t<provider> = "getAtCardProvider"
 
 @module("#/components/Post/Embed/StandardSiteEmbed/standardSiteEmbedUtils")
@@ -108,7 +108,8 @@ external isStandardSiteEmbed: Nullable.t<dict<unknown>> => bool = "isStandardSit
 type cardProps = {preview: bool, authorDid: option<string>, view: dict<unknown>}
 
 module AtCard = {
-  @module("#/components/Post/Embed/AtCard") external make: React.component<cardProps> = "AtCard"
+  @module("#/components/Post/Embed/AtCard/AtCard")
+  external make: React.component<cardProps> = "AtCard"
 }
 
 module StandardSiteEmbed = {

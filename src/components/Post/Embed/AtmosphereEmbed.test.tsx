@@ -88,13 +88,13 @@ jest.mock('./ExternalEmbed/PostExternalEmbed', () => {
   const {createElement} = jest.requireActual<typeof import('react')>('react')
   return {ExternalEmbed: () => createElement(View, {testID: 'externalEmbed'})}
 })
-jest.mock('./AtCard', () => {
+jest.mock('./AtCard/AtCard', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')
   return {AtCard: () => createElement(View, {testID: 'atCard'})}
 })
-jest.mock('./AtCard/providers', () => ({
+jest.mock('./AtCard/atCardProviders', () => ({
   getAtCardProvider: () => (mockAtProvider ? {} : undefined),
 }))
 jest.mock('./StandardSiteEmbed', () => {
