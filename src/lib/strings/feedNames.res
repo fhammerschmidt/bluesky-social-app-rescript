@@ -13,3 +13,8 @@ let getLocalizedFeedName = (feed, i18n) =>
   } else {
     feed.displayName
   }
+
+// An SDK generator view has the two existing name-source fields. Preserve the
+// original object and its lazy property reads rather than rebuilding a record.
+external feedViewSource: RescriptAtproto.FeedView.t => feedNameSource = "%identity"
+let getLocalizedFeedViewName = (feed, i18n) => getLocalizedFeedName(feedViewSource(feed), i18n)

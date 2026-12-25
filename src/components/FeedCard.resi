@@ -37,7 +37,7 @@ let \"AvatarPlaceholder": React.component<avatarPlaceholderProps>
 
 type titleProps = {
   title: string,
-  creator: Nullable.t<Bindings.ProfileModeration.view>,
+  creator?: Bindings.ProfileModeration.view,
   uri?: string,
 }
 
