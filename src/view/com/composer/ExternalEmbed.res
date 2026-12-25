@@ -71,7 +71,7 @@ type link = {title: string, uri: string, description: Nullable.t<string>, thumb:
 module PostEmbed = {
   type props = {link: link, hideAlt: bool}
 
-  @module("#/components/Post/Embed/ExternalEmbed")
+  @module("#/components/Post/Embed/ExternalEmbed/PostExternalEmbed")
   external make: React.component<props> = "ExternalEmbed"
 }
 

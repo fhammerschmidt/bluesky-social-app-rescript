@@ -8,3 +8,5 @@ type props = {
 }
 
 let \"GifEmbed": React.component<props>
+
+let make: React.component<props>

@@ -6,3 +6,5 @@ export const ExternalGif: ComponentType<{
   link: app.bsky.embed.external.ViewExternal
   params: EmbedPlayerParams
 }>
+
+export const make: typeof ExternalGif

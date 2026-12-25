@@ -13,13 +13,6 @@ module ContentHider = {
 
 type link = {uri: string, title: string, description: string, thumb?: string}
 
-module ExternalEmbed = {
-  type props = {link: link, onOpen?: unit => unit, style: Style.t}
-
-  @module("#/components/Post/Embed/ExternalEmbed")
-  external make: React.component<props> = "ExternalEmbed"
-}
-
 type quote = {@as("type") kind: [#post], view: Post.postRecord}
 
 module QuoteEmbed = {

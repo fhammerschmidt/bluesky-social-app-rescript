@@ -103,7 +103,7 @@ jest.mock('#/state/queries/resolveLink', () => ({
     return mockUseContext(mockQueryData)
   },
 }))
-jest.mock('#/components/Post/Embed/ExternalEmbed', () => ({
+jest.mock('#/components/Post/Embed/ExternalEmbed/PostExternalEmbed', () => ({
   ExternalEmbed: (props: Data) => {
     mockPost(props)
     return mockCreateElement(MockView, {testID: 'post'})

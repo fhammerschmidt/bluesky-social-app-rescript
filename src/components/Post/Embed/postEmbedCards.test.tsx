@@ -122,9 +122,10 @@ const {StatusProvider} = jest.requireMock<{
 function statusElement(children: ReactNode) {
   return <StatusProvider value={mockStatus}>{children}</StatusProvider>
 }
-jest.mock('#/components/Post/Embed/ExternalEmbed', () => ({
-  ExternalEmbed: mockComponent('external'),
-}))
+jest.mock('#/components/Post/Embed/ExternalEmbed/PostExternalEmbed', () => {
+  const ExternalEmbed = mockComponent('external')
+  return {ExternalEmbed, make: ExternalEmbed}
+})
 jest.mock('#/components/Post/Embed', () => ({
   QuoteEmbed: mockComponent('quote'),
 }))
