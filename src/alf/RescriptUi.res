@@ -507,3 +507,5 @@ module LayoutCenter = {
 @get external contrast100: palette => string = "contrast_100"
 
 @module("#/alf") @scope("atoms") external p5xl: Style.t = "p_5xl"
+
+@module("#/alf") @scope("atoms") external borderT0: Style.t = "border_t_0"

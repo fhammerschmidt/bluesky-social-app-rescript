@@ -88,7 +88,7 @@ jest.mock('#/screens/Takendown', () => ({
     )
   },
 }))
-jest.mock('#/screens/ModerationInbox', () => ({
+jest.mock('#/screens/ModerationInbox/ModerationInboxScreen', () => ({
   ModerationInboxScreen: () => {
     const {Button, Text} =
       jest.requireActual<typeof import('react-native')>('react-native')

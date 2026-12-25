@@ -78,6 +78,7 @@ type actionedSubject = {
   availableActions: option<array<string>>,
   appeal: Nullable.t<appeal>,
   updatedAt: string,
+  createdAt: string,
 }
 
 type reportsSummary = {reasonTypes: array<string>, lastReportedOn: string, firstReportedOn: string}

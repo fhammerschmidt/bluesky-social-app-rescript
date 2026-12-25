@@ -103,10 +103,10 @@ export function createAwaitTransformGuard<Input, Context, First, Next, Result>(
   }
 }
 
-export function createSelectedAwaitGuard<Input>(
+export function createSelectedAwaitGuard<Input, Result>(
   select: (input: Input) =>
     | {
-        start: () => Promise<void>
+        start: () => Promise<Result>
         onSuccess: () => void
         onFailure: (reason: unknown) => void
       }
@@ -120,6 +120,25 @@ export function createSelectedAwaitGuard<Input>(
       selected.onSuccess()
     } catch (reason) {
       selected.onFailure(reason)
+    }
+  }
+}
+
+/** One native await with raw catch/finally and preparation outside the try. */
+export function createAwaitFinallyGuard<Result>(
+  before: () => void,
+  run: () => Promise<Result>,
+  onError: (reason: unknown) => void,
+  onFinally: () => void,
+): () => Promise<void> {
+  return async () => {
+    before()
+    try {
+      await run()
+    } catch (reason) {
+      onError(reason)
+    } finally {
+      onFinally()
     }
   }
 }

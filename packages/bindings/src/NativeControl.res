@@ -47,15 +47,16 @@ external forOfBytes: (Uint8Array.t, int => unit) => unit = "forOfBytes"
 
 // Select outside the catch; execute only the chosen native await inside it.
 // A missing selection resolves immediately, without manufacturing an await turn.
-type awaitSelection = {
-  start: unit => promise<unit>,
+type awaitSelection<'result> = {
+  start: unit => promise<'result>,
   onSuccess: unit => unit,
   onFailure: JsPromise.reason => unit,
 }
 
 @module("./NativeControlNative")
-external createSelectedAwaitGuard: ('input => option<awaitSelection>) => 'input => promise<unit> =
-  "createSelectedAwaitGuard"
+external createSelectedAwaitGuard: ('input => option<awaitSelection<'result>>) => 'input => promise<
+  unit,
+> = "createSelectedAwaitGuard"
 
 // The native await also accepts undefined when old browser media APIs do not
 // return a Promise. The selector still distinguishes skipping from awaiting it.
@@ -69,3 +70,11 @@ type optionalAwaitSelection = {
 external createSelectedOptionalAwaitGuard: (
   'input => option<optionalAwaitSelection>
 ) => 'input => promise<unit> = "createSelectedAwaitGuard"
+
+@module("./NativeControlNative")
+external createAwaitFinallyGuard: (
+  unit => unit,
+  unit => promise<'result>,
+  JsPromise.reason => unit,
+  unit => unit,
+) => unit => promise<unit> = "createAwaitFinallyGuard"
