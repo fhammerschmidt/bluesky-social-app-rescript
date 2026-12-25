@@ -261,3 +261,7 @@ module GridImage = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+@module("expo-image") @scope("Image")
+external prefetchWithPolicy: (array<string>, [#memory | #disk | #"memory-disk"]) => promise<bool> =
+  "prefetch"

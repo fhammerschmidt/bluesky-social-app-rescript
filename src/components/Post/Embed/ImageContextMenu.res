@@ -7,10 +7,11 @@ type props = {
   aspectRatio: option<float>,
   borderRadius?: float,
   onPreviewPress: option<unit => unit>,
-  style: Bindings.NativeStyle.t,
+  style?: Bindings.NativeStyle.t,
   children: React.element,
 }
 
+@get external styleValue: props => Bindings.NativeStyle.t = "style"
 @module("#/env") external isIos: bool = "IS_IOS"
 
 /** iOS peek-and-menu; on other platforms leave the children unchanged. */
@@ -20,7 +21,7 @@ let \"ImageContextMenu" = React.component((props: props) => {
   let aspectRatio = props.aspectRatio
   let borderRadius = props.borderRadius
   let onPreviewPress = props.onPreviewPress
-  let style = props.style
+  let style = styleValue(props)
   let children = props.children
   let l = Lingui.useLingui().translate
   let saveImage = SaveImage.useSaveImageToMediaLibrary()

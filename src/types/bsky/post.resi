@@ -53,5 +53,6 @@ type rec embed =
 let parseEmbedRecordView: recordView => embed
 let parseEmbed: 'a => embed
 let asGalleryImage: galleryItem => Nullable.t<galleryImage>
+let galleryImages: array<galleryItem> => array<galleryImage>
 let nestedView: embed => Nullable.t<LexiconBindings.viewEmbed>
 let aspectRatioIfPositiveHeight: viewImage => option<float>

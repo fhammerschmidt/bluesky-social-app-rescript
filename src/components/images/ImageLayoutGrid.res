@@ -145,8 +145,8 @@ type outerProps = {
   onLongPress?: int => unit,
   onPressIn?: int => unit,
   style?: Style.t,
-  viewContext?: [#ThreadHighlighted | #Feed | #ChatMessage],
-  isWithinQuote?: bool,
+  viewContext: option<[#ThreadHighlighted | #Feed | #ChatMessage]>,
+  isWithinQuote: option<bool>,
 }
 
 @get external styleValue: outerProps => Style.t = "style"

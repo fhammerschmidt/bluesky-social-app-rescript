@@ -3,3 +3,5 @@ type timeoutId
 @val external clearTimeout: timeoutId => unit = "clearTimeout"
 @val external setTimeoutDefault: (unit => unit) => timeoutId = "setTimeout"
 @val @scope("performance") external performanceNow: unit => float = "now"
+
+@val external setImmediate: (unit => unit) => unknown = "setImmediate"

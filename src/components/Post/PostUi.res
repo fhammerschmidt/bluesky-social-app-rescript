@@ -57,3 +57,5 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 
 @get external followSortEnable: features => string = "FollowSortEnable"
 @get external importContactsSettingsDisable: features => string = "ImportContactsSettingsDisable"
+
+@get external postGalleryEmbedEnable: features => string = "PostGalleryEmbedEnable"
