@@ -7,6 +7,9 @@ type props = {
   hitSlop?: E.hitSlop,
   style: NativeStyle.t,
   onPress: unit => unit,
+  onPointerEnter?: unit => unit,
+  onPointerMove?: unit => unit,
+  onPointerLeave?: unit => unit,
   children?: React.element,
 }
 

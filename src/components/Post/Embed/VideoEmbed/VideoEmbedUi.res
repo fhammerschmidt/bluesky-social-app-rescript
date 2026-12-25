@@ -67,3 +67,13 @@ module HoverButton = {
   @module("#/view/com/util/PressableWithHover")
   external make: React.component<props> = "PressableWithHover"
 }
+
+@module("#/state/preferences") external useSubtitlesEnabled: unit => bool = "useSubtitlesEnabled"
+
+@module("#/state/preferences")
+external useSetSubtitlesEnabled: unit => bool => unit = "useSetSubtitlesEnabled"
+
+module Loader = {
+  type props = {fill: string, size: [#lg]}
+  @module("#/components/Loader") external make: React.component<props> = "Loader"
+}
