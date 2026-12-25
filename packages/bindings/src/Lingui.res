@@ -85,6 +85,13 @@ type compactUnitOptions = {notation: [#compact], style: [#unit], unit: string}
 type dateOptions = {dateStyle: [#short | #medium | #long | #full]}
 @send external dateWithOptions: (i18n, Date.t, dateOptions) => string = "date"
 
+type dateTimeOptions = {
+  dateStyle: [#short | #medium | #long | #full],
+  timeStyle: [#short | #medium | #long | #full],
+}
+
+@send external dateTimeWithOptions: (i18n, Date.t, dateTimeOptions) => string = "date"
+
 type percentOptions = {style: [#percent]}
 @send external numberPercent: (i18n, float, percentOptions) => string = "number"
 
