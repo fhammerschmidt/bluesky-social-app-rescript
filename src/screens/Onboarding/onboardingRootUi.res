@@ -37,8 +37,3 @@ module StepSuggestedAccounts = {
   @module("#/screens/Onboarding/StepSuggestedAccounts")
   external make: React.component<emptyProps> = "StepSuggestedAccounts"
 }
-
-module StepFinished = {
-  @module("#/screens/Onboarding/StepFinished")
-  external make: React.component<emptyProps> = "StepFinished"
-}

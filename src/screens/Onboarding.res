@@ -75,7 +75,7 @@ let \"Onboarding" = React.component((_props: props) => {
                     | #"suggested-accounts" => <U.StepSuggestedAccounts />
                     | #"suggested-starterpacks" => <StepSuggestedStarterpacks />
                     | #"find-contacts-intro" => <StepFindContactsIntro />
-                    | #finished => <U.StepFinished />
+                    | #finished => <StepFinished />
                     | _ => React.null
                     }}
                   </OnboardingLayout>

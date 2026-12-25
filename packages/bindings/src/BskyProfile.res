@@ -12,3 +12,8 @@ external upsertProfile: RescriptAtproto.Client.method<
 > = "upsertProfile"
 
 @set external setAvatar: (record, RescriptAtproto.BlobRef.t) => unit = "avatar"
+
+type starterPackReference = {uri: string, cid: string}
+
+@set
+external setJoinedViaStarterPack: (record, starterPackReference) => unit = "joinedViaStarterPack"

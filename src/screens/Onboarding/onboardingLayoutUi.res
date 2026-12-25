@@ -10,7 +10,7 @@ type breakpoints = {gtPhone: bool, gtMobile: bool}
 @module("#/alf") @scope(("tokens", "space")) external spaceLg: float = "lg"
 @module("#/alf") @scope(("tokens", "space")) external spaceMd: float = "md"
 @module("#/alf") @return(nullable) external webNumber: float => option<float> = "web"
-@tag("type") type shellAction = | @as("skip") Skip({})
+@tag("type") type shellAction = | @as("skip") Skip({}) | @as("finish") Finish({})
 
 @module("#/state/shell")
 external useOnboardingDispatch: unit => shellAction => unit = "useOnboardingDispatch"
