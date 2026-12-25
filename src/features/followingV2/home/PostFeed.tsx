@@ -23,7 +23,7 @@ import {type RichText as RichTextType} from '@bsky/sdk/richtext'
 import {useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {DISCOVER_FEED_URI, KNOWN_SHUTDOWN_FEEDS} from '#/lib/constants'
+import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
@@ -44,8 +44,6 @@ import {FeedShutdownMsg} from '#/view/com/posts/FeedShutdownMsg'
 import {PostFeedErrorMessage} from '#/view/com/posts/PostFeedErrorMessage'
 import {PostFeedItem} from '#/view/com/posts/PostFeedItem'
 import {
-  appendSliceRows,
-  appendVideoRows,
   getItemsForFeedback as feedbackItems,
   isThreadChildAt as threadChildAt,
   isThreadParentAt as threadParentAt,
@@ -84,6 +82,7 @@ import {
 } from '#/features/liveNow'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {plan as planFollowingV2} from './followingV2PostFeedRows'
 import {GapRow} from './GapRow'
 import {mixSamples} from './mixSamples'
 import {PrependPill} from './PrependPill'
@@ -93,7 +92,6 @@ import {
   type FeedParams,
   type FeedPostSlice,
   type FeedPostSliceItem,
-  findGaps,
   hasUnseenPosts,
   pollLatest,
   RQKEY,
@@ -619,240 +617,63 @@ let PostFeed = ({
    */
   const isRetryingError = isRefreshing && isError && isEmpty
 
-  const feedItems: FeedRow[] = useMemo(() => {
-    let feedKind: 'following' | 'discover' | 'profile' | 'thevids' | undefined
-    if (feedType === 'following') {
-      feedKind = 'following'
-    } else if (feedUriOrActorDid === DISCOVER_FEED_URI) {
-      feedKind = 'discover'
-    } else if (
-      feedType === 'author' &&
-      (feedTab === 'posts_and_author_threads' ||
-        feedTab === 'posts_with_replies' ||
-        feedTab === 'posts_and_replies_only')
-    ) {
-      feedKind = 'profile'
-    }
-
-    let arr: FeedRow[] = []
-    if (KNOWN_SHUTDOWN_FEEDS.includes(feedUriOrActorDid)) {
-      arr.push({
-        type: 'feedShutdownMsg',
-        key: 'feedShutdownMsg',
-      })
-    }
-    /*
-     * Data restored from disk can be in the cache, fetched, before what
-     * moderates it is ready, which the query's `select` waits for. It loads
-     * until then.
-     */
-    if (isFetched && !isRetryingError && (data || isError)) {
-      if (isError && isEmpty) {
-        arr.push({
-          type: 'error',
-          key: 'error',
-        })
-      } else if (isEmpty) {
-        arr.push({
-          type: 'empty',
-          key: 'empty',
-        })
-      } else if (data) {
-        let sliceIndex = -1
-
-        if (isVideoFeed) {
-          appendVideoRows(
-            arr,
-            data.pages,
-            gtMobile ? 3 : 2,
-            feedUriOrActorDid,
-            blockedOrMutedAuthors,
-          )
-        } else {
-          // Only anchored Following runs the restore prepend that leaves gaps.
-          const gaps = isAnchored ? findGaps(data.pages) : undefined
-          for (const [pageIndex, page] of data.pages.entries()) {
-            for (const slice of page.slices) {
-              sliceIndex++
-
-              if (hasSession) {
-                if (feedKind === 'discover') {
-                  if (sliceIndex === 0) {
-                    if (showProgressInterstitial) {
-                      arr.push({
-                        type: 'interstitialProgressGuide',
-                        key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                      })
-                    } else {
-                      /*
-                       * Only insert if Discover was the last selected feed at
-                       * startup, the progress guide isn't shown, and the
-                       * banner is eligible to be shown.
-                       */
-                      if (
-                        isCurrentFeedAtStartupSelected &&
-                        ageAssuranceBannerState.visible
-                      ) {
-                        arr.push({
-                          type: 'ageAssuranceBanner',
-                          key: 'ageAssuranceBanner-' + sliceIndex,
-                        })
-                      }
-                    }
-                    arr.push({
-                      type: 'liveEventFeedsAndTrendingBanner',
-                      key: 'liveEventFeedsAndTrendingBanner-' + sliceIndex,
-                    })
-                    // Show composer prompt for Discover and Following feeds
-                    if (
-                      hasSession &&
-                      (feedUriOrActorDid === DISCOVER_FEED_URI ||
-                        feed === 'following')
-                    ) {
-                      arr.push({
-                        type: 'composerPrompt',
-                        key: 'composerPrompt-' + sliceIndex,
-                      })
-                    }
-                  } else if (sliceIndex === trendingIndices.topics) {
-                    arr.push({
-                      type: 'interstitialFeedTrendingTopics',
-                      key: 'interstitialFeedTrendingTopics-' + sliceIndex,
-                      feedSliceIndex: sliceIndex,
-                    })
-                  } else if (sliceIndex === trendingIndices.videos) {
-                    if (areVideoFeedsEnabled && !trendingVideoDisabled) {
-                      arr.push({
-                        type: 'interstitialTrendingVideos',
-                        key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                      })
-                    }
-                  } else if (sliceIndex === trendingIndices.accounts) {
-                    arr.push({
-                      type: 'interstitialFollows',
-                      key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                    })
-                  }
-                } else if (feedKind === 'following') {
-                  if (sliceIndex === 0) {
-                    // Show composer prompt for Following feed, unless anchored
-                    if (hasSession && !isAnchored) {
-                      arr.push({
-                        type: 'composerPrompt',
-                        key: 'composerPrompt-' + sliceIndex,
-                      })
-                    }
-                  }
-                } else if (feedKind === 'profile') {
-                  if (sliceIndex === 5) {
-                    arr.push({
-                      type: 'interstitialFollows',
-                      key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                    })
-                  }
-                } else {
-                  /*
-                   * Only insert if this feed was the last selected feed at
-                   * startup and the banner is eligible to be shown.
-                   */
-                  if (sliceIndex === 0 && isCurrentFeedAtStartupSelected) {
-                    arr.push({
-                      type: 'ageAssuranceBanner',
-                      key: 'ageAssuranceBanner-' + sliceIndex,
-                    })
-                  }
-                }
-              }
-
-              appendSliceRows(
-                arr,
-                slice,
-                sliceIndex,
-                lastFetchedAt,
-                blockedOrMutedAuthors,
-                hasPressedShowLessUris,
-              )
-            }
-            const gap = gaps?.get(pageIndex)
-            if (gap && page.cursor) {
-              // The same key once it's filled, so the row stays.
-              arr.push({
-                type: 'gap',
-                key: 'gap-' + page.cursor,
-                cursor: page.cursor,
-                isOpen: gap === 'open',
-              })
-            }
-          }
-        }
-      }
-      if (isError && !isEmpty) {
-        arr.push({
-          type: 'loadMoreError',
-          key: 'loadMoreError',
-        })
-      }
-    } else {
-      if (isVideoFeed) {
-        arr.push({
-          type: 'videoGridRowPlaceholder',
-          key: 'videoGridRowPlaceholder',
-        })
-      } else {
-        arr.push({
-          type: 'loading',
-          key: 'loading',
-        })
-      }
-    }
-
-    if (description?.text) {
-      arr.unshift({
-        key: 'description',
-        type: 'description',
-        value: description,
-      })
-    }
-
-    /*
-     * A failed refresh keeps the posts it failed to replace, so its error goes
-     * above them. An errored empty feed shows it in its error row instead.
-     */
-    if (refreshError && !(isError && isEmpty)) {
-      arr.unshift({
-        type: 'refreshError',
-        key: 'refreshError',
-        error: refreshError,
-      })
-    }
-
-    return arr
-  }, [
-    isAnchored,
-    refreshError,
-    isRetryingError,
-    description,
-    isFetched,
-    isError,
-    isEmpty,
-    lastFetchedAt,
-    data,
-    feed,
-    feedType,
-    feedUriOrActorDid,
-    feedTab,
-    hasSession,
-    showProgressInterstitial,
-    trendingVideoDisabled,
-    gtMobile,
-    isVideoFeed,
-    areVideoFeedsEnabled,
-    hasPressedShowLessUris,
-    ageAssuranceBannerState,
-    isCurrentFeedAtStartupSelected,
-    blockedOrMutedAuthors,
-    trendingIndices,
-  ])
+  const feedItems: FeedRow[] = useMemo(
+    () =>
+      planFollowingV2({
+        common: {
+          description,
+          isFetched,
+          isError,
+          isEmpty,
+          lastFetchedAt,
+          data,
+          feed,
+          feedType,
+          feedUriOrActorDid,
+          feedTab,
+          hasSession,
+          showProgressInterstitial,
+          trendingVideoDisabled,
+          videoGridColumns: gtMobile ? 3 : 2,
+          isVideoFeed,
+          areVideoFeedsEnabled,
+          hasPressedShowLessUris,
+          ageAssuranceBannerState,
+          isCurrentFeedAtStartupSelected,
+          blockedOrMutedAuthors,
+          trendingIndices,
+        },
+        isAnchored,
+        isRetryingError,
+        refreshError,
+      }),
+    [
+      isAnchored,
+      refreshError,
+      isRetryingError,
+      description,
+      isFetched,
+      isError,
+      isEmpty,
+      lastFetchedAt,
+      data,
+      feed,
+      feedType,
+      feedUriOrActorDid,
+      feedTab,
+      hasSession,
+      showProgressInterstitial,
+      trendingVideoDisabled,
+      gtMobile,
+      isVideoFeed,
+      areVideoFeedsEnabled,
+      hasPressedShowLessUris,
+      ageAssuranceBannerState,
+      isCurrentFeedAtStartupSelected,
+      blockedOrMutedAuthors,
+      trendingIndices,
+    ],
+  )
 
   const pill = usePrependPill({
     enabled: isAnchored,

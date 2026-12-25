@@ -5,6 +5,23 @@ type feedRow
 
 @tag("type")
 type row =
+  | @as("loading") Loading({key: string})
+  | @as("empty") EmptyRow({key: string})
+  | @as("error") Error({key: string})
+  | @as("loadMoreError") LoadMoreError({key: string})
+  | @as("refreshError") RefreshError({key: string, error: JsError.t})
+  | @as("feedShutdownMsg") FeedShutdownMsg({key: string})
+  | @as("description") Description({key: string, value: Bindings.RichText.t})
+  | @as("videoGridRowPlaceholder") VideoGridRowPlaceholder({key: string})
+  | @as("interstitialFollows") InterstitialFollows({key: string})
+  | @as("interstitialProgressGuide") InterstitialProgressGuide({key: string})
+  | @as("interstitialFeedTrendingTopics")
+  InterstitialFeedTrendingTopics({key: string, feedSliceIndex: float})
+  | @as("interstitialTrendingVideos") InterstitialTrendingVideos({key: string})
+  | @as("ageAssuranceBanner") AgeAssuranceBanner({key: string})
+  | @as("composerPrompt") ComposerPrompt({key: string})
+  | @as("liveEventFeedsAndTrendingBanner") LiveEventFeedsAndTrendingBanner({key: string})
+  | @as("gap") Gap({key: string, cursor: Nullable.t<string>, isOpen: bool})
   | @as("sliceItem") SliceItem({key: string, slice: slice, indexInSlice: float, showReplyTo: bool})
   | @as("sliceViewFullThread") SliceViewFullThread({key: string, uri: string})
   | @as("showLessFollowup") ShowLessFollowup({key: string})
@@ -13,7 +30,7 @@ type row =
   VideoGridRow({
       key: string,
       items: array<item>,
-      sourceFeedUri: string,
+      sourceFeedUri: Nullable.t<string>,
       feedContexts: array<Nullable.t<string>>,
       reqIds: array<Nullable.t<string>>,
     })
@@ -32,4 +49,45 @@ let appendSliceRows: (
   Set.t<string>,
 ) => unit
 
-let appendVideoRows: (array<row>, array<page>, float, string, array<string>) => unit
+let appendVideoRows: (array<row>, array<page>, float, Nullable.t<string>, array<string>) => unit
+
+type data
+type trendingIndices = {topics: float, accounts: float, videos: float}
+type ageAssuranceBannerState = {visible: bool}
+
+type input = {
+  description: Nullable.t<Bindings.RichText.t>,
+  isFetched: bool,
+  isError: bool,
+  isEmpty: bool,
+  lastFetchedAt: Nullable.t<float>,
+  data: Nullable.t<data>,
+  feed: string,
+  feedType: string,
+  feedUriOrActorDid: Nullable.t<string>,
+  feedTab: Nullable.t<string>,
+  hasSession: bool,
+  showProgressInterstitial: Nullable.t<bool>,
+  trendingVideoDisabled: bool,
+  videoGridColumns: float,
+  isVideoFeed: bool,
+  areVideoFeedsEnabled: bool,
+  hasPressedShowLessUris: Set.t<string>,
+  ageAssuranceBannerState: ageAssuranceBannerState,
+  isCurrentFeedAtStartupSelected: bool,
+  blockedOrMutedAuthors: array<string>,
+  trendingIndices: trendingIndices,
+}
+
+type phase = AwaitingFetch | EmptyError | Empty | Content(data) | FetchedWithoutData
+
+type feedKind = Following | Discover | Profile | Other
+type composerPrompt = ShowComposerPrompt | SuppressComposerPrompt
+
+@get external pages: data => array<page> = "pages"
+@get external slices: page => array<slice> = "slices"
+@get external cursor: page => Nullable.t<string> = "cursor"
+let phase: (input, bool) => phase
+let appendInterstitials: (array<row>, input, feedKind, composerPrompt, float) => unit
+let plan: (input, phase, (array<row>, data, feedKind) => unit) => array<row>
+let planLegacy: input => array<row>

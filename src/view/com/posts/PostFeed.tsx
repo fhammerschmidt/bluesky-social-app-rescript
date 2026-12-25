@@ -22,7 +22,7 @@ import {type RichText as RichTextType} from '@bsky/sdk/richtext'
 import {useLingui} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {DISCOVER_FEED_URI, KNOWN_SHUTDOWN_FEEDS} from '#/lib/constants'
+import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
@@ -47,11 +47,10 @@ import {useSession} from '#/state/session'
 import {useProgressGuide} from '#/state/shell/progress-guide'
 import {useSelectedFeed} from '#/state/shell/selectedFeed'
 import {
-  appendSliceRows,
-  appendVideoRows,
   getItemsForFeedback as feedbackItems,
   isThreadChildAt as threadChildAt,
   isThreadParentAt as threadParentAt,
+  planLegacy,
 } from '#/view/com/posts/postFeedRows'
 import {List, type ListRef} from '#/view/com/util/List'
 import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
@@ -429,208 +428,55 @@ let PostFeed = ({
     feed.startsWith('author|') ? undefined : data?.pages,
   )
 
-  const feedItems: FeedRow[] = useMemo(() => {
-    let feedKind: 'following' | 'discover' | 'profile' | 'thevids' | undefined
-    if (feedType === 'following') {
-      feedKind = 'following'
-    } else if (feedUriOrActorDid === DISCOVER_FEED_URI) {
-      feedKind = 'discover'
-    } else if (
-      feedType === 'author' &&
-      (feedTab === 'posts_and_author_threads' ||
-        feedTab === 'posts_with_replies' ||
-        feedTab === 'posts_and_replies_only')
-    ) {
-      feedKind = 'profile'
-    }
-
-    let arr: FeedRow[] = []
-    if (KNOWN_SHUTDOWN_FEEDS.includes(feedUriOrActorDid)) {
-      arr.push({
-        type: 'feedShutdownMsg',
-        key: 'feedShutdownMsg',
-      })
-    }
-    if (isFetched) {
-      if (isError && isEmpty) {
-        arr.push({
-          type: 'error',
-          key: 'error',
-        })
-      } else if (isEmpty) {
-        arr.push({
-          type: 'empty',
-          key: 'empty',
-        })
-      } else if (data) {
-        let sliceIndex = -1
-
-        if (isVideoFeed) {
-          appendVideoRows(
-            arr,
-            data.pages,
-            videoGridColumns,
-            feedUriOrActorDid,
-            blockedOrMutedAuthors,
-          )
-        } else {
-          for (const page of data?.pages) {
-            for (const slice of page.slices) {
-              sliceIndex++
-
-              if (hasSession) {
-                if (feedKind === 'discover') {
-                  if (sliceIndex === 0) {
-                    if (showProgressInterstitial) {
-                      arr.push({
-                        type: 'interstitialProgressGuide',
-                        key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                      })
-                    } else {
-                      /*
-                       * Only insert if Discover was the last selected feed at
-                       * startup, the progress guide isn't shown, and the
-                       * banner is eligible to be shown.
-                       */
-                      if (
-                        isCurrentFeedAtStartupSelected &&
-                        ageAssuranceBannerState.visible
-                      ) {
-                        arr.push({
-                          type: 'ageAssuranceBanner',
-                          key: 'ageAssuranceBanner-' + sliceIndex,
-                        })
-                      }
-                    }
-                    arr.push({
-                      type: 'liveEventFeedsAndTrendingBanner',
-                      key: 'liveEventFeedsAndTrendingBanner-' + sliceIndex,
-                    })
-                    // Show composer prompt for Discover and Following feeds
-                    if (
-                      hasSession &&
-                      (feedUriOrActorDid === DISCOVER_FEED_URI ||
-                        feed === 'following')
-                    ) {
-                      arr.push({
-                        type: 'composerPrompt',
-                        key: 'composerPrompt-' + sliceIndex,
-                      })
-                    }
-                  } else if (sliceIndex === trendingIndices.topics) {
-                    arr.push({
-                      type: 'interstitialFeedTrendingTopics',
-                      key: 'interstitialFeedTrendingTopics-' + sliceIndex,
-                      feedSliceIndex: sliceIndex,
-                    })
-                  } else if (sliceIndex === trendingIndices.videos) {
-                    if (areVideoFeedsEnabled && !trendingVideoDisabled) {
-                      arr.push({
-                        type: 'interstitialTrendingVideos',
-                        key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                      })
-                    }
-                  } else if (sliceIndex === trendingIndices.accounts) {
-                    arr.push({
-                      type: 'interstitialFollows',
-                      key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                    })
-                  }
-                } else if (feedKind === 'following') {
-                  if (sliceIndex === 0) {
-                    // Show composer prompt for Following feed
-                    if (hasSession) {
-                      arr.push({
-                        type: 'composerPrompt',
-                        key: 'composerPrompt-' + sliceIndex,
-                      })
-                    }
-                  }
-                } else if (feedKind === 'profile') {
-                  if (sliceIndex === 5) {
-                    arr.push({
-                      type: 'interstitialFollows',
-                      key: 'interstitial-' + sliceIndex + '-' + lastFetchedAt,
-                    })
-                  }
-                } else {
-                  /*
-                   * Only insert if this feed was the last selected feed at
-                   * startup and the banner is eligible to be shown.
-                   */
-                  if (sliceIndex === 0 && isCurrentFeedAtStartupSelected) {
-                    arr.push({
-                      type: 'ageAssuranceBanner',
-                      key: 'ageAssuranceBanner-' + sliceIndex,
-                    })
-                  }
-                }
-              }
-
-              appendSliceRows(
-                arr,
-                slice,
-                sliceIndex,
-                lastFetchedAt,
-                blockedOrMutedAuthors,
-                hasPressedShowLessUris,
-              )
-            }
-          }
-        }
-      }
-      if (isError && !isEmpty) {
-        arr.push({
-          type: 'loadMoreError',
-          key: 'loadMoreError',
-        })
-      }
-    } else {
-      if (isVideoFeed) {
-        arr.push({
-          type: 'videoGridRowPlaceholder',
-          key: 'videoGridRowPlaceholder',
-        })
-      } else {
-        arr.push({
-          type: 'loading',
-          key: 'loading',
-        })
-      }
-    }
-
-    if (description?.text) {
-      arr.unshift({
-        key: 'description',
-        type: 'description',
-        value: description,
-      })
-    }
-
-    return arr
-  }, [
-    description,
-    isFetched,
-    isError,
-    isEmpty,
-    lastFetchedAt,
-    data,
-    feed,
-    feedType,
-    feedUriOrActorDid,
-    feedTab,
-    hasSession,
-    showProgressInterstitial,
-    trendingVideoDisabled,
-    videoGridColumns,
-    isVideoFeed,
-    areVideoFeedsEnabled,
-    hasPressedShowLessUris,
-    ageAssuranceBannerState,
-    isCurrentFeedAtStartupSelected,
-    blockedOrMutedAuthors,
-    trendingIndices,
-  ])
+  const feedItems: FeedRow[] = useMemo(
+    () =>
+      planLegacy({
+        description,
+        isFetched,
+        isError,
+        isEmpty,
+        lastFetchedAt,
+        data,
+        feed,
+        feedType,
+        feedUriOrActorDid,
+        feedTab,
+        hasSession,
+        showProgressInterstitial,
+        trendingVideoDisabled,
+        videoGridColumns,
+        isVideoFeed,
+        areVideoFeedsEnabled,
+        hasPressedShowLessUris,
+        ageAssuranceBannerState,
+        isCurrentFeedAtStartupSelected,
+        blockedOrMutedAuthors,
+        trendingIndices,
+      }),
+    [
+      description,
+      isFetched,
+      isError,
+      isEmpty,
+      lastFetchedAt,
+      data,
+      feed,
+      feedType,
+      feedUriOrActorDid,
+      feedTab,
+      hasSession,
+      showProgressInterstitial,
+      trendingVideoDisabled,
+      videoGridColumns,
+      isVideoFeed,
+      areVideoFeedsEnabled,
+      hasPressedShowLessUris,
+      ageAssuranceBannerState,
+      isCurrentFeedAtStartupSelected,
+      blockedOrMutedAuthors,
+      trendingIndices,
+    ],
+  )
 
   // events
   // =

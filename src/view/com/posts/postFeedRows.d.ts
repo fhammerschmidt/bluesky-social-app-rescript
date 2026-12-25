@@ -28,6 +28,32 @@ export function appendVideoRows(
   output: (FeedRow | FollowingV2Row)[],
   pages: (FeedPage | FollowingV2Page)[],
   columns: number,
-  sourceFeedUri: string,
+  sourceFeedUri: string | undefined,
   blockedAuthors: string[],
 ): void
+
+export type PlanInput = {
+  description: import('@bsky/sdk/richtext').RichText | undefined | null
+  isFetched: boolean
+  isError: boolean
+  isEmpty: boolean
+  lastFetchedAt: number | undefined
+  data: {pages: (FeedPage | FollowingV2Page)[]} | undefined | null
+  feed: string
+  feedType: string
+  feedUriOrActorDid: string | undefined
+  feedTab: string | undefined
+  hasSession: boolean
+  showProgressInterstitial: boolean | undefined
+  trendingVideoDisabled: boolean
+  videoGridColumns: number
+  isVideoFeed: boolean
+  areVideoFeedsEnabled: boolean
+  hasPressedShowLessUris: Set<string>
+  ageAssuranceBannerState: {visible: boolean}
+  isCurrentFeedAtStartupSelected: boolean
+  blockedOrMutedAuthors: string[]
+  trendingIndices: {topics: number; accounts: number; videos: number}
+}
+
+export function planLegacy(input: PlanInput): FeedRow[]
