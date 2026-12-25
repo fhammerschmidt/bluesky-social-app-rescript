@@ -12,7 +12,6 @@ import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,
 } from '#/lib/routes/types'
-import {cleanError} from '#/lib/strings/errors'
 import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {s} from '#/lib/styles'
 import {
@@ -45,63 +44,12 @@ import * as Layout from '#/components/Layout'
 import {Link} from '#/components/Link'
 import * as ListCard from '#/components/ListCard'
 import {IS_NATIVE, IS_WEB} from '#/env'
-import {type app} from '#/lexicons'
+import {
+  build as buildFeedListSlices,
+  type FlatlistSlice,
+} from './Feeds/feedsListSlices'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Feeds'>
-
-type FlatlistSlice =
-  | {
-      type: 'error'
-      key: string
-      error: string
-    }
-  | {
-      type: 'savedFeedsHeader'
-      key: string
-    }
-  | {
-      type: 'savedFeedPlaceholder'
-      key: string
-    }
-  | {
-      type: 'savedFeedNoResults'
-      key: string
-    }
-  | {
-      type: 'savedFeed'
-      key: string
-      savedFeed: SavedFeedItem
-    }
-  | {
-      type: 'savedFeedsLoadMore'
-      key: string
-    }
-  | {
-      type: 'popularFeedsHeader'
-      key: string
-    }
-  | {
-      type: 'popularFeedsLoading'
-      key: string
-    }
-  | {
-      type: 'popularFeedsNoResults'
-      key: string
-    }
-  | {
-      type: 'popularFeed'
-      key: string
-      feedUri: string
-      feed: app.bsky.feed.defs.GeneratorView
-    }
-  | {
-      type: 'popularFeedsLoadingMore'
-      key: string
-    }
-  | {
-      type: 'noFollowingFeed'
-      key: string
-    }
 
 export function FeedsScreen(_props: Props) {
   const pal = usePalette('default')
@@ -192,185 +140,37 @@ export function FeedsScreen(_props: Props) {
     fetchNextPopularFeedsPage,
   ])
 
-  const items = useMemo(() => {
-    let slices: FlatlistSlice[] = []
-    const hasActualSavedCount =
-      !isSavedFeedsPlaceholder ||
-      (isSavedFeedsPlaceholder && (savedFeeds?.count || 0) > 0)
-    const canShowDiscoverSection =
-      !hasSession || (hasSession && hasActualSavedCount)
-
-    if (hasSession) {
-      slices.push({
-        key: 'savedFeedsHeader',
-        type: 'savedFeedsHeader',
-      })
-
-      if (savedFeedsError) {
-        slices.push({
-          key: 'savedFeedsError',
-          type: 'error',
-          error: cleanError(savedFeedsError.toString()),
-        })
-      } else {
-        if (isSavedFeedsPlaceholder && !savedFeeds?.feeds.length) {
-          /*
-           * Initial render in placeholder state is 0 on a cold page load,
-           * because preferences haven't loaded yet.
-           *
-           * In practice, `savedFeeds` is always defined, but we check for TS
-           * and for safety.
-           *
-           * In both cases, we show 4 as the the loading state.
-           */
-          const min = 8
-          const count = savedFeeds
-            ? savedFeeds.count === 0
-              ? min
-              : savedFeeds.count
-            : min
-          Array(count)
-            .fill(0)
-            .forEach((_, i) => {
-              slices.push({
-                key: 'savedFeedPlaceholder' + i,
-                type: 'savedFeedPlaceholder',
-              })
-            })
-        } else {
-          if (savedFeeds?.feeds?.length) {
-            const noFollowingFeed = savedFeeds.feeds.every(
-              f => f.type !== 'timeline',
-            )
-
-            slices = slices.concat(
-              savedFeeds.feeds
-                .filter(s => {
-                  return s.config.pinned
-                })
-                .map(s => ({
-                  key: `savedFeed:${s.view?.uri}:${s.config.id}`,
-                  type: 'savedFeed',
-                  savedFeed: s,
-                })),
-            )
-            slices = slices.concat(
-              savedFeeds.feeds
-                .filter(s => {
-                  return !s.config.pinned
-                })
-                .map(s => ({
-                  key: `savedFeed:${s.view?.uri}:${s.config.id}`,
-                  type: 'savedFeed',
-                  savedFeed: s,
-                })),
-            )
-
-            if (noFollowingFeed) {
-              slices.push({
-                key: 'noFollowingFeed',
-                type: 'noFollowingFeed',
-              })
-            }
-          } else {
-            slices.push({
-              key: 'savedFeedNoResults',
-              type: 'savedFeedNoResults',
-            })
-          }
-        }
-      }
-    }
-
-    if (!hasSession || (hasSession && canShowDiscoverSection)) {
-      slices.push({
-        key: 'popularFeedsHeader',
-        type: 'popularFeedsHeader',
-      })
-
-      if (popularFeedsError || searchError) {
-        slices.push({
-          key: 'popularFeedsError',
-          type: 'error',
-          error: cleanError(
-            popularFeedsError?.toString() ?? searchError?.toString() ?? '',
-          ),
-        })
-      } else {
-        if (isUserSearching) {
-          if (isSearchPending || !searchResults) {
-            slices.push({
-              key: 'popularFeedsLoading',
-              type: 'popularFeedsLoading',
-            })
-          } else {
-            if (!searchResults || searchResults?.length === 0) {
-              slices.push({
-                key: 'popularFeedsNoResults',
-                type: 'popularFeedsNoResults',
-              })
-            } else {
-              slices = slices.concat(
-                searchResults.map(feed => ({
-                  key: `popularFeed:${feed.uri}`,
-                  type: 'popularFeed',
-                  feedUri: feed.uri,
-                  feed,
-                })),
-              )
-            }
-          }
-        } else {
-          if (isPopularFeedsFetching && !popularFeeds?.pages) {
-            slices.push({
-              key: 'popularFeedsLoading',
-              type: 'popularFeedsLoading',
-            })
-          } else {
-            if (!popularFeeds?.pages) {
-              slices.push({
-                key: 'popularFeedsNoResults',
-                type: 'popularFeedsNoResults',
-              })
-            } else {
-              for (const page of popularFeeds.pages || []) {
-                slices = slices.concat(
-                  page.feeds.map(feed => ({
-                    key: `popularFeed:${feed.uri}`,
-                    type: 'popularFeed',
-                    feedUri: feed.uri,
-                    feed,
-                  })),
-                )
-              }
-
-              if (isPopularFeedsFetchingNextPage) {
-                slices.push({
-                  key: 'popularFeedsLoadingMore',
-                  type: 'popularFeedsLoadingMore',
-                })
-              }
-            }
-          }
-        }
-      }
-    }
-
-    return slices
-  }, [
-    hasSession,
-    savedFeeds,
-    isSavedFeedsPlaceholder,
-    savedFeedsError,
-    popularFeeds,
-    isPopularFeedsFetching,
-    popularFeedsError,
-    isPopularFeedsFetchingNextPage,
-    searchResults,
-    isSearchPending,
-    searchError,
-    isUserSearching,
-  ])
+  const items = useMemo(
+    () =>
+      buildFeedListSlices({
+        hasSession,
+        savedFeeds,
+        isSavedFeedsPlaceholder,
+        savedFeedsError,
+        popularFeeds,
+        isPopularFeedsFetching,
+        popularFeedsError,
+        isPopularFeedsFetchingNextPage,
+        searchResults,
+        isSearchPending,
+        searchError,
+        isUserSearching,
+      }),
+    [
+      hasSession,
+      savedFeeds,
+      isSavedFeedsPlaceholder,
+      savedFeedsError,
+      popularFeeds,
+      isPopularFeedsFetching,
+      popularFeedsError,
+      isPopularFeedsFetchingNextPage,
+      searchResults,
+      isSearchPending,
+      searchError,
+      isUserSearching,
+    ],
+  )
 
   const searchBarIndex = items.findIndex(
     item => item.type === 'popularFeedsHeader',
