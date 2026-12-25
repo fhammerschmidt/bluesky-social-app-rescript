@@ -120,7 +120,9 @@ module StyledView = {
     exiting?: builder,
     layout?: builder,
     accessibilityHint?: string,
-    children: React.element,
+    pointerEvents?: [#auto | #none | #"box-none"],
+    renderToHardwareTextureAndroid?: bool,
+    children?: React.element,
   }
 
   @module("react-native-reanimated") @scope("default")
@@ -511,3 +513,56 @@ type springAnimatableFn<'a> = ('a, dict<unknown>) => 'a
 
 @module("react-native-reanimated")
 external withSpringAnimatableValue: springAnimatableFn<'a> = "withSpring"
+
+type measureRefFn = animatedRef => Null.t<measuredDimensions>
+type measureFrameFn = animatedRef => Nullable.t<NativeSafeArea.frame>
+@module("react-native-reanimated") external measureRefValue: measureRefFn = "measure"
+@module("react-native-reanimated") external measureFrameValue: measureFrameFn = "measure"
+@get external animatedRefShadowNode: animatedRef => unknown = "value"
+
+type setNativePropsFn = (animatedRef, {"opacity": float}) => unknown
+@module("react-native-reanimated") external setNativePropsValue: setNativePropsFn = "setNativeProps"
+
+@send external modify: (sharedValue<'a>, 'a => 'a) => unit = "modify"
+
+type clampedSpringConfig = {mass: float, damping: float, stiffness: float, overshootClamping: bool}
+type clampedSpringFn = (float, clampedSpringConfig) => float
+@module("react-native-reanimated") external withClampedSpringValue: clampedSpringFn = "withSpring"
+type reduceMotion
+
+@module("react-native-reanimated") @scope("ReduceMotion")
+external reduceMotionNever: reduceMotion = "Never"
+
+type motionSpringConfig = {
+  stiffness: float,
+  damping: float,
+  mass: float,
+  reduceMotion: reduceMotion,
+}
+
+type motionSpringFn = (float, motionSpringConfig) => float
+@module("react-native-reanimated") external withMotionSpringValue: motionSpringFn = "withSpring"
+
+@module("react-native-worklets") external scheduleOnUI: (unit => unit) => unit = "scheduleOnUI"
+
+@module("react-native-worklets")
+external scheduleOnUI3: (('a, 'b, 'c) => unit, 'a, 'b, 'c) => unit = "scheduleOnUI"
+
+@module("react-native-worklets")
+external scheduleOnRNReturning: (unit => 'a) => unit = "scheduleOnRN"
+
+@module("react-native-worklets")
+external scheduleOnRNReturning1: ('a => 'b, 'a) => unit = "scheduleOnRN"
+
+module RefLayoutView = {
+  type props = {
+    ref: animatedRef,
+    style: NativeStyle.t,
+    collapsable: bool,
+    onLayout: NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

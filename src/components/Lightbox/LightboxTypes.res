@@ -76,5 +76,5 @@ type itemProps = {
   imageAspect: Nullable.t<float>,
   imageDimensions: Nullable.t<MediaUtil.dimensions>,
   dismissSwipePan: Bindings.GestureHandler.panGesture,
-  transforms: Bindings.Reanimated.sharedValue<transforms>,
+  transforms: Bindings.Reanimated.derivedValue<transforms>,
 }

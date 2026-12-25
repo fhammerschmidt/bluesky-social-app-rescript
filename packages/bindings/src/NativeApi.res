@@ -72,3 +72,6 @@ module Image = {
   @module("react-native") @scope("Image")
   external getSize: (string, (float, float) => unit, unknown => unit) => unit = "getSize"
 }
+
+@module("react-native") @scope("PixelRatio") external pixelRatio: unit => float = "get"
+@val external requestIdleCallback: (unit => unit) => float = "requestIdleCallback"
