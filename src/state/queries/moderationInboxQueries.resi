@@ -40,8 +40,8 @@ type seenData = {seenAt: string}
 
 type appealInput = {
   subject: InboxModerationTypes.subject,
-  action?: AccountActions.reference,
   reason?: string,
+  action?: AccountActions.reference,
 }
 
 let useModerationInboxReportsQuery: filter => Bindings.ReactQuery.infiniteQueryResult<reportsPage>
@@ -87,3 +87,6 @@ let useUpdateModerationInboxSeenMutation: option<
 > => Bindings.ReactQuery.variableMutationResult<seenInput, seenData>
 
 let isReportNotFound: unknown => bool
+
+let isSubjectNotFound: unknown => bool
+let appealErrorCode: unknown => option<string>

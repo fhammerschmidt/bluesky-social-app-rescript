@@ -116,6 +116,8 @@ external useVariableMutation: variableMutationOptions<
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
+@send external resetMutation: variableMutationResult<'variables, 'result> => unit = "reset"
+
 @send external invalidateKey: (client, findOptions) => promise<unit> = "invalidateQueries"
 
 type asyncActionOptions<'result> = {

@@ -52,6 +52,8 @@ module Text = {
     numberOfLines?: float,
     testID?: string,
     emoji?: bool,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
   }
 
   @module("#/components/Typography") external make: React.component<props> = "Text"

@@ -72,7 +72,7 @@ type preferenceInput = {labels?: bool, account?: bool, reports?: bool}
 type seenOptions = {silent?: bool}
 type seenInput = {seenAt?: string, sections: array<string>}
 type seenData = {seenAt: string}
-type appealInput = {subject: Types.subject, action?: AccountActions.reference, reason?: string}
+type appealInput = {subject: Types.subject, reason?: string, action?: AccountActions.reference}
 
 @module("#/lexicons") @scope(("tools", "ozone", "inbox"))
 external listReports: Client.method<listParams, reportsPage> = "listReports"
@@ -424,7 +424,10 @@ let useUpdateModerationInboxSeenMutation = options => {
 }
 
 @module("#/lib/xrpc-error")
-external matchUnknownError: (unknown, Client.method<reportParams, reportData>) => option<string> =
+external matchUnknownError: (unknown, Client.method<'params, 'result>) => option<string> =
   "matchXrpcError"
 
 let isReportNotFound = error => matchUnknownError(error, getReport) === Some("NotFound")
+
+let isSubjectNotFound = error => matchUnknownError(error, getActionedSubject) === Some("NotFound")
+let appealErrorCode = error => matchUnknownError(error, appealActionedSubject)

@@ -251,3 +251,27 @@ it('recognizes NotFound only when declared by the real getReport method', () => 
   expect(Inbox.isReportNotFound(different)).toBe(false)
   expect(Inbox.isReportNotFound(new Error('NotFound'))).toBe(false)
 })
+
+it('recognizes subject and appeal response errors only for their declared SDK methods', () => {
+  const subject = new XrpcResponseError(
+    getMain(tools.ozone.inbox.getActionedSubject),
+    new Response(JSON.stringify({error: 'NotFound'}), {status: 404}),
+    {encoding: 'application/json', body: {error: 'NotFound'}},
+  )
+  const report = new XrpcResponseError(
+    getMain(tools.ozone.inbox.getReport),
+    new Response(JSON.stringify({error: 'NotFound'}), {status: 404}),
+    {encoding: 'application/json', body: {error: 'NotFound'}},
+  )
+  const appeal = new XrpcResponseError(
+    getMain(tools.ozone.inbox.appealActionedSubject),
+    new Response(JSON.stringify({error: 'AlreadyAppealed'}), {status: 400}),
+    {encoding: 'application/json', body: {error: 'AlreadyAppealed'}},
+  )
+  expect(Inbox.isSubjectNotFound(subject)).toBe(true)
+  expect(Inbox.isSubjectNotFound(report)).toBe(false)
+  expect(Inbox.isSubjectNotFound('NotFound')).toBe(false)
+  expect(Inbox.appealErrorCode(appeal)).toBe('AlreadyAppealed')
+  expect(Inbox.appealErrorCode(report)).toBeUndefined()
+  expect(Inbox.appealErrorCode('AlreadyAppealed')).toBeUndefined()
+})
