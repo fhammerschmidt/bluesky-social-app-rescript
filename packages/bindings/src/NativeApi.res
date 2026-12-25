@@ -62,6 +62,16 @@ module Alert = {
 
   @module("react-native") @scope("Alert")
   external alert: (string, string, array<button>) => unit = "alert"
+
+  type promptButton = {
+    text: string,
+    style: [#cancel | #default],
+    onPress?: Nullable.t<string> => unit,
+  }
+
+  @module("react-native") @scope("Alert")
+  external prompt: (string, string, array<promptButton>, [#"plain-text"], option<string>) => unit =
+    "prompt"
 }
 
 @module("react-native") @scope("StyleSheet")

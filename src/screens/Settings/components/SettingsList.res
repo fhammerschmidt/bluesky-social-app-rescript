@@ -58,7 +58,14 @@ module ButtonText = {
 @module("#/components/Button") external rawButton: React.component<dict<unknown>> = "Button"
 @module("#/components/Button") external rawButtonText: React.component<dict<unknown>> = "ButtonText"
 @module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"
-type itemTextProps = {children?: React.element, style?: Style.t, testID?: string}
+
+type itemTextProps = {
+  children?: React.element,
+  style?: Style.t,
+  testID?: string,
+  numberOfLines?: float,
+}
+
 @get external rawTextStyle: itemTextProps => Style.t = "style"
 
 type childrenProps = {children: React.element}
@@ -215,6 +222,7 @@ type linkItemProps = {
   destructive?: bool,
   contentContainerStyle?: Style.t,
   chevronColor?: string,
+  accessibilityHint?: string,
 }
 
 @get
