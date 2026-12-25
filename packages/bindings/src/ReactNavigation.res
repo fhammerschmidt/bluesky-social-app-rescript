@@ -35,7 +35,7 @@ type state
 
 @send external setGestureEnabled: (navigation, {"gestureEnabled": bool}) => unit = "setOptions"
 
-type lifecycleEvent = [#focus | #beforeRemove]
+type lifecycleEvent = [#focus | #beforeRemove | #blur]
 
 @send
 external addLifecycleListener: (navigation, lifecycleEvent, unit => unit) => unit => unit =
