@@ -4,7 +4,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {
   useModerationInboxNotificationPreferencesQuery,
   useUpdateModerationInboxNotificationPreferencesMutation,
-} from '#/state/queries/moderation-inbox'
+} from '#/state/queries/moderationInboxQueries'
 import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import * as SettingsList from '#/screens/Settings/components/SettingsList'
 import {atoms as a, useTheme} from '#/alf'

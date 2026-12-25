@@ -127,7 +127,7 @@ jest.mock('#/state/queries/labeler', () => ({
     isPending: mockRemoving,
   }),
 }))
-jest.mock('#/state/queries/moderation-inbox', () => ({
+jest.mock('#/state/queries/moderationInboxQueries', () => ({
   useModerationInboxUnreadCountQuery: () => ({
     data:
       mockBadge === undefined ? undefined : {unreadCounts: {total: mockBadge}},

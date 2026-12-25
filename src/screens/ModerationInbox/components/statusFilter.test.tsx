@@ -40,7 +40,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/state/queries/moderation-inbox', () => ({
+jest.mock('#/state/queries/moderationInboxQueries', () => ({
   useUpdateModerationInboxSeenMutation: (opts: unknown) => {
     mockEvents.push(['opts', opts])
     return mockMutation

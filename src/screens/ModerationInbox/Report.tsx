@@ -18,7 +18,7 @@ import {useLabelerInfoQuery} from '#/state/queries/labeler'
 import {
   useModerationInboxReportQuery,
   useUpdateModerationInboxSeenMutation,
-} from '#/state/queries/moderation-inbox'
+} from '#/state/queries/moderationInboxQueries'
 import {useSession} from '#/state/session'
 import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import {NotFoundScreen} from '#/view/screens/NotFound'

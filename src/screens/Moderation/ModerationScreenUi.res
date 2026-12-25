@@ -36,14 +36,6 @@ type adultMutation = {mutateAsync: adultPref => promise<unit>, variables: Nullab
 external usePreferencesSetAdultContentMutation: unit => adultMutation =
   "usePreferencesSetAdultContentMutation"
 
-type unreadCounts = {total: float}
-type unreadData = {unreadCounts: unreadCounts}
-type unreadQuery = {data: Nullable.t<unreadData>}
-
-@module("#/state/queries/moderation-inbox")
-external useModerationInboxUnreadCountQuery: unit => unreadQuery =
-  "useModerationInboxUnreadCountQuery"
-
 type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 
 @module("#/components/dialogs/Context")

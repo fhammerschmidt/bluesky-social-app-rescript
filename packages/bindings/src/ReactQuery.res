@@ -420,3 +420,34 @@ type callbackMutation = {mutate: unit => unit, isPending: bool}
 
 @module("@tanstack/react-query")
 external useMutationCallbacks: callbackMutationOptions<'result> => callbackMutation = "useMutation"
+
+type errorVariableMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useErrorVariableMutation: errorVariableMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type simpleOptimisticMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onMutate: unit => promise<unit>,
+  onSuccess: 'result => unit,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useSimpleOptimisticMutation: simpleOptimisticMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+@send
+external setQueriesData: (
+  client,
+  keyOptions<'key>,
+  Nullable.t<'result> => Nullable.t<'result>,
+) => array<(queryKey, Nullable.t<'result>)> = "setQueriesData"

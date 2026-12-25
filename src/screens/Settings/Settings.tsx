@@ -23,7 +23,7 @@ import * as persisted from '#/state/persisted'
 import {clearStorage} from '#/state/persisted'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useDeleteActorDeclaration} from '#/state/queries/messages/actor-declaration'
-import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inbox'
+import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderationInboxQueries'
 import {useProfileQuery, useProfilesQuery} from '#/state/queries/profile'
 import {
   type SessionAccount,

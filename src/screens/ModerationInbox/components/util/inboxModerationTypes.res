@@ -58,7 +58,7 @@ type action = {
 
 @get external nullableCreatedAt: action => Nullable.t<string> = "createdAt"
 
-type enforcement = {state: string}
+type enforcement = {state: string, labels?: array<string>, expiresAt?: string}
 
 type appeal = {
   state: string,
@@ -74,12 +74,24 @@ type actionedSubject = {
   subject: subject,
   enforcement: enforcement,
   latestAction: Nullable.t<action>,
+  isRead: bool,
+  availableActions: option<array<string>>,
   appeal: Nullable.t<appeal>,
   updatedAt: string,
 }
 
+type reportsSummary = {reasonTypes: array<string>, lastReportedOn: string, firstReportedOn: string}
+
 type detail = {
   src: string,
+  cursor: option<string>,
+  isRead: bool,
+  updatedAt: string,
+  createdAt: string,
+  record: unknown,
+  account: Nullable.t<AccountData.accountPreview>,
+  reports: Nullable.t<reportsSummary>,
+  availableActions: option<array<string>>,
   subject: subject,
   actions: array<action>,
   enforcement: enforcement,
