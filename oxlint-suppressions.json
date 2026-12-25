@@ -862,17 +862,6 @@
       "count": 2
     }
   },
-  "src/view/com/posts/PostFeedErrorMessage.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-call": {
-      "count": 8
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 8
-    }
-  },
   "src/view/com/util/EmptyState.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
