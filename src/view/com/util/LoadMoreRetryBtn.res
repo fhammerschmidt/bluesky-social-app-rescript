@@ -29,16 +29,16 @@ let styles = Bindings.NativeApi.StyleSheet.create({
 type props = {label: string, onPress: unit => unit}
 
 let \"LoadMoreRetryBtn" = React.component(({label, onPress}: props) => {
-  let pal = ProfileSubpageHeaderUi.usePalette("default")
+  let palette = ProfileSubpageHeaderUi.usePalette("default")
   <LegacyButton kind=#"default-light" onPress style={styles["loadMoreRetry"]}>
     {React.jsx(
       SvgIconArrowRotate.\"ArrowRotateCounterClockwise_Stroke2_Corner0_Rounded",
       dict{
         "width": Bindings.JsValue.toUnknown(18),
-        "style": Bindings.JsValue.toUnknown(pal.textLight),
+        "style": Bindings.JsValue.toUnknown(palette.textLight),
       },
     )}
-    <RescriptUi.LegacyText style={Style.Array([pal.textLight, styles["label"]])}>
+    <RescriptUi.LegacyText style={Style.Array([palette.textLight, styles["label"]])}>
       {React.string(label)}
     </RescriptUi.LegacyText>
   </LegacyButton>

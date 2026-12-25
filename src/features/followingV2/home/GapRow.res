@@ -24,7 +24,7 @@ module Loader = {
 type props = {isOpen: bool, onFill: unit => promise<GapRowStatus.outcome>, hideTopBorder?: bool}
 
 let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let (status, setStatus) = Bindings.ReactState.useVariantState((#idle: GapRowStatus.t))
   let isFilling = status == #filling
@@ -56,7 +56,7 @@ let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
             RescriptUi.pxLg,
             RescriptUi.pyLg,
             hideTopBorder->Option.getOr(false) ? Style.False : RescriptUi.borderT,
-            Style.Object(t.atoms.border_contrast_low),
+            Style.Object(theme.atoms.border_contrast_low),
           ])}
         >
           {({hovered, pressed}) => <>
@@ -66,7 +66,7 @@ let \"GapRow" = React.component(({isOpen, onFill, ?hideTopBorder}: props) => {
               style={Style.Array([
                 RescriptUi.textMd,
                 RescriptUi.fontSemiBold,
-                Style.Object(isFilling ? t.atoms.text_contrast_medium : t.atoms.text_link),
+                Style.Object(isFilling ? theme.atoms.text_contrast_medium : theme.atoms.text_link),
               ])}
             >
               {status == #failed

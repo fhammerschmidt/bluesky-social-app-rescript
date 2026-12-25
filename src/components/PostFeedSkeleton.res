@@ -25,14 +25,14 @@ module PostSkeleton = {
   type props = {index: int}
 
   let \"PostSkeleton" = React.component(({index}: props) => {
-    let t = RescriptUi.useTheme()
+    let theme = RescriptUi.useTheme()
     let variant = variants->Array.getUnsafe(mod(index, variants->Array.length))
     <Bindings.NativeView
       style={Style.Array([
         RescriptUi.borderT,
         RescriptUi.ptSm,
         RescriptUi.pbSm,
-        Style.Object(t.atoms.border_contrast_low),
+        Style.Object(theme.atoms.border_contrast_low),
         Style.Object(
           dict{
             "paddingLeft": Bindings.JsValue.toUnknown(18),

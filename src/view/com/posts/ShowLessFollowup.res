@@ -4,19 +4,19 @@ module Lingui = Bindings.Lingui
 type props = {}
 
 let \"ShowLessFollowup" = React.component((_: props) => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   <Bindings.NativeView
     style={Style.Array([
-      Style.Object(t.atoms.border_contrast_low),
+      Style.Object(theme.atoms.border_contrast_low),
       RescriptUi.borderT,
-      Style.Object(t.atoms.bg_contrast_25),
+      Style.Object(theme.atoms.bg_contrast_25),
       RescriptUi.pSm,
     ])}
   >
     <Bindings.NativeView
       style={Style.Array([
-        Style.Object(t.atoms.bg),
-        Style.Object(t.atoms.border_contrast_low),
+        Style.Object(theme.atoms.bg),
+        Style.Object(theme.atoms.border_contrast_low),
         RescriptUi.border,
         RescriptUi.roundedSm,
         RescriptUi.pMd,
@@ -28,7 +28,7 @@ let \"ShowLessFollowup" = React.component((_: props) => {
         SvgIconCircleCheck.\"CircleCheck_Stroke2_Corner0_Rounded",
         dict{
           "style": Bindings.JsValue.toUnknown(
-            Style.Array([Style.Object(RescriptUi.textContrastLow(t.atoms))]),
+            Style.Array([Style.Object(RescriptUi.textContrastLow(theme.atoms))]),
           ),
           "size": Bindings.JsValue.toUnknown("sm"),
         },
@@ -37,7 +37,7 @@ let \"ShowLessFollowup" = React.component((_: props) => {
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.textSm,
-          Style.Object(t.atoms.text_contrast_medium),
+          Style.Object(theme.atoms.text_contrast_medium),
           RescriptUi.leadingSnug,
         ])}
       >
