@@ -1,6 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 
 type props = {did: string, account?: AccountData.accountPreview}
 
@@ -22,12 +21,12 @@ external profileType: string = "$type"
 
 let fallbackDisplayName = snapshot =>
   if (
-    Bindings.JsValue.isTruthy(snapshot) &&
+    JsValue.isTruthy(snapshot) &&
     typeof(snapshot) == #object &&
-    Bindings.JsObject.hasProperty(snapshot, "$type") &&
+    JsObject.hasProperty(snapshot, "$type") &&
     stringProperty(snapshot, "$type") == profileType &&
-    Bindings.JsObject.hasProperty(snapshot, "displayName") &&
-    typeof(Bindings.JsObject.get(snapshot, "displayName")) == #string
+    JsObject.hasProperty(snapshot, "displayName") &&
+    typeof(JsObject.get(snapshot, "displayName")) == #string
   ) {
     Some(stringProperty(snapshot, "displayName"))
   } else {
@@ -45,14 +44,14 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
   } = UseSubjectPreviewProfile.useSubjectPreviewProfile(Some(did))
   let metadataText = []
   let snapshot =
-    account->Option.map(account => account.profile)->Option.getOr(Bindings.JsValue.toUnknown(None))
+    account->Option.map(account => account.profile)->Option.getOr(JsValue.toUnknown(None))
   let fallbackName = switch fallbackDisplayName(snapshot) {
-  | Some(name) if Bindings.JsValue.isTruthy(name) =>
+  | Some(name) if JsValue.isTruthy(name) =>
     Some(DisplayNames.sanitizeDisplayName(name, Nullable.undefined))
   | _ => None
   }
   let fallbackHandle = switch account->Option.flatMap(account => account.handle) {
-  | Some(handle) if Bindings.JsValue.isTruthy(handle) =>
+  | Some(handle) if JsValue.isTruthy(handle) =>
     Some(Handles.sanitizeHandle(handle, Some("@"), None))
   | _ => None
   }
@@ -66,14 +65,14 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
         moderation={Profile.ui(moderation, "avatar")}
       />
     let content = switch handle {
-    | Some(handle) if Bindings.JsValue.isTruthy(handle) =>
+    | Some(handle) if JsValue.isTruthy(handle) =>
       <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textSm])}>
         {React.string(handle)}
       </RescriptUi.Text>
     | _ => React.null
     }
     switch Profile.createdAt(profile) {
-    | Nullable.Value(rawDate) if Bindings.JsValue.isTruthy(rawDate) =>
+    | Nullable.Value(rawDate) if JsValue.isTruthy(rawDate) =>
       let createdAt = Lingui.dateWithOptions(i18n, Date.fromString(rawDate), {dateStyle: #medium})
       metadataText->Array.push(l(Lingui.msgTag`Joined ${Lingui.Text(createdAt)}`))->ignore
     | _ => ()
@@ -81,7 +80,7 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
     (Some(avatar), content)
   | _ =>
     let text = switch fallbackHandle {
-    | Some(handle) if Bindings.JsValue.isTruthy(handle) => React.string(handle)
+    | Some(handle) if JsValue.isTruthy(handle) => React.string(handle)
     | _ =>
       if Option.isSome(account) {
         React.string(did)
@@ -100,7 +99,7 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
     name
   } else {
     switch fallbackName {
-    | Some(name) if Bindings.JsValue.isTruthy(name) => name
+    | Some(name) if JsValue.isTruthy(name) => name
     | _ => l(Lingui.msgTag`Account`)
     }
   }
@@ -109,7 +108,7 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
       ? Some(
           PreviewContent.Route({
             screen: "Profile",
-            params: dict{"name": Bindings.JsValue.toUnknown(did)},
+            params: dict{"name": JsValue.toUnknown(did)},
           }),
         )
       : None

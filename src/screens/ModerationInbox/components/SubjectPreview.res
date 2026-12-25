@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 // TODO These are placeholder values. -dsb
 let \"POSTED_AT" = Date.makeWithYMD(~year=2026, ~month=7, ~day=8)
 
@@ -9,10 +8,10 @@ let make = () => {
   let {i18n} = Lingui.useLingui()
   // TODO These are placeholder values. -dsb
   // Preserve named ICU interpolations until placeholder data is replaced.
-  let handle = Bindings.JsValue.toString("@deleteme01.bsky.social")
-  let post = Bindings.JsValue.toString("@deleteme01.bsky.social lorem ipsum dolor sit amet…")
+  let handle = JsValue.toString("@deleteme01.bsky.social")
+  let post = JsValue.toString("@deleteme01.bsky.social lorem ipsum dolor sit amet…")
   // TODO The last view is a placeholder for a button. -dsb
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.pLg,
       RescriptUi.gapSm,
@@ -41,8 +40,8 @@ let make = () => {
         )}`,
       )}
     </RescriptUi.Text>
-    <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
-      <Bindings.NativeView
+    <NativeView style={Style.Array([RescriptUi.alignStart])}>
+      <NativeView
         accessibilityElementsHidden=true
         importantForAccessibility=#"no-hide-descendants"
         style={Style.Array([
@@ -57,9 +56,9 @@ let make = () => {
         >
           {Lingui.trans(Lingui.msgTag`Open post`)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
+  </NativeView>
 }
 
 let \"SubjectPreview" = make

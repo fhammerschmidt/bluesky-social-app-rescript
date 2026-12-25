@@ -1,6 +1,6 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 // Keep the description in sync with MAX_LABELERS in #/lib/constants.
 module CantSubscribePrompt = {
@@ -51,8 +51,7 @@ let isSubscribed = (
 let canMessage = profile =>
   switch profile->Profile.viewer {
   | Nullable.Value(viewer) =>
-    !Bindings.JsValue.isTruthy(viewer->Profile.blockedBy) &&
-    !Bindings.JsValue.isTruthy(viewer->Profile.blocking)
+    !JsValue.isTruthy(viewer->Profile.blockedBy) && !JsValue.isTruthy(viewer->Profile.blocking)
   | _ => true
   }
 
@@ -87,7 +86,7 @@ let useLabelerButtonsCore = (
   <>
     {hasSession && !isMe && canMessage(profile)
       ? <MessageProfileButton profile />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {if isMe {
       <>
         <BadgeUi.SmallActionButton
@@ -114,7 +113,7 @@ let useLabelerButtonsCore = (
                 haptics.tap()
                 ax->PostUi.metric(
                   "invite:dialog:open",
-                  dict{"logContext": Bindings.JsValue.toUnknown("ProfileHeader")},
+                  dict{"logContext": JsValue.toUnknown("ProfileHeader")},
                 )
                 inviteFriendsControl->BadgeUi.openDialog
               }}
@@ -124,15 +123,14 @@ let useLabelerButtonsCore = (
                 icon={SvgIconArrow.\"ArrowShareRight_Stroke2_Corner2_Rounded"}
               />
             </BadgeUi.SmallActionButton>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <EditProfileDialog profile control=editProfileControl />
         {ProfileHeaderActionsUi.isNative
           ? <InviteFriendsDialog control=inviteFriendsControl />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </>
     } else if (
-      !Moderation.isAppLabeler(Moderation.Did(profile->Profile.did)) &&
-      !Bindings.JsValue.isTruthy(minimal)
+      !Moderation.isAppLabeler(Moderation.Did(profile->Profile.did)) && !JsValue.isTruthy(minimal)
     ) {
       // Hidden in the minimal header: unlike profile follow state, subscription
       // state is not shadowed, so two buttons could otherwise go out of sync.
@@ -144,15 +142,15 @@ let useLabelerButtonsCore = (
         onPress=onPressSubscribe
       >
         {({hovered, pressed}) =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               Style.Object(
                 dict{
-                  "paddingVertical": Bindings.JsValue.toUnknown(9),
-                  "paddingHorizontal": Bindings.JsValue.toUnknown(12),
-                  "borderRadius": Bindings.JsValue.toUnknown(6),
-                  "gap": Bindings.JsValue.toUnknown(6),
-                  "backgroundColor": Bindings.JsValue.toUnknown(
+                  "paddingVertical": JsValue.toUnknown(9),
+                  "paddingHorizontal": JsValue.toUnknown(12),
+                  "borderRadius": JsValue.toUnknown(6),
+                  "gap": JsValue.toUnknown(6),
+                  "backgroundColor": JsValue.toUnknown(
                     isSubscribed
                       ? (
                           hovered || pressed
@@ -171,7 +169,7 @@ let useLabelerButtonsCore = (
               style={Style.Array([
                 Style.Object(
                   dict{
-                    "color": Bindings.JsValue.toUnknown(
+                    "color": JsValue.toUnknown(
                       isSubscribed
                         ? t.palette->RescriptUi.contrast700
                         : t.palette->RescriptUi.white,
@@ -187,7 +185,7 @@ let useLabelerButtonsCore = (
                 ? Lingui.trans(Lingui.msgTag`Unsubscribe`)
                 : Lingui.trans(Lingui.msgTag`Subscribe to Labeler`)}
             </RescriptUi.Text>
-          </Bindings.NativeView>}
+          </NativeView>}
       </ProfileHeaderLabelerUi.SubscriptionButton>
     } else {
       React.null

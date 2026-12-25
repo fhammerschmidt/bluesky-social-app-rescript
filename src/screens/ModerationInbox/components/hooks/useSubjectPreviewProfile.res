@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 type query = {data: Nullable.t<Profile.view>, isPending: bool}
 type queryInput = {did: option<string>}
@@ -30,7 +30,7 @@ let useSubjectPreviewProfile = did => {
       Some(false),
       Nullable.make(PostUi.displayNameUi(moderation, #displayName)),
     )
-    Bindings.JsValue.isTruthy(name) ? name : l(Lingui.msgTag`Account`)
+    JsValue.isTruthy(name) ? name : l(Lingui.msgTag`Account`)
   | _ => l(Lingui.msgTag`Account`)
   }
   let handle = switch (profile, moderation) {

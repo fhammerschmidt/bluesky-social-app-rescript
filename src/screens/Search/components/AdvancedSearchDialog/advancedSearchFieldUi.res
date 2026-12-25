@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 module ButtonIcon = LanguagePickerUi.ButtonIcon
 
 @module("#/alf") @scope("atoms") external pr2xl: Style.t = "pr_2xl"

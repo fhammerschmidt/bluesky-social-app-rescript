@@ -1,27 +1,27 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-type props = {moderationOpts: Bindings.ProfileModeration.options, optedOutDids: Set.t<string>}
+module View = NativeView
+type props = {moderationOpts: ProfileModeration.options, optedOutDids: Set.t<string>}
 
 let keyExtractor = item =>
   switch Nullable.make(item) {
   | Nullable.Value(profile) =>
-    Nullable.make(Bindings.ProfileModeration.did(profile))->Nullable.toOption->Option.getOr("")
+    Nullable.make(ProfileModeration.did(profile))->Nullable.toOption->Option.getOr("")
   | _ => ""
   }
 
 let notLabeler = profile =>
   !(
-    Bindings.ProfileModeration.associated(profile)->Option.mapOr(false, assoc =>
-      Bindings.JsValue.isTruthy(assoc.labeler)
+    ProfileModeration.associated(profile)->Option.mapOr(false, assoc =>
+      JsValue.isTruthy(assoc.labeler)
     )
   )
 
 let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) => {
   let t = Ui.useTheme()
   let (state, dispatch) = StarterPackWizardState.useWizardState()
-  let (query, setQuery) = Bindings.ReactState.useStringState("")
+  let (query, setQuery) = ReactState.useStringState("")
   let {screenReaderEnabled} = PollEditorUi.useA11y()
   let {
     data: topPages,
@@ -40,16 +40,14 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
   let results =
     resultsUnfiltered->Nullable.toOption->Option.map(profiles => profiles->Array.filter(notLabeler))
   let isLoading = isLoadingTopPages || isFetchingResults
-  let renderItem = (
-    {item}: Bindings.NativeControls.FlatList.item<Bindings.ProfileModeration.view>,
-  ) =>
+  let renderItem = ({item}: NativeControls.FlatList.item<ProfileModeration.view>) =>
     <WizardListCard.ProfileCard
       profile=item
       btnType=#checkbox
       state
       dispatch
       moderationOpts
-      subjectOptedOut={optedOutDids->Set.has(Bindings.ProfileModeration.did(item))}
+      subjectOptedOut={optedOutDids->Set.has(ProfileModeration.did(item))}
     />
   <ScreenTransitionUi
     style={Style.Array([Ui.flex1])} direction=state.transitionDirection enabledWeb=true
@@ -59,7 +57,7 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
         style={Style.Array([
           Ui.pySm,
           Ui.pxMd,
-          Style.Object(dict{"height": Bindings.JsValue.toUnknown(60.)}),
+          Style.Object(dict{"height": JsValue.toUnknown(60.)}),
         ])}
       >
         <StarterPackWizardUi.SearchInput
@@ -68,16 +66,16 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
       </View>
     </View>
     <StarterPackWizardUi.SearchList
-      data={Bindings.JsValue.isTruthy(query) ? results : topFollowers}
+      data={JsValue.isTruthy(query) ? results : topFollowers}
       renderItem
       keyExtractor
       renderScrollComponent={props =>
-        React.jsx(Bindings.NativeKeyboardController.awareScrollView, dict{...props})}
+        React.jsx(NativeKeyboardController.awareScrollView, dict{...props})}
       keyboardShouldPersistTaps=#handled
       disableFullWindowScroll=true
       sideBorders=false
       style={Style.Array([Ui.flex1])}
-      onEndReached={!Bindings.JsValue.isTruthy(query) && !screenReaderEnabled
+      onEndReached={!JsValue.isTruthy(query) && !screenReaderEnabled
         ? Some(() => fetchNextPage()->ignore)
         : None}
       onEndReachedThreshold={StarterPackWizardUi.isNative ? 2.0 : 0.25}
@@ -94,7 +92,7 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
                 Ui.leadingSnug,
               ])}
             >
-              {Bindings.JsValue.isTruthy(query)
+              {JsValue.isTruthy(query)
                 ? Lingui.trans(Lingui.msgTag`Nobody was found. Try searching for someone else.`)
                 : React.null}
             </Ui.Text>}

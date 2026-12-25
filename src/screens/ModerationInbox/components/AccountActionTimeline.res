@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Types = InboxModerationTypes
 type props = {data: Types.detail, actions: array<Types.action>}
 
@@ -16,50 +15,46 @@ module AccountAction = {
     }) {
     | None => React.null
     | Some(labels) =>
-      <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
-        <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter])}>
-          <Bindings.NativeView
+      <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
+        <NativeView style={Style.Array([RescriptUi.alignCenter])}>
+          <NativeView
             style={Style.Array([
               RescriptUi.mtXs,
               RescriptUi.roundedFull,
               Style.Object(
                 last
                   ? dict{
-                      "width": Bindings.JsValue.toUnknown(8),
-                      "height": Bindings.JsValue.toUnknown(8),
-                      "borderColor": Bindings.JsValue.toUnknown(t.palette.primary_500),
-                      "borderWidth": Bindings.JsValue.toUnknown(2),
+                      "width": JsValue.toUnknown(8),
+                      "height": JsValue.toUnknown(8),
+                      "borderColor": JsValue.toUnknown(t.palette.primary_500),
+                      "borderWidth": JsValue.toUnknown(2),
                     }
                   : dict{
-                      "width": Bindings.JsValue.toUnknown(8),
-                      "height": Bindings.JsValue.toUnknown(8),
-                      "backgroundColor": Bindings.JsValue.toUnknown(
-                        RescriptUi.contrast300(t.palette),
-                      ),
+                      "width": JsValue.toUnknown(8),
+                      "height": JsValue.toUnknown(8),
+                      "backgroundColor": JsValue.toUnknown(RescriptUi.contrast300(t.palette)),
                     },
               ),
             ])}
           />
           {!last
-            ? <Bindings.NativeView
+            ? <NativeView
                 style={Style.Array([
                   RescriptUi.mtXs,
                   RescriptUi.flex1,
                   RescriptUi.roundedFull,
                   Style.Object(
                     dict{
-                      "width": Bindings.JsValue.toUnknown(2),
-                      "minHeight": Bindings.JsValue.toUnknown(12),
-                      "backgroundColor": Bindings.JsValue.toUnknown(
-                        RescriptUi.contrast100(t.palette),
-                      ),
+                      "width": JsValue.toUnknown(2),
+                      "minHeight": JsValue.toUnknown(12),
+                      "backgroundColor": JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
                     },
                   ),
                 ])}
               />
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>
-        <Bindings.NativeView
+            : ReactElements.falseNode}
+        </NativeView>
+        <NativeView
           style={Style.Array([
             RescriptUi.flex1,
             RescriptUi.gap2xs,
@@ -74,7 +69,7 @@ module AccountAction = {
           {switch labels.summary {
           | Some(summary)
             if (action.kind == "labelApplied" || action.kind == "labelRemoved") &&
-              Bindings.JsValue.isTruthy(summary) =>
+              JsValue.isTruthy(summary) =>
             <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textSm])}>
               {React.string(summary)}
             </RescriptUi.Text>
@@ -91,17 +86,17 @@ module AccountAction = {
               </RescriptUi.Text>
             )
             ->React.array
-          | _ => Bindings.ReactElements.undefined
+          | _ => ReactElements.undefined
           }}
-          {Bindings.JsValue.isTruthy(action.reversedAt)
+          {JsValue.isTruthy(action.reversedAt)
             ? <RescriptUi.Text
                 style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_medium)])}
               >
                 {Lingui.trans(Lingui.msgTag`Action reversed`)}
               </RescriptUi.Text>
             : React.null}
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     }
   })
 
@@ -114,7 +109,7 @@ let \"AccountActionTimeline" = React.component(({data, actions}: props) => {
     React.null
   } else {
     <ContentBlock header={l(Lingui.msgTag`Timeline`)}>
-      <Bindings.NativeView>
+      <NativeView>
         {actions
         ->Array.mapWithIndex((action, index) =>
           <AccountAction
@@ -122,7 +117,7 @@ let \"AccountActionTimeline" = React.component(({data, actions}: props) => {
           />
         )
         ->React.array}
-      </Bindings.NativeView>
+      </NativeView>
     </ContentBlock>
   }
 })

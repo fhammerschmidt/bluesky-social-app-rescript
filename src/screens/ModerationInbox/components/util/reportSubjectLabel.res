@@ -1,6 +1,4 @@
 module Types = InboxModerationTypes
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
 module AtUri = RescriptAtproto.AtUri
 type options = {authorName?: string, starterPackName?: string}
 
@@ -18,7 +16,7 @@ let getReportSubjectLabel = (subject: Types.subject, options: option<options>) =
     }
   } else if (
     Types.hasUri(subject) &&
-    typeof(Bindings.JsObject.get(JsValue.toUnknown(subject), "uri")) == #string &&
+    typeof(JsObject.get(JsValue.toUnknown(subject), "uri")) == #string &&
     AtUri.isUriString(Types.uri(subject), {strict: false})
   ) {
     switch AtUri.collection(AtUri.make(Types.uri(subject))) {
@@ -64,8 +62,7 @@ let getReportSubjectLabel = (subject: Types.subject, options: option<options>) =
         : Lingui.msgTag`Content`
     }
   } else if (
-    Types.hasDid(subject) &&
-    typeof(Bindings.JsObject.get(JsValue.toUnknown(subject), "did")) == #string
+    Types.hasDid(subject) && typeof(JsObject.get(JsValue.toUnknown(subject), "did")) == #string
   ) {
     JsValue.isTruthy(authorName)
       ? Lingui.optionalTextMsgTag`Account ${authorName}`

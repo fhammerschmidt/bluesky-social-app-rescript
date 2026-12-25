@@ -1,8 +1,7 @@
 module U = ChatListItemUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Dm = DmRequestListUi
 let \"ChatListItemPortal" = U.portal
 let \"JOIN_REQUESTS_THRESHOLD" = U.joinThreshold
@@ -93,7 +92,7 @@ module GroupChatItem = {
         isDeletedAccount: false,
         subtitle: None,
         requestInfo: switch count {
-        | Some(count) if Bindings.JsValue.isTruthy(count) =>
+        | Some(count) if JsValue.isTruthy(count) =>
           Some(
             count > \"JOIN_REQUESTS_THRESHOLD"
               ? l(

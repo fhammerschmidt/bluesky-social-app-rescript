@@ -1,10 +1,8 @@
 module Panel = DmInfoPanelUi
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
+module View = NativeView
 
 type props = {convo: Util.convoWithDetails}
 

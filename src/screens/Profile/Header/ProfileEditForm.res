@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let cancelButton = (l, onPressCancel) =>
@@ -104,7 +104,7 @@ let render = (p: props) => {
     RescriptUi.textSm,
     RescriptUi.mtXs,
     RescriptUi.fontSemiBold,
-    Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette->RescriptUi.negative400)}),
+    Style.Object(dict{"color": JsValue.toUnknown(t.palette->RescriptUi.negative400)}),
   ])
   <ProfileEditFormUi.ScrollableInner
     label={l(Lingui.msgTag`Edit profile`)}
@@ -115,20 +115,20 @@ let render = (p: props) => {
       <DraftUi.HeaderText>{Lingui.trans(Lingui.msgTag`Edit profile`)}</DraftUi.HeaderText>
     </ProfileEditFormUi.Header>}
   >
-    <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
+    <NativeView style={Style.Array([RescriptUi.relative])}>
       <ProfileEditFormUi.UserBanner banner=p.userBanner onSelectNewBanner=p.onSelectNewBanner />
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.absolute,
           Style.Object(
             dict{
-              "top": Bindings.JsValue.toUnknown(80),
-              "left": Bindings.JsValue.toUnknown(20),
-              "width": Bindings.JsValue.toUnknown(84),
-              "height": Bindings.JsValue.toUnknown(84),
-              "borderWidth": Bindings.JsValue.toUnknown(2),
-              "borderRadius": Bindings.JsValue.toUnknown(42),
-              "borderColor": Bindings.JsValue.toUnknown(t.atoms.bg->RescriptUi.backgroundColor),
+              "top": JsValue.toUnknown(80),
+              "left": JsValue.toUnknown(20),
+              "width": JsValue.toUnknown(84),
+              "height": JsValue.toUnknown(84),
+              "borderWidth": JsValue.toUnknown(2),
+              "borderRadius": JsValue.toUnknown(42),
+              "borderColor": JsValue.toUnknown(t.atoms.bg->RescriptUi.backgroundColor),
             },
           ),
         ])}
@@ -136,24 +136,22 @@ let render = (p: props) => {
         <ProfileEditFormUi.EditableUserAvatar
           size=80. avatar=p.userAvatar onSelectNewAvatar=p.onSelectNewAvatar
         />
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
     {p.isUpdateProfileError
-      ? <Bindings.NativeView style={Style.Array([ProfileEditFormUi.mtXl])}>
+      ? <NativeView style={Style.Array([ProfileEditFormUi.mtXl])}>
           <ProfileEditFormUi.ErrorMessage
             message={ProfileListUi.cleanError(p.updateProfileError)}
           />
-        </Bindings.NativeView>
+        </NativeView>
       : React.null}
     {p.imageError != ""
-      ? <Bindings.NativeView style={Style.Array([ProfileEditFormUi.mtXl])}>
+      ? <NativeView style={Style.Array([ProfileEditFormUi.mtXl])}>
           <ProfileEditFormUi.ErrorMessage message=p.imageError />
-        </Bindings.NativeView>
+        </NativeView>
       : React.null}
-    <Bindings.NativeView
-      style={Style.Array([ProfileEditFormUi.mt4xl, RescriptUi.pxXl, RescriptUi.gapXl])}
-    >
-      <Bindings.NativeView>
+    <NativeView style={Style.Array([ProfileEditFormUi.mt4xl, RescriptUi.pxXl, RescriptUi.gapXl])}>
+      <NativeView>
         <ProfileLinkDialogUi.LabelText>
           {Lingui.trans(Lingui.msgTag`Name`)}
         </ProfileLinkDialogUi.LabelText>
@@ -171,7 +169,7 @@ let render = (p: props) => {
               {nameWarning(ProfileEditFormUi.maxDisplayName)}
             </RescriptUi.Text>
           : React.null}
-      </Bindings.NativeView>
+      </NativeView>
       {p.showVerificationWarning
         ? <ProfileEditFormUi.Admonition kind=#error>
             {Lingui.transWithComponents(
@@ -187,7 +185,7 @@ let render = (p: props) => {
             )}
           </ProfileEditFormUi.Admonition>
         : React.null}
-      <Bindings.NativeView>
+      <NativeView>
         <ProfileLinkDialogUi.LabelText>
           {Lingui.trans(Lingui.msgTag`Bio`)}
         </ProfileLinkDialogUi.LabelText>
@@ -206,12 +204,12 @@ let render = (p: props) => {
               {bioWarning(ProfileEditFormUi.maxDescription)}
             </RescriptUi.Text>
           : React.null}
-      </Bindings.NativeView>
-      <Bindings.NativeView>
+      </NativeView>
+      <NativeView>
         <ProfileLinkDialogUi.LabelText>
           {Lingui.trans(Lingui.msgTag`Pronouns`)}
         </ProfileLinkDialogUi.LabelText>
-        <Bindings.NativeView style={Style.Array([RescriptUi.flexRow])}>
+        <NativeView style={Style.Array([RescriptUi.flexRow])}>
           <ProfileEditFormUi.Button
             testID="editProfilePronounsBtn"
             label={pronouns != ""
@@ -224,21 +222,19 @@ let render = (p: props) => {
             style={Style.Object(
               pronouns != ""
                 ? dict{
-                    "paddingVertical": Bindings.JsValue.toUnknown(PillSize.pillVertical),
-                    "paddingLeft": Bindings.JsValue.toUnknown(PillSize.pillRightText),
-                    "paddingRight": Bindings.JsValue.toUnknown(PillSize.pillRightGrip),
+                    "paddingVertical": JsValue.toUnknown(PillSize.pillVertical),
+                    "paddingLeft": JsValue.toUnknown(PillSize.pillRightText),
+                    "paddingRight": JsValue.toUnknown(PillSize.pillRightGrip),
                   }
                 : dict{
-                    "borderStyle": Bindings.JsValue.toUnknown("dashed"),
-                    "borderWidth": Bindings.JsValue.toUnknown(PillSize.pillDashedBorder),
-                    "borderColor": Bindings.JsValue.toUnknown(t.palette->RescriptUi.contrast600),
-                    "paddingVertical": Bindings.JsValue.toUnknown(
+                    "borderStyle": JsValue.toUnknown("dashed"),
+                    "borderWidth": JsValue.toUnknown(PillSize.pillDashedBorder),
+                    "borderColor": JsValue.toUnknown(t.palette->RescriptUi.contrast600),
+                    "paddingVertical": JsValue.toUnknown(
                       PillSize.pillVertical - PillSize.pillDashedBorder,
                     ),
-                    "paddingLeft": Bindings.JsValue.toUnknown(
-                      PillSize.pillLeft - PillSize.pillDashedBorder,
-                    ),
-                    "paddingRight": Bindings.JsValue.toUnknown(
+                    "paddingLeft": JsValue.toUnknown(PillSize.pillLeft - PillSize.pillDashedBorder),
+                    "paddingRight": JsValue.toUnknown(
                       PillSize.pillRightText - PillSize.pillDashedBorder,
                     ),
                   },
@@ -254,10 +250,10 @@ let render = (p: props) => {
                   {React.jsx(
                     SvgIconPencil.\"Pencil_Stroke2_Corner2_Rounded",
                     dict{
-                      "width": Bindings.JsValue.toUnknown(14),
-                      "style": Bindings.JsValue.toUnknown(
+                      "width": JsValue.toUnknown(14),
+                      "style": JsValue.toUnknown(
                         Style.Array([
-                          Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown(-2)}),
+                          Style.Object(dict{"marginLeft": JsValue.toUnknown(-2)}),
                           Style.Object(t.atoms->RescriptUi.textContrastLow),
                         ]),
                       ),
@@ -269,15 +265,15 @@ let render = (p: props) => {
                     icon={SvgIconPlus.\"PlusSmall_Stroke2_Corner0_Rounded"}
                   />
                   <ProfileEditFormUi.ButtonText
-                    style={Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown(-2)})}
+                    style={Style.Object(dict{"marginLeft": JsValue.toUnknown(-2)})}
                   >
                     {Lingui.trans(Lingui.msgTag`Add pronouns`)}
                   </ProfileEditFormUi.ButtonText>
                 </>}
           </ProfileEditFormUi.Button>
-        </Bindings.NativeView>
+        </NativeView>
         <PronounsDialog control=p.pronounsControl pronouns onSave=p.setPronouns />
-      </Bindings.NativeView>
+      </NativeView>
       {switch p.links {
       | Nullable.Value(links) if p.linksEnabled =>
         <ProfileLinksEditor
@@ -285,6 +281,6 @@ let render = (p: props) => {
         />
       | _ => React.null
       }}
-    </Bindings.NativeView>
+    </NativeView>
   </ProfileEditFormUi.ScrollableInner>
 }

@@ -1,8 +1,8 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 
 type interests = {tags: Nullable.t<array<string>>}
 type preferences = {interests: Nullable.t<interests>}
@@ -65,13 +65,13 @@ let \"ExploreInterestsCard" = React.component(() => {
   let interestsDisplayNames = Interests.useInterestsDisplayNames()
   let {mutateAsync: saveNux} = useSaveNux()
   let trendingPrompt = DraftUi.usePromptControl()
-  let (closing, setClosing) = Bindings.ReactState.useBoolState(false)
+  let (closing, setClosing) = ReactState.useBoolState(false)
   let onClose = () => trendingPrompt->BadgeUi.openDialog
   let onConfirmClose = () => {
     setClosing(true)
     // Failed persistence leaves the user free to try again on a later visit.
     saveNux({id: exploreInterestsCard, completed: true, data: None})
-    ->Bindings.JsPromise.catchRaw(_ => ())
+    ->JsPromise.catchRaw(_ => ())
     ->ignore
   }
   if closing {

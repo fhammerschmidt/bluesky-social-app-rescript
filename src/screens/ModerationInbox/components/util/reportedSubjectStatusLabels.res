@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 module Types = InboxModerationTypes
 
 let getReportedSubjectStatusLabels = ({accountStatus, subjectStatus}: Types.reportStatus) => {
@@ -19,10 +18,10 @@ let getReportedSubjectStatusLabels = ({accountStatus, subjectStatus}: Types.repo
     labels->Array.push(Lingui.msgTag`Account deactivated`)->ignore
   }
   let subject = subjectStatus->Nullable.toOption
-  if subject->Option.map(value => value.Types.takendown)->Bindings.JsValue.isTruthy {
+  if subject->Option.map(value => value.Types.takendown)->JsValue.isTruthy {
     labels->Array.push(Lingui.msgTag`Content taken down by moderation`)->ignore
   }
-  if subject->Option.map(value => value.Types.deleted)->Bindings.JsValue.isTruthy {
+  if subject->Option.map(value => value.Types.deleted)->JsValue.isTruthy {
     labels->Array.push(Lingui.msgTag`Content deleted`)->ignore
   }
   labels

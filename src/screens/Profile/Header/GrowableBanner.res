@@ -1,26 +1,26 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Style = NativeStyle
 
-let animatedBlurView = Animated.createAnimatedComponent(Bindings.ExpoBlur.make)
+let animatedBlurView = Animated.createAnimatedComponent(ExpoBlur.make)
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/state/queries/post-feed") external feedKey: string = "RQKEY_ROOT"
 
 let useIsProfileFetching = () =>
   [
-    Bindings.ReactQuery.useIsFetching({queryKey: [feedKey]}),
-    Bindings.ReactQuery.useIsFetching({queryKey: [ProfileFeedgensQueries.\"RQKEY_ROOT"]}),
-    Bindings.ReactQuery.useIsFetching({queryKey: [ProfileListsQueries.\"RQKEY_ROOT"]}),
-    Bindings.ReactQuery.useIsFetching({queryKey: [ActorStarterPacksQueries.\"RQKEY_ROOT"]}),
-  ]->Array.some(Bindings.JsValue.isTruthy)
+    ReactQuery.useIsFetching({queryKey: [feedKey]}),
+    ReactQuery.useIsFetching({queryKey: [ProfileFeedgensQueries.\"RQKEY_ROOT"]}),
+    ReactQuery.useIsFetching({queryKey: [ProfileListsQueries.\"RQKEY_ROOT"]}),
+    ReactQuery.useIsFetching({queryKey: [ActorStarterPacksQueries.\"RQKEY_ROOT"]}),
+  ]->Array.some(JsValue.isTruthy)
 
 // Keep true for at least delay ms before returning to false.
 let useStickyToggle = (value, delay) => {
-  let (prevValue, setPrevValue) = Bindings.ReactState.useBoolState(value)
-  let (isSticking, setIsSticking) = Bindings.ReactState.useBoolState(false)
+  let (prevValue, setPrevValue) = ReactState.useBoolState(value)
+  let (isSticking, setIsSticking) = ReactState.useBoolState(false)
   React.useEffect2(() =>
     if isSticking {
-      let timeout = Bindings.Timer.setTimeout(() => setIsSticking(false), delay)
-      Some(() => Bindings.Timer.clearTimeout(timeout))
+      let timeout = Timer.setTimeout(() => setIsSticking(false), delay)
+      Some(() => Timer.clearTimeout(timeout))
     } else {
       None
     }
@@ -35,7 +35,7 @@ let useStickyToggle = (value, delay) => {
 }
 
 let useShouldAnimateSpinner = (isFetching, scrollY) => {
-  let (isOverscrolled, setIsOverscrolled) = Bindings.ReactState.useBoolState(false)
+  let (isOverscrolled, setIsOverscrolled) = ReactState.useBoolState(false)
   // Fetch completion briefly reports zero scroll. Retain the prior true value.
   let stickyIsOverscrolled = useStickyToggle(isOverscrolled, 10.)
   Animated.useReactionWithPrevious(
@@ -45,7 +45,7 @@ let useShouldAnimateSpinner = (isFetching, scrollY) => {
         Animated.scheduleOnRNBool(setIsOverscrolled, value)
       },
   )
-  let (isAnimating, setIsAnimating) = Bindings.ReactState.useBoolState(isFetching)
+  let (isAnimating, setIsAnimating) = ReactState.useBoolState(isFetching)
   if isFetching && !isAnimating {
     setIsAnimating(true)
   }
@@ -77,7 +77,7 @@ type innerProps = {
 let inner = React.component((
   {scrollY, backButton, children, onPress, bannerRef, testID, label}: innerProps,
 ) => {
-  let {top: topInset} = Bindings.NativeSafeArea.useInsets()
+  let {top: topInset} = NativeSafeArea.useInsets()
   let isFetching = useIsProfileFetching()
   let animateSpinner = useShouldAnimateSpinner(isFetching, scrollY)
 
@@ -101,10 +101,10 @@ let inner = React.component((
     )
   )
   let animatedStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => Style.Object(
-    dict{"transform": Bindings.JsValue.toUnknown([{"scale": scale->Animated.getDerived}])},
+    dict{"transform": JsValue.toUnknown([{"scale": scale->Animated.getDerived}])},
   ))
   let animatedBlurViewProps = Animated.useAnimatedProps(@directive("'worklet'") () => {
-    Bindings.ExpoBlur.intensity: interpolate(
+    ExpoBlur.intensity: interpolate(
       scrollY->Animated.get,
       [-300., -65., -15.],
       [50., 40., 0.],
@@ -116,12 +116,12 @@ let inner = React.component((
 
     // Keep the hidden style stable to avoid dirty Yoga layouts each frame.
     if scrollYValue >= 0. {
-      Style.Object(dict{"display": Bindings.JsValue.toUnknown("none")})
+      Style.Object(dict{"display": JsValue.toUnknown("none")})
     } else {
       Style.Object(
         dict{
-          "display": Bindings.JsValue.toUnknown("flex"),
-          "opacity": Bindings.JsValue.toUnknown(
+          "display": JsValue.toUnknown("flex"),
+          "opacity": JsValue.toUnknown(
             interpolate(
               scrollYValue,
               [-60., -15.],
@@ -129,13 +129,13 @@ let inner = React.component((
               Animated.Extrapolate(\"Extrapolation".clamp),
             ),
           ),
-          "transform": Bindings.JsValue.toUnknown([
+          "transform": JsValue.toUnknown([
             dict{
-              "translateY": Bindings.JsValue.toUnknown(
+              "translateY": JsValue.toUnknown(
                 interpolate(scrollYValue, [-150., 0.], [-75., 0.], Animated.NoConfig),
               ),
             },
-            dict{"rotate": Bindings.JsValue.toUnknown("90deg")},
+            dict{"rotate": JsValue.toUnknown("90deg")},
           ]),
         },
       )
@@ -145,9 +145,7 @@ let inner = React.component((
     "'worklet'"
   ) () => Style.Object(
     dict{
-      "transform": Bindings.JsValue.toUnknown([
-        {"translateY": backButtonTranslateY->Animated.getDerived},
-      ]),
+      "transform": JsValue.toUnknown([{"translateY": backButtonTranslateY->Animated.getDerived}]),
     },
   ))
   <>
@@ -156,19 +154,19 @@ let inner = React.component((
         RescriptUi.absolute,
         Style.Object(
           dict{
-            "left": Bindings.JsValue.toUnknown(0),
-            "right": Bindings.JsValue.toUnknown(0),
-            "bottom": Bindings.JsValue.toUnknown(0),
+            "left": JsValue.toUnknown(0),
+            "right": JsValue.toUnknown(0),
+            "bottom": JsValue.toUnknown(0),
           },
         ),
         Style.Object(
-          dict{"height": Bindings.JsValue.toUnknown(ProfileHeaderLayout.\"PROFILE_BANNER_HEIGHT")},
+          dict{"height": JsValue.toUnknown(ProfileHeaderLayout.\"PROFILE_BANNER_HEIGHT")},
         ),
-        Style.Object(dict{"transformOrigin": Bindings.JsValue.toUnknown("bottom")}),
+        Style.Object(dict{"transformOrigin": JsValue.toUnknown("bottom")}),
         animatedStyle,
       ])}
     >
-      <Bindings.NativePressable.Image
+      <NativePressable.Image
         testID
         onPress
         accessibilityRole=#image
@@ -181,7 +179,7 @@ let inner = React.component((
         >
           {children}
         </Animated.RefView>
-      </Bindings.NativePressable.Image>
+      </NativePressable.Image>
       {React.jsx(
         animatedBlurView,
         {
@@ -192,18 +190,18 @@ let inner = React.component((
         },
       )}
     </Animated.StyledView>
-    <Bindings.NativeView
+    <NativeView
       pointerEvents=#none
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.inset0,
-        Style.Object(dict{"top": Bindings.JsValue.toUnknown(topInset -. (isIos ? 15. : 0.))}),
+        Style.Object(dict{"top": JsValue.toUnknown(topInset -. (isIos ? 15. : 0.))}),
         RescriptUi.justifyCenter,
         RescriptUi.alignCenter,
       ])}
     >
       <Animated.StyledView style={Style.Array([animatedSpinnerStyle])}>
-        <Bindings.NativeControls.Spinner
+        <NativeControls.Spinner
           key={animateSpinner ? "spin" : "stop"}
           size=#large
           color="white"
@@ -211,9 +209,9 @@ let inner = React.component((
           hidesWhenStopped=false
         />
       </Animated.StyledView>
-    </Bindings.NativeView>
+    </NativeView>
     <Animated.StyledView style={Style.Array([animatedBackButtonStyle])}>
-      {backButton->Option.getOr(Bindings.ReactElements.undefined)}
+      {backButton->Option.getOr(ReactElements.undefined)}
     </Animated.StyledView>
   </>
 })
@@ -225,7 +223,7 @@ let make = React.component((
   | Null.Value({scrollY}) if isIos =>
     React.jsx(inner, {scrollY, backButton, children, onPress, bannerRef, testID, label})
   | _ =>
-    <Bindings.NativePressable.Image
+    <NativePressable.Image
       testID
       onPress
       accessibilityRole=#image
@@ -236,8 +234,8 @@ let make = React.component((
       <Animated.RefView ref=bannerRef style={Style.Array([RescriptUi.wFull, RescriptUi.hFull])}>
         {children}
       </Animated.RefView>
-      {backButton->Option.getOr(Bindings.ReactElements.undefined)}
-    </Bindings.NativePressable.Image>
+      {backButton->Option.getOr(ReactElements.undefined)}
+    </NativePressable.Image>
   }
 )
 

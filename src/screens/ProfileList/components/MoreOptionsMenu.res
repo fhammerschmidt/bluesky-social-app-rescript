@@ -4,7 +4,7 @@ module Graph = RescriptAtproto.Graph
 type props = {list: Graph.listView, savedFeedConfig?: RescriptAtproto.SavedFeed.t}
 
 let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
-  let savedFeedConfig = savedFeedConfig->Option.filter(Bindings.JsValue.isTruthy)
+  let savedFeedConfig = savedFeedConfig->Option.filter(JsValue.isTruthy)
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
   let {currentAccount} = StarterPackCardUi.useSession()
@@ -13,7 +13,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   let reportDialogControl = ProfileLinkDialogUi.useReportDialogControl()
   let optOutDialogControl = BadgeUi.useDialogControl()
   let shareSheetControl = BadgeUi.useDialogControl()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let {mutateAsync: removeSavedFeed} = ProfileListMenuUi.useRemoveFeedMutation()
   let {mutateAsync: deleteList} = ListQueries.useListDeleteMutation()
   let {mutateAsync: muteList} = ListQueries.useListMuteMutation()
@@ -24,11 +24,11 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   let isReferenceList = purpose == "app.bsky.graph.defs#referencelist"
   let viewer = list->Graph.listViewer
   let isBlocking = switch viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.blocked)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.blocked)
   | _ => false
   }
   let isMuting = switch viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.muted)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.muted)
   | _ => false
   }
   let isPinned = savedFeedConfig->Option.map(RescriptAtproto.SavedFeed.pinned)->Option.getOr(false)
@@ -41,7 +41,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   | Nullable.Value(viewer) => viewer.referenceListOptOut
   | _ => Nullable.undefined
   }
-  let optedOut = Bindings.JsValue.isTruthy(referenceListOptOut)
+  let optedOut = JsValue.isTruthy(referenceListOptOut)
   let uri = Graph.listUri(list)
   let {
     mutate: setReferenceListOptOut,
@@ -59,7 +59,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
     onError: error => {
       ProfileListMenuUi.logSafeError(
         "Failed to update Starter Pack opt-out",
-        {safeMessage: Bindings.JsValue.toUnknown(error)},
+        {safeMessage: JsValue.toUnknown(error)},
       )
       ProfileListMenuUi.showErrorToast(
         l(Lingui.msgTag`Failed to update Starter Pack opt-out`),
@@ -105,12 +105,12 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
     | None => ()
     }
     ProfileListMenuUi.showToast(l(Lingui.msg({message: "List deleted", context: "toast"})))
-    if navigation->Bindings.ReactNavigation.canGoBack {
-      navigation->Bindings.ReactNavigation.goBack
+    if navigation->ReactNavigation.canGoBack {
+      navigation->ReactNavigation.goBack
     } else {
-      navigation->Bindings.ReactNavigation.dispatch(
+      navigation->ReactNavigation.dispatch(
         ProfileHeaderShellUi.getHomeNavigationAction(
-          navigation->Bindings.ReactNavigation.getState,
+          navigation->ReactNavigation.getState,
           #navigate,
         ),
       )
@@ -161,12 +161,12 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
             RescriptUi.rawButton,
             dict{
               "label": props->ConvoUi.triggerLabel,
-              "testID": Bindings.JsValue.toUnknown("moreOptionsBtn"),
-              "size": Bindings.JsValue.toUnknown("small"),
-              "color": Bindings.JsValue.toUnknown("secondary"),
-              "shape": Bindings.JsValue.toUnknown("round"),
+              "testID": JsValue.toUnknown("moreOptionsBtn"),
+              "size": JsValue.toUnknown("small"),
+              "color": JsValue.toUnknown("secondary"),
+              "shape": JsValue.toUnknown("round"),
               ...props,
-              "children": Bindings.JsValue.toUnknown(
+              "children": JsValue.toUnknown(
                 <ProfileEditFormUi.ButtonIcon
                   icon=SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded"
                 />,
@@ -205,7 +205,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
                 position=#right icon=SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"
               />
             </ConvoUi.Item>
-          | None => Bindings.ReactElements.undefined
+          | None => ReactElements.undefined
           }}
         </ConvoUi.Group>
         <ConvoUi.Divider />
@@ -280,7 +280,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
                 </ConvoUi.Item>
               </ConvoUi.Group>
             </>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         {isCurateList && (isBlocking || isMuting)
           ? <>
               <ConvoUi.Divider />
@@ -297,7 +297,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
                         icon=SvgIconPerson.\"PersonCheck_Stroke2_Corner0_Rounded"
                       />
                     </ConvoUi.Item>
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
                 {isMuting
                   ? <ConvoUi.Item
                       label={l(Lingui.msgTag`Unmute list`)}
@@ -310,10 +310,10 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
                         icon=SvgIconSpeaker.\"SpeakerVolumeFull_Stroke2_Corner0_Rounded"
                       />
                     </ConvoUi.Item>
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
               </ConvoUi.Group>
             </>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </ProfileListMenuUi.MenuOuter>
     </ProfileListMenuUi.MenuRoot>
     <CreateOrEditListDialog control=editListDialogControl list />
@@ -360,7 +360,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       showSuccessToast=true
       subject={dict{
         ...Bindings.JsObject.omitOwnEnumerable(list, []),
-        "$type": Bindings.JsValue.toUnknown("app.bsky.graph.defs#listView"),
+        "$type": JsValue.toUnknown("app.bsky.graph.defs#listView"),
       }}
     />
     {ProfileFollowListUi.isNative
@@ -383,7 +383,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
             ),
           }}
         />
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
   </>
 })
 

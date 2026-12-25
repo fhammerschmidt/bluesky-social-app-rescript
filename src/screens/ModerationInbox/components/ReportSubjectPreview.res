@@ -1,7 +1,6 @@
 module AtUri = RescriptAtproto.AtUri
 module Types = InboxModerationTypes
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type props = {
   report: BskyRecordSnapshot.report,
@@ -13,24 +12,23 @@ type props = {
 let getSubjectLink = subject => {
   if (
     Types.hasConvo(subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "convoId")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(subject), "convoId")) == #string
   ) {
-    Bindings.JsValue.isTruthy(Types.convoId(subject))
+    JsValue.isTruthy(Types.convoId(subject))
       ? Some(
           PreviewContent.Route({
             screen: "MessagesConversation",
-            params: dict{"conversation": Bindings.JsValue.toUnknown(Types.convoId(subject))},
+            params: dict{"conversation": JsValue.toUnknown(Types.convoId(subject))},
           }),
         )
       : None
   } else if (
-    Types.hasDid(subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(subject), "did")) == #string
+    Types.hasDid(subject) && typeof(JsObject.get(JsValue.toUnknown(subject), "did")) == #string
   ) {
     Some(
       PreviewContent.Route({
         screen: "Profile",
-        params: dict{"name": Bindings.JsValue.toUnknown(Types.did(subject))},
+        params: dict{"name": JsValue.toUnknown(Types.did(subject))},
       }),
     )
   } else {
@@ -39,8 +37,8 @@ let getSubjectLink = subject => {
       let name = AtUri.host(uri)
       let rkey = AtUri.rkey(uri)
       let params = dict{
-        "name": Bindings.JsValue.toUnknown(name),
-        "rkey": Bindings.JsValue.toUnknown(rkey),
+        "name": JsValue.toUnknown(name),
+        "rkey": JsValue.toUnknown(rkey),
       }
       switch AtUri.collection(uri) {
       | "app.bsky.feed.post" => Some(PreviewContent.Route({screen: "PostThread", params}))
@@ -51,7 +49,7 @@ let getSubjectLink = subject => {
         Some(
           PreviewContent.Route({
             screen: "Profile",
-            params: dict{"name": Bindings.JsValue.toUnknown(name)},
+            params: dict{"name": JsValue.toUnknown(name)},
           }),
         )
       | _ => None
@@ -88,13 +86,13 @@ let \"ReportSubjectPreview" = React.component((props: props) => {
     </RescriptUi.Text>
     {switch to {
     | Some(to) if currentAccount->Option.flatMap(BadgeUi.accountStatus) !== Some("takendown") =>
-      <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
+      <NativeView style={Style.Array([RescriptUi.alignStart])}>
         <PreviewContent.OpenLink
           testID="moderationInboxOpenContent" to label=openLabel size=#tiny color=#secondary
         >
           <ModerationDialogUi.ButtonText>{React.string(openLabel)}</ModerationDialogUi.ButtonText>
         </PreviewContent.OpenLink>
-      </Bindings.NativeView>
+      </NativeView>
     | _ => React.null
     }}
   </>
@@ -103,14 +101,14 @@ let \"ReportSubjectPreview" = React.component((props: props) => {
   } else if (
     Option.isNone(uri) &&
     Types.hasDid(report.subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(report.subject), "did")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(report.subject), "did")) == #string
   ) {
     let did = Types.did(report.subject)
     let account =
       allowOwnRecordSnapshot &&
       hasSession &&
       Some(Types.did(report.subject)) === currentAccount->Option.map(account => account.did)
-        ? AccountData.getAccountPreview(Bindings.JsValue.toUnknown(report))
+        ? AccountData.getAccountPreview(JsValue.toUnknown(report))
         : None
     <AccountSubjectPreview did account=?account />
   } else {
@@ -136,7 +134,7 @@ let \"ReportSubjectPreview" = React.component((props: props) => {
     | _ => fallback()
     }
   }
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.pLg,
       RescriptUi.gapSm,
@@ -147,7 +145,7 @@ let \"ReportSubjectPreview" = React.component((props: props) => {
     ])}
   >
     {preview}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ReportSubjectPreview"

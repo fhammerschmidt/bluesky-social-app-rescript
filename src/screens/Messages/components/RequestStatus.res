@@ -1,8 +1,6 @@
 module Request = RequestUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 let \"JOIN_REQUESTS_THRESHOLD" = Request.joinThreshold
 type props = {top: float, count: float, onDismiss: unit => unit, onPress: unit => unit}
 
@@ -11,10 +9,10 @@ let \"RequestStatus" = (props: props) => {
   let l = Lingui.useLingui().translate
   let count = props.count
   <Request.AnimatedView
-    entering={Bindings.Reanimated.fadeIn
-    ->Bindings.Reanimated.duration(200.0)
-    ->Bindings.Reanimated.delay(200.0)}
-    exiting={Bindings.Reanimated.fadeOut->Bindings.Reanimated.duration(200.0)}
+    entering={Reanimated.fadeIn
+    ->Reanimated.duration(200.0)
+    ->Reanimated.delay(200.0)}
+    exiting={Reanimated.fadeOut->Reanimated.duration(200.0)}
     style={Style.Array([
       Ui.absolute,
       Request.z50,

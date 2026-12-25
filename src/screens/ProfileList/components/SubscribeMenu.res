@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {list: RescriptAtproto.Graph.listView}
@@ -46,17 +46,17 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
             dict{
               "label": props
               ->Dict.get("accessibilityLabel")
-              ->Option.getOr(Bindings.JsValue.toUnknown(None)),
-              "testID": Bindings.JsValue.toUnknown("subscribeBtn"),
-              "size": Bindings.JsValue.toUnknown("small"),
-              "color": Bindings.JsValue.toUnknown("primary_subtle"),
-              "style": Bindings.JsValue.toUnknown(Style.Array([RescriptUi.roundedFull])),
-              "disabled": Bindings.JsValue.toUnknown(isPending),
+              ->Option.getOr(JsValue.toUnknown(None)),
+              "testID": JsValue.toUnknown("subscribeBtn"),
+              "size": JsValue.toUnknown("small"),
+              "color": JsValue.toUnknown("primary_subtle"),
+              "style": JsValue.toUnknown(Style.Array([RescriptUi.roundedFull])),
+              "disabled": JsValue.toUnknown(isPending),
               ...props,
-              "children": Bindings.JsValue.toUnknown([
+              "children": JsValue.toUnknown([
                 isPending
                   ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-                  : Bindings.ReactElements.falseNode,
+                  : ReactElements.falseNode,
                 <ProfileListSectionUi.ButtonText>
                   {Lingui.trans(Lingui.msgTag`Subscribe`)}
                 </ProfileListSectionUi.ButtonText>,

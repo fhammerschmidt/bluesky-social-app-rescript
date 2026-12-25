@@ -1,12 +1,12 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {profile: Profile.view}
 
 let count = value =>
   switch value {
-  | Nullable.Value(n) if Bindings.JsValue.isTruthy(n) => n
+  | Nullable.Value(n) if JsValue.isTruthy(n) => n
   | _ => 0.
   }
 
@@ -25,11 +25,11 @@ let make = React.component(({profile}: props) => {
     count(profile->Profile.followsCount),
     {one: "following", other: "following"},
   )
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.alignCenter,
-      Style.Object(dict{"gap": Bindings.JsValue.toUnknown(10)}),
+      Style.Object(dict{"gap": JsValue.toUnknown(10)}),
     ])}
     pointerEvents=#"box-none"
   >
@@ -37,9 +37,7 @@ let make = React.component(({profile}: props) => {
       testID="profileHeaderFollowersButton"
       style={Style.Array([RescriptUi.flexRow, Style.Object(theme.atoms.text)])}
       to={PostUi.makeProfileLink(profile, ["followers"])}
-      label={Bindings.JsValue.toString(count(profile->Profile.followersCount)) ++
-      " " ++
-      pluralizedFollowers}
+      label={JsValue.toString(count(profile->Profile.followersCount)) ++ " " ++ pluralizedFollowers}
     >
       <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.textMd])}>
         {React.string(followers)}
@@ -88,7 +86,7 @@ let make = React.component(({profile}: props) => {
         )}
       </RescriptUi.Text>
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"ProfileHeaderMetrics" = make

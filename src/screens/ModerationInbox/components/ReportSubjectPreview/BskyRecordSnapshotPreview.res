@@ -1,9 +1,8 @@
 module AtUri = RescriptAtproto.AtUri
 module Snapshot = BskyRecordSnapshot
-module Profile = Bindings.ProfileModeration
-module Moderation = Bindings.SdkModeration
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Moderation = SdkModeration
+module Style = NativeStyle
 
 type props = {
   report: Snapshot.report,
@@ -43,7 +42,7 @@ let \"BskyRecordSnapshotPreview" = React.component((
   let did = RescriptAtproto.Identifiers.isValidDid(AtUri.host(uri)) ? Some(AtUri.host(uri)) : None
   switch (snapshot, reference, did) {
   | (Some(snapshot), Nullable.Value(reference), Some(did)) =>
-    let isLoading = query.isPending || !Bindings.JsValue.isTruthy(opts)
+    let isLoading = query.isPending || !JsValue.isTruthy(opts)
     let title = switch snapshot {
     | Snapshot.Feed({name}) =>
       l(
@@ -96,10 +95,10 @@ let \"BskyRecordSnapshotPreview" = React.component((
               labels->Array.filter(
                 label =>
                   label.uri == reference.uri &&
-                  (!Bindings.JsValue.isTruthy(label.cid) ||
+                  (!JsValue.isTruthy(label.cid) ||
                   label.cid === Some(reference.cid) ||
                   label.cid === liveCid) &&
-                  !Bindings.JsValue.isTruthy(label.neg),
+                  !JsValue.isTruthy(label.neg),
               )
             )
             ->Option.getOr([])
@@ -170,11 +169,11 @@ let \"BskyRecordSnapshotPreview" = React.component((
       ->Nullable.fromOption}
       metadataText={[dateLabel]}
     >
-      {if Bindings.JsValue.isTruthy(text) {
+      {if JsValue.isTruthy(text) {
         <RescriptUi.Text emoji=true numberOfLines=3.0 style={Style.Array([RescriptUi.textMd])}>
           {Lingui.trans(Lingui.msgTag`“${Lingui.Text(text)}”`)}
         </RescriptUi.Text>
-      } else if Bindings.JsValue.isTruthy(description) {
+      } else if JsValue.isTruthy(description) {
         <RescriptUi.Text emoji=true numberOfLines=3.0 style={Style.Array([RescriptUi.textMd])}>
           {Lingui.trans(Lingui.nullableTextMsgTag`Description: “${description}”`)}
         </RescriptUi.Text>

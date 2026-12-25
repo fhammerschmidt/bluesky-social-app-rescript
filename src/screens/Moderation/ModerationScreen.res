@@ -1,14 +1,12 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module UI = ModerationScreenUi
 
 module ErrorState = {
   @react.component
   let make = (~error: string) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView style={Style.Array([RescriptUi.pXl])}>
+    <NativeView style={Style.Array([RescriptUi.pXl])}>
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.textMd,
@@ -21,7 +19,7 @@ module ErrorState = {
           Lingui.msgTag`Hmmmm, it seems we're having trouble loading this data. See below for more details. If this issue persists, please contact us.`,
         )}
       </RescriptUi.Text>
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.relative,
           RescriptUi.pyMd,
@@ -34,8 +32,8 @@ module ErrorState = {
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingNormal])}>
           {React.string(error)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   }
 }
 
@@ -47,7 +45,7 @@ module SubItem = {
     let {title, icon, ?badge} = props
     let t = RescriptUi.useTheme()
     let {translate: l, i18n} = Lingui.useLingui()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.wFull,
         RescriptUi.flexRow,
@@ -58,7 +56,7 @@ module SubItem = {
         rawStyle(props),
       ])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapMd])}
       >
         {React.jsx(
@@ -71,13 +69,13 @@ module SubItem = {
         <RescriptUi.Text style={Style.Array([RescriptUi.textSm, RescriptUi.fontSemiBold])}>
           {React.string(title)}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapMd])}
       >
         {switch badge {
         | Some(badge) if JsValue.isTruthy(badge) =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.roundedLg,
               RescriptUi.alignCenter,
@@ -117,7 +115,7 @@ module SubItem = {
                   : Lingui.pluralText(badge, {one: "# update", other: "# updates"}),
               )}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         | _ => React.null
         }}
         {React.jsx(
@@ -127,8 +125,8 @@ module SubItem = {
             "style": JsValue.toUnknown([RescriptUi.textContrastLow(t.atoms)]),
           },
         )}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   })
 }
 
@@ -210,19 +208,19 @@ let renderLabeler = (labeler, index, count, atoms) => {
     )
     let regional = UI.isNonConfigurableModerationAuthority(Profile.did(creator))
       ? React.jsx(LabelingServiceCard.\"RegionalNotice", {})
-      : Bindings.ReactElements.falseNode
+      : ReactElements.falseNode
     let content = React.jsxs(
       LabelingServiceCard.\"Content",
       {children: React.array([title, description, regional])},
     )
     React.jsxs(LabelingServiceCard.\"Outer", {style, children: React.array([avatar, content])})
   }
-  let divider = index != 0 ? Bindings.ReactElements.Element(<ProfileSectionUi.Divider />) : False
+  let divider = index != 0 ? ReactElements.Element(<ProfileSectionUi.Divider />) : False
   let link = React.jsx(
     LabelingServiceCard.\"Link",
-    {labeler, children: Bindings.ReactElements.RenderChild.renderer(render)},
+    {labeler, children: ReactElements.RenderChild.renderer(render)},
   )
-  React.jsxsKeyed(Bindings.ReactElements.fragment, {children: [divider, Element(link)]}, ~key, ())
+  React.jsxsKeyed(ReactElements.fragment, {children: [divider, Element(link)]}, ~key, ())
 }
 
 type innerProps = {preferences: UI.preferences}
@@ -257,7 +255,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
       !Moderation.isAppLabeler(Moderation.Did(did)) &&
       !UI.isNonConfigurableModerationAuthority(did)
     )
-  let handleCleanup = Bindings.NativeControl.createAwaitGuard(
+  let handleCleanup = NativeControl.createAwaitGuard(
     _ => removeLabelers({dids: unavailableDids}),
     () =>
       RescriptUi.Toast.show(
@@ -267,7 +265,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
     reason =>
       UI.logSafeError(
         "Failed to remove unavailable labelers",
-        {safeMessage: Bindings.JsPromise.rawMessage(reason)},
+        {safeMessage: JsPromise.rawMessage(reason)},
       ),
   )
   let {
@@ -282,18 +280,18 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
   let adultContentUIDisabled = adultContentUIDisabledOnIOS || aa.flags.adultContentDisabled
   let adultContentEnabled = adultContentEnabled && !aa.flags.adultContentDisabled
   let onToggleAdultContentEnabled = React.useCallback1(
-    Bindings.NativeControl.createAwaitGuard(
+    NativeControl.createAwaitGuard(
       selected => setAdultContentPref({enabled: selected}),
       () => (),
       reason =>
         UI.logMessageError(
           "Failed to set adult content pref",
-          {message: Bindings.JsPromise.rawMessage(reason)},
+          {message: JsPromise.rawMessage(reason)},
         ),
     ),
     [setAdultContentPref],
   )
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.pt2xl,
       RescriptUi.pxLg,
@@ -301,7 +299,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
     ])}
   >
     {aa.flags.isDeclaredUnderAdultAge && isBirthdateUpdateAllowed
-      ? <Bindings.NativeView style={Style.Array([RescriptUi.pb2xl])}>
+      ? <NativeView style={Style.Array([RescriptUi.pb2xl])}>
           <UI.Tip kind=#tip style={Style.Array([RescriptUi.pbMd])}>
             {Lingui.transWithComponents(
               Lingui.msg({
@@ -316,8 +314,8 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
               },
             )}
           </UI.Tip>
-        </Bindings.NativeView>
-      : Bindings.ReactElements.falseNode}
+        </NativeView>
+      : ReactElements.falseNode}
     <UI.RenderLink
       label={l(Lingui.msgTag`View your moderation inbox`)}
       testID="moderationInboxBtn"
@@ -335,7 +333,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
         />}
     </UI.RenderLink>
     {header(~text=Lingui.trans(Lingui.msgTag`Moderation tools`), ~atoms=t.atoms, ~kind=#tools)}
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.wFull,
         RescriptUi.roundedMd,
@@ -400,13 +398,13 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
         ~icon=SvgIconCircleCheck.\"CircleCheck_Stroke2_Corner0_Rounded",
         ~atoms=t.atoms,
       )}
-    </Bindings.NativeView>
+    </NativeView>
     {header(~text=Lingui.trans(Lingui.msgTag`Content filters`), ~atoms=t.atoms, ~kind=#filters)}
     <UI.AgeAdmonition style={Style.Array([RescriptUi.pbMd])}>
       {React.string(aaCopy.notice)}
     </UI.AgeAdmonition>
-    <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
-      <Bindings.NativeView
+    <NativeView style={Style.Array([RescriptUi.gapMd])}>
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           RescriptUi.roundedMd,
@@ -416,7 +414,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
       >
         {aa.state.access === aa.access["Full"]
           ? <>
-              <Bindings.NativeView
+              <NativeView
                 style={Style.Array([
                   RescriptUi.pyLg,
                   RescriptUi.pxLg,
@@ -443,7 +441,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
                   value=adultContentEnabled
                   onChange={selected => onToggleAdultContentEnabled(selected)->ignore}
                 >
-                  <Bindings.NativeView
+                  <NativeView
                     style={Style.Array([
                       RescriptUi.flexRow,
                       RescriptUi.alignCenter,
@@ -458,11 +456,11 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
                         : Lingui.trans(Lingui.msgTag`Disabled`)}
                     </RescriptUi.Text>
                     <UI.Switch />
-                  </Bindings.NativeView>
+                  </NativeView>
                 </SettingsScreenUi.Toggle.Item>
-              </Bindings.NativeView>
+              </NativeView>
               {adultContentUIDisabledOnIOS
-                ? <Bindings.NativeView style={Style.Array([RescriptUi.pbLg, RescriptUi.pxLg])}>
+                ? <NativeView style={Style.Array([RescriptUi.pbLg, RescriptUi.pxLg])}>
                     <RescriptUi.Text>
                       {Lingui.transWithComponents(
                         Lingui.msg({
@@ -474,7 +472,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
                             to=""
                             onPress={evt => {
                               BadgeUi.preventDefault(evt)
-                              Bindings.NativeApi.Linking.openURL("https://bsky.app/")->ignore
+                              NativeApi.Linking.openURL("https://bsky.app/")->ignore
                               false
                             }}
                           >
@@ -483,8 +481,8 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
                         },
                       )}
                     </RescriptUi.Text>
-                  </Bindings.NativeView>
-                : Bindings.ReactElements.falseNode}
+                  </NativeView>
+                : ReactElements.falseNode}
               {adultContentEnabled
                 ? <>
                     <ProfileSectionUi.Divider />
@@ -496,11 +494,11 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
                     <ProfileSectionUi.Divider />
                     {globalPref("nudity")}
                   </>
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
+    </NativeView>
     {header(~text=Lingui.trans(Lingui.msgTag`Advanced`), ~atoms=t.atoms, ~kind=#advanced)}
     {Array.length(unavailableDids) > 0
       ? <SettingsAccountUi.Admonition.Outer kind=#tip style={Style.Array([RescriptUi.mbMd])}>
@@ -524,22 +522,20 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
               </ModerationDialogUi.ButtonText>
               {isRemovingLabelers
                 ? <ModerationDialogUi.ButtonIcon icon=ModerationDialogUi.loaderIcon />
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </UI.CleanupButton>
           </SettingsAccountUi.Admonition.Row>
         </SettingsAccountUi.Admonition.Outer>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {if isLabelersLoading {
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter, RescriptUi.pLg])}
-      >
+      <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter, RescriptUi.pLg])}>
         <SettingsActivityUi.Loader size=#xl />
-      </Bindings.NativeView>
+      </NativeView>
     } else {
       switch rawLabelers {
       | Nullable.Value(labelers)
         if !JsValue.isTruthy(labelersError) && JsValue.isTruthy(labelers) =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.roundedSm, Style.Object(t.atoms.bg_contrast_25)])}
         >
           {React.array(
@@ -547,9 +543,9 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
               renderLabeler(labeler, index, Array.length(labelers), t.atoms)
             ),
           )}
-        </Bindings.NativeView>
+        </NativeView>
       | _ =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.pLg,
             RescriptUi.roundedSm,
@@ -561,11 +557,11 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
               Lingui.msgTag`We were unable to load your configured labelers at this time.`,
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
       }
     }}
-    <Bindings.NativeView style={Style.Object(dict{"height": JsValue.toUnknown(150)})} />
-  </Bindings.NativeView>
+    <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(150)})} />
+  </NativeView>
 })
 
 type screenProps = {}

@@ -1,7 +1,7 @@
 module U = ConversationSettingsUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
+module View = NativeView
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 

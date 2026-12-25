@@ -1,11 +1,11 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type labeler = Profile.labeler
 
 type rootProps = {
   profile: Profile.view,
   labeler: Nullable.t<labeler>,
-  descriptionRT: Null.t<Bindings.RichText.t>,
+  descriptionRT: Null.t<RichText.t>,
   moderationOpts: Profile.options,
   hideBackButton?: bool,
   isPlaceholderProfile?: bool,

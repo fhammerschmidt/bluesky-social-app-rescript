@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Shared = AutocompleteInputShared
 module Sift = Bindings.Sift
 

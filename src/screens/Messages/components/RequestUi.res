@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
 // Button accepts open-ended native/web props. Keep this boundary as an ordinary
 // JS dictionary so rest/spread retains unknown enumerable properties and symbols.
@@ -106,7 +106,7 @@ external joinThreshold: float = "JOIN_REQUESTS_THRESHOLD"
 @module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"
 @module("#/alf") @scope(("tokens", "space")) external spaceXl: float = "xl"
 
-module AnimatedView = Bindings.Reanimated.TransitionView
+module AnimatedView = Reanimated.TransitionView
 
 module GlassView = {
   type props = {
@@ -121,6 +121,6 @@ module GlassView = {
   @module("#/components/GlassView") external make: React.component<props> = "GlassView"
 }
 
-module Pressable = Bindings.NativePressable
+module Pressable = NativePressable
 
 @module("#/alf") @scope("atoms") external z50: Style.t = "z_50"

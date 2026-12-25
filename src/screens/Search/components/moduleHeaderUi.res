@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Feed = RescriptAtproto.FeedView
 module Ui = RescriptUi
 
@@ -33,7 +33,7 @@ type textProps = dict<unknown>
 @get external textStyle: textProps => Style.t = "style"
 @module("#/components/Typography") external rawText: React.component<textProps> = "Text"
 
-type pressable = Bindings.NativeControls.pressableComponent
+type pressable = NativeControls.pressableComponent
 
 @module("#/lib/custom-animations/PressableScale")
 external pressableScale: pressable = "PressableScale"

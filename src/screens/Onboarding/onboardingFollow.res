@@ -22,7 +22,7 @@ type applyWritesParams = {repo: string, writes: array<followWrite>}
 external applyWrites: Client.method<applyWritesParams, unknown> = "applyWrites"
 
 type getFollowsParams = {actor: string, limit: int}
-type followsResult = {follows: array<Bindings.ProfileModeration.view>}
+type followsResult = {follows: array<ProfileModeration.view>}
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getFollows: Client.method<getFollowsParams, followsResult> = "getFollows"

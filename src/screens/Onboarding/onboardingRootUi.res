@@ -1,6 +1,6 @@
 module U = OnboardingContactsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type prefs = {contentLanguages: array<string>}
 @module("#/state/preferences") external useLanguagePrefs: unit => prefs = "useLanguagePrefs"

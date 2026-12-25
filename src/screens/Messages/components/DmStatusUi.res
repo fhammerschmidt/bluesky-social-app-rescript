@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
 
 @get external moderationOverride: DmLexicon.groupDetails => bool = "lockStatusModerationOverride"
@@ -11,7 +11,7 @@ module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external myMd: Style.t = "my_md"
 @module("#/alf") @scope("atoms") external flexColReverse: Style.t = "flex_col_reverse"
 
-module FooterPressable = Bindings.NativePressable
+module FooterPressable = NativePressable
 
 type leaveOptions = {onSuccess: unit => unit, onError: unknown => unit}
 type mutation = {mutate: unit => unit}

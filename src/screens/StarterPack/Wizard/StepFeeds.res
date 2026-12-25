@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-type props = {moderationOpts: Bindings.ProfileModeration.options}
+module View = NativeView
+type props = {moderationOpts: ProfileModeration.options}
 let keyExtractor = RescriptAtproto.FeedView.uri
 
 // The original TS assertion treats savedFeeds as a present array. Keep its
@@ -16,12 +16,12 @@ external concatAbsentSavedFeeds: (
 let \"StepFeeds" = React.component(({moderationOpts}: props) => {
   let t = Ui.useTheme()
   let (state, dispatch) = StarterPackWizardState.useWizardState()
-  let (query, setQuery) = Bindings.ReactState.useStringState("")
+  let (query, setQuery) = ReactState.useStringState("")
   let throttledQuery = UseThrottledValue.useThrottledValue(query, 500.)
   let {screenReaderEnabled} = PollEditorUi.useA11y()
   let savedResult = FeedQueries.useSavedFeeds()
-  let isFetchedSavedFeeds = Bindings.ReactQuery.isFetchedAfterMount(savedResult)
-  let savedFeeds = Bindings.ReactQuery.fullData(savedResult)->Option.map(data =>
+  let isFetchedSavedFeeds = ReactQuery.isFetchedAfterMount(savedResult)
+  let savedFeeds = ReactQuery.fullData(savedResult)->Option.map(data =>
     data.feeds->Array.filterMap(
       item =>
         switch item {
@@ -71,7 +71,7 @@ let \"StepFeeds" = React.component(({moderationOpts}: props) => {
     ->Option.mapOr([], data => data.pages->Array.flatMap(FeedQueries.pageFeeds))
   , [searchedFeedsPages])
   let isLoading = !isFetchedSavedFeeds || isLoadingPopularFeeds || isFetchingSearchedFeeds
-  let renderItem = ({item}: Bindings.NativeControls.FlatList.item<RescriptAtproto.FeedView.t>) =>
+  let renderItem = ({item}: NativeControls.FlatList.item<RescriptAtproto.FeedView.t>) =>
     <WizardListCard.FeedCard generator=item btnType=#checkbox state dispatch moderationOpts />
   <ScreenTransitionUi
     style={Style.Array([Ui.flex1])} direction=state.transitionDirection enabledWeb=true
@@ -81,7 +81,7 @@ let \"StepFeeds" = React.component(({moderationOpts}: props) => {
         style={Style.Array([
           Ui.pySm,
           Ui.pxMd,
-          Style.Object(dict{"height": Bindings.JsValue.toUnknown(60.)}),
+          Style.Object(dict{"height": JsValue.toUnknown(60.)}),
         ])}
       >
         <StarterPackWizardUi.SearchInput
@@ -90,13 +90,13 @@ let \"StepFeeds" = React.component(({moderationOpts}: props) => {
       </View>
     </View>
     <StarterPackWizardUi.SearchList
-      data={Bindings.JsValue.isTruthy(query) ? Some(searchedFeeds) : suggestedFeeds}
+      data={JsValue.isTruthy(query) ? Some(searchedFeeds) : suggestedFeeds}
       renderItem
       keyExtractor
       onEndReached={!screenReaderEnabled
         ? Some(
             () => {
-              if Bindings.JsValue.isTruthy(query) {
+              if JsValue.isTruthy(query) {
                 if hasNextSearchedFeedsPage {
                   fetchNextSearchedFeedsPage()->ignore
                 }
@@ -109,12 +109,12 @@ let \"StepFeeds" = React.component(({moderationOpts}: props) => {
       onEndReachedThreshold=2.0
       keyboardDismissMode=#"on-drag"
       renderScrollComponent={props =>
-        React.jsx(Bindings.NativeKeyboardController.awareScrollView, dict{...props})}
+        React.jsx(NativeKeyboardController.awareScrollView, dict{...props})}
       keyboardShouldPersistTaps=#handled
       disableFullWindowScroll=true
       sideBorders=false
-      style={Style.Object(dict{"flex": Bindings.JsValue.toUnknown(1.)})}
-      listFooterComponent=?{Bindings.JsValue.isTruthy(query)
+      style={Style.Object(dict{"flex": JsValue.toUnknown(1.)})}
+      listFooterComponent=?{JsValue.isTruthy(query)
         ? Some(
             <Lists.Footer
               hasNextPage=hasNextSearchedFeedsPage

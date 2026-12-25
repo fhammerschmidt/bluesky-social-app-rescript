@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Native = Bindings.NativeView
+module Style = NativeStyle
+module Native = NativeView
 module Ui = RescriptUi
 module Outer = BadgeUi.DialogOuter
 module ButtonText = LanguagePickerUi.ButtonText

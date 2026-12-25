@@ -1,12 +1,12 @@
 module U = OnboardingContactsUi
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module V = JsValue
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-module Query = Bindings.ReactQuery
-module Observe = Bindings.IntersectionObserver
+module Query = ReactQuery
+module Observe = IntersectionObserver
 module ButtonText = BadgeUi.ButtonText
 module Button = U.Button
 module ButtonIcon = InterestTabsUi.ButtonIcon
@@ -93,8 +93,8 @@ module InterestTabs = {
 let sortedInterests = (displayNames, selected) =>
   displayNames
   ->Dict.keysToArray
-  ->Bindings.JsArray.sort(ExploreRecommendationsUi.boostPopular(Interests.popularInterests))
-  ->Bindings.JsArray.sort(ExploreRecommendationsUi.boostInterests(Nullable.make(selected)))
+  ->JsArray.sort(ExploreRecommendationsUi.boostPopular(Interests.popularInterests))
+  ->JsArray.sort(ExploreRecommendationsUi.boostInterests(Nullable.make(selected)))
 
 module TabBar = {
   type props = {
@@ -184,7 +184,7 @@ module SuggestedProfileCard = {
           observer->Observe.observe(node)
           Some(() => Observe.disconnect(observer))
         } else {
-          let timeout = Bindings.Timer.setTimeout(
+          let timeout = Timer.setTimeout(
             () => {
               if !hasTrackedRef.current {
                 hasTrackedRef.current = true
@@ -193,7 +193,7 @@ module SuggestedProfileCard = {
             },
             500.,
           )
-          Some(() => Bindings.Timer.clearTimeout(timeout))
+          Some(() => Timer.clearTimeout(timeout))
         }
       | _ => None
       }
@@ -251,13 +251,13 @@ let make = React.component((_props: props) => {
   let {currentAccount} = StarterPackCardUi.useSession()
   let queryClient = Query.useQueryClient()
   let {state, dispatch} = State.useOnboardingInternalState()
-  let (selectedInterest, setSelectedInterest) = Bindings.ReactState.useNullStringState(Null.null)
+  let (selectedInterest, setSelectedInterest) = ReactState.useNullStringState(Null.null)
   let (followedUsers, setFollowedUsers) = React.useState(() => [])
   let {contentLanguages} = OnboardingRootUi.useLanguagePrefs()
   let useFullExperience = React.useMemo1(
     () =>
       contentLanguages->Array.length == 0 ||
-        Bindings.LanguageMatch.basicFilterMany("en", contentLanguages)->Array.length > 0,
+        LanguageMatch.basicFilterMany("en", contentLanguages)->Array.length > 0,
     [contentLanguages],
   )
   let interestsDisplayNames = Interests.useInterestsDisplayNames()

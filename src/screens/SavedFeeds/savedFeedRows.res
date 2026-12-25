@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module SavedFeed = RescriptAtproto.SavedFeed
 
@@ -6,7 +6,7 @@ type emptyProps = {}
 
 let \"FollowingFeedCard" = React.component((_: emptyProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.alignCenter,
@@ -14,7 +14,7 @@ let \"FollowingFeedCard" = React.component((_: emptyProps) => {
       RescriptUi.pLg,
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         RescriptUi.justifyCenter,
@@ -22,9 +22,9 @@ let \"FollowingFeedCard" = React.component((_: emptyProps) => {
         RescriptUi.mrMd,
         Style.Object(
           dict{
-            "width": Bindings.JsValue.toUnknown(36),
-            "height": Bindings.JsValue.toUnknown(36),
-            "backgroundColor": Bindings.JsValue.toUnknown(t.palette.primary_500),
+            "width": JsValue.toUnknown(36),
+            "height": JsValue.toUnknown(36),
+            "backgroundColor": JsValue.toUnknown(t.palette.primary_500),
           },
         ),
       ])}
@@ -32,12 +32,12 @@ let \"FollowingFeedCard" = React.component((_: emptyProps) => {
       {React.jsx(
         SvgIconFilter.\"FilterTimeline_Stroke2_Corner0_Rounded",
         dict{
-          "style": Bindings.JsValue.toUnknown([dict{"width": 22, "height": 22}]),
-          "fill": Bindings.JsValue.toUnknown(t.palette->RescriptUi.white),
+          "style": JsValue.toUnknown([dict{"width": 22, "height": 22}]),
+          "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
         },
       )}
-    </Bindings.NativeView>
-    <Bindings.NativeView
+    </NativeView>
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.flexRow,
@@ -50,8 +50,8 @@ let \"FollowingFeedCard" = React.component((_: emptyProps) => {
       >
         {Lingui.trans(Lingui.msg({message: "Following", context: "feed-name"}))}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 type invalidCardProps = {@as("type") kind: string}
@@ -62,7 +62,7 @@ let \"InvalidFeedCard" = React.component(({kind}: invalidCardProps) => {
   let title =
     kind == "list" ? l(Lingui.msgTag`Invalid saved list`) : l(Lingui.msgTag`Invalid saved feed`)
   let description = l(Lingui.msgTag`Remove this entry to continue.`)
-  <Bindings.NativeView
+  <NativeView
     accessible=true
     accessibilityLabel={l(Lingui.msgTag`${Lingui.Text(title)}. ${Lingui.Text(description)}`)}
     accessibilityHint=""
@@ -74,24 +74,22 @@ let \"InvalidFeedCard" = React.component(({kind}: invalidCardProps) => {
       RescriptUi.prSm,
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
         RescriptUi.justifyCenter,
         RescriptUi.roundedSm,
         RescriptUi.mrMd,
         Style.Object(t.atoms.bg_contrast_25),
-        Style.Object(
-          dict{"width": Bindings.JsValue.toUnknown(36), "height": Bindings.JsValue.toUnknown(36)},
-        ),
+        Style.Object(dict{"width": JsValue.toUnknown(36), "height": JsValue.toUnknown(36)}),
       ])}
     >
       {React.jsx(
         SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded",
-        dict{"size": Bindings.JsValue.toUnknown("lg")},
+        dict{"size": JsValue.toUnknown("lg")},
       )}
-    </Bindings.NativeView>
-    <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+    </NativeView>
+    <NativeView style={Style.Array([RescriptUi.flex1])}>
       <RescriptUi.Text
         style={Style.Array([RescriptUi.textSm, RescriptUi.fontSemiBold, RescriptUi.leadingSnug])}
         numberOfLines=1.
@@ -108,15 +106,15 @@ let \"InvalidFeedCard" = React.component(({kind}: invalidCardProps) => {
       >
         {React.string(description)}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 type sectionProps = {children: React.element}
 
 let \"SectionHeaderText" = React.component(({children}: sectionProps) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.flex1,
@@ -132,7 +130,7 @@ let \"SectionHeaderText" = React.component(({children}: sectionProps) => {
     >
       {children}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 type noticeProps = {invalidCount: int, removedCount: int}
@@ -154,31 +152,30 @@ let \"InvalidFeedsNotice" = React.component(({invalidCount, removedCount}: notic
     invalidCount > 0
       ? l(Lingui.msgTag`Some saved feeds are invalid. Remove them before saving your changes.`)
       : ""
-  let message =
-    [removedMessage, remainingMessage]->Array.filter(Bindings.JsValue.isTruthy)->Array.join(" ")
+  let message = [removedMessage, remainingMessage]->Array.filter(JsValue.isTruthy)->Array.join(" ")
   let previousMessage = React.useRef(message)
   React.useEffect2(() => {
     if (
       SettingsUtilityUi.isIos &&
       screenReaderEnabled &&
-      Bindings.JsValue.isTruthy(message) &&
+      JsValue.isTruthy(message) &&
       message != previousMessage.current
     ) {
-      Bindings.NativeApi.announceForAccessibilityWithOptions(message, {queue: true})
+      NativeApi.announceForAccessibilityWithOptions(message, {queue: true})
     }
     previousMessage.current = message
     None
   }, (message, screenReaderEnabled))
-  <Bindings.NativeView.LiveRegion
+  <NativeView.LiveRegion
     accessibilityLiveRegion=#polite
-    style={Bindings.JsValue.isTruthy(message) ? RescriptUi.pLg : Style.Undefined}
+    style={JsValue.isTruthy(message) ? RescriptUi.pLg : Style.Undefined}
   >
-    {Bindings.JsValue.isTruthy(message)
+    {JsValue.isTruthy(message)
       ? <SavedFeedRowsUi.Admonition kind={invalidCount > 0 ? #warning : #info}>
           {React.string(message)}
         </SavedFeedRowsUi.Admonition>
       : React.null}
-  </Bindings.NativeView.LiveRegion>
+  </NativeView.LiveRegion>
 })
 
 type rowProps = {
@@ -217,7 +214,7 @@ let togglePinned = (
 ) => {
   haptics.confirm()
   setCurrentFeeds(
-    Bindings.ReactState.ArrayUpdate.Set(
+    ReactState.ArrayUpdate.Set(
       currentFeeds->Array.map(f =>
         SavedFeed.id(f) == SavedFeed.id(feed) ? SavedFeed.togglePinned(feed) : f
       ),
@@ -253,7 +250,7 @@ let \"PinnedFeedItem" = React.component((
       () => {
         haptics.confirm()
         setCurrentFeeds(
-          Bindings.ReactState.ArrayUpdate.Modify(
+          ReactState.ArrayUpdate.Modify(
             feeds => feeds->Array.filter(f => SavedFeed.id(f) != SavedFeed.id(feed)),
           ),
         )
@@ -269,7 +266,7 @@ let \"PinnedFeedItem" = React.component((
       SvgIconPin.\"Pin_Filled_Corner0_Rounded",
     )
   }
-  <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, Style.Object(t.atoms.bg)])}>
+  <NativeView style={Style.Array([RescriptUi.flexRow, Style.Object(t.atoms.bg)])}>
     {switch classification {
     | Timeline => React.jsx(\"FollowingFeedCard", {})
     | Invalid => React.jsx(\"InvalidFeedCard", {kind: SavedFeed.kind(feed)})
@@ -281,7 +278,7 @@ let \"PinnedFeedItem" = React.component((
         hideTopBorder=true
       />
     }}
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.prSm,
         RescriptUi.flexRow,
@@ -293,7 +290,7 @@ let \"PinnedFeedItem" = React.component((
         <InterestTabsUi.ButtonIcon icon />
       </SavedFeedRowsUi.Button>
       {switch control {
-      | DragHandle(handle) => handle->Option.getOr(Bindings.ReactElements.undefined)
+      | DragHandle(handle) => handle->Option.getOr(ReactElements.undefined)
       | MoveButtons({onMoveUp, onMoveDown, index, total}) =>
         <>
           <SavedFeedRowsUi.Button
@@ -320,8 +317,8 @@ let \"PinnedFeedItem" = React.component((
           </SavedFeedRowsUi.Button>
         </>
       }}
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}: rowProps) => {
@@ -333,7 +330,7 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
   let onPressRemove = () => {
     haptics.confirm()
     setCurrentFeeds(
-      Bindings.ReactState.ArrayUpdate.Set(
+      ReactState.ArrayUpdate.Set(
         currentFeeds->Array.filter(f => SavedFeed.id(f) != SavedFeed.id(feed)),
       ),
     )
@@ -342,7 +339,7 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
   | SavedFeedsDraft.Invalid => `feed-${SavedFeed.id(feed)}-removeInvalid`
   | Timeline | Valid => `feed-${feedUri}-toggleSave`
   }
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
       RescriptUi.borderB,
@@ -354,7 +351,7 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
     | Invalid => React.jsx(\"InvalidFeedCard", {kind: SavedFeed.kind(feed)})
     | Valid => <FeedSourceCard feedUri showMinimalPlaceholder=true hideTopBorder=true />
     }}
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.prLg,
         RescriptUi.flexRow,
@@ -374,7 +371,7 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
         <InterestTabsUi.ButtonIcon icon=SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded" />
       </SavedFeedRowsUi.Button>
       {switch classification {
-      | Invalid => Bindings.ReactElements.falseNode
+      | Invalid => ReactElements.falseNode
       | Timeline | Valid =>
         <SavedFeedRowsUi.Button
           testID={`feed-${SavedFeed.kind(feed)}-togglePin`}
@@ -387,8 +384,8 @@ let \"UnpinnedFeedItem" = React.component(({feed, currentFeeds, setCurrentFeeds}
           <InterestTabsUi.ButtonIcon icon=SvgIconPin.\"Pin_Filled_Corner0_Rounded" />
         </SavedFeedRowsUi.Button>
       }}
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 module Pinned = {

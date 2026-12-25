@@ -1,7 +1,6 @@
 module AtUri = RescriptAtproto.AtUri
 module Feed = RescriptAtproto.FeedView
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
 module Preview = RecordSubjectPreviewUi
 type props = Preview.props
 
@@ -31,9 +30,8 @@ let \"FeedSubjectPreview" = React.component((props: props) => {
     Nullable.make(Profile.moderateFeedGenerator(view, opts))
   | _ => creatorModeration
   }
-  let available = matches && Bindings.JsValue.isTruthy(moderation)
-  let isLoading =
-    query.isPending || creatorQuery.isPending || (matches && !Bindings.JsValue.isTruthy(opts))
+  let available = matches && JsValue.isTruthy(moderation)
+  let isLoading = query.isPending || creatorQuery.isPending || (matches && !JsValue.isTruthy(opts))
   let feedName = if available {
     switch record {
     | Nullable.Value(record) => Some(record.displayName)
@@ -43,7 +41,7 @@ let \"FeedSubjectPreview" = React.component((props: props) => {
     None
   }
   let title = switch feedName {
-  | Some(feedName) if Bindings.JsValue.isTruthy(feedName) =>
+  | Some(feedName) if JsValue.isTruthy(feedName) =>
     l(
       Lingui.msgTag`Feed “${Lingui.Text(
         DisplayNames.sanitizeDisplayName(feedName, Nullable.undefined),
@@ -73,7 +71,7 @@ let \"FeedSubjectPreview" = React.component((props: props) => {
   let content = Preview.descriptionContent(available, Lingui.msgTag`Feed unavailable`, description)
   if Preview.shouldSnapshot(props, isLoading, available) {
     let liveLabels = switch view {
-    | Nullable.Value(view) => Bindings.SdkModeration.feedLabels(view)
+    | Nullable.Value(view) => SdkModeration.feedLabels(view)
     | _ => Nullable.undefined
     }
     let liveCid = switch view {

@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 type props = {header: string, children?: React.element}
 
 let \"ContentBlock" = React.component(({header, ?children}: props) => {
   let t = RescriptUi.useTheme()
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.pyMd,
       RescriptUi.pxLg,
@@ -19,8 +19,8 @@ let \"ContentBlock" = React.component(({header, ?children}: props) => {
     >
       {React.string(header)}
     </RescriptUi.Heading2>
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
-  </Bindings.NativeView>
+    {children->Option.getOr(ReactElements.undefined)}
+  </NativeView>
 })
 
 let make = \"ContentBlock"

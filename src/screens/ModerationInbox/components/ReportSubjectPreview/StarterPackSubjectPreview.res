@@ -1,8 +1,7 @@
 module AtUri = RescriptAtproto.AtUri
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
-module Moderation = Bindings.SdkModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
+module Moderation = SdkModeration
 module Preview = RecordSubjectPreviewUi
 type props = Preview.props
 
@@ -50,15 +49,13 @@ let \"StarterPackSubjectPreview" = React.component((props: props) => {
   }
   let moderation = Profile.merge([Some(contentModeration), creatorModeration->Nullable.toOption])
   let available =
-    Bindings.JsValue.isTruthy(starterPack) &&
-    Bindings.JsValue.isTruthy(record) &&
-    Bindings.JsValue.isTruthy(moderationOpts)
+    JsValue.isTruthy(starterPack) && JsValue.isTruthy(record) && JsValue.isTruthy(moderationOpts)
   let name = switch record {
   | Nullable.Value(record) if available =>
     Some(DisplayNames.sanitizeDisplayName(record.name, Nullable.undefined))
   | _ => None
   }
-  let title = Bindings.JsValue.isTruthy(name)
+  let title = JsValue.isTruthy(name)
     ? l(Lingui.optionalTextMsgTag`Starter Pack “${name}”`)
     : l(Lingui.msgTag`Starter Pack`)
   let accountCount =
@@ -76,9 +73,9 @@ let \"StarterPackSubjectPreview" = React.component((props: props) => {
   let isLoading =
     query.isPending ||
     creatorQuery.isPending ||
-    (Bindings.JsValue.isTruthy(starterPack) && !Bindings.JsValue.isTruthy(moderationOpts))
+    (JsValue.isTruthy(starterPack) && !JsValue.isTruthy(moderationOpts))
   let metadataText = []
-  if Bindings.JsValue.isTruthy(record) {
+  if JsValue.isTruthy(record) {
     if accountCount > 0.0 && feedCount > 0.0 {
       metadataText
       ->Array.push(
@@ -111,7 +108,7 @@ let \"StarterPackSubjectPreview" = React.component((props: props) => {
       ->ignore
     }
   }
-  if Bindings.JsValue.isTruthy(authorName) {
+  if JsValue.isTruthy(authorName) {
     metadataText->Array.push(l(Lingui.msgTag`By ${Lingui.Text(authorName)}`))->ignore
   }
   switch record {

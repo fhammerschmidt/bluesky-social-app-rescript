@@ -7,7 +7,7 @@ type snapshot =
   | @as("post")
   Post({
       text: string,
-      facets: Nullable.t<array<Bindings.RichText.facet>>,
+      facets: Nullable.t<array<RichText.facet>>,
       tags: Nullable.t<array<string>>,
       langs: Nullable.t<array<string>>,
       createdAt: string,
@@ -40,7 +40,7 @@ let getBskyRecordSnapshot = (collection, record) =>
   switch collection {
   | "app.bsky.feed.post" =>
     switch Schema.asMatch(Inbox.post, record) {
-    | Nullable.Value(post) if Bindings.JsValue.isTruthy(post.text) =>
+    | Nullable.Value(post) if JsValue.isTruthy(post.text) =>
       Some(
         Post({
           text: post.text,
@@ -106,4 +106,4 @@ type report = {subject: InboxModerationTypes.subject, record: unknown}
 let canShowBskyRecordSnapshot = (uri, report) =>
   RescriptAtproto.Identifiers.isValidDid(AtUri.host(uri)) &&
   Schema.matches(Inbox.strongRef, report.subject) &&
-  Bindings.JsValue.isTruthy(getBskyRecordSnapshot(AtUri.collection(uri), report.record))
+  JsValue.isTruthy(getBskyRecordSnapshot(AtUri.collection(uri), report.record))

@@ -1,6 +1,5 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module RenderChild = Bindings.ReactElements.RenderChild
+module Style = NativeStyle
+module RenderChild = ReactElements.RenderChild
 
 type route = {screen: string, params?: dict<unknown>}
 @unboxed type linkTarget = Path(string) | Route(route)
@@ -12,7 +11,7 @@ type props = {
   children?: React.element,
   metadataText?: array<string>,
   loading?: bool,
-  moderation: Nullable.t<Bindings.ProfileModeration.ui>,
+  moderation: Nullable.t<ProfileModeration.ui>,
   to?: linkTarget,
   openLabel?: string,
   openTestID?: string,
@@ -56,17 +55,17 @@ let \"PreviewContent" = React.component((
   let loading = loading->Option.getOr(false)
   let openTestID = openTestID->Option.getOr(`${testID}Open`)
   let body =
-    <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
-      {leading->Option.getOr(Bindings.ReactElements.undefined)}
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
+    <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
+      {leading->Option.getOr(ReactElements.undefined)}
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
         <RescriptUi.Text
           emoji=true style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}
         >
           {React.string(title)}
         </RescriptUi.Text>
-        {loading ? <Loading size=#md /> : children->Option.getOr(Bindings.ReactElements.undefined)}
+        {loading ? <Loading size=#md /> : children->Option.getOr(ReactElements.undefined)}
         {!loading && Array.length(metadataText) != 0
-          ? <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+          ? <NativeView style={Style.Array([RescriptUi.gap2xs])}>
               {React.array(
                 metadataText->Array.mapWithIndex((text, index) =>
                   <RescriptUi.Text
@@ -81,7 +80,7 @@ let \"PreviewContent" = React.component((
                   </RescriptUi.Text>
                 ),
               )}
-            </Bindings.NativeView>
+            </NativeView>
           : React.null}
         {switch (to, openLabel) {
         | (Some(to), Some(openLabel))
@@ -89,17 +88,17 @@ let \"PreviewContent" = React.component((
           currentAccount->Option.flatMap(BadgeUi.accountStatus) !== Some("takendown") &&
           JsValue.isTruthy(to) &&
           JsValue.isTruthy(openLabel) =>
-          <Bindings.NativeView style={Style.Array([RescriptUi.alignStart])}>
+          <NativeView style={Style.Array([RescriptUi.alignStart])}>
             <OpenLink testID=openTestID to label=openLabel size=#tiny color=#secondary>
               <ModerationDialogUi.ButtonText>
                 {React.string(openLabel)}
               </ModerationDialogUi.ButtonText>
             </OpenLink>
-          </Bindings.NativeView>
+          </NativeView>
         | _ => React.null
         }}
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   <ContentHider testID modui=moderation children={RenderChild.node(body)} />
 })
 

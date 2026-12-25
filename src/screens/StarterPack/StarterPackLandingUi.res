@@ -10,7 +10,7 @@ external useSetActiveStarterPack: unit => option<activePack> => unit = "useSetAc
 external loginOrCreateAccount: JoinRequestUi.screenState = "S_LoginOrCreateAccount"
 
 @module("#/components/hooks/useRichText")
-external useRichText: string => (Bindings.RichText.t, bool) = "useRichText"
+external useRichText: string => (RichText.t, bool) = "useRichText"
 
 @module("#/lib/constants") external joinedThisWeek: float = "JOINED_THIS_WEEK"
 @module("#/env") external isWebMobileAndroid: bool = "IS_WEB_MOBILE_ANDROID"
@@ -27,7 +27,7 @@ module Button = {
     variant?: [#solid],
     color: [#primary | #secondary],
     size: [#large],
-    style?: Bindings.NativeStyle.t,
+    style?: NativeStyle.t,
     onPress: unit => unit,
     children: React.element,
   }
@@ -37,8 +37,8 @@ module Button = {
 
 module ProfileCard = {
   type props = {
-    profile: Bindings.ProfileModeration.view,
-    moderationOpts: Bindings.ProfileModeration.options,
+    profile: ProfileModeration.view,
+    moderationOpts: ProfileModeration.options,
   }
 
   @module("#/components/ProfileCard") external make: React.component<props> = "Default"

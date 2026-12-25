@@ -1,25 +1,25 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {error: React.element}
 
 let \"ErrorScreen" = React.component(({error}: props) => {
   let t = RescriptUi.useTheme()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let l = Lingui.useLingui().translate
   let onPressBack = () =>
-    if navigation->Bindings.ReactNavigation.canGoBack {
-      navigation->Bindings.ReactNavigation.goBack
+    if navigation->ReactNavigation.canGoBack {
+      navigation->ReactNavigation.goBack
     } else {
-      navigation->Bindings.ReactNavigation.dispatch(
+      navigation->ReactNavigation.dispatch(
         ProfileHeaderShellUi.getHomeNavigationAction(
-          navigation->Bindings.ReactNavigation.getState,
+          navigation->ReactNavigation.getState,
           #navigate,
         ),
       )
     }
 
-  <Bindings.NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyMd, RescriptUi.gapMd])}>
+  <NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pyMd, RescriptUi.gapMd])}>
     <RescriptUi.Text style={Style.Array([RescriptUi.text4xl, RescriptUi.fontBold])}>
       {Lingui.trans(Lingui.msgTag`Could not load list`)}
     </RescriptUi.Text>
@@ -32,7 +32,7 @@ let \"ErrorScreen" = React.component(({error}: props) => {
     >
       {error}
     </RescriptUi.Text>
-    <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.mtLg])}>
+    <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.mtLg])}>
       <ProfileListSectionUi.Button
         label={l(Lingui.msgTag`Go back`)}
         accessibilityHint={l(Lingui.msgTag`Returns to previous page`)}
@@ -44,8 +44,8 @@ let \"ErrorScreen" = React.component(({error}: props) => {
           {Lingui.trans(Lingui.msgTag`Go back`)}
         </ProfileListSectionUi.ButtonText>
       </ProfileListSectionUi.Button>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"ErrorScreen"

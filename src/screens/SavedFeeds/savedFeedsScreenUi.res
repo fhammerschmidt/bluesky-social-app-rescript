@@ -1,4 +1,4 @@
-type scrollRef = React.ref<Nullable.t<Bindings.Reanimated.scrollView>>
+type scrollRef = React.ref<Nullable.t<Reanimated.scrollView>>
 
 module Content = {
   type props = {children: array<React.element>}

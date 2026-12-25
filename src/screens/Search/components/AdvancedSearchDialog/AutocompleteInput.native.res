@@ -1,12 +1,12 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 module Ui = RescriptUi
 module Field = AdvancedSearchFieldUi
 module Auto = AdvancedSearchAutocompleteUi
 module Shared = AutocompleteInputShared
-module Pressable = Bindings.NativePressable.DynamicAction
+module Pressable = NativePressable.DynamicAction
 
 type props = Field.textProps
 
@@ -72,7 +72,7 @@ module OverlayList = {
 let \"AutocompleteInput" = React.component((props: props) => {
   let t = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let (focused, setFocused) = Bindings.ReactState.useBoolState(false)
+  let (focused, setFocused) = ReactState.useBoolState(false)
   let lastToken = Shared.lastTokenOf(props.value)
   let {items} = Auto.useAutocomplete({kind: #profile, query: lastToken})
   let showDropdown = focused && lastToken->String.length > 0 && items->Array.length > 0

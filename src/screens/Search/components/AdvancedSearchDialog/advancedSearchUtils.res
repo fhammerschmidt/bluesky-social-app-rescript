@@ -1,6 +1,6 @@
 module Search = SearchParams
 module Query = SearchPostsParams
-module V = Bindings.JsValue
+module V = JsValue
 
 type repliesFilter = [#all | #none | #only]
 type mediaFilter = [#all | #media | #video]

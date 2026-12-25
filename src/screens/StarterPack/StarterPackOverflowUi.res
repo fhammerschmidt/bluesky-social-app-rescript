@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module MenuOuter = {
   type props = {style: Style.t, children: React.element}

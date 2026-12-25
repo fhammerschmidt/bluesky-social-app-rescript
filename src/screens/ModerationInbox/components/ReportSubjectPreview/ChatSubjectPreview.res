@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 type props = {report: BskyRecordSnapshot.report}
 
 let \"ChatSubjectPreview" = React.component(({report}: props) => {
@@ -6,15 +5,15 @@ let \"ChatSubjectPreview" = React.component(({report}: props) => {
   let title = UseReportSubjectLabel.useReportSubjectLabel(report.subject)
   let conversation =
     InboxModerationTypes.hasConvo(report.subject) &&
-    typeof(Bindings.JsObject.get(Bindings.JsValue.toUnknown(report.subject), "convoId")) == #string
+    typeof(JsObject.get(JsValue.toUnknown(report.subject), "convoId")) == #string
       ? Some(InboxModerationTypes.convoId(report.subject))
       : None
   let to = switch conversation {
-  | Some(conversation) if Bindings.JsValue.isTruthy(conversation) =>
+  | Some(conversation) if JsValue.isTruthy(conversation) =>
     Some(
       PreviewContent.Route({
         screen: "MessagesConversation",
-        params: dict{"conversation": Bindings.JsValue.toUnknown(conversation)},
+        params: dict{"conversation": JsValue.toUnknown(conversation)},
       }),
     )
   | _ => None

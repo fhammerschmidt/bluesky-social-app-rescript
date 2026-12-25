@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type likeProps = {uri: string, cid: string}
 type unlikeProps = {uri: string}
@@ -19,7 +19,7 @@ type toggleLiked = (
   likeProps => promise<likeResult>,
   (float => float) => unit,
   string => unit,
-  Bindings.Lingui.descriptor => string,
+  Lingui.descriptor => string,
 ) => promise<unit>
 
 module LikedByLink = {

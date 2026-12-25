@@ -45,12 +45,10 @@ type pagerProps = {
 external pager: React.component<pagerProps> = "PagerWithHeader"
 
 @module("#/lib/routes/navigation")
-external getHomeNavigationAction: (
-  Bindings.ReactNavigation.state,
-  [#replace],
-) => Bindings.ReactNavigation.action = "getHomeNavigationAction"
+external getHomeNavigationAction: (ReactNavigation.state, [#replace]) => ReactNavigation.action =
+  "getHomeNavigationAction"
 
-type logError = {safeMessage: Bindings.JsPromise.reason}
+type logError = {safeMessage: JsPromise.reason}
 
 @module("#/logger") @scope("logger")
 external logError: (string, logError) => unit = "error"
@@ -61,7 +59,7 @@ module Button = {
     color: [#primary | #secondary],
     label: string,
     size: [#large],
-    style: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
     disabled: bool,
     onPress: unit => unit,
     children: React.element,

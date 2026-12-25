@@ -1,7 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
 module Lingui = Bindings.Lingui
 
 type props = {

@@ -1,73 +1,73 @@
-module Profile = Bindings.ProfileModeration
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Animated = Reanimated
+module Style = NativeStyle
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 type styles = {avi: Style.t, content: Style.t, buttonsLine: Style.t, br45: Style.t, br50: Style.t}
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   avi: Style.Object(
     dict{
-      "position": Bindings.JsValue.toUnknown("absolute"),
-      "top": Bindings.JsValue.toUnknown(110),
-      "left": Bindings.JsValue.toUnknown(10),
-      "width": Bindings.JsValue.toUnknown(94),
-      "height": Bindings.JsValue.toUnknown(94),
-      "borderRadius": Bindings.JsValue.toUnknown(47),
-      "borderWidth": Bindings.JsValue.toUnknown(2),
+      "position": JsValue.toUnknown("absolute"),
+      "top": JsValue.toUnknown(110),
+      "left": JsValue.toUnknown(10),
+      "width": JsValue.toUnknown(94),
+      "height": JsValue.toUnknown(94),
+      "borderRadius": JsValue.toUnknown(47),
+      "borderWidth": JsValue.toUnknown(2),
     },
   ),
   content: Style.Object(
     dict{
-      "paddingTop": Bindings.JsValue.toUnknown(12),
-      "paddingHorizontal": Bindings.JsValue.toUnknown(16),
-      "paddingBottom": Bindings.JsValue.toUnknown(8),
+      "paddingTop": JsValue.toUnknown(12),
+      "paddingHorizontal": JsValue.toUnknown(16),
+      "paddingBottom": JsValue.toUnknown(8),
     },
   ),
   buttonsLine: Style.Object(
     dict{
-      "flexDirection": Bindings.JsValue.toUnknown("row"),
-      "marginLeft": Bindings.JsValue.toUnknown("auto"),
+      "flexDirection": JsValue.toUnknown("row"),
+      "marginLeft": JsValue.toUnknown("auto"),
     },
   ),
-  br45: Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(45)}),
-  br50: Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(50)}),
+  br45: Style.Object(dict{"borderRadius": JsValue.toUnknown(45)}),
+  br50: Style.Object(dict{"borderRadius": JsValue.toUnknown(50)}),
 })
 
 let \"ProfileHeaderLoading" = React.component((_: dict<unknown>) => {
   let theme = RescriptUi.useTheme()
-  <Bindings.NativeView style={Style.Object(theme.atoms.bg)}>
+  <NativeView style={Style.Object(theme.atoms.bg)}>
     <LoadingPlaceholder
       width={Text("100%")}
       height={Number(150.)}
-      style={Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(0)})}
+      style={Style.Object(dict{"borderRadius": JsValue.toUnknown(0)})}
     />
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Style.Object(theme.atoms.bg),
         Style.Object(
           dict{
-            "borderColor": Bindings.JsValue.toUnknown(theme.atoms.bg->RescriptUi.backgroundColor),
+            "borderColor": JsValue.toUnknown(theme.atoms.bg->RescriptUi.backgroundColor),
           },
         ),
         styles.avi,
       ])}
     >
       <LoadingPlaceholder width={Number(90.)} height={Number(90.)} style=styles.br45 />
-    </Bindings.NativeView>
-    <Bindings.NativeView style=styles.content>
-      <Bindings.NativeView style={Style.Array([styles.buttonsLine])}>
+    </NativeView>
+    <NativeView style=styles.content>
+      <NativeView style={Style.Array([styles.buttonsLine])}>
         <LoadingPlaceholder width={Number(140.)} height={Number(34.)} style=styles.br50 />
-      </Bindings.NativeView>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let \"ProfileHeaderLoading" = React.memo(\"ProfileHeaderLoading")
 
 type minimalProps = {
-  onLayout: Bindings.NativeEvents.layoutEvent => unit,
+  onLayout: NativeEvents.layoutEvent => unit,
   profile: Profile.view,
   labeler: Nullable.t<ProfileHeaderUi.labeler>,
   hideBackButton: option<bool>,
@@ -76,27 +76,26 @@ type minimalProps = {
 let hasLabeler = profile =>
   profile
   ->Profile.associated
-  ->Option.mapOr(false, associated => Bindings.JsValue.isTruthy(associated.labeler))
+  ->Option.mapOr(false, associated => JsValue.isTruthy(associated.labeler))
 
 let minimalHeader = React.component((
   {onLayout, profile: profileUnshadowed, labeler, hideBackButton}: minimalProps,
 ) => {
   let hideBackButton = hideBackButton->Option.getOr(false)
   let theme = RescriptUi.useTheme()
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let ctx = PagerHeaderContext.usePagerHeaderContext()
   let profile = ProfileCardUi.useProfileShadow(profileUnshadowed)
   let moderationOpts = PostUi.useModerationOpts()
   let moderation = React.useMemo2(() =>
     switch moderationOpts {
-    | Nullable.Value(opts) if Bindings.JsValue.isTruthy(opts) =>
-      Null.make(Profile.moderate(profile, opts))
+    | Nullable.Value(opts) if JsValue.isTruthy(opts) => Null.make(Profile.moderate(profile, opts))
     | _ => Null.null
     }
   , (moderationOpts, profile))
-  let (visible, setVisible) = Bindings.ReactState.useBoolState(false)
-  let (minimalHeaderHeight, setMinimalHeaderHeight) = Bindings.ReactState.useFloatState(insets.top)
-  let isScreenFocused = Bindings.ReactNavigation.useIsFocused()
+  let (visible, setVisible) = ReactState.useBoolState(false)
+  let (minimalHeaderHeight, setMinimalHeaderHeight) = ReactState.useFloatState(insets.top)
+  let isScreenFocused = ReactNavigation.useIsFocused()
   let {scrollY, headerHeight} = switch ctx {
   | Null.Value(ctx) => ctx
   | Null => JsError.throwWithMessage("MinimalHeader cannot be used on web")
@@ -109,14 +108,12 @@ let minimalHeader = React.component((
   )
   let animatedStyle = Animated.useAnimatedStyle(@directive("'worklet'") () =>
     if !Animated.inWorklet || minimalHeaderHeight == 0. {
-      Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0)})
+      Style.Object(dict{"opacity": JsValue.toUnknown(0)})
     } else {
       Style.Object(
         dict{
-          "opacity": Bindings.JsValue.toUnknown(opacity->Animated.get),
-          "transform": Bindings.JsValue.toUnknown([
-            {"translateY": translateY->Animated.getDerived},
-          ]),
+          "opacity": JsValue.toUnknown(opacity->Animated.get),
+          "transform": JsValue.toUnknown([{"translateY": translateY->Animated.getDerived}]),
         },
       )
     }
@@ -153,10 +150,10 @@ let minimalHeader = React.component((
       Style.Object(theme.atoms.bg),
       Style.Object(
         dict{
-          "top": Bindings.JsValue.toUnknown(0),
-          "left": Bindings.JsValue.toUnknown(0),
-          "right": Bindings.JsValue.toUnknown(0),
-          "paddingTop": Bindings.JsValue.toUnknown(insets.top),
+          "top": JsValue.toUnknown(0),
+          "left": JsValue.toUnknown(0),
+          "right": JsValue.toUnknown(0),
+          "paddingTop": JsValue.toUnknown(insets.top),
         },
       ),
       animatedStyle,
@@ -166,7 +163,7 @@ let minimalHeader = React.component((
       {hideBackButton ? <LayoutHeaderUi.MenuButton /> : <LayoutHeaderUi.BackButton />}
       <LayoutHeaderUi.Content align=#left>
         {switch moderationOpts {
-        | Nullable.Value(moderationOpts) if Bindings.JsValue.isTruthy(moderationOpts) =>
+        | Nullable.Value(moderationOpts) if JsValue.isTruthy(moderationOpts) =>
           <ProfileCardUi.Name
             profile moderationOpts textStyle={Style.Array([RescriptUi.fontBold])}
           />
@@ -179,23 +176,23 @@ let minimalHeader = React.component((
       {!hasLabeler(profile)
         ? switch (moderationOpts, moderation) {
           | (Nullable.Value(moderationOpts), Null.Value(moderation))
-            if Bindings.JsValue.isTruthy(moderationOpts) =>
-            <Bindings.NativeView
+            if JsValue.isTruthy(moderationOpts) =>
+            <NativeView
               style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
             >
               <ProfileHeaderUi.StandardButtons profile moderation moderationOpts minimal=true />
-            </Bindings.NativeView>
-          | (Nullable.Undefined, _) => Bindings.ReactElements.undefined
+            </NativeView>
+          | (Nullable.Undefined, _) => ReactElements.undefined
           | _ => React.null
           }
         : switch labeler {
-          | Nullable.Value(labeler) if Bindings.JsValue.isTruthy(labeler) =>
-            <Bindings.NativeView
+          | Nullable.Value(labeler) if JsValue.isTruthy(labeler) =>
+            <NativeView
               style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
             >
               <ProfileHeaderUi.LabelerButtons profile minimal=true />
-            </Bindings.NativeView>
-          | Nullable.Undefined => Bindings.ReactElements.undefined
+            </NativeView>
+          | Nullable.Undefined => ReactElements.undefined
           | _ => React.null
           }}
     </LayoutHeaderUi.Outer>
@@ -203,17 +200,17 @@ let minimalHeader = React.component((
 })
 
 let minimalHeader = React.memo(minimalHeader)
-minimalHeader->Bindings.ReactElements.setComponentDisplayName("MinimalHeader")
+minimalHeader->ReactElements.setComponentDisplayName("MinimalHeader")
 
 let \"ProfileHeader" = React.component((props: ProfileHeaderUi.rootProps) => {
   let setMinimumHeight = props.setMinimumHeight
-  let childProps = Bindings.JsObject.omitOwnEnumerable(props, ["setMinimumHeight"])
+  let childProps = JsObject.omitOwnEnumerable(props, ["setMinimumHeight"])
   let profile = childProps->ProfileHeaderUi.profile
   let labeler = childProps->ProfileHeaderUi.labeler
   let content = if hasLabeler(profile) {
-    if Bindings.JsValue.isTruthy(labeler) {
+    if JsValue.isTruthy(labeler) {
       let labelerProps = dict{...childProps}
-      labelerProps->Dict.set("labeler", Bindings.JsValue.toUnknown(labeler))
+      labelerProps->Dict.set("labeler", JsValue.toUnknown(labeler))
       React.jsx(ProfileHeaderUi.labelerHeader, labelerProps)
     } else {
       React.jsx(\"ProfileHeaderLoading", dict{})
@@ -232,7 +229,7 @@ let \"ProfileHeader" = React.component((props: ProfileHeaderUi.rootProps) => {
             hideBackButton: childProps->ProfileHeaderUi.hideBackButton,
           },
         )
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     {content}
   </>
 })

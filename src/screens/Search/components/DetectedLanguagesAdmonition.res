@@ -1,5 +1,5 @@
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 module L = LanguagePickerUi
 
 type language = {code: string, name: string}

@@ -1,7 +1,7 @@
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
+module View = NativeView
 module Field = AdvancedSearchFieldUi
 
 type props = {

@@ -1,5 +1,5 @@
-module Animated = Bindings.Reanimated
-module Style = Bindings.NativeStyle
+module Animated = Reanimated
+module Style = NativeStyle
 @module("#/env") external isIos: bool = "IS_IOS"
 
 type props = {children: React.element, style?: Style.t}
@@ -22,12 +22,12 @@ let inner = React.component(({scrollY, children, style}: innerProps) => {
     )
   )
   let animatedStyle = Animated.useAnimatedStyle(@directive("'worklet'") () => Style.Object(
-    dict{"transform": Bindings.JsValue.toUnknown([{"scale": scale->Animated.getDerived}])},
+    dict{"transform": JsValue.toUnknown([{"scale": scale->Animated.getDerived}])},
   ))
   <Animated.StyledView
     style={Style.Array([
       style->Option.getOr(Style.Undefined),
-      Style.Object(dict{"transformOrigin": Bindings.JsValue.toUnknown("bottom left")}),
+      Style.Object(dict{"transformOrigin": JsValue.toUnknown("bottom left")}),
       animatedStyle,
     ])}
   >
@@ -38,7 +38,7 @@ let inner = React.component(({scrollY, children, style}: innerProps) => {
 let make = React.component(({children, ?style}: props) =>
   switch PagerHeaderContext.usePagerHeaderContext() {
   | Null.Value({scrollY}) if isIos => React.jsx(inner, {scrollY, children, style})
-  | _ => <Bindings.NativeView style=?style>{children}</Bindings.NativeView>
+  | _ => <NativeView style=?style>{children}</NativeView>
   }
 )
 

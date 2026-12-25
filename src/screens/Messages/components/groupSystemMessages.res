@@ -76,7 +76,7 @@ let groupSystemMessages = items => {
         result->Array.push(item)->ignore
       }
       let sentAt = getSentAt(item)
-      if Bindings.JsValue.isTruthy(sentAt) {
+      if JsValue.isTruthy(sentAt) {
         lastSentAt := sentAt
       }
       visit()

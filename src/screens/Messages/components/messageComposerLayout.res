@@ -2,7 +2,7 @@ type spaces = {md: float, lg: float}
 @module("#/alf/tokens") external space: spaces = "space"
 
 let getMessageComposerHorizontalPadding = bottomInset => [
-  Bindings.JsValue.isTruthy(bottomInset) ? bottomInset : space.md,
+  JsValue.isTruthy(bottomInset) ? bottomInset : space.md,
   space.md,
 ]
 

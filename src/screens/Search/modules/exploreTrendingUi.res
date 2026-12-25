@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Trend = Bindings.TrendView
+module Style = NativeStyle
+module Trend = TrendView
 module Ui = RescriptUi
 
 type config = {enabled: bool}
@@ -58,7 +58,7 @@ module Link = {
     to: string,
     onPress: Nullable.t<unit => unit>,
     style: Style.t,
-    @as("PressableComponent") pressableComponent: Bindings.NativeControls.pressableComponent,
+    @as("PressableComponent") pressableComponent: NativeControls.pressableComponent,
     children: Ui.interaction => React.element,
   }
 

@@ -1,5 +1,5 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type breakpoints = {gtPhone: bool, gtMobile: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"

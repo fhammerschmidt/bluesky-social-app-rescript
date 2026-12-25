@@ -1,8 +1,8 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
-module Navigation = Bindings.ReactNavigation
+module Animated = Reanimated
+module Navigation = ReactNavigation
 
 @module("#/env") external isIos: bool = "IS_IOS"
 
@@ -39,7 +39,7 @@ let \"ProfileHeaderShell" = React.component((
   let l = Lingui.useLingui().translate
   let {openLightbox} = ProfileHeaderShellUi.useLightboxControls()
   let navigation = Navigation.useNavigation()
-  let {top: topInset} = Bindings.NativeSafeArea.useInsets()
+  let {top: topInset} = NativeSafeArea.useInsets()
   let haptics = ProfileHeaderShellUi.useHaptics()
   let liveStatusControl = BadgeUi.useDialogControl()
   let aviRef = Animated.useViewAnimatedRef()
@@ -85,32 +85,31 @@ let \"ProfileHeaderShell" = React.component((
     if isActive {
       ax->PostUi.metric(
         "live:view:profile",
-        dict{"subject": Bindings.JsValue.toUnknown(profile->Profile.did)},
+        dict{"subject": JsValue.toUnknown(profile->Profile.did)},
       )
     }
     None
   }, (ax, isActive, profile->Profile.did))
-  let onPressAvi = Bindings.ReactState.useCallback8(() => {
+  let onPressAvi = ReactState.useCallback8(() => {
     if live->LiveStatusTypes.isActive {
       haptics.tap()
       ax->PostUi.metric(
         "live:card:open",
         dict{
-          "subject": Bindings.JsValue.toUnknown(profile->Profile.did),
-          "from": Bindings.JsValue.toUnknown("profile"),
+          "subject": JsValue.toUnknown(profile->Profile.did),
+          "from": JsValue.toUnknown("profile"),
         },
       )
       liveStatusControl->BadgeUi.openDialog
     } else {
       let modui = moderation->Profile.ui("avatar")
       let avatar = profile->Profile.avatar
-      let kind: ProfileHeaderShellUi.imageKind = Bindings.JsValue.isTruthy(labeler(profile))
+      let kind: ProfileHeaderShellUi.imageKind = JsValue.isTruthy(labeler(profile))
         ? #"rect-avi"
         : #"circle-avi"
       switch avatar {
       | Nullable.Value(avatar)
-        if Bindings.JsValue.isTruthy(avatar) &&
-        !(modui->Profile.blur && modui->Profile.noOverride) =>
+        if JsValue.isTruthy(avatar) && !(modui->Profile.blur && modui->Profile.noOverride) =>
         openImage(avatar, aviRef, kind)
       | _ => ()
       }
@@ -120,33 +119,31 @@ let \"ProfileHeaderShell" = React.component((
     let modui = moderation->Profile.ui("banner")
     switch profile->Profile.banner {
     | Nullable.Value(banner)
-      if Bindings.JsValue.isTruthy(banner) && !(modui->Profile.blur && modui->Profile.noOverride) =>
+      if JsValue.isTruthy(banner) && !(modui->Profile.blur && modui->Profile.noOverride) =>
       openImage(banner, bannerRef, #image)
     | _ => ()
     }
   }, (profile->Profile.banner, moderation, openImage, bannerRef))
 
-  <Bindings.NativeView
-    style={Style.Object(theme.atoms.bg)} pointerEvents={isIos ? #auto : #"box-none"}
-  >
-    <Bindings.NativeView
+  <NativeView style={Style.Object(theme.atoms.bg)} pointerEvents={isIos ? #auto : #"box-none"}>
+    <NativeView
       pointerEvents={isIos ? #auto : #"box-none"}
       style={Style.Array([
         RescriptUi.relative,
         Style.Object(
-          dict{"height": Bindings.JsValue.toUnknown(ProfileHeaderLayout.\"PROFILE_BANNER_HEIGHT")},
+          dict{"height": JsValue.toUnknown(ProfileHeaderLayout.\"PROFILE_BANNER_HEIGHT")},
         ),
       ])}
     >
-      {!gtMobile ? <StatusBarShadow /> : Bindings.ReactElements.falseNode}
+      {!gtMobile ? <StatusBarShadow /> : ReactElements.falseNode}
       <GrowableBanner
-        testID={Bindings.JsValue.isTruthy(profile->Profile.banner)
+        testID={JsValue.isTruthy(profile->Profile.banner)
           ? "userBannerImage"
           : "userBannerFallback"}
-        label={Bindings.JsValue.isTruthy(profile->Profile.banner)
+        label={JsValue.isTruthy(profile->Profile.banner)
           ? l(Lingui.msgTag`View profile banner`)
           : l(Lingui.msgTag`Profile banner placeholder`)}
-        onPress=?{Bindings.JsValue.isTruthy(isPlaceholderProfile) ? None : Some(onPressBanner)}
+        onPress=?{JsValue.isTruthy(isPlaceholderProfile) ? None : Some(onPressBanner)}
         bannerRef
         backButton={!hideBackButton
           ? <ProfileHeaderShellUi.BackButton
@@ -159,37 +156,31 @@ let \"ProfileHeaderShell" = React.component((
                 RescriptUi.pointer,
                 Style.Object(
                   dict{
-                    "top": Bindings.JsValue.toUnknown(
+                    "top": JsValue.toUnknown(
                       RescriptUi.platformNumber({web: 10., default_: topInset}),
                     ),
-                    "left": Bindings.JsValue.toUnknown(
-                      RescriptUi.platformNumber({web: 18., default_: 12.}),
-                    ),
+                    "left": JsValue.toUnknown(RescriptUi.platformNumber({web: 18., default_: 12.})),
                   },
                 ),
               ])}
             >
               {({hovered}) =>
-                <Bindings.NativeView
+                <NativeView
                   style={Style.Array([
                     RescriptUi.alignCenter,
                     RescriptUi.justifyCenter,
                     RescriptUi.roundedFull,
                     Style.Object(
                       dict{
-                        "width": Bindings.JsValue.toUnknown(31),
-                        "height": Bindings.JsValue.toUnknown(31),
-                        "backgroundColor": Bindings.JsValue.toUnknown(
-                          RescriptUi.alpha("#000", 0.5),
-                        ),
+                        "width": JsValue.toUnknown(31),
+                        "height": JsValue.toUnknown(31),
+                        "backgroundColor": JsValue.toUnknown(RescriptUi.alpha("#000", 0.5)),
                       },
                     ),
                     hovered
                       ? Style.Object(
                           dict{
-                            "backgroundColor": Bindings.JsValue.toUnknown(
-                              RescriptUi.alpha("#000", 0.75),
-                            ),
+                            "backgroundColor": JsValue.toUnknown(RescriptUi.alpha("#000", 0.75)),
                           },
                         )
                       : Style.False,
@@ -198,30 +189,30 @@ let \"ProfileHeaderShell" = React.component((
                   {React.jsx(
                     SvgIconArrow.\"ArrowLeft_Stroke2_Corner0_Rounded",
                     dict{
-                      "size": Bindings.JsValue.toUnknown("lg"),
-                      "fill": Bindings.JsValue.toUnknown("white"),
+                      "size": JsValue.toUnknown("lg"),
+                      "fill": JsValue.toUnknown("white"),
                     },
                   )}
-                </Bindings.NativeView>}
+                </NativeView>}
             </ProfileHeaderShellUi.BackButton>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       >
-        {Bindings.JsValue.isTruthy(isPlaceholderProfile)
+        {JsValue.isTruthy(isPlaceholderProfile)
           ? <LoadingPlaceholder
               width={Text("100%")}
               height={Text("100%")}
-              style={Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(0)})}
+              style={Style.Object(dict{"borderRadius": JsValue.toUnknown(0)})}
             />
           : <UserBanner
-              kind={Bindings.JsValue.isTruthy(labeler(profile)) ? #labeler : #default}
+              kind={JsValue.isTruthy(labeler(profile)) ? #labeler : #default}
               banner={profile->Profile.banner}
               moderation={Nullable.make(moderation->Profile.ui("banner"))}
             />}
       </GrowableBanner>
-    </Bindings.NativeView>
-    {children->Option.getOr(Bindings.ReactElements.undefined)}
-    {Bindings.JsValue.isTruthy(isPlaceholderProfile)
-      ? Bindings.ReactElements.falseNode
+    </NativeView>
+    {children->Option.getOr(ReactElements.undefined)}
+    {JsValue.isTruthy(isPlaceholderProfile)
+      ? ReactElements.falseNode
       : {
           let style = Style.Array([
             RescriptUi.pxLg,
@@ -229,7 +220,7 @@ let \"ProfileHeaderShell" = React.component((
             RescriptUi.pbSm,
             isIos
               ? RescriptUi.pointerEventsAuto
-              : Style.Object(dict{"pointerEvents": Bindings.JsValue.toUnknown("box-none")}),
+              : Style.Object(dict{"pointerEvents": JsValue.toUnknown("box-none")}),
           ])
           isMe
             ? <ProfileHeaderShellUi.LabelsOnMe labels={profile->Profile.labels} style />
@@ -238,28 +229,26 @@ let \"ProfileHeaderShell" = React.component((
     <GrowableAvatar
       style={Style.Array([
         RescriptUi.absolute,
-        Style.Object(
-          dict{"top": Bindings.JsValue.toUnknown(104), "left": Bindings.JsValue.toUnknown(10)},
-        ),
+        Style.Object(dict{"top": JsValue.toUnknown(104), "left": JsValue.toUnknown(10)}),
       ])}
     >
-      <Bindings.NativePressable.ImageAction
+      <NativePressable.ImageAction
         testID="profileHeaderAviButton"
         onPress=onPressAvi
         accessibilityRole=#image
         accessibilityLabel={l(Lingui.msgTag`View ${Lingui.Text(profile->Profile.handle)}'s avatar`)}
         accessibilityHint=""
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             Style.Object(theme.atoms.bg),
             RescriptUi.roundedFull,
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(94),
-                "height": Bindings.JsValue.toUnknown(94),
-                "borderWidth": Bindings.JsValue.toUnknown(isActive ? 3 : 2),
-                "borderColor": Bindings.JsValue.toUnknown(
+                "width": JsValue.toUnknown(94),
+                "height": JsValue.toUnknown(94),
+                "borderWidth": JsValue.toUnknown(isActive ? 3 : 2),
+                "borderColor": JsValue.toUnknown(
                   isActive
                     ? theme.palette->RescriptUi.negative500
                     : theme.atoms.bg->RescriptUi.backgroundColor,
@@ -271,16 +260,16 @@ let \"ProfileHeaderShell" = React.component((
         >
           <Animated.BareRefView ref=aviRef collapsable=false>
             <ProfileHeaderShellUi.UserAvatar
-              kind={Bindings.JsValue.isTruthy(labeler(profile)) ? #labeler : #user}
+              kind={JsValue.isTruthy(labeler(profile)) ? #labeler : #user}
               size={isActive ? 88. : 90.}
               avatar={profile->Profile.avatar}
               moderation={moderation->Profile.ui("avatar")}
               noBorder=true
             />
-            {isActive ? <LiveIndicator size=#large /> : Bindings.ReactElements.falseNode}
+            {isActive ? <LiveIndicator size=#large /> : ReactElements.falseNode}
           </Animated.BareRefView>
-        </Bindings.NativeView>
-      </Bindings.NativePressable.ImageAction>
+        </NativeView>
+      </NativePressable.ImageAction>
     </GrowableAvatar>
     {switch live->LiveStatusTypes.asActive {
     | Some(active) =>
@@ -288,9 +277,9 @@ let \"ProfileHeaderShell" = React.component((
       isMe
         ? <EditLiveDialog control=liveStatusControl status=live embed />
         : <LiveStatusDialog control=liveStatusControl status=live embed profile />
-    | None => Bindings.ReactElements.falseNode
+    | None => ReactElements.falseNode
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let \"ProfileHeaderShell" = React.memo(\"ProfileHeaderShell")

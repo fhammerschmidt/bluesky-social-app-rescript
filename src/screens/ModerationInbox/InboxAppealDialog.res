@@ -1,6 +1,6 @@
 module Q = ModerationInboxQueries
 module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Types = InboxModerationTypes
 module Ui = InboxAppealUi
 
@@ -23,11 +23,11 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
   let t = RescriptUi.useTheme()
   let {i18n, translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
-  let (details, setDetails) = Bindings.ReactState.useStringState("")
+  let (details, setDetails) = ReactState.useStringState("")
   let submitting = React.useRef(false)
   let appeal = Q.useAppealModerationInboxSubjectMutation(data.src)
   let invalidateInbox = Q.useModerationInboxCacheMutation()
-  let errorCode = Q.appealErrorCode(Bindings.JsValue.toUnknown(appeal.error))
+  let errorCode = Q.appealErrorCode(JsValue.toUnknown(appeal.error))
   let errorMessage = switch errorCode {
   | Some("AlreadyAppealed") => l(Lingui.msgTag`This subject has already been appealed.`)
   | Some("AppealWindowExpired") => l(Lingui.msgTag`The appeal window has closed.`)
@@ -36,7 +36,7 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
     l(Lingui.msgTag`This content could not be appealed. Please reload the notice and try again.`)
   | _ => l(Lingui.msgTag`Failed to submit appeal. Please try again.`)
   }
-  let detailsLength = Bindings.Grapheme.count(details)
+  let detailsLength = Grapheme.count(details)
   let isOverLimit = detailsLength > maxReasonLength
   let isSubmitDisabled =
     String.length(String.trim(details)) == 0 ||
@@ -44,11 +44,11 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
     appeal.isPending ||
     !(
       data.availableActions
-      ->Option.filter(Bindings.JsValue.isTruthy)
+      ->Option.filter(JsValue.isTruthy)
       ->Option.map(actions => actions->Array.includes("appeal"))
       ->Option.getOr(false)
     ) ||
-    Bindings.JsValue.isTruthy(errorCode)
+    JsValue.isTruthy(errorCode)
   let onSubmit = async () => {
     if !submitting.current && !isSubmitDisabled {
       submitting.current = true
@@ -62,7 +62,7 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
           ax,
           "moderation:inbox:submitAppeal",
           dict{
-            "type": Bindings.JsValue.toUnknown(appealedAction->Option.map(action => action.kind)),
+            "type": JsValue.toUnknown(appealedAction->Option.map(action => action.kind)),
           },
         )
         BadgeUi.closeThen(control, () => {
@@ -106,7 +106,7 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
   <Ui.DialogOuter
     control
     onClose={() => {
-      Bindings.ReactQuery.resetMutation(appeal)
+      ReactQuery.resetMutation(appeal)
       setDetails("")
       submitting.current = false
     }}
@@ -127,7 +127,7 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
         <Ui.HeaderText>{Lingui.trans(Lingui.msgTag`Appeal`)}</Ui.HeaderText>
       </Ui.DialogHeader>}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
+      <NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd])}>
           {Lingui.trans(
             Lingui.msgTag`Tell us why you believe this decision was a mistake. We will review your appeal along with the original content.`,
@@ -136,7 +136,7 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
         {appeal.isError
           ? <Ui.Admonition kind=#error>{React.string(errorMessage)}</Ui.Admonition>
           : React.null}
-        {Bindings.JsValue.isTruthy(errorCode)
+        {JsValue.isTruthy(errorCode)
           ? <Ui.Button
               label={l(Lingui.msgTag`Reload notice`)}
               size=#small
@@ -148,8 +148,8 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
               </ModerationDialogUi.ButtonText>
             </Ui.Button>
           : React.null}
-        <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
-          <Bindings.NativeView
+        <NativeView style={Style.Array([RescriptUi.gap2xs])}>
+          <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.alignCenter,
@@ -168,17 +168,17 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
                 RescriptUi.textSm,
                 isOverLimit
                   ? Style.Object(
-                      dict{"color": Bindings.JsValue.toUnknown(RescriptUi.negative500(t.palette))},
+                      dict{"color": JsValue.toUnknown(RescriptUi.negative500(t.palette))},
                     )
                   : Style.Object(t.atoms.text_contrast_medium),
-                Style.Object(dict{"fontVariant": Bindings.JsValue.toUnknown(["tabular-nums"])}),
+                Style.Object(dict{"fontVariant": JsValue.toUnknown(["tabular-nums"])}),
               ])}
             >
               {React.string(Lingui.number(i18n, Int.toFloat(detailsLength)))}
               {React.string("/")}
               {React.string(Lingui.number(i18n, Int.toFloat(maxReasonLength)))}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
           <Ui.DialogInput
             testID="moderationInboxAppealInput"
             label={l(Lingui.msgTag`Reason for appeal`)}
@@ -191,8 +191,8 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
             isInvalid=isOverLimit
             maxLength={maxReasonLength * 10}
           />
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     </Ui.ScrollableInner>
   </Ui.DialogOuter>
 })

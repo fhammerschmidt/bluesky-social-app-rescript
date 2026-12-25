@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 
@@ -15,17 +15,17 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
   let {gtPhone} = RescriptUi.useBreakpoints()
   let appviewClient = ListQueryContext.useAppviewClient()
   let pdsClient = ListQueryContext.usePdsClient()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let record = Pack.record(view)
-  let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
-  let (isFollowingAll, setIsFollowingAll) = Bindings.ReactState.useBoolState(false)
+  let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
+  let (isFollowingAll, setIsFollowingAll) = ReactState.useBoolState(false)
   let seenRecommendationRef = React.useRef(None)
   let visibilityRef = React.useRef(Nullable.null)
   let recommendationKey =
     recId->Nullable.fromOption->Nullable.toOption->Option.getOr("legacy") ++ ":" ++ Pack.uri(view)
   let onVisible = React.useCallback5(() => {
     if (
-      Bindings.JsValue.isTruthy(recId) &&
+      JsValue.isTruthy(recId) &&
       !(
         seenRecommendationRef.current->Option.mapOr(
           false,
@@ -37,10 +37,10 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
       ax->PostUi.metric(
         "starterPack:suggestion:seen",
         dict{
-          "logContext": Bindings.JsValue.toUnknown("Onboarding"),
-          "starterPack": Bindings.JsValue.toUnknown(Pack.uri(view)),
-          "recId": Bindings.JsValue.toUnknown(recId),
-          "position": Bindings.JsValue.toUnknown(position),
+          "logContext": JsValue.toUnknown("Onboarding"),
+          "starterPack": JsValue.toUnknown(Pack.uri(view)),
+          "recId": JsValue.toUnknown(recId),
+          "position": JsValue.toUnknown(position),
         },
       )
     }
@@ -50,7 +50,7 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
   let onFollowAll = () =>
     StarterPackHeaderUi.followStarterPackMembers(
       () => {
-        if Bindings.JsValue.isTruthy(Pack.list(view)) {
+        if JsValue.isTruthy(Pack.list(view)) {
           setIsProcessing(true)
           true
         } else {
@@ -73,11 +73,11 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
             ->Option.mapOr(false, account => Profile.did(profile) == account.did)
           ) &&
           !BlockedAndMuted.isBlockedOrBlocking(profile) &&
-          !Bindings.JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
+          !JsValue.isTruthy(BlockedAndMuted.isMuted(profile)) &&
           !(
             Profile.viewer(profile)
             ->Nullable.toOption
-            ->Option.mapOr(false, viewer => Bindings.JsValue.isTruthy(viewer.following))
+            ->Option.mapOr(false, viewer => JsValue.isTruthy(viewer.following))
           )
         })
         ->Array.map(item => Profile.did(Profile.listItemSubjectProfile(item))),
@@ -126,11 +126,11 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
         ax->PostUi.metric(
           "starterPack:followAll",
           dict{
-            "logContext": Bindings.JsValue.toUnknown("Onboarding"),
-            "starterPack": Bindings.JsValue.toUnknown(Pack.uri(view)),
-            "count": Bindings.JsValue.toUnknown(Array.length(dids)),
-            "recId": Bindings.JsValue.toUnknown(recId),
-            "position": Bindings.JsValue.toUnknown(position),
+            "logContext": JsValue.toUnknown("Onboarding"),
+            "starterPack": JsValue.toUnknown(Pack.uri(view)),
+            "count": JsValue.toUnknown(Array.length(dids)),
+            "recId": JsValue.toUnknown(recId),
+            "position": JsValue.toUnknown(position),
           },
         )
       },
@@ -144,7 +144,7 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
       ->Option.mapOr([], items =>
         items->Array.slice(~start=0, ~end=profileCount)->Array.map(item => item.subject)
       )
-    <Bindings.NativeView.VisibilityLayout
+    <NativeView.VisibilityLayout
       ref=visibilityRef
       onLayout
       style={Style.Array([
@@ -164,7 +164,7 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
         ->Nullable.toOption
         ->Option.mapOr(Nullable.undefined, list => list.listItemCount)}
       />
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           RescriptUi.flexRow,
@@ -173,14 +173,14 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
           RescriptUi.web(
             Style.Object(
               dict{
-                "position": Bindings.JsValue.toUnknown("static"),
-                "zIndex": Bindings.JsValue.toUnknown("unset"),
+                "position": JsValue.toUnknown("static"),
+                "zIndex": JsValue.toUnknown("unset"),
               },
             ),
           ),
         ])}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+        <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
           <RescriptUi.Text
             emoji=true
             style={Style.Array([
@@ -204,10 +204,10 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
             {switch record.description {
             | Nullable.Value(text) => React.string(text)
             | Nullable.Null => React.null
-            | Nullable.Undefined => Bindings.ReactElements.undefined
+            | Nullable.Undefined => ReactElements.undefined
             }}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <FindContactsSettingsUi.Button
           label={l(Lingui.msgTag`Follow all`)}
           disabled={isProcessing || isFollowingAll}
@@ -223,10 +223,10 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
             ? <BadgeUi.SizedButtonIcon icon={SvgIconCheck.\"Check_Stroke2_Corner0_Rounded"} />
             : isProcessing
             ? <BadgeUi.SizedButtonIcon icon=loaderIcon />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </FindContactsSettingsUi.Button>
-      </Bindings.NativeView>
-    </Bindings.NativeView.VisibilityLayout>
+      </NativeView>
+    </NativeView.VisibilityLayout>
   | _ => React.null
   }
 })

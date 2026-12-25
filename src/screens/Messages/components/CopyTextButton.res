@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Animation = Bindings.Reanimated
+module View = NativeView
+module Animation = Reanimated
 module JsValue = Bindings.JsValue
 module TextButton = InviteTextButtonUi
 module Lingui = Bindings.Lingui
@@ -19,11 +19,11 @@ let \"CopyTextButton" = raw => {
   let isReducedMotionEnabled = Animation.useReducedMotion()
   React.useEffect2(() => {
     if hasBeenCopied {
-      let timeout = Bindings.Timer.setTimeout(
+      let timeout = Timer.setTimeout(
         () => setHasBeenCopied(BadgeUi.Value(false)),
         isReducedMotionEnabled ? 2000. : 100.,
       )
-      Some(() => Bindings.Timer.clearTimeout(timeout))
+      Some(() => Timer.clearTimeout(timeout))
     } else {
       None
     }

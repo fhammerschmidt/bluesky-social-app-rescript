@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module Menu = LanguagePickerUi.Menu
 type filter = [#all | #pending | #resolved | #unread]
 type tab = [#reports | #account]
@@ -23,10 +22,10 @@ let \"FilterMenu" = React.component(({tab, filter, setFilter}: props) => {
     >
       {({props}) =>
         React.jsxs(
-          Bindings.NativePressable.raw,
+          NativePressable.raw,
           dict{
             ...props,
-            "style": Bindings.JsValue.toUnknown(
+            "style": JsValue.toUnknown(
               Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.alignCenter,
@@ -34,7 +33,7 @@ let \"FilterMenu" = React.component(({tab, filter, setFilter}: props) => {
                 RescriptUi.gapXs,
               ]),
             ),
-            "children": Bindings.JsValue.toUnknown(
+            "children": JsValue.toUnknown(
               React.array([
                 <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontMedium])}>
                   {React.string(currentLabel)}
@@ -42,8 +41,8 @@ let \"FilterMenu" = React.component(({tab, filter, setFilter}: props) => {
                 React.jsx(
                   SvgIconChevron.\"ChevronBottom_Stroke2_Corner0_Rounded",
                   dict{
-                    "size": Bindings.JsValue.toUnknown("xs"),
-                    "style": Bindings.JsValue.toUnknown([t.atoms.text]),
+                    "size": JsValue.toUnknown("xs"),
+                    "style": JsValue.toUnknown([t.atoms.text]),
                   },
                 ),
               ]),
@@ -64,8 +63,8 @@ let \"FilterMenu" = React.component(({tab, filter, setFilter}: props) => {
                 ax,
                 "moderation:inbox:filter",
                 dict{
-                  "tab": Bindings.JsValue.toUnknown(tab),
-                  "filter": Bindings.JsValue.toUnknown(value),
+                  "tab": JsValue.toUnknown(tab),
+                  "filter": JsValue.toUnknown(value),
                 },
               )
               setFilter(value)

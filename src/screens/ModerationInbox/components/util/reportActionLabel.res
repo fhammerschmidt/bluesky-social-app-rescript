@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 type props = {status: string, lastActionTaken?: string, resolutionOutcome?: string}
 
 let getReportActionLabel = ({status, ?lastActionTaken, ?resolutionOutcome}: props) =>
@@ -6,7 +5,7 @@ let getReportActionLabel = ({status, ?lastActionTaken, ?resolutionOutcome}: prop
     Some(Lingui.msgTag`Reviewed, no action taken`)
   } else {
     switch lastActionTaken {
-    | Some(action) if Bindings.JsValue.isTruthy(action) =>
+    | Some(action) if JsValue.isTruthy(action) =>
       Some(
         switch action {
         | "contentRemoved" => Lingui.msgTag`Content removed`

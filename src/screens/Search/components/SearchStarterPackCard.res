@@ -1,11 +1,11 @@
 module U = SearchStarterPackUi
 module Shared = StarterPackCardUi
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Profile = ProfileModeration
+module View = NativeView
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 
 type stackProps = {profiles: array<Profile.view>, numPending: float, total: Nullable.t<float>}
@@ -20,14 +20,11 @@ let \"AvatarStack" = React.component((props: stackProps) => {
   let computedTotal = total->Nullable.toOption->Option.getOr(numPending) -. numPending
   let circlesCount = numPending +. 1.
   let widthPerc = 100. /. circlesCount
-  let (size, setSize) = Bindings.ReactState.useNullFloatState(Null.null)
+  let (size, setSize) = ReactState.useNullFloatState(Null.null)
   let items = switch moderationOpts {
   | Nullable.Value(opts) if !(V.isTruthy(numPending) && profiles->Array.length === 0) =>
     profiles->Array.map(profile => Profile({profile, moderation: Profile.moderate(profile, opts)}))
-  | _ =>
-    Bindings.JsArray.fromLength({length: numPending})->Array.mapWithIndex((_, index) => Pending(
-      index,
-    ))
+  | _ => JsArray.fromLength({length: numPending})->Array.mapWithIndex((_, index) => Pending(index))
   }
   <View
     style={Style.Array([

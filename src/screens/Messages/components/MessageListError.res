@@ -1,8 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module View = NativeView
 module Status = DmStatusUi
 type props = {item: Status.errorItem}
 type message = {description: string, help: string, cta: string}
@@ -36,7 +34,7 @@ let \"MessageListError" = (props: props) => {
         Ui.alignCenter,
         Ui.justifyCenter,
         Ui.gapSm,
-        Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.0)}),
+        Style.Object(dict{"maxWidth": JsValue.toUnknown(400.0)}),
       ])}
     >
       {React.jsx(

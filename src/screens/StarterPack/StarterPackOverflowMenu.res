@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 module Pack = RescriptAtproto.StarterPackView
@@ -20,7 +20,7 @@ let make = (
   let deleteDialogControl = BadgeUi.useDialogControl()
   let convertToListDialogControl = BadgeUi.useDialogControl()
   let optOutDialogControl = BadgeUi.useDialogControl()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let {
     mutate: deleteStarterPack,
     isPending: isDeletePending,
@@ -29,13 +29,13 @@ let make = (
     onSuccess: () => {
       PostUi.metric(ax, "starterPack:delete", dict{})
       BadgeUi.closeThen(deleteDialogControl, () => {
-        if Bindings.ReactNavigation.canGoBack(navigation) {
-          Bindings.ReactNavigation.popToTop(navigation)
+        if ReactNavigation.canGoBack(navigation) {
+          ReactNavigation.popToTop(navigation)
         } else {
-          Bindings.ReactNavigation.dispatch(
+          ReactNavigation.dispatch(
             navigation,
             ProfileHeaderShellUi.getHomeNavigationAction(
-              Bindings.ReactNavigation.getState(navigation),
+              ReactNavigation.getState(navigation),
               #navigate,
             ),
           )
@@ -46,7 +46,7 @@ let make = (
       StarterPackScreenUi.logError("Failed to delete Starter Pack", {safeMessage: error}),
   })
   let isOwn =
-    Some(Bindings.ProfileModeration.did(Pack.creator(starterPack))) ==
+    Some(ProfileModeration.did(Pack.creator(starterPack))) ==
       currentAccount->Nullable.toOption->Option.map(account => account.did)
   let referenceListOptOut = switch Pack.listView(starterPack) {
   | Nullable.Value(list) =>
@@ -56,7 +56,7 @@ let make = (
     }
   | _ => Nullable.undefined
   }
-  let optedOut = Bindings.JsValue.isTruthy(referenceListOptOut)
+  let optedOut = JsValue.isTruthy(referenceListOptOut)
   let {
     mutate: setReferenceListOptOut,
     isPending: isOptOutPending,
@@ -85,7 +85,7 @@ let make = (
       PostUi.metric(ax, "starterPack:delete", dict{})
     | _ => MenuUi.logMessage("Unable to delete starterpack because list is missing")
     }
-  let hasList = Bindings.JsValue.isTruthy(Pack.list(starterPack))
+  let hasList = JsValue.isTruthy(Pack.list(starterPack))
   let web = StarterPackLandingUi.isWeb
   <>
     <ProfileListMenuUi.MenuRoot>
@@ -95,14 +95,14 @@ let make = (
             Ui.rawButton,
             dict{
               ...props,
-              "testID": Bindings.JsValue.toUnknown("headerDropdownBtn"),
-              "label": Bindings.JsValue.toUnknown(l(Lingui.msgTag`Open Starter Pack menu`)),
-              "hitSlop": Bindings.JsValue.toUnknown(Ui.hitSlop20),
-              "variant": Bindings.JsValue.toUnknown("solid"),
-              "color": Bindings.JsValue.toUnknown("secondary"),
-              "size": Bindings.JsValue.toUnknown("small"),
-              "shape": Bindings.JsValue.toUnknown("round"),
-              "children": Bindings.JsValue.toUnknown(
+              "testID": JsValue.toUnknown("headerDropdownBtn"),
+              "label": JsValue.toUnknown(l(Lingui.msgTag`Open Starter Pack menu`)),
+              "hitSlop": JsValue.toUnknown(Ui.hitSlop20),
+              "variant": JsValue.toUnknown("solid"),
+              "color": JsValue.toUnknown("secondary"),
+              "size": JsValue.toUnknown("small"),
+              "shape": JsValue.toUnknown("round"),
+              "children": JsValue.toUnknown(
                 <ProfileEditFormUi.ButtonIcon
                   icon=SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded"
                 />,
@@ -110,14 +110,14 @@ let make = (
             },
           )}
       </ConvoUi.Trigger>
-      <MenuUi.MenuOuter style={Style.Object(dict{"minWidth": Bindings.JsValue.toUnknown(170)})}>
+      <MenuUi.MenuOuter style={Style.Object(dict{"minWidth": JsValue.toUnknown(170)})}>
         {isOwn
           ? <>
               <ConvoUi.Item
                 label={l(Lingui.msgTag`Edit Starter Pack`)}
                 testID="editStarterPackLinkBtn"
                 onPress={() =>
-                  Bindings.ReactNavigation.navigateWithParams(
+                  ReactNavigation.navigateWithParams(
                     navigation,
                     "StarterPackEdit",
                     {"rkey": routeParams.rkey},
@@ -209,11 +209,11 @@ let make = (
         showSuccessToast=true
         subject={dict{
           ...Bindings.JsObject.omitOwnEnumerable(starterPack, []),
-          "$type": Bindings.JsValue.toUnknown("app.bsky.graph.defs#starterPackView"),
+          "$type": JsValue.toUnknown("app.bsky.graph.defs#starterPackView"),
         }}
       />
     | Null => React.null
-    | Undefined => Bindings.ReactElements.undefined
+    | Undefined => ReactElements.undefined
     }}
     <DraftUi.Prompt.Outer control=deleteDialogControl>
       <DraftUi.Prompt.Title>
@@ -223,8 +223,8 @@ let make = (
         {Lingui.trans(Lingui.msgTag`Are you sure you want to delete this Starter Pack?`)}
       </DraftUi.Prompt.Description>
       {switch deleteError {
-      | Nullable.Value(error) if Bindings.JsValue.isTruthy(error) =>
-        <Bindings.NativeView
+      | Nullable.Value(error) if JsValue.isTruthy(error) =>
+        <NativeView
           style={Style.Array([
             Ui.flexRow,
             Ui.gapSm,
@@ -236,25 +236,25 @@ let make = (
             Style.Object(t.atoms.bg_contrast_25),
           ])}
         >
-          <Bindings.NativeView style={Style.Array([Ui.flex1, Ui.gap2xs])}>
+          <NativeView style={Style.Array([Ui.flex1, Ui.gap2xs])}>
             <Ui.Text style={Style.Array([Ui.fontSemiBold])}>
               {Lingui.trans(Lingui.msgTag`Unable to delete`)}
             </Ui.Text>
             <Ui.Text style={Style.Array([Ui.leadingSnug])}>
               {React.string(ProfileListScreenUi.cleanError(error))}
             </Ui.Text>
-          </Bindings.NativeView>
+          </NativeView>
           {React.jsx(
             SvgIconCircleInfo.\"CircleInfo_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("sm"),
-              "fill": Bindings.JsValue.toUnknown(Ui.negative400(t.palette)),
+              "size": JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(Ui.negative400(t.palette)),
             },
           )}
-        </Bindings.NativeView>
+        </NativeView>
       | Null => React.null
-      | Undefined => Bindings.ReactElements.undefined
-      | Nullable.Value(error) => Bindings.ReactElements.FalsyChild.make(error)
+      | Undefined => ReactElements.undefined
+      | Nullable.Value(error) => ReactElements.FalsyChild.make(error)
       }}
       <DraftUi.Prompt.Actions>
         <MenuUi.Button
@@ -267,7 +267,7 @@ let make = (
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Delete`)}</BadgeUi.ButtonText>
           {isDeletePending
             ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </MenuUi.Button>
         <ConversationSettingsUi.PromptCancel />
       </DraftUi.Prompt.Actions>
@@ -309,7 +309,7 @@ let make = (
               </BadgeUi.ButtonText>
               {isOptOutPending
                 ? <ProfileEditFormUi.ButtonIcon icon=ProfileEditFormUi.loaderIcon />
-                : Bindings.ReactElements.falseNode}
+                : ReactElements.falseNode}
             </MenuUi.Button>
             <ConversationSettingsUi.PromptCancel />
           </DraftUi.Prompt.Actions>

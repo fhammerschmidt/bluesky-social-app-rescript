@@ -1,9 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Status = DmStatusUi
-module Lingui = Bindings.Lingui
 module ButtonText = BadgeUi.ButtonText
 module Actions = DmMessageActionUi
 
@@ -135,7 +133,7 @@ let \"ChatDisabled" = (props: props) => {
         Ui.justifyCenter,
         Status.pLg,
         Style.Object(t.atoms->Status.bgContrast50),
-        pill ? Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(40.0)}) : Style.False,
+        pill ? Style.Object(dict{"borderRadius": JsValue.toUnknown(40.0)}) : Style.False,
       ])}
     >
       {React.jsx(

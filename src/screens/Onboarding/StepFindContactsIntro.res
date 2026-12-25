@@ -1,8 +1,7 @@
 module U = OnboardingContactsUi
 module Ui = RescriptUi
-module View = Bindings.NativeView
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module View = NativeView
+module Style = NativeStyle
 module Button = U.Button
 module ButtonText = U.ButtonText
 
@@ -13,9 +12,9 @@ let \"StepFindContactsIntro" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let {dispatch} = State.useOnboardingInternalState()
   Once.useCallOnce(Some(() => PostUi.metric(ax, "onboarding:contacts:presented", dict{})))(None)
-  let {data, isSuccess} = Bindings.ReactQuery.useQuery({
+  let {data, isSuccess} = ReactQuery.useQuery({
     queryKey: ["contacts-available"],
-    queryFn: async () => await Bindings.ExpoContacts.isAvailableAsync(),
+    queryFn: async () => await ExpoContacts.isAvailableAsync(),
   })
   let isAvailable = data->Option.getOr(false)
   <View style={Style.Array([Ui.wFull, Ui.gapSm])}>

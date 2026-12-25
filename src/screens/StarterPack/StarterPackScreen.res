@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
 module Pack = RescriptAtproto.StarterPackView
@@ -9,16 +9,16 @@ module InvalidStarterPack = {
   let make = (~rkey) => {
     let l = Lingui.useLingui().translate
     let t = Ui.useTheme()
-    let navigation = Bindings.ReactNavigation.useNavigation()
+    let navigation = ReactNavigation.useNavigation()
     let {gtMobile} = Ui.useBreakpoints()
-    let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
+    let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
     let goBack = () =>
-      if Bindings.ReactNavigation.canGoBack(navigation) {
-        Bindings.ReactNavigation.goBack(navigation)
+      if ReactNavigation.canGoBack(navigation) {
+        ReactNavigation.goBack(navigation)
       } else {
-        Bindings.ReactNavigation.dispatch(
+        ReactNavigation.dispatch(
           navigation,
-          ScreenUi.getHomeNavigationAction(Bindings.ReactNavigation.getState(navigation), #replace),
+          ScreenUi.getHomeNavigationAction(ReactNavigation.getState(navigation), #replace),
         )
       }
     let {mutate: deleteStarterPack} = StarterPackQueries.useDeleteStarterPackMutation({
@@ -38,15 +38,15 @@ module InvalidStarterPack = {
     let buttonStyle = Style.Array([
       Ui.roundedSm,
       Ui.overflowHidden,
-      Style.Object(dict{"paddingVertical": Bindings.JsValue.toUnknown(10)}),
+      Style.Object(dict{"paddingVertical": JsValue.toUnknown(10)}),
     ])
     let width = value =>
       gtMobile
-        ? Style.Object(dict{"width": Bindings.JsValue.toUnknown(value)})
+        ? Style.Object(dict{"width": JsValue.toUnknown(value)})
         : Style.Array([Ui.wFull, Ui.pxLg])
     <ProfileListScreenUi.Content centerContent=true>
-      <Bindings.NativeView style={Style.Array([Ui.py4xl, Ui.pxXl, Ui.alignCenter, Ui.gap5xl])}>
-        <Bindings.NativeView style={Style.Array([Ui.wFull, Ui.alignCenter, Ui.gapLg])}>
+      <NativeView style={Style.Array([Ui.py4xl, Ui.pxXl, Ui.alignCenter, Ui.gap5xl])}>
+        <NativeView style={Style.Array([Ui.wFull, Ui.alignCenter, Ui.gapLg])}>
           <Ui.Text style={Style.Array([Ui.fontSemiBold, Ui.text3xl])}>
             {Lingui.trans(Lingui.msgTag`Starter Pack is invalid`)}
           </Ui.Text>
@@ -55,7 +55,7 @@ module InvalidStarterPack = {
               Ui.textMd,
               Ui.textCenter,
               Style.Object(t.atoms.text_contrast_high),
-              Style.Object(dict{"lineHeight": Bindings.JsValue.toUnknown(1.4)}),
+              Style.Object(dict{"lineHeight": JsValue.toUnknown(1.4)}),
               width(450.),
             ])}
           >
@@ -63,8 +63,8 @@ module InvalidStarterPack = {
               Lingui.msgTag`The Starter Pack that you are trying to view is invalid. You may delete this Starter Pack instead.`,
             )}
           </Ui.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={Style.Array([Ui.gapMd, width(350.)])}>
+        </NativeView>
+        <NativeView style={Style.Array([Ui.gapMd, width(350.)])}>
           <ScreenUi.Button
             variant=#solid
             color=#primary
@@ -78,9 +78,7 @@ module InvalidStarterPack = {
             }}
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Delete`)}</BadgeUi.ButtonText>
-            {isProcessing
-              ? <ScreenUi.Loader size=#xs color="white" />
-              : Bindings.ReactElements.falseNode}
+            {isProcessing ? <ScreenUi.Loader size=#xs color="white" /> : ReactElements.falseNode}
           </ScreenUi.Button>
           <ScreenUi.Button
             variant=#solid
@@ -93,8 +91,8 @@ module InvalidStarterPack = {
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Go Back`)}</BadgeUi.ButtonText>
           </ScreenUi.Button>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     </ProfileListScreenUi.Content>
   }
 }
@@ -106,12 +104,12 @@ module Loaded = {
     ~routeParams: ScreenUi.params,
     ~moderationOpts,
   ) => {
-    let showPeopleTab = Bindings.JsValue.isTruthy(Pack.list(starterPack))
+    let showPeopleTab = JsValue.isTruthy(Pack.list(starterPack))
     let showFeedsTab =
       Pack.feeds(starterPack)
       ->Nullable.toOption
       ->Option.mapOr(false, feeds => Array.length(feeds) > 0)
-    let showPostsTab = Bindings.JsValue.isTruthy(Pack.list(starterPack))
+    let showPostsTab = JsValue.isTruthy(Pack.list(starterPack))
     let l = Lingui.useLingui().translate
     let ax = PostUi.useAnalytics()
     let tabs = [
@@ -122,34 +120,31 @@ module Loaded = {
     let qrCodeDialogControl = BadgeUi.useDialogControl()
     let shareDialogControl = BadgeUi.useDialogControl()
     let shortenLink = ScreenUi.useShortenLink()
-    let (link, setLink) = Bindings.ReactState.useEmptyStringState()
-    let (imageLoaded, setImageLoaded) = Bindings.ReactState.useBoolState(false)
+    let (link, setLink) = ReactState.useEmptyStringState()
+    let (imageLoaded, setImageLoaded) = ReactState.useBoolState(false)
     React.useEffect2(() => {
       PostUi.metric(
         ax,
         "starterPack:opened",
-        dict{"starterPack": Bindings.JsValue.toUnknown(Pack.uri(starterPack))},
+        dict{"starterPack": JsValue.toUnknown(Pack.uri(starterPack))},
       )
       None
     }, (ax, Pack.uri(starterPack)))
     let onOpenShareDialog = React.useCallback3(() => {
       let rkey = Pack.uri(starterPack)->RescriptAtproto.AtUri.make->RescriptAtproto.AtUri.rkey
       shortenLink(
-        ScreenUi.makeStarterPackLink(
-          Bindings.ProfileModeration.did(Pack.creator(starterPack)),
-          rkey,
-        ),
+        ScreenUi.makeStarterPackLink(ProfileModeration.did(Pack.creator(starterPack)), rkey),
       )
-      ->Bindings.JsPromise.thenDo(res => setLink(Some(res.url)))
+      ->JsPromise.thenDo(res => setLink(Some(res.url)))
       ->ignore
-      Bindings.ExpoImage.prefetchOne(StarterPackCardUi.getStarterPackOgCard(starterPack))
-      ->Bindings.JsPromise.thenDo(_ => setImageLoaded(true))
-      ->Bindings.JsPromise.catchRaw(_ => setImageLoaded(true))
+      ExpoImage.prefetchOne(StarterPackCardUi.getStarterPackOgCard(starterPack))
+      ->JsPromise.thenDo(_ => setImageLoaded(true))
+      ->JsPromise.catchRaw(_ => setImageLoaded(true))
       ->ignore
       BadgeUi.openDialog(shareDialogControl)
     }, (shareDialogControl, shortenLink, starterPack))
     React.useEffect3(() => {
-      if Bindings.JsValue.isTruthy(routeParams.isNew) {
+      if JsValue.isTruthy(routeParams.isNew) {
         onOpenShareDialog()
       }
       None
@@ -220,21 +215,19 @@ module Inner = {
       isError: isErrorStarterPack,
     } = StarterPackQueries.useStarterPackQuery({uri: None, did, rkey: Some(rkey)})
     let isOwn = pack =>
-      Pack.optionalCreator(pack)->Nullable.toOption->Option.map(Bindings.ProfileModeration.did) ==
-        currentDid
+      Pack.optionalCreator(pack)->Nullable.toOption->Option.map(ProfileModeration.did) == currentDid
     let isValid = switch starterPack {
     | Nullable.Value(pack) =>
-      (Bindings.JsValue.isTruthy(Pack.list(pack)) || isOwn(pack)) &&
+      (JsValue.isTruthy(Pack.list(pack)) || isOwn(pack)) &&
       ScreenUi.isTrustedView(pack) &&
       LexiconBindings.matches(LexiconBindings.starterPack, Pack.record(pack))
     | _ => false
     }
     switch (did, starterPack, moderationOpts) {
-    | (Some(did), Nullable.Value(pack), Nullable.Value(opts))
-      if Bindings.JsValue.isTruthy(did) && isValid =>
+    | (Some(did), Nullable.Value(pack), Nullable.Value(opts)) if JsValue.isTruthy(did) && isValid =>
       if (
-        !Bindings.JsValue.isTruthy(Pack.list(pack)) &&
-        Some(Bindings.ProfileModeration.did(Pack.creator(pack))) == currentDid
+        !JsValue.isTruthy(Pack.list(pack)) &&
+        Some(ProfileModeration.did(Pack.creator(pack))) == currentDid
       ) {
         <InvalidStarterPack rkey />
       } else {
@@ -242,9 +235,7 @@ module Inner = {
       }
     | _ =>
       <Lists.Placeholder
-        isLoading={isLoadingDid ||
-        isLoadingStarterPack ||
-        !Bindings.JsValue.isTruthy(moderationOpts)}
+        isLoading={isLoadingDid || isLoadingStarterPack || !JsValue.isTruthy(moderationOpts)}
         isError={isErrorDid || isErrorStarterPack || !isValid}
         errorMessage={Nullable.make(l(Lingui.msgTag`That Starter Pack could not be found.`))}
         emptyMessage={Nullable.make(l(Lingui.msgTag`That Starter Pack could not be found.`))}

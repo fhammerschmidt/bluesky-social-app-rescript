@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type verificationPrefs = {hideBadges: bool}
 type preferences = {verificationPrefs: verificationPrefs}
@@ -93,7 +92,7 @@ let \"Screen" = React.component((_props: screenProps) => {
                     PostUi.metric(
                       ax,
                       "verification:learn-more",
-                      dict{"location": Bindings.JsValue.toUnknown("verificationSettings")},
+                      dict{"location": JsValue.toUnknown("verificationSettings")},
                     )}
                 >
                   {React.null}
@@ -103,14 +102,13 @@ let \"Screen" = React.component((_props: screenProps) => {
           </Tip>
         </SettingsList.ItemComponent>
         {switch preferences {
-        | Nullable.Value(preferences) if Bindings.JsValue.isTruthy(preferences) =>
-          <Inner preferences />
+        | Nullable.Value(preferences) if JsValue.isTruthy(preferences) => <Inner preferences />
         | _ =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([gutters, RescriptUi.justifyCenter, RescriptUi.alignCenter])}
           >
             <SettingsActivityUi.Loader size=#xl />
-          </Bindings.NativeView>
+          </NativeView>
         }}
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>

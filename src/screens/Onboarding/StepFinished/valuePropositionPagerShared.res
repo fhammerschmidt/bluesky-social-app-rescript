@@ -1,7 +1,7 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
 module Lingui = Bindings.Lingui
 
 type props = {step: int, setStep: int => unit, avatarUri?: string}
@@ -42,7 +42,7 @@ let useValuePropText = step => {
 
 @get external bgContrast50: Ui.themeAtoms => Ui.colorAtom = "bg_contrast_50"
 @get external themeName: Ui.theme => [#light | #dim | #dark] = "name"
-type asset = Bindings.ExpoImage.asset
+type asset = ExpoImage.asset
 @module("./images") external prop1: dict<asset> = "PROP_1"
 @module("./images") external prop2: dict<asset> = "PROP_2"
 @module("./images") external prop3: dict<asset> = "PROP_3"

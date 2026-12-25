@@ -1,6 +1,6 @@
 module Client = RescriptAtproto.Client
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Graph = RescriptAtproto.Graph
 
 @module("#/state/preferences/used-starter-packs")
@@ -14,7 +14,7 @@ external useProgressGuideControls: unit => progressControls = "useProgressGuideC
 @module("#/logger") @scope("logger") external logInfo: string => unit = "info"
 
 @module("#/logger") @scope("logger")
-external logRawError: Bindings.JsPromise.reason => unit = "error"
+external logRawError: JsPromise.reason => unit = "error"
 
 @module("#/lib/constants") external bskyAppAccountDid: string = "BSKY_APP_ACCOUNT_DID"
 @module("#/lib/constants") external discoverSavedFeed: dict<unknown> = "DISCOVER_SAVED_FEED"
@@ -28,7 +28,7 @@ module SavedFeedRecord: {
   external asWrite: dict<unknown> => RescriptAtproto.SavedFeed.write = "%identity"
 
   let withId = base =>
-    asWrite(dict{...base, "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.nextString())})
+    asWrite(dict{...base, "id": JsValue.toUnknown(RescriptAtproto.Tid.nextString())})
 }
 
 type pack = Pack.t<Profile.view>
@@ -44,15 +44,15 @@ type finishOperations<'saved, 'invalidated> = {
   hasActivePack: unit => bool,
   readPack: unit => promise<StarterPackQueryContext.getPackResult>,
   unpack: StarterPackQueryContext.getPackResult => pack,
-  onPackError: Bindings.JsPromise.reason => unit,
+  onPackError: JsPromise.reason => unit,
   selectList: option<pack> => option<Pack.list>,
   readMembers: Pack.list => promise<array<Graph.listItemView>>,
-  onMembersError: Bindings.JsPromise.reason => unit,
+  onMembersError: JsPromise.reason => unit,
   prepare: (option<pack>, option<array<Graph.listItemView>>) => setup,
   save: setup => promise<'saved>,
-  onSaveError: Bindings.JsPromise.reason => unit,
+  onSaveError: JsPromise.reason => unit,
   invalidate: unit => promise<'invalidated>,
-  onInvalidateError: Bindings.JsPromise.reason => unit,
+  onInvalidateError: JsPromise.reason => unit,
   complete: (option<pack>, option<array<Graph.listItemView>>) => unit,
 }
 
@@ -61,18 +61,14 @@ external finishOnboarding: finishOperations<'saved, 'invalidated> => promise<uni
   "finishOnboarding"
 
 let saveInterestsAndFeeds = async (pdsClient, selectedInterests, starterPack) => {
-  let _ = await Client.call(
-    pdsClient,
-    Bindings.BskyPreferences.setInterestsPref,
-    {tags: selectedInterests},
-  )
+  let _ = await Client.call(pdsClient, BskyPreferences.setInterestsPref, {tags: selectedInterests})
   let feedsToSave = [
     SavedFeedRecord.withId(discoverSavedFeed),
     SavedFeedRecord.withId(timelineSavedFeed),
     SavedFeedRecord.withId(videoSavedFeed),
   ]
   switch starterPack {
-  | Some(pack) if Bindings.JsValue.isTruthy(pack) =>
+  | Some(pack) if JsValue.isTruthy(pack) =>
     switch Pack.feeds(pack) {
     | Nullable.Value(feeds) if Array.length(feeds) > 0 =>
       feedsToSave->Array.pushMany(
@@ -87,37 +83,37 @@ let saveInterestsAndFeeds = async (pdsClient, selectedInterests, starterPack) =>
     }
   | _ => ()
   }
-  let _ = await Client.call(pdsClient, Bindings.BskyPreferences.overwriteSavedFeeds, feedsToSave)
+  let _ = await Client.call(pdsClient, BskyPreferences.overwriteSavedFeeds, feedsToSave)
 }
 
 let saveProfile = async (pdsClient, ax, profileStepResults: State.profileResults, starterPack) => {
   let imageUri = profileStepResults.imageUri
   let imageMime = profileStepResults.imageMime
   let blobPromise = switch (imageUri, imageMime) {
-  | (Some(uri), Some(mime)) if Bindings.JsValue.isTruthy(uri) && Bindings.JsValue.isTruthy(mime) =>
+  | (Some(uri), Some(mime)) if JsValue.isTruthy(uri) && JsValue.isTruthy(mime) =>
     Some(ContactImportUi.uploadBlob(pdsClient, uri, mime))
   | _ => None
   }
-  let _ = await Client.call(pdsClient, Bindings.BskyProfile.upsertProfile, async existing => {
-    let next: Bindings.BskyProfile.record = switch existing {
+  let _ = await Client.call(pdsClient, BskyProfile.upsertProfile, async existing => {
+    let next: BskyProfile.record = switch existing {
     | Nullable.Value(existing) => existing
     | _ => {}
     }
     switch blobPromise {
     | Some(pending) =>
       let res = await pending
-      if Bindings.JsValue.isTruthy(res.blob) {
-        Bindings.BskyProfile.setAvatar(next, ContactImportUi.requiredBlob(res))
+      if JsValue.isTruthy(res.blob) {
+        BskyProfile.setAvatar(next, ContactImportUi.requiredBlob(res))
       }
     | None => ()
     }
     switch starterPack {
-    | Some(pack) if Bindings.JsValue.isTruthy(pack) =>
-      Bindings.BskyProfile.setJoinedViaStarterPack(next, {uri: Pack.uri(pack), cid: Pack.cid(pack)})
+    | Some(pack) if JsValue.isTruthy(pack) =>
+      BskyProfile.setJoinedViaStarterPack(next, {uri: Pack.uri(pack), cid: Pack.cid(pack)})
     | _ => ()
     }
     next.displayName = Some("")
-    if !Bindings.JsValue.isTruthy(next.createdAt) {
+    if !JsValue.isTruthy(next.createdAt) {
       next.createdAt = Some(RescriptAtproto.Syntax.toDatetimeString(Date.make()))
     }
     next
@@ -125,10 +121,10 @@ let saveProfile = async (pdsClient, ax, profileStepResults: State.profileResults
   ax->PostUi.metric(
     "onboarding:finished:avatarResult",
     dict{
-      "avatarResult": Bindings.JsValue.toUnknown(
+      "avatarResult": JsValue.toUnknown(
         profileStepResults.isCreatedAvatar
           ? "created"
-          : Bindings.JsValue.isTruthy(profileStepResults.image)
+          : JsValue.isTruthy(profileStepResults.image)
           ? "uploaded"
           : "default",
       ),
@@ -142,8 +138,8 @@ let \"StepFinished" = React.component((_props: props) => {
   let {state, dispatch} = State.useOnboardingInternalState()
   let ax = PostUi.useAnalytics()
   let onboardDispatch = OnboardingLayoutUi.useOnboardingDispatch()
-  let (saving, setSaving) = Bindings.ReactState.useBoolState(false)
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let (saving, setSaving) = ReactState.useBoolState(false)
+  let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
   let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
@@ -152,14 +148,14 @@ let \"StepFinished" = React.component((_props: props) => {
   let setHasCheckedForStarterPack = useSetHasCheckedForStarterPack()
   let {startProgressGuide} = useProgressGuideControls()
 
-  let finish = Bindings.ReactState.useCallback12(() =>
+  let finish = ReactState.useCallback12(() =>
     finishOnboarding({
       begin: () => setSaving(true),
       hasActivePack: () =>
         activeStarterPack
         ->Nullable.fromOption
         ->Nullable.toOption
-        ->Option.mapOr(false, pack => Bindings.JsValue.isTruthy(pack.uri)),
+        ->Option.mapOr(false, pack => JsValue.isTruthy(pack.uri)),
       readPack: () =>
         Client.call(
           appviewClient,
@@ -195,7 +191,7 @@ let \"StepFinished" = React.component((_props: props) => {
         )
         let starterPackRef =
           starterPack
-          ->Option.filter(Bindings.JsValue.isTruthy)
+          ->Option.filter(JsValue.isTruthy)
           ->Option.map(pack => {OnboardingFollow.uri: Pack.uri(pack), cid: Pack.cid(pack)})
         {starterPack, followDids, starterPackRef}
       },
@@ -216,11 +212,8 @@ let \"StepFinished" = React.component((_props: props) => {
       },
       invalidate: () =>
         Promise.all2((
-          Bindings.ReactQuery.invalidateQueries(
-            queryClient,
-            {queryKey: InterestsSettingsUi.preferencesKey},
-          ),
-          Bindings.ReactQuery.invalidateQueries(
+          ReactQuery.invalidateQueries(queryClient, {queryKey: InterestsSettingsUi.preferencesKey}),
+          ReactQuery.invalidateQueries(
             queryClient,
             {
               queryKey: ChangeHandleUi.profileKey(
@@ -240,10 +233,10 @@ let \"StepFinished" = React.component((_props: props) => {
         ax->PostUi.metric(
           "onboarding:finished:nextPressed",
           dict{
-            "usedStarterPack": Bindings.JsValue.toUnknown(Bindings.JsValue.isTruthy(starterPack)),
-            "starterPackName": Bindings.JsValue.toUnknown(
+            "usedStarterPack": JsValue.toUnknown(JsValue.isTruthy(starterPack)),
+            "starterPackName": JsValue.toUnknown(
               starterPack
-              ->Option.filter(Bindings.JsValue.isTruthy)
+              ->Option.filter(JsValue.isTruthy)
               ->Option.flatMap(
                 pack =>
                   LexiconBindings.asType(LexiconBindings.starterPack, Pack.record(pack))
@@ -251,19 +244,19 @@ let \"StepFinished" = React.component((_props: props) => {
                   ->Option.map(record => record.name),
               ),
             ),
-            "starterPackCreator": Bindings.JsValue.toUnknown(
+            "starterPackCreator": JsValue.toUnknown(
               starterPack
               ->Nullable.fromOption
               ->Nullable.toOption
               ->Option.map(pack => Profile.did(Pack.creator(pack))),
             ),
-            "starterPackUri": Bindings.JsValue.toUnknown(
+            "starterPackUri": JsValue.toUnknown(
               starterPack->Nullable.fromOption->Nullable.toOption->Option.map(Pack.uri),
             ),
-            "profilesFollowed": Bindings.JsValue.toUnknown(
+            "profilesFollowed": JsValue.toUnknown(
               listItems->Nullable.fromOption->Nullable.toOption->Option.mapOr(0, Array.length),
             ),
-            "feedsPinned": Bindings.JsValue.toUnknown(
+            "feedsPinned": JsValue.toUnknown(
               starterPack
               ->Nullable.fromOption
               ->Nullable.toOption
@@ -273,13 +266,13 @@ let \"StepFinished" = React.component((_props: props) => {
           },
         )
         switch (starterPack, listItems) {
-        | (Some(pack), Some(items)) if Bindings.JsValue.isTruthy(pack) && Array.length(items) > 0 =>
+        | (Some(pack), Some(items)) if JsValue.isTruthy(pack) && Array.length(items) > 0 =>
           ax->PostUi.metric(
             "starterPack:followAll",
             dict{
-              "logContext": Bindings.JsValue.toUnknown("Onboarding"),
-              "starterPack": Bindings.JsValue.toUnknown(Pack.uri(pack)),
-              "count": Bindings.JsValue.toUnknown(Array.length(items)),
+              "logContext": JsValue.toUnknown("Onboarding"),
+              "starterPack": JsValue.toUnknown(Pack.uri(pack)),
+              "count": JsValue.toUnknown(Array.length(items)),
             },
           )
         | _ => ()

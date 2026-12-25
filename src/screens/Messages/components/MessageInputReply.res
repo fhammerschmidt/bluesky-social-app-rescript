@@ -1,9 +1,7 @@
 module Ui = RescriptUi
 module Composer = ComposerEmbedUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module View = NativeView
 
 @get external messageSender: DmLexicon.message => DmLexicon.sender = "sender"
 type replyProps = {replyTo: DmLexicon.message}
@@ -16,9 +14,7 @@ let \"MessageInputReplyInner" = (props: replyProps) => {
   let getReplyPreviewText = ReplyPreview.useReplyPreviewText()
   let {text, subtle} = getReplyPreviewText(props.replyTo)
   let onRemove = () => {
-    Bindings.NativeApi.LayoutAnimation.configureNext(
-      Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-    )
+    NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
     clearReply()
   }
   let displayName = switch convo

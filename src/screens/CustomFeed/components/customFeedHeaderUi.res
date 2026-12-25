@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 @get external likeUri: FeedSourceInfo.t => Nullable.t<string> = "likeUri"
 @module("#/alf") @scope("atoms") external sticky: Style.t = "sticky"
 @module("#/alf") @scope("atoms") external transitionAll: Style.t = "transition_all"

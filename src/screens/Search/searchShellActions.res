@@ -1,11 +1,10 @@
 module Q = SearchQueryManager
-module V = Bindings.JsValue
-module Input = Bindings.NativeTextInput
-module Profile = Bindings.ProfileModeration
+module V = JsValue
+module Input = NativeTextInput
+module Profile = ProfileModeration
 
 @module("#/state/queries/profile")
-external cacheProfile: (Bindings.ReactQuery.client, Profile.view) => unit =
-  "unstableCacheProfileView"
+external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
 
 type source = [#typed | #autocomplete]
 
@@ -16,7 +15,7 @@ type props = {
   textInput: React.ref<Nullable.t<Input.target>>,
   searchTextRef: React.ref<string>,
   filters: SearchParams.filters,
-  queryClient: Bindings.ReactQuery.client,
+  queryClient: ReactQuery.client,
   updateSearchText: string => unit,
   setShowAutocomplete: bool => unit,
   updateSearchHistory: (string, option<SearchParams.filters>) => unit,
@@ -206,7 +205,7 @@ let useActions = (props: props): actions => {
   let onSearchInputFocus = React.useCallback1(() => {
     if Q.isWeb {
       // Avoid iPad jump from initially focused result list.
-      Bindings.NativeView.requestAnimationFrame(() => setShowAutocomplete(true))->ignore
+      NativeView.requestAnimationFrame(() => setShowAutocomplete(true))->ignore
     } else {
       setShowAutocomplete(true)
     }

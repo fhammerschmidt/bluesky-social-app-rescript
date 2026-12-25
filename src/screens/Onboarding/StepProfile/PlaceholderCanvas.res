@@ -1,13 +1,13 @@
-module View = Bindings.NativeView
-module Collapsable = Bindings.NativeView.Collapsable
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module View = NativeView
+module Collapsable = NativeView.Collapsable
+module Style = NativeStyle
+module V = JsValue
 module Ui = RescriptUi
 module U = OnboardingAvatarUi
-module Shot = Bindings.ViewShot
+module Shot = ViewShot
 
 module LazyViewShot = {
-  let make = Bindings.ReactElements.lazyModule(() => Shot.loadModule())
+  let make = ReactElements.lazyModule(() => Shot.loadModule())
 }
 
 let sizeMultiplier = 5.

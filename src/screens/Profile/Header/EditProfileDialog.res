@@ -1,7 +1,7 @@
 module Lingui = Bindings.Lingui
 
 type props = {
-  profile: Bindings.ProfileModeration.view,
+  profile: ProfileModeration.view,
   control: BadgeUi.dialogControl,
   onUpdate?: unit => unit,
 }
@@ -24,7 +24,7 @@ module Outer = {
 let \"EditProfileDialog" = React.component(({profile, control, ?onUpdate}: props) => {
   let l = Lingui.useLingui().translate
   let cancelControl = BadgeUi.useDialogControl()
-  let (dirty, setDirty) = Bindings.ReactState.useBoolState(false)
+  let (dirty, setDirty) = ReactState.useBoolState(false)
   let onPressCancel = React.useCallback3(() =>
     if dirty {
       cancelControl->BadgeUi.openDialog

@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Types = InboxModerationTypes
 type props = {report: Types.reportSummary, resolution: Nullable.t<Types.resolution>}
 type summaryPhase = Pending | RestoredAccount | RestoredContent | NoAction | ActionTaken | Resolved
@@ -28,8 +27,8 @@ let \"ReportActionSummary" = React.component(({report, resolution}: props) => {
     },
   )
   switch header {
-  | Some(header) if Bindings.JsValue.isTruthy(header) =>
-    let phase = if report.status == "pending" && !Bindings.JsValue.isTruthy(resolution) {
+  | Some(header) if JsValue.isTruthy(header) =>
+    let phase = if report.status == "pending" && !JsValue.isTruthy(resolution) {
       Pending
     } else {
       switch (outcome, action) {
@@ -37,7 +36,7 @@ let \"ReportActionSummary" = React.component(({report, resolution}: props) => {
       | (_, Some("accountRestored")) => RestoredAccount
       | (_, Some("contentRestored")) => RestoredContent
       | (Some("actionTaken"), _) => ActionTaken
-      | _ if Bindings.JsValue.isTruthy(action) => ActionTaken
+      | _ if JsValue.isTruthy(action) => ActionTaken
       | _ => Resolved
       }
     }

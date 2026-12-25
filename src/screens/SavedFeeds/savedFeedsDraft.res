@@ -27,7 +27,7 @@ let isInvalidSavedFeed = feed =>
   | Timeline | Valid => false
   }
 
-type setter = Bindings.ReactState.ArrayUpdate.update<SavedFeed.t> => unit
+type setter = ReactState.ArrayUpdate.update<SavedFeed.t> => unit
 
 type draft = {
   currentFeeds: array<SavedFeed.t>,
@@ -37,10 +37,10 @@ type draft = {
 }
 
 let useSavedFeedsDraft = preferences => {
-  let (currentFeeds, setCurrentFeeds) = Bindings.ReactState.ArrayUpdate.useLazyState(() =>
+  let (currentFeeds, setCurrentFeeds) = ReactState.ArrayUpdate.useLazyState(() =>
     FeedDefaultsUi.savedFeeds(preferences)
   )
-  let (initialInvalidIds, _) = Bindings.ReactState.useLazyArrayState(() =>
+  let (initialInvalidIds, _) = ReactState.useLazyArrayState(() =>
     FeedDefaultsUi.savedFeeds(preferences)
     ->Array.filter(isInvalidSavedFeed)
     ->Array.map(SavedFeed.id)

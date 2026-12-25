@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Ui = RescriptUi
 @module("#/alf") @scope("atoms") external pxLg: Style.t = "px_lg"
 @module("#/alf") @scope("atoms") external pyMd: Style.t = "py_md"
@@ -61,7 +61,7 @@ module SkeletonText = {
   @module("#/components/Skeleton") external make: React.component<props> = "Text"
 }
 
-module Spacer = Bindings.NativeView.AriaHidden
+module Spacer = NativeView.AriaHidden
 
 type requester = {requestedAt: Nullable.t<string>}
 

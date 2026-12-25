@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 type labelerParams = {did: option<string>, enabled: bool}
 type labelerQuery = {data: Nullable.t<Profile.labeler>}
 
@@ -20,7 +20,7 @@ let serviceName = (moderationService, labeler, moderationOpts, l) => {
     )
   | _ =>
     switch moderationService {
-    | Some(did) if Bindings.JsValue.isTruthy(did) && Moderation.isAppLabeler(Moderation.Did(did)) =>
+    | Some(did) if JsValue.isTruthy(did) && Moderation.isAppLabeler(Moderation.Did(did)) =>
       Some(l(Lingui.msgTag`Bluesky Moderation Service`))
     | _ => moderationService
     }

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module S = DmRequestListUi
 module Lingui = Bindings.Lingui

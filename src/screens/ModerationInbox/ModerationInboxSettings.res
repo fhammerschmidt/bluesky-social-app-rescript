@@ -1,6 +1,5 @@
 module Q = ModerationInboxQueries
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Toggle = SettingsScreenUi.Toggle
 module Header = LayoutHeaderUi
 
@@ -31,12 +30,12 @@ module NotificationToggle = {
   ) => {
     let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
-    let accessibilityLabel = Bindings.JsValue.isTruthy(description)
+    let accessibilityLabel = JsValue.isTruthy(description)
       ? l(Lingui.msgTag`${Lingui.Text(label)}. ${Lingui.Text(description)}`)
       : label
     let content =
       <SettingsList.ItemComponent>
-        <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+        <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.textMd,
@@ -46,7 +45,7 @@ module NotificationToggle = {
           >
             {React.string(label)}
           </RescriptUi.Text>
-          {Bindings.JsValue.isTruthy(description)
+          {JsValue.isTruthy(description)
             ? <RescriptUi.Text
                 style={Style.Array([
                   RescriptUi.textSm,
@@ -58,12 +57,12 @@ module NotificationToggle = {
               >
                 {React.string(description)}
               </RescriptUi.Text>
-            : Bindings.ReactElements.undefined}
-        </Bindings.NativeView>
+            : ReactElements.undefined}
+        </NativeView>
         {loading ? <Loader /> : <Toggle.Platform />}
       </SettingsList.ItemComponent>
     if loading {
-      <Bindings.NativeView
+      <NativeView
         testID=name
         accessible=true
         accessibilityLabel
@@ -71,7 +70,7 @@ module NotificationToggle = {
         accessibilityState={{busy: true}}
       >
         {content}
-      </Bindings.NativeView>
+      </NativeView>
     } else {
       <Toggle.Item testID=name kind=#checkbox name label=accessibilityLabel value disabled onChange>
         {content}
@@ -90,16 +89,14 @@ let make = () => {
   let preferences = preferencesQuery.data->Nullable.toOption->Option.map(data => data.preferences)
   let raw = preferences->Option.map(Nullable.make)->Option.getOr(Nullable.undefined)
   let isDisabled =
-    !Bindings.JsValue.isTruthy(preferences) ||
-    preferencesQuery.isError ||
-    updatePreferences.isPending
+    !JsValue.isTruthy(preferences) || preferencesQuery.isError || updatePreferences.isPending
   let displayedPreferences = if updatePreferences.isPending {
     dict{...preferenceFields(raw), ...variableFields(updatePreferences.variables)}
   } else {
     preferenceFields(raw)
   }
   let displayed = name =>
-    Bindings.JsValue.isTruthy(displayedPreferences)
+    JsValue.isTruthy(displayedPreferences)
       ? optionalBool(displayedPreferences, name)->Nullable.toOption->Option.getOr(false)
       : false
   let onChangePreference = (key, value) => {

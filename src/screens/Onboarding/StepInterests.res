@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 @get external requiredFeature: PostUi.features => string = "OnboardingInterestsRequiredEnable"
 @module("#/logger") @scope("logger") external logInfo: string => unit = "info"
-@module("#/logger") @scope("logger") external logError: Bindings.JsPromise.reason => unit = "error"
+@module("#/logger") @scope("logger") external logError: JsPromise.reason => unit = "error"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 
 module Title = {
@@ -69,9 +69,9 @@ let \"StepInterests" = React.component((_props: props) => {
   let ax = PostUi.useAnalytics()
   let names = Interests.useInterestsDisplayNames()
   let {state, dispatch} = State.useOnboardingInternalState()
-  let (saving, setSaving) = Bindings.ReactState.useBoolState(false)
-  let (tooltipVisible, setTooltipVisible) = Bindings.ReactState.useBoolState(false)
-  let (selectedInterests, setSelectedInterests) = Bindings.ReactState.useStringArrayState(
+  let (saving, setSaving) = ReactState.useBoolState(false)
+  let (tooltipVisible, setTooltipVisible) = ReactState.useBoolState(false)
+  let (selectedInterests, setSelectedInterests) = ReactState.useStringArrayState(
     state.interestsStepResults.selectedInterests->Array.map(i => i),
   )
   // Match the source React Compiler cache: feature evaluations can emit telemetry.
@@ -87,7 +87,7 @@ let \"StepInterests" = React.component((_props: props) => {
   }
   let saveInterests = React.useCallback4(() => {
     setSaving(true)
-    Bindings.NativeControl.tryCatchSync(
+    NativeControl.tryCatchSync(
       () => {
         setSaving(false)
         dispatch(State.SetInterestsStepResults({selectedInterests: selectedInterests}))
@@ -95,8 +95,8 @@ let \"StepInterests" = React.component((_props: props) => {
         ax->PostUi.metric(
           "onboarding:interests:nextPressed",
           dict{
-            "selectedInterests": Bindings.JsValue.toUnknown(selectedInterests),
-            "selectedInterestsLength": Bindings.JsValue.toUnknown(Array.length(selectedInterests)),
+            "selectedInterests": JsValue.toUnknown(selectedInterests),
+            "selectedInterestsLength": JsValue.toUnknown(Array.length(selectedInterests)),
           },
         )
       },
@@ -119,15 +119,15 @@ let \"StepInterests" = React.component((_props: props) => {
       onPress={() => saveInterests()}
     >
       <BadgeUi.StyledButtonText
-        style={Style.Object(dict{"pointerEvents": Bindings.JsValue.toUnknown("none")})}
+        style={Style.Object(dict{"pointerEvents": JsValue.toUnknown("none")})}
       >
         {missingRequiredInterest
           ? Lingui.trans(Lingui.msg({message: "Choose an interest"}))
           : Lingui.trans(Lingui.msg({message: "Continue"}))}
       </BadgeUi.StyledButtonText>
-      {saving ? <BadgeUi.SizedButtonIcon icon=loaderIcon /> : Bindings.ReactElements.falseNode}
+      {saving ? <BadgeUi.SizedButtonIcon icon=loaderIcon /> : ReactElements.falseNode}
     </Button>
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([RescriptUi.alignStart, RescriptUi.gapSm])} testID="onboardingInterests"
   >
     <OnboardingContactsUi.Position />
@@ -141,13 +141,13 @@ let \"StepInterests" = React.component((_props: props) => {
           )
         : Lingui.trans(Lingui.msg({message: "We'll use this to help customize your experience."}))}
     </OnboardingContactsUi.Description>
-    <Bindings.NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.ptLg])}>
+    <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.ptLg])}>
       <ToggleGroup
         values=selectedInterests
         onChange=setSelectedInterests
         label={l(Lingui.msgTag`Select your interests from the options below`)}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.gapMd, RescriptUi.flexWrap])}
         >
           {Interests.interests
@@ -159,37 +159,37 @@ let \"StepInterests" = React.component((_props: props) => {
             </InterestsSettingsUi.GroupItem>
           )
           ->React.array}
-        </Bindings.NativeView>
+        </NativeView>
       </ToggleGroup>
-    </Bindings.NativeView>
+    </NativeView>
     <OnboardingContactsUi.Controls>
-      <Bindings.NativeView style={Style.Array([RescriptUi.relative])}>
+      <NativeView style={Style.Array([RescriptUi.relative])}>
         {missingRequiredInterest
           ? <Tooltip.Outer position=#top visible=tooltipVisible onVisibleChange=setTooltipVisible>
               <Tooltip.Target>
-                <Bindings.NativePressable.RoleAction
+                <NativePressable.RoleAction
                   accessibilityRole=#button
                   accessibilityLabel={l(Lingui.msgTag`Choose an interest`)}
                   accessibilityHint={l(Lingui.msgTag`Choose at least one interest to continue`)}
                   onPress=showMissingInterestTooltip
                 >
-                  <Bindings.NativeView
+                  <NativeView
                     pointerEvents=#none
                     accessibilityElementsHidden=true
                     importantForAccessibility=#"no-hide-descendants"
                   >
                     {continueButton}
-                  </Bindings.NativeView>
-                </Bindings.NativePressable.RoleAction>
+                  </NativeView>
+                </NativePressable.RoleAction>
               </Tooltip.Target>
               <Tooltip.BubbleText label={l(Lingui.msgTag`Choose at least one interest.`)}>
                 {Lingui.trans(Lingui.msg({message: "Choose at least one interest."}))}
               </Tooltip.BubbleText>
             </Tooltip.Outer>
           : continueButton}
-      </Bindings.NativeView>
+      </NativeView>
     </OnboardingContactsUi.Controls>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"StepInterests"

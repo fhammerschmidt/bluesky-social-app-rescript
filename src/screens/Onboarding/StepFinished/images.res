@@ -1,4 +1,4 @@
-type asset = Bindings.ExpoImage.asset
+type asset = ExpoImage.asset
 type assetPlatform = {native: asset, web: asset}
 @module("#/alf") external platform: assetPlatform => asset = "platform"
 

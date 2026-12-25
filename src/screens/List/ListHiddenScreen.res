@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
 
@@ -6,20 +6,20 @@ type props = {list: Graph.listView, preferences: ProfileListScreenUi.preferences
 
 let isMuted = list =>
   switch Graph.listViewer(list) {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.muted)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.muted)
   | _ => false
   }
 
 let isBlocked = list =>
   switch Graph.listViewer(list) {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.blocked)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.blocked)
   | _ => false
   }
 
 let creatorBlocked = creator =>
   switch Graph.creatorViewer(creator) {
   | Nullable.Value(viewer) =>
-    Bindings.JsValue.isTruthy(viewer.blocking) || Bindings.JsValue.isTruthy(viewer.blockedBy)
+    JsValue.isTruthy(viewer.blocking) || JsValue.isTruthy(viewer.blockedBy)
   | _ => false
   }
 
@@ -34,9 +34,9 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
   | _ => false
   }
   let goBack = ListHiddenScreenUi.useGoBack()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let isModList = Graph.listPurpose(list) == "app.bsky.graph.defs#modlist"
-  let (isProcessing, setIsProcessing) = Bindings.ReactState.useBoolState(false)
+  let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)
   let listBlockMutation = ListQueries.useListBlockMutation()
   let listMuteMutation = ListQueries.useListMuteMutation()
   let {mutateAsync: removeSavedFeed} = ProfileListMenuUi.useRemoveFeedMutation()
@@ -70,7 +70,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
       },
       success: () => {
         queryClient
-        ->Bindings.ReactQuery.invalidateQueries({queryKey: [ListQueryKeys.root]})
+        ->ReactQuery.invalidateQueries({queryKey: [ListQueryKeys.root]})
         ->ignore
         ProfileListMenuUi.showToast(l(Lingui.msgTag`Unsubscribed from list`))
       },
@@ -104,27 +104,25 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
       Style.Object(t.atoms.border_contrast_low),
       Style.Object(
         dict{
-          "paddingTop": Bindings.JsValue.toUnknown(175),
-          "paddingBottom": Bindings.JsValue.toUnknown(110),
+          "paddingTop": JsValue.toUnknown(175),
+          "paddingBottom": JsValue.toUnknown(110),
         },
       ),
     ])}
     sideBorders=true
   >
-    <Bindings.NativeView
-      style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter, RescriptUi.gapLg])}
-    >
+    <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.alignCenter, RescriptUi.gapLg])}>
       {React.jsx(
         SvgIconEyeSlash.\"EyeSlash_Stroke2_Corner0_Rounded",
         dict{
-          "style": Bindings.JsValue.toUnknown({
+          "style": JsValue.toUnknown({
             "color": t.atoms.text_contrast_medium->RescriptUi.color,
           }),
-          "height": Bindings.JsValue.toUnknown(42),
-          "width": Bindings.JsValue.toUnknown(42),
+          "height": JsValue.toUnknown(42),
+          "width": JsValue.toUnknown(42),
         },
       )}
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
+      <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.text3Xl])}>
           {creatorBlocked(creator)
             ? Lingui.trans(Lingui.msgTag`Creator has been blocked`)
@@ -136,7 +134,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
             RescriptUi.textCenter,
             RescriptUi.pxMd,
             Style.Object(t.atoms.text_contrast_high),
-            Style.Object(dict{"lineHeight": Bindings.JsValue.toUnknown(1.4)}),
+            Style.Object(dict{"lineHeight": JsValue.toUnknown(1.4)}),
           ])}
         >
           {if creatorBlocked(creator) {
@@ -166,17 +164,17 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
             )
           }}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
-    <Bindings.NativeView
+      </NativeView>
+    </NativeView>
+    <NativeView
       style={Style.Array([
         RescriptUi.gapMd,
         gtMobile
-          ? Style.Object(dict{"width": Bindings.JsValue.toUnknown(350)})
+          ? Style.Object(dict{"width": JsValue.toUnknown(350)})
           : Style.Array([RescriptUi.wFull, RescriptUi.pxLg]),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapMd])}>
+      <NativeView style={Style.Array([RescriptUi.gapMd])}>
         {switch savedFeedConfig {
         | Some(_) =>
           <ListHiddenScreenUi.Button
@@ -234,7 +232,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
         } else {
           React.null
         }}
-      </Bindings.NativeView>
+      </NativeView>
       <ListHiddenScreenUi.Button
         variant=#solid
         color=#primary
@@ -247,7 +245,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
           {Lingui.trans(Lingui.msgTag`Go Back`)}
         </ProfileListSectionUi.ButtonText>
       </ListHiddenScreenUi.Button>
-    </Bindings.NativeView>
+    </NativeView>
   </Lists.CenteredView>
 })
 

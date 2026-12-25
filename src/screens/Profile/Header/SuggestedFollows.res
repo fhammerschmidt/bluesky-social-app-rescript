@@ -1,4 +1,4 @@
-type suggestion = {actor: Bindings.ProfileModeration.view, recId?: string}
+type suggestion = {actor: ProfileModeration.view, recId?: string}
 
 type query = {
   profiles: array<suggestion>,

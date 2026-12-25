@@ -1,6 +1,5 @@
 module Q = ModerationInboxQueries
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Types = InboxModerationTypes
 module Header = LayoutHeaderUi
 module ScreenUi = ModerationInboxScreenUi
@@ -18,7 +17,7 @@ let actionKind = action => action->Option.map((action: Types.action) => action.k
 
 let canAppeal = (data: Types.detail) =>
   data.availableActions
-  ->Option.filter(Bindings.JsValue.isTruthy)
+  ->Option.filter(JsValue.isTruthy)
   ->Option.map(actions => actions->Array.includes("appeal"))
   ->Option.getOr(false)
 
@@ -28,8 +27,8 @@ let validSubject = rawSubject =>
   | Some(subject) if RescriptAtproto.AtUri.isUriString(subject, {strict: false}) =>
     let uri = RescriptAtproto.AtUri.make(subject)
     RescriptAtproto.Identifiers.isValidDid(RescriptAtproto.AtUri.host(uri)) &&
-    Bindings.JsValue.isTruthy(RescriptAtproto.AtUri.collection(uri)) &&
-    Bindings.JsValue.isTruthy(RescriptAtproto.AtUri.rkey(uri))
+    JsValue.isTruthy(RescriptAtproto.AtUri.collection(uri)) &&
+    JsValue.isTruthy(RescriptAtproto.AtUri.rkey(uri))
       ? Some(subject)
       : None
   | _ => None
@@ -64,8 +63,7 @@ module NoticeDetails = {
       Lingui.trans(Lingui.msgTag`Your appeal has been submitted and is awaiting review.`)
     } else {
       switch currentAction {
-      | Some(action)
-        if action.kind == "contentRemoved" && !Bindings.JsValue.isTruthy(action.reversedAt) =>
+      | Some(action) if action.kind == "contentRemoved" && !JsValue.isTruthy(action.reversedAt) =>
         Lingui.transWithComponents(
           Lingui.msgTag`${Lingui.Text(
             serviceName,
@@ -78,16 +76,16 @@ module NoticeDetails = {
             />,
           },
         )
-      | _ => Bindings.ReactElements.undefined
+      | _ => ReactElements.undefined
       }
     }
     <>
-      <Bindings.NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
+      <NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.gapLg])}>
         <ActionSummaryText
           header={Lingui.translate(i18n, labels.header)}
           date=?{labels.date
           ->Nullable.toOption
-          ->Option.filter(Bindings.JsValue.isTruthy)
+          ->Option.filter(JsValue.isTruthy)
           ->Option.map(Date.fromString)}
         >
           {description}
@@ -99,15 +97,14 @@ module NoticeDetails = {
           {switch actionLabels->Option.flatMap(labels => labels.summary) {
           | Some(summary)
             if (actionKind(currentAction) === Some("labelApplied") ||
-              actionKind(currentAction) === Some("labelRemoved")) &&
-              Bindings.JsValue.isTruthy(summary) =>
+              actionKind(currentAction) === Some("labelRemoved")) && JsValue.isTruthy(summary) =>
             <RescriptUi.Text emoji=true style={Style.Array([RescriptUi.textSm])}>
               {React.string(summary)}
             </RescriptUi.Text>
           | _ => React.null
           }}
           {policies->Array.length > 0
-            ? <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+            ? <NativeView style={Style.Array([RescriptUi.gap2xs])}>
                 <RescriptUi.Text
                   style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
                 >
@@ -135,10 +132,10 @@ module NoticeDetails = {
                   </RescriptUi.Text>
                 )
                 ->React.array}
-              </Bindings.NativeView>
+              </NativeView>
             : React.null}
           {if canAppeal {
-            <Bindings.NativeView style={Style.Array([RescriptUi.gap2xs])}>
+            <NativeView style={Style.Array([RescriptUi.gap2xs])}>
               <RescriptUi.Text
                 style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
               >
@@ -163,7 +160,7 @@ module NoticeDetails = {
                   },
                 )}
               </RescriptUi.Text>
-              <Bindings.NativeView style={Style.Array([RescriptUi.alignStart, RescriptUi.mt2xs])}>
+              <NativeView style={Style.Array([RescriptUi.alignStart, RescriptUi.mt2xs])}>
                 <InboxAppealUi.Button
                   testID="moderationInboxAppealBtn"
                   label={l(Lingui.msgTag`Appeal this decision`)}
@@ -174,7 +171,7 @@ module NoticeDetails = {
                     PostUi.metric(
                       ax,
                       "moderation:inbox:startAppeal",
-                      dict{"type": Bindings.JsValue.toUnknown(actionKind(appealedAction))},
+                      dict{"type": JsValue.toUnknown(actionKind(appealedAction))},
                     )
                     BadgeUi.openDialog(appealDialogControl)
                   }}
@@ -183,8 +180,8 @@ module NoticeDetails = {
                     {Lingui.trans(Lingui.msgTag`Appeal this decision`)}
                   </ModerationDialogUi.ButtonText>
                 </InboxAppealUi.Button>
-              </Bindings.NativeView>
-            </Bindings.NativeView>
+              </NativeView>
+            </NativeView>
           } else if appealState === Some("expired") {
             <RescriptUi.Text
               style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
@@ -195,13 +192,11 @@ module NoticeDetails = {
             React.null
           }}
         </ContentBlock>
-        {isAccount ? <AccountActionTimeline data actions /> : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+        {isAccount ? <AccountActionTimeline data actions /> : ReactElements.falseNode}
+      </NativeView>
       <InboxAppealDialog
         control=appealDialogControl
-        data={detailFromFields(
-          dict{...detailFields(data), "actions": Bindings.JsValue.toUnknown(actions)},
-        )}
+        data={detailFromFields(dict{...detailFields(data), "actions": JsValue.toUnknown(actions)})}
         appealedAction
       />
     </>
@@ -228,33 +223,30 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
   let subjectQuery = Q.useModerationInboxSubjectQuery({?moderationService, ?subject})
   let {data: labeler} = ScreenUi.useLabelerInfoQuery({
     did: moderationService,
-    enabled: Bindings.JsValue.isTruthy(subject) && hasSession,
+    enabled: JsValue.isTruthy(subject) && hasSession,
   })
   let serviceName = ScreenUi.serviceName(moderationService, labeler, moderationOpts, l)
   let data =
     subjectQuery.data
     ->Nullable.toOption
     ->Option.flatMap(data => Types.first(data.pages)->Nullable.toOption)
-  let isLoading = !Bindings.JsValue.isTruthy(data) && !subjectQuery.isError
-  let notFound = Q.isSubjectNotFound(Bindings.JsValue.toUnknown(subjectQuery.error))
+  let isLoading = !JsValue.isTruthy(data) && !subjectQuery.isError
+  let notFound = Q.isSubjectNotFound(JsValue.toUnknown(subjectQuery.error))
   let canMarkSeen =
     hasSession &&
-    Bindings.JsValue.isTruthy(moderationService) &&
-    Bindings.JsValue.isTruthy(subject) &&
+    JsValue.isTruthy(moderationService) &&
+    JsValue.isTruthy(subject) &&
     !notFound &&
-    Bindings.JsValue.isTruthy(data)
-  Bindings.ReactNavigation.useFocusEffect(React.useCallback2(() => {
+    JsValue.isTruthy(data)
+  ReactNavigation.useFocusEffect(React.useCallback2(() => {
       if canMarkSeen {
         markSeen({sections: ["subjects"]})
         ()
       }
     }, (canMarkSeen, markSeen)))
-  Bindings.ReactNavigation.useFocusEffect(React.useCallback5(() => {
+  ReactNavigation.useFocusEffect(React.useCallback5(() => {
       if (
-        hasSession &&
-        Bindings.JsValue.isTruthy(moderationService) &&
-        Bindings.JsValue.isTruthy(subject) &&
-        !notFound
+        hasSession && JsValue.isTruthy(moderationService) && JsValue.isTruthy(subject) && !notFound
       ) {
         PostUi.metric(ax, "moderation:inbox:viewNotice", dict{})
       }
@@ -262,8 +254,8 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
   switch (moderationService, subject) {
   | (Some(moderationService), Some(subject))
     if hasSession &&
-    Bindings.JsValue.isTruthy(moderationService) &&
-    Bindings.JsValue.isTruthy(subject) &&
+    JsValue.isTruthy(moderationService) &&
+    JsValue.isTruthy(subject) &&
     !notFound =>
     <Header.Screen testID="moderationInboxSubjectDetailsScreen">
       <Header.Outer>
@@ -277,7 +269,7 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
             >
               {serviceName
               ->Option.map(React.string)
-              ->Option.getOr(Bindings.ReactElements.undefined)}
+              ->Option.getOr(ReactElements.undefined)}
             </RescriptUi.Text>
           </Header.SubtitleText>
         </Header.Content>
@@ -302,19 +294,19 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
             serviceName={serviceName->Option.getOr(moderationService)}
           />
         | None if isLoading =>
-          <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.p5xl])}>
+          <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.p5xl])}>
             <SettingsActivityUi.Loader size=#xl />
-          </Bindings.NativeView>
+          </NativeView>
         | _ => React.null
         }}
         {subjectQuery.isError
           ? <ListMembersUi.ErrorMessage
-              message={ScreenUi.cleanError(Bindings.JsValue.toUnknown(subjectQuery.error))}
+              message={ScreenUi.cleanError(JsValue.toUnknown(subjectQuery.error))}
               onPressTryAgain={Some(() => subjectQuery.refetch()->ignore)}
             />
           : React.null}
-        {Bindings.JsValue.isTruthy(data) && subjectQuery.hasNextPage
-          ? <Bindings.NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.alignStart])}>
+        {JsValue.isTruthy(data) && subjectQuery.hasNextPage
+          ? <NativeView style={Style.Array([RescriptUi.pLg, RescriptUi.alignStart])}>
               <InboxAppealUi.Button
                 testID="moderationInboxOlderActionsBtn"
                 label={l(Lingui.msgTag`Load older actions`)}
@@ -330,7 +322,7 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
                   {Lingui.trans(Lingui.msgTag`Load older actions`)}
                 </ModerationDialogUi.ButtonText>
               </InboxAppealUi.Button>
-            </Bindings.NativeView>
+            </NativeView>
           : React.null}
       </ScreenUi.Content>
     </Header.Screen>

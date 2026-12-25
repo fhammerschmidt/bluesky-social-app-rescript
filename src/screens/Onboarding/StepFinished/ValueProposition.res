@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module HeaderSlot = {
@@ -34,7 +34,7 @@ type props = {
 }
 
 let make = React.component(({finishOnboarding, saving, state}: props) => {
-  let (subStep, setSubStep) = Bindings.ReactState.useIntState(0)
+  let (subStep, setSubStep) = ReactState.useIntState(0)
   let {translate: l} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
   let {gtMobile} = RescriptUi.useBreakpoints()
@@ -69,14 +69,14 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msg({message: "Skip"}))}</BadgeUi.ButtonText>
           </Button>
         </HeaderSlot>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
 
     <ValuePropositionPager
       step=subStep setStep={ss => setSubStep(ss)} avatarUri=?{state.profileStepResults.imageUri}
     />
 
     <OnboardingContactsUi.Controls>
-      <Bindings.NativeView
+      <NativeView
         style={gtMobile ? Style.Array([RescriptUi.gapMd, RescriptUi.flexRow]) : Style.False}
       >
         {gtMobile && (ContactDiscoveryUi.isWeb ? subStep != 2 : true)
@@ -89,7 +89,7 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msg({message: "Skip"}))}</BadgeUi.ButtonText>
             </Button>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <Button
           testID="onboardingFinish"
           disabled=saving
@@ -112,9 +112,9 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
             ? <BadgeUi.SizedButtonIcon
                 icon={saving ? loaderIcon : SvgIconArrow.\"ArrowRight_Stroke2_Corner0_Rounded"}
               />
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </Button>
-      </Bindings.NativeView>
+      </NativeView>
     </OnboardingContactsUi.Controls>
   </>
 })

@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 
 type props = {
   subject: string,
@@ -30,7 +28,7 @@ let \"ReportRow" = React.component((
   let t = RescriptUi.useTheme()
   let {i18n, translate: l} = Lingui.useLingui()
   let unread = unread->Option.getOr(false)
-  let shouldShowYear = Bindings.DateFns.isBefore(date, Bindings.DateFns.subYears(Date.make(), 1))
+  let shouldShowYear = DateFns.isBefore(date, DateFns.subYears(Date.make(), 1))
   let formatDate = date =>
     Lingui.dateWithParts(
       i18n,
@@ -59,7 +57,7 @@ let \"ReportRow" = React.component((
       ),
     ])}
   >
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flex1,
         RescriptUi.gap2xs,
@@ -82,14 +80,14 @@ let \"ReportRow" = React.component((
         >
           {React.string(action)}
         </RescriptUi.Text>
-      | _ => Bindings.ReactElements.undefined
+      | _ => ReactElements.undefined
       }}
       <RescriptUi.Text
         style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_medium)])}
       >
         {switch dateLabel {
         | Some(label) if JsValue.isTruthy(label) => React.string(`${label} `)
-        | _ => Bindings.ReactElements.undefined
+        | _ => ReactElements.undefined
         }}
         {React.string(
           switch dateEnd {
@@ -99,8 +97,8 @@ let \"ReportRow" = React.component((
           },
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>
-    <Bindings.NativeView
+    </NativeView>
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.flexShrink0,
@@ -110,7 +108,7 @@ let \"ReportRow" = React.component((
       ])}
     >
       {unread
-        ? <Bindings.NativeView
+        ? <NativeView
             style={Style.Array([
               RescriptUi.roundedFull,
               Style.Object(
@@ -122,7 +120,7 @@ let \"ReportRow" = React.component((
               ),
             ])}
           />
-        : Bindings.ReactElements.undefined}
+        : ReactElements.undefined}
       {React.jsx(
         SvgIconChevron.\"ChevronRight_Stroke2_Corner0_Rounded",
         dict{
@@ -130,7 +128,7 @@ let \"ReportRow" = React.component((
           "style": JsValue.toUnknown(Style.Array([Style.Object(t.atoms.text_contrast_medium)])),
         },
       )}
-    </Bindings.NativeView>
+    </NativeView>
   </Link>
 })
 

@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 type props = {report: InboxModerationTypes.reportStatus}
 
 let \"ReportedSubjectStatus" = React.component(({report}: props) => {
@@ -9,7 +8,7 @@ let \"ReportedSubjectStatus" = React.component(({report}: props) => {
   if Array.length(labels) == 0 {
     React.null
   } else {
-    <Bindings.NativeView
+    <NativeView
       testID="moderationInboxReportedSubjectStatus" style={Style.Array([RescriptUi.gap2xs])}
     >
       <RescriptUi.Text
@@ -30,7 +29,7 @@ let \"ReportedSubjectStatus" = React.component(({report}: props) => {
           )
         ),
       )}
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 

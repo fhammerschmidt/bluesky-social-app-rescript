@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Feed = RescriptAtproto.FeedView
 
 // Reuse the same display-name sanitation and UTF-16 limit as the original.
@@ -100,14 +100,14 @@ let profileSummary = (items, accountDid) =>
 
 let feedSummary = items =>
   if items->Array.length == 0 {
-    <Bindings.NativeView style={Style.Array([Ui.gapSm])}>
+    <NativeView style={Style.Array([Ui.gapSm])}>
       <Ui.Text style={Style.Array([Ui.fontSemiBold, Ui.textCenter, texts])}>
         {Lingui.trans(Lingui.msgTag`Add some feeds to your Starter Pack!`)}
       </Ui.Text>
       <Ui.Text style=centered>
         {Lingui.trans(Lingui.msgTag`Search for feeds that you want to suggest to others.`)}
       </Ui.Text>
-    </Bindings.NativeView>
+    </NativeView>
   } else {
     <Ui.Text style=centered>
       {switch items->Array.length {
@@ -151,28 +151,28 @@ let avatarStrip = (items, avatar, kind, color) =>
   items
   ->Array.slice(~start=0, ~end=6)
   ->Array.mapWithIndex((item, index) =>
-    <Bindings.NativeView
+    <NativeView
       key={Int.toString(index)}
       style={Style.Array([
         Ui.roundedFull,
         Style.Object(
           dict{
-            "borderWidth": Bindings.JsValue.toUnknown(0.5),
-            "borderColor": Bindings.JsValue.toUnknown(color),
+            "borderWidth": JsValue.toUnknown(0.5),
+            "borderColor": JsValue.toUnknown(color),
           },
         ),
         kind == #user
           ? Style.Object(
               dict{
-                "zIndex": Bindings.JsValue.toUnknown(1 - index),
-                "marginLeft": Bindings.JsValue.toUnknown(index > 0 ? -8 : 0),
+                "zIndex": JsValue.toUnknown(1 - index),
+                "marginLeft": JsValue.toUnknown(index > 0 ? -8 : 0),
               },
             )
-          : Style.Object(dict{"marginRight": Bindings.JsValue.toUnknown(4)}),
+          : Style.Object(dict{"marginRight": JsValue.toUnknown(4)}),
       ])}
     >
       <StarterPackWizardUi.FooterAvatar avatar={avatar(item)} size=32. kind />
-    </Bindings.NativeView>
+    </NativeView>
   )
   ->React.array
 
@@ -181,14 +181,14 @@ type props = {onNext: unit => unit, nextBtnText: string}
 let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
   let t = Ui.useTheme()
   let (state, _) = StarterPackWizardState.useWizardState()
-  let {bottom: bottomInset} = Bindings.NativeSafeArea.useInsets()
+  let {bottom: bottomInset} = NativeSafeArea.useInsets()
   let {currentAccount} = ListQueryContext.useSession()
   let accountDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let isProfiles = state.currentStep == #Profiles
   let length = isProfiles ? Array.length(state.profiles) : Array.length(state.feeds)
   let minimum = isProfiles ? 8 : 0
   let native = StarterPackWizardUi.isNative
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       Ui.borderT,
       Ui.alignCenter,
@@ -198,7 +198,7 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
       Style.Object(t.atoms.bg),
       Style.Object(t.atoms.border_contrast_medium),
       Style.Object(
-        dict{"paddingBottom": Bindings.JsValue.toUnknown(Ui.paddingBottom(Ui.pbLg) + bottomInset)},
+        dict{"paddingBottom": JsValue.toUnknown(Ui.paddingBottom(Ui.pbLg) + bottomInset)},
       ),
       native
         ? Style.Array([
@@ -207,8 +207,8 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
             Style.Object(Ui.shadowMd(t.atoms)),
             Style.Object(
               dict{
-                "borderTopLeftRadius": Bindings.JsValue.toUnknown(14),
-                "borderTopRightRadius": Bindings.JsValue.toUnknown(14),
+                "borderTopLeftRadius": JsValue.toUnknown(14),
+                "borderTopRightRadius": JsValue.toUnknown(14),
               },
             ),
           ])
@@ -216,12 +216,10 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
     ])}
   >
     {length > minimum
-      ? <Bindings.NativeView
+      ? <NativeView
           style={Style.Array([
             Ui.absolute,
-            Style.Object(
-              dict{"right": Bindings.JsValue.toUnknown(14), "top": Bindings.JsValue.toUnknown(31)},
-            ),
+            Style.Object(dict{"right": JsValue.toUnknown(14), "top": JsValue.toUnknown(31)}),
           ])}
         >
           <Ui.Text style={Style.Array([Ui.fontSemiBold])}>
@@ -229,19 +227,19 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
             {React.string("/")}
             {React.float(isProfiles ? state.profileLimit : 3.)}
           </Ui.Text>
-        </Bindings.NativeView>
+        </NativeView>
       : React.null}
-    <Bindings.NativeView style={Style.Array([Ui.flexRow])}>
+    <NativeView style={Style.Array([Ui.flexRow])}>
       {isProfiles
         ? avatarStrip(state.profiles, Profile.avatar, #user, Ui.backgroundColor(t.atoms.bg))
         : avatarStrip(state.feeds, Feed.avatar, #algo, Ui.backgroundColor(t.atoms.bg))}
-    </Bindings.NativeView>
+    </NativeView>
     {switch state.currentStep {
     | #Profiles => profileSummary(state.profiles, accountDid)
     | #Feeds => feedSummary(state.feeds)
     | #Details => React.null
     }}
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([Ui.wFull, Ui.alignCenter, Ui.gap2xl, native ? Ui.mtSm : Ui.mtMd])}
     >
       {isProfiles && length < 8
@@ -275,8 +273,8 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
           ? <StarterPackWizardUi.LoaderIcon icon=StarterPackWizardUi.loaderIcon />
           : React.null}
       </StarterPackWizardUi.FooterButton>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"Footer"

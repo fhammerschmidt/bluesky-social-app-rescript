@@ -1,17 +1,17 @@
 module U = SearchResultsUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 module Item = AutocompleteItemTypes
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 
 module Card = {
   let make = SearchProfileCard.\"SearchProfileCard"
 }
 
-module Touchable = Bindings.NativeControls.SimpleTouchable
+module Touchable = NativeControls.SimpleTouchable
 
 type props = {
   items: array<Item.t>,

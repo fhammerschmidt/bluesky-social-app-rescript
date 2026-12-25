@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module RichText = Bindings.RichText
 module Lex = LexiconBindings
 

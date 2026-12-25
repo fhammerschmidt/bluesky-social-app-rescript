@@ -1,10 +1,10 @@
 module U = ModuleHeaderUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Feed = RescriptAtproto.FeedView
-module V = Bindings.JsValue
-module O = Bindings.JsObject
+module V = JsValue
+module O = JsObject
 
 type containerProps = {style?: Style.t, children: React.element, bottomBorder?: bool}
 

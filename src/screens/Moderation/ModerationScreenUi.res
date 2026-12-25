@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type labelerPref = {did: string}
 type moderationPrefs = {labelers: array<labelerPref>, adultContentEnabled: bool}
@@ -7,7 +7,7 @@ type preferences = {moderationPrefs: moderationPrefs}
 
 type preferenceQuery = {
   isLoading: bool,
-  error: Nullable.t<Bindings.JsPromise.reason>,
+  error: Nullable.t<JsPromise.reason>,
   data: Nullable.t<preferences>,
 }
 
@@ -17,7 +17,7 @@ external usePreferencesQuery: unit => preferenceQuery = "usePreferencesQuery"
 type labelersQuery = {
   isLoading: bool,
   data: Nullable.t<array<Profile.labeler>>,
-  error: Nullable.t<Bindings.JsPromise.reason>,
+  error: Nullable.t<JsPromise.reason>,
 }
 
 @module("#/state/queries/preferences")
@@ -62,7 +62,7 @@ external isNonConfigurableModerationAuthority: string => bool =
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("@bsky/sdk/moderation") external labels: dict<UseLabelInfo.definition> = "LABELS"
 @get_index external labelAt: (dict<UseLabelInfo.definition>, string) => UseLabelInfo.definition = ""
-@send external errorToString: Bindings.JsPromise.reason => string = "toString"
+@send external errorToString: JsPromise.reason => string = "toString"
 type safeError = {safeMessage: unknown}
 type messageError = {message: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeError) => unit = "error"

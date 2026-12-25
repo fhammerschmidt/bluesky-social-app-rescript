@@ -1,7 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Status = DmStatusUi
 type props = {heading: string, subheading?: string, icon: TEMPLATE.icon, children?: React.element}
 
@@ -23,7 +22,7 @@ let \"ChatFooter" = (props: props) => {
           Ui.flexRow,
           Ui.alignCenter,
           Ui.flex1,
-          Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(32.0)}),
+          Style.Object(dict{"minHeight": JsValue.toUnknown(32.0)}),
         ])}
       >
         {React.jsx(

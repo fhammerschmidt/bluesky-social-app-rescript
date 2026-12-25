@@ -1,7 +1,7 @@
 type profileQueryOptions = {did: option<string>, staleTime?: float}
 
 type profileQuery = {
-  data: Nullable.t<Bindings.ProfileModeration.view>,
+  data: Nullable.t<ProfileModeration.view>,
   isLoading: bool,
   isError: bool,
 }
@@ -9,7 +9,7 @@ type profileQuery = {
 @module("#/state/queries/profile")
 external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
 
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module ToggleItem = {
   type props = {
@@ -30,7 +30,7 @@ module CardAvatar = {
     @as("type") kind: [#user | #algo],
     size: float,
     avatar: Nullable.t<string>,
-    moderation: Bindings.ProfileModeration.ui,
+    moderation: ProfileModeration.ui,
   }
 
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
@@ -49,7 +49,7 @@ module Loader = {
 module SearchList = {
   type props<'a> = {
     data: option<array<'a>>,
-    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    renderItem: NativeControls.FlatList.item<'a> => React.element,
     keyExtractor: 'a => string,
     renderScrollComponent: dict<unknown> => React.element,
     keyboardShouldPersistTaps: [#handled],
@@ -87,7 +87,7 @@ module EditList = {
   type props<'a> = {
     ref: ProfileSectionUi.listRef,
     data: array<'a>,
-    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    renderItem: NativeControls.FlatList.item<'a> => React.element,
     keyExtractor: ('a, int) => string,
     @as("ListHeaderComponent") listHeaderComponent: React.element,
     stickyHeaderIndices: array<int>,
@@ -145,7 +145,7 @@ module EditButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-type logDetails = {safeMessage: Bindings.JsPromise.reason}
+type logDetails = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 type errorToastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showError: (string, errorToastOptions) => unit = "show"

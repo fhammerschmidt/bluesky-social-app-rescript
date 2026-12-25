@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type params = {name: string}
 type route = {params: params}
@@ -16,7 +16,7 @@ external useProfileQuery: profileOptions => PostUi.profileQuery = "useProfileQue
 
 let displayName = profile => {
   let name = switch profile->Profile.displayName {
-  | Some(name) if Bindings.JsValue.isTruthy(name) => name
+  | Some(name) if JsValue.isTruthy(name) => name
   | _ => profile->Profile.handle
   }
   DisplayNames.sanitizeDisplayName(name, Nullable.undefined)

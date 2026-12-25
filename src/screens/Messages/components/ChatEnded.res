@@ -1,7 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Status = DmStatusUi
 module Actions = DmMessageActionUi
 
@@ -65,9 +64,7 @@ let \"ChatEnded" = (props: props) => {
                   Ui.textSm,
                   Ui.fontSemiBold,
                   Ui.leadingSnug,
-                  Style.Object(
-                    dict{"color": Bindings.JsValue.toUnknown(t.palette->Status.negative500)},
-                  ),
+                  Style.Object(dict{"color": JsValue.toUnknown(t.palette->Status.negative500)}),
                 ])}
               >
                 {Lingui.trans(Lingui.msg({message: "Leave chat"}))}

@@ -1,19 +1,19 @@
-type props = {navigation: Bindings.ReactNavigation.navigation}
+type props = {navigation: ReactNavigation.navigation}
 
 let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
-  let {translate: l} = Bindings.Lingui.useLingui()
+  let {translate: l} = Lingui.useLingui()
   let (state, dispatch) = ContactsFlowState.useFindContactsFlowState(None)
-  let (transitionDirection, setTransitionDirection) = Bindings.ReactState.useVariantState(#Forward)
+  let (transitionDirection, setTransitionDirection) = ReactState.useVariantState(#Forward)
   let overrideGoBack = ContactsFlowState.step(state) === "2: verify number"
-  Bindings.ReactNavigation.usePreventRemove(overrideGoBack, () => {
+  ReactNavigation.usePreventRemove(overrideGoBack, () => {
     setTransitionDirection(#Backward)
     dispatch(ContactsFlowState.Back({}))
-    Bindings.Timer.setTimeoutDefault(() => setTransitionDirection(#Forward))->ignore
+    Timer.setTimeoutDefault(() => setTransitionDirection(#Forward))->ignore
   })
   ContactDiscoveryUi.useEnableMinimalShellMode()
   <SettingsScreenUi.Screen>
     {ContactDiscoveryUi.isNative
-      ? <Bindings.Reanimated.LayoutConfig skipEntering=true skipExiting=true>
+      ? <Reanimated.LayoutConfig skipEntering=true skipExiting=true>
           <OnboardingContactsUi.ScreenTransition
             key={ContactsFlowState.step(state)} direction=transitionDirection
           >
@@ -22,10 +22,10 @@ let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
               dispatch
               context=#Standalone
               onCancel={() =>
-                if navigation->Bindings.ReactNavigation.canGoBack {
-                  navigation->Bindings.ReactNavigation.goBack
+                if navigation->ReactNavigation.canGoBack {
+                  navigation->ReactNavigation.goBack
                 } else {
-                  navigation->Bindings.ReactNavigation.navigateWithPop(
+                  navigation->ReactNavigation.navigateWithPop(
                     "FindContactsFlow",
                     None,
                     {"pop": true},
@@ -33,10 +33,10 @@ let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
                 }}
             />
           </OnboardingContactsUi.ScreenTransition>
-        </Bindings.Reanimated.LayoutConfig>
+        </Reanimated.LayoutConfig>
       : <ContactDiscoveryUi.ErrorScreen
-          title={l(Bindings.Lingui.msgTag`Not available on this platform.`)}
-          message={l(Bindings.Lingui.msgTag`Please use the native app to sync your contacts.`)}
+          title={l(Lingui.msgTag`Not available on this platform.`)}
+          message={l(Lingui.msgTag`Please use the native app to sync your contacts.`)}
           showHeader=true
         />}
   </SettingsScreenUi.Screen>

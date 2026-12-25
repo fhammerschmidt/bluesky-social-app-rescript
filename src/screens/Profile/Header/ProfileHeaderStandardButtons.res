@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 
 type props = {
@@ -26,13 +26,13 @@ type actions = {
 
 let following = profile =>
   switch profile->Profile.viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer.following)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer.following)
   | _ => false
   }
 
 let followedBy = profile =>
   switch profile->Profile.viewer {
-  | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer->Profile.followedBy)
+  | Nullable.Value(viewer) => JsValue.isTruthy(viewer->Profile.followedBy)
   | _ => false
   }
 
@@ -54,7 +54,7 @@ let subscriptionsAllowed = profile => {
 
 let displayNameOrHandle = profile =>
   switch profile->Profile.displayName {
-  | Some(name) if Bindings.JsValue.isTruthy(name) => name
+  | Some(name) if JsValue.isTruthy(name) => name
   | _ => profile->Profile.handle
   }
 
@@ -92,7 +92,7 @@ let useHeaderStandardButtonsCore = (
   }
 
   let subscriptionsAllowed = React.useMemo1(() => subscriptionsAllowed(profile), [profile])
-  let minimalEnabled = Bindings.JsValue.isTruthy(minimal)
+  let minimalEnabled = JsValue.isTruthy(minimal)
 
   <>
     {if isMe {
@@ -120,7 +120,7 @@ let useHeaderStandardButtonsCore = (
                 haptics.tap()
                 ax->PostUi.metric(
                   "invite:dialog:open",
-                  dict{"logContext": Bindings.JsValue.toUnknown("ProfileHeader")},
+                  dict{"logContext": JsValue.toUnknown("ProfileHeader")},
                 )
                 inviteFriendsControl->BadgeUi.openDialog
               }}
@@ -130,26 +130,26 @@ let useHeaderStandardButtonsCore = (
                 icon={SvgIconArrowShareRight.\"ArrowShareRight_Stroke2_Corner2_Rounded"}
               />
             </BadgeUi.SmallActionButton>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         <EditProfileDialog profile control=editProfileControl />
         {ProfileHeaderActionsUi.isNative
           ? <InviteFriendsDialog control=inviteFriendsControl />
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
       </>
     } else {
       let blocking = () =>
         switch profile->Profile.viewer {
-        | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer->Profile.blocking)
+        | Nullable.Value(viewer) => JsValue.isTruthy(viewer->Profile.blocking)
         | _ => false
         }
       let blockingByList = () =>
         switch profile->Profile.viewer {
-        | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer->Profile.blockingByList)
+        | Nullable.Value(viewer) => JsValue.isTruthy(viewer->Profile.blockingByList)
         | _ => false
         }
       let blockedBy = () =>
         switch profile->Profile.viewer {
-        | Nullable.Value(viewer) => Bindings.JsValue.isTruthy(viewer->Profile.blockedBy)
+        | Nullable.Value(viewer) => JsValue.isTruthy(viewer->Profile.blockedBy)
         | _ => false
         }
       if blocking() {
@@ -177,10 +177,10 @@ let useHeaderStandardButtonsCore = (
                   ? <ProfileHeaderActionsUi.SubscribeProfileButton
                       profile moderationOpts disableHint=minimal
                     />
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
                 <MessageProfileButton profile />
               </>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
           {!minimalEnabled || !following(profile)
             ? <BadgeUi.SmallActionButton
                 testID={following(profile) ? "unfollowBtn" : "followBtn"}
@@ -195,7 +195,7 @@ let useHeaderStandardButtonsCore = (
                   ? <BadgeUi.SizedButtonIcon
                       icon={SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded"}
                     />
-                  : Bindings.ReactElements.falseNode}
+                  : ReactElements.falseNode}
                 <BadgeUi.ButtonText>
                   {following(profile)
                     ? Lingui.trans(Lingui.msgTag`Following`)
@@ -204,7 +204,7 @@ let useHeaderStandardButtonsCore = (
                     : Lingui.trans(Lingui.msgTag`Follow`)}
                 </BadgeUi.ButtonText>
               </BadgeUi.SmallActionButton>
-            : Bindings.ReactElements.falseNode}
+            : ReactElements.falseNode}
         </>
       } else {
         React.null

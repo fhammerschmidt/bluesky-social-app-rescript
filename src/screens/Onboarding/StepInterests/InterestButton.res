@@ -1,9 +1,9 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let label = (names, interest: Interests.interest) => {
   let name = (interest :> string)
   switch Dict.get(names, name) {
-  | Some(label) if Bindings.JsValue.isTruthy(label) => label
+  | Some(label) if JsValue.isTruthy(label) => label
   | _ => Capitalize.capitalize(name)
   }
 }
@@ -18,7 +18,7 @@ let \"InterestButton" = React.component(({interest}: props) => {
     Style.Array([
       Style.Object(
         dict{
-          "backgroundColor": Bindings.JsValue.toUnknown(
+          "backgroundColor": JsValue.toUnknown(
             RescriptUi.themeName(t) == "light"
               ? RescriptUi.contrast200(t.palette)
               : t.palette.contrast_50,
@@ -27,25 +27,21 @@ let \"InterestButton" = React.component(({interest}: props) => {
       ),
     ]),
     Style.Array([
-      Style.Object(
-        dict{"backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.contrast900(t.palette))},
-      ),
+      Style.Object(dict{"backgroundColor": JsValue.toUnknown(RescriptUi.contrast900(t.palette))}),
     ]),
     Style.Array([
-      Style.Object(
-        dict{"backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.contrast800(t.palette))},
-      ),
+      Style.Object(dict{"backgroundColor": JsValue.toUnknown(RescriptUi.contrast800(t.palette))}),
     ]),
     Style.Array([
-      Style.Object(dict{"color": Bindings.JsValue.toUnknown(RescriptUi.contrast100(t.palette))}),
+      Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.contrast100(t.palette))}),
     ]),
   ), [t])
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       Style.Object(
         dict{
-          "backgroundColor": Bindings.JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
-          "paddingVertical": Bindings.JsValue.toUnknown(15),
+          "backgroundColor": JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
+          "paddingVertical": JsValue.toUnknown(15),
         },
       ),
       RescriptUi.roundedFull,
@@ -61,15 +57,15 @@ let \"InterestButton" = React.component(({interest}: props) => {
   >
     <RescriptUi.Text
       style={Style.Array([
-        Style.Object(dict{"color": Bindings.JsValue.toUnknown(RescriptUi.contrast900(t.palette))}),
+        Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.contrast900(t.palette))}),
         RescriptUi.fontSemiBold,
-        RescriptUi.native(Style.Object(dict{"paddingTop": Bindings.JsValue.toUnknown(2)})),
+        RescriptUi.native(Style.Object(dict{"paddingTop": JsValue.toUnknown(2)})),
         ctx.selected ? textSelected : Style.Object(dict{}),
       ])}
     >
       {React.string(label(names, interest))}
     </RescriptUi.Text>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"InterestButton"

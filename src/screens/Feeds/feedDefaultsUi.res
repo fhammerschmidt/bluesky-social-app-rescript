@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type template = {@as("type") kind: [#feed | #list | #timeline], value: string, pinned: bool}
 @module("#/lib/constants") external timeline: template = "TIMELINE_SAVED_FEED"
@@ -30,18 +30,16 @@ module SavedRecord: {
   external fields: template => dict<unknown> = "%identity"
   external asTemplate: dict<unknown> => template = "%identity"
   external asSaved: dict<unknown> => RescriptAtproto.SavedFeed.t = "%identity"
-  let pin = base => asTemplate(dict{...fields(base), "pinned": Bindings.JsValue.toUnknown(true)})
+  let pin = base => asTemplate(dict{...fields(base), "pinned": JsValue.toUnknown(true)})
 
   let withId = base =>
-    asSaved(
-      dict{...fields(base), "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.nextString())},
-    )
+    asSaved(dict{...fields(base), "id": JsValue.toUnknown(RescriptAtproto.Tid.nextString())})
 
   let withNextId = base =>
     asSaved(
       dict{
         ...fields(base),
-        "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.next()->RescriptAtproto.Tid.toString),
+        "id": JsValue.toUnknown(RescriptAtproto.Tid.next()->RescriptAtproto.Tid.toString),
       },
     )
 
@@ -49,8 +47,8 @@ module SavedRecord: {
     asSaved(
       dict{
         ...fields(base),
-        "pinned": Bindings.JsValue.toUnknown(true),
-        "id": Bindings.JsValue.toUnknown(RescriptAtproto.Tid.nextString()),
+        "pinned": JsValue.toUnknown(true),
+        "id": JsValue.toUnknown(RescriptAtproto.Tid.nextString()),
       },
     )
 }
@@ -59,7 +57,7 @@ module InlineLinkText = {
   type props = {
     to: string,
     label: string,
-    onPress: Bindings.NativeEvents.gestureResponderEvent => bool,
+    onPress: NativeEvents.gestureResponderEvent => bool,
     style: Style.t,
     children?: React.element,
   }
