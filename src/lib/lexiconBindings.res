@@ -3,6 +3,11 @@
 type schema<'a>
 @module("#/types/bsky") external isType: (schema<'a>, 'b) => bool = "isType"
 @module("#/types/bsky") external matches: (schema<'a>, 'b) => bool = "matches"
+type validationOptions = {strict: bool}
+
+@module("#/types/bsky")
+external matchesWithOptions: (schema<'a>, 'b, validationOptions) => bool = "matches"
+
 external narrowed: 'a => 'b = "%identity"
 
 let asType = (schema: schema<'a>, value): Nullable.t<'a> =>
@@ -10,6 +15,9 @@ let asType = (schema: schema<'a>, value): Nullable.t<'a> =>
 
 let asMatch = (schema: schema<'a>, value): Nullable.t<'a> =>
   matches(schema, value) ? Nullable.make(narrowed(value)) : Nullable.undefined
+
+let asMatchWithOptions = (schema: schema<'a>, value, options): Nullable.t<'a> =>
+  matchesWithOptions(schema, value, options) ? Nullable.make(narrowed(value)) : Nullable.undefined
 
 @send external findRaw: (array<'b>, 'b => bool) => Nullable.t<'b> = "find"
 

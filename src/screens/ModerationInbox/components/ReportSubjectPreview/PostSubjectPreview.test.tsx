@@ -66,15 +66,22 @@ jest.mock('#/components/moderation/PostAlerts', () => ({
 jest.mock('#/components/moderation/ContentHider', () => {
   const {Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
-    ContentHider: ({
-      modui,
-      children,
-    }: {
-      modui?: ModerationUI
-      children: React.ReactNode
-    }) => <View>{modui?.blur ? <Text>Content hidden</Text> : children}</View>,
-  }
+  const React = jest.requireActual<typeof import('react')>('react')
+  const ContentHider = ({
+    modui,
+    children,
+  }: {
+    modui?: ModerationUI
+    children: React.ReactNode
+  }) =>
+    React.createElement(
+      View,
+      null,
+      modui?.blur
+        ? React.createElement(Text, null, 'Content hidden')
+        : children,
+    )
+  return {ContentHider, make: ContentHider}
 })
 
 beforeEach(() => {

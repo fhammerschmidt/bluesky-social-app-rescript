@@ -62,9 +62,12 @@ jest.mock('#/components/Link', () => ({
   },
 }))
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
-jest.mock('#/components/moderation/ContentHider', () => ({
-  ContentHider: ({children}: {children: React.ReactNode}) => <>{children}</>,
-}))
+jest.mock('#/components/moderation/ContentHider', () => {
+  const React = jest.requireActual<typeof import('react')>('react')
+  const ContentHider = ({children}: {children: React.ReactNode}) =>
+    React.createElement(React.Fragment, null, children)
+  return {ContentHider, make: ContentHider}
+})
 jest.mock('#/components/moderation/PostAlerts', () => ({
   PostAlerts: () => null,
 }))

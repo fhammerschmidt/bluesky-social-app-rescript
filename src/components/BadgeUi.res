@@ -3,7 +3,9 @@ module Style = Bindings.NativeStyle
 module Ui = RescriptUi
 
 type account = {did: string}
+@get external accountStatus: account => option<string> = "status"
 type session = {currentAccount?: account}
+@get @return(nullable) external currentAccount: session => option<account> = "currentAccount"
 @module("#/state/session") external useSession: unit => session = "useSession"
 
 let useIsSelf = profile => {
