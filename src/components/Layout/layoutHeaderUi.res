@@ -16,8 +16,10 @@ module BackButton = {
 }
 
 module MenuButton = {
+  type props = {}
+
   @module("#/components/Layout") @scope("Header")
-  external make: React.component<dict<unknown>> = "MenuButton"
+  external make: React.component<props> = "MenuButton"
 }
 
 module Content = {

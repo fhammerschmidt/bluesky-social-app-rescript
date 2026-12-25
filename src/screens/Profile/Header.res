@@ -163,9 +163,7 @@ let minimalHeader = React.component((
     ])}
   >
     <LayoutHeaderUi.Outer noBottomBorder=true>
-      {hideBackButton
-        ? React.jsx(LayoutHeaderUi.MenuButton.make, dict{})
-        : <LayoutHeaderUi.BackButton />}
+      {hideBackButton ? <LayoutHeaderUi.MenuButton /> : <LayoutHeaderUi.BackButton />}
       <LayoutHeaderUi.Content align=#left>
         {switch moderationOpts {
         | Nullable.Value(moderationOpts) if Bindings.JsValue.isTruthy(moderationOpts) =>

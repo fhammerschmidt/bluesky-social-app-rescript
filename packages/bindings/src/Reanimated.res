@@ -57,6 +57,7 @@ type layoutWorklet = unit => layoutAnimation
 module View = {
   type props = {
     style?: NativeStyle.t,
+    onLayout?: NativeEvents.layoutEvent => unit,
     pointerEvents?: [#none],
     layout?: builder,
     entering?: builder,

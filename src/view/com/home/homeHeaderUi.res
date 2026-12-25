@@ -20,9 +20,6 @@ type layoutProps = {children: React.element, tabBarAnchor: Nullable.t<React.elem
 @get external children: rawProps => React.element = "children"
 
 @module("#/view/com/home/HomeHeaderLayoutMobile")
-external mobile: React.component<layoutProps> = "HomeHeaderLayoutMobile"
-
-@module("#/view/com/home/HomeHeaderLayoutMobile")
 external mobileRaw: React.component<rawProps> = "HomeHeaderLayoutMobile"
 
 module TabBar = {
@@ -82,4 +79,23 @@ module FeedLink = {
   }
 
   @module("#/components/Link") external make: React.component<props> = "Link"
+}
+
+@module("#/view/com/util/MainScrollProvider")
+external useHomeHeaderTransform: unit => Bindings.NativeStyle.t = "useHomeHeaderTransform"
+
+@module("#/components/Layout") external centerColumnWidth: float = "CENTER_COLUMN_WIDTH"
+
+@module("#/components/Layout")
+external buttonVisualAlignmentOffset: float = "BUTTON_VISUAL_ALIGNMENT_OFFSET"
+
+type haptics
+@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@send external tap: haptics => unknown = "tap"
+
+module PressableScale = {
+  type props = {targetScale: float, onPress: unit => unit, children: React.element}
+
+  @module("#/lib/custom-animations/PressableScale")
+  external make: React.component<props> = "PressableScale"
 }

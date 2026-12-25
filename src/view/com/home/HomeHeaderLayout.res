@@ -1,3 +1,3 @@
 type props = HomeHeaderUi.layoutProps
-let \"HomeHeaderLayout" = HomeHeaderUi.mobile
+let \"HomeHeaderLayout" = HomeHeaderLayoutMobile.make
 let make = \"HomeHeaderLayout"
