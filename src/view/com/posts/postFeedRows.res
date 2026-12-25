@@ -7,6 +7,23 @@ type feedback = {item: item, feedContext: Nullable.t<string>, reqId: Nullable.t<
 
 @tag("type")
 type row =
+  | @as("loading") Loading({key: string})
+  | @as("empty") EmptyRow({key: string})
+  | @as("error") Error({key: string})
+  | @as("loadMoreError") LoadMoreError({key: string})
+  | @as("refreshError") RefreshError({key: string, error: JsError.t})
+  | @as("feedShutdownMsg") FeedShutdownMsg({key: string})
+  | @as("description") Description({key: string, value: Bindings.RichText.t})
+  | @as("videoGridRowPlaceholder") VideoGridRowPlaceholder({key: string})
+  | @as("interstitialFollows") InterstitialFollows({key: string})
+  | @as("interstitialProgressGuide") InterstitialProgressGuide({key: string})
+  | @as("interstitialFeedTrendingTopics")
+  InterstitialFeedTrendingTopics({key: string, feedSliceIndex: float})
+  | @as("interstitialTrendingVideos") InterstitialTrendingVideos({key: string})
+  | @as("ageAssuranceBanner") AgeAssuranceBanner({key: string})
+  | @as("composerPrompt") ComposerPrompt({key: string})
+  | @as("liveEventFeedsAndTrendingBanner") LiveEventFeedsAndTrendingBanner({key: string})
+  | @as("gap") Gap({key: string, cursor: Nullable.t<string>, isOpen: bool})
   | @as("sliceItem") SliceItem({key: string, slice: slice, indexInSlice: float, showReplyTo: bool})
   | @as("sliceViewFullThread") SliceViewFullThread({key: string, uri: string})
   | @as("showLessFollowup") ShowLessFollowup({key: string})
@@ -15,7 +32,7 @@ type row =
   VideoGridRow({
       key: string,
       items: array<item>,
-      sourceFeedUri: string,
+      sourceFeedUri: Nullable.t<string>,
       feedContexts: array<Nullable.t<string>>,
       reqIds: array<Nullable.t<string>>,
     })
@@ -206,4 +223,224 @@ let appendVideoRows = (
     )
     ->ignore
   }
+}
+
+// The two Home forks choose when data is ready independently. Their common
+// list decorations consume a settled phase rather than a bag of UI flags.
+type data
+type trendingIndices = {topics: float, accounts: float, videos: float}
+type ageAssuranceBannerState = {visible: bool}
+
+type input = {
+  description: Nullable.t<Bindings.RichText.t>,
+  isFetched: bool,
+  isError: bool,
+  isEmpty: bool,
+  lastFetchedAt: Nullable.t<float>,
+  data: Nullable.t<data>,
+  feed: string,
+  feedType: string,
+  feedUriOrActorDid: Nullable.t<string>,
+  feedTab: Nullable.t<string>,
+  hasSession: bool,
+  showProgressInterstitial: Nullable.t<bool>,
+  trendingVideoDisabled: bool,
+  videoGridColumns: float,
+  isVideoFeed: bool,
+  areVideoFeedsEnabled: bool,
+  hasPressedShowLessUris: Set.t<string>,
+  ageAssuranceBannerState: ageAssuranceBannerState,
+  isCurrentFeedAtStartupSelected: bool,
+  blockedOrMutedAuthors: array<string>,
+  trendingIndices: trendingIndices,
+}
+
+type phase = AwaitingFetch | EmptyError | Empty | Content(data) | FetchedWithoutData
+
+type feedKind = Following | Discover | Profile | Other
+type composerPrompt = ShowComposerPrompt | SuppressComposerPrompt
+
+@module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
+
+@module("#/lib/constants")
+external knownShutdownFeeds: array<Nullable.t<string>> = "KNOWN_SHUTDOWN_FEEDS"
+
+@get external pages: data => array<page> = "pages"
+@get external cursor: page => Nullable.t<string> = "cursor"
+@get external visible: ageAssuranceBannerState => bool = "visible"
+@get external topics: trendingIndices => float = "topics"
+@get external accounts: trendingIndices => float = "accounts"
+@get external videos: trendingIndices => float = "videos"
+
+let classifyFeed = input =>
+  if input.feedType == "following" {
+    Following
+  } else if input.feedUriOrActorDid === Nullable.make(discoverFeedUri) {
+    Discover
+  } else if (
+    input.feedType == "author" &&
+      (input.feedTab === Nullable.make("posts_and_author_threads") ||
+      input.feedTab === Nullable.make("posts_with_replies") ||
+      input.feedTab === Nullable.make("posts_and_replies_only"))
+  ) {
+    Profile
+  } else {
+    Other
+  }
+
+let phase = (input, settled) =>
+  if !settled {
+    AwaitingFetch
+  } else if input.isError && input.isEmpty {
+    EmptyError
+  } else if input.isEmpty {
+    Empty
+  } else {
+    switch input.data {
+    | Nullable.Value(data) if Bindings.JsValue.isTruthy(data) => Content(data)
+    | _ => FetchedWithoutData
+    }
+  }
+
+// Keep the original lazy per-slice reads. Some feed rows are skipped by
+// moderation, but their position still counts for interstitial placement.
+let indexedKey = (prefix, index: float) => `${prefix}-${Bindings.JsValue.toString(index)}`
+
+let interstitialKey = (input, index: float) =>
+  `interstitial-${Bindings.JsValue.toString(index)}-${Bindings.JsValue.toString(
+      input.lastFetchedAt,
+    )}`
+
+let appendComposerPrompt = (rows, index) =>
+  rows->Array.push(ComposerPrompt({key: indexedKey("composerPrompt", index)}))->ignore
+
+let appendInterstitials = (rows, input, kind, composerPrompt, index: float) => {
+  if input.hasSession {
+    switch kind {
+    | Discover =>
+      if index == 0.0 {
+        if Bindings.JsValue.isTruthy(input.showProgressInterstitial) {
+          rows->Array.push(InterstitialProgressGuide({key: interstitialKey(input, index)}))->ignore
+        } else if input.isCurrentFeedAtStartupSelected && visible(input.ageAssuranceBannerState) {
+          rows
+          ->Array.push(AgeAssuranceBanner({key: indexedKey("ageAssuranceBanner", index)}))
+          ->ignore
+        }
+        rows
+        ->Array.push(
+          LiveEventFeedsAndTrendingBanner({
+            key: indexedKey("liveEventFeedsAndTrendingBanner", index),
+          }),
+        )
+        ->ignore
+        if (
+          input.hasSession &&
+          (input.feedUriOrActorDid === Nullable.make(discoverFeedUri) || input.feed == "following")
+        ) {
+          appendComposerPrompt(rows, index)
+        }
+      } else if index == topics(input.trendingIndices) {
+        rows
+        ->Array.push(
+          InterstitialFeedTrendingTopics({
+            key: indexedKey("interstitialFeedTrendingTopics", index),
+            feedSliceIndex: index,
+          }),
+        )
+        ->ignore
+      } else if index == videos(input.trendingIndices) {
+        if input.areVideoFeedsEnabled && !input.trendingVideoDisabled {
+          rows->Array.push(InterstitialTrendingVideos({key: interstitialKey(input, index)}))->ignore
+        }
+      } else if index == accounts(input.trendingIndices) {
+        rows->Array.push(InterstitialFollows({key: interstitialKey(input, index)}))->ignore
+      }
+    | Following =>
+      if index == 0.0 && input.hasSession && composerPrompt == ShowComposerPrompt {
+        appendComposerPrompt(rows, index)
+      }
+    | Profile =>
+      if index == 5.0 {
+        rows->Array.push(InterstitialFollows({key: interstitialKey(input, index)}))->ignore
+      }
+    | Other =>
+      if index == 0.0 && input.isCurrentFeedAtStartupSelected {
+        rows->Array.push(AgeAssuranceBanner({key: indexedKey("ageAssuranceBanner", index)}))->ignore
+      }
+    }
+  }
+}
+
+// The original description row is the one row whose key precedes its tag.
+@obj
+external descriptionRow: (
+  ~key: string,
+  ~\"type": [#description],
+  ~value: Bindings.RichText.t,
+) => row = ""
+
+let plan = (input, phase, appendContent) => {
+  let kind = classifyFeed(input)
+  let rows = []
+  if knownShutdownFeeds->Array.includes(input.feedUriOrActorDid) {
+    rows->Array.push(FeedShutdownMsg({key: "feedShutdownMsg"}))->ignore
+  }
+  switch phase {
+  | AwaitingFetch =>
+    rows
+    ->Array.push(
+      input.isVideoFeed
+        ? VideoGridRowPlaceholder({key: "videoGridRowPlaceholder"})
+        : Loading({key: "loading"}),
+    )
+    ->ignore
+  | EmptyError => rows->Array.push(Error({key: "error"}))->ignore
+  | Empty => rows->Array.push(EmptyRow({key: "empty"}))->ignore
+  | Content(data) => appendContent(rows, data, kind)
+  | FetchedWithoutData => ()
+  }
+  switch phase {
+  | AwaitingFetch => ()
+  | _ if input.isError && !input.isEmpty =>
+    rows->Array.push(LoadMoreError({key: "loadMoreError"}))->ignore
+  | _ => ()
+  }
+  switch input.description {
+  | Nullable.Value(description) if Bindings.JsValue.isTruthy(Bindings.RichText.text(description)) =>
+    rows->Array.unshift(
+      descriptionRow(~key="description", ~\"type"=#description, ~value=description),
+    )
+  | _ => ()
+  }
+  rows
+}
+
+let planLegacy = input => {
+  plan(input, phase(input, input.isFetched), (rows, data, kind) => {
+    if input.isVideoFeed {
+      appendVideoRows(
+        rows,
+        pages(data),
+        input.videoGridColumns,
+        input.feedUriOrActorDid,
+        input.blockedOrMutedAuthors,
+      )
+    } else {
+      let sliceIndex = ref(-1.0)
+      for page of pages(data) {
+        for slice of slices(page) {
+          sliceIndex := sliceIndex.contents + 1.0
+          appendInterstitials(rows, input, kind, ShowComposerPrompt, sliceIndex.contents)
+          appendSliceRows(
+            rows,
+            slice,
+            sliceIndex.contents,
+            input.lastFetchedAt,
+            input.blockedOrMutedAuthors,
+            input.hasPressedShowLessUris,
+          )
+        }
+      }
+    }
+  })
 }
