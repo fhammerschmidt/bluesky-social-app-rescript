@@ -30,9 +30,10 @@ jest.mock('./screens/VerifyNumber', () => {
   const VerifyNumber = (props: unknown) => MockScreen('verify', props)
   return {VerifyNumber, make: VerifyNumber}
 })
-jest.mock('./screens/GetContacts', () => ({
-  GetContacts: (props: unknown) => MockScreen('contacts', props),
-}))
+jest.mock('./screens/GetContacts', () => {
+  const GetContacts = (props: unknown) => MockScreen('contacts', props)
+  return {GetContacts, make: GetContacts}
+})
 jest.mock('./screens/ViewMatches', () => ({
   ViewMatches: (props: unknown) => MockScreen('matches', props),
 }))

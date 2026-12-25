@@ -21,7 +21,8 @@ external privacyPolicy: string = "findFriendsPrivacyPolicy"
 module Content = {
   type props = {
     contentContainerStyle: Style.t,
-    keyboardShouldPersistTaps: [#handled | #always],
+    keyboardShouldPersistTaps?: [#handled | #always],
+    bounces?: bool,
     children: React.element,
   }
 

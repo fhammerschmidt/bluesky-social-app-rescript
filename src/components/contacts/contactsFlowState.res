@@ -1,6 +1,6 @@
 type countryCode = InternationalTelephoneCodes.countryCode
 type contact = Bindings.ExpoContacts.contact
-type matched = {profile: Bindings.ProfileModeration.view, contact?: contact}
+type matched = {profile: Bindings.ProfileModeration.view, contact: option<contact>}
 
 @tag("step")
 type state =
@@ -29,7 +29,7 @@ type state =
 type phoneInput = {phoneCountryCode: countryCode, phoneNumber: string}
 type verified = {token: string}
 type contacts = {contacts: array<contact>}
-type synced = {contacts: array<contact>, matches: array<matched>}
+type synced = {matches: array<matched>, contacts: array<contact>}
 type dismissed = {did: string}
 
 @tag("type")
@@ -47,6 +47,7 @@ type action =
 @get @return(nullable) external phoneCountryCode: state => option<countryCode> = "phoneCountryCode"
 @get @return(nullable) external phoneNumber: state => option<string> = "phoneNumber"
 @get external lastSentAt: state => Nullable.t<Date.t> = "lastSentAt"
+@get @return(nullable) external token: state => option<string> = "token"
 
 type transitionError
 

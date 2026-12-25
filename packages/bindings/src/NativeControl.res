@@ -95,3 +95,15 @@ external createAwaitFinallyGuardWithSuccess: (
   unit => unit,
   'result => unit,
 ) => unit => promise<unit> = "createAwaitFinallyGuard"
+
+@tag("kind")
+type preparedResult<'next, 'result> =
+  | @as("immediate") Immediate({result: 'result})
+  | @as("await") Await({pending: promise<'next>, finish: 'next => 'result})
+
+@module("./NativeControlNative")
+external createOptionalPreparation: (
+  'input => option<unit => promise<unit>>,
+  JsPromise.reason => unit,
+  'input => preparedResult<'next, 'result>,
+) => 'input => promise<'result> = "createOptionalPreparation"

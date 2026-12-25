@@ -169,3 +169,31 @@ export function createAwaitPairGuard<First, Second>(
     }
   }
 }
+
+/** Optional best-effort native await, then an independent immediate or awaited
+ * result. Raw preparation failures are reported without intercepting next-stage
+ * failures or adding a Promise adoption turn on the skipped branch. */
+export function createOptionalPreparation<Input, Next, Result>(
+  prepare: (input: Input) => (() => Promise<unknown>) | undefined,
+  onPreparationError: (reason: unknown) => void,
+  select: (
+    input: Input,
+  ) =>
+    | {kind: 'immediate'; result: Result}
+    | {kind: 'await'; pending: Promise<Next>; finish: (value: Next) => Result},
+): (input: Input) => Promise<Result> {
+  return async input => {
+    const start = prepare(input)
+    if (start) {
+      try {
+        await start()
+      } catch (reason) {
+        onPreparationError(reason)
+      }
+    }
+    const next = select(input)
+    if (next.kind === 'immediate') return next.result
+    const value = await next.pending
+    return next.finish(value)
+  }
+}
