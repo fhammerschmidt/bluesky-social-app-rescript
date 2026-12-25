@@ -54,3 +54,18 @@ module BasicProfile: {
 }
 
 @get external postLabels: RescriptAtproto.PostView.t => Nullable.t<array<label>> = "labels"
+
+@get external feedLabels: RescriptAtproto.FeedView.t => Nullable.t<array<label>> = "labels"
+@get external listLabels: RescriptAtproto.Graph.listView => Nullable.t<array<label>> = "labels"
+
+@get
+external starterPackLabels: RescriptAtproto.StarterPackView.t<Profile.view> => Nullable.t<
+  array<label>,
+> = "labels"
+
+@module("@bsky/sdk/moderation") @new
+external makeDecision: unit => Profile.decision = "ModerationDecision"
+
+@send external setDid: (Profile.decision, string) => unit = "setDid"
+@send external setIsMe: (Profile.decision, bool) => unit = "setIsMe"
+@send external addLabel: (Profile.decision, [#content], label, Profile.options) => unit = "addLabel"

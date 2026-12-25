@@ -36,3 +36,6 @@ type creatorViewer = {blocking: Nullable.t<string>, blockedBy: Nullable.t<bool>}
 @get external listItemCount: listView => Nullable.t<float> = "listItemCount"
 
 @get external subjectOptedOut: listItemView => Nullable.t<bool> = "subjectOptedOut"
+
+// An undefined-only count is used by callers that deliberately distinguish null.
+@get external listItemCountOptional: listView => option<float> = "listItemCount"

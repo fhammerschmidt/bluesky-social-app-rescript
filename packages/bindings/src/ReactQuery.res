@@ -166,7 +166,12 @@ type errorQueryOptions<'data> = {
   queryFn: unit => promise<'data>,
 }
 
-type queryResultWithError<'data> = {data: Nullable.t<'data>, error: JsPromise.reason, isError: bool}
+type queryResultWithError<'data> = {
+  isPending: bool,
+  data: Nullable.t<'data>,
+  error: JsPromise.reason,
+  isError: bool,
+}
 
 @module("@tanstack/react-query")
 external useQueryWithError: errorQueryOptions<'data> => queryResultWithError<'data> = "useQuery"
@@ -253,6 +258,7 @@ type enabledStaleQueryOptions<'key, 'result> = {
 }
 
 type observedQueryResult<'result> = {
+  isPending: bool,
   isLoading: bool,
   data: Nullable.t<'result>,
   error: Nullable.t<unknown>,

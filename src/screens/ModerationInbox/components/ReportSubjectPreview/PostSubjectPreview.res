@@ -16,7 +16,6 @@ type props = {
 
 type query = {data: Nullable.t<Post.t>, isPending: bool, isSuccess: bool}
 @module("#/state/queries/post") external usePostQuery: string => query = "usePostQuery"
-@get external subjectCid: InboxModerationTypes.subject => string = "cid"
 
 let liveRecord = post =>
   LexiconBindings.asMatchWithOptions(InboxRecordSchemas.post, Post.record(post), {strict: false})
@@ -65,15 +64,19 @@ let \"PostSubjectPreview" = React.component((
   let hasSession = session.hasSession
   let postQuery = usePostQuery(AtUri.toString(uri)->AtUri.uriStringToString)
   let cidMatch = switch postQuery.data {
-  | Nullable.Value(post) if Bindings.JsObject.hasProperty(report.subject, "cid") =>
-    PostCidMatch.postCidMatch(post, subjectCid(report.subject))
+  | Nullable.Value(post) if InboxModerationTypes.hasCid(report.subject) =>
+    PostCidMatch.postCidMatch(post, InboxModerationTypes.cid(report.subject))
   | _ => None
   }
   let isEdited =
     Option.isNone(cidMatch) &&
     switch postQuery.data {
-    | Nullable.Value(post) if Bindings.JsObject.hasProperty(report.subject, "cid") =>
-      PostCidMatch.isEditedSinceReport(post, subjectCid(report.subject), report.record)
+    | Nullable.Value(post) if InboxModerationTypes.hasCid(report.subject) =>
+      PostCidMatch.isEditedSinceReport(
+        post,
+        InboxModerationTypes.cid(report.subject),
+        report.record,
+      )
     | _ => false
     }
   let post = Option.isSome(cidMatch) || isEdited ? postQuery.data : Nullable.undefined

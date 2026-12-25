@@ -2,7 +2,6 @@ module AtUri = RescriptAtproto.AtUri
 module Profile = Bindings.ProfileModeration
 module Lingui = Bindings.Lingui
 @get external subjectDid: InboxModerationTypes.subject => string = "did"
-@get external subjectCid: InboxModerationTypes.subject => string = "cid"
 
 let useReportSubjectLabel = subject => {
   let {i18n} = Lingui.useLingui()
@@ -32,8 +31,8 @@ let useReportSubjectLabel = subject => {
   }).Bindings.ReactQuery.data
   let fetchedStarterPackName = switch (starterPack, moderationOpts) {
   | (Nullable.Value(pack), Nullable.Value(_))
-    if Bindings.JsObject.hasProperty(subject, "cid") &&
-    subjectCid(subject) == RescriptAtproto.StarterPackView.cid(pack) =>
+    if InboxModerationTypes.hasCid(subject) &&
+    InboxModerationTypes.cid(subject) == RescriptAtproto.StarterPackView.cid(pack) =>
     switch LexiconBindings.asMatch(
       LexiconBindings.starterPack,
       RescriptAtproto.StarterPackView.record(pack),
