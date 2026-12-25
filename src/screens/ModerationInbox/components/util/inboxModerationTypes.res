@@ -1,6 +1,9 @@
 // Open app-generated Ozone Lexicon objects retain raw metadata and identity.
 type subject
 @get external uri: subject => string = "uri"
+@get external cid: subject => string = "cid"
+let hasCid = (subject: subject) => Bindings.JsObject.hasProperty(subject, "cid")
+let matchesCid = (subject, expected) => hasCid(subject) && cid(subject) == expected
 let hasDid = (subject: subject) => Bindings.JsObject.hasProperty(subject, "did")
 let hasUri = (subject: subject) => Bindings.JsObject.hasProperty(subject, "uri")
 let hasConvo = (subject: subject) => Bindings.JsObject.hasProperty(subject, "convoId")
