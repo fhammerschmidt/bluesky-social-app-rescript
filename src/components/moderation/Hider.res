@@ -34,9 +34,6 @@ type outerProps = {
 
 @get @return(nullable) external overrideOption: outerProps => option<bool> = "allowOverride"
 
-@get
-external rawDefinition: UseModerationCauseDescription.cause => UseLabelInfo.definition = "labelDef"
-
 let \"Outer" = React.component((props: outerProps) => {
   let control = ModerationDetailsDialog.useModerationDetailsDialogControl()
   let modui = Nullable.toOption(props.modui)
@@ -46,13 +43,7 @@ let \"Outer" = React.component((props: outerProps) => {
   )
   let info = UseModerationCauseDescription.useModerationCauseDescription(Nullable.fromOption(blur))
   let meta = {
-    isNoPwi: modui
-    ->Option.flatMap(ui =>
-      Moderation.blurs(ui)->Array.find(
-        cause => cause.kind == "label" && rawDefinition(cause).identifier == "!no-unauthenticated",
-      )
-    )
-    ->JsValue.isTruthy,
+    isNoPwi: modui->Option.map(Moderation.hasNoPwi)->Option.getOr(false),
     allowOverride: switch overrideOption(props) {
     | Some(allow) => allow
     | None => !(modui->Option.map(Profile.noOverride)->Option.getOr(false))

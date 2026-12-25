@@ -120,3 +120,17 @@ let unique = (value, index, array) =>
 @get external blurs: Bindings.ProfileModeration.ui => array<Cause.cause> = "blurs"
 @get_index external rawBlurAt: (array<Cause.cause>, int) => option<Cause.cause> = ""
 let firstBlur = ui => rawBlurAt(blurs(ui), 0)
+
+@get external downgraded: Cause.cause => option<bool> = "downgraded"
+
+let getBlurrableFilter = ui =>
+  filters(ui)->Array.find(cause => !Bindings.JsValue.isTruthy(downgraded(cause)))
+
+@get external rawDefinition: Cause.cause => Info.definition = "labelDef"
+
+let hasNoPwi = ui =>
+  blurs(ui)
+  ->Array.find(cause =>
+    cause.kind == "label" && rawDefinition(cause).identifier == "!no-unauthenticated"
+  )
+  ->Bindings.JsValue.isTruthy

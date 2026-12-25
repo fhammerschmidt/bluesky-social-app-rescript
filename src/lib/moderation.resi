@@ -38,3 +38,6 @@ let unique: (
 
 let blurs: Bindings.ProfileModeration.ui => array<UseModerationCauseDescription.cause>
 let firstBlur: Bindings.ProfileModeration.ui => option<UseModerationCauseDescription.cause>
+
+let getBlurrableFilter: Bindings.ProfileModeration.ui => option<UseModerationCauseDescription.cause>
+let hasNoPwi: Bindings.ProfileModeration.ui => bool
