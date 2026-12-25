@@ -18,11 +18,11 @@ import {
   mapViewProfiles,
 } from '#/screens/Atmosphere/ActivityTab/data/mapProfiles'
 import {type RecommendedItem} from '#/screens/Atmosphere/ActivityTab/data/mix'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {
   isModerationHidden,
   moderateAtmosphereContent,
-} from '#/components/atmosphere/moderation'
+} from '#/components/atmosphere/atmosphereModeration'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

@@ -20,7 +20,7 @@ import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {type Livestream} from '#/screens/Atmosphere/ActivityTab/data/useActivityFeedQuery'
 import {atoms as a, useTheme} from '#/alf'
 import {AppName} from '#/components/atmosphere/AppName'
-import {getAssociatedProfile} from '#/components/atmosphere/content'
+import {getAssociatedProfile} from '#/components/atmosphere/atmosphereContent'
 import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
 import {
   AtmosphereContentItem,

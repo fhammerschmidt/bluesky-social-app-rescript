@@ -4,7 +4,7 @@ import {
   type ActivityCardRow,
   type ActivityGroupItem,
 } from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {getGalleryImage} from '#/components/atmosphere/content'
+import {getGalleryImage} from '#/components/atmosphere/atmosphereContent'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 import {type app} from '#/lexicons'
 

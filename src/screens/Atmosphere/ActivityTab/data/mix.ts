@@ -1,7 +1,7 @@
 import {type ModerationUI} from '@bsky/sdk/moderation'
 
 import {type ActivityRow} from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {type AtmosphereFeedInterstitial} from '#/components/atmosphere/metrics/types'
 
 /** One recommendation from the recommended activity endpoint. */

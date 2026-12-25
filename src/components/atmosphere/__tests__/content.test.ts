@@ -1,7 +1,10 @@
 import {
+  getAssociatedProfile,
   getGalleryImage,
   getGalleryImages,
-} from '#/components/atmosphere/content'
+  getProfileBanner,
+  getProfileName,
+} from '#/components/atmosphere/atmosphereContent'
 import {type app} from '#/lexicons'
 
 describe('getGalleryImages', () => {
@@ -55,6 +58,37 @@ describe('getGalleryImages', () => {
     expect(getGalleryImages(galleryOf([]))).toEqual([])
     expect(getGalleryImage(galleryOf([{$type: 'app.test#unknown'}]))).toBe(
       undefined,
+    )
+  })
+})
+
+describe('raw associated profile and card display helpers', () => {
+  const profile: app.bsky.actor.defs.ProfileViewBasic = {
+    did: 'did:plc:owner',
+    handle: 'owner.test',
+    displayName: 'Owner',
+  }
+  it('validates only the first profile, permitting implicit type and preserving exact identity', () => {
+    expect(getAssociatedProfile([profile])).toBe(profile)
+    expect(
+      getAssociatedProfile([{} as typeof profile, profile]),
+    ).toBeUndefined()
+    expect(getAssociatedProfile()).toBeUndefined()
+    expect(getAssociatedProfile([])).toBeUndefined()
+  })
+  it('preserves unknown banner extension and only accepts a string', () => {
+    expect(
+      getProfileBanner({
+        ...profile,
+        banner: 'https://example.test/banner.png',
+      } as typeof profile),
+    ).toBe('https://example.test/banner.png')
+    expect(
+      getProfileBanner({...profile, banner: 42} as typeof profile),
+    ).toBeUndefined()
+    expect(getProfileName(profile, undefined)).toBe('Owner')
+    expect(getProfileName({...profile, displayName: ''}, undefined)).toBe(
+      'owner.test',
     )
   })
 })

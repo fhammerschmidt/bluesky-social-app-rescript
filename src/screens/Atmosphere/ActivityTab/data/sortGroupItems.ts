@@ -4,7 +4,7 @@ import {type ActivityGroupItem} from '#/screens/Atmosphere/ActivityTab/data/rows
 import {
   type AtmosphereContent,
   getProfileBanner,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 
 type Ranked<T> = {

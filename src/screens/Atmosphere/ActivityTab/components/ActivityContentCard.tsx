@@ -1,4 +1,4 @@
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {useAtmosphereFeedback} from '#/components/atmosphere/feedFeedback'
 import {useLogContentPress} from '#/components/atmosphere/metrics/context'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'

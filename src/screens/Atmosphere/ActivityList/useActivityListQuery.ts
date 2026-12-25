@@ -21,8 +21,8 @@ import {
 import {usePageCache} from '#/screens/Atmosphere/ActivityTab/data/pageCache'
 import {moderateActivity} from '#/screens/Atmosphere/ActivityTab/data/rows'
 import {toViewContent} from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
-import {isModerationHidden} from '#/components/atmosphere/moderation'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
+import {isModerationHidden} from '#/components/atmosphere/atmosphereModeration'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 

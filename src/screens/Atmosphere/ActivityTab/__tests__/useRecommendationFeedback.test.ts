@@ -3,7 +3,7 @@ import {act, renderHook} from '@testing-library/react-native'
 import {article} from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {type RecommendedItem} from '#/screens/Atmosphere/ActivityTab/data/mix'
 import {useRecommendationFeedback} from '#/screens/Atmosphere/ActivityTab/data/useRecommendationFeedback'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {useFeedFeedbackCore} from '#/features/feedFeedback'
 
 const mockSendInteraction = jest.fn()

@@ -14,13 +14,13 @@ import {atoms as a, useTheme} from '#/alf'
 import * as ActionButton from '#/components/atmosphere/ActionButton'
 import {ActionRowAppName} from '#/components/atmosphere/AppName'
 import {AtmosphereCardMenu} from '#/components/atmosphere/AtmosphereCardMenu'
-import {AtmosphereShareMenu} from '#/components/atmosphere/AtmosphereShareMenu'
-import {CardBackgroundTint} from '#/components/atmosphere/CardBackgroundTint'
 import {
   getAssociatedProfile,
   getProfileBanner,
   getProfileName,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
+import {AtmosphereShareMenu} from '#/components/atmosphere/AtmosphereShareMenu'
+import {CardBackgroundTint} from '#/components/atmosphere/CardBackgroundTint'
 import {LikeButton} from '#/components/atmosphere/LikeButton'
 import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'

@@ -1,6 +1,6 @@
 import {getActivityGroupLayout} from '#/screens/Atmosphere/ActivityTab/data/groupLayout'
 import {type ActivityCardRow} from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
 
 /**

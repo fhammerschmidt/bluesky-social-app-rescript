@@ -16,17 +16,17 @@ import {contrastRatio} from '#/alf/util/colorGeneration'
 import * as ActionButton from '#/components/atmosphere/ActionButton'
 import {ActionRowAppName} from '#/components/atmosphere/AppName'
 import {AtmosphereCardMenu} from '#/components/atmosphere/AtmosphereCardMenu'
+import {getProfileBanner} from '#/components/atmosphere/atmosphereContent'
+import {isActorHidden} from '#/components/atmosphere/atmosphereModeration'
 import {
   CardBackgroundTint,
   useCardBackgroundColor,
 } from '#/components/atmosphere/CardBackgroundTint'
-import {getProfileBanner} from '#/components/atmosphere/content'
 import {
   toSubscribableView,
   useAtmosphereLike,
   useAtmosphereLikeCount,
 } from '#/components/atmosphere/LikeButton/useAtmosphereLike'
-import {isActorHidden} from '#/components/atmosphere/moderation'
 import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {
   getPublicationAuthor,

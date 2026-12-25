@@ -14,12 +14,12 @@ import {atoms as a, native, ThemeProvider, useTheme, utils, web} from '#/alf'
 import * as ActionButton from '#/components/atmosphere/ActionButton'
 import {ActionRowAppName} from '#/components/atmosphere/AppName'
 import {AtmosphereCardMenu} from '#/components/atmosphere/AtmosphereCardMenu'
-import {AtmosphereShareMenu} from '#/components/atmosphere/AtmosphereShareMenu'
 import {
   getAssociatedProfile,
   getGalleryImages,
   getProfileName,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
+import {AtmosphereShareMenu} from '#/components/atmosphere/AtmosphereShareMenu'
 import {LikeButton} from '#/components/atmosphere/LikeButton'
 import {PhotoCardBlur} from '#/components/atmosphere/PhotoCard/Blur'
 import {useCardHover} from '#/components/atmosphere/useCardHover'

@@ -13,12 +13,12 @@ import {
   type AtmosphereContent,
   getAssociatedProfile,
   getGalleryImage,
-} from '#/components/atmosphere/content'
+} from '#/components/atmosphere/atmosphereContent'
 import {
   isActorHidden,
   isModerationHidden,
   moderateAtmosphereContent,
-} from '#/components/atmosphere/moderation'
+} from '#/components/atmosphere/atmosphereModeration'
 import {withPostLinkThumb} from '#/components/atmosphere/standardSite/publicationUtils'
 import {app, place, site, social} from '#/lexicons'
 import * as bsky from '#/types/bsky'

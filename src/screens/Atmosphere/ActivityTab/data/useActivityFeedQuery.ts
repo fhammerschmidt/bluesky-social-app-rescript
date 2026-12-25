@@ -40,8 +40,8 @@ import {
 import {
   type AtmosphereContent,
   getAssociatedProfile,
-} from '#/components/atmosphere/content'
-import {isModerationHidden} from '#/components/atmosphere/moderation'
+} from '#/components/atmosphere/atmosphereContent'
+import {isModerationHidden} from '#/components/atmosphere/atmosphereModeration'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 

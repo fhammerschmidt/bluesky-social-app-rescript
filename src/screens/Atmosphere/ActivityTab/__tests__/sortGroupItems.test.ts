@@ -6,7 +6,7 @@ import {
   publication,
 } from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {sortGroupItems} from '#/screens/Atmosphere/ActivityTab/data/sortGroupItems'
-import {type AtmosphereContent} from '#/components/atmosphere/content'
+import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
 import {type app} from '#/lexicons'
 
 const clean = {blur: false} as ModerationUI

@@ -5,3 +5,7 @@ external cidToString: cidString => string = "%identity"
 external uriToString: uriString => string = "%identity"
 
 @module("@atproto/syntax") external isValidDid: string => bool = "isValidDid"
+
+// The SDK predicate explicitly handles arbitrary unknown input.
+@module("@atproto/syntax")
+external isValidDidUnknown: unknown => bool = "isValidDid"
