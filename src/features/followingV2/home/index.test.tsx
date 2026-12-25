@@ -29,7 +29,7 @@ jest.mock('#/view/screens/Home', () => {
   return {HomeScreen: () => <Text>legacy home</Text>}
 })
 
-jest.mock('./Home', () => {
+jest.mock('./FollowingV2Home', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {HomeScreen: () => <Text>following v2 home</Text>}

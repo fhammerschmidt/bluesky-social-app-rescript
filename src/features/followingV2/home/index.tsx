@@ -5,7 +5,7 @@ import {
 import {HomeScreen as LegacyHomeScreen} from '#/view/screens/Home'
 import {useAnalytics} from '#/analytics'
 import {isFollowingV2HomeForkEnabled} from '#/features/followingV2/eligibility'
-import {HomeScreen as FollowingV2HomeScreen} from './Home'
+import {HomeScreen as FollowingV2HomeScreen} from './FollowingV2Home'
 
 /**
  * The Home route. With `following_v2:enable` on, it renders the fork of Home in
