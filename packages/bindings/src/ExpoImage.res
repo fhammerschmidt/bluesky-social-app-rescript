@@ -324,3 +324,17 @@ module ZoomImage = {
 
 @module("expo-image") @scope("Image")
 external clearMemoryCache: unit => promise<bool> = "clearMemoryCache"
+
+module VideoBackground = {
+  type source = {uri: option<string>}
+
+  type props = {
+    source: source,
+    accessibilityIgnoresInvertColors: bool,
+    style: NativeStyle.t,
+    cachePolicy: [#"memory-disk"],
+    children: React.element,
+  }
+
+  @module("expo-image") external make: React.component<props> = "ImageBackground"
+}

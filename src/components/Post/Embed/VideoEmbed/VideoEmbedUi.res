@@ -77,3 +77,8 @@ module Loader = {
   type props = {fill: string, size: [#lg]}
   @module("#/components/Loader") external make: React.component<props> = "Loader"
 }
+
+module PlayButton = {
+  type props = {style: Style.t, onPress: unit => unit, label: string, children: React.element}
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}

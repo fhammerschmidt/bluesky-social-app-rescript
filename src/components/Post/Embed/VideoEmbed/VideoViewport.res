@@ -90,3 +90,11 @@ type nearScreenProps = {children: React.element}
 let \"OnlyNearScreen" = React.component(({children}: nearScreenProps) =>
   React.useContext(nearScreenContext) ? children : React.null
 )
+
+module Observer = {
+  let make = \"ViewportObserver"
+}
+
+module NearScreen = {
+  let make = \"OnlyNearScreen"
+}

@@ -67,3 +67,48 @@ type fatalOptions = {
 
 @module("./VideoEmbedInnerWeb.shared") @new
 external fatal: fatalOptions => JsError.t = "HLSFatalError"
+
+@module("./VideoEmbedInnerWeb.shared") @instanceOf("VideoNotFoundError")
+type notFoundError = private JsError.t
+
+@module("./VideoEmbedInnerWeb.shared") @instanceOf("HLSUnsupportedError")
+type unsupportedError = private JsError.t
+
+@module("./VideoEmbedInnerWeb.shared") @instanceOf("HLSFatalError")
+type fatalError = private JsError.t
+
+@get external detail: fatalError => string = "detail"
+@get external errorType: fatalError => string = "type"
+@get external diagnostics: fatalError => diagnostics = "diagnostics"
+
+@unboxed
+type reason =
+  | NotFound(notFoundError)
+  | Unsupported(unsupportedError)
+  | Fatal(fatalError)
+  | Error(JsError.t)
+  | Object(dict<unknown>)
+  | String(string)
+  | Number(float)
+  | Boolean(bool)
+  | BigInt(bigint)
+  | Symbol(Symbol.t)
+  | Function(unit => unknown)
+  | @as(null) Null
+  | @as(undefined) Undefined
+
+external viewReason: unknown => reason = "%identity"
+
+type tags = {hls_error_detail: string, hls_error_type: string}
+type metadata = {tags?: tags, hls?: diagnostics}
+@unboxed type fatalReason = FatalMetadata(fatalError) | OtherError(JsError.t)
+external fatalReason: JsError.t => fatalReason = "%identity"
+
+let metadata = error =>
+  switch fatalReason(error) {
+  | FatalMetadata(error) => {
+      tags: {hls_error_detail: detail(error), hls_error_type: errorType(error)},
+      hls: diagnostics(error),
+    }
+  | _ => {}
+  }

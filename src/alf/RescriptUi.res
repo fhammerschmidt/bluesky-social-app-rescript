@@ -471,3 +471,6 @@ module DarkTheme = {
 @module("#/lib/constants") external hitSlop30: Bindings.NativeEvents.hitSlop = "HITSLOP_30"
 
 @module("#/alf") @scope("atoms") external mbXs: Style.t = "mb_xs"
+
+type mobileStyle = {android: Style.t, ios: Style.t}
+@module("#/alf") external platformMobileStyle: mobileStyle => Style.t = "platform"
