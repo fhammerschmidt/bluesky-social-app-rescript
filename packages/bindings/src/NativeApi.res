@@ -80,6 +80,12 @@ external flattenStyle: NativeStyle.t => NativeStyle.t = "flatten"
 @module("react-native") @scope("AccessibilityInfo")
 external announceForAccessibility: string => unit = "announceForAccessibility"
 
+type accessibilityAnnouncementOptions = {queue: bool}
+
+@module("react-native") @scope("AccessibilityInfo")
+external announceForAccessibilityWithOptions: (string, accessibilityAnnouncementOptions) => unit =
+  "announceForAccessibilityWithOptions"
+
 module Image = {
   @module("react-native") @scope("Image")
   external getSize: (string, (float, float) => unit, unknown => unit) => unit = "getSize"

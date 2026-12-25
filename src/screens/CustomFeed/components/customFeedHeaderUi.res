@@ -3,16 +3,6 @@ module Style = Bindings.NativeStyle
 @module("#/alf") @scope("atoms") external sticky: Style.t = "sticky"
 @module("#/alf") @scope("atoms") external transitionAll: Style.t = "transition_all"
 
-module SavedRecord: {
-  let pin: (RescriptAtproto.SavedFeed.t, bool) => RescriptAtproto.SavedFeed.t
-} = {
-  external fields: RescriptAtproto.SavedFeed.t => dict<unknown> = "%identity"
-  external asSaved: dict<unknown> => RescriptAtproto.SavedFeed.t = "%identity"
-
-  let pin = (base, pinned) =>
-    asSaved(dict{...fields(base), "pinned": Bindings.JsValue.toUnknown(pinned)})
-}
-
 module Center = {
   type props = {style: Style.t, children: React.element}
   @module("#/components/Layout") external make: React.component<props> = "Center"

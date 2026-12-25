@@ -164,7 +164,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
         switch feedState {
         | SavedUnpinned(config) | SavedPinned(config) =>
           pinned := !Bindings.JsValue.isTruthy(SavedFeed.pinned(config))
-          updateSavedFeeds([CustomFeedHeaderUi.SavedRecord.pin(config, pinned.contents)])
+          updateSavedFeeds([SavedFeed.withPinned(config, pinned.contents)])
         | Unsaved =>
           addSavedFeeds([{SavedFeed.kind: #feed, value: FeedSourceInfo.uri(info), pinned: true}])
         }

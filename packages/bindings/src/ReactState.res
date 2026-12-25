@@ -190,6 +190,9 @@ external useEmptyFunctionState: unit => (option<'fn>, (unit => 'fn) => unit) = "
 module ArrayUpdate = {
   @unboxed type update<'a> = Set(array<'a>) | Modify(array<'a> => array<'a>)
   @module("react") external useState: array<'a> => (array<'a>, update<'a> => unit) = "useState"
+
+  @module("react")
+  external useLazyState: (unit => array<'a>) => (array<'a>, update<'a> => unit) = "useState"
 }
 
 // For plain non-function data values such as a selected SDK record, preserve
