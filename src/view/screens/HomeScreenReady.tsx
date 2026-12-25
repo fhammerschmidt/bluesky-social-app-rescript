@@ -6,7 +6,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {ActivityIndicator, StyleSheet} from 'react-native'
 import {
   Reanimated3DefaultSpringConfig,
   withSpring,
@@ -29,15 +28,10 @@ import {
 } from '#/lib/routes/types'
 import {getLocalizedFeedName} from '#/lib/strings/feedNames'
 import {emitSoftReset} from '#/state/events'
-import {
-  type SavedFeedSourceInfo,
-  usePinnedFeedsInfos,
-} from '#/state/queries/feedQueries'
+import {type SavedFeedSourceInfo} from '#/state/queries/feedQueries'
 import {type FeedDescriptor, type FeedParams} from '#/state/queries/post-feed'
-import {usePreferencesQuery} from '#/state/queries/preferences'
 import {type UsePreferencesQueryResponse} from '#/state/queries/preferences/types'
 import {useSession} from '#/state/session'
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
 import {useSelectedFeed, useSetSelectedFeed} from '#/state/shell/selectedFeed'
 import {FeedPage} from '#/view/com/feeds/FeedPage'
 import {HomeHeader} from '#/view/com/home/HomeHeader'
@@ -49,78 +43,13 @@ import {
 import {CustomFeedEmptyState} from '#/view/com/posts/CustomFeedEmptyState'
 import {FollowingEmptyState} from '#/view/com/posts/FollowingEmptyState'
 import {FollowingEndOfFeed} from '#/view/com/posts/FollowingEndOfFeed'
-import {
-  HomeHeaderModeProvider,
-  useHomeHeaderMode,
-} from '#/view/com/util/MainScrollProvider'
+import {useHomeHeaderMode} from '#/view/com/util/MainScrollProvider'
 import {NoFeedsPinned} from '#/screens/Home/NoFeedsPinned'
-import * as Layout from '#/components/Layout'
 import {useAnalytics} from '#/analytics'
-import {IS_NATIVE, IS_WEB} from '#/env'
 import {useDemoMode} from '#/storage/hooks/demo-mode'
 
 type Props = NativeStackScreenProps<HomeTabNavigatorParams, 'Home' | 'Start'>
-export function HomeScreen(props: Props) {
-  const {setShowLoggedOut} = useLoggedOutViewControls()
-  const {data: preferences} = usePreferencesQuery()
-  const {currentAccount} = useSession()
-  const {data: pinnedFeedInfos, isLoading: isPinnedFeedsLoading} =
-    usePinnedFeedsInfos()
-
-  useEffect(() => {
-    if (IS_WEB && !currentAccount) {
-      const getParams = new URLSearchParams(window.location.search)
-      const splash = getParams.get('splash')
-      if (splash === 'true') {
-        setShowLoggedOut(true)
-        return
-      }
-    }
-
-    const params = props.route.params
-    if (
-      currentAccount &&
-      props.route.name === 'Start' &&
-      params?.name &&
-      params?.rkey
-    ) {
-      props.navigation.navigate('StarterPack', {
-        rkey: params.rkey,
-        name: params.name,
-      })
-    }
-  }, [
-    currentAccount,
-    props.navigation,
-    props.route.name,
-    props.route.params,
-    setShowLoggedOut,
-  ])
-
-  if (preferences && pinnedFeedInfos && !isPinnedFeedsLoading) {
-    return (
-      <Layout.Screen testID="HomeScreen" noInsetTop={IS_NATIVE}>
-        <HomeHeaderModeProvider>
-          <HomeScreenReady
-            {...props}
-            preferences={preferences}
-            pinnedFeedInfos={pinnedFeedInfos}
-          />
-        </HomeHeaderModeProvider>
-      </Layout.Screen>
-    )
-  } else {
-    return (
-      <Layout.Screen>
-        <Layout.Center style={styles.loading}>
-          <ActivityIndicator size="large" />
-        </Layout.Center>
-      </Layout.Screen>
-    )
-  }
-}
-
-function HomeScreenReady({
+export function HomeScreenReady({
   preferences,
   pinnedFeedInfos,
 }: Props & {
@@ -383,12 +312,3 @@ function HomeScreenReady({
     </Pager>
   )
 }
-
-const styles = StyleSheet.create({
-  loading: {
-    height: '100%',
-    alignContent: 'center',
-    justifyContent: 'center',
-    paddingBottom: 100,
-  },
-})
