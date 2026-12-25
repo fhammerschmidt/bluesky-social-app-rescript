@@ -1,7 +1,7 @@
 type props = {
   view: RescriptAtproto.Graph.listView,
   showPinButton?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let make: React.component<props>
@@ -12,9 +12,9 @@ let createProfileListHref: hrefProps => string
 
 type titleProps = {
   title: string,
-  creator?: Bindings.ProfileModeration.view,
+  creator?: ProfileModeration.view,
   purpose?: string,
-  modUi?: Bindings.ProfileModeration.ui,
+  modUi?: ProfileModeration.ui,
 }
 
 let \"TitleAndByline": React.component<titleProps>

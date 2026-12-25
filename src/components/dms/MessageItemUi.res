@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 module Lingui = Bindings.Lingui
 module RichText = Bindings.RichText
 module Lex = LexiconBindings
@@ -70,12 +70,12 @@ let blockedByList = profile =>
   }
 
 @module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
-type animationBuilder = Bindings.Reanimated.builder
+type animationBuilder = Reanimated.builder
 @module("#/alf") external nativeAnimation: animationBuilder => option<animationBuilder> = "native"
 
-module AnimatedView = Bindings.Reanimated.StyledView
+module AnimatedView = Reanimated.StyledView
 
-module LayoutConfig = Bindings.Reanimated.LayoutConfig
+module LayoutConfig = Reanimated.LayoutConfig
 
 module Avatar = {
   type props = {
@@ -108,7 +108,7 @@ module RichTextView = {
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 
-module ReactionPressable = Bindings.NativePressable.OptionalAction
+module ReactionPressable = NativePressable.OptionalAction
 
 module ReplyButton = {
   type props = {

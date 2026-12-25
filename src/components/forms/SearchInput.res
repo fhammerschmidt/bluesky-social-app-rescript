@@ -1,11 +1,11 @@
 module U = SearchInputUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module O = Bindings.JsObject
-module Ref = Bindings.ReactRef
-module View = Bindings.NativeView
-module Input = Bindings.NativeTextInput
+module Style = NativeStyle
+module V = JsValue
+module O = JsObject
+module Ref = ReactRef
+module View = NativeView
+module Input = NativeTextInput
 module Lingui = Bindings.Lingui
 
 // SearchInput intentionally forwards the complete open TextField props.

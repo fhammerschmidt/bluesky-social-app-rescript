@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
@@ -9,21 +9,11 @@ let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
 let getHero = theme =>
   switch theme {
   | "light" =>
-    Some(
-      Bindings.ExpoImage.requireAsset(
-        "../../../../assets/images/groupchats_announcement_light.webp",
-      ),
-    )
+    Some(ExpoImage.requireAsset("../../../../assets/images/groupchats_announcement_light.webp"))
   | "dark" =>
-    Some(
-      Bindings.ExpoImage.requireAsset(
-        "../../../../assets/images/groupchats_announcement_dark.webp",
-      ),
-    )
+    Some(ExpoImage.requireAsset("../../../../assets/images/groupchats_announcement_dark.webp"))
   | "dim" =>
-    Some(
-      Bindings.ExpoImage.requireAsset("../../../../assets/images/groupchats_announcement_dim.webp"),
-    )
+    Some(ExpoImage.requireAsset("../../../../assets/images/groupchats_announcement_dim.webp"))
   | _ => None
   }
 
@@ -37,7 +27,7 @@ module Feature = {
 
   let make = React.component(({icon, titleText, descriptionText, ?style}: props) => {
     let t = RescriptUi.useTheme()
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flexRow,
         RescriptUi.gapMd,
@@ -47,11 +37,11 @@ module Feature = {
       {React.jsx(
         icon,
         dict{
-          "size": Bindings.JsValue.toUnknown("md"),
-          "style": Bindings.JsValue.toUnknown(Style.Array([Style.Object(t.atoms.text)])),
+          "size": JsValue.toUnknown("md"),
+          "style": JsValue.toUnknown(Style.Array([Style.Object(t.atoms.text)])),
         },
       )}
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gap2xs])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
           {titleText}
         </RescriptUi.Text>
@@ -60,20 +50,20 @@ module Feature = {
         >
           {descriptionText}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   })
 }
 
 let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps) => {
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let navigation = Bindings.ReactNavigation.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let nuxDialogs = NuxDialogUi.useNuxDialogContext()
   let control = BadgeUi.useDialogControl()
-  let {bottom} = Bindings.NativeSafeArea.useInsets()
+  let {bottom} = NativeSafeArea.useInsets()
   // The measured footer pads the absolutely positioned bottom content.
-  let (footerHeight, setFooterHeight) = Bindings.ReactState.useFloatState(
+  let (footerHeight, setFooterHeight) = ReactState.useFloatState(
     NuxDialogUi.platformHeight({native: 124. +. bottom, web: 128., default_: 0.}),
   )
   NuxDialogUi.useAutoOpen(control)
@@ -82,7 +72,7 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
     BadgeUi.closeThen(
       control,
       () =>
-        navigation->Bindings.ReactNavigation.dispatch(
+        navigation->ReactNavigation.dispatch(
           NuxDialogUi.groupChatAction({pushToNewGroupChat: true}),
         ),
     )
@@ -96,21 +86,21 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
         RescriptUi.native(RescriptUi.hFull),
         RescriptUi.web(
           Style.Array([
-            Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(440.)}),
+            Style.Object(dict{"maxWidth": JsValue.toUnknown(440.)}),
             RescriptUi.overflowHidden,
-            Style.Object(dict{"borderRadius": Bindings.JsValue.toUnknown(32.)}),
+            Style.Object(dict{"borderRadius": JsValue.toUnknown(32.)}),
           ]),
         ),
       ])}
       contentContainerStyle={Style.Array([
         RescriptUi.native(RescriptUi.p0),
         RescriptUi.web(RescriptUi.pMd),
-        Style.Object(dict{"paddingBottom": Bindings.JsValue.toUnknown(footerHeight)}),
+        Style.Object(dict{"paddingBottom": JsValue.toUnknown(footerHeight)}),
       ])}
       footer={<NuxDialogUi.Footer
         onLayout={evt => setFooterHeight(evt.nativeEvent.layout.height)} border=false
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.gapMd,
             RescriptUi.native(RescriptUi.pxLg),
@@ -135,10 +125,10 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
               {Lingui.trans(Lingui.msg({message: "Start a group chat"}))}
             </BadgeUi.ButtonText>
           </NuxDialogUi.Button>
-        </Bindings.NativeView>
+        </NativeView>
       </NuxDialogUi.Footer>}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.wFull,
           RescriptUi.platform({
@@ -147,12 +137,12 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
           }),
         ])}
       >
-        <Bindings.ExpoImage.AccessibleOptionalAsset
+        <ExpoImage.AccessibleOptionalAsset
           accessibilityIgnoresInvertColors=true
           source={getHero(RescriptUi.themeName(t))}
           style={Style.Array([
             RescriptUi.wFull,
-            Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(343. /. 230.)}),
+            Style.Object(dict{"aspectRatio": JsValue.toUnknown(343. /. 230.)}),
           ])}
           alt={l(
             Lingui.msg({
@@ -162,44 +152,40 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
           )}
           useAppleWebpCodec=true
         />
-      </Bindings.NativeView>
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.pxXl, RescriptUi.pt2xl, RescriptUi.gap2xl])}
-      >
-        <Bindings.NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapSm])}>
-          <Bindings.NativeView
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.pxXl, RescriptUi.pt2xl, RescriptUi.gap2xl])}>
+        <NativeView style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapSm])}>
+          <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.alignCenter,
               RescriptUi.gapXs,
-              Style.Object(dict{"left": Bindings.JsValue.toUnknown(-6.)}),
+              Style.Object(dict{"left": JsValue.toUnknown(-6.)}),
             ])}
           >
             {React.jsx(
               SvgIconSparkle.\"Sparkle_Stroke2_Corner0_Rounded",
               dict{
-                "fill": Bindings.JsValue.toUnknown(t.palette.primary_500),
-                "size": Bindings.JsValue.toUnknown("sm"),
+                "fill": JsValue.toUnknown(t.palette.primary_500),
+                "size": JsValue.toUnknown("sm"),
               },
             )}
             <RescriptUi.Text
               style={Style.Array([
                 RescriptUi.textSm,
                 RescriptUi.fontMedium,
-                Style.Object(dict{"color": Bindings.JsValue.toUnknown(t.palette.primary_500)}),
+                Style.Object(dict{"color": JsValue.toUnknown(t.palette.primary_500)}),
               ])}
             >
               {Lingui.trans(Lingui.msg({message: "New", context: "nux-description"}))}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.textCenter,
               RescriptUi.fontBold,
               RescriptUi.leadingTight,
-              Style.Object(
-                dict{"fontSize": Bindings.JsValue.toUnknown(NuxDialogUi.isWeb ? 32. : 36.)},
-              ),
+              Style.Object(dict{"fontSize": JsValue.toUnknown(NuxDialogUi.isWeb ? 32. : 36.)}),
             ])}
           >
             {Lingui.trans(Lingui.msg({message: "Group Chats"}))}
@@ -207,10 +193,8 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
           <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.textCenter])}>
             {Lingui.trans(Lingui.msg({message: "Take the conversation private."}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView
-          style={Style.Array([RescriptUi.gapXl, RescriptUi.ptSm, RescriptUi.pbMd])}
-        >
+        </NativeView>
+        <NativeView style={Style.Array([RescriptUi.gapXl, RescriptUi.ptSm, RescriptUi.pbMd])}>
           <Feature
             icon=SvgIconChainLink.\"ChainLink_Stroke2_Corner0_Rounded"
             titleText={Lingui.trans(Lingui.msg({message: "Add people with a link"}))}
@@ -232,8 +216,8 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
               Lingui.msg({message: "Mute, leave, or remove people anytime. It’s your chat."}),
             )}
           />
-        </Bindings.NativeView>
-      </Bindings.NativeView>
+        </NativeView>
+      </NativeView>
     </NuxDialogUi.WithFooter>
   </NuxDialogUi.FullHeightOuter>
 })

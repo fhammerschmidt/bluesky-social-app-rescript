@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 module DialogUi = ModerationDialogUi
 module Cause = UseModerationCauseDescription
 
@@ -144,7 +142,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
   let desc = Cause.useModerationCauseDescription(cause)
   let currentDid = DialogUi.currentDid()
   let timeDiff = UseTimeAgo.useGetTimeAgo(Some({future: true}))
-  let (isAppealing, setIsAppealing) = Bindings.ReactState.useBoolState(false)
+  let (isAppealing, setIsAppealing) = ReactState.useBoolState(false)
   let {gtPhone} = DialogUi.useBreakpoints()
   let control = props.control
   let modcause = Nullable.toOption(cause)
@@ -183,7 +181,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
       )}
       style=webWidth
     >
-      <Bindings.NativeView style={Style.Array([xGutters, RescriptUi.pbLg])}>
+      <NativeView style={Style.Array([xGutters, RescriptUi.pbLg])}>
         <RescriptUi.Text
           emoji=true
           style={Style.Array([
@@ -205,7 +203,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
           {description}
         </RescriptUi.Text>
         {canAppeal
-          ? <Bindings.NativeView
+          ? <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
                 RescriptUi.flexWrap,
@@ -238,20 +236,20 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
               >
                 <DialogUi.ButtonText>{Lingui.trans(Lingui.msgTag`Appeal`)}</DialogUi.ButtonText>
               </DialogUi.Button>
-            </Bindings.NativeView>
-          : Bindings.ReactElements.falseNode}
+            </NativeView>
+          : ReactElements.falseNode}
         {JsValue.isTruthy(desc.isSubjectAccount)
           ? <DialogUi.Admonition kind=#info style={Style.Array([RescriptUi.mtMd])}>
               {Lingui.trans(
                 Lingui.msgTag`This label was applied to the entire user account and will appear on all posts.`,
               )}
             </DialogUi.Admonition>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
       {switch modcause {
       | Some(cause) if cause.kind == "label" =>
         let label = cause.label
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             xGutters,
             RescriptUi.pyMd,
@@ -276,7 +274,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
               >
                 {Lingui.trans(Lingui.msgTag`This label was applied by the author.`)}
               </RescriptUi.Text>
-            : <Bindings.NativeView
+            : <NativeView
                 style={Style.Array([
                   RescriptUi.flexRow,
                   RescriptUi.justifyBetween,
@@ -307,7 +305,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
                 </RescriptUi.Text>
                 {switch DialogUi.expiration(label) {
                 | Some(exp) if JsValue.isTruthy(exp) =>
-                  <Bindings.NativeView>
+                  <NativeView>
                     <RescriptUi.Text
                       style={Style.Array([
                         RescriptUi.leadingSnug,
@@ -322,16 +320,16 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
                         )}`,
                       )}
                     </RescriptUi.Text>
-                  </Bindings.NativeView>
+                  </NativeView>
                 | _ => React.null
                 }}
-              </Bindings.NativeView>}
-        </Bindings.NativeView>
-      | _ => Bindings.ReactElements.falseNode
+              </NativeView>}
+        </NativeView>
+      | _ => ReactElements.falseNode
       }}
       {isNative
-        ? <Bindings.NativeView style={Style.Object(dict{"height": JsValue.toUnknown(40)})} />
-        : Bindings.ReactElements.falseNode}
+        ? <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(40)})} />
+        : ReactElements.falseNode}
       <DialogUi.Close />
     </DialogUi.ScrollableInner>
   }

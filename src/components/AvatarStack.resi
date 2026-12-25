@@ -1,5 +1,5 @@
 type props = {
-  profiles: array<Bindings.ProfileModeration.view>,
+  profiles: array<ProfileModeration.view>,
   size?: float,
   numPending?: float,
   backgroundColor?: string,

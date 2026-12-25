@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
 module DialogUi = ModerationDialogUi
 
 type props = {
@@ -25,7 +23,7 @@ let \"Label" = React.component((
   let {labeler, strings} = UseLabelInfo.useLabelInfo(label)
   let sourceName = DialogUi.sourceName(label, labeler)
   let timeDiff = UseTimeAgo.useGetTimeAgo(Some({future: true}))
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.border,
       Style.Object(t.atoms.border_contrast_low),
@@ -33,10 +31,8 @@ let \"Label" = React.component((
       RescriptUi.overflowHidden,
     ])}
   >
-    <Bindings.NativeView
-      style={Style.Array([RescriptUi.pMd, RescriptUi.gapSm, RescriptUi.flexRow])}
-    >
-      <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
+    <NativeView style={Style.Array([RescriptUi.pMd, RescriptUi.gapSm, RescriptUi.flexRow])}>
+      <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs])}>
         <RescriptUi.Text
           emoji=true style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.textMd])}
         >
@@ -54,10 +50,10 @@ let \"Label" = React.component((
                 Lingui.msgTag`This label was applied to the entire user account and will appear on all posts.`,
               )}
             </DialogUi.Admonition>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
       {!isSelfLabel
-        ? <Bindings.NativeView>
+        ? <NativeView>
             <DialogUi.Button
               variant=#solid
               color=#primary_subtle
@@ -67,18 +63,18 @@ let \"Label" = React.component((
             >
               <DialogUi.ButtonText>{Lingui.trans(Lingui.msgTag`Appeal`)}</DialogUi.ButtonText>
             </DialogUi.Button>
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView>
+          </NativeView>
+        : ReactElements.falseNode}
+    </NativeView>
     <Divider />
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([RescriptUi.pxMd, RescriptUi.pySm, Style.Object(t.atoms.bg_contrast_25)])}
     >
       {isSelfLabel
         ? <RescriptUi.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium)])}>
             {Lingui.trans(Lingui.msgTag`This label was applied by you.`)}
           </RescriptUi.Text>
-        : <Bindings.NativeView
+        : <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
               RescriptUi.justifyBetween,
@@ -109,7 +105,7 @@ let \"Label" = React.component((
             </RescriptUi.Text>
             {switch DialogUi.expiration(label) {
             | Some(exp) if JsValue.isTruthy(exp) =>
-              <Bindings.NativeView>
+              <NativeView>
                 <RescriptUi.Text
                   style={Style.Array([
                     RescriptUi.leadingSnug,
@@ -124,12 +120,12 @@ let \"Label" = React.component((
                     )}`,
                   )}
                 </RescriptUi.Text>
-              </Bindings.NativeView>
+              </NativeView>
             | _ => React.null
             }}
-          </Bindings.NativeView>}
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+          </NativeView>}
+    </NativeView>
+  </NativeView>
 })
 
 module AppealForm = {
@@ -145,7 +141,7 @@ module AppealForm = {
 let \"LabelsOnMeDialogInner" = React.component((props: props) => {
   let {translate} = Lingui.useLingui()
   let currentDid = DialogUi.currentDid()
-  let (appealingLabel, setAppealingLabel) = Bindings.ReactState.useOptionalDataState(None)
+  let (appealingLabel, setAppealingLabel) = ReactState.useOptionalDataState(None)
   let {labels, kind, control} = props
   let isAccount = kind === #account
   let containsSelfLabel = React.useMemo2(
@@ -182,7 +178,7 @@ let \"LabelsOnMeDialogInner" = React.component((props: props) => {
                 Lingui.msgTag`You may appeal these labels if you feel they were placed in error.`,
               )}
         </RescriptUi.Text>
-        <Bindings.NativeView style={Style.Array([RescriptUi.pyLg, RescriptUi.gapMd])}>
+        <NativeView style={Style.Array([RescriptUi.pyLg, RescriptUi.gapMd])}>
           {React.array(
             labels->Array.map(label =>
               React.jsxKeyed(
@@ -199,7 +195,7 @@ let \"LabelsOnMeDialogInner" = React.component((props: props) => {
               )
             ),
           )}
-        </Bindings.NativeView>
+        </NativeView>
       </>
     }}
     <DialogUi.Close />

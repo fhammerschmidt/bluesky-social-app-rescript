@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 
 @react.component
@@ -13,7 +13,7 @@ let make = (~size=32.) => {
       ? RescriptUi.contrast975(theme.palette)
       : RescriptUi.contrast25(theme.palette)
   <>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.roundedFull,
         Style.Object(

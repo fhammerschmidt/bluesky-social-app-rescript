@@ -1,7 +1,6 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Asset = Bindings.ExpoImagePicker
-module Keyboard = Bindings.NativeApi.Keyboard
+module Style = NativeStyle
+module Asset = ExpoImagePicker
+module Keyboard = NativeApi.Keyboard
 
 type imageUri = {uri: string, width: float, height: float, altText?: string}
 type mediaOptions = {imageUris?: array<imageUri>, openGallery?: bool}
@@ -15,7 +14,7 @@ external shortcutHandler: props => option<shortcut => unit> = "onShortcutPress"
 
 type logger
 @get external logger: PostUi.analytics => logger = "logger"
-type logDetails = {error: Bindings.JsPromise.reason}
+type logDetails = {error: JsPromise.reason}
 @send external logError: (logger, string, logDetails) => unit = "error"
 
 // The picker accepts a missing duration; construct the original one-field object.
@@ -24,7 +23,7 @@ external galleryOptions: (~selectionCountRemaining: float, unit) => PickerShared
 
 module ShortcutButton = {
   type props = {
-    onPress: Bindings.NativeEvents.propagationEvent => unit,
+    onPress: NativeEvents.propagationEvent => unit,
     label: string,
     accessibilityHint: string,
     variant: [#ghost],
@@ -36,7 +35,7 @@ module ShortcutButton = {
 }
 
 let logFailure = (analytics, message, reason) => {
-  if !String.includes(String.toLowerCase(Bindings.JsPromise.stringify(reason)), "cancel") {
+  if !String.includes(String.toLowerCase(JsPromise.stringify(reason)), "cancel") {
     logError(logger(analytics), message, {error: reason})
   }
 }
@@ -59,7 +58,7 @@ let galleryImages = result => {
       | _ => false
       }
     )
-    ->Bindings.JsArray.slice(0., SelectMediaButtonUi.maxGalleryImages)
+    ->JsArray.slice(0., SelectMediaButtonUi.maxGalleryImages)
     ->Array.map(asset => {
       uri: Asset.uri(asset),
       width: Asset.width(asset),
@@ -79,7 +78,7 @@ let useGalleryAction =
     requestVideoAccessIfNeeded,
     sheetWrapper,
   ) => React.useMemo6(() => {
-      let run = Bindings.NativeControl.createConditionalAwaitChainGuard(
+      let run = NativeControl.createConditionalAwaitChainGuard(
         () => {
           onShortcutPress->Option.forEach(callback => callback(#gallery))
           if isNative {
@@ -114,7 +113,7 @@ let useGalleryAction =
         reason => logFailure(analytics, "Error opening image picker", reason),
       )
       event => {
-        Bindings.NativeEvents.stopPropagation(event)
+        NativeEvents.stopPropagation(event)
         run()->ignore
       }
     }, (
@@ -144,20 +143,20 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
     requestVideoAccessIfNeeded,
     sheetWrapper,
   )
-  let onPressCamera = Bindings.NativeControl.createConditionalAwaitChainGuard(
+  let onPressCamera = NativeControl.createConditionalAwaitChainGuard(
     () => {
       onShortcutPress->Option.forEach(callback => callback(#camera))
       true
     },
     requestCameraAccessIfNeeded,
     (_, access) =>
-      if Bindings.JsValue.isTruthy(access) {
+      if JsValue.isTruthy(access) {
         dismissKeyboard()
         Some({
-          pending: Picker.openCamera(dict{"mediaTypes": Bindings.JsValue.toUnknown("images")}),
+          pending: Picker.openCamera(dict{"mediaTypes": JsValue.toUnknown("images")}),
           finish: image =>
             switch image {
-            | Some(image) if Bindings.JsValue.isTruthy(image) =>
+            | Some(image) if JsValue.isTruthy(image) =>
               onOpenComposer({
                 imageUris: [{uri: image.path, width: image.width, height: image.height}],
               })
@@ -174,10 +173,10 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
     React.jsx(
       component,
       dict{
-        "size": Bindings.JsValue.toUnknown("lg"),
-        "style": Bindings.JsValue.toUnknown(
+        "size": JsValue.toUnknown("lg"),
+        "style": JsValue.toUnknown(
           dict{
-            "color": Bindings.JsValue.toUnknown(
+            "color": JsValue.toUnknown(
               interaction.hovered || interaction.pressed || interaction.focused
                 ? theme.palette.primary_500
                 : theme.palette->RescriptUi.contrast300,
@@ -186,11 +185,11 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
         ),
       },
     )
-  <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapMd])}>
+  <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapMd])}>
     {isNative
       ? <ShortcutButton
           onPress={event => {
-            Bindings.NativeEvents.stopPropagation(event)
+            NativeEvents.stopPropagation(event)
             onPressCamera()->ignore
           }}
           label={translate(Lingui.msgTag`Open camera`)}
@@ -200,7 +199,7 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
         >
           {interaction => icon(SvgIconCamera.\"Camera_Stroke2_Corner0_Rounded", interaction)}
         </ShortcutButton>
-      : Bindings.ReactElements.falseNode}
+      : ReactElements.falseNode}
     <ShortcutButton
       onPress=onPressImage
       label={translate(Lingui.msgTag`Add image`)}
@@ -210,7 +209,7 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
     >
       {interaction => icon(SvgIconImage.\"Image_Stroke2_Corner2_Rounded", interaction)}
     </ShortcutButton>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ComposerPromptMediaActions"

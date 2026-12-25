@@ -7,7 +7,7 @@ let queuedNuxs = [
 ]
 
 let context = React.createContext({NuxDialogUi.activeNux: None, dismissActiveNux: () => ()})
-Bindings.ReactState.setContextDisplayName(context, "NuxDialogContext")
+ReactState.setContextDisplayName(context, "NuxDialogContext")
 let useNuxDialogContext = () => React.useContext(context)
 
 type innerProps = {
@@ -21,8 +21,8 @@ module Inner = {
     let ax = PostUi.useAnalytics()
     let geolocation = NuxQueueUi.useGeolocation()
     let {nuxs} = NuxQueueUi.useNuxs()
-    let (snoozed, setSnoozed) = Bindings.ReactState.useLazyBoolState(Snoozing.isSnoozed)
-    let (activeNux, setActiveNux) = Bindings.ReactState.useEmptyStringState()
+    let (snoozed, setSnoozed) = ReactState.useLazyBoolState(Snoozing.isSnoozed)
+    let (activeNux, setActiveNux) = ReactState.useEmptyStringState()
     let {mutateAsync: saveNux} = NuxQueueUi.useSaveNux()
     let {mutate: resetNuxs} = NuxQueueUi.useResetNuxs()
     let snoozeNuxDialog = React.useCallback1(() => {
@@ -41,7 +41,7 @@ module Inner = {
           NuxQueueUi.window,
           id =>
             switch id {
-            | Nullable.Value(id) if Bindings.JsValue.isTruthy(id) =>
+            | Nullable.Value(id) if JsValue.isTruthy(id) =>
               resetNuxs([id])
               Snoozing.unsnooze()
             | _ => ()
@@ -76,11 +76,11 @@ module Inner = {
             setActiveNux(Some(id))
             snoozeNuxDialog()
             saveNux({id, completed: true, data: None})
-            ->Bindings.JsPromise.catchRaw(
+            ->JsPromise.catchRaw(
               e =>
                 NuxQueueUi.error(
                   `NUX dialogs: failed to upsert '${id}' NUX`,
-                  {safeMessage: Bindings.JsPromise.rawMessage(e)},
+                  {safeMessage: JsPromise.rawMessage(e)},
                 ),
             )
             ->ignore
@@ -112,10 +112,10 @@ module Inner = {
         children: React.array([
           activeNux === Some(NuxQueueUi.editNux)
             ? <EditPostsAnnouncement />
-            : Bindings.ReactElements.falseNode,
+            : ReactElements.falseNode,
           activeNux === Some(NuxQueueUi.groupNux)
             ? <GroupChatsAnnouncement />
-            : Bindings.ReactElements.falseNode,
+            : ReactElements.falseNode,
           // Always keep invite-friends control mounted across its handoff.
           <InviteFriendsAnnouncement />,
         ]),
@@ -137,7 +137,7 @@ let \"NuxDialogs" = React.component((_props: SettingsScreenUi.emptyProps) => {
   } else {
     switch (currentAccount, preferences, profile) {
     | (Nullable.Value(currentAccount), Nullable.Value(preferences), Nullable.Value(currentProfile))
-      if Bindings.JsValue.isTruthy(currentProfile.createdAt) &&
+      if JsValue.isTruthy(currentProfile.createdAt) &&
       currentProfile.createdAt !== Nullable.make("0001-01-01T00:00:00.000Z") =>
       <Inner currentAccount currentProfile preferences />
     | _ => React.null

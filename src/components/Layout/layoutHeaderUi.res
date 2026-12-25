@@ -39,7 +39,7 @@ module Screen = {
     testID?: string,
     minimalShell?: bool,
     noInsetTop?: bool,
-    style?: Bindings.NativeStyle.t,
+    style?: NativeStyle.t,
     children: React.element,
   }
 
@@ -60,8 +60,8 @@ module Slot = {
 
 module Center = {
   type props = {
-    style?: Bindings.NativeStyle.t,
-    onLayout?: Bindings.NativeEvents.layoutEvent => unit,
+    style?: NativeStyle.t,
+    onLayout?: NativeEvents.layoutEvent => unit,
     children: React.element,
   }
 

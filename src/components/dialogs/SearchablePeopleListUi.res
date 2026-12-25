@@ -1,7 +1,7 @@
 module S = SearchablePeopleListState
 module A = AddMembersFlowUi
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module U = InitiateChatFlowUi
 
 type convoQuery = {enabled: option<bool>, status: [#accepted], lockStatus: [#unlocked]}
@@ -56,4 +56,4 @@ module Error = {
   @module("#/components/Error") external make: React.component<props> = "Error"
 }
 
-module LayoutView = Bindings.NativeView.StyledLayout
+module LayoutView = NativeView.StyledLayout

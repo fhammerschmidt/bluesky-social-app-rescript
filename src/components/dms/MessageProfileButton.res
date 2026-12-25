@@ -1,8 +1,6 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type props = {profile: Profile.view}
 type navigation
@@ -31,7 +29,7 @@ external useInitiate: initiateOptions => initiateMutation = "useGetConvoForMembe
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 
-module LoadingView = Bindings.NativeView.Styled
+module LoadingView = NativeView.Styled
 
 module Button = {
   type props = {

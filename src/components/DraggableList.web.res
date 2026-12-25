@@ -1,5 +1,5 @@
-module Style = Bindings.NativeStyle
-module Pointer = Bindings.BrowserPointer
+module Style = NativeStyle
+module Pointer = BrowserPointer
 
 type props<'item> = {
   data: array<'item>,
@@ -9,8 +9,8 @@ type props<'item> = {
   onDragStart?: unit => unit,
   onDragEnd?: unit => unit,
   itemHeight: float,
-  scrollRef?: React.ref<Nullable.t<Bindings.Reanimated.scrollView>>,
-  scrollOffset?: Bindings.Reanimated.sharedValue<float>,
+  scrollRef?: React.ref<Nullable.t<Reanimated.scrollView>>,
+  scrollOffset?: Reanimated.sharedValue<float>,
 }
 
 type dragPosition = {activeIndex: int, currentY: float, startY: float}
@@ -51,10 +51,8 @@ let \"SortableList" = React.component((
           next->Array.push(item)->ignore
         }
         let moved =
-          Bindings.JsArray.spliceRemoveAt(next, Int.toFloat(drag.activeIndex), 1.)->Array.getUnsafe(
-            0,
-          )
-        Bindings.JsArray.spliceInsertAt(next, newPos, 0., moved)->ignore
+          JsArray.spliceRemoveAt(next, Int.toFloat(drag.activeIndex), 1.)->Array.getUnsafe(0)
+        JsArray.spliceInsertAt(next, newPos, 0., moved)->ignore
         onReorder(next)
       }
       setDragState(_ => Idle)
@@ -75,12 +73,12 @@ let \"SortableList" = React.component((
   | Idle => -1.
   | Dragging(drag) => getNewPosition(drag)
   }
-  <Bindings.NativeView.PointerContainer
+  <NativeView.PointerContainer
     style={Style.Array([
       Style.Object(
         dict{
-          "height": Bindings.JsValue.toUnknown(Int.toFloat(Array.length(data)) * itemHeight),
-          "position": Bindings.JsValue.toUnknown("relative"),
+          "height": JsValue.toUnknown(Int.toFloat(Array.length(data)) * itemHeight),
+          "position": JsValue.toUnknown("relative"),
         },
       ),
       Style.Object(theme.atoms.bg_contrast_25),
@@ -141,12 +139,10 @@ let \"SortableList" = React.component((
           {React.jsx(
             SvgIconDotGrid.\"DotGrid2x3_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("lg"),
-              "fill": Bindings.JsValue.toUnknown(
-                theme.atoms.text_contrast_medium->RescriptUi.color,
-              ),
-              "style": Bindings.JsValue.toUnknown(
-                Style.Object(dict{"pointerEvents": Bindings.JsValue.toUnknown("none")}),
+              "size": JsValue.toUnknown("lg"),
+              "fill": JsValue.toUnknown(theme.atoms.text_contrast_medium->RescriptUi.color),
+              "style": JsValue.toUnknown(
+                Style.Object(dict{"pointerEvents": JsValue.toUnknown("none")}),
               ),
             },
           )}
@@ -156,34 +152,30 @@ let \"SortableList" = React.component((
       | (false, Dragging(_)) => "transform 200ms ease"
       | (false, Idle) => "none"
       }
-      <Bindings.NativeView
+      <NativeView
         key={keyExtractor(item)}
         style={Style.Array([
           Style.Object(
             dict{
-              "position": Bindings.JsValue.toUnknown("absolute"),
-              "top": Bindings.JsValue.toUnknown(Int.toFloat(index) * itemHeight),
-              "left": Bindings.JsValue.toUnknown(0),
-              "right": Bindings.JsValue.toUnknown(0),
-              "height": Bindings.JsValue.toUnknown(itemHeight),
-              "transform": Bindings.JsValue.toUnknown([
-                {"translateY": isActive ? translationY : offset},
-              ]),
-              "scale": Bindings.JsValue.toUnknown(isActive ? 1.03 : 1.),
-              "zIndex": Bindings.JsValue.toUnknown(isActive ? 999 : 0),
-              "boxShadow": Bindings.JsValue.toUnknown(
-                isActive ? "0 2px 12px rgba(0,0,0,0.06)" : "none",
-              ),
-              "transition": Bindings.JsValue.toUnknown(transition),
+              "position": JsValue.toUnknown("absolute"),
+              "top": JsValue.toUnknown(Int.toFloat(index) * itemHeight),
+              "left": JsValue.toUnknown(0),
+              "right": JsValue.toUnknown(0),
+              "height": JsValue.toUnknown(itemHeight),
+              "transform": JsValue.toUnknown([{"translateY": isActive ? translationY : offset}]),
+              "scale": JsValue.toUnknown(isActive ? 1.03 : 1.),
+              "zIndex": JsValue.toUnknown(isActive ? 999 : 0),
+              "boxShadow": JsValue.toUnknown(isActive ? "0 2px 12px rgba(0,0,0,0.06)" : "none"),
+              "transition": JsValue.toUnknown(transition),
             },
           ),
         ])}
       >
         {renderItem(item, dragHandle)}
-      </Bindings.NativeView>
+      </NativeView>
     })
     ->React.array}
-  </Bindings.NativeView.PointerContainer>
+  </NativeView.PointerContainer>
 })
 
 let make = \"SortableList"

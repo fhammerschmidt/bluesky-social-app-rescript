@@ -1,9 +1,9 @@
 type props = {
   post?: RescriptAtproto.PostView.t,
-  modui: Bindings.ProfileModeration.ui,
+  modui: ProfileModeration.ui,
   view?: [#expanded | #compact],
   includeMute?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   additionalCauses?: array<UseModerationCauseDescription.cause>,
 }
 

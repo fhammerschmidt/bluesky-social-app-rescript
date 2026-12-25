@@ -5,13 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 // Original code copied and simplified from https://github.com/jobtoday/react-native-image-viewing
-module Animated = Bindings.Reanimated
-module Gesture = Bindings.GestureHandler
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module SystemUi = Bindings.NativeSystemUi
-module IntUpdate = Bindings.ReactState.IntUpdate
-module BoolUpdate = Bindings.ReactState.BoolUpdate
+module Animated = Reanimated
+module Gesture = GestureHandler
+module Style = NativeStyle
+module SystemUi = NativeSystemUi
+module IntUpdate = ReactState.IntUpdate
+module BoolUpdate = ReactState.BoolUpdate
 
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isIpad: bool = "IS_IPAD"
@@ -34,7 +33,7 @@ type thumbRects = Animated.sharedValue<dict<Null.t<Animated.measuredDimensions>>
 
 let portraitUp = SystemUi.Orientation.portraitUp
 let isPortraitLocked = isIos && !isIpad
-let pixelRatio = Bindings.NativeApi.pixelRatio()
+let pixelRatio = NativeApi.pixelRatio()
 // Capture the platform-specific numeric factor rather than the app env namespace.
 let backdropOpacityFactor = isIos ? 100. : 50.
 let atRest = {translateX: 0., translateY: 0., scale: 1., borderRadius: 0.}
@@ -72,7 +71,7 @@ type styles = {
   pager: Style.t,
 }
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   screen: Style.Object(
     dict{
       "position": JsValue.toUnknown("absolute"),
@@ -124,7 +123,7 @@ let interpolateTransform =
   @directive("'worklet'") (
     progress: float,
     thumbnailDims: Animated.measuredDimensions,
-    safeArea: Bindings.NativeSafeArea.frame,
+    safeArea: NativeSafeArea.frame,
     imageAspect: float,
     openTransform: imagePlacement,
     thumbBorderRadius: option<float>,
@@ -206,7 +205,7 @@ let getDismissSwipeTransform =
   @directive("'worklet'") (
     translateX: float,
     translateY: float,
-    screenSize: Bindings.NativeSafeArea.frame,
+    screenSize: NativeSafeArea.frame,
     thumbBorderRadius: option<float>,
   ): imagePlacement => {
     let progress = getDismissSwipeProgress(translateY, screenSize.height)
@@ -244,8 +243,8 @@ let withClampedSpring =
 // Start the spring on the second UI frame, in order, even after rapid reopen.
 let animateOpenProgress =
   @directive("'worklet'") (openProgress: Animated.sharedValue<float>, to, isAnimated) =>
-    Bindings.NativeView.requestAnimationFrame(() =>
-      Bindings.NativeView.requestAnimationFrame(() =>
+    NativeView.requestAnimationFrame(() =>
+      NativeView.requestAnimationFrame(() =>
         openProgress->Animated.set(isAnimated ? withClampedSpring(to, slowSpring) : to)
       )->ignore
     )->ignore
@@ -300,7 +299,7 @@ module LightboxImage = {
       imageIndex,
     }: props,
   ) => {
-    let (fetchedDims, setFetchedDims) = Bindings.ReactState.useNullStateValueSetter(Null.null)
+    let (fetchedDims, setFetchedDims) = ReactState.useNullStateValueSetter(Null.null)
     let dims = switch fetchedDims {
     | Null.Value(dims) => Nullable.make(dims)
     | Null =>
@@ -322,7 +321,7 @@ module LightboxImage = {
     let {
       width: widthDelayedForJSThreadOnly,
       height: heightDelayedForJSThreadOnly,
-    } = Bindings.NativeDimensions.useWindowDimensions()
+    } = NativeDimensions.useWindowDimensions()
     let measureSafeArea = React.useCallback3(@directive("'worklet'") () => {
       switch measureFrame(safeAreaRef)->Nullable.toOption {
       | Some(safeArea) => safeArea
@@ -331,7 +330,7 @@ module LightboxImage = {
           Console.error("Expected to always be able to measure safe area.")
         }
         {
-          Bindings.NativeSafeArea.x: 0.,
+          NativeSafeArea.x: 0.,
           y: 0.,
           width: widthDelayedForJSThreadOnly,
           height: heightDelayedForJSThreadOnly,
@@ -365,7 +364,7 @@ module LightboxImage = {
           : atRest
         let thumbRect = if isActive && JsValue.isTruthy(imageAspect) && openProgressValue < 1. {
           if Animated.inWorklet {
-            thumbRects->Animated.get->Bindings.JsObject.getNullableNumeric(imageIndex)
+            thumbRects->Animated.get->JsObject.getNullableNumeric(imageIndex)
           } else {
             switch thumbRectJS {
             | Null.Value(rect) => Nullable.make(rect)
@@ -476,17 +475,17 @@ module ImageView = {
   ) => {
     let {images, metricsContext, onIndexChange} = lightbox
     // Capture at mount so rotating/remounting opens on the preserved index.
-    let (initialImageIndex, _) = Bindings.ReactState.useIntState(imageIndex)
+    let (initialImageIndex, _) = ReactState.useIntState(imageIndex)
     let ax = PostUi.useAnalytics()
     let isAnimated = React.useMemo1(() => canAnimate(lightbox), [lightbox])
-    let (isScaled, setIsScaled) = Bindings.ReactState.useBoolState(false)
-    let (isDragging, setIsDragging) = Bindings.ReactState.useBoolState(false)
+    let (isScaled, setIsScaled) = ReactState.useBoolState(false)
+    let (isDragging, setIsDragging) = ReactState.useBoolState(false)
     let (showControls, setShowControls) = BoolUpdate.useState(true)
     let (isAltExpanded, setIsAltExpanded) = BoolUpdate.useState(false)
     let dismissSwipeTranslateX = Animated.useSharedValue(0.)
     let dismissSwipeTranslateY = Animated.useSharedValue(0.)
     let isDismissing = Animated.useSharedValue(false)
-    let (isDismissSwiping, setIsDismissSwiping) = Bindings.ReactState.useBoolState(false)
+    let (isDismissSwiping, setIsDismissSwiping) = ReactState.useBoolState(false)
 
     // Hide the native live-text button while dismissing the image.
     Animated.useReactionWithPrevious(
@@ -564,7 +563,7 @@ module ImageView = {
         },
       )
     })
-    let activeThumbRef = switch images->Bindings.JsArray.getOptional(imageIndex) {
+    let activeThumbRef = switch images->JsArray.getOptional(imageIndex) {
     | Some(image) => image.thumbRef
     | None => Nullable.undefined
     }
@@ -573,7 +572,7 @@ module ImageView = {
     let setActiveThumbRect = React.useCallback2(@directive("'worklet'") rect => {
       thumbRects->Animated.modify(
         @directive("'worklet'") rects => {
-          rects->Bindings.JsObject.setNumeric(imageIndex, rect)
+          rects->JsObject.setNumeric(imageIndex, rect)
           rects
         },
       )
@@ -619,7 +618,7 @@ module ImageView = {
       <Animated.StyledView
         style={Style.Array([styles.backdrop, backdropStyle])} renderToHardwareTextureAndroid=true
       />
-      <Bindings.NativePager
+      <NativePager
         scrollEnabled={!isScaled}
         initialPage=initialImageIndex
         onPageSelected={e => {
@@ -658,8 +657,8 @@ module ImageView = {
         style=styles.pager
       >
         {images
-        ->Bindings.JsArray.mapWithIndex((imageSrc, i) =>
-          <Bindings.NativeView key={Int.toString(i) ++ "-" ++ imageSrc.uri}>
+        ->JsArray.mapWithIndex((imageSrc, i) =>
+          <NativeView key={Int.toString(i) ++ "-" ++ imageSrc.uri}>
             <LightboxImage
               onTap
               onZoom
@@ -678,11 +677,11 @@ module ImageView = {
               thumbRects
               imageIndex=i
             />
-          </Bindings.NativeView>
+          </NativeView>
         )
         ->React.array}
-      </Bindings.NativePager>
-      <Bindings.NativeView.Styled style=styles.controls pointerEvents=#"box-none">
+      </NativePager>
+      <NativeView.Styled style=styles.controls pointerEvents=#"box-none">
         <Animated.StyledView
           style=animatedHeaderStyle pointerEvents=#"box-none" renderToHardwareTextureAndroid=true
         >
@@ -705,7 +704,7 @@ module ImageView = {
             onToggleAltExpanded={() => setIsAltExpanded(BoolUpdate.Modify(e => !e))}
           />
         </Animated.StyledView>
-      </Bindings.NativeView.Styled>
+      </NativeView.Styled>
     </Animated.StyledView>
   })
 
@@ -716,7 +715,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
   {lightbox: nextLightbox, onRequestClose, onPressSave, onPressShare}: props,
 ) => {
   let safeAreaRef = Animated.useViewAnimatedRef()
-  let (activeLightbox, setActiveLightbox) = Bindings.ReactState.useNullRecordState(nextLightbox)
+  let (activeLightbox, setActiveLightbox) = ReactState.useNullRecordState(nextLightbox)
   // Keep the index outside the orientation-keyed child so rotation preserves it.
   let (imageIndex, setImageIndex) = IntUpdate.useState(
     switch nextLightbox {
@@ -724,7 +723,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
     | Null => 0
     },
   )
-  let (orientation, setOrientation) = Bindings.ReactState.useVariantState(#portrait)
+  let (orientation, setOrientation) = ReactState.useVariantState(#portrait)
   let openProgress = Animated.useSharedValue(0.)
   let thumbRects: thumbRects = Animated.useSharedValue(dict{})
   switch (activeLightbox, nextLightbox) {
@@ -739,10 +738,10 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
     | Null => None
     | Null.Value(lightbox) =>
       let initial = dict{}
-      lightbox.images->Bindings.JsArray.forEachWithIndex(
+      lightbox.images->JsArray.forEachWithIndex(
         (img, i) => {
           let rect = img.thumbRect
-          initial->Bindings.JsObject.setNumeric(i, typeof(rect) === #undefined ? Null.null : rect)
+          initial->JsObject.setNumeric(i, typeof(rect) === #undefined ? Null.null : rect)
         },
       )
       thumbRects->Animated.set(initial)
@@ -755,9 +754,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
   let onFullyClosed = React.useCallback1(() => {
     setActiveLightbox(Null.null)
     Animated.scheduleOnUI(@directive("'worklet'") () => thumbRects->Animated.set(dict{}))
-    Bindings.NativeApi.requestIdleCallback(
-      () => Bindings.ExpoImage.clearMemoryCache()->ignore,
-    )->ignore
+    NativeApi.requestIdleCallback(() => ExpoImage.clearMemoryCache()->ignore)->ignore
   }, [thumbRects])
 
   Animated.useReactionWithPrevious(
@@ -770,7 +767,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
   )
   // Hide the corresponding thumbnail while the displayed image lifts away.
   let thumbRefs = switch activeLightbox {
-  | Null.Value(lightbox) => lightbox.images->Bindings.JsArray.map(img => img.thumbRef)
+  | Null.Value(lightbox) => lightbox.images->JsArray.map(img => img.thumbRef)
   | Null => []
   }
   let hiddenThumbIndex = Animated.useSharedValue(-1)
@@ -801,7 +798,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
   )
 
   // Keep the outer host mounted to avoid first-frame flicker.
-  <Bindings.NativeView.ModalAccessible
+  <NativeView.ModalAccessible
     style={Style.Array([
       styles.screen,
       JsValue.isTruthy(activeLightbox) ? Style.False : styles.screenHidden,
@@ -837,7 +834,7 @@ let \"ImageViewRoot" = React.component(@directive("'use no memo'") (
       | Null => React.null
       }}
     </Animated.RefLayoutView>
-  </Bindings.NativeView.ModalAccessible>
+  </NativeView.ModalAccessible>
 })
 
 let make = \"ImageViewRoot"

@@ -1,15 +1,15 @@
 module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
-module View = Bindings.NativeView
-module Image = Bindings.ExpoImage.AccessibleAsset
+module Style = NativeStyle
+module V = JsValue
+module View = NativeView
+module Image = ExpoImage.AccessibleAsset
 
 // Keep Metro's original literal asset require at the render site.
 @val
 external findFriendsIllustration: @as(
   "../../../../assets/images/find_friends_illustration.webp"
-) _ => Bindings.ExpoImage.asset = "require"
+) _ => ExpoImage.asset = "require"
 
 @module("#/alf") @scope("atoms") external pl3xl: Style.t = "pl_3xl"
 @module("#/alf") @scope("atoms") external pr2xl: Style.t = "pr_2xl"

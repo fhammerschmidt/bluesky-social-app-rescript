@@ -1,12 +1,11 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 module CreateAnother = {
   let make = React.component((_: ProfileStarterPacksUi.noProps) => {
     let l = Lingui.useLingui().translate
     let t = RescriptUi.useTheme()
-    let navigation = Bindings.ReactNavigation.useNavigation()
-    <Bindings.NativeView
+    let navigation = ReactNavigation.useNavigation()
+    <NativeView
       style={Style.Array([
         RescriptUi.prMd,
         RescriptUi.ptLg,
@@ -21,15 +20,14 @@ module CreateAnother = {
         color=#secondary
         size=#small
         style={Style.Array([RescriptUi.selfCenter])}
-        onPress={() =>
-          navigation->Bindings.ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
+        onPress={() => navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
       >
         <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Create another`)}</BadgeUi.ButtonText>
         <ProfileStarterPacksUi.ButtonIcon
           icon={SvgIconPlus.\"PlusSmall_Stroke2_Corner0_Rounded"} position=#right
         />
       </ProfileStarterPacksUi.Button>
-    </Bindings.NativeView>
+    </NativeView>
   })
 }
 
@@ -37,18 +35,18 @@ module Empty = {
   @react.component
   let make = () => {
     let l = Lingui.useLingui().translate
-    let navigation = Bindings.ReactNavigation.useNavigation()
+    let navigation = ReactNavigation.useNavigation()
     let confirmDialogControl = BadgeUi.useDialogControl()
     let followersDialogControl = BadgeUi.useDialogControl()
     let errorDialogControl = BadgeUi.useDialogControl()
     let requireEmailVerification = ChatCreationUi.useRequireEmailVerification()
-    let (isGenerating, setIsGenerating) = Bindings.ReactState.useBoolState(false)
+    let (isGenerating, setIsGenerating) = ReactState.useBoolState(false)
     let {mutate: generateStarterPack} = GenerateStarterPack.useGenerateStarterPackMutation({
       onSuccess: ({uri}) => {
         switch StarterPack.parseStarterPackUri(
           Nullable.make(RescriptAtproto.AtUri.uriStringToString(uri)),
         ) {
-        | Null.Value(parsed) => navigation->Bindings.ReactNavigation.push("StarterPack", parsed)
+        | Null.Value(parsed) => navigation->ReactNavigation.push("StarterPack", parsed)
         | _ => ()
         }
         setIsGenerating(false)
@@ -56,7 +54,7 @@ module Empty = {
       onError: e => {
         ProfileListMenuUi.logSafeError(
           "Failed to generate Starter Pack",
-          {safeMessage: Bindings.JsValue.toUnknown(e)},
+          {safeMessage: JsValue.toUnknown(e)},
         )
         setIsGenerating(false)
         if JsError.message(e)->String.includes("NOT_ENOUGH_FOLLOWERS") {
@@ -88,7 +86,7 @@ module Empty = {
       },
     )
     let navToWizard = React.useCallback1(
-      () => navigation->Bindings.ReactNavigation.navigateWithParams("StarterPackWizard", dict{}),
+      () => navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{}),
       [navigation],
     )
     let wrappedNavToWizard = requireEmailVerification(
@@ -104,7 +102,7 @@ module Empty = {
         ],
       },
     )
-    let white = Style.Object(dict{"color": Bindings.JsValue.toUnknown("white")})
+    let white = Style.Object(dict{"color": JsValue.toUnknown("white")})
     <ProfileStarterPacksUi.Gradient
       style={Style.Array([
         RescriptUi.pxLg,
@@ -112,10 +110,10 @@ module Empty = {
         RescriptUi.justifyBetween,
         RescriptUi.gapLg,
         RescriptUi.shadowLg,
-        Style.Object(dict{"marginTop": Bindings.JsValue.toUnknown(RescriptUi.borderWidth)}),
+        Style.Object(dict{"marginTop": JsValue.toUnknown(RescriptUi.borderWidth)}),
       ])}
     >
-      <Bindings.NativeView style={Style.Array([RescriptUi.gapXs])}>
+      <NativeView style={Style.Array([RescriptUi.gapXs])}>
         <RescriptUi.Text style={Style.Array([RescriptUi.fontSemiBold, RescriptUi.textLg, white])}>
           {Lingui.trans(Lingui.msgTag`You haven't created a Starter Pack yet!`)}
         </RescriptUi.Text>
@@ -124,12 +122,12 @@ module Empty = {
             Lingui.msgTag`Starter Packs let you easily share your favorite feeds and people with your friends.`,
           )}
         </RescriptUi.Text>
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.gapMd,
-          Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown("auto")}),
+          Style.Object(dict{"marginLeft": JsValue.toUnknown("auto")}),
         ])}
       >
         <ProfileStarterPacksUi.Button
@@ -139,14 +137,12 @@ module Empty = {
           size=#small
           disabled=isGenerating
           onPress=wrappedOpenConfirmDialog
-          style={Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown("transparent")})}
+          style={Style.Object(dict{"backgroundColor": JsValue.toUnknown("transparent")})}
         >
           <BadgeUi.StyledButtonText style=white>
             {Lingui.trans(Lingui.msgTag`Make one for me`)}
           </BadgeUi.StyledButtonText>
-          {isGenerating
-            ? <ProfileStarterPacksUi.Loader size=#md />
-            : Bindings.ReactElements.falseNode}
+          {isGenerating ? <ProfileStarterPacksUi.Loader size=#md /> : ReactElements.falseNode}
         </ProfileStarterPacksUi.Button>
         <ProfileStarterPacksUi.Button
           label={l(Lingui.msgTag`Create a Starter Pack`)}
@@ -157,18 +153,18 @@ module Empty = {
           onPress=wrappedNavToWizard
           style={Style.Object(
             dict{
-              "backgroundColor": Bindings.JsValue.toUnknown("white"),
-              "borderColor": Bindings.JsValue.toUnknown("white"),
-              "width": Bindings.JsValue.toUnknown(100),
+              "backgroundColor": JsValue.toUnknown("white"),
+              "borderColor": JsValue.toUnknown("white"),
+              "width": JsValue.toUnknown(100),
             },
           )}
           hoverStyle={Style.Array([
-            Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown("#dfdfdf")}),
+            Style.Object(dict{"backgroundColor": JsValue.toUnknown("#dfdfdf")}),
           ])}
         >
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Create`)}</BadgeUi.ButtonText>
         </ProfileStarterPacksUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
       <DraftUi.Prompt.Outer control=confirmDialogControl>
         <DraftUi.Prompt.Content>
           <DraftUi.Prompt.Title>
@@ -188,7 +184,7 @@ module Empty = {
             color=#secondary
             cta={l(Lingui.msgTag`Let me choose`)}
             onPress={() =>
-              navigation->Bindings.ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
+              navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
           />
         </DraftUi.Prompt.Actions>
       </DraftUi.Prompt.Outer>
@@ -215,7 +211,7 @@ module Empty = {
 }
 
 type props = {
-  ref?: Bindings.ReactRef.t<ProfileSectionUi.sectionRef>,
+  ref?: ReactRef.t<ProfileSectionUi.sectionRef>,
   scrollElRef: ProfileSectionUi.listRef,
   did: string,
   headerOffset: float,
@@ -250,8 +246,8 @@ let \"ProfileStarterPacks" = React.component((
   let emptyStateMessage = emptyStateMessage->Option.getOr(Nullable.undefined)
   let t = RescriptUi.useTheme()
   let bottomBarOffset = ProfileStarterPacksUi.useBottomBarOffset(100.0)
-  let {height} = Bindings.NativeDimensions.useWindowDimensions()
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let {height} = NativeDimensions.useWindowDimensions()
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let {
     data,
     refetch,
@@ -268,11 +264,11 @@ let \"ProfileStarterPacks" = React.component((
   let l = Lingui.useLingui().translate
   let emptyComponent = React.useCallback4((_: FeedCardSkeleton.props) =>
     if (
-      Bindings.JsValue.isTruthy(emptyStateMessage) ||
-      Bindings.JsValue.isTruthy(emptyStateButton) ||
-      Bindings.JsValue.isTruthy(emptyStateIcon)
+      JsValue.isTruthy(emptyStateMessage) ||
+      JsValue.isTruthy(emptyStateButton) ||
+      JsValue.isTruthy(emptyStateIcon)
     ) {
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([RescriptUi.pxLg, RescriptUi.alignCenter, RescriptUi.justifyCenter])}
       >
         <ProfileStarterPacksUi.EmptyState
@@ -287,15 +283,14 @@ let \"ProfileStarterPacks" = React.component((
           }}
           button=emptyStateButton
         />
-      </Bindings.NativeView>
+      </NativeView>
     } else {
       <Empty />
     }
   , (l, emptyStateMessage, emptyStateButton, emptyStateIcon))
-  Bindings.ReactState.useImperativeHandleEveryRenderRef(
-    ref->Option.getOr(Bindings.ReactRef.Undefined),
-    () => {ProfileSectionUi.scrollToTop: () => ()},
-  )
+  ReactState.useImperativeHandleEveryRenderRef(ref->Option.getOr(ReactRef.Undefined), () => {
+    ProfileSectionUi.scrollToTop: () => (),
+  })
   let onRefresh = React.useCallback2(
     () => ProfileListUi.refreshList(refetch, setIsPTRing, "Failed to refresh Starter Packs"),
     (refetch, setIsPTRing),
@@ -318,8 +313,8 @@ let \"ProfileStarterPacks" = React.component((
     }
     None
   }, (enabled, scrollElRef, setScrollViewTag))
-  let renderItem = React.useCallback2(({Bindings.NativeControls.FlatList.item: item, index}) =>
-    <Bindings.NativeView
+  let renderItem = React.useCallback2(({NativeControls.FlatList.item: item, index}) =>
+    <NativeView
       style={Style.Array([
         RescriptUi.pLg,
         isTabletOrDesktop || index != 0 ? RescriptUi.borderT : Style.False,
@@ -327,13 +322,11 @@ let \"ProfileStarterPacks" = React.component((
       ])}
     >
       <StarterPackCard starterPack={Nullable.make(item)} />
-    </Bindings.NativeView>
+    </NativeView>
   , (isTabletOrDesktop, t.atoms.border_contrast_low))
-  <Bindings.NativeView ?testID ?style>
+  <NativeView ?testID ?style>
     <ProfileStarterPacksUi.List
-      testID={testID->Option.flatMap(id =>
-        Bindings.JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None
-      )}
+      testID={testID->Option.flatMap(id => JsValue.isTruthy(id) ? Some(id ++ "-flatlist") : None)}
       ref=scrollElRef
       data=items
       renderItem
@@ -356,7 +349,7 @@ let \"ProfileStarterPacks" = React.component((
         ? None
         : Some(CreateAnother.make)}
     />
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ProfileStarterPacks"

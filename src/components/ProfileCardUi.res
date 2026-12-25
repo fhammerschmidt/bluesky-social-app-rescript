@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 module NamePlaceholder = {
   @module("#/components/ProfileCard")
@@ -9,8 +9,8 @@ module Name = {
   type props = {
     profile: Profile.view,
     moderationOpts: Profile.options,
-    style?: Bindings.NativeStyle.t,
-    textStyle?: Bindings.NativeStyle.t,
+    style?: NativeStyle.t,
+    textStyle?: NativeStyle.t,
   }
 
   @module("#/components/ProfileCard") external make: React.component<props> = "Name"
@@ -87,7 +87,7 @@ module Description = {
 }
 
 module Handle = {
-  type props = {profile: Profile.view, textStyle?: Bindings.NativeStyle.t}
+  type props = {profile: Profile.view, textStyle?: NativeStyle.t}
   @module("#/components/ProfileCard") external make: React.component<props> = "Handle"
 }
 

@@ -1,8 +1,7 @@
 module U = LanguagePickerUi
 module Ui = RescriptUi
-module V = Bindings.JsValue
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module V = JsValue
+module Style = NativeStyle
 module View = U.View
 
 type innerProps = {

@@ -1,7 +1,6 @@
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 
 type color = {color: string}
 type themeAtoms = {text: color, text_inverted: color}

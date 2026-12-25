@@ -1,6 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module U = DmProfilePickerUi
 type props = {message: string}
 

@@ -1,6 +1,6 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Pack = RescriptAtproto.StarterPackView
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type pack = Pack.t<Profile.view>
@@ -9,8 +9,7 @@ type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
 @module("#/state/queries/resolveUri")
-external precacheResolvedUri: (Bindings.ReactQuery.client, string, string) => unit =
-  "precacheResolvedUri"
+external precacheResolvedUri: (ReactQuery.client, string, string) => unit = "precacheResolvedUri"
 
 @module("#/lib/strings/starterPack")
 external getStarterPackOgCard: pack => string = "getStarterPackOgCard"

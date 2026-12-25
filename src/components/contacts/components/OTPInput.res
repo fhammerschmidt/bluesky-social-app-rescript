@@ -1,11 +1,11 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 type props = {
   label: string,
   value: string,
   onChange: string => unit,
-  ref?: Bindings.ReactRef.t<Bindings.NativeTextInput.target>,
+  ref?: ReactRef.t<NativeTextInput.target>,
   numberOfDigits?: float,
   onComplete: Nullable.t<string => unit>,
 }
@@ -18,18 +18,17 @@ let \"OTPInput" = React.component((
   let {translate: l} = Lingui.useLingui()
   let innerRef = React.useRef(Nullable.null)
   let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
-  let (selection, setSelection) = Bindings.NativeTextInput.NumericCode.useSelectionState({
+  let (selection, setSelection) = NativeTextInput.NumericCode.useSelectionState({
     start: 0.,
     end: 0.,
   })
   let focus = () =>
     switch innerRef.current {
-    | Nullable.Value(input) => Bindings.NativeTextInput.focus(input)
+    | Nullable.Value(input) => NativeTextInput.focus(input)
     | _ => ()
     }
   let onChangeText = text => {
-    let text =
-      text->String.replaceRegExp(/[^0-9]/g, "")->Bindings.JsString.slice(0., numberOfDigits)
+    let text = text->String.replaceRegExp(/[^0-9]/g, "")->JsString.slice(0., numberOfDigits)
     onChange(text)
     if text->String.length->Int.toFloat === numberOfDigits {
       switch onComplete {
@@ -37,15 +36,15 @@ let \"OTPInput" = React.component((
       | _ => ()
       }
       switch innerRef.current {
-      | Nullable.Value(input) => Bindings.NativeTextInput.blur(input)
+      | Nullable.Value(input) => NativeTextInput.blur(input)
       | _ => ()
       }
     }
   }
-  let onSelectionChange = (evt: Bindings.NativeTextInput.NumericCode.selectionEvent) =>
+  let onSelectionChange = (evt: NativeTextInput.NumericCode.selectionEvent) =>
     setSelection(evt.nativeEvent.selection)
   let bg = RescriptUi.bgContrast50(t.atoms)
-  <Bindings.NativePressable
+  <NativePressable
     accessibilityLabel={l(Lingui.msgTag`Focus code input`)}
     accessibilityRole=#button
     accessibilityHint=""
@@ -56,12 +55,10 @@ let \"OTPInput" = React.component((
       onChange("")
     }}
   >
-    <Bindings.NativeView
-      style={Style.Array([RescriptUi.wFull, RescriptUi.flexRow, RescriptUi.gapSm])}
-    >
+    <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.flexRow, RescriptUi.gapSm])}>
       {React.array(
         value
-        ->Bindings.JsString.padEnd(numberOfDigits, " ")
+        ->JsString.padEnd(numberOfDigits, " ")
         ->Array.fromString
         ->Array.mapWithIndex((digit, index) => {
           let position = index->Int.toFloat
@@ -71,7 +68,7 @@ let \"OTPInput" = React.component((
                 ? selection.start === position
                 : position >= selection.start && position < selection.end
             )
-          <Bindings.NativeView
+          <NativeView
             key={index->Int.toString}
             style={Style.Array([
               RescriptUi.flex1,
@@ -80,10 +77,10 @@ let \"OTPInput" = React.component((
               Style.Object(bg),
               Style.Object(
                 dict{
-                  "height": Bindings.JsValue.toUnknown(64.),
-                  "borderWidth": Bindings.JsValue.toUnknown(1.),
-                  "borderRadius": Bindings.JsValue.toUnknown(10.),
-                  "borderColor": Bindings.JsValue.toUnknown(
+                  "height": JsValue.toUnknown(64.),
+                  "borderWidth": JsValue.toUnknown(1.),
+                  "borderRadius": JsValue.toUnknown(10.),
+                  "borderColor": JsValue.toUnknown(
                     selected ? t.palette.primary_500 : RescriptUi.backgroundColor(bg),
                   ),
                 },
@@ -95,14 +92,12 @@ let \"OTPInput" = React.component((
             >
               {React.string(digit)}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
         }),
       )}
-    </Bindings.NativeView>
-    <Bindings.NativeTextInput.NumericCode
-      onLayout={ContactDiscoveryUi.isIos
-        ? Some(() => Bindings.Timer.setTimeout(focus, 100.))
-        : None}
+    </NativeView>
+    <NativeTextInput.NumericCode
+      onLayout={ContactDiscoveryUi.isIos ? Some(() => Timer.setTimeout(focus, 100.)) : None}
       autoFocus=ContactDiscoveryUi.isAndroid
       accessible=true
       accessibilityLabel=label
@@ -110,8 +105,8 @@ let \"OTPInput" = React.component((
       accessibilityRole=#text
       ref={ReactRefInterop.mergeRefs(
         switch ref {
-        | Some(ref) if Bindings.JsValue.isTruthy(ref) => [ref, Bindings.ReactRef.Object(innerRef)]
-        | _ => [Bindings.ReactRef.Object(innerRef)]
+        | Some(ref) if JsValue.isTruthy(ref) => [ref, ReactRef.Object(innerRef)]
+        | _ => [ReactRef.Object(innerRef)]
         },
       )}
       value
@@ -130,27 +125,27 @@ let \"OTPInput" = React.component((
         RescriptUi.inset0,
         Style.Object(
           dict{
-            "fontVariant": Bindings.JsValue.toUnknown(["tabular-nums"]),
-            "textAlignVertical": Bindings.JsValue.toUnknown("center"),
-            "letterSpacing": Bindings.JsValue.toUnknown(24.),
-            "fontSize": Bindings.JsValue.toUnknown(60.),
-            "paddingLeft": Bindings.JsValue.toUnknown(6.),
+            "fontVariant": JsValue.toUnknown(["tabular-nums"]),
+            "textAlignVertical": JsValue.toUnknown("center"),
+            "letterSpacing": JsValue.toUnknown(24.),
+            "fontSize": JsValue.toUnknown(60.),
+            "paddingLeft": JsValue.toUnknown(6.),
           },
         ),
         RescriptUi.mobileStyle({
           ios: Style.Object(
             dict{
-              "opacity": Bindings.JsValue.toUnknown(0.02),
-              "color": Bindings.JsValue.toUnknown("transparent"),
+              "opacity": JsValue.toUnknown(0.02),
+              "color": JsValue.toUnknown("transparent"),
             },
           ),
-          android: Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.)}),
+          android: Style.Object(dict{"opacity": JsValue.toUnknown(0.)}),
         }),
       ])}
       caretHidden=ContactDiscoveryUi.isIos
       clearTextOnFocus=true
     />
-  </Bindings.NativePressable>
+  </NativePressable>
 })
 
 let make = \"OTPInput"

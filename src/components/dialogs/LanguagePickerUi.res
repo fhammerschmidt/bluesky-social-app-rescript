@@ -1,6 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module V = Bindings.JsValue
+module Style = NativeStyle
+module V = JsValue
 module Lingui = Bindings.Lingui
 
 type language = {code3: string, code2: string, name: string}
@@ -61,9 +61,9 @@ external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 
 @val external stringify: unknown => string = "String"
 
-type event = Bindings.NativeEvents.sizeEvent
+type event = NativeEvents.sizeEvent
 
-module View = Bindings.NativeView
+module View = NativeView
 
 module Text = {
   type props = {

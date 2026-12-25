@@ -1,6 +1,5 @@
 module AtUri = RescriptAtproto.AtUri
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 
 type strongRef = {uri: string}
 
@@ -33,7 +32,7 @@ let quoteLinkPaths = [/\/l-quote\//, /\/q\/[^/]+\/?$/, /\/\d+\/\d+\/?$/]
 
 let prefersPostLinkThumb = url =>
   try {
-    let pathname = Bindings.Url.make(url)->Bindings.Url.pathname
+    let pathname = Url.make(url)->Url.pathname
     quoteLinkPaths->Array.some(pattern => pattern->RegExp.test(pathname))
   } catch {
   | _ => false

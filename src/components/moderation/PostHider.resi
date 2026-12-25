@@ -2,13 +2,13 @@ type props = {
   testID?: string,
   href?: string,
   disabled: bool,
-  modui: Bindings.ProfileModeration.ui,
-  style?: Bindings.NativeStyle.t,
-  hiderStyle?: Bindings.NativeStyle.t,
+  modui: ProfileModeration.ui,
+  style?: NativeStyle.t,
+  hiderStyle?: NativeStyle.t,
   children?: React.element,
   iconSize: float,
-  iconStyles: Bindings.NativeStyle.t,
-  profile: Bindings.ProfileModeration.view,
+  iconStyles: NativeStyle.t,
+  profile: ProfileModeration.view,
   interpretFilterAsBlur?: bool,
 }
 

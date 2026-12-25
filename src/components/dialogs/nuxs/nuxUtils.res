@@ -14,7 +14,7 @@ let isDaysOld = (days, createdAt) =>
 let isExistingUserAsOf = (date, createdAt) =>
   switch createdAt {
   | Nullable.Value(createdAt) if createdAt != "" =>
-    let threshold = Bindings.JsDate.parse(date)
+    let threshold = JsDate.parse(date)
     let then_ = Date.fromString(createdAt)->Date.getTime
     then_ < threshold
   | _ => false

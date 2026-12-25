@@ -1,4 +1,3 @@
-module JsValue = Bindings.JsValue
 module Dm = DmLexicon
 
 let groupChatSearchLimit = 100

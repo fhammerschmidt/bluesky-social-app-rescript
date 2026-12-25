@@ -1,4 +1,4 @@
-module Browser = Bindings.BrowserNavigation
+module Browser = BrowserNavigation
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/env") external isFirefox: bool = "IS_WEB_FIREFOX"
 @module("#/env") external isSafari: bool = "IS_WEB_SAFARI"
@@ -8,7 +8,7 @@ let fullscreenSubscribe = onChange => {
   () => Browser.removeFullscreenChange(onChange)
 }
 
-let getFullscreenSnapshot = () => Bindings.JsValue.isTruthy(Browser.fullscreenElement)
+let getFullscreenSnapshot = () => JsValue.isTruthy(Browser.fullscreenElement)
 
 let useFullscreen = (ref_: option<React.ref<Nullable.t<Browser.node>>>) => {
   if !isWeb {
@@ -44,11 +44,11 @@ let useFullscreen = (ref_: option<React.ref<Nullable.t<Browser.node>>>) => {
 
       // Chromium does not always restore the scroll position after fullscreen.
       if prevIsFullscreen && !isFirefox && !isSafari {
-        Bindings.Timer.setTimeout(() => {
+        Timer.setTimeout(() => {
           switch scrollYRef.current->Null.toOption {
           | None => ()
           | Some(y) =>
-            Bindings.BrowserMedia.scrollTo(0., y)
+            BrowserMedia.scrollTo(0., y)
             scrollYRef.current = Null.null
           }
         }, 100.)->ignore

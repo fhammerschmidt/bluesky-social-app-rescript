@@ -1,8 +1,7 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
 type props = {
   profiles: array<Profile.view>,
@@ -62,7 +61,7 @@ let \"AvatarStack" = React.component((props: props) => {
       moderation: Nullable.make(Profile.moderate(profile, options)),
     })
   | _ =>
-    Bindings.JsArray.fromLength({
+    JsArray.fromLength({
       length: props
       ->numPending
       ->Nullable.toOption

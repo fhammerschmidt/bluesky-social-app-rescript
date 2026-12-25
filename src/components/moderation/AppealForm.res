@@ -1,8 +1,6 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module DialogUi = ModerationDialogUi
 module Client = RescriptAtproto.Client
-module JsValue = Bindings.JsValue
 
 type props = {label: UseLabelInfo.label, control: BadgeUi.dialogControl, onPressBack: unit => unit}
 
@@ -33,13 +31,13 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
   let {translate} = Lingui.useLingui()
   let {labeler, strings} = UseLabelInfo.useLabelInfo(label)
   let {gtMobile} = DialogUi.useBreakpoints()
-  let (details, setDetails) = Bindings.ReactState.useStringState("")
+  let (details, setDetails) = ReactState.useStringState("")
   let {subject} = Moderation.useLabelSubject({label: label})
-  let isAccountReport = Bindings.JsObject.hasProperty(subject, "did")
+  let isAccountReport = JsObject.hasProperty(subject, "did")
   let client = useLabelerProxyClient(label.src)
   let sourceName = DialogUi.sourceName(label, labeler)
-  let (error, setError) = Bindings.ReactState.useNullStringState(Null.null)
-  let {mutate, isPending} = Bindings.ReactQuery.useMutationCallbacks({
+  let (error, setError) = ReactState.useNullStringState(Null.null)
+  let {mutate, isPending} = ReactQuery.useMutationCallbacks({
     mutationFn: async () => {
       let _ = await Client.callWithService(
         client,
@@ -74,7 +72,7 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
     },
   })
   <>
-    <Bindings.NativeView>
+    <NativeView>
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.text2xl,
@@ -102,7 +100,7 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
           },
         )}
       </RescriptUi.Text>
-    </Bindings.NativeView>
+    </NativeView>
     {switch error {
     | Null.Value(error) if JsValue.isTruthy(error) =>
       <DialogUi.Admonition kind=#error style={Style.Array([RescriptUi.mtSm])}>
@@ -110,7 +108,7 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
       </DialogUi.Admonition>
     | _ => React.null
     }}
-    <Bindings.NativeView style={Style.Array([DialogUi.myMd])}>
+    <NativeView style={Style.Array([DialogUi.myMd])}>
       <DialogUi.Input
         label={translate(Lingui.msgTag`Text input field`)}
         placeholder={translate(
@@ -125,8 +123,8 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
         multiline=true
         maxLength=300.0
       />
-    </Bindings.NativeView>
-    <Bindings.NativeView
+    </NativeView>
+    <NativeView
       style={gtMobile
         ? Style.Array([RescriptUi.flexRow, RescriptUi.justifyBetween])
         : Style.Array([
@@ -153,14 +151,12 @@ let \"AppealForm" = React.component(({label, control, onPressBack}: props) => {
         label={translate(Lingui.msgTag`Submit`)}
       >
         <DialogUi.ButtonText>{React.string(translate(Lingui.msgTag`Submit`))}</DialogUi.ButtonText>
-        {isPending
-          ? <DialogUi.ButtonIcon icon=DialogUi.loaderIcon />
-          : Bindings.ReactElements.falseNode}
+        {isPending ? <DialogUi.ButtonIcon icon=DialogUi.loaderIcon /> : ReactElements.falseNode}
       </DialogUi.Button>
-    </Bindings.NativeView>
+    </NativeView>
     {isAndroid
-      ? <Bindings.NativeView style={Style.Object(dict{"height": JsValue.toUnknown(300)})} />
-      : Bindings.ReactElements.falseNode}
+      ? <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(300)})} />
+      : ReactElements.falseNode}
   </>
 })
 

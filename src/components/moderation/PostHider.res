@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type props = {
   testID?: string,
@@ -23,7 +21,7 @@ type props = {
 @module("#/view/com/util/Link") external rawLink: React.component<dict<unknown>> = "Link"
 @module("#/lib/styles") external addStyle: (Style.t, Style.t) => Style.t = "addStyle"
 
-let styles = Bindings.NativeApi.StyleSheet.create({
+let styles = NativeApi.StyleSheet.create({
   "child": Style.Object(
     dict{
       "borderWidth": JsValue.toUnknown(0),
@@ -47,7 +45,7 @@ let \"PostHider" = React.component((props: props) => {
   let style = rawStyle(props)
   let hiderStyle = rawHiderStyle(props)
   let children = rawChildren(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(
+  let rest = JsObject.omitOwnEnumerable(
     props,
     [
       "testID",
@@ -63,7 +61,7 @@ let \"PostHider" = React.component((props: props) => {
       "interpretFilterAsBlur",
     ],
   )
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let (override, setOverride) = BadgeUi.useBoolState(false)
@@ -94,12 +92,10 @@ let \"PostHider" = React.component((props: props) => {
       },
     )
   } else if !override {
-    <Bindings.NativePressable.StyledAction
+    <NativePressable.StyledAction
       onPress={() => {
         if !Profile.noOverride(modui) {
-          Bindings.NativeApi.LayoutAnimation.configureNext(
-            Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-          )
+          NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
           setOverride(BadgeUi.Update(value => !value))
         }
       }}
@@ -122,13 +118,13 @@ let \"PostHider" = React.component((props: props) => {
       ])}
     >
       <ModerationDetailsDialog control modcause=?blur />
-      <Bindings.NativePressable.Accessible
+      <NativePressable.Accessible
         onPress={() => BadgeUi.openDialog(control)}
         accessibilityRole=#button
         accessibilityLabel={l(Lingui.msgTag`Learn more about this warning`)}
         accessibilityHint=""
         children={Some(
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               Style.Object(t.atoms.bg_contrast_25),
               RescriptUi.alignCenter,
@@ -150,7 +146,7 @@ let \"PostHider" = React.component((props: props) => {
                 "fill": JsValue.toUnknown(RescriptUi.color(t.atoms.text_contrast_medium)),
               },
             )}
-          </Bindings.NativeView>,
+          </NativeView>,
         )}
       />
       <RescriptUi.Text
@@ -171,8 +167,8 @@ let \"PostHider" = React.component((props: props) => {
           >
             {override ? Lingui.trans(Lingui.msgTag`Hide`) : Lingui.trans(Lingui.msgTag`Show`)}
           </RescriptUi.Text>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativePressable.StyledAction>
+        : ReactElements.falseNode}
+    </NativePressable.StyledAction>
   } else {
     React.jsx(
       rawLink,

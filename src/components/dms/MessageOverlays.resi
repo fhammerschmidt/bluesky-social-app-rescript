@@ -1,6 +1,6 @@
 type context = {
   openDeleteMessage: DmLexicon.message => unit,
-  openReportMessage: (DmLexicon.message, option<Bindings.ProfileModeration.view>) => unit,
+  openReportMessage: (DmLexicon.message, option<ProfileModeration.view>) => unit,
   openReactions: DmLexicon.message => unit,
 }
 

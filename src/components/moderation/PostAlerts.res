@@ -1,7 +1,5 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type props = {
   post?: RescriptAtproto.PostView.t,
@@ -45,7 +43,7 @@ type additionalProps = {
 let \"AdditionalLabels" = React.component(({labels, size, hasPrecedingPills}: additionalProps) => {
   let {translate} = Lingui.useLingui()
   let control = useLabelsOnMeDialogControl()
-  <Bindings.NativeView style={Style.Array([RescriptUi.flexRow])}>
+  <NativeView style={Style.Array([RescriptUi.flexRow])}>
     <LabelsOnMeDialog control labels kind=#content />
     {React.jsx(
       Pills.\"LabelBase",
@@ -77,7 +75,7 @@ let \"AdditionalLabels" = React.component(({labels, size, hasPrecedingPills}: ad
         onPress: () => BadgeUi.openDialog(control),
       },
     )}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let uniqueCauses = values =>
@@ -144,7 +142,7 @@ let \"PostAlerts" = React.component((props: props) => {
           renderCauses(informs, size),
           additional
           ->Option.map(causes => renderCauses(causes, size))
-          ->Option.getOr(Bindings.ReactElements.undefined),
+          ->Option.getOr(ReactElements.undefined),
           Array.length(additionalLabels) > 0
             ? React.jsx(
                 \"AdditionalLabels",

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type popupProps = {children?: React.element, onEmojiSelected: string => unit}

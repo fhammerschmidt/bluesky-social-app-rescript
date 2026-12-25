@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type role = [#default | #verifier]
 type simpleState = {role: role, isVerified: bool, showBadge: bool}

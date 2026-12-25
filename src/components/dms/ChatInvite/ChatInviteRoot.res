@@ -1,8 +1,6 @@
 module Invite = ChatInviteUi
 module Context = ChatInviteContext
 module Lex = LexiconBindings
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
 
 type props = {
   code: string,

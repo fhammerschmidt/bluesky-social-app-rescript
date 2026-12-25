@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module View = NativeView
+module Profile = ProfileModeration
 type btnType = [#checkbox | #remove]
 
 type cardProps = {
@@ -88,7 +88,7 @@ module Card = {
           size=#small
           style={Style.Array([
             Ui.selfCenter,
-            Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown("auto")}),
+            Style.Object(dict{"marginLeft": JsValue.toUnknown("auto")}),
           ])}
           onPress
         >
@@ -116,7 +116,7 @@ let \"WizardProfileCard" = React.component((
   let ax = PostUi.useAnalytics()
   let {currentAccount} = ListQueryContext.useSession()
   let targetProfileDid = switch state.targetDid {
-  | Some(did) if Bindings.JsValue.isTruthy(did) => Some(did)
+  | Some(did) if JsValue.isTruthy(did) => Some(did)
   | _ => currentAccount->Nullable.toOption->Option.map(account => account.did)
   }
   let isTarget = Some(Profile.did(profile)) === targetProfileDid
@@ -129,13 +129,13 @@ let \"WizardProfileCard" = React.component((
     (!included && state.profiles->Array.length->Int.toFloat >= state.profileLimit)
   let moderationUi = Profile.moderate(profile, moderationOpts)->Profile.ui("avatar")
   let displayName = switch Profile.displayName(profile) {
-  | Some(name) if Bindings.JsValue.isTruthy(name) =>
+  | Some(name) if JsValue.isTruthy(name) =>
     DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
   | _ => `@${Handles.sanitizeHandle(Profile.handle(profile), None, None)}`
   }
   let onPress = () => {
     if !disabled {
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
       if Some(Profile.did(profile)) !== targetProfileDid {
         if !included {
           PostUi.metric(ax, "starterPack:addUser", dict{})
@@ -189,7 +189,7 @@ let \"WizardFeedCard" = React.component((
     Profile.moderateFeedGenerator(generator, Nullable.make(moderationOpts))->Profile.ui("avatar")
   let onPress = () => {
     if !disabled {
-      Bindings.NativeApi.Keyboard.dismiss()
+      NativeApi.Keyboard.dismiss()
       if included {
         dispatch(RemoveFeed({feedUri: RescriptAtproto.FeedView.uri(generator)}))
       } else {

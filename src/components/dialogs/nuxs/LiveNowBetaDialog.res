@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
@@ -31,37 +31,35 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
       style={NuxDialogUi.headerMaxWidth()}
       contentContainerStyle={NuxDialogUi.noPadding()}
     >
-      <Bindings.NativeView style={NuxDialogUi.marketingHeader()}>
-        <Bindings.ExpoLinearGradient.Background
+      <NativeView style={NuxDialogUi.marketingHeader()}>
+        <ExpoLinearGradient.Background
           colors={[t.palette.primary_100, RescriptUi.alpha(t.palette.primary_100, 0.)]}
           locations={[0., 1.]}
           start={{x: 0., y: 0.}}
           end={{x: 0., y: 1.}}
           style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
         >
           {React.jsx(
             SvgIconBeaker.\"Beaker_Stroke2_Corner2_Rounded",
             dict{
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.primary700(t.palette)),
-              "size": Bindings.JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(RescriptUi.primary700(t.palette)),
+              "size": JsValue.toUnknown("sm"),
             },
           )}
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.fontSemiBold,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(RescriptUi.primary700(t.palette))},
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.primary700(t.palette))}),
             ])}
           >
             {Lingui.trans(Lingui.msg({message: "Beta Feature"}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.NativeView style={NuxDialogUi.previewContainer()}>
-          <Bindings.NativeView
+        </NativeView>
+        <NativeView style={NuxDialogUi.previewContainer()}>
+          <NativeView
             style={NuxDialogUi.previewFrame(
               652. /. 211.,
               NuxDialogUi.isWeb
@@ -69,11 +67,9 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
                 : NuxDialogUi.nativeShadow(t, Some(shadowColor)),
             )}
           >
-            <Bindings.ExpoImage.AccessibleAsset
+            <ExpoImage.AccessibleAsset
               accessibilityIgnoresInvertColors=true
-              source={Bindings.ExpoImage.requireAsset(
-                "../../../../assets/images/live_now_beta.webp",
-              )}
+              source={ExpoImage.requireAsset("../../../../assets/images/live_now_beta.webp")}
               style={NuxDialogUi.previewAssetStyle(652. /. 211.)}
               alt={l(
                 Lingui.msg({
@@ -83,10 +79,10 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
               )}
               useAppleWebpCodec=true
             />
-          </Bindings.NativeView>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView
+          </NativeView>
+        </NativeView>
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.pxXl,
@@ -94,7 +90,7 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
           RescriptUi.pbSm,
         ])}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text3xl,
@@ -103,8 +99,8 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
               RescriptUi.textCenter,
               Style.Object(
                 dict{
-                  "fontSize": Bindings.JsValue.toUnknown(NuxDialogUi.isWeb ? 28. : 32.),
-                  "maxWidth": Bindings.JsValue.toUnknown(360.),
+                  "fontSize": JsValue.toUnknown(NuxDialogUi.isWeb ? 28. : 32.),
+                  "maxWidth": JsValue.toUnknown(360.),
                 },
               ),
             ])}
@@ -125,7 +121,7 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {!NuxDialogUi.isWeb
           ? <NuxDialogUi.Button
               label={l(Lingui.msgTag`Close`)}
@@ -138,8 +134,8 @@ let \"LiveNowBetaDialog" = React.component((_props: SettingsScreenUi.emptyProps)
                 {Lingui.trans(Lingui.msg({message: "Close"}))}
               </BadgeUi.ButtonText>
             </NuxDialogUi.Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
       <NuxDialogUi.Close />
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>

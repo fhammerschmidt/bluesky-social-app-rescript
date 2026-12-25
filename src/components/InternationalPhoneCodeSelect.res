@@ -1,33 +1,33 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Country = InternationalTelephoneCodes
 module Lingui = Bindings.Lingui
 
 module Flag = {
-  type props = {unicodeFlag: string, svgFlag: Bindings.ExpoImage.asset}
+  type props = {unicodeFlag: string, svgFlag: ExpoImage.asset}
 
   let make = React.component(({unicodeFlag, svgFlag}: props) =>
     if PhoneCountryUi.isWeb {
-      <Bindings.ExpoImage.IconImage
+      <ExpoImage.IconImage
         source=svgFlag
         style={Style.Array([
           PhoneCountryUi.rounded2xs,
           Style.Object(
             dict{
-              "height": Bindings.JsValue.toUnknown(13.),
-              "aspectRatio": Bindings.JsValue.toUnknown(4. /. 3.),
-              "marginRight": Bindings.JsValue.toUnknown(6.),
+              "height": JsValue.toUnknown(13.),
+              "aspectRatio": JsValue.toUnknown(4. /. 3.),
+              "marginRight": JsValue.toUnknown(6.),
             },
           ),
-          RescriptUi.web(Style.Object(dict{"verticalAlign": Bindings.JsValue.toUnknown("bottom")})),
+          RescriptUi.web(Style.Object(dict{"verticalAlign": JsValue.toUnknown("bottom")})),
         ])}
         accessibilityIgnoresInvertColors=true
       />
     } else {
-      <Bindings.NativeControls.StyledText
-        style={Style.Array([Style.Object(dict{"lineHeight": Bindings.JsValue.toUnknown(21.)})])}
+      <NativeControls.StyledText
+        style={Style.Array([Style.Object(dict{"lineHeight": JsValue.toUnknown(21.)})])}
       >
         {React.string(unicodeFlag ++ " ")}
-      </Bindings.NativeControls.StyledText>
+      </NativeControls.StyledText>
     }
   )
 }

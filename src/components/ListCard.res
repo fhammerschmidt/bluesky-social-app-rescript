@@ -1,7 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Graph = RescriptAtproto.Graph
-module Profile = Bindings.ProfileModeration
-module Lingui = Bindings.Lingui
+module Profile = ProfileModeration
 
 // Share the actual FeedCard component functions and named exports.
 let \"Avatar" = FeedCard.\"Avatar"
@@ -21,7 +20,7 @@ let createProfileListHref = ({list}: hrefProps) => {
   let uri = RescriptAtproto.AtUri.make(list->Graph.listUri)
   let creator = list->Graph.listCreator
   let handle = creator->Graph.creatorHandle
-  let handleOrDid = Bindings.JsValue.isTruthy(handle) ? handle : creator->Graph.creatorDid
+  let handleOrDid = JsValue.isTruthy(handle) ? handle : creator->Graph.creatorDid
   `/profile/${handleOrDid}/lists/${uri->RescriptAtproto.AtUri.rkey}`
 }
 
@@ -33,8 +32,8 @@ let createProfileListHref = ({list}: hrefProps) => {
 let \"Link" = React.component(props => {
   let view = linkView(props)
   let children = linkChildren(props)
-  let rest = Bindings.JsObject.omitOwnEnumerable(props, ["view", "children"])
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let rest = JsObject.omitOwnEnumerable(props, ["view", "children"])
+  let queryClient = ReactQuery.useQueryClient()
   let href = React.useMemo1(() => createProfileListHref({list: view}), [view])
   React.useEffect2(() => {
     FeedSourceInfo.precacheList(queryClient, view)
@@ -43,8 +42,8 @@ let \"Link" = React.component(props => {
   React.jsx(
     RescriptUi.rawLink,
     dict{
-      "label": Bindings.JsValue.toUnknown(view->Graph.listName),
-      "to": Bindings.JsValue.toUnknown(href),
+      "label": JsValue.toUnknown(view->Graph.listName),
+      "to": JsValue.toUnknown(href),
       ...rest,
       "children": children,
     },
@@ -90,7 +89,7 @@ let \"TitleAndByline" = React.component((props: titleProps) => {
   | Null => Nullable.null
   | Undefined => Nullable.undefined
   }
-  <Bindings.NativeView style={Style.Array([RescriptUi.flex1])}>
+  <NativeView style={Style.Array([RescriptUi.flex1])}>
     <HiderOuter modui=modUi isContentVisibleInitialState=isSelf allowOverride=isSelf>
       <LiveViewerUi.Hider.Mask>
         <RescriptUi.Text
@@ -142,7 +141,7 @@ let \"TitleAndByline" = React.component((props: titleProps) => {
       </RescriptUi.Text>
     | _ => React.null
     }}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module Byline = {
@@ -163,7 +162,7 @@ let \"Default" = React.component((props: props) => {
     \"Link",
     dict{
       ...Bindings.JsObject.omitOwnEnumerable(props, []),
-      "children": Bindings.JsValue.toUnknown(
+      "children": JsValue.toUnknown(
         <FeedCard.CardOuter>
           <FeedCard.CardHeader>
             <FeedCard.CardAvatar src={view->Graph.listAvatar} />
@@ -180,15 +179,15 @@ let \"Default" = React.component((props: props) => {
               ? React.jsx(
                   FeedCard.\"SaveButton",
                   dict{
-                    "view": Bindings.JsValue.toUnknown(view),
-                    "pin": Bindings.JsValue.toUnknown(true),
+                    "view": JsValue.toUnknown(view),
+                    "pin": JsValue.toUnknown(true),
                   },
                 )
               : React.null}
           </FeedCard.CardHeader>
           {React.jsx(
             FeedCard.\"Description",
-            dict{"description": Bindings.JsValue.toUnknown(view->Graph.listDescription)},
+            dict{"description": JsValue.toUnknown(view->Graph.listDescription)},
           )}
         </FeedCard.CardOuter>,
       ),

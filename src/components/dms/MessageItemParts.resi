@@ -1,7 +1,7 @@
-let displayName: Bindings.ProfileModeration.view => string
-type metadataProps = {item: MessageItemUi.messageItem, style: Bindings.NativeStyle.t}
+let displayName: ProfileModeration.view => string
+type metadataProps = {item: MessageItemUi.messageItem, style: NativeStyle.t}
 let \"MessageItemMetadata": React.component<metadataProps>
-type blockedProps = {profile: Bindings.ProfileModeration.view, style?: Bindings.NativeStyle.t}
+type blockedProps = {profile: ProfileModeration.view, style?: NativeStyle.t}
 let \"BlockedPlaceholder": React.component<blockedProps>
 
 type captionProps = {

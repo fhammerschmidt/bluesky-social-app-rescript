@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
 @module("#/alf") @scope("atoms") external pyXl: Style.t = "py_xl"
 @module("#/alf") @scope("atoms") external italic: Style.t = "italic"
@@ -24,10 +24,10 @@ type viewer = {
 }
 
 @get external viewer: Profile.view => Nullable.t<viewer> = "viewer"
-type inputRef = Bindings.NativeTextInput.inputRef
-type keyEvent = Bindings.NativeEvents.keyEvent
+type inputRef = NativeTextInput.inputRef
+type keyEvent = NativeEvents.keyEvent
 
-module Input = Bindings.NativeTextInput
+module Input = NativeTextInput
 
 module AvatarPlaceholder = {
   type props = {size: float}
@@ -79,9 +79,9 @@ module Checkbox = {
   @module("#/components/forms/Toggle") external make: React.component<dict<unknown>> = "Checkbox"
 }
 
-type scrollView = Bindings.Reanimated.scrollView
+type scrollView = Reanimated.scrollView
 type scrollEvent = {nativeEvent: {"contentOffset": {"x": float}}}
-type layoutEvent = Bindings.NativeEvents.sizeEvent
+type layoutEvent = NativeEvents.sizeEvent
 
 module DraggableScrollView = {
   type props = {
@@ -97,7 +97,7 @@ module DraggableScrollView = {
   external make: React.component<props> = "DraggableScrollView"
 }
 
-module AnimatedView = Bindings.Reanimated.LayoutView
+module AnimatedView = Reanimated.LayoutView
 
 module TabButton = {
   type props = {

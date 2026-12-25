@@ -1,5 +1,4 @@
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 type meta = {isNoPwi: bool, allowOverride: bool}
 
 type context = {
@@ -18,7 +17,7 @@ type emptyContext = {}
 external createEmptyContext: emptyContext => React.Context.t<context> = "createContext"
 
 let context = createEmptyContext({})
-Bindings.ReactState.setContextDisplayName(context, "HiderContext")
+ReactState.setContextDisplayName(context, "HiderContext")
 let useHider = () => React.useContext(context)
 
 module ContextProvider = {
@@ -38,7 +37,7 @@ let \"Outer" = React.component((props: outerProps) => {
   let control = ModerationDetailsDialog.useModerationDetailsDialogControl()
   let modui = Nullable.toOption(props.modui)
   let blur = modui->Option.flatMap(Moderation.firstBlur)
-  let (isContentVisible, setIsContentVisible) = Bindings.ReactState.useBoolState(
+  let (isContentVisible, setIsContentVisible) = ReactState.useBoolState(
     JsValue.isTruthy(props.isContentVisibleInitialState) || !JsValue.isTruthy(blur),
   )
   let info = UseModerationCauseDescription.useModerationCauseDescription(Nullable.fromOption(blur))
@@ -56,7 +55,7 @@ let \"Outer" = React.component((props: outerProps) => {
     }
   let ctx = {isContentVisible, setIsContentVisible: onSetContentVisible, showInfoDialog, info, meta}
   <ContextProvider value=ctx>
-    {props.children->Option.getOr(Bindings.ReactElements.undefined)}
+    {props.children->Option.getOr(ReactElements.undefined)}
     <ModerationDetailsDialog control modcause=?blur />
   </ContextProvider>
 })

@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Pack = RescriptAtproto.StarterPackView
 module Graph = RescriptAtproto.Graph
 module Client = RescriptAtproto.Client
@@ -64,8 +64,8 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
   let pdsClient = ProfileLinksState.usePdsClient()
   let ax = PostUi.useAnalytics()
   let {currentAccount} = StarterPackCardUi.useSession()
-  let navigation = Bindings.ReactNavigation.useNavigation()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let navigation = ReactNavigation.useNavigation()
+  let queryClient = ReactQuery.useQueryClient()
   let createDialogControl = BadgeUi.useDialogControl()
   let loadingDialogControl = BadgeUi.useDialogControl()
   let record = starterPack->Pack.recordDetails
@@ -74,7 +74,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
   let addMembersAndNavigate = listUri => {
     let navigateToList = () => {
       let urip = RescriptAtproto.AtUri.make(listUri)
-      navigation->Bindings.ReactNavigation.navigateWithParams(
+      navigation->ReactNavigation.navigateWithParams(
         "ProfileList",
         {
           ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,
@@ -84,8 +84,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     }
     CreateListFromStarterPackUi.finishConversion({
       skip: () =>
-        !Bindings.JsValue.isTruthy(starterPack->Pack.listView) ||
-        !Bindings.JsValue.isTruthy(currentAccount),
+        !JsValue.isTruthy(starterPack->Pack.listView) || !JsValue.isTruthy(currentAccount),
       loadItems: () =>
         switch (starterPack->Pack.listView, currentAccount) {
         | (Nullable.Value(list), Value(account)) =>
@@ -94,13 +93,13 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
         },
       onSuccess: listItems => {
         queryClient
-        ->Bindings.ReactQuery.invalidateQueries({queryKey: ["list-members", listUri]})
+        ->ReactQuery.invalidateQueries({queryKey: ["list-members", listUri]})
         ->ignore
         ax->PostUi.metric(
           "starterPack:convertToList",
           dict{
-            "starterPack": Bindings.JsValue.toUnknown(starterPack->Pack.uri),
-            "memberCount": Bindings.JsValue.toUnknown(listItems->Array.length),
+            "starterPack": JsValue.toUnknown(starterPack->Pack.uri),
+            "memberCount": JsValue.toUnknown(listItems->Array.length),
           },
         )
       },
@@ -113,8 +112,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     addMembersAndNavigate(listUri)->ignore
   }
   let buttonSize = () => AfterReportUi.platformSize({web: #small, native: #large})
-  let webWidth = () =>
-    RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))
+  let webWidth = () => RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))
   <>
     <CreateListFromStarterPackUi.Outer
       control testID="createListFromStarterPackDialog" nativeOptions={{preventExpansion: true}}
@@ -123,7 +121,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Create list from Starter Pack`)} style={webWidth()}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapLg])}>
+        <NativeView style={Style.Array([RescriptUi.gapLg])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.textXl, RescriptUi.fontBold])}>
             {Lingui.trans(Lingui.msgTag`Create list from Starter Pack`)}
           </RescriptUi.Text>
@@ -143,7 +141,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
               Lingui.msgTag`Changes to the Starter Pack will not be reflected in the list after creation. The list will be an independent copy.`,
             )}
           </LiveDialogUi.Admonition>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.platform({
                 web: Style.Array([RescriptUi.flexRowReverse]),
@@ -169,8 +167,8 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
             >
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Cancel`)}</BadgeUi.ButtonText>
             </AfterReportUi.Button>
-          </Bindings.NativeView>
-        </Bindings.NativeView>
+          </NativeView>
+        </NativeView>
         <CreateListFromStarterPackUi.Close />
       </AfterReportUi.ScrollableInner>
     </CreateListFromStarterPackUi.Outer>
@@ -194,7 +192,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Adding members to list...`)} style={webWidth()}
       >
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([RescriptUi.alignCenter, RescriptUi.gapLg, AfterReportUi.py5xl])}
         >
           <UserAddRemoveListsUi.Loader size=#xl />
@@ -203,7 +201,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
           >
             {Lingui.trans(Lingui.msgTag`Adding members to list...`)}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
       </AfterReportUi.ScrollableInner>
     </CreateListFromStarterPackUi.Outer>
   </>

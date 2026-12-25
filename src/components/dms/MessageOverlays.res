@@ -1,7 +1,6 @@
 module Actions = DmMessageActionUi
 module ReactionUi = DmReactionUi
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 type context = {
   openDeleteMessage: DmLexicon.message => unit,
@@ -92,9 +91,7 @@ let \"MessageOverlays" = (props: props) => {
   let onConfirmDelete = React.useCallback3(() =>
     switch deleteTarget {
     | Null.Value(target) =>
-      Bindings.NativeApi.LayoutAnimation.configureNext(
-        Bindings.NativeApi.LayoutAnimation.easeInEaseOut,
-      )
+      NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
       convo
       ->ReactionUi.deleteMessage(target->Actions.messageId)
       ->ReactionUi.thenDelete(() =>

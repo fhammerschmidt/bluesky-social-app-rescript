@@ -1,9 +1,7 @@
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module View = NativeView
 
 type systemMessage = {data: unknown}
 type item = {message: systemMessage}

@@ -1,8 +1,7 @@
-module Animated = Bindings.Reanimated
+module Animated = Reanimated
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 type props = {onPress: option<unit => unit>}
 type haptics = {tap: unit => unit}
 type scaleTransform = {scale: float}
@@ -15,7 +14,7 @@ let \"NewMessagesPill" = (props: props) => {
   let onPressInner = props.onPress
   let t = Ui.useTheme()
   let tap = useHaptics().tap
-  let {bottom: bottomInset} = Bindings.NativeSafeArea.useInsets()
+  let {bottom: bottomInset} = NativeSafeArea.useInsets()
   let scale = Animated.useSharedValue(1.0)
   let onPressIn = React.useCallback1(() => {
     if !isWeb {

@@ -2,24 +2,22 @@ type normalizedBook = {phoneNumbers: array<string>, indexToContactId: Map.t<int,
 
 type matched = ContactsFlowState.matched
 
-let contactsWithPhoneNumbersOnly: array<Bindings.ExpoContacts.contact> => array<
-  Bindings.ExpoContacts.contact,
->
+let contactsWithPhoneNumbersOnly: array<ExpoContacts.contact> => array<ExpoContacts.contact>
 
 let normalizeContactBook: (
-  array<Bindings.ExpoContacts.contact>,
+  array<ExpoContacts.contact>,
   InternationalTelephoneCodes.countryCode,
   string,
 ) => normalizedBook
 
 let filterMatchedNumbers: (
-  array<Bindings.ExpoContacts.contact>,
-  array<RescriptAtproto.ContactMatch.t<Bindings.ProfileModeration.view>>,
+  array<ExpoContacts.contact>,
+  array<RescriptAtproto.ContactMatch.t<ProfileModeration.view>>,
   Map.t<int, string>,
-) => array<Bindings.ExpoContacts.contact>
+) => array<ExpoContacts.contact>
 
 let getMatchedContacts: (
-  array<Bindings.ExpoContacts.contact>,
-  array<RescriptAtproto.ContactMatch.t<Bindings.ProfileModeration.view>>,
+  array<ExpoContacts.contact>,
+  array<RescriptAtproto.ContactMatch.t<ProfileModeration.view>>,
   Map.t<int, string>,
 ) => array<matched>

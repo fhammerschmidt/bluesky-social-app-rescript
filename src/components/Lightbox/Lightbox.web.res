@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Lingui = Bindings.Lingui
-module Browser = Bindings.BrowserNavigation
-module Sharing = Bindings.BrowserSharing
+module Browser = BrowserNavigation
+module Sharing = BrowserSharing
 
 type props = {}
 
@@ -18,7 +18,7 @@ type styles = {
   blurredBackdropHover: Style.t,
 }
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   avi: Style.Object(
     dict{
       "maxWidth": JsValue.toUnknown("calc(min(400px, 100vw))"),
@@ -124,16 +124,16 @@ module Container = {
 
   let \"LightboxContainer" = React.component(({children, handleBackgroundPress}: props) => {
     let l = Lingui.useLingui().translate
-    Bindings.RadixFocus.useFocusGuards()
-    <Bindings.NativePressable.LightboxBackground
+    RadixFocus.useFocusGuards()
+    <NativePressable.LightboxBackground
       accessibilityHint=None
       accessibilityLabel={l(Lingui.msg({message: "Close image viewer"}))}
       onPress=handleBackgroundPress
       style={Style.Array([RescriptUi.fixed, RescriptUi.inset0, RescriptUi.z10])}
     >
       <Backdrop />
-      <Bindings.RadixFocus.RemoveScrollBar />
-      <Bindings.RadixFocus.Scope loop=true trapped=true asChild=true>
+      <RadixFocus.RemoveScrollBar />
+      <RadixFocus.Scope loop=true trapped=true asChild=true>
         <div
           role="dialog"
           ariaModal=true
@@ -142,8 +142,8 @@ module Container = {
         >
           {children}
         </div>
-      </Bindings.RadixFocus.Scope>
-    </Bindings.NativePressable.LightboxBackground>
+      </RadixFocus.Scope>
+    </NativePressable.LightboxBackground>
   })
 
   let make = \"LightboxContainer"
@@ -162,8 +162,8 @@ module GalleryItem = {
     {source, alt, type_, onLoad, hasAnyLoaded}: props,
   ) => {
     let {reduceMotionEnabled} = RescriptUi.useA11y()
-    let (hasLoaded, setHasLoaded) = Bindings.ReactState.useBoolState(false)
-    let (isFirstToLoad, _) = Bindings.ReactState.useBoolState(!hasAnyLoaded)
+    let (hasLoaded, setHasLoaded) = ReactState.useBoolState(false)
+    let (isFirstToLoad, _) = ReactState.useBoolState(!hasAnyLoaded)
     // Only the first loaded image animates; the delayed loader avoids flicker.
     let zoomInWhenReady = if !reduceMotionEnabled && isFirstToLoad {
       hasAnyLoaded
@@ -194,7 +194,7 @@ module GalleryItem = {
         onLoad={_ => handleLoad()}
       />
     | "image" =>
-      <Bindings.ExpoImage.LightboxImage
+      <ExpoImage.LightboxImage
         source={{uri: source}}
         alt
         style={Style.Array([RescriptUi.wFull, RescriptUi.hFull, zoomInWhenReady])}
@@ -207,8 +207,8 @@ module GalleryItem = {
     <>
       {image}
       {hasLoaded
-        ? Bindings.ReactElements.falseNode
-        : <Bindings.NativeView.Styled
+        ? ReactElements.falseNode
+        : <NativeView.Styled
             style={Style.Array([
               RescriptUi.absolute,
               RescriptUi.inset0,
@@ -226,7 +226,7 @@ module GalleryItem = {
             ])}
           >
             <Loader size=#xl />
-          </Bindings.NativeView.Styled>}
+          </NativeView.Styled>}
     </>
   })
 
@@ -247,9 +247,9 @@ module Gallery = {
     let t = RescriptUi.useTheme()
     let l = Lingui.useLingui().translate
     let {reduceMotionEnabled} = RescriptUi.useA11y()
-    let (index, setIndex) = Bindings.ReactState.useIntState(initialIndex->Option.getOr(0))
-    let (hasAnyLoaded, setAnyHasLoaded) = Bindings.ReactState.useBoolState(false)
-    let (isAltExpanded, setAltExpanded) = Bindings.ReactState.useBoolState(false)
+    let (index, setIndex) = ReactState.useIntState(initialIndex->Option.getOr(0))
+    let (hasAnyLoaded, setAnyHasLoaded) = ReactState.useBoolState(false)
+    let (isAltExpanded, setAltExpanded) = ReactState.useBoolState(false)
     let {gtPhone} = RescriptUi.useBreakpoints()
     let canGoLeft = index >= 1
     let canGoRight = index < imgs->Array.length - 1
@@ -318,7 +318,7 @@ module Gallery = {
       let url = img.uri
       if (
         typeof(Sharing.navigator) !== #undefined &&
-        Bindings.JsObject.hasProperty(Sharing.navigator, "share") &&
+        JsObject.hasProperty(Sharing.navigator, "share") &&
         JsValue.isTruthy(Sharing.shareValue(Sharing.navigator))
       ) {
         try {
@@ -344,8 +344,8 @@ module Gallery = {
         }
       }
     }
-    <Bindings.NativeView.Styled style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
-      <Bindings.NativeView.Styled
+    <NativeView.Styled style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}>
+      <NativeView.Styled
         style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter, RescriptUi.alignCenter])}
       >
         <GalleryItem
@@ -380,7 +380,7 @@ module Gallery = {
                 },
               )}
             </NavButton>
-          : Bindings.ReactElements.falseNode}
+          : ReactElements.falseNode}
         {canGoRight
           ? <NavButton
               onPress=onPressRight
@@ -405,11 +405,11 @@ module Gallery = {
                 },
               )}
             </NavButton>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView.Styled>
+          : ReactElements.falseNode}
+      </NativeView.Styled>
       {switch img.alt {
       | Some(alt) if JsValue.isTruthy(alt) =>
-        <Bindings.NativeView.ExpandableScroll
+        <NativeView.ExpandableScroll
           style={Style.Array([
             styles.altScroll,
             Style.Object(
@@ -423,7 +423,7 @@ module Gallery = {
           scrollEnabled=isAltExpanded
           contentContainerStyle={Style.Array([RescriptUi.px4xl, RescriptUi.py2xl])}
         >
-          <Bindings.NativePressable.LabelAction
+          <NativePressable.LabelAction
             accessibilityLabel={l(Lingui.msg({message: "Expand alt text"}))}
             accessibilityHint={l(
               Lingui.msg({message: "If alt text is long, toggles alt text expanded state"}),
@@ -441,8 +441,8 @@ module Gallery = {
             >
               {React.string(alt)}
             </RescriptUi.EllipsizedText>
-          </Bindings.NativePressable.LabelAction>
-        </Bindings.NativeView.ExpandableScroll>
+          </NativePressable.LabelAction>
+        </NativeView.ExpandableScroll>
       | _ => React.null
       }}
       {imgs->Array.length > 1
@@ -459,11 +459,11 @@ module Gallery = {
               )}
             </RescriptUi.Text>
           </div>
-        : Bindings.ReactElements.falseNode}
+        : ReactElements.falseNode}
       <Menu.Root>
         <Menu.Trigger label={l(Lingui.msg({message: "Image options"}))}>
           {({props}) =>
-            <Bindings.NativeView.Styled
+            <NativeView.Styled
               style={Style.Array([RescriptUi.absolute, styles.menuBtn, delayedFadeInAnim])}
             >
               {React.jsx(
@@ -476,7 +476,7 @@ module Gallery = {
                   "label": JsValue.toUnknown(l(Lingui.msg({message: "Image options"}))),
                 },
               )}
-            </Bindings.NativeView.Styled>}
+            </NativeView.Styled>}
         </Menu.Trigger>
         <ConvoUi.Outer>
           <ConvoUi.Group>
@@ -492,7 +492,7 @@ module Gallery = {
               label={l(Lingui.msg({message: "Download image"}))}
               onPress={() =>
                 Manip.saveImageToMediaLibrary({"uri": img.uri})
-                ->Bindings.JsPromise.catchRaw(_ =>
+                ->JsPromise.catchRaw(_ =>
                   RescriptUi.Toast.show(
                     React.string(l(Lingui.msg({message: "Failed to save image"}))),
                     {kind: #error},
@@ -510,7 +510,7 @@ module Gallery = {
           </ConvoUi.Group>
         </ConvoUi.Outer>
       </Menu.Root>
-      <Bindings.NativeView.Styled
+      <NativeView.Styled
         style={Style.Array([RescriptUi.absolute, styles.closeBtn, delayedFadeInAnim])}
       >
         <CircleChromeButton
@@ -518,16 +518,16 @@ module Gallery = {
           label={l(Lingui.msg({message: "Close image viewer"}))}
           onPress=onClose
         />
-      </Bindings.NativeView.Styled>
+      </NativeView.Styled>
       {imgs->Array.length > 1
-        ? <Bindings.NativeView
+        ? <NativeView
             pointerEvents=#none
             style={Style.Array([RescriptUi.absolute, styles.pagerDots, delayedFadeInAnim])}
           >
             <PagerDots count={Int.toFloat(imgs->Array.length)} activeIndex={Int.toFloat(index)} />
-          </Bindings.NativeView>
-        : Bindings.ReactElements.falseNode}
-    </Bindings.NativeView.Styled>
+          </NativeView>
+        : ReactElements.falseNode}
+    </NativeView.Styled>
   })
 
   let make = \"LightboxGallery"

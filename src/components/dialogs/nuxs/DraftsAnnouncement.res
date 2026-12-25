@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
@@ -21,64 +21,60 @@ let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps
       style={NuxDialogUi.headerMaxWidth()}
       contentContainerStyle={NuxDialogUi.noPadding()}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.overflowHidden,
           Style.Object(
             dict{
-              "paddingTop": Bindings.JsValue.toUnknown(NuxDialogUi.isWeb ? 24. : 40.),
-              "borderTopLeftRadius": Bindings.JsValue.toUnknown(
+              "paddingTop": JsValue.toUnknown(NuxDialogUi.isWeb ? 24. : 40.),
+              "borderTopLeftRadius": JsValue.toUnknown(
                 NuxDialogUi.borderRadius(RescriptUi.roundedMd),
               ),
-              "borderTopRightRadius": Bindings.JsValue.toUnknown(
+              "borderTopRightRadius": JsValue.toUnknown(
                 NuxDialogUi.borderRadius(RescriptUi.roundedMd),
               ),
             },
           ),
         ])}
       >
-        <Bindings.ExpoLinearGradient.Background
+        <ExpoLinearGradient.Background
           colors={[t.palette.primary_100, RescriptUi.primary200(t.palette)]}
           locations={[0., 1.]}
           start={{x: 0., y: 0.}}
           end={{x: 0., y: 1.}}
           style={Style.Array([RescriptUi.absolute, RescriptUi.inset0])}
         />
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
             RescriptUi.gapXs,
-            Style.Object(dict{"marginBottom": Bindings.JsValue.toUnknown(-12.)}),
+            Style.Object(dict{"marginBottom": JsValue.toUnknown(-12.)}),
           ])}
         >
           {React.jsx(
             SvgIconSparkle.\"Sparkle_Stroke2_Corner0_Rounded",
             dict{
-              "fill": Bindings.JsValue.toUnknown(RescriptUi.primary800(t.palette)),
-              "size": Bindings.JsValue.toUnknown("sm"),
+              "fill": JsValue.toUnknown(RescriptUi.primary800(t.palette)),
+              "size": JsValue.toUnknown("sm"),
             },
           )}
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.fontSemiBold,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(RescriptUi.primary800(t.palette))},
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.primary800(t.palette))}),
             ])}
           >
             {Lingui.trans(Lingui.msg({message: "New Feature"}))}
           </RescriptUi.Text>
-        </Bindings.NativeView>
-        <Bindings.ExpoImage.AccessibleAsset
+        </NativeView>
+        <ExpoImage.AccessibleAsset
           accessibilityIgnoresInvertColors=true
-          source={Bindings.ExpoImage.requireAsset(
-            "../../../../assets/images/drafts_announcement_nux.webp",
-          )}
+          source={ExpoImage.requireAsset("../../../../assets/images/drafts_announcement_nux.webp")}
           style={Style.Array([
             RescriptUi.wFull,
-            Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(393. /. 226.)}),
+            Style.Object(dict{"aspectRatio": JsValue.toUnknown(393. /. 226.)}),
           ])}
           alt={l(
             Lingui.msg({
@@ -88,8 +84,8 @@ let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps
           )}
           useAppleWebpCodec=true
         />
-      </Bindings.NativeView>
-      <Bindings.NativeView
+      </NativeView>
+      <NativeView
         style={Style.Array([
           RescriptUi.alignCenter,
           RescriptUi.pxXl,
@@ -98,7 +94,7 @@ let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps
           RescriptUi.pbSm,
         ])}
       >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.alignCenter])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text3xl,
@@ -124,7 +120,7 @@ let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         {!NuxDialogUi.isWeb
           ? <NuxDialogUi.Button
               label={l(Lingui.msgTag`Close`)}
@@ -137,8 +133,8 @@ let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps
                 {Lingui.trans(Lingui.msg({message: "Finally!"}))}
               </BadgeUi.ButtonText>
             </NuxDialogUi.Button>
-          : Bindings.ReactElements.falseNode}
-      </Bindings.NativeView>
+          : ReactElements.falseNode}
+      </NativeView>
       <NuxDialogUi.Close />
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>

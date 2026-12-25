@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type size = [#"2xs" | #xs | #sm | #md | #lg | #xl | #"2xl" | #"3xl" | #"4xl"]
 type props = {icon: TEMPLATE.icon, size?: size, style?: Style.t, iconStyle?: Style.t}
@@ -10,16 +10,16 @@ let \"IconCircle" = React.component((props: props) => {
   let size = size->Option.getOr(#xl)
   let theme = RescriptUi.useTheme()
   let diameter = size == #lg ? 52 : 64
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       RescriptUi.justifyCenter,
       RescriptUi.alignCenter,
       RescriptUi.roundedFull,
       Style.Object(
         dict{
-          "width": Bindings.JsValue.toUnknown(diameter),
-          "height": Bindings.JsValue.toUnknown(diameter),
-          "backgroundColor": Bindings.JsValue.toUnknown(theme.palette.primary_50),
+          "width": JsValue.toUnknown(diameter),
+          "height": JsValue.toUnknown(diameter),
+          "backgroundColor": JsValue.toUnknown(theme.palette.primary_50),
         },
       ),
       viewStyle(props),
@@ -28,16 +28,16 @@ let \"IconCircle" = React.component((props: props) => {
     {React.jsx(
       icon,
       dict{
-        "size": Bindings.JsValue.toUnknown(size),
-        "style": Bindings.JsValue.toUnknown(
+        "size": JsValue.toUnknown(size),
+        "style": JsValue.toUnknown(
           Style.Array([
-            Style.Object(dict{"color": Bindings.JsValue.toUnknown(theme.palette.primary_500)}),
+            Style.Object(dict{"color": JsValue.toUnknown(theme.palette.primary_500)}),
             iconStyle(props),
           ]),
         ),
       },
     )}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"IconCircle"

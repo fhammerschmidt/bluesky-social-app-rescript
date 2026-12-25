@@ -1,11 +1,11 @@
 module U = StarterPackCardUi
 module Pack = RescriptAtproto.StarterPackView
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 
 type cardProps = {starterPack: U.pack}
 
@@ -95,7 +95,7 @@ type link = {to: string, label: string, precache: unit => unit}
 let useStarterPackLink = (props: linkProps) => {
   let {view} = props
   let {translate: l} = Lingui.useLingui()
-  let qc = Bindings.ReactQuery.useQueryClient()
+  let qc = ReactQuery.useQueryClient()
   let {rkey, handleOrDid} = React.useMemo1(() => linkInfo(view), [view])
   let precache = () => {
     U.precacheResolvedUri(qc, view->Pack.creator->Profile.handle, view->Pack.creator->Profile.did)
@@ -116,7 +116,7 @@ type baseLinkProps = {starterPack: U.pack, onPress?: unit => unit, children: unk
 let \"Link" = React.component((props: baseLinkProps) => {
   let {starterPack, children} = props
   let {translate: l} = Lingui.useLingui()
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let record = Pack.record(starterPack)
   let {rkey, handleOrDid} = React.useMemo1(() => linkInfo(starterPack), [starterPack])
   switch LexiconBindings.asType(LexiconBindings.starterPack, record) {
@@ -174,7 +174,7 @@ let \"Embed" = React.component((props: cardProps) => {
         starterPack,
         children: V.toUnknown(
           <>
-            <Bindings.ExpoImage.StringSource
+            <ExpoImage.StringSource
               source=imageUri
               style={Style.Array([Ui.wFull, U.aspectCard])}
               accessibilityIgnoresInvertColors=true

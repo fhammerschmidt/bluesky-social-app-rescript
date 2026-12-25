@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type pack = StarterPackCardUi.pack
 
@@ -62,7 +62,7 @@ module List = {
     testID: option<string>,
     ref: ProfileSectionUi.listRef,
     data: option<array<pack>>,
-    renderItem: Bindings.NativeControls.FlatList.item<pack> => React.element,
+    renderItem: NativeControls.FlatList.item<pack> => React.element,
     keyExtractor: pack => string,
     refreshing: bool,
     headerOffset: float,

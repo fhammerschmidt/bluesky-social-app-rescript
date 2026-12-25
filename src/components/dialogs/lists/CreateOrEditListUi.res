@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type initialValues = {name?: string, description?: string, avatar: Nullable.t<string>}
 type createMutation = ListQueries.createParams => promise<RescriptAtproto.Client.writeRef>
@@ -13,7 +13,7 @@ type saveArgs = {
   list: option<RescriptAtproto.Graph.listView>,
   activePurpose: string,
   displayName: string,
-  descriptionRt: Bindings.RichText.t,
+  descriptionRt: RichText.t,
   newListAvatar: SelectDialogImage.image,
   appviewClient: RescriptAtproto.Client.t,
   createListMutation: createMutation,

@@ -1,9 +1,9 @@
 module U = InitiateChatFlowUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
-module V = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module V = JsValue
+module Profile = ProfileModeration
 module P = DmProfilePickerUi
 module Lingui = Bindings.Lingui
 let txt = React.string
@@ -235,7 +235,7 @@ let \"SearchInput" = ({value, onChangeText, onEscape, inputRef}: props) => {
   let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
   let interacted = hovered || focused
   React.jsxs(
-    Bindings.NativeView.raw,
+    NativeView.raw,
     dict{
       ...GroupChatJoinUi.webProps(
         dict{

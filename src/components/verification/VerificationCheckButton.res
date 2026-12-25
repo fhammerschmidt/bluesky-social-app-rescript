@@ -1,8 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module State = VerificationState
 
 let shouldShowVerificationCheckButton = (state: State.fullState) => {
@@ -52,7 +50,7 @@ let \"Badge" = React.component((props: badgeProps) => {
       }}
     >
       {interaction =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             Ui.justifyEnd,
             Ui.alignEnd,
@@ -80,7 +78,7 @@ let \"Badge" = React.component((props: badgeProps) => {
               "verifier": JsValue.toUnknown(state.profile.role == #verifier),
             },
           )}
-        </Bindings.NativeView>}
+        </NativeView>}
     </BadgeUi.RenderBadgeButton>
     <VerificationsDialog
       control=verificationsDialogControl profile={props.profile} verificationState=state

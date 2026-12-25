@@ -1,4 +1,4 @@
-type textProps = {style?: Bindings.NativeStyle.t, blend?: bool}
+type textProps = {style?: NativeStyle.t, blend?: bool}
 let \"Text": React.component<textProps>
 let \"Block": React.component<textProps>
 
@@ -14,7 +14,7 @@ type circleProps = {
   children?: React.element,
   size: float,
   blend?: bool,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"Circle": React.component<circleProps>
@@ -23,14 +23,14 @@ module Round: {
   let make: React.component<circleProps>
 }
 
-type pillProps = {size: float, blend?: bool, style?: Bindings.NativeStyle.t}
+type pillProps = {size: float, blend?: bool, style?: NativeStyle.t}
 let \"Pill": React.component<pillProps>
 
 module RoundedPill: {
   let make: React.component<pillProps>
 }
 
-type layoutProps = {children?: React.element, style?: Bindings.NativeStyle.t}
+type layoutProps = {children?: React.element, style?: NativeStyle.t}
 let \"Col": React.component<layoutProps>
 let \"Row": React.component<layoutProps>
 

@@ -1,9 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Invite = ChatInviteUi
-module View = Bindings.NativeView
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
+module View = NativeView
 
 type props = {style?: Style.t}
 

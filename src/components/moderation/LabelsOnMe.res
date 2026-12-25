@@ -1,5 +1,4 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 module DialogUi = ModerationDialogUi
 type props = {labels: Nullable.t<array<UseLabelInfo.label>>, size?: DialogUi.size, style?: Style.t}
 @get external rawStyle: props => Style.t = "style"
@@ -9,17 +8,17 @@ let \"LabelsOnMe" = React.component((props: props) => {
   let {?currentAccount} = BadgeUi.useSession()
   let control = LabelsOnMeDialog.useLabelsOnMeDialogControl()
   switch (props.labels, currentAccount) {
-  | (Nullable.Value(labels), Some(account)) if Bindings.JsValue.isTruthy(account) =>
+  | (Nullable.Value(labels), Some(account)) if JsValue.isTruthy(account) =>
     let labels = Moderation.filterUserFacingLabels(labels, Some(account.did))
     if Array.length(labels) == 0 {
       React.null
     } else {
-      <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, rawStyle(props)])}>
+      <NativeView style={Style.Array([RescriptUi.flexRow, rawStyle(props)])}>
         <LabelsOnMeDialog control labels kind=#account />
         <DialogUi.Button
           variant=#solid
           color=#secondary
-          size={Bindings.JsValue.isTruthy(props.size) ? props.size->Option.getOr(#small) : #small}
+          size={JsValue.isTruthy(props.size) ? props.size->Option.getOr(#small) : #small}
           label={translate(Lingui.msgTag`View information about these labels`)}
           onPress={() => BadgeUi.openDialog(control)}
         >
@@ -37,7 +36,7 @@ let \"LabelsOnMe" = React.component((props: props) => {
             )}
           </DialogUi.ButtonText>
         </DialogUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
     }
   | _ => React.null
   }

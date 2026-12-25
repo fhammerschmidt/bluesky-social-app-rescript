@@ -1,14 +1,12 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Animated = Bindings.Reanimated
+module Style = NativeStyle
+module Animated = Reanimated
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isIpad: bool = "IS_IPAD"
 type props = {onPressShare: unit => unit, onPressSave: unit => unit}
 type styles = {card: Style.t, item: Style.t, itemPressed: Style.t, itemText: Style.t}
 let itemText = "#f9fafb"
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   card: Style.Object(
     dict{
       "padding": JsValue.toUnknown(8),
@@ -51,7 +49,7 @@ let timingOut: Animated.timingConfig = {duration: 150.}
 
 module Card = {
   type props = {
-    anchor: Bindings.NativeDimensions.rect,
+    anchor: NativeDimensions.rect,
     progress: Animated.sharedValue<float>,
     children: React.element,
   }
@@ -91,13 +89,13 @@ module Card = {
 
 module Item = {
   type props = {
-    icon: React.component<Bindings.NativeSvg.props>,
+    icon: React.component<NativeSvg.props>,
     label: string,
     onPress: unit => unit,
   }
 
   let \"MenuItem" = React.component(@directive("'use memo'") ({icon, label, onPress}: props) =>
-    <Bindings.NativePressable.Pressed
+    <NativePressable.Pressed
       accessibilityRole=#button
       accessibilityLabel=label
       accessibilityHint=""
@@ -106,7 +104,7 @@ module Item = {
     >
       {React.jsx(icon, dict{"width": JsValue.toUnknown(18), "fill": JsValue.toUnknown(itemText)})}
       <RescriptUi.Text style=styles.itemText>{React.string(label)}</RescriptUi.Text>
-    </Bindings.NativePressable.Pressed>
+    </NativePressable.Pressed>
   )
 
   let make = \"MenuItem"
@@ -115,9 +113,9 @@ module Item = {
 let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
   let l = Lingui.useLingui().translate
   let triggerRef = React.useRef(Nullable.null)
-  let (isMounted, setIsMounted) = Bindings.ReactState.useBoolState(false)
-  let (anchor, setAnchor) = Bindings.ReactState.useNullRectState(Null.null)
-  let {width: windowWidth, height: windowHeight} = Bindings.NativeDimensions.useWindowDimensions()
+  let (isMounted, setIsMounted) = ReactState.useBoolState(false)
+  let (anchor, setAnchor) = ReactState.useNullRectState(Null.null)
+  let {width: windowWidth, height: windowHeight} = NativeDimensions.useWindowDimensions()
   let progress = Animated.useSharedValue(0.)
   React.useEffect3(() => {
     if isMounted {
@@ -125,7 +123,7 @@ let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
       ->Nullable.toOption
       ->Option.forEach(
         node =>
-          Bindings.NativeView.measureInWindow(
+          NativeView.measureInWindow(
             node,
             (x, y, width, height) => setAnchor(Null.Value({x, y, width, height})),
           ),
@@ -137,7 +135,7 @@ let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
     triggerRef.current
     ->Nullable.toOption
     ->Option.forEach(node =>
-      Bindings.NativeView.measureInWindow(
+      NativeView.measureInWindow(
         node,
         (x, y, width, height) => {
           setAnchor(Null.Value({x, y, width, height}))
@@ -175,15 +173,15 @@ let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
     }
   }
   <>
-    <Bindings.NativeView.Trigger ref=triggerRef collapsable=false>
+    <NativeView.Trigger ref=triggerRef collapsable=false>
       <CircleChromeButton
         icon=SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded"
         iconStyle={Style.Object(dict{"transform": JsValue.toUnknown([{"rotate": "90deg"}])})}
         label={l(Lingui.msg({message: "Image options"}))}
         onPress=openMenu
       />
-    </Bindings.NativeView.Trigger>
-    <Bindings.NativeControls.DismissibleModal
+    </NativeView.Trigger>
+    <NativeControls.DismissibleModal
       transparent=true
       visible=isMounted
       animationType=#none
@@ -194,7 +192,7 @@ let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
         : [#portrait, #landscape]}
       statusBarTranslucent=true
     >
-      <Bindings.NativePressable.BackdropAction
+      <NativePressable.BackdropAction
         accessibilityRole=#button
         accessibilityLabel={l(Lingui.msg({message: "Close menu"}))}
         accessibilityHint=""
@@ -217,7 +215,7 @@ let \"ImageMenu" = React.component(({onPressShare, onPressSave}: props) => {
         </Card>
       | Null => React.null
       }}
-    </Bindings.NativeControls.DismissibleModal>
+    </NativeControls.DismissibleModal>
   </>
 })
 

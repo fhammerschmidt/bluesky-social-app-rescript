@@ -1,5 +1,5 @@
 module Context = ChatInviteContext
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Invite = ChatInviteUi
 module Ui = RescriptUi
 

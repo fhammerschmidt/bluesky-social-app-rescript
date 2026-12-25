@@ -6,20 +6,20 @@ type methods = {
 }
 
 let lightboxContext: React.Context.t<state> = React.createContext({activeLightbox: Null.null})
-Bindings.ReactState.setContextDisplayName(lightboxContext, "LightboxContext")
+ReactState.setContextDisplayName(lightboxContext, "LightboxContext")
 
 let controlContext: React.Context.t<methods> = React.createContext({
   openLightbox: _ => (),
   closeLightbox: () => false,
 })
 
-Bindings.ReactState.setContextDisplayName(controlContext, "LightboxControlContext")
+ReactState.setContextDisplayName(controlContext, "LightboxControlContext")
 
-let isOpenContext: React.Context.t<
-  Null.t<Bindings.Reanimated.sharedValue<bool>>,
-> = React.createContext(Null.null)
+let isOpenContext: React.Context.t<Null.t<Reanimated.sharedValue<bool>>> = React.createContext(
+  Null.null,
+)
 
-Bindings.ReactState.setContextDisplayName(isOpenContext, "LightboxIsOpenContext")
+ReactState.setContextDisplayName(isOpenContext, "LightboxIsOpenContext")
 
 type scopes = {disableScope: string => unit, enableScope: string => unit}
 @module("#/lib/hotkeys") external useHotkeysContext: unit => scopes = "useHotkeysContext"
@@ -39,11 +39,11 @@ external withId: dict<unknown> => LightboxTypes.lightbox = "%identity"
 type props = {children: React.element}
 
 let \"Provider" = React.component(({children}: props) => {
-  let (activeLightbox, setActiveLightbox) = Bindings.ReactState.NullUpdate.useState(Null.null)
-  let isOpen = Bindings.Reanimated.useSharedValue(false)
+  let (activeLightbox, setActiveLightbox) = ReactState.NullUpdate.useState(Null.null)
+  let isOpen = Reanimated.useSharedValue(false)
   let {disableScope, enableScope} = useHotkeysContext()
   React.useEffect3(() => {
-    if Bindings.JsValue.isTruthy(activeLightbox) {
+    if JsValue.isTruthy(activeLightbox) {
       disableScope("global")
     } else {
       enableScope("global")
@@ -51,21 +51,19 @@ let \"Provider" = React.component(({children}: props) => {
     None
   }, (activeLightbox, disableScope, enableScope))
   let openLightbox = useNonReactiveCallback((lightbox: LightboxTypes.openLightbox) => {
-    let lightbox = switch Bindings.JsArray.getOptional(lightbox.images, lightbox.index) {
+    let lightbox = switch JsArray.getOptional(lightbox.images, lightbox.index) {
     | Some(image) =>
       let thumbRef = image.thumbRef
-      if Bindings.JsValue.isTruthy(thumbRef) {
+      if JsValue.isTruthy(thumbRef) {
         let thumbRect = MeasureThumb.measureThumb(thumbRef)
         withImages(
           dict{
             ...openView(lightbox),
-            "images": Bindings.JsValue.toUnknown(
-              lightbox.images->Bindings.JsArray.mapWithIndex(
+            "images": JsValue.toUnknown(
+              lightbox.images->JsArray.mapWithIndex(
                 (image, i) =>
                   if i == lightbox.index {
-                    withRect(
-                      dict{...imageView(image), "thumbRect": Bindings.JsValue.toUnknown(thumbRect)},
-                    )
+                    withRect(dict{...imageView(image), "thumbRect": JsValue.toUnknown(thumbRect)})
                   } else {
                     image
                   },
@@ -81,26 +79,26 @@ let \"Provider" = React.component(({children}: props) => {
     setActiveLightbox(
       Modify(
         previous =>
-          if Bindings.JsValue.isTruthy(previous) {
+          if JsValue.isTruthy(previous) {
             previous
           } else {
             Null.make(
               withId(
                 dict{
                   ...openView(lightbox),
-                  "id": Bindings.JsValue.toUnknown(Bindings.Nanoid.nonSecure()),
+                  "id": JsValue.toUnknown(Nanoid.nonSecure()),
                 },
               ),
             )
           },
       ),
     )
-    isOpen->Bindings.Reanimated.set(true)
+    isOpen->Reanimated.set(true)
   })
   let closeLightbox = useNonReactiveCallback(() => {
-    let wasActive = Bindings.JsValue.isTruthy(activeLightbox)
+    let wasActive = JsValue.isTruthy(activeLightbox)
     setActiveLightbox(Clear)
-    isOpen->Bindings.Reanimated.set(false)
+    isOpen->Reanimated.set(false)
     wasActive
   })
   let state = React.useMemo1(() => {activeLightbox: activeLightbox}, [activeLightbox])

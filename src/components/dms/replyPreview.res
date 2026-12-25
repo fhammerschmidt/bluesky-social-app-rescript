@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
 module Lex = LexiconBindings
 module Dm = DmLexicon
 

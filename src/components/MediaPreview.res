@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module PeekMenu = Bindings.PeekMenu
 module Lingui = Bindings.Lingui
@@ -9,9 +9,9 @@ type outerProps = {children: React.element, style: Style.t}
 let \"Outer" = React.component(@directive("'use memo'") (props: outerProps) => {
   let children = props.children
   let style = props.style
-  <Bindings.NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapXs, style])}>
+  <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapXs, style])}>
     {children}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 module PreviewOuter = {
@@ -28,12 +28,12 @@ type imageProps = {
 let \"ImageItem" = React.component((props: imageProps) => {
   let thumbnail = props.thumbnail
   let alt = props.alt
-  let children = props.children->Option.getOr(Bindings.ReactElements.undefined)
+  let children = props.children->Option.getOr(ReactElements.undefined)
   let maxWidth = props.maxWidth->Option.getOr(100.)
   let theme = RescriptUi.useTheme()
   switch thumbnail {
   | Some(uri) if JsValue.isTruthy(uri) =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.flexGrow,
         RescriptUi.relative,
@@ -41,7 +41,7 @@ let \"ImageItem" = React.component((props: imageProps) => {
         Style.Object(dict{"maxWidth": JsValue.toUnknown(maxWidth)}),
       ])}
     >
-      <Bindings.ExpoImage.MediaThumbnail
+      <ExpoImage.MediaThumbnail
         key=uri
         source={{uri: uri}}
         alt
@@ -57,9 +57,9 @@ let \"ImageItem" = React.component((props: imageProps) => {
       />
       <MediaInsetBorder style={Style.Array([RescriptUi.roundedXs])} />
       {children}
-    </Bindings.NativeView>
+    </NativeView>
   | _ =>
-    <Bindings.NativeView.Labeled
+    <NativeView.Labeled
       style={Style.Array([
         Style.Object(dict{"backgroundColor": JsValue.toUnknown("black")}),
         RescriptUi.flex1,
@@ -71,7 +71,7 @@ let \"ImageItem" = React.component((props: imageProps) => {
       accessibilityHint=""
     >
       {children}
-    </Bindings.NativeView.Labeled>
+    </NativeView.Labeled>
   }
 })
 
@@ -81,7 +81,7 @@ module PreviewImage = {
 
 type styles = {altContainer: Style.t, alt: Style.t}
 
-let styles: styles = Bindings.NativeApi.StyleSheet.create({
+let styles: styles = NativeApi.StyleSheet.create({
   altContainer: Style.Object(
     dict{
       "backgroundColor": JsValue.toUnknown("rgba(0, 0, 0, 0.75)"),
@@ -107,7 +107,7 @@ type videoProps = {thumbnail: option<string>, alt: option<string>}
 
 let \"GifItem" = React.component(@directive("'use memo'") (props: videoProps) =>
   <PreviewImage thumbnail={props.thumbnail} alt={props.alt}>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.inset0,
@@ -116,12 +116,12 @@ let \"GifItem" = React.component(@directive("'use memo'") (props: videoProps) =>
       ])}
     >
       <PlayButtonIcon size=24. />
-    </Bindings.NativeView>
-    <Bindings.NativeView.Styled style={styles.altContainer}>
+    </NativeView>
+    <NativeView.Styled style={styles.altContainer}>
       <RescriptUi.Text style={styles.alt}>
         {Lingui.trans(Lingui.msg({message: "GIF"}))}
       </RescriptUi.Text>
-    </Bindings.NativeView.Styled>
+    </NativeView.Styled>
   </PreviewImage>
 )
 
@@ -131,7 +131,7 @@ module PreviewGif = {
 
 let \"VideoItem" = React.component(@directive("'use memo'") (props: videoProps) =>
   <PreviewImage thumbnail={props.thumbnail} alt={props.alt}>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.absolute,
         RescriptUi.inset0,
@@ -140,7 +140,7 @@ let \"VideoItem" = React.component(@directive("'use memo'") (props: videoProps) 
       ])}
     >
       <PlayButtonIcon size=24. />
-    </Bindings.NativeView>
+    </NativeView>
   </PreviewImage>
 )
 
@@ -211,7 +211,7 @@ let rec \"Embed" =
     | Post.Images({view}) =>
       <PreviewOuter style>
         {view.images
-        ->Bindings.JsArray.map(image =>
+        ->JsArray.map(image =>
           peekable
             ? <PeekableImageItem key={image.thumb} image />
             : <PreviewImage key={image.thumb} thumbnail={Some(image.thumb)} alt={Some(image.alt)} />
@@ -250,8 +250,7 @@ let rec \"Embed" =
     | Link({view}) =>
       switch view.external_.thumb {
       | Some(thumb)
-        if JsValue.isTruthy(thumb) &&
-        EmbedPlayer.isGifEmbed(Bindings.Url.String(view.external_.uri)) =>
+        if JsValue.isTruthy(thumb) && EmbedPlayer.isGifEmbed(Url.String(view.external_.uri)) =>
         <PreviewOuter style>
           <PreviewGif thumbnail={view.external_.thumb} alt={Some(view.external_.title)} />
         </PreviewOuter>

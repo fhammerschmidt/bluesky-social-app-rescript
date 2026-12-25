@@ -1,19 +1,19 @@
-type outerProps = {children?: React.element, style?: Bindings.NativeStyle.t}
+type outerProps = {children?: React.element, style?: NativeStyle.t}
 type avatarProps = {avatar: Nullable.t<string>}
 type titleProps = {value: string}
 type descriptionProps = {value?: string, handle: string}
 type likeProps = {likeCount: float}
 type childrenProps = {children?: React.element}
-type defaultProps = {labeler: Bindings.ProfileModeration.labeler, style?: Bindings.NativeStyle.t}
+type defaultProps = {labeler: ProfileModeration.labeler, style?: NativeStyle.t}
 
 type linkProps = {
-  labeler: Bindings.ProfileModeration.labeler,
-  children: Bindings.ReactElements.RenderChild.t<RescriptUi.interaction>,
+  labeler: ProfileModeration.labeler,
+  children: ReactElements.RenderChild.t<RescriptUi.interaction>,
 }
 
 type emptyProps = {}
 type errorProps = {error: string}
-type labelerProps = {labeler: Bindings.ProfileModeration.labeler}
+type labelerProps = {labeler: ProfileModeration.labeler}
 
 type loaderProps = {
   did: string,

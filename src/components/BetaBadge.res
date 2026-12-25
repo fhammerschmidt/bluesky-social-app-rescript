@@ -1,8 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 let useIsBetaBadgeVisible = profile => {
   let {?currentAccount} = BadgeUi.useSession()
@@ -27,7 +25,7 @@ let \"BetaBadge" = React.component((props: props) => {
   if !visible {
     React.null
   } else {
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Ui.roundedFull,
         Style.Object(
@@ -39,7 +37,7 @@ let \"BetaBadge" = React.component((props: props) => {
       ])}
     >
       {beaker(props.width, t.palette.primary_500)}
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 

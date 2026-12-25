@@ -1,7 +1,7 @@
 type galleryRef = {scrollIntoView: float => unit}
 
 type itemFocusProps = {
-  focusRef: Bindings.ReactRef.callback<unknown>,
+  focusRef: ReactRef.callback<unknown>,
   tabIndex: option<int>,
   onFocus: unit => unit,
 }
@@ -11,14 +11,14 @@ type rootProps = {
   footer?: React.element,
   label: string,
   testID?: string,
-  ref?: Bindings.ReactRef.t<galleryRef>,
+  ref?: ReactRef.t<galleryRef>,
   stretch?: bool,
   snapToItems?: bool,
   onIndexChange?: (float, float) => unit,
 }
 
 type itemProps = {
-  children: Bindings.ReactElements.RenderChild.t<itemFocusProps>,
+  children: ReactElements.RenderChild.t<itemFocusProps>,
   label?: string,
   testID?: string,
 }
@@ -30,4 +30,4 @@ let \"PageDots": React.component<PageDots.props>
 let \"ITEM_GAP": float
 let useGalleryBleed: unit => Bleed.context
 let useGalleryContext: unit => GalleryContext.context
-let useItemCursorStyle: unit => Bindings.NativeStyle.t
+let useItemCursorStyle: unit => NativeStyle.t

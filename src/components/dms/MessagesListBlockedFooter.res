@@ -1,9 +1,7 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module View = NativeView
+module Profile = ProfileModeration
 
 type props = {recipient: Profile.view, convoId: string, moderation: Profile.decision, isGroup: bool}
 

@@ -1,13 +1,13 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-@val external requireAsset: string => Bindings.ExpoImage.asset = "require"
+@val external requireAsset: string => ExpoImage.asset = "require"
 
 let useInternalState = () => {
   let ax = PostUi.useAnalytics()
   let {nux} = ContactDiscoveryUi.useNux(ContactDiscoveryUi.bannerNux)
   let {mutate: save, variables} = ContactDiscoveryUi.useSaveNux()
-  let hidden = Bindings.JsValue.isTruthy(variables)
+  let hidden = JsValue.isTruthy(variables)
   let isFeatureEnabled = CountryAllowlist.useIsFindContactsFeatureEnabledBasedOnGeolocation()
   let visible = React.useMemo3(() =>
     if ContactDiscoveryUi.isWeb || hidden {
@@ -34,7 +34,7 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
   if !visible {
     React.null
   } else {
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         RescriptUi.wFull,
         RescriptUi.pLg,
@@ -42,7 +42,7 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
         Style.Object(t.atoms.border_contrast_low),
       ])}
     >
-      <Bindings.NativeView style=RescriptUi.wFull>
+      <NativeView style=RescriptUi.wFull>
         <ContactDiscoveryUi.FlowLink
           to={{screen: #FindContactsFlow}}
           label={l(Lingui.msgTag`Import contacts to find your friends`)}
@@ -54,7 +54,7 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
             RescriptUi.overflowHidden,
           ])}
         >
-          <Bindings.ExpoLinearGradient
+          <ExpoLinearGradient
             colors={[RescriptUi.primary200(t.palette), t.palette.primary_50]}
             start={{x: 0., y: 0.5}}
             end={{x: 1., y: 0.5}}
@@ -67,14 +67,14 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
               RescriptUi.plLg,
             ])}
           >
-            <Bindings.ExpoImage.AssetWithCodec
+            <ExpoImage.AssetWithCodec
               source={requireAsset("../../../assets/images/find_friends_illustration_small.webp")}
               accessibilityIgnoresInvertColors=true
               style={Style.Array([
                 Style.Object(
                   dict{
-                    "height": Bindings.JsValue.toUnknown(70.),
-                    "aspectRatio": Bindings.JsValue.toUnknown(573. /. 286.),
+                    "height": JsValue.toUnknown(70.),
+                    "aspectRatio": JsValue.toUnknown(573. /. 286.),
                   },
                 ),
                 RescriptUi.selfEnd,
@@ -82,7 +82,7 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
               ])}
               useAppleWebpCodec=true
             />
-            <Bindings.NativeView
+            <NativeView
               style={Style.Array([
                 RescriptUi.flex1,
                 RescriptUi.justifyCenter,
@@ -94,15 +94,13 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
                 style={Style.Array([
                   RescriptUi.textMd,
                   RescriptUi.fontBold,
-                  Style.Object(
-                    dict{"color": Bindings.JsValue.toUnknown(RescriptUi.primary900(t.palette))},
-                  ),
+                  Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.primary900(t.palette))}),
                 ])}
               >
                 {Lingui.trans(Lingui.msg({message: "Import contacts to find your friends"}))}
               </RescriptUi.Text>
-            </Bindings.NativeView>
-          </Bindings.ExpoLinearGradient>
+            </NativeView>
+          </ExpoLinearGradient>
         </ContactDiscoveryUi.FlowLink>
         <ContactDiscoveryUi.DismissButton
           label={l(Lingui.msgTag`Dismiss banner`)}
@@ -112,28 +110,28 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
             RescriptUi.absolute,
             Style.Object(
               dict{
-                "top": Bindings.JsValue.toUnknown(14.),
-                "right": Bindings.JsValue.toUnknown(14.),
+                "top": JsValue.toUnknown(14.),
+                "right": JsValue.toUnknown(14.),
               },
             ),
           ])}
           hoverStyle={Style.Array([
             RescriptUi.bgTransparent,
-            Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)}),
+            Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}),
           ])}
         >
           {React.jsx(
             SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded",
             dict{
-              "size": Bindings.JsValue.toUnknown("xs"),
-              "style": Bindings.JsValue.toUnknown(
+              "size": JsValue.toUnknown("xs"),
+              "style": JsValue.toUnknown(
                 Style.Array([Style.Object(RescriptUi.textContrastLow(t.atoms))]),
               ),
             },
           )}
         </ContactDiscoveryUi.DismissButton>
-      </Bindings.NativeView>
-    </Bindings.NativeView>
+      </NativeView>
+    </NativeView>
   }
 })
 

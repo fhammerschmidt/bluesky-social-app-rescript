@@ -1,12 +1,12 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
+module View = NativeView
 module Logo = StarterPackShareUi.Logo
-module Styled = Bindings.StyledQrCode.Rounded
+module Styled = StyledQrCode.Rounded
 
 module LazyViewShot = {
-  let make = Bindings.ReactElements.lazyModule(() => Bindings.ViewShot.loadCaptureModule())
+  let make = ReactElements.lazyModule(() => ViewShot.loadCaptureModule())
 }
 
 type innerProps = {link: string}
@@ -16,17 +16,17 @@ let \"QrCodeInner" = React.component(({link}: innerProps) => {
   let (logoArea, setLogoArea) = React.useState(() => Nullable.null)
   let onLogoAreaChange = area => setLogoArea(_ => area)
   let web = ProfileFollowListUi.isWeb
-  <View style={Style.Object(dict{"position": Bindings.JsValue.toUnknown("relative")})}>
+  <View style={Style.Object(dict{"position": JsValue.toUnknown("relative")})}>
     {switch logoArea {
     | Nullable.Value(area) if web =>
       <View
         style={Style.Object(
           dict{
-            "position": Bindings.JsValue.toUnknown("absolute"),
-            "left": Bindings.JsValue.toUnknown(area.Styled.x),
-            "top": Bindings.JsValue.toUnknown(area.y + 1.),
-            "zIndex": Bindings.JsValue.toUnknown(1),
-            "padding": Bindings.JsValue.toUnknown(4),
+            "position": JsValue.toUnknown("absolute"),
+            "left": JsValue.toUnknown(area.Styled.x),
+            "top": JsValue.toUnknown(area.y + 1.),
+            "zIndex": JsValue.toUnknown(1),
+            "padding": JsValue.toUnknown(4),
           },
         )}
       >
@@ -40,9 +40,9 @@ let \"QrCodeInner" = React.component(({link}: innerProps) => {
         Ui.roundedSm,
         Style.Object(
           dict{
-            "height": Bindings.JsValue.toUnknown(225),
-            "width": Bindings.JsValue.toUnknown(225),
-            "backgroundColor": Bindings.JsValue.toUnknown("#f3f3f3"),
+            "height": JsValue.toUnknown(225),
+            "width": JsValue.toUnknown(225),
+            "backgroundColor": JsValue.toUnknown("#f3f3f3"),
           },
         ),
       ])}
@@ -56,9 +56,7 @@ let \"QrCodeInner" = React.component(({link}: innerProps) => {
       }}
       innerEyesOptions={{borderRadius: 3.}}
       logo={
-        let href = Bindings.StyledQrCode.Asset(
-          Bindings.StyledQrCode.requireAsset("../../../assets/logo.png"),
-        )
+        let href = StyledQrCode.Asset(StyledQrCode.requireAsset("../../../assets/logo.png"))
         web
           ? {href, onChange: onLogoAreaChange, padding: 28., hidePieces: true}
           : {href, padding: 2., scale: 0.95, hidePieces: true}
@@ -74,7 +72,7 @@ module Inner = {
 type props = {
   starterPack: StarterPackQueryContext.pack,
   link: string,
-  ref: Bindings.ReactRef.t<Bindings.ViewShot.instance>,
+  ref: ReactRef.t<ViewShot.instance>,
 }
 
 let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
@@ -88,8 +86,8 @@ let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
         style={Style.Array([
           Style.Object(
             dict{
-              "width": Bindings.JsValue.toUnknown(300),
-              "minHeight": Bindings.JsValue.toUnknown(390),
+              "width": JsValue.toUnknown(300),
+              "minHeight": JsValue.toUnknown(390),
             },
           ),
           Ui.alignCenter,
@@ -106,7 +104,7 @@ let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
               Ui.fontSemiBold,
               Ui.text3xl,
               Ui.textCenter,
-              Style.Object(dict{"color": Bindings.JsValue.toUnknown("white")}),
+              Style.Object(dict{"color": JsValue.toUnknown("white")}),
             ])}
           >
             {React.string(record.name)}
@@ -119,8 +117,8 @@ let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
               Ui.textCenter,
               Style.Object(
                 dict{
-                  "color": Bindings.JsValue.toUnknown("white"),
-                  "fontSize": Bindings.JsValue.toUnknown(18),
+                  "color": JsValue.toUnknown("white"),
+                  "fontSize": JsValue.toUnknown(18),
                 },
               ),
             ])}
@@ -138,9 +136,9 @@ let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
               Ui.fontSemiBold,
               Style.Object(
                 dict{
-                  "color": Bindings.JsValue.toUnknown("white"),
-                  "fontSize": Bindings.JsValue.toUnknown(18),
-                  "gap": Bindings.JsValue.toUnknown(6),
+                  "color": JsValue.toUnknown("white"),
+                  "fontSize": JsValue.toUnknown(18),
+                  "gap": JsValue.toUnknown(6),
                 },
               ),
             ])}
@@ -152,14 +150,12 @@ let \"QrCode" = React.component(({starterPack, link, ref}: props) =>
                   style={Style.Array([
                     Ui.flexRow,
                     Ui.alignCenter,
-                    Style.Object(dict{"gap": Bindings.JsValue.toUnknown(6)}),
+                    Style.Object(dict{"gap": JsValue.toUnknown(6)}),
                   ])}
                 />,
                 "1": <Logo allowVariants=false width=25. fill="white" />,
                 "2": <View
-                  style={Style.Array([
-                    Style.Object(dict{"marginTop": Bindings.JsValue.toUnknown(3.5)}),
-                  ])}
+                  style={Style.Array([Style.Object(dict{"marginTop": JsValue.toUnknown(3.5)})])}
                 />,
                 "3": <StarterPackShareUi.Logotype width=72. fill="white" />,
               },

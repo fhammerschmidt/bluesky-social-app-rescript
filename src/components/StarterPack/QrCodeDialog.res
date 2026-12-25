@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module Canvas = Bindings.BrowserCanvas
-module Shot = Bindings.ViewShot
+module Canvas = BrowserCanvas
+module Shot = ViewShot
 module ShareUi = StarterPackShareUi
 
 let getCanvas = base64 =>
@@ -25,8 +25,7 @@ let thenCapture = (ref: React.ref<Nullable.t<Shot.instance>>, callback) =>
   switch ref.current {
   | Nullable.Value(instance) =>
     switch Shot.captureMethod(instance) {
-    | Some(capture) =>
-      Shot.callCapture(capture, instance, [])->Bindings.JsPromise.thenMap(callback)->ignore
+    | Some(capture) => Shot.callCapture(capture, instance, [])->JsPromise.thenMap(callback)->ignore
     | None => ()
     }
   | _ => ()
@@ -35,15 +34,15 @@ let thenCapture = (ref: React.ref<Nullable.t<Shot.instance>>, callback) =>
 module Loading = {
   @react.component
   let make = () =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Ui.alignCenter,
         Ui.justifyCenter,
-        Style.Object(dict{"minHeight": Bindings.JsValue.toUnknown(400)}),
+        Style.Object(dict{"minHeight": JsValue.toUnknown(400)}),
       ])}
     >
       <AddMembersFlowUi.Loader size=#xl />
-    </Bindings.NativeView>
+    </NativeView>
 }
 
 type props = {
@@ -56,8 +55,8 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
   let {gtMobile} = Ui.useBreakpoints()
-  let (isSaveProcessing, setIsSaveProcessing) = Bindings.ReactState.useBoolState(false)
-  let (isCopyProcessing, setIsCopyProcessing) = Bindings.ReactState.useBoolState(false)
+  let (isSaveProcessing, setIsSaveProcessing) = ReactState.useBoolState(false)
+  let (isCopyProcessing, setIsCopyProcessing) = ReactState.useBoolState(false)
   let ref = React.useRef((Nullable.null: Nullable.t<Shot.instance>))
   let web = ProfileFollowListUi.isWeb
 
@@ -65,9 +64,9 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
     ax->PostUi.metric(
       "starterPack:share",
       dict{
-        "starterPack": Bindings.JsValue.toUnknown(RescriptAtproto.StarterPackView.uri(starterPack)),
-        "shareType": Bindings.JsValue.toUnknown("qrcode"),
-        "qrShareType": Bindings.JsValue.toUnknown(qrShareType),
+        "starterPack": JsValue.toUnknown(RescriptAtproto.StarterPackView.uri(starterPack)),
+        "shareType": JsValue.toUnknown("qrcode"),
+        "qrShareType": JsValue.toUnknown(qrShareType),
       },
     )
   let finishSave = () => {
@@ -90,13 +89,13 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
       let canvas = await getCanvas(uri)
       let imgHref =
         canvas->Canvas.toDataURL("image/png")->String.replace("image/png", "image/octet-stream")
-      let anchor = Bindings.BrowserMedia.createAnchor(#a)
-      anchor->Bindings.BrowserMedia.setAnchorAttribute(
+      let anchor = BrowserMedia.createAnchor(#a)
+      anchor->BrowserMedia.setAnchorAttribute(
         "download",
         record.name->String.replaceAll(" ", "_") ++ "_Share_Card.png",
       )
-      anchor->Bindings.BrowserMedia.setAnchorAttribute("href", imgHref)
-      anchor->Bindings.BrowserMedia.clickAnchor
+      anchor->BrowserMedia.setAnchorAttribute("href", imgHref)
+      anchor->BrowserMedia.clickAnchor
       finishSave()
     | _ => ()
     }
@@ -130,8 +129,8 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
       let canvas = await getCanvas(uri)
       canvas->Canvas.toBlobDefault(
         blob => {
-          let item = Bindings.BrowserMedia.makeClipboardItem(dict{"image/png": blob})
-          Bindings.BrowserMedia.writeClipboard([item])->ignore
+          let item = BrowserMedia.makeClipboardItem(dict{"image/png": blob})
+          BrowserMedia.writeClipboard([item])->ignore
         },
       )
       shareMetric("copy")
@@ -145,8 +144,8 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
       BadgeUi.closeThen(
         control,
         () => {
-          Bindings.ExpoSharing.shareAsync(uri, {mimeType: "image/png", uti: "image/png"})
-          ->Bindings.JsPromise.thenDo(_ => shareMetric("share"))
+          ExpoSharing.shareAsync(uri, {mimeType: "image/png", uti: "image/png"})
+          ->JsPromise.thenDo(_ => shareMetric("share"))
           ->ignore
         },
       )
@@ -155,13 +154,13 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
     <ListAddRemoveUsersDialog.DialogHandle />
     <ShareUi.ScrollableInner label={l(Lingui.msgTag`Create a QR code for a Starter Pack`)}>
-      <Bindings.NativeView style={Style.Array([Ui.flex1, Ui.alignCenter, Ui.gap5xl])}>
+      <NativeView style={Style.Array([Ui.flex1, Ui.alignCenter, Ui.gap5xl])}>
         <React.Suspense fallback={<Loading />}>
           {switch link {
-          | Some(link) if Bindings.JsValue.isTruthy(link) =>
+          | Some(link) if JsValue.isTruthy(link) =>
             <>
-              <QrCode starterPack link ref={Bindings.ReactRef.Object(ref)} />
-              <Bindings.NativeView
+              <QrCode starterPack link ref={ReactRef.Object(ref)} />
+              <NativeView
                 style={Style.Array([
                   Ui.wFull,
                   Ui.gapMd,
@@ -198,12 +197,12 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
                   />
                   <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Save`)}</BadgeUi.ButtonText>
                 </ShareUi.Button>
-              </Bindings.NativeView>
+              </NativeView>
             </>
           | _ => <Loading />
           }}
         </React.Suspense>
-      </Bindings.NativeView>
+      </NativeView>
       <CreateListFromStarterPackUi.Close />
     </ShareUi.ScrollableInner>
   </BadgeUi.DialogOuter>

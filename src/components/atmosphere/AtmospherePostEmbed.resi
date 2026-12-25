@@ -3,10 +3,10 @@ let getAtmospherePostEmbedContent: externalEmbed => option<AtmosphereContent.pos
 
 type props = {
   content: AtmosphereContent.postContent,
-  @as("external") external_: Bindings.PostModeration.externalView,
-  moderation?: Bindings.ProfileModeration.decision,
+  @as("external") external_: PostModeration.externalView,
+  moderation?: ProfileModeration.decision,
   onOpen?: unit => unit,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
 }
 
 let \"AtmospherePostEmbed": React.component<props>

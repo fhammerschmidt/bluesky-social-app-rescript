@@ -1,8 +1,6 @@
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
-module RenderChild = Bindings.ReactElements.RenderChild
+module Style = NativeStyle
+module Profile = ProfileModeration
+module RenderChild = ReactElements.RenderChild
 type activeProps = {active: bool}
 
 type props = {
@@ -114,13 +112,13 @@ let \"ContentHiderActive" = React.component((
   let blur = Moderation.firstBlur(modui)
   let desc = UseModerationCauseDescription.useModerationCauseDescription(Nullable.fromOption(blur))
   let locale = UseLabelInfo.locale(i18n)
-  let labelName = Bindings.ReactState.useMemo8(
+  let labelName = ReactState.useMemo8(
     () => summarizeLabel(causes, blur, desc, l, labelDefs, locale, globalLabelStrings),
     (l, causes, blur, desc.name, desc.isSubjectAccount, labelDefs, locale, globalLabelStrings),
   )
-  <Bindings.Reanimated.TestLayoutView
+  <Reanimated.TestLayoutView
     testID
-    layout={RescriptUi.nativeAnimation(Bindings.Reanimated.linearTransition)}
+    layout={RescriptUi.nativeAnimation(Reanimated.linearTransition)}
     style={Style.Array([RescriptUi.overflowHidden, style])}
   >
     <ModerationDetailsDialog control modcause=?blur />
@@ -142,7 +140,7 @@ let \"ContentHiderActive" = React.component((
         : l(Lingui.msgTag`Shows the content`)}
     >
       {state =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.wFull,
@@ -181,7 +179,7 @@ let \"ContentHiderActive" = React.component((
             ])}
             numberOfLines=2.0
           >
-            {labelName->Option.map(React.string)->Option.getOr(Bindings.ReactElements.undefined)}
+            {labelName->Option.map(React.string)->Option.getOr(ReactElements.undefined)}
           </RescriptUi.Text>
           {!Profile.noOverride(modui)
             ? <RescriptUi.Text
@@ -195,8 +193,8 @@ let \"ContentHiderActive" = React.component((
               >
                 {override ? Lingui.trans(Lingui.msgTag`Hide`) : Lingui.trans(Lingui.msgTag`Show`)}
               </RescriptUi.Text>
-            : Bindings.ReactElements.falseNode}
-        </Bindings.NativeView>}
+            : ReactElements.falseNode}
+        </NativeView>}
     </ModerationDialogUi.RenderButton>
     {switch (desc.source, blur) {
     | (Some(source), Some(cause))
@@ -246,17 +244,16 @@ let \"ContentHiderActive" = React.component((
             </RescriptUi.Text>
           </RescriptUi.Text>}
       </ModerationDialogUi.RenderButton>
-    | _ => Bindings.ReactElements.falseNode
+    | _ => ReactElements.falseNode
     }}
     {override
-      ? <Bindings.Reanimated.EnteringChildrenView
-          entering={RescriptUi.nativeAnimation(Bindings.Reanimated.fadeIn)}
-          style=childContainerStyle
+      ? <Reanimated.EnteringChildrenView
+          entering={RescriptUi.nativeAnimation(Reanimated.fadeIn)} style=childContainerStyle
         >
           {children}
-        </Bindings.Reanimated.EnteringChildrenView>
-      : Bindings.ReactElements.falseNode}
-  </Bindings.Reanimated.TestLayoutView>
+        </Reanimated.EnteringChildrenView>
+      : ReactElements.falseNode}
+  </Reanimated.TestLayoutView>
 })
 
 let \"ContentHider" = React.component((props: props) => {
@@ -267,9 +264,9 @@ let \"ContentHider" = React.component((props: props) => {
     (JsValue.isTruthy(props.ignoreMute) &&
     modui->Option.map(Moderation.isJustAMute)->Option.getOr(false))
   if inactive {
-    <Bindings.NativeView.TestChildrenView testID=props.testID style={rawStyle(props)}>
+    <NativeView.TestChildrenView testID=props.testID style={rawStyle(props)}>
       {RenderChild.render(rawChild(props), {active: false})}
-    </Bindings.NativeView.TestChildrenView>
+    </NativeView.TestChildrenView>
   } else {
     switch modui {
     | Some(modui) =>

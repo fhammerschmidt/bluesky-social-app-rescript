@@ -1,10 +1,9 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Report = AfterReportUi
 module Actions = DmMessageActionUi
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module ButtonText = BadgeUi.ButtonText
 
 type props = {
@@ -139,7 +138,7 @@ let \"DialogInner" = (props: innerProps) => {
     </View>
   } else {
     switch profile {
-    | Nullable.Value(profile) if !isError && Bindings.JsValue.isTruthy(profile) =>
+    | Nullable.Value(profile) if !isError && JsValue.isTruthy(profile) =>
       React.jsx(
         \"DoneStep",
         {convoId: props.params.convoId, currentScreen: props.currentScreen, profile},
@@ -179,9 +178,7 @@ let \"BlockOrDeleteDialogInner" = (props: props) => {
       label={l(
         Lingui.msg({message: "Would you like to block this user and/or delete this conversation?"}),
       )}
-      style={Style.Array([
-        Ui.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400.0)})),
-      ])}
+      style={Style.Array([Ui.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400.0)}))])}
     >
       {React.jsx(\"DialogInner", {params: props.params, currentScreen: props.currentScreen})}
       {React.jsx(Report.Close.make, dict{})}

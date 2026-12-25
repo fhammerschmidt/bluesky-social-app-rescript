@@ -1,6 +1,6 @@
 module S = InitiateChatFlowState
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Ui = RescriptUi
 module A = AddMembersFlowUi
 

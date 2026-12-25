@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 // Enough cards to fill a tall screen.
 let cardCount = 10
@@ -17,8 +17,8 @@ let \"FeedCardSkeleton" = React.component((
 ) => {
   let t = RescriptUi.useTheme()
   let even = index->Option.getOr(0)->Int.mod(2) == 0
-  let width = value => Style.Object(dict{"width": Bindings.JsValue.toUnknown(value)})
-  <Bindings.NativeView
+  let width = value => Style.Object(dict{"width": JsValue.toUnknown(value)})
+  <NativeView
     style={Style.Array([
       RescriptUi.pLg,
       RescriptUi.gapMd,
@@ -38,8 +38,8 @@ let \"FeedCardSkeleton" = React.component((
           RescriptUi.roundedSm,
           Style.Object(
             dict{
-              "width": Bindings.JsValue.toUnknown(avatarSize),
-              "height": Bindings.JsValue.toUnknown(avatarSize),
+              "width": JsValue.toUnknown(avatarSize),
+              "height": JsValue.toUnknown(avatarSize),
             },
           ),
         ])}
@@ -65,7 +65,7 @@ let \"FeedCardSkeleton" = React.component((
           />
         </Skeleton.Column>
       : React.null}
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"FeedCardSkeleton"

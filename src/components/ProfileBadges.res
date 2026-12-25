@@ -1,7 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 type size = [#xs | #sm | #md | #lg | #xl]
 
@@ -71,7 +70,7 @@ let \"ProfileBadges" = React.component((props: props) => {
         }
       }
     })
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Ui.flexRow,
         Ui.alignCenter,
@@ -124,7 +123,7 @@ let \"ProfileBadges" = React.component((props: props) => {
             )}
             {React.jsx(BotBadge.\"BotBadge", {profile: shadowed, width: botIconWidth})}
           </>}
-    </Bindings.NativeView>
+    </NativeView>
   }
 })
 

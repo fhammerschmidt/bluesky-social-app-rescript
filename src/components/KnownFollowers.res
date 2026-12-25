@@ -1,5 +1,5 @@
-module Profile = Bindings.ProfileModeration
-module Style = Bindings.NativeStyle
+module Profile = ProfileModeration
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let avatarSize = 30.
@@ -46,7 +46,7 @@ module EmptyFallback = {
 
   let make = React.component(({show}: props) => {
     let t = RescriptUi.useTheme()
-    if !Bindings.JsValue.isTruthy(show) {
+    if !JsValue.isTruthy(show) {
       React.null
     } else {
       <RescriptUi.Text
@@ -66,7 +66,7 @@ let displayName = row => row.displayName
 
 let profileName = (profile, moderation) => {
   let name = switch profile->Profile.displayName {
-  | Some(name) if Bindings.JsValue.isTruthy(name) => name
+  | Some(name) if JsValue.isTruthy(name) => name
   | _ => profile->Profile.handle
   }
   DisplayNames.sanitizeDisplayName(name, Nullable.make(moderation->Profile.ui("displayName")))
@@ -103,7 +103,7 @@ module Inner = {
     if slice->Array.length === 0 {
       <EmptyFallback show=showIfEmpty />
     } else {
-      let small = Bindings.JsValue.isTruthy(minimal)
+      let small = JsValue.isTruthy(minimal)
       let size = small ? avatarSizeSmall : avatarSize
       let nameComponent = row =>
         <RescriptUi.Text emoji=true key=row.did style=textStyle>{React.null}</RescriptUi.Text>
@@ -116,35 +116,31 @@ module Inner = {
           RescriptUi.flexRow,
           small ? RescriptUi.gapSm : RescriptUi.gapMd,
           RescriptUi.alignCenter,
-          Style.Object(dict{"marginLeft": Bindings.JsValue.toUnknown(-.avatarBorder)}),
+          Style.Object(dict{"marginLeft": JsValue.toUnknown(-.avatarBorder)}),
         ])}
       >
         {({hovered, pressed}) => <>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               RescriptUi.flexRow,
-              Style.Object(dict{"height": Bindings.JsValue.toUnknown(size)}),
-              pressed
-                ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)})
-                : Style.False,
+              Style.Object(dict{"height": JsValue.toUnknown(size)}),
+              pressed ? Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}) : Style.False,
             ])}
           >
             {React.array(
               slice->Array.mapWithIndex(({did, avatar, associated, moderation}, i) =>
-                <Bindings.NativeView
+                <NativeView
                   key=did
                   style={Style.Array([
                     RescriptUi.roundedFull,
                     Style.Object(
                       dict{
-                        "borderWidth": Bindings.JsValue.toUnknown(avatarBorder),
-                        "borderColor": Bindings.JsValue.toUnknown(
-                          t.atoms.bg->RescriptUi.backgroundColor,
-                        ),
-                        "width": Bindings.JsValue.toUnknown(size +. avatarBorder *. 2.),
-                        "height": Bindings.JsValue.toUnknown(size +. avatarBorder *. 2.),
-                        "zIndex": Bindings.JsValue.toUnknown(avatarBorder -. Int.toFloat(i)),
-                        "marginLeft": Bindings.JsValue.toUnknown(i > 0 ? -8 : 0),
+                        "borderWidth": JsValue.toUnknown(avatarBorder),
+                        "borderColor": JsValue.toUnknown(t.atoms.bg->RescriptUi.backgroundColor),
+                        "width": JsValue.toUnknown(size +. avatarBorder *. 2.),
+                        "height": JsValue.toUnknown(size +. avatarBorder *. 2.),
+                        "zIndex": JsValue.toUnknown(avatarBorder -. Int.toFloat(i)),
+                        "marginLeft": JsValue.toUnknown(i > 0 ? -8 : 0),
                       },
                     ),
                   ])}
@@ -154,15 +150,15 @@ module Inner = {
                     avatar
                     moderation={moderation->Profile.ui("avatar")}
                     kind={switch associated {
-                    | Some(associated) if Bindings.JsValue.isTruthy(associated.labeler) => #labeler
+                    | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
                     | _ => #user
                     }}
                     noBorder=true
                   />
-                </Bindings.NativeView>
+                </NativeView>
               ),
             )}
-          </Bindings.NativeView>
+          </NativeView>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.flexShrink,
@@ -170,16 +166,14 @@ module Inner = {
               hovered
                 ? Style.Object(
                     dict{
-                      "textDecorationLine": Bindings.JsValue.toUnknown("underline"),
-                      "textDecorationColor": Bindings.JsValue.toUnknown(
+                      "textDecorationLine": JsValue.toUnknown("underline"),
+                      "textDecorationColor": JsValue.toUnknown(
                         t.atoms.text_contrast_medium->RescriptUi.color,
                       ),
                     },
                   )
                 : Style.False,
-              pressed
-                ? Style.Object(dict{"opacity": Bindings.JsValue.toUnknown(0.5)})
-                : Style.False,
+              pressed ? Style.Object(dict{"opacity": JsValue.toUnknown(0.5)}) : Style.False,
             ])}
             numberOfLines=2.
           >
@@ -259,7 +253,7 @@ let make = React.component((
   }
   switch cache.current->Map.get(did) {
   | Some(cachedKnownFollowers)
-    if Bindings.JsValue.isTruthy(shouldShowKnownFollowers(Nullable.make(cachedKnownFollowers))) =>
+    if JsValue.isTruthy(shouldShowKnownFollowers(Nullable.make(cachedKnownFollowers))) =>
     <Inner profile cachedKnownFollowers moderationOpts onLinkPress minimal showIfEmpty />
   | _ => <EmptyFallback show=showIfEmpty />
   }

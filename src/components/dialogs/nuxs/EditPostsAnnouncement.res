@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
@@ -24,31 +24,29 @@ let \"EditPostsAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
       style={NuxDialogUi.headerMaxWidth()}
       contentContainerStyle={Style.Array([RescriptUi.pt0, RescriptUi.px0])}
     >
-      <Bindings.NativeView
+      <NativeView
         style={Style.Array([
           RescriptUi.overflowHidden,
           RescriptUi.web(NuxDialogUi.headerRounded()),
         ])}
       >
-        <Bindings.ExpoImage.AccessibleAsset
+        <ExpoImage.AccessibleAsset
           accessibilityIgnoresInvertColors=true
-          source={Bindings.ExpoImage.requireAsset(
+          source={ExpoImage.requireAsset(
             "../../../../assets/images/edit_posts_announcement_nux.webp",
           )}
           style={Style.Array([
             RescriptUi.wFull,
-            Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(1508. /. 880.)}),
+            Style.Object(dict{"aspectRatio": JsValue.toUnknown(1508. /. 880.)}),
           ])}
           alt={l(
             Lingui.msgTag`Two hands holding a printed post. One hand crosses out a line of the post with a red pencil and writes a new line below it.`,
           )}
           useAppleWebpCodec=true
         />
-      </Bindings.NativeView>
-      <Bindings.NativeView
-        style={Style.Array([RescriptUi.px2xl, RescriptUi.pt2xl, RescriptUi.gap4xl])}
-      >
-        <Bindings.NativeView style={Style.Array([RescriptUi.gapSm])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.px2xl, RescriptUi.pt2xl, RescriptUi.gap4xl])}>
+        <NativeView style={Style.Array([RescriptUi.gapSm])}>
           <RescriptUi.Text
             style={Style.Array([
               RescriptUi.text4xl,
@@ -68,7 +66,7 @@ let \"EditPostsAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
               }),
             )}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
         <NuxDialogUi.Button
           label={l(Lingui.msgTag`Close`)}
           size=#large
@@ -79,7 +77,7 @@ let \"EditPostsAnnouncement" = React.component((_props: SettingsScreenUi.emptyPr
             {Lingui.trans(Lingui.msg({message: "Finally", context: "edit posts announcement"}))}
           </BadgeUi.ButtonText>
         </NuxDialogUi.Button>
-      </Bindings.NativeView>
+      </NativeView>
       <NuxDialogUi.Close />
     </NuxDialogUi.ScrollableInner>
   </NuxDialogUi.Outer>

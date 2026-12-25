@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type profile = {createdAt: Nullable.t<string>}
 type featureGates
@@ -90,15 +90,15 @@ external lightPrimary800: string = "primary_800"
 @get external borderRadius: Style.t => float = "borderRadius"
 
 let headerMaxWidth = () => Style.Array([
-  RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(440.)})),
+  RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(440.)})),
 ])
 
 let noPadding = () => Style.Array([
   Style.Object(
     dict{
-      "paddingTop": Bindings.JsValue.toUnknown(0.),
-      "paddingLeft": Bindings.JsValue.toUnknown(0.),
-      "paddingRight": Bindings.JsValue.toUnknown(0.),
+      "paddingTop": JsValue.toUnknown(0.),
+      "paddingLeft": JsValue.toUnknown(0.),
+      "paddingRight": JsValue.toUnknown(0.),
     },
   ),
 ])
@@ -107,20 +107,20 @@ let headerRounded = () => {
   let radius = borderRadius(RescriptUi.roundedMd)
   Style.Object(
     dict{
-      "borderTopLeftRadius": Bindings.JsValue.toUnknown(radius),
-      "borderTopRightRadius": Bindings.JsValue.toUnknown(radius),
+      "borderTopLeftRadius": JsValue.toUnknown(radius),
+      "borderTopRightRadius": JsValue.toUnknown(radius),
     },
   )
 }
 
 let titleWidth = () => Style.Object(
   dict{
-    "fontSize": Bindings.JsValue.toUnknown(isWeb ? 28. : 32.),
-    "maxWidth": Bindings.JsValue.toUnknown(300.),
+    "fontSize": JsValue.toUnknown(isWeb ? 28. : 32.),
+    "maxWidth": JsValue.toUnknown(300.),
   },
 )
 
-let descriptionWidth = () => Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(340.)})
+let descriptionWidth = () => Style.Object(dict{"maxWidth": JsValue.toUnknown(340.)})
 
 module FullHeightOuter = {
   type nativeOptions = {fullHeight: bool}
@@ -150,7 +150,7 @@ module WithFooter = {
 
 module Footer = {
   type props = {
-    onLayout: Bindings.NativeEvents.layoutEvent => unit,
+    onLayout: NativeEvents.layoutEvent => unit,
     border: bool,
     children: React.element,
   }
@@ -163,18 +163,17 @@ type platformHeight = {native: float, web: float, @as("default") default_: float
 type groupAction = {pushToNewGroupChat: bool}
 
 @module("#/lib/routes/navigation")
-external groupChatAction: groupAction => Bindings.ReactNavigation.action =
-  "getMessagesNavigationAction"
+external groupChatAction: groupAction => ReactNavigation.action = "getMessagesNavigationAction"
 
 let marketingHeader = () => Style.Array([
   RescriptUi.alignCenter,
   RescriptUi.overflowHidden,
   Style.Object(
     dict{
-      "gap": Bindings.JsValue.toUnknown(16.),
-      "paddingTop": Bindings.JsValue.toUnknown(isWeb ? 24. : 40.),
-      "borderTopLeftRadius": Bindings.JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
-      "borderTopRightRadius": Bindings.JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
+      "gap": JsValue.toUnknown(16.),
+      "paddingTop": JsValue.toUnknown(isWeb ? 24. : 40.),
+      "borderTopLeftRadius": JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
+      "borderTopRightRadius": JsValue.toUnknown(borderRadius(RescriptUi.roundedMd)),
     },
   ),
 ])
@@ -184,9 +183,9 @@ let previewContainer = () => Style.Array([
   RescriptUi.wFull,
   Style.Object(
     dict{
-      "paddingTop": Bindings.JsValue.toUnknown(8.),
-      "paddingHorizontal": Bindings.JsValue.toUnknown(32.),
-      "paddingBottom": Bindings.JsValue.toUnknown(32.),
+      "paddingTop": JsValue.toUnknown(8.),
+      "paddingHorizontal": JsValue.toUnknown(32.),
+      "paddingBottom": JsValue.toUnknown(32.),
     },
   ),
 ])
@@ -194,8 +193,8 @@ let previewContainer = () => Style.Array([
 let previewFrame = (aspectRatio, shadow) => Style.Array([
   Style.Object(
     dict{
-      "borderRadius": Bindings.JsValue.toUnknown(24.),
-      "aspectRatio": Bindings.JsValue.toUnknown(aspectRatio),
+      "borderRadius": JsValue.toUnknown(24.),
+      "aspectRatio": JsValue.toUnknown(aspectRatio),
     },
   ),
   shadow,
@@ -203,11 +202,11 @@ let previewFrame = (aspectRatio, shadow) => Style.Array([
 
 let previewAssetStyle = aspectRatio => Style.Array([
   RescriptUi.wFull,
-  Style.Object(dict{"aspectRatio": Bindings.JsValue.toUnknown(aspectRatio)}),
+  Style.Object(dict{"aspectRatio": JsValue.toUnknown(aspectRatio)}),
 ])
 
 let webShadow = color => Style.Array([
-  Style.Object(dict{"boxShadow": Bindings.JsValue.toUnknown(`0px 10px 15px -3px ${color}`)}),
+  Style.Object(dict{"boxShadow": JsValue.toUnknown(`0px 10px 15px -3px ${color}`)}),
 ])
 
 let nativeShadow = (t: RescriptUi.theme, color) => Style.Array([
@@ -216,16 +215,16 @@ let nativeShadow = (t: RescriptUi.theme, color) => Style.Array([
   | Some(color) =>
     Style.Object(
       dict{
-        "shadowColor": Bindings.JsValue.toUnknown(color),
-        "shadowOpacity": Bindings.JsValue.toUnknown(0.2),
-        "shadowOffset": Bindings.JsValue.toUnknown({"width": 0., "height": 10.}),
+        "shadowColor": JsValue.toUnknown(color),
+        "shadowOpacity": JsValue.toUnknown(0.2),
+        "shadowOffset": JsValue.toUnknown({"width": 0., "height": 10.}),
       },
     )
   | None =>
     Style.Object(
       dict{
-        "shadowOpacity": Bindings.JsValue.toUnknown(0.2),
-        "shadowOffset": Bindings.JsValue.toUnknown({"width": 0., "height": 10.}),
+        "shadowOpacity": JsValue.toUnknown(0.2),
+        "shadowOffset": JsValue.toUnknown({"width": 0., "height": 10.}),
       },
     )
   },
@@ -258,7 +257,7 @@ let featureBadge = color => Style.Array([
   RescriptUi.flexRow,
   RescriptUi.alignCenter,
   RescriptUi.gapXs,
-  Style.Object(dict{"backgroundColor": Bindings.JsValue.toUnknown(color)}),
+  Style.Object(dict{"backgroundColor": JsValue.toUnknown(color)}),
 ])
 
 type nuxSave = {id: string, completed: bool, data: option<unknown>}

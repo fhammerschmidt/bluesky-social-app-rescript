@@ -1,8 +1,6 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Profile = ProfileModeration
+module View = NativeView
 module Menu = ConvoUi
 module Actions = DmMessageActionUi
 
@@ -192,7 +190,7 @@ let \"ConvoMenu" = (props: props) => {
                     "label": trigger.props->Menu.triggerLabel,
                     ...trigger.props,
                     "onPress": JsValue.toUnknown(() => {
-                      Bindings.NativeApi.Keyboard.dismiss()
+                      NativeApi.Keyboard.dismiss()
                       Menu.pressTrigger(trigger.props)
                     }),
                     "size": JsValue.toUnknown("small"),

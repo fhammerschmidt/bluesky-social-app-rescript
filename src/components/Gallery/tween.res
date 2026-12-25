@@ -7,9 +7,9 @@ let tween = (start, end, duration) =>
     let ts = ref(None)
     let frame = ref(0.)
     let rec tick = last =>
-      Bindings.Timer.requestFrame(t => {
+      Timer.requestFrame(t => {
         let startTime = switch ts.contents {
-        | Some(value) if Bindings.JsValue.isTruthy(value) => value
+        | Some(value) if JsValue.isTruthy(value) => value
         | _ =>
           ts := Some(t)
           t
@@ -28,5 +28,5 @@ let tween = (start, end, duration) =>
         }
       })
     frame := tick(start)
-    () => Bindings.NativeView.cancelAnimationFrame(frame.contents)
+    () => NativeView.cancelAnimationFrame(frame.contents)
   }

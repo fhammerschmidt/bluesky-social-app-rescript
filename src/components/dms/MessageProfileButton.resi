@@ -1,3 +1,3 @@
-type props = {profile: Bindings.ProfileModeration.view}
+type props = {profile: ProfileModeration.view}
 let \"MessageProfileButton": React.component<props>
 let make: React.component<props>

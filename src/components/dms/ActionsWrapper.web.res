@@ -2,14 +2,14 @@ module Lingui = Bindings.Lingui
 module Actions = DmMessageActionUi
 let \"EMOJI_REACTION_LIMIT" = Actions.emojiReactionLimit
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module View = NativeView
 
 type props = Actions.wrapperProps
-type focusEvent = Bindings.NativeEvents.focusEvent
+type focusEvent = NativeEvents.focusEvent
 
-module WebView = Bindings.NativeView.Interactive
+module WebView = NativeView.Interactive
 
 @module("#/alf") @scope("atoms") external mrXs: Style.t = "mr_xs"
 @module("#/alf") @scope("atoms") external mlXs: Style.t = "ml_xs"
@@ -21,7 +21,7 @@ let iconTrigger = (trigger: DmEmojiUi.triggerChild, showActions, theme: Ui.theme
   } else {
     let showMenuTrigger = showActions || trigger.control->Actions.isOpen ? 1.0 : 0.0
     React.jsx(
-      Bindings.NativePressable.raw,
+      NativePressable.raw,
       dict{
         ...trigger.props,
         "style": JsValue.toUnknown(

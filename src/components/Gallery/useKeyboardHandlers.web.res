@@ -1,4 +1,4 @@
-module Browser = Bindings.BrowserNavigation
+module Browser = BrowserNavigation
 module JsValue = Bindings.JsValue
 
 let settleDuration = 700.

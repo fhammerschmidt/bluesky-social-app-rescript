@@ -1,8 +1,6 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 let isBotAccount = profile =>
   profile
@@ -27,9 +25,7 @@ let \"BotBadge" = React.component((props: props) => {
   if !isBotAccount(props.profile) && !(props.alwaysShow->Option.getOr(false)) {
     React.null
   } else {
-    <Bindings.NativeView>
-      {robot(props.width, t.atoms.text_contrast_medium->Ui.color)}
-    </Bindings.NativeView>
+    <NativeView>{robot(props.width, t.atoms.text_contrast_medium->Ui.color)}</NativeView>
   }
 })
 
@@ -52,7 +48,7 @@ let \"BotBadgeButton" = React.component((props: buttonProps) => {
         }}
       >
         {state =>
-          <Bindings.NativeView
+          <NativeView
             style={Style.Array([
               Ui.justifyEnd,
               Ui.alignEnd,
@@ -67,7 +63,7 @@ let \"BotBadgeButton" = React.component((props: buttonProps) => {
             ])}
           >
             {robot(props.width, t.atoms.text_contrast_medium->Ui.color)}
-          </Bindings.NativeView>}
+          </NativeView>}
       </BadgeUi.RenderBadgeButton>
       <BotAccountAlert control profile={props.profile} />
     </>

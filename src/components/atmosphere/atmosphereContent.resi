@@ -3,7 +3,7 @@ type publicationView
 
 type galleryView = {
   items: array<unknown>,
-  associatedProfiles: Nullable.t<array<Bindings.ProfileModeration.view>>,
+  associatedProfiles: Nullable.t<array<ProfileModeration.view>>,
 }
 
 type galleryImage = LexiconBindings.externalGalleryImage
@@ -24,20 +24,17 @@ type postContent =
 
 type collections = {article: string, publication: string, gallery: string, livestream: string}
 let \"ATMOSPHERE_CONTENT_COLLECTIONS": collections
-let profileSchema: LexiconBindings.schema<Bindings.ProfileModeration.view>
+let profileSchema: LexiconBindings.schema<ProfileModeration.view>
 let articleSchema: LexiconBindings.schema<articleView>
 let publicationSchema: LexiconBindings.schema<publicationView>
 let gallerySchema: LexiconBindings.schema<galleryView>
 
-let getAssociatedProfile: Nullable.t<array<Bindings.ProfileModeration.view>> => option<
-  Bindings.ProfileModeration.view,
+let getAssociatedProfile: Nullable.t<array<ProfileModeration.view>> => option<
+  ProfileModeration.view,
 >
 
-let getProfileName: (
-  Bindings.ProfileModeration.view,
-  option<Bindings.ProfileModeration.options>,
-) => string
+let getProfileName: (ProfileModeration.view, option<ProfileModeration.options>) => string
 
-let getProfileBanner: Bindings.ProfileModeration.view => option<string>
+let getProfileBanner: ProfileModeration.view => option<string>
 let getGalleryImages: galleryView => array<galleryImage>
 let getGalleryImage: galleryView => option<galleryImage>

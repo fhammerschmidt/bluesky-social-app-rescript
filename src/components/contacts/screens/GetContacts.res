@@ -1,6 +1,6 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
-module Contact = Bindings.ExpoContacts
+module Contact = ExpoContacts
 
 let maxUploadCount = 1000
 
@@ -9,15 +9,15 @@ let maxUploadCount = 1000
 let createProfileRecord = async (pdsClient, onboardingContext: State.context) => {
   let {imageUri, imageMime} = onboardingContext.state.profileStepResults
   let blobPromise = switch (imageUri, imageMime) {
-  | (Some(uri), Some(mime)) if Bindings.JsValue.isTruthy(uri) && Bindings.JsValue.isTruthy(mime) =>
+  | (Some(uri), Some(mime)) if JsValue.isTruthy(uri) && JsValue.isTruthy(mime) =>
     Some(ContactImportUi.uploadBlob(pdsClient, uri, mime))
   | _ => None
   }
   let _ = await RescriptAtproto.Client.call(
     pdsClient,
-    Bindings.BskyProfile.upsertProfile,
+    BskyProfile.upsertProfile,
     async existing => {
-      let next: Bindings.BskyProfile.record = switch existing {
+      let next: BskyProfile.record = switch existing {
       | Nullable.Value(existing) => existing
       | _ => {}
       }
@@ -25,14 +25,13 @@ let createProfileRecord = async (pdsClient, onboardingContext: State.context) =>
       | Some(pending) =>
         let res = await pending
         switch res.blob {
-        | Nullable.Value(blob) if Bindings.JsValue.isTruthy(blob) =>
-          Bindings.BskyProfile.setAvatar(next, blob)
+        | Nullable.Value(blob) if JsValue.isTruthy(blob) => BskyProfile.setAvatar(next, blob)
         | _ => ()
         }
       | None => ()
       }
       next.displayName = Some("")
-      if !Bindings.JsValue.isTruthy(next.createdAt) {
+      if !JsValue.isTruthy(next.createdAt) {
         next.createdAt = Some(RescriptAtproto.Syntax.toDatetimeString(Date.make()))
       }
       next
@@ -41,14 +40,14 @@ let createProfileRecord = async (pdsClient, onboardingContext: State.context) =>
 }
 
 let showPermissionDeniedAlert = () =>
-  Bindings.NativeApi.Alert.alert(
+  NativeApi.Alert.alert(
     Lingui.t`You've denied access to your contacts`,
     Lingui.t`You'll need to go to the System Settings for Bluesky and give permission if you want to use this feature.`,
     [{text: Lingui.t`OK`, style: #default}],
   )
 
 type upload = {
-  matches: array<RescriptAtproto.ContactMatch.t<Bindings.ProfileModeration.view>>,
+  matches: array<RescriptAtproto.ContactMatch.t<ProfileModeration.view>>,
   indexToContactId: Map.t<int, string>,
 }
 
@@ -59,21 +58,18 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
   let ax = PostUi.useAnalytics()
   let pdsClient = AccountDataDialogsUi.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   let gutters = ContactVerificationUi.useGutters((0., #wide))
-  let queryClient = Bindings.ReactQuery.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let maybeOnboardingContext = React.useContext(State.\"Context")
   let countryCode = () => ContactsFlowState.phoneCountryCode(state)->Option.getOrThrow
   let phoneNumber = () => ContactsFlowState.phoneNumber(state)->Option.getOrThrow
-  let {
-    mutate: uploadContacts,
-    isPending: isUploadPending,
-  } = Bindings.ReactQuery.useSuccessErrorMutation({
-    mutationFn: Bindings.NativeControl.createOptionalPreparation(
+  let {mutate: uploadContacts, isPending: isUploadPending} = ReactQuery.useSuccessErrorMutation({
+    mutationFn: NativeControl.createOptionalPreparation(
       _ =>
         switch maybeOnboardingContext {
         | Null.Value(onboardingContext)
-          if context == #Onboarding && Bindings.JsValue.isTruthy(onboardingContext) =>
+          if context == #Onboarding && JsValue.isTruthy(onboardingContext) =>
           Some(() => createProfileRecord(pdsClient, onboardingContext))
         | _ => None
         },
@@ -85,7 +81,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
           PhoneNumber.constructFullPhoneNumber(countryCode(), phoneNumber()),
         )
         if Array.length(phoneNumbers) > 0 {
-          Bindings.NativeControl.Await({
+          NativeControl.Await({
             pending: RescriptAtproto.Client.call(
               appviewClient,
               ContactImportUi.importContacts,
@@ -110,9 +106,9 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
           ax,
           "contacts:import:success",
           dict{
-            "contactCount": Bindings.JsValue.toUnknown(Array.length(contacts)),
-            "matchCount": Bindings.JsValue.toUnknown(Array.length(result.matches)),
-            "entryPoint": Bindings.JsValue.toUnknown(context),
+            "contactCount": JsValue.toUnknown(Array.length(contacts)),
+            "matchCount": JsValue.toUnknown(Array.length(result.matches)),
+            "entryPoint": JsValue.toUnknown(context),
           },
         )
       } else {
@@ -120,8 +116,8 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
           ax,
           "contacts:import:failure",
           dict{
-            "reason": Bindings.JsValue.toUnknown("noValidNumbers"),
-            "entryPoint": Bindings.JsValue.toUnknown(context),
+            "reason": JsValue.toUnknown("noValidNumbers"),
+            "entryPoint": JsValue.toUnknown(context),
           },
         )
       }
@@ -132,7 +128,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
         result.indexToContactId,
       )
       dispatch(ContactsFlowState.SyncSuccess({payload: {matches, contacts}}))
-      Bindings.ReactQuery.invalidateQueries(
+      ReactQuery.invalidateQueries(
         queryClient,
         {queryKey: FindContactsQueries.findContactsStatusQueryKey},
       )->ignore
@@ -143,10 +139,10 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
           ax,
           "contacts:import:failure",
           dict{
-            "reason": Bindings.JsValue.toUnknown(
+            "reason": JsValue.toUnknown(
               AccountSecurityUi.isNetworkError(reason) ? "networkError" : "unknown",
             ),
-            "entryPoint": Bindings.JsValue.toUnknown(context),
+            "entryPoint": JsValue.toUnknown(context),
           },
         )
         if AccountSecurityUi.isNetworkError(reason) {
@@ -189,7 +185,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
   let {
     mutate: getContacts,
     isPending: isGetContactsPending,
-  } = Bindings.ReactQuery.useActionWithSuccessAndError({
+  } = ReactQuery.useActionWithSuccessAndError({
     mutationFn: async () => {
       let permissions = await Contact.getPermissionsAsync()
       let permissions = if !permissions.granted && permissions.canAskAgain {
@@ -201,8 +197,8 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
         ax,
         "contacts:permission:request",
         dict{
-          "status": Bindings.JsValue.toUnknown(permissions.granted ? "granted" : "denied"),
-          "accessLevelIOS": Bindings.JsValue.toUnknown(
+          "status": JsValue.toUnknown(permissions.granted ? "granted" : "denied"),
+          "accessLevelIOS": JsValue.toUnknown(
             ContactImportUi.iosAccess(permissions.accessPrivileges),
           ),
         },
@@ -234,7 +230,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
   })
   let isPending = isUploadPending || isGetContactsPending
   let style = Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug, RescriptUi.mtMd])
-  <Bindings.NativeView style={Style.Array([RescriptUi.hFull])}>
+  <NativeView style={Style.Array([RescriptUi.hFull])}>
     <ContactVerificationUi.Content
       contentContainerStyle={Style.Array([gutters, RescriptUi.flex1, RescriptUi.ptXl])}
       bounces=false
@@ -269,15 +265,13 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
         )}
       </RescriptUi.Text>
     </ContactVerificationUi.Content>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         gutters,
         RescriptUi.ptXs,
         Style.Object(
           dict{
-            "paddingBottom": Bindings.JsValue.toUnknown(
-              Math.max(insets.bottom, RescriptUi.spaceXl),
-            ),
+            "paddingBottom": JsValue.toUnknown(Math.max(insets.bottom, RescriptUi.spaceXl)),
           },
         ),
         RescriptUi.gapMd,
@@ -309,8 +303,8 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
       >
         <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Cancel`)}</BadgeUi.ButtonText>
       </FindContactsSettingsUi.Button>
-    </Bindings.NativeView>
-  </Bindings.NativeView>
+    </NativeView>
+  </NativeView>
 })
 
 let make = \"GetContacts"

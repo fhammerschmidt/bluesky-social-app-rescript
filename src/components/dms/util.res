@@ -1,5 +1,4 @@
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Profile = ProfileModeration
 module Dm = DmLexicon
 module Lex = LexiconBindings
 

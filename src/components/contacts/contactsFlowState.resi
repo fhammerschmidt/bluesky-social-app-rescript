@@ -1,6 +1,6 @@
 type countryCode = InternationalTelephoneCodes.countryCode
-type contact = Bindings.ExpoContacts.contact
-type matched = {profile: Bindings.ProfileModeration.view, contact: option<contact>}
+type contact = ExpoContacts.contact
+type matched = {profile: ProfileModeration.view, contact: option<contact>}
 
 @tag("step")
 type state =

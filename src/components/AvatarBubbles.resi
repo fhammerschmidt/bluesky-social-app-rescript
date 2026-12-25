@@ -1,6 +1,6 @@
 type props = {
   animate?: bool,
-  profiles: array<Bindings.ProfileModeration.view>,
+  profiles: array<ProfileModeration.view>,
   self?: bool,
   size?: float,
   count?: float,

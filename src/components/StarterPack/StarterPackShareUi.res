@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 module Logo = {
   type props = {allowVariants: bool, width: float, height?: float, fill?: string}
@@ -37,11 +37,11 @@ module ButtonIcon = {
 external saveNativeQrCode: (
   string,
   unit => unit,
-  Bindings.JsPromise.reason => unit,
+  JsPromise.reason => unit,
   unit => unit,
 ) => promise<unit> = "saveNativeQrCode"
 
-type nativeLogDetails = {error: Bindings.JsPromise.reason}
+type nativeLogDetails = {error: JsPromise.reason}
 
 @module("#/logger") @scope("logger")
 external logSaveError: (string, nativeLogDetails) => unit = "error"

@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-type props = {contact: Bindings.ExpoContacts.contact, context: ContactDiscoveryUi.context}
+type props = {contact: ExpoContacts.contact, context: ContactDiscoveryUi.context}
 
 let \"ContactItem" = React.component(({contact, context}: props) => {
   let gutter = ContactVerificationUi.useGutters((0., #wide))
@@ -11,7 +11,7 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
   let {currentAccount} = ListQueryContext.useSession()
   let name = ContactMatchDetails.name(contact)
   let phoneNumber = ContactMatchDetails.phoneNumber(contact)
-  <Bindings.NativeView
+  <NativeView
     style={Style.Array([
       gutter,
       RescriptUi.pyMd,
@@ -20,18 +20,16 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
     ])}
   >
     <ProfileCardUi.Header>
-      {switch Bindings.ExpoContacts.image(contact) {
-      | Nullable.Value(image) if Bindings.JsValue.isTruthy(image) =>
-        <ProfileCardUi.UserAvatar
-          size=40. avatar={Bindings.ExpoContacts.imageUri(image)} kind=#user
-        />
+      {switch ExpoContacts.image(contact) {
+      | Nullable.Value(image) if JsValue.isTruthy(image) =>
+        <ProfileCardUi.UserAvatar size=40. avatar={ExpoContacts.imageUri(image)} kind=#user />
       | _ =>
-        <Bindings.NativeView
+        <NativeView
           style={Style.Array([
             Style.Object(
               dict{
-                "width": Bindings.JsValue.toUnknown(40),
-                "height": Bindings.JsValue.toUnknown(40),
+                "width": JsValue.toUnknown(40),
+                "height": JsValue.toUnknown(40),
               },
             ),
             RescriptUi.roundedFull,
@@ -44,25 +42,23 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
             style={Style.Array([
               RescriptUi.textLg,
               RescriptUi.fontSemiBold,
-              Style.Object(
-                dict{"color": Bindings.JsValue.toUnknown(RescriptUi.contrast0(t.palette))},
-              ),
+              Style.Object(dict{"color": JsValue.toUnknown(RescriptUi.contrast0(t.palette))}),
             ])}
           >
             {switch name {
             | Nullable.Value(name) if name != "" =>
               React.string(name->String.charAt(0)->String.toLocaleUpperCase)
-            | _ => Bindings.ReactElements.undefined
+            | _ => ReactElements.undefined
             }}
           </RescriptUi.Text>
-        </Bindings.NativeView>
+        </NativeView>
       }}
       <RescriptUi.Text
         style={Style.Array([
           RescriptUi.flex1,
           RescriptUi.textMd,
           RescriptUi.fontMedium,
-          !Bindings.JsValue.isTruthy(name)
+          !JsValue.isTruthy(name)
             ? Style.Array([Style.Object(t.atoms.text_contrast_medium), RescriptUi.italic])
             : Style.False,
         ])}
@@ -75,20 +71,20 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
       </RescriptUi.Text>
       {switch (phoneNumber, currentAccount) {
       | (Some(phoneNumber), Nullable.Value(currentAccount))
-        if phoneNumber != "" && Bindings.JsValue.isTruthy(currentAccount) =>
+        if phoneNumber != "" && JsValue.isTruthy(currentAccount) =>
         <FindContactsSettingsUi.Button
           label={l(Lingui.nullableTextMsgTag`Invite ${name} to join Bluesky`)}
           color=#secondary
           size=#small
-          onPress={Bindings.NativeControl.createAwaitChainGuard(
+          onPress={NativeControl.createAwaitChainGuard(
             _ =>
               PostUi.metric(
                 ax,
                 "contacts:matches:invite",
-                dict{"entryPoint": Bindings.JsValue.toUnknown(context)},
+                dict{"entryPoint": JsValue.toUnknown(context)},
               ),
             _ =>
-              Bindings.ExpoSms.sendSMSAsync(
+              ExpoSms.sendSMSAsync(
                 [phoneNumber],
                 l(
                   Lingui.msgTag`I'm on Bluesky as ${Lingui.Text(
@@ -112,7 +108,7 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
       | _ => React.null
       }}
     </ProfileCardUi.Header>
-  </Bindings.NativeView>
+  </NativeView>
 })
 
 let make = \"ContactItem"

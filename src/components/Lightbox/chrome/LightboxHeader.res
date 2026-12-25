@@ -1,6 +1,4 @@
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
+module Style = NativeStyle
 
 type props = {
   onRequestClose: unit => unit,
@@ -14,10 +12,10 @@ let \"Header" = React.component((
   {onRequestClose, onPressShare, onPressSave, imageCount, activeIndex}: props,
 ) => {
   let l = Lingui.useLingui().translate
-  let insets = Bindings.NativeSafeArea.useInsets()
+  let insets = NativeSafeArea.useInsets()
   // Pad both sides equally so the pager dots remain centered.
   let sideInset = Math.max(insets.left, insets.right)
-  <Bindings.NativeView.Styled
+  <NativeView.Styled
     style={Style.Array([
       RescriptUi.absolute,
       RescriptUi.top0,
@@ -42,7 +40,7 @@ let \"Header" = React.component((
       label={l(Lingui.msg({message: "Close image"}))}
       onPress=onRequestClose
     />
-  </Bindings.NativeView.Styled>
+  </NativeView.Styled>
 })
 
 let make = \"Header"

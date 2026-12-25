@@ -1,1 +1,1 @@
-let getAddGroupMembersErrorMessage: unknown => Bindings.Lingui.descriptor
+let getAddGroupMembersErrorMessage: unknown => Lingui.descriptor

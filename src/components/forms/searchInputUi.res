@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
-module NativeInput = Bindings.NativeTextInput
-module Ref = Bindings.ReactRef
+module NativeInput = NativeTextInput
+module Ref = ReactRef
 module Root = TextFieldUi.Root
 
 type props = dict<unknown>

@@ -4,10 +4,10 @@ module C = SearchablePeopleListCards
 module A = AddMembersFlowUi
 module B = InitiateChatFlowUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 module Lingui = Bindings.Lingui
-module V = Bindings.JsValue
+module V = JsValue
 let obj = fields => Style.Object(fields)
 @tag("kind") type selection = | @as("user") User({did: string}) | @as("convo") Convo({id: string})
 
@@ -123,7 +123,7 @@ let \"SearchablePeopleList" = (
     if A.isWeb {
       A.setImmediate(() =>
         switch inputRef.current {
-        | Nullable.Value(input) => input->Bindings.NativeTextInput.focus
+        | Nullable.Value(input) => input->NativeTextInput.focus
         | _ => ()
         }
       )->ignore

@@ -1,11 +1,11 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 let useScrollToTop = (ref, scrollElRef, headerHeight) => {
   let onScrollToTop = React.useCallback2(
     () => ProfileSectionUi.scrollToTop(scrollElRef, headerHeight),
     (scrollElRef, headerHeight),
   )
-  Bindings.ReactState.useImperativeHandleEveryRenderRef(ref, () => {
+  ReactState.useImperativeHandleEveryRenderRef(ref, () => {
     ProfileSectionUi.scrollToTop: onScrollToTop,
   })
 }
@@ -13,7 +13,7 @@ let useScrollToTop = (ref, scrollElRef, headerHeight) => {
 module List = {
   type props<'a> = {
     data: array<'a>,
-    renderItem: Bindings.NativeControls.FlatList.item<'a> => React.element,
+    renderItem: NativeControls.FlatList.item<'a> => React.element,
     keyExtractor: 'a => string,
     ref: ProfileSectionUi.listRef,
     headerOffset: float,

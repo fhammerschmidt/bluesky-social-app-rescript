@@ -10,4 +10,4 @@ let \"Provider": React.component<props>
 let make: React.component<props>
 let useLightbox: unit => state
 let useLightboxControls: unit => methods
-let useLightboxIsOpenSharedValue: unit => Null.t<Bindings.Reanimated.sharedValue<bool>>
+let useLightboxIsOpenSharedValue: unit => Null.t<Reanimated.sharedValue<bool>>

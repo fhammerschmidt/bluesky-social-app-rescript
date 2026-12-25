@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 
 type props = {
-  ref?: Bindings.ReactRef.t<ProfileSectionUi.sectionRef>,
+  ref?: ReactRef.t<ProfileSectionUi.sectionRef>,
   feeds: array<RescriptAtproto.FeedView.t>,
   headerHeight: float,
   scrollElRef: ProfileSectionUi.listRef,
@@ -11,12 +11,12 @@ type props = {
 let keyExtractor = RescriptAtproto.FeedView.uri
 
 let \"FeedsListImpl" = ({feeds, headerHeight, scrollElRef}: props, ref) => {
-  let (initialHeaderHeight, _) = Bindings.ReactState.useFloatState(headerHeight)
+  let (initialHeaderHeight, _) = ReactState.useFloatState(headerHeight)
   let bottomBarOffset = ProfileStarterPacksUi.useBottomBarOffset(20.)
   let t = Ui.useTheme()
   StarterPackMainUi.useScrollToTop(ref, scrollElRef, headerHeight)
-  let renderItem = ({Bindings.NativeControls.FlatList.item: item, index}) =>
-    <Bindings.NativeView
+  let renderItem = ({NativeControls.FlatList.item: item, index}) =>
+    <NativeView
       style={Style.Array([
         Ui.pLg,
         ProfileFollowListUi.isWeb || index != 0 ? Ui.borderT : Style.False,
@@ -24,18 +24,16 @@ let \"FeedsListImpl" = ({feeds, headerHeight, scrollElRef}: props, ref) => {
       ])}
     >
       <FeedCard view=item />
-    </Bindings.NativeView>
+    </NativeView>
   <StarterPackMainUi.List
     data=feeds
     renderItem
     keyExtractor
     ref=scrollElRef
     headerOffset=headerHeight
-    listFooterComponent={<Bindings.NativeView
+    listFooterComponent={<NativeView
       style={Style.Array([
-        Style.Object(
-          dict{"height": Bindings.JsValue.toUnknown(initialHeaderHeight + bottomBarOffset)},
-        ),
+        Style.Object(dict{"height": JsValue.toUnknown(initialHeaderHeight + bottomBarOffset)}),
       ])}
     />}
     showsVerticalScrollIndicator=false
@@ -43,5 +41,5 @@ let \"FeedsListImpl" = ({feeds, headerHeight, scrollElRef}: props, ref) => {
   />
 }
 
-let \"FeedsList" = Bindings.ReactState.forwardRefWithRefs(\"FeedsListImpl")
+let \"FeedsList" = ReactState.forwardRefWithRefs(\"FeedsListImpl")
 let make = \"FeedsList"

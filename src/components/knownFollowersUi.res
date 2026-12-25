@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 
 @unboxed
 type pressResult = | @as(undefined) Void | @as(false) False
@@ -10,7 +10,7 @@ module Link = {
     label: string,
     onPress: option<onLinkPress>,
     to: string,
-    style: Bindings.NativeStyle.t,
+    style: NativeStyle.t,
     children: RescriptUi.interaction => React.element,
   }
 

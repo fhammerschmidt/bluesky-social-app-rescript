@@ -1,4 +1,4 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -44,10 +44,10 @@ module Inner = {
       {React.jsx(VerificationUi.DialogHandle.make, dict{})}
       <BadgeUi.DialogScrollableInner
         label={l(Lingui.msgTag`Notification settings`)}
-        style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))}
+        style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
       >
         <SettingsList.ContainerComponent>
-          <Bindings.NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs, mbMd])}>
+          <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapXs, mbMd])}>
             <RescriptUi.Text
               style={Style.Array([RescriptUi.fontSemiBold, ItemTextWithSubtitle.textLg])}
             >
@@ -62,13 +62,13 @@ module Inner = {
             >
               {subtitleText}
             </RescriptUi.Text>
-          </Bindings.NativeView>
+          </NativeView>
           {isError
-            ? <Bindings.NativeView style={Style.Array([RescriptUi.mtMd])}>
+            ? <NativeView style={Style.Array([RescriptUi.mtMd])}>
                 <SettingsActivityUi.Error kind=#error>
                   {Lingui.trans(Lingui.msg({message: "Failed to load notification settings."}))}
                 </SettingsActivityUi.Error>
-              </Bindings.NativeView>
+              </NativeView>
             : <PreferenceControls
                 name syncOthers=?syncOthers preference=?preference allowDisableInApp
               />}

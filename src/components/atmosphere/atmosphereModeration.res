@@ -1,4 +1,4 @@
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 @get external moderationView: AtmosphereContent.content => ModerateExternalView.view = "view"
 
 @get
@@ -10,7 +10,7 @@ external publisher: AtmosphereContent.articleView => Nullable.t<ModerateExternal
 
 let publisherDecision = (view, opts) =>
   switch publisher(view) {
-  | Nullable.Value(publisher) if Bindings.JsValue.isTruthy(publisher) =>
+  | Nullable.Value(publisher) if JsValue.isTruthy(publisher) =>
     Some(ModerateExternalView.moderateExternalView(publisher, opts))
   | _ => None
   }

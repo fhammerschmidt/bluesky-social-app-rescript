@@ -1,6 +1,6 @@
 type props = {
   index?: int,
-  style?: Bindings.NativeStyle.t,
+  style?: NativeStyle.t,
   showDescription?: bool,
   showTopBorder?: Nullable.t<bool>,
 }

@@ -1,5 +1,4 @@
-module Lingui = Bindings.Lingui
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 
 type props = {control: BadgeUi.dialogControl, source: EmbedPlayer.source, onAccept: unit => unit}
 @get external closeCallback: BadgeUi.dialogControl => unit => unit = "close"
@@ -44,15 +43,13 @@ let make = React.component(({control, source, onAccept}: props) => {
     <DialogHandle />
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msgTag`External Media`)}
-      style={RescriptUi.web(Style.Object(dict{"maxWidth": Bindings.JsValue.toUnknown(400)}))}
+      style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
     >
-      <Bindings.NativeView style=RescriptUi.gapSm>
+      <NativeView style=RescriptUi.gapSm>
         <RescriptUi.Text style={Style.Array([RescriptUi.text2xl, RescriptUi.fontBold])}>
           {Lingui.trans(Lingui.msgTag`External Media`)}
         </RescriptUi.Text>
-        <Bindings.NativeView
-          style={Style.Array([RescriptUi.mtSm, RescriptUi.mb2xl, RescriptUi.gapLg])}
-        >
+        <NativeView style={Style.Array([RescriptUi.mtSm, RescriptUi.mb2xl, RescriptUi.gapLg])}>
           <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}>
             {Lingui.trans(
               Lingui.msgTag`This content is hosted by ${Lingui.Text(
@@ -65,9 +62,9 @@ let make = React.component(({control, source, onAccept}: props) => {
               Lingui.msgTag`External media may allow websites to collect information about you and your device. No information is sent or requested until you press the "play" button.`,
             )}
           </Info>
-        </Bindings.NativeView>
-      </Bindings.NativeView>
-      <Bindings.NativeView style=RescriptUi.gapMd>
+        </NativeView>
+      </NativeView>
+      <NativeView style=RescriptUi.gapMd>
         <BadgeUi.DialogButton
           label={l(Lingui.msgTag`Enable external media`)}
           onPress=onShowAllPress
@@ -104,7 +101,7 @@ let make = React.component(({control, source, onAccept}: props) => {
         >
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`No thanks`)}</BadgeUi.ButtonText>
         </BadgeUi.DialogButton>
-      </Bindings.NativeView>
+      </NativeView>
       <DialogClose />
     </BadgeUi.DialogScrollableInner>
   </BadgeUi.DialogOuter>

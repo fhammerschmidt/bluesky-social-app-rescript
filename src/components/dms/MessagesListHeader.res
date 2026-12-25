@@ -1,9 +1,7 @@
-module Lingui = Bindings.Lingui
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Profile = Bindings.ProfileModeration
-module View = Bindings.NativeView
+module Style = NativeStyle
+module Profile = ProfileModeration
+module View = NativeView
 module Header = ConvoHeaderUi
 
 type props = {convo?: Null.t<Util.convoWithDetails>}

@@ -1,7 +1,7 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Graph = RescriptAtproto.Graph
-module Profile = Bindings.ProfileModeration
+module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module Admonition = StarterPackMainUi.Admonition
 
@@ -10,7 +10,7 @@ module OptedOutControls = {
   let make = (~item, ~listUri, ~canRemove) => {
     let l = Lingui.useLingui().translate
     let ax = PostUi.useAnalytics()
-    let (isRemoved, setIsRemoved) = Bindings.ReactState.useBoolState(false)
+    let (isRemoved, setIsRemoved) = ReactState.useBoolState(false)
     let {
       mutate: removeMembership,
       isPending,
@@ -22,7 +22,7 @@ module OptedOutControls = {
         },
         onError: error =>
           ListAddRemoveUsersDialog.toastWithOptions(
-            ListAddRemoveUsersDialog.cleanError(Bindings.JsValue.toUnknown(error)),
+            ListAddRemoveUsersDialog.cleanError(JsValue.toUnknown(error)),
             {kind: #error},
           ),
       }),
@@ -46,7 +46,7 @@ module OptedOutControls = {
                 onPress={() => {
                   ax->PostUi.metric(
                     "starterPack:removeUser",
-                    dict{"context": Bindings.JsValue.toUnknown("opt-out")},
+                    dict{"context": JsValue.toUnknown("opt-out")},
                   )
                   removeMembership({
                     listUri,
@@ -67,7 +67,7 @@ module OptedOutControls = {
 }
 
 type props = {
-  ref?: Bindings.ReactRef.t<ProfileSectionUi.sectionRef>,
+  ref?: ReactRef.t<ProfileSectionUi.sectionRef>,
   listUri: string,
   moderationOpts: Profile.options,
   headerHeight: float,
@@ -83,7 +83,7 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
   let {currentAccount} = ListQueryContext.useSession()
   let accountDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data, refetch, isError} = ListMembersQueries.useAllListMembersQuery(Nullable.make(listUri))
-  let (isPTRing, setIsPTRing) = Bindings.ReactState.useBoolState(false)
+  let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   // Server's newest-first order is inverted on a new filtered array.
   let listItems =
     data
@@ -92,12 +92,7 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
       let items = items->Array.filter(item => {
         let profile = Profile.listItemSubjectProfile(item)
         !BlockedAndMuted.isBlockedOrBlocking(profile) &&
-        !(
-          Profile.associated(profile)->Option.mapOr(
-            false,
-            a => Bindings.JsValue.isTruthy(a.labeler),
-          )
-        )
+        !(Profile.associated(profile)->Option.mapOr(false, a => JsValue.isTruthy(a.labeler)))
       })
       items->Array.reverse
       items
@@ -109,7 +104,7 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
       let aOpted = Graph.subjectOptedOut(a)
       let bOpted = Graph.subjectOptedOut(b)
       if aOpted !== bOpted {
-        Bindings.JsValue.isTruthy(aOpted) ? -1. : 1.
+        JsValue.isTruthy(aOpted) ? -1. : 1.
       } else if isOwn {
         if Some(a->Graph.listItemSubject->Graph.subjectDid) === accountDid {
           -1.
@@ -125,8 +120,8 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
     sorted
   }
   StarterPackMainUi.useScrollToTop(ref, scrollElRef, headerHeight)
-  let renderItem = ({Bindings.NativeControls.FlatList.item: item, index}) =>
-    <Bindings.NativeView
+  let renderItem = ({NativeControls.FlatList.item: item, index}) =>
+    <NativeView
       style={Style.Array([
         Ui.pLg,
         Style.Object(t.atoms.border_contrast_low),
@@ -141,10 +136,10 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
         contextProfileDid=None
         onPress=None
       />
-      {Bindings.JsValue.isTruthy(Graph.subjectOptedOut(item))
+      {JsValue.isTruthy(Graph.subjectOptedOut(item))
         ? <OptedOutControls item listUri canRemove=isOwn />
         : React.null}
-    </Bindings.NativeView>
+    </NativeView>
   let onRefresh = async () => {
     setIsPTRing(true)
     let _ = await refetch()
@@ -152,19 +147,19 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
   }
   switch listItems {
   | None =>
-    <Bindings.NativeView
+    <NativeView
       style={Style.Array([
         Lists.hFullVh,
         Style.Object(
           dict{
-            "marginTop": Bindings.JsValue.toUnknown(headerHeight),
-            "marginBottom": Bindings.JsValue.toUnknown(bottomBarOffset),
+            "marginTop": JsValue.toUnknown(headerHeight),
+            "marginBottom": JsValue.toUnknown(bottomBarOffset),
           },
         ),
       ])}
     >
       <Lists.Placeholder isLoading=true isError onRetry=refetch />
-    </Bindings.NativeView>
+    </NativeView>
   | Some(items) =>
     <StarterPackMainUi.List
       data={getSortedProfiles(items)}
@@ -175,8 +170,8 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
       listFooterComponent={<Lists.Footer
         style={Style.Object(
           dict{
-            "paddingBottom": Bindings.JsValue.toUnknown(bottomBarOffset),
-            "borderTopWidth": Bindings.JsValue.toUnknown(0),
+            "paddingBottom": JsValue.toUnknown(bottomBarOffset),
+            "borderTopWidth": JsValue.toUnknown(0),
           },
         )}
       />}
@@ -189,5 +184,5 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
   }
 }
 
-let \"ProfilesList" = Bindings.ReactState.forwardRefWithRefs(\"ProfilesListImpl")
+let \"ProfilesList" = ReactState.forwardRefWithRefs(\"ProfilesListImpl")
 let make = \"ProfilesList"

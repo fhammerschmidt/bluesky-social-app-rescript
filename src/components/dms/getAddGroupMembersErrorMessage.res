@@ -1,4 +1,3 @@
-module Lingui = Bindings.Lingui
 type method
 
 type errorCode = [

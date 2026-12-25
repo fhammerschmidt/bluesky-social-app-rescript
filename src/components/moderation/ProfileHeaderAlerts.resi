@@ -1,7 +1,7 @@
 type props = {
-  moderation: Bindings.ProfileModeration.decision,
-  profile: Bindings.ProfileModeration.view,
-  style?: Bindings.NativeStyle.t,
+  moderation: ProfileModeration.decision,
+  profile: ProfileModeration.view,
+  style?: NativeStyle.t,
 }
 
 let \"ProfileHeaderAlerts": React.component<props>

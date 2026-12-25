@@ -15,7 +15,7 @@ type viewerState =
   | @as("verifier") Verifier({isVerified: bool, hasIssuedVerification: bool})
 
 type fullState = {profile: profileState, viewer: viewerState}
-type simpleProps = {profile?: Bindings.ProfileModeration.view}
-type fullProps = {profile: Bindings.ProfileModeration.view}
+type simpleProps = {profile?: ProfileModeration.view}
+type fullProps = {profile: ProfileModeration.view}
 let useSimpleVerificationState: simpleProps => simpleState
 let useFullVerificationState: fullProps => fullState

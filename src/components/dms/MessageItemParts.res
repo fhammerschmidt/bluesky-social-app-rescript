@@ -1,9 +1,7 @@
 module Item = MessageItemUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
-module JsValue = Bindings.JsValue
+module Style = NativeStyle
+module Profile = ProfileModeration
 
 let displayName = profile =>
   CreateSanitizedDisplayName.createSanitizedDisplayName(profile, None, Nullable.undefined)

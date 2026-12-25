@@ -1,10 +1,8 @@
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module Lingui = Bindings.Lingui
-module JsValue = Bindings.JsValue
-module View = Bindings.NativeView
+module Style = NativeStyle
+module View = NativeView
 
-type props = {control: BadgeUi.dialogControl, profile: Bindings.ProfileModeration.view}
+type props = {control: BadgeUi.dialogControl, profile: ProfileModeration.view}
 type navigation = {name: [#AutomationLabelSettings], params: option<unknown>}
 @module("#/Navigation") external navigate: navigation => unit = "navigate"
 

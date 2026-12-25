@@ -1,12 +1,10 @@
 module Join = GroupChatJoinUi
 module Invite = ChatInviteUi
 module Ui = RescriptUi
-module Style = Bindings.NativeStyle
-module JsValue = Bindings.JsValue
-module Lingui = Bindings.Lingui
-module Profile = Bindings.ProfileModeration
+module Style = NativeStyle
+module Profile = ProfileModeration
 module Lex = LexiconBindings
-module View = Bindings.NativeView
+module View = NativeView
 
 type contentProps = {code: option<string>}
 

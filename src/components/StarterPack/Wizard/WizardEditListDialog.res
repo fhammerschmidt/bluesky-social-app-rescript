@@ -1,8 +1,8 @@
-module Style = Bindings.NativeStyle
+module Style = NativeStyle
 module Ui = RescriptUi
 module Lingui = Bindings.Lingui
-module View = Bindings.NativeView
-module Profile = Bindings.ProfileModeration
+module View = NativeView
+module Profile = ProfileModeration
 
 type props = {
   control: BadgeUi.dialogControl,
@@ -37,20 +37,17 @@ let \"WizardEditListDialog" = React.component((
         Style.Object(t.atoms.bg),
         Style.Object(t.atoms.border_contrast_medium),
         StarterPackWizardUi.isWeb
-          ? Style.Array([
-              Ui.alignCenter,
-              Style.Object(dict{"height": Bindings.JsValue.toUnknown(48.)}),
-            ])
+          ? Style.Array([Ui.alignCenter, Style.Object(dict{"height": JsValue.toUnknown(48.)})])
           : Style.Array([Ui.pbSm, Ui.alignEnd]),
       ])}
     >
-      <View style={Style.Object(dict{"width": Bindings.JsValue.toUnknown(60.)})} />
+      <View style={Style.Object(dict{"width": JsValue.toUnknown(60.)})} />
       <Ui.Text style={Style.Array([Ui.fontSemiBold, Ui.textXl])}>
         {state.currentStep === #Profiles
           ? Lingui.trans(Lingui.msgTag`Edit People`)
           : Lingui.trans(Lingui.msgTag`Edit Feeds`)}
       </Ui.Text>
-      <View style={Style.Object(dict{"width": Bindings.JsValue.toUnknown(60.)})}>
+      <View style={Style.Object(dict{"width": JsValue.toUnknown(60.)})}>
         {StarterPackWizardUi.isWeb
           ? <StarterPackWizardUi.CloseButton
               label={l(Lingui.msgTag`Close`)}
@@ -78,8 +75,8 @@ let \"WizardEditListDialog" = React.component((
             Ui.py0,
             Style.Object(
               dict{
-                "height": Bindings.JsValue.toUnknown("100vh"),
-                "maxHeight": Bindings.JsValue.toUnknown(600.),
+                "height": JsValue.toUnknown("100vh"),
+                "maxHeight": JsValue.toUnknown(600.),
               },
             ),
             Ui.px0,
@@ -88,10 +85,10 @@ let \"WizardEditListDialog" = React.component((
         Ui.native(
           Style.Object(
             dict{
-              "height": Bindings.JsValue.toUnknown("100%"),
-              "paddingHorizontal": Bindings.JsValue.toUnknown(0.),
-              "marginTop": Bindings.JsValue.toUnknown(0.),
-              "paddingTop": Bindings.JsValue.toUnknown(0.),
+              "height": JsValue.toUnknown("100%"),
+              "paddingHorizontal": JsValue.toUnknown(0.),
+              "marginTop": JsValue.toUnknown(0.),
+              "paddingTop": JsValue.toUnknown(0.),
             },
           ),
         ),
@@ -100,8 +97,8 @@ let \"WizardEditListDialog" = React.component((
         Ui.py0,
         Style.Object(
           dict{
-            "maxWidth": Bindings.JsValue.toUnknown(500.),
-            "minWidth": Bindings.JsValue.toUnknown(200.),
+            "maxWidth": JsValue.toUnknown(500.),
+            "minWidth": JsValue.toUnknown(200.),
           },
         ),
       ])}
