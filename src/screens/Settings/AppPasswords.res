@@ -8,7 +8,7 @@ module AppPasswordCard = {
     let t = RescriptUi.useTheme()
     let {i18n, translate: l} = Lingui.useLingui()
     let deleteControl = DraftUi.usePromptControl()
-    let {mutateAsync: deleteMutation} = SettingsUtilityUi.useAppPasswordDeleteMutation()
+    let {mutateAsync: deleteMutation} = AppPasswordQueries.useAppPasswordDeleteMutation()
     let onDelete = React.useCallback3(async () => {
       await deleteMutation({name: appPassword.name})
       SettingsUtilityUi.showToast(
@@ -117,7 +117,9 @@ type props = {key?: string}
 
 let \"AppPasswordsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
-  let {data: appPasswords, error} = SettingsAccountUi.useAppPasswordsQuery()
+  let query = AppPasswordQueries.useAppPasswordsQuery()
+  let appPasswords = Bindings.ReactQuery.fullNullableData(query)
+  let error = Bindings.ReactQuery.fullRawError(query)
   let createAppPasswordControl = BadgeUi.useDialogControl()
   <SettingsScreenUi.Screen testID="AppPasswordsScreen">
     <SettingsScreenUi.HeaderOuter>
@@ -202,7 +204,7 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
             </Bindings.Reanimated.LayoutConfig>
           </SettingsList.ContainerComponent>}
     </SettingsScreenUi.Content>
-    <SettingsUtilityUi.AddPasswordDialog
+    <AddAppPasswordDialog
       control=createAppPasswordControl
       passwords={switch appPasswords {
       | Nullable.Value(passwords) => passwords->Array.map(p => p.name)

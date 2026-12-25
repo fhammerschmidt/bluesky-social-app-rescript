@@ -104,6 +104,7 @@ type variableMutationOptions<'variables, 'result> = {
 type variableMutationResult<'variables, 'result> = {
   mutate: 'variables => unit,
   mutateAsync: 'variables => promise<'result>,
+  data: Nullable.t<'result>,
   variables: Nullable.t<'variables>,
   isPending: bool,
   isError: bool,
@@ -453,3 +454,17 @@ external setQueriesData: (
   keyOptions<'key>,
   Nullable.t<'result> => Nullable.t<'result>,
 ) => array<(queryKey, Nullable.t<'result>)> = "setQueriesData"
+
+type bareActionOptions<'result> = {mutationFn: unit => promise<'result>}
+
+type bareActionMutationResult<'error> = {
+  mutate: unit => unit,
+  error: Nullable.t<'error>,
+  isPending: bool,
+}
+
+@module("@tanstack/react-query")
+external useBareActionMutation: bareActionOptions<'result> => bareActionMutationResult<'error> =
+  "useMutation"
+
+@get external fullRawError: fullQueryResult<'result> => unknown = "error"

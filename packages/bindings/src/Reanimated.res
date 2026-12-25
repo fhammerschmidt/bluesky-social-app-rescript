@@ -239,7 +239,7 @@ module ModalTransitionView = {
 @module("react-native-reanimated") external fadeInUp: builderSource = "FadeInUp"
 
 module LayoutTransitionView = {
-  type props = {layout: option<builder>, children: React.element}
+  type props = {layout: option<builder>, style?: NativeStyle.t, children: React.element}
 
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
@@ -582,6 +582,16 @@ module TestLayoutView = {
 
 module EnteringChildrenView = {
   type props = {entering: option<builder>, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+@module("react-native-reanimated") external slideInRight: builderSource = "SlideInRight"
+@module("react-native-reanimated") external slideOutLeft: builderSource = "SlideOutLeft"
+
+module NativeExitView = {
+  type props = {exiting: option<builder>, style: NativeStyle.t, children: React.element}
 
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
