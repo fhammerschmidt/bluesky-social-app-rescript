@@ -208,7 +208,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
         },
       )
       if !permissions.granted {
-        Bindings.NativeControl.raiseReason(ContactImportUi.permissionDenied())
+        JsExn.throw(ContactImportUi.permissionDenied())
       } else {
         let contacts = await Contact.getContactsAsync({
           fields: [

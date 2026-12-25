@@ -42,7 +42,7 @@ let checkHandleAvailability = async (handle, targetDid, {?email, ?birthDate}: ex
       switch LexiconBindings.asType(unavailableSchema, data.result) {
       | Nullable.Value(result) => Unavailable({suggestions: result.suggestions})
       | _ =>
-        Bindings.NativeControl.raiseReason(
+        JsExn.throw(
           JsError.make(
             "Unexpected result of `checkHandleAvailability`: " ++
             Bindings.JsValue.toString(Bindings.JsObject.stringify(data.result)),

@@ -107,7 +107,7 @@ let useVideoElement = (videoRef: React.ref<Nullable.t<Video.element>>) => {
             onSuccess: () => playWhenReadyRef.current = false,
             onFailure: reason => {
               if !userAgentBlocked(reason) && !wasInterrupted(reason) {
-                Bindings.NativeControl.raiseReason(reason)
+                JsExn.throw(reason)
               }
               playWhenReadyRef.current = false
             },

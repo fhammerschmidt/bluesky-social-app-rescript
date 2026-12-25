@@ -20,20 +20,6 @@ export function forInKeys<T>(
   for (const key in value) visit(key)
 }
 
-/** Uint8Array lacks an iterable view in the pinned compiler. Preserve its
- * native iterator receiver and closure on a throwing visitor. */
-export function forOfBytes(
-  items: Uint8Array,
-  visit: (item: number) => void,
-): void {
-  for (const item of items) visit(item)
-}
-
-/** Throw the original arbitrary native value, without exception normalization. */
-export function raiseReason(reason: unknown): never {
-  throw reason
-}
-
 /** Native await/catch preserves arbitrary rejection values and callback turns.
  * The callbacks contain policy; this helper does not inspect the reason. */
 export function createAwaitGuard<Input, Result>(

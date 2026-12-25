@@ -55,7 +55,7 @@ type transitionError
 external transitionError: string => transitionError = "InvalidStateTransitionError"
 
 let invalidTransition = (state, expected) =>
-  Bindings.NativeControl.raiseReason(
+  JsExn.throw(
     transitionError("Invalid state transition: expecting " ++ expected ++ ", got " ++ step(state)),
   )
 

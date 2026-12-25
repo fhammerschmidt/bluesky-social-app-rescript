@@ -272,7 +272,7 @@ module OwnHandlePage = {
       mutationFn: async () => {
         let did = await fetchDid(domain)
         if Some(did) != currentDid {
-          Bindings.NativeControl.raiseReason(mismatchError(did))
+          JsExn.throw(mismatchError(did))
         }
         true
       },

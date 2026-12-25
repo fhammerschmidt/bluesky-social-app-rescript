@@ -51,7 +51,7 @@ let runDownload = Bindings.NativeControl.createAwaitTransformGuard(
     if context.timedOut.contents {
       JsError.throwWithMessage("Failed to download image - timed out")
     } else {
-      Bindings.NativeControl.raiseReason(reason)
+      JsExn.throw(reason)
     }
   },
   context => {

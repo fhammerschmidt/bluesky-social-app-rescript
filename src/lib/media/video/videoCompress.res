@@ -119,7 +119,7 @@ let compressVideo = createNativeCompressor((file, options) => {
                 Nullable.isNullable(Picker.fileSize(file)) ||
                 Picker.requiredFileSize(file) > maxSize
               ) {
-                Bindings.NativeControl.raiseReason(reason)
+                JsExn.throw(reason)
               } else {
                 logger->error("Error compressing video, uploading original", {safeMessage: reason})
                 {

@@ -58,7 +58,7 @@ let abortThenRethrowOrResolve = async (jobId, token, cause) => {
   let result = await abortUploadWithRetry(jobId, token)
   if Api.state(result) == "aborted" {
     switch cause {
-    | Bindings.JsPromise.Error(_) => Bindings.NativeControl.raiseReason(cause)
+    | Bindings.JsPromise.Error(_) => JsExn.throw(cause)
     | _ =>
       JsExn.throw(
         Api.multipartErrorOptional(
