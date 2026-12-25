@@ -592,14 +592,6 @@
       "count": 1
     }
   },
-  "src/screens/Settings/components/DeactivateAccountDialog.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/screens/Settings/components/DeleteAccountDialog.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

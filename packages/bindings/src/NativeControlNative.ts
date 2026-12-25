@@ -149,3 +149,21 @@ export function createAwaitFinallyGuard<Result>(
     }
   }
 }
+
+/** Two native awaits with the raw second result and arbitrary rejection identity. */
+export function createAwaitPairGuard<First, Second>(
+  first: () => Promise<First>,
+  second: (value: First) => Promise<Second>,
+  onSuccess: (value: Second) => void,
+  onFailure: (reason: unknown) => void,
+): () => Promise<void> {
+  return async () => {
+    try {
+      const firstValue = await first()
+      const secondValue = await second(firstValue)
+      onSuccess(secondValue)
+    } catch (reason) {
+      onFailure(reason)
+    }
+  }
+}

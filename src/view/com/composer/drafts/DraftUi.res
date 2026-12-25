@@ -100,7 +100,7 @@ module Prompt = {
   }
 
   module Cancel = {
-    type props = {cta: string}
+    type props = {cta?: string}
     @module("#/components/Prompt") external make: React.component<props> = "Cancel"
   }
 

@@ -53,6 +53,7 @@ module Text = {
     testID?: string,
     emoji?: bool,
     selectable?: bool,
+    nativeID?: string,
     accessibilityLabel?: string,
     accessibilityHint?: string,
   }

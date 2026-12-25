@@ -78,3 +78,11 @@ external createAwaitFinallyGuard: (
   JsPromise.reason => unit,
   unit => unit,
 ) => unit => promise<unit> = "createAwaitFinallyGuard"
+
+@module("./NativeControlNative")
+external createAwaitPairGuard: (
+  unit => promise<'first>,
+  'first => promise<'second>,
+  'second => unit,
+  JsPromise.reason => unit,
+) => unit => promise<unit> = "createAwaitPairGuard"
