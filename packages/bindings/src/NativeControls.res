@@ -136,3 +136,26 @@ module FlatList = {
 
   @module("react-native") external make: React.component<props<'a>> = "FlatList"
 }
+
+module DismissibleModal = {
+  type orientation = [
+    | #portrait
+    | #"portrait-upside-down"
+    | #landscape
+    | #"landscape-left"
+    | #"landscape-right"
+  ]
+
+  type props = {
+    transparent: bool,
+    visible: bool,
+    animationType: [#none],
+    onRequestClose: unit => unit,
+    onDismiss: unit => unit,
+    supportedOrientations: array<orientation>,
+    statusBarTranslucent: bool,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}

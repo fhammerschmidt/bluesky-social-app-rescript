@@ -433,3 +433,11 @@ module UnstyledRefView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+type springConfig = {damping: float, mass: float, stiffness: float}
+
+@module("react-native-reanimated")
+external withSpring: (float, springConfig) => float = "withSpring"
+
+@module("react-native-reanimated")
+external withTimingFinished: (float, timingConfig, option<bool> => unit) => float = "withTiming"
