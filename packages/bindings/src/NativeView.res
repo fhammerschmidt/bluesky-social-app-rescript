@@ -297,3 +297,17 @@ module AccessibilityView = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module PageDots = {
+  type props = {
+    testID: string,
+    accessible: bool,
+    accessibilityRole: [#group | #text],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

@@ -42,7 +42,7 @@ import {type BottomSheetNativeComponent} from '@bsky.app/bottom-sheet/src/Bottom
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {ScrollProvider} from '#/lib/ScrollContext'
 import {logger} from '#/logger'
 import {useA11y} from '#/state/a11y'

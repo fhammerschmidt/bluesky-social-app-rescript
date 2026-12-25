@@ -23,7 +23,10 @@ import {useA11y} from '#/state/a11y'
 import {BlockDrawerGesture} from '#/view/shell/BlockDrawerGesture'
 import {atoms as a, web} from '#/alf'
 import {Bleed, useGalleryBleed} from '#/components/Gallery/Bleed'
-import {GalleryContext, useGalleryContext} from '#/components/Gallery/context'
+import {
+  GalleryContext,
+  useGalleryContext,
+} from '#/components/Gallery/GalleryContext'
 import {ITEM_GAP} from '#/components/Gallery/galleryOffsets'
 import {
   getIndexForOffset,

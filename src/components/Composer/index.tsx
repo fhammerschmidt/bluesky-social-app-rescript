@@ -16,7 +16,7 @@ import {
   useTapper,
 } from '@bsky.app/tapper'
 
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {
   atoms as a,
   type TextStyleProp,

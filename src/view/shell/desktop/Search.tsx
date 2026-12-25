@@ -3,7 +3,7 @@ import {type TextInput, View} from 'react-native'
 import {useSift} from '@bsky.app/sift'
 import {StackActions, useNavigation} from '@react-navigation/native'
 
-import {mergeRefs} from '#/lib/merge-refs'
+import {mergeRefs} from '#/lib/ReactRefInterop'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a} from '#/alf'
 import {
