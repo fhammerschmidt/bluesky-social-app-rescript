@@ -22,29 +22,11 @@ type props = {
   feedDescriptor?: string,
 }
 
-type imagePress = (
-  int,
-  array<Bindings.Reanimated.animatedRef>,
-  array<Null.t<MediaUtil.dimensions>>,
-  option<int => unit>,
-) => unit
+type imagePress = LightboxTypes.imagePress
 
 // Grid calls the same JS callback without its optional fourth argument.
 // The pinned typechecker does not permit a function-arity coercion.
 external gridPress: imagePress => ImageLayoutGridItem.press = "%identity"
-
-module Carousel = {
-  type props = {
-    images: array<Post.viewImage>,
-    onPress: imagePress,
-    onPressIn: int => unit,
-    viewContext: option<viewContext>,
-    isWithinQuote: option<bool>,
-    metricsPostContext: option<LightboxTypes.postContext>,
-  }
-
-  @module("#/components/images/Gallery") external make: React.component<props> = "Gallery"
-}
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @get external postValue: dict<unknown> => Nullable.t<post> = "post"
@@ -138,10 +120,10 @@ let \"ImageEmbed" = React.component((props: props) => {
           dimensions: item.dimensions,
           thumbRect: Null.null,
           thumbRef: if selectedOnly {
-            i == index ? Nullable.make(refs->Array.getUnsafe(0)) : Nullable.null
+            i == index ? refs->Array.getUnsafe(0) : Nullable.null
           } else {
             switch Bindings.JsArray.getOptional(refs, i) {
-            | Some(ref) => Nullable.make(ref)
+            | Some(ref) => ref
             | None => Nullable.null
             }
           },
@@ -177,7 +159,7 @@ let \"ImageEmbed" = React.component((props: props) => {
       let openFromSingle = () =>
         switch singleContainerRef.current {
         | Null.Value(ref) if JsValue.isTruthy(ref) =>
-          onPress(0, [ref], [singleDimsRef.current], None)
+          onPress(0, [Nullable.make(ref)], [singleDimsRef.current], None)
         | _ => ()
         }
 
@@ -194,14 +176,15 @@ let \"ImageEmbed" = React.component((props: props) => {
             image
             onContainerRef={ref => singleContainerRef.current = Null.make(ref)}
             onDimsChange={dims => singleDimsRef.current = Null.make(dims)}
-            onPress={(containerRef, dims) => onPress(0, [containerRef], [dims], None)}
+            onPress={(containerRef, dims) =>
+              onPress(0, [Nullable.make(containerRef)], [dims], None)}
             onPressIn={() => onPressIn(0)}
           />
         </ImageContextMenu>
       </View>
     } else if useExpandedLayout {
       <View style={Style.Array([RescriptUi.mtSm, styleValue(rest)])}>
-        <Carousel
+        <ImageGallery
           images
           onPress
           onPressIn

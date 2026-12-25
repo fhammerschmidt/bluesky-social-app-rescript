@@ -288,6 +288,12 @@ module Labeled = {
 }
 
 module AccessibilityView = {
-  type props = {accessible: bool, style: NativeStyle.t, children: React.element}
+  type props = {
+    accessible: bool,
+    pointerEvents?: [#none],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }

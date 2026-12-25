@@ -426,3 +426,10 @@ type measuredHost
 @send
 external measureHost: (measuredHost, (float, float, float, float, float, float) => unit) => unit =
   "measure"
+
+module UnstyledRefView = {
+  type props = {ref: animatedRef, collapsable: bool, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

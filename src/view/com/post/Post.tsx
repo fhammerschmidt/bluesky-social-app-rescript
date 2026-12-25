@@ -21,10 +21,8 @@ import {Link} from '#/view/com/util/Link'
 import {PostMeta} from '#/view/com/util/PostMeta'
 import {PreviewableUserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, select, useTheme} from '#/alf'
-import {
-  GalleryBleed,
-  maybeApplyGalleryOffsetStyles,
-} from '#/components/images/Gallery'
+import {GalleryBleed} from '#/components/images/Gallery/ImageGallery'
+import {maybeApplyGalleryOffsetStyles} from '#/components/images/Gallery/maybeApplyGalleryOffsetStyles'
 import {ContentHider} from '#/components/moderation/ContentHider'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'

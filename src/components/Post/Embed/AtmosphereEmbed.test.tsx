@@ -119,7 +119,7 @@ jest.mock('#/view/com/util/Link', () => ({}))
 jest.mock('#/view/com/util/PostMeta', () => ({}))
 jest.mock('#/screens/PostThread/components/ThreadItemPostNumber', () => ({}))
 jest.mock('#/components/hooks/useInteractionState', () => ({}))
-jest.mock('#/components/images/Gallery', () => ({}))
+jest.mock('#/components/images/Gallery/ImageGallery', () => ({}))
 jest.mock('#/components/moderation/PostAlerts', () => ({}))
 jest.mock(
   '#/components/moderation/ReportDialog/ReportDialogMetadataContext',

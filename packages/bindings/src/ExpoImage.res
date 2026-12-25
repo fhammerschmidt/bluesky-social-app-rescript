@@ -265,3 +265,22 @@ module GridImage = {
 @module("expo-image") @scope("Image")
 external prefetchWithPolicy: (array<string>, [#memory | #disk | #"memory-disk"]) => promise<bool> =
   "prefetch"
+
+module CarouselImage = {
+  type source = {uri: string}
+
+  type props = {
+    source: source,
+    contentFit: [#cover],
+    accessible: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
+    loading: [#eager | #lazy],
+    style: NativeStyle.t,
+    onLoad: loadEvent => unit,
+    useAppleWebpCodec: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

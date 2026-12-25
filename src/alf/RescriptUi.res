@@ -366,7 +366,7 @@ module Toast = {
 
 @module("#/alf") @scope("atoms") external roundedXs: Style.t = "rounded_xs"
 @get external contrast200: palette => string = "contrast_200"
-@module("#/alf") external useBreakpoints: unit => {gtMobile: bool} = "useBreakpoints"
+@module("#/alf") external useBreakpoints: unit => {gtPhone: bool, gtMobile: bool} = "useBreakpoints"
 
 @module("#/alf") @scope("atoms") external pr2xs: Style.t = "pr_2xs"
 @get external yellow: palette => string = "yellow"

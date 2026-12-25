@@ -234,3 +234,22 @@ module StaticImage = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module FocusableImage = {
+  type props = {
+    ref: ReactRef.callback<unknown>,
+    tabIndex: option<int>,
+    onPress: option<unit => unit>,
+    onPressIn: option<unit => unit>,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    android_ripple: imageRipple,
+    style: pressedState => NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

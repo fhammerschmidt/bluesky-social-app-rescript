@@ -37,3 +37,20 @@ type lightbox = {
   metricsContext: option<metricsContext>,
   onIndexChange: option<int => unit>,
 }
+
+// Missing carousel refs are observably undefined at the native call boundary.
+type imagePress = (
+  int,
+  array<Nullable.t<Bindings.Reanimated.animatedRef>>,
+  array<Null.t<MediaUtil.dimensions>>,
+  option<int => unit>,
+) => unit
+
+// Native callers may omit the optional fourth callback argument altogether.
+type imagePressNoScroll = (
+  int,
+  array<Nullable.t<Bindings.Reanimated.animatedRef>>,
+  array<Null.t<MediaUtil.dimensions>>,
+) => unit
+
+external withoutScroll: imagePress => imagePressNoScroll = "%identity"

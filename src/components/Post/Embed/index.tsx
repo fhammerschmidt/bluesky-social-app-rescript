@@ -30,7 +30,7 @@ import {
   getAtmospherePostEmbedContent,
 } from '#/components/atmosphere/AtmospherePostEmbed'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {GalleryBleed} from '#/components/images/Gallery'
+import {GalleryBleed} from '#/components/images/Gallery/ImageGallery'
 import {ContentHider} from '#/components/moderation/ContentHider'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'

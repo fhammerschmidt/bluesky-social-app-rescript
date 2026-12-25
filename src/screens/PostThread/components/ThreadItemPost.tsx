@@ -34,10 +34,8 @@ import {atoms as a, useTheme} from '#/alf'
 import {DebugFieldDisplay} from '#/components/DebugFieldDisplay'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/SvgIconTrash'
-import {
-  GalleryBleed,
-  maybeApplyGalleryOffsetStyles,
-} from '#/components/images/Gallery'
+import {GalleryBleed} from '#/components/images/Gallery/ImageGallery'
+import {maybeApplyGalleryOffsetStyles} from '#/components/images/Gallery/maybeApplyGalleryOffsetStyles'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
 import {PostHider} from '#/components/moderation/PostHider'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
