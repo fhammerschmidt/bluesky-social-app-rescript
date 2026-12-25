@@ -10,7 +10,7 @@ type props = {
   isTrending: bool,
   onTogglePinned: unit => unit,
   isFeedStateChangePending: bool,
-  onOpenShareSheet?: unit => unit,
+  onOpenShareSheet: option<unit => unit>,
 }
 
 let \"DialogInner" = React.component((
@@ -23,7 +23,7 @@ let \"DialogInner" = React.component((
     isTrending,
     onTogglePinned,
     isFeedStateChangePending,
-    ?onOpenShareSheet,
+    onOpenShareSheet,
   }: props,
 ) => {
   let t = RescriptUi.useTheme()

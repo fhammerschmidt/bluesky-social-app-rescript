@@ -31,6 +31,11 @@ Prefer using the latest features available for each of these libraries (exact ve
 - In variant switches, qualify the first constructor (e.g. `Nullable.Value`)
   to guide inference; omit repeated module qualification on subsequent branches
   when the inferred type is unambiguous.
+- Model mutually exclusive domain or UI phases (loading, error, ready, empty)
+  as variants with their payloads and exhaustively switch on them, rather than
+  copying flag bags with nullable data. Keep external query state faithful at
+  the binding boundary, preserve tracked getters and orthogonal fetch/refetch
+  flags, and avoid adapters that merely rename a single-use flag.
 - Prefer ordinary arithmetic operators (`+`, `-`, `*`, `/`) for both ints and
   floats, as supported since ReScript 12. Use type context or annotations where
   needed to preserve float inference; keep dotted operators only when necessary

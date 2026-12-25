@@ -1,6 +1,10 @@
 module Style = Bindings.NativeStyle
 
 type mutation<'a> = {mutateAsync: 'a => promise<unknown>, isPending: bool}
+
+// Native TanStack results track property reads; keep selected reads eager.
+@get external mutationAsync: mutation<'a> => 'a => promise<unknown> = "mutateAsync"
+@get external mutationPending: mutation<'a> => bool = "isPending"
 type newSavedFeed = RescriptAtproto.SavedFeed.input
 
 @module("#/state/queries/preferences")

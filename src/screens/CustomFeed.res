@@ -56,7 +56,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
     FeedSourceInfo.creatorDid(feedInfo)->String.toLowerCase == CustomFeedUi.trendingDid ||
       FeedSourceInfo.creatorHandle(feedInfo)->String.toLowerCase == CustomFeedUi.trendingHandle
   <>
-    <CustomFeedUi.Header info=feedInfo isTrending />
+    <CustomFeedHeader info=feedInfo isTrending />
     <CustomFeedUi.FeedbackProvider value=feedFeedback>
       <CustomFeedUi.PostFeed
         enabled=true
@@ -107,7 +107,7 @@ let intermediate = React.component(({feedUri, feedParams}: intermediateProps) =>
     React.jsx(\"CustomFeedScreenInner", {preferences, feedInfo, feedParams})
   | _ =>
     <CustomFeedUi.Content>
-      <CustomFeedUi.HeaderSkeleton />
+      <CustomFeedHeader.Skeleton />
       <CustomFeedUi.PostFeedSkeleton />
     </CustomFeedUi.Content>
   }
@@ -161,7 +161,7 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
       </LayoutHeaderUi.Screen>
     | _ =>
       <LayoutHeaderUi.Screen testID="customFeedScreen">
-        <CustomFeedUi.HeaderSkeleton />
+        <CustomFeedHeader.Skeleton />
         <CustomFeedUi.Content>
           <CustomFeedUi.PostFeedSkeleton />
         </CustomFeedUi.Content>
