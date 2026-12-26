@@ -147,3 +147,17 @@ type awaitFinallySelection<'result> = {
 external createSelectedAwaitFinallyGuard: (
   'input => option<awaitFinallySelection<'result>>
 ) => 'input => promise<unit> = "createSelectedAwaitFinallyGuard"
+
+// An optional post-try action runs only after a successfully handled native await/catch.
+type awaitSelectionAfter<'result> = {
+  start: unit => promise<'result>,
+  onSuccess: unit => unit,
+  onFailure: JsPromise.reason => unit,
+  after: unit => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedAwaitGuardAfter: (
+  'input => option<awaitSelectionAfter<'result>>,
+  @as(json`true`) _,
+) => 'input => promise<unit> = "createSelectedAwaitGuard"

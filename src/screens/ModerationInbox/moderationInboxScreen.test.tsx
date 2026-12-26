@@ -536,3 +536,42 @@ it('preserves one-await settlement, rejection identity and finally on a throwing
   expect(events.at(-1)).toBe('success')
   await next
 })
+
+it('runs an explicitly selected post-catch action only after handling the await', async () => {
+  const events: string[] = []
+  const reason = new Error('start')
+  const handlerError = new Error('handler')
+  const select = (mode: 'success' | 'failure' | 'unhandled') => ({
+    start: () =>
+      mode === 'success' ? Promise.resolve() : Promise.reject(reason),
+    onSuccess: () => {
+      events.push('success')
+    },
+    onFailure: (error: unknown) => {
+      expect(error).toBe(reason)
+      events.push('failure')
+      if (mode === 'unhandled') throw handlerError
+    },
+    get after() {
+      events.push('read after')
+      return () => {
+        events.push('after')
+      }
+    },
+  })
+  await createSelectedAwaitGuard(select)('success')
+  expect(events).toEqual(['success'])
+  events.length = 0
+  const run = createSelectedAwaitGuard(select, true)
+  const pending = run('success')
+  expect(events).toEqual([])
+  await Promise.resolve()
+  expect(events).toEqual(['success', 'read after', 'after'])
+  await pending
+  events.length = 0
+  await run('failure')
+  expect(events).toEqual(['failure', 'read after', 'after'])
+  events.length = 0
+  await expect(run('unhandled')).rejects.toBe(handlerError)
+  expect(events).toEqual(['failure'])
+})

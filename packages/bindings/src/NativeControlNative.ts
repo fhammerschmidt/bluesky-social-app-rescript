@@ -109,8 +109,10 @@ export function createSelectedAwaitGuard<Input, Result>(
         start: () => Promise<Result>
         onSuccess: () => void
         onFailure: (reason: unknown) => void
+        after?: () => void
       }
     | undefined,
+  runAfter = false,
 ): (input: Input) => Promise<void> {
   return async input => {
     const selected = select(input)
@@ -121,6 +123,9 @@ export function createSelectedAwaitGuard<Input, Result>(
     } catch (reason) {
       selected.onFailure(reason)
     }
+    // Unlike finally, this does not run if the error handler itself throws.
+    // Existing calls do not read an after property at all.
+    if (runAfter) selected.after!()
   }
 }
 
