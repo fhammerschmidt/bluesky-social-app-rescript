@@ -42,7 +42,7 @@ let \"TextInput" = (allProps: U.props) => {
   let textInputSelection = React.useRef(Nullable.make({Input.start: 0, end: 0}))
   let theme = U.useTheme()
   let (autocompletePrefix, setAutocompletePrefix) = U.useValueState("")
-  let prevLength = React.useRef(richtext->RichText.textLength)
+  let prevLength = React.useRef(richtext->SdkRichText.textLength)
   ComposerAutocompleteUi.useImperativeHandle(inputApi, () => {
     U.focus: () =>
       switch textInput.current {
@@ -68,8 +68,8 @@ let \"TextInput" = (allProps: U.props) => {
 
   let onChangeText = React.useCallback4(async newText => {
     let mayBePaste = Int.toFloat(newText->String.length) > Int.toFloat(prevLength.current) +. 1.
-    let newRt = RichText.makeText({text: newText})
-    newRt->RichText.detectFacetsWithoutResolution
+    let newRt = SdkRichText.makeText({text: newText})
+    newRt->SdkRichText.detectFacetsWithoutResolution
     setRichText(newRt)
     // onChangeText may precede the selection event after deletion.
     switch MentionManip.getMentionAt(newText, min(cursorPosition(), newText->String.length)) {
@@ -78,7 +78,7 @@ let \"TextInput" = (allProps: U.props) => {
     | None => ()
     }
     let nextDetectedUris = Map.make()
-    switch newRt->RichText.facets {
+    switch newRt->SdkRichText.facets {
     | Some(facets) =>
       let i = ref(0)
       while i.contents < facets->Array.length {
@@ -136,7 +136,7 @@ let \"TextInput" = (allProps: U.props) => {
   }, [textInputSelection])
   let onSelectAutocompleteItem = React.useCallback3(item => {
     onChangeText(
-      MentionManip.insertMentionAt(richtext->RichText.text, cursorPosition(), item),
+      MentionManip.insertMentionAt(richtext->SdkRichText.text, cursorPosition(), item),
     )->ignore
     setAutocompletePrefix("")
   }, (onChangeText, richtext, setAutocompletePrefix))
@@ -157,7 +157,7 @@ let \"TextInput" = (allProps: U.props) => {
 
   let textDecorated = React.useMemo3(() =>
     richtext
-    ->RichText.segments
+    ->SdkRichText.segments
     ->Array.fromIterable
     ->Array.mapWithIndex((segment, i) =>
       <StyledText
@@ -167,7 +167,7 @@ let \"TextInput" = (allProps: U.props) => {
           Style.Object(
             dict{
               "color": unknown(
-                V.isTruthy(segment->RichText.segmentFacet)
+                V.isTruthy(segment->SdkRichText.segmentFacet)
                   ? t.atoms.text_link->RescriptUi.color
                   : t.atoms.text->RescriptUi.color,
               ),
@@ -176,7 +176,7 @@ let \"TextInput" = (allProps: U.props) => {
           ),
         ])}
       >
-        {React.string(segment->RichText.segmentText)}
+        {React.string(segment->SdkRichText.segmentText)}
       </StyledText>
     )
   , (t, richtext, inputTextStyle))

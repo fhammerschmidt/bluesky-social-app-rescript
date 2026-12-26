@@ -15,6 +15,7 @@ let useIsSelf = profile => {
 
 type dialogControl
 @module("#/components/Dialog") external useDialogControl: unit => dialogControl = "useDialogControl"
+@module("#/components/Dialog") external useDialogContext: unit => dialogControl = "useDialogContext"
 @send external openDialog: dialogControl => unit = "open"
 @send external close: dialogControl => unit = "close"
 @send external closeThen: (dialogControl, unit => unit) => unit = "close"

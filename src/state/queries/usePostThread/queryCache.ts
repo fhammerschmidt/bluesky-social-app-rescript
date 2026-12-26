@@ -21,6 +21,8 @@ import {
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/post-quotes'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
 import {usePostThreadContext} from '#/state/queries/usePostThread'
+import {getRootPostAtUri} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import {postViewToThreadPlaceholder} from '#/state/queries/usePostThread/ThreadQueryViews'
 import {getBranch} from '#/state/queries/usePostThread/traversal'
 import {
   type ApiThreadItem,
@@ -29,8 +31,6 @@ import {
   type PostThreadParams,
   postThreadQueryKeyRoot,
 } from '#/state/queries/usePostThread/types'
-import {getRootPostAtUri} from '#/state/queries/usePostThread/utils'
-import {postViewToThreadPlaceholder} from '#/state/queries/usePostThread/views'
 import {
   didOrHandleUriMatches,
   embedViewRecordToPostView,

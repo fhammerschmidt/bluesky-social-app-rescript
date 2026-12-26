@@ -1,4 +1,4 @@
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 
 let enforceLen = (str, len, ellipsis, mode) => {
   let str = str->Nullable.toOption->Option.getOr("")
