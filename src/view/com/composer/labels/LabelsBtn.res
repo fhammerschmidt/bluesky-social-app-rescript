@@ -239,3 +239,4 @@ let \"LabelsBtn" = ({labels, ?lockedLabels, onChange}: props) => {
 }
 
 let \"LabelsBtn" = React.component(\"LabelsBtn")
+let make = \"LabelsBtn"

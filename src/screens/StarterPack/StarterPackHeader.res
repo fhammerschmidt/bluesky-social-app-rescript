@@ -135,7 +135,7 @@ let make = (
   | Nullable.Value(record) =>
     let richText = switch record.description {
     | Nullable.Value(description) if JsValue.isTruthy(description) =>
-      Some(RichText.make({text: description, facets: HeaderUi.descriptionFacets(record)}))
+      Some(SdkRichText.make({text: description, facets: HeaderUi.descriptionFacets(record)}))
     | _ => None
     }
     <>

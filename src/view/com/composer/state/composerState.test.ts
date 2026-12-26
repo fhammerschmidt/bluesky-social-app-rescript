@@ -34,8 +34,9 @@ jest.mock('#/logger', () => ({
 // Use the actual pure threadgate conversion, without importing unrelated query hooks.
 jest.mock('#/state/queries/threadgate', () => ({
   threadgateRecordToAllowUISetting: jest.requireActual<
-    typeof import('#/state/queries/threadgate/util')
-  >('#/state/queries/threadgate/util').threadgateRecordToAllowUISetting,
+    typeof import('#/state/queries/threadgate/ThreadgatePolicy')
+  >('#/state/queries/threadgate/ThreadgatePolicy')
+    .threadgateRecordToAllowUISetting,
 }))
 
 const image = (id: string): ComposerImage => ({

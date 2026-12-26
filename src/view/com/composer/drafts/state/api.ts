@@ -12,7 +12,7 @@ import {getImageDim} from '#/lib/media/manip'
 import {mimeToExt} from '#/lib/media/video/videoUtil'
 import {shortenLinks} from '#/lib/strings/richTextManip'
 import {type ComposerImage} from '#/state/gallery'
-import {threadgateAllowUISettingToAllowRecordValue} from '#/state/queries/threadgate/util'
+import {threadgateAllowUISettingToAllowRecordValue} from '#/state/queries/threadgate/ThreadgatePolicy'
 import {
   type ComposerState,
   type EmbedDraft,

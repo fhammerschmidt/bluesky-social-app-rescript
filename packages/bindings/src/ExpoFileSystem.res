@@ -75,3 +75,7 @@ external download: (string, directory, downloadOptions) => promise<file> = "down
 external pickDirectory: unit => promise<directory> = "pickDirectoryAsync"
 
 @send external createFile: (directory, string, string) => file = "createFile"
+
+@send external createEmptyDirectory: directory => unit = "create"
+@send external createEmptyFile: file => unit = "create"
+@send external writeDefault: (file, string) => unknown = "write"
