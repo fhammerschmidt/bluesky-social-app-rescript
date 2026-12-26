@@ -26,10 +26,6 @@ external usePin: unit => mutation<pinInput> = "usePinnedPostMutation"
 external useQuoteToggle: unit => mutation<PostMenuActions.quoteInput> =
   "useToggleQuoteDetachmentMutation"
 
-@module("#/state/queries/threadgate")
-external useReplyToggle: unit => mutation<PostMenuActions.replyInput> =
-  "useToggleReplyVisibilityMutation"
-
 @module("#/state/queries/post")
 external useThreadMute: (
   PostView.t,

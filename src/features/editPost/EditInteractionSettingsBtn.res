@@ -4,16 +4,6 @@ type props = {post: PostView.t, record: PostPresentationUi.postRecord}
 @get external rawPost: props => PostView.t = "post"
 @get external rawRecord: props => PostPresentationUi.postRecord = "record"
 
-type threadgateQueryInput = {
-  postUri: string,
-  initialData: Nullable.t<PostPresentationUi.threadgateView>,
-}
-
-type threadgateQuery = {data: Nullable.t<PostPresentationUi.threadgateView>}
-
-@module("#/state/queries/threadgate")
-external useThreadgateViewQuery: threadgateQueryInput => threadgateQuery = "useThreadgateViewQuery"
-
 type embeddingRule
 type postgate = {embeddingRules: Nullable.t<array<embeddingRule>>}
 type postgateQuery = {data: Nullable.t<postgate>}
@@ -53,10 +43,12 @@ let \"EditInteractionSettingsBtn" = React.component(@directive("'use memo'") (pr
   let {translate} = Lingui.useLingui()
   let control = BadgeUi.useDialogControl()
   let rootUri = rootPostUri(record, post)
-  let {data: threadgateView} = useThreadgateViewQuery({
-    postUri: rootUri,
-    initialData: PostPresentationUi.threadgate(post),
-  })
+  let threadgateView = Threadgate.useThreadgateViewQuery(
+    Some({
+      postUri: Nullable.make(rootUri),
+      initialData: PostPresentationUi.threadgate(post),
+    }),
+  )->ReactQuery.fullNullResultData
   let {data: postgate} = usePostgateQuery({"postUri": PostView.uri(post)})
   let allow = ThreadgatePolicy.threadgateViewToAllowUISetting(
     switch threadgateView {

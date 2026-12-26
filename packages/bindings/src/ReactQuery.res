@@ -681,3 +681,41 @@ external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => ful
 @get
 external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =
   "error"
+
+type nullablePlaceholderOptions<'key, 'record> = {
+  enabled: bool,
+  queryKey: 'key,
+  placeholderData: Nullable.t<'record>,
+  staleTime: float,
+  queryFn: unit => promise<Null.t<'record>>,
+}
+
+@module("@tanstack/react-query")
+external useNullablePlaceholderQuery: nullablePlaceholderOptions<'key, 'record> => fullQueryResult<
+  Null.t<'record>,
+> = "useQuery"
+
+@get external fullNullResultData: fullQueryResult<Null.t<'a>> => Nullable.t<'a> = "data"
+
+type asyncSuccessMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => promise<unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessMutation: asyncSuccessMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type variableSuccessErrorOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useVariableSuccessErrorMutation: variableSuccessErrorOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

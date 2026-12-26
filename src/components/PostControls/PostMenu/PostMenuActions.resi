@@ -19,7 +19,7 @@ type quoteInput = {
   action: [#detach | #reattach],
 }
 
-type replyInput = {postUri: string, replyUri: string, action: [#hide | #show]}
+type replyInput = Threadgate.visibilityInput
 
 let makeDelete: (
   translator,
@@ -48,7 +48,7 @@ let makeReplyToggle: (
   string,
   bool,
   bool,
-  replyInput => promise<unknown>,
+  replyInput => promise<unit>,
 ) => unit => promise<unit>
 
 let makeBlock: (
