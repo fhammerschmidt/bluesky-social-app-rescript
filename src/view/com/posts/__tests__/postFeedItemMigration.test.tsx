@@ -21,7 +21,7 @@ import {
   setPostShadow,
 } from '../../post/__fixtures__/postPresentationMocks'
 
-const {PostFeedItem} =
+const {PostFeedItem, make: makeComponent} =
   require('../PostFeedItem') as typeof import('../PostFeedItem')
 const did = mockAccount.did
 const uri = `at://${did}/app.bsky.feed.post/a`
@@ -95,6 +95,11 @@ const mount = (props: ReturnType<typeof make>) =>
       props as unknown as React.ComponentProps<typeof PostFeedItem>,
     ),
   )
+
+test('retains the named JSX component and public make alias', () => {
+  expect(makeComponent).toBe(PostFeedItem)
+  expect(PostFeedItem.name).toBe('PostFeedItem')
+})
 
 test('retains the actual gallery Bleed host ref and avoids rerendering post children on hover', () => {
   clear()
