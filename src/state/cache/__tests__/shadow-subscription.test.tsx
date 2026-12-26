@@ -4,7 +4,7 @@ import {QueryClient} from '@tanstack/react-query'
 import {act, render} from '@testing-library/react-native'
 
 import type * as PostShadowModule from '#/state/cache/postShadow'
-import type * as ProfileShadowModule from '#/state/cache/profile-shadow'
+import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 /*
@@ -60,7 +60,7 @@ for (const path of [
 const {updatePostShadow, usePostShadow} =
   require('#/state/cache/postShadow') as typeof PostShadowModule
 const {updateProfileShadow, useProfileShadow, useApplyProfileShadow} =
-  require('#/state/cache/profile-shadow') as typeof ProfileShadowModule
+  require('#/state/cache/profileShadow') as typeof ProfileShadowModule
 
 const queryClient = new QueryClient()
 const LIKE = 'at://did:plc:me/app.bsky.feed.like/3klike'
