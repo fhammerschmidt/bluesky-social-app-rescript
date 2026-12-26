@@ -77,3 +77,9 @@ external construct: (constructor<'input, 'result>, array<'input>) => 'result = "
 // helper; retained here for boundaries forwarding open JavaScript props.
 @module("@babel/runtime/helpers/objectWithoutProperties")
 external omitBabelRest: ('a, array<string>) => dict<unknown> = "default"
+
+// Native spread lowering when an already typed source is copied and overridden.
+@val @scope("Object")
+external copyWithOverrides: (@as(json`{}`) _, 'source, 'override) => 'source = "assign"
+
+@val @scope("Object") external copy: (@as(json`{}`) _, 'source) => 'source = "assign"
