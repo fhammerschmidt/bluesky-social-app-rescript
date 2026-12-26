@@ -148,9 +148,10 @@ jest.mock('#/components/PostControls/PostMenu', () => ({
 jest.mock('#/components/PostControls/ShareMenu', () => ({
   ShareMenuButton: mockLeaf('share'),
 }))
-jest.mock('#/lib/custom-animations/LikeIcon', () => ({
-  AnimatedLikeIcon: mockLeaf('likeIcon'),
-}))
+jest.mock('#/lib/custom-animations/LikeIcon', () => {
+  const AnimatedLikeIcon = mockLeaf('likeIcon')
+  return {AnimatedLikeIcon, make: AnimatedLikeIcon}
+})
 jest.mock('#/lib/custom-animations/CountWheel', () => {
   const CountWheel = mockLeaf('countWheel')
   return {CountWheel, make: CountWheel}

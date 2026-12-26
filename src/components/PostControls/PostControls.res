@@ -184,11 +184,6 @@ external bookmarkProps: (
   ~hitSlop: NativeEvents.insets,
 ) => BookmarkButton.props = ""
 
-type likeIconProps = {isLiked: bool, big: Nullable.t<bool>, hasBeenToggled: bool}
-
-@module("#/lib/custom-animations/LikeIcon")
-external animatedLikeIcon: React.component<likeIconProps> = "AnimatedLikeIcon"
-
 @obj
 external countTextProps: (
   ~testID: string,
@@ -507,12 +502,12 @@ let \"PostControls" = React.component((props: props) => {
             ~children=RenderChild.node(
               React.array([
                 React.jsx(
-                  animatedLikeIcon,
-                  {
-                    isLiked: JsValue.isTruthy(viewerValue(post, PostView.like)),
-                    big,
-                    hasBeenToggled: hasLikeIconBeenToggled,
-                  },
+                  LikeIcon.make,
+                  LikeIcon.rawProps(
+                    ~isLiked=JsValue.isTruthy(viewerValue(post, PostView.like)),
+                    ~big,
+                    ~hasBeenToggled=hasLikeIconBeenToggled,
+                  ),
                 ),
                 React.jsx(
                   CountWheel.make,

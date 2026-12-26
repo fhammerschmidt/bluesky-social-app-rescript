@@ -680,3 +680,25 @@ module TranslateYExitView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// Native percentage-keyed keyframe definitions and the actual mutable builder.
+module Keyframe = {
+  type frame = {opacity?: float, transform?: array<scaleTransform>}
+
+  @new @module("react-native-reanimated")
+  external make: dict<frame> => builder = "Keyframe"
+}
+
+module EnteringOnlyChildrenView = {
+  type props = {entering: Nullable.t<builder>, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module EnteringStyleView = {
+  type props = {entering: builder, style: NativeStyle.t}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
