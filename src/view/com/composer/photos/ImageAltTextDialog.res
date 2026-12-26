@@ -142,3 +142,5 @@ let \"ImageAltTextDialog" = ({control, image, onChange, ?sourceViewTag}: props) 
 }
 
 let \"ImageAltTextDialog" = React.component(\"ImageAltTextDialog")
+
+let make = \"ImageAltTextDialog"
