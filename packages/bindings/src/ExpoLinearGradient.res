@@ -38,7 +38,7 @@ module TupleBackground = {
 
   type props = {
     key?: string,
-    pointerEvents: [#none],
+    pointerEvents?: [#none],
     style: NativeStyle.t,
     start: point,
     end: point,
