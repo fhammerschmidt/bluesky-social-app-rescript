@@ -1,19 +1,20 @@
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 
-import {
-  type ApiThreadItem,
-  type PostThreadParams,
-  type ThreadItem,
-  type TraversalMetadata,
-} from '#/state/queries/usePostThread/types'
+import {getBranch} from '#/state/queries/usePostThread/ThreadQueryAssembly'
 import {
   getPostRecord,
   getThreadPostNoUnauthenticatedUI,
   getThreadPostUI,
   getTraversalMetadata,
   storeTraversalMetadata,
-} from '#/state/queries/usePostThread/utils'
-import * as views from '#/state/queries/usePostThread/views'
+} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
+import {
+  type ApiThreadItem,
+  type PostThreadParams,
+  type ThreadItem,
+  type TraversalMetadata,
+} from '#/state/queries/usePostThread/types'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
@@ -459,148 +460,7 @@ export function sortAndAnnotateThreadItems(
   }
 }
 
-export function buildThread({
-  threadItems,
-  otherThreadItems,
-  serverOtherThreadItems,
-  isLoading,
-  hasSession,
-  otherItemsVisible,
-  hasOtherThreadItems,
-  showOtherItems,
-}: {
-  threadItems: ThreadItem[]
-  otherThreadItems: ThreadItem[]
-  serverOtherThreadItems: ThreadItem[]
-  isLoading: boolean
-  hasSession: boolean
-  otherItemsVisible: boolean
-  hasOtherThreadItems: boolean
-  showOtherItems: () => void
-}) {
-  /**
-   * `threadItems` is memoized here, so don't mutate it directly.
-   */
-  const items = [...threadItems]
-
-  if (isLoading) {
-    const anchorPost = items.at(0)
-    const hasAnchorFromCache = anchorPost && anchorPost.type === 'threadPost'
-    const skeletonReplies = hasAnchorFromCache
-      ? (anchorPost.value.post.replyCount ?? 4)
-      : 4
-
-    if (!items.length) {
-      items.push(
-        views.skeleton({
-          key: 'anchor-skeleton',
-          item: 'anchor',
-        }),
-      )
-    }
-
-    if (hasSession) {
-      // we might have this from cache
-      const replyDisabled =
-        hasAnchorFromCache &&
-        anchorPost.value.post.viewer?.replyDisabled === true
-
-      if (hasAnchorFromCache) {
-        if (!replyDisabled) {
-          items.push({
-            type: 'replyComposer',
-            key: 'replyComposer',
-          })
-        }
-      } else {
-        items.push(
-          views.skeleton({
-            key: 'replyComposer',
-            item: 'replyComposer',
-          }),
-        )
-      }
-    }
-
-    for (let i = 0; i < skeletonReplies; i++) {
-      items.push(
-        views.skeleton({
-          key: `anchor-skeleton-reply-${i}`,
-          item: 'reply',
-        }),
-      )
-    }
-  } else {
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i]
-      if (
-        item.type === 'threadPost' &&
-        item.depth === 0 &&
-        !item.value.post.viewer?.replyDisabled &&
-        hasSession
-      ) {
-        items.splice(i + 1, 0, {
-          type: 'replyComposer',
-          key: 'replyComposer',
-        })
-        break
-      }
-    }
-
-    if (otherThreadItems.length || hasOtherThreadItems) {
-      if (otherItemsVisible) {
-        items.push(...otherThreadItems)
-        items.push(...serverOtherThreadItems)
-      } else {
-        items.push({
-          type: 'showOtherReplies',
-          key: 'showOtherReplies',
-          onPress: showOtherItems,
-        })
-      }
-    }
-  }
-
-  return items
-}
-
-/**
- * Get the start and end index of a "branch" of the thread. A "branch" is a
- * parent and it's children (not siblings). Returned indices are inclusive of
- * the parent and its last child.
- *
- *   items[]               (index, depth)
- *     └─┬ anchor ──────── (0, 0)
- *       ├─── branch ───── (1, 1)
- *       ├──┬ branch ───── (2, 1) (start)
- *       │  ├──┬ leaf ──── (3, 2)
- *       │  │  └── leaf ── (4, 3)
- *       │  └─── leaf ──── (5, 2) (end)
- *       ├─── branch ───── (6, 1)
- *       └─── branch ───── (7, 1)
- *
- *   const { start: 2, end: 5, length: 3 } = getBranch(items, 2, 1)
- */
-export function getBranch(
-  thread: ApiThreadItem[],
-  branchStartIndex: number,
-  branchStartDepth: number,
-) {
-  let end = branchStartIndex
-
-  for (let ci = branchStartIndex + 1; ci < thread.length; ci++) {
-    const next = thread[ci]
-    if (next.depth > branchStartDepth) {
-      end = ci
-    } else {
-      end = ci - 1
-      break
-    }
-  }
-
-  return {
-    start: branchStartIndex,
-    end,
-    length: end - branchStartIndex,
-  }
-}
+export {
+  buildThread,
+  getBranch,
+} from '#/state/queries/usePostThread/ThreadQueryAssembly'

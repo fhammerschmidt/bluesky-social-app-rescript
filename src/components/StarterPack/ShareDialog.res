@@ -30,7 +30,7 @@ let \"ShareDialogInner" = React.component((
           "shareType": JsValue.toUnknown("link"),
         },
       )
-      BadgeUi.closeThen(control, () => InviteLinkUi.shareUrl(link)->ignore)
+      BadgeUi.closeThen(control, () => Sharing.shareUrl(link)->ignore)
     | _ => ()
     }
   let saveImageToAlbum = SaveImage.useSaveImageToMediaLibrary()

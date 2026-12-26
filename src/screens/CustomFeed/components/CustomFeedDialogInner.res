@@ -92,7 +92,7 @@ let \"DialogInner" = React.component((
     switch onOpenShareSheet {
     | Some(openShareSheet) if JsValue.isTruthy(openShareSheet) =>
       BadgeUi.closeThen(control, openShareSheet)
-    | _ => InviteLinkUi.shareUrl(UrlHelpers.toShareUrl(CustomFeedDialogUi.route(info).href))->ignore
+    | _ => Sharing.shareUrl(UrlHelpers.toShareUrl(CustomFeedDialogUi.route(info).href))->ignore
     }
   }, (ax, info, haptics, control, onOpenShareSheet))
   let onPressReport = React.useCallback1(
