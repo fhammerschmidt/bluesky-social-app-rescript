@@ -384,7 +384,7 @@ let \"InviteLinkDialog" = (props: props) => {
                 style={Style.Array([Ui.flex1, Ui.roundedFull])}
                 onPress={() => {
                   shareMetric("native")
-                  U.shareUrl(joinLinkURI)->ignore
+                  Sharing.shareUrl(joinLinkURI)->ignore
                 }}
               >
                 {Lingui.trans(Lingui.msg({message: "Share"}))}

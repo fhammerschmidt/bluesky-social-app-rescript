@@ -110,7 +110,7 @@ let \"SubscribeButton" = React.component((props: props) => {
               switch source.uri {
               | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
                 haptics.longPress()
-                InviteLinkUi.shareUrl(uri)->ignore
+                Sharing.shareUrl(uri)->ignore
                 metric(
                   "embed:standardSite:subscribe:longPress",
                   "embed:standardSite:publicationCta:longPress",
