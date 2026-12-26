@@ -3,7 +3,6 @@ import {type AtUriString, type DidString} from '@atproto/syntax'
 import {
   type ActorGroup,
   type GroupedNotificationsPage,
-  isNonEmpty,
   type NonEmptyArray,
   type NotificationView,
   type ParentPost,
@@ -11,6 +10,8 @@ import {
 } from '#/state/queries/notifications/grouped/types'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {getNewestAt} from './GroupedNotificationDates'
+import {isNonEmpty} from './GroupedNotificationTypes'
 
 type OutputBody = app.bsky.notification.getGroupedNotifications.$OutputBody
 type Group = app.bsky.notification.getGroupedNotifications.Group
@@ -65,20 +66,7 @@ export function hydratePage(
   }
 }
 
-/**
- * When the newest of a response's groups was indexed, in ms since the epoch,
- * or undefined if it has none. See `GroupedNotificationsPage['newestAt']`.
- */
-export function getNewestAt(groups: OutputBody['groups']): number | undefined {
-  let newestAt: number | undefined
-  for (const group of groups) {
-    const indexedAt = Date.parse(group.indexedAt)
-    if (indexedAt > (newestAt ?? -Infinity)) {
-      newestAt = indexedAt
-    }
-  }
-  return newestAt
-}
+export {getNewestAt} from './GroupedNotificationDates'
 
 function createContext(
   relatedViews: OutputBody['relatedViews'],
