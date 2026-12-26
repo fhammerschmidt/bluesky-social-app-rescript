@@ -14,7 +14,7 @@ import {
   usePostQuotesQuery,
 } from '#/state/queries/post-quotes'
 import {useResolveUriQuery} from '#/state/queries/resolveUri'
-import {Post} from '#/view/com/post/Post'
+import {Post} from '#/view/com/post/PostCard'
 import {ListFooter, ListMaybePlaceholder} from '#/components/Lists'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'

@@ -1,6 +1,6 @@
 type props = {
   post: RescriptAtproto.PostView.t,
-  record: PostFeedItemUi.postRecord,
+  record: PostPresentationUi.postRecord,
   postNumbering?: ThreadItemPostNumber.numbering,
   reason: Nullable.t<PostFeedReason.reason>,
   feedContext: Nullable.t<string>,

@@ -17,7 +17,7 @@ import {
 } from '#/state/queries/search-posts-v2'
 import {useSession} from '#/state/session'
 import {useRecentTopic} from '#/view/com/composer/topics/recentTopics'
-import {POST_AVATAR_INSET} from '#/view/com/post/Post'
+import {POST_AVATAR_INSET} from '#/view/com/post/PostCard'
 import {FAB} from '#/view/com/util/fab/FAB'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
