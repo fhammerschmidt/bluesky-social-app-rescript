@@ -361,3 +361,17 @@ module Propagation = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+// Accessible action with an explicitly forwarded optional hint.
+module HintedAction = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: option<string>,
+    style: NativeStyle.t,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

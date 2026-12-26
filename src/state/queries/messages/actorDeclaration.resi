@@ -1,5 +1,5 @@
 type allowIncoming = [#all | #none | #following]
-type update = {allowIncoming?: allowIncoming, allowGroupInvites?: allowIncoming}
+type update = {allowIncoming?: string, allowGroupInvites?: string}
 type options = {onSuccess?: unit => unit, onError?: JsPromise.reason => unit}
 
 type declaration = {

@@ -1,10 +1,10 @@
 type allowIncoming = [#all | #none | #following]
-type update = {allowIncoming?: allowIncoming, allowGroupInvites?: allowIncoming}
+type update = {allowIncoming?: string, allowGroupInvites?: string}
 type options = {onSuccess?: unit => unit, onError?: JsPromise.reason => unit}
 @get external onSuccess: options => Nullable.t<unit => unit> = "onSuccess"
 @get external onError: options => Nullable.t<JsPromise.reason => unit> = "onError"
-@get external incomingUpdate: update => Nullable.t<allowIncoming> = "allowIncoming"
-@get external groupUpdate: update => Nullable.t<allowIncoming> = "allowGroupInvites"
+@get external incomingUpdate: update => Nullable.t<string> = "allowIncoming"
+@get external groupUpdate: update => Nullable.t<string> = "allowGroupInvites"
 
 type putDeclaration = {
   @as("$type") kind: [#"chat.bsky.actor.declaration"],
@@ -57,11 +57,11 @@ let currentGroup = profile =>
 
 let resolve = (update, profile) => {
   let allowIncoming = switch incomingUpdate(update) {
-  | Nullable.Value(value) => (value :> string)
+  | Nullable.Value(value) => value
   | _ => currentIncoming(profile)->Option.getOr("following")
   }
   let allowGroupInvites = switch groupUpdate(update) {
-  | Nullable.Value(value) => Nullable.make(value :> string)
+  | Nullable.Value(value) => Nullable.make(value)
   | _ => currentGroup(profile)->Nullable.fromOption
   }
   let allowGroupInvites = Util.resolveAllowGroupInvites(
