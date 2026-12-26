@@ -43,10 +43,10 @@ type baseProps = {
   children: option<React.element>,
 }
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 

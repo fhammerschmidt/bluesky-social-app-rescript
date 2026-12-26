@@ -1,0 +1,124 @@
+type step = [
+  | #notInstalled
+  | #checkInstalled
+  | #clipboard
+  | #openUrl
+  | #shareToPackage
+  | #unsupported
+  | #unknown
+]
+
+type platformError
+
+@new @module("./OpenSharePlatformError")
+external makeError: (step, string) => platformError = "OpenSharePlatformError"
+
+type errorConstructor
+
+@module("./OpenSharePlatformError")
+external errorConstructor: errorConstructor = "OpenSharePlatformError"
+
+let \"OpenSharePlatformError" = errorConstructor
+
+type result = {copiedLink: bool}
+type options = {paste: Nullable.t<bool>}
+@get external paste: options => Nullable.t<bool> = "paste"
+
+let needsPaste = id =>
+  ShareCatalogUi.isIos &&
+  switch ShareCatalogUi.getPlatform(id).ios {
+  | Nullable.Value(ios) => JsValue.isTruthy(ios.copyAndOpen)
+  | _ => false
+  }
+
+let hasPasteFallback = id =>
+  ShareCatalogUi.isIos &&
+  switch ShareCatalogUi.getPlatform(id).ios {
+  | Nullable.Value(ios) => JsValue.isTruthy(ios.pasteFallback)
+  | _ => false
+  }
+
+let redactLink = (message, url) => {
+  let forms = [url]
+  try {forms->Array.push(decodeURIComponent(url))->ignore} catch {
+  | _ => ()
+  }
+  let redacted = `${JsArray.getNumberIndex(String.split(url, ":"), 0.0)}:<link>`
+  forms->Array.reduce(message, (text, form) => String.replaceAll(text, form, redacted))
+}
+
+let step = (name, run, url) =>
+  NativeControl.awaitWithMappedError(run, reason => {
+    let message = JsPromise.errorMessage(reason)
+    let message = JsValue.isTruthy(url) ? redactLink(message, Nullable.getUnsafe(url)) : message
+    JsValue.toUnknown(makeError(name, message))
+  })
+
+let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => {
+  let paste =
+    options === Nullable.undefined ? Nullable.make(false) : paste(Nullable.getUnsafe(options))
+  let platform = ShareCatalogUi.getPlatform(id)
+  if ShareCatalogUi.isIos && JsValue.isTruthy(platform.ios) {
+    let ios = Nullable.getUnsafe(platform.ios)
+    if JsValue.isTruthy(ios.copyAndOpen) || JsValue.isTruthy(paste) {
+      let appUrl = `${Nullable.getUnsafe(ios.scheme)}://`
+      if (
+        !(
+          await step(
+            #checkInstalled,
+            () => NativeApi.Linking.canOpenURL(appUrl),
+            Nullable.undefined,
+          )
+        )
+      ) {
+        JsExn.throw(makeError(#notInstalled, `${(id :> string)} is not installed`))
+      }
+      let _ = await step(
+        #clipboard,
+        () => ExpoClipboard.setUrlAsync(content.url),
+        Nullable.undefined,
+      )
+      let _ = await step(#openUrl, () => NativeApi.Linking.openURL(appUrl), Nullable.make(appUrl))
+      {copiedLink: true}
+    } else {
+      let shareUrl = ios.getShareUrl(content)
+      let _ = await step(
+        #openUrl,
+        () => NativeApi.Linking.openURL(shareUrl),
+        Nullable.make(shareUrl),
+      )
+      {copiedLink: false}
+    }
+  } else if ShareCatalogUi.isAndroid && JsValue.isTruthy(platform.android) {
+    let android = Nullable.getUnsafe(platform.android)
+    if JsValue.isTruthy(android.directShare) {
+      let packages = await step(
+        #checkInstalled,
+        () => NativeShare.Bluesky.getInstalledPackages(Nullable.getUnsafe(android.packages)),
+        Nullable.undefined,
+      )
+      let pkg = JsArray.BabelHead.readNullable(
+        JsArray.BabelHead.fromArray(packages->Nullable.toOption->Option.getOr([])),
+      )
+      if !JsValue.isTruthy(pkg) {
+        JsExn.throw(makeError(#notInstalled, `${(id :> string)} is not installed`))
+      }
+      let _ = await step(
+        #shareToPackage,
+        () => NativeShare.Bluesky.shareTextToPackage(content.url, Nullable.getUnsafe(pkg)),
+        Nullable.undefined,
+      )
+      {copiedLink: false}
+    } else {
+      let shareUrl = android.getShareUrl(content)
+      let _ = await step(
+        #openUrl,
+        () => NativeApi.Linking.openURL(shareUrl),
+        Nullable.make(shareUrl),
+      )
+      {copiedLink: false}
+    }
+  } else {
+    JsExn.throw(makeError(#unsupported, `${(id :> string)} is not supported on this platform`))
+  }
+}

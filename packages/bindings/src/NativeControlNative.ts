@@ -190,3 +190,52 @@ export function createOptionalPreparation<Input, Next, Result>(
     return next.finish(value)
   }
 }
+
+/** Native generators defer the factory until the first next(), and close the
+ * nested iterators on return()/throw() as ordinary for-of loops do. */
+export function* generate<Value>(
+  factory: () => Iterable<Value>,
+): Generator<Value, undefined, unknown> {
+  for (const value of factory()) yield value
+  return undefined
+}
+
+export function* flatMapGenerator<Input, Output>(
+  source: () => Iterable<Input>,
+  mapper: (input: Input) => Iterable<Output>,
+): Generator<Output, undefined, unknown> {
+  for (const input of source()) {
+    for (const value of mapper(input)) yield value
+  }
+  return undefined
+}
+
+/** Native await/catch with an actual result rather than the void guard's
+ * discarded callbacks. The success callback is inside the raw catch. */
+export function createAwaitResultGuard<Input, Value, Result>(
+  run: (input: Input) => Promise<Value>,
+  onSuccess: () => Result,
+  onFailure: (reason: unknown) => Result,
+): (input: Input) => Promise<Result> {
+  return async input => {
+    try {
+      await run(input)
+      return onSuccess()
+    } catch (reason) {
+      return onFailure(reason)
+    }
+  }
+}
+
+/** Preserve native await timing and raw error identity before mapping a rejection. */
+export async function awaitWithMappedError<Result>(
+  run: () => Promise<Result>,
+  mapError: (reason: unknown) => unknown,
+): Promise<Result> {
+  try {
+    return await run()
+  } catch (reason) {
+    // oxlint-disable-next-line typescript/only-throw-error -- mapped raw JavaScript rejection
+    throw mapError(reason)
+  }
+}
