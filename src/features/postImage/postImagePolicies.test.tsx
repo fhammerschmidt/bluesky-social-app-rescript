@@ -3,7 +3,8 @@ import {api} from '@bsky/sdk'
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {act, renderHook} from '@testing-library/react-native'
 
-import type {app} from '#/lexicons'
+import {type app} from '#/lexicons'
+import {createSelectedAwaitFinallyGuard} from '../../../packages/bindings/src/NativeControlNative'
 import * as capture from './capture'
 import * as constants from './const'
 import * as icons from './icons'
@@ -248,4 +249,58 @@ test('constants and SVG metadata preserve original geometry', () => {
     )
     expect(icons[name].svgViewBox).toBe('0 0 24 24')
   }
+})
+
+test('native selected await runs preflight outside the raw catch and always releases the selected action', async () => {
+  const trace: unknown[] = []
+  const reason = {
+    get RE_EXN_ID() {
+      throw new Error('must not inspect native reason')
+    },
+  }
+  const run = createSelectedAwaitFinallyGuard(
+    (action: 'skip' | 'done' | 'error' | 'before') => {
+      trace.push(action)
+      if (action === 'skip') return
+      if (action === 'before') {
+        // oxlint-disable-next-line typescript/only-throw-error -- native raw rejection
+        throw reason
+      }
+      return {
+        start: () => {
+          trace.push('start')
+          if (action === 'error') {
+            // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- native raw rejection
+            return Promise.reject(reason)
+          }
+          return Promise.resolve('saved')
+        },
+        onSuccess: value => {
+          trace.push(value)
+        },
+        onFailure: error => {
+          trace.push(error === reason)
+        },
+        onFinally: () => {
+          trace.push('release')
+        },
+      }
+    },
+  )
+  await run('skip')
+  await expect(run('before')).rejects.toBe(reason)
+  await run('done')
+  await run('error')
+  expect(trace).toEqual([
+    'skip',
+    'before',
+    'done',
+    'start',
+    'saved',
+    'release',
+    'error',
+    'start',
+    true,
+    'release',
+  ])
 })

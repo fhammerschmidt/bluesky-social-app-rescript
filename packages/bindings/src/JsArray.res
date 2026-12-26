@@ -75,3 +75,5 @@ module BabelHead = {
   @get_index external read: (t<'a>, @as(json`0`) _) => 'a = ""
   @get_index external readNullable: (t<'a>, @as(json`0`) _) => Nullable.t<'a> = ""
 }
+
+@send external forEach: (array<'a>, 'a => 'b) => unit = "forEach"
