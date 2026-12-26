@@ -1,5 +1,5 @@
 import {type FeedSourceInfo} from '#/state/queries/feedQueries'
-import {type FeedItem} from '#/features/feedFeedback'
+import {type FeedItem} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 
 export type PostSource = {

@@ -5,7 +5,7 @@ import {fireEvent, render, screen} from '@testing-library/react-native'
 import {publication} from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {RecommendedPublicationsInterstitial} from '#/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial'
 import {useRecommendedPublicationsQuery} from '#/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery'
-import {useFeedFeedbackCore} from '#/features/feedFeedback'
+import {useFeedFeedbackCore} from '#/features/feedFeedback/FeedFeedback'
 
 const mockSendInteraction = jest.fn()
 const mockLogPress = jest.fn()
@@ -16,7 +16,9 @@ jest.mock(
     useRecommendedPublicationsQuery: jest.fn(),
   }),
 )
-jest.mock('#/features/feedFeedback', () => ({useFeedFeedbackCore: jest.fn()}))
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
+  useFeedFeedbackCore: jest.fn(),
+}))
 jest.mock('#/state/session', () => ({useSession: () => ({hasSession: true})}))
 jest.mock('#/components/atmosphere/metrics/context', () => ({
   AtmosphereContentItem: ({children}: {children: React.ReactNode}) => children,

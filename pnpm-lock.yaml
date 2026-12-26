@@ -1039,6 +1039,9 @@ importers:
       lodash.debounce:
         specifier: 4.0.8
         version: 4.0.8
+      lodash.throttle:
+        specifier: 4.1.1
+        version: 4.1.1
       nanoid:
         specifier: 5.1.11
         version: 5.1.11

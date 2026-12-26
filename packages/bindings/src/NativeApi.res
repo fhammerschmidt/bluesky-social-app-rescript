@@ -93,3 +93,13 @@ module Image = {
 
 @module("react-native") @scope("PixelRatio") external pixelRatio: unit => float = "get"
 @val external requestIdleCallback: (unit => unit) => float = "requestIdleCallback"
+
+module AppState = {
+  type status = [#active | #background | #inactive | #unknown | #extension]
+  type subscription
+
+  @module("react-native") @scope("AppState")
+  external addChangeListener: (@as("change") _, status => unit) => subscription = "addEventListener"
+
+  @send external remove: subscription => unit = "remove"
+}

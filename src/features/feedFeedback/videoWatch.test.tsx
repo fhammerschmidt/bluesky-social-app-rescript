@@ -7,7 +7,7 @@ import {
   type VideoWatchInteraction,
 } from '#/lib/media/video/videoFeedFeedback'
 import {type FeedSourceInfo} from '#/state/queries/feedQueries'
-import {useFeedFeedback} from '#/features/feedFeedback'
+import {useFeedFeedback} from '#/features/feedFeedback/FeedFeedback'
 
 // The lex client walks request bodies with the real CID check.
 jest.unmock('multiformats/cid')

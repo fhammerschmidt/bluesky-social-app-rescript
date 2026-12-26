@@ -151,7 +151,7 @@ jest.mock('react-native-reanimated', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedback: (info: unknown, hasSession: boolean, context: string) => {
     mockTrace.push(['feedback', info === mockFeedInfo, hasSession, context])
     return mockFeedback

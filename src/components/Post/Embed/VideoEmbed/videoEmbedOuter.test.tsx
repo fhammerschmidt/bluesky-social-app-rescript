@@ -104,7 +104,7 @@ jest.mock('#/env', () => ({
   },
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useVideoWatchBinding: () => mockBinding,
 }))
 jest.mock('#/lib/appState', () => ({

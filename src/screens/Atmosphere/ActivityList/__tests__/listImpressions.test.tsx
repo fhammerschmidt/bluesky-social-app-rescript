@@ -12,7 +12,7 @@ let mockData: unknown[] = []
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: false}),
 }))
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: () => ({enabled: false, sendInteraction: () => {}}),
 }))
 jest.mock('#/analytics', () => ({

@@ -180,7 +180,7 @@ jest.mock('#/state/events', () => ({
     }
   },
 }))
-jest.mock('#/features/feedFeedback', () => ({
+jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedback: (...args: unknown[]) => {
     mockTrace.push(['feedback', ...args])
     return mockFeedback

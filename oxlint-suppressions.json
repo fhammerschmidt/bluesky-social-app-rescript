@@ -324,11 +324,6 @@
       "count": 1
     }
   },
-  "src/features/feedFeedback/index.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 3
-    }
-  },
   "src/geolocation/service.ts": {
     "typescript/no-explicit-any": {
       "count": 2

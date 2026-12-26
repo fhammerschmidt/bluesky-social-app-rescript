@@ -7,7 +7,7 @@ type appState = [#active | #background | #inactive | #unknown | #extension]
 @module("#/lib/appState")
 external useOnAppStateChange: (appState => unit) => unit = "useOnAppStateChange"
 
-@module("#/features/feedFeedback")
+@module("#/features/feedFeedback/FeedFeedback")
 external useVideoWatchBinding: unit => VideoFeedFeedback.binding = "useVideoWatchBinding"
 
 let isGif = embed => embed->RescriptAtproto.VideoView.presentation === Some("gif")

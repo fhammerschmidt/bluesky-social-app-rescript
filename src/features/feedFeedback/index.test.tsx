@@ -19,7 +19,7 @@ import {
   useFeedFeedback,
   useFeedFeedbackCore,
   useFeedItemFeedback,
-} from '#/features/feedFeedback'
+} from '#/features/feedFeedback/FeedFeedback'
 import {app} from '#/lexicons'
 
 const mockCall = jest.fn((..._args: unknown[]) => Promise.resolve())

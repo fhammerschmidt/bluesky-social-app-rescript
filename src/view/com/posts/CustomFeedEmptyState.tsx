@@ -15,7 +15,7 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon} from '#/components/icons/SvgIconChevron'
 import {useAnalytics} from '#/analytics'
 import {IS_WEB} from '#/env'
-import {useFeedFeedbackContext} from '#/features/feedFeedback'
+import {useFeedFeedbackContext} from '#/features/feedFeedback/FeedFeedback'
 import {Text} from '../util/text/Text'
 
 export function CustomFeedEmptyState() {

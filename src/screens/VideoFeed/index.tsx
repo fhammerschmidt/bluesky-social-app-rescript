@@ -111,7 +111,7 @@ import {
   useFeedFeedbackContext,
   useFeedItemFeedback,
   useVideoWatchBinding,
-} from '#/features/feedFeedback'
+} from '#/features/feedFeedback/FeedFeedback'
 import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'

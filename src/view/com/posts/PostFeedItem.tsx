@@ -52,7 +52,7 @@ import {
   FeedItemProvider,
   repostVia,
   useFeedFeedbackContext,
-} from '#/features/feedFeedback'
+} from '#/features/feedFeedback/FeedFeedback'
 import {stashPostSource} from '#/features/feedFeedback/postSource'
 import {useActorStatus} from '#/features/liveNow'
 import {app} from '#/lexicons'

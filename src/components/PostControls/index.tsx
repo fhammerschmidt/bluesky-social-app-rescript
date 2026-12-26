@@ -24,7 +24,7 @@ import {useFormatPostStatCount} from '#/components/PostControls/util'
 import * as Skele from '#/components/Skeleton'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
-import {useFeedItemFeedback} from '#/features/feedFeedback'
+import {useFeedItemFeedback} from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
 import {BookmarkButton} from './BookmarkButton'
 import {
