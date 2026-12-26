@@ -4,16 +4,11 @@ import {AtUri} from '@atproto/syntax'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Plural, Trans} from '@lingui/react/macro'
-import {useQueryClient} from '@tanstack/react-query'
 
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {STALE} from '#/state/queries'
 import {useMyListsQuery} from '#/state/queries/myListsQueries'
-import {useGetPost} from '#/state/queries/post'
 import {
-  createPostgateQueryKey,
-  getPostgateRecord,
   usePostgateQuery,
   useWritePostgateMutation,
 } from '#/state/queries/postgate'
@@ -22,7 +17,6 @@ import {
   embeddingRules,
 } from '#/state/queries/postgate/PostgatePolicy'
 import {
-  createThreadgateViewQueryKey,
   type ThreadgateAllowUISetting,
   threadgateViewToAllowUISetting,
   useSetThreadgateAllowMutation,
@@ -32,7 +26,7 @@ import {
   PostThreadContextProvider,
   usePostThreadContext,
 } from '#/state/queries/usePostThread/context'
-import {usePdsClient, useSession} from '#/state/session'
+import {useSession} from '#/state/session'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -50,6 +44,7 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS} from '#/env'
 import {type app} from '#/lexicons'
+import {getToggleGroupValues} from './PostInteractionPolicy'
 
 export type PostInteractionSettingsFormProps = {
   canSave?: boolean
@@ -294,37 +289,6 @@ export function PostInteractionSettingsDialogControlledInner(
       <Dialog.Close />
     </Dialog.ScrollableInner>
   )
-}
-
-/**
- * Lives outside the component because the early `return []` inside a `useMemo`
- * is memoization React Compiler cannot preserve.
- */
-function getToggleGroupValues(settings: ThreadgateAllowUISetting[]): string[] {
-  const values: string[] = []
-  for (const setting of settings) {
-    switch (setting.type) {
-      case 'everybody':
-      case 'nobody':
-        // no granularity, early return with nothing
-        return []
-      case 'followers':
-        values.push('followers')
-        break
-      case 'following':
-        values.push('following')
-        break
-      case 'mention':
-        values.push('mention')
-        break
-      case 'list':
-        values.push(`list:${setting.list}`)
-        break
-      default:
-        break
-    }
-  }
-  return values
 }
 
 export function PostInteractionSettingsForm({
@@ -701,40 +665,4 @@ function Header() {
   )
 }
 
-export function usePrefetchPostInteractionSettings({
-  postUri,
-  rootPostUri,
-}: {
-  postUri: string
-  rootPostUri: string
-}) {
-  const ax = useAnalytics()
-  const queryClient = useQueryClient()
-  const pdsClient = usePdsClient()
-  const getPost = useGetPost()
-
-  return useCallback(async () => {
-    try {
-      await Promise.all([
-        queryClient.prefetchQuery({
-          queryKey: createPostgateQueryKey(postUri),
-          queryFn: () =>
-            getPostgateRecord({pdsClient, postUri}).then(res => res ?? null),
-          staleTime: STALE.SECONDS.THIRTY,
-        }),
-        queryClient.prefetchQuery({
-          queryKey: createThreadgateViewQueryKey(rootPostUri),
-          queryFn: async () => {
-            const post = await getPost({uri: rootPostUri})
-            return post.threadgate ?? null
-          },
-          staleTime: STALE.SECONDS.THIRTY,
-        }),
-      ])
-    } catch (e: any) {
-      ax.logger.error(`Failed to prefetch post interaction settings`, {
-        safeMessage: e.message,
-      })
-    }
-  }, [ax, queryClient, pdsClient, postUri, rootPostUri, getPost])
-}
+export {usePrefetchPostInteractionSettings} from './PostInteractionPrefetch'

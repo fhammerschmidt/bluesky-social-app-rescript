@@ -62,12 +62,6 @@ type reportControl
 external useReportDialogControl: unit => reportControl = "useReportDialogControl"
 
 @send external openReport: reportControl => unit = "open"
-type interactionSettings = {postUri: string, rootPostUri: string}
-
-@module("#/components/dialogs/PostInteractionSettingsDialog")
-external usePrefetchPostInteractionSettings: interactionSettings => unit => promise<unit> =
-  "usePrefetchPostInteractionSettings"
-
 @module("#/lib/constants") external discoverDebugDids: dict<bool> = "DISCOVER_DEBUG_DIDS"
 @module("#/env") external isInternal: bool = "IS_INTERNAL"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"

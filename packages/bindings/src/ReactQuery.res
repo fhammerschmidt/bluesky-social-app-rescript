@@ -738,3 +738,14 @@ external variableMutateAsyncObserved: variableMutationResult<
   'variables,
   'result,
 > => 'variables => promise<'result> = "mutateAsync"
+
+@send
+external prefetchQuery: (client, staleQueryOptions<'key, 'result>) => promise<unit> =
+  "prefetchQuery"
+
+@obj
+external prefetchOptions: (
+  ~queryKey: 'key,
+  ~queryFn: unit => promise<'result>,
+  ~staleTime: float,
+) => staleQueryOptions<'key, 'result> = ""
