@@ -51,8 +51,8 @@ let \"TrendRow" = React.component((props: rowProps) => {
   let description = React.useMemo1(() =>
     switch trend.description {
     | Nullable.Value(description) if description !== "" =>
-      let rt = RichText.makeText({text: description})
-      rt->RichText.detectFacetsWithoutResolution
+      let rt = SdkRichText.makeText({text: description})
+      rt->SdkRichText.detectFacetsWithoutResolution
       Some(rt)
     | _ => None
     }
