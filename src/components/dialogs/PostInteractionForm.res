@@ -2,14 +2,14 @@ module Style = NativeStyle
 module RenderChild = ReactElements.RenderChild
 
 type props = {
-  canSave?: bool,
-  onSave: unit => unit,
+  replySettingsDisabled?: bool,
   isSaving?: bool,
+  onSave: unit => unit,
   postgate: PostgatePolicy.record,
   onChangePostgate: PostgatePolicy.record => unit,
   threadgateAllowUISettings: array<ThreadgateTypes.setting>,
   onChangeThreadgateAllowUISettings: array<ThreadgateTypes.setting> => unit,
-  replySettingsDisabled?: bool,
+  canSave?: bool,
   hasPoll?: bool,
   isDirty?: bool,
   persist?: bool,

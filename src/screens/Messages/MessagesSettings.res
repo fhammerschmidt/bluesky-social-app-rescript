@@ -554,15 +554,13 @@ let \"MessagesSettingsScreenInner" = Inner.make
 @react.componentWithProps
 let make = (props: MessagesSettingsUi.screenProps) => {
   let {translate: l} = Lingui.useLingui()
-  let ageCopy = MessagesSettingsUi.useAgeAssuranceCopy()
+  let ageCopy = UseAgeAssuranceCopy.useAgeAssuranceCopy()
   let screenTitle = React.useMemo1(() => l(Lingui.msgTag`Chat settings`), [l])
   let inner = React.useMemo1(
     () => <Inner {...MessagesSettingsUi.copyScreenProps(props)} />,
     [props],
   )
-  <MessagesSettingsUi.AgeRestrictedScreen screenTitle infoText=ageCopy.chatsInfoText>
-    {inner}
-  </MessagesSettingsUi.AgeRestrictedScreen>
+  <AgeRestrictedScreen screenTitle infoText=ageCopy.chatsInfoText>{inner}</AgeRestrictedScreen>
 }
 
 let \"MessagesSettingsScreen" = make

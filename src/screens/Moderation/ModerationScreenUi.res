@@ -50,11 +50,6 @@ type ageAssurance = {flags: flags, state: ageState, @as("Access") access: access
 @module("#/state/birthdate")
 external useIsBirthdateUpdateAllowed: unit => bool = "useIsBirthdateUpdateAllowed"
 
-type aaCopy = {notice: string}
-
-@module("#/components/ageAssurance/useAgeAssuranceCopy")
-external useAgeAssuranceCopy: unit => aaCopy = "useAgeAssuranceCopy"
-
 @module("#/state/session/additional-moderation-authorities")
 external isNonConfigurableModerationAuthority: string => bool =
   "isNonConfigurableModerationAuthority"

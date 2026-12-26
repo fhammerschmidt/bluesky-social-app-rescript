@@ -81,11 +81,12 @@ jest.mock(
     }),
   }),
 )
-jest.mock('#/components/ageAssurance/AgeRestrictedScreen', () => ({
-  AgeRestrictedScreen: ({children}: PropsWithChildren) => (
+jest.mock('#/components/ageAssurance/AgeRestrictedScreen', () => {
+  const make = ({children}: PropsWithChildren) => (
     <MockView>{children}</MockView>
-  ),
-}))
+  )
+  return {make, AgeRestrictedScreen: make}
+})
 jest.mock('#/components/ageAssurance/useAgeAssuranceCopy', () => ({
   useAgeAssuranceCopy: () => ({chatsInfoText: 'chat info'}),
 }))

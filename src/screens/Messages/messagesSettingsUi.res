@@ -14,18 +14,6 @@ let copyScreenProps = props =>
     screenFromFields(copy)
   }
 
-type ageCopy = {chatsInfoText: string}
-
-@module("#/components/ageAssurance/useAgeAssuranceCopy")
-external useAgeAssuranceCopy: unit => ageCopy = "useAgeAssuranceCopy"
-
-module AgeRestrictedScreen = {
-  type props = {screenTitle: string, infoText: string, children: React.element}
-
-  @module("#/components/ageAssurance/AgeRestrictedScreen")
-  external make: React.component<props> = "AgeRestrictedScreen"
-}
-
 @get external did: Nullable.t<ListQueryContext.account> => option<string> = "did"
 
 type backgroundPreferences = {playSoundChat: bool}
