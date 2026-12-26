@@ -1,5 +1,5 @@
 type apiValue
-type apiItem = {uri: string, depth: float, value: apiValue}
+type apiItem = {uri: string, mutable depth: float, value: apiValue}
 type postValue = {post: RescriptAtproto.PostView.t, moreReplies: Nullable.t<float>}
 
 @module("#/lexicons") @scope(("app", "bsky", "unspecced", "defs"))
