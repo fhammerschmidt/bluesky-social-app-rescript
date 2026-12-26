@@ -76,3 +76,7 @@ external flattenChildren: option<React.element> => array<React.element> = "defau
 @get external key: React.element => unknown = "key"
 
 @val external trueNode: React.element = "true"
+
+// React's JSX runtime accepts numeric keys and performs its own coercion.
+@module("react/jsx-runtime")
+external jsxNumericKey: (React.component<'props>, 'props, float) => React.element = "jsx"

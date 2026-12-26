@@ -151,9 +151,10 @@ jest.mock('#/components/PostControls/ShareMenu', () => ({
 jest.mock('#/lib/custom-animations/LikeIcon', () => ({
   AnimatedLikeIcon: mockLeaf('likeIcon'),
 }))
-jest.mock('#/lib/custom-animations/CountWheel', () => ({
-  CountWheel: mockLeaf('countWheel'),
-}))
+jest.mock('#/lib/custom-animations/CountWheel', () => {
+  const CountWheel = mockLeaf('countWheel')
+  return {CountWheel, make: CountWheel}
+})
 const {
   PostControls,
 }: typeof import('./PostControls') = require('./PostControls')
