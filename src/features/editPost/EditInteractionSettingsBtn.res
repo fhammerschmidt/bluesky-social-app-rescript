@@ -4,13 +4,6 @@ type props = {post: PostView.t, record: PostPresentationUi.postRecord}
 @get external rawPost: props => PostView.t = "post"
 @get external rawRecord: props => PostPresentationUi.postRecord = "record"
 
-type embeddingRule
-type postgate = {embeddingRules: Nullable.t<array<embeddingRule>>}
-type postgateQuery = {data: Nullable.t<postgate>}
-
-@module("#/state/queries/postgate")
-external usePostgateQuery: {"postUri": string} => postgateQuery = "usePostgateQuery"
-
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 module InteractionDialog = {
@@ -49,7 +42,8 @@ let \"EditInteractionSettingsBtn" = React.component(@directive("'use memo'") (pr
       initialData: PostPresentationUi.threadgate(post),
     }),
   )->ReactQuery.fullNullResultData
-  let {data: postgate} = usePostgateQuery({"postUri": PostView.uri(post)})
+  let postgate =
+    Postgate.usePostgateQuery({postUri: PostView.uri(post)})->ReactQuery.fullNullResultData
   let allow = ThreadgatePolicy.threadgateViewToAllowUISetting(
     switch threadgateView {
     | Nullable.Value(_) => threadgateView
@@ -64,7 +58,7 @@ let \"EditInteractionSettingsBtn" = React.component(@directive("'use memo'") (pr
       }
   let anyoneCanQuote = switch postgate {
   | Nullable.Value(postgate) =>
-    switch postgate.embeddingRules {
+    switch PostgatePolicy.recordRules(postgate)->Nullable.fromOption {
     | Nullable.Value(rules) => !JsValue.isTruthy(JsArray.rawLength(rules))
     | _ => true
     }

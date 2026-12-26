@@ -719,3 +719,22 @@ external useVariableSuccessErrorMutation: variableSuccessErrorOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+type asyncSuccessVariableErrorSettledOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => promise<unit>,
+  onError: (JsPromise.reason, 'variables) => unit,
+  onSettled: unit => unit,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessVariableErrorSettledMutation: asyncSuccessVariableErrorSettledOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+@get
+external variableMutateAsyncObserved: variableMutationResult<
+  'variables,
+  'result,
+> => 'variables => promise<'result> = "mutateAsync"
