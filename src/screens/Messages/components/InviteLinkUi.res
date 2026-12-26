@@ -37,7 +37,6 @@ type composer = {openComposer: composerParams => unit}
 @module("#/lib/hooks/useOpenComposer")
 external useOpenComposer: unit => composer = "useOpenComposer"
 
-@module("#/lib/sharing") external shareUrl: string => promise<unknown> = "shareUrl"
 type dateOptions = {dateStyle: string, timeStyle: string}
 
 @module("#/lib/strings/time")

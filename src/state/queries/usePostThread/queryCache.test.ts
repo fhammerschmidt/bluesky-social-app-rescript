@@ -1,5 +1,6 @@
 import {QueryClient} from '@tanstack/react-query'
 
+import {updatePostShadow} from '#/state/cache/postShadow'
 import {findAllPostsInQueryData as findAllPostsInBookmarksQueryData} from '#/state/queries/bookmarks/useBookmarksQuery'
 import {
   findAllPostsInQueryData as findAllPostsInExploreFeedPreviewsQueryData,
@@ -12,8 +13,17 @@ import {
 } from '#/state/queries/post-feed'
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/post-quotes'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
+import {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+} from '#/state/queries/usePostThread/types'
 import {type app} from '#/lexicons'
-import {getThreadPlaceholder} from './queryCache'
+import {
+  createCacheMutator,
+  findAllPostsInQueryData,
+  findAllProfilesInQueryData,
+  getThreadPlaceholder,
+} from './queryCache'
 
 jest.mock('#/state/cache/postShadow', () => ({
   dangerousGetPostShadow: jest.fn(),
@@ -114,4 +124,106 @@ describe('getThreadPlaceholder', () => {
     expect(placeholder?.value).not.toHaveProperty('opThreadPostIndex')
     expect(placeholder?.value).not.toHaveProperty('opThreadPostCount')
   })
+})
+
+it('yields the live cached author and liked post before reading its embed', () => {
+  const queryClient = new QueryClient()
+  const uri = 'at://did:plc:alice/app.bsky.feed.post/1'
+  const did = 'did:plc:alice'
+  const author = {did, handle: 'alice.test'} as const
+  const liker = {did, handle: 'liked.test'} as const
+  const readEmbed = jest.fn(() => undefined)
+  const cachedPost = {
+    ...post(uri, 3),
+    author,
+    viewer: {knownLikers: {count: 1, actors: [liker]}},
+    get embed() {
+      return readEmbed()
+    },
+  }
+  queryClient.setQueryData<app.bsky.unspecced.getPostThreadV2.$OutputBody>(
+    ['post-thread-v2', {anchor: uri, view: 'tree'}],
+    {
+      hasOtherReplies: false,
+      thread: [
+        {
+          uri,
+          depth: 0,
+          value: {
+            $type: 'app.bsky.unspecced.defs#threadItemPost',
+            post: cachedPost,
+            moreParents: false,
+            moreReplies: 0,
+            opThread: false,
+            hiddenByThreadgate: false,
+            mutedByViewer: false,
+          },
+        },
+      ],
+    },
+  )
+  readEmbed.mockClear()
+  const posts = findAllPostsInQueryData(queryClient, uri)
+  expect(posts.next().value).toBe(cachedPost)
+  posts.return()
+  const profiles = findAllProfilesInQueryData(queryClient, did)
+  expect(profiles.next().value).toBe(author)
+  expect(profiles.next().value).toBe(liker)
+  profiles.return()
+  expect(readEmbed).not.toHaveBeenCalled()
+  queryClient.clear()
+})
+
+it('updates the shared raw cached post and inserts a reply into both queries', () => {
+  const queryClient = new QueryClient()
+  const uri = 'at://did:plc:alice/app.bsky.feed.post/1'
+  const replyUri = 'at://did:plc:alice/app.bsky.feed.post/2'
+  const author = {did: 'did:plc:alice', handle: 'alice.test'} as const
+  const parent = {...post(uri, 0), replyCount: 0, author}
+  const item = (
+    post: app.bsky.feed.defs.PostView,
+  ): app.bsky.unspecced.getPostThreadV2.ThreadItem => ({
+    uri: post.uri,
+    depth: 0,
+    value: {
+      $type: 'app.bsky.unspecced.defs#threadItemPost',
+      post,
+      moreParents: false,
+      moreReplies: 0,
+      opThread: false,
+      hiddenByThreadgate: false,
+      mutedByViewer: false,
+    },
+  })
+  const postThreadQueryKey = createPostThreadQueryKey({
+    sort: 'oldest',
+    anchor: uri,
+    view: 'tree',
+  })
+  const postThreadOtherQueryKey = createPostThreadOtherQueryKey({anchor: uri})
+  const root = item(parent)
+  queryClient.setQueryData(postThreadQueryKey, {
+    thread: [root],
+    hasOtherReplies: false,
+  })
+  queryClient.setQueryData(postThreadOtherQueryKey, {thread: [root]})
+  jest.mocked(updatePostShadow).mockClear()
+  const reply = item({...post(replyUri, 0), author})
+  createCacheMutator({
+    queryClient,
+    postThreadQueryKey,
+    postThreadOtherQueryKey,
+    params: {view: 'tree', below: 4},
+  }).insertReplies(uri, [reply])
+  expect(parent.replyCount).toBe(2)
+  expect(reply.depth).toBe(1)
+  expect(updatePostShadow).toHaveBeenCalledTimes(2)
+  for (const key of [postThreadQueryKey, postThreadOtherQueryKey]) {
+    const cached = queryClient.getQueryData<{
+      thread: app.bsky.unspecced.getPostThreadV2.ThreadItem[]
+    }>(key)
+    expect(cached?.thread[0]).toBe(root)
+    expect(cached?.thread[1]).toBe(reply)
+  }
+  queryClient.clear()
 })

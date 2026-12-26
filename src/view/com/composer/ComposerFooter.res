@@ -54,7 +54,9 @@ type toastOptions = {@as("type") kind: [#warning]}
 
 module Camera = {
   type props = {disabled: bool, onAdd: array<T.image> => unit}
-  @module("./photos/OpenCameraBtn") external make: React.component<props> = "OpenCameraBtn"
+
+  @module("#/view/com/composer/photos/OpenCameraBtn")
+  external make: React.component<props> = "OpenCameraBtn"
 }
 
 module GifButton = {
@@ -230,7 +232,7 @@ let \"ComposerFooter" = (
               <PollButton
                 onPress={() => {
                   dispatch(T.PollAdd({}))
-                  if !PollState.hasVisibleText(post.richtext->RichText.text) {
+                  if !PollState.hasVisibleText(post.richtext->SdkRichText.text) {
                     switch textInputRef.current {
                     | Nullable.Value(input) => input.focus()
                     | _ => ()
