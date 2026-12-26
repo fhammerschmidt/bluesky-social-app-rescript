@@ -206,18 +206,6 @@ let controlledDialog =
     , (control, onClose, nativeOptions, inner))
   }
 
-// Preserve the original JSX own-property and evaluation order through the typed form boundary.
-@obj
-external controlledFormProps: (
-  ~replySettingsDisabled: bool,
-  ~isSaving: bool,
-  ~onSave: unit => unit,
-  ~postgate: PostgatePolicy.record,
-  ~onChangePostgate: PostgatePolicy.record => unit,
-  ~threadgateAllowUISettings: array<ThreadgateTypes.setting>,
-  ~onChangeThreadgateAllowUISettings: array<ThreadgateTypes.setting> => unit,
-) => PostInteractionForm.props = ""
-
 let controlledInner =
   @directive("'use no memo'") (props: props) => {
     let state = PostInteractionController.useController(props)
@@ -243,18 +231,15 @@ let controlledInner =
       | #ready =>
         <>
           <Header />
-          {React.jsx(
-            PostInteractionForm.make,
-            controlledFormProps(
-              ~replySettingsDisabled=!state.isThreadgateOwnedByViewer,
-              ~isSaving=state.isSaving,
-              ~onSave=saveCallback(state.onSave),
-              ~postgate=state.postgateValue,
-              ~onChangePostgate=state.setEditedPostgate,
-              ~threadgateAllowUISettings=state.allowUIValue,
-              ~onChangeThreadgateAllowUISettings=state.setEditedAllowUISettings,
-            ),
-          )}
+          <PostInteractionForm
+            replySettingsDisabled={!state.isThreadgateOwnedByViewer}
+            isSaving=state.isSaving
+            onSave={saveCallback(state.onSave)}
+            postgate=state.postgateValue
+            onChangePostgate=state.setEditedPostgate
+            threadgateAllowUISettings=state.allowUIValue
+            onChangeThreadgateAllowUISettings=state.setEditedAllowUISettings
+          />
         </>
       }}
       <Close />
