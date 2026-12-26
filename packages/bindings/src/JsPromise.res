@@ -87,3 +87,6 @@ type causeOptions = {cause: reason}
 
 // A native catch which either recovers with a value or rethrows the raw reason.
 @send external catchValue: (promise<'a>, reason => 'a) => promise<'a> = "catch"
+
+// Call the raw rejected value's own toString with its native receiver.
+@send external rawToString: reason => string = "toString"
