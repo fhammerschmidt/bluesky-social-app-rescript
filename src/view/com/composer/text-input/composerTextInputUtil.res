@@ -1,4 +1,4 @@
-type linkFacetMatch = {rt: RichText.t, facet: RichText.facet}
+type linkFacetMatch = {rt: SdkRichText.t, facet: SdkRichText.facet}
 
 // Existing URL/domain heuristic. Preserve the original expression and policy.
 // https://stackoverflow.com/questions/8667070/javascript-regular-expression-to-validate-url
@@ -10,7 +10,7 @@ let isValidUrlAndDomain = value =>
   )
 
 let textAfterUri = value =>
-  value.rt->RichText.unicodeText->RichText.sliceFrom(value.facet.index.byteEnd)
+  value.rt->SdkRichText.unicodeText->SdkRichText.sliceFrom(value.facet.index.byteEnd)
 
 let shouldSuggest = (suggestLinkImmediately, uri, nextMatch, prevDetectedUris, pastSuggestedUris) =>
   if !isValidUrlAndDomain(uri) || pastSuggestedUris->Set.has(uri) {

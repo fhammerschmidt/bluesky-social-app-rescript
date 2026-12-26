@@ -46,3 +46,27 @@ let \"AltTextReminder": React.component<altTextProps>
 let \"ErrorBanner": React.component<errorProps>
 let \"ToolbarWrapper": React.component<toolbarProps>
 let \"VideoUploadToolbar": React.component<videoProps>
+
+module Button: {
+  type props = {
+    label: string,
+    variant?: [#ghost],
+    color: [#primary | #secondary],
+    shape?: [#default | #round],
+    size: [#tiny | #small],
+    style?: NativeStyle.t,
+    hoverStyle?: NativeStyle.t,
+    onPress: unit => unit,
+    disabled?: bool,
+    accessibilityHint?: string,
+    testID?: string,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module ButtonText: {
+  type props = {style: NativeStyle.t, maxFontSizeMultiplier: float, children: React.element}
+  @module("#/components/Button") external make: React.component<props> = "ButtonText"
+}
