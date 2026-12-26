@@ -123,17 +123,17 @@ module Fallback = {
 
 type props = {
   @as("type") kind?: kind,
-  shape: Nullable.t<shape>,
+  shape?: shape,
   size: float,
-  avatar: Nullable.t<string>,
-  moderation: Nullable.t<ProfileModeration.ui>,
+  avatar?: Null.t<string>,
+  moderation?: Null.t<ProfileModeration.ui>,
   usePlainRNImage?: bool,
-  onLoad: option<unit => unit>,
-  style: Style.t,
-  live: Nullable.t<bool>,
-  hideLiveBadge: Nullable.t<bool>,
-  noBorder: Nullable.t<bool>,
-  extraAviStyle: Nullable.t<dict<unknown>>,
+  onLoad?: unit => unit,
+  style?: Style.t,
+  live?: bool,
+  hideLiveBadge?: bool,
+  noBorder?: bool,
+  extraAviStyle?: dict<unknown>,
 }
 
 let blurAmount = AvatarReadOnlyUi.isWeb ? 5. : 100.
@@ -165,19 +165,27 @@ let isBlurred = moderation =>
 let \"UserAvatar" = (
   {
     ?kind,
-    shape,
+    ?shape,
     size,
-    avatar,
-    moderation,
+    ?avatar,
+    ?moderation,
     ?usePlainRNImage,
-    onLoad,
-    style,
-    live,
-    hideLiveBadge,
-    noBorder,
-    extraAviStyle,
+    ?onLoad,
+    ?style,
+    ?live,
+    ?hideLiveBadge,
+    ?noBorder,
+    ?extraAviStyle,
   }: props,
 ) => {
+  let shape = shape->Nullable.fromOption
+  let avatar = avatar->Option.mapOr(Nullable.undefined, Null.asNullable)
+  let moderation = moderation->Option.mapOr(Nullable.undefined, Null.asNullable)
+  let style = style->Option.getOr(Style.Undefined)
+  let live = live->Nullable.fromOption
+  let hideLiveBadge = hideLiveBadge->Nullable.fromOption
+  let noBorder = noBorder->Nullable.fromOption
+  let extraAviStyle = extraAviStyle->Nullable.fromOption
   let kind = kind->Option.getOr(#user)
   let usePlainRNImage = usePlainRNImage->Option.getOr(false)
   let t = RescriptUi.useTheme()

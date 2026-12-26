@@ -108,12 +108,4 @@ external editPending: ReactQuery.variableMutationResult<
   UseEditPostMutation.result,
 > => bool = "isPending"
 
-@obj
-external avatarProps: (
-  ~avatar: Nullable.t<string>,
-  ~size: float,
-  ~\"type": AvatarReadOnly.kind,
-  ~style: NativeStyle.t,
-) => AvatarReadOnly.props = ""
-
 @obj external embedProps: (~embed: Lex.viewEmbed) => PostEmbed.embedProps = ""
