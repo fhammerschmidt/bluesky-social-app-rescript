@@ -72,19 +72,16 @@ let threadgateAllowUISettingToAllowRecordValue = settings =>
     let allow = []
     if !JsValue.isTruthy(JsArray.findRaw(settings, setting => kind(setting) === "nobody")) {
       for setting of Array.asIterable(settings) {
-        // Preserve the existing raw discriminant reads at this JS boundary.
-        if kind(setting) === "mention" {
+        switch setting {
+        | Mention(_) =>
           allow->Array.push(newRule(~$type="app.bsky.feed.threadgate#mentionRule"))->ignore
-        } else if kind(setting) === "following" {
+        | Following(_) =>
           allow->Array.push(newRule(~$type="app.bsky.feed.threadgate#followingRule"))->ignore
-        } else if kind(setting) === "followers" {
+        | Followers(_) =>
           allow->Array.push(newRule(~$type="app.bsky.feed.threadgate#followerRule"))->ignore
-        } else if kind(setting) === "list" {
-          allow
-          ->Array.push(
-            newListRule(~$type="app.bsky.feed.threadgate#listRule", ~list=listUri(setting)),
-          )
-          ->ignore
+        | List({list}) =>
+          allow->Array.push(newListRule(~$type="app.bsky.feed.threadgate#listRule", ~list))->ignore
+        | _ => ()
         }
       }
     }
