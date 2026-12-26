@@ -244,3 +244,7 @@ module DictUpdate = {
 @module("react") external useLazyFloatState: (unit => float) => (float, float => unit) = "useState"
 
 @module("react") external useEmptyFloatState: unit => (option<float>, float => unit) = "useState"
+
+// Original JS useState(undefined) may later receive a raw nullish width.
+@module("react")
+external useNullableFloatState: Nullable.t<float> => (Nullable.t<float>, float => unit) = "useState"
