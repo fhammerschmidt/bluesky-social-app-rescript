@@ -14,14 +14,14 @@ import {
   DEVICE_SIGNALS_SUPPORTED,
   FALLBACK_REGION_CONFIG,
   MIN_ACCESS_AGE,
-} from '#/ageAssurance/const'
-import {useAgeAssuranceServerDataContext} from '#/ageAssurance/data'
+} from '#/ageAssurance/ageAssuranceConstants'
 import {
   AgeAssuranceAccess,
   type AgeAssuranceFlags,
   type AgeAssuranceMetadata,
   type AgeAssuranceState,
-} from '#/ageAssurance/types'
+} from '#/ageAssurance/ageAssuranceTypes'
+import {useAgeAssuranceServerDataContext} from '#/ageAssurance/data'
 import {type Geolocation, useGeolocation} from '#/geolocation'
 import {USRegionNameToRegionCode} from '#/geolocation/util'
 import {app} from '#/lexicons'

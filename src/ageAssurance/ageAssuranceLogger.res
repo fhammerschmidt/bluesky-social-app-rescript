@@ -1,0 +1,6 @@
+type t
+@module("#/logger") @scope(("Logger", "Context")) external context: string = "AgeAssurance"
+@module("#/logger") @scope("Logger") external create: string => t = "create"
+let logger = create(context)
+@send external error: (t, string) => unknown = "error"
+@send external warn: (t, string) => unknown = "warn"

@@ -17,13 +17,13 @@ import {
 import {fetchActorDeclarationRecord} from '#/state/queries/messages/actorDeclaration'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {getPublicAppviewClient} from '#/state/session/clients'
-import {DEVICE_SIGNALS_SUPPORTED} from '#/ageAssurance/const'
-import * as debug from '#/ageAssurance/debug'
-import {logger} from '#/ageAssurance/logger'
+import {DEVICE_SIGNALS_SUPPORTED} from '#/ageAssurance/ageAssuranceConstants'
+import {logger} from '#/ageAssurance/ageAssuranceLogger'
 import {
   type AgeAssuranceDeviceSignals,
   type AgeAssuranceMetadata,
-} from '#/ageAssurance/types'
+} from '#/ageAssurance/ageAssuranceTypes'
+import * as debug from '#/ageAssurance/debug'
 import {
   createRegionKey,
   getAgeAssuranceRegionConfigForGeolocation,

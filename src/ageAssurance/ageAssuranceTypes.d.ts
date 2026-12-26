@@ -1,8 +1,6 @@
 import type * as AgeRange from 'expo-age-range'
 import {type computeAgeAssuranceRegionAccess} from '@bsky/sdk/utils'
 
-import {logger} from '#/ageAssurance/logger'
-
 /**
  * Native on-device age signals, keyed by the region (a `country[-region]`
  * string, see `createRegionKey`) they were captured in. We keep one entry per
@@ -19,14 +17,14 @@ export type AgeAssuranceDeviceSignals = {
   [regionKey: string]: AgeRange.AgeRangeResponse
 }
 
-export enum AgeAssuranceAccess {
+export declare enum AgeAssuranceAccess {
   Unknown = 'unknown',
   None = 'none',
   Safe = 'safe',
   Full = 'full',
 }
 
-export enum AgeAssuranceStatus {
+export declare enum AgeAssuranceStatus {
   Unknown = 'unknown',
   Pending = 'pending',
   Assured = 'assured',
@@ -60,34 +58,5 @@ export type AgeAssuranceFlags = {
   hasSharedDeviceSignals: boolean
 }
 
-export function parseStatusFromString(raw: string) {
-  switch (raw) {
-    case 'unknown':
-      return AgeAssuranceStatus.Unknown
-    case 'pending':
-      return AgeAssuranceStatus.Pending
-    case 'assured':
-      return AgeAssuranceStatus.Assured
-    case 'blocked':
-      return AgeAssuranceStatus.Blocked
-    default:
-      logger.error(`parseStatusFromString: unknown status value: ${raw}`)
-      return AgeAssuranceStatus.Unknown
-  }
-}
-
-export function parseAccessFromString(raw: string) {
-  switch (raw) {
-    case 'unknown':
-      return AgeAssuranceAccess.Unknown
-    case 'none':
-      return AgeAssuranceAccess.None
-    case 'safe':
-      return AgeAssuranceAccess.Safe
-    case 'full':
-      return AgeAssuranceAccess.Full
-    default:
-      logger.error(`parseAccessFromString: unknown access value: ${raw}`)
-      return AgeAssuranceAccess.Full
-  }
-}
+export function parseStatusFromString(raw: string): AgeAssuranceStatus
+export function parseAccessFromString(raw: string): AgeAssuranceAccess

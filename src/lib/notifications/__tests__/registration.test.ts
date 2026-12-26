@@ -4,7 +4,7 @@ import {act, renderHook} from '@testing-library/react-native'
 
 import {PUBLIC_APPVIEW_DID} from '#/lib/constants'
 import {useNotificationsRegistration} from '#/lib/notifications/notifications'
-import {AgeAssuranceAccess} from '#/ageAssurance/types'
+import {AgeAssuranceAccess} from '#/ageAssurance/ageAssuranceTypes'
 import {app} from '#/lexicons'
 
 type MockClient = {call: jest.Mock<(...args: unknown[]) => Promise<unknown>>}

@@ -1,15 +1,6 @@
-type status = [#unknown | #pending | #assured | #blocked]
-type access = [#unknown | #none | #safe | #full]
-
-type state = {
-  status: status,
-  access: access,
-  error?: [#config | #"account-data"],
-  lastInitiatedAt?: string,
-}
-
-type statusValues = {@as("Assured") assured: status}
-type accessValues = {@as("Full") full: access}
+type state = AgeAssuranceTypes.state
+type statusValues = AgeAssuranceTypes.statusValues
+type accessValues = AgeAssuranceTypes.accessValues
 
 type context = {
   state: state,

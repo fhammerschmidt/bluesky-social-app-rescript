@@ -1,9 +1,12 @@
 import {useCallback} from 'react'
 import {computeAgeAssuranceRegionAccess} from '@bsky/sdk/utils'
 
+import {logger} from '#/ageAssurance/ageAssuranceLogger'
+import {
+  AgeAssuranceAccess,
+  parseAccessFromString,
+} from '#/ageAssurance/ageAssuranceTypes'
 import {useAgeAssuranceServerDataContext} from '#/ageAssurance/data'
-import {logger} from '#/ageAssurance/logger'
-import {AgeAssuranceAccess, parseAccessFromString} from '#/ageAssurance/types'
 import {getAgeAssuranceRegionConfigWithFallback} from '#/ageAssurance/util'
 import {type Geolocation} from '#/geolocation'
 
