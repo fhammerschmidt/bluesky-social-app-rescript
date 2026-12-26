@@ -205,6 +205,15 @@ export function* generate<Value>(
   return undefined
 }
 
+/** Delegate rather than loop: yield* forwards next, return and throw arguments. */
+export function* flatMapDelegateGenerator<Input, Value>(
+  source: () => Iterable<Input>,
+  mapper: (input: Input) => Iterable<Value>,
+): Generator<Value, undefined, unknown> {
+  for (const input of source()) yield* mapper(input)
+  return undefined
+}
+
 export function* flatMapGenerator<Input, Output>(
   source: () => Iterable<Input>,
   mapper: (input: Input) => Iterable<Output>,

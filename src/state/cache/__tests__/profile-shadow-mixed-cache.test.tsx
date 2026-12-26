@@ -5,7 +5,7 @@ import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 // Only unrelated delegates are stubbed. Actor-search and both list-member
-// family walkers read the actual TanStack Query cache below.
+// family walkers and grouped notifications read the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
   '#/state/queries/activity-subscriptions',
@@ -18,7 +18,6 @@ for (const path of [
   '#/state/queries/messages/list-convo-members',
   '#/state/queries/my-blocked-accounts',
   '#/state/queries/my-muted-accounts',
-  '#/state/queries/notifications/grouped',
   '#/state/queries/post-feed',
   '#/state/queries/post-liked-by',
   '#/state/queries/post-quotes',
@@ -38,11 +37,16 @@ for (const path of [
   '#/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery',
 ])
   jest.doMock(path, () => empty)
+// Cache traversal doesn't mount query hooks or initialize unrelated native UI.
+jest.mock(
+  '#/state/queries/notifications/grouped/GroupedNotificationHooks',
+  () => ({}),
+)
 jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
 const shadow =
   require('#/state/cache/profileShadow') as typeof ProfileShadowModule
 
-test('real mixed actor-search and both list cache families receive one batched shadow update by raw object identity', () => {
+test('real mixed actor-search, lists, and grouped notification cache families receive one batched shadow update by raw object identity', () => {
   const client = new QueryClient()
   const did = 'did:plc:abcdefghijklmnopqrstuvwx'
   const following = 'at://did:plc:me/app.bsky.graph.follow/follow'
@@ -70,6 +74,38 @@ test('real mixed actor-search and both list cache families receive one batched s
     ],
     pageParams: [undefined],
   })
+  const groupedKey = ['grouped-notifications', {feed: 'all'}, {}]
+  const groupActorsKey = ['group-actors', {notificationId: 'n'}, {}]
+  client.setQueryData(groupedKey, {
+    pages: [
+      {
+        notifications: [
+          {
+            type: 'follow',
+            id: 'n',
+            isRead: false,
+            indexedAt: '2026-10-08T12:00:00.000Z',
+            count: 2,
+            actorDids: [did],
+            actors: [profile('notification.test')],
+          },
+        ],
+      },
+    ],
+    pageParams: [undefined],
+  })
+  client.setQueryData(groupActorsKey, {
+    pages: [{dids: [did], profiles: [profile('show-more.test')]}],
+    pageParams: [[did]],
+  })
+  const notificationProfile = client.getQueryData<{
+    pages: Array<{
+      notifications: Array<{actors: app.bsky.actor.defs.ProfileView[]}>
+    }>
+  }>(groupedKey)!.pages[0].notifications[0].actors[0]
+  const loadedProfile = client.getQueryData<{
+    pages: Array<{profiles: app.bsky.actor.defs.ProfileView[]}>
+  }>(groupActorsKey)!.pages[0].profiles[0]
   const listProfile = client.getQueryData<{
     pages: Array<{list: {creator: app.bsky.actor.defs.ProfileView}}>
   }>(listKey)!.pages[0].list.creator
@@ -81,7 +117,15 @@ test('real mixed actor-search and both list cache families receive one batched s
     pages: Array<{actors: app.bsky.actor.defs.ProfileView[]}>
   }>(actorKey)!.pages[0].actors
   const copy = {...actorProfile}
-  expect(new Set([listProfile, allProfile, actorProfile]).size).toBe(3)
+  expect(
+    new Set([
+      listProfile,
+      allProfile,
+      actorProfile,
+      notificationProfile,
+      loadedProfile,
+    ]).size,
+  ).toBe(5)
   const broad = jest.fn()
   const unlisten = shadow.listenProfileShadowUpdate(broad)
   let renders = 0
@@ -91,6 +135,8 @@ test('real mixed actor-search and both list cache families receive one batched s
       list: shadow.useProfileShadow(listProfile),
       all: shadow.useProfileShadow(allProfile),
       actor: shadow.useProfileShadow(actorProfile),
+      notification: shadow.useProfileShadow(notificationProfile),
+      loaded: shadow.useProfileShadow(loadedProfile),
       copy: shadow.useProfileShadow(copy),
       unrelated: shadow.useProfileShadow(unrelated),
       apply: shadow.useApplyProfileShadow(),
@@ -103,9 +149,15 @@ test('real mixed actor-search and both list cache families receive one batched s
   expect(renders - before).toBe(1)
   expect(hook.result.current.apply).not.toBe(initialApply)
   expect(broad.mock.calls).toEqual([[{did, shadow: {followingUri: following}}]])
-  for (const key of ['list', 'all', 'actor'] as const)
+  for (const key of ['list', 'all', 'actor', 'notification', 'loaded'] as const)
     expect(hook.result.current[key].viewer?.following).toBe(following)
-  for (const raw of [listProfile, allProfile, actorProfile])
+  for (const raw of [
+    listProfile,
+    allProfile,
+    actorProfile,
+    notificationProfile,
+    loadedProfile,
+  ])
     expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
   expect(hook.result.current.copy.viewer?.following).toBeUndefined()
   expect(hook.result.current.unrelated.viewer?.following).toBeUndefined()

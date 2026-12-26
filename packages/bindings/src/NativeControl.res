@@ -120,6 +120,12 @@ external createOptionalPreparation: (
 external generate: (unit => Iterable.t<'a>) => IterableIterator.t<'a, unit, unit> = "generate"
 
 @module("./NativeControlNative")
+external flatMapDelegateGenerator: (
+  unit => Iterable.t<'a>,
+  'a => Iterable.t<'b>,
+) => Iterable.t<'b> = "flatMapDelegateGenerator"
+
+@module("./NativeControlNative")
 external flatMapGenerator: (unit => Iterable.t<'a>, 'a => Iterable.t<'b>) => Iterable.t<'b> =
   "flatMapGenerator"
 

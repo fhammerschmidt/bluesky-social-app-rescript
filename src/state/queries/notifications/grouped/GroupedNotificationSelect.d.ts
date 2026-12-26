@@ -1,6 +1,6 @@
 import {type InfiniteData} from '@tanstack/react-query'
 
-import {type LoadedGroupedNotificationsPage} from './index'
+import {type LoadedGroupedNotificationsPage} from '../grouped'
 import {type NotificationModerationArgs} from './moderate'
 
 export type SelectArgs = NotificationModerationArgs & {

@@ -4,8 +4,8 @@ import {
 } from '@tanstack/react-query'
 
 import {type app} from '#/lexicons'
+import {type LoadedGroupedNotificationsPage} from '../grouped'
 import {type GroupActorsPage} from './groupActors'
-import {type LoadedGroupedNotificationsPage} from './index'
 import {type ActorGroup, type GroupedNotificationsFeed} from './types'
 
 export function useGroupActorsQuery(input: {
