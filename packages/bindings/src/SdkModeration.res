@@ -21,7 +21,7 @@ type prefs = {mutedWords: array<mutedWord>, hiddenPosts: Nullable.t<array<string
 type muteWordParams = {
   mutedWords: array<mutedWord>,
   text: string,
-  facets: Nullable.t<array<RichText.facet>>,
+  facets: Nullable.t<array<SdkRichText.facet>>,
   outlineTags: Nullable.t<array<string>>,
   languages: Nullable.t<array<string>>,
   actor: option<Profile.view>,
