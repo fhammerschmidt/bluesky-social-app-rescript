@@ -13,7 +13,7 @@ type saveArgs = {
   list: option<RescriptAtproto.Graph.listView>,
   activePurpose: string,
   displayName: string,
-  descriptionRt: RichText.t,
+  descriptionRt: SdkRichText.t,
   newListAvatar: SelectDialogImage.image,
   appviewClient: RescriptAtproto.Client.t,
   createListMutation: createMutation,

@@ -39,7 +39,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => null,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (_client: unknown, did: string, value: unknown) =>
     mockEvents.push(['shadow', did, value]),
 }))
