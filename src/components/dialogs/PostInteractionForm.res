@@ -256,16 +256,9 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   let anyoneStyle = React.useMemo0(() => Style.Array([RescriptUi.flex1]))
   let anyone = React.useMemo1(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.styledProps(
-          ~name="everyone",
-          ~\"type"=#checkbox,
-          ~label=anyoneLabel,
-          ~style=anyoneStyle,
-          ~children=anyoneChild,
-        ),
-      ),
+      <ToggleItem
+        name="everyone" kind=#checkbox label=anyoneLabel style=anyoneStyle children=anyoneChild
+      />,
     [anyoneLabel],
   )
   let nobodyLabel = React.useMemo1(
@@ -275,16 +268,9 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   let nobodyStyle = React.useMemo0(() => Style.Array([RescriptUi.flex1]))
   let nobody = React.useMemo1(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.styledProps(
-          ~name="nobody",
-          ~\"type"=#checkbox,
-          ~label=nobodyLabel,
-          ~style=nobodyStyle,
-          ~children=nobodyChild,
-        ),
-      ),
+      <ToggleItem
+        name="nobody" kind=#checkbox label=nobodyLabel style=nobodyStyle children=nobodyChild
+      />,
     [nobodyLabel],
   )
   let radios = React.useMemo2(() =>
@@ -319,16 +305,13 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   )
   let followers = React.useMemo1(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.hitSlopProps(
-          ~name="followers",
-          ~\"type"=#checkbox,
-          ~label=followersLabel,
-          ~hitSlop=NativeEvents.Pixels(0.0),
-          ~children=followersChild,
-        ),
-      ),
+      <ToggleItem
+        name="followers"
+        kind=#checkbox
+        label=followersLabel
+        hitSlop=NativeEvents.Pixels(0.0)
+        children=followersChild
+      />,
     [followersLabel],
   )
   let followingLabel = React.useMemo1(
@@ -337,16 +320,13 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   )
   let following = React.useMemo1(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.hitSlopProps(
-          ~name="following",
-          ~\"type"=#checkbox,
-          ~label=followingLabel,
-          ~hitSlop=NativeEvents.Pixels(0.0),
-          ~children=followingChild,
-        ),
-      ),
+      <ToggleItem
+        name="following"
+        kind=#checkbox
+        label=followingLabel
+        hitSlop=NativeEvents.Pixels(0.0)
+        children=followingChild
+      />,
     [followingLabel],
   )
   let mentionLabel = React.useMemo1(
@@ -355,16 +335,13 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   )
   let mention = React.useMemo1(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.hitSlopProps(
-          ~name="mention",
-          ~\"type"=#checkbox,
-          ~label=mentionLabel,
-          ~hitSlop=NativeEvents.Pixels(0.0),
-          ~children=mentionChild,
-        ),
-      ),
+      <ToggleItem
+        name="mention"
+        kind=#checkbox
+        label=mentionLabel
+        hitSlop=NativeEvents.Pixels(0.0)
+        children=mentionChild
+      />,
     [mentionLabel],
   )
   let listChoices = ReactState.useMemo8(
@@ -434,17 +411,14 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   )
   let quotes = React.useMemo3(
     () =>
-      React.jsx(
-        ToggleItem.make,
-        ToggleItem.valueProps(
-          ~name="quoteposts",
-          ~\"type"=#checkbox,
-          ~label=quotesLabel,
-          ~value=quotesEnabled,
-          ~onChange=onChangeQuotesEnabled,
-          ~children=quoteChild,
-        ),
-      ),
+      <ToggleItem
+        name="quoteposts"
+        kind=#checkbox
+        label=quotesLabel
+        value=quotesEnabled
+        onChange=onChangeQuotesEnabled
+        children=quoteChild
+      />,
     (onChangeQuotesEnabled, quotesEnabled, quotesLabel),
   )
   let persistChoice = React.useMemo5(() =>
@@ -460,17 +434,17 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
         {if JsValue.isTruthy(isDirty) {
           React.jsxs(
             ToggleItem.make,
-            ToggleItem.valueProps(
-              ~name="persist",
-              ~\"type"=#checkbox,
-              ~label=translate(Lingui.msgTag`Save these options for next time`),
-              ~value=persist,
-              ~onChange=_ =>
+            {
+              name: "persist",
+              kind: #checkbox,
+              label: translate(Lingui.msgTag`Save these options for next time`),
+              value: persist,
+              onChange: _ =>
                 switch onChangePersist {
                 | Nullable.Value(callback) => callback(!persist)
                 | _ => JsValue.toUnknown(Nullable.undefined)
                 },
-              ~children=RenderChild.node(
+              children: RenderChild.node(
                 React.array([
                   React.jsx(ToggleChoice.\"Checkbox", {}),
                   React.jsx(
@@ -486,7 +460,7 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
                   ),
                 ]),
               ),
-            ),
+            },
           )
         } else {
           <RescriptUi.Text

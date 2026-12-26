@@ -1,6 +1,6 @@
 import {useMemo} from 'react'
 
-import {useNux, useSaveNux} from '#/state/queries/nuxs'
+import {useNux, useSaveNux} from '#/state/queries/nuxs/nuxQueries'
 import {ACTIVE_UPDATE_ID} from '#/components/PolicyUpdateOverlay/config'
 import {logger} from '#/components/PolicyUpdateOverlay/logger'
 import {IS_DEV} from '#/env'

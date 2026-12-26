@@ -3,7 +3,7 @@ import {View} from 'react-native'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs'
+import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs/nuxQueries'
 import {atoms as a, select, useTheme} from '#/alf'
 import {useAgeAssuranceCopy} from '#/components/ageAssurance/useAgeAssuranceCopy'
 import {Button} from '#/components/Button'

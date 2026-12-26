@@ -113,7 +113,7 @@ jest.mock('#/Navigation', () => ({
 jest.mock('#/components/dialogs/nuxs/NuxDialogs', () => ({
   useNuxDialogContext: () => mockContext,
 }))
-jest.mock('#/state/queries/nuxs', () => ({
+jest.mock('#/state/queries/nuxs/nuxQueries', () => ({
   Nux: {InviteFriendsAnnouncement: 'InviteFriendsAnnouncement'},
 }))
 jest.mock('#/alf', () => ({

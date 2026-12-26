@@ -822,3 +822,15 @@ external useSyncOptionalSuccessMutation: syncOptionalSuccessMutationOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+type retryVariableOptions<'variables, 'result> = {
+  mutationKey?: array<string>,
+  retry: int,
+  mutationFn: 'variables => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useRetryVariableMutation: retryVariableOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

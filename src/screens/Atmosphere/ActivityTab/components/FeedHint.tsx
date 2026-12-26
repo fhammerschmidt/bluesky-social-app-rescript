@@ -1,7 +1,7 @@
 import {View} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs'
+import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs/nuxQueries'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {Sparkle_Stroke2_Corner0_Rounded_Filled as SparkleIcon} from '#/components/icons/SvgIconSparkle'

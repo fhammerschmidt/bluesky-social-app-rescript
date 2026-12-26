@@ -3,7 +3,7 @@ import {View} from 'react-native'
 import {LinearGradient} from 'expo-linear-gradient'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs'
+import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs/nuxQueries'
 import {useSession} from '#/state/session'
 import {atoms as a, useTheme, utils, web} from '#/alf'
 import {AtmosphereGlowBackground} from '#/components/atmosphere/AtmosphereBackground'

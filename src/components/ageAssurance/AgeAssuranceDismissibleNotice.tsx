@@ -2,7 +2,7 @@ import {View} from 'react-native'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs'
+import {Nux, useNux, useSaveNux} from '#/state/queries/nuxs/nuxQueries'
 import {atoms as a, type ViewStyleProp} from '#/alf'
 import {AgeAssuranceAdmonition} from '#/components/ageAssurance/AgeAssuranceAdmonition'
 import {AgeAssuranceConfigUnavailableError} from '#/components/ageAssurance/AgeAssuranceErrors'

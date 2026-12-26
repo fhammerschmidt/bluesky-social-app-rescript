@@ -5,7 +5,9 @@ import {
   syncCompletedState,
 } from '#/components/PolicyUpdateOverlay/usePolicyUpdateState'
 
-jest.mock('../../../state/queries/nuxs')
+jest.mock('../../../state/queries/nuxs/nuxQueries', () =>
+  jest.requireActual('../../../state/queries/nuxs/__mocks__/nuxQueries'),
+)
 
 describe('computeCompletedState', () => {
   test(`initial state`, () => {
