@@ -557,3 +557,6 @@ module RefLayoutMarker = {
   type props = {ref: React.ref<Nullable.t<node>>, onLayout: unit => unit}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+type topRect = {top: float, height: float}
+@send external getBoundingClientRectWithTop: node => topRect = "getBoundingClientRect"

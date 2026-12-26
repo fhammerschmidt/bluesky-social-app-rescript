@@ -14,13 +14,7 @@ external asUnauthenticated: item => ThreadItemPostNoUnauthenticated.item = "%ide
 external asReadMore: item => ThreadItemReadMore.item = "%identity"
 external asReadMoreUp: item => ThreadItemReadMoreUp.item = "%identity"
 
-type state = {view: [#tree | #linear], sort: string, otherItemsVisible: bool}
-type threadgate = {record: Nullable.t<PostPresentationUi.threadgateRecord>}
-type data = {items: array<item>, threadgate: Nullable.t<threadgate>}
-type thread = {state: state, data: data}
-type row = {item: item, index: float}
-
-let threadgateRecord = thread =>
+let threadgateRecord = (thread: PostThreadModel.thread) =>
   switch thread.data.threadgate {
   | Nullable.Value(gate) =>
     let record = gate.record
@@ -48,7 +42,7 @@ external anchorProps: (
 ) => ThreadItemAnchor.props = ""
 
 let renderItem = (
-  {item, index}: row,
+  {item, index}: PostThreadModel.row,
   thread,
   optimisticOnPostReply,
   onReplyToAnchor,
@@ -75,7 +69,7 @@ let renderItem = (
       // The marker key forces native layout to fire whenever view/sort changes.
       <NativeView.Collapsable collapsable=false>
         <NativeView.RefLayoutMarker
-          key={post.uri ++ (thread.state.view :> string) ++ thread.state.sort}
+          key={post.uri ++ (thread.state.view :> string) ++ (thread.state.sort :> string)}
           ref=anchorRef
           onLayout={() => setDeferParents(false)}
         />
