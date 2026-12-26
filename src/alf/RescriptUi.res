@@ -315,7 +315,7 @@ module Toast = {
   }
 
   module Icon = {
-    type props = {children?: React.element}
+    type props = {icon?: TEMPLATE.icon, children?: React.element}
     @module("#/components/Toast") external make: React.component<props> = "Icon"
   }
 
@@ -328,9 +328,20 @@ module Toast = {
     @module("#/components/Toast") external make: React.component<props> = "Action"
   }
 
+  module PromiseAction = {
+    type props<'result> = {
+      label: string,
+      onPress: unit => promise<'result>,
+      children: React.element,
+    }
+
+    @module("#/components/Toast") external make: React.component<props<'result>> = "Action"
+  }
+
   type options = {@as("type") kind: [#success | #warning | #error]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
   @module("#/components/Toast") external showDefault: React.element => unit = "show"
+  @module("#/components/Toast") external showRaw: (unknown, options) => unit = "show"
 }
 
 @module("#/alf") @scope("atoms") external pointerEventsNone: Style.t = "pointer_events_none"
@@ -537,3 +548,6 @@ module LegacyText = {
 @module("#/alf") @scope("atoms") external text5xl: Style.t = "text_5xl"
 
 @module("#/alf") @scope("atoms") external mlMd: Style.t = "ml_md"
+
+@get external contrast400: palette => string = "contrast_400"
+@get external pink: palette => string = "pink"
