@@ -222,3 +222,35 @@ external useEmptyIntState: unit => (option<int>, option<int> => unit) = "useStat
 
 @module("react")
 external useMemo9: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'result = "useMemo"
+
+@module("react")
+external useLazyNullableBoolState: (unit => Nullable.t<bool>) => (
+  Nullable.t<bool>,
+  Nullable.t<bool> => unit,
+) = "useState"
+
+@module("react")
+external useSizeState: NativeEvents.size => (NativeEvents.size, NativeEvents.size => unit) =
+  "useState"
+
+@module("react")
+external useEffectEveryRender: (unit => unit) => unit = "useEffect"
+
+module DictUpdate = {
+  @unboxed type update<'a> = Set(dict<'a>) | Modify(dict<'a> => dict<'a>)
+  @module("react") external useState: dict<'a> => (dict<'a>, update<'a> => unit) = "useState"
+}
+
+@module("react") external useLazyFloatState: (unit => float) => (float, float => unit) = "useState"
+
+@module("react") external useEmptyFloatState: unit => (option<float>, float => unit) = "useState"
+
+// Original JS useState(undefined) may later receive a raw nullish width.
+@module("react")
+external useNullableFloatState: Nullable.t<float> => (Nullable.t<float>, float => unit) = "useState"
+
+@module("react")
+external useSetUpdaterState: Set.t<'a> => (Set.t<'a>, (Set.t<'a> => Set.t<'a>) => unit) = "useState"
+
+@module("react")
+external useBoolUpdaterState: bool => (bool, (bool => bool) => unit) = "useState"
