@@ -5,3 +5,4 @@ type props = {
 }
 
 let \"LabelsBtn": React.component<props>
+let make: React.component<props>
