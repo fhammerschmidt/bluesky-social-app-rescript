@@ -4,10 +4,13 @@ module Lingui = Bindings.Lingui
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
   !NuxDialogUi.isE2e &&
   NuxUtils.isExistingUserAsOf("2026-12-17T00:00:00.000Z", props.currentProfile.createdAt) &&
-  EditPostUtil.getAccountEditEligibility(
+  switch EditPostUtil.getAccountEditEligibility(
     props.currentProfile.createdAt->Nullable.toOption,
     None,
-  ).eligible
+  ) {
+  | EditPostUtil.Eligible(_) => true
+  | TooNew(_) => false
+  }
 )
 
 let \"EditPostsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps) => {

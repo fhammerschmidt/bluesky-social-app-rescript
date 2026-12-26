@@ -8,7 +8,7 @@ import * as bsky from '#/types/bsky'
 /*
  * Every place a profile lives in the Atmosphere queries' cached data, as
  * mappers. The queries' `select` maps profiles through their profile shadows,
- * and their cache finders (registered in `#/state/cache/profile-shadow`) walk
+ * and their cache finders (registered in `#/state/cache/profileShadow`) walk
  * the same places, so the two can't drift apart.
  */
 
