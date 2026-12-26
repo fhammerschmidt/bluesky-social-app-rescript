@@ -239,7 +239,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
   let {mutateAsync: removeLabelers, isPending: isRemovingLabelers} = UI.useRemoveLabelersMutation()
   let aa = UI.useAgeAssurance()
   let isBirthdateUpdateAllowed = UI.useIsBirthdateUpdateAllowed()
-  let aaCopy = UI.useAgeAssuranceCopy()
+  let aaCopy = UseAgeAssuranceCopy.useAgeAssuranceCopy()
   let subscribedDids = preferences.moderationPrefs.labelers->Array.map(labeler => labeler.did)
   let returnedDids =
     rawLabelers
