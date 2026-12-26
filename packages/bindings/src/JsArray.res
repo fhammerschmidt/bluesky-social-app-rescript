@@ -119,3 +119,6 @@ module IterablePair: {
 }
 
 let readIterablePairSecond = IterablePair.second
+
+@send @variadic
+external spliceInsertSpread: (array<'a>, float, float, array<'a>) => array<'a> = "splice"

@@ -33,3 +33,5 @@ let authorDid = post => author(post).did
 @get external bookmarkCountPresent: t => float = "bookmarkCount"
 
 @get external authorHandle: author => string = "handle"
+
+@set external setReplyCount: (t, float) => unit = "replyCount"
