@@ -52,7 +52,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
     hasSession,
     #thread,
   )
-  let thread = PostThreadModel.usePostThread({anchor: uri})
+  let thread = UsePostThread.usePostThread({anchor: Nullable.make(uri)})
   let {?anchor, hasParents} = React.useMemo1(
     () => ThreadPaging.selectAnchor(Array.asIterable(thread.data.items)),
     [thread.data.items],

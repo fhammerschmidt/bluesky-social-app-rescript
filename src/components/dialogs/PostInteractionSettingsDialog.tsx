@@ -31,7 +31,7 @@ import {
 import {
   PostThreadContextProvider,
   usePostThreadContext,
-} from '#/state/queries/usePostThread'
+} from '#/state/queries/usePostThread/context'
 import {usePdsClient, useSession} from '#/state/session'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
