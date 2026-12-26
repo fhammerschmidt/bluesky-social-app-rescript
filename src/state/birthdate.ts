@@ -6,7 +6,7 @@ import {restrictChatSettings} from '#/state/queries/messages/restrictChatSetting
 import {preferencesQueryKey} from '#/state/queries/preferences'
 import {usePdsClient, useSession} from '#/state/session'
 import {usePatchAgeAssuranceOtherRequiredData} from '#/ageAssurance'
-import {isUnderAge} from '#/ageAssurance/util'
+import {isUnderAge} from '#/ageAssurance/ageAssuranceUtil'
 import {IS_DEV} from '#/env'
 import {account} from '#/storage'
 

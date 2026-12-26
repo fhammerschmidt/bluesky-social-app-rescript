@@ -78,3 +78,14 @@ type statusView = {
 }
 
 @get external profileStatus: Profile.view => Nullable.t<statusView> = "status"
+
+type labelPreference = [#ignore | #warn | #hide]
+type prefsLabeler = {did: string, labels: dict<labelPreference>}
+
+type fullPrefs = {
+  adultContentEnabled: bool,
+  labels: dict<labelPreference>,
+  labelers: array<prefsLabeler>,
+  mutedWords: array<mutedWord>,
+  hiddenPosts: array<string>,
+}

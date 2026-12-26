@@ -14,6 +14,12 @@ import {
   parseStatusFromString,
 } from '#/ageAssurance/ageAssuranceTypes'
 import {
+  computeAgeAssuranceFlags,
+  getAgeAssuranceDataFromDeviceSignals,
+  getAgeAssuranceRegionConfigForGeolocation,
+  getAgeAssuranceRegionConfigWithFallback,
+} from '#/ageAssurance/ageAssuranceUtil'
+import {
   getConfigFromCache,
   getDeviceSignalsFromCacheForRegion,
   getOtherRequiredDataFromCache,
@@ -21,12 +27,6 @@ import {
   type OtherRequiredDataStatus,
   useAgeAssuranceServerDataContext,
 } from '#/ageAssurance/data'
-import {
-  computeAgeAssuranceFlags,
-  getAgeAssuranceDataFromDeviceSignals,
-  getAgeAssuranceRegionConfigForGeolocation,
-  getAgeAssuranceRegionConfigWithFallback,
-} from '#/ageAssurance/util'
 import {type Geolocation, useGeolocation} from '#/geolocation'
 import {type app} from '#/lexicons'
 import {device} from '#/storage'

@@ -42,7 +42,7 @@ import {createQueryKey} from '#/state/queries/util'
 import {useAppviewClient, useChatClient, usePdsClient} from '#/state/session'
 import {applyLabelersToClient, saveLabelers} from '#/state/session/moderation'
 import {useAgeAssurance} from '#/ageAssurance'
-import {makeAgeRestrictedModerationPrefs} from '#/ageAssurance/util'
+import {makeAgeRestrictedModerationPrefs} from '#/ageAssurance/ageAssuranceUtil'
 import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 

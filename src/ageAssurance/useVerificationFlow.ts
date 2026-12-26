@@ -7,12 +7,12 @@ import {type DialogControlProps} from '#/components/Dialog'
 import * as Toast from '#/components/Toast'
 import {useAgeAssurance} from '#/ageAssurance'
 import {logger} from '#/ageAssurance/ageAssuranceLogger'
-import {getDeviceSignals, setDeviceSignalsForRegion} from '#/ageAssurance/data'
-import {unsafeGetAndComputeAgeAssurance} from '#/ageAssurance/state'
 import {
   getAgeAssuranceDataFromDeviceSignals,
   useAgeAssuranceRegionConfig,
-} from '#/ageAssurance/util'
+} from '#/ageAssurance/ageAssuranceUtil'
+import {getDeviceSignals, setDeviceSignalsForRegion} from '#/ageAssurance/data'
+import {unsafeGetAndComputeAgeAssurance} from '#/ageAssurance/state'
 import {useAnalytics} from '#/analytics'
 
 /**
