@@ -20,11 +20,12 @@ Prefer using the latest features available for each of these libraries (exact ve
 
 ## ReScript migration style
 
-- Prefer ordinary typed records, variants, record destructuring and JSX PPX
-  (@react.component or @react.componentWithProps) before raw component or
-  foreign-value forms. Preserve observable JavaScript behavior, including getter
-  order. Justify unavoidable temporary bridges at their boundary and remove them
-  when typed callers and surrounding dependencies make them unnecessary.
+- Prefer both JSX PPX (`@react.component` or `@react.componentWithProps`) and
+  direct record destructuring for app-owned React props. Depart from these idioms
+  only for a demonstrated compiler/React Compiler limitation or genuine foreign
+  ABI semantics; do not retain manual reads just for hypothetical getter order
+  on plain React props. Justify unavoidable temporary bridges at their boundary
+  and remove them when typed callers and dependencies make them unnecessary.
 - Construct app-owned component props with typed records or JSX, not `@obj`
   adapters. Reserve `@obj` for genuine foreign object construction/ABI needs
   when typed literals cannot represent the exact shape; remove transitional
