@@ -1,7 +1,7 @@
 type props = {
   testID: string,
   post: RescriptAtproto.PostView.t,
-  big?: Null.t<bool>,
+  big?: bool,
   record: PostPresentationUi.postRecord,
   richText: SdkRichText.t,
   timestamp: string,

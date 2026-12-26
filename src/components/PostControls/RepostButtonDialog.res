@@ -17,7 +17,6 @@ external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 @send external closeDialog: BadgeUi.dialogControl => unknown = "close"
 @send external closeThen: (BadgeUi.dialogControl, unit => unit) => unit = "close"
 @get external rawCount: props => Nullable.t<float> = "repostCount"
-@get external rawBig: props => Nullable.t<bool> = "big"
 @get external rawQuote: props => unit => unknown = "onQuote"
 @get external dialogRepost: dialogProps => unit => unknown = "onRepost"
 @get external dialogQuote: dialogProps => unit => unknown = "onQuote"
@@ -57,7 +56,7 @@ external buttonProps: (
   ~testID: string,
   ~active: bool,
   ~activeColor: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~onPress: unit => unknown,
   ~onLongPress: unit => unknown,
   ~label: string,
@@ -172,7 +171,7 @@ let \"RepostButtonDialog" = React.component((props: props) => {
   let repostCount = rawCount(props)
   let onRepost = props.onRepost
   let onQuote = rawQuote(props)
-  let big = rawBig(props)
+  let {?big} = props
   let embeddingDisabled = props.embeddingDisabled
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()

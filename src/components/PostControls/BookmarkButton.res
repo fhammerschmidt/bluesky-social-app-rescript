@@ -6,7 +6,7 @@ type entryPoint = [#BookmarkButton | #PostMenu | #ShareMenu]
 
 type props = {
   post: PostView.t,
-  big?: Null.t<bool>,
+  big?: bool,
   logContext: logContext,
   hitSlop?: NativeEvents.insets,
 }
@@ -30,13 +30,10 @@ external bookmarkMetric: (
   metricData,
 ) => unknown = "metric"
 
-@get external rawBig: props => Nullable.t<bool> = "big"
-@get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
-
 @obj
 external buttonProps: (
   ~testID: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~active: bool,
   ~activeColor: string,
   ~label: string,
@@ -131,11 +128,9 @@ let usePostBookmark = (props: bookmarkProps) => {
   {isBookmarked, toggleBookmark}
 }
 
-let \"BookmarkButton" = React.component((props: props) => {
-  let post = props.post
-  let big = rawBig(props)
-  let logContext = props.logContext
-  let hitSlop = rawHitSlop(props)
+@react.componentWithProps
+let make = ({post, ?big, logContext, ?hitSlop}: props) => {
+  let hitSlop = hitSlop->Nullable.fromOption
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let requireAuth = SessionAuth.useRequireAuth()
@@ -168,7 +163,7 @@ let \"BookmarkButton" = React.component((props: props) => {
       ),
     ),
   )
-})
+}
 
-let \"BookmarkButton" = React.memo(\"BookmarkButton")
-let make = \"BookmarkButton"
+let make = React.memo(make)
+let \"BookmarkButton" = make

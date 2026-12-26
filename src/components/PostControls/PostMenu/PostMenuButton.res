@@ -1,7 +1,7 @@
 type props = {
   testID: string,
   post: RescriptAtproto.PostView.t,
-  big?: Null.t<bool>,
+  big?: bool,
   record: PostPresentationUi.postRecord,
   richText: SdkRichText.t,
   timestamp: string,
@@ -12,8 +12,6 @@ type props = {
   forceGoogleTranslate: bool,
   includeControls?: bool,
 }
-
-@get external rawBig: props => Nullable.t<bool> = "big"
 
 @get
 external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord> =
@@ -28,7 +26,7 @@ external rawOnShowLess: props => Nullable.t<FeedFeedbackQueue.interaction => uni
 let \"PostMenuButton" = React.component((props: props) => {
   let testID = props.testID
   let post = props.post
-  let big = rawBig(props)
+  let {?big} = props
   let record = props.record
   let richText = props.richText
   let timestamp = props.timestamp

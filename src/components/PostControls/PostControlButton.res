@@ -50,13 +50,9 @@ type textProps = {testID?: string, style?: Style.t, children?: React.element}
 type context = {big?: bool, active?: bool, color?: Style.t}
 
 @obj
-external contextValue: (
-  ~big: Nullable.t<bool>,
-  ~active: Nullable.t<bool>,
-  ~color: Style.t,
-) => context = ""
+external contextValue: (~big: option<bool>, ~active: Nullable.t<bool>, ~color: Style.t) => context =
+  ""
 
-@get external rawBig: context => Nullable.t<bool> = "big"
 @get external rawActive: context => Nullable.t<bool> = "active"
 @get external contextColor: context => Style.t = "color"
 let context = React.createContext(({}: context))
@@ -72,7 +68,6 @@ external rawOnPress: props => Nullable.t<NativeEvents.gestureResponderEvent => u
 external rawOnLongPress: props => Nullable.t<NativeEvents.gestureResponderEvent => unknown> =
   "onLongPress"
 
-@get external propBig: props => Nullable.t<bool> = "big"
 @get external propActive: props => Nullable.t<bool> = "active"
 @get external activeColor: props => Nullable.t<string> = "activeColor"
 @get external rawHitSlop: dict<unknown> => Nullable.t<NativeEvents.insets> = "hitSlop"
@@ -92,7 +87,7 @@ let \"PostControlButton" = React.component((props: props) => {
   let onPress = rawOnPress(props)
   let onLongPress = rawOnLongPress(props)
   let children = props.children
-  let big = propBig(props)
+  let {?big} = props
   let active = propActive(props)
   let activeColor = activeColor(props)
   let rest = JsObject.omitBabelRest(
@@ -185,14 +180,14 @@ let \"PostControlButtonIcon" = React.component((props: iconProps) => {
   let style = iconStyle(props)
   let rest = JsObject.omitBabelRest(props, ["icon", "style"])
   let ctx = React.useContext(context)
-  let big = rawBig(ctx)
+  let {?big} = ctx
   let color = contextColor(ctx)
   React.jsx(
     icon,
     JsObject.assignTwo(
       dict{"style": JsValue.toUnknown(Style.Array([color, RescriptUi.pointerEventsNone, style]))},
       rest,
-      dict{"width": JsValue.toUnknown(JsValue.isTruthy(big) ? 22 : 18)},
+      dict{"width": JsValue.toUnknown(big->Option.getOr(false) ? 22 : 18)},
     ),
   )
 })
@@ -201,7 +196,7 @@ let \"PostControlButtonText" = React.component((props: textProps) => {
   let style = textStyle(props)
   let rest = JsObject.omitBabelRest(props, ["style"])
   let ctx = React.useContext(context)
-  let big = rawBig(ctx)
+  let {?big} = ctx
   let active = rawActive(ctx)
   let color = contextColor(ctx)
   let activeStyle = JsValue.isTruthy(active)
@@ -214,7 +209,7 @@ let \"PostControlButtonText" = React.component((props: textProps) => {
         "style": JsValue.toUnknown([
           JsValue.toUnknown(color),
           JsValue.toUnknown(userSelectNone),
-          JsValue.toUnknown(JsValue.isTruthy(big) ? RescriptUi.textMd : RescriptUi.textSm),
+          JsValue.toUnknown(big->Option.getOr(false) ? RescriptUi.textMd : RescriptUi.textSm),
           activeStyle,
           JsValue.toUnknown(
             dict{

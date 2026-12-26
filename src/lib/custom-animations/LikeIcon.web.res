@@ -27,15 +27,14 @@ let circle2Keyframe: array<BrowserAnimation.keyframe> = [
   {opacity: 0.0, transform: "scale(1.5)"},
 ]
 
-type props = {isLiked: bool, big?: Null.t<bool>, hasBeenToggled: bool}
-@get external rawBig: props => Nullable.t<bool> = "big"
+type props = {isLiked: bool, big?: bool, hasBeenToggled: bool}
 
 let \"AnimatedLikeIcon" = React.component((props: props) => {
   let isLiked = props.isLiked
-  let big = rawBig(props)
+  let {?big} = props
   let hasBeenToggled = props.hasBeenToggled
   let theme = RescriptUi.useTheme()
-  let size = JsValue.isTruthy(big) ? 22.0 : 18.0
+  let size = big->Option.getOr(false) ? 22.0 : 18.0
   let shouldAnimate = !Reanimated.useReducedMotion() && hasBeenToggled
   let prevIsLiked = React.useRef(isLiked)
   let likeIconRef = React.useRef(Nullable.null)
