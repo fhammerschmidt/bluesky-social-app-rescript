@@ -242,6 +242,15 @@ type storedQueryOptions<'key, 'result> = {
   queryFn: unit => promise<'result>,
 }
 
+@obj
+external storedOptions: (
+  ~queryKey: 'key,
+  ~queryFn: unit => promise<'result>,
+  ~staleTime: float,
+  ~gcTime: float,
+  ~enabled: bool,
+) => storedQueryOptions<'key, 'result> = ""
+
 @module("@tanstack/react-query")
 external useStoredQuery: storedQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
 

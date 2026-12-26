@@ -69,5 +69,9 @@ module BabelHead = {
   @module("@babel/runtime/helpers/slicedToArray")
   external fromPair: (('a, 'b), @as(json`1`) _) => t<'a> = "default"
 
+  @module("@babel/runtime/helpers/slicedToArray")
+  external fromArray: (array<'a>, @as(json`1`) _) => t<'a> = "default"
+
   @get_index external read: (t<'a>, @as(json`0`) _) => 'a = ""
+  @get_index external readNullable: (t<'a>, @as(json`0`) _) => Nullable.t<'a> = ""
 }

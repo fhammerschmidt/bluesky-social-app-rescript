@@ -129,3 +129,9 @@ external createAwaitResultGuard: (
   unit => 'output,
   JsPromise.reason => 'output,
 ) => 'input => promise<'output> = "createAwaitResultGuard"
+
+@module("./NativeControlNative")
+external awaitWithMappedError: (
+  unit => promise<'result>,
+  JsPromise.reason => unknown,
+) => promise<'result> = "awaitWithMappedError"

@@ -226,3 +226,16 @@ export function createAwaitResultGuard<Input, Value, Result>(
     }
   }
 }
+
+/** Preserve native await timing and raw error identity before mapping a rejection. */
+export async function awaitWithMappedError<Result>(
+  run: () => Promise<Result>,
+  mapError: (reason: unknown) => unknown,
+): Promise<Result> {
+  try {
+    return await run()
+  } catch (reason) {
+    // oxlint-disable-next-line typescript/only-throw-error -- mapped raw JavaScript rejection
+    throw mapError(reason)
+  }
+}
