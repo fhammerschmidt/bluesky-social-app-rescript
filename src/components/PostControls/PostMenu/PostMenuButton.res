@@ -1,12 +1,12 @@
 type props = {
   testID: string,
   post: RescriptAtproto.PostView.t,
-  big?: bool,
+  big?: Null.t<bool>,
   record: PostPresentationUi.postRecord,
   richText: SdkRichText.t,
   timestamp: string,
-  threadgateRecord?: PostPresentationUi.threadgateRecord,
-  onShowLess?: FeedFeedbackQueue.interaction => unit,
+  threadgateRecord?: Null.t<PostPresentationUi.threadgateRecord>,
+  onShowLess?: Null.t<FeedFeedbackQueue.interaction => unit>,
   hitSlop?: NativeEvents.insets,
   logContext: BookmarkButton.logContext,
   forceGoogleTranslate: bool,
@@ -24,21 +24,6 @@ external rawOnShowLess: props => Nullable.t<FeedFeedbackQueue.interaction => uni
 
 @get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
 @get external rawIncludeControls: props => Nullable.t<bool> = "includeControls"
-
-@obj
-external rawProps: (
-  ~testID: string,
-  ~post: RescriptAtproto.PostView.t,
-  ~big: Nullable.t<bool>,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~timestamp: string,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-  ~hitSlop: NativeEvents.insets,
-  ~logContext: BookmarkButton.logContext,
-  ~forceGoogleTranslate: bool,
-) => props = ""
 
 let \"PostMenuButton" = React.component((props: props) => {
   let testID = props.testID
@@ -95,21 +80,18 @@ let \"PostMenuButton" = React.component((props: props) => {
     <PostMenuAnchor.Root control=lazyMenuControl>
       {trigger}
       {if hasBeenOpen {
-        React.jsx(
-          PostMenuItems.make,
-          {
-            testID,
-            post,
-            record,
-            richText,
-            timestamp,
-            threadgateRecord,
-            onShowLess,
-            logContext,
-            forceGoogleTranslate,
-            includeControls,
-          },
-        )
+        <PostMenuItems
+          testID
+          post
+          record
+          richText
+          timestamp
+          threadgateRecord
+          onShowLess
+          logContext
+          forceGoogleTranslate
+          includeControls
+        />
       } else {
         ReactElements.falseNode
       }}

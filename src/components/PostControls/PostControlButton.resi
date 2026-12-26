@@ -42,7 +42,7 @@ type iconProps = {
   height?: float,
 }
 
-type textProps = {style?: NativeStyle.t, children?: React.element, testID?: string}
+type textProps = {testID?: string, style?: NativeStyle.t, children?: React.element}
 
 let \"DEFAULT_HITSLOP": NativeEvents.hitSlop
 let \"PostControlButton": React.component<props>

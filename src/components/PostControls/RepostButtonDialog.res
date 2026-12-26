@@ -64,9 +64,6 @@ external buttonProps: (
   ~children: RenderChild.t<PostControlButton.buttonContext>,
 ) => PostControlButton.props = ""
 
-@obj
-external countProps: (~testID: string, ~children: React.element) => PostControlButton.textProps = ""
-
 let repostIcon = SvgIconRepost.\"Repost_Stroke2_Corner3_Rounded"
 let quoteIcon = SvgIconQuote.\"CloseQuote_Stroke2_Corner1_Rounded"
 
@@ -224,7 +221,7 @@ let \"RepostButtonDialog" = React.component((props: props) => {
       | Nullable.Value(count) if count > 0.0 =>
         React.jsx(
           PostControlButton.\"PostControlButtonText",
-          countProps(~testID="repostCount", ~children=React.string(format(count))),
+          {testID: "repostCount", children: React.string(format(count))},
         )
       | _ => ReactElements.falseNode
       },
