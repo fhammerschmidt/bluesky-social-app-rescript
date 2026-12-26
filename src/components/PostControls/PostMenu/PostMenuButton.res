@@ -25,21 +25,6 @@ external rawOnShowLess: props => Nullable.t<FeedFeedbackQueue.interaction => uni
 @get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
 @get external rawIncludeControls: props => Nullable.t<bool> = "includeControls"
 
-type itemsProps = {
-  testID: string,
-  post: RescriptAtproto.PostView.t,
-  record: PostPresentationUi.postRecord,
-  richText: SdkRichText.t,
-  timestamp: string,
-  threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-  logContext: BookmarkButton.logContext,
-  forceGoogleTranslate: bool,
-  includeControls: Nullable.t<bool>,
-}
-
-@module("./PostMenuItems") external items: React.component<itemsProps> = "PostMenuItems"
-
 @obj
 external rawProps: (
   ~testID: string,
@@ -111,7 +96,7 @@ let \"PostMenuButton" = React.component((props: props) => {
       {trigger}
       {if hasBeenOpen {
         React.jsx(
-          items,
+          PostMenuItems.make,
           {
             testID,
             post,

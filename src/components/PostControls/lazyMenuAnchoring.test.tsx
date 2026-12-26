@@ -85,7 +85,11 @@ jest.mock('#/components/PostControls/PostControlButton', () => {
 
 jest.mock('#/components/PostControls/PostMenu/PostMenuItems', () => {
   const {View} = require('react-native')
-  return {PostMenuItems: () => <View testID="lazy-post-menu-items" />}
+  const PostMenuItems = () => {
+    'use no memo'
+    return <View testID="lazy-post-menu-items" />
+  }
+  return {PostMenuItems, make: PostMenuItems}
 })
 jest.mock('#/components/PostControls/ShareMenu/ShareMenuItems', () => {
   const {View} = require('react-native')
