@@ -1,4 +1,3 @@
-import {type Client} from '@atproto/lex'
 import {AtUri} from '@atproto/syntax'
 import {
   type InfiniteData,
@@ -16,11 +15,15 @@ import {
   type GroupActorsPage,
   selectLoadedActors,
 } from '#/state/queries/notifications/grouped/groupActors'
-import {selectNotifications} from '#/state/queries/notifications/grouped/GroupedNotificationSelect'
 import {
-  getNewestAt,
-  hydratePage,
-} from '#/state/queries/notifications/grouped/hydrate'
+  createGroupActorsQueryKey,
+  createGroupedNotificationsQueryKey,
+  groupActorsQueryKeyRoot,
+  groupedNotificationsQueryKeyRoot,
+  loadGroupedNotificationsPage,
+  pageSize as PAGE_SIZE,
+} from '#/state/queries/notifications/grouped/GroupedNotificationQueries'
+import {selectNotifications} from '#/state/queries/notifications/grouped/GroupedNotificationSelect'
 import {
   type ActorGroup,
   type GroupedNotificationsFeed,
@@ -28,7 +31,6 @@ import {
   type NotificationView,
 } from '#/state/queries/notifications/grouped/types'
 import {
-  createQueryKey,
   didOrHandleUriMatches,
   embedViewRecordToPostView,
   getEmbeddedPost,
@@ -51,13 +53,13 @@ export type {
 type ProfileView = app.bsky.actor.defs.ProfileViewBasic
 type PostView = app.bsky.feed.defs.PostView
 
-const PAGE_SIZE = 30
-
-const groupedNotificationsQueryKeyRoot = 'grouped-notifications'
-
-export const createGroupedNotificationsQueryKey = (args: {
-  feed: GroupedNotificationsFeed
-}) => createQueryKey(groupedNotificationsQueryKeyRoot, args)
+export {
+  createGroupActorsQueryKey,
+  createGroupedNotificationsQueryKey,
+  getGroupedNotificationsTop,
+  peekGroupedNotifications,
+  refreshGroupedNotifications,
+} from './GroupedNotificationQueries'
 
 /**
  * A page as the query caches it.
@@ -70,43 +72,6 @@ export type LoadedGroupedNotificationsPage = GroupedNotificationsPage & {
 }
 
 /**
- * Drops all but the first page of a feed and refetches it, so a refresh is a
- * single request. Resolves once the refetch settles, successfully or not.
- *
- * A feed that's loaded but not on screen is refetched too, e.g. a tab that
- * web keeps hidden, but one that was never opened is left alone.
- */
-export async function refreshGroupedNotifications(
-  queryClient: QueryClient,
-  feed: GroupedNotificationsFeed,
-) {
-  const queryKey = createGroupedNotificationsQueryKey({feed})
-  queryClient.setQueryData<
-    InfiniteData<LoadedGroupedNotificationsPage, string | undefined>
-  >(queryKey, data =>
-    data
-      ? {
-          pageParams: data.pageParams.slice(0, 1),
-          pages: data.pages.slice(0, 1),
-        }
-      : data,
-  )
-  await queryClient.invalidateQueries({queryKey, refetchType: 'all'})
-}
-
-/**
- * The first page of a feed as loaded, read straight from the cache.
- */
-export function getGroupedNotificationsTop(
-  queryClient: QueryClient,
-  feed: GroupedNotificationsFeed,
-): LoadedGroupedNotificationsPage | undefined {
-  return queryClient.getQueryData<
-    InfiniteData<LoadedGroupedNotificationsPage, string | undefined>
-  >(createGroupedNotificationsQueryKey({feed}))?.pages[0]
-}
-
-/**
  * How far a feed has got on the server, from a peek. See
  * `peekGroupedNotifications`.
  */
@@ -114,23 +79,6 @@ export type GroupedNotificationsPeek = Pick<
   LoadedGroupedNotificationsPage,
   'requestedAt' | 'newestAt'
 >
-
-/**
- * Asks the server for just the newest group in a feed, to tell whether the
- * feed has anything newer than it's loaded without loading it. Read or not,
- * since the unread check only counts what hasn't been seen.
- */
-export async function peekGroupedNotifications(
-  client: Client,
-  feed: GroupedNotificationsFeed,
-): Promise<GroupedNotificationsPeek> {
-  const requestedAt = Date.now()
-  const res = await client.call(app.bsky.notification.getGroupedNotifications, {
-    feed,
-    limit: 1,
-  })
-  return {requestedAt, newestAt: getNewestAt(res.groups)}
-}
 
 /**
  * Pages of `app.bsky.notification.getGroupedNotifications`, hydrated against
@@ -169,17 +117,8 @@ export function useGroupedNotificationsQuery({
     enabled: enabled && !!moderationOpts,
     staleTime: STALE.INFINITY,
     queryKey: createGroupedNotificationsQueryKey({feed}),
-    async queryFn({pageParam}): Promise<LoadedGroupedNotificationsPage> {
-      const requestedAt = Date.now()
-      const res = await client.call(
-        app.bsky.notification.getGroupedNotifications,
-        {
-          feed,
-          limit: PAGE_SIZE,
-          cursor: pageParam,
-        },
-      )
-      return {...hydratePage(res, {viewerDid}), requestedAt}
+    queryFn(input) {
+      return loadGroupedNotificationsPage(client, feed, viewerDid, input)
     },
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (_lastPage, pages) => getNextCursor(pages),
@@ -201,11 +140,6 @@ export function useGroupedNotificationsQuery({
 
   return query
 }
-
-const groupActorsQueryKeyRoot = 'group-actors'
-
-export const createGroupActorsQueryKey = (args: {notificationId: string}) =>
-  createQueryKey(groupActorsQueryKeyRoot, args)
 
 /**
  * The actors in a grouped notification beyond the profiles it resolved,

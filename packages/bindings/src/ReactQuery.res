@@ -311,7 +311,7 @@ external updateQueryData: (
   Nullable.t<'result> => Nullable.t<'result>,
 ) => Nullable.t<'result> = "setQueryData"
 
-type refetchTypeOptions<'key> = {queryKey: 'key, refetchType: [#none | #active]}
+type refetchTypeOptions<'key> = {queryKey: 'key, refetchType: [#none | #active | #all]}
 
 @send
 external invalidateWithRefetchType: (client, refetchTypeOptions<'key>) => promise<unit> =
