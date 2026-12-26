@@ -69,5 +69,26 @@ external construct: (constructor<'input, 'result>, array<'input>) => 'result = "
 
 // Native Object.assign, including target receiver/property semantics. Keep
 // the source arguments separate for callers whose existing JS uses assign.
+@val @scope("Object") external assignOne: ('target, 'source) => 'target = "assign"
 @val @scope("Object") external assignTwo: ('target, 'first, 'second) => 'target = "assign"
 @val @scope("Object") external assignThree: ('target, 'first, 'second, 'third) => 'target = "assign"
+
+// The app's production Babel destructuring transform uses this exact runtime
+// helper; retained here for boundaries forwarding open JavaScript props.
+@module("@babel/runtime/helpers/objectWithoutProperties")
+external omitBabelRest: ('a, array<string>) => dict<unknown> = "default"
+
+// Native spread lowering when an already typed source is copied and overridden.
+@val @scope("Object")
+external copyWithOverrides: (@as(json`{}`) _, 'source, 'override) => 'source = "assign"
+
+@val @scope("Object") external copy: (@as(json`{}`) _, 'source) => 'source = "assign"
+
+@val @scope("Object") external values: dict<'a> => array<'a> = "values"
+@val @scope("JSON") external stringifyPretty: ('a, @as(json`null`) _, int) => string = "stringify"
+
+type typedDataDescriptor<'a> = {value: 'a, enumerable: bool, configurable: bool, writable: bool}
+
+@val @scope("Object")
+external defineTypedProperty: (dict<'a>, string, typedDataDescriptor<'a>) => dict<'a> =
+  "defineProperty"
