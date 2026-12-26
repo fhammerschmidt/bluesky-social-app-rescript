@@ -24,7 +24,7 @@ import {
   moderationOptsOverrideContext,
   useModerationOpts,
 } from '#/state/preferences/moderation-opts'
-import {threadPost} from '#/state/queries/usePostThread/views'
+import {threadPost} from '#/state/queries/usePostThread/ThreadQueryViews'
 import {useSession} from '#/state/session'
 import {PagerHeaderProvider} from '#/view/com/pager/PagerHeaderContext'
 import {PostFeedItem} from '#/view/com/posts/PostFeedItem'
