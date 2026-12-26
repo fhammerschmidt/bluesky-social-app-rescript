@@ -2,7 +2,7 @@ import {type PropsWithChildren} from 'react'
 import {Text as MockText} from 'react-native'
 import {fireEvent, render} from '@testing-library/react-native'
 
-import {Group, Item} from './index'
+import {Group, Item, useItemContext} from './index'
 
 const mockToggle = jest.fn()
 jest.mock('#/lib/haptics', () => ({useHaptics: () => ({toggle: mockToggle})}))
@@ -48,4 +48,39 @@ it('shares radio selection and checkbox limits with existing items', () => {
   fireEvent.press(view.getByRole('checkbox', {name: 'A'}))
   expect(onChange).toHaveBeenLastCalledWith([])
   expect(mockToggle.mock.calls).toEqual([[true], [false]])
+})
+
+it('provides the same item state to render children and context consumers', () => {
+  const Consumer = () => {
+    const {name, selected, disabled} = useItemContext()
+    return <MockText>{[name, selected, disabled].join(':')}</MockText>
+  }
+  const child = ({
+    name,
+    selected,
+    disabled,
+  }: ReturnType<typeof useItemContext>) => (
+    <>
+      <MockText>{[name, selected, disabled].join('-')}</MockText>
+      <Consumer />
+    </>
+  )
+  const view = render(
+    <Group values={['a']} label="Group" disabled onChange={jest.fn()}>
+      <Item name="a" label="A">
+        {child}
+      </Item>
+    </Group>,
+  )
+  expect(view.getByText('a-true-true')).toBeTruthy()
+  expect(view.getByText('a:true:true')).toBeTruthy()
+  view.rerender(
+    <Group values={[]} label="Group" onChange={jest.fn()}>
+      <Item name="a" label="A">
+        {child}
+      </Item>
+    </Group>,
+  )
+  expect(view.getByText('a-false-false')).toBeTruthy()
+  expect(view.getByText('a:false:false')).toBeTruthy()
 })
