@@ -159,7 +159,11 @@ let getThreadPostUI = (metadata: metadata): postUi => {
   }
 }
 
-type restrictedInput = {depth: float, prevItemDepth: Nullable.t<float>}
+type restrictedInput = {
+  depth: float,
+  prevItemDepth: Nullable.t<float>,
+  nextItemDepth: Nullable.t<float>,
+}
 
 @get external restrictedDepth: restrictedInput => float = "depth"
 @get external restrictedPrevDepth: restrictedInput => Nullable.t<float> = "prevItemDepth"

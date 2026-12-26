@@ -20,5 +20,11 @@ let storeTraversalMetadata: (
 ) => unit
 
 let getThreadPostUI: ThreadQueryModel.metadata => ThreadQueryModel.postUi
-type restrictedInput = {depth: float, prevItemDepth: Nullable.t<float>}
+
+type restrictedInput = {
+  depth: float,
+  prevItemDepth: Nullable.t<float>,
+  nextItemDepth: Nullable.t<float>,
+}
+
 let getThreadPostNoUnauthenticatedUI: restrictedInput => ThreadQueryModel.restrictedUi
