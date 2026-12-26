@@ -155,7 +155,7 @@ let useKeyboardVerticalOffset = () => {
 }
 
 let isEmptyPost = (post: T.post) =>
-  post.richtext->RichText.text->String.trim->String.length == 0 &&
+  post.richtext->SdkRichText.text->String.trim->String.length == 0 &&
   !V.isTruthy(post.embed.media) &&
   !V.isTruthy(post.embed.link) &&
   !V.isTruthy(post.embed.quote) &&

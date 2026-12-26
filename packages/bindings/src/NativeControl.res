@@ -113,3 +113,51 @@ external createOptionalPreparation: (
   JsPromise.reason => unit,
   'input => preparedResult<'next, 'result>,
 ) => 'input => promise<'result> = "createOptionalPreparation"
+
+// Native generator control (including return/throw and IteratorClose) is not
+// represented by the structural ReScript iterator helper.
+@module("./NativeControlNative")
+external generate: (unit => Iterable.t<'a>) => IterableIterator.t<'a, unit, unit> = "generate"
+
+@module("./NativeControlNative")
+external flatMapGenerator: (unit => Iterable.t<'a>, 'a => Iterable.t<'b>) => Iterable.t<'b> =
+  "flatMapGenerator"
+
+@module("./NativeControlNative")
+external createAwaitResultGuard: (
+  'input => promise<'value>,
+  unit => 'output,
+  JsPromise.reason => 'output,
+) => 'input => promise<'output> = "createAwaitResultGuard"
+
+@module("./NativeControlNative")
+external awaitWithMappedError: (
+  unit => promise<'result>,
+  JsPromise.reason => unknown,
+) => promise<'result> = "awaitWithMappedError"
+
+type awaitFinallySelection<'result> = {
+  start: unit => promise<'result>,
+  onSuccess: 'result => unit,
+  onFailure: JsPromise.reason => unit,
+  onFinally: unit => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedAwaitFinallyGuard: (
+  'input => option<awaitFinallySelection<'result>>
+) => 'input => promise<unit> = "createSelectedAwaitFinallyGuard"
+
+// An optional post-try action runs only after a successfully handled native await/catch.
+type awaitSelectionAfter<'result> = {
+  start: unit => promise<'result>,
+  onSuccess: unit => unit,
+  onFailure: JsPromise.reason => unit,
+  after: unit => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedAwaitGuardAfter: (
+  'input => option<awaitSelectionAfter<'result>>,
+  @as(json`true`) _,
+) => 'input => promise<unit> = "createSelectedAwaitGuard"
