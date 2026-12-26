@@ -637,17 +637,6 @@
       "count": 1
     }
   },
-  "src/state/queries/notifications/unread.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    },
-    "typescript/no-misused-promises": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 4
-    }
-  },
   "src/state/queries/nuxs/definitions.ts": {
     "typescript/no-explicit-any": {
       "count": 1

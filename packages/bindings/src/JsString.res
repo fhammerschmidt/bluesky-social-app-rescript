@@ -7,3 +7,6 @@
 
 // A JS number length retains padEnd's native length coercion.
 @send external padEnd: (string, float, string) => string = "padEnd"
+
+// Native parseInt can produce NaN and need not fit a ReScript int.
+@val external parseIntRadix: (string, int) => float = "parseInt"
