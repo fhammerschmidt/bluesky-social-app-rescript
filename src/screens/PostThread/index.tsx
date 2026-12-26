@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {useWindowDimensions, View} from 'react-native'
+import {useWindowDimensions, type View} from 'react-native'
 import Animated, {useAnimatedStyle} from 'react-native-reanimated'
 import {Trans} from '@lingui/react/macro'
 
@@ -33,25 +33,8 @@ import {List, type ListMethods} from '#/view/com/util/List'
 import {HeaderDropdown} from '#/screens/PostThread/components/HeaderDropdown'
 import {ThreadComposePrompt} from '#/screens/PostThread/components/ThreadComposePrompt'
 import {ThreadError} from '#/screens/PostThread/components/ThreadError'
-import {
-  ThreadItemAnchor,
-  ThreadItemAnchorSkeleton,
-} from '#/screens/PostThread/components/ThreadItemAnchor'
-import {ThreadItemAnchorNoUnauthenticated} from '#/screens/PostThread/components/ThreadItemAnchorNoUnauthenticated'
-import {
-  ThreadItemPost,
-  ThreadItemPostSkeleton,
-} from '#/screens/PostThread/components/ThreadItemPost'
-import {ThreadItemPostNoUnauthenticated} from '#/screens/PostThread/components/ThreadItemPostNoUnauthenticated'
-import {ThreadItemPostTombstone} from '#/screens/PostThread/components/ThreadItemPostTombstone'
-import {ThreadItemReadMore} from '#/screens/PostThread/components/ThreadItemReadMore'
-import {ThreadItemReadMoreUp} from '#/screens/PostThread/components/ThreadItemReadMoreUp'
-import {ThreadItemReplyComposerSkeleton} from '#/screens/PostThread/components/ThreadItemReplyComposer'
-import {ThreadItemShowOtherReplies} from '#/screens/PostThread/components/ThreadItemShowOtherReplies'
-import {
-  ThreadItemTreePost,
-  ThreadItemTreePostSkeleton,
-} from '#/screens/PostThread/components/ThreadItemTreePost'
+import * as ThreadPaging from '#/screens/PostThread/ThreadPaging'
+import * as ThreadRows from '#/screens/PostThread/ThreadRows'
 import {atoms as a, native, platform, useBreakpoints, web} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {ListFooter} from '#/components/Lists'
@@ -59,7 +42,6 @@ import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
 import {
   FeedFeedbackProvider,
-  FeedItemProvider,
   useFeedFeedback,
 } from '#/features/feedFeedback/FeedFeedback'
 import {
@@ -97,16 +79,10 @@ export function PostThread({uri}: {uri: string}) {
    * One query to rule them all
    */
   const thread = usePostThread({anchor: uri})
-  const {anchor, hasParents} = useMemo(() => {
-    let hasParents = false
-    for (const item of thread.data.items) {
-      if (item.type === 'threadPost' && item.depth === 0) {
-        return {anchor: item, hasParents}
-      }
-      hasParents = true
-    }
-    return {hasParents}
-  }, [thread.data.items])
+  const {anchor, hasParents} = useMemo(
+    () => ThreadPaging.selectAnchor(thread.data.items),
+    [thread.data.items],
+  )
 
   useSetPostTitle(anchor?.value.post.author)
 
@@ -367,60 +343,18 @@ export function PostThread({uri}: {uri: string}) {
     setMaxChildrenCount(prev => prev + CHILDREN_CHUNK_SIZE)
   }
 
-  const slices = useMemo(() => {
-    const results: ThreadItem[] = []
-
-    if (!thread.data.items.length) return results
-
-    /*
-     * Pagination hack, tracks the # of items below the anchor post.
-     */
-    let childrenCount = 0
-
-    for (let i = 0; i < thread.data.items.length; i++) {
-      const item = thread.data.items[i]
-      /*
-       * Need to check `depth`, since not found or blocked posts are not
-       * `threadPost`s, but still have `depth`.
-       */
-      const hasDepth = 'depth' in item
-
-      /*
-       * Handle anchor post.
-       */
-      if (hasDepth && item.depth === 0) {
-        results.push(item)
-
-        // Recalculate total parents current index.
-        totalParentCount.current = i
-        // Recalculate total children using (length - 1) - current index.
-        totalChildrenCount.current = thread.data.items.length - 1 - i
-
-        /*
-         * Walk up the parents, limiting by `maxParentCount`
-         */
-        if (!deferParents) {
-          const start = i - 1
-          if (start >= 0) {
-            const limit = Math.max(0, start - maxParentCount)
-            for (let pi = start; pi >= limit; pi--) {
-              results.unshift(thread.data.items[pi])
-            }
-          }
-        }
-      } else {
-        // ignore any parent items
-        if (item.type === 'readMoreUp' || (hasDepth && item.depth < 0)) continue
-        // can exit early if we've reached the max children count
-        if (childrenCount > maxChildrenCount) break
-
-        results.push(item)
-        childrenCount++
-      }
-    }
-
-    return results
-  }, [thread, deferParents, maxParentCount, maxChildrenCount])
+  const slices = useMemo(
+    () =>
+      ThreadPaging.sliceItems(
+        thread.data.items,
+        deferParents,
+        maxParentCount,
+        maxChildrenCount,
+        totalParentCount,
+        totalChildrenCount,
+      ),
+    [thread, deferParents, maxParentCount, maxChildrenCount],
+  )
 
   /**
    * Defer rendering reply skeletons so that the anchor post (from cache)
@@ -437,135 +371,27 @@ export function PostThread({uri}: {uri: string}) {
     }
   }, [thread.state.isPlaceholderData, showReplySkeletons])
 
-  const deferredSlices = useMemo(() => {
-    if (showReplySkeletons) return slices
-    return slices.filter(
-      item => !(item.type === 'skeleton' && item.item === 'reply'),
-    )
-  }, [slices, showReplySkeletons])
-
-  const isTombstoneView = useMemo(() => {
-    if (deferredSlices.length > 1) return false
-    return deferredSlices.every(
-      s => s.type === 'threadPostBlocked' || s.type === 'threadPostNotFound',
-    )
-  }, [deferredSlices])
-
+  const deferredSlices = useMemo(
+    () => ThreadPaging.deferReplySkeletons(slices, showReplySkeletons),
+    [slices, showReplySkeletons],
+  )
+  const isTombstoneView = useMemo(
+    () => ThreadPaging.isTombstoneView(deferredSlices),
+    [deferredSlices],
+  )
   const renderItem = useCallback(
-    ({item, index}: {item: ThreadItem; index: number}) => {
-      if (item.type === 'threadPost') {
-        if (item.depth < 0) {
-          return (
-            <ThreadItemPost
-              item={item}
-              threadgateRecord={thread.data.threadgate?.record ?? undefined}
-              overrides={{
-                topBorder: index === 0,
-              }}
-              onPostSuccess={optimisticOnPostReply}
-            />
-          )
-        } else if (item.depth === 0) {
-          return (
-            /*
-             * Keep this view wrapped so that the anchor post is always index 0
-             * in the list and `maintainVisibleContentPosition` can do its
-             * thing.
-             */
-            <View collapsable={false}>
-              <View
-                /*
-                 * IMPORTANT: this is a load-bearing key on all platforms. We
-                 * want to force `onLayout` to fire any time the thread params
-                 * change so that `deferParents` is always reset to `false` once
-                 * the anchor post is rendered.
-                 *
-                 * If we ever add additional thread params to this screen, they
-                 * will need to be added here.
-                 */
-                key={item.uri + thread.state.view + thread.state.sort}
-                ref={anchorRef}
-                onLayout={() => setDeferParents(false)}
-              />
-              <FeedItemProvider value={anchorFeedItem}>
-                <ThreadItemAnchor
-                  item={item}
-                  showViewCount={showViewCount}
-                  threadgateRecord={thread.data.threadgate?.record ?? undefined}
-                  onPostSuccess={optimisticOnPostReply}
-                />
-              </FeedItemProvider>
-            </View>
-          )
-        } else {
-          if (thread.state.view === 'tree') {
-            return (
-              <ThreadItemTreePost
-                item={item}
-                threadgateRecord={thread.data.threadgate?.record ?? undefined}
-                overrides={{
-                  moderation: thread.state.otherItemsVisible && item.depth > 0,
-                }}
-                onPostSuccess={optimisticOnPostReply}
-              />
-            )
-          } else {
-            return (
-              <ThreadItemPost
-                item={item}
-                threadgateRecord={thread.data.threadgate?.record ?? undefined}
-                overrides={{
-                  moderation: thread.state.otherItemsVisible && item.depth > 0,
-                }}
-                onPostSuccess={optimisticOnPostReply}
-              />
-            )
-          }
-        }
-      } else if (item.type === 'threadPostNoUnauthenticated') {
-        if (item.depth < 0) {
-          return <ThreadItemPostNoUnauthenticated item={item} />
-        } else if (item.depth === 0) {
-          return <ThreadItemAnchorNoUnauthenticated />
-        }
-      } else if (item.type === 'readMore') {
-        return (
-          <ThreadItemReadMore
-            item={item}
-            view={thread.state.view === 'tree' ? 'tree' : 'linear'}
-          />
-        )
-      } else if (item.type === 'readMoreUp') {
-        return <ThreadItemReadMoreUp item={item} />
-      } else if (item.type === 'threadPostBlocked') {
-        return <ThreadItemPostTombstone type="blocked" />
-      } else if (item.type === 'threadPostNotFound') {
-        return <ThreadItemPostTombstone type="not-found" />
-      } else if (item.type === 'replyComposer') {
-        return (
-          <View>
-            {gtMobile && (
-              <ThreadComposePrompt onPressCompose={onReplyToAnchor} />
-            )}
-          </View>
-        )
-      } else if (item.type === 'showOtherReplies') {
-        return <ThreadItemShowOtherReplies onPress={item.onPress} />
-      } else if (item.type === 'skeleton') {
-        if (item.item === 'anchor') {
-          return <ThreadItemAnchorSkeleton />
-        } else if (item.item === 'reply') {
-          if (thread.state.view === 'linear') {
-            return <ThreadItemPostSkeleton index={index} />
-          } else {
-            return <ThreadItemTreePostSkeleton index={index} />
-          }
-        } else if (item.item === 'replyComposer') {
-          return <ThreadItemReplyComposerSkeleton />
-        }
-      }
-      return null
-    },
+    (row: {item: ThreadItem; index: number}) =>
+      ThreadRows.renderItem(
+        row,
+        thread,
+        optimisticOnPostReply,
+        onReplyToAnchor,
+        gtMobile,
+        anchorFeedItem,
+        showViewCount,
+        anchorRef,
+        setDeferParents,
+      ),
     [
       thread,
       optimisticOnPostReply,
@@ -608,7 +434,7 @@ export function PostThread({uri}: {uri: string}) {
             ref={listRef}
             data={deferredSlices}
             renderItem={renderItem}
-            keyExtractor={keyExtractor}
+            keyExtractor={ThreadPaging.keyExtractor}
             onContentSizeChange={platform({
               web: onContentSizeChangeWebOnly,
               default: onContentSizeChangeNativeOnly,
@@ -696,8 +522,4 @@ function MobileComposePrompt({onPressReply}: {onPressReply: () => unknown}) {
       <ThreadComposePrompt onPressCompose={onPressReply} />
     </Animated.View>
   )
-}
-
-const keyExtractor = (item: ThreadItem) => {
-  return item.key
 }
