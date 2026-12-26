@@ -84,3 +84,6 @@ type causeOptions = {cause: reason}
 @get external rawName: reason => Nullable.t<string> = "name"
 
 @send external thenEither: (promise<'a>, unit => unit, unit => unit) => promise<unit> = "then"
+
+// A native catch which either recovers with a value or rethrows the raw reason.
+@send external catchValue: (promise<'a>, reason => 'a) => promise<'a> = "catch"
