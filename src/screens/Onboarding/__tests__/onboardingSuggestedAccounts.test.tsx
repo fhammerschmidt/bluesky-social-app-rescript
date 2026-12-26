@@ -98,7 +98,7 @@ jest.mock('#/lib/interests', () => ({
   popularInterests: ['music'],
   useInterestsDisplayNames: () => mockNames,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (client: QueryClient, did: string, data: object) =>
     mockShadow(client, did, data),
 }))
