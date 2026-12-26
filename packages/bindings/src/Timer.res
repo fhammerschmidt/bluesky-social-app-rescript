@@ -16,3 +16,6 @@ type intervalId
 // Timers ignore a callback's return value; preserve native callback identity
 // and raw result without requiring a discarded/rewrapped callback.
 @val external setTimeoutDefaultReturning: (unit => 'a) => timeoutId = "setTimeout"
+
+@val external setTimeoutReturning: (unit => 'a, float) => timeoutId = "setTimeout"
+@val external clearNullableTimeout: Nullable.t<timeoutId> => unit = "clearTimeout"

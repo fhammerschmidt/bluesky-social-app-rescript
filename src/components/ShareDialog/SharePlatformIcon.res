@@ -311,3 +311,7 @@ let \"SharePlatformIcon" = React.component(@directive("'use memo'") (props: plat
 })
 
 let make = \"SharePlatformIcon"
+
+module Brand = {
+  let make = \"BrandIcon"
+}

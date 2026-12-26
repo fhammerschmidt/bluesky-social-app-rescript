@@ -26,7 +26,8 @@ type appTile = {
   label: string,
   accessibilityLabel?: string,
   appearance: appearance,
-  before?: string,
+  before?: ShareCatalogUi.id,
+  stayOpen?: bool,
   onPress: unit => unit,
 }
 

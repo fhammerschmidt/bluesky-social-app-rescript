@@ -8,7 +8,8 @@ type step = [
   | #unknown
 ]
 
-type platformError
+@module("#/components/ShareDialog/OpenSharePlatformError") @instanceOf("OpenSharePlatformError")
+type platformError = private JsError.t
 
 @new @module("./OpenSharePlatformError")
 external makeError: (step, string) => platformError = "OpenSharePlatformError"
@@ -122,3 +123,31 @@ let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => 
     JsExn.throw(makeError(#unsupported, `${(id :> string)} is not supported on this platform`))
   }
 }
+
+module ErrorView = {
+  @@warning("-37")
+
+  @unboxed
+  type reason =
+    | PlatformError(platformError)
+    | Object(dict<unknown>)
+    | String(string)
+    | Number(float)
+    | Boolean(bool)
+    | BigInt(bigint)
+    | Symbol(Symbol.t)
+    | Function(unit => unknown)
+    | @as(null) Null
+    | @as(undefined) Undefined
+
+  external fromRaw: JsPromise.reason => reason = "%identity"
+  @get external step: platformError => step = "step"
+
+  let errorStep = reason =>
+    switch fromRaw(reason) {
+    | PlatformError(error) => step(error)
+    | _ => #unknown
+    }
+}
+
+let errorStep = ErrorView.errorStep

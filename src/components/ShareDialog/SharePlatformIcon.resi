@@ -6,3 +6,7 @@ let \"INSTAGRAM_APPEARANCE": appearance
 let \"BrandIcon": React.component<brandProps>
 let \"SharePlatformIcon": React.component<platformProps>
 let make: React.component<platformProps>
+
+module Brand: {
+  let make: React.component<brandProps>
+}
