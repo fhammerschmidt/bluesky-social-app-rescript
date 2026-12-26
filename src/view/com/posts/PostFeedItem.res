@@ -21,63 +21,6 @@ type props = {
   onShowLess?: FeedFeedbackQueue.interaction => unit,
 }
 
-// All optional properties may be forwarded as native undefined. This typed
-// raw view does not change the supplied props object's identity or shape.
-type rawProps = {
-  post: RescriptAtproto.PostView.t,
-  record: PostPresentationUi.postRecord,
-  postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  reason: Nullable.t<PostFeedReason.reason>,
-  feedContext: Nullable.t<string>,
-  reqId: Nullable.t<string>,
-  moderation: ProfileModeration.decision,
-  parentAuthor: Nullable.t<PostRepliedTo.profile>,
-  showReplyTo: bool,
-  isThreadChild: Nullable.t<bool>,
-  isThreadLastChild: Nullable.t<bool>,
-  isThreadParent: Nullable.t<bool>,
-  hideTopBorder: Nullable.t<bool>,
-  isParentBlocked: Nullable.t<bool>,
-  isParentNotFound: Nullable.t<bool>,
-  rootPost: RescriptAtproto.PostView.t,
-  onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-}
-
-external rawProps: props => rawProps = "%identity"
-
-type innerProps = {
-  post: RescriptAtproto.PostView.t,
-  record: PostPresentationUi.postRecord,
-  postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  reason: Nullable.t<PostFeedReason.reason>,
-  feedContext: Nullable.t<string>,
-  reqId: Nullable.t<string>,
-  richText: SdkRichText.t,
-  parentAuthor: Nullable.t<PostRepliedTo.profile>,
-  showReplyTo: bool,
-  moderation: ProfileModeration.decision,
-  isThreadChild: Nullable.t<bool>,
-  isThreadLastChild: Nullable.t<bool>,
-  isThreadParent: Nullable.t<bool>,
-  hideTopBorder: Nullable.t<bool>,
-  isParentBlocked: Nullable.t<bool>,
-  isParentNotFound: Nullable.t<bool>,
-  rootPost: RescriptAtproto.PostView.t,
-  onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-}
-
-type contentProps = {
-  moderation: ProfileModeration.decision,
-  richText: SdkRichText.t,
-  postEmbed: unknown,
-  postAuthor: ProfileModeration.view,
-  onOpenEmbed: unit => unit,
-  post: PostView.t,
-  postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  additionalPostAlerts: array<UseModerationCauseDescription.cause>,
-  feedDescriptor: Nullable.t<string>,
-}
-
 type styles = {
   outer: Style.t,
   replyLine: Style.t,
@@ -121,17 +64,33 @@ let styles: styles = NativeApi.StyleSheet.create({
   translateLink: Style.Object(dict{"marginBottom": JsValue.toUnknown(6)}),
 })
 
-let \"PostContent" = React.memo(
-  React.component((props: contentProps) => {
-    let post = props.post
-    let postNumbering = props.postNumbering
-    let moderation = props.moderation
-    let richText = props.richText
-    let postEmbed = props.postEmbed
-    let postAuthor = props.postAuthor
-    let onOpenEmbed = props.onOpenEmbed
-    let additionalPostAlerts = props.additionalPostAlerts
-    let feedDescriptor = props.feedDescriptor
+module PostContent = {
+  type props = {
+    moderation: ProfileModeration.decision,
+    richText: SdkRichText.t,
+    postEmbed: unknown,
+    postAuthor: ProfileModeration.view,
+    onOpenEmbed: unit => unit,
+    post: PostView.t,
+    postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
+    additionalPostAlerts: array<UseModerationCauseDescription.cause>,
+    feedDescriptor: Nullable.t<string>,
+  }
+
+  @react.componentWithProps
+  let make = (
+    {
+      post,
+      postNumbering,
+      moderation,
+      richText,
+      postEmbed,
+      postAuthor,
+      onOpenEmbed,
+      additionalPostAlerts,
+      feedDescriptor,
+    }: props,
+  ) => {
     let (limitLines, setLimitLines) = ReactState.useLazyBoolState(() =>
       Helpers.countLines(Nullable.make(SdkRichText.text(richText))) >=
       PostPresentationUi.maxPostLines
@@ -232,29 +191,56 @@ let \"PostContent" = React.memo(
         children,
       },
     )
-  }),
-)
+  }
 
-let \"FeedItemInner" = React.memo(
-  React.component((props: innerProps) => {
-    let post = props.post
-    let record = props.record
-    let postNumbering = props.postNumbering
-    let reason = props.reason
-    let feedContext = props.feedContext
-    let reqId = props.reqId
-    let richText = props.richText
-    let moderation = props.moderation
-    let parentAuthor = props.parentAuthor
-    let showReplyTo = props.showReplyTo
-    let isThreadChild = props.isThreadChild
-    let isThreadLastChild = props.isThreadLastChild
-    let isThreadParent = props.isThreadParent
-    let hideTopBorder = props.hideTopBorder
-    let isParentBlocked = props.isParentBlocked
-    let isParentNotFound = props.isParentNotFound
-    let rootPost = props.rootPost
-    let onShowLess = props.onShowLess
+  let make = React.memo(make)
+}
+
+module FeedItemInner = {
+  type props = {
+    post: RescriptAtproto.PostView.t,
+    record: PostPresentationUi.postRecord,
+    postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
+    reason: Nullable.t<PostFeedReason.reason>,
+    feedContext: Nullable.t<string>,
+    reqId: Nullable.t<string>,
+    richText: SdkRichText.t,
+    parentAuthor: Nullable.t<PostRepliedTo.profile>,
+    showReplyTo: bool,
+    moderation: ProfileModeration.decision,
+    isThreadChild: Nullable.t<bool>,
+    isThreadLastChild: Nullable.t<bool>,
+    isThreadParent: Nullable.t<bool>,
+    hideTopBorder: Nullable.t<bool>,
+    isParentBlocked: Nullable.t<bool>,
+    isParentNotFound: Nullable.t<bool>,
+    rootPost: RescriptAtproto.PostView.t,
+    onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
+  }
+
+  @react.componentWithProps
+  let make = (
+    {
+      post,
+      record,
+      postNumbering,
+      reason,
+      feedContext,
+      reqId,
+      richText,
+      moderation,
+      parentAuthor,
+      showReplyTo,
+      isThreadChild,
+      isThreadLastChild,
+      isThreadParent,
+      hideTopBorder,
+      isParentBlocked,
+      isParentNotFound,
+      rootPost,
+      onShowLess,
+    }: props,
+  ) => {
     let analytics = PostUi.useAnalytics()
     let queryClient = ReactQuery.useQueryClient()
     let openComposer = PostPresentationUi.useOpenComposer().openComposer
@@ -524,20 +510,17 @@ let \"FeedItemInner" = React.memo(
               } else {
                 ReactElements.FalsyChild.make(JsValue.toUnknown(isParentNotFound))
               }}
-          {React.jsx(
-            \"PostContent",
-            {
-              moderation,
-              richText,
-              postEmbed: PostView.embed(post),
-              postAuthor: PostModeration.author(post),
-              onOpenEmbed,
-              post,
-              postNumbering,
-              additionalPostAlerts,
-              feedDescriptor,
-            },
-          )}
+          <PostContent
+            moderation
+            richText
+            postEmbed={PostView.embed(post)}
+            postAuthor={PostModeration.author(post)}
+            onOpenEmbed
+            post
+            postNumbering
+            additionalPostAlerts
+            feedDescriptor
+          />
           <PostControls
             post
             record
@@ -571,31 +554,33 @@ let \"FeedItemInner" = React.memo(
         ),
       },
     )
-  }),
-)
+  }
 
-// Keep the foreign props reads in their original eager order. Record patterns
-// currently emit them in reverse; forward the raw optional values unchanged.
+  let make = React.memo(make)
+}
+
 @react.componentWithProps
-let make = (props: props) => {
-  let props = rawProps(props)
-  let post = props.post
-  let recordProp = props.record
-  let postNumbering = props.postNumbering
-  let reason = props.reason
-  let feedContext = props.feedContext
-  let reqId = props.reqId
-  let moderation = props.moderation
-  let parentAuthor = props.parentAuthor
-  let showReplyTo = props.showReplyTo
-  let isThreadChild = props.isThreadChild
-  let isThreadLastChild = props.isThreadLastChild
-  let isThreadParent = props.isThreadParent
-  let hideTopBorder = props.hideTopBorder
-  let isParentBlocked = props.isParentBlocked
-  let isParentNotFound = props.isParentNotFound
-  let rootPost = props.rootPost
-  let onShowLess = props.onShowLess
+let make = (
+  {
+    post,
+    record: recordProp,
+    ?postNumbering,
+    reason,
+    feedContext,
+    reqId,
+    moderation,
+    parentAuthor,
+    showReplyTo,
+    ?isThreadChild,
+    ?isThreadLastChild,
+    ?isThreadParent,
+    ?hideTopBorder,
+    ?isParentBlocked,
+    ?isParentNotFound,
+    rootPost,
+    ?onShowLess,
+  }: props,
+) => {
   let shadowed = PostShadow.usePostShadow(post)
   let record = switch shadowed {
   | PostShadow.Tombstone(_) => recordProp
@@ -616,29 +601,27 @@ let make = (props: props) => {
       reqId,
       via: FeedFeedback.repostVia(JsValue.toUnknown(reason))->Nullable.fromOption,
     }
-    let child = React.jsx(
-      \"FeedItemInner",
-      {
-        post,
-        record,
-        postNumbering,
-        reason,
-        feedContext,
-        reqId,
-        richText,
-        parentAuthor,
-        showReplyTo,
-        moderation,
-        isThreadChild,
-        isThreadLastChild,
-        isThreadParent,
-        hideTopBorder,
-        isParentBlocked,
-        isParentNotFound,
-        rootPost,
-        onShowLess,
-      },
-    )
+    let child =
+      <FeedItemInner
+        post
+        record
+        postNumbering={Nullable.fromOption(postNumbering)}
+        reason
+        feedContext
+        reqId
+        richText
+        parentAuthor
+        showReplyTo
+        moderation
+        isThreadChild={Nullable.fromOption(isThreadChild)}
+        isThreadLastChild={Nullable.fromOption(isThreadLastChild)}
+        isThreadParent={Nullable.fromOption(isThreadParent)}
+        hideTopBorder={Nullable.fromOption(hideTopBorder)}
+        isParentBlocked={Nullable.fromOption(isParentBlocked)}
+        isParentNotFound={Nullable.fromOption(isParentNotFound)}
+        rootPost
+        onShowLess={Nullable.fromOption(onShowLess)}
+      />
     React.jsxKeyed(
       ReportDialogMetadataContext.\"Provider",
       {
