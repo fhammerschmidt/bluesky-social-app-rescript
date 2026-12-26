@@ -71,7 +71,7 @@ import {
   type Shadow,
   usePostShadow,
 } from '#/state/cache/postShadow'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useFeedInfo} from '#/state/queries/feedQueries'
 import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {

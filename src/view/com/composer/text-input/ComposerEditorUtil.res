@@ -12,15 +12,15 @@ let escapeHTML = value =>
 let richTextToHTML = richtext => {
   let html = ref("")
   // SDK rich-text segments preserve mention DID and the text's Unicode shape.
-  let segments = richtext->RichText.segmentsIterator
+  let segments = richtext->SdkRichText.segmentsIterator
   while true {
     switch segments->Iterator.next {
     | Iterator.Yield({value: segment}) =>
       html :=
         html.contents ++
-        switch segment->RichText.segmentMention {
+        switch segment->SdkRichText.segmentMention {
         | Some(mention) => `<span data-type="mention" data-id="${escapeHTML(mention.did)}"></span>`
-        | _ => escapeHTML(segment->RichText.segmentText)
+        | _ => escapeHTML(segment->SdkRichText.segmentText)
         }
     | Iterator.Return(_) => break
     }

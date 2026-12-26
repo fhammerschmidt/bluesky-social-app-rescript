@@ -7,7 +7,7 @@ type snapshot =
   | @as("post")
   Post({
       text: string,
-      facets: Nullable.t<array<RichText.facet>>,
+      facets: Nullable.t<array<SdkRichText.facet>>,
       tags: Nullable.t<array<string>>,
       langs: Nullable.t<array<string>>,
       createdAt: string,
