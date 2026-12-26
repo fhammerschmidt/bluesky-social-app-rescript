@@ -64,3 +64,8 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 
 @get external profileQueryData: profileQuery => Nullable.t<Profile.view> = "data"
 @get external profileQueryIsLoading: profileQuery => bool = "isLoading"
+
+@send external metricRaw: (analytics, string, dict<unknown>) => unknown = "metric"
+type logger
+@get external logger: analytics => logger = "logger"
+@send external loggerErrorRaw: (logger, string, dict<unknown>) => unknown = "error"

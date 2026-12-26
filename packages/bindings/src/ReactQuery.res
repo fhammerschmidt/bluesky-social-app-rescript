@@ -651,3 +651,9 @@ external callbackMutate: callbackMutationResult<'variables> => ('variables, erro
   "mutate"
 
 @get external callbackMutationPending: callbackMutationResult<'variables> => bool = "isPending"
+
+@get
+external variableMutateRawObserved: variableMutationResult<
+  'variables,
+  'result,
+> => 'variables => unknown = "mutate"

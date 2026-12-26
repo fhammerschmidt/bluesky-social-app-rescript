@@ -26,27 +26,6 @@ type feedMutation = {mutate: feedViewUpdate => unit, variables: Nullable.t<feedV
 external useSetFeedViewPreferencesMutation: unit => feedMutation =
   "useSetFeedViewPreferencesMutation"
 
-type threadView = [#linear | #tree]
-
-type threadPreferences = {
-  sort: string,
-  setSort: string => unit,
-  view: threadView,
-  setView: threadView => unit,
-}
-
-type threadOptions = {save: bool}
-type treeView = {treeViewEnabled: bool}
-
-@module("#/state/queries/preferences/useThreadPreferences")
-external useThreadPreferences: threadOptions => threadPreferences = "useThreadPreferences"
-
-@module("#/state/queries/preferences/useThreadPreferences")
-external normalizeSort: option<string> => string = "normalizeSort"
-
-@module("#/state/queries/preferences/useThreadPreferences")
-external normalizeView: treeView => threadView = "normalizeView"
-
 module Tip = {
   type props = {@as("type") kind: [#tip | #info], style: Style.t, children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
