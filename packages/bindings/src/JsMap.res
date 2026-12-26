@@ -5,3 +5,5 @@
 // Native WeakMap.get returns the raw value or undefined, without Option
 // sentinel inspection on open SDK-owned objects.
 @send external weakGetRaw: (WeakMap.t<'key, 'value>, 'key) => Nullable.t<'value> = "get"
+
+@send external getRaw: (Map.t<'k, 'v>, 'k) => Nullable.t<'v> = "get"
