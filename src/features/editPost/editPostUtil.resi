@@ -1,7 +1,11 @@
 let editWindowMs: float
 let minAccountAgeMs: float
 type indexedPost = {indexedAt: string}
-type eligibility = {eligible: bool, daysLeft?: float}
+
+@tag("eligible")
+type eligibility =
+  | @as(true) Eligible({})
+  | @as(false) TooNew({daysLeft: float})
 
 type postRecord = {
   text: string,
@@ -14,6 +18,7 @@ type postView = {embed: Nullable.t<LexiconBindings.viewEmbed>}
 type editableImage = {alt: string, thumb: string, width: float, height: float}
 type selfLabel = [#sexual | #nudity | #porn | #"graphic-media"]
 let getEditTimeRemaining: (indexedPost, option<float>) => float
+let getEditTimeRemainingForPost: (RescriptAtproto.PostView.t, option<float>) => float
 let formatTimeRemaining: float => string
 let getAccountEditEligibility: (option<string>, option<float>) => eligibility
 let getEditableText: postRecord => string
