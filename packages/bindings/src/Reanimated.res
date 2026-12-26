@@ -653,3 +653,71 @@ module DragHandleView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// A layout animation whose worklet translates a child vertically.
+module TranslateYLayout = {
+  type transform = {translateY: float}
+  type values = {opacity: float, transform: array<transform>}
+  type animation = {animations: values, initialValues: values}
+  type worklet = unit => animation
+}
+
+module TranslateYEnteringView = {
+  type props = {entering: option<TranslateYLayout.worklet>, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module TranslateYExitView = {
+  type props = {
+    entering: option<TranslateYLayout.worklet>,
+    style: NativeStyle.t,
+    @as("aria-disabled") ariaDisabled: bool,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+// Native percentage-keyed keyframe definitions and the actual mutable builder.
+module Keyframe = {
+  type frame = {opacity?: float, transform?: array<scaleTransform>}
+
+  @new @module("react-native-reanimated")
+  external make: dict<frame> => builder = "Keyframe"
+}
+
+module EnteringOnlyChildrenView = {
+  type props = {entering: Nullable.t<builder>, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module EnteringStyleView = {
+  type props = {entering: builder, style: NativeStyle.t}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module EnteringPointerView = {
+  type props = {
+    entering: builder,
+    pointerEvents: [#none],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module LayoutStyle = {
+  type props = {layout: builder, style: NativeStyle.t}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

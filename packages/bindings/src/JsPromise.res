@@ -79,3 +79,18 @@ external thenWithRejection: (promise<'a>, 'a => unit, reason => unit) => promise
 
 type causeOptions = {cause: reason}
 @new external errorWithCause: (string, causeOptions) => JsError.t = "Error"
+
+// A raw rejection's native name getter (including arbitrary thrown values).
+@get external rawName: reason => Nullable.t<string> = "name"
+
+@send external thenEither: (promise<'a>, unit => unit, unit => unit) => promise<unit> = "then"
+
+// A native catch which either recovers with a value or rethrows the raw reason.
+@send external catchValue: (promise<'a>, reason => 'a) => promise<'a> = "catch"
+
+// Call the raw rejected value's own toString with its native receiver.
+@send external rawToString: reason => string = "toString"
+
+// A checked/expected Error boundary which deliberately preserves the native
+// getter's raw behavior (including throws, rather than String coercion).
+@get external errorMessageProperty: reason => string = "message"
