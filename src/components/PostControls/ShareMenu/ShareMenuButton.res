@@ -24,20 +24,6 @@ external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord>
 @get external rawOnShare: props => unit => unknown = "onShare"
 @get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
 
-type itemsProps = {
-  testID: string,
-  post: PostView.t,
-  record: PostPresentationUi.postRecord,
-  richText: SdkRichText.t,
-  timestamp: string,
-  threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  onShare: unit => unknown,
-  logContext: BookmarkButton.logContext,
-}
-
-@module("./ShareMenuItems") external items: React.component<itemsProps> = "ShareMenuItems"
-
 type shareMetricData = {
   uri: string,
   authorDid: string,
@@ -204,18 +190,18 @@ let \"ShareMenuButton" = React.component((props: props) => {
       {trigger}
       {if hasBeenOpen {
         React.jsx(
-          items,
-          {
-            testID,
-            post,
-            record,
-            richText,
-            timestamp,
-            threadgateRecord,
-            postNumbering,
-            onShare,
-            logContext,
-          },
+          ShareMenuItems.make,
+          ShareMenuItems.rawProps(
+            ~testID,
+            ~post,
+            ~record,
+            ~richText,
+            ~timestamp,
+            ~threadgateRecord,
+            ~postNumbering,
+            ~onShare,
+            ~logContext,
+          ),
         )
       } else {
         ReactElements.falseNode
