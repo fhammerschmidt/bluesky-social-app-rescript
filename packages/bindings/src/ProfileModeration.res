@@ -5,6 +5,11 @@ type decision
 type ui
 @get external did: view => string = "did"
 @get external avatar: view => Nullable.t<string> = "avatar"
+
+@module("@bsky/sdk/moderation")
+external moderateNotification: (RescriptAtproto.Notification.t<view>, options) => decision =
+  "moderateNotification"
+
 @module("@bsky/sdk/moderation") external moderate: (view, options) => decision = "moderateProfile"
 @send external ui: (decision, string) => ui = "ui"
 @get external handle: view => string = "handle"

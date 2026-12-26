@@ -24,6 +24,9 @@ let getModerationCauseKey = (cause: Cause.cause) => {
 let isJustAMute = modui =>
   modui->filters->Array.length == 1 && (modui->filters->filterAt(0)).kind == "muted"
 
+@get
+external profileLabels: ProfileModeration.view => Nullable.t<array<UseLabelInfo.label>> = "labels"
+
 let labelIsHideableOffense = (label: Info.label) =>
   ["!hide", "!takedown"]->Array.includes(label.val)
 

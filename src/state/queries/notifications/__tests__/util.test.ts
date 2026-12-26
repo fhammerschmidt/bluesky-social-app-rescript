@@ -1,7 +1,14 @@
+import {type Client} from '@atproto/lex'
+import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {describe, expect, it} from '@jest/globals'
 
+import {
+  fetchUnreadCheckPage,
+  markUnreadCheckSeen,
+  shouldFilterNotif,
+  summarizeUnreadCheck,
+} from '../notificationQueryUtil'
 import {type Notification, type UnreadCheck} from '../types'
-import {markUnreadCheckSeen, summarizeUnreadCheck} from '../util'
 
 function makeNotification({
   reason,
@@ -138,4 +145,71 @@ describe('markUnreadCheckSeen', () => {
   it('leaves no check as none', () => {
     expect(markUnreadCheckSeen(undefined, REQUESTED_AT)).toBeUndefined()
   })
+})
+
+it('filters using actual SDK policy before summarizing the unread page', async () => {
+  const ordinary = makeNotification({
+    reason: 'like',
+    indexedAt: '2026-10-09T11:50:00Z',
+  })
+  const following = makeNotification({
+    reason: 'subscribed-post',
+    indexedAt: '2026-10-09T11:40:00Z',
+    following: true,
+  })
+  const opts: ModerationOpts = {
+    userDid: 'did:plc:viewer',
+    prefs: {
+      adultContentEnabled: false,
+      labels: {},
+      labelers: [],
+      mutedWords: [{value: 'chanterelles', targets: ['content']}],
+      hiddenPosts: [],
+    },
+    labelDefs: {},
+  }
+  const muted = {
+    ...following,
+    record: {
+      $type: 'app.bsky.feed.post',
+      text: 'I found chanterelles',
+      createdAt: following.indexedAt,
+    },
+  }
+  const blocked: Notification = {
+    ...ordinary,
+    author: {
+      ...ordinary.author,
+      viewer: {blocking: 'at://did:plc:viewer/app.bsky.graph.block/1'},
+    },
+  }
+  const imperative: Notification = {
+    ...following,
+    author: {
+      ...following.author,
+      labels: [
+        {
+          src: 'did:plc:labeler',
+          uri: following.uri,
+          val: '!hide',
+          cts: following.indexedAt,
+        },
+      ],
+    },
+  }
+  expect(shouldFilterNotif(ordinary, undefined)).toBe(false)
+  expect(shouldFilterNotif(imperative, undefined)).toBe(true)
+  expect(shouldFilterNotif(blocked, opts)).toBe(true)
+  expect(shouldFilterNotif(muted, opts)).toBe(true)
+  const call = jest.fn((_method: unknown, _params: {limit: number}) =>
+    Promise.resolve({notifications: [ordinary, blocked, muted, imperative]}),
+  )
+  const result = await fetchUnreadCheckPage({
+    client: {call} as unknown as Client,
+    limit: 30,
+    moderationOpts: opts,
+  })
+  expect(result.notifications).toEqual([ordinary])
+  expect(result.notifications[0]).toBe(ordinary)
+  expect(call).toHaveBeenCalledWith(expect.anything(), {limit: 30})
 })
