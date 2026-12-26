@@ -98,3 +98,74 @@ module StringLine = {
   type props = {x1: string, y1: string, x2: string, y2: string, stroke: string, strokeWidth: string}
   @module("react-native-svg") external make: React.component<props> = "Line"
 }
+
+@unboxed type length = Number(float) | Text(string)
+
+module GlyphRoot = {
+  type props = {
+    viewBox: string,
+    width: Nullable.t<length>,
+    height: Nullable.t<length>,
+    style: Nullable.t<NativeStyle.t>,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+module GradientCanvas = {
+  type props = {width: float, height: float, style: NativeStyle.t, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+module Defs = {
+  type props = {children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "Defs"
+}
+
+module LinearGradient = {
+  type props = {
+    id: string,
+    x1: string,
+    y1: string,
+    x2: string,
+    y2: string,
+    gradientUnits?: [#userSpaceOnUse | #objectBoundingBox],
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "LinearGradient"
+}
+
+module Stop = {
+  type props = {offset: length, stopColor: string, stopOpacity?: float}
+  @module("react-native-svg") external make: React.component<props> = "Stop"
+}
+
+module NumericPath = {
+  type props = {
+    d: string,
+    fill: string,
+    stroke?: string,
+    strokeWidth?: float,
+    strokeLinecap?: string,
+    strokeLinejoin?: string,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "Path"
+}
+
+module ColoredCircle = {
+  type props = {cx: float, cy: float, r: float, fill: string}
+  @module("react-native-svg") external make: React.component<props> = "Circle"
+}
+
+module RadialGradient = {
+  type props = {id: string, cx: string, cy: string, r: string, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "RadialGradient"
+}
+
+module Ellipse = {
+  type props = {cx: float, cy: float, rx: float, ry: float, fill: string}
+  @module("react-native-svg") external make: React.component<props> = "Ellipse"
+}
