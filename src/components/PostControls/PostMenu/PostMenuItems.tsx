@@ -8,26 +8,21 @@ import {
 import * as Clipboard from 'expo-clipboard'
 import {AtUri} from '@atproto/syntax'
 import {type RichText as RichTextAPI} from '@bsky/sdk/richtext'
-import {plural} from '@lingui/core/macro'
+import {useLingui as useLinguiRuntime} from '@lingui/react'
 import {useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 
 import {DISCOVER_DEBUG_DIDS} from '#/lib/constants'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {useOpenLink} from '#/lib/hooks/useOpenLink'
-import {getCurrentRoute} from '#/lib/routes/helpers'
 import {makeProfileLink} from '#/lib/routes/links'
-import {
-  type CommonNavigatorParams,
-  type NavigationProp,
-} from '#/lib/routes/types'
+import {type NavigationProp} from '#/lib/routes/types'
 import {richTextToString} from '#/lib/strings/richTextHelpers'
 import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {useTranslate} from '#/lib/translation'
 import {getPostLanguageTags} from '#/locale/helpers'
-import {logger} from '#/logger'
 import {type Shadow} from '#/state/cache/postShadow'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {
   useHiddenPosts,
   useHiddenPostsApi,
@@ -44,12 +39,7 @@ import {
   useProfileBlockMutationQueue,
   useProfileMuteMutationQueue,
 } from '#/state/queries/profile'
-import {
-  InvalidInteractionSettingsError,
-  MAX_HIDDEN_REPLIES,
-  MaxHiddenRepliesError,
-  useToggleReplyVisibilityMutation,
-} from '#/state/queries/threadgate'
+import {useToggleReplyVisibilityMutation} from '#/state/queries/threadgate'
 import {useRequireAuth, useSession} from '#/state/session'
 import {useMergedThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'
 import {useDialogControl} from '#/components/Dialog'
@@ -103,6 +93,7 @@ import {
   useFeedItemFeedback,
 } from '#/features/feedFeedback/FeedFeedback'
 import {type app} from '#/lexicons'
+import * as PostMenuActions from './PostMenuActions'
 import {PostMenuControlItems} from './PostMenuControlItems'
 
 let PostMenuItems = ({
@@ -133,8 +124,12 @@ let PostMenuItems = ({
    */
   includeControls?: boolean
 }): React.ReactNode => {
+  // Preserve the original render/callback identity: its production React
+  // Compiler pass could not optimize value blocks inside the action catches.
+  'use no memo'
   const {hasSession, currentAccount} = useSession()
   const {t: l} = useLingui()
+  const {_: translateMessage} = useLinguiRuntime()
   const ax = useAnalytics()
   const langPrefs = useLanguagePrefs()
   const {mutateAsync: deletePostMutate} = usePostDeleteMutation()
@@ -207,67 +202,31 @@ let PostMenuItems = ({
     return makeProfileLink(postAuthor, 'post', urip.rkey)
   }, [postUri, postAuthor])
 
-  const onDeletePost = () => {
-    deletePostMutate({uri: postUri}).then(
-      () => {
-        Toast.show(l({message: 'Post deleted', context: 'toast'}))
-
-        const route = getCurrentRoute(navigation.getState())
-        if (route.name === 'PostThread') {
-          const params = route.params as CommonNavigatorParams['PostThread']
-          if (
-            currentAccount &&
-            isAuthor &&
-            (params.name === currentAccount.handle ||
-              params.name === currentAccount.did)
-          ) {
-            const currentHref = makeProfileLink(postAuthor, 'post', params.rkey)
-            if (currentHref === href && navigation.canGoBack()) {
-              navigation.goBack()
-            }
-          }
-        }
-      },
-      e => {
-        logger.error('Failed to delete post', {message: e})
-        Toast.show(l`Failed to delete post, please try again`, {
-          type: 'error',
-        })
-      },
-    )
+  const metricContext = {
+    analytics: ax,
+    postUri,
+    postAuthor,
+    logContext,
+    feedFeedback,
   }
+  const onDeletePost = PostMenuActions.makeDelete(
+    translateMessage,
+    deletePostMutate,
+    postUri,
+    navigation,
+    currentAccount,
+    isAuthor,
+    postAuthor,
+    href,
+  )
 
-  const onToggleThreadMute = () => {
-    try {
-      if (isThreadMuted) {
-        void unmuteThread()
-        ax.metric('post:unmute', {
-          uri: postUri,
-          authorDid: postAuthor.did,
-          logContext,
-          feedDescriptor: feedFeedback.feedDescriptor,
-        })
-        Toast.show(l`You will now receive notifications for this thread`)
-      } else {
-        void muteThread()
-        ax.metric('post:mute', {
-          uri: postUri,
-          authorDid: postAuthor.did,
-          logContext,
-          feedDescriptor: feedFeedback.feedDescriptor,
-        })
-        Toast.show(l`You will no longer receive notifications for this thread`)
-      }
-    } catch (err) {
-      const e = err as Error
-      if (e?.name !== 'AbortError') {
-        logger.error('Failed to toggle thread mute', {message: e})
-        Toast.show(l`Failed to toggle thread mute, please try again`, {
-          type: 'error',
-        })
-      }
-    }
-  }
+  const onToggleThreadMute = PostMenuActions.makeThreadMute(
+    metricContext,
+    translateMessage,
+    isThreadMuted,
+    muteThread,
+    unmuteThread,
+  )
 
   const onToggleWordsAndTagsMute = () => {
     ax.metric('postMenu:openMuteWordsDialog', {
@@ -337,84 +296,27 @@ let PostMenuItems = ({
     }
   }
 
-  const onToggleQuotePostAttachment = async () => {
-    if (!quoteEmbed) return
-
-    const action = quoteEmbed.isDetached ? 'reattach' : 'detach'
-    const isDetach = action === 'detach'
-
-    try {
-      await toggleQuoteDetachment({
-        post,
-        quoteUri: quoteEmbed.uri,
-        action: quoteEmbed.isDetached ? 'reattach' : 'detach',
-      })
-      Toast.show(
-        isDetach
-          ? l`Quote post was successfully detached`
-          : l`Quote post was re-attached`,
-      )
-    } catch (err) {
-      const e = err as Error
-      Toast.show(
-        l({message: 'Updating quote attachment failed', context: 'toast'}),
-      )
-      logger.error(`Failed to ${action} quote`, {safeMessage: e.message})
-    }
-  }
+  const onToggleQuotePostAttachment = PostMenuActions.makeQuoteToggle(
+    translateMessage,
+    post,
+    quoteEmbed,
+    toggleQuoteDetachment,
+  )
 
   const canHidePostForMe = !isAuthor && !isPostHidden
   const canHideReplyForEveryone =
     !isAuthor && isRootPostAuthor && !isPostHidden && isReply
   const canDetachQuote = quoteEmbed && quoteEmbed.isOwnedByViewer
 
-  const onToggleReplyVisibility = async () => {
-    // TODO no threadgate?
-    if (!canHideReplyForEveryone) return
-
-    const action = isReplyHiddenByThreadgate ? 'show' : 'hide'
-    const isHide = action === 'hide'
-
-    try {
-      await toggleReplyVisibility({
-        postUri: rootUri,
-        replyUri: postUri,
-        action,
-      })
-
-      // Log metric only when hiding (not when showing)
-      if (isHide) {
-        ax.metric('thread:click:hideReplyForEveryone', {})
-      }
-
-      Toast.show(
-        isHide
-          ? l`Reply was successfully hidden`
-          : l({message: 'Reply visibility updated', context: 'toast'}),
-      )
-    } catch (err) {
-      const e = err as Error
-      if (e instanceof MaxHiddenRepliesError) {
-        Toast.show(
-          plural(MAX_HIDDEN_REPLIES, {
-            other: 'You can hide a maximum of # replies.',
-          }),
-        )
-      } else if (e instanceof InvalidInteractionSettingsError) {
-        Toast.show(
-          l({message: 'Invalid interaction settings.', context: 'toast'}),
-        )
-      } else {
-        Toast.show(
-          l({
-            message: 'Updating reply visibility failed',
-            context: 'toast',
-          }),
-        )
-        logger.error(`Failed to ${action} reply`, {safeMessage: e.message})
-      }
-    }
-  }
+  const onToggleReplyVisibility = PostMenuActions.makeReplyToggle(
+    translateMessage,
+    ax,
+    rootUri,
+    postUri,
+    canHideReplyForEveryone,
+    isReplyHiddenByThreadgate,
+    toggleReplyVisibility,
+  )
 
   const onPressPin = () => {
     ax.metric(isPinned ? 'post:unpin' : 'post:pin', {})
@@ -425,71 +327,20 @@ let PostMenuItems = ({
     })
   }
 
-  const onBlockAuthor = async () => {
-    try {
-      await queueBlock()
-      feedItem.sendUnspecced({type: 'blockAuthor'})
-      Toast.show(l({message: 'Account blocked', context: 'toast'}))
-    } catch (err) {
-      const e = err as Error
-      if (e?.name !== 'AbortError') {
-        logger.error('Failed to block account', {message: e})
-        Toast.show(l`There was an issue! ${e.toString()}`, {
-          type: 'error',
-        })
-      }
-    }
-    ax.metric('postMenu:blockAccount', {
-      uri: postUri,
-      authorDid: postAuthor.did,
-      logContext,
-      feedDescriptor: feedFeedback.feedDescriptor,
-    })
-  }
+  const onBlockAuthor = PostMenuActions.makeBlock(
+    metricContext,
+    translateMessage,
+    feedItem,
+    queueBlock,
+  )
 
-  const onMuteAuthor = async () => {
-    if (postAuthor.viewer?.muted) {
-      try {
-        await queueUnmute()
-        feedItem.sendUnspecced({type: 'unmuteAuthor'})
-        Toast.show(l({message: 'Account unmuted', context: 'toast'}))
-      } catch (err) {
-        const e = err as Error
-        if (e?.name !== 'AbortError') {
-          logger.error('Failed to unmute account', {message: e})
-          Toast.show(l`There was an issue! ${e.toString()}`, {
-            type: 'error',
-          })
-        }
-      }
-      ax.metric('postMenu:unmuteAccount', {
-        uri: postUri,
-        authorDid: postAuthor.did,
-        logContext,
-        feedDescriptor: feedFeedback.feedDescriptor,
-      })
-    } else {
-      try {
-        await queueMute()
-        feedItem.sendUnspecced({type: 'muteAuthor'})
-        Toast.show(l({message: 'Account muted', context: 'toast'}))
-      } catch (err) {
-        const e = err as Error
-        if (e?.name !== 'AbortError') {
-          logger.error('Failed to mute account', {message: e})
-          Toast.show(l`There was an issue! ${e.toString()}`, {
-            type: 'error',
-          })
-        }
-      }
-      ax.metric('postMenu:muteAccount', {
-        uri: postUri,
-        authorDid: postAuthor.did,
-        logContext,
-        feedDescriptor: feedFeedback.feedDescriptor,
-      })
-    }
-  }
+  const onMuteAuthor = PostMenuActions.makeMute(
+    metricContext,
+    translateMessage,
+    feedItem,
+    queueMute,
+    queueUnmute,
+  )
 
   const onReportMisclassification = () => {
     const url = `https://docs.google.com/forms/d/e/1FAIpQLSd0QPqhNFksDQf1YyOos7r1ofCLvmrKAH1lU042TaS3GAZaWQ/viewform?entry.1756031717=${toShareUrl(

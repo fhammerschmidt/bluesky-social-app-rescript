@@ -11,7 +11,7 @@ import {EventEmitter} from 'eventemitter3'
 
 import {useHaptics} from '#/lib/haptics'
 import {useToggleMutationQueue} from '#/lib/hooks/useToggleMutationQueue'
-import {isNetworkError} from '#/lib/network-error'
+import {isNetworkError} from '#/lib/networkError'
 import {logger} from '#/logger'
 import {usePdsClient, useRequireAuth, useSession} from '#/state/session'
 import {

@@ -1,2 +1,2 @@
-let shortenLinks: RichText.t => RichText.t
-let stripInvalidMentions: RichText.t => RichText.t
+let shortenLinks: SdkRichText.t => SdkRichText.t
+let stripInvalidMentions: SdkRichText.t => SdkRichText.t

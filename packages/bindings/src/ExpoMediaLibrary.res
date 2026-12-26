@@ -63,3 +63,5 @@ external usePermissions: usePermissionsFunction = "usePermissions"
 
 @module("expo") @scope("PermissionStatus")
 external undetermined: permissionStatus = "UNDETERMINED"
+
+@send external createAsset: (assetApi, string) => promise<asset> = "create"
