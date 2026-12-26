@@ -209,3 +209,20 @@ export function* flatMapGenerator<Input, Output>(
   }
   return undefined
 }
+
+/** Native await/catch with an actual result rather than the void guard's
+ * discarded callbacks. The success callback is inside the raw catch. */
+export function createAwaitResultGuard<Input, Value, Result>(
+  run: (input: Input) => Promise<Value>,
+  onSuccess: () => Result,
+  onFailure: (reason: unknown) => Result,
+): (input: Input) => Promise<Result> {
+  return async input => {
+    try {
+      await run(input)
+      return onSuccess()
+    } catch (reason) {
+      return onFailure(reason)
+    }
+  }
+}

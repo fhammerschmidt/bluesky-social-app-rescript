@@ -17,3 +17,5 @@ let authorDid = post => author(post).did
 @get external editedAt: t => Nullable.t<string> = "editedAt"
 
 @set external setType: (t, [#"app.bsky.feed.defs#postView"]) => unit = "$type"
+
+@get external bookmarked: viewer => Nullable.t<bool> = "bookmarked"

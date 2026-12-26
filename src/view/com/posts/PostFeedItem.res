@@ -554,7 +554,7 @@ let \"FeedItemInner" = React.memo(
             outerStyle={Style.Array([RescriptUi.pySm])}
           />
         </NativeView>
-        <PostPresentationUi.DiscoverDebug feedContext />
+        <DiscoverDebug feedContext />
       </NativeView>
     React.jsx(
       ImageGallery.\"GalleryBleed",

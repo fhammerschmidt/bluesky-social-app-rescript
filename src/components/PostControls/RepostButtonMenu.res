@@ -20,9 +20,6 @@ type props = {
 type session = {hasSession: bool}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
-@module("#/state/session")
-external useRequireAuth: unit => (unit => unknown) => unknown = "useRequireAuth"
-
 @get external triggerLabel: dict<unknown> => string = "accessibilityLabel"
 @send external triggerOpen: dict<unknown> => unknown = "onPress"
 
@@ -110,7 +107,7 @@ let \"RepostButtonMenu" = React.component((props: props) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let {hasSession} = useSession()
-  let requireAuth = useRequireAuth()
+  let requireAuth = SessionAuth.useRequireAuth()
   let format = PostControlUtils.useFormatPostStatCount()
   if hasSession {
     <EventStopper onKeyDown=false>
