@@ -7,7 +7,7 @@ import {
   createPostgateQueryKey,
   usePostgateQuery,
   useWritePostgateMutation,
-} from './index'
+} from '../postgate'
 import {createPostgateRecord} from './PostgatePolicy'
 
 const mockCall = jest.fn()

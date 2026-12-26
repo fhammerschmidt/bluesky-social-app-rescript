@@ -108,9 +108,9 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   })
   let isReplyHiddenByThreadgate = Set.has(threadgateHiddenReplies, postUri)
   let isPinned = PostActionUtils.viewerValue(post, PostMenuUi.pinned)->JsValue.isTruthy
-  let quoteMutation = PostMenuUi.useQuoteToggle()
-  let toggleQuoteDetachment = PostMenuUi.mutateAsync(quoteMutation)
-  let isDetachPending = PostMenuUi.isPending(quoteMutation)
+  let quoteMutation = Postgate.useToggleQuoteDetachmentMutation()
+  let toggleQuoteDetachment = ReactQuery.variableMutateAsyncObserved(quoteMutation)
+  let isDetachPending = ReactQuery.variablePendingObserved(quoteMutation)
   let queueBlock =
     PostMenuUi.useBlock(postAuthor)->JsArray.BabelHead.fromPair->JsArray.BabelHead.read
   let mute = JsArray.babelPair(PostMenuUi.useMute(postAuthor))

@@ -1,5 +1,4 @@
 module Profile = ProfileModeration
-module PostView = RescriptAtproto.PostView
 
 type translator = Lingui.descriptor => string
 type queue = unit => promise<unknown>
@@ -138,17 +137,13 @@ let makeThreadMute = (
 
 type quoteEmbed = PostgateEmbeds.quoteEmbed
 
-type quoteInput = {
-  post: PostView.t,
-  quoteUri: RescriptAtproto.AtUri.uriString,
-  action: [#detach | #reattach],
-}
+type quoteInput = Postgate.quoteInput
 
 let makeQuoteToggle = (
   translate: translator,
   post,
   quoteEmbed: Nullable.t<quoteEmbed>,
-  toggle: quoteInput => promise<unknown>,
+  toggle: quoteInput => promise<unit>,
 ) =>
   NativeControl.createSelectedAwaitGuard(() => {
     if !JsValue.isTruthy(quoteEmbed) {

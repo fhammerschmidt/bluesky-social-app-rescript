@@ -13,11 +13,7 @@ type account = {did: string, handle: string}
 type deleteInput = {uri: string}
 type quoteEmbed = PostgateEmbeds.quoteEmbed
 
-type quoteInput = {
-  post: RescriptAtproto.PostView.t,
-  quoteUri: RescriptAtproto.AtUri.uriString,
-  action: [#detach | #reattach],
-}
+type quoteInput = Postgate.quoteInput
 
 type replyInput = Threadgate.visibilityInput
 
@@ -38,7 +34,7 @@ let makeQuoteToggle: (
   translator,
   RescriptAtproto.PostView.t,
   Nullable.t<quoteEmbed>,
-  quoteInput => promise<unknown>,
+  quoteInput => promise<unit>,
 ) => unit => promise<unit>
 
 let makeReplyToggle: (

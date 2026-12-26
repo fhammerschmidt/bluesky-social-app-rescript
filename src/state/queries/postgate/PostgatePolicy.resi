@@ -13,3 +13,5 @@ let \"POSTGATE_COLLECTION": string
 let createPostgateRecord: createInput => record
 let mergePostgateRecords: (record, mergeInput) => record
 let embeddingRules: {"disableRule": {"$type": string}}
+
+@get external recordRules: record => option<rules> = "embeddingRules"

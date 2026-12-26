@@ -683,17 +683,6 @@
       "count": 3
     }
   },
-  "src/state/queries/postgate/index.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    },
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/state/queries/suggested-follows.ts": {
     "no-unused-vars": {
       "count": 1

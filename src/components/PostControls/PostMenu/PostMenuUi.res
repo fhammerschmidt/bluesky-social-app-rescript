@@ -22,10 +22,6 @@ type pinInput = {postUri: string, postCid: string, action: [#pin | #unpin]}
 @module("#/state/queries/pinned-post")
 external usePin: unit => mutation<pinInput> = "usePinnedPostMutation"
 
-@module("#/state/queries/postgate")
-external useQuoteToggle: unit => mutation<PostMenuActions.quoteInput> =
-  "useToggleQuoteDetachmentMutation"
-
 @module("#/state/queries/post")
 external useThreadMute: (
   PostView.t,
