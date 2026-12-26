@@ -289,3 +289,166 @@ let topic = (record: PostPresentationUi.postRecord) =>
   | Nullable.Value(topic) => Nullable.make(topic.value)
   | _ => Nullable.undefined
   }
+
+module Style = NativeStyle
+type layout = Linear | Tree
+
+@obj
+external compactControlProps: (
+  ~variant: PostControls.variant,
+  ~post: PostView.t,
+  ~record: PostPresentationUi.postRecord,
+  ~richText: SdkRichText.t,
+  ~onPressReply: unit => unit,
+  ~logContext: PostControls.logContext,
+  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
+  ~postNumbering: Nullable.t<numbering>,
+) => PostControls.props = ""
+
+@obj
+external treeMetaProps: (
+  ~author: ProfileModeration.view,
+  ~moderation: ProfileModeration.decision,
+  ~timestamp: string,
+  ~editedAt: Nullable.t<string>,
+  ~topic: Nullable.t<string>,
+  ~postHref: string,
+  ~postUri: string,
+  ~avatarSize: float,
+  ~style: NativeStyle.t,
+  ~showAvatar: bool,
+) => PostMeta.props = ""
+
+// Both original thread layouts independently cache these identical content
+// leaves. Keep the two intentional rendering differences at the boundary.
+let useContentNodes =
+  @directive("'use no memo'") (layout, presentation: presentation, threadgateRecord) => {
+    let {
+      post,
+      shadowView,
+      record,
+      numbering,
+      moderation,
+      richText,
+      limitLines,
+      showPostNumber,
+      additionalPostAlerts,
+      onPressReply,
+      onPressShowMore,
+    } = presentation
+    let alertsModui = React.useMemo1(
+      () => ProfileModeration.ui(moderation, "contentList"),
+      [moderation],
+    )
+    let alerts = React.useMemo3(
+      () =>
+        <PostAlerts
+          post
+          modui=alertsModui
+          style={Style.Array([RescriptUi.pb2xs])}
+          additionalCauses=additionalPostAlerts
+        />,
+      (additionalPostAlerts, post, alertsModui),
+    )
+    let authorHandle = ProfileModeration.handle(PostModeration.author(post))
+    let text = React.useMemo5(() =>
+      JsValue.isTruthy(SdkRichText.text(richText))
+        ? <NativeView style={Style.Array([PostPresentationUi.mb2xs])}>
+            {React.jsx(
+              RichText.make,
+              richProps(
+                ~enableTags=true,
+                ~value=SdkRichText.valueOfRichText(richText),
+                ~style=Style.Array([RescriptUi.flex1, RescriptUi.textMd]),
+                ~numberOfLines=limitLines
+                  ? Nullable.make(Int.toFloat(PostPresentationUi.maxPostLines))
+                  : Nullable.undefined,
+                ~authorHandle,
+                ~shouldProxyLinks=true,
+                ~suffixOffset=ThreadItemPostNumber.\"POST_NUMBER_INLINE_OFFSET",
+                ~suffix=!limitLines && showPostNumber
+                  ? <ThreadItemPostNumber value=numbering />
+                  : ReactElements.undefined,
+              ),
+            )}
+            {limitLines
+              ? <NativeView
+                  style={Style.Array([
+                    RescriptUi.flexRow,
+                    RescriptUi.alignCenter,
+                    RescriptUi.gapXs,
+                  ])}
+                >
+                  {React.jsx(
+                    PostPresentationUi.showMore,
+                    {style: Style.Array([RescriptUi.textMd]), onPress: onPressShowMore},
+                  )}
+                  <ThreadItemPostNumber inline=false value=numbering />
+                </NativeView>
+              : ReactElements.falseNode}
+          </NativeView>
+        : <ThreadItemPostNumber inline=false value=numbering />
+    , (limitLines, authorHandle, numbering, richText, showPostNumber))
+    let translation = React.useMemo1(() => <Translated hideTranslateLink=true post />, [post])
+    let offsetDependency = switch layout {
+    | Linear => Nullable.make(additionalPostAlerts)
+    | Tree => Nullable.undefined
+    }
+    let embed = React.useMemo4(() => {
+      let embed = PostView.embed(post)
+      JsValue.isTruthy(embed)
+        ? <NativeView
+            style={switch layout {
+            | Linear =>
+              Style.Array([
+                MaybeApplyGalleryOffsetStyles.maybeApplyGalleryOffsetStyles(
+                  #embed,
+                  {
+                    post,
+                    modui: ProfileModeration.ui(moderation, "contentList"),
+                    additionalCauses: additionalPostAlerts,
+                  },
+                ),
+                RescriptUi.pbXs,
+              ])
+            | Tree => Style.Array([RescriptUi.pbXs])
+            }}
+          >
+            {React.jsx(
+              PostEmbed.make,
+              embedProps(~embed=PostView.embed(post), ~moderation, ~viewContext=#Feed, ~post),
+            )}
+          </NativeView>
+        : ReactElements.FalsyChild.make(embed)
+    }, (layout, offsetDependency, moderation, post))
+    let controls = React.useMemo7(() =>
+      React.jsx(
+        PostControls.make,
+        switch layout {
+        | Linear =>
+          controlProps(
+            ~post=shadowView,
+            ~record,
+            ~richText,
+            ~onPressReply,
+            ~logContext=#PostThreadItem,
+            ~threadgateRecord,
+            ~postNumbering=numbering,
+          )
+        | Tree =>
+          compactControlProps(
+            ~variant=#compact,
+            ~post=shadowView,
+            ~record,
+            ~richText,
+            ~onPressReply,
+            ~logContext=#PostThreadItem,
+            ~threadgateRecord,
+            ~postNumbering=numbering,
+          )
+        },
+      )
+    , (layout, onPressReply, numbering, shadowView, record, richText, threadgateRecord))
+    let debug = React.useMemo1(() => <DebugFieldDisplay subject=post />, [post])
+    (alerts, text, translation, embed, controls, debug)
+  }

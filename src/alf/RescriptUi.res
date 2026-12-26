@@ -585,3 +585,6 @@ module Heading3 = {
 
 @module("#/alf") @scope("atoms") external pl0: Style.t = "pl_0"
 @module("#/alf") @scope("atoms") external mrXs: Style.t = "mr_xs"
+
+@module("#/alf") @scope("atoms") external pb0: Style.t = "pb_0"
+@module("#/alf") @scope(("atoms", "gap_xs")) external gapXsValue: float = "gap"
