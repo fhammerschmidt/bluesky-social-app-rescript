@@ -1,5 +1,5 @@
 let iterateTags = (textContent, emit) => {
-  let regex = RichText.tagRegex
+  let regex = SdkRichText.tagRegex
   while true {
     switch regex->RegExp.exec(textContent) {
     | None => break
@@ -7,8 +7,10 @@ let iterateTags = (textContent, emit) => {
       switch match_->Array.getUnsafe(2) {
       | Some(tag)
         if tag != "" &&
-          tag->String.replaceRegExp(RichText.trailingPunctuationRegex, "")->String.length <= 64 =>
-        let trailingPunc = switch tag->String.match(RichText.trailingPunctuationRegex) {
+          tag
+          ->String.replaceRegExp(SdkRichText.trailingPunctuationRegex, "")
+          ->String.length <= 64 =>
+        let trailingPunc = switch tag->String.match(SdkRichText.trailingPunctuationRegex) {
         | Some(result) => result->RegExp.Result.fullMatch
         | None => ""
         }
@@ -23,7 +25,7 @@ let iterateTags = (textContent, emit) => {
   }
 
   // Cashtags use a fresh regex per text node, as in the original implementation.
-  let cashtagRegex = RegExp.fromString(RichText.cashtagRegex->RegExp.source, ~flags="gu")
+  let cashtagRegex = RegExp.fromString(SdkRichText.cashtagRegex->RegExp.source, ~flags="gu")
   while true {
     switch cashtagRegex->RegExp.exec(textContent) {
     | None => break
