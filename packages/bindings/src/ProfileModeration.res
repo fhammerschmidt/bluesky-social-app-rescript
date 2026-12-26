@@ -93,6 +93,7 @@ external moderateFeedGenerator: (RescriptAtproto.FeedView.t, Nullable.t<options>
 @get external filter: ui => bool = "filter"
 
 type filterCause
+@get external blurs: ui => array<filterCause> = "blurs"
 @get external filters: ui => array<filterCause> = "filters"
 @get external causeType: filterCause => string = "type"
 
@@ -111,3 +112,16 @@ external merge: array<option<decision>> => decision = "merge"
 external mergeUi: array<option<ui>> => ui = "mergeModUIResults"
 
 @get external mutedOnlyReposts: viewer => Nullable.t<bool> = "mutedOnlyReposts"
+
+@get external following: viewer => Nullable.t<string> = "following"
+@get external muted: viewer => Nullable.t<bool> = "muted"
+
+type verificationEntry = {uri: string, issuer: string, isValid: bool, createdAt: string}
+
+type verification = {
+  verifications: array<verificationEntry>,
+  verifiedStatus: string,
+  trustedVerifierStatus: string,
+}
+
+@get external verification: view => Nullable.t<verification> = "verification"

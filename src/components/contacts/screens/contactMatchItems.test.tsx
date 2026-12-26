@@ -35,7 +35,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: () => mockShadow,
 }))
 jest.mock('#/analytics', () => ({

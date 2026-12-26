@@ -66,7 +66,7 @@ jest.mock('#/components/Dialog', () => ({useDialogContext: () => mockControl}))
 jest.mock('#/components/Toast', () => ({
   show: (message: string) => mockTrace.push(['toast', message]),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (...args: [QueryClient, string, unknown]) =>
     mockShadow(...args),
 }))

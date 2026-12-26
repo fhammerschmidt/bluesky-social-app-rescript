@@ -11,7 +11,7 @@ let \"MAX_DRAFT_GRAPHEME_LENGTH" = DraftLimits.draftMaxGraphemeLength
 
 let allPostsWithinLimit = posts =>
   posts->Array.every(post =>
-    post.T.richtext->RichText.graphemeLength->Int.toFloat <= \"MAX_DRAFT_GRAPHEME_LENGTH"
+    post.T.richtext->SdkRichText.graphemeLength->Int.toFloat <= \"MAX_DRAFT_GRAPHEME_LENGTH"
   )
 
 let hasPoll = posts => posts->Array.some(post => V.isTruthy(post.T.poll))
@@ -21,7 +21,7 @@ let useValidateDraftTextOrError = (posts, setError) => {
   React.useCallback3(() => {
     let tooLong =
       posts->Array.some(post =>
-        post.T.richtext->RichText.graphemeLength->Int.toFloat > \"MAX_DRAFT_GRAPHEME_LENGTH"
+        post.T.richtext->SdkRichText.graphemeLength->Int.toFloat > \"MAX_DRAFT_GRAPHEME_LENGTH"
       )
     if tooLong {
       setError(
@@ -51,7 +51,7 @@ let isComposerEmpty = posts => {
     false
   } else {
     let post = posts->Array.getUnsafe(0)
-    post.T.richtext->RichText.text->String.trim->String.length == 0 &&
+    post.T.richtext->SdkRichText.text->String.trim->String.length == 0 &&
     !V.isTruthy(post.embed.media) &&
     !V.isTruthy(post.embed.quote) &&
     !V.isTruthy(post.embed.link) &&
