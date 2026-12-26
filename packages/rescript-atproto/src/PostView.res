@@ -31,3 +31,5 @@ let authorDid = post => author(post).did
 @get external repostCountPresent: t => float = "repostCount"
 @get external quoteCountPresent: t => float = "quoteCount"
 @get external bookmarkCountPresent: t => float = "bookmarkCount"
+
+@get external authorHandle: author => string = "handle"
