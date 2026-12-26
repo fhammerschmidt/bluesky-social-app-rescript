@@ -1,9 +1,6 @@
-import {type Client} from '@atproto/lex'
-import {AtUri, type HandleString} from '@atproto/syntax'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
-import {networkRetry, retry} from '#/lib/async/retry'
-import {isRecordNotFoundError} from '#/lib/xrpc-error'
+import {retry} from '#/lib/async/retry'
 import {STALE} from '#/state/queries'
 import {useGetPost} from '#/state/queries/post'
 import {
@@ -16,16 +13,13 @@ import {type ThreadgateAllowUISetting} from '#/state/queries/threadgate/types'
 import {useUpdatePostThreadThreadgateQueryCache} from '#/state/queries/usePostThread/queryCache'
 import {usePdsClient} from '#/state/session'
 import {useThreadgateHiddenReplyUrisAPI} from '#/state/threadgate-hidden-replies'
-import {app, com} from '#/lexicons'
-import * as bsky from '#/types/bsky'
+import {type app} from '#/lexicons'
+import {getThreadgateRecord, upsertThreadgate} from './ThreadgateRecordApi'
 
+export * from './ThreadgateErrors'
+export * from './ThreadgateRecordApi'
 export * from '#/state/queries/threadgate/ThreadgatePolicy'
 export type * from '#/state/queries/threadgate/types'
-
-/**
- * Must match the threadgate lexicon record definition.
- */
-export const MAX_HIDDEN_REPLIES = 300
 
 export const threadgateRecordQueryKeyRoot = 'threadgate-record'
 export const createThreadgateRecordQueryKey = (uri: string) => [
@@ -79,142 +73,6 @@ export function useThreadgateViewQuery({
       const post = await getPost({uri: postUri!})
       return post.threadgate ?? null
     },
-  })
-}
-
-export async function getThreadgateRecord({
-  pdsClient,
-  postUri,
-}: {
-  pdsClient: Client
-  postUri: string
-}): Promise<app.bsky.feed.threadgate.Main | null> {
-  const urip = new AtUri(postUri)
-
-  if (!urip.host.startsWith('did:')) {
-    const {did} = await pdsClient.call(com.atproto.identity.resolveHandle, {
-      handle: urip.host as HandleString,
-    })
-    urip.host = did
-  }
-
-  try {
-    const data = await retry(
-      2,
-      e => {
-        /*
-         * If the record doesn't exist, we want to return null instead of
-         * throwing an error. NB: This will also catch reference errors, such as
-         * a typo in the URI.
-         */
-        if (isRecordNotFoundError(e)) {
-          return false
-        }
-        return true
-      },
-      () =>
-        pdsClient.call(com.atproto.repo.getRecord, {
-          repo: urip.host,
-          collection: 'app.bsky.feed.threadgate',
-          rkey: urip.rkeySafe,
-        }),
-    )
-
-    if (data.value && bsky.matches(app.bsky.feed.threadgate, data.value)) {
-      return data.value
-    } else {
-      return null
-    }
-  } catch (e) {
-    /*
-     * If the record doesn't exist, we want to return null instead of
-     * throwing an error. NB: This will also catch reference errors, such as
-     * a typo in the URI.
-     */
-    if (isRecordNotFoundError(e)) {
-      return null
-    } else {
-      throw e
-    }
-  }
-}
-
-export async function writeThreadgateRecord({
-  pdsClient,
-  postUri,
-  threadgate,
-}: {
-  pdsClient: Client
-  postUri: string
-  threadgate: app.bsky.feed.threadgate.Main
-}) {
-  const postUrip = new AtUri(postUri)
-  const record = createThreadgateRecord({
-    post: postUri,
-    allow: threadgate.allow, // can/should be undefined!
-    hiddenReplies: threadgate.hiddenReplies || [],
-  })
-
-  await networkRetry(2, () =>
-    pdsClient.call(com.atproto.repo.putRecord, {
-      repo: pdsClient.assertDid,
-      collection: 'app.bsky.feed.threadgate',
-      rkey: postUrip.rkeySafe,
-      record,
-    }),
-  )
-}
-
-export async function upsertThreadgate(
-  {
-    pdsClient,
-    postUri,
-  }: {
-    pdsClient: Client
-    postUri: string
-  },
-  callback: (
-    threadgate: app.bsky.feed.threadgate.Main | null,
-  ) => Promise<app.bsky.feed.threadgate.Main | undefined>,
-) {
-  const prev = await getThreadgateRecord({
-    pdsClient,
-    postUri,
-  })
-  const next = await callback(prev)
-  if (!next) return
-  validateThreadgateRecordOrThrow(next)
-  await writeThreadgateRecord({
-    pdsClient,
-    postUri,
-    threadgate: next,
-  })
-}
-
-/**
- * Update the allow list for a threadgate record.
- */
-export async function updateThreadgateAllow({
-  pdsClient,
-  postUri,
-  allow,
-}: {
-  pdsClient: Client
-  postUri: string
-  allow: ThreadgateAllowUISetting[]
-}) {
-  return upsertThreadgate({pdsClient, postUri}, async prev => {
-    if (prev) {
-      return {
-        ...prev,
-        allow: threadgateAllowUISettingToAllowRecordValue(allow),
-      }
-    } else {
-      return createThreadgateRecord({
-        post: postUri,
-        allow: threadgateAllowUISettingToAllowRecordValue(allow),
-      })
-    }
   })
 }
 
@@ -340,32 +198,4 @@ export function useToggleReplyVisibilityMutation() {
       }
     },
   })
-}
-
-export class MaxHiddenRepliesError extends Error {
-  constructor(message?: string) {
-    super(message || 'Maximum number of hidden replies reached')
-    this.name = 'MaxHiddenRepliesError'
-  }
-}
-
-export class InvalidInteractionSettingsError extends Error {
-  constructor(message?: string) {
-    super(message || 'Invalid interaction settings')
-    this.name = 'InvalidInteractionSettingsError'
-  }
-}
-
-export function validateThreadgateRecordOrThrow(
-  record: app.bsky.feed.threadgate.Main,
-) {
-  const result = bsky.safeParse(app.bsky.feed.threadgate, record)
-
-  if (result.success) {
-    if ((result.value.hiddenReplies?.length ?? 0) > MAX_HIDDEN_REPLIES) {
-      throw new MaxHiddenRepliesError()
-    }
-  } else {
-    throw new InvalidInteractionSettingsError()
-  }
 }

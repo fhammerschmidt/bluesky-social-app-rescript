@@ -91,3 +91,11 @@ external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileM
   "starterPackViewBasic"
 
 let tag: schema<SdkRichText.tag>
+
+@tag("success")
+type parseResult<'a> =
+  | @as(true) Valid({value: 'a})
+  | @as(false) Invalid({})
+
+@module("#/types/bsky")
+external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"

@@ -707,7 +707,7 @@
       "count": 3
     },
     "typescript/require-await": {
-      "count": 3
+      "count": 2
     }
   },
   "src/state/queries/util.ts": {
