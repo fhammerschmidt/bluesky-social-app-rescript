@@ -5,7 +5,7 @@ import {type StructuredQueryKey} from '#/state/queries/util'
 import {
   type GroupedNotificationsPeek,
   type LoadedGroupedNotificationsPage,
-} from './index'
+} from '../grouped'
 import {type GroupedNotificationsFeed} from './types'
 
 export const groupedNotificationsQueryKeyRoot: 'grouped-notifications'
