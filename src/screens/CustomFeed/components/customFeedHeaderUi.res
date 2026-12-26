@@ -42,18 +42,3 @@ module DialogHandle = {
   type props = {}
   @module("#/components/Dialog") external make: React.component<props> = "Handle"
 }
-
-module ShareSheet = {
-  type subject = {
-    @as("type") kind: [#feed],
-    uri: string,
-    authorDid: string,
-    url: string,
-    title: string,
-  }
-
-  type props = {control: BadgeUi.dialogControl, subject: subject}
-
-  @module("#/components/ShareDialog/ShareSheet")
-  external make: React.component<props> = "ShareSheet"
-}

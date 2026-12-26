@@ -230,7 +230,7 @@ let \"ComposerFooter" = (
               <PollButton
                 onPress={() => {
                   dispatch(T.PollAdd({}))
-                  if !PollState.hasVisibleText(post.richtext->RichText.text) {
+                  if !PollState.hasVisibleText(post.richtext->SdkRichText.text) {
                     switch textInputRef.current {
                     | Nullable.Value(input) => input.focus()
                     | _ => ()
