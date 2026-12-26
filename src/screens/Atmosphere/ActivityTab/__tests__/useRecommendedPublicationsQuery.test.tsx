@@ -2,7 +2,7 @@ import {Platform} from 'react-native'
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {renderHook, waitFor} from '@testing-library/react-native'
 
-import {useApplyProfileShadow} from '#/state/cache/profile-shadow'
+import {useApplyProfileShadow} from '#/state/cache/profileShadow'
 import {castAsShadow} from '#/state/cache/types'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
@@ -21,7 +21,7 @@ import {
 } from '#/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery'
 import {app} from '#/lexicons'
 
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useApplyProfileShadow: jest.fn(),
 }))
 jest.mock('#/state/preferences/languages', () => ({
