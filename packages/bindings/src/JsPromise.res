@@ -90,3 +90,7 @@ type causeOptions = {cause: reason}
 
 // Call the raw rejected value's own toString with its native receiver.
 @send external rawToString: reason => string = "toString"
+
+// A checked/expected Error boundary which deliberately preserves the native
+// getter's raw behavior (including throws, rather than String coercion).
+@get external errorMessageProperty: reason => string = "message"

@@ -161,3 +161,19 @@ external createSelectedAwaitGuardAfter: (
   'input => option<awaitSelectionAfter<'result>>,
   @as(json`true`) _,
 ) => 'input => promise<unit> = "createSelectedAwaitGuard"
+
+@tag("kind")
+type awaitBranch<'result> =
+  | @as("forward") Forward({run: unit => promise<unit>})
+  | @as("handled")
+  Handled({
+      run: unit => promise<'result>,
+      onSuccess: 'result => unit,
+      onFailure: JsPromise.reason => unit,
+    })
+
+@module("./NativeControlNative")
+external createAwaitBranchGuard: (('input, 'context) => awaitBranch<'result>) => (
+  'input,
+  'context,
+) => promise<unit> = "createAwaitBranchGuard"

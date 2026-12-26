@@ -5,6 +5,7 @@ import {act, fireEvent, render} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {
+  createAwaitBranchGuard,
   createAwaitFinallyGuard,
   createSelectedAwaitGuard,
 } from '../../../packages/bindings/src/NativeControlNative'
@@ -574,4 +575,38 @@ it('runs an explicitly selected post-catch action only after handling the await'
   events.length = 0
   await expect(run('unhandled')).rejects.toBe(handlerError)
   expect(events).toEqual(['failure'])
+})
+
+it('forwards a native await without catching and consumes a handled value inside the catch', async () => {
+  const events: unknown[] = []
+  const reason = new Error('native rejection')
+  const run = createAwaitBranchGuard<boolean, boolean, number>(
+    (forward: boolean, fail: boolean) => {
+      events.push('select')
+      if (forward)
+        return {
+          kind: 'forward',
+          run: () => (fail ? Promise.reject(reason) : Promise.resolve()),
+        }
+      return {
+        kind: 'handled',
+        run: () => (fail ? Promise.reject(reason) : Promise.resolve(7)),
+        onSuccess: value => {
+          events.push(value)
+        },
+        onFailure: error => {
+          events.push(error)
+        },
+      }
+    },
+  )
+  const success = run(false, false)
+  expect(events).toEqual(['select'])
+  await Promise.resolve()
+  expect(events).toEqual(['select', 7])
+  await success
+  await run(false, true)
+  expect(events.at(-1)).toBe(reason)
+  await expect(run(true, true)).rejects.toBe(reason)
+  expect(events.at(-1)).toBe('select')
 })

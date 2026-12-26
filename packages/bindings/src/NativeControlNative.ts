@@ -270,3 +270,33 @@ export function createSelectedAwaitFinallyGuard<Input, Result>(
     }
   }
 }
+
+/** Select outside the catch; a forwarding branch awaits without catching,
+ * while a handled branch consumes the single awaited value in its raw catch. */
+export function createAwaitBranchGuard<Input, Context, Result>(
+  select: (
+    input: Input,
+    context: Context,
+  ) =>
+    | {kind: 'forward'; run: () => Promise<void>}
+    | {
+        kind: 'handled'
+        run: () => Promise<Result>
+        onSuccess: (value: Result) => void
+        onFailure: (reason: unknown) => void
+      },
+): (input: Input, context: Context) => Promise<void> {
+  return async (input, context) => {
+    const selected = select(input, context)
+    if (selected.kind === 'forward') {
+      await selected.run()
+      return
+    }
+    try {
+      const value = await selected.run()
+      selected.onSuccess(value)
+    } catch (reason) {
+      selected.onFailure(reason)
+    }
+  }
+}

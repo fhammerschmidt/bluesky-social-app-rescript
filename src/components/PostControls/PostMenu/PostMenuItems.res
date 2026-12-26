@@ -44,10 +44,13 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let feedFeedback = FeedFeedback.useFeedFeedbackContext()
   let feedItem = FeedFeedback.useFeedItemFeedback()
   let openLink = PostMenuUi.useOpenLink()
-  let translation = PostMenuUi.useTranslate({key: PostView.uri(post), forceGoogleTranslate})
-  let clearTranslation = PostMenuUi.clearTranslation(translation)
-  let translate = PostMenuUi.translate(translation)
-  let translationState = PostMenuUi.translationState(translation)
+  let translation = Translation.useTranslate({
+    key: PostView.uri(post),
+    forceGoogleTranslate: Nullable.make(forceGoogleTranslate),
+  })
+  let clearTranslation = TranslationContext.clearTranslation(translation)
+  let translate = TranslationContext.translate(translation)
+  let translationState = TranslationContext.translationState(translation)
   let navigation = ReactNavigation.useNavigation()
   let mutedWordsDialogControl = PostMenuUi.useGlobalDialogs().mutedWordsDialogControl
   let blockPromptControl = BadgeUi.useDialogControl()
@@ -160,11 +163,13 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     )
   }
   let onPressTranslate = () =>
-    translate({
-      text: record.text,
-      expectedTargetLanguage: langPrefs.primaryLanguage,
-      possibleSourceLanguages: PostMenuUi.getPostLanguageTags(post),
-    })->ignore
+    translate(
+      TranslationContext.basicParams(
+        ~text=record.text,
+        ~expectedTargetLanguage=langPrefs.primaryLanguage,
+        ~possibleSourceLanguages=PostMenuUi.getPostLanguageTags(post),
+      ),
+    )->ignore
   let onHidePost = () => {
     hidePost({uri: postUri})->ignore
     PostMenuUi.sendUnspecced(feedItem, FeedFeedback.Hide({}))->ignore
@@ -263,7 +268,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     }
   let translateItem = () =>
     switch translationState {
-    | PostMenuUi.Loading(_) =>
+    | TranslationContext.Loading(_) =>
       item(
         ~testID="postDropdownTranslateBtn",
         ~label=Lingui.msgTag`Translating…`,
