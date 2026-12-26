@@ -11,7 +11,7 @@ import {
   createBskyAppviewHeaders,
   createBskyTopicsHeader,
 } from '#/lib/api/feed/utils'
-import {useApplyProfileShadow} from '#/state/cache/profile-shadow'
+import {useApplyProfileShadow} from '#/state/cache/profileShadow'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {STALE} from '#/state/queries'

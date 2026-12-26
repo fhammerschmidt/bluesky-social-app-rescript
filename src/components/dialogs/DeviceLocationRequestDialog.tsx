@@ -6,7 +6,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {wait} from '#/lib/async/wait'
 import {useCleanError} from '#/lib/hooks/useCleanError'
-import {isNetworkError} from '#/lib/network-error'
+import {isNetworkError} from '#/lib/networkError'
 import {logger} from '#/logger'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Admonition} from '#/components/Admonition'

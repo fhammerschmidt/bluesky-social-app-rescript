@@ -13,7 +13,7 @@ type row =
   | @as("loadMoreError") LoadMoreError({key: string})
   | @as("refreshError") RefreshError({key: string, error: JsError.t})
   | @as("feedShutdownMsg") FeedShutdownMsg({key: string})
-  | @as("description") Description({key: string, value: RichText.t})
+  | @as("description") Description({key: string, value: SdkRichText.t})
   | @as("videoGridRowPlaceholder") VideoGridRowPlaceholder({key: string})
   | @as("interstitialFollows") InterstitialFollows({key: string})
   | @as("interstitialProgressGuide") InterstitialProgressGuide({key: string})
@@ -218,7 +218,7 @@ type trendingIndices = {topics: float, accounts: float, videos: float}
 type ageAssuranceBannerState = {visible: bool}
 
 type input = {
-  description: Nullable.t<RichText.t>,
+  description: Nullable.t<SdkRichText.t>,
   isFetched: bool,
   isError: bool,
   isEmpty: bool,
@@ -359,7 +359,7 @@ let appendInterstitials = (rows, input, kind, composerPrompt, index: float) => {
 
 // The original description row is the one row whose key precedes its tag.
 @obj
-external descriptionRow: (~key: string, ~\"type": [#description], ~value: RichText.t) => row = ""
+external descriptionRow: (~key: string, ~\"type": [#description], ~value: SdkRichText.t) => row = ""
 
 let plan = (input, phase, appendContent) => {
   let kind = classifyFeed(input)
@@ -388,7 +388,7 @@ let plan = (input, phase, appendContent) => {
   | _ => ()
   }
   switch input.description {
-  | Nullable.Value(description) if JsValue.isTruthy(RichText.text(description)) =>
+  | Nullable.Value(description) if JsValue.isTruthy(SdkRichText.text(description)) =>
     rows->Array.unshift(
       descriptionRow(~key="description", ~\"type"=#description, ~value=description),
     )
