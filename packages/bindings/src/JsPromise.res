@@ -82,3 +82,5 @@ type causeOptions = {cause: reason}
 
 // A raw rejection's native name getter (including arbitrary thrown values).
 @get external rawName: reason => Nullable.t<string> = "name"
+
+@send external thenEither: (promise<'a>, unit => unit, unit => unit) => promise<unit> = "then"
