@@ -26,7 +26,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
   let onScrollToTop = React.useCallback4(() => {
     switch scrollElRef.current {
     | Nullable.Value(list) =>
-      let options: scrollOptions = {animated: AccountSecurityUi.isNative, offset: 0.}
+      let options: scrollOptions = {animated: AppEnv.isNative, offset: 0.}
       AddMembersFlowUi.scrollToOffset(list, options :> AddMembersFlowUi.scrollToOffset)
     | _ => ()
     }
@@ -50,7 +50,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
     let isBskyVideoFeed = CustomFeedUi.videoFeedUris->Array.includes(FeedSourceInfo.uri(feedInfo))
     let feedIsVideoMode =
       CustomFeedUi.contentMode(feedInfo) === Nullable.make(CustomFeedUi.contentModeVideo)
-    AccountSecurityUi.isNative && (isBskyVideoFeed || feedIsVideoMode)
+    AppEnv.isNative && (isBskyVideoFeed || feedIsVideoMode)
   }, [feedInfo])
   let isTrending =
     FeedSourceInfo.creatorDid(feedInfo)->String.toLowerCase == CustomFeedUi.trendingDid ||

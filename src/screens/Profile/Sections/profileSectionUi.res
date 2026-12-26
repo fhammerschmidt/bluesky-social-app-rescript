@@ -27,7 +27,7 @@ let scrollToTop = (scrollElRef: listRef, headerHeight) =>
   switch scrollElRef.current {
   | Nullable.Value(list) =>
     list->AddMembersFlowUi.scrollToOffset({
-      animated: ProfileFollowListUi.isNative,
+      animated: AppEnv.isNative,
       offset: -.headerHeight,
     })
   | _ => ()
@@ -35,7 +35,7 @@ let scrollToTop = (scrollElRef: listRef, headerHeight) =>
 
 let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter) =>
   React.useEffect3(() => {
-    if ProfileFollowListUi.isNative && isFocused {
+    if AppEnv.isNative && isFocused {
       switch scrollElRef.current {
       | Nullable.Value(list) => setScrollViewTag(findListNativeTag(list))
       | _ => ()

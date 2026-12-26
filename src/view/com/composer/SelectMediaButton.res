@@ -28,7 +28,7 @@ let supportedImageMimes = [
   "image/svg+xml",
   "image/webp",
   "image/avif",
-  ...MediaUi.isNative ? ["image/heic"] : [],
+  ...AppEnv.isNative ? ["image/heic"] : [],
 ]
 
 let supportsImage = mime => supportedImageMimes->Array.includes(mime)
@@ -282,7 +282,7 @@ let \"SelectMediaButton" = (
     onSelectAssets({kind: result.kind, assets: result.assets, errors})->ignore
   }, (l, onSelectAssets, selectionCountRemaining, allowedAssetTypes))
   let onPressSelectMedia = React.useCallback6(async () => {
-    let allowed = if MediaUi.isNative {
+    let allowed = if AppEnv.isNative {
       let (photoAccess, videoAccess) = await Promise.all2((
         requestPhotoAccessIfNeeded(),
         requestVideoAccessIfNeeded(),
@@ -297,7 +297,7 @@ let \"SelectMediaButton" = (
         {kind: #error},
       )
     } else {
-      if MediaUi.isNative && NativeApi.Keyboard.isVisible() {
+      if AppEnv.isNative && NativeApi.Keyboard.isVisible() {
         NativeApi.Keyboard.dismiss()
       }
       let result = await sheetWrapper(

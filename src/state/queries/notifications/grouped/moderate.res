@@ -12,7 +12,6 @@ type notificationModerationArgs = {
 external moderationOpts: notificationModerationArgs => option<Profile.options> = "moderationOpts"
 
 @get external hiddenReplyUris: notificationModerationArgs => Set.t<string> = "hiddenReplyUris"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 let isFollowing = actor =>
   switch Profile.viewer(actor) {
@@ -87,7 +86,7 @@ let defineData = (target, key, value) =>
 let copyActors = (notification, actors, hiddenDids) => {
   let filteredDids = () =>
     JsArray.filter(actorDids(notification), did => !(hiddenDids->Set.has(did)))
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copyWithOverrides(notification, {"actors": actors, "actorDids": filteredDids()})
   } else {
     let target = dict{}
@@ -101,7 +100,7 @@ let copyActors = (notification, actors, hiddenDids) => {
 let copyItems = (notification, items, hiddenUris) => {
   let filteredUris = () =>
     JsArray.filter(postUris(notification), uri => !(hiddenUris->Set.has(uri)))
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copyWithOverrides(notification, {"items": items, "postUris": filteredUris()})
   } else {
     let target = dict{}

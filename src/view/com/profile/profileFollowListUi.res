@@ -16,7 +16,6 @@ external useProfileFollowsQuery: (
   sortOptions,
 ) => ProfileListUi.result<followsPage> = "useProfileFollowsQuery"
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @module("#/lib/routes/navigation")

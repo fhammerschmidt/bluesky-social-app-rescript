@@ -1,12 +1,11 @@
 type route = {key: string, name: [#MessagesSettings], params?: unit}
 type screenProps = {route: route, navigation: ReactNavigation.navigation}
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 external screenFromFields: dict<unknown> => screenProps = "%identity"
 
 let copyScreenProps = props =>
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copy(props)
   } else {
     let copy = dict{}

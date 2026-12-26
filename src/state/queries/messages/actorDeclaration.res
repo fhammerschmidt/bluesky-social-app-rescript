@@ -42,7 +42,6 @@ external deleteRecord: RescriptAtproto.Client.method<deleteParams, deleteRespons
 external declarationSchema: RescriptAtproto.Client.recordSchema<declaration> = "declaration"
 
 @module("#/logger") @scope("logger") external logError: JsPromise.reason => unit = "error"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 external profileFromFields: dict<unknown> => ProfileModeration.view = "%identity"
 
 type resolved = {allowIncoming: string, allowGroupInvites: string}
@@ -80,7 +79,7 @@ let associatedChat = profile =>
   }
 
 let merge = (old, resolved) =>
-  if isNative {
+  if AppEnv.isNative {
     let associated = ProfileModeration.rawAssociated(old)
     let chat = associatedChat(old)
     let chatCopy = JsObject.assignTwo(dict{}, chat, resolved)

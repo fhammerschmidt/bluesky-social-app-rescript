@@ -34,7 +34,7 @@ let \"Onboarding" = React.component((_props: props) => {
   let findContactsEnabled = CountryAllowlist.useIsFindContactsFeatureEnabledBasedOnGeolocation()
   let showFindContacts =
     U.env !== "e2e" &&
-    U.isNative &&
+    AppEnv.isNative &&
     findContactsEnabled &&
     !PostUi.enabled(PostUi.features(ax), U.importContactsDisable(PostUi.features(ax)))
   let (state, dispatch) = React.useReducerWithMapState(

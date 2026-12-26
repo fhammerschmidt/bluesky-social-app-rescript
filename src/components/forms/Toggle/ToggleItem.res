@@ -60,7 +60,6 @@ external groupSetFieldValue: ToggleGroup.context => ToggleGroup.fieldChange => u
 @get external interactionState: UseInteractionState.interaction => bool = "state"
 @get external interactionEnter: UseInteractionState.interaction => unit => unit = "onIn"
 @get external interactionExit: UseInteractionState.interaction => unit => unit = "onOut"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 type haptics
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external toggleHaptic: (haptics, bool) => unknown = "toggle"
@@ -102,7 +101,7 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props<'result>
     let kind = rawKind(props)
     let label = rawLabel(props)
     let highlightRow = rawHighlight(props)
-    let rest = isNative
+    let rest = AppEnv.isNative
       ? JsObject.omitBabelRest(props, excluded)
       : JsObject.omitOwnEnumerable(props, excluded)
     (children, name, value, disabled, onChange, isInvalid, style, kind, label, highlightRow, rest)
@@ -213,7 +212,7 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props<'result>
       "style": JsValue.toUnknown(hostStyle),
       "children": JsValue.toUnknown(child),
     }
-    let hostProps = if isNative {
+    let hostProps = if AppEnv.isNative {
       JsObject.assignTwo(start, rest, finish)
     } else {
       JsObject.copyOwnEnumerableTo(start, rest)

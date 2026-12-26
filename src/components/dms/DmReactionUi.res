@@ -1,7 +1,6 @@
 module Style = NativeStyle
 module Ui = RescriptUi
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("react") external useStringState: string => (string, string => unit) = "useState"
 @module("react") external useNullState: Null.t<'a> => (Null.t<'a>, Null.t<'a> => unit) = "useState"

@@ -1,6 +1,5 @@
 module Fs = ExpoFileSystem
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 type details = {safeMessage: JsPromise.reason}
 type listing = {items: array<Fs.directoryItem>}
 @module("#/logger") @scope("logger") external warn: (string, details) => unit = "warn"
@@ -12,7 +11,7 @@ let getCompressorOutputRoot = () => isIos ? Fs.makeDirectory3(Fs.document, "..",
 
 // Call only when no upload is in flight, as in the original implementation.
 let purgeCompressedVideos = () => {
-  if isNative {
+  if AppEnv.isNative {
     let items = NativeControl.tryCatchSync(
       () => {
         let root = getCompressorOutputRoot()

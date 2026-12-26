@@ -152,7 +152,7 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
               {Lingui.trans(Lingui.msg({message: "Read blog post"}))}
             </BadgeUi.ButtonText>
           </VerificationUi.Link>
-          {NuxDialogUi.isNative
+          {AppEnv.isNative
             ? <NuxDialogUi.SolidButton
                 label={l(Lingui.msgTag`Close`)}
                 size=#small

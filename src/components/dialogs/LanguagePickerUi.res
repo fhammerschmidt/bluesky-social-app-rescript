@@ -27,7 +27,6 @@ type appLanguage = {code2: string, name: string}
 @module("#/locale/languages") external appLanguages: array<appLanguage> = "APP_LANGUAGES"
 @module("#/locale/languages") external languages: array<language> = "LANGUAGES"
 @module("#/locale/languages") external mapCode2: dict<language> = "LANGUAGES_MAP_CODE2"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/alf") @scope("atoms") external pt2xl: Style.t = "pt_2xl"
 @module("#/alf") @scope("atoms") external justifyBetween: Style.t = "justify_between"

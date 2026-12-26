@@ -181,7 +181,7 @@ module Inner = {
                     {Lingui.trans(Lingui.msgTag`Already have a code?`)}
                   </BadgeUi.ButtonText>
                 </Ui.Button>
-                {Ui.isNative
+                {AppEnv.isNative
                   ? <Ui.Button
                       label={l(Lingui.msgTag`Cancel`)}
                       color=#secondary

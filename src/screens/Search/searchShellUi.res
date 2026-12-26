@@ -26,7 +26,6 @@ external useAutocomplete: autocompleteOptions => autocomplete = "useAutocomplete
 
 type toastOptions = {@as("type") kind: [#success | #error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 @module("#/alf")
 external nativeAnimation: Reanimated.builder => option<Reanimated.builder> = "native"

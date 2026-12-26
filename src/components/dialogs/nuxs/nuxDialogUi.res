@@ -16,7 +16,6 @@ type enabledProps = {
 }
 
 @module("#/env") external isE2e: bool = "IS_E2E"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 type context = {activeNux: option<string>, dismissActiveNux: unit => unit}
 

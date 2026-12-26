@@ -545,7 +545,7 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
       </SettingsScreenUi.HeaderContent>
       <SettingsScreenUi.HeaderSlot />
     </SettingsScreenUi.HeaderOuter>
-    {ContactDiscoveryUi.isNative
+    {AppEnv.isNative
       ? switch data {
         | Nullable.Value(data) if JsValue.isTruthy(data) =>
           switch data.syncStatus->Nullable.toOption {

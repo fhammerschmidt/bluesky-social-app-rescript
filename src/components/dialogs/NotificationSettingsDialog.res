@@ -1,7 +1,6 @@
 module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/alf") @scope("atoms") external mbMd: Style.t = "mb_md"
 
 module DoneButton = {
@@ -74,7 +73,7 @@ module Inner = {
               />}
         </SettingsList.ContainerComponent>
         {React.jsx(VerificationUi.DialogClose.make, dict{})}
-        {isNative
+        {AppEnv.isNative
           ? <DoneButton
               color=#primary
               size=#large

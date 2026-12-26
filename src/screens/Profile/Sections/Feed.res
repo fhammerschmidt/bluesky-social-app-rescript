@@ -53,7 +53,7 @@ let \"ProfileFeedSection" = React.component((
   let (hasNew, setHasNew) = ReactState.useBoolState(false)
   let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
   let shouldUseAdjustedNumToRender = feed->String.endsWith("posts_and_author_threads")
-  let isVideoFeed = ProfileFollowListUi.isNative && feed->String.endsWith("posts_with_video")
+  let isVideoFeed = AppEnv.isNative && feed->String.endsWith("posts_with_video")
   let adjustedInitialNumToRender = ProfileSectionUi.useAdjustedInitialNumToRender({
     "screenHeightOffset": headerHeight,
   })

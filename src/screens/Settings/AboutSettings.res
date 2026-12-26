@@ -92,7 +92,7 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
             {Lingui.trans(Lingui.msg({message: "Send error report"}))}
           </SettingsList.ItemTextComponent>
         </SettingsList.PressableItemComponent>
-        {SettingsUtilityUi.isNative
+        {AppEnv.isNative
           ? <SettingsList.PressableItemComponent
               onPress={() => onClearImageCache()}
               label={l(Lingui.msgTag`Clear image cache`)}

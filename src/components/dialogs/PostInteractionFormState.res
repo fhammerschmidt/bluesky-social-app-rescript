@@ -16,11 +16,10 @@ external disableRule: {"$type": string} => Policy.rule = "%identity"
 // The create-record helper intentionally accepts a copied open record with
 // overridden embeddingRules, preserving any other source fields/getters.
 external copiedCreateInput: Policy.record => Policy.createInput = "%identity"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @obj external withRules: (~embeddingRules: Policy.rules) => dict<unknown> = ""
 
 let quoteRecord = (postgate, enabled) => {
-  let input = if isNative {
+  let input = if AppEnv.isNative {
     JsObject.copyWithOverrides(
       postgate,
       withRules(~embeddingRules=enabled ? [] : [disableRule(Policy.embeddingRules["disableRule"])]),

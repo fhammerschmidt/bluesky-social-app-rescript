@@ -3,7 +3,6 @@ type offset = {offset: float}
 type nativeOffset = {animated: bool, offset: float}
 @send external scrollToOffset: (listMethods, offset) => unit = "scrollToOffset"
 @send external scrollToNativeOffset: (listMethods, nativeOffset) => unit = "scrollToOffset"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @get external sourceInfo: PostSource.postSource => Nullable.t<FeedSourceInfo.t> = "feedSourceInfo"

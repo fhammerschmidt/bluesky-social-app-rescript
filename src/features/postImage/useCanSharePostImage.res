@@ -1,5 +1,4 @@
 @get external postImageEnable: PostUi.features => string = "PostImageEnable"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 let getQuotedRecord = post => {
   let embed = post->RescriptAtproto.PostView.embed
@@ -100,7 +99,7 @@ let useCanSharePostImage = post => {
   let ax = PostUi.useAnalytics()
   let moderationOpts = PostUi.useModerationOpts()
   switch moderationOpts {
-  | Nullable.Value(moderationOpts) if isNative =>
+  | Nullable.Value(moderationOpts) if AppEnv.isNative =>
     let features = ax->PostUi.features
     features->PostUi.enabled(features->postImageEnable) && canSharePostImage(post, moderationOpts)
   | _ => false

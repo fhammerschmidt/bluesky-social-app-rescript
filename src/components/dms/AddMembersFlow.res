@@ -154,7 +154,7 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
             Ui.web(Ui.pbLg),
           ])}
         >
-          {U.isNative
+          {AppEnv.isNative
             ? <U.Button
                 label={l(Lingui.msg({message: "Back"}))}
                 size=#large

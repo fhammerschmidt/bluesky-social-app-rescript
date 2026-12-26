@@ -353,7 +353,7 @@ module DevOptions = {
             </SettingsList.ItemTextComponent>
           </SettingsList.PressableItemComponent>
         : React.null}
-      {ContactDiscoveryUi.isNative && JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
+      {AppEnv.isNative && JsValue.isTruthy(isCurrentlyRunningPullRequestDeployment)
         ? <SettingsList.PressableItemComponent
             onPress={() => restoreDefaultChannel()->ignore}
             label={l(Lingui.msgTag`Unapply Pull Request`)}
@@ -584,7 +584,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
             {Lingui.trans(Lingui.msgTag`Content and media`)}
           </SettingsList.ItemTextComponent>
         </SettingsList.LinkItemComponent>
-        {ContactDiscoveryUi.isNative &&
+        {AppEnv.isNative &&
         findContactsEnabled &&
         !SettingsRootUi.enabledFeature(
           SettingsRootUi.features(ax),

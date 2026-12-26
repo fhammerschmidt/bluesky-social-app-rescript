@@ -82,7 +82,7 @@ let make = React.component(({name}: props) => {
   let followerCount = followers->Array.length
   let showFollowersPromo = ReactState.useMemo8(
     () =>
-      ProfileFollowListUi.isNative &&
+      AppEnv.isNative &&
       isMe &&
       findContactsEnabled &&
       !ProfileFollowListUi.contactsSettingDisabled(features) &&

@@ -286,7 +286,7 @@ let \"InitiateChatFlow" = (
             InviteTextButtonUi.justifyBetween,
           ])}
         >
-          {A.isNative
+          {AppEnv.isNative
             ? <A.Button
                 label={l(Lingui.msg({message: "Back"}))}
                 size=#large
@@ -349,7 +349,7 @@ let \"InitiateChatFlow" = (
                     value=groupName
                     returnKeyType=#next
                     keyboardAppearance={t.scheme}
-                    selectTextOnFocus={A.isNative}
+                    selectTextOnFocus={AppEnv.isNative}
                     autoFocus=false
                     accessibilityRole=#text
                     clearButtonMode=#"while-editing"

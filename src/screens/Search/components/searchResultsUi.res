@@ -76,7 +76,6 @@ module Loader = {
   @module("#/components/Loader") external make: React.component<props> = "Loader"
 }
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/alf") external nativeAction: (unit => unit) => option<unit => unit> = "native"
 @module("#/alf") @scope("atoms") external pyXl: Style.t = "py_xl"
 @module("#/alf") @scope("atoms") external pyLg: Style.t = "py_lg"

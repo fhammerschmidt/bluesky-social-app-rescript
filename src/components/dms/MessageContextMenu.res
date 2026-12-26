@@ -15,7 +15,6 @@ external useGoogleTranslate: unit => (string, string) => promise<unit> = "useGoo
 @get external facets: DmLexicon.message => option<array<SdkRichText.facet>> = "facets"
 @module("expo-clipboard") external setStringAsync: string => promise<unknown> = "setStringAsync"
 @get external groupChatsDisable: PostUi.features => string = "GroupChatsDisable"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @get external nullableHandle: Profile.view => Nullable.t<string> = "handle"
 type timeOptions = {timeStyle: [#short]}
 @new external fromString: string => Date.t = "Date"
@@ -154,7 +153,7 @@ let \"MessageContextMenu" = (props: props) => {
     }
   }, (l, convo, message, did))
   <Root>
-    {isNative && reactionsAvailable
+    {AppEnv.isNative && reactionsAvailable
       ? <Auxiliary
           align={isFromSelf ? #right : #left}
           style={Style.Array([isFromSelf && isGroupChatEnabled ? Style.Null : Ui.mlSm])}

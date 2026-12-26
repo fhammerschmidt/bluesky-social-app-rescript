@@ -31,7 +31,6 @@ module Lingui = Bindings.Lingui
 @module("#/alf") @scope("atoms") external p2xs: Style.t = "p_2xs"
 @module("#/alf") external webNode: React.element => option<React.element> = "web"
 @module("#/alf") external webIndices: array<int> => option<array<int>> = "web"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 type breakpoints = {gtPhone: bool}

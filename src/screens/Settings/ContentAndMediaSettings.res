@@ -168,7 +168,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
               <SettingsList.DividerComponent />
             </>
           : React.null}
-        {LanguagePickerUi.isNative
+        {AppEnv.isNative
           ? <Toggle.Item
               name="use_in_app_browser"
               label={l(Lingui.msgTag`Use in-app browser to open links`)}

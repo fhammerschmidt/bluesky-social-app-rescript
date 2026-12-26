@@ -167,7 +167,7 @@ module DialogInner = {
         | _ => React.null
         }}
       </NativeView>
-      {if DraftUi.isNative {
+      {if AppEnv.isNative {
         <CloseButton
           label={l(Lingui.msg({message: "Close"}))}
           onPress={() => control->BadgeUi.close}

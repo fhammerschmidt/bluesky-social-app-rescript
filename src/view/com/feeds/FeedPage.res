@@ -24,7 +24,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
     let isBskyVideoFeed = CustomFeedUi.videoFeedUris->Array.includes(FeedSourceInfo.uri(feedInfo))
     let feedIsVideoMode =
       CustomFeedUi.contentMode(feedInfo) === Nullable.make(CustomFeedUi.contentModeVideo)
-    FeedPageUi.isNative && (isBskyVideoFeed || feedIsVideoMode)
+    AppEnv.isNative && (isBskyVideoFeed || feedIsVideoMode)
   }, [feedInfo])
   let theme = RescriptUi.useTheme()
   let {gtMobile} = RescriptUi.useBreakpoints()
@@ -73,7 +73,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
     })
   }, (ax, scrollToTop, feed, queryClient))
 
-  let shouldPrefetch = FeedPageUi.isNative && isPageAdjacent
+  let shouldPrefetch = AppEnv.isNative && isPageAdjacent
   let isDiscoverFeed = FeedSourceInfo.uri(feedInfo) == FeedPageUi.discoverFeedUri
   <NativeView.DataView testID dataSet={dict{"nosnippet": isDiscoverFeed ? Some("") : None}}>
     <FeedPageUi.MainScrollProvider>

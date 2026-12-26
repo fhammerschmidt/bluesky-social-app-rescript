@@ -18,7 +18,6 @@ module Icon = TEMPLATE
 @get external contrast500: Ui.palette => string = "contrast_500"
 @get external bgContrast50: Ui.themeAtoms => Ui.colorAtom = "bg_contrast_50"
 @get external textContrastLow: Ui.themeAtoms => Ui.colorAtom = "text_contrast_low"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 @module("#/lib/hooks/useDebouncedValue")
 external useDebouncedValue: (string, float) => string = "useDebouncedValue"

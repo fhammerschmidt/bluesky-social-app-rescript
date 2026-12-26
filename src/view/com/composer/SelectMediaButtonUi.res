@@ -5,7 +5,6 @@ type assetType = [#video | #image | #gif]
 type asset = ExpoImagePicker.asset
 
 @module("./videos/metadata") external hasWebCodecs: unit => bool = "hasWebCodecs"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/lib/constants") external videoMaxDuration: float = "VIDEO_MAX_DURATION_MS"
 @module("#/lib/constants") external videoMaxSize: float = "VIDEO_MAX_SIZE"

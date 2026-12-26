@@ -187,7 +187,7 @@ let \"Footer" = React.component(({onNext, nextBtnText}: props) => {
   let isProfiles = state.currentStep == #Profiles
   let length = isProfiles ? Array.length(state.profiles) : Array.length(state.feeds)
   let minimum = isProfiles ? 8 : 0
-  let native = StarterPackWizardUi.isNative
+  let native = AppEnv.isNative
   <NativeView
     style={Style.Array([
       Ui.borderT,

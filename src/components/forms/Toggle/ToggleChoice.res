@@ -277,7 +277,6 @@ let \"BaseRadio" = React.component(@directive("'use no memo'") (props: flags) =>
 // The complete context is structurally a superset of the five BaseRadio flags.
 external copiedFlags: ToggleItem.state => flags = "%identity"
 external copiedWebFlags: dict<unknown> => flags = "%identity"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 let \"Radio" = React.component(@directive("'use no memo'") (_: empty) => {
   let context = ToggleItem.useItemContext()
@@ -285,7 +284,7 @@ let \"Radio" = React.component(@directive("'use no memo'") (_: empty) => {
     () =>
       React.jsx(
         \"BaseRadio",
-        isNative
+        AppEnv.isNative
           ? JsObject.copy(context)->copiedFlags
           : JsObject.omitOwnEnumerable(context, [])->copiedWebFlags,
       ),

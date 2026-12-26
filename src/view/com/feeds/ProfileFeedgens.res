@@ -154,7 +154,7 @@ let \"ProfileFeedgens" = React.component((
     }
   , (l, t, error, refetch, onPressRetryLoadMore, preferences, navigation, isSelf))
   React.useEffect3(() => {
-    if ProfileFollowListUi.isNative && enabled->Option.getOr(false) {
+    if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
       | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
       | _ => ()

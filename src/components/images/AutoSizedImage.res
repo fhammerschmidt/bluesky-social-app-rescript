@@ -5,8 +5,6 @@ module Animated = Reanimated
 module View = NativeView
 module Pressable = NativePressable.DynamicImage
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 @module("#/state/preferences/large-alt-badge")
 external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
 
@@ -29,7 +27,7 @@ let \"ConstrainedImage" = React.component((props: constrainedProps) => {
   let theme = RescriptUi.useTheme()
   // The percentage padding controls the image height.
   let outerAspectRatio = React.useMemo2(() => {
-    let ratio = isNative
+    let ratio = AppEnv.isNative
       ? Math.min(1. / aspectRatio, minMobileAspectRatio->Nullable.toOption->Option.getOr(16. / 9.))
       : Math.min(1. / aspectRatio, 1.)
     `${JsValue.toString(ratio * 100.)}%`

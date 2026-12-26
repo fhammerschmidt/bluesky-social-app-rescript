@@ -6,7 +6,6 @@ type props = {control: BadgeUi.dialogControl, modcause?: Cause.cause}
 @get external rawCause: props => Nullable.t<Cause.cause> = "modcause"
 @get external listUri: Cause.sourceList => string = "uri"
 @get external sourceDid: Cause.source => option<string> = "did"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @unboxed type gutter = Pixels(float) | @as("base") Base
 @module("#/alf") external useGutters: array<gutter> => Style.t = "useGutters"
 
@@ -254,7 +253,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
             xGutters,
             RescriptUi.pyMd,
             RescriptUi.borderT,
-            !isNative ? Style.Object(t.atoms.bg_contrast_25) : Style.False,
+            !AppEnv.isNative ? Style.Object(t.atoms.bg_contrast_25) : Style.False,
             Style.Object(t.atoms.border_contrast_low),
             Style.Object(
               dict{
@@ -327,7 +326,7 @@ let \"ModerationDetailsDialogInner" = React.component((props: props) => {
         </NativeView>
       | _ => ReactElements.falseNode
       }}
-      {isNative
+      {AppEnv.isNative
         ? <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(40)})} />
         : ReactElements.falseNode}
       <DialogUi.Close />

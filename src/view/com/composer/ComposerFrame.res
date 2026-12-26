@@ -63,7 +63,6 @@ type atoms = {flex_1: Style.t, flex_grow: Style.t}
 @module("#/alf") external web: Style.t => Style.t = "web"
 @get external contrast200: RescriptUi.palette => string = "contrast_200"
 @get @return(nullable) external currentDraftId: T.state => option<string> = "draftId"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isIOS: bool = "IS_IOS"
 @module("#/env") external isIPad: bool = "IS_IPAD"
 
@@ -181,7 +180,7 @@ let \"ComposerFrame" = (
   let thread = composerState.thread
   let isReply = V.isTruthy(replyTo)
   let isThread = thread.posts->Array.length > 1
-  let isWebFooterSticky = !isNative && isThread
+  let isWebFooterSticky = !AppEnv.isNative && isThread
   let footer =
     <>
       <SuggestedLanguage

@@ -5,7 +5,6 @@ module Animated = Reanimated
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
 @module("#/lib/constants") external maxDmGraphemeLength: int = "MAX_DM_GRAPHEME_LENGTH"

@@ -36,7 +36,6 @@ type logError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 type successToast = {@as("type") kind: [#success]}
 @module("#/components/Toast") external showSuccess: (string, successToast) => unit = "show"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 module Outer = {
   type props = {control: BadgeUi.dialogControl, children: React.element}

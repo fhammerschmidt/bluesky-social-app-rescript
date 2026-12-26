@@ -305,7 +305,7 @@ let \"ProfileStarterPacks" = React.component((
     (isFetchingNextPage, hasNextPage, isError, fetchNextPage),
   )
   React.useEffect3(() => {
-    if ProfileFollowListUi.isNative && enabled->Option.getOr(false) {
+    if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
       | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
       | _ => ()

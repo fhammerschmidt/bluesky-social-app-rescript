@@ -78,7 +78,7 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
       onEndReached={!JsValue.isTruthy(query) && !screenReaderEnabled
         ? Some(() => fetchNextPage()->ignore)
         : None}
-      onEndReachedThreshold={StarterPackWizardUi.isNative ? 2.0 : 0.25}
+      onEndReachedThreshold={AppEnv.isNative ? 2.0 : 0.25}
       keyboardDismissMode=#"on-drag"
       listEmptyComponent={<View style={Style.Array([Ui.flex1, Ui.alignCenter, Ui.mtLg, Ui.pxLg])}>
         {isLoading

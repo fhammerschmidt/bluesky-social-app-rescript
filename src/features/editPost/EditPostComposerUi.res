@@ -39,7 +39,6 @@ external toPostLanguages: string => array<string> = "toPostLanguages"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isIpad: bool = "IS_IPAD"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
 @module("#/lib/constants") external maxGraphemeLength: float = "MAX_GRAPHEME_LENGTH"
 

@@ -12,7 +12,7 @@ let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
   })
   ContactDiscoveryUi.useEnableMinimalShellMode()
   <SettingsScreenUi.Screen>
-    {ContactDiscoveryUi.isNative
+    {AppEnv.isNative
       ? <Reanimated.LayoutConfig skipEntering=true skipExiting=true>
           <OnboardingContactsUi.ScreenTransition
             key={ContactsFlowState.step(state)} direction=transitionDirection

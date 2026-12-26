@@ -1,6 +1,5 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 // The media shortcut forwards original open option records, including enumerable symbols.
 @get
@@ -39,7 +38,7 @@ let \"ComposerPrompt" = React.component((_props: props) => {
   , (openComposer, analytics))
   switch profile {
   | Some(profile) if JsValue.isTruthy(profile) =>
-    let accessibilityRole = isNative ? Some(#button) : None
+    let accessibilityRole = AppEnv.isNative ? Some(#button) : None
     let accessibilityLabel = translate(Lingui.msgTag`Compose new post`)
     let accessibilityHint = translate(Lingui.msgTag`Opens the post composer`)
     let avatar = Profile.avatar(profile)

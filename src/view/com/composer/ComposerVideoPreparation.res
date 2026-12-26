@@ -2,7 +2,6 @@ module T = ComposerDraftTypes
 module V = JsValue
 module Picker = ExpoImagePicker
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/lib/constants") external maxDuration: float = "VIDEO_MAX_DURATION_MS"
 
@@ -10,7 +9,7 @@ let needsProbe = asset =>
   switch asset->Picker.duration {
   | Nullable.Value(_) => false
   | _ =>
-    isNative &&
+    AppEnv.isNative &&
     switch asset->Picker.mimeType {
     | Nullable.Value(mimeType) => mimeType != "image/gif"
     | _ => true

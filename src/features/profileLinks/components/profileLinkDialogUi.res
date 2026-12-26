@@ -92,7 +92,6 @@ module StyledButtonText = {
 
 type haptics = {tap: unit => unit, longPress: unit => unit}
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 type followLinkOptions = {to: string, displayText: string, shouldProxy: bool}
 type followLink = {onPress: RescriptUi.gestureEvent => unit}
 @module("#/components/Link") external useLink: followLinkOptions => followLink = "useLink"

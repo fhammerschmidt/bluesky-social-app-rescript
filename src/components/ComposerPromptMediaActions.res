@@ -10,8 +10,6 @@ type props = {onOpenComposer: mediaOptions => unit, onShortcutPress?: shortcut =
 @get @return(nullable)
 external shortcutHandler: props => option<shortcut => unit> = "onShortcutPress"
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type logger
 @get external logger: PostUi.analytics => logger = "logger"
 type logDetails = {error: JsPromise.reason}
@@ -81,7 +79,7 @@ let useGalleryAction =
       let run = NativeControl.createConditionalAwaitChainGuard(
         () => {
           onShortcutPress->Option.forEach(callback => callback(#gallery))
-          if isNative {
+          if AppEnv.isNative {
             true
           } else {
             onOpenComposer({openGallery: true})
@@ -186,7 +184,7 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
       },
     )
   <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapMd])}>
-    {isNative
+    {AppEnv.isNative
       ? <ShortcutButton
           onPress={event => {
             NativeEvents.stopPropagation(event)

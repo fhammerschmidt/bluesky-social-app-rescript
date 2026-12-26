@@ -102,7 +102,7 @@ let useLabelerButtonsCore = (
         >
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Edit Profile`)}</BadgeUi.ButtonText>
         </BadgeUi.SmallActionButton>
-        {ProfileHeaderActionsUi.isNative
+        {AppEnv.isNative
           ? <BadgeUi.SmallActionButton
               testID="profileHeaderShareButton"
               size=#small
@@ -125,7 +125,7 @@ let useLabelerButtonsCore = (
             </BadgeUi.SmallActionButton>
           : ReactElements.falseNode}
         <EditProfileDialog profile control=editProfileControl />
-        {ProfileHeaderActionsUi.isNative
+        {AppEnv.isNative
           ? <InviteFriendsDialog control=inviteFriendsControl />
           : ReactElements.falseNode}
       </>

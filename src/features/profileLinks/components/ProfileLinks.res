@@ -262,7 +262,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
               playTapHaptic()
               logClick(link)
             }}
-            onLongPress=?{ProfileLinkDialogUi.isNative
+            onLongPress=?{AppEnv.isNative
               ? Some(
                   () => {
                     playLongPressHaptic()

@@ -41,8 +41,6 @@ module Description = {
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type session = {hasSession: bool, currentAccount?: BadgeUi.account}
 @module("#/state/session") external useSession: unit => session = "useSession"
 

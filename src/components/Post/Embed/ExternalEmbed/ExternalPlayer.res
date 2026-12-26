@@ -1,8 +1,6 @@
 module Animated = Reanimated
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type props = {link: PostEmbedUi.link, params: EmbedPlayer.params, post?: RescriptAtproto.PostView.t}
 @get @return(nullable) external postValue: props => option<RescriptAtproto.PostView.t> = "post"
 // The aspect is already a native style record, not an array or registered ID.
@@ -139,7 +137,7 @@ let \"ExternalPlayer" = React.component((props: props) => {
   , (params.type_, windowDims.width, windowDims.height, link.thumb))
   let viewRef = Animated.useViewAnimatedRef()
   let measure = Animated.measureRefValue
-  let native = isNative
+  let native = AppEnv.isNative
   let frameCallback = Animated.useFrameCallback(@directive("'worklet'") () => {
     switch measure(viewRef) {
     | Null.Value(measurement) if JsValue.isTruthy(measurement) =>

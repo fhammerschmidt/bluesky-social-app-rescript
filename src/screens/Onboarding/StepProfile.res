@@ -190,7 +190,7 @@ let \"StepProfile" = React.component((_props: props) => {
         }
       },
       compress: image => Manip.compressIfNeeded(image, ProfileMediaUi.sizeConfig),
-      shouldPrefetch: () => AccountSecurityUi.isNative,
+      shouldPrefetch: () => AppEnv.isNative,
       prefetch: image => ExpoImage.prefetchOne(image.path),
       finish: image => setAvatar(prev => Avatar.Updates.setPhoto(prev, image)),
     })

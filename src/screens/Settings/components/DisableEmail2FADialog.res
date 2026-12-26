@@ -189,7 +189,7 @@ let \"DisableEmail2FADialog" = React.component(({control}: props) => {
             </NativeView>
           </NativeView>
         }}
-        {!gtMobile && Ui.isNative
+        {!gtMobile && AppEnv.isNative
           ? <NativeView style={Style.Object(dict{"height": JsValue.toUnknown(40)})} />
           : ReactElements.falseNode}
       </NativeView>

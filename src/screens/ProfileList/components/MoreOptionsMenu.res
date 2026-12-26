@@ -74,7 +74,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
     RescriptAtproto.AtUri.rkey(RescriptAtproto.AtUri.make(uri)),
   )
   let onPressShare = () =>
-    if ProfileFollowListUi.isNative {
+    if AppEnv.isNative {
       shareSheetControl->BadgeUi.openDialog
     } else {
       Sharing.shareUrl(shareLink)->ignore
@@ -363,7 +363,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
         "$type": JsValue.toUnknown("app.bsky.graph.defs#listView"),
       }}
     />
-    {ProfileFollowListUi.isNative
+    {AppEnv.isNative
       ? <ShareSheet
           control=shareSheetControl
           subject={{

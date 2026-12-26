@@ -115,7 +115,7 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
       </ConvoUi.Trigger>
       <ProfileMediaUi.MenuOuter showCancel=true>
         <ConvoUi.Group>
-          {ProfileFollowListUi.isNative
+          {AppEnv.isNative
             ? <ProfileMediaUi.MenuItem
                 testID="changeAvatarCameraBtn"
                 label={l(Lingui.msgTag`Upload from Camera`)}
@@ -133,7 +133,7 @@ let \"EditableUserAvatar" = ({?kind, size, avatar, onSelectNewAvatar}: editableP
             onPress=onOpenLibrary
           >
             <ConvoUi.ItemText>
-              {ProfileFollowListUi.isNative
+              {AppEnv.isNative
                 ? Lingui.trans(Lingui.msgTag`Upload from Library`)
                 : Lingui.trans(Lingui.msgTag`Upload from Files`)}
             </ConvoUi.ItemText>
@@ -244,7 +244,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
       avatarEl
     } else {
       switch status->LiveStatusTypes.asActive {
-      | Some(active) if ProfileFollowListUi.isNative || AvatarPreviewUi.isWebTouchDevice =>
+      | Some(active) if AppEnv.isNative || AvatarPreviewUi.isWebTouchDevice =>
         <>
           <AvatarPreviewUi.Button
             label={l(Lingui.msgTag`${Lingui.Text(avatarLabel(profile))}'s avatar`)}

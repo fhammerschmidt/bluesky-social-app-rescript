@@ -1,5 +1,3 @@
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 /** Logs app opens via universal/app links from the web QR card. */
 let useLogAppQrOpen = (linkingUrl: Null.t<string>) => {
   let ax = PostUi.useAnalytics()
@@ -11,7 +9,7 @@ let useLogAppQrOpen = (linkingUrl: Null.t<string>) => {
     }
   )
   React.useEffect1(() => {
-    if isNative {
+    if AppEnv.isNative {
       switch linkingUrl {
       | Value(url) if url != "" => log(url)
       | _ => ()
