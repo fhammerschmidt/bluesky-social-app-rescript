@@ -109,6 +109,7 @@ module Uri = {
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors: bool,
     contentFit?: [#cover],
+    cachePolicy?: [#none | #memory | #disk | #"memory-disk"],
   }
 
   @module("expo-image") external make: React.component<props> = "Image"

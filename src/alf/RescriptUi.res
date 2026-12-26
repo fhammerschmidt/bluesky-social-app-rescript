@@ -570,3 +570,8 @@ module LegacyText = {
 type fontStyle = {fontSize: Nullable.t<float>}
 @module("#/alf") external flattenNativeStyle: Style.t => Nullable.t<fontStyle> = "flatten"
 @module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
+
+module Heading3 = {
+  type props = {children: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "H3"
+}

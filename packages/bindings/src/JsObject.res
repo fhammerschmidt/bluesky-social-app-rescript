@@ -83,3 +83,6 @@ external omitBabelRest: ('a, array<string>) => dict<unknown> = "default"
 external copyWithOverrides: (@as(json`{}`) _, 'source, 'override) => 'source = "assign"
 
 @val @scope("Object") external copy: (@as(json`{}`) _, 'source) => 'source = "assign"
+
+@val @scope("Object") external values: dict<'a> => array<'a> = "values"
+@val @scope("JSON") external stringifyPretty: ('a, @as(json`null`) _, int) => string = "stringify"

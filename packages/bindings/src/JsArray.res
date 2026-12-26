@@ -79,3 +79,5 @@ module BabelHead = {
 @send external forEach: (array<'a>, 'a => 'b) => unit = "forEach"
 
 @send @variadic external pushSpread: (array<'a>, array<'a>) => int = "push"
+
+@send external flatMap: (array<'a>, 'a => array<'b>) => array<'b> = "flatMap"
