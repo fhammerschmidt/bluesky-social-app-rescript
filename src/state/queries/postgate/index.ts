@@ -9,12 +9,12 @@ import {logger} from '#/logger'
 import {updatePostShadow} from '#/state/cache/postShadow'
 import {STALE} from '#/state/queries'
 import {useGetPosts} from '#/state/queries/post'
+import {createMaybeDetachedQuoteEmbed} from '#/state/queries/postgate/PostgateEmbeds'
 import {
-  createMaybeDetachedQuoteEmbed,
   createPostgateRecord,
   mergePostgateRecords,
   POSTGATE_COLLECTION,
-} from '#/state/queries/postgate/util'
+} from '#/state/queries/postgate/PostgatePolicy'
 import {usePdsClient} from '#/state/session'
 import {app, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'

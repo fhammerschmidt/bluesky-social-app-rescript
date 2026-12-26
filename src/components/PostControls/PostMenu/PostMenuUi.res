@@ -40,12 +40,6 @@ external useBlock: ProfileModeration.view => (PostMenuActions.queue, PostMenuAct
 external useMute: ProfileModeration.view => (PostMenuActions.queue, PostMenuActions.queue) =
   "useProfileMuteMutationQueue"
 
-type quoteOptions = {viewerDid: string, post: PostView.t}
-
-@module("#/state/queries/postgate/util")
-external maybeQuote: quoteOptions => Nullable.t<PostMenuActions.quoteEmbed> =
-  "getMaybeDetachedQuoteEmbed"
-
 @get external pinned: PostView.viewer => Nullable.t<bool> = "pinned"
 @get external muted: ProfileModeration.viewer => Nullable.t<bool> = "muted"
 

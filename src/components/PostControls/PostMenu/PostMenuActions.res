@@ -136,7 +136,7 @@ let makeThreadMute = (
       },
     )
 
-type quoteEmbed = {uri: RescriptAtproto.AtUri.uriString, isDetached: bool, isOwnedByViewer: bool}
+type quoteEmbed = PostgateEmbeds.quoteEmbed
 
 type quoteInput = {
   post: PostView.t,

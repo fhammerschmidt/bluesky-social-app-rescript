@@ -2,7 +2,7 @@ import {
   createPostgateRecord,
   embeddingRules,
   mergePostgateRecords,
-} from './util'
+} from './PostgatePolicy'
 
 it('merges detached URIs in first-seen order and retains the first rule object', () => {
   const post = 'at://did:plc:a/app.bsky.feed.post/anchor'

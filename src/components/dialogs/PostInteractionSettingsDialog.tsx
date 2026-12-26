@@ -20,7 +20,7 @@ import {
 import {
   createPostgateRecord,
   embeddingRules,
-} from '#/state/queries/postgate/util'
+} from '#/state/queries/postgate/PostgatePolicy'
 import {
   createThreadgateViewQueryKey,
   type ThreadgateAllowUISetting,
