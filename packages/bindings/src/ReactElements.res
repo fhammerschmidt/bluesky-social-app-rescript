@@ -25,6 +25,7 @@ module RenderChild: {
   external renderer: ('props => React.element) => t<'props> = "%identity"
   let render: (t<'props>, 'props) => React.element
   let isRenderer: t<'props> => bool
+  let wrap: (t<'props>, React.element => React.element) => t<'props>
 } = {
   type t<'props>
   // These typed injections preserve the two original JS child forms.
@@ -34,6 +35,13 @@ module RenderChild: {
   external asFunction: t<'props> => 'props => React.element = "%identity"
 
   let isRenderer = child => typeof(child) == #function
+
+  let wrap = (child, wrapper) =>
+    if isRenderer(child) {
+      renderer(args => wrapper(asFunction(child)(args)))
+    } else {
+      node(wrapper(asNode(child)))
+    }
 
   let render = (child, props) =>
     if isRenderer(child) {

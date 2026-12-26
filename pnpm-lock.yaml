@@ -895,6 +895,9 @@ importers:
 
   packages/bindings:
     dependencies:
+      '@babel/runtime':
+        specifier: 7.29.2
+        version: 7.29.2
       '@bsky.app/expo-bluesky-image-compressor':
         specifier: link:../../modules/expo-bluesky-image-compressor
         version: link:../../modules/expo-bluesky-image-compressor
