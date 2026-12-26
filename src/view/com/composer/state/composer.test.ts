@@ -8,7 +8,7 @@ jest.mock('#/logger', () => ({
     warn: jest.fn(),
   },
 }))
-jest.mock('#/state/queries/postgate/util', () => ({
+jest.mock('#/state/queries/postgate/PostgatePolicy', () => ({
   createPostgateRecord: jest.fn(() => ({})),
 }))
 jest.mock('#/state/queries/threadgate', () => ({

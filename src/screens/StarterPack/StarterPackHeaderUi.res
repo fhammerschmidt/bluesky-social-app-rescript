@@ -45,7 +45,7 @@ external creatorLink: StarterPackQueryContext.pack => Nullable.t<AvatarPreviewUi
 external makeProfileLink: Nullable.t<AvatarPreviewUi.profileLink> => string = "makeProfileLink"
 
 @get
-external descriptionFacets: LexiconBindings.starterPackRecord => option<array<RichText.facet>> =
+external descriptionFacets: LexiconBindings.starterPackRecord => option<array<SdkRichText.facet>> =
   "descriptionFacets"
 
 module Button = {
