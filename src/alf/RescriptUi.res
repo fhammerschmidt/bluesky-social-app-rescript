@@ -550,3 +550,4 @@ module LegacyText = {
 @module("#/alf") @scope("atoms") external mlMd: Style.t = "ml_md"
 
 @get external contrast400: palette => string = "contrast_400"
+@get external pink: palette => string = "pink"

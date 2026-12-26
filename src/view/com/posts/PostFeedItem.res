@@ -538,16 +538,19 @@ let \"FeedItemInner" = React.memo(
               feedDescriptor,
             },
           )}
-          <PostPresentationUi.PostControls
-            post
-            record
-            richText
-            onPressReply
-            logContext=#FeedItem
-            threadgateRecord
-            postNumbering
-            onShowLess
-          />
+          {React.jsx(
+            PostControls.make,
+            PostControls.feedProps(
+              ~post,
+              ~record,
+              ~richText,
+              ~onPressReply,
+              ~logContext=#FeedItem,
+              ~threadgateRecord,
+              ~postNumbering,
+              ~onShowLess,
+            ),
+          )}
           <KnownLikers
             post={PostPresentationUi.knownLikersPost(post)}
             feature={PostPresentationUi.knownLikersFeature}

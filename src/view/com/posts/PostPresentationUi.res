@@ -111,21 +111,6 @@ module PreviewableUserAvatar = {
   external make: React.component<props> = "PreviewableUserAvatar"
 }
 
-module PostControls = {
-  type props = {
-    post: RescriptAtproto.PostView.t,
-    record: postRecord,
-    richText: SdkRichText.t,
-    onPressReply: unit => unit,
-    logContext: [#FeedItem],
-    threadgateRecord: Nullable.t<threadgateRecord>,
-    postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-    onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-  }
-
-  @module("#/components/PostControls") external make: React.component<props> = "PostControls"
-}
-
 module TranslatedPost = {
   type props = {hideTranslateLink: bool, post: RescriptAtproto.PostView.t}
   @module("#/components/Post/Translated") external make: React.component<props> = "TranslatedPost"
@@ -301,17 +286,6 @@ type standaloneEmbedProps = {
 
 @module("#/components/Post/Embed/PostEmbed")
 external standaloneEmbed: React.component<standaloneEmbedProps> = "Embed"
-
-type standaloneControlsProps = {
-  post: RescriptAtproto.PostView.t,
-  record: postRecord,
-  richText: SdkRichText.t,
-  onPressReply: unit => unit,
-  logContext: [#Post],
-}
-
-@module("#/components/PostControls")
-external standaloneControls: React.component<standaloneControlsProps> = "PostControls"
 
 type replyAuthorProps = {parentAuthor: string}
 

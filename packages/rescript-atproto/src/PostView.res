@@ -19,3 +19,10 @@ let authorDid = post => author(post).did
 @set external setType: (t, [#"app.bsky.feed.defs#postView"]) => unit = "$type"
 
 @get external bookmarked: viewer => Nullable.t<bool> = "bookmarked"
+@get external like: viewer => Nullable.t<string> = "like"
+@get external repost: viewer => Nullable.t<string> = "repost"
+@get external replyDisabled: viewer => Nullable.t<bool> = "replyDisabled"
+@get external replyCount: t => Nullable.t<float> = "replyCount"
+@get external likeCount: t => Nullable.t<float> = "likeCount"
+@get external repostCount: t => Nullable.t<float> = "repostCount"
+@get external quoteCount: t => Nullable.t<float> = "quoteCount"
