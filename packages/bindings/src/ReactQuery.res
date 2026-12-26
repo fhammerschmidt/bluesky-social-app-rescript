@@ -242,6 +242,15 @@ type storedQueryOptions<'key, 'result> = {
   queryFn: unit => promise<'result>,
 }
 
+@obj
+external storedOptions: (
+  ~queryKey: 'key,
+  ~queryFn: unit => promise<'result>,
+  ~staleTime: float,
+  ~gcTime: float,
+  ~enabled: bool,
+) => storedQueryOptions<'key, 'result> = ""
+
 @module("@tanstack/react-query")
 external useStoredQuery: storedQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
 
@@ -610,3 +619,41 @@ external variableErrorObserved: variableMutationResult<'variables, 'result> => N
   "error"
 
 @get external fullLoadingObserved: fullQueryResult<'result> => bool = "isLoading"
+
+// Unlike onMutate, these optional lifecycle stages need not create a preceding
+// awaited preparation step. The callbacks receive the original variables.
+type mutationWithVariableCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useMutationWithVariableCallbacks: mutationWithVariableCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+// A mutation filter may compare the actual submitted variables by identity.
+type pendingMutationState<'variables> = {variables: Nullable.t<'variables>}
+type pendingMutation<'variables> = {state: pendingMutationState<'variables>}
+
+type pendingMutationFilter<'variables> = {
+  mutationKey: array<string>,
+  predicate: pendingMutation<'variables> => bool,
+}
+
+@module("@tanstack/react-query")
+external useIsMutating: pendingMutationFilter<'variables> => float = "useIsMutating"
+
+@get
+external callbackMutate: callbackMutationResult<'variables> => ('variables, errorCallback) => unit =
+  "mutate"
+
+@get external callbackMutationPending: callbackMutationResult<'variables> => bool = "isPending"
+
+@get
+external variableMutateRawObserved: variableMutationResult<
+  'variables,
+  'result,
+> => 'variables => unknown = "mutate"

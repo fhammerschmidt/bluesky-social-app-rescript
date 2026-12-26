@@ -1,10 +1,10 @@
 import {LexError} from '@atproto/lex'
 import {t} from '@lingui/core/macro'
 
-import {isNetworkError} from '#/lib/network-error'
+import {isNetworkError} from '#/lib/networkError'
 import {isXrpcError} from '#/lib/xrpc-error'
 
-export {isNetworkError} from '#/lib/network-error'
+export {isNetworkError} from '#/lib/networkError'
 
 /**
  * The text to show the user when no special case applies.
