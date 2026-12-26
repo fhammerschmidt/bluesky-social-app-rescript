@@ -74,3 +74,4 @@ let \"CharProgress" = ({count, ?max, ?style, ?textStyle, ?size}: props) => {
 }
 
 let \"CharProgress" = React.component(\"CharProgress")
+let make = \"CharProgress"

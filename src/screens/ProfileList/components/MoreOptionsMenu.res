@@ -77,7 +77,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
     if ProfileFollowListUi.isNative {
       shareSheetControl->BadgeUi.openDialog
     } else {
-      InviteLinkUi.shareUrl(shareLink)->ignore
+      Sharing.shareUrl(shareLink)->ignore
     }
 
   let onRemoveFromSavedFeeds = () =>
@@ -364,7 +364,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       }}
     />
     {ProfileFollowListUi.isNative
-      ? <ProfileListMenuUi.ShareSheet
+      ? <ShareSheet
           control=shareSheetControl
           subject={{
             kind: #list,
