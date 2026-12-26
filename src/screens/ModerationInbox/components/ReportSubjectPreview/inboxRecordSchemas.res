@@ -8,7 +8,7 @@ type reply = {parent: strongRef}
 type post = {
   reply: Nullable.t<reply>,
   text: string,
-  facets: Nullable.t<array<RichText.facet>>,
+  facets: Nullable.t<array<SdkRichText.facet>>,
   tags: Nullable.t<array<string>>,
   langs: Nullable.t<array<string>>,
   createdAt: string,

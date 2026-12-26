@@ -10,13 +10,19 @@ jest.mock('#/lib/haptics', () => ({
 jest.mock('#/components/PostControls/RepostButtonMenu', () => {
   const {View} = require('react-native')
 
-  return {
-    RepostButtonMenu: ({longPressToQuote}: {longPressToQuote?: boolean}) => (
+  const RepostButtonMenu = ({
+    longPressToQuote,
+  }: {
+    longPressToQuote?: boolean
+  }) => {
+    'use no memo'
+    return (
       <View
         testID={longPressToQuote ? 'ipad-repost-menu' : 'web-repost-menu'}
       />
-    ),
+    )
   }
+  return {RepostButtonMenu, make: RepostButtonMenu}
 })
 jest.mock('#/components/Dialog', () => {
   const {View} = require('react-native')
@@ -30,13 +36,18 @@ jest.mock('#/components/Dialog', () => {
 jest.mock('#/components/PostControls/PostControlButton', () => {
   const {View} = require('react-native')
 
+  const PostControlButton = () => {
+    'use no memo'
+    return <View />
+  }
   return {
-    PostControlButton: () => <View />,
+    PostControlButton,
+    make: PostControlButton,
     PostControlButtonIcon: () => null,
     PostControlButtonText: () => null,
   }
 })
-jest.mock('#/components/PostControls/util', () => ({
+jest.mock('#/components/PostControls/PostControlUtils', () => ({
   useFormatPostStatCount: () => String,
 }))
 jest.mock('#/state/session', () => ({
