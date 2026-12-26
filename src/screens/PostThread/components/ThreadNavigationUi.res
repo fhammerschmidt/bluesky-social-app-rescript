@@ -29,3 +29,39 @@ module NavigationLink = {
 
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
+
+@module("#/screens/PostThread/const") external treeIndent: float = "TREE_INDENT"
+@module("#/screens/PostThread/const") external treeAviWidth: float = "TREE_AVI_WIDTH"
+
+module RetryButton = {
+  type props = {
+    label: string,
+    size: [#small],
+    variant: [#solid],
+    color: [#secondary_inverted],
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module RetryIcon = {
+  type props = {icon: TEMPLATE.icon, position: [#right]}
+  @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
+}
+
+@module("#/lib/routes/links") external makeTopicLink: string => string = "makeTopicLink"
+
+module TopicLink = {
+  type props = {
+    testID: string,
+    to: string,
+    label: string,
+    style: NativeStyle.t,
+    hoverStyle: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("#/components/Link") external make: React.component<props> = "Link"
+}

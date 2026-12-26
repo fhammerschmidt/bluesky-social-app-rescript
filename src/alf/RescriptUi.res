@@ -578,3 +578,5 @@ module Heading3 = {
 }
 
 @module("#/alf") @scope("atoms") external flex0: Style.t = "flex_0"
+
+@module("#/alf") @scope(("atoms", "rounded_sm")) external roundedSmRadius: float = "borderRadius"

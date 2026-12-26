@@ -89,3 +89,6 @@ external babelTriple: (('a, 'b, 'c), @as(json`3`) _) => ('a, 'b, 'c) = "default"
 @get_index external tripleFirst: (('a, 'b, 'c), @as(json`0`) _) => 'a = ""
 @get_index external tripleSecond: (('a, 'b, 'c), @as(json`1`) _) => 'b = ""
 @get_index external tripleThird: (('a, 'b, 'c), @as(json`2`) _) => 'c = ""
+
+// Native Array(length) accepts a JS number and throws for invalid lengths.
+@val external sparseWithLength: float => array<'a> = "Array"
