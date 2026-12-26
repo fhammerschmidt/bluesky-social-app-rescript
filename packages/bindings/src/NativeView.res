@@ -540,3 +540,14 @@ module NullableRefStyle = {
   type props = {ref: React.ref<Nullable.t<node>>, style: NativeStyle.t}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module CaptureRef = {
+  type props = {
+    ref: ReactRef.t<node>,
+    collapsable: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

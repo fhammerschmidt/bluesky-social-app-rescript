@@ -205,3 +205,16 @@ module UriImage = {
   type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
   @module("react-native") external make: React.component<props> = "Image"
 }
+
+module LoadableAssetImage = {
+  type props = {
+    source: AssetImage.source,
+    accessibilityIgnoresInvertColors: bool,
+    blurRadius: option<float>,
+    onLoad: unit => unit,
+    onError: unit => unit,
+    style: NativeStyle.t,
+  }
+
+  @module("react-native") external make: React.component<props> = "Image"
+}
