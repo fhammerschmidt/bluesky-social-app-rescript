@@ -3,7 +3,14 @@ import {Text as MockText} from 'react-native'
 import {fireEvent, render} from '@testing-library/react-native'
 
 import {themes} from '#/alf/themes'
-import {createSharedToggleStyles, Group, Item, useItemContext} from './index'
+import {
+  createSharedToggleStyles,
+  Group,
+  Item,
+  Platform,
+  Switch,
+  useItemContext,
+} from '../Toggle'
 
 const mockToggle = jest.fn()
 jest.mock('#/lib/haptics', () => ({useHaptics: () => ({toggle: mockToggle})}))
@@ -106,4 +113,8 @@ it('keeps disabled and invalid selection layers in their original precedence', (
   ])
   expect(styles.baseHoverStyles).toEqual([])
   expect(styles.indicatorStyles).toEqual([])
+})
+
+it('retains the native Platform export as the real Switch component', () => {
+  expect(Platform).toBe(Switch)
 })
