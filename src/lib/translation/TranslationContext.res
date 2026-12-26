@@ -89,3 +89,13 @@ let setKey = (previous, key, value) => {
 
 @get external optionForce: options => Nullable.t<bool> = "forceGoogleTranslate"
 @get external optionKey: options => string = "key"
+
+@obj external optionsForKey: (~key: string) => options = ""
+
+@obj
+external sourceParams: (
+  ~text: string,
+  ~expectedTargetLanguage: string,
+  ~expectedSourceLanguage: string,
+  ~possibleSourceLanguages: Nullable.t<array<string>>,
+) => params = ""
