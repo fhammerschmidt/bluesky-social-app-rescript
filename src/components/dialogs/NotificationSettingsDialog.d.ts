@@ -1,4 +1,4 @@
-import {type NotificationSettingsPreferenceName} from '#/state/queries/notifications/settings'
+import {type NotificationSettingsPreferenceName} from '#/state/queries/notifications/notificationSettingsQuery'
 import type * as Dialog from '#/components/Dialog'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 type NotificationSettingsDialogProps = {

@@ -786,3 +786,26 @@ external prefetchOptions: (
   ~queryFn: unit => promise<'result>,
   ~staleTime: float,
 ) => staleQueryOptions<'key, 'result> = ""
+
+type optionalEnabledQueryOptions<'key, 'data> = {
+  queryKey: 'key,
+  queryFn: unit => promise<'data>,
+  @as("enabled") optionalEnabled: option<bool>,
+}
+
+@module("@tanstack/react-query")
+external useOptionalEnabledQuery: optionalEnabledQueryOptions<'key, 'data> => queryResultWithError<
+  'data,
+> = "useQuery"
+
+type syncOptimisticErrorOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onMutate: 'variables => unit,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncOptimisticErrorMutation: syncOptimisticErrorOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

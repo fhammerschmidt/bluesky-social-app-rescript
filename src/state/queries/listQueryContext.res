@@ -18,3 +18,6 @@ external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "use
 // The moderation hook returns undefined until its provider is ready.
 @module("#/state/preferences/moderation-opts")
 external useModerationOptsOption: unit => option<ProfileModeration.options> = "useModerationOpts"
+
+@module("#/state/session")
+external useChatClient: unit => RescriptAtproto.Client.t = "useChatClient"

@@ -6,7 +6,7 @@ import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type NotificationSettingsPreference} from '#/state/queries/notifications/settings'
+import {type NotificationSettingsPreference} from '#/state/queries/notifications/notificationSettingsQuery'
 import {ChatNotificationDialogs} from './ChatNotificationDialogs'
 import {PreferenceControls} from './PreferenceControls'
 import {SettingPreview} from './SettingPreview'
@@ -54,7 +54,7 @@ jest.mock('#/alf', () => ({
   platform: (props: {native: unknown; web: unknown}) => mockPlatform(props),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
-jest.mock('#/state/queries/notifications/settings', () => ({
+jest.mock('#/state/queries/notifications/notificationSettingsQuery', () => ({
   useNotificationSettingsUpdateMutation: () => ({mutate: mockMutate}),
 }))
 jest.mock('#/components/Loader', () => ({

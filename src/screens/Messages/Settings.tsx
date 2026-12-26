@@ -13,7 +13,7 @@ import {useUpdateActorDeclaration} from '#/state/queries/messages/actor-declarat
 import {
   type NotificationSettingsPreference,
   useChatNotificationSettingsQuery,
-} from '#/state/queries/notifications/settings'
+} from '#/state/queries/notifications/notificationSettingsQuery'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {ExportCarDialog} from '#/screens/Settings/components/ExportCarDialog'

@@ -113,7 +113,7 @@ jest.mock('expo-notifications', () => ({
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (callback: () => void) => mockFocus(callback),
 }))
-jest.mock('#/state/queries/notifications/settings', () => ({
+jest.mock('#/state/queries/notifications/notificationSettingsQuery', () => ({
   useNotificationSettingsQuery: () => {
     mockUseContext(mockEpochContext)
     return mockAppQuery

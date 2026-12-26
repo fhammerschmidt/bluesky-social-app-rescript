@@ -152,7 +152,9 @@ let \"ActivityNotificationSettingsScreen" = React.component((_props: props) => {
                 name=#subscribedPost
                 preference=?{preferences
                 ->Nullable.toOption
-                ->Option.flatMap(data => data->Dict.get("subscribedPost"))}
+                ->Option.flatMap(data =>
+                  NotificationPreferencesUi.getPreference(data, #subscribedPost)
+                )}
               />
             </NativeView>}
       </SettingsList.ContainerComponent>}

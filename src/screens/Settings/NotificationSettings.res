@@ -48,7 +48,9 @@ let requestPermission = async (permissions, queryClient) => {
 }
 
 let preference = (settings, name: NotificationPreferencesUi.name) =>
-  settings->Nullable.toOption->Option.flatMap(data => data->Dict.get(name :> string))
+  settings
+  ->Nullable.toOption
+  ->Option.flatMap(data => NotificationPreferencesUi.getPreference(data, name))
 
 let row = (control, label, icon, title, settings, name, ~chatError=false) =>
   <SettingsList.PressableItemComponent
