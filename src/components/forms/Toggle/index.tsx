@@ -22,8 +22,9 @@ import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {CheckThick_Stroke2_Corner0_Rounded as Checkmark} from '#/components/icons/SvgIconCheck'
 import {Text} from '#/components/Typography'
 import {IS_NATIVE} from '#/env'
+import {useGroupContext} from './ToggleGroup'
 
-export * from './Panel'
+export {Panel, PanelGroup, PanelIcon, PanelText} from './Panel'
 
 export type ItemState = {
   name: string
@@ -45,21 +46,6 @@ const ItemContext = createContext<ItemState>({
   focused: false,
 })
 ItemContext.displayName = 'ToggleItemContext'
-
-const GroupContext = createContext<{
-  values: string[]
-  disabled: boolean
-  type: 'radio' | 'checkbox'
-  maxSelectionsReached: boolean
-  setFieldValue: (props: {name: string; value: boolean}) => void
-}>({
-  type: 'checkbox',
-  values: [],
-  disabled: false,
-  maxSelectionsReached: false,
-  setFieldValue: () => {},
-})
-GroupContext.displayName = 'ToggleGroupContext'
 
 export type GroupProps = React.PropsWithChildren<{
   type?: 'radio' | 'checkbox'
@@ -89,68 +75,7 @@ export function useItemContext() {
   return useContext(ItemContext)
 }
 
-export function Group({
-  children,
-  values: providedValues,
-  onChange,
-  disabled = false,
-  type = 'checkbox',
-  maxSelections,
-  label,
-  style,
-}: GroupProps) {
-  const groupRole = type === 'radio' ? 'radiogroup' : undefined
-  const values = type === 'radio' ? providedValues.slice(0, 1) : providedValues
-
-  const setFieldValue = useCallback<
-    (props: {name: string; value: boolean}) => void
-  >(
-    ({name, value}) => {
-      if (type === 'checkbox') {
-        const pruned = values.filter(v => v !== name)
-        const next = value ? pruned.concat(name) : pruned
-        onChange(next)
-      } else {
-        onChange([name])
-      }
-    },
-    [type, onChange, values],
-  )
-
-  const maxReached = !!(
-    type === 'checkbox' &&
-    maxSelections &&
-    values.length >= maxSelections
-  )
-
-  const context = useMemo(
-    () => ({
-      values,
-      type,
-      disabled,
-      maxSelectionsReached: maxReached,
-      setFieldValue,
-    }),
-    [values, disabled, type, maxReached, setFieldValue],
-  )
-
-  return (
-    <GroupContext.Provider value={context}>
-      <View
-        style={[a.w_full, style]}
-        role={groupRole}
-        {...(groupRole === 'radiogroup'
-          ? {
-              'aria-label': label,
-              accessibilityLabel: label,
-              accessibilityRole: groupRole,
-            }
-          : {})}>
-        {children}
-      </View>
-    </GroupContext.Provider>
-  )
-}
+export {Group} from './ToggleGroup'
 
 export function Item({
   children,
@@ -173,7 +98,7 @@ export function Item({
     disabled: groupDisabled,
     setFieldValue,
     maxSelectionsReached,
-  } = useContext(GroupContext)
+  } = useGroupContext()
   const {
     state: hovered,
     onIn: onHoverIn,

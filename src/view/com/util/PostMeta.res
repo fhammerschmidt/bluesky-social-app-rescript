@@ -24,7 +24,7 @@ type queryClient
 @module("#/state/queries/profile")
 external unstableCacheProfileView: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, string) => string = "niceDate"
