@@ -1,4 +1,4 @@
-import {type Nux} from '#/state/queries/nuxs'
+import {type Nux} from '#/state/queries/nuxs/nuxQueries'
 export function useNuxDialogContext(): {
   activeNux: Nux | undefined
   dismissActiveNux: () => void

@@ -16,7 +16,7 @@ import {
   useFeedPreviews,
 } from '#/state/queries/explore-feed-previews'
 import {useGetPopularFeedsQuery} from '#/state/queries/feedQueries'
-import {Nux, useNux} from '#/state/queries/nuxs'
+import {Nux, useNux} from '#/state/queries/nuxs/nuxQueries'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {
   createGetSuggestedFeedsQueryKey,

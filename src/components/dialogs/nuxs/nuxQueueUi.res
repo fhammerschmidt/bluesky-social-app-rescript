@@ -1,5 +1,8 @@
-@module("#/state/queries/nuxs") @scope("Nux") external editNux: string = "EditPostsAnnouncement"
-@module("#/state/queries/nuxs") @scope("Nux") external groupNux: string = "GroupChatsAnnouncement"
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
+external editNux: string = "EditPostsAnnouncement"
+
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
+external groupNux: string = "GroupChatsAnnouncement"
 
 type preferencesResult = {data: Nullable.t<NuxDialogUi.preferences>}
 
@@ -22,11 +25,14 @@ external useGeolocation: unit => InternationalTelephoneCodes.location = "useGeol
 
 type nux = {id: string, completed: bool}
 type nuxsResult = {nuxs: Nullable.t<array<nux>>}
-@module("#/state/queries/nuxs") external useNuxs: unit => nuxsResult = "useNuxs"
+@module("#/state/queries/nuxs/nuxQueries") external useNuxs: unit => nuxsResult = "useNuxs"
 type saveResult = {mutateAsync: NuxDialogUi.nuxSave => promise<unknown>}
-@module("#/state/queries/nuxs") external useSaveNux: unit => saveResult = "useSaveNux"
+@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => saveResult = "useSaveNux"
 type resetResult = {mutate: array<string> => unit}
-@module("#/state/queries/nuxs") external useResetNuxs: unit => resetResult = "useResetNuxs"
+
+@module("#/state/queries/nuxs/nuxQueries")
+external useResetNuxs: unit => resetResult = "useResetNuxs"
+
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 type logData = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external error: (string, logData) => unit = "error"

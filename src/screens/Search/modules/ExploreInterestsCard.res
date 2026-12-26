@@ -13,9 +13,9 @@ external usePreferencesQuery: unit => query = "usePreferencesQuery"
 
 type nux = {id: string, completed: bool, data: option<unknown>}
 type mutation = {mutateAsync: nux => promise<unknown>}
-@module("#/state/queries/nuxs") external useSaveNux: unit => mutation = "useSaveNux"
+@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => mutation = "useSaveNux"
 
-@module("#/state/queries/nuxs") @scope("Nux")
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
 external exploreInterestsCard: string = "ExploreInterestsCard"
 
 module Link = {

@@ -36,13 +36,13 @@ type viewMatchesProps = {
 type nux = {completed: bool}
 type nuxResult = {nux: option<nux>}
 
-@module("#/state/queries/nuxs") @scope("Nux")
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
 external bannerNux: string = "FindContactsDismissibleBanner"
 
-@module("#/state/queries/nuxs") external useNux: string => nuxResult = "useNux"
+@module("#/state/queries/nuxs/nuxQueries") external useNux: string => nuxResult = "useNux"
 type nuxUpdate = {id: string, completed: bool, data: option<unknown>}
 type nuxMutation = {mutate: nuxUpdate => unit, variables: unknown}
-@module("#/state/queries/nuxs") external useSaveNux: unit => nuxMutation = "useSaveNux"
+@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => nuxMutation = "useSaveNux"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 module FlowLink = {

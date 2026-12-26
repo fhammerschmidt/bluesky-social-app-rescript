@@ -5,12 +5,14 @@ type nuxResult = {nux: Nullable.t<nux>, status: nuxStatus}
 type completion = {id: nuxId, completed: bool, data: option<unit>}
 type saveNux = {mutate: completion => unit}
 
-@module("#/state/queries/nuxs") @scope("Nux")
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
 external postViewCountHint: nuxId = "PostViewCountHint"
 
-@module("#/state/queries/nuxs") external useNux: nuxId => nuxResult = "useNux"
-@module("#/state/queries/nuxs") external useSaveNux: unit => saveNux = "useSaveNux"
-@module("#/state/queries/nuxs") external saveNuxMutationKey: array<string> = "saveNuxMutationKey"
+@module("#/state/queries/nuxs/nuxQueries") external useNux: nuxId => nuxResult = "useNux"
+@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => saveNux = "useSaveNux"
+
+@module("#/state/queries/nuxs/nuxQueries")
+external saveNuxMutationKey: array<string> = "saveNuxMutationKey"
 
 @get external hasDeclaredAge: ModerationScreenUi.flags => bool = "hasDeclaredAge"
 @get external isLoading: ModerationScreenUi.ageState => bool = "isLoading"

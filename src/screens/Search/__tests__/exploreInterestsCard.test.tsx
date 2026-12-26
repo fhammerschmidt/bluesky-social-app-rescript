@@ -51,7 +51,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: () => ({data: mockPrefs}),
 }))
-jest.mock('#/state/queries/nuxs', () => ({
+jest.mock('#/state/queries/nuxs/nuxQueries', () => ({
   Nux: {ExploreInterestsCard: 'ExploreInterestsCard'},
   useSaveNux: () => ({mutateAsync: mockSave}),
 }))

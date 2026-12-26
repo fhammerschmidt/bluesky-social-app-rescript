@@ -106,7 +106,7 @@ jest.mock('#/logger', () => ({
     error: (message: string, meta: unknown) => mockError(message, meta),
   },
 }))
-jest.mock('#/state/queries/nuxs', () => ({
+jest.mock('#/state/queries/nuxs/nuxQueries', () => ({
   Nux: {
     EditPostsAnnouncement: 'EditPostsAnnouncement',
     GroupChatsAnnouncement: 'GroupChatsAnnouncement',

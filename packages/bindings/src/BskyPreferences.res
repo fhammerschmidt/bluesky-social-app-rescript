@@ -12,3 +12,9 @@ external overwriteSavedFeeds: RescriptAtproto.Client.method<
   array<RescriptAtproto.SavedFeed.write>,
   unknown,
 > = "overwriteSavedFeeds"
+
+@module("@bsky/sdk/utils")
+external nuxSchema: ZodSchema.t = "nuxSchema"
+
+@module("@bsky/sdk")
+external upsertNux: RescriptAtproto.Client.method<dict<unknown>, unknown> = "upsertNux"

@@ -2,7 +2,7 @@ import type zod from 'zod'
 
 import {type BaseNux} from '#/state/queries/nuxs/types'
 
-export enum Nux {
+export declare enum Nux {
   NeueTypography = 'NeueTypography',
   ExploreInterestsCard = 'ExploreInterestsCard',
   InitialVerificationAnnouncement = 'InitialVerificationAnnouncement',
@@ -29,7 +29,7 @@ export enum Nux {
   PolicyUpdate202508 = 'PolicyUpdate202508',
 }
 
-export const nuxNames = new Set(Object.values(Nux))
+export const nuxNames: Set<Nux>
 
 export type AppNux = BaseNux<
   | {
@@ -114,25 +114,4 @@ export type AppNux = BaseNux<
     }
 >
 
-export const NuxSchemas: Record<Nux, zod.ZodObject<any> | undefined> = {
-  [Nux.NeueTypography]: undefined,
-  [Nux.ExploreInterestsCard]: undefined,
-  [Nux.InitialVerificationAnnouncement]: undefined,
-  [Nux.ActivitySubscriptions]: undefined,
-  [Nux.AtmosphereNux]: undefined,
-  [Nux.AtmosphereFirstActionWelcomeDialog]: undefined,
-  [Nux.AtmosphereActivityFeedHint]: undefined,
-  [Nux.AgeAssuranceDismissibleNotice]: undefined,
-  [Nux.AgeAssuranceDismissibleFeedBanner]: undefined,
-  [Nux.PolicyUpdate202508]: undefined,
-  [Nux.BookmarksAnnouncement]: undefined,
-  [Nux.FindContactsAnnouncement]: undefined,
-  [Nux.FindContactsDismissibleBanner]: undefined,
-  [Nux.LiveNowBetaDialog]: undefined,
-  [Nux.DraftsAnnouncement]: undefined,
-  [Nux.GroupChatsAnnouncement]: undefined,
-  [Nux.InviteFriendsAnnouncement]: undefined,
-  [Nux.IPadBetaAnnouncement]: undefined,
-  [Nux.EditPostsAnnouncement]: undefined,
-  [Nux.PostViewCountHint]: undefined,
-}
+export const NuxSchemas: Record<Nux, zod.AnyZodObject | undefined>

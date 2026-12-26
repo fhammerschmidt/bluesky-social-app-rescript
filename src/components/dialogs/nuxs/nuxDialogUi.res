@@ -78,7 +78,7 @@ module InviteFriendsDialog = {
 type route = {name: [#FindContactsFlow], params: option<unknown>}
 @module("#/Navigation") external navigate: route => unit = "navigate"
 
-@module("#/state/queries/nuxs") @scope("Nux")
+@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
 external inviteNux: string = "InviteFriendsAnnouncement"
 
 @module("#/alf/themes") @scope(("themes", "lightPalette"))

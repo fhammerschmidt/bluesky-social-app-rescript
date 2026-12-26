@@ -139,3 +139,8 @@ external babelArrayLikeToArray: array<'a> => array<'a> = "default"
 @send external every: (array<'a>, 'a => bool) => bool = "every"
 
 @send external reduce: (array<'item>, ('acc, 'item) => 'acc, 'acc) => 'acc = "reduce"
+
+// Native filter(Boolean) narrows absent object options while preserving the original callback identity.
+type truthinessPredicate
+@val external booleanPredicate: truthinessPredicate = "Boolean"
+@send external filterPresent: (array<option<'a>>, truthinessPredicate) => array<'a> = "filter"
