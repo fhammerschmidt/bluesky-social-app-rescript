@@ -1,28 +1,22 @@
 import {useCallback, useMemo, useState} from 'react'
-import {LayoutAnimation, Text as NestedText, View} from 'react-native'
+import {View} from 'react-native'
 import {AtUri} from '@atproto/syntax'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
-import {Plural, Trans} from '@lingui/react/macro'
-import {useQueryClient} from '@tanstack/react-query'
+import {Trans} from '@lingui/react/macro'
 
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {STALE} from '#/state/queries'
 import {useMyListsQuery} from '#/state/queries/myListsQueries'
-import {useGetPost} from '#/state/queries/post'
 import {
-  createPostgateQueryKey,
-  getPostgateRecord,
   usePostgateQuery,
   useWritePostgateMutation,
 } from '#/state/queries/postgate'
 import {
   createPostgateRecord,
   embeddingRules,
-} from '#/state/queries/postgate/util'
+} from '#/state/queries/postgate/PostgatePolicy'
 import {
-  createThreadgateViewQueryKey,
   type ThreadgateAllowUISetting,
   threadgateViewToAllowUISetting,
   useSetThreadgateAllowMutation,
@@ -31,25 +25,21 @@ import {
 import {
   PostThreadContextProvider,
   usePostThreadContext,
-} from '#/state/queries/usePostThread'
-import {usePdsClient, useSession} from '#/state/session'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
+} from '#/state/queries/usePostThread/context'
+import {useSession} from '#/state/session'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as Toggle from '#/components/forms/Toggle'
-import {
-  ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon,
-  ChevronTop_Stroke2_Corner0_Rounded as ChevronUpIcon,
-} from '#/components/icons/SvgIconChevron'
 import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/SvgIconCircleInfo'
 import {CloseQuote_Stroke2_Corner1_Rounded as QuoteIcon} from '#/components/icons/SvgIconQuote'
 import {Loader} from '#/components/Loader'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_IOS} from '#/env'
 import {type app} from '#/lexicons'
+import {useFormState} from './PostInteractionFormState'
+import {make as PostInteractionListChoices} from './PostInteractionListChoices'
 
 export type PostInteractionSettingsFormProps = {
   canSave?: boolean
@@ -296,37 +286,6 @@ export function PostInteractionSettingsDialogControlledInner(
   )
 }
 
-/**
- * Lives outside the component because the early `return []` inside a `useMemo`
- * is memoization React Compiler cannot preserve.
- */
-function getToggleGroupValues(settings: ThreadgateAllowUISetting[]): string[] {
-  const values: string[] = []
-  for (const setting of settings) {
-    switch (setting.type) {
-      case 'everybody':
-      case 'nobody':
-        // no granularity, early return with nothing
-        return []
-      case 'followers':
-        values.push('followers')
-        break
-      case 'following':
-        values.push('following')
-        break
-      case 'mention':
-        values.push('mention')
-        break
-      case 'list':
-        values.push(`list:${setting.list}`)
-        break
-      default:
-        break
-    }
-  }
-  return values
-}
-
 export function PostInteractionSettingsForm({
   canSave = true,
   onSave,
@@ -350,58 +309,20 @@ export function PostInteractionSettingsForm({
     isPending: isListsPending,
     isError: isListsError,
   } = useMyListsQuery('curate')
-  const [quotesEnabled, setQuotesEnabled] = useState(
-    !(
-      postgate.embeddingRules &&
-      postgate.embeddingRules.find(
-        v => v.$type === embeddingRules.disableRule.$type,
-      )
-    ),
+  const {
+    quotesEnabled,
+    onChangeQuotesEnabled,
+    noOneCanReply,
+    everyoneCanReply,
+    numberOfListsSelected,
+    toggleGroupValues,
+    toggleGroupOnChange,
+  } = useFormState(
+    postgate,
+    onChangePostgate,
+    threadgateAllowUISettings,
+    onChangeThreadgateAllowUISettings,
   )
-
-  const onChangeQuotesEnabled = useCallback(
-    (enabled: boolean) => {
-      setQuotesEnabled(enabled)
-      onChangePostgate(
-        createPostgateRecord({
-          ...postgate,
-          embeddingRules: enabled ? [] : [embeddingRules.disableRule],
-        }),
-      )
-    },
-    [setQuotesEnabled, postgate, onChangePostgate],
-  )
-
-  const noOneCanReply = !!threadgateAllowUISettings.find(
-    v => v.type === 'nobody',
-  )
-  const everyoneCanReply = !!threadgateAllowUISettings.find(
-    v => v.type === 'everybody',
-  )
-  const numberOfListsSelected = threadgateAllowUISettings.filter(
-    v => v.type === 'list',
-  ).length
-
-  const toggleGroupValues = getToggleGroupValues(threadgateAllowUISettings)
-
-  const toggleGroupOnChange = (values: string[]) => {
-    const settings: ThreadgateAllowUISetting[] = []
-
-    if (values.length === 0) {
-      settings.push({type: 'everybody'})
-    } else {
-      for (const value of values) {
-        if (value.startsWith('list:')) {
-          const listId = value.slice('list:'.length)
-          settings.push({type: 'list', list: listId})
-        } else {
-          settings.push({type: value as 'followers' | 'following' | 'mention'})
-        }
-      }
-    }
-
-    onChangeThreadgateAllowUISettings(settings)
-  }
 
   return (
     <View style={[a.flex_1, a.gap_lg]}>
@@ -540,94 +461,16 @@ export function PostInteractionSettingsForm({
                 )}
               </Toggle.Item>
 
-              <Button
-                label={
-                  showLists
-                    ? _(msg`Hide lists`)
-                    : _(msg`Show lists of users to select from`)
-                }
-                accessibilityRole="togglebutton"
-                hitSlop={0}
-                onPress={() => {
-                  haptics.tap()
-                  if (IS_IOS && !showLists) {
-                    LayoutAnimation.configureNext({
-                      ...LayoutAnimation.Presets.linear,
-                      duration: 175,
-                    })
-                  }
-                  setShowLists(s => !s)
-                }}>
-                <Toggle.Panel
-                  active={numberOfListsSelected > 0}
-                  adjacent={showLists ? 'both' : 'leading'}>
-                  <Toggle.PanelText>
-                    {numberOfListsSelected === 0 ? (
-                      <Trans>Select from your lists</Trans>
-                    ) : (
-                      <Trans>
-                        Select from your lists{' '}
-                        <NestedText style={[a.font_normal, a.italic]}>
-                          <Plural
-                            value={numberOfListsSelected}
-                            other="(# selected)"
-                          />
-                        </NestedText>
-                      </Trans>
-                    )}
-                  </Toggle.PanelText>
-                  <Toggle.PanelIcon
-                    icon={showLists ? ChevronUpIcon : ChevronDownIcon}
-                  />
-                </Toggle.Panel>
-              </Button>
-              {showLists &&
-                (isListsPending ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>Loading lists...</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : isListsError ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>
-                        An error occurred while loading your lists :/
-                      </Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : lists.length === 0 ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>You don't have any lists yet.</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : (
-                  lists.map((list, i) => (
-                    <Toggle.Item
-                      key={list.uri}
-                      name={`list:${list.uri}`}
-                      type="checkbox"
-                      label={_(msg`Allow users in ${list.name} to reply`)}
-                      hitSlop={0}>
-                      {({selected}) => (
-                        <Toggle.Panel
-                          active={selected}
-                          adjacent={
-                            i === lists.length - 1 ? 'leading' : 'both'
-                          }>
-                          <Toggle.Checkbox />
-                          <UserAvatar
-                            size={24}
-                            type="list"
-                            avatar={list.avatar}
-                          />
-                          <Toggle.PanelText>{list.name}</Toggle.PanelText>
-                        </Toggle.Panel>
-                      )}
-                    </Toggle.Item>
-                  ))
-                ))}
+              <PostInteractionListChoices
+                showLists={showLists}
+                numberOfListsSelected={numberOfListsSelected}
+                lists={lists}
+                isListsPending={isListsPending}
+                isListsError={isListsError}
+                translate={_}
+                haptics={haptics}
+                setShowLists={setShowLists}
+              />
             </Toggle.PanelGroup>
           </Toggle.Group>
         </View>
@@ -701,40 +544,4 @@ function Header() {
   )
 }
 
-export function usePrefetchPostInteractionSettings({
-  postUri,
-  rootPostUri,
-}: {
-  postUri: string
-  rootPostUri: string
-}) {
-  const ax = useAnalytics()
-  const queryClient = useQueryClient()
-  const pdsClient = usePdsClient()
-  const getPost = useGetPost()
-
-  return useCallback(async () => {
-    try {
-      await Promise.all([
-        queryClient.prefetchQuery({
-          queryKey: createPostgateQueryKey(postUri),
-          queryFn: () =>
-            getPostgateRecord({pdsClient, postUri}).then(res => res ?? null),
-          staleTime: STALE.SECONDS.THIRTY,
-        }),
-        queryClient.prefetchQuery({
-          queryKey: createThreadgateViewQueryKey(rootPostUri),
-          queryFn: async () => {
-            const post = await getPost({uri: rootPostUri})
-            return post.threadgate ?? null
-          },
-          staleTime: STALE.SECONDS.THIRTY,
-        }),
-      ])
-    } catch (e: any) {
-      ax.logger.error(`Failed to prefetch post interaction settings`, {
-        safeMessage: e.message,
-      })
-    }
-  }, [ax, queryClient, pdsClient, postUri, rootPostUri, getPost])
-}
+export {usePrefetchPostInteractionSettings} from './PostInteractionPrefetch'

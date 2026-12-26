@@ -63,10 +63,10 @@ let useMessageEmbed = () => {
 }
 
 let useExtractEmbedFromFacets = (message, setEmbed) => {
-  let rt = RichText.makeText({text: message})
-  rt->RichText.detectFacetsWithoutResolution
+  let rt = SdkRichText.makeText({text: message})
+  rt->SdkRichText.detectFacetsWithoutResolution
   let uriFromFacet = ref(None)
-  for facet of rt->RichText.facets->Option.getOr([]) {
+  for facet of rt->SdkRichText.facets->Option.getOr([]) {
     for feature of facet.features {
       switch Lex.asType(Lex.link, feature) {
       | Nullable.Value(link) =>
@@ -144,7 +144,7 @@ let borderStyle = (t: Ui.theme) => Style.Array([
 ])
 
 type postProps = {uri: string, onRemove: unit => unit}
-type richRecord = {rt: option<RichText.t>, record: option<Composer.record>}
+type richRecord = {rt: option<SdkRichText.t>, record: option<Composer.record>}
 
 let \"MessageInputPostEmbed" = (props: postProps) => {
   let t = Ui.useTheme()
@@ -163,7 +163,7 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
     | Some(post) =>
       switch Lex.asType(Composer.postSchema, post.record) {
       | Nullable.Value(record) => {
-          rt: Some(RichText.make({text: record.text, facets: record.facets})),
+          rt: Some(SdkRichText.make({text: record.text, facets: record.facets})),
           record: Some(record),
         }
       | _ => {rt: None, record: None}
@@ -223,7 +223,7 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
           <Composer.PostAlerts
             post=post modui={moderation->Profile.ui("contentView")} style=Composer.pyXs
           />
-          {if rt->RichText.text != "" {
+          {if rt->SdkRichText.text != "" {
             <Composer.RichTextView
               enableTags=true
               testID="postText"
