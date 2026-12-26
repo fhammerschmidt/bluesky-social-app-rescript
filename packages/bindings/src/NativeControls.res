@@ -50,6 +50,9 @@ module BareActivityIndicator = {
 
 module ScrollView = {
   type props = {
+    showsVerticalScrollIndicator?: bool,
+    scrollEventThrottle?: float,
+    onScroll?: NativeEvents.scrollEvent => unit,
     style?: NativeStyle.t,
     alwaysBounceHorizontal?: bool,
     nestedScrollEnabled?: bool,
