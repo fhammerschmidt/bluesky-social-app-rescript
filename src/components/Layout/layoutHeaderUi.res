@@ -1,5 +1,10 @@
 module Outer = {
-  type props = {noBottomBorder?: bool, children: React.element}
+  type props = {
+    noBottomBorder?: bool,
+    headerRef?: React.ref<Nullable.t<NativeView.node>>,
+    children: React.element,
+  }
+
   @module("#/components/Layout") @scope("Header") external make: React.component<props> = "Outer"
 }
 
