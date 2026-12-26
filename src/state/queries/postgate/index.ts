@@ -1,10 +1,9 @@
 import {useRef} from 'react'
 import {type AtUriString} from '@atproto/syntax'
-import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {logger} from '#/logger'
 import {updatePostShadow} from '#/state/cache/postShadow'
-import {STALE} from '#/state/queries'
 import {useGetPosts} from '#/state/queries/post'
 import {createMaybeDetachedQuoteEmbed} from '#/state/queries/postgate/PostgateEmbeds'
 import {
@@ -21,47 +20,12 @@ import {
 } from './PostgateRecordApi'
 export {getPostgateRecord, upsertPostgate, writePostgateRecord}
 
-export const createPostgateQueryKey = (postUri: string) => [
-  'postgate-record',
-  postUri,
-]
-export function usePostgateQuery({postUri}: {postUri: string}) {
-  const pdsClient = usePdsClient()
-  return useQuery({
-    staleTime: STALE.SECONDS.THIRTY,
-    queryKey: createPostgateQueryKey(postUri),
-    async queryFn() {
-      return await getPostgateRecord({pdsClient, postUri}).then(
-        res => res ?? null,
-      )
-    },
-  })
-}
-
-export function useWritePostgateMutation() {
-  const pdsClient = usePdsClient()
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async ({
-      postUri,
-      postgate,
-    }: {
-      postUri: string
-      postgate: app.bsky.feed.postgate.Main
-    }) => {
-      return writePostgateRecord({
-        pdsClient,
-        postUri,
-        postgate,
-      })
-    },
-    onSuccess(_, {postUri}) {
-      queryClient.invalidateQueries({
-        queryKey: createPostgateQueryKey(postUri),
-      })
-    },
-  })
-}
+export {
+  createPostgateQueryKey,
+  usePostgateQuery,
+  useToggleQuotepostEnabledMutation,
+  useWritePostgateMutation,
+} from './PostgateQueries'
 
 export function useToggleQuoteDetachmentMutation() {
   const pdsClient = usePdsClient()
@@ -152,42 +116,6 @@ export function useToggleQuoteDetachmentMutation() {
     },
     onSettled() {
       prevEmbed.current = undefined
-    },
-  })
-}
-
-export function useToggleQuotepostEnabledMutation() {
-  const pdsClient = usePdsClient()
-
-  return useMutation({
-    mutationFn: async ({
-      postUri,
-      action,
-    }: {
-      postUri: string
-      action: 'enable' | 'disable'
-    }) => {
-      await upsertPostgate({pdsClient, postUri: postUri}, async prev => {
-        if (prev) {
-          if (action === 'disable') {
-            return mergePostgateRecords(prev, {
-              embeddingRules: [{$type: 'app.bsky.feed.postgate#disableRule'}],
-            })
-          } else if (action === 'enable') {
-            return {
-              ...prev,
-              embeddingRules: [],
-            }
-          }
-        } else {
-          if (action === 'disable') {
-            return createPostgateRecord({
-              post: postUri,
-              embeddingRules: [{$type: 'app.bsky.feed.postgate#disableRule'}],
-            })
-          }
-        }
-      })
     },
   })
 }
