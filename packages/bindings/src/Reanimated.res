@@ -702,3 +702,15 @@ module EnteringStyleView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+module EnteringPointerView = {
+  type props = {
+    entering: builder,
+    pointerEvents: [#none],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

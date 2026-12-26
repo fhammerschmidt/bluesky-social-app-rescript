@@ -14,9 +14,6 @@ type props = {
 @get external rawOnShare: props => unit => unknown = "onShare"
 @get external rawOnPasteHint: props => string => unknown = "onPasteHint"
 
-@module("#/components/Dialog")
-external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
-
 @send external closeThen: (BadgeUi.dialogControl, unit => unit) => unknown = "close"
 @module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"
 
@@ -262,7 +259,7 @@ let \"ShareRow" = React.component((props: props) => {
   let onPasteHint = rawOnPasteHint(props)
   let analytics = PostUi.useAnalytics()
   let {translate} = Lingui.useLingui()
-  let control = useDialogContext()
+  let control = BadgeUi.useDialogContext()
   let widthState = JsArray.babelPair(ReactState.useFloatState(minItemWidth))
   let itemWidth = JsArray.pairFirst(widthState)
   let setItemWidth = JsArray.pairSecond(widthState)

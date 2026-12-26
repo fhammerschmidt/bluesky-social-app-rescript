@@ -41,16 +41,21 @@ type action = {
   onPress: unit => unit,
 }
 
-module Outer = {
-  type props = {
-    subject: subject,
-    actions: array<action>,
-    appTiles: array<appTile>,
-    onShare: unit => unknown,
-    onBeforeSendToChat: unit => unknown,
-    children: React.element,
-  }
+type props = {
+  subject: subject,
+  actions?: array<action>,
+  appTiles?: array<appTile>,
+  onShare?: unit => unknown,
+  onBeforeSendToChat?: unit => unknown,
+  children?: React.element,
+}
 
-  @module("#/components/ShareDialog/ShareSheet")
-  external make: React.component<props> = "ShareSheetOuter"
+type controlledProps = {
+  control: BadgeUi.dialogControl,
+  subject: subject,
+  actions?: array<action>,
+  appTiles?: array<appTile>,
+  onShare?: unit => unknown,
+  onBeforeSendToChat?: unit => unknown,
+  children?: React.element,
 }
