@@ -593,3 +593,5 @@ module LayoutText = {
   type props = {onLayout: NativeEvents.sizeEvent => unit, style: Style.t, children: React.element}
   @module("#/components/Typography") external make: React.component<props> = "Text"
 }
+
+@get external paddingTop: Style.t => float = "paddingTop"
