@@ -10,9 +10,6 @@ type dialogProps = {
   embeddingDisabled: bool,
 }
 
-@module("#/state/session")
-external useRequireAuth: unit => (unit => unknown) => unknown = "useRequireAuth"
-
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 
@@ -182,7 +179,7 @@ let \"RepostButtonDialog" = React.component((props: props) => {
   let embeddingDisabled = props.embeddingDisabled
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
-  let requireAuth = useRequireAuth()
+  let requireAuth = SessionAuth.useRequireAuth()
   let dialogControl = BadgeUi.useDialogControl()
   let format = PostControlUtils.useFormatPostStatCount()
   let onPress = () => requireAuth(() => openDialog(dialogControl))

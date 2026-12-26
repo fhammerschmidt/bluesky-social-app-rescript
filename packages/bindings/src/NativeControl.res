@@ -122,3 +122,10 @@ external generate: (unit => Iterable.t<'a>) => IterableIterator.t<'a, unit, unit
 @module("./NativeControlNative")
 external flatMapGenerator: (unit => Iterable.t<'a>, 'a => Iterable.t<'b>) => Iterable.t<'b> =
   "flatMapGenerator"
+
+@module("./NativeControlNative")
+external createAwaitResultGuard: (
+  'input => promise<'value>,
+  unit => 'output,
+  JsPromise.reason => 'output,
+) => 'input => promise<'output> = "createAwaitResultGuard"

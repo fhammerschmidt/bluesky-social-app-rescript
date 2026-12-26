@@ -131,13 +131,6 @@ module TranslatedPost = {
   @module("#/components/Post/Translated") external make: React.component<props> = "TranslatedPost"
 }
 
-module DiscoverDebug = {
-  type props = {feedContext: Nullable.t<string>}
-
-  @module("#/components/PostControls/DiscoverDebug")
-  external make: React.component<props> = "DiscoverDebug"
-}
-
 @get
 external rawSendInteraction: FeedFeedback.state => FeedFeedbackQueue.interaction => unknown =
   "sendInteraction"

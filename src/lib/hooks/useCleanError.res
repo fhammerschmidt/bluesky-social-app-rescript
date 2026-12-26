@@ -87,3 +87,7 @@ let cleanMessage = (reason, result: cleanedError) =>
   | Some(clean) if JsValue.isTruthy(clean) => JsValue.toUnknown(clean)
   | _ => rawMessage(reason, result)
   }
+
+// Native error consumers may deliberately read both fields eagerly.
+@get external rawText: cleanedError => Nullable.t<string> = "raw"
+@get external cleanText: cleanedError => Nullable.t<string> = "clean"
