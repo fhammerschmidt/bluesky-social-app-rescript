@@ -125,3 +125,13 @@ external spliceInsertSpread: (array<'a>, float, float, array<'a>) => array<'a> =
 
 // Native concat receives one scalar value rather than a synthesized array.
 @send external concatValue: (array<'a>, 'a) => array<'a> = "concat"
+
+// Production Babel's rest destructuring converts the iterable, reads the
+// first item and copies the converted array before slicing the rest.
+@module("@babel/runtime/helpers/toArray")
+external babelToArray: array<'a> => array<'a> = "default"
+
+@module("@babel/runtime/helpers/arrayLikeToArray")
+external babelArrayLikeToArray: array<'a> => array<'a> = "default"
+
+@send external sliceFrom: (array<'a>, float) => array<'a> = "slice"

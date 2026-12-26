@@ -25,7 +25,7 @@ import {
   getNotificationGroup,
   type GroupNotificationView,
   type NotificationGroup,
-} from '#/state/queries/notifications/grouped/group-actors'
+} from '#/state/queries/notifications/grouped/groupActors'
 import {type NotificationType} from '#/state/queries/notifications/types'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {PreviewableUserAvatar} from '#/view/com/util/UserAvatar'
