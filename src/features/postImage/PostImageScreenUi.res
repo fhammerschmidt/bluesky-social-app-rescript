@@ -1,8 +1,8 @@
-type mode = [#story | #image]
-type sky = [#day | #night]
+type mode = Const.mode
+type sky = Const.sky
 type action = [#share | #save]
 type outcome = [#done | #notInstalled | #noPermission]
-type numbering = {opThreadPostIndex: Nullable.t<float>, opThreadPostCount: Nullable.t<float>}
+type numbering = Const.numbering
 
 type params = {
   name: string,
@@ -113,20 +113,6 @@ module SegmentedIcon = {
 module SegmentedText = {
   type props = {children: React.element}
   @module("#/components/forms/SegmentedControl") external make: React.component<props> = "ItemText"
-}
-
-module StoryImage = {
-  type props = {
-    ref: React.ref<Nullable.t<NativeView.node>>,
-    post: RescriptAtproto.PostView.t,
-    postNumbering: numbering,
-    sky: sky,
-    cardOnly: bool,
-    onReady: unit => unit,
-  }
-
-  @module("#/features/postImage/components/StoryImage")
-  external make: React.component<props> = "StoryImage"
 }
 
 @get external shadowLg: RescriptUi.themeAtoms => NativeStyle.t = "shadow_lg"

@@ -138,7 +138,7 @@ module LinearGradient = {
 }
 
 module Stop = {
-  type props = {offset: length, stopColor: string}
+  type props = {offset: length, stopColor: string, stopOpacity?: float}
   @module("react-native-svg") external make: React.component<props> = "Stop"
 }
 
@@ -158,4 +158,14 @@ module NumericPath = {
 module ColoredCircle = {
   type props = {cx: float, cy: float, r: float, fill: string}
   @module("react-native-svg") external make: React.component<props> = "Circle"
+}
+
+module RadialGradient = {
+  type props = {id: string, cx: string, cy: string, r: string, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "RadialGradient"
+}
+
+module Ellipse = {
+  type props = {cx: float, cy: float, rx: float, ry: float, fill: string}
+  @module("react-native-svg") external make: React.component<props> = "Ellipse"
 }

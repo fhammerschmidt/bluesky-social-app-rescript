@@ -1,8 +1,6 @@
-import {useEffect, useRef, useState} from 'react'
-import {Image, StyleSheet, View} from 'react-native'
-import Svg, {Defs, Ellipse, RadialGradient, Stop} from 'react-native-svg'
+import {useEffect, useState} from 'react'
+import {StyleSheet, View} from 'react-native'
 import {Image as ExpoImage} from 'expo-image'
-import {LinearGradient} from 'expo-linear-gradient'
 import {moderatePost, type ModerationDecision} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
@@ -21,21 +19,13 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {formatCount} from '#/view/com/util/numeric/format'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {Logomark} from '#/view/icons/Logomark'
-import {LogomarkWithType} from '#/view/icons/LogomarkWithType'
 import {
   POST_NUMBER_INLINE_OFFSET,
   ThreadItemPostNumber,
   type ThreadItemPostNumbering,
   useHasThreadItemPostNumber,
 } from '#/screens/PostThread/components/ThreadItemPostNumber'
-import {
-  android,
-  atoms as a,
-  flatten,
-  ThemeProvider,
-  useTheme,
-  utils,
-} from '#/alf'
+import {android, atoms as a, flatten, useTheme, utils} from '#/alf'
 import {isOnlyEmoji} from '#/alf/typography'
 import {Fill} from '#/components/Fill'
 import {Bubble_Stroke2_Corner2_Rounded as ReplyIcon} from '#/components/icons/SvgIconBubble'
@@ -51,14 +41,9 @@ import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import {useSimpleVerificationState} from '#/components/verification/verificationState'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {STORY_HEIGHT, STORY_WIDTH, type StorySky} from '../const'
+import {type StorySky} from '../const'
 import {getQuotedPostView, getQuotedRecord} from '../useCanSharePostImage'
-
-/*
- * The story is laid out at 360x640 and captured at 3x, for a 1080x1920 image.
- * The graphics (card, avatar, logo) are sized in 1080-wide pixels divided by
- * three. Text and spacing use ALF's sizes.
- */
+import {cardWidth as CARD_WIDTH} from './StoryGeometry'
 
 /** The card's colors on the day sky. */
 const DAY_CARD = {
@@ -94,33 +79,6 @@ function useCardColors(sky: StorySky): CardColors {
 }
 const BLUE = '#0560FF'
 
-/*
- * Areas Instagram's story UI covers, kept clear of the card and logo: the
- * progress bar and name at the top and the reply bar at the bottom.
- */
-const SAFE_TOP = STORY_HEIGHT * 0.11
-const SAFE_SIDE = STORY_WIDTH * 0.06
-/*
- * Short posts sit a little above the middle; bigger ones may grow down toward
- * the reply bar.
- */
-const SAFE_BOTTOM = STORY_HEIGHT * 0.2
-const SAFE_BOTTOM_HEAVY = STORY_HEIGHT * 0.1
-
-const CARD_WIDTH = Math.min(STORY_WIDTH * 0.84, STORY_WIDTH - SAFE_SIDE * 2)
-/**
- * How much to grow the card and logo so the card fills the width between the
- * side margins. Tall posts shrink from there until they fit.
- */
-const FILL_WIDTH_SCALE = (STORY_WIDTH - SAFE_SIDE * 2) / CARD_WIDTH
-const LOGO_WIDTH = STORY_WIDTH * 0.3
-const LOGO_HEIGHT = LOGO_WIDTH * (17 / 64)
-const LOGO_GAP = Math.max(LOGO_HEIGHT * 1.1, 56 / 3)
-/**
- * How narrow a post's photos or link card can get to make room. Past this,
- * the whole card shrinks instead.
- */
-const MIN_MEDIA_SCALE = 0.5
 /** Lines of text kept when the post also has media or a quote. */
 const MAX_LINES_WITH_EMBED = 6
 /** Lines of a quoted post's text. */
@@ -128,310 +86,13 @@ const MAX_QUOTE_LINES = 4
 /** How much bigger a post of only emoji draws them, as the app's RichText. */
 const EMOJI_ONLY_SCALE = 1.85
 
-const SKIES: Record<
-  StorySky,
-  {
-    gradient: [string, string]
-    /** Opacity of the far haze, main sky and low cloud bank. */
-    clouds: [number, number, number]
-    /** The color and strength of the soft glow behind the logo. */
-    glow: {color: string; opacity: number}
-  }
-> = {
-  day: {
-    gradient: ['#0560FF', '#75AFFF'],
-    clouds: [0.7, 1, 1],
-    glow: {color: '#0560FF', opacity: 0.3},
-  },
-  night: {
-    gradient: ['#020A26', '#0E3378'],
-    clouds: [0.18, 0.32, 0.42],
-    // Barely there: a dark glow reads as a smudge on the night sky
-    glow: {color: '#020A26', opacity: 0.1},
-  },
-}
-
-const CLOUDS = require('../../../../assets/images/story_clouds.webp')
-const CLOUD_LAYER_COUNT = 3
 /**
  * How long to wait for the post's photos and avatars before showing the story
  * anyway, so a slow or broken image can't hold the screen up for good.
  */
 const IMAGE_WAIT_MS = 8000
 
-/**
- * A post as a story: the post on a card over a Bluesky sky, with the Bluesky
- * logo under it, as a 9:16 image. Laid out at
- * `STORY_WIDTH` x `STORY_HEIGHT`; capture it at `STORY_PIXEL_RATIO` with
- * `ref`. With `cardOnly`, just the card at its natural height, with a
- * transparent margin so its corners and shadow aren't cut off at the edge.
- */
-export function StoryImage({
-  ref,
-  post,
-  postNumbering,
-  sky,
-  cardOnly = false,
-  onReady,
-}: {
-  ref?: React.Ref<React.ComponentRef<typeof View>>
-  post: app.bsky.feed.defs.PostView
-  /** Where the post sits in its author's thread, drawn as "3/5". */
-  postNumbering?: ThreadItemPostNumbering
-  sky: StorySky
-  cardOnly?: boolean
-  /**
-   * Called once the clouds and the post's images have loaded. Until then the
-   * sky is a bare gradient and photos are blank, so hold off showing or
-   * capturing the image.
-   */
-  onReady?: () => void
-}) {
-  const [isSkyReady, setIsSkyReady] = useState(cardOnly)
-  const isImagesReady = usePrefetchedImages(post)
-  const hasCalledReady = useRef(false)
-  useEffect(() => {
-    if (!isSkyReady || !isImagesReady || hasCalledReady.current) return
-    hasCalledReady.current = true
-    onReady?.()
-  })
-
-  const record = bsky.isType(app.bsky.feed.post, post.record)
-    ? post.record
-    : undefined
-  const text = record?.text ?? ''
-  const heavy = !!post.embed || text.length > 140
-  const safeBottom = heavy ? SAFE_BOTTOM_HEAVY : SAFE_BOTTOM
-  const available = STORY_HEIGHT - SAFE_TOP - safeBottom
-  /*
-   * A post that's too tall for the space first narrows its media, which keeps
-   * its aspect ratio and so gets shorter, rather than shrinking all its text.
-   * Whatever's still too tall then shrinks as a whole, so nothing gets cut
-   * off.
-   */
-  const [groupHeight, setGroupHeight] = useState(0)
-  const [media, setMedia] = useState({height: 0, fullHeight: 0})
-  /** The tallest the group can be at full scale. */
-  const maxGroupHeight = available / FILL_WIDTH_SCALE
-  /** Everything but the media, which doesn't change as the media narrows. */
-  const restHeight = groupHeight - media.height
-  const mediaScale =
-    media.fullHeight > 0 && groupHeight > 0
-      ? Math.min(
-          1,
-          Math.max(
-            MIN_MEDIA_SCALE,
-            (maxGroupHeight - restHeight) / media.fullHeight,
-          ),
-        )
-      : 1
-  const onMediaLayout = (height: number) =>
-    setMedia(prev => ({
-      height,
-      // Measured before any narrowing, then kept
-      fullHeight: prev.fullHeight || height,
-    }))
-  const fit =
-    groupHeight > 0
-      ? Math.min(FILL_WIDTH_SCALE, available / groupHeight)
-      : FILL_WIDTH_SCALE
-
-  if (cardOnly) {
-    return (
-      <View ref={ref} collapsable={false} style={[a.p_xl]}>
-        <ThemeProvider theme={sky === 'night' ? 'dim' : 'light'}>
-          <StoryCard
-            post={post}
-            postNumbering={postNumbering}
-            text={text}
-            record={record}
-            sky={sky}
-            mediaScale={1}
-            onMediaLayout={() => {}}
-          />
-        </ThemeProvider>
-      </View>
-    )
-  }
-
-  return (
-    <View
-      ref={ref}
-      collapsable={false}
-      style={[a.overflow_hidden, {width: STORY_WIDTH, height: STORY_HEIGHT}]}>
-      <Sky sky={sky} onReady={() => setIsSkyReady(true)} />
-
-      <View
-        style={[
-          a.absolute,
-          a.align_center,
-          a.justify_center,
-          {
-            top: SAFE_TOP,
-            bottom: safeBottom,
-            left: SAFE_SIDE,
-            right: SAFE_SIDE,
-          },
-        ]}>
-        <View
-          onLayout={e => setGroupHeight(e.nativeEvent.layout.height)}
-          style={[a.align_center, {transform: [{scale: fit}]}]}>
-          {/* Light by day, dark at night, whatever the app's own theme */}
-          <ThemeProvider theme={sky === 'night' ? 'dim' : 'light'}>
-            <StoryCard
-              post={post}
-              postNumbering={postNumbering}
-              text={text}
-              record={record}
-              sky={sky}
-              mediaScale={mediaScale}
-              onMediaLayout={onMediaLayout}
-            />
-          </ThemeProvider>
-          <Logo sky={sky} />
-        </View>
-      </View>
-    </View>
-  )
-}
-
-function Sky({sky, onReady}: {sky: StorySky; onReady?: () => void}) {
-  const {gradient, clouds} = SKIES[sky]
-  const loadedLayers = useRef(0)
-  /*
-   * A layer that fails to load counts too: a sky without one is better than
-   * a screen that never finishes loading.
-   */
-  const onLayerLoad = () => {
-    loadedLayers.current += 1
-    if (loadedLayers.current === CLOUD_LAYER_COUNT) onReady?.()
-  }
-  return (
-    <>
-      <LinearGradient
-        colors={gradient}
-        start={{x: 0, y: 0}}
-        end={{x: 0, y: 1}}
-        style={StyleSheet.absoluteFill}
-      />
-      {sky === 'night' && <Stars />}
-      {/*
-       * Three layers of the same clouds: a soft, distant haze, the main sky,
-       * then a bank rising from the bottom. They're pushed down so the top
-       * stays open sky.
-       */}
-      <View
-        style={[
-          StyleSheet.absoluteFill,
-          {transform: [{translateY: STORY_HEIGHT * 0.24}]},
-        ]}>
-        {/* Bigger than the frame, so no layer's edge shows */}
-        <CloudLayer
-          size={720}
-          left={-180}
-          top={-170}
-          opacity={clouds[0]}
-          blur={2}
-          onLoad={onLayerLoad}
-        />
-        <CloudLayer
-          size={660}
-          left={-150}
-          top={-110}
-          opacity={clouds[1]}
-          onLoad={onLayerLoad}
-        />
-        <CloudLayer
-          size={620}
-          left={-130}
-          top={STORY_HEIGHT - 620 * 0.62}
-          opacity={clouds[2]}
-          flip
-          onLoad={onLayerLoad}
-        />
-      </View>
-    </>
-  )
-}
-
-function CloudLayer({
-  size,
-  left,
-  top,
-  opacity,
-  blur,
-  flip,
-  onLoad,
-}: {
-  size: number
-  left: number
-  top: number
-  opacity: number
-  blur?: number
-  flip?: boolean
-  onLoad?: () => void
-}) {
-  return (
-    <Image
-      source={CLOUDS}
-      accessibilityIgnoresInvertColors
-      blurRadius={blur}
-      onLoad={onLoad}
-      onError={onLoad}
-      style={[
-        a.absolute,
-        {
-          width: size,
-          height: size,
-          left,
-          top,
-          opacity,
-          transform: flip ? [{scaleX: -1}] : undefined,
-        },
-      ]}
-    />
-  )
-}
-
-/** Fixed, so the night sky looks the same every time. */
-const STARS = Array.from({length: 46}, (_, i) => {
-  const r = (n: number) => {
-    const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453
-    return x - Math.floor(x)
-  }
-  return {
-    left: r(1) * STORY_WIDTH,
-    top: r(2) * STORY_HEIGHT * 0.55,
-    size: r(3) < 0.15 ? 2 : r(3) < 0.5 ? 1.4 : 1,
-    opacity: 0.35 + r(4) * 0.6,
-  }
-})
-
-function Stars() {
-  return (
-    <>
-      {STARS.map((star, i) => (
-        <View
-          key={i}
-          style={[
-            a.absolute,
-            {
-              left: star.left,
-              top: star.top,
-              width: star.size,
-              height: star.size,
-              borderRadius: star.size / 2,
-              opacity: star.opacity,
-              backgroundColor: '#FFFFFF',
-            },
-          ]}
-        />
-      ))}
-    </>
-  )
-}
-
-function StoryCard({
+export function StoryCard({
   post,
   postNumbering,
   text,
@@ -1046,7 +707,7 @@ function StoryLinkCard({
  * they're in (or `IMAGE_WAIT_MS` has passed), so they're drawn into the image
  * rather than left blank.
  */
-function usePrefetchedImages(post: app.bsky.feed.defs.PostView) {
+export function usePrefetchedImages(post: app.bsky.feed.defs.PostView) {
   const [isDone, setIsDone] = useState(() => getImageUrls(post).length === 0)
   useEffect(() => {
     const urls = getImageUrls(post)
@@ -1272,54 +933,6 @@ function Butterfly() {
   return (
     <View style={[a.absolute, {top: 18, right: 18, zIndex: 2}]}>
       <Logomark width={64 / 3} fill={BLUE} />
-    </View>
-  )
-}
-
-function Logo({sky}: {sky: StorySky}) {
-  const glowWidth = LOGO_WIDTH * 2.2
-  const glowHeight = LOGO_HEIGHT * 5
-  return (
-    <View
-      style={[
-        a.align_center,
-        a.justify_center,
-        {marginTop: LOGO_GAP, width: LOGO_WIDTH, height: LOGO_HEIGHT},
-      ]}>
-      {/* A soft glow keeps the white logo readable over clouds */}
-      <Svg
-        width={glowWidth}
-        height={glowHeight}
-        style={[
-          a.absolute,
-          {
-            left: (LOGO_WIDTH - glowWidth) / 2,
-            top: (LOGO_HEIGHT - glowHeight) / 2,
-          },
-        ]}>
-        <Defs>
-          <RadialGradient id="story-logo-glow" cx="50%" cy="50%" r="50%">
-            <Stop
-              offset="0"
-              stopColor={SKIES[sky].glow.color}
-              stopOpacity={SKIES[sky].glow.opacity}
-            />
-            <Stop
-              offset="1"
-              stopColor={SKIES[sky].glow.color}
-              stopOpacity={0}
-            />
-          </RadialGradient>
-        </Defs>
-        <Ellipse
-          cx={glowWidth / 2}
-          cy={glowHeight / 2}
-          rx={glowWidth / 2}
-          ry={glowHeight / 2}
-          fill="url(#story-logo-glow)"
-        />
-      </Svg>
-      <LogomarkWithType width={LOGO_WIDTH} fill="#FFFFFF" />
     </View>
   )
 }

@@ -329,10 +329,10 @@ let \"PostImage" = React.component((props: Ui.imageProps) => {
                       ),
                     ])}
                   >
-                    <Ui.StoryImage
-                      ref=storyRef
+                    <StoryImage
+                      ref={ReactRef.Object(storyRef)}
                       post
-                      postNumbering=props.postNumbering
+                      postNumbering={Nullable.make(props.postNumbering)}
                       sky
                       cardOnly={mode === #image}
                       onReady

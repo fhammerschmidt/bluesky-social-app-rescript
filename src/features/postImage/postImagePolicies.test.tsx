@@ -6,6 +6,7 @@ import {act, renderHook} from '@testing-library/react-native'
 import {type app} from '#/lexicons'
 import {createSelectedAwaitFinallyGuard} from '../../../packages/bindings/src/NativeControlNative'
 import * as capture from './capture'
+import * as geometry from './components/StoryGeometry'
 import * as constants from './const'
 import * as icons from './icons'
 import * as policy from './useCanSharePostImage'
@@ -303,4 +304,21 @@ test('native selected await runs preflight outside the raw catch and always rele
     true,
     'release',
   ])
+})
+
+test('story frame geometry preserves the original 9:16 capture proportions', () => {
+  expect(geometry.width).toBe(360)
+  expect(geometry.height).toBe(640)
+  expect(geometry.safeTop).toBe(640 * 0.11)
+  expect(geometry.safeSide).toBe(360 * 0.06)
+  expect(geometry.safeBottom).toBe(640 * 0.2)
+  expect(geometry.safeBottomHeavy).toBe(640 * 0.1)
+  expect(geometry.cardWidth).toBe(Math.min(360 * 0.84, 360 - 360 * 0.06 * 2))
+  expect(geometry.fillWidthScale).toBe(
+    (360 - geometry.safeSide * 2) / geometry.cardWidth,
+  )
+  expect(geometry.logoWidth).toBe(360 * 0.3)
+  expect(geometry.logoHeight).toBe(geometry.logoWidth * (17 / 64))
+  expect(geometry.logoGap).toBe(Math.max(geometry.logoHeight * 1.1, 56 / 3))
+  expect(geometry.minMediaScale).toBe(0.5)
 })
