@@ -3,6 +3,7 @@ import {renderHookAsync} from '@testing-library/react-native'
 
 import {castAsShadow} from '#/state/cache/types'
 import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
+import {useRecentChats} from '#/components/ShareDialog/RecentChatsQuery'
 import {type chat} from '#/lexicons'
 import {useGroupChatSearch} from './useGroupChatSearch'
 import {
@@ -349,6 +350,55 @@ it('keeps groups matched to the last completed people search and uses complete r
       isPeopleLoading: false,
     })
     expect(h.result.current.groups).toEqual([])
+  } finally {
+    await h.unmountAsync()
+  }
+})
+
+it('share recent chats filter accepted data before truncating, preserving source references and grid query size', async () => {
+  const rejected: Convo[] = [
+    {...group, id: 'muted', muted: true},
+    {...group, id: 'ownerMissing', members: [alice]},
+    {
+      ...direct,
+      id: 'deleted',
+      members: [
+        direct.members[0],
+        {...direct.members[1], handle: 'missing.invalid'},
+      ],
+    },
+  ]
+  const many = Array.from({length: 35}, (_, i) => ({
+    ...group,
+    id: `share-${i}`,
+  }))
+  mockRecent = {pages: [{convos: [...rejected, ...many]}]}
+  const h = await renderHookAsync(useRecentChats, {
+    initialProps: {layout: 'grid', enabled: true},
+  })
+  try {
+    expect(h.result.current?.map(item => item.convo.view.id)).toEqual(
+      many.slice(0, 24).map(c => c.id),
+    )
+    expect(h.result.current?.[0].convo.view).toBe(many[0])
+    expect(h.result.current?.[0].primaryMember).toBe(bob)
+    expect(mockQueryCalls.at(-1)).toStrictEqual({
+      enabled: true,
+      status: 'accepted',
+      lockStatus: 'unlocked',
+      limit: 30,
+    })
+    await h.rerenderAsync({layout: 'row', enabled: false})
+    expect(h.result.current).toHaveLength(10)
+    expect(mockQueryCalls.at(-1)).toStrictEqual({
+      enabled: false,
+      status: 'accepted',
+      lockStatus: 'unlocked',
+      limit: undefined,
+    })
+    mockRecent = undefined
+    await h.rerenderAsync({layout: 'row', enabled: true})
+    expect(h.result.current).toBeUndefined()
   } finally {
     await h.unmountAsync()
   }
