@@ -4,6 +4,15 @@ import {computeAgeAssuranceRegionAccess} from '@bsky/sdk/utils'
 
 import {getAge} from '#/lib/strings/time'
 import {useSession} from '#/state/session'
+import {logger} from '#/ageAssurance/ageAssuranceLogger'
+import {
+  AgeAssuranceAccess,
+  type AgeAssuranceMetadata,
+  type AgeAssuranceState,
+  AgeAssuranceStatus,
+  parseAccessFromString,
+  parseStatusFromString,
+} from '#/ageAssurance/ageAssuranceTypes'
 import {
   getConfigFromCache,
   getDeviceSignalsFromCacheForRegion,
@@ -12,15 +21,6 @@ import {
   type OtherRequiredDataStatus,
   useAgeAssuranceServerDataContext,
 } from '#/ageAssurance/data'
-import {logger} from '#/ageAssurance/logger'
-import {
-  AgeAssuranceAccess,
-  type AgeAssuranceMetadata,
-  type AgeAssuranceState,
-  AgeAssuranceStatus,
-  parseAccessFromString,
-  parseStatusFromString,
-} from '#/ageAssurance/types'
 import {
   computeAgeAssuranceFlags,
   getAgeAssuranceDataFromDeviceSignals,

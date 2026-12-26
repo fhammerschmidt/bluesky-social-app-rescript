@@ -21,7 +21,10 @@ import {useSession} from '#/state/session'
 import {atoms as a, web} from '#/alf'
 import {Admonition} from '#/components/Admonition'
 import {AgeAssuranceBadge} from '#/components/ageAssurance/AgeAssuranceBadge'
-import {KWS_SUPPORTED_LANGS, urls} from '#/components/ageAssurance/const'
+import {
+  KWS_SUPPORTED_LANGS,
+  urls,
+} from '#/components/ageAssurance/ageAssuranceDialogConstants'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {Divider} from '#/components/Divider'

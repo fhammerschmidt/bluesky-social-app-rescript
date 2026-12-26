@@ -1,27 +1,28 @@
 import {createContext, useCallback, useContext, useMemo} from 'react'
 
 import {useGetAndRegisterPushToken} from '#/lib/notifications/notifications'
-import {Provider as RedirectOverlayProvider} from '#/ageAssurance/components/RedirectOverlay'
-import {
-  AgeAssuranceServerDataProvider,
-  useAgeAssuranceServerDataContext,
-} from '#/ageAssurance/data'
-import {logger} from '#/ageAssurance/logger'
-import {
-  useAgeAssuranceState,
-  useOnAgeAssuranceAccessUpdate,
-} from '#/ageAssurance/state'
+import {logger} from '#/ageAssurance/ageAssuranceLogger'
 import {
   AgeAssuranceAccess,
   type AgeAssuranceFlags,
   type AgeAssuranceState,
   AgeAssuranceStatus,
-} from '#/ageAssurance/types'
+} from '#/ageAssurance/ageAssuranceTypes'
+import {Provider as RedirectOverlayProvider} from '#/ageAssurance/components/RedirectOverlay'
+import {
+  AgeAssuranceServerDataProvider,
+  useAgeAssuranceServerDataContext,
+} from '#/ageAssurance/data'
+import {
+  useAgeAssuranceState,
+  useOnAgeAssuranceAccessUpdate,
+} from '#/ageAssurance/state'
 import {
   computeAgeAssuranceFlags,
   useAgeAssuranceRegionConfigWithFallback,
 } from '#/ageAssurance/util'
 
+export {logger} from '#/ageAssurance/ageAssuranceLogger'
 export {
   prefetchConfig as prefetchAgeAssuranceConfig,
   prefetchAgeAssuranceServerData,
@@ -29,7 +30,6 @@ export {
   usePatchOtherRequiredData as usePatchAgeAssuranceOtherRequiredData,
   usePatchServerState as usePatchAgeAssuranceServerState,
 } from '#/ageAssurance/data'
-export {logger} from '#/ageAssurance/logger'
 
 const AgeAssuranceStateContext = createContext<{
   Access: typeof AgeAssuranceAccess

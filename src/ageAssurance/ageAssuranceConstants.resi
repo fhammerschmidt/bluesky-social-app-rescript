@@ -1,0 +1,8 @@
+let minAccessAge: float
+let \"MIN_ACCESS_AGE": float
+let platform: [#web | #ios | #android]
+let \"AGE_ASSURANCE_PLATFORM": [#web | #ios | #android]
+let deviceSignalsSupported: bool
+let \"DEVICE_SIGNALS_SUPPORTED": bool
+let fallbackRegionConfig: RescriptAtproto.AgeAssurance.region
+let \"FALLBACK_REGION_CONFIG": RescriptAtproto.AgeAssurance.region

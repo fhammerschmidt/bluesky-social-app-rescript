@@ -6,8 +6,8 @@ import {useSession} from '#/state/session'
 import {type DialogControlProps} from '#/components/Dialog'
 import * as Toast from '#/components/Toast'
 import {useAgeAssurance} from '#/ageAssurance'
+import {logger} from '#/ageAssurance/ageAssuranceLogger'
 import {getDeviceSignals, setDeviceSignalsForRegion} from '#/ageAssurance/data'
-import {logger} from '#/ageAssurance/logger'
 import {unsafeGetAndComputeAgeAssurance} from '#/ageAssurance/state'
 import {
   getAgeAssuranceDataFromDeviceSignals,
