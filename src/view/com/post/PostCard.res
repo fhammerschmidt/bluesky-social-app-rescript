@@ -266,7 +266,7 @@ let \"PostInner" = React.component((props: innerProps) => {
             },
           )
         }
-        {React.jsx(PostControls.make, {post, record, richText, onPressReply, logContext: #Post})}
+        <PostControls post record richText onPressReply logContext=#Post />
       </NativeView>
     </NativeView>
   React.jsx(

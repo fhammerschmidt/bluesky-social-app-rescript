@@ -6,6 +6,7 @@ type logContext = BookmarkButton.logContext
 type variant = [#compact | #normal | #large]
 
 type props = {
+  variant?: variant,
   big?: bool,
   post: PostView.t,
   record: PostPresentationUi.postRecord,
@@ -14,24 +15,11 @@ type props = {
   onPressReply: unit => unit,
   onPostReply?: Nullable.t<string> => unit,
   logContext: logContext,
-  threadgateRecord?: PostPresentationUi.threadgateRecord,
-  postNumbering?: ThreadItemPostNumber.numbering,
-  onShowLess?: FeedFeedbackQueue.interaction => unit,
-  variant?: variant,
+  threadgateRecord?: Null.t<PostPresentationUi.threadgateRecord>,
+  postNumbering?: Null.t<ThreadItemPostNumber.numbering>,
+  onShowLess?: Null.t<FeedFeedbackQueue.interaction => unit>,
   forceGoogleTranslate?: bool,
 }
-
-@obj
-external feedProps: (
-  ~post: PostView.t,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~onPressReply: unit => unit,
-  ~logContext: logContext,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  ~onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-) => props = ""
 
 @get external rawBig: props => Nullable.t<bool> = "big"
 @get external rawStyle: props => Style.t = "style"

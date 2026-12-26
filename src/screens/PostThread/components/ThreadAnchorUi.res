@@ -69,15 +69,3 @@ external embedProps: (
   ~post: PostView.t,
   ~feedDescriptor: Nullable.t<string>,
 ) => PostEmbed.embedProps = ""
-
-@obj
-external controlProps: (
-  ~big: bool,
-  ~post: PostView.t,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~onPressReply: unit => unit,
-  ~logContext: PostControls.logContext,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-) => PostControls.props = ""

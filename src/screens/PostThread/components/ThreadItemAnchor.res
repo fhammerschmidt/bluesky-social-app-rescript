@@ -593,19 +593,16 @@ let \"ThreadItemAnchorInner" = React.component((
                 Style.Object(dict{"marginLeft": JsValue.toUnknown(-5)}),
               ])}
             >
-              {React.jsx(
-                PostControls.make,
-                ThreadAnchorUi.controlProps(
-                  ~big=true,
-                  ~post,
-                  ~record,
-                  ~richText,
-                  ~onPressReply,
-                  ~logContext=#PostThreadItem,
-                  ~threadgateRecord,
-                  ~postNumbering,
-                ),
-              )}
+              <PostControls
+                big=true
+                post
+                record
+                richText
+                onPressReply
+                logContext=#PostThreadItem
+                threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+                postNumbering=?{ReactElements.optionalNullProp(postNumbering)}
+              />
             </NativeView>
             <ThreadPostPresentation.DebugFieldDisplay subject=post />
           </NativeView>

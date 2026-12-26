@@ -247,17 +247,6 @@ external embedProps: (
   ~post: PostView.t,
 ) => PostEmbed.embedProps = ""
 
-@obj
-external controlProps: (
-  ~post: PostView.t,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~onPressReply: unit => unit,
-  ~logContext: PostControls.logContext,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<numbering>,
-) => PostControls.props = ""
-
 module Avatar = {
   type props = {
     size: float,
@@ -292,18 +281,6 @@ let topic = (record: PostPresentationUi.postRecord) =>
 
 module Style = NativeStyle
 type layout = Linear | Tree
-
-@obj
-external compactControlProps: (
-  ~variant: PostControls.variant,
-  ~post: PostView.t,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~onPressReply: unit => unit,
-  ~logContext: PostControls.logContext,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<numbering>,
-) => PostControls.props = ""
 
 @obj
 external treeMetaProps: (
@@ -422,32 +399,29 @@ let useContentNodes =
         : ReactElements.FalsyChild.make(embed)
     }, (layout, offsetDependency, moderation, post))
     let controls = React.useMemo7(() =>
-      React.jsx(
-        PostControls.make,
-        switch layout {
-        | Linear =>
-          controlProps(
-            ~post=shadowView,
-            ~record,
-            ~richText,
-            ~onPressReply,
-            ~logContext=#PostThreadItem,
-            ~threadgateRecord,
-            ~postNumbering=numbering,
-          )
-        | Tree =>
-          compactControlProps(
-            ~variant=#compact,
-            ~post=shadowView,
-            ~record,
-            ~richText,
-            ~onPressReply,
-            ~logContext=#PostThreadItem,
-            ~threadgateRecord,
-            ~postNumbering=numbering,
-          )
-        },
-      )
+      switch layout {
+      | Linear =>
+        <PostControls
+          post=shadowView
+          record
+          richText
+          onPressReply
+          logContext=#PostThreadItem
+          threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+          postNumbering=?{ReactElements.optionalNullProp(numbering)}
+        />
+      | Tree =>
+        <PostControls
+          variant=#compact
+          post=shadowView
+          record
+          richText
+          onPressReply
+          logContext=#PostThreadItem
+          threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+          postNumbering=?{ReactElements.optionalNullProp(numbering)}
+        />
+      }
     , (layout, onPressReply, numbering, shadowView, record, richText, threadgateRecord))
     let debug = React.useMemo1(() => <DebugFieldDisplay subject=post />, [post])
     (alerts, text, translation, embed, controls, debug)

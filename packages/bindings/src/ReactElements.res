@@ -80,3 +80,12 @@ external flattenChildren: option<React.element> => array<React.element> = "defau
 // React's JSX runtime accepts numeric keys and performs its own coercion.
 @module("react/jsx-runtime")
 external jsxNumericKey: (React.component<'props>, 'props, float) => React.element = "jsx"
+
+// An optional JSX prop may also carry explicit null. Do not box undefined
+// as Some(undefined), or collapse null and undefined with Nullable.toOption.
+let optionalNullProp = value =>
+  switch value {
+  | Nullable.Undefined => None
+  | Null => Some(Null.null)
+  | Value(value) => Some(Null.make(value))
+  }
