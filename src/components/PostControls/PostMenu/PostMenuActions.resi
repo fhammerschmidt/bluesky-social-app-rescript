@@ -65,3 +65,5 @@ let makeMute: (
   queue,
   queue,
 ) => unit => promise<unit>
+
+let postMetric: (metricContext, string) => unit

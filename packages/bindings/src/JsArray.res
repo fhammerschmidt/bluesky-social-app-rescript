@@ -82,3 +82,10 @@ module BabelHead = {
 
 @send external flatMap: (array<'a>, 'a => array<'b>) => array<'b> = "flatMap"
 @send external someWithIndex: (array<'a>, ('a, int) => bool) => bool = "some"
+
+@module("@babel/runtime/helpers/slicedToArray")
+external babelTriple: (('a, 'b, 'c), @as(json`3`) _) => ('a, 'b, 'c) = "default"
+
+@get_index external tripleFirst: (('a, 'b, 'c), @as(json`0`) _) => 'a = ""
+@get_index external tripleSecond: (('a, 'b, 'c), @as(json`1`) _) => 'b = ""
+@get_index external tripleThird: (('a, 'b, 'c), @as(json`2`) _) => 'c = ""
