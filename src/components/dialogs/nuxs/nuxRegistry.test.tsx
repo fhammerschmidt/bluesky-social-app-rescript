@@ -112,7 +112,10 @@ jest.mock('#/state/queries/nuxs/nuxQueries', () => ({
     GroupChatsAnnouncement: 'GroupChatsAnnouncement',
     InviteFriendsAnnouncement: 'InviteFriendsAnnouncement',
   },
-  useNuxs: () => ({nuxs: mockNuxs}),
+  useNuxs: () =>
+    mockNuxs == null
+      ? {nuxs: undefined, status: 'loading'}
+      : {nuxs: mockNuxs, status: 'ready'},
   useSaveNux: () => ({mutateAsync: mockSave}),
   useResetNuxs: () => ({mutate: mockReset}),
 }))

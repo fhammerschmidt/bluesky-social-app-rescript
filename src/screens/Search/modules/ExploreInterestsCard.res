@@ -11,13 +11,6 @@ type query = {data: Nullable.t<preferences>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => query = "usePreferencesQuery"
 
-type nux = {id: string, completed: bool, data: option<unknown>}
-type mutation = {mutateAsync: nux => promise<unknown>}
-@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => mutation = "useSaveNux"
-
-@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
-external exploreInterestsCard: string = "ExploreInterestsCard"
-
 module Link = {
   type props = {
     label: string,
@@ -63,14 +56,18 @@ let \"ExploreInterestsCard" = React.component(() => {
   let {translate: l} = Lingui.useLingui()
   let {data: preferences} = usePreferencesQuery()
   let interestsDisplayNames = Interests.useInterestsDisplayNames()
-  let {mutateAsync: saveNux} = useSaveNux()
+  let {mutateAsync: saveNux} = NuxQueries.useSaveNux()
   let trendingPrompt = DraftUi.usePromptControl()
   let (closing, setClosing) = ReactState.useBoolState(false)
   let onClose = () => trendingPrompt->BadgeUi.openDialog
   let onConfirmClose = () => {
     setClosing(true)
     // Failed persistence leaves the user free to try again on a later visit.
-    saveNux({id: exploreInterestsCard, completed: true, data: None})
+    saveNux({
+      id: NuxQueries.\"Nux"->Dict.getUnsafe("ExploreInterestsCard"),
+      completed: true,
+      data: None,
+    })
     ->JsPromise.catchRaw(_ => ())
     ->ignore
   }

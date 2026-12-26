@@ -5,9 +5,7 @@ module Inner = {
   type props = {style?: Style.t, control: BadgeUi.dialogControl, children: React.element}
 
   @react.componentWithProps
-  let make = (props: props) => {
-    let children = props.children
-    let style = props.style
+  let make = ({children, ?style}: props) => {
     let theme = RescriptUi.useTheme()
     let {translate} = Lingui.useLingui()
     let analytics = PostUi.useAnalytics()
@@ -117,9 +115,7 @@ module Inner = {
 }
 
 @react.componentWithProps
-let make = (props: props) => {
-  let children = props.children
-  let style = props.style
+let make = ({children, ?style}: props) => {
   let control = AgeAssuranceUi.useDialogControl()
   let aa = AgeAssuranceUi.useAgeAssurance()
   if aa.state.access == aa.access.full {

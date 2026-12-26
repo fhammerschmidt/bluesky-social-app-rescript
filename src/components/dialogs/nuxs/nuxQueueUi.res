@@ -23,16 +23,6 @@ type onboarding = {isActive: bool}
 @module("#/geolocation")
 external useGeolocation: unit => InternationalTelephoneCodes.location = "useGeolocation"
 
-type nux = {id: string, completed: bool}
-type nuxsResult = {nuxs: Nullable.t<array<nux>>}
-@module("#/state/queries/nuxs/nuxQueries") external useNuxs: unit => nuxsResult = "useNuxs"
-type saveResult = {mutateAsync: NuxDialogUi.nuxSave => promise<unknown>}
-@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => saveResult = "useSaveNux"
-type resetResult = {mutate: array<string> => unit}
-
-@module("#/state/queries/nuxs/nuxQueries")
-external useResetNuxs: unit => resetResult = "useResetNuxs"
-
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 type logData = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external error: (string, logData) => unit = "error"

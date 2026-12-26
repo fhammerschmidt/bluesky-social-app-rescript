@@ -1,19 +1,3 @@
-type nuxId = [#PostViewCountHint]
-type nux = {completed: bool}
-type nuxStatus = [#ready | #loading | #error]
-type nuxResult = {nux: Nullable.t<nux>, status: nuxStatus}
-type completion = {id: nuxId, completed: bool, data: option<unit>}
-type saveNux = {mutate: completion => unit}
-
-@module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
-external postViewCountHint: nuxId = "PostViewCountHint"
-
-@module("#/state/queries/nuxs/nuxQueries") external useNux: nuxId => nuxResult = "useNux"
-@module("#/state/queries/nuxs/nuxQueries") external useSaveNux: unit => saveNux = "useSaveNux"
-
-@module("#/state/queries/nuxs/nuxQueries")
-external saveNuxMutationKey: array<string> = "saveNuxMutationKey"
-
 @get external hasDeclaredAge: ModerationScreenUi.flags => bool = "hasDeclaredAge"
 @get external isLoading: ModerationScreenUi.ageState => bool = "isLoading"
 
@@ -60,8 +44,6 @@ module InlineLinkText = {
 
 @get external ageFlags: ModerationScreenUi.ageAssurance => ModerationScreenUi.flags = "flags"
 @get external ageState: ModerationScreenUi.ageAssurance => ModerationScreenUi.ageState = "state"
-@get external nuxData: nuxResult => Nullable.t<nux> = "nux"
-@get external nuxStatus: nuxResult => nuxStatus = "status"
 @send external closeResult: BadgeUi.dialogControl => unknown = "close"
 
 module CloseButton = {

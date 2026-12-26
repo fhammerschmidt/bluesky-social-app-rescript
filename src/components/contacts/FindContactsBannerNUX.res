@@ -5,8 +5,13 @@ module Lingui = Bindings.Lingui
 
 let useInternalState = () => {
   let ax = PostUi.useAnalytics()
-  let {nux} = ContactDiscoveryUi.useNux(ContactDiscoveryUi.bannerNux)
-  let {mutate: save, variables} = ContactDiscoveryUi.useSaveNux()
+  let nux = switch NuxQueries.useNux(
+    NuxQueries.\"Nux"->Dict.getUnsafe("FindContactsDismissibleBanner"),
+  ) {
+  | Resolved({nux}) => nux
+  | _ => None
+  }
+  let {mutate: save, variables} = NuxQueries.useSaveNux()
   let hidden = JsValue.isTruthy(variables)
   let isFeatureEnabled = CountryAllowlist.useIsFindContactsFeatureEnabledBasedOnGeolocation()
   let visible = React.useMemo3(() =>
@@ -20,7 +25,11 @@ let useInternalState = () => {
     }
   , (hidden, nux, isFeatureEnabled))
   let close = () => {
-    save({id: ContactDiscoveryUi.bannerNux, completed: true, data: None})
+    save({
+      id: NuxQueries.\"Nux"->Dict.getUnsafe("FindContactsDismissibleBanner"),
+      completed: true,
+      data: None,
+    })
     PostUi.metric(ax, "contacts:nux:bannerDismissed", dict{})
   }
   (visible, close)

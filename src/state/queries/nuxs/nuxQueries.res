@@ -1,7 +1,17 @@
 type nux = NuxUtil.appNux
-type status = [#ready | #error | #loading]
-type state = {nuxs: Nullable.t<array<nux>>, status: status}
-type single = {nux: Nullable.t<nux>, status: status}
+
+@tag("status")
+type state =
+  | @as("ready") Ready({nuxs: array<nux>})
+  | @as("error") Error({nuxs: unit})
+  | @as("loading") Loading({nuxs: unit})
+
+@tag("status")
+type single =
+  | @as("ready") Resolved({nux: option<nux>})
+  | @as("error") SingleError({nux: unit})
+  | @as("loading") SingleLoading({nux: unit})
+
 type appState = {nuxs: Nullable.t<array<NuxUtil.raw>>}
 type preferences = {bskyAppState: Nullable.t<appState>}
 type query = {data: Nullable.t<preferences>, isSuccess: bool, isError: bool}
@@ -15,14 +25,13 @@ external preferencesQueryKey: ReactQuery.queryKey = "preferencesQueryKey"
 let \"Nux" = Definitions.\"Nux"
 let saveNuxMutationKey = ["saveNux"]
 
-let useNuxs = () => {
+let useNuxs = (): state => {
   let query = usePreferencesQuery()
   let data = query.data
   let isSuccess = query.isSuccess
   let isError = query.isError
-  let status = isSuccess ? #ready : isError ? #error : #loading
-  switch status {
-  | #ready =>
+  switch (isSuccess, isError) {
+  | (true, _) =>
     let rawNuxs = switch data {
     | Nullable.Value(data) =>
       switch data.bskyAppState {
@@ -31,31 +40,25 @@ let useNuxs = () => {
       }
     | _ => Nullable.undefined
     }
-    let nuxs = NuxUtil.parseNuxs(rawNuxs)
-    if JsValue.isTruthy(nuxs) {
-      {nuxs, status}
-    } else {
-      {nuxs: Nullable.make([]), status}
+    switch NuxUtil.parseNuxs(rawNuxs) {
+    | Nullable.Value(nuxs) => Ready({nuxs: nuxs})
+    | _ => Ready({nuxs: []})
     }
-  | #error | #loading => {nuxs: Nullable.undefined, status}
+  | (false, true) => Error({nuxs: ()})
+  | (false, false) => Loading({nuxs: ()})
   }
 }
 
-let useNux = id => {
-  let result = useNuxs()
-  let nuxs = result.nuxs
-  let status = result.status
-  switch status {
-  | #ready =>
-    let nux = JsArray.findRaw(Nullable.getUnsafe(nuxs), nux => nux.id == id)
-    if JsValue.isTruthy(nux) {
-      {nux, status}
-    } else {
-      {nux: Nullable.undefined, status}
+let useNux = (id): single =>
+  switch useNuxs() {
+  | Ready({nuxs}) =>
+    switch JsArray.findRaw(nuxs, nux => nux.id == id) {
+    | Nullable.Value(nux) => Resolved({nux: Some(nux)})
+    | _ => Resolved({nux: None})
     }
-  | #error | #loading => {nux: Nullable.undefined, status}
+  | Error(_) => SingleError({nux: ()})
+  | Loading(_) => SingleLoading({nux: ()})
   }
-}
 
 let useSaveNux = () => {
   let queryClient = ReactQuery.useQueryClient()
