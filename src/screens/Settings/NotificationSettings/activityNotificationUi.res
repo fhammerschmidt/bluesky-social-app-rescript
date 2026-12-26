@@ -21,7 +21,7 @@ external useActivitySubscriptionsQuery: unit => activityQuery = "useActivitySubs
 type errorDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, errorDetails) => unit = "error"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 module List = {

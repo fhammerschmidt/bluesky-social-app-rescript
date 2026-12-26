@@ -3,7 +3,7 @@ module Profile = ProfileModeration
 module JsValue = Bindings.JsValue
 module Animated = Reanimated
 module Lingui = Bindings.Lingui
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 module Lex = LexiconBindings
 
 type deleted = {id: string, sender: DmLexicon.sender}
@@ -45,7 +45,7 @@ type messageItem = {
 
 @send external retryMessage: messageItem => unit = "retry"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
