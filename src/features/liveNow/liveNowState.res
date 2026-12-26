@@ -114,7 +114,7 @@ let isStatusValidForViewers = (status, config) =>
     }
   }
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useMaybeProfileShadow: Nullable.t<ProfileModeration.view> => Nullable.t<
   ProfileModeration.view,
 > = "useMaybeProfileShadow"
@@ -227,7 +227,7 @@ type logDetails = {safeMessage: JsPromise.reason}
 @send external logError: (logger, string, logDetails) => unit = "error"
 type shadowUpdate = {status: option<status>}
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external updateProfileShadow: (ReactQuery.client, string, shadowUpdate) => unit =
   "updateProfileShadow"
 

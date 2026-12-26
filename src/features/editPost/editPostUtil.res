@@ -51,7 +51,7 @@ let getAccountEditEligibility = (accountCreatedAt, now): eligibility => {
 
 type postRecord = {
   text: string,
-  facets: option<array<RichText.facet>>,
+  facets: option<array<SdkRichText.facet>>,
   embed: Nullable.t<Lex.recordEmbed>,
   labels: Nullable.t<Lex.labelSet>,
 }
@@ -60,7 +60,10 @@ type postView = {embed: Nullable.t<Lex.viewEmbed>}
 type editableImage = {alt: string, thumb: string, width: float, height: float}
 
 let getEditableText = (record: postRecord) =>
-  RichTextHelpers.richTextToString(RichText.make({text: record.text, facets: record.facets}), false)
+  RichTextHelpers.richTextToString(
+    SdkRichText.make({text: record.text, facets: record.facets}),
+    false,
+  )
 
 let hasAlt = (item: Lex.mediaItem) => typeof(item.alt) == #string
 // The original lexicon image type requires alt; this native field read also

@@ -113,3 +113,12 @@ external createOptionalPreparation: (
   JsPromise.reason => unit,
   'input => preparedResult<'next, 'result>,
 ) => 'input => promise<'result> = "createOptionalPreparation"
+
+// Native generator control (including return/throw and IteratorClose) is not
+// represented by the structural ReScript iterator helper.
+@module("./NativeControlNative")
+external generate: (unit => Iterable.t<'a>) => IterableIterator.t<'a, unit, unit> = "generate"
+
+@module("./NativeControlNative")
+external flatMapGenerator: (unit => Iterable.t<'a>, 'a => Iterable.t<'b>) => Iterable.t<'b> =
+  "flatMapGenerator"
