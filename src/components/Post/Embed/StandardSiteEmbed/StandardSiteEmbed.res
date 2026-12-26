@@ -75,7 +75,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
         () => {
           if JsValue.isTruthy(view.uri) {
             haptics.longPress()
-            InviteLinkUi.shareUrl(view.uri)->ignore
+            Sharing.shareUrl(view.uri)->ignore
             metric("embed:standardSite:article:longPress", view.uri)
           }
         },
@@ -92,7 +92,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
           let uri = publicationUrl(view)
           if JsValue.isTruthy(uri) {
             haptics.longPress()
-            InviteLinkUi.shareUrl(uri)->ignore
+            Sharing.shareUrl(uri)->ignore
             metric("embed:standardSite:publication:longPress", uri)
           }
         },

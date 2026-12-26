@@ -71,7 +71,7 @@ import {
   type Shadow,
   usePostShadow,
 } from '#/state/cache/postShadow'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useFeedInfo} from '#/state/queries/feedQueries'
 import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {
@@ -99,7 +99,7 @@ import {Link} from '#/components/Link'
 import {ListFooter} from '#/components/Lists'
 import * as Hider from '#/components/moderation/Hider'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
-import {PostControls} from '#/components/PostControls'
+import {PostControls} from '#/components/PostControls/PostControls'
 import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

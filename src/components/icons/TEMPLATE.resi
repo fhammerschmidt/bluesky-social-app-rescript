@@ -57,3 +57,5 @@ let \"IconTemplate_Stroke2_Corner0_Rounded": icon
 let createSinglePathSVG: singlePath => icon
 let createMultiPathSVG: multiPath => icon
 let createSVG: generated => icon
+
+@get external svgPaths: icon => array<string> = "svgPaths"
