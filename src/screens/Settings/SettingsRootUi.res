@@ -87,13 +87,6 @@ type infoToast = {@as("type") kind: [#info]}
 @module("#/alf") @scope("atoms") external text4xl: Style.t = "text_4xl"
 @module("#/alf") @scope("atoms") external text3xl: Style.t = "text_3xl"
 
-module AgeNotice = {
-  type props = {style: Style.t}
-
-  @module("#/components/ageAssurance/AgeAssuranceDismissibleNotice")
-  external make: React.component<props> = "AgeAssuranceDismissibleNotice"
-}
-
 module AvatarStack = {
   type props = {profiles: array<string>}
   @module("#/components/AvatarStack") external make: React.component<props> = "AvatarStackWithFetch"

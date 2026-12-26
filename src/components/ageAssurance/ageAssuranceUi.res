@@ -1,6 +1,13 @@
 type status = [#unknown | #pending | #assured | #blocked]
 type access = [#unknown | #none | #safe | #full]
-type state = {status: status, access: access, error?: [#config | #"account-data"]}
+
+type state = {
+  status: status,
+  access: access,
+  error?: [#config | #"account-data"],
+  lastInitiatedAt?: string,
+}
+
 type statusValues = {@as("Assured") assured: status}
 type accessValues = {@as("Full") full: access}
 
@@ -56,6 +63,53 @@ module AccountLink = {
     variant: [#solid],
     color: [#primary],
     onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Link") external make: React.component<props> = "Link"
+}
+
+@module("#/components/ageAssurance/AgeAssuranceInitDialog")
+external useDialogControl: unit => BadgeUi.dialogControl = "useDialogControl"
+
+module InlineSettingsLink = {
+  type props = {label: string, to: string, style: NativeStyle.t, onPress: unit => unit}
+  @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
+}
+
+module DismissNoticeButton = {
+  type props = {
+    label: string,
+    size: [#tiny],
+    variant: [#solid],
+    color: [#secondary_inverted],
+    shape: [#round],
+    onPress: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module DismissBannerButton = {
+  type props = {
+    label: string,
+    size: [#small],
+    onPress: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module BannerLink = {
+  type props = {
+    label: string,
+    to: string,
+    onPress: unit => unit,
+    style: NativeStyle.t,
     children: React.element,
   }
 

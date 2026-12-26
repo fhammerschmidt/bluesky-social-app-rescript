@@ -460,7 +460,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
     </SettingsScreenUi.HeaderOuter>
     <SettingsScreenUi.Content>
       <SettingsList.ContainerComponent>
-        <SettingsRootUi.AgeNotice
+        <AgeAssuranceDismissibleNotice
           style={Style.Array([RescriptUi.pxLg, SettingsRootUi.ptXs, SettingsRootUi.pbXl])}
         />
         <NativeView
