@@ -13,7 +13,6 @@ external moderationOpts: notificationModerationArgs => option<Profile.options> =
 
 @get external hiddenReplyUris: notificationModerationArgs => Set.t<string> = "hiddenReplyUris"
 @module("#/env") external isNative: bool = "IS_NATIVE"
-@get external actorLabels: Profile.view => Nullable.t<array<UseLabelInfo.label>> = "labels"
 
 let isFollowing = actor =>
   switch Profile.viewer(actor) {
@@ -22,7 +21,7 @@ let isFollowing = actor =>
   }
 
 let isActorHidden = (actor, opts) => {
-  let offense = switch actorLabels(actor) {
+  let offense = switch Moderation.profileLabels(actor) {
   | Nullable.Value(labels) => JsArray.some(labels, Moderation.labelIsHideableOffense)
   | _ => false
   }

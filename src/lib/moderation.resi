@@ -5,6 +5,10 @@ let \"SELF_LABELS": array<selfLabel>
 let getModerationCauseKey: UseModerationCauseDescription.cause => string
 let isJustAMute: ProfileModeration.ui => bool
 let moduiContainsHideableOffense: ProfileModeration.ui => bool
+
+@get
+external profileLabels: ProfileModeration.view => Nullable.t<array<UseLabelInfo.label>> = "labels"
+
 let labelIsHideableOffense: UseLabelInfo.label => bool
 let filterUserFacingLabels: (array<UseLabelInfo.label>, option<string>) => array<UseLabelInfo.label>
 type labelerTitle = {displayName: Nullable.t<string>, handle: string}

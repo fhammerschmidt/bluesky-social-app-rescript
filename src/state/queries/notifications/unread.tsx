@@ -19,12 +19,12 @@ import {resetBadgeCount} from '#/lib/notifications/notifications'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useAppviewClient, useSession} from '#/state/session'
 import {app} from '#/lexicons'
-import {type Notification, type UnreadCheck} from './types'
 import {
   fetchUnreadCheckPage,
   markUnreadCheckSeen,
   summarizeUnreadCheck,
-} from './util'
+} from './notificationQueryUtil'
+import {type Notification, type UnreadCheck} from './types'
 
 const UPDATE_INTERVAL = 30 * 1e3 // 30sec
 

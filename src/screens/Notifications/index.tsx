@@ -41,15 +41,15 @@ import {PageList} from '#/screens/Notifications/components/PageList'
 import * as Pager from '#/screens/Notifications/components/PagerView'
 import {TabPills} from '#/screens/Notifications/components/TabPills'
 import {
+  type FeedLoad,
+  getMarkReadAt,
+  nextSeenAt,
+} from '#/screens/Notifications/notificationUnreadPolicy'
+import {
   type RefreshReason,
   useReturnToScreen,
 } from '#/screens/Notifications/returnToScreen'
 import {createTabTaps} from '#/screens/Notifications/tabTaps'
-import {
-  type FeedLoad,
-  getMarkReadAt,
-  nextSeenAt,
-} from '#/screens/Notifications/unread'
 import {atoms as a, useBreakpoints, useTheme, utils} from '#/alf'
 import {ButtonIcon} from '#/components/Button'
 import {useHeaderOffset} from '#/components/hooks/useHeaderOffset'

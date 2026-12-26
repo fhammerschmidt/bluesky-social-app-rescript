@@ -12,7 +12,7 @@ import {
   peekGroupedNotifications,
   refreshGroupedNotifications,
 } from '#/state/queries/notifications/grouped/GroupedNotificationQueries'
-import {isRefreshPillVisible} from '#/screens/Notifications/unread'
+import {isRefreshPillVisible} from '#/screens/Notifications/notificationUnreadPolicy'
 
 it('peeks against raw group timestamps and refreshes the first cached page', async () => {
   const fixture = createGroupedNotificationsFixture(

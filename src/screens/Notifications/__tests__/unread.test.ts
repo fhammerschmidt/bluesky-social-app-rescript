@@ -7,7 +7,7 @@ import {
   isRefreshPillVisible,
   MARK_READ_SAFETY_WINDOW_MS,
   nextSeenAt,
-} from '#/screens/Notifications/unread'
+} from '#/screens/Notifications/notificationUnreadPolicy'
 
 const REQUESTED_AT = Date.parse('2026-10-09T12:00:00.000Z')
 const SERVER_SEEN_AT = '2026-10-09T09:00:00.000Z'

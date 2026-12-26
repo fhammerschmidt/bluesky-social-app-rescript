@@ -2,6 +2,9 @@
 type t<'profile>
 @get external reason: t<'profile> => string = "reason"
 @get external author: t<'profile> => 'profile = "author"
+@get external record: t<'profile> => unknown = "record"
+@get external notificationIndexedAt: t<'profile> => string = "indexedAt"
+@get external notificationIsRead: t<'profile> => bool = "isRead"
 
 // Grouped notification response item.
 type group
