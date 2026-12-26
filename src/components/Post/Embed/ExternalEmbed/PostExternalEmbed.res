@@ -54,7 +54,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
         () => {
           if JsValue.isTruthy(link.uri) {
             haptics.longPress()
-            InviteLinkUi.shareUrl(link.uri)->ignore
+            Sharing.shareUrl(link.uri)->ignore
           }
         },
       )

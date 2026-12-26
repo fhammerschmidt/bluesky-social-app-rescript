@@ -15,3 +15,10 @@ external moderatePost: (
 @module("@bsky/sdk/moderation")
 external moderateExternal: (externalView, ProfileModeration.options) => ProfileModeration.decision =
   "moderateViewExternal"
+
+type knownLikers
+
+@get
+external knownLikers: RescriptAtproto.PostView.viewer => Nullable.t<knownLikers> = "knownLikers"
+
+@get external knownLikerActors: knownLikers => Nullable.t<array<ProfileModeration.view>> = "actors"
