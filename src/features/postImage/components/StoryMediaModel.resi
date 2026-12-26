@@ -34,3 +34,7 @@ let getStoryPhotos: unknown => Nullable.t<array<photo>>
 let getStoryEmbed: RescriptAtproto.PostView.t => embedResult
 let getImageUrls: RescriptAtproto.PostView.t => array<string>
 let usePrefetchedImages: RescriptAtproto.PostView.t => bool
+
+let mediaValue: embedResult => unknown
+let quotedValue: embedResult => Nullable.t<quoted>
+let unavailableValue: embedResult => Nullable.t<unavailable>

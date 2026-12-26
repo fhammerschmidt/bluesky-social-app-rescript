@@ -565,3 +565,8 @@ module LegacyText = {
 
 @module("#/alf") @scope("atoms") external mxSm: Style.t = "mx_sm"
 @get external aspectRatio: Style.t => float = "aspectRatio"
+
+@get external borderColor: colorAtom => string = "borderColor"
+type fontStyle = {fontSize: Nullable.t<float>}
+@module("#/alf") external flattenNativeStyle: Style.t => Nullable.t<fontStyle> = "flatten"
+@module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"

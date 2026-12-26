@@ -9,4 +9,10 @@ let \"IMAGE_HEIGHT" = \"STORY_HEIGHT" * \"STORY_PIXEL_RATIO"
 
 type sky = [#day | #night]
 type mode = [#story | #image]
-type numbering = {opThreadPostIndex: Nullable.t<float>, opThreadPostCount: Nullable.t<float>}
+type numbering = ThreadItemPostNumber.numbering
+
+@obj
+external makeNumbering: (
+  ~opThreadPostIndex: Nullable.t<float>,
+  ~opThreadPostCount: Nullable.t<float>,
+) => numbering = ""

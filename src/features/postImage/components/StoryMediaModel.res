@@ -143,7 +143,10 @@ let getStoryEmbed = (post): embedResult => {
       Nullable.make({
         author,
         richText: SdkRichText.make({text, facets}),
-        numbering: {opThreadPostIndex: quoteIndex(record), opThreadPostCount: quoteCount(record)},
+        numbering: Const.makeNumbering(
+          ~opThreadPostIndex=quoteIndex(record),
+          ~opThreadPostCount=quoteCount(record),
+        ),
         view,
       })
     } else {
@@ -243,3 +246,5 @@ let usePrefetchedImages = post => {
   }, [post])
   isDone
 }
+
+@get external unavailableValue: embedResult => Nullable.t<unavailable> = "unavailable"
