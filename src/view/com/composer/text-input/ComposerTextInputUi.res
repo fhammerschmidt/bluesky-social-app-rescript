@@ -89,3 +89,6 @@ let facetUri = feature =>
 
 @module("react") external useValueState: 'a => ('a, 'a => unit) = "useState"
 @get external restStyle: dict<unknown> => option<Style.t> = "style"
+
+// An existing no-argument submit callback can accept the editor's ignored richtext argument at the native JS boundary, retaining its exact function reference.
+external noArgPublish: (unit => unit) => RichText.t => unit = "%identity"

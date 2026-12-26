@@ -50,3 +50,10 @@ type props = {
 }
 
 let \"ComposerFrame": React.component<props>
+
+module Portal: {
+  type props = {children: React.element}
+
+  @module("@bsky.app/bottom-sheet")
+  external make: React.component<props> = "BottomSheetPortalProvider"
+}
