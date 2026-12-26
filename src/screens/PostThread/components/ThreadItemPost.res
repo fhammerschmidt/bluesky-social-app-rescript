@@ -147,17 +147,7 @@ let useStaticNodes =
     presentation: ThreadPostPresentation.presentation,
     threadgateRecord,
   ) => {
-    let {
-      post,
-      shadowView,
-      record,
-      numbering,
-      moderation,
-      richText,
-      postHref,
-      additionalPostAlerts,
-      onPressReply,
-    } = presentation
+    let {post, shadowView, record, moderation, postHref, additionalPostAlerts} = presentation
     let hiderModui = React.useMemo1(
       () => ProfileModeration.ui(moderation, "contentList"),
       [moderation],
@@ -196,70 +186,19 @@ let useStaticNodes =
         ),
       (moderation, author, timestamp, postUri, postHref, editedAt, topic, metaStyle),
     )
-    let alertsModui = React.useMemo1(
-      () => ProfileModeration.ui(moderation, "contentList"),
-      [moderation],
+    let (
+      alerts,
+      text,
+      translation,
+      embed,
+      controls,
+      debug,
+    ) = ThreadPostPresentation.useContentNodes(
+      ThreadPostPresentation.Linear,
+      presentation,
+      threadgateRecord,
     )
-    let alerts = React.useMemo3(
-      () =>
-        <PostAlerts
-          post
-          modui=alertsModui
-          style={Style.Array([RescriptUi.pb2xs])}
-          additionalCauses=additionalPostAlerts
-        />,
-      (additionalPostAlerts, post, alertsModui),
-    )
-    let translation = React.useMemo1(() => <Translated hideTranslateLink=true post />, [post])
-    let embed = React.useMemo3(() => {
-      let embed = PostView.embed(post)
-      JsValue.isTruthy(embed)
-        ? <NativeView
-            style={Style.Array([
-              MaybeApplyGalleryOffsetStyles.maybeApplyGalleryOffsetStyles(
-                #embed,
-                {
-                  post,
-                  modui: ProfileModeration.ui(moderation, "contentList"),
-                  additionalCauses: additionalPostAlerts,
-                },
-              ),
-              RescriptUi.pbXs,
-            ])}
-          >
-            {React.jsx(
-              PostEmbed.make,
-              ThreadPostPresentation.embedProps(
-                ~embed=PostView.embed(post),
-                ~moderation,
-                ~viewContext=#Feed,
-                ~post,
-              ),
-            )}
-          </NativeView>
-        : ReactElements.FalsyChild.make(embed)
-    }, (additionalPostAlerts, moderation, post))
-    let controls = React.useMemo6(
-      () =>
-        React.jsx(
-          PostControls.make,
-          ThreadPostPresentation.controlProps(
-            ~post=shadowView,
-            ~record,
-            ~richText,
-            ~onPressReply,
-            ~logContext=#PostThreadItem,
-            ~threadgateRecord,
-            ~postNumbering=numbering,
-          ),
-        ),
-      (onPressReply, numbering, shadowView, record, richText, threadgateRecord),
-    )
-    let debug = React.useMemo1(
-      () => <ThreadPostPresentation.DebugFieldDisplay subject=post />,
-      [post],
-    )
-    (hiderModui, avatarModui, meta, alerts, translation, embed, controls, debug)
+    (hiderModui, avatarModui, meta, alerts, text, translation, embed, controls, debug)
   }
 
 let \"ThreadItemPostInner" = React.component((
@@ -272,22 +211,21 @@ let \"ThreadItemPostInner" = React.component((
     threadgateRecord,
     onPostSuccess,
   )
-  let {
-    post,
-    numbering,
-    richText,
-    limitLines,
-    showPostNumber,
-    postHref,
-    onPressShowMore,
-  } = presentation
+  let {post, postHref} = presentation
   let live = LiveStatusTypes.isActive(
     PostPresentationUi.useActorStatus(PostModeration.author(post)),
   )
-  let (hiderModui, avatarModui, meta, alerts, translation, embed, controls, debug) = useStaticNodes(
-    presentation,
-    threadgateRecord,
-  )
+  let (
+    hiderModui,
+    avatarModui,
+    meta,
+    alerts,
+    text,
+    translation,
+    embed,
+    controls,
+    debug,
+  ) = useStaticNodes(presentation, threadgateRecord)
   <SubtleHoverWrapper>
     <OuterWrapper item overrides>
       <PostHider
@@ -332,42 +270,7 @@ let \"ThreadItemPostInner" = React.component((
           <NativeView style={Style.Array([RescriptUi.flex1])}>
             {meta}
             {alerts}
-            {JsValue.isTruthy(SdkRichText.text(richText))
-              ? <NativeView style={Style.Array([PostPresentationUi.mb2xs])}>
-                  {React.jsx(
-                    RichText.make,
-                    ThreadPostPresentation.richProps(
-                      ~enableTags=true,
-                      ~value=SdkRichText.valueOfRichText(richText),
-                      ~style=Style.Array([RescriptUi.flex1, RescriptUi.textMd]),
-                      ~numberOfLines=limitLines
-                        ? Nullable.make(Int.toFloat(PostPresentationUi.maxPostLines))
-                        : Nullable.undefined,
-                      ~authorHandle=ProfileModeration.handle(PostModeration.author(post)),
-                      ~shouldProxyLinks=true,
-                      ~suffixOffset=ThreadItemPostNumber.\"POST_NUMBER_INLINE_OFFSET",
-                      ~suffix=!limitLines && showPostNumber
-                        ? <ThreadItemPostNumber value=numbering />
-                        : ReactElements.undefined,
-                    ),
-                  )}
-                  {limitLines
-                    ? <NativeView
-                        style={Style.Array([
-                          RescriptUi.flexRow,
-                          RescriptUi.alignCenter,
-                          RescriptUi.gapXs,
-                        ])}
-                      >
-                        {React.jsx(
-                          PostPresentationUi.showMore,
-                          {style: Style.Array([RescriptUi.textMd]), onPress: onPressShowMore},
-                        )}
-                        <ThreadItemPostNumber inline=false value=numbering />
-                      </NativeView>
-                    : ReactElements.falseNode}
-                </NativeView>
-              : <ThreadItemPostNumber inline=false value=numbering />}
+            {text}
             {translation}
             {embed}
             {controls}
