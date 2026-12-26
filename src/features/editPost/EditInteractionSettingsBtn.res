@@ -21,11 +21,6 @@ type postgateQuery = {data: Nullable.t<postgate>}
 @module("#/state/queries/postgate")
 external usePostgateQuery: {"postUri": string} => postgateQuery = "usePostgateQuery"
 
-@module("#/state/queries/threadgate/util")
-external threadgateViewToAllowUISetting: Nullable.t<PostPresentationUi.threadgateView> => array<
-  ComposerDraftTypes.allowSetting,
-> = "threadgateViewToAllowUISetting"
-
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
 module InteractionDialog = {
@@ -63,14 +58,18 @@ let \"EditInteractionSettingsBtn" = React.component(@directive("'use memo'") (pr
     initialData: PostPresentationUi.threadgate(post),
   })
   let {data: postgate} = usePostgateQuery({"postUri": PostView.uri(post)})
-  let allow = threadgateViewToAllowUISetting(
+  let allow = ThreadgatePolicy.threadgateViewToAllowUISetting(
     switch threadgateView {
     | Nullable.Value(_) => threadgateView
     | _ => Nullable.undefined
     },
   )
   let anyoneCanReply =
-    JsArray.rawLength(allow) == 1.0 && Array.getUnsafe(allow, 0).kind == #everybody
+    JsArray.rawLength(allow) == 1.0 &&
+      switch Array.getUnsafe(allow, 0) {
+      | ThreadgateTypes.Everybody(_) => true
+      | _ => false
+      }
   let anyoneCanQuote = switch postgate {
   | Nullable.Value(postgate) =>
     switch postgate.embeddingRules {
