@@ -551,3 +551,9 @@ module CaptureRef = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// A keyed layout marker can hold a native object ref without children or style.
+module RefLayoutMarker = {
+  type props = {ref: React.ref<Nullable.t<node>>, onLayout: unit => unit}
+  @module("react-native") external make: React.component<props> = "View"
+}
