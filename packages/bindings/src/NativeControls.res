@@ -224,3 +224,8 @@ module DefaultSpinner = {
   type props = {}
   @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }
+
+module TextStyleSlot = {
+  type props = {style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Text"
+}
