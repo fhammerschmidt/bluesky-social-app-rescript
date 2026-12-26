@@ -286,3 +286,5 @@ type replyAuthorProps = {parentAuthor: string}
 
 @module("#/components/Post/PostRepliedTo")
 external replyAuthor: React.component<replyAuthorProps> = "PostRepliedTo"
+
+@set external setThreadgateRecord: (threadgateView, threadgateRecord) => unit = "record"

@@ -35,3 +35,5 @@ let authorDid = post => author(post).did
 @get external authorHandle: author => string = "handle"
 
 @set external setReplyCount: (t, float) => unit = "replyCount"
+
+@set external setViewer: (t, viewer) => unit = "viewer"

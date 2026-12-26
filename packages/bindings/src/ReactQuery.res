@@ -657,3 +657,7 @@ external variableMutateRawObserved: variableMutationResult<
   'variables,
   'result,
 > => 'variables => unknown = "mutate"
+
+type queryContext<'meta>
+@get external queryMeta: queryContext<'meta> => Nullable.t<'meta> = "meta"
+@set external setQueryMeta: (queryContext<'meta>, 'meta) => unit = "meta"

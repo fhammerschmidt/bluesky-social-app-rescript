@@ -28,6 +28,7 @@ import {
   getThreadPlaceholder,
   useUpdatePostThreadThreadgateQueryCache,
 } from './queryCache'
+import {fetch as fetchThread, placeholderData, select} from './ThreadQueryFetch'
 
 jest.mock('#/state/cache/postShadow', () => ({
   dangerousGetPostShadow: jest.fn(),
@@ -115,6 +116,66 @@ describe('getThreadPlaceholder', () => {
       opThreadPostIndex: 2,
       opThreadPostCount: 4,
     })
+  })
+
+  it('carries live cached known likers into the fetched anchor and preserves query metadata', async () => {
+    const uri = 'at://did:plc:alice/app.bsky.feed.post/1'
+    const knownLikers = {
+      count: 1,
+      actors: [{did: 'did:plc:liker', handle: 'liker.test'} as const],
+    }
+    const cachedPost = {...post(uri, 3), viewer: {knownLikers}}
+    jest.mocked(findAllPostsInFeedQueryData).mockImplementation(function* () {
+      yield cachedPost
+      return undefined
+    })
+    expect(placeholderData(queryClient, uri)?.thread[0].value).toMatchObject({
+      post: cachedPost,
+    })
+    const fetchedPost = {
+      ...post(uri, 3),
+      viewer: {like: 'at://did:plc:alice/app.bsky.feed.like/1'},
+    }
+    const row = {
+      uri,
+      depth: 0,
+      value: {
+        $type: 'app.bsky.unspecced.defs#threadItemPost',
+        post: fetchedPost,
+      },
+    }
+    const call = jest.fn(() =>
+      Promise.resolve({thread: [row], hasOtherReplies: true}),
+    )
+    const client = {call} as unknown as Parameters<typeof fetchThread>[1]
+    const meta = {hasOtherReplies: false, other: 'retained'}
+    const context = {
+      client: queryClient,
+      queryKey: ['post-thread-v2'],
+      signal: new AbortController().signal,
+      meta,
+    }
+    const result = await fetchThread(
+      queryClient,
+      client,
+      uri,
+      'linear',
+      10,
+      'top',
+      context,
+    )
+    expect(result.thread[0]).toBe(row)
+    expect(fetchedPost.viewer).toMatchObject({
+      like: 'at://did:plc:alice/app.bsky.feed.like/1',
+      knownLikers,
+    })
+    expect(
+      (fetchedPost.viewer as {knownLikers?: typeof knownLikers}).knownLikers,
+    ).toBe(knownLikers)
+    expect(context.meta).toBe(meta)
+    expect(meta.hasOtherReplies).toBe(true)
+    expect(select(result)).toBe(result)
+    expect(call.mock.calls).toHaveLength(1)
   })
 
   it('keeps non-numbered placeholders out of the OP thread', () => {
