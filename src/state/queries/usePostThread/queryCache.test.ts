@@ -13,7 +13,11 @@ import {
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/post-quotes'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
 import {type app} from '#/lexicons'
-import {getThreadPlaceholder} from './queryCache'
+import {
+  findAllPostsInQueryData,
+  findAllProfilesInQueryData,
+  getThreadPlaceholder,
+} from './queryCache'
 
 jest.mock('#/state/cache/postShadow', () => ({
   dangerousGetPostShadow: jest.fn(),
@@ -114,4 +118,52 @@ describe('getThreadPlaceholder', () => {
     expect(placeholder?.value).not.toHaveProperty('opThreadPostIndex')
     expect(placeholder?.value).not.toHaveProperty('opThreadPostCount')
   })
+})
+
+it('yields the live cached author and liked post before reading its embed', () => {
+  const queryClient = new QueryClient()
+  const uri = 'at://did:plc:alice/app.bsky.feed.post/1'
+  const did = 'did:plc:alice'
+  const author = {did, handle: 'alice.test'} as const
+  const liker = {did, handle: 'liked.test'} as const
+  const readEmbed = jest.fn(() => undefined)
+  const cachedPost = {
+    ...post(uri, 3),
+    author,
+    viewer: {knownLikers: {count: 1, actors: [liker]}},
+    get embed() {
+      return readEmbed()
+    },
+  }
+  queryClient.setQueryData<app.bsky.unspecced.getPostThreadV2.$OutputBody>(
+    ['post-thread-v2', {anchor: uri, view: 'tree'}],
+    {
+      hasOtherReplies: false,
+      thread: [
+        {
+          uri,
+          depth: 0,
+          value: {
+            $type: 'app.bsky.unspecced.defs#threadItemPost',
+            post: cachedPost,
+            moreParents: false,
+            moreReplies: 0,
+            opThread: false,
+            hiddenByThreadgate: false,
+            mutedByViewer: false,
+          },
+        },
+      ],
+    },
+  )
+  readEmbed.mockClear()
+  const posts = findAllPostsInQueryData(queryClient, uri)
+  expect(posts.next().value).toBe(cachedPost)
+  posts.return()
+  const profiles = findAllProfilesInQueryData(queryClient, did)
+  expect(profiles.next().value).toBe(author)
+  expect(profiles.next().value).toBe(liker)
+  profiles.return()
+  expect(readEmbed).not.toHaveBeenCalled()
+  queryClient.clear()
 })

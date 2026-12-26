@@ -72,6 +72,7 @@ type shareExternalView = {@as("external") externalData: PostModeration.externalV
 type quoteEnvelope = {record: unknown}
 type quoteWithMedia = {record: quoteEnvelope, media: unknown}
 type quotedRecord
+@get external quotedAuthor: quotedRecord => ProfileModeration.view = "author"
 @get external quoteValue: quotedRecord => unknown = "value"
 @get @return(nullable) external quoteEmbeds: quotedRecord => option<array<unknown>> = "embeds"
 let shareExternalView: schema<shareExternalView>
@@ -88,3 +89,5 @@ external starterPackView: schema<RescriptAtproto.StarterPackView.t<ProfileModera
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
 external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
   "starterPackViewBasic"
+
+let tag: schema<SdkRichText.tag>

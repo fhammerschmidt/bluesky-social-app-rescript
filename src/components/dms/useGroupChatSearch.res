@@ -1,28 +1,11 @@
-module Dm = DmLexicon
-
 let groupChatSearchLimit = 100
 
 type input = {searchText: string, enabled: bool, isPeopleLoading: bool}
 type result = {groups: array<Util.convoWithDetails>, isLoading: bool}
 
-type queryOptions = {
-  enabled: bool,
-  status: [#accepted],
-  lockStatus: [#unlocked],
-  kind?: [#group],
-  limit?: int,
-}
-
-type page = {convos: array<Dm.convo>, cursor: Nullable.t<string>}
-type queryData = {pages: array<page>}
-type queryResult = {data: Nullable.t<queryData>, isLoading: bool}
-
-@module("#/state/queries/messages/list-conversations")
-external useListConvosQuery: queryOptions => queryResult = "useListConvosQuery"
-
 @module("react") external useStringState: string => (string, string => unit) = "useState"
-@send external at: (array<page>, int) => Nullable.t<page> = "at"
-@get_index external first: (array<page>, int) => page = ""
+@send external at: (array<DmListQueries.page>, int) => Nullable.t<DmListQueries.page> = "at"
+@get_index external first: (array<DmListQueries.page>, int) => DmListQueries.page = ""
 
 /** Search recent complete chat data, otherwise fetch the first 100 group chats. */
 let useGroupChatSearch = (props: input) => {
@@ -32,7 +15,7 @@ let useGroupChatSearch = (props: input) => {
     setMatchedText(props.searchText)
   }
   let query = matchedText->String.trim->String.toLocaleLowerCase
-  let recent = useListConvosQuery({
+  let recent = DmListQueries.useListConvosQuery({
     enabled: props.enabled,
     status: #accepted,
     lockStatus: #unlocked,
@@ -45,7 +28,7 @@ let useGroupChatSearch = (props: input) => {
     }
   | _ => false
   }
-  let {data: allGroups, isLoading} = useListConvosQuery({
+  let {data: allGroups, isLoading} = DmListQueries.useListConvosQuery({
     enabled: props.enabled && props.searchText->String.trim->String.length > 0 && !recentIsComplete,
     status: #accepted,
     lockStatus: #unlocked,
