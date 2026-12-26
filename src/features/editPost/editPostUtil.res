@@ -11,14 +11,23 @@ let currentTime = now =>
 
 type indexedPost = {indexedAt: string}
 
-let getEditTimeRemaining = (post: indexedPost, now) => {
-  let now = currentTime(now)
-  let postedAt = Date.fromString(post.indexedAt)->Date.getTime
+let editTimeRemaining = (now, indexedAt) => {
+  let postedAt = Date.fromString(indexedAt)->Date.getTime
   if Float.isNaN(postedAt) {
     0.0
   } else {
     Math.max(0.0, postedAt +. editWindowMs -. now)
   }
+}
+
+let getEditTimeRemaining = (post: indexedPost, now) => {
+  let now = currentTime(now)
+  editTimeRemaining(now, post.indexedAt)
+}
+
+let getEditTimeRemainingForPost = (post, now) => {
+  let now = currentTime(now)
+  editTimeRemaining(now, RescriptAtproto.PostView.indexedAt(post))
 }
 
 let formatTimeRemaining = ms => {
@@ -28,7 +37,10 @@ let formatTimeRemaining = ms => {
   `${minutes->Float.toString}:${seconds->Float.toString->String.padStart(2, "0")}`
 }
 
-type eligibility = {eligible: bool, daysLeft?: float}
+@tag("eligible")
+type eligibility =
+  | @as(true) Eligible({})
+  | @as(false) TooNew({daysLeft: float})
 
 let getAccountEditEligibility = (accountCreatedAt, now): eligibility => {
   let now = currentTime(now)
@@ -36,16 +48,16 @@ let getAccountEditEligibility = (accountCreatedAt, now): eligibility => {
   | Some(createdAt) if JsValue.isTruthy(createdAt) =>
     let createdAt = Date.fromString(createdAt)->Date.getTime
     if Float.isNaN(createdAt) {
-      {eligible: true}
+      Eligible({})
     } else {
       let remaining = createdAt +. minAccountAgeMs -. now
       if remaining <= 0.0 {
-        {eligible: true}
+        Eligible({})
       } else {
-        {eligible: false, daysLeft: Math.ceil(remaining /. dayMs)}
+        TooNew({daysLeft: Math.ceil(remaining /. dayMs)})
       }
     }
-  | _ => {eligible: true}
+  | _ => Eligible({})
   }
 }
 

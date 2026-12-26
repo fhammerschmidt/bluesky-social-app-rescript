@@ -240,3 +240,5 @@ module DictUpdate = {
   @unboxed type update<'a> = Set(dict<'a>) | Modify(dict<'a> => dict<'a>)
   @module("react") external useState: dict<'a> => (dict<'a>, update<'a> => unit) = "useState"
 }
+
+@module("react") external useLazyFloatState: (unit => float) => (float, float => unit) = "useState"

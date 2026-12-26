@@ -138,7 +138,7 @@ module LinearGradient = {
 }
 
 module Stop = {
-  type props = {offset: length, stopColor: string, stopOpacity?: float}
+  type props = {offset?: length, stopColor: string, stopOpacity?: float}
   @module("react-native-svg") external make: React.component<props> = "Stop"
 }
 
@@ -168,4 +168,9 @@ module RadialGradient = {
 module Ellipse = {
   type props = {cx: float, cy: float, rx: float, ry: float, fill: string}
   @module("react-native-svg") external make: React.component<props> = "Ellipse"
+}
+
+module ViewBoxFillRoot = {
+  type props = {width: float, height: float, viewBox: string, fill: string, children: React.element}
+  @module("react-native-svg") external make: React.component<props> = "default"
 }
