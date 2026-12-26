@@ -4,18 +4,20 @@ import {useQuery, useQueryClient} from '@tanstack/react-query'
 
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useThreadPreferences} from '#/state/queries/preferences/useThreadPreferences'
+import {type PostThreadContextType} from '#/state/queries/usePostThread/context'
+import {
+  createCacheMutator,
+  getThreadPlaceholder,
+} from '#/state/queries/usePostThread/queryCache'
 import {
   LINEAR_VIEW_BELOW,
   LINEAR_VIEW_BF,
   TREE_VIEW_BELOW,
   TREE_VIEW_BELOW_DESKTOP,
   TREE_VIEW_BF,
-} from '#/state/queries/usePostThread/const'
-import {type PostThreadContextType} from '#/state/queries/usePostThread/context'
-import {
-  createCacheMutator,
-  getThreadPlaceholder,
-} from '#/state/queries/usePostThread/queryCache'
+} from '#/state/queries/usePostThread/ThreadQueryConstants'
+import {getThreadgateRecord} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
 import {
   buildThread,
   sortAndAnnotateThreadItems,
@@ -26,8 +28,6 @@ import {
   type ThreadItem,
   type UsePostThreadQueryResult,
 } from '#/state/queries/usePostThread/types'
-import {getThreadgateRecord} from '#/state/queries/usePostThread/utils'
-import * as views from '#/state/queries/usePostThread/views'
 import {useAppviewClient, useSession} from '#/state/session'
 import {useMergeThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'
 import {useBreakpoints} from '#/alf'

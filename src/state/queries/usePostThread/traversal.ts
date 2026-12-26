@@ -1,19 +1,19 @@
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 
 import {
-  type ApiThreadItem,
-  type PostThreadParams,
-  type ThreadItem,
-  type TraversalMetadata,
-} from '#/state/queries/usePostThread/types'
-import {
   getPostRecord,
   getThreadPostNoUnauthenticatedUI,
   getThreadPostUI,
   getTraversalMetadata,
   storeTraversalMetadata,
-} from '#/state/queries/usePostThread/utils'
-import * as views from '#/state/queries/usePostThread/views'
+} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
+import {
+  type ApiThreadItem,
+  type PostThreadParams,
+  type ThreadItem,
+  type TraversalMetadata,
+} from '#/state/queries/usePostThread/types'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

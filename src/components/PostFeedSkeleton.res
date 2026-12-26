@@ -12,13 +12,6 @@ let variants = [
   {name: "30%", handle: "30%", lines: ["100%", "75%"]},
 ]
 
-module PostControlsSkeleton = {
-  type props = {}
-
-  @module("#/components/PostControls")
-  external make: React.component<props> = "PostControlsSkeleton"
-}
-
 let width = value => Style.Object(dict{"width": JsValue.toUnknown(value)})
 
 module PostSkeleton = {
@@ -79,7 +72,7 @@ module PostSkeleton = {
           | Some(false) => ReactElements.falseNode
           | None => ReactElements.undefined
           }}
-          <PostControlsSkeleton />
+          {React.jsx(PostControls.\"PostControlsSkeleton", {})}
         </Skeleton.Column>
       </Skeleton.RowView>
     </NativeView>
