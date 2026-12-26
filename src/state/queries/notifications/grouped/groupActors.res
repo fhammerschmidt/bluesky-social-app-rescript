@@ -5,9 +5,6 @@ type notificationGroup = {...Types.actorGroup, count: float}
 type groupActorsPage = {dids: array<string>, profiles: array<Types.profile>}
 @module("#/env") external isNative: bool = "IS_NATIVE"
 
-@module("./moderate")
-external isActorHidden: (Types.profile, option<Profile.options>) => bool = "isActorHidden"
-
 // Babel's native output shortcuts arrays; the web destructuring consumes the
 // original iterator. Neither path copies profile views.
 let splitItems = items => {
@@ -87,7 +84,7 @@ let selectLoadedActors = (pages, unresolvedDids, moderationOpts) => {
       false
     } else {
       seen->Set.add(Profile.did(profile))->ignore
-      !isActorHidden(profile, moderationOpts)
+      !Moderate.isActorHidden(profile, moderationOpts)
     }
   })
 }
