@@ -52,6 +52,9 @@ module Linking = {
   @module("react-native") @scope("Linking")
   external openSettings: unit => promise<unit> = "openSettings"
 
+  @module("react-native") @scope("Linking")
+  external canOpenURL: string => promise<bool> = "canOpenURL"
+
   @module("react-native") @scope("Linking") external openURL: string => promise<unknown> = "openURL"
 }
 
@@ -96,6 +99,10 @@ module Image = {
 
 module AppState = {
   type status = [#active | #background | #inactive | #unknown | #extension]
+
+  @module("react-native") @scope("AppState")
+  external currentState: Nullable.t<status> = "currentState"
+
   type subscription
 
   @module("react-native") @scope("AppState")

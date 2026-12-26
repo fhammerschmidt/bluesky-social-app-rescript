@@ -7,7 +7,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useListConvosQuery} from '#/state/queries/messages/list-conversations'
 import {useSession} from '#/state/session'
@@ -20,7 +20,7 @@ import {type ConvoWithDetails, parseConvoView} from '#/components/dms/util'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {Text} from '#/components/Typography'
 import {type chat} from '#/lexicons'
-import {SHEET_GUTTER} from './const'
+import {SHEET_GUTTER} from './ShareSheetConstants'
 
 const WIDTH = 80
 const AVATAR_SIZE = WIDTH - 8
