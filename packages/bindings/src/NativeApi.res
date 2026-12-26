@@ -15,6 +15,9 @@ module LayoutAnimation = {
   @module("react-native") @scope(("LayoutAnimation", "Presets"))
   external easeInEaseOut: preset = "easeInEaseOut"
 
+  @module("react-native") @scope(("LayoutAnimation", "Presets"))
+  external linear: preset = "linear"
+
   @module("react-native") @scope("LayoutAnimation")
   external configureNext: preset => unit = "configureNext"
 

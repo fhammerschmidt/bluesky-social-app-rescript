@@ -1,9 +1,9 @@
 import {useCallback, useMemo, useState} from 'react'
-import {LayoutAnimation, Text as NestedText, View} from 'react-native'
+import {View} from 'react-native'
 import {AtUri} from '@atproto/syntax'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
-import {Plural, Trans} from '@lingui/react/macro'
+import {Trans} from '@lingui/react/macro'
 
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
@@ -27,24 +27,19 @@ import {
   usePostThreadContext,
 } from '#/state/queries/usePostThread/context'
 import {useSession} from '#/state/session'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as Toggle from '#/components/forms/Toggle'
-import {
-  ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon,
-  ChevronTop_Stroke2_Corner0_Rounded as ChevronUpIcon,
-} from '#/components/icons/SvgIconChevron'
 import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/SvgIconCircleInfo'
 import {CloseQuote_Stroke2_Corner1_Rounded as QuoteIcon} from '#/components/icons/SvgIconQuote'
 import {Loader} from '#/components/Loader'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_IOS} from '#/env'
 import {type app} from '#/lexicons'
 import {useFormState} from './PostInteractionFormState'
+import {make as PostInteractionListChoices} from './PostInteractionListChoices'
 
 export type PostInteractionSettingsFormProps = {
   canSave?: boolean
@@ -466,94 +461,16 @@ export function PostInteractionSettingsForm({
                 )}
               </Toggle.Item>
 
-              <Button
-                label={
-                  showLists
-                    ? _(msg`Hide lists`)
-                    : _(msg`Show lists of users to select from`)
-                }
-                accessibilityRole="togglebutton"
-                hitSlop={0}
-                onPress={() => {
-                  haptics.tap()
-                  if (IS_IOS && !showLists) {
-                    LayoutAnimation.configureNext({
-                      ...LayoutAnimation.Presets.linear,
-                      duration: 175,
-                    })
-                  }
-                  setShowLists(s => !s)
-                }}>
-                <Toggle.Panel
-                  active={numberOfListsSelected > 0}
-                  adjacent={showLists ? 'both' : 'leading'}>
-                  <Toggle.PanelText>
-                    {numberOfListsSelected === 0 ? (
-                      <Trans>Select from your lists</Trans>
-                    ) : (
-                      <Trans>
-                        Select from your lists{' '}
-                        <NestedText style={[a.font_normal, a.italic]}>
-                          <Plural
-                            value={numberOfListsSelected}
-                            other="(# selected)"
-                          />
-                        </NestedText>
-                      </Trans>
-                    )}
-                  </Toggle.PanelText>
-                  <Toggle.PanelIcon
-                    icon={showLists ? ChevronUpIcon : ChevronDownIcon}
-                  />
-                </Toggle.Panel>
-              </Button>
-              {showLists &&
-                (isListsPending ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>Loading lists...</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : isListsError ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>
-                        An error occurred while loading your lists :/
-                      </Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : lists.length === 0 ? (
-                  <Toggle.Panel>
-                    <Toggle.PanelText>
-                      <Trans>You don't have any lists yet.</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                ) : (
-                  lists.map((list, i) => (
-                    <Toggle.Item
-                      key={list.uri}
-                      name={`list:${list.uri}`}
-                      type="checkbox"
-                      label={_(msg`Allow users in ${list.name} to reply`)}
-                      hitSlop={0}>
-                      {({selected}) => (
-                        <Toggle.Panel
-                          active={selected}
-                          adjacent={
-                            i === lists.length - 1 ? 'leading' : 'both'
-                          }>
-                          <Toggle.Checkbox />
-                          <UserAvatar
-                            size={24}
-                            type="list"
-                            avatar={list.avatar}
-                          />
-                          <Toggle.PanelText>{list.name}</Toggle.PanelText>
-                        </Toggle.Panel>
-                      )}
-                    </Toggle.Item>
-                  ))
-                ))}
+              <PostInteractionListChoices
+                showLists={showLists}
+                numberOfListsSelected={numberOfListsSelected}
+                lists={lists}
+                isListsPending={isListsPending}
+                isListsError={isListsError}
+                translate={_}
+                haptics={haptics}
+                setShowLists={setShowLists}
+              />
             </Toggle.PanelGroup>
           </Toggle.Group>
         </View>
