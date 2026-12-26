@@ -122,3 +122,6 @@ let readIterablePairSecond = IterablePair.second
 
 @send @variadic
 external spliceInsertSpread: (array<'a>, float, float, array<'a>) => array<'a> = "splice"
+
+// Native concat receives one scalar value rather than a synthesized array.
+@send external concatValue: (array<'a>, 'a) => array<'a> = "concat"
