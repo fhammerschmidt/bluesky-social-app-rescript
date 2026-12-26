@@ -28,6 +28,19 @@ it('distinguishes unrestricted replies, disabled replies and precedence', () => 
       {type: 'nobody'},
     ]),
   ).toEqual([])
+  expect(
+    threadgateAllowUISettingToAllowRecordValue([
+      {type: 'mention'},
+      {type: 'following'},
+      {type: 'followers'},
+      {type: 'list', list: listA},
+    ]),
+  ).toEqual([
+    {$type: 'app.bsky.feed.threadgate#mentionRule'},
+    {$type: 'app.bsky.feed.threadgate#followingRule'},
+    {$type: 'app.bsky.feed.threadgate#followerRule'},
+    {$type: 'app.bsky.feed.threadgate#listRule', list: listA},
+  ])
 })
 
 it('preserves the first rule of each type and hidden-reply order when merging', () => {
