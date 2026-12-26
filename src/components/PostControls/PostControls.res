@@ -190,38 +190,6 @@ external countTextProps: (
   ~children: React.element,
 ) => PostControlButton.textProps = ""
 
-type shareMenuProps = {
-  testID: string,
-  post: PostView.t,
-  big: Nullable.t<bool>,
-  record: PostPresentationUi.postRecord,
-  richText: SdkRichText.t,
-  timestamp: string,
-  threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  onShare: unit => unit,
-  hitSlop: NativeEvents.insets,
-  logContext: logContext,
-}
-
-@module("./ShareMenu") external shareMenuButton: React.component<shareMenuProps> = "ShareMenuButton"
-
-type postMenuProps = {
-  testID: string,
-  post: PostView.t,
-  big: Nullable.t<bool>,
-  record: PostPresentationUi.postRecord,
-  richText: SdkRichText.t,
-  timestamp: string,
-  threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-  hitSlop: NativeEvents.insets,
-  logContext: logContext,
-  forceGoogleTranslate: bool,
-}
-
-@module("./PostMenu") external postMenuButton: React.component<postMenuProps> = "PostMenuButton"
-
 // Preserve the original React Compiler cache keys for the two native async
 // actions: the returned callback remains stable across unrelated state updates.
 let useLikeAction =
@@ -549,39 +517,39 @@ let \"PostControls" = React.component((props: props) => {
         ),
       )}
       {React.jsx(
-        shareMenuButton,
-        {
-          testID: "postShareBtn",
-          post,
-          big,
-          record,
-          richText,
-          timestamp: PostView.indexedAt(post),
-          threadgateRecord,
-          postNumbering,
-          onShare,
-          hitSlop: {
+        ShareMenuButton.make,
+        ShareMenuButton.rawProps(
+          ~testID="postShareBtn",
+          ~post,
+          ~big,
+          ~record,
+          ~richText,
+          ~timestamp=PostView.indexedAt(post),
+          ~threadgateRecord,
+          ~postNumbering,
+          ~onShare,
+          ~hitSlop={
             left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
             right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
           },
-          logContext,
-        },
+          ~logContext,
+        ),
       )}
       {React.jsx(
-        postMenuButton,
-        {
-          testID: "postDropdownBtn",
-          post,
-          big,
-          record,
-          richText,
-          timestamp: PostView.indexedAt(post),
-          threadgateRecord,
-          onShowLess,
-          hitSlop: {left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0},
-          logContext,
-          forceGoogleTranslate,
-        },
+        PostMenuButton.make,
+        PostMenuButton.rawProps(
+          ~testID="postDropdownBtn",
+          ~post,
+          ~big,
+          ~record,
+          ~richText,
+          ~timestamp=PostView.indexedAt(post),
+          ~threadgateRecord,
+          ~onShowLess,
+          ~hitSlop={left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0},
+          ~logContext,
+          ~forceGoogleTranslate,
+        ),
       )}
     </NativeView>
   </NativeView>

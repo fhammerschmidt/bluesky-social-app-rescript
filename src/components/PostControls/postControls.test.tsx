@@ -142,12 +142,14 @@ jest.mock('#/components/PostControls/BookmarkButton', () => {
   const C = mockLeaf('bookmark')
   return {BookmarkButton: C, make: C}
 })
-jest.mock('#/components/PostControls/PostMenu', () => ({
-  PostMenuButton: mockLeaf('menu'),
-}))
-jest.mock('#/components/PostControls/ShareMenu', () => ({
-  ShareMenuButton: mockLeaf('share'),
-}))
+jest.mock('#/components/PostControls/PostMenu/PostMenuButton', () => {
+  const PostMenuButton = mockLeaf('menu')
+  return {PostMenuButton, make: PostMenuButton}
+})
+jest.mock('#/components/PostControls/ShareMenu/ShareMenuButton', () => {
+  const ShareMenuButton = mockLeaf('share')
+  return {ShareMenuButton, make: ShareMenuButton}
+})
 jest.mock('#/lib/custom-animations/LikeIcon', () => {
   const AnimatedLikeIcon = mockLeaf('likeIcon')
   return {AnimatedLikeIcon, make: AnimatedLikeIcon}

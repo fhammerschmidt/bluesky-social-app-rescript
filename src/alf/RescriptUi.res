@@ -551,3 +551,4 @@ module LegacyText = {
 
 @get external contrast400: palette => string = "contrast_400"
 @get external pink: palette => string = "pink"
+@module("#/alf") external nativeCallback: (unit => unit) => option<unit => unit> = "native"
