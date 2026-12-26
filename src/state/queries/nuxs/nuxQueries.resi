@@ -1,7 +1,16 @@
 type nux = NuxUtil.appNux
-type status = [#ready | #error | #loading]
-type state = {nuxs: Nullable.t<array<nux>>, status: status}
-type single = {nux: Nullable.t<nux>, status: status}
+
+@tag("status")
+type state =
+  | @as("ready") Ready({nuxs: array<nux>})
+  | @as("error") Error({nuxs: unit})
+  | @as("loading") Loading({nuxs: unit})
+
+@tag("status")
+type single =
+  | @as("ready") Resolved({nux: option<nux>})
+  | @as("error") SingleError({nux: unit})
+  | @as("loading") SingleLoading({nux: unit})
 
 let \"Nux": dict<string>
 let saveNuxMutationKey: array<string>

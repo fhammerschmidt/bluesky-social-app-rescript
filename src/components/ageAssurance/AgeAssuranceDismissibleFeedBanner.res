@@ -3,9 +3,12 @@ type state = {visible: bool, close: unit => unit}
 
 let useInternalState = () => {
   let aa = AgeAssuranceUi.useAgeAssurance()
-  let {nux} = NuxQueries.useNux(
+  let nux = switch NuxQueries.useNux(
     NuxQueries.\"Nux"->Dict.getUnsafe("AgeAssuranceDismissibleFeedBanner"),
-  )
+  ) {
+  | NuxQueries.Resolved({nux}) => nux
+  | _ => None
+  }
   let mutation = NuxQueries.useSaveNux()
   let save = mutation.mutate
   let variables = mutation.variables
@@ -20,7 +23,7 @@ let useInternalState = () => {
         !hidden &&
         !(
           switch nux {
-          | Nullable.Value(nux) => nux.completed
+          | Some(nux) => nux.completed
           | _ => false
           }
         )

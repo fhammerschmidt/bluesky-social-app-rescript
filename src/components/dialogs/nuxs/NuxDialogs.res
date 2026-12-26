@@ -17,14 +17,20 @@ type innerProps = {
 }
 
 module Inner = {
-  let make = React.component(({currentAccount, currentProfile, preferences}: innerProps) => {
+  type props = innerProps
+
+  @react.componentWithProps
+  let make = ({currentAccount, currentProfile, preferences}: props) => {
     let ax = PostUi.useAnalytics()
     let geolocation = NuxQueueUi.useGeolocation()
-    let {nuxs} = NuxQueueUi.useNuxs()
+    let nuxs = switch NuxQueries.useNuxs() {
+    | NuxQueries.Ready({nuxs}) => Some(nuxs)
+    | Error(_) | Loading(_) => None
+    }
     let (snoozed, setSnoozed) = ReactState.useLazyBoolState(Snoozing.isSnoozed)
     let (activeNux, setActiveNux) = ReactState.useEmptyStringState()
-    let {mutateAsync: saveNux} = NuxQueueUi.useSaveNux()
-    let {mutate: resetNuxs} = NuxQueueUi.useResetNuxs()
+    let {mutateAsync: saveNux} = NuxQueries.useSaveNux()
+    let {mutate: resetNuxs} = NuxQueries.useResetNuxs()
     let snoozeNuxDialog = React.useCallback1(() => {
       Snoozing.snooze()
       setSnoozed(true)
@@ -37,15 +43,13 @@ module Inner = {
     }, (activeNux, setActiveNux))
     React.useEffect1(() => {
       if NuxQueueUi.isDev && typeof(NuxQueueUi.window) != #undefined {
-        NuxQueueUi.setClearNuxDialog(
-          NuxQueueUi.window,
-          id =>
-            switch id {
-            | Nullable.Value(id) if JsValue.isTruthy(id) =>
-              resetNuxs([id])
-              Snoozing.unsnooze()
-            | _ => ()
-            },
+        NuxQueueUi.setClearNuxDialog(NuxQueueUi.window, id =>
+          switch id {
+          | Nullable.Value(id) if JsValue.isTruthy(id) =>
+            resetNuxs([id])
+            Snoozing.unsnooze()
+          | _ => ()
+          }
         )
       }
       None
@@ -53,35 +57,32 @@ module Inner = {
     React.useEffect(() => {
       if !snoozed {
         switch nuxs {
-        | Nullable.Value(nuxs) =>
-          let winner = queuedNuxs->Array.find(
-            ({id, enabled}) => {
-              let completed = switch nuxs->Array.find(nux => nux.id === id) {
-              | Some(nux) => nux.completed
-              | None => false
-              }
-              !completed &&
-              enabled({
-                features: NuxQueueUi.features(ax),
-                currentAccount,
-                currentProfile,
-                preferences,
-                geolocation,
-              })
-            },
-          )
+        | Some(nuxs) =>
+          let winner = queuedNuxs->Array.find(({id, enabled}) => {
+            let completed = switch nuxs->Array.find(nux => nux.id === id) {
+            | Some(nux) => nux.completed
+            | None => false
+            }
+            !completed &&
+            enabled({
+              features: NuxQueueUi.features(ax),
+              currentAccount,
+              currentProfile,
+              preferences,
+              geolocation,
+            })
+          })
           switch winner {
           | Some({id}) =>
             NuxQueueUi.debug(`NUX dialogs: activating '${id}' NUX`)
             setActiveNux(Some(id))
             snoozeNuxDialog()
             saveNux({id, completed: true, data: None})
-            ->JsPromise.catchRaw(
-              e =>
-                NuxQueueUi.error(
-                  `NUX dialogs: failed to upsert '${id}' NUX`,
-                  {safeMessage: JsPromise.rawMessage(e)},
-                ),
+            ->JsPromise.catchRaw(e =>
+              NuxQueueUi.error(
+                `NUX dialogs: failed to upsert '${id}' NUX`,
+                {safeMessage: JsPromise.rawMessage(e)},
+              )
             )
             ->ignore
           | None => ()
@@ -121,7 +122,7 @@ module Inner = {
         ]),
       },
     )
-  })
+  }
 }
 
 let \"NuxDialogs" = React.component((_props: SettingsScreenUi.emptyProps) => {

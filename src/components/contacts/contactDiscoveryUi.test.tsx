@@ -71,7 +71,7 @@ jest.mock('#/env', () => ({
 jest.mock('#/geolocation', () => ({useGeolocation: () => mockLocation}))
 jest.mock('#/state/queries/nuxs/nuxQueries', () => ({
   Nux: {FindContactsDismissibleBanner: 'FindContactsDismissibleBanner'},
-  useNux: () => ({nux: mockNux}),
+  useNux: () => ({nux: mockNux, status: 'ready'}),
   useSaveNux: () => ({mutate: mockSave, variables: mockVariables}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))

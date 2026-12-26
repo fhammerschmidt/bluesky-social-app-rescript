@@ -1,14 +1,13 @@
 module Style = NativeStyle
 
-let completeViewCountHint: PostViewCountUi.completion = {
-  id: PostViewCountUi.postViewCountHint,
+let completeViewCountHint: NuxUtil.appNux = {
+  id: NuxQueries.\"Nux"->Dict.getUnsafe("PostViewCountHint"),
   completed: true,
   data: None,
 }
 
-let isCompletingViewCountHint = (
-  mutation: ReactQuery.pendingMutation<PostViewCountUi.completion>,
-) => mutation.state.variables === Nullable.make(completeViewCountHint)
+let isCompletingViewCountHint = (mutation: ReactQuery.pendingMutation<NuxUtil.appNux>) =>
+  mutation.state.variables === Nullable.make(completeViewCountHint)
 
 type props = {post: RescriptAtproto.PostView.t}
 
@@ -26,24 +25,18 @@ let \"PostViewCount" = React.component(({post}: props) => {
   let hideMutation = ContentAndMediaSettings.useSetHidePostViewCountsMutation()
   let setHidePostViewCounts = ReactQuery.callbackMutate(hideMutation)
   let isPending = ReactQuery.callbackMutationPending(hideMutation)
-  let nuxResult = PostViewCountUi.useNux(PostViewCountUi.postViewCountHint)
-  let nux = PostViewCountUi.nuxData(nuxResult)
-  let nuxStatus = PostViewCountUi.nuxStatus(nuxResult)
-  let {mutate: saveNux} = PostViewCountUi.useSaveNux()
+  let nuxResult = NuxQueries.useNux(NuxQueries.\"Nux"->Dict.getUnsafe("PostViewCountHint"))
+  let {mutate: saveNux} = NuxQueries.useSaveNux()
   let savingHint = ReactQuery.useIsMutating({
-    mutationKey: PostViewCountUi.saveNuxMutationKey,
+    mutationKey: NuxQueries.saveNuxMutationKey,
     predicate: isCompletingViewCountHint,
   })
   // Hide the hint even when a second post mounts before preferences refetch.
-  let showHint =
-    nuxStatus == #ready &&
-    !(
-      switch nux {
-      | Nullable.Value(nux) => nux.completed
-      | _ => false
-      }
-    ) &&
-    savingHint == 0.0
+  let showHint = switch nuxResult {
+  | NuxQueries.Resolved({nux}) =>
+    !(nux->Option.mapOr(false, nux => nux.completed)) && savingHint == 0.0
+  | _ => false
+  }
   let formatCount = PostControlUtils.useFormatPostStatCount()
   let count = RescriptAtproto.PostView.viewCount(post)
   let showViewCounts = switch preferences {

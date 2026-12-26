@@ -258,5 +258,3 @@ let featureBadge = color => Style.Array([
   RescriptUi.gapXs,
   Style.Object(dict{"backgroundColor": JsValue.toUnknown(color)}),
 ])
-
-type nuxSave = {id: string, completed: bool, data: option<unknown>}

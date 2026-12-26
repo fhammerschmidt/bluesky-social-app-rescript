@@ -2,12 +2,16 @@ module Style = NativeStyle
 type props = {style?: Style.t}
 
 @react.componentWithProps
-let make = (props: props) => {
-  let style = props.style
+let make = ({?style}: props) => {
   let {translate} = Lingui.useLingui()
   let analytics = PostUi.useAnalytics()
   let aa = AgeAssuranceUi.useAgeAssurance()
-  let {nux} = NuxQueries.useNux(NuxQueries.\"Nux"->Dict.getUnsafe("AgeAssuranceDismissibleNotice"))
+  let nux = switch NuxQueries.useNux(
+    NuxQueries.\"Nux"->Dict.getUnsafe("AgeAssuranceDismissibleNotice"),
+  ) {
+  | NuxQueries.Resolved({nux}) => nux
+  | _ => None
+  }
   let copy = UseAgeAssuranceCopy.useAgeAssuranceCopy()
   let mutation = NuxQueries.useSaveNux()
   let save = mutation.mutate
@@ -18,7 +22,7 @@ let make = (props: props) => {
     JsValue.isTruthy(aa.state.lastInitiatedAt) ||
     hidden ||
     switch nux {
-    | Nullable.Value(nux) => nux.completed
+    | Some(nux) => nux.completed
     | _ => false
     }
   ) {
