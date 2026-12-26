@@ -63,25 +63,26 @@ jest.mock('#/components/Menu', () => {
     ItemIcon: () => null,
   }
 })
-jest.mock('#/components/PostControls/util', () => ({
+jest.mock('#/components/PostControls/PostControlUtils', () => ({
   useFormatPostStatCount: () => String,
 }))
 jest.mock('./PostControlButton', () => {
   const {Pressable, Text} = require('react-native')
 
-  return {
-    PostControlButton: ({
-      children,
-      label,
-      onLongPress,
-      onPress,
-      testID,
-    }: React.PropsWithChildren<{
-      label?: string
-      onLongPress?: () => void
-      onPress?: () => void
-      testID?: string
-    }>) => (
+  const PostControlButton = ({
+    children,
+    label,
+    onLongPress,
+    onPress,
+    testID,
+  }: React.PropsWithChildren<{
+    label?: string
+    onLongPress?: () => void
+    onPress?: () => void
+    testID?: string
+  }>) => {
+    'use no memo'
+    return (
       <Pressable
         accessibilityHint=""
         accessibilityLabel={label}
@@ -90,7 +91,11 @@ jest.mock('./PostControlButton', () => {
         testID={testID}>
         {children}
       </Pressable>
-    ),
+    )
+  }
+  return {
+    PostControlButton,
+    make: PostControlButton,
     PostControlButtonIcon: () => null,
     PostControlButtonText: ({
       children,
@@ -100,9 +105,10 @@ jest.mock('./PostControlButton', () => {
     }>) => <Text testID={testID}>{children}</Text>,
   }
 })
-jest.mock('#/view/com/util/EventStopper', () => ({
-  EventStopper: ({children}: React.PropsWithChildren) => children,
-}))
+jest.mock('#/view/com/util/EventStopper', () => {
+  const EventStopper = ({children}: React.PropsWithChildren) => children
+  return {EventStopper, make: EventStopper}
+})
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({
     _: (message: {message?: string} | string) =>
