@@ -52,6 +52,7 @@ module Text = {
     numberOfLines?: float,
     testID?: string,
     emoji?: bool,
+    accessible?: bool,
     selectable?: bool,
     nativeID?: string,
     accessibilityLabel?: string,
