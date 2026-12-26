@@ -61,3 +61,6 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 @get external postGalleryEmbedEnable: features => string = "PostGalleryEmbedEnable"
 
 @get external debugFeedContext: features => string = "DebugFeedContext"
+
+@get external profileQueryData: profileQuery => Nullable.t<Profile.view> = "data"
+@get external profileQueryIsLoading: profileQuery => bool = "isLoading"

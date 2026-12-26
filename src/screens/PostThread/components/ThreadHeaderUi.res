@@ -48,3 +48,25 @@ module HeaderIcon = {
   type props = {icon: TEMPLATE.icon, size: [#md]}
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
+
+type followLog = {message: string}
+@module("#/logger") @scope("logger") external logFollowError: (string, followLog) => unit = "error"
+
+module FollowButton = {
+  type props = {
+    testID: string,
+    label: string,
+    onPress: unit => unit,
+    size: [#small],
+    color: [#secondary | #secondary_inverted],
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+module FollowIcon = {
+  type props = {icon: TEMPLATE.icon, size: [#sm]}
+  @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
+}
