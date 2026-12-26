@@ -24,7 +24,7 @@ type rec metadata = {
   mutable repliesUnhydrated: float,
   mutable repliesSeenCounter: float,
   mutable replyIndex: float,
-  skippedIndentIndices: Set.t<float>,
+  mutable skippedIndentIndices: Set.t<float>,
   mutable upcomingParentReadMore?: metadata,
 }
 
