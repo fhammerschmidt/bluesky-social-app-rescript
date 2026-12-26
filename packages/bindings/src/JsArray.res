@@ -94,3 +94,28 @@ external babelTriple: (('a, 'b, 'c), @as(json`3`) _) => ('a, 'b, 'c) = "default"
 
 // Native Array(length) accepts a JS number and throws for invalid lengths.
 @val external sparseWithLength: float => array<'a> = "Array"
+
+// Native iterator destructuring of a typed pair consumes the first value,
+// then closes after the second. Keep the positional conversion private.
+module IterablePair: {
+  let second: (('first, Nullable.t<'second>)) => Nullable.t<'second>
+} = {
+  type value<'second>
+  external asIterable: (('first, Nullable.t<'second>)) => Iterable.t<value<'second>> = "%identity"
+  external secondValue: value<'second> => Nullable.t<'second> = "%identity"
+
+  let second = pair => {
+    let readFirst = ref(false)
+    let result = ref(Nullable.undefined)
+    for value of asIterable(pair) {
+      if readFirst.contents {
+        result := secondValue(value)
+        break
+      }
+      readFirst := true
+    }
+    result.contents
+  }
+}
+
+let readIterablePairSecond = IterablePair.second
