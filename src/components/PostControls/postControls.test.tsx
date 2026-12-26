@@ -95,6 +95,45 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   useBreakpoints: () => ({gtPhone: mockPhone}),
 }))
+jest.mock('#/env', () => ({IS_WEB: true}))
+jest.mock('#/lib/haptics', () => ({
+  useHaptics: () => ({confirm: () => mockTrace.push(['confirm'])}),
+}))
+jest.mock('#/components/Menu', () => ({
+  Item: mockControl,
+  Group: ({children}: {children: ReactNode}) => children,
+  ItemText: ({children}: {children: ReactNode}) => children,
+  ItemIcon: () => null,
+  Divider: () => null,
+}))
+jest.mock('#/lib/routes/links', () => ({
+  makeProfileLink: () => '/profile/author/post/abc',
+}))
+jest.mock('#/lib/strings/urlHelpers', () => ({
+  toShareUrl: () => 'https://bsky.app/post/abc',
+}))
+jest.mock('#/lib/sharing', () => ({
+  shareUrl: (url: string) => {
+    mockTrace.push(['shareUrl', url])
+    return Promise.resolve()
+  },
+}))
+jest.mock('#/components/icons/SvgIconRepost', () => ({
+  Repost_Stroke2_Corner2_Rounded: () => null,
+}))
+jest.mock('#/components/icons/SvgIconChainLink', () => ({
+  ChainLink_Stroke2_Corner0_Rounded: () => null,
+}))
+jest.mock('#/components/icons/SvgIconQuote', () => ({
+  CloseQuote_Stroke2_Corner1_Rounded: () => null,
+}))
+jest.mock('#/components/icons/SvgIconBookmark', () => ({
+  Bookmark_Filled_Corner0_Rounded: () => null,
+  Bookmark_Stroke2_Corner0_Rounded: () => null,
+}))
+jest.mock('#/components/icons/SvgIconArrowShareRight', () => ({
+  ArrowShareRight_Stroke2_Corner2_Rounded: () => null,
+}))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedItemFeedback: () => mockFeedItem,
@@ -140,7 +179,17 @@ jest.mock('#/components/PostControls/RepostButton', () => {
 })
 jest.mock('#/components/PostControls/BookmarkButton', () => {
   const C = mockLeaf('bookmark')
-  return {BookmarkButton: C, make: C}
+  return {
+    BookmarkButton: C,
+    make: C,
+    usePostBookmark: () => ({
+      isBookmarked: false,
+      toggleBookmark: () => {
+        mockTrace.push(['bookmark'])
+        return Promise.resolve('saved')
+      },
+    }),
+  }
 })
 jest.mock('#/components/PostControls/PostMenu/PostMenuButton', () => {
   const PostMenuButton = mockLeaf('menu')
@@ -259,5 +308,56 @@ test('blocked controls warn without invoking the queue, while share preserves ra
   expect(mockCaptures.bookmark.post).toBe(p.post)
   expect(mockCaptures.menu.record).toBe(p.record)
   expect(mockCaptures.share.richText).toBe(p.richText)
+  screen.unmount()
+})
+
+test('notification menu repost announces completion, ignores raw AbortError, and shares in the original order', async () => {
+  const {PostMenuControlItems} = jest.requireActual<
+    typeof import('./PostMenu/PostMenuControlItems')
+  >('./PostMenu/PostMenuControlItems.res.js')
+  reset()
+  mockFailureEnabled = false
+  const p = props()
+  const screen = render(
+    createElement(PostMenuControlItems, {
+      post: {
+        ...p.post,
+        uri: 'at://did:plc:abcdefghijklmnopqrstuvwx/app.bsky.feed.post/abc',
+      },
+      logContext: 'Post',
+    }),
+    {wrapper},
+  )
+  mockTrace.length = 0
+  await act(async () => {
+    call('postDropdownRepostBtn', 'onPress')
+    await Promise.resolve()
+  })
+  expect(mockTrace).toEqual([
+    ['authorize'],
+    ['confirm'],
+    ['send', true, 'app.bsky.feed.defs#interactionRepost'],
+    ['repost'],
+    ['toast', 'Reposted', {type: 'success'}],
+  ])
+  mockFailureEnabled = true
+  mockFailure = mockAbort
+  mockTrace.length = 0
+  await act(async () => {
+    call('postDropdownRepostBtn', 'onPress')
+    await Promise.resolve()
+  })
+  expect(mockTrace).toContainEqual(['name'])
+  expect(mockTrace.some(x => x[0] === 'toast')).toBe(false)
+  mockFailureEnabled = false
+  mockTrace.length = 0
+  call('postDropdownSharePostBtn', 'onPress')
+  expect(mockTrace.map(x => x[0])).toEqual([
+    'metric',
+    'metric',
+    'shareUrl',
+    'send',
+  ])
+  expect(mockTrace[2]).toEqual(['shareUrl', 'https://bsky.app/post/abc'])
   screen.unmount()
 })

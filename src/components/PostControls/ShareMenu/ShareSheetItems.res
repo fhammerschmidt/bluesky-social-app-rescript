@@ -6,13 +6,6 @@ type props = ShareMenuTypes.props
 @get external rawIndex: ThreadItemPostNumber.numbering => Nullable.t<float> = "opThreadPostIndex"
 @get external rawCount: ThreadItemPostNumber.numbering => Nullable.t<float> = "opThreadPostCount"
 
-@get external isBookmarkedValue: BookmarkButton.result => bool = "isBookmarked"
-
-@get
-external toggleBookmarkValue: BookmarkButton.result => unit => promise<
-  option<BookmarkButton.saved>,
-> = "toggleBookmark"
-
 type navigation
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 type mode = [#story | #image]
@@ -55,8 +48,8 @@ let \"ShareSheetItems" = React.component((props: props) => {
     logContext,
     entryPoint: #ShareMenu,
   })
-  let isBookmarked = isBookmarkedValue(bookmark)
-  let toggleBookmark = toggleBookmarkValue(bookmark)
+  let isBookmarked = PostActionUtils.isBookmarkedValue(bookmark)
+  let toggleBookmark = PostActionUtils.toggleBookmarkValue(bookmark)
   let href = React.useMemo2(() => {
     let uri = RescriptAtproto.AtUri.make(postUri)
     PostUi.makeProfileLink(postAuthor, ["post", RescriptAtproto.AtUri.rkey(uri)])

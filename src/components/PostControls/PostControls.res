@@ -47,8 +47,7 @@ external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord>
 @get
 external rawOnShowLess: props => Nullable.t<FeedFeedbackQueue.interaction => unit> = "onShowLess"
 
-type queue = unit => promise<unknown>
-@send external sendRaw: (FeedFeedback.itemFeedback, Nullable.t<string>) => unknown = "send"
+type queue = PostActionUtils.queue
 
 @module("#/state/queries/post")
 external usePostLikeMutationQueue: (
@@ -57,14 +56,6 @@ external usePostLikeMutationQueue: (
   Nullable.t<string>,
   logContext,
 ) => (queue, queue) = "usePostLikeMutationQueue"
-
-@module("#/state/queries/post")
-external usePostRepostMutationQueue: (
-  PostView.t,
-  Nullable.t<FeedFeedback.via>,
-  Nullable.t<string>,
-  logContext,
-) => (queue, queue) = "usePostRepostMutationQueue"
 
 type quoteParams = {
   quote: PostView.t,
@@ -96,45 +87,11 @@ external postMetric: (
   metricData,
 ) => unknown = "metric"
 
-let viewerValue = (post, read) =>
-  switch PostView.viewer(post) {
-  | Nullable.Value(viewer) => read(viewer)
-  | _ => Nullable.undefined
-  }
-
 let useSecondaryControlSpacingStyles = (variant, big, gtPhone) => React.useMemo3(() => {
     let gap = variant !== Nullable.make(#compact) ? RescriptUi.gapValue(RescriptUi.gapXs) : 0.0
     let gap = JsValue.isTruthy(big) || gtPhone ? RescriptUi.gapValue(RescriptUi.gapSm) : gap
     Style.Object(dict{"gap": JsValue.toUnknown(gap)})
   }, (variant, big, gtPhone))
-
-let isBlocked = post => {
-  let blocking = read =>
-    switch ProfileModeration.viewer(PostModeration.author(post)) {
-    | Nullable.Value(viewer) => read(viewer)->JsValue.isTruthy
-    | _ => false
-    }
-  blocking(ProfileModeration.blocking) ||
-  blocking(ProfileModeration.blockedBy) ||
-  blocking(ProfileModeration.blockingByList)
-}
-
-let warn = translate =>
-  RescriptUi.Toast.showRaw(
-    JsValue.toUnknown(translate(Lingui.msgTag`Cannot interact with a blocked user`)),
-    {kind: #warning},
-  )
-
-let onQueueFailure = reason => {
-  let name = if reason === JsPromise.Null || reason === JsPromise.Undefined {
-    Nullable.undefined
-  } else {
-    JsPromise.rawName(reason)
-  }
-  if name !== Nullable.make("AbortError") {
-    JsExn.throw(reason)
-  }
-}
 
 let noOp = () => ()
 
@@ -203,14 +160,14 @@ let useLikeAction =
     queueLike,
     queueUnlike,
   ) => {
-    let like = viewerValue(post, PostView.like)
+    let like = PostActionUtils.viewerValue(post, PostView.like)
     React.useMemo7(() =>
       NativeControl.createSelectedAwaitGuard(() => {
         if blocked {
-          warn(translate)
+          PostActionUtils.warn(translate)
           None
         } else {
-          let existingLike = viewerValue(post, PostView.like)
+          let existingLike = PostActionUtils.viewerValue(post, PostView.like)
           Some({
             start: () => {
               setHasLikeIconBeenToggled(true)
@@ -223,7 +180,7 @@ let useLikeAction =
               }
             },
             onSuccess: noOp,
-            onFailure: onQueueFailure,
+            onFailure: PostActionUtils.onQueueFailure,
           })
         }
       })
@@ -239,14 +196,14 @@ let useRepostAction =
     queueRepost,
     queueUnrepost,
   ) => {
-    let repost = viewerValue(post, PostView.repost)
+    let repost = PostActionUtils.viewerValue(post, PostView.repost)
     React.useMemo6(() =>
       NativeControl.createSelectedAwaitGuard(() => {
         if blocked {
-          warn(translate)
+          PostActionUtils.warn(translate)
           None
         } else {
-          let existingRepost = viewerValue(post, PostView.repost)
+          let existingRepost = PostActionUtils.viewerValue(post, PostView.repost)
           Some({
             start: () => {
               if !JsValue.isTruthy(existingRepost) {
@@ -257,7 +214,7 @@ let useRepostAction =
               }
             },
             onSuccess: noOp,
-            onFailure: onQueueFailure,
+            onFailure: PostActionUtils.onQueueFailure,
           })
         }
       })
@@ -295,14 +252,14 @@ let \"PostControls" = React.component((props: props) => {
   let queueLike = JsArray.pairFirst(likeQueue)
   let queueUnlike = JsArray.pairSecond(likeQueue)
   let repostQueue = JsArray.babelPair(
-    usePostRepostMutationQueue(post, via(), feedDescriptor, logContext),
+    PostActionUtils.usePostRepostMutationQueue(post, via(), feedDescriptor, logContext),
   )
   let queueRepost = JsArray.pairFirst(repostQueue)
   let queueUnrepost = JsArray.pairSecond(repostQueue)
   let requireAuth = SessionAuth.useRequireAuth()
   let captureAction = useProgressGuideControls().captureAction
-  let blocked = isBlocked(post)
-  let replyDisabled = viewerValue(post, PostView.replyDisabled)
+  let blocked = PostActionUtils.isBlocked(post)
+  let replyDisabled = PostActionUtils.viewerValue(post, PostView.replyDisabled)
   let {gtPhone} = RescriptUi.useBreakpoints()
   let formatPostStatCount = PostControlUtils.useFormatPostStatCount()
   let toggledState = JsArray.babelPair(ReactState.useBoolState(false))
@@ -327,7 +284,7 @@ let \"PostControls" = React.component((props: props) => {
   }
   let onQuote = () => {
     if blocked {
-      warn(translate)
+      PostActionUtils.warn(translate)
     } else {
       feedItem.send(Nullable.make("app.bsky.feed.defs#interactionQuote"))
       postMetric(analytics, #"post:clickQuotePost", metricData())->ignore
@@ -335,7 +292,7 @@ let \"PostControls" = React.component((props: props) => {
     }
   }
   let onShare = () =>
-    sendRaw(feedItem, Nullable.make("app.bsky.feed.defs#interactionShare"))->ignore
+    PostActionUtils.sendRaw(feedItem, Nullable.make("app.bsky.feed.defs#interactionShare"))->ignore
   let secondaryControlSpacingStyles = useSecondaryControlSpacingStyles(variant, big, gtPhone)
   let bigValue = JsValue.isTruthy(big)
   <NativeView
@@ -421,14 +378,14 @@ let \"PostControls" = React.component((props: props) => {
         {React.jsx(
           RepostButton.make,
           repostProps(
-            ~isReposted=JsValue.isTruthy(viewerValue(post, PostView.repost)),
+            ~isReposted=JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.repost)),
             ~repostCount=defaultCount(PostView.repostCount(post)) +
             defaultCount(PostView.quoteCount(post)),
             ~onRepost=() => onRepost()->ignore,
             ~onQuote,
             ~big,
             ~embeddingDisabled=JsValue.isTruthy(
-              viewerValue(post, viewer => viewer.embeddingDisabled),
+              PostActionUtils.viewerValue(post, viewer => viewer.embeddingDisabled),
             ),
           ),
         )}
@@ -439,10 +396,10 @@ let \"PostControls" = React.component((props: props) => {
           likeButtonProps(
             ~testID="likeBtn",
             ~big,
-            ~active=JsValue.isTruthy(viewerValue(post, PostView.like)),
+            ~active=JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
             ~activeColor=RescriptUi.pink(theme.palette),
             ~onPress=() => requireAuth(() => JsValue.toUnknown(onPressToggleLike())),
-            ~label=if JsValue.isTruthy(viewerValue(post, PostView.like)) {
+            ~label=if JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)) {
               translate(
                 Lingui.msg({
                   message: Lingui.macroTemplate`Unlike (${Lingui.Text(
@@ -472,7 +429,7 @@ let \"PostControls" = React.component((props: props) => {
                 React.jsx(
                   LikeIcon.make,
                   LikeIcon.rawProps(
-                    ~isLiked=JsValue.isTruthy(viewerValue(post, PostView.like)),
+                    ~isLiked=JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
                     ~big,
                     ~hasBeenToggled=hasLikeIconBeenToggled,
                   ),
@@ -481,7 +438,7 @@ let \"PostControls" = React.component((props: props) => {
                   CountWheel.make,
                   {
                     count: defaultCount(PostView.likeCount(post)),
-                    isToggled: JsValue.isTruthy(viewerValue(post, PostView.like)),
+                    isToggled: JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
                     hasBeenToggled: hasLikeIconBeenToggled,
                     renderCount: ({count}) =>
                       React.jsx(
