@@ -188,7 +188,7 @@ jest.mock('#/logger', () => ({logger: {warn: jest.fn()}}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: alice}),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => profile,
 }))
 jest.mock('#/state/preferences/moderation-opts', () => ({

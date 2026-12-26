@@ -107,7 +107,7 @@ jest.mock('#/state/queries/messages/actor-declaration', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => profile,
 }))
 jest.mock('#/lib/hooks/useAccountSwitcher', () => ({
