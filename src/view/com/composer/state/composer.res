@@ -37,11 +37,6 @@ external closePoll: dict<unknown> => PollState.pollDraft = "%identity"
 @module("#/state/gallery")
 external createInitialImages: array<T.initialImage> => array<T.image> = "createInitialImages"
 
-type postgateInput = {post: string, embeddingRules: option<T.rules>}
-
-@module("#/state/queries/postgate/util")
-external createPostgateRecord: postgateInput => T.postgate = "createPostgateRecord"
-
 type threadgateRecord = {
   @as("$type") kind: string,
   post: string,
@@ -200,7 +195,7 @@ let createComposerState = (opts: initialOptions) => {
     isDirty: false,
     thread: {
       posts: [initialPost],
-      postgate: createPostgateRecord({
+      postgate: PostgatePolicy.createPostgateRecord({
         post: "",
         embeddingRules: Some(
           switch settings {
@@ -619,7 +614,10 @@ let composerReducer = (state: state, action: action): state =>
       originalLocalRefs,
       thread: {
         posts,
-        postgate: createPostgateRecord({post: "", embeddingRules: postgateEmbeddingRules}),
+        postgate: PostgatePolicy.createPostgateRecord({
+          post: "",
+          embeddingRules: postgateEmbeddingRules,
+        }),
         threadgate: makeThreadgate(threadgateAllow),
       },
     }

@@ -1,59 +1,15 @@
 import {type $Typed} from '@atproto/lex'
-import {AtUri, type AtUriString, toDatetimeString} from '@atproto/syntax'
+import {AtUri, type AtUriString} from '@atproto/syntax'
 
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
-export const POSTGATE_COLLECTION = 'app.bsky.feed.postgate'
-
-/**
- * Create a new {@link app.bsky.feed.postgate.Main}. URIs are accepted as plain
- * strings (callers hold raw AT-URIs) and asserted to the branded `AtUriString`
- * here.
- */
-export function createPostgateRecord(
-  postgate: Omit<
-    Partial<app.bsky.feed.postgate.Main>,
-    'post' | 'detachedEmbeddingUris'
-  > & {
-    post: string
-    detachedEmbeddingUris?: string[]
-  },
-): app.bsky.feed.postgate.Main {
-  return {
-    $type: POSTGATE_COLLECTION,
-    createdAt: toDatetimeString(new Date()),
-    post: postgate.post as AtUriString,
-    detachedEmbeddingUris: (postgate.detachedEmbeddingUris ||
-      []) as AtUriString[],
-    embeddingRules: postgate.embeddingRules || [],
-  }
-}
-
-export function mergePostgateRecords(
-  prev: app.bsky.feed.postgate.Main,
-  next: Omit<Partial<app.bsky.feed.postgate.Main>, 'detachedEmbeddingUris'> & {
-    detachedEmbeddingUris?: string[]
-  },
-) {
-  const detachedEmbeddingUris = Array.from(
-    new Set([
-      ...(prev.detachedEmbeddingUris || []),
-      ...(next.detachedEmbeddingUris || []),
-    ]),
-  )
-  const embeddingRules = [
-    ...(prev.embeddingRules || []),
-    ...(next.embeddingRules || []),
-  ].filter(
-    (rule, i, all) => all.findIndex(_rule => _rule.$type === rule.$type) === i,
-  )
-  return createPostgateRecord({
-    post: prev.post,
-    detachedEmbeddingUris,
-    embeddingRules,
-  })
-}
+export {
+  createPostgateRecord,
+  embeddingRules,
+  mergePostgateRecords,
+  POSTGATE_COLLECTION,
+} from './PostgatePolicy'
 
 export function createEmbedViewDetachedRecord({
   uri,
@@ -210,8 +166,4 @@ export function getMaybeDetachedQuoteEmbed({
       }
     }
   }
-}
-
-export const embeddingRules = {
-  disableRule: {$type: 'app.bsky.feed.postgate#disableRule'} as const,
 }
