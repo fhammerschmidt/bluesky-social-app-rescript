@@ -370,7 +370,7 @@ let \"FeedItemInner" = React.memo(
     let live = LiveStatusTypes.isActive(
       PostPresentationUi.useActorStatus(PostModeration.author(post)),
     )
-    let threadgateHiddenReplies = PostPresentationUi.useMergedThreadgateHiddenReplies({
+    let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({
       threadgateRecord: threadgateRecord,
     })
     let did = switch currentAccount {

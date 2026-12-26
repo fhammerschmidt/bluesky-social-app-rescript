@@ -149,27 +149,18 @@ type visibilityInput = {postUri: string, replyUri: string, action: [#hide | #sho
 @get external visibilityReplyUri: visibilityInput => string = "replyUri"
 @get external visibilityAction: visibilityInput => string = "action"
 
-type hiddenRepliesApi
-
-@module("#/state/threadgate-hidden-replies")
-external useThreadgateHiddenReplyUrisAPI: unit => hiddenRepliesApi =
-  "useThreadgateHiddenReplyUrisAPI"
-
-@send external addHiddenReplyUri: (hiddenRepliesApi, string) => unknown = "addHiddenReplyUri"
-@send external removeHiddenReplyUri: (hiddenRepliesApi, string) => unknown = "removeHiddenReplyUri"
-
 let useToggleReplyVisibilityMutation =
   @directive("'use no memo'") () => {
     let pdsClient = ListQueryContext.usePdsClient()
     let queryClient = ReactQuery.useQueryClient()
-    let hiddenReplies = useThreadgateHiddenReplyUrisAPI()
+    let hiddenReplies = ThreadgateHiddenReplies.useThreadgateHiddenReplyUrisAPI()
     let mutationFn = React.useCallback2(async input => {
       let postUri = visibilityPostUri(input)
       let replyUri = visibilityReplyUri(input)
       let action = visibilityAction(input)
       switch action {
-      | "hide" => addHiddenReplyUri(hiddenReplies, replyUri)->ignore
-      | "show" => removeHiddenReplyUri(hiddenReplies, replyUri)->ignore
+      | "hide" => ThreadgateHiddenReplies.addHiddenReplyUri(hiddenReplies, replyUri)->ignore
+      | "show" => ThreadgateHiddenReplies.removeHiddenReplyUri(hiddenReplies, replyUri)->ignore
       | _ => ()
       }
       await ThreadgateRecordApi.upsertThreadgate({pdsClient, postUri}, async prev =>
@@ -216,8 +207,8 @@ let useToggleReplyVisibilityMutation =
       onError: (_, input) => {
         let replyUri = visibilityReplyUri(input)
         switch visibilityAction(input) {
-        | "hide" => removeHiddenReplyUri(hiddenReplies, replyUri)->ignore
-        | "show" => addHiddenReplyUri(hiddenReplies, replyUri)->ignore
+        | "hide" => ThreadgateHiddenReplies.removeHiddenReplyUri(hiddenReplies, replyUri)->ignore
+        | "show" => ThreadgateHiddenReplies.addHiddenReplyUri(hiddenReplies, replyUri)->ignore
         | _ => ()
         }
       },

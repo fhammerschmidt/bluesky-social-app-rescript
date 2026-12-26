@@ -176,7 +176,7 @@ let usePresentation = (item: item, postShadow, threadgateRecord, onPostSuccess) 
     let uri = RescriptAtproto.AtUri.make(PostView.uri(post))
     PostUi.makeProfileLink(PostModeration.author(post), ["post", RescriptAtproto.AtUri.rkey(uri)])
   }, (PostView.uri(post), PostModeration.author(post)))
-  let threadgateHiddenReplies = PostPresentationUi.useMergedThreadgateHiddenReplies({
+  let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({
     threadgateRecord: threadgateRecord,
   })
   let did = switch currentAccount {

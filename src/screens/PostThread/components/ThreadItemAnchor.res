@@ -236,7 +236,7 @@ let \"ThreadItemAnchorInner" = React.component((
     let uri = RescriptAtproto.AtUri.make(PostView.uri(post))
     PostUi.makeProfileLink(author, ["post", RescriptAtproto.AtUri.rkey(uri), "quotes"])
   }, (PostView.uri(post), author))
-  let threadgateHiddenReplies = PostPresentationUi.useMergedThreadgateHiddenReplies({
+  let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({
     threadgateRecord: threadgateRecord,
   })
   let additionalPostAlerts = ThreadPostPresentation.useAdditionalAlerts(

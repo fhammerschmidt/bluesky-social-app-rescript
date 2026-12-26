@@ -9,11 +9,6 @@ type options = {anchor: Nullable.t<string>}
 @get
 external preferencesSetView: UseThreadPreferences.result => HeaderDropdown.view => unit = "setView"
 
-@module("#/state/threadgate-hidden-replies")
-external useMergeThreadgateHiddenReplies: unit => Nullable.t<
-  PostPresentationUi.threadgateRecord,
-> => Set.t<string> = "useMergeThreadgateHiddenReplies"
-
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @get external responseThread: ThreadQueryFetch.result => array<ThreadQueryModel.apiItem> = "thread"
@@ -151,7 +146,7 @@ let usePostThread =
     let hasSession = ListQueryContext.sessionHasSession(ListQueryContext.useSession())
     let gtPhone = RescriptUi.useBreakpoints().gtPhone
     let moderationOpts = ListQueryContext.useModerationOpts()
-    let mergeThreadgateHiddenReplies = useMergeThreadgateHiddenReplies()
+    let mergeThreadgateHiddenReplies = ThreadgateHiddenReplies.useMergeThreadgateHiddenReplies()
     let preferences = UseThreadPreferences.useThreadPreferences(None)
     let isThreadPreferencesLoaded = preferencesLoaded(preferences)
     let sort = preferencesSort(preferences)

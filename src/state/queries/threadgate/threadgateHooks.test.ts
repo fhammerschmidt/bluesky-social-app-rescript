@@ -18,7 +18,7 @@ jest.mock('#/state/queries/post', () => ({useGetPost: () => jest.fn()}))
 jest.mock('#/state/queries/usePostThread/queryCache', () => ({
   useUpdatePostThreadThreadgateQueryCache: () => jest.fn(),
 }))
-jest.mock('#/state/threadgate-hidden-replies', () => ({
+jest.mock('#/state/threadgateHiddenReplies', () => ({
   useThreadgateHiddenReplyUrisAPI: () => mockHidden,
 }))
 
