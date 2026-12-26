@@ -16,7 +16,7 @@ type props = {
   onClearVideo: string => unit,
   onSelectVideo: (string, ExpoImagePicker.asset) => unknown,
   onError: string => unit,
-  onPublish: RichText.t => unit,
+  onPublish: SdkRichText.t => unit,
   pollQuestionErrorKey?: float,
   onPollErrorShown?: NativeView.node => unit,
 }
