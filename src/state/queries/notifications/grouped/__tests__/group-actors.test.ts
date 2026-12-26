@@ -17,7 +17,7 @@ import {
   type GroupActorsPage,
   type GroupNotificationView,
   selectLoadedActors,
-} from '#/state/queries/notifications/grouped/group-actors'
+} from '#/state/queries/notifications/grouped/groupActors'
 import {hydratePage} from '#/state/queries/notifications/grouped/hydrate'
 import {moderateNotification} from '#/state/queries/notifications/grouped/moderate'
 import {type NotificationView} from '#/state/queries/notifications/grouped/types'

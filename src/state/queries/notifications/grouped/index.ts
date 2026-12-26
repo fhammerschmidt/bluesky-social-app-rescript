@@ -15,7 +15,7 @@ import {
   getUnresolvedActorDids,
   type GroupActorsPage,
   selectLoadedActors,
-} from '#/state/queries/notifications/grouped/group-actors'
+} from '#/state/queries/notifications/grouped/groupActors'
 import {
   getNewestAt,
   hydratePage,
