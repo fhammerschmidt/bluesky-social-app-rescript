@@ -195,18 +195,6 @@ external countTextProps: (
   ~children: React.element,
 ) => PostControlButton.textProps = ""
 
-type countProps = {count: float}
-
-type countWheelProps = {
-  count: float,
-  isToggled: bool,
-  hasBeenToggled: bool,
-  renderCount: countProps => React.element,
-}
-
-@module("#/lib/custom-animations/CountWheel")
-external countWheel: React.component<countWheelProps> = "CountWheel"
-
 type shareMenuProps = {
   testID: string,
   post: PostView.t,
@@ -527,7 +515,7 @@ let \"PostControls" = React.component((props: props) => {
                   },
                 ),
                 React.jsx(
-                  countWheel,
+                  CountWheel.make,
                   {
                     count: defaultCount(PostView.likeCount(post)),
                     isToggled: JsValue.isTruthy(viewerValue(post, PostView.like)),

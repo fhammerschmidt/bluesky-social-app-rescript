@@ -653,3 +653,30 @@ module DragHandleView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// A layout animation whose worklet translates a child vertically.
+module TranslateYLayout = {
+  type transform = {translateY: float}
+  type values = {opacity: float, transform: array<transform>}
+  type animation = {animations: values, initialValues: values}
+  type worklet = unit => animation
+}
+
+module TranslateYEnteringView = {
+  type props = {entering: option<TranslateYLayout.worklet>, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+module TranslateYExitView = {
+  type props = {
+    entering: option<TranslateYLayout.worklet>,
+    style: NativeStyle.t,
+    @as("aria-disabled") ariaDisabled: bool,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
