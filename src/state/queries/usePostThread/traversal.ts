@@ -7,13 +7,13 @@ import {
   getTraversalMetadata,
   storeTraversalMetadata,
 } from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
 import {
   type ApiThreadItem,
   type PostThreadParams,
   type ThreadItem,
   type TraversalMetadata,
 } from '#/state/queries/usePostThread/types'
-import * as views from '#/state/queries/usePostThread/views'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 

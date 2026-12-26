@@ -17,6 +17,7 @@ import {
   TREE_VIEW_BF,
 } from '#/state/queries/usePostThread/ThreadQueryConstants'
 import {getThreadgateRecord} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
 import {
   buildThread,
   sortAndAnnotateThreadItems,
@@ -27,7 +28,6 @@ import {
   type ThreadItem,
   type UsePostThreadQueryResult,
 } from '#/state/queries/usePostThread/types'
-import * as views from '#/state/queries/usePostThread/views'
 import {useAppviewClient, useSession} from '#/state/session'
 import {useMergeThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'
 import {useBreakpoints} from '#/alf'

@@ -21,6 +21,26 @@ external ownDescriptor: ('a, key) => option<descriptor> = "getOwnPropertyDescrip
 @val @scope("Object")
 external defineProperty: (dict<unknown>, key, dataDescriptor) => dict<unknown> = "defineProperty"
 
+// Copy data properties exactly as native object spread, retaining own enumerable symbols.
+@val external spreadSourceObject: 'a => unknown = "Object"
+
+let copyOwnEnumerableTo = (target, source) => {
+  let source = spreadSourceObject(source)
+  source
+  ->ownKeys
+  ->Array.forEach(key => {
+    switch ownDescriptor(source, key) {
+    | Some({enumerable: true}) =>
+      defineProperty(
+        target,
+        key,
+        {value: getOwnValue(source, key), enumerable: true, configurable: true, writable: true},
+      )->ignore
+    | _ => ()
+    }
+  })
+}
+
 let omitOwnEnumerable = (source, excluded) => {
   let result = dict{}
   source
