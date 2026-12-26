@@ -25,9 +25,10 @@ module Modal = {
 module TouchableOpacity = {
   type props = {
     testID?: string,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
+    accessible?: bool,
+    accessibilityRole?: [#button],
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     hitSlop?: NativeEvents.hitSlop,
     onPress: unit => unit,
     style: NativeStyle.t,
@@ -50,6 +51,12 @@ module BareActivityIndicator = {
 
 module ScrollView = {
   type props = {
+    showsVerticalScrollIndicator?: bool,
+    scrollEventThrottle?: float,
+    onScroll?: NativeEvents.scrollEvent => unit,
+    style?: NativeStyle.t,
+    alwaysBounceHorizontal?: bool,
+    nestedScrollEnabled?: bool,
     contentContainerStyle?: NativeStyle.t,
     horizontal?: bool,
     bounces?: bool,
@@ -186,4 +193,34 @@ module TouchableWithoutFeedback = {
   }
 
   @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
+}
+
+module AssetImage = {
+  type source
+  type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Image"
+}
+
+module UriImage = {
+  type source = {uri: string}
+  type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Image"
+}
+
+module LoadableAssetImage = {
+  type props = {
+    source: AssetImage.source,
+    accessibilityIgnoresInvertColors: bool,
+    blurRadius: option<float>,
+    onLoad: unit => unit,
+    onError: unit => unit,
+    style: NativeStyle.t,
+  }
+
+  @module("react-native") external make: React.component<props> = "Image"
+}
+
+module DefaultSpinner = {
+  type props = {}
+  @module("react-native") external make: React.component<props> = "ActivityIndicator"
 }

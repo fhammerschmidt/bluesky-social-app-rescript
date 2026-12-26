@@ -12,3 +12,5 @@ external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"
 external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "useModerationOpts"
 
 @get external accountHandle: account => string = "handle"
+
+@get external sessionHasSession: session => bool = "hasSession"

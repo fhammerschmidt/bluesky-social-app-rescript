@@ -12,7 +12,7 @@ type languagePrefs = {primaryLanguage: string}
 @module("#/lib/hooks/useGoogleTranslate")
 external useGoogleTranslate: unit => (string, string) => promise<unit> = "useGoogleTranslate"
 
-@get external facets: DmLexicon.message => option<array<RichText.facet>> = "facets"
+@get external facets: DmLexicon.message => option<array<SdkRichText.facet>> = "facets"
 @module("expo-clipboard") external setStringAsync: string => promise<unknown> = "setStringAsync"
 @get external groupChatsDisable: PostUi.features => string = "GroupChatsDisable"
 @module("#/env") external isNative: bool = "IS_NATIVE"
@@ -101,7 +101,7 @@ let \"MessageContextMenu" = (props: props) => {
   let reactionsAvailable = Actions.useReactionsAvailable(convo, props.moderationOpts)
   let onCopyMessage = React.useCallback3(() => {
     let str = RichTextHelpers.richTextToString(
-      RichText.make({text: message.text, facets: message->facets}),
+      SdkRichText.make({text: message.text, facets: message->facets}),
       true,
     )
     setStringAsync(str)->ignore
