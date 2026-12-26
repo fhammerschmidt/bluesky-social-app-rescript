@@ -306,10 +306,6 @@ external quotePosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
 external previewPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
-@module("#/state/queries/bookmarks/useBookmarksQuery")
-external bookmarkPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
-  "findAllPostsInQueryData"
-
 external mergedPatch: dict<unknown> => patch = "%identity"
 
 let updatePostShadow = (queryClient, uri, value) => {
@@ -341,7 +337,9 @@ let updatePostShadow = (queryClient, uri, value) => {
   for post of previewPosts(queryClient, uri) {
     update(post)
   }
-  for post of bookmarkPosts(queryClient, uri) {
+  for post of (
+    UseBookmarksQuery.findAllPostsInQueryData(queryClient, uri) :> Iterable.t<PostView.t>
+  ) {
     update(post)
   }
   batchedUpdates(() => emitter->EventEmitter3.emitEmpty(uri)->ignore)

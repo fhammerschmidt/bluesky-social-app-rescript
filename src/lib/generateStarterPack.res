@@ -3,7 +3,7 @@ type profile = ProfileModeration.view
 type referenceListRecord = {
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   avatar: unit,
   createdAt: string,
   purpose: [#"app.bsky.graph.defs#referencelist"],
@@ -33,7 +33,7 @@ external applyWrites: RescriptAtproto.Client.method<applyWritesParams, unknown> 
 type listProps = {
   name: string,
   description?: string,
-  descriptionFacets?: array<RichText.facet>,
+  descriptionFacets?: array<SdkRichText.facet>,
   profiles: array<profile>,
   client: RescriptAtproto.Client.t,
 }

@@ -39,7 +39,7 @@ type props = {
   handleSelectDraft: DraftTypes.summary => unknown,
   saveCurrentDraft: unit => promise<DraftsButton.saveResult>,
   handleClearComposer: unit => unit,
-  onComposerPostPublish: RichText.t => unit,
+  onComposerPostPublish: SdkRichText.t => unit,
   scrollIntoView: NativeView.node => unit,
   pollQuestionErrorKey: float,
   discardPromptControl: BadgeUi.dialogControl,
@@ -50,3 +50,10 @@ type props = {
 }
 
 let \"ComposerFrame": React.component<props>
+
+module Portal: {
+  type props = {children: React.element}
+
+  @module("@bsky.app/bottom-sheet")
+  external make: React.component<props> = "BottomSheetPortalProvider"
+}
