@@ -154,7 +154,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => profile,
   useMaybeProfileShadow: (profile: unknown) => profile,
 }))

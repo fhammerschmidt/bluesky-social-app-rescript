@@ -2,7 +2,7 @@ import {useCallback} from 'react'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {logger} from '#/logger'
-import {updateProfileShadow} from '#/state/cache/profile-shadow'
+import {updateProfileShadow} from '#/state/cache/profileShadow'
 import {useAppviewClient} from '#/state/session'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'

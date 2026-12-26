@@ -25,7 +25,7 @@ external bulkWriteFollows: (client, client, array<string>) => promise<Map.t<stri
 
 type shadow = {followingUri: option<string>}
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external updateProfileShadow: (Query.client, string, shadow) => unit = "updateProfileShadow"
 
 type toastOptions = {@as("type") kind: [#success | #error]}

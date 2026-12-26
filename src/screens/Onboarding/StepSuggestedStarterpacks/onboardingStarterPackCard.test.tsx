@@ -145,7 +145,7 @@ jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
     })
   },
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (qc: unknown, did: string, value: unknown) =>
     mockEvents.push(['shadow', qc === mockQuery, did, value]),
 }))

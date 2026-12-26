@@ -170,7 +170,7 @@ jest.mock('#/state/preferences/moderation-opts', () => ({
     return mockModeration
   },
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: Profile) => mockShadow(profile),
 }))
 jest.mock('#/lib/strings/errors', () => ({

@@ -119,7 +119,7 @@ jest.mock('#/state/queries/findContactsQueries', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: (typeof mockProfiles)[number]) =>
     mockProfileShadow ?? profile,
   updateProfileShadow: (_client: unknown, did: string, update: unknown) =>

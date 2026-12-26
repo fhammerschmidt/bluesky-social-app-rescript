@@ -148,7 +148,7 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
 }))
 jest.mock('#/state/messages/convo', () => ({useConvoActive: () => mockConvo}))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: (x: unknown) => x,
 }))
 jest.mock('#/state/preferences', () => ({

@@ -25,7 +25,7 @@ external useConvoActive: unit => Util.convoState = "useConvoActive"
 // useConvoActive guarantees the active conversation and native mutation methods.
 @get external activeDetails: Util.convoState => Util.convoWithDetails = "convo"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useMaybeProfileShadow: option<Profile.view> => Nullable.t<Profile.view> =
   "useMaybeProfileShadow"
 

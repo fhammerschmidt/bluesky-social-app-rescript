@@ -80,7 +80,7 @@ jest.mock('#/state/appConfig', () => ({
   useAppConfig: () => ({liveNow: mockLiveNow}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: () => mockShadow,
   updateProfileShadow: (client: QueryClient, did: string, value: unknown) =>
     mockShadowUpdate(client, did, value),

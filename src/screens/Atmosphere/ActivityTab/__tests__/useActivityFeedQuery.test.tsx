@@ -14,7 +14,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => ({call: mockCall}),
   useSession: () => ({currentAccount: {did: 'did:plc:viewer'}}),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useApplyProfileShadow: () => (profile: unknown) => profile,
 }))
 jest.mock('#/state/preferences/languages', () => ({

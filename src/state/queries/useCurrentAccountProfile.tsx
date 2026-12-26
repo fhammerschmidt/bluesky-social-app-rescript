@@ -1,4 +1,4 @@
-import {useMaybeProfileShadow} from '#/state/cache/profile-shadow'
+import {useMaybeProfileShadow} from '#/state/cache/profileShadow'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 

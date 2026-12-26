@@ -5,7 +5,7 @@ import {Trans} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 
 import {logger} from '#/logger'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {
   useProfileFollowMutationQueue,
   useProfileQuery,

@@ -50,7 +50,7 @@ jest.mock('#/env', () => ({
     return !mockNative
   },
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: () => undefined,
 }))
 jest.mock('#/state/session', () => ({

@@ -59,7 +59,7 @@ jest.mock('#/alf', () => ({atoms: {}, useTheme: () => mockTheme}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockViewer}),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: (profile: typeof mockAlice | undefined) =>
     profile === mockAlice ? mockShadowAlice : profile,
 }))

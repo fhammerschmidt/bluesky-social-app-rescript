@@ -52,7 +52,7 @@ jest.mock('@react-navigation/native', () => ({useIsFocused: () => mockFocused}))
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: mockTop, bottom: 0}),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => mockShadow(profile),
 }))
 jest.mock('#/state/preferences/moderation-opts', () => ({

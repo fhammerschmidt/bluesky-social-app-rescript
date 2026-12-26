@@ -78,7 +78,7 @@ external upload: (Client.t, string, string) => promise<uploadResult> = "uploadBl
 @module("#/lib/api/resolve")
 external imageToThumb: string => promise<option<MediaImageTypes.composerImage>> = "imageToThumb"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external updateProfileShadow: (ReactQuery.client, string, shadowUpdate) => unit =
   "updateProfileShadow"
 

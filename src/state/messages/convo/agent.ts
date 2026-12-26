@@ -19,7 +19,7 @@ import {
   listenProfileShadowUpdate,
   mergeShadow,
   type ProfileShadow,
-} from '#/state/cache/profile-shadow'
+} from '#/state/cache/profileShadow'
 import {
   ACTIVE_POLL_INTERVAL,
   BACKGROUND_POLL_INTERVAL,

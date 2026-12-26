@@ -20,7 +20,7 @@ jest.mock('#/analytics', () => ({
     throw Error('unexpected analytics hook')
   },
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: () => undefined,
   updateProfileShadow: jest.fn(),
 }))

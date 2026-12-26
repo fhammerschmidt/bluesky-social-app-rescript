@@ -16,7 +16,7 @@ module Name = {
   @module("#/components/ProfileCard") external make: React.component<props> = "Name"
 }
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 module UserAvatar = {

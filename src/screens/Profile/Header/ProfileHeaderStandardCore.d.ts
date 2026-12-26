@@ -6,7 +6,7 @@ import {
 import {type RichText} from '@bsky/sdk/richtext'
 import {type useLingui} from '@lingui/react'
 
-import {type Shadow} from '#/state/cache/profile-shadow'
+import {type Shadow} from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 export function useProfileHeaderCore(

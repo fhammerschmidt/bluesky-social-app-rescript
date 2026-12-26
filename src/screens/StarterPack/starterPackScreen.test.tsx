@@ -311,7 +311,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/screens/StarterPack/StarterPackHeader', () => ({
   StarterPackHeader: () => null,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: jest.fn(),
 }))
 jest.mock('#/state/queries/listMembersQueries', () => ({

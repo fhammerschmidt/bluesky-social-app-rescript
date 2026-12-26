@@ -113,7 +113,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/lib/moderation', () => ({isAppLabeler: () => mockAppLabeler}))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (p: unknown) => mockShadow(p),
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

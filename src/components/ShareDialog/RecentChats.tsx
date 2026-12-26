@@ -7,7 +7,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {isBlockedOrBlocking, isMuted} from '#/lib/moderation/blockedAndMuted'
 import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useListConvosQuery} from '#/state/queries/messages/list-conversations'
 import {useSession} from '#/state/session'

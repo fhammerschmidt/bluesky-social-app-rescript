@@ -5,7 +5,7 @@ type params = {convoId: string, did: string}
 type screen = [#list | #conversation]
 type shadow
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => shadow = "useProfileShadow"
 
 @module("#/state/queries/profile")

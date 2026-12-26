@@ -1,7 +1,7 @@
 import {QueryClient} from '@tanstack/react-query'
 import {act, renderHook} from '@testing-library/react-native'
 
-import type * as ProfileShadowModule from '#/state/cache/profile-shadow'
+import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 // Only unrelated delegates are stubbed. Actor-search and both list-member
@@ -40,7 +40,7 @@ for (const path of [
   jest.doMock(path, () => empty)
 jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
 const shadow =
-  require('#/state/cache/profile-shadow') as typeof ProfileShadowModule
+  require('#/state/cache/profileShadow') as typeof ProfileShadowModule
 
 test('real mixed actor-search and both list cache families receive one batched shadow update by raw object identity', () => {
   const client = new QueryClient()
@@ -97,9 +97,11 @@ test('real mixed actor-search and both list cache families receive one batched s
     }
   })
   const before = renders
+  const initialApply = hook.result.current.apply
   expect(hook.result.current.actor.viewer?.following).toBeUndefined()
   act(() => shadow.updateProfileShadow(client, did, {followingUri: following}))
   expect(renders - before).toBe(1)
+  expect(hook.result.current.apply).not.toBe(initialApply)
   expect(broad.mock.calls).toEqual([[{did, shadow: {followingUri: following}}]])
   for (const key of ['list', 'all', 'actor'] as const)
     expect(hook.result.current[key].viewer?.following).toBe(following)
@@ -109,6 +111,74 @@ test('real mixed actor-search and both list cache families receive one batched s
   expect(hook.result.current.unrelated.viewer?.following).toBeUndefined()
   expect(hook.result.current.apply(copy).viewer?.following).toBeUndefined()
   unlisten()
+  hook.unmount()
+  client.clear()
+})
+
+test('optional shadow hook rereads the SDK DID and retains selector identity until an update', () => {
+  const client = new QueryClient()
+  const profile = {
+    did: 'did:plc:a',
+    handle: 'a.test',
+  } as app.bsky.actor.defs.ProfileView
+  let reads = 0
+  Object.defineProperty(profile, 'did', {
+    get() {
+      reads++
+      return 'did:plc:a'
+    },
+  })
+  const hook = renderHook(
+    ({show}: {show: boolean}) => ({
+      profile: shadow.useMaybeProfileShadow(show ? profile : undefined),
+      apply: shadow.useApplyProfileShadow(),
+    }),
+    {initialProps: {show: true}},
+  )
+  const initial = hook.result.current.apply
+  expect(hook.result.current.profile).toBe(profile)
+  const before = reads
+  hook.rerender({show: true})
+  expect(reads).toBeGreaterThan(before)
+  expect(hook.result.current.apply).toBe(initial)
+  act(() => shadow.updateProfileShadow(client, 'did:plc:other', {muted: true}))
+  expect(hook.result.current.apply).not.toBe(initial)
+  hook.rerender({show: false})
+  expect(hook.result.current.profile).toBeUndefined()
+  hook.unmount()
+  client.clear()
+})
+
+test('author filter listens to newly tracked DIDs and retains author insertion order', () => {
+  const client = new QueryClient()
+  const dataFor = (did: string) =>
+    [{slices: [{items: [{post: {author: {did}}}]}]}] as unknown as Parameters<
+      typeof shadow.usePostAuthorShadowFilter
+    >[0]
+  const first = dataFor('did:plc:a'),
+    second = dataFor('did:plc:b')
+  shadow.updateProfileShadow(client, 'did:plc:a', {muted: true})
+  const hook = renderHook(
+    ({data}: {data: typeof first}) => shadow.usePostAuthorShadowFilter(data),
+    {initialProps: {data: first}},
+  )
+  expect(hook.result.current).toEqual([])
+  const empty = hook.result.current
+  hook.rerender({data: first})
+  expect(hook.result.current).toBe(empty)
+  act(() => shadow.updateProfileShadow(client, 'did:plc:a', {muted: true}))
+  expect(hook.result.current).toEqual(['did:plc:a'])
+  hook.rerender({data: second})
+  act(() => shadow.updateProfileShadow(client, 'did:plc:b', {blockingUri: 'x'}))
+  expect(hook.result.current).toEqual(['did:plc:a', 'did:plc:b'])
+  act(() => shadow.updateProfileShadow(client, 'did:plc:a', {muted: false}))
+  expect(hook.result.current).toEqual(['did:plc:b'])
+  act(() => shadow.updateProfileShadow(client, 'did:plc:a', {muted: true}))
+  expect(hook.result.current).toEqual(['did:plc:a', 'did:plc:b'])
+  act(() =>
+    shadow.updateProfileShadow(client, 'did:plc:b', {blockingUri: undefined}),
+  )
+  expect(hook.result.current).toEqual(['did:plc:a', 'did:plc:b'])
   hook.unmount()
   client.clear()
 })

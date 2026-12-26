@@ -152,7 +152,7 @@ jest.mock('#/lib/routes/navigation', () => ({
     ...args: Parameters<typeof mockNavigationAction>
   ) => mockNavigationAction(...args),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => mockShadowHook(profile),
 }))
 jest.mock('#/state/queries/profile', () => ({
