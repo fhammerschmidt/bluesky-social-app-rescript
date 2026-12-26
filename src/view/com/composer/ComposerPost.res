@@ -25,7 +25,7 @@ type props = {
   onClearVideo: string => unit,
   onSelectVideo: (string, Picker.asset) => unknown,
   onError: string => unit,
-  onPublish: RichText.t => unit,
+  onPublish: SdkRichText.t => unit,
   pollQuestionErrorKey?: float,
   onPollErrorShown?: View.node => unit,
 }
@@ -330,7 +330,7 @@ let \"ComposerPost" = (
     | Some(poll) if V.isTruthy(poll) =>
       <PollEditor
         poll
-        hasQuestion={PollState.hasVisibleText(richtext->RichText.text)}
+        hasQuestion={PollState.hasVisibleText(richtext->SdkRichText.text)}
         questionErrorKey=pollQuestionErrorKey
         onErrorShown=?onPollErrorShown
         onAddOption={() => dispatchPost(T.PollAddOption({}))}

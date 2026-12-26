@@ -48,7 +48,7 @@ type props = {
   handleSelectDraft: DraftTypes.summary => unknown,
   saveCurrentDraft: unit => promise<DraftsButton.saveResult>,
   handleClearComposer: unit => unit,
-  onComposerPostPublish: RichText.t => unit,
+  onComposerPostPublish: SdkRichText.t => unit,
   scrollIntoView: View.node => unit,
   pollQuestionErrorKey: float,
   discardPromptControl: BadgeUi.dialogControl,
@@ -185,7 +185,7 @@ let \"ComposerFrame" = (
   let footer =
     <>
       <SuggestedLanguage
-        text={activePost.richtext->RichText.text}
+        text={activePost.richtext->SdkRichText.text}
         replyToLanguages
         currentLanguages
         onAcceptSuggestedLanguage
@@ -248,7 +248,7 @@ let \"ComposerFrame" = (
           canSaveDraft=allPostsWithinLimit
           hasPoll
           textLength={(thread.posts->Array.getUnsafe(0)).richtext
-          ->RichText.text
+          ->SdkRichText.text
           ->String.length
           ->Int.toFloat}
         >

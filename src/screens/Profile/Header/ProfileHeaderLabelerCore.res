@@ -5,7 +5,7 @@ module Lingui = Bindings.Lingui
 type props = {
   profile: Profile.view,
   labeler: Profile.labeler,
-  descriptionRT: Null.t<RichText.t>,
+  descriptionRT: Null.t<SdkRichText.t>,
   moderationOpts: Profile.options,
   hideBackButton?: bool,
   isPlaceholderProfile?: bool,

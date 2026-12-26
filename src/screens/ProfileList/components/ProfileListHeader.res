@@ -91,7 +91,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
   let descriptionRT = React.useMemo1(() =>
     switch Graph.listDescription(list) {
     | Nullable.Value(text) if JsValue.isTruthy(text) =>
-      Some(RichText.make({text, facets: list->ProfileListMenuUi.descriptionFacets}))
+      Some(SdkRichText.make({text, facets: list->ProfileListMenuUi.descriptionFacets}))
     | _ => None
     }
   , [list])

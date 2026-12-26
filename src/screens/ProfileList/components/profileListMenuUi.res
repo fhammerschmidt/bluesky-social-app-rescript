@@ -66,13 +66,13 @@ external creatorProfile: RescriptAtproto.Graph.listView => AvatarPreviewUi.profi
 
 @get
 external descriptionFacets: RescriptAtproto.Graph.listView => option<
-  array<Bindings.RichText.facet>,
+  array<Bindings.SdkRichText.facet>,
 > = "descriptionFacets"
 
 @module("#/lib/routes/links") external makeListLink: (string, string) => string = "makeListLink"
 
 module RichText = {
-  type props = {value: Bindings.RichText.t, style: Style.t}
+  type props = {value: Bindings.SdkRichText.t, style: Style.t}
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 

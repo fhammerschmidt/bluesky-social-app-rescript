@@ -186,7 +186,7 @@ type listRecord = {
   purpose: string,
   mutable name: string,
   mutable description: string,
-  mutable descriptionFacets: option<array<RichText.facet>>,
+  mutable descriptionFacets: option<array<SdkRichText.facet>>,
   mutable avatar: Nullable.t<blobRef>,
   createdAt: string,
 }
@@ -198,7 +198,7 @@ type createParams = {
   purpose: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 
@@ -267,7 +267,7 @@ type metadataParams = {
   uri: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 

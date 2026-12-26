@@ -56,3 +56,27 @@ external listDescriptionFacets: RescriptAtproto.Graph.listView => Nullable.t<arr
   "descriptionFacets"
 
 @send external detectFacets: (t, RescriptAtproto.Client.t) => promise<unknown> = "detectFacets"
+
+type link = {uri: string}
+type tag = {tag: string}
+@get external segmentLinkRaw: segment => Nullable.t<link> = "link"
+@get external segmentMentionRaw: segment => Nullable.t<mention> = "mention"
+@get external segmentTagRaw: segment => Nullable.t<tag> = "tag"
+@get external facetsRaw: t => Nullable.t<array<facet>> = "facets"
+
+// The public renderer accepts strings and SDK instances. Its runtime check
+// must distinguish an actual SDK instance from a foreign object as well.
+@module("@bsky/sdk/richtext") @instanceOf("RichText")
+type instance = private t
+
+type richText = t
+
+@unboxed type value = Rich(instance) | Text(string)
+// Native SDK values already have the instance representation of this union.
+external valueOfRichText: t => value = "%identity"
+
+module TextInput = {
+  @unboxed type t = Instance(instance) | TextValue(string) | Other(dict<unknown>)
+  type props = {text: t}
+  @module("@bsky/sdk/richtext") @new external make: props => richText = "RichText"
+}

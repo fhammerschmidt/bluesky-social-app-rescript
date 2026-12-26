@@ -23,7 +23,7 @@ type createParams = {
   purpose: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 
@@ -31,7 +31,7 @@ type metadataParams = {
   uri: string,
   name: string,
   description: string,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   avatar: Nullable.t<imageMeta>,
 }
 

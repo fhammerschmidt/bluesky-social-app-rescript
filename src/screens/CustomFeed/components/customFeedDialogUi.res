@@ -2,7 +2,7 @@ module Style = NativeStyle
 
 @get external cid: FeedSourceInfo.t => string = "cid"
 @get external view: FeedSourceInfo.t => Nullable.t<RescriptAtproto.FeedView.t> = "view"
-@get external description: FeedSourceInfo.t => RichText.t = "description"
+@get external description: FeedSourceInfo.t => SdkRichText.t = "description"
 @get external route: FeedSourceInfo.t => FeedSourceInfo.route = "route"
 
 @module("#/lib/routes/links")

@@ -142,13 +142,13 @@ let \"MessageItem" = (props: props) => {
     ? (isPending ? pendingColor : t.palette.primary_500)
     : t.palette.contrast_50
   let highlightColor = isFromSelf ? t.palette.primary_300 : t.palette.primary_100
-  let rt = RichText.make({text: message.text, facets: message->Item.facets})
+  let rt = SdkRichText.make({text: message.text, facets: message->Item.facets})
   let isEmojiOnly = Item.isOnlyEmoji(message.text)
   let recordEmbed = Lex.asType(DmLexicon.recordEmbed, message.embed)
   let inviteEmbed = Lex.asType(DmLexicon.joinLink, message.embed)
   let hasEmbed =
     recordEmbed->Nullable.toOption->Option.isSome || inviteEmbed->Nullable.toOption->Option.isSome
-  let hasEmbedAndText = hasEmbed && RichText.text(rt)->String.length > 0
+  let hasEmbedAndText = hasEmbed && SdkRichText.text(rt)->String.length > 0
   let targetBottomRadius = squaredBottomCorner ? squaredBorderRadius : borderRadius
   let targetTopRadius = squaredTopCorner || hasEmbedAndText ? squaredBorderRadius : borderRadius
   let bottomRadiusSV = Animated.useSharedValue(targetBottomRadius)
@@ -467,7 +467,7 @@ let \"MessageItem" = (props: props) => {
                       )
                     | _ => React.null
                     },
-                    RichText.text(rt)->String.length > 0
+                    SdkRichText.text(rt)->String.length > 0
                       ? <Item.AnimatedView
                           accessibilityHint={l(
                             Lingui.msg({

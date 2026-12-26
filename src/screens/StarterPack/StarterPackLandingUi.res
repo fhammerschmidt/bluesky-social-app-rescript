@@ -10,7 +10,7 @@ external useSetActiveStarterPack: unit => option<activePack> => unit = "useSetAc
 external loginOrCreateAccount: JoinRequestUi.screenState = "S_LoginOrCreateAccount"
 
 @module("#/components/hooks/useRichText")
-external useRichText: string => (RichText.t, bool) = "useRichText"
+external useRichText: string => (SdkRichText.t, bool) = "useRichText"
 
 @module("#/lib/constants") external joinedThisWeek: float = "JOINED_THIS_WEEK"
 @module("#/env") external isWebMobileAndroid: bool = "IS_WEB_MOBILE_ANDROID"

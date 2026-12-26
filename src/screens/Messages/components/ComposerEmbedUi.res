@@ -1,7 +1,7 @@
 module Style = NativeStyle
 module JsValue = Bindings.JsValue
 module Profile = ProfileModeration
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 module Lex = LexiconBindings
 
 @module("#/alf") @scope("atoms") external alignStart: Style.t = "align_start"

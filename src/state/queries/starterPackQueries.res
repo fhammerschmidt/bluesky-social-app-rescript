@@ -314,7 +314,7 @@ type feedRef = {uri: string}
 type createRecord = {
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   list: option<string>,
   feeds: option<array<feedRef>>,
   createdAt: string,
@@ -338,9 +338,9 @@ let useCreateStarterPackMutation = ({onSuccess, onError}: createCallbacks) => {
       // The appview resolves mentions; the public fallback works while logged out.
       let descriptionFacets = switch description {
       | Some(description) if JsValue.isTruthy(description) =>
-        let rt = RichText.makeText({text: description})
-        let _ = await rt->RichText.detectFacets(appviewClient)
-        RichText.facets(rt)
+        let rt = SdkRichText.makeText({text: description})
+        let _ = await rt->SdkRichText.detectFacets(appviewClient)
+        SdkRichText.facets(rt)
       | _ => None
       }
       let listRes = await GenerateStarterPack.createStarterPackList({
@@ -411,7 +411,7 @@ type editedRecord = {
   @as("$type") tag: [#"app.bsky.graph.starterpack"],
   name: string,
   description: option<string>,
-  descriptionFacets: option<array<RichText.facet>>,
+  descriptionFacets: option<array<SdkRichText.facet>>,
   list: option<string>,
   feeds: Nullable.t<array<feed>>,
   createdAt: string,
@@ -451,9 +451,9 @@ let useEditStarterPackMutation = ({onSuccess, onError}: completionCallbacks) => 
     ) => {
       let descriptionFacets = switch description {
       | Some(description) if JsValue.isTruthy(description) =>
-        let rt = RichText.makeText({text: description})
-        let _ = await rt->RichText.detectFacets(appviewClient)
-        RichText.facets(rt)
+        let rt = SdkRichText.makeText({text: description})
+        let _ = await rt->SdkRichText.detectFacets(appviewClient)
+        SdkRichText.facets(rt)
       | _ => None
       }
       let record = switch LexiconBindings.asType(

@@ -2,7 +2,7 @@ type groups = {domain?: string}
 @get external groups: RegExp.Result.t => option<groups> = "groups"
 
 let iterateUris = (str, emit) => {
-  let re = RichText.urlRegex
+  let re = SdkRichText.urlRegex
   while true {
     switch re->RegExp.exec(str) {
     | None => break

@@ -86,7 +86,7 @@ external quoteFromFields: dict<unknown> => RescriptAtproto.PostView.t = "%identi
 @get external quoteCid: Post.postRecord => string = "cid"
 @get external quoteIndexedAt: RescriptAtproto.PostView.t => string = "indexedAt"
 
-type postRecord = {text: string, facets: option<array<RichText.facet>>, embed: unknown}
+type postRecord = {text: string, facets: option<array<SdkRichText.facet>>, embed: unknown}
 type strongRef = {cid: string}
 type recordEmbed = {record: strongRef}
 type recordWithMediaEmbed = {record: recordEmbed}
@@ -134,7 +134,7 @@ module Alerts = {
 
 module RichTextDisplay = {
   type props = {
-    value: RichText.t,
+    value: SdkRichText.t,
     style: Style.t,
     numberOfLines: float,
     disableLinks: bool,
@@ -307,7 +307,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
   let richText = React.useMemo1(() =>
     switch Lex.asType(postSchema, record) {
     | Nullable.Value(record) if JsValue.isTruthy(String.trim(record.text)) =>
-      Some(RichText.make({text: record.text, facets: record.facets}))
+      Some(SdkRichText.make({text: record.text, facets: record.facets}))
     | _ => None
     }
   , [record])
@@ -350,7 +350,7 @@ and \"QuoteEmbed" = (props: quoteProps) => {
           | None => React.null
           },
           switch richText {
-          | Some(value) if JsValue.isTruthy(RichText.text(value)) =>
+          | Some(value) if JsValue.isTruthy(SdkRichText.text(value)) =>
             <RichTextDisplay
               value
               style=RescriptUi.textMd

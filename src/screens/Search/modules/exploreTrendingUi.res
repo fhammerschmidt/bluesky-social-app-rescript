@@ -72,7 +72,7 @@ module SubtleHover = {
 
 module RichText = {
   type props = {
-    value: Bindings.RichText.t,
+    value: Bindings.SdkRichText.t,
     disableLinks: bool,
     style: Style.t,
     numberOfLines: float,

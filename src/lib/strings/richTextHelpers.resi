@@ -1,1 +1,1 @@
-let richTextToString: (RichText.t, bool) => string
+let richTextToString: (SdkRichText.t, bool) => string

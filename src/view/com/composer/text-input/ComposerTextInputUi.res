@@ -1,5 +1,5 @@
 module Style = NativeStyle
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 module Ui = RescriptUi
 type cursorPosition = TiptapEditor.coords
 

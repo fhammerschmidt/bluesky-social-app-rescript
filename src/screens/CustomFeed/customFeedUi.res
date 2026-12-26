@@ -50,7 +50,7 @@ module ErrorScreen = {
 module PostFeed = {
   type props = {
     enabled: bool,
-    description: Nullable.t<RichText.t>,
+    description: Nullable.t<SdkRichText.t>,
     feed: string,
     feedParams: option<feedParams>,
     pollInterval: float,

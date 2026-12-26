@@ -1,5 +1,5 @@
 let hasFacets = rt =>
-  switch rt->RichText.facets {
+  switch rt->SdkRichText.facets {
   | Some(facets) => facets->Array.length > 0
   | _ => false
   }
@@ -8,8 +8,8 @@ let shortenLinks = rt => {
   if !hasFacets(rt) {
     rt
   } else {
-    let rt = rt->RichText.clone
-    switch rt->RichText.facets {
+    let rt = rt->SdkRichText.clone
+    switch rt->SdkRichText.facets {
     | Some(facets) =>
       for facet of facets {
         let isLink =
@@ -21,15 +21,15 @@ let shortenLinks = rt => {
         }
         let byteStart = facet.index.byteStart
         let byteEnd = facet.index.byteEnd
-        let url = rt->RichText.unicodeText->RichText.slice(byteStart, byteEnd)
-        let shortened = RichText.unicode(UrlHelpers.toShortUrl(url))
-        rt->RichText.insert(byteStart, shortened->RichText.utf16)->ignore
+        let url = rt->SdkRichText.unicodeText->SdkRichText.slice(byteStart, byteEnd)
+        let shortened = SdkRichText.unicode(UrlHelpers.toShortUrl(url))
+        rt->SdkRichText.insert(byteStart, shortened->SdkRichText.utf16)->ignore
         facet.index.byteStart = byteStart
-        facet.index.byteEnd = byteStart +. shortened->RichText.length
+        facet.index.byteEnd = byteStart +. shortened->SdkRichText.length
         rt
-        ->RichText.delete(
-          byteStart +. shortened->RichText.length,
-          byteEnd +. shortened->RichText.length,
+        ->SdkRichText.delete(
+          byteStart +. shortened->SdkRichText.length,
+          byteEnd +. shortened->SdkRichText.length,
         )
         ->ignore
       }
@@ -43,8 +43,8 @@ let stripInvalidMentions = rt => {
   if !hasFacets(rt) {
     rt
   } else {
-    let rt = rt->RichText.clone
-    switch rt->RichText.facets {
+    let rt = rt->SdkRichText.clone
+    switch rt->SdkRichText.facets {
     | Some(facets) =>
       let filtered = facets->Array.filter(facet => {
         let mention = LexiconBindings.findType(LexiconBindings.mention, facet.features)
@@ -53,7 +53,7 @@ let stripInvalidMentions = rt => {
         | _ => true
         }
       })
-      rt->RichText.setFacets(filtered)
+      rt->SdkRichText.setFacets(filtered)
     | _ => ()
     }
     rt

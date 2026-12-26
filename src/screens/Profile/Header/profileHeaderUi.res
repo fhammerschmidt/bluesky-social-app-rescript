@@ -5,7 +5,7 @@ type labeler = Profile.labeler
 type rootProps = {
   profile: Profile.view,
   labeler: Nullable.t<labeler>,
-  descriptionRT: Null.t<RichText.t>,
+  descriptionRT: Null.t<SdkRichText.t>,
   moderationOpts: Profile.options,
   hideBackButton?: bool,
   isPlaceholderProfile?: bool,

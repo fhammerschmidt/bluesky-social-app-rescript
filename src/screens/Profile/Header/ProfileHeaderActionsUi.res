@@ -32,7 +32,7 @@ module Description = {
     style: NativeStyle.t,
     numberOfLines: int,
     selectable?: bool,
-    value: RichText.t,
+    value: SdkRichText.t,
     enableTags: bool,
     authorHandle: string,
     shouldProxyLinks: bool,

@@ -11,7 +11,7 @@ type t =
       route: route,
       avatar: Nullable.t<string>,
       displayName: string,
-      description: RichText.t,
+      description: SdkRichText.t,
       creatorDid: string,
       creatorHandle: string,
       likeCount: Nullable.t<float>,
@@ -27,7 +27,7 @@ type t =
       route: route,
       cid: string,
       avatar: Nullable.t<string>,
-      description: RichText.t,
+      description: SdkRichText.t,
       creatorDid: string,
       creatorHandle: string,
       displayName: string,
@@ -40,7 +40,7 @@ type t =
 @get external creatorDid: t => string = "creatorDid"
 @get external displayName: t => string = "displayName"
 @get external avatar: t => Nullable.t<string> = "avatar"
-@get external description: t => Nullable.t<RichText.t> = "description"
+@get external description: t => Nullable.t<SdkRichText.t> = "description"
 @get external likeCount: t => Nullable.t<float> = "likeCount"
 
 let isFeedSourceFeedInfo = feed => kind(feed) == #feed
@@ -67,9 +67,9 @@ let richDescription = (text, facets) => {
   | Some(facets) => facets->Array.slice(~start=0, ~end=facets->Array.length)
   | None => []
   }
-  let description = RichText.make({text, facets: Some(copiedFacets)})
+  let description = SdkRichText.make({text, facets: Some(copiedFacets)})
   if !JsValue.isTruthy(facets) {
-    RichText.detectFacetsWithoutResolution(description)
+    SdkRichText.detectFacetsWithoutResolution(description)
   }
   description
 }
@@ -79,7 +79,7 @@ let hydrateFeedGenerator = view => {
   let route = routeForUri(uri)
   let description = richDescription(
     RescriptAtproto.FeedView.description(view),
-    RichText.feedDescriptionFacets(view),
+    SdkRichText.feedDescriptionFacets(view),
   )
   let creator = RescriptAtproto.FeedView.creator(view)
   let name = RescriptAtproto.FeedView.displayName(view)
@@ -119,7 +119,7 @@ let hydrateList = view => {
   let route = routeForUri(uri)
   let description = richDescription(
     RescriptAtproto.Graph.listDescription(view),
-    RichText.listDescriptionFacets(view),
+    SdkRichText.listDescriptionFacets(view),
   )
   let creator = RescriptAtproto.Graph.listCreator(view)
   let name = RescriptAtproto.Graph.listName(view)

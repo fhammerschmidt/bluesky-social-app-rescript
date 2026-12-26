@@ -47,14 +47,15 @@ let hasEmbedOrPollContent = (post: T.post) =>
 let useDiscard = (posts: array<T.post>, ax, onClose) => React.useCallback3(() => {
     let hasContent =
       posts->Array.some(post =>
-        post.richtext->RichText.text->String.trim->String.length > 0 || hasEmbedOrPollContent(post)
+        post.richtext->SdkRichText.text->String.trim->String.length > 0 ||
+          hasEmbedOrPollContent(post)
       )
     discardMetric(
       ax,
       {
         logContext: #ComposerClose,
         hadContent: hasContent,
-        textLength: (posts->Array.getUnsafe(0)).richtext->RichText.text->String.length,
+        textLength: (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
       },
     )
     onClose()->ignore

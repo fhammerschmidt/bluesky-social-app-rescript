@@ -1,4 +1,4 @@
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 module Video = ComposerVideoState
 
 // Keep the full original image/SDK object shape; the reducer only reads the ID.
