@@ -53,3 +53,12 @@ external fromLengthWithIndex: (count, (unknown, int) => 'a) => array<'a> = "from
 @send external filterWithSource: (array<'a>, ('a, int, array<'a>) => bool) => array<'a> = "filter"
 
 @get external rawLength: array<'a> => float = "length"
+
+// The production Babel generator tuple destructuring checks arrays and closes
+// non-array iterators after the two requested values.
+@module("@babel/runtime/helpers/slicedToArray")
+external babelPair: (('a, 'b), @as(json`2`) _) => ('a, 'b) = "default"
+
+// Read the Babel pair in source order without reversing its element getters.
+@get_index external pairFirst: (('a, 'b), @as(json`0`) _) => 'a = ""
+@get_index external pairSecond: (('a, 'b), @as(json`1`) _) => 'b = ""
