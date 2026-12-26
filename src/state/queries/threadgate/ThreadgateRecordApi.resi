@@ -9,3 +9,6 @@ let writeThreadgateRecord: writeRequest => promise<unit>
 let upsertThreadgate: (request, Null.t<record> => promise<Nullable.t<record>>) => promise<unit>
 let updateThreadgateAllow: updateRequest => promise<unit>
 let validateThreadgateRecordOrThrow: record => unit
+
+let updateAllowFor: (client, string, array<ThreadgateTypes.setting>) => promise<unit>
+let withHiddenReplyRemoved: (record, string) => record

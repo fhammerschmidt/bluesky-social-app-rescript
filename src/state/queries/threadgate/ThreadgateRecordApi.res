@@ -183,11 +183,8 @@ type updateRequest = {pdsClient: client, postUri: string, allow: array<Threadgat
 @get external updateUri: updateRequest => string = "postUri"
 @get external updateAllow: updateRequest => array<ThreadgateTypes.setting> = "allow"
 
-let updateThreadgateAllow = JsPromise.assimilatedAsync(async options => {
-  let client = updateClient(options)
-  let postUri = updateUri(options)
-  let allow = updateAllow(options)
-  upsertThreadgate({pdsClient: client, postUri}, async prev =>
+let updateAllowFor = (pdsClient, postUri, allow) =>
+  upsertThreadgate({pdsClient, postUri}, async prev =>
     Nullable.make(
       JsValue.isTruthy(prev)
         ? withAllow(Null.getUnsafe(prev), allow)
@@ -198,4 +195,39 @@ let updateThreadgateAllow = JsPromise.assimilatedAsync(async options => {
           }),
     )
   )
+
+let updateThreadgateAllow = JsPromise.assimilatedAsync(async options => {
+  let client = updateClient(options)
+  let postUri = updateUri(options)
+  let allow = updateAllow(options)
+  updateAllowFor(client, postUri, allow)
 })
+
+type hiddenPatch = {hiddenReplies: array<string>}
+
+let filteredHidden = (prev, replyUri) =>
+  switch Nullable.fromOption(ThreadgatePolicy.recordHiddenReplies(prev)) {
+  | Nullable.Value(hidden) =>
+    let filtered = JsArray.filter(hidden, uri => uri !== replyUri)
+    JsValue.isTruthy(filtered) ? filtered : []
+  | _ => []
+  }
+
+let withHiddenReplyRemoved = (prev, replyUri) =>
+  if isWeb {
+    let copy = dict{}
+    JsObject.copyOwnEnumerableTo(copy, prev)
+    JsObject.defineProperty(
+      copy,
+      JsObject.String("hiddenReplies"),
+      {
+        value: JsValue.toUnknown(filteredHidden(prev, replyUri)),
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      },
+    )->ignore
+    copiedRecord(copy)
+  } else {
+    JsObject.copyWithOverrides(prev, {hiddenReplies: filteredHidden(prev, replyUri)})
+  }

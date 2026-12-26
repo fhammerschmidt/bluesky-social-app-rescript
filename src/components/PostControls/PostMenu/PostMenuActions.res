@@ -179,10 +179,11 @@ let makeQuoteToggle = (
     }
   })
 
-@module("#/state/queries/threadgate") @instanceOf("MaxHiddenRepliesError")
+@module("#/state/queries/threadgate/ThreadgateErrors") @instanceOf("MaxHiddenRepliesError")
 type maxHiddenRepliesError = private JsError.t
 
-@module("#/state/queries/threadgate") @instanceOf("InvalidInteractionSettingsError")
+@module("#/state/queries/threadgate/ThreadgateErrors")
+@instanceOf("InvalidInteractionSettingsError")
 type invalidInteractionSettingsError = private JsError.t
 
 module ErrorView = {
@@ -205,14 +206,12 @@ module ErrorView = {
   external fromRaw: JsPromise.reason => reason = "%identity"
 }
 
-@module("#/state/queries/threadgate") external maxHiddenReplies: float = "MAX_HIDDEN_REPLIES"
-
 // The literal argument name is used as the existing catalog's plural placeholder.
 @inline(never)
 let maxHiddenMessage = \"MAX_HIDDEN_REPLIES" =>
   Lingui.pluralOtherText(\"MAX_HIDDEN_REPLIES", {other: "You can hide a maximum of # replies."})
 
-type replyInput = {postUri: string, replyUri: string, action: [#hide | #show]}
+type replyInput = Threadgate.visibilityInput
 
 let makeReplyToggle = (
   translate: translator,
@@ -221,7 +220,7 @@ let makeReplyToggle = (
   postUri,
   canHideReplyForEveryone,
   isReplyHiddenByThreadgate,
-  toggle: replyInput => promise<unknown>,
+  toggle: replyInput => promise<unit>,
 ) =>
   NativeControl.createSelectedAwaitGuard(() => {
     if !canHideReplyForEveryone {
@@ -243,7 +242,8 @@ let makeReplyToggle = (
         },
         onFailure: error =>
           switch ErrorView.fromRaw(error) {
-          | ErrorView.MaxHidden(_) => toast(maxHiddenMessage(maxHiddenReplies))
+          | ErrorView.MaxHidden(_) =>
+            toast(maxHiddenMessage(ThreadgateRecordApi.\"MAX_HIDDEN_REPLIES"))
           | InvalidSettings(_) =>
             toast(
               translate(Lingui.msg({message: "Invalid interaction settings.", context: "toast"})),
