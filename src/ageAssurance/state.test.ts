@@ -1,8 +1,8 @@
+import {computeAgeAssuranceState} from '#/ageAssurance/ageAssuranceState'
 import {
   AgeAssuranceAccess,
   AgeAssuranceStatus,
 } from '#/ageAssurance/ageAssuranceTypes'
-import {computeAgeAssuranceState} from '#/ageAssurance/state'
 
 jest.mock('#/ageAssurance/data', () => ({}))
 jest.mock('#/ageAssurance/ageAssuranceLogger', () => ({

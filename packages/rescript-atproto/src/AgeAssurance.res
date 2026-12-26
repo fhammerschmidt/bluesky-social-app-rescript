@@ -13,3 +13,12 @@ type region = {
 }
 
 type config = {regions: array<region>, @as("$type") tag?: string}
+
+type serverState = {
+  access: string,
+  status: string,
+  lastInitiatedAt?: string,
+  @as("$type") tag?: string,
+}
+
+type stateMetadata = {accountCreatedAt?: string, @as("$type") tag?: string}

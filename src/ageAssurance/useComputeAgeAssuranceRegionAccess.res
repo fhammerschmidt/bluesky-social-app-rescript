@@ -1,7 +1,7 @@
 let useComputeAgeAssuranceRegionAccess = () => {
   let context = AgeAssuranceServerDataUi.useContext()
-  let config = context.config
-  let metadata = context.metadata
+  let config = context.config->Nullable.fromOption
+  let metadata = context.metadata->Nullable.fromOption
   React.useCallback3(geolocation =>
     if !JsValue.isTruthy(config) {
       AgeAssuranceLogger.warn(

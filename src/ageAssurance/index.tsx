@@ -3,6 +3,10 @@ import {createContext, useCallback, useContext, useMemo} from 'react'
 import {useGetAndRegisterPushToken} from '#/lib/notifications/notifications'
 import {logger} from '#/ageAssurance/ageAssuranceLogger'
 import {
+  useAgeAssuranceState,
+  useOnAgeAssuranceAccessUpdate,
+} from '#/ageAssurance/ageAssuranceState'
+import {
   AgeAssuranceAccess,
   type AgeAssuranceFlags,
   type AgeAssuranceState,
@@ -17,10 +21,6 @@ import {
   AgeAssuranceServerDataProvider,
   useAgeAssuranceServerDataContext,
 } from '#/ageAssurance/data'
-import {
-  useAgeAssuranceState,
-  useOnAgeAssuranceAccessUpdate,
-} from '#/ageAssurance/state'
 
 export {logger} from '#/ageAssurance/ageAssuranceLogger'
 export {
