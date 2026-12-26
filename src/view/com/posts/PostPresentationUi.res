@@ -111,11 +111,6 @@ module PreviewableUserAvatar = {
   external make: React.component<props> = "PreviewableUserAvatar"
 }
 
-module TranslatedPost = {
-  type props = {hideTranslateLink: bool, post: RescriptAtproto.PostView.t}
-  @module("#/components/Post/Translated") external make: React.component<props> = "TranslatedPost"
-}
-
 @get
 external rawSendInteraction: FeedFeedback.state => FeedFeedbackQueue.interaction => unknown =
   "sendInteraction"

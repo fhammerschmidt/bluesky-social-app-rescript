@@ -192,7 +192,7 @@ let \"PostContent" = React.memo(
         <ThreadItemPostNumber inline=false value=postNumbering />
       },
       JsValue.isTruthy(record)
-        ? <PostPresentationUi.TranslatedPost hideTranslateLink=true post />
+        ? <Translated hideTranslateLink=true post />
         : ReactElements.FalsyChild.make(record),
       JsValue.isTruthy(postEmbed)
         ? <NativeView

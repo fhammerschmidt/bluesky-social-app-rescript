@@ -237,7 +237,7 @@ let \"PostInner" = React.component((props: innerProps) => {
                     : ReactElements.falseNode}
                 </NativeView>
               : ReactElements.undefined,
-            <PostPresentationUi.TranslatedPost hideTranslateLink=true post />,
+            <Translated hideTranslateLink=true post />,
             JsValue.isTruthy(PostView.embed(post))
               ? <NativeView
                   style={MaybeApplyGalleryOffsetStyles.maybeApplyGalleryOffsetStyles(
