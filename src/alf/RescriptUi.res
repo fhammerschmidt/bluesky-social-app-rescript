@@ -588,3 +588,8 @@ module Heading3 = {
 
 @module("#/alf") @scope("atoms") external pb0: Style.t = "pb_0"
 @module("#/alf") @scope(("atoms", "gap_xs")) external gapXsValue: float = "gap"
+
+module LayoutText = {
+  type props = {onLayout: NativeEvents.sizeEvent => unit, style: Style.t, children: React.element}
+  @module("#/components/Typography") external make: React.component<props> = "Text"
+}
