@@ -89,7 +89,11 @@ jest.mock('#/components/PostControls/PostMenu/PostMenuItems', () => {
 })
 jest.mock('#/components/PostControls/ShareMenu/ShareMenuItems', () => {
   const {View} = require('react-native')
-  return {ShareMenuItems: () => <View testID="lazy-share-menu-items" />}
+  const ShareMenuItems = () => {
+    'use no memo'
+    return <View testID="lazy-share-menu-items" />
+  }
+  return {ShareMenuItems, make: ShareMenuItems}
 })
 jest.mock('#/view/com/util/EventStopper', () => {
   const EventStopper = ({children}: React.PropsWithChildren) => children
