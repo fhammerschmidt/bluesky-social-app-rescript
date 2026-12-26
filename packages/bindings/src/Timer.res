@@ -19,3 +19,6 @@ type intervalId
 
 @val external setTimeoutReturning: (unit => 'a, float) => timeoutId = "setTimeout"
 @val external clearNullableTimeout: Nullable.t<timeoutId> => unit = "clearTimeout"
+
+type clearTimeoutFn = timeoutId => unknown
+@val external clearTimeoutValue: clearTimeoutFn = "clearTimeout"

@@ -239,3 +239,29 @@ export async function awaitWithMappedError<Result>(
     throw mapError(reason)
   }
 }
+
+/** One native await, with synchronous selection before the raw catch/finally. */
+export function createSelectedAwaitFinallyGuard<Input, Result>(
+  select: (input: Input) =>
+    | {
+        start: () => Promise<Result>
+        onSuccess: (value: Result) => void
+        onFailure: (reason: unknown) => void
+        onFinally: () => void
+      }
+    | undefined,
+): (input: Input) => Promise<void> {
+  return async input => {
+    const selection = select(input)
+    if (!selection) return
+    const {start, onSuccess, onFailure, onFinally} = selection
+    try {
+      const value = await start()
+      onSuccess(value)
+    } catch (reason) {
+      onFailure(reason)
+    } finally {
+      onFinally()
+    }
+  }
+}

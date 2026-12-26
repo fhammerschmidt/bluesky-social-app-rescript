@@ -228,3 +228,7 @@ external useLazyNullableBoolState: (unit => Nullable.t<bool>) => (
   Nullable.t<bool>,
   Nullable.t<bool> => unit,
 ) = "useState"
+
+@module("react")
+external useSizeState: NativeEvents.size => (NativeEvents.size, NativeEvents.size => unit) =
+  "useState"

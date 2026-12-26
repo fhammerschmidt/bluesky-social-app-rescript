@@ -135,3 +135,15 @@ external awaitWithMappedError: (
   unit => promise<'result>,
   JsPromise.reason => unknown,
 ) => promise<'result> = "awaitWithMappedError"
+
+type awaitFinallySelection<'result> = {
+  start: unit => promise<'result>,
+  onSuccess: 'result => unit,
+  onFailure: JsPromise.reason => unit,
+  onFinally: unit => unit,
+}
+
+@module("./NativeControlNative")
+external createSelectedAwaitFinallyGuard: (
+  'input => option<awaitFinallySelection<'result>>
+) => 'input => promise<unit> = "createSelectedAwaitFinallyGuard"
