@@ -7,8 +7,8 @@ type props = {
   hitSlop?: NativeEvents.hitSlop,
   size?: [#lg | #md | #sm],
   timestamp: string,
-  threadgateRecord?: PostPresentationUi.threadgateRecord,
-  postNumbering?: ThreadItemPostNumber.numbering,
-  onShare: unit => unit,
+  threadgateRecord?: Null.t<PostPresentationUi.threadgateRecord>,
+  postNumbering?: Null.t<ThreadItemPostNumber.numbering>,
+  onShare: unit => unknown,
   logContext: BookmarkButton.logContext,
 }

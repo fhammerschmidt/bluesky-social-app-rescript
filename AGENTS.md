@@ -25,6 +25,10 @@ Prefer using the latest features available for each of these libraries (exact ve
   foreign-value forms. Preserve observable JavaScript behavior, including getter
   order. Justify unavoidable temporary bridges at their boundary and remove them
   when typed callers and surrounding dependencies make them unnecessary.
+- Construct app-owned component props with typed records or JSX, not `@obj`
+  adapters. Reserve `@obj` for genuine foreign object construction/ABI needs
+  when typed literals cannot represent the exact shape; remove transitional
+  adapters when possible without losing optional null/undefined semantics.
 - Omit redundant outer braces around single-expression function bodies. Prefer
   `let f = x => switch x { ... }` over `let f = x => { switch x { ... } }`.
   Use blocks only for multiple statements or when the parser requires them.

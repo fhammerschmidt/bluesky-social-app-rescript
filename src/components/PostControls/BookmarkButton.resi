@@ -3,7 +3,7 @@ type entryPoint = [#BookmarkButton | #PostMenu | #ShareMenu]
 
 type props = {
   post: RescriptAtproto.PostView.t,
-  big?: bool,
+  big?: Null.t<bool>,
   logContext: logContext,
   hitSlop?: NativeEvents.insets,
 }

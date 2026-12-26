@@ -3,7 +3,14 @@ module RenderChild = ReactElements.RenderChild
 
 type logContext = [#FeedItem | #PostThreadItem | #Post | #ImmersiveVideo]
 type entryPoint = [#BookmarkButton | #PostMenu | #ShareMenu]
-type props = {post: PostView.t, big?: bool, logContext: logContext, hitSlop?: NativeEvents.insets}
+
+type props = {
+  post: PostView.t,
+  big?: Null.t<bool>,
+  logContext: logContext,
+  hitSlop?: NativeEvents.insets,
+}
+
 type bookmarkProps = {post: PostView.t, logContext: logContext, entryPoint: entryPoint}
 type saved = [#saved]
 type result = {isBookmarked: bool, toggleBookmark: unit => promise<option<saved>>}

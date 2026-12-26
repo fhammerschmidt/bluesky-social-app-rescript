@@ -3,12 +3,12 @@ module PostView = RescriptAtproto.PostView
 type props = {
   testID: string,
   post: PostView.t,
-  big?: bool,
+  big?: Null.t<bool>,
   record: PostPresentationUi.postRecord,
   richText: SdkRichText.t,
   timestamp: string,
-  threadgateRecord?: PostPresentationUi.threadgateRecord,
-  postNumbering?: ThreadItemPostNumber.numbering,
+  threadgateRecord?: Null.t<PostPresentationUi.threadgateRecord>,
+  postNumbering?: Null.t<ThreadItemPostNumber.numbering>,
   onShare: unit => unit,
   hitSlop?: NativeEvents.insets,
   logContext: BookmarkButton.logContext,
@@ -53,21 +53,6 @@ external resultMetric: (
   [#"share:nativeShare:result"],
   resultMetricData,
 ) => unknown = "metric"
-
-@obj
-external rawProps: (
-  ~testID: string,
-  ~post: PostView.t,
-  ~big: Nullable.t<bool>,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~timestamp: string,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  ~onShare: unit => unit,
-  ~hitSlop: NativeEvents.insets,
-  ~logContext: BookmarkButton.logContext,
-) => props = ""
 
 let \"ShareMenuButton" = React.component((props: props) => {
   let testID = props.testID
@@ -189,20 +174,17 @@ let \"ShareMenuButton" = React.component((props: props) => {
     <PostMenuAnchor.Root control=lazyMenuControl>
       {trigger}
       {if hasBeenOpen {
-        React.jsx(
-          ShareMenuItems.make,
-          ShareMenuItems.rawProps(
-            ~testID,
-            ~post,
-            ~record,
-            ~richText,
-            ~timestamp,
-            ~threadgateRecord,
-            ~postNumbering,
-            ~onShare,
-            ~logContext,
-          ),
-        )
+        <ShareMenuItems
+          testID
+          post
+          record
+          richText
+          timestamp
+          threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+          postNumbering=?{ReactElements.optionalNullProp(postNumbering)}
+          onShare
+          logContext
+        />
       } else {
         ReactElements.falseNode
       }}

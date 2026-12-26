@@ -45,7 +45,7 @@ type iconProps = {
   height?: float,
 }
 
-type textProps = {style?: Style.t, children?: React.element, testID?: string}
+type textProps = {testID?: string, style?: Style.t, children?: React.element}
 
 type context = {big?: bool, active?: bool, color?: Style.t}
 

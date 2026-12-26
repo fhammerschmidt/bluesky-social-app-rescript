@@ -6,7 +6,7 @@ type props = {
   repostCount?: float,
   onRepost: unit => unit,
   onQuote: unit => unit,
-  big?: bool,
+  big?: Null.t<bool>,
   embeddingDisabled: bool,
   longPressToQuote?: bool,
 }
@@ -78,9 +78,6 @@ external menuFinish: (
 let repostIcon = SvgIconRepost.\"Repost_Stroke2_Corner2_Rounded"
 let quoteIcon = SvgIconQuote.\"CloseQuote_Stroke2_Corner1_Rounded"
 
-@obj
-external countProps: (~testID: string, ~children: React.element) => PostControlButton.textProps = ""
-
 let buttonContent = (count, format) =>
   RenderChild.node(
     React.array([
@@ -89,7 +86,7 @@ let buttonContent = (count, format) =>
       | Nullable.Value(count) if count > 0.0 =>
         React.jsx(
           PostControlButton.\"PostControlButtonText",
-          countProps(~testID="repostCount", ~children=React.string(format(count))),
+          {testID: "repostCount", children: React.string(format(count))},
         )
       | _ => ReactElements.falseNode
       },

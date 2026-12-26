@@ -27,11 +27,8 @@ let circle2Keyframe = Reanimated.Keyframe.make(
   },
 )
 
-type props = {isLiked: bool, big?: bool, hasBeenToggled: bool}
+type props = {isLiked: bool, big?: Null.t<bool>, hasBeenToggled: bool}
 @get external rawBig: props => Nullable.t<bool> = "big"
-
-@obj
-external rawProps: (~isLiked: bool, ~big: Nullable.t<bool>, ~hasBeenToggled: bool) => props = ""
 
 let \"AnimatedLikeIcon" = React.component((props: props) => {
   let isLiked = props.isLiked

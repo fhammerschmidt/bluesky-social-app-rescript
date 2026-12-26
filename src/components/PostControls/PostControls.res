@@ -91,6 +91,9 @@ let defaultCount = count =>
 
 let pluralCount = count => JsValue.isTruthy(count) ? Nullable.getUnsafe(count) : 0.0
 
+// The two original static-child button shapes have different property orders
+// and zero-argument callbacks; keep this temporary ABI adapter until the
+// shared event/render-child contract can represent both without wrappers.
 @obj
 external replyButtonProps: (
   ~testID: string,
@@ -110,30 +113,6 @@ external likeButtonProps: (
   ~label: string,
   ~children: RenderChild.t<PostControlButton.buttonContext>,
 ) => PostControlButton.props = ""
-
-@obj
-external repostProps: (
-  ~isReposted: bool,
-  ~repostCount: float,
-  ~onRepost: unit => unit,
-  ~onQuote: unit => unit,
-  ~big: Nullable.t<bool>,
-  ~embeddingDisabled: bool,
-) => RepostButton.props = ""
-
-@obj
-external bookmarkProps: (
-  ~post: PostView.t,
-  ~big: Nullable.t<bool>,
-  ~logContext: logContext,
-  ~hitSlop: NativeEvents.insets,
-) => BookmarkButton.props = ""
-
-@obj
-external countTextProps: (
-  ~testID: string,
-  ~children: React.element,
-) => PostControlButton.textProps = ""
 
 // Preserve the original React Compiler cache keys for the two native async
 // actions: the returned callback remains stable across unrelated state updates.
@@ -363,20 +342,17 @@ let \"PostControls" = React.component((props: props) => {
         )}
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.alignStart])}>
-        {React.jsx(
-          RepostButton.make,
-          repostProps(
-            ~isReposted=JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.repost)),
-            ~repostCount=defaultCount(PostView.repostCount(post)) +
-            defaultCount(PostView.quoteCount(post)),
-            ~onRepost=() => onRepost()->ignore,
-            ~onQuote,
-            ~big,
-            ~embeddingDisabled=JsValue.isTruthy(
-              PostActionUtils.viewerValue(post, viewer => viewer.embeddingDisabled),
-            ),
-          ),
-        )}
+        <RepostButton
+          isReposted={JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.repost))}
+          repostCount={defaultCount(PostView.repostCount(post)) +
+          defaultCount(PostView.quoteCount(post))}
+          onRepost={() => onRepost()->ignore}
+          onQuote
+          big=?{ReactElements.optionalNullProp(big)}
+          embeddingDisabled={JsValue.isTruthy(
+            PostActionUtils.viewerValue(post, viewer => viewer.embeddingDisabled),
+          )}
+        />
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.alignStart])}>
         {React.jsxs(
@@ -414,14 +390,11 @@ let \"PostControls" = React.component((props: props) => {
             },
             ~children=RenderChild.node(
               React.array([
-                React.jsx(
-                  LikeIcon.make,
-                  LikeIcon.rawProps(
-                    ~isLiked=JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
-                    ~big,
-                    ~hasBeenToggled=hasLikeIconBeenToggled,
-                  ),
-                ),
+                <LikeIcon
+                  isLiked={JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like))}
+                  big=?{ReactElements.optionalNullProp(big)}
+                  hasBeenToggled=hasLikeIconBeenToggled
+                />,
                 React.jsx(
                   CountWheel.make,
                   {
@@ -431,10 +404,7 @@ let \"PostControls" = React.component((props: props) => {
                     renderCount: ({count}) =>
                       React.jsx(
                         PostControlButton.\"PostControlButtonText",
-                        countTextProps(
-                          ~testID="likeCount",
-                          ~children=React.string(formatPostStatCount(count)),
-                        ),
+                        {testID: "likeCount", children: React.string(formatPostStatCount(count))},
                       ),
                   },
                 ),
@@ -452,50 +422,41 @@ let \"PostControls" = React.component((props: props) => {
         secondaryControlSpacingStyles,
       ])}
     >
-      {React.jsx(
-        BookmarkButton.make,
-        bookmarkProps(
-          ~post,
-          ~big,
-          ~logContext,
-          ~hitSlop={right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0},
-        ),
-      )}
-      {React.jsx(
-        ShareMenuButton.make,
-        ShareMenuButton.rawProps(
-          ~testID="postShareBtn",
-          ~post,
-          ~big,
-          ~record,
-          ~richText,
-          ~timestamp=PostView.indexedAt(post),
-          ~threadgateRecord,
-          ~postNumbering,
-          ~onShare,
-          ~hitSlop={
-            left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
-            right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
-          },
-          ~logContext,
-        ),
-      )}
-      {React.jsx(
-        PostMenuButton.make,
-        PostMenuButton.rawProps(
-          ~testID="postDropdownBtn",
-          ~post,
-          ~big,
-          ~record,
-          ~richText,
-          ~timestamp=PostView.indexedAt(post),
-          ~threadgateRecord,
-          ~onShowLess,
-          ~hitSlop={left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0},
-          ~logContext,
-          ~forceGoogleTranslate,
-        ),
-      )}
+      <BookmarkButton
+        post
+        big=?{ReactElements.optionalNullProp(big)}
+        logContext
+        hitSlop={right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0}
+      />
+      <ShareMenuButton
+        testID="postShareBtn"
+        post
+        big=?{ReactElements.optionalNullProp(big)}
+        record
+        richText
+        timestamp={PostView.indexedAt(post)}
+        threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+        postNumbering=?{ReactElements.optionalNullProp(postNumbering)}
+        onShare
+        hitSlop={
+          left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
+          right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0,
+        }
+        logContext
+      />
+      <PostMenuButton
+        testID="postDropdownBtn"
+        post
+        big=?{ReactElements.optionalNullProp(big)}
+        record
+        richText
+        timestamp={PostView.indexedAt(post)}
+        threadgateRecord=?{ReactElements.optionalNullProp(threadgateRecord)}
+        onShowLess=?{ReactElements.optionalNullProp(onShowLess)}
+        hitSlop={left: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0}
+        logContext
+        forceGoogleTranslate
+      />
     </NativeView>
   </NativeView>
 })
