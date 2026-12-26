@@ -8,7 +8,7 @@ import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
 import {simpleShareText} from '#/lib/sharing'
 import {toShareUrl} from '#/lib/strings/urlHelpers'
-import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useProfileShadow} from '#/state/cache/profileShadow'
 import {precachePost} from '#/state/queries/post'
 import {useSession} from '#/state/session'
 import {
@@ -32,7 +32,7 @@ import {
 } from '#/features/postImage'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {usePostBookmark} from '../BookmarkButton'
-import {isPostLoggedInOnly} from '../util'
+import {isPostLoggedInOnly} from '../PostControlUtils'
 import {type ShareMenuItemsProps} from './ShareMenuItems.types'
 
 /**

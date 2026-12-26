@@ -11,3 +11,11 @@ type viewer = {embeddingDisabled: Nullable.t<bool>}
 type author = {did: string}
 @get external author: t => author = "author"
 let authorDid = post => author(post).did
+
+@get external uriString: t => Identifiers.uriString = "uri"
+@get external indexedAt: t => string = "indexedAt"
+@get external editedAt: t => Nullable.t<string> = "editedAt"
+
+@set external setType: (t, [#"app.bsky.feed.defs#postView"]) => unit = "$type"
+
+@get external bookmarked: viewer => Nullable.t<bool> = "bookmarked"
