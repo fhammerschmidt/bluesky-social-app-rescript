@@ -44,7 +44,7 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS} from '#/env'
 import {type app} from '#/lexicons'
-import {getToggleGroupValues} from './PostInteractionPolicy'
+import {useFormState} from './PostInteractionFormState'
 
 export type PostInteractionSettingsFormProps = {
   canSave?: boolean
@@ -314,58 +314,20 @@ export function PostInteractionSettingsForm({
     isPending: isListsPending,
     isError: isListsError,
   } = useMyListsQuery('curate')
-  const [quotesEnabled, setQuotesEnabled] = useState(
-    !(
-      postgate.embeddingRules &&
-      postgate.embeddingRules.find(
-        v => v.$type === embeddingRules.disableRule.$type,
-      )
-    ),
+  const {
+    quotesEnabled,
+    onChangeQuotesEnabled,
+    noOneCanReply,
+    everyoneCanReply,
+    numberOfListsSelected,
+    toggleGroupValues,
+    toggleGroupOnChange,
+  } = useFormState(
+    postgate,
+    onChangePostgate,
+    threadgateAllowUISettings,
+    onChangeThreadgateAllowUISettings,
   )
-
-  const onChangeQuotesEnabled = useCallback(
-    (enabled: boolean) => {
-      setQuotesEnabled(enabled)
-      onChangePostgate(
-        createPostgateRecord({
-          ...postgate,
-          embeddingRules: enabled ? [] : [embeddingRules.disableRule],
-        }),
-      )
-    },
-    [setQuotesEnabled, postgate, onChangePostgate],
-  )
-
-  const noOneCanReply = !!threadgateAllowUISettings.find(
-    v => v.type === 'nobody',
-  )
-  const everyoneCanReply = !!threadgateAllowUISettings.find(
-    v => v.type === 'everybody',
-  )
-  const numberOfListsSelected = threadgateAllowUISettings.filter(
-    v => v.type === 'list',
-  ).length
-
-  const toggleGroupValues = getToggleGroupValues(threadgateAllowUISettings)
-
-  const toggleGroupOnChange = (values: string[]) => {
-    const settings: ThreadgateAllowUISetting[] = []
-
-    if (values.length === 0) {
-      settings.push({type: 'everybody'})
-    } else {
-      for (const value of values) {
-        if (value.startsWith('list:')) {
-          const listId = value.slice('list:'.length)
-          settings.push({type: 'list', list: listId})
-        } else {
-          settings.push({type: value as 'followers' | 'following' | 'mention'})
-        }
-      }
-    }
-
-    onChangeThreadgateAllowUISettings(settings)
-  }
 
   return (
     <View style={[a.flex_1, a.gap_lg]}>
