@@ -54,7 +54,9 @@ type toastOptions = {@as("type") kind: [#warning]}
 
 module Camera = {
   type props = {disabled: bool, onAdd: array<T.image> => unit}
-  @module("./photos/OpenCameraBtn") external make: React.component<props> = "OpenCameraBtn"
+
+  @module("#/view/com/composer/photos/OpenCameraBtn")
+  external make: React.component<props> = "OpenCameraBtn"
 }
 
 module GifButton = {

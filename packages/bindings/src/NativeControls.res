@@ -219,3 +219,8 @@ module LoadableAssetImage = {
 
   @module("react-native") external make: React.component<props> = "Image"
 }
+
+module DefaultSpinner = {
+  type props = {}
+  @module("react-native") external make: React.component<props> = "ActivityIndicator"
+}

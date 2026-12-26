@@ -67,7 +67,7 @@ module ButtonText = {
 
 module Prompt = {
   module Outer = {
-    type props = {control: BadgeUi.dialogControl, children: React.element}
+    type props = {control: BadgeUi.dialogControl, onClose?: unit => unit, children: React.element}
     @module("#/components/Prompt") external make: React.component<props> = "Outer"
   }
 
@@ -78,7 +78,8 @@ module Prompt = {
   }
 
   module Title = {
-    @module("#/components/Prompt") external make: React.component<children> = "TitleText"
+    type props = {style?: NativeStyle.t, children: React.element}
+    @module("#/components/Prompt") external make: React.component<props> = "TitleText"
   }
 
   module Description = {

@@ -81,3 +81,4 @@ module BabelHead = {
 @send @variadic external pushSpread: (array<'a>, array<'a>) => int = "push"
 
 @send external flatMap: (array<'a>, 'a => array<'b>) => array<'b> = "flatMap"
+@send external someWithIndex: (array<'a>, ('a, int) => bool) => bool = "some"
