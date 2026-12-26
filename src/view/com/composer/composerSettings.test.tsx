@@ -18,7 +18,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 import {type SelfLabel} from '#/lib/moderation'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {type ThreadgateAllowUISetting} from '#/state/queries/threadgate/types'
 import {type DialogControlProps} from '#/components/Dialog'
 import {type app} from '#/lexicons'
@@ -198,7 +198,7 @@ jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: () => ({data: mockUseContext(mockPrefs)}),
 }))
 jest.mock('#/state/queries/threadgate', () =>
-  jest.requireActual('#/state/queries/threadgate/util'),
+  jest.requireActual('#/state/queries/threadgate/ThreadgatePolicy'),
 )
 jest.mock('#/state/queries/post-interaction-settings', () => ({
   usePostInteractionSettingsMutation: (

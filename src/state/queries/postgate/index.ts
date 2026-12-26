@@ -1,168 +1,31 @@
 import {useRef} from 'react'
-import {type Client} from '@atproto/lex'
-import {AtUri, type AtUriString, type HandleString} from '@atproto/syntax'
-import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import {type AtUriString} from '@atproto/syntax'
+import {useMutation, useQueryClient} from '@tanstack/react-query'
 
-import {networkRetry, retry} from '#/lib/async/retry'
-import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {updatePostShadow} from '#/state/cache/postShadow'
-import {STALE} from '#/state/queries'
 import {useGetPosts} from '#/state/queries/post'
+import {createMaybeDetachedQuoteEmbed} from '#/state/queries/postgate/PostgateEmbeds'
 import {
-  createMaybeDetachedQuoteEmbed,
   createPostgateRecord,
   mergePostgateRecords,
-  POSTGATE_COLLECTION,
-} from '#/state/queries/postgate/util'
+} from '#/state/queries/postgate/PostgatePolicy'
 import {usePdsClient} from '#/state/session'
-import {app, com} from '#/lexicons'
+import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {
+  getPostgateRecord,
+  upsertPostgate,
+  writePostgateRecord,
+} from './PostgateRecordApi'
+export {getPostgateRecord, upsertPostgate, writePostgateRecord}
 
-export async function getPostgateRecord({
-  pdsClient,
-  postUri,
-}: {
-  pdsClient: Client
-  postUri: string
-}): Promise<app.bsky.feed.postgate.Main | undefined> {
-  const urip = new AtUri(postUri)
-
-  if (!urip.host.startsWith('did:')) {
-    const {did} = await pdsClient.call(com.atproto.identity.resolveHandle, {
-      handle: urip.host as HandleString,
-    })
-    urip.host = did
-  }
-
-  try {
-    const data = await retry(
-      2,
-      e => {
-        /*
-         * If the record doesn't exist, we want to return null instead of
-         * throwing an error. NB: This will also catch reference errors, such as
-         * a typo in the URI.
-         */
-        if (isRecordNotFoundError(e)) {
-          return false
-        }
-        return true
-      },
-      () =>
-        pdsClient.call(com.atproto.repo.getRecord, {
-          repo: urip.host,
-          collection: POSTGATE_COLLECTION,
-          rkey: urip.rkeySafe,
-        }),
-    )
-
-    if (data.value && bsky.matches(app.bsky.feed.postgate, data.value)) {
-      return data.value
-    } else {
-      return undefined
-    }
-  } catch (e) {
-    /*
-     * If the record doesn't exist, we want to return null instead of
-     * throwing an error. NB: This will also catch reference errors, such as
-     * a typo in the URI.
-     */
-    if (isRecordNotFoundError(e)) {
-      return undefined
-    } else {
-      throw e
-    }
-  }
-}
-
-export async function writePostgateRecord({
-  pdsClient,
-  postUri,
-  postgate,
-}: {
-  pdsClient: Client
-  postUri: string
-  postgate: app.bsky.feed.postgate.Main
-}) {
-  const postUrip = new AtUri(postUri)
-
-  await networkRetry(2, () =>
-    pdsClient.call(com.atproto.repo.putRecord, {
-      repo: pdsClient.assertDid,
-      collection: POSTGATE_COLLECTION,
-      rkey: postUrip.rkeySafe,
-      record: postgate,
-    }),
-  )
-}
-
-export async function upsertPostgate(
-  {
-    pdsClient,
-    postUri,
-  }: {
-    pdsClient: Client
-    postUri: string
-  },
-  callback: (
-    postgate: app.bsky.feed.postgate.Main | undefined,
-  ) => Promise<app.bsky.feed.postgate.Main | undefined>,
-) {
-  const prev = await getPostgateRecord({
-    pdsClient,
-    postUri,
-  })
-  const next = await callback(prev)
-  if (!next) return
-  await writePostgateRecord({
-    pdsClient,
-    postUri,
-    postgate: next,
-  })
-}
-
-export const createPostgateQueryKey = (postUri: string) => [
-  'postgate-record',
-  postUri,
-]
-export function usePostgateQuery({postUri}: {postUri: string}) {
-  const pdsClient = usePdsClient()
-  return useQuery({
-    staleTime: STALE.SECONDS.THIRTY,
-    queryKey: createPostgateQueryKey(postUri),
-    async queryFn() {
-      return await getPostgateRecord({pdsClient, postUri}).then(
-        res => res ?? null,
-      )
-    },
-  })
-}
-
-export function useWritePostgateMutation() {
-  const pdsClient = usePdsClient()
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async ({
-      postUri,
-      postgate,
-    }: {
-      postUri: string
-      postgate: app.bsky.feed.postgate.Main
-    }) => {
-      return writePostgateRecord({
-        pdsClient,
-        postUri,
-        postgate,
-      })
-    },
-    onSuccess(_, {postUri}) {
-      queryClient.invalidateQueries({
-        queryKey: createPostgateQueryKey(postUri),
-      })
-    },
-  })
-}
+export {
+  createPostgateQueryKey,
+  usePostgateQuery,
+  useToggleQuotepostEnabledMutation,
+  useWritePostgateMutation,
+} from './PostgateQueries'
 
 export function useToggleQuoteDetachmentMutation() {
   const pdsClient = usePdsClient()
@@ -253,42 +116,6 @@ export function useToggleQuoteDetachmentMutation() {
     },
     onSettled() {
       prevEmbed.current = undefined
-    },
-  })
-}
-
-export function useToggleQuotepostEnabledMutation() {
-  const pdsClient = usePdsClient()
-
-  return useMutation({
-    mutationFn: async ({
-      postUri,
-      action,
-    }: {
-      postUri: string
-      action: 'enable' | 'disable'
-    }) => {
-      await upsertPostgate({pdsClient, postUri: postUri}, async prev => {
-        if (prev) {
-          if (action === 'disable') {
-            return mergePostgateRecords(prev, {
-              embeddingRules: [{$type: 'app.bsky.feed.postgate#disableRule'}],
-            })
-          } else if (action === 'enable') {
-            return {
-              ...prev,
-              embeddingRules: [],
-            }
-          }
-        } else {
-          if (action === 'disable') {
-            return createPostgateRecord({
-              post: postUri,
-              embeddingRules: [{$type: 'app.bsky.feed.postgate#disableRule'}],
-            })
-          }
-        }
-      })
     },
   })
 }

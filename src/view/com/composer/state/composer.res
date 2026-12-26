@@ -37,11 +37,6 @@ external closePoll: dict<unknown> => PollState.pollDraft = "%identity"
 @module("#/state/gallery")
 external createInitialImages: array<T.initialImage> => array<T.image> = "createInitialImages"
 
-type postgateInput = {post: string, embeddingRules: option<T.rules>}
-
-@module("#/state/queries/postgate/util")
-external createPostgateRecord: postgateInput => T.postgate = "createPostgateRecord"
-
 type threadgateRecord = {
   @as("$type") kind: string,
   post: string,
@@ -90,7 +85,7 @@ let hasRecordEmbed = (embed: embed) =>
     false
   }
 
-let getShortenedLength = rt => RichTextManip.shortenLinks(rt)->RichText.graphemeLength
+let getShortenedLength = rt => RichTextManip.shortenLinks(rt)->SdkRichText.graphemeLength
 let makeLink = uri => {T.kind: #link, uri}
 
 let blankEmbed = (): embed => {
@@ -132,17 +127,17 @@ let createComposerState = (opts: initialOptions) => {
     | _ => ""
     }
   }
-  let initRichText = RichText.makeText({text: initialText})
+  let initRichText = SdkRichText.makeText({text: initialText})
   let link = ref(Nullable.undefined)
 
   // Compose intents suggest at most one external link and one quote using
   // the existing URL policy, SDK facet detector and suggestion helper.
   if V.isTruthy(opts.initText) {
-    initRichText->RichText.detectFacetsWithoutResolution
+    initRichText->SdkRichText.detectFacetsWithoutResolution
     let detectedExtUris = Map.make()
     let detectedPostUris = Map.make()
     initRichText
-    ->RichText.facets
+    ->SdkRichText.facets
     ->Option.forEach(facets =>
       facets->Array.forEach(facet =>
         facet.features->Array.forEach(
@@ -178,7 +173,7 @@ let createComposerState = (opts: initialOptions) => {
       }
     })
   } else if V.isTruthy(opts.initMention) {
-    initRichText->RichText.detectFacetsWithoutResolution
+    initRichText->SdkRichText.detectFacetsWithoutResolution
   }
 
   // This initial post explicitly owns topic: undefined, unlike an added post.
@@ -200,7 +195,7 @@ let createComposerState = (opts: initialOptions) => {
     isDirty: false,
     thread: {
       posts: [initialPost],
-      postgate: createPostgateRecord({
+      postgate: PostgatePolicy.createPostgateRecord({
         post: "",
         embeddingRules: Some(
           switch settings {
@@ -570,7 +565,7 @@ let composerReducer = (state: state, action: action): state =>
       ~insert=[
         {
           T.id: Nanoid.nonSecure(),
-          richtext: RichText.makeText({text: ""}),
+          richtext: SdkRichText.makeText({text: ""}),
           shortenedGraphemeLength: 0,
           labels: [],
           embed: blankEmbed(),
@@ -619,7 +614,10 @@ let composerReducer = (state: state, action: action): state =>
       originalLocalRefs,
       thread: {
         posts,
-        postgate: createPostgateRecord({post: "", embeddingRules: postgateEmbeddingRules}),
+        postgate: PostgatePolicy.createPostgateRecord({
+          post: "",
+          embeddingRules: postgateEmbeddingRules,
+        }),
         threadgate: makeThreadgate(threadgateAllow),
       },
     }

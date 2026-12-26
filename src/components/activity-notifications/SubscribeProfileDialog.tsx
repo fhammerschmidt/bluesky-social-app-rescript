@@ -14,7 +14,7 @@ import {
 import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDisplayName'
 import {cleanError} from '#/lib/strings/errors'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {updateProfileShadow} from '#/state/cache/profile-shadow'
+import {updateProfileShadow} from '#/state/cache/profileShadow'
 import {RQKEY_getActivitySubscriptions} from '#/state/queries/activity-subscriptions'
 import {useAppviewClient} from '#/state/session'
 import {atoms as a, platform, useTheme, web} from '#/alf'

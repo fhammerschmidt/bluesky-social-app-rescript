@@ -167,16 +167,6 @@
       "count": 1
     }
   },
-  "src/components/PostControls/BookmarkButton.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
-  "src/components/PostControls/DiscoverDebug.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/components/ProfileHoverCard/index.web.tsx": {
     "typescript/no-explicit-any": {
       "count": 2
@@ -450,11 +440,6 @@
       "count": 1
     }
   },
-  "src/lib/sharing.ts": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/lib/useGetEmojis/getEmojis.ts": {
     "typescript/require-await": {
       "count": 1
@@ -492,28 +477,6 @@
     },
     "typescript/no-unsafe-member-access": {
       "count": 1
-    }
-  },
-  "src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-unsafe-call": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 4
-    }
-  },
-  "src/screens/PostThread/index.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-misused-promises": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 3
     }
   },
   "src/screens/Profile/Header/ProfileHeaderLabeler.tsx": {
@@ -685,16 +648,6 @@
       "count": 1
     }
   },
-  "src/state/queries/bookmarks/useBookmarkMutation.ts": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
-  "src/state/queries/bookmarks/useBookmarksQuery.ts": {
-    "typescript/require-await": {
-      "count": 2
-    }
-  },
   "src/state/queries/notifications/unread.tsx": {
     "typescript/no-floating-promises": {
       "count": 2
@@ -734,27 +687,16 @@
     "typescript/no-explicit-any": {
       "count": 1
     },
-    "typescript/no-floating-promises": {
-      "count": 1
-    },
     "typescript/no-unsafe-member-access": {
       "count": 1
     },
     "typescript/require-await": {
-      "count": 2
+      "count": 1
     }
   },
   "src/state/queries/suggested-follows.ts": {
     "no-unused-vars": {
       "count": 1
-    }
-  },
-  "src/state/queries/threadgate/index.ts": {
-    "typescript/no-floating-promises": {
-      "count": 3
-    },
-    "typescript/require-await": {
-      "count": 3
     }
   },
   "src/state/queries/util.ts": {
