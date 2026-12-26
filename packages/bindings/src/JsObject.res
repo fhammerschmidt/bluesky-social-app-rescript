@@ -112,3 +112,6 @@ type typedDataDescriptor<'a> = {value: 'a, enumerable: bool, configurable: bool,
 @val @scope("Object")
 external defineTypedProperty: (dict<'a>, string, typedDataDescriptor<'a>) => dict<'a> =
   "defineProperty"
+
+@val @scope("Object") external entries: dict<'a> => array<(string, 'a)> = "entries"
+@val @scope("Object") external fromEntries: array<(string, 'a)> => dict<'a> = "fromEntries"

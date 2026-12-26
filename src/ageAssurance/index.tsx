@@ -8,6 +8,10 @@ import {
   type AgeAssuranceState,
   AgeAssuranceStatus,
 } from '#/ageAssurance/ageAssuranceTypes'
+import {
+  computeAgeAssuranceFlags,
+  useAgeAssuranceRegionConfigWithFallback,
+} from '#/ageAssurance/ageAssuranceUtil'
 import {Provider as RedirectOverlayProvider} from '#/ageAssurance/components/RedirectOverlay'
 import {
   AgeAssuranceServerDataProvider,
@@ -17,10 +21,6 @@ import {
   useAgeAssuranceState,
   useOnAgeAssuranceAccessUpdate,
 } from '#/ageAssurance/state'
-import {
-  computeAgeAssuranceFlags,
-  useAgeAssuranceRegionConfigWithFallback,
-} from '#/ageAssurance/util'
 
 export {logger} from '#/ageAssurance/ageAssuranceLogger'
 export {

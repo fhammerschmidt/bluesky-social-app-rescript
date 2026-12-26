@@ -1,9 +1,10 @@
 // Lexicon rules are open tagged records, including future unknown rule tags.
 type rule
 
+type regionKey = {countryCode: string, regionCode: option<string>}
+
 type region = {
-  countryCode: string,
-  regionCode: option<string>,
+  ...regionKey,
   minAccessAge: float,
   rules: array<rule>,
   platforms?: array<string>,

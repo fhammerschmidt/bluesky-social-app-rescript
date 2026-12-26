@@ -28,16 +28,16 @@ import {Outlet as PortalOutlet} from '#/components/Portal'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAgeAssurance} from '#/ageAssurance'
-import {DeviceSignalsNotice} from '#/ageAssurance/components/DeviceSignalsNotice'
-import {useAgeAssuranceServerDataContext} from '#/ageAssurance/data'
-import {useComputeAgeAssuranceRegionAccess} from '#/ageAssurance/useComputeAgeAssuranceRegionAccess'
-import {useAgeAssuranceVerificationFlow} from '#/ageAssurance/useVerificationFlow'
 import {
   canBirthdateUpdateIncreaseAccess,
   createGeolocationString,
   isLegacyBirthdateBug,
   useAgeAssuranceRegionConfig,
-} from '#/ageAssurance/util'
+} from '#/ageAssurance/ageAssuranceUtil'
+import {DeviceSignalsNotice} from '#/ageAssurance/components/DeviceSignalsNotice'
+import {useAgeAssuranceServerDataContext} from '#/ageAssurance/data'
+import {useComputeAgeAssuranceRegionAccess} from '#/ageAssurance/useComputeAgeAssuranceRegionAccess'
+import {useAgeAssuranceVerificationFlow} from '#/ageAssurance/useVerificationFlow'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
 import {useDeviceGeolocationApi, useGeolocation} from '#/geolocation'

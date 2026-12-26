@@ -23,13 +23,13 @@ import {
   type AgeAssuranceDeviceSignals,
   type AgeAssuranceMetadata,
 } from '#/ageAssurance/ageAssuranceTypes'
-import * as debug from '#/ageAssurance/debug'
 import {
   createRegionKey,
   getAgeAssuranceRegionConfigForGeolocation,
   getBirthdateStringFromAge,
   isLegacyBirthdateBug,
-} from '#/ageAssurance/util'
+} from '#/ageAssurance/ageAssuranceUtil'
+import * as debug from '#/ageAssurance/debug'
 import {IS_DEV} from '#/env'
 import {useGeolocation} from '#/geolocation'
 import {app, type chat} from '#/lexicons'

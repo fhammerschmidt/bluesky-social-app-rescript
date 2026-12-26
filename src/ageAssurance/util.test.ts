@@ -1,4 +1,7 @@
-import {getAgeAssuranceRegionConfigForGeolocation} from '#/ageAssurance/util'
+import {
+  getAgeAssuranceDataFromDeviceSignals,
+  getAgeAssuranceRegionConfigForGeolocation,
+} from '#/ageAssurance/ageAssuranceUtil'
 import {type app} from '#/lexicons'
 
 jest.mock('#/ageAssurance/data')
@@ -44,4 +47,21 @@ describe('getAgeAssuranceRegionConfigForGeolocation', () => {
       ),
     ).toBe(texas)
   })
+})
+
+it('preserves the absence of an assurance field separately from an unavailable value', () => {
+  const region: app.bsky.ageassurance.defs.ConfigRegion = {
+    countryCode: '*',
+    minAccessAge: 13,
+    rules: [],
+  }
+  expect(getAgeAssuranceDataFromDeviceSignals(region, undefined)).toStrictEqual(
+    {},
+  )
+  expect(
+    getAgeAssuranceDataFromDeviceSignals(
+      {...region, additionalVerificationMethods: ['device']},
+      undefined,
+    ),
+  ).toStrictEqual({assuredAge: undefined})
 })

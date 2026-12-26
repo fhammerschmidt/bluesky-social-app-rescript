@@ -27,7 +27,7 @@ import {MIN_ACCESS_AGE} from '#/ageAssurance/ageAssuranceConstants'
 import {
   isUnderAge,
   useAgeAssuranceRegionConfigWithFallback,
-} from '#/ageAssurance/util'
+} from '#/ageAssurance/ageAssuranceUtil'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 import {
