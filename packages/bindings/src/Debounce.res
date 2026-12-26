@@ -6,3 +6,11 @@ type indexPair = (int, int) => unit
 external unary: ('input => promise<'result>, int) => 'input => option<promise<'result>> = "default"
 
 @module("lodash.debounce") external effect: ('input => unit, int) => 'input => unknown = "default"
+
+type options = {leading: bool, trailing: bool}
+type callback<'input> = 'input => unknown
+
+@module("lodash.debounce")
+external effectWithOptions: ('input => unit, float, options) => callback<'input> = "default"
+
+@send external flushEffect: callback<'input> => unknown = "flush"

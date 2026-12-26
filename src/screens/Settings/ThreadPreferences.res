@@ -4,9 +4,11 @@ module Lingui = Bindings.Lingui
 type props = {key?: string}
 
 let \"ThreadPreferencesScreen" = React.component((_props: props) => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let {sort, setSort, view, setView} = SettingsFeedUi.useThreadPreferences({save: true})
+  let {sort, setSort, view, setView} = UseThreadPreferences.useThreadPreferences(
+    Some({save: Nullable.make(true)}),
+  )
   <SettingsScreenUi.Screen testID="threadPreferencesScreen">
     <SettingsScreenUi.HeaderOuter>
       <SettingsScreenUi.BackButton />
@@ -26,15 +28,18 @@ let \"ThreadPreferencesScreen" = React.component((_props: props) => {
           </SettingsList.ItemTextComponent>
           <NativeView style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}>
             <RescriptUi.Text
-              style={Style.Array([RescriptUi.flex1, Style.Object(t.atoms.text_contrast_medium)])}
+              style={Style.Array([
+                RescriptUi.flex1,
+                Style.Object(theme.atoms.text_contrast_medium),
+              ])}
             >
               {Lingui.trans(Lingui.msg({message: "Sort replies to the same post by:"}))}
             </RescriptUi.Text>
             <SettingsActivityUi.RadioGroup
               kind=#radio
               label={l(Lingui.msgTag`Sort replies by`)}
-              values={JsValue.isTruthy(sort) ? [Some(sort)] : []}
-              onChange={values => setSort(SettingsFeedUi.normalizeSort(values[0]))}
+              values={JsValue.isTruthy(sort) ? [Some(sort :> string)] : []}
+              onChange={values => setSort(UseThreadPreferences.normalizeSort(values[0]) :> string)}
             >
               <NativeView style={Style.Array([RescriptUi.gapSm, RescriptUi.flex1])}>
                 <SettingsFeedUi.ThreadRadioItem
@@ -75,7 +80,8 @@ let \"ThreadPreferencesScreen" = React.component((_props: props) => {
             name="threaded-mode"
             label={l(Lingui.msgTag`Tree view`)}
             value={view == #tree}
-            onChange={value => setView(SettingsFeedUi.normalizeView({treeViewEnabled: value}))}
+            onChange={value =>
+              setView(UseThreadPreferences.normalizeView({treeViewEnabled: value}))}
             style={Style.Array([RescriptUi.wFull, RescriptUi.gapMd])}
           >
             <SettingsScreenUi.Toggle.LabelText style={Style.Array([RescriptUi.flex1])}>
