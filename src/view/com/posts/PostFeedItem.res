@@ -3,7 +3,7 @@ module PostView = RescriptAtproto.PostView
 
 type props = {
   post: RescriptAtproto.PostView.t,
-  record: PostFeedItemUi.postRecord,
+  record: PostPresentationUi.postRecord,
   postNumbering?: ThreadItemPostNumber.numbering,
   reason: Nullable.t<PostFeedReason.reason>,
   feedContext: Nullable.t<string>,
@@ -25,7 +25,7 @@ type props = {
 // raw view does not change the supplied props object's identity or shape.
 type rawProps = {
   post: RescriptAtproto.PostView.t,
-  record: PostFeedItemUi.postRecord,
+  record: PostPresentationUi.postRecord,
   postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
   reason: Nullable.t<PostFeedReason.reason>,
   feedContext: Nullable.t<string>,
@@ -47,7 +47,7 @@ external rawProps: props => rawProps = "%identity"
 
 type innerProps = {
   post: RescriptAtproto.PostView.t,
-  record: PostFeedItemUi.postRecord,
+  record: PostPresentationUi.postRecord,
   postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
   reason: Nullable.t<PostFeedReason.reason>,
   feedContext: Nullable.t<string>,
@@ -133,12 +133,13 @@ let \"PostContent" = React.memo(
     let additionalPostAlerts = props.additionalPostAlerts
     let feedDescriptor = props.feedDescriptor
     let (limitLines, setLimitLines) = ReactState.useLazyBoolState(() =>
-      Helpers.countLines(Nullable.make(SdkRichText.text(richText))) >= PostFeedItemUi.maxPostLines
+      Helpers.countLines(Nullable.make(SdkRichText.text(richText))) >=
+      PostPresentationUi.maxPostLines
     )
     let showPostNumber = ThreadItemPostNumber.useHasThreadItemPostNumber(postNumbering)
     let record = React.useMemo1(
       () =>
-        LexiconBindings.matches(PostFeedItemUi.postSchema, PostView.record(post))
+        LexiconBindings.matches(PostPresentationUi.postSchema, PostView.record(post))
           ? PostView.record(post)
           : JsValue.toUnknown(Nullable.undefined),
       [post],
@@ -147,7 +148,7 @@ let \"PostContent" = React.memo(
     let contentUi = ProfileModeration.ui(moderation, "contentList")
     let children = [
       React.jsx(
-        PostFeedItemUi.postAlerts,
+        PostPresentationUi.postAlerts,
         {
           post,
           modui: ProfileModeration.ui(moderation, "contentList"),
@@ -156,15 +157,15 @@ let \"PostContent" = React.memo(
         },
       ),
       if JsValue.isTruthy(SdkRichText.text(richText)) {
-        <NativeView style={Style.Array([PostFeedItemUi.mb2xs])}>
+        <NativeView style={Style.Array([PostPresentationUi.mb2xs])}>
           {React.jsx(
-            PostFeedItemUi.richText,
+            PostPresentationUi.richText,
             {
               enableTags: true,
               testID: "postText",
               value: richText,
               numberOfLines: limitLines
-                ? Nullable.make(Int.toFloat(PostFeedItemUi.maxPostLines))
+                ? Nullable.make(Int.toFloat(PostPresentationUi.maxPostLines))
                 : Nullable.undefined,
               style: Style.Array([RescriptUi.flex1, RescriptUi.textMd]),
               authorHandle: ProfileModeration.handle(postAuthor),
@@ -180,7 +181,7 @@ let \"PostContent" = React.memo(
                 style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
               >
                 {React.jsx(
-                  PostFeedItemUi.showMore,
+                  PostPresentationUi.showMore,
                   {style: Style.Array([RescriptUi.textMd]), onPress: onPressShowMore},
                 )}
                 <ThreadItemPostNumber inline=false value=postNumbering />
@@ -191,7 +192,7 @@ let \"PostContent" = React.memo(
         <ThreadItemPostNumber inline=false value=postNumbering />
       },
       JsValue.isTruthy(record)
-        ? <PostFeedItemUi.TranslatedPost hideTranslateLink=true post />
+        ? <PostPresentationUi.TranslatedPost hideTranslateLink=true post />
         : ReactElements.FalsyChild.make(record),
       JsValue.isTruthy(postEmbed)
         ? <NativeView
@@ -208,7 +209,7 @@ let \"PostContent" = React.memo(
             ])}
           >
             {React.jsx(
-              PostFeedItemUi.embed,
+              PostPresentationUi.embed,
               {
                 embed: postEmbed,
                 moderation,
@@ -222,7 +223,7 @@ let \"PostContent" = React.memo(
         : React.null,
     ]
     React.jsxs(
-      PostFeedItemUi.contentHider,
+      PostPresentationUi.contentHider,
       {
         testID: "contentHider-post",
         modui: contentUi,
@@ -233,45 +234,6 @@ let \"PostContent" = React.memo(
     )
   }),
 )
-
-// Hover affects only the link chrome, not the post's expensive content.
-// The original React Compiler avoids rerendering that content on hover.
-type hoverLinkProps = {
-  testID: string,
-  style: Style.t,
-  href: string,
-  onBeforePress: unit => unit,
-  feedContext: Nullable.t<string>,
-  reasonRow: React.element,
-  layout: React.element,
-  ref?: ReactRef.t<NativeView.node>,
-}
-
-@get external hoverRef: hoverLinkProps => ReactRef.t<NativeView.node> = "ref"
-
-// The lowered JSX ref-forwarding call is deliberately outside React's compiler;
-// preserve the original stable pointer callbacks and forward Bleed's exact ref.
-let \"FeedItemHoverLink" = React.component(@directive("'use no memo'") (props: hoverLinkProps) => {
-  let (hover, setHover) = ReactState.useBoolState(false)
-  let onPointerEnter = React.useCallback1(() => setHover(true), [setHover])
-  let onPointerLeave = React.useCallback1(() => setHover(false), [setHover])
-  React.jsxs(
-    PostFeedItemUi.Link.make,
-    {
-      testID: props.testID,
-      style: props.style,
-      href: props.href,
-      noFeedback: true,
-      accessible: false,
-      onBeforePress: props.onBeforePress,
-      dataSet: {feedContext: props.feedContext},
-      onPointerEnter,
-      onPointerLeave,
-      children: [<SubtleHover hover />, props.reasonRow, props.layout],
-      ref: hoverRef(props),
-    },
-  )
-})
 
 let \"FeedItemInner" = React.memo(
   React.component((props: innerProps) => {
@@ -295,10 +257,10 @@ let \"FeedItemInner" = React.memo(
     let onShowLess = props.onShowLess
     let analytics = PostUi.useAnalytics()
     let queryClient = ReactQuery.useQueryClient()
-    let openComposer = PostFeedItemUi.useOpenComposer().openComposer
-    let palette = PostFeedItemUi.usePalette(#default)
+    let openComposer = PostPresentationUi.useOpenComposer().openComposer
+    let palette = PostPresentationUi.usePalette(#default)
     let theme = RescriptUi.useTheme()
-    let currentAccount = PostFeedItemUi.useSession().currentAccount
+    let currentAccount = PostPresentationUi.useSession().currentAccount
     let href = React.useMemo2(() => {
       let uri = RescriptAtproto.AtUri.make(PostView.uri(post))
       let href = PostUi.makeProfileLink(
@@ -309,7 +271,7 @@ let \"FeedItemInner" = React.memo(
       href
     }, (PostView.uri(post), PostModeration.author(post)))
     let feedback = FeedFeedback.useFeedFeedbackContext()
-    let sendInteraction = PostFeedItemUi.rawSendInteraction(feedback)
+    let sendInteraction = PostPresentationUi.rawSendInteraction(feedback)
     let feedSourceInfo = feedback.feedSourceInfo
     let feedDescriptor = feedback.feedDescriptor
     let send = event =>
@@ -320,7 +282,7 @@ let \"FeedItemInner" = React.memo(
         reqId,
       })->ignore
     let metric = event =>
-      PostFeedItemUi.metric(
+      PostPresentationUi.metric(
         analytics,
         event,
         {
@@ -360,12 +322,12 @@ let \"FeedItemInner" = React.memo(
     let onBeforePress = () => {
       send("app.bsky.feed.defs#clickthroughItem")
       metric("post:clickthroughItem")
-      PostFeedItemUi.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
-      PostFeedItemUi.stashPostSource({
+      PostPresentationUi.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
+      PostPresentationUi.stashPostSource({
         feedSourceInfo,
         post: {
           post,
-          reason: LexiconBindings.isType(PostFeedItemUi.reasonRepostSchema, reason)
+          reason: LexiconBindings.isType(PostPresentationUi.reasonRepostSchema, reason)
             ? JsValue.toUnknown(reason)
             : JsValue.toUnknown(Nullable.undefined),
           feedContext,
@@ -392,21 +354,23 @@ let \"FeedItemInner" = React.memo(
     ])
     let threadgateRecord = if (
       LexiconBindings.isType(
-        PostFeedItemUi.threadgateSchema,
-        switch PostFeedItemUi.threadgate(rootPost) {
+        PostPresentationUi.threadgateSchema,
+        switch PostPresentationUi.threadgate(rootPost) {
         | Nullable.Value(view) => view.record
         | _ => JsValue.toUnknown(Nullable.undefined)
         },
       )
     ) {
       Nullable.make(
-        PostFeedItemUi.checkedThreadgateRecord(PostFeedItemUi.threadgatePresent(rootPost)),
+        PostPresentationUi.checkedThreadgateRecord(PostPresentationUi.threadgatePresent(rootPost)),
       )
     } else {
       Nullable.undefined
     }
-    let live = LiveStatusTypes.isActive(PostFeedItemUi.useActorStatus(PostModeration.author(post)))
-    let threadgateHiddenReplies = PostFeedItemUi.useMergedThreadgateHiddenReplies({
+    let live = LiveStatusTypes.isActive(
+      PostPresentationUi.useActorStatus(PostModeration.author(post)),
+    )
+    let threadgateHiddenReplies = PostPresentationUi.useMergedThreadgateHiddenReplies({
       threadgateRecord: threadgateRecord,
     })
     let did = switch currentAccount {
@@ -416,9 +380,9 @@ let \"FeedItemInner" = React.memo(
     let additionalPostAlerts = React.useMemo3(() => {
       let isPostHiddenByThreadgate = threadgateHiddenReplies->Set.has(PostView.uri(post))
       let rootPostUri = if (
-        LexiconBindings.isType(PostFeedItemUi.postSchema, PostView.record(post))
+        LexiconBindings.isType(PostPresentationUi.postSchema, PostView.record(post))
       ) {
-        let reply = switch PostFeedItemUi.nullableRecord(post) {
+        let reply = switch PostPresentationUi.nullableRecord(post) {
         | Nullable.Value(record) => record.reply
         | _ => Nullable.undefined
         }
@@ -441,7 +405,7 @@ let \"FeedItemInner" = React.memo(
       }
       controlled && isPostHiddenByThreadgate
         ? [
-            PostFeedItemUi.replyHiddenCause(
+            PostPresentationUi.replyHiddenCause(
               ~\"type"=#"reply-hidden",
               ~source={kind: #user, did},
               ~priority=6,
@@ -450,7 +414,7 @@ let \"FeedItemInner" = React.memo(
         : []
     }, (post, did, threadgateHiddenReplies))
     let replyLineColor = () =>
-      PostFeedItemUi.selectColor(
+      PostPresentationUi.selectColor(
         RescriptUi.themeName(theme),
         {
           light: RescriptUi.contrast100(theme.palette),
@@ -487,7 +451,7 @@ let \"FeedItemInner" = React.memo(
         <NativeView style={Style.Array([RescriptUi.ptSm, RescriptUi.flexShrink])}>
           {switch reason {
           | Nullable.Value(reason) if JsValue.isTruthy(reason) =>
-            React.jsx(PostFeedItemUi.postReason, {reason, moderation, onOpenReposter})
+            React.jsx(PostPresentationUi.postReason, {reason, moderation, onOpenReposter})
           | _ => ReactElements.FalsyChild.make(JsValue.toUnknown(reason))
           }}
         </NativeView>
@@ -499,7 +463,7 @@ let \"FeedItemInner" = React.memo(
     let layout =
       <NativeView style={styles.layout}>
         <NativeView style={styles.layoutAvi}>
-          <PostFeedItemUi.PreviewableUserAvatar
+          <PostPresentationUi.PreviewableUserAvatar
             size=42.0
             profile={PostModeration.author(post)}
             moderation={ProfileModeration.ui(moderation, "avatar")}
@@ -535,7 +499,7 @@ let \"FeedItemInner" = React.memo(
           ])}
         >
           {React.jsx(
-            PostFeedItemUi.postMeta,
+            PostPresentationUi.postMeta,
             {
               author: PostModeration.author(post),
               moderation,
@@ -551,7 +515,10 @@ let \"FeedItemInner" = React.memo(
             },
           )}
           {showReplyTo && showParent
-            ? React.jsx(PostFeedItemUi.repliedTo, {parentAuthor, isParentBlocked, isParentNotFound})
+            ? React.jsx(
+                PostPresentationUi.repliedTo,
+                {parentAuthor, isParentBlocked, isParentNotFound},
+              )
             : if !showReplyTo {
                 ReactElements.falseNode
               } else {
@@ -571,7 +538,7 @@ let \"FeedItemInner" = React.memo(
               feedDescriptor,
             },
           )}
-          <PostFeedItemUi.PostControls
+          <PostPresentationUi.PostControls
             post
             record
             richText
@@ -582,19 +549,25 @@ let \"FeedItemInner" = React.memo(
             onShowLess
           />
           <KnownLikers
-            post={PostFeedItemUi.knownLikersPost(post)}
-            feature={PostFeedItemUi.knownLikersFeature}
+            post={PostPresentationUi.knownLikersPost(post)}
+            feature={PostPresentationUi.knownLikersFeature}
             outerStyle={Style.Array([RescriptUi.pySm])}
           />
         </NativeView>
-        <PostFeedItemUi.DiscoverDebug feedContext />
+        <PostPresentationUi.DiscoverDebug feedContext />
       </NativeView>
     React.jsx(
       ImageGallery.\"GalleryBleed",
       {
         children: React.jsx(
-          \"FeedItemHoverLink",
-          {testID, style: outerStyles, href, onBeforePress, feedContext, reasonRow, layout},
+          PostHoverLink.make,
+          {
+            kind: PostHoverLink.Feed({testID, feedContext}),
+            style: outerStyles,
+            href,
+            onBeforePress,
+            children: [reasonRow, layout],
+          },
         ),
       },
     )

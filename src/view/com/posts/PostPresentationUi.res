@@ -2,7 +2,7 @@ module Style = NativeStyle
 
 type topic = {value: string}
 type replyRef = {uri: string}
-type reply = {root: Nullable.t<replyRef>}
+type reply = {root: Nullable.t<replyRef>, parent: Nullable.t<replyRef>}
 
 type postRecord = {
   text: string,
@@ -96,26 +96,6 @@ type metricData = {
 @module("#/state/queries/profile")
 external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unknown =
   "unstableCacheProfileView"
-
-type feedDataSet = {feedContext: Nullable.t<string>}
-
-module Link = {
-  type props = {
-    testID: string,
-    style: Style.t,
-    href: string,
-    noFeedback: bool,
-    accessible: bool,
-    onBeforePress: unit => unit,
-    dataSet: feedDataSet,
-    onPointerEnter: unit => unit,
-    onPointerLeave: unit => unit,
-    children: array<React.element>,
-    ref: ReactRef.t<NativeView.node>,
-  }
-
-  @module("#/view/com/util/Link") external make: React.component<props> = "Link"
-}
 
 module PreviewableUserAvatar = {
   type props = {
@@ -257,3 +237,90 @@ type repliedProps = {
 
 @module("#/components/Post/PostRepliedTo")
 external repliedTo: React.component<repliedProps> = "PostRepliedTo"
+
+// Standalone post presentation uses the same SDK values but intentionally
+// omits feed-only props (rather than passing extra undefined fields).
+@get external checkedRecord: RescriptAtproto.PostView.t => postRecord = "record"
+@get external presentReply: postRecord => reply = "reply"
+@get external presentRoot: reply => replyRef = "root"
+
+type standaloneAvatarProps = {
+  size: float,
+  profile: ProfileModeration.view,
+  moderation: ProfileModeration.ui,
+  @as("type") kind: [#labeler | #user],
+}
+
+@module("#/view/com/util/UserAvatar")
+external standaloneAvatar: React.component<standaloneAvatarProps> = "PreviewableUserAvatar"
+
+type standaloneMetaProps = {
+  author: ProfileModeration.view,
+  moderation: ProfileModeration.decision,
+  timestamp: string,
+  editedAt: Nullable.t<string>,
+  topic: Nullable.t<string>,
+  postHref: string,
+  postUri: string,
+}
+
+@module("#/view/com/util/PostMeta")
+external standaloneMeta: React.component<standaloneMetaProps> = "PostMeta"
+
+type standaloneHiderProps = {
+  modui: ProfileModeration.ui,
+  style: Style.t,
+  childContainerStyle: Style.t,
+  children: array<React.element>,
+}
+
+@module("#/components/moderation/ContentHider")
+external standaloneHider: React.component<standaloneHiderProps> = "ContentHider"
+
+type standaloneAlertsProps = {
+  post: RescriptAtproto.PostView.t,
+  modui: ProfileModeration.ui,
+  style: Style.t,
+}
+
+@module("#/components/moderation/PostAlerts")
+external standaloneAlerts: React.component<standaloneAlertsProps> = "PostAlerts"
+
+type standaloneRichProps = {
+  enableTags: bool,
+  testID: string,
+  value: SdkRichText.t,
+  numberOfLines: Nullable.t<float>,
+  style: Style.t,
+  authorHandle: string,
+  shouldProxyLinks: bool,
+}
+
+@module("#/components/RichText")
+external standaloneRich: React.component<standaloneRichProps> = "RichText"
+
+type standaloneEmbedProps = {
+  embed: unknown,
+  moderation: ProfileModeration.decision,
+  viewContext: PostEmbed.viewContext,
+  post: RescriptAtproto.PostView.t,
+}
+
+@module("#/components/Post/Embed/PostEmbed")
+external standaloneEmbed: React.component<standaloneEmbedProps> = "Embed"
+
+type standaloneControlsProps = {
+  post: RescriptAtproto.PostView.t,
+  record: postRecord,
+  richText: SdkRichText.t,
+  onPressReply: unit => unit,
+  logContext: [#Post],
+}
+
+@module("#/components/PostControls")
+external standaloneControls: React.component<standaloneControlsProps> = "PostControls"
+
+type replyAuthorProps = {parentAuthor: string}
+
+@module("#/components/Post/PostRepliedTo")
+external replyAuthor: React.component<replyAuthorProps> = "PostRepliedTo"
