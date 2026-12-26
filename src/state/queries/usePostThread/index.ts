@@ -4,30 +4,32 @@ import {useQuery, useQueryClient} from '@tanstack/react-query'
 
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useThreadPreferences} from '#/state/queries/preferences/useThreadPreferences'
-import {
-  LINEAR_VIEW_BELOW,
-  LINEAR_VIEW_BF,
-  TREE_VIEW_BELOW,
-  TREE_VIEW_BELOW_DESKTOP,
-  TREE_VIEW_BF,
-} from '#/state/queries/usePostThread/const'
 import {type PostThreadContextType} from '#/state/queries/usePostThread/context'
 import {
   createCacheMutator,
   getThreadPlaceholder,
 } from '#/state/queries/usePostThread/queryCache'
 import {
+  LINEAR_VIEW_BELOW,
+  LINEAR_VIEW_BF,
+  TREE_VIEW_BELOW,
+  TREE_VIEW_BELOW_DESKTOP,
+  TREE_VIEW_BF,
+} from '#/state/queries/usePostThread/ThreadQueryConstants'
+import {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
+import {getThreadgateRecord} from '#/state/queries/usePostThread/ThreadQueryUtils'
+import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
+import {
   buildThread,
   sortAndAnnotateThreadItems,
 } from '#/state/queries/usePostThread/traversal'
 import {
-  createPostThreadOtherQueryKey,
-  createPostThreadQueryKey,
   type ThreadItem,
   type UsePostThreadQueryResult,
 } from '#/state/queries/usePostThread/types'
-import {getThreadgateRecord} from '#/state/queries/usePostThread/utils'
-import * as views from '#/state/queries/usePostThread/views'
 import {useAppviewClient, useSession} from '#/state/session'
 import {useMergeThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'
 import {useBreakpoints} from '#/alf'
@@ -35,9 +37,18 @@ import {IS_WEB} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
-export * from '#/state/queries/usePostThread/context'
+export type {PostThreadContextType} from '#/state/queries/usePostThread/context'
+export {
+  PostThreadContextProvider,
+  usePostThreadContext,
+} from '#/state/queries/usePostThread/context'
 export {useUpdatePostThreadThreadgateQueryCache} from '#/state/queries/usePostThread/queryCache'
-export * from '#/state/queries/usePostThread/types'
+export {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+  postThreadQueryKeyRoot,
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
+export type * from '#/state/queries/usePostThread/types'
 
 export function usePostThread({anchor}: {anchor?: string}) {
   const qc = useQueryClient()
