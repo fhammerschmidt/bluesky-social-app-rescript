@@ -582,3 +582,6 @@ module Heading3 = {
 @module("#/alf") @scope(("atoms", "rounded_sm")) external roundedSmRadius: float = "borderRadius"
 
 @module("#/alf") @scope("atoms") external mxAuto: Style.t = "mx_auto"
+
+@module("#/alf") @scope("atoms") external pl0: Style.t = "pl_0"
+@module("#/alf") @scope("atoms") external mrXs: Style.t = "mr_xs"
