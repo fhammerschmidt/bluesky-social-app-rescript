@@ -13,7 +13,7 @@ import {
   threadgateAllowUISettingToAllowRecordValue,
   threadgateViewToAllowUISetting,
 } from '#/state/queries/threadgate/util'
-import {useUpdatePostThreadThreadgateQueryCache} from '#/state/queries/usePostThread'
+import {useUpdatePostThreadThreadgateQueryCache} from '#/state/queries/usePostThread/queryCache'
 import {usePdsClient} from '#/state/session'
 import {useThreadgateHiddenReplyUrisAPI} from '#/state/threadgate-hidden-replies'
 import {app, com} from '#/lexicons'

@@ -54,11 +54,6 @@ jest.mock('#/state/queries/post-quotes', () => ({
 jest.mock('#/state/queries/search-posts-v2', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/usePostThread', () => ({
-  usePostThreadContext: jest.requireActual<
-    typeof import('#/state/queries/usePostThread/context')
-  >('#/state/queries/usePostThread/context').usePostThreadContext,
-}))
 
 const finders = [
   findAllPostsInBookmarksQueryData,

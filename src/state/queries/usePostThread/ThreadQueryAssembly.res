@@ -49,23 +49,39 @@ let replyDisabled = row =>
   | _ => Nullable.undefined
   }
 
-let buildThread = input => {
-  let threadItems = inputItems(input)
-  let otherThreadItems = inputOtherItems(input)
-  let serverOtherThreadItems = inputServerOther(input)
-  let isLoading = inputLoading(input)
-  let hasSession = inputSession(input)
-  let otherItemsVisible = inputOtherVisible(input)
-  let hasOtherThreadItems = inputHasOther(input)
-  let showOtherItems = inputShowOther(input)
+type assemblyMode = PlaceholderRows | RegularRows
 
+type rowsInput = {
+  threadItems: array<row>,
+  otherThreadItems: array<row>,
+  serverOtherThreadItems: array<row>,
+  mode: assemblyMode,
+  hasSession: bool,
+  otherItemsVisible: bool,
+  hasOtherThreadItems: bool,
+  showOtherItems: unit => unit,
+}
+
+let buildRows = (
+  {
+    threadItems,
+    otherThreadItems,
+    serverOtherThreadItems,
+    mode,
+    hasSession,
+    otherItemsVisible,
+    hasOtherThreadItems,
+    showOtherItems,
+  }: rowsInput,
+) => {
   // The source is memoized. Spread it without modifying the original.
   let items = []
   for item of Array.asIterable(threadItems) {
     items->Array.push(item)->ignore
   }
 
-  if isLoading {
+  switch mode {
+  | PlaceholderRows =>
     let anchorPost = JsArray.atNullable(items, 0.0)
     let cachedAnchor = if JsValue.isTruthy(anchorPost) {
       switch Nullable.getUnsafe(anchorPost) {
@@ -107,7 +123,7 @@ let buildThread = input => {
       ->ignore
       index := index.contents + 1.0
     }
-  } else {
+  | RegularRows =>
     let index = ref(0.0)
     while index.contents < JsArray.rawLength(items) {
       let item = JsArray.getAtNumber(items, index.contents)
@@ -134,4 +150,27 @@ let buildThread = input => {
     }
   }
   items
+}
+
+let buildThread = input => {
+  let threadItems = inputItems(input)
+  let otherThreadItems = inputOtherItems(input)
+  let serverOtherThreadItems = inputServerOther(input)
+  let isLoading = inputLoading(input)
+  let hasSession = inputSession(input)
+  let otherItemsVisible = inputOtherVisible(input)
+  let hasOtherThreadItems = inputHasOther(input)
+  let showOtherItems = inputShowOther(input)
+
+  let mode = JsValue.isTruthy(isLoading) ? PlaceholderRows : RegularRows
+  buildRows({
+    threadItems,
+    otherThreadItems,
+    serverOtherThreadItems,
+    mode,
+    hasSession,
+    otherItemsVisible,
+    hasOtherThreadItems,
+    showOtherItems,
+  })
 }

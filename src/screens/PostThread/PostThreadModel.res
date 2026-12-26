@@ -1,12 +1,12 @@
 type context = Context.t
 
 type state = {
-  view: HeaderDropdown.view,
-  sort: HeaderDropdown.sort,
-  otherItemsVisible: bool,
   isFetching: bool,
   isPlaceholderData: bool,
   error: Nullable.t<JsPromise.reason>,
+  sort: HeaderDropdown.sort,
+  view: HeaderDropdown.view,
+  otherItemsVisible: bool,
 }
 
 type threadgate = {record: Nullable.t<PostPresentationUi.threadgateRecord>}
@@ -21,8 +21,6 @@ type actions = {
 
 type thread = {context: context, state: state, data: data, actions: actions}
 type row = {item: ThreadPaging.item, index: float}
-type options = {anchor: string}
-@module("#/state/queries/usePostThread") external usePostThread: options => thread = "usePostThread"
 
 @send
 external insertRepliesResult: (

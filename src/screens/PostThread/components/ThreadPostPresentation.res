@@ -19,7 +19,7 @@ type ui = {
 
 type item = {value: value, moderation: ProfileModeration.decision, ui: ui}
 type overrides = {moderation?: bool, topBorder?: bool}
-type postedThreadItem
+type postedThreadItem = ThreadQueryModel.apiItem
 type successData = {replyToUri?: string, posts: array<postedThreadItem>}
 type onPostSuccess = option<successData> => unit
 

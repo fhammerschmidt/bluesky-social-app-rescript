@@ -661,3 +661,23 @@ external variableMutateRawObserved: variableMutationResult<
 type queryContext<'meta>
 @get external queryMeta: queryContext<'meta> => Nullable.t<'meta> = "meta"
 @set external setQueryMeta: (queryContext<'meta>, 'meta) => unit = "meta"
+
+type contextualQueryOptions<'key, 'result, 'meta> = {
+  enabled: bool,
+  queryKey: 'key,
+  queryFn: queryContext<'meta> => promise<'result>,
+  placeholderData: unit => option<'result>,
+  select: 'result => 'result,
+}
+
+@module("@tanstack/react-query")
+external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => fullQueryResult<
+  'result,
+> = "useQuery"
+
+@get external fullFetchingObserved: fullQueryResult<'result> => bool = "isFetching"
+@get external fullErrorFlagObserved: fullQueryResult<'result> => bool = "isError"
+
+@get
+external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =
+  "error"

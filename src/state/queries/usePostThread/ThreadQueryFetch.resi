@@ -18,5 +18,6 @@ let fetch: (
 ) => promise<result>
 
 let placeholderData: (ReactQuery.client, Nullable.t<string>) => option<result>
+let makeSelect: unit => result => result
 let select: result => result
 let fetchOther: (RescriptAtproto.Client.t, Nullable.t<string>) => promise<otherResponse>

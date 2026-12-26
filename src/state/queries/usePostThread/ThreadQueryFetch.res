@@ -75,16 +75,19 @@ let withKnownLikers = (viewer, likers) =>
 @get
 external resultThreadgate: result => Nullable.t<PostPresentationUi.threadgateView> = "threadgate"
 
-let select = data => {
-  let record = ThreadQueryUtils.getThreadgateRecord(resultThreadgate(data))
-  if JsValue.isTruthy(resultThreadgate(data)) && JsValue.isTruthy(record) {
-    PostPresentationUi.setThreadgateRecord(
-      Nullable.getUnsafe(resultThreadgate(data)),
-      Nullable.getUnsafe(record),
-    )
+let makeSelect = () =>
+  data => {
+    let record = ThreadQueryUtils.getThreadgateRecord(resultThreadgate(data))
+    if JsValue.isTruthy(resultThreadgate(data)) && JsValue.isTruthy(record) {
+      PostPresentationUi.setThreadgateRecord(
+        Nullable.getUnsafe(resultThreadgate(data)),
+        Nullable.getUnsafe(record),
+      )
+    }
+    data
   }
-  data
-}
+
+let select = makeSelect()
 
 let fetch = async (
   qc,
