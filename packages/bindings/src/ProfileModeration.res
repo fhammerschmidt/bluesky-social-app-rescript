@@ -130,3 +130,7 @@ type verification = {
 }
 
 @get external verification: view => Nullable.t<verification> = "verification"
+
+type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
+@get external rawAssociated: view => Nullable.t<associated> = "associated"
+@get external associatedChat: associated => Nullable.t<chatPreferences> = "chat"

@@ -9,7 +9,7 @@ import {
   openNotificationChannelSettings,
 } from '#/lib/notifications/channels'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
-import {useUpdateActorDeclaration} from '#/state/queries/messages/actor-declaration'
+import {useUpdateActorDeclaration} from '#/state/queries/messages/actorDeclaration'
 import {
   type NotificationSettingsPreference,
   useChatNotificationSettingsQuery,

@@ -14,7 +14,7 @@ import {
   hasSnoozedBirthdateUpdateForDid,
   snoozeBirthdateUpdateAllowedForDid,
 } from '#/state/birthdate'
-import {fetchActorDeclarationRecord} from '#/state/queries/messages/actor-declaration'
+import {fetchActorDeclarationRecord} from '#/state/queries/messages/actorDeclaration'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {getPublicAppviewClient} from '#/state/session/clients'
 import {DEVICE_SIGNALS_SUPPORTED} from '#/ageAssurance/const'

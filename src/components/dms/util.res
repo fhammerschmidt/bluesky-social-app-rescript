@@ -8,17 +8,15 @@ type widthOptions = {web: string, @as("default") default_: string}
 @module("#/alf") external platform: widthOptions => string = "platform"
 let \"MESSAGE_BUBBLE_MAX_WIDTH" = platform({web: "80%", default_: "85%"})
 
-type chatPrefs = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
-type associated = {chat: Nullable.t<chatPrefs>}
+type chatPrefs = ProfileModeration.chatPreferences
 type viewer = {followedBy: Nullable.t<string>, blockingByList: Nullable.t<unknown>}
-@get external associated: Profile.view => Nullable.t<associated> = "associated"
 @get external viewer: Profile.view => Nullable.t<viewer> = "viewer"
 
 let chatPrefs = profile =>
   profile
-  ->associated
+  ->ProfileModeration.rawAssociated
   ->Nullable.toOption
-  ->Option.flatMap(associated => associated.chat->Nullable.toOption)
+  ->Option.flatMap(associated => ProfileModeration.associatedChat(associated)->Nullable.toOption)
 
 let followedBy = profile =>
   profile
@@ -65,7 +63,7 @@ let canBeAddedToGroup = profile =>
   }
 
 /** Unset group preferences inherit the general chat preference, then following. */
-let resolveAllowGroupInvites = chat =>
+let resolveAllowGroupInvites = (chat: Nullable.t<chatPrefs>) =>
   switch chat {
   | Nullable.Value(chat) =>
     switch chat.allowGroupInvites {

@@ -56,10 +56,7 @@ type startAction = {@as("type") kind: [#start]}
 @module("#/state/shell")
 external useOnboardingDispatch: unit => startAction => unit = "useOnboardingDispatch"
 
-type chatDelete = {mutate: unit => unit}
-
-@module("#/state/queries/messages/actor-declaration")
-external useDeleteActorDeclaration: unit => chatDelete = "useDeleteActorDeclaration"
+let useDeleteActorDeclaration = ActorDeclaration.useDeleteActorDeclaration
 
 type ota = {
   tryApplyUpdate: string => promise<unknown>,
