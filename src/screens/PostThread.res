@@ -262,7 +262,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
   let defaultListFooterHeight = hasParents
     ? Nullable.make(windowHeight - 200.0)
     : Nullable.undefined
-  <PostThreadModel.ContextProvider context=thread.context>
+  <Context context={Nullable.make(thread.context)}>
     <LayoutHeaderUi.Outer headerRef>
       <LayoutHeaderUi.BackButton />
       <LayoutHeaderUi.Content>
@@ -337,7 +337,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
     {!gtMobile && canReply && hasSession
       ? <MobileComposePrompt onPressReply=onReplyToAnchor />
       : ReactElements.falseNode}
-  </PostThreadModel.ContextProvider>
+  </Context>
 })
 
 let make = \"PostThread"

@@ -4,8 +4,8 @@ type params = {view: [#tree | #linear], below: float}
 
 type options = {
   queryClient: ReactQuery.client,
-  postThreadQueryKey: ReactQuery.queryKey,
-  postThreadOtherQueryKey: ReactQuery.queryKey,
+  postThreadQueryKey: ThreadQueryKeys.key,
+  postThreadOtherQueryKey: ThreadQueryKeys.otherKey,
   params: params,
 }
 
@@ -17,8 +17,8 @@ type mutator = {
 type cacheData = {thread: array<apiItem>}
 
 @get external queryClient: options => ReactQuery.client = "queryClient"
-@get external threadKey: options => ReactQuery.queryKey = "postThreadQueryKey"
-@get external otherKey: options => ReactQuery.queryKey = "postThreadOtherQueryKey"
+@get external threadKey: options => ThreadQueryKeys.key = "postThreadQueryKey"
+@get external otherKey: options => ThreadQueryKeys.otherKey = "postThreadOtherQueryKey"
 @get external queryParams: options => params = "params"
 @get external view: params => [#tree | #linear] = "view"
 @get external below: params => float = "below"

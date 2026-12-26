@@ -6,24 +6,12 @@ export type ApiThreadItem =
   | app.bsky.unspecced.getPostThreadV2.ThreadItem
   | app.bsky.unspecced.getPostThreadOtherV2.ThreadItem
 
-export const postThreadQueryKeyRoot = 'post-thread-v2' as const
-
-export const createPostThreadQueryKey = (props: PostThreadParams) =>
-  [postThreadQueryKeyRoot, props] as const
-
-export const createPostThreadOtherQueryKey = (
-  props: Omit<app.bsky.unspecced.getPostThreadOtherV2.$Params, 'anchor'> & {
-    anchor?: string
-  },
-) => [postThreadQueryKeyRoot, 'other', props] as const
-
-export type PostThreadParams = Pick<
-  app.bsky.unspecced.getPostThreadV2.$Params,
-  'sort'
-> & {
-  anchor?: string
-  view: 'tree' | 'linear'
-}
+export {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+  type PostThreadParams,
+  postThreadQueryKeyRoot,
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
 
 export type UsePostThreadQueryResult = {
   hasOtherReplies: boolean

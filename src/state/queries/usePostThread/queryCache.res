@@ -1,10 +1,6 @@
 open ThreadQueryModel
 
 type threadgate = PostPresentationUi.threadgateView
-type context = {postThreadQueryKey: ReactQuery.queryKey}
-
-@module("#/state/queries/usePostThread/context")
-external usePostThreadContext: unit => Nullable.t<context> = "usePostThreadContext"
 
 @module("#/env") external isWeb: bool = "IS_WEB"
 
@@ -67,7 +63,7 @@ let updateThreadgateRows = (thread, threadgate) => {
 
 let useUpdatePostThreadThreadgateQueryCache = () => {
   let qc = ReactQuery.useQueryClient()
-  let context = usePostThreadContext()
+  let context = Context.usePostThreadContext()
   React.useCallback2(threadgate => {
     if JsValue.isTruthy(context) {
       qc

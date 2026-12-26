@@ -19,7 +19,7 @@ import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
 import {
   createPostThreadOtherQueryKey,
   createPostThreadQueryKey,
-} from '#/state/queries/usePostThread/types'
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
 import {type app} from '#/lexicons'
 import {
   createCacheMutator,
