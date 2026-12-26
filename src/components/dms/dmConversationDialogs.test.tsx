@@ -170,7 +170,7 @@ jest.mock('#/state/queries/messages/leave-conversation', () => ({
     return {mutate: mockLeave}
   },
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (x: unknown) => x,
 }))
 jest.mock('#/state/queries/profile', () => ({

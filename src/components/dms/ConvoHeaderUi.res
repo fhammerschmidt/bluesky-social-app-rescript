@@ -8,7 +8,7 @@ external useSplitView: unit => splitView = "useIsWithinSplitView"
 @module("#/state/preferences/moderation-opts")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 @module("#/lib/routes/links") external makeProfileLink: Profile.view => string = "makeProfileLink"
