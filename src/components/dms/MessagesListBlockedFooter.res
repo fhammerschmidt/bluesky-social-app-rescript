@@ -12,7 +12,7 @@ type blocks = {
 
 type shadow
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => shadow = "useProfileShadow"
 
 @module("#/state/queries/profile")

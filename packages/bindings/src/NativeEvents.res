@@ -39,3 +39,21 @@ type gestureResponderEvent
 // Native and web host events exposing the same propagation API.
 type propagationEvent
 @send external stopPropagation: propagationEvent => unit = "stopPropagation"
+
+// Native text layout and link press callbacks carry the actual RN event.
+type textLayoutLine = {
+  x: float,
+  y: float,
+  width: float,
+  height: float,
+  ascender: float,
+  capHeight: float,
+  descender: float,
+  text: string,
+  xHeight: float,
+}
+
+type textLayoutEvent = {nativeEvent: {"lines": array<textLayoutLine>}}
+@unboxed type linkPressResult = | @as(undefined) Void | @as(false) False
+type linkPress = gestureResponderEvent => linkPressResult
+@send external stopGesturePropagation: gestureResponderEvent => unit = "stopPropagation"
