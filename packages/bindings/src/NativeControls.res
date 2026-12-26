@@ -187,3 +187,9 @@ module TouchableWithoutFeedback = {
 
   @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
 }
+
+module AssetImage = {
+  type source
+  type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Image"
+}

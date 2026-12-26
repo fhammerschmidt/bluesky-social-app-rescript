@@ -19,10 +19,7 @@ external postSubject: (
   ~chatEmbed: string,
 ) => subject = ""
 
-type appearance
-
-@module("#/components/ShareDialog/SharePlatformIcon")
-external instagramAppearance: appearance = "INSTAGRAM_APPEARANCE"
+type appearance = SharePlatformIcon.appearance
 
 type appTile = {
   id: string,

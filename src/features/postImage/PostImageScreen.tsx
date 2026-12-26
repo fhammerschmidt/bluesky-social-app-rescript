@@ -29,7 +29,7 @@ import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components
 import {Moon_Stroke2_Corner0_Rounded as MoonIcon} from '#/components/icons/SvgIconMoon'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import {InstagramGlyph} from '#/components/ShareDialog/icons'
+import {InstagramGlyph} from '#/components/ShareDialog/SharePlatformGlyphs'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

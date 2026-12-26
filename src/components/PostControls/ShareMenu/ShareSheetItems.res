@@ -112,7 +112,7 @@ let \"ShareSheetItems" = React.component((props: props) => {
             }),
           ),
           accessibilityLabel: translate(Lingui.msgTag`Share to Instagram Story`),
-          appearance: ShareSheetUi.instagramAppearance,
+          appearance: SharePlatformIcon.\"INSTAGRAM_APPEARANCE",
           before: "facebook",
           onPress: () => openPostImage(#story),
         },
