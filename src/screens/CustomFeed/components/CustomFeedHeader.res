@@ -459,7 +459,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
       </BadgeUi.DialogScrollableInner>
     </BadgeUi.DialogOuter>
     {AccountSecurityUi.isNative
-      ? <CustomFeedHeaderUi.ShareSheet
+      ? <ShareSheet
           control=shareSheetControl
           subject={{
             kind: #feed,
