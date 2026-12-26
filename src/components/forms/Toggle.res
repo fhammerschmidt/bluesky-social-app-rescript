@@ -1,0 +1,16 @@
+let \"Panel" = Panel.\"Panel"
+let \"PanelGroup" = Panel.\"PanelGroup"
+let \"PanelIcon" = Panel.\"PanelIcon"
+let \"PanelText" = Panel.\"PanelText"
+let \"Group" = ToggleGroup.\"Group"
+let \"Item" = ToggleItem.\"Item"
+let useItemContext = ToggleItem.useItemContext
+let \"LabelText" = ToggleChoice.\"LabelText"
+let createSharedToggleStyles = ToggleChoice.createSharedToggleStyles
+let \"Checkbox" = ToggleChoice.\"Checkbox"
+let \"BaseRadio" = ToggleChoice.\"BaseRadio"
+let \"Radio" = ToggleChoice.\"Radio"
+let \"RadioWithLabel" = ToggleChoice.\"RadioWithLabel"
+let \"Switch" = ToggleSwitch.\"Switch"
+@module("#/env") external isNative: bool = "IS_NATIVE"
+let \"Platform" = isNative ? \"Switch" : \"Checkbox"
