@@ -5,9 +5,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
-import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {useMyListsQuery} from '#/state/queries/myListsQueries'
 import {
   usePostgateQuery,
   useWritePostgateMutation,
@@ -27,39 +25,20 @@ import {
   usePostThreadContext,
 } from '#/state/queries/usePostThread/context'
 import {useSession} from '#/state/session'
-import {atoms as a, useTheme, web} from '#/alf'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
+import {atoms as a, web} from '#/alf'
 import * as Dialog from '#/components/Dialog'
-import * as Toggle from '#/components/forms/Toggle'
-import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/SvgIconCircleInfo'
-import {CloseQuote_Stroke2_Corner1_Rounded as QuoteIcon} from '#/components/icons/SvgIconQuote'
 import {Loader} from '#/components/Loader'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {type app} from '#/lexicons'
-import {useFormState} from './PostInteractionFormState'
-import {make as PostInteractionListChoices} from './PostInteractionListChoices'
+import {
+  make as PostInteractionSettingsForm,
+  type PostInteractionSettingsFormProps,
+} from './PostInteractionForm'
 
-export type PostInteractionSettingsFormProps = {
-  canSave?: boolean
-  onSave: () => void
-  isSaving?: boolean
-
-  isDirty?: boolean
-  persist?: boolean
-  onChangePersist?: (v: boolean) => void
-
-  postgate: app.bsky.feed.postgate.Main
-  onChangePostgate: (v: app.bsky.feed.postgate.Main) => void
-
-  threadgateAllowUISettings: ThreadgateAllowUISetting[]
-  onChangeThreadgateAllowUISettings: (v: ThreadgateAllowUISetting[]) => void
-
-  replySettingsDisabled?: boolean
-  /** Votes on a poll follow the reply settings, so the labels mention voting. */
-  hasPoll?: boolean
-}
+export type {PostInteractionSettingsFormProps} from './PostInteractionForm'
+export {make as PostInteractionSettingsForm} from './PostInteractionForm'
 
 /**
  * Threadgate settings dialog. Used in the composer.
@@ -283,254 +262,6 @@ export function PostInteractionSettingsDialogControlledInner(
       )}
       <Dialog.Close />
     </Dialog.ScrollableInner>
-  )
-}
-
-export function PostInteractionSettingsForm({
-  canSave = true,
-  onSave,
-  isSaving,
-  postgate,
-  onChangePostgate,
-  threadgateAllowUISettings,
-  onChangeThreadgateAllowUISettings,
-  replySettingsDisabled,
-  hasPoll = false,
-  isDirty,
-  persist,
-  onChangePersist,
-}: PostInteractionSettingsFormProps) {
-  const t = useTheme()
-  const {_} = useLingui()
-  const haptics = useHaptics()
-  const [showLists, setShowLists] = useState(false)
-  const {
-    data: lists,
-    isPending: isListsPending,
-    isError: isListsError,
-  } = useMyListsQuery('curate')
-  const {
-    quotesEnabled,
-    onChangeQuotesEnabled,
-    noOneCanReply,
-    everyoneCanReply,
-    numberOfListsSelected,
-    toggleGroupValues,
-    toggleGroupOnChange,
-  } = useFormState(
-    postgate,
-    onChangePostgate,
-    threadgateAllowUISettings,
-    onChangeThreadgateAllowUISettings,
-  )
-
-  return (
-    <View style={[a.flex_1, a.gap_lg]}>
-      <View style={[a.gap_lg]}>
-        {replySettingsDisabled && (
-          <View
-            style={[
-              a.px_md,
-              a.py_sm,
-              a.rounded_sm,
-              a.flex_row,
-              a.align_center,
-              a.gap_sm,
-              t.atoms.bg_contrast_25,
-            ]}>
-            <CircleInfo fill={t.atoms.text_contrast_low.color} />
-            <Text
-              style={[a.flex_1, a.leading_snug, t.atoms.text_contrast_medium]}>
-              <Trans>
-                Reply settings are chosen by the author of the thread
-              </Trans>
-            </Text>
-          </View>
-        )}
-
-        <View style={[a.gap_sm, {opacity: replySettingsDisabled ? 0.3 : 1}]}>
-          <Text style={[a.text_md, a.font_medium]}>
-            {hasPoll ? (
-              <Trans>Who can reply and vote</Trans>
-            ) : (
-              <Trans>Who can reply</Trans>
-            )}
-          </Text>
-
-          <Toggle.Group
-            label={
-              hasPoll
-                ? _(msg`Set who can reply to and vote on your post`)
-                : _(msg`Set who can reply to your post`)
-            }
-            type="radio"
-            maxSelections={1}
-            disabled={replySettingsDisabled}
-            values={
-              everyoneCanReply ? ['everyone'] : noOneCanReply ? ['nobody'] : []
-            }
-            onChange={val => {
-              if (val.includes('everyone')) {
-                onChangeThreadgateAllowUISettings([{type: 'everybody'}])
-              } else if (val.includes('nobody')) {
-                onChangeThreadgateAllowUISettings([{type: 'nobody'}])
-              } else {
-                onChangeThreadgateAllowUISettings([{type: 'mention'}])
-              }
-            }}>
-            <View style={[a.flex_row, a.gap_sm]}>
-              <Toggle.Item
-                name="everyone"
-                type="checkbox"
-                label={_(msg`Allow anyone to reply`)}
-                style={[a.flex_1]}>
-                {({selected}) => (
-                  <Toggle.Panel active={selected}>
-                    <Toggle.Radio />
-                    <Toggle.PanelText>
-                      <Trans>Anyone</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                )}
-              </Toggle.Item>
-              <Toggle.Item
-                name="nobody"
-                type="checkbox"
-                label={_(msg`Disable replies entirely`)}
-                style={[a.flex_1]}>
-                {({selected}) => (
-                  <Toggle.Panel active={selected}>
-                    <Toggle.Radio />
-                    <Toggle.PanelText>
-                      <Trans>Nobody</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                )}
-              </Toggle.Item>
-            </View>
-          </Toggle.Group>
-
-          <Toggle.Group
-            label={_(
-              msg`Set precisely which groups of people can reply to your post`,
-            )}
-            values={toggleGroupValues}
-            onChange={toggleGroupOnChange}
-            disabled={replySettingsDisabled}>
-            <Toggle.PanelGroup>
-              <Toggle.Item
-                name="followers"
-                type="checkbox"
-                label={_(msg`Allow your followers to reply`)}
-                hitSlop={0}>
-                {({selected}) => (
-                  <Toggle.Panel active={selected} adjacent="trailing">
-                    <Toggle.Checkbox />
-                    <Toggle.PanelText>
-                      <Trans>Your followers</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                )}
-              </Toggle.Item>
-              <Toggle.Item
-                name="following"
-                type="checkbox"
-                label={_(msg`Allow people you follow to reply`)}
-                hitSlop={0}>
-                {({selected}) => (
-                  <Toggle.Panel active={selected} adjacent="both">
-                    <Toggle.Checkbox />
-                    <Toggle.PanelText>
-                      <Trans>People you follow</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                )}
-              </Toggle.Item>
-              <Toggle.Item
-                name="mention"
-                type="checkbox"
-                label={_(msg`Allow people you mention to reply`)}
-                hitSlop={0}>
-                {({selected}) => (
-                  <Toggle.Panel active={selected} adjacent="both">
-                    <Toggle.Checkbox />
-                    <Toggle.PanelText>
-                      <Trans>People you mention</Trans>
-                    </Toggle.PanelText>
-                  </Toggle.Panel>
-                )}
-              </Toggle.Item>
-
-              <PostInteractionListChoices
-                showLists={showLists}
-                numberOfListsSelected={numberOfListsSelected}
-                lists={lists}
-                isListsPending={isListsPending}
-                isListsError={isListsError}
-                translate={_}
-                haptics={haptics}
-                setShowLists={setShowLists}
-              />
-            </Toggle.PanelGroup>
-          </Toggle.Group>
-        </View>
-      </View>
-
-      <Toggle.Item
-        name="quoteposts"
-        type="checkbox"
-        label={
-          quotesEnabled
-            ? _(msg`Disable quote posts of this post`)
-            : _(msg`Enable quote posts of this post`)
-        }
-        value={quotesEnabled}
-        onChange={onChangeQuotesEnabled}>
-        {({selected}) => (
-          <Toggle.Panel active={selected}>
-            <Toggle.PanelText icon={QuoteIcon}>
-              <Trans>Allow quote posts</Trans>
-            </Toggle.PanelText>
-            <Toggle.Switch />
-          </Toggle.Panel>
-        )}
-      </Toggle.Item>
-
-      {typeof persist !== 'undefined' && (
-        <View style={[{minHeight: 24}, a.justify_center]}>
-          {isDirty ? (
-            <Toggle.Item
-              name="persist"
-              type="checkbox"
-              label={_(msg`Save these options for next time`)}
-              value={persist}
-              onChange={() => onChangePersist?.(!persist)}>
-              <Toggle.Checkbox />
-              <Toggle.LabelText
-                style={[a.text_md, a.font_normal, t.atoms.text]}>
-                <Trans>Save these options for next time</Trans>
-              </Toggle.LabelText>
-            </Toggle.Item>
-          ) : (
-            <Text style={[a.text_md, t.atoms.text_contrast_medium]}>
-              <Trans>These are your default settings</Trans>
-            </Text>
-          )}
-        </View>
-      )}
-
-      <Button
-        disabled={!canSave || isSaving}
-        label={_(msg`Save`)}
-        onPress={onSave}
-        color="primary"
-        size="large">
-        <ButtonText>
-          <Trans>Save</Trans>
-        </ButtonText>
-        {isSaving && <ButtonIcon icon={Loader} />}
-      </Button>
-    </View>
   )
 }
 

@@ -172,3 +172,5 @@ let \"Switch" = React.component(@directive("'use memo'") (_: empty) => {
     (outerStyle, indicatorView),
   )
 })
+
+let make = \"Switch"
