@@ -25,9 +25,10 @@ module Modal = {
 module TouchableOpacity = {
   type props = {
     testID?: string,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
+    accessible?: bool,
+    accessibilityRole?: [#button],
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     hitSlop?: NativeEvents.hitSlop,
     onPress: unit => unit,
     style: NativeStyle.t,

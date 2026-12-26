@@ -242,3 +242,5 @@ module DictUpdate = {
 }
 
 @module("react") external useLazyFloatState: (unit => float) => (float, float => unit) = "useState"
+
+@module("react") external useEmptyFloatState: unit => (option<float>, float => unit) = "useState"

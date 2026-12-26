@@ -5,12 +5,10 @@ import {
   Keyboard,
   ScrollView,
   StyleSheet,
-  TouchableOpacity,
   View,
 } from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
-import {Image} from 'expo-image'
 import {BottomSheetPortalProvider} from '@bsky.app/bottom-sheet'
 import {RichText} from '@bsky/sdk/richtext'
 import {Trans, useLingui} from '@lingui/react/macro'
@@ -25,7 +23,6 @@ import {useComposerControls} from '#/state/shell/composer'
 import {CharProgress} from '#/view/com/composer/char-progress/CharProgress'
 import {type CancelRef} from '#/view/com/composer/Composer'
 import {LabelsBtn} from '#/view/com/composer/labels/LabelsBtn'
-import {ImageAltTextDialog} from '#/view/com/composer/photos/ImageAltTextDialog'
 import {OpenCameraBtn} from '#/view/com/composer/photos/OpenCameraBtn'
 import {SelectGifBtn} from '#/view/com/composer/photos/SelectGifBtn'
 import {PostLanguageSelect} from '#/view/com/composer/select-language/PostLanguageSelect'
@@ -33,12 +30,8 @@ import {SelectMediaButton} from '#/view/com/composer/SelectMediaButton'
 import {TextInput} from '#/view/com/composer/text-input/TextInput'
 import {type TextInputRef} from '#/view/com/composer/text-input/TextInput.types'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, tokens, useTheme} from '#/alf'
+import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
-import * as Dialog from '#/components/Dialog'
-import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/SvgIconCheck'
-import {PlusLarge_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/SvgIconPlus'
-import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import {Embed} from '#/components/Post/Embed/PostEmbed'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
@@ -48,9 +41,9 @@ import {IS_ANDROID, IS_IOS, IS_IPAD, IS_LIQUID_GLASS, IS_NATIVE} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {EditInteractionSettingsBtn} from './EditInteractionSettingsBtn'
+import {EditPostImages, getQuoteEmbed, hasImagesEmbed} from './EditPostImages'
 import {
   canAddSelfLabels,
-  type EditableImage,
   formatTimeRemaining,
   getEditableImages,
   getEditableText,
@@ -63,8 +56,6 @@ import {
   PostChangedError,
   useEditPostMutation,
 } from './useEditPostMutation'
-
-const IMAGE_GAP = 8
 
 export function EditPostComposer({
   post,
@@ -375,7 +366,7 @@ function Inner({
               </View>
 
               {hasImages && (
-                <EditableImages
+                <EditPostImages
                   images={initialImages}
                   alts={alts}
                   onChangeAlt={(index, alt) =>
@@ -483,128 +474,6 @@ function useTimeRemaining(post: app.bsky.feed.defs.PostView) {
   return remaining
 }
 
-function hasImagesEmbed(embed: app.bsky.feed.defs.PostView['embed']) {
-  const media = bsky.isType(app.bsky.embed.recordWithMedia.view, embed)
-    ? embed.media
-    : embed
-  return (
-    bsky.isType(app.bsky.embed.images.view, media) ||
-    bsky.isType(app.bsky.embed.gallery.view, media)
-  )
-}
-
-function getQuoteEmbed(
-  embed: app.bsky.feed.defs.PostView['embed'],
-): app.bsky.feed.defs.PostView['embed'] {
-  if (!bsky.isType(app.bsky.embed.recordWithMedia.view, embed)) return
-  return {...embed.record, $type: 'app.bsky.embed.record#view'}
-}
-
-function EditableImages({
-  images,
-  alts,
-  onChangeAlt,
-}: {
-  images: EditableImage[]
-  alts: string[]
-  onChangeAlt: (index: number, alt: string) => void
-}) {
-  const [width, setWidth] = useState<number>()
-  const columns = Math.min(images.length, 4)
-  const side =
-    width === undefined
-      ? 0
-      : images.length === 1
-        ? 250
-        : (width - IMAGE_GAP * (columns - 1)) / columns
-
-  return (
-    <View
-      testID="editPostImages"
-      onLayout={evt => setWidth(evt.nativeEvent.layout.width)}
-      style={[a.flex_row, a.flex_wrap, a.mt_lg, {gap: IMAGE_GAP}]}>
-      {width !== undefined &&
-        images.map((image, i) => (
-          <EditableImageItem
-            key={i}
-            image={image}
-            alt={alts[i] ?? ''}
-            side={side}
-            onChangeAlt={alt => onChangeAlt(i, alt)}
-          />
-        ))}
-    </View>
-  )
-}
-
-function EditableImageItem({
-  image,
-  alt,
-  side,
-  onChangeAlt,
-}: {
-  image: EditableImage
-  alt: string
-  side: number
-  onChangeAlt: (alt: string) => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const control = Dialog.useDialogControl()
-
-  const onPress = () => {
-    Keyboard.dismiss()
-    control.open()
-  }
-
-  return (
-    <View style={{width: side, height: side}}>
-      <TouchableOpacity
-        testID="editPostAltTextButton"
-        accessibilityRole="button"
-        accessibilityLabel={alt ? l`Edit alt text` : l`Add alt text`}
-        accessibilityHint=""
-        onPress={onPress}
-        style={styles.altTextControl}>
-        {alt ? (
-          <CheckIcon width={10} style={{color: t.palette.white}} />
-        ) : (
-          <PlusIcon width={10} style={{color: t.palette.white}} />
-        )}
-        <Text style={styles.altTextControlLabel} accessible={false}>
-          <Trans>ALT</Trans>
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        accessible={false}
-        onPress={onPress}
-        style={[a.absolute, a.inset_0]}>
-        <Image
-          style={[styles.image, {width: side, height: side}]}
-          source={{uri: image.thumb}}
-          accessibilityIgnoresInvertColors
-          contentFit="cover"
-        />
-        <MediaInsetBorder />
-      </TouchableOpacity>
-      <ImageAltTextDialog
-        control={control}
-        image={{
-          alt,
-          source: {
-            id: image.thumb,
-            path: image.thumb,
-            width: image.width,
-            height: image.height,
-            mime: 'image/jpeg',
-          },
-        }}
-        onChange={next => onChangeAlt(next.alt)}
-      />
-    </View>
-  )
-}
-
 function useKeyboardVerticalOffset() {
   const insets = useSafeAreaInsets()
   let offset = insets.bottom * -1
@@ -626,27 +495,5 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: 20,
     paddingVertical: 6,
-  },
-  image: {
-    borderRadius: tokens.borderRadius.md,
-  },
-  altTextControl: {
-    position: 'absolute',
-    zIndex: 2,
-    left: 4,
-    top: 4,
-    borderRadius: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  altTextControlLabel: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 1,
   },
 })
