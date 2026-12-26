@@ -59,3 +59,5 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 @get external importContactsSettingsDisable: features => string = "ImportContactsSettingsDisable"
 
 @get external postGalleryEmbedEnable: features => string = "PostGalleryEmbedEnable"
+
+@get external debugFeedContext: features => string = "DebugFeedContext"

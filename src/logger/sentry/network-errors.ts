@@ -1,7 +1,7 @@
 import {XrpcResponseError} from '@atproto/lex'
 import {type ErrorEvent} from '@sentry/react-native'
 
-import {isNetworkError, safeStringify} from '#/lib/network-error'
+import {isNetworkError, safeStringify} from '#/lib/networkError'
 
 /**
  * Upstream-unavailable statuses. Matched on the status, not the lexicon
