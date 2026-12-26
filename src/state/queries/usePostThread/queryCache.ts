@@ -7,7 +7,7 @@ import {type ValidFeedPostNumbering} from '#/lib/api/feed-manip'
 import {
   dangerousGetPostShadow,
   updatePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {findAllPostsInQueryData as findAllPostsInBookmarksQueryData} from '#/state/queries/bookmarks/useBookmarksQuery'
 import {
   findAllPostsInQueryData as findAllPostsInExploreFeedPreviewsQueryData,

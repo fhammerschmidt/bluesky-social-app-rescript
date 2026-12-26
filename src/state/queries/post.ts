@@ -10,7 +10,7 @@ import {
 } from '@tanstack/react-query'
 
 import {useToggleMutationQueue} from '#/lib/hooks/useToggleMutationQueue'
-import {updatePostShadow} from '#/state/cache/post-shadow'
+import {updatePostShadow} from '#/state/cache/postShadow'
 import {type Shadow} from '#/state/cache/types'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import * as userActionHistory from '#/state/userActionHistory'

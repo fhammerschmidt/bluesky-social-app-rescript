@@ -15,7 +15,7 @@ import {
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {type ParentPost} from '#/state/queries/notifications/grouped/types'
 import {useSession} from '#/state/session'

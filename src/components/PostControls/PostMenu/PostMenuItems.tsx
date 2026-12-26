@@ -26,7 +26,7 @@ import {toShareUrl} from '#/lib/strings/urlHelpers'
 import {useTranslate} from '#/lib/translation'
 import {getPostLanguageTags} from '#/locale/helpers'
 import {logger} from '#/logger'
-import {type Shadow} from '#/state/cache/post-shadow'
+import {type Shadow} from '#/state/cache/postShadow'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {
   useHiddenPosts,

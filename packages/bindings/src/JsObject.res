@@ -66,3 +66,8 @@ external construct: (constructor<'input, 'result>, array<'input>) => 'result = "
 
 @set_index external setNumeric: (dict<'a>, int, 'a) => unit = ""
 @get_index external getNullableNumeric: (dict<Null.t<'a>>, int) => Nullable.t<'a> = ""
+
+// Native Object.assign, including target receiver/property semantics. Keep
+// the source arguments separate for callers whose existing JS uses assign.
+@val @scope("Object") external assignTwo: ('target, 'first, 'second) => 'target = "assign"
+@val @scope("Object") external assignThree: ('target, 'first, 'second, 'third) => 'target = "assign"

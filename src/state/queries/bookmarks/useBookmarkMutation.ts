@@ -3,7 +3,7 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {updatePostShadow} from '#/state/cache/post-shadow'
+import {updatePostShadow} from '#/state/cache/postShadow'
 import {
   optimisticallyDeleteBookmark,
   optimisticallySaveBookmark,

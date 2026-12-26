@@ -14,7 +14,7 @@ import {
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {unstableCacheProfileView} from '#/state/queries/profile'
 import {Link} from '#/view/com/util/Link'

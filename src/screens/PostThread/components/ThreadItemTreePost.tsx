@@ -13,7 +13,7 @@ import {
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {type ThreadItem} from '#/state/queries/usePostThread/types'
 import {useSession} from '#/state/session'
 import {type OnPostSuccessData} from '#/state/shell/composer'

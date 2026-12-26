@@ -15,7 +15,7 @@ import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/
 import {type app} from '#/lexicons'
 import {getThreadPlaceholder} from './queryCache'
 
-jest.mock('#/state/cache/post-shadow', () => ({
+jest.mock('#/state/cache/postShadow', () => ({
   dangerousGetPostShadow: jest.fn(),
   updatePostShadow: jest.fn(),
 }))

@@ -70,7 +70,7 @@ import {
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
 import {useFeedInfo} from '#/state/queries/feedQueries'
 import {usePostLikeMutationQueue} from '#/state/queries/post'

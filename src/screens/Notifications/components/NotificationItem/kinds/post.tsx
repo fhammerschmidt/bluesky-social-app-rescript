@@ -1,6 +1,6 @@
 import {View} from 'react-native'
 
-import {POST_TOMBSTONE, usePostShadow} from '#/state/cache/post-shadow'
+import {POST_TOMBSTONE, usePostShadow} from '#/state/cache/postShadow'
 import {type ParentPost} from '#/state/queries/notifications/grouped/types'
 import {atoms as a, web} from '#/alf'
 import {type Props as SVGIconProps} from '#/components/icons/common'
