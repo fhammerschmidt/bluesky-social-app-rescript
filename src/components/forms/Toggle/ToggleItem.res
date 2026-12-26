@@ -23,31 +23,31 @@ let itemContext = React.createContext({
 ReactState.setContextDisplayName(itemContext, "ToggleItemContext")
 let useItemContext = () => React.useContext(itemContext)
 
-type props = {
-  children: ReactElements.RenderChild.t<state>,
+type props<'result> = {
+  highlightRow?: bool,
   name: string,
+  @as("type") kind?: ToggleGroup.mode,
   label: string,
   value?: bool,
   disabled?: bool,
-  onChange?: bool => unit,
   isInvalid?: bool,
   style?: Style.t,
-  @as("type") kind?: ToggleGroup.mode,
-  highlightRow?: bool,
   hitSlop?: NativeEvents.hitSlopInput,
+  onChange?: bool => 'result,
   testID?: string,
+  children: ReactElements.RenderChild.t<state>,
 }
 
-@get external rawChildren: props => ReactElements.RenderChild.t<state> = "children"
-@get external rawName: props => string = "name"
-@get external rawValue: props => option<bool> = "value"
-@get external rawDisabled: props => option<bool> = "disabled"
-@get external rawOnChange: props => Nullable.t<bool => unknown> = "onChange"
-@get external rawInvalid: props => Nullable.t<bool> = "isInvalid"
-@get external rawStyle: props => Style.t = "style"
-@get external rawKind: props => option<ToggleGroup.mode> = "type"
-@get external rawLabel: props => string = "label"
-@get external rawHighlight: props => Nullable.t<bool> = "highlightRow"
+@get external rawChildren: props<'result> => ReactElements.RenderChild.t<state> = "children"
+@get external rawName: props<'result> => string = "name"
+@get external rawValue: props<'result> => option<bool> = "value"
+@get external rawDisabled: props<'result> => option<bool> = "disabled"
+@get external rawOnChange: props<'result> => Nullable.t<bool => 'result> = "onChange"
+@get external rawInvalid: props<'result> => Nullable.t<bool> = "isInvalid"
+@get external rawStyle: props<'result> => Style.t = "style"
+@get external rawKind: props<'result> => option<ToggleGroup.mode> = "type"
+@get external rawLabel: props<'result> => string = "label"
+@get external rawHighlight: props<'result> => Nullable.t<bool> = "highlightRow"
 @get external groupValues: ToggleGroup.context => array<string> = "values"
 @get external groupMode: ToggleGroup.context => ToggleGroup.mode = "type"
 @get external groupDisabled: ToggleGroup.context => bool = "disabled"
@@ -78,7 +78,7 @@ let excluded = [
   "highlightRow",
 ]
 
-let \"Item" = React.component(@directive("'use no memo'") (props: props) => {
+let \"Item" = React.component(@directive("'use no memo'") (props: props<'result>) => {
   let (
     children,
     name,
@@ -247,33 +247,3 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props) => {
 })
 
 let make = \"Item"
-
-// Constructors for existing raw JSX prop orders; renamed `type` must stay before
-// other properties when a TypeScript caller's shape is preserved.
-@obj
-external styledProps: (
-  ~name: string,
-  ~\"type": ToggleGroup.mode,
-  ~label: string,
-  ~style: NativeStyle.t,
-  ~children: ReactElements.RenderChild.t<state>,
-) => props = ""
-
-@obj
-external hitSlopProps: (
-  ~name: string,
-  ~\"type": ToggleGroup.mode,
-  ~label: string,
-  ~hitSlop: NativeEvents.hitSlopInput,
-  ~children: ReactElements.RenderChild.t<state>,
-) => props = ""
-
-@obj
-external valueProps: (
-  ~name: string,
-  ~\"type": ToggleGroup.mode,
-  ~label: string,
-  ~value: bool,
-  ~onChange: bool => 'result,
-  ~children: ReactElements.RenderChild.t<state>,
-) => props = ""

@@ -157,13 +157,13 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
             )
             React.jsxKeyed(
               ToggleItem.make,
-              ToggleItem.hitSlopProps(
-                ~name,
-                ~\"type"=#checkbox,
-                ~label,
-                ~hitSlop=NativeEvents.Pixels(0.0),
-                ~children=child,
-              ),
+              {
+                name,
+                kind: #checkbox,
+                label,
+                hitSlop: NativeEvents.Pixels(0.0),
+                children: child,
+              },
               ~key=Graph.listUri(list),
               (),
             )
