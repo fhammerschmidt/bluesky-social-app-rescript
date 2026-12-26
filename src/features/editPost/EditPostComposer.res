@@ -421,25 +421,26 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
                 Ui.isNative ? RescriptUi.flex1 : Style.False,
               ])}
             >
-              {React.jsx(
-                UserAvatar.make,
-                Ui.avatarProps(
-                  ~avatar=switch profile {
-                  | Nullable.Value(profile) => ProfileModeration.avatar(profile)
-                  | _ => Nullable.undefined
-                  },
-                  ~size=42.0,
-                  ~\"type"=switch profile {
-                  | Nullable.Value(profile) =>
-                    switch ProfileModeration.associated(profile) {
-                    | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
-                    | _ => #user
-                    }
+              {
+                let avatar = switch profile {
+                | Nullable.Value(profile) => ProfileModeration.avatar(profile)
+                | _ => Nullable.undefined
+                }
+                let kind = switch profile {
+                | Nullable.Value(profile) =>
+                  switch ProfileModeration.associated(profile) {
+                  | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
                   | _ => #user
-                  },
-                  ~style=Style.Array([RescriptUi.mtXs]),
-                ),
-              )}
+                  }
+                | _ => #user
+                }
+                <UserAvatar
+                  avatar=?{ReactElements.optionalNullProp(avatar)}
+                  size=42.0
+                  kind
+                  style={Style.Array([RescriptUi.mtXs])}
+                />
+              }
               <TextInput
                 ref={ReactRef.Object(textInputRef)}
                 style={Style.Array([RescriptUi.ptXs])}

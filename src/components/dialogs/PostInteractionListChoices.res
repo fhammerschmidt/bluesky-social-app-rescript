@@ -42,13 +42,6 @@ module DisclosureButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-@obj
-external listAvatarProps: (
-  ~size: float,
-  ~\"type": [#list],
-  ~avatar: Nullable.t<string>,
-) => AvatarReadOnly.props = ""
-
 let make = React.component(@directive("'use no memo'") (props: props) => {
   let {
     showLists,
@@ -148,10 +141,11 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
                   adjacent={Int.toFloat(i) === JsArray.rawLength(lists) - 1.0 ? #leading : #both}
                 >
                   {React.jsx(ToggleChoice.\"Checkbox", {})}
-                  {React.jsx(
-                    UserAvatar.make,
-                    listAvatarProps(~size=24.0, ~\"type"=#list, ~avatar=Graph.listAvatar(list)),
-                  )}
+                  <UserAvatar
+                    size=24.0
+                    kind=#list
+                    avatar=?{ReactElements.optionalNullProp(Graph.listAvatar(list))}
+                  />
                   <Panel.Text>{React.string(Graph.listName(list))}</Panel.Text>
                 </Panel>,
             )

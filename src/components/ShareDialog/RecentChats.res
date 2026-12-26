@@ -39,14 +39,6 @@ module ChatButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-@obj
-external avatarProps: (
-  ~avatar: Nullable.t<string>,
-  ~size: float,
-  ~\"type": AvatarReadOnly.kind,
-  ~moderation: Nullable.t<Profile.ui>,
-) => AvatarReadOnly.props = ""
-
 @get external bgContrast50: RescriptUi.themeAtoms => Style.t = "bg_contrast_50"
 
 module RecentChatItem = {
@@ -105,15 +97,14 @@ module RecentChatItem = {
         {if convo.kind == #group {
           <AvatarBubbles profiles=convo.members size=avatarSize />
         } else {
-          React.jsx(
-            UserAvatar.make,
-            avatarProps(
-              ~avatar=Profile.avatar(primaryProfile),
-              ~size=avatarSize,
-              ~\"type"=PostUi.avatarKind(primaryProfile) :> AvatarReadOnly.kind,
-              ~moderation=Nullable.make(Profile.ui(moderation, "avatar")),
-            ),
-          )
+          let avatar = Profile.avatar(primaryProfile)
+          let kind = (PostUi.avatarKind(primaryProfile) :> AvatarReadOnly.kind)
+          <UserAvatar
+            avatar=?{ReactElements.optionalNullProp(avatar)}
+            size=avatarSize
+            kind
+            moderation={Null.make(Profile.ui(moderation, "avatar"))}
+          />
         }}
         <NativeView
           style={Style.Array([

@@ -46,22 +46,6 @@ let avatarKind = profile =>
   }
 
 @obj
-external mainAvatarProps: (
-  ~avatar: Nullable.t<string>,
-  ~size: float,
-  ~\"type": AvatarReadOnly.kind,
-  ~moderation: Nullable.t<ProfileModeration.ui>,
-) => AvatarReadOnly.props = ""
-
-@obj
-external quoteAvatarProps: (
-  ~avatar: Nullable.t<string>,
-  ~size: float,
-  ~moderation: Nullable.t<ProfileModeration.ui>,
-  ~\"type": AvatarReadOnly.kind,
-) => AvatarReadOnly.props = ""
-
-@obj
 external verificationProps: (~profile: ProfileModeration.view) => VerificationState.simpleProps = ""
 
 let icon = (component, size, fill) =>
@@ -278,15 +262,17 @@ module Quote = {
           RescriptUi.mbXs,
         ])}
       >
-        {React.jsx(
-          UserAvatar.\"UserAvatar",
-          quoteAvatarProps(
-            ~avatar=ProfileModeration.avatar(quoted.author),
-            ~size=40.0 / 3.0,
-            ~moderation=moderationUi(moderation, "avatar"),
-            ~\"type"=avatarKind(quoted.author),
-          ),
-        )}
+        {
+          let avatar = ProfileModeration.avatar(quoted.author)
+          let moderation = moderationUi(moderation, "avatar")->ReactElements.optionalNullProp
+          let kind = avatarKind(quoted.author)
+          <UserAvatar
+            avatar=?{ReactElements.optionalNullProp(avatar)}
+            size={40.0 / 3.0}
+            moderation=?moderation
+            kind
+          />
+        }
         <RescriptUi.Text
           emoji=true
           numberOfLines=1.0
@@ -439,15 +425,17 @@ let \"StoryCard" = React.component(@directive("'use memo'") (props: props) => {
         Style.Object(dict{"paddingRight": JsValue.toUnknown(88.0 / 3.0)}),
       ])}
     >
-      {React.jsx(
-        UserAvatar.\"UserAvatar",
-        mainAvatarProps(
-          ~avatar=ProfileModeration.avatar(PostModeration.author(post)),
-          ~size=92.0 / 3.0,
-          ~\"type"=avatarKind(PostModeration.author(post)),
-          ~moderation=moderationUi(moderation, "avatar"),
-        ),
-      )}
+      {
+        let avatar = ProfileModeration.avatar(PostModeration.author(post))
+        let kind = avatarKind(PostModeration.author(post))
+        let moderation = moderationUi(moderation, "avatar")->ReactElements.optionalNullProp
+        <UserAvatar
+          avatar=?{ReactElements.optionalNullProp(avatar)}
+          size={92.0 / 3.0}
+          moderation=?moderation
+          kind
+        />
+      }
       <NativeView style={Style.Array([RescriptUi.flex1])}>
         <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
           <RescriptUi.Text
