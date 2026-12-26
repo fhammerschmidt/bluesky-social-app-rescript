@@ -86,3 +86,9 @@ external copyWithOverrides: (@as(json`{}`) _, 'source, 'override) => 'source = "
 
 @val @scope("Object") external values: dict<'a> => array<'a> = "values"
 @val @scope("JSON") external stringifyPretty: ('a, @as(json`null`) _, int) => string = "stringify"
+
+type typedDataDescriptor<'a> = {value: 'a, enumerable: bool, configurable: bool, writable: bool}
+
+@val @scope("Object")
+external defineTypedProperty: (dict<'a>, string, typedDataDescriptor<'a>) => dict<'a> =
+  "defineProperty"

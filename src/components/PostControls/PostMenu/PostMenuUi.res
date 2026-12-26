@@ -53,31 +53,6 @@ external maybeQuote: quoteOptions => Nullable.t<PostMenuActions.quoteEmbed> =
 @get external pinned: PostView.viewer => Nullable.t<bool> = "pinned"
 @get external muted: ProfileModeration.viewer => Nullable.t<bool> = "muted"
 
-// The original translation state is a tagged runtime union, not independent flags.
-@tag("status")
-type translationState =
-  | @as("idle") Idle({})
-  | @as("loading") Loading({})
-  | @as("success") Success({translatedText: string})
-  | @as("error") Error({message: string})
-
-type translationOptions = {key: string, forceGoogleTranslate: bool}
-
-type translationInput = {
-  text: string,
-  expectedTargetLanguage: string,
-  possibleSourceLanguages: array<string>,
-}
-
-type translation = {
-  clearTranslation: unit => unit,
-  translate: translationInput => promise<unit>,
-  translationState: translationState,
-}
-
-@module("#/lib/translation")
-external useTranslate: translationOptions => translation = "useTranslate"
-
 @module("#/locale/helpers")
 external getPostLanguageTags: PostView.t => array<string> = "getPostLanguageTags"
 
@@ -190,9 +165,6 @@ type menuChildren = {children: React.element}
 @get external currentAccount: session => Nullable.t<PostMenuActions.account> = "currentAccount"
 @get external mutateAsync: mutation<'input> => 'input => promise<unknown> = "mutateAsync"
 @get external isPending: mutation<'input> => bool = "isPending"
-@get external clearTranslation: translation => unit => unit = "clearTranslation"
-@get external translate: translation => translationInput => promise<unit> = "translate"
-@get external translationState: translation => translationState = "translationState"
 // The menu accepts void and promise-returning callbacks. This is a return-type
 // widening only; keep the exact original native function and Promise identity.
 external rawAction: (unit => 'result) => unit => unknown = "%identity"

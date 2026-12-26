@@ -22,3 +22,5 @@ type intervalId
 
 type clearTimeoutFn = timeoutId => unknown
 @val external clearTimeoutValue: clearTimeoutFn = "clearTimeout"
+
+@val external queueMicrotask: (unit => unit) => unit = "queueMicrotask"
