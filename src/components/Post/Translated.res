@@ -1,7 +1,4 @@
 module Style = NativeStyle
-module View = NativeView
-module Text = RescriptUi.Text
-module Select = SettingsScreenUi.Select
 module Context = TranslationContext
 module PostView = RescriptAtproto.PostView
 
@@ -70,16 +67,18 @@ module TranslationLoading = {
 
   let \"TranslationLoading" = React.component((_props: props) => {
     let theme = RescriptUi.useTheme()
-    <View style={Style.Array([RescriptUi.gapMd, RescriptUi.mtSm, RescriptUi.alignStart])}>
-      <View style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}>
-        <Text
+    <NativeView style={Style.Array([RescriptUi.gapMd, RescriptUi.mtSm, RescriptUi.alignStart])}>
+      <NativeView
+        style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
+      >
+        <RescriptUi.Text
           style={Style.Array([RescriptUi.textSm, Style.Object(theme.atoms.text_contrast_medium)])}
         >
           {Lingui.trans(Lingui.msgTag`Translating`)}
-        </Text>
+        </RescriptUi.Text>
         <TranslatedUi.Loader size=#xs fill={iconColor(theme)} />
-      </View>
-    </View>
+      </NativeView>
+    </NativeView>
   })
 
   let make = \"TranslationLoading"
@@ -97,7 +96,7 @@ module TranslationLink = {
       () => translate(initialTranslationParams)->ignore,
       (initialTranslationParams, translate),
     )
-    <View
+    <NativeView
       style={Style.Array([
         RescriptUi.gapMd,
         RescriptUi.mtSm,
@@ -117,14 +116,16 @@ module TranslationLink = {
             "hoverStyle": JsValue.toUnknown(hoverStyle(theme)),
             "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop30),
             "children": JsValue.toUnknown(
-              <Text style={Style.Array([RescriptUi.textSm, Style.Object(theme.atoms.text_link)])}>
+              <RescriptUi.Text
+                style={Style.Array([RescriptUi.textSm, Style.Object(theme.atoms.text_link)])}
+              >
                 {Lingui.trans(Lingui.msgTag`Translate`)}
-              </Text>,
+              </RescriptUi.Text>,
             ),
           },
         ),
       )}
-    </View>
+    </NativeView>
   })
 
   let make = \"TranslationLink"
@@ -149,8 +150,8 @@ module TranslationError = {
       translate(
         JsObject.copyWithOverrides(initialTranslationParams, {"forceGoogleTranslate": true}),
       )->ignore
-    <View style={panelStyle(theme)}>
-      <View
+    <NativeView style={panelStyle(theme)}>
+      <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
           RescriptUi.alignStart,
@@ -159,7 +160,7 @@ module TranslationError = {
         ])}
       >
         {renderIcon(SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded", "sm", iconColor(theme))}
-        <Text
+        <RescriptUi.Text
           style={Style.Array([
             RescriptUi.flex1,
             RescriptUi.textXs,
@@ -168,7 +169,7 @@ module TranslationError = {
           ])}
         >
           {React.string(message)}
-        </Text>
+        </RescriptUi.Text>
         <TranslatedUi.DismissButton
           label={l(Lingui.msgTag`Hide translation`)}
           hitSlop=RescriptUi.hitSlop30
@@ -178,8 +179,8 @@ module TranslationError = {
         >
           {renderIcon(SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded", "sm", iconColor(theme))}
         </TranslatedUi.DismissButton>
-      </View>
-      <View style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
+      </NativeView>
+      <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>
         {React.jsx(
           RescriptUi.rawLink,
           JsObject.assignTwo(
@@ -190,7 +191,7 @@ module TranslationError = {
               "hoverStyle": JsValue.toUnknown(hoverStyle(theme)),
               "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop30),
               "children": JsValue.toUnknown(
-                <Text
+                <RescriptUi.Text
                   style={Style.Array([
                     RescriptUi.textXs,
                     RescriptUi.fontMedium,
@@ -199,13 +200,13 @@ module TranslationError = {
                   ])}
                 >
                   {Lingui.trans(Lingui.msgTag`Try Google Translate`)}
-                </Text>,
+                </RescriptUi.Text>,
               ),
             },
           ),
         )}
-      </View>
-    </View>
+      </NativeView>
+    </NativeView>
   })
 
   let make = \"TranslationError"
@@ -250,7 +251,7 @@ module TranslationLanguageSelect = {
       )
       ->Array.map(
         lang => {
-          Select.label: LanguagePickerUi.languageName(lang, langPrefs.appLanguage),
+          SettingsScreenUi.Select.label: LanguagePickerUi.languageName(lang, langPrefs.appLanguage),
           value: lang.code2,
         },
       )
@@ -276,7 +277,9 @@ module TranslationLanguageSelect = {
         ),
       )->ignore
     }
-    <Select.Root value=resultSourceLanguage onValueChange=handleChangeTranslationLanguage>
+    <SettingsScreenUi.Select.Root
+      value=resultSourceLanguage onValueChange=handleChangeTranslationLanguage
+    >
       <TranslatedUi.SelectTrigger label={l(Lingui.msgTag`Change the source language`)}>
         {trigger =>
           React.jsx(
@@ -288,7 +291,7 @@ module TranslationLanguageSelect = {
                 "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop30),
                 "hoverStyle": JsValue.toUnknown(nativeHover()),
                 "children": JsValue.toUnknown(
-                  <Text
+                  <RescriptUi.Text
                     style={Style.Array([
                       RescriptUi.textXs,
                       RescriptUi.fontMedium,
@@ -297,22 +300,24 @@ module TranslationLanguageSelect = {
                     ])}
                   >
                     {Lingui.trans(Lingui.msgTag`Change`)}
-                  </Text>,
+                  </RescriptUi.Text>,
                 ),
               },
             ),
           )}
       </TranslatedUi.SelectTrigger>
-      <Select.Content
+      <SettingsScreenUi.Select.Content
         label={l(Lingui.msgTag`Select the source language`)}
         renderItem={item =>
-          <Select.Item value=item.value label=item.label>
-            <Select.ItemIndicator />
-            <Select.ItemText>{React.string(item.label)}</Select.ItemText>
-          </Select.Item>}
+          <SettingsScreenUi.Select.Item value=item.value label=item.label>
+            <SettingsScreenUi.Select.ItemIndicator />
+            <SettingsScreenUi.Select.ItemText>
+              {React.string(item.label)}
+            </SettingsScreenUi.Select.ItemText>
+          </SettingsScreenUi.Select.Item>}
         items
       />
-    </Select.Root>
+    </SettingsScreenUi.Select.Root>
   })
 
   let make = \"TranslationLanguageSelect"
@@ -352,9 +357,9 @@ module TranslationResult = {
       RescriptUi.flattenNativeStyle(postTextStyle)
       ->Nullable.getUnsafe
       ->(style => style.RescriptUi.fontSize)
-    <View>
-      <View style={panelStyle(theme)}>
-        <View
+    <NativeView>
+      <NativeView style={panelStyle(theme)}>
+        <NativeView
           style={Style.Array([
             RescriptUi.flexRow,
             RescriptUi.alignCenter,
@@ -365,16 +370,16 @@ module TranslationResult = {
           {switch langName {
           | Some(name) if JsValue.isTruthy(name) =>
             <>
-              <Text style={textStyle(theme)}>
+              <RescriptUi.Text style={textStyle(theme)}>
                 {React.string(name)}
                 {React.string(" ")}
-              </Text>
+              </RescriptUi.Text>
               {renderIcon(
                 SvgIconArrow.\"ArrowRight_Stroke2_Corner0_Rounded",
                 "xs",
                 iconColor(theme),
               )}
-              <Text style={textStyle(theme)}>
+              <RescriptUi.Text style={textStyle(theme)}>
                 {React.string(" ")}
                 {React.string(
                   LanguagePickerUi.codeToLanguageName(
@@ -382,14 +387,17 @@ module TranslationResult = {
                     langPrefs.appLanguage,
                   ),
                 )}
-              </Text>
+              </RescriptUi.Text>
             </>
-          | _ => <Text style={textStyle(theme)}>{Lingui.trans(Lingui.msgTag`Translated`)}</Text>
+          | _ =>
+            <RescriptUi.Text style={textStyle(theme)}>
+              {Lingui.trans(Lingui.msgTag`Translated`)}
+            </RescriptUi.Text>
           }}
           {switch resultSourceLanguage {
           | Nullable.Value(sourceLanguage) =>
             <>
-              <Text
+              <RescriptUi.Text
                 style={Style.Array([
                   RescriptUi.textXs,
                   RescriptUi.fontMedium,
@@ -400,7 +408,7 @@ module TranslationResult = {
                 {React.string(" ")}
                 {React.string("·")}
                 {React.string(" ")}
-              </Text>
+              </RescriptUi.Text>
               <TranslationLanguageSelect
                 resultSourceLanguage=sourceLanguage translate initialTranslationParams
               />
@@ -416,8 +424,8 @@ module TranslationResult = {
           >
             {renderIcon(SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded", "sm", iconColor(theme))}
           </TranslatedUi.DismissButton>
-        </View>
-        <Text
+        </NativeView>
+        <RescriptUi.Text
           emoji=true
           selectable=true
           style={Style.Array([
@@ -426,9 +434,9 @@ module TranslationResult = {
           ])}
         >
           {React.string(translatedText)}
-        </Text>
-      </View>
-    </View>
+        </RescriptUi.Text>
+      </NativeView>
+    </NativeView>
   })
 
   let make = \"TranslationResult"
