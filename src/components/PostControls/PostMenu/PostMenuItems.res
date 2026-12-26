@@ -116,7 +116,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let mute = JsArray.babelPair(PostMenuUi.useMute(postAuthor))
   let queueMute = JsArray.pairFirst(mute)
   let queueUnmute = JsArray.pairSecond(mute)
-  let prefetchPostInteractionSettings = PostMenuUi.usePrefetchPostInteractionSettings({
+  let prefetchPostInteractionSettings = PostInteractionPrefetch.usePrefetchPostInteractionSettings({
     postUri: PostView.uri(post),
     rootPostUri: rootUri,
   })
