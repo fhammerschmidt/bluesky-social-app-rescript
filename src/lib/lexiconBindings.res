@@ -161,3 +161,11 @@ external generatorView: schema<RescriptAtproto.FeedView.t> = "generatorView"
 external tag: schema<SdkRichText.tag> = "tag"
 
 @get external quotedAuthor: quotedRecord => ProfileModeration.view = "author"
+
+@tag("success")
+type parseResult<'a> =
+  | @as(true) Valid({value: 'a})
+  | @as(false) Invalid({})
+
+@module("#/types/bsky")
+external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"

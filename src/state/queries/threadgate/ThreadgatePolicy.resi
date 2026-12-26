@@ -20,3 +20,6 @@ let threadgateAllowUISettingToAllowRecordValue: array<ThreadgateTypes.setting> =
 
 let mergeThreadgateRecords: (record, mergeInput) => record
 let createThreadgateRecord: createInput => record
+
+@get external recordAllow: record => option<ThreadgateTypes.rules> = "allow"
+@get external recordHiddenReplies: record => option<array<string>> = "hiddenReplies"

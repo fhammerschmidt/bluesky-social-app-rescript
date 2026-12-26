@@ -177,3 +177,13 @@ external createAwaitBranchGuard: (('input, 'context) => awaitBranch<'result>) =>
   'input,
   'context,
 ) => promise<unit> = "createAwaitBranchGuard"
+
+@module("./NativeControlNative")
+external createPreparedAwaitRecovery: (
+  'input => 'context,
+  'context => option<unit => promise<'prepared>>,
+  ('context, 'prepared) => unit,
+  'context => promise<'value>,
+  ('context, 'value) => 'result,
+  ('context, JsPromise.reason) => 'result,
+) => 'input => promise<'result> = "createPreparedAwaitRecovery"
