@@ -106,7 +106,6 @@ module ScrollableInner = {
 
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 @module("#/state/shell")
 external useEnableMinimalShellMode: unit => unit = "useEnableMinimalShellMode"

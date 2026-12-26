@@ -119,12 +119,11 @@ let summarizeUnreadCheck = (notifications: array<Types.notification>, requestedA
   {Types.requestedAt, newestUnreadAt}
 }
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 external copiedNewestAt: dict<unknown> => Types.newestUnreadAt = "%identity"
 external copiedCheck: dict<unknown> => Types.unreadCheck = "%identity"
 
 let copyNewestAt = newestAt =>
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copy(newestAt)
   } else {
     let target = dict{}
@@ -146,7 +145,7 @@ let markUnreadCheckSeen = (check, seenAt) =>
       }
     }
     Nullable.make(
-      if isNative {
+      if AppEnv.isNative {
         JsObject.copyWithOverrides(check, {"newestUnreadAt": newestUnreadAt})
       } else {
         let target = dict{}

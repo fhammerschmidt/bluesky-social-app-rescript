@@ -3,13 +3,12 @@ module Profile = ProfileModeration
 
 type notificationGroup = {...Types.actorGroup, count: float}
 type groupActorsPage = {dids: array<string>, profiles: array<Types.profile>}
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 // Babel's native output shortcuts arrays; the web destructuring consumes the
 // original iterator. Neither path copies profile views.
 let splitItems = items => {
   let items = Types.asArray(items)
-  if isNative {
+  if AppEnv.isNative {
     let all = JsArray.babelToArray(items)
     let first = JsArray.getAtNumber(all, 0.0)
     (first, JsArray.sliceFrom(JsArray.babelArrayLikeToArray(all), 1.0))

@@ -197,7 +197,7 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
     l,
   ))
   <U.DialogOuter control onOpen={() => refetch()->ignore} nativeOptions={{"fullHeight": true}}>
-    {U.isNative ? header : React.null}
+    {AppEnv.isNative ? header : React.null}
     <U.FlatList
       data=drafts
       renderItem

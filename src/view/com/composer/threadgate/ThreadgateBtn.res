@@ -21,7 +21,6 @@ type props = {
 external useThreadgateNudged: unit => (bool, bool => unit) = "useThreadgateNudged"
 
 @module("react") external useBoolState: bool => (bool, bool => unit) = "useState"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 type interactionSettings = {
   threadgateAllowRules: option<rules>,
@@ -141,7 +140,7 @@ let \"ThreadgateBtn" = (
   let (persist, setPersist) = useBoolState(false)
   let onPress = () => {
     ax->PostUi.metric("composer:threadgate:open", dict{"nudged": V.toUnknown(tooltipWasShown)})
-    if isNative && NativeApi.Keyboard.isVisible() {
+    if AppEnv.isNative && NativeApi.Keyboard.isVisible() {
       NativeApi.Keyboard.dismiss()
     }
     setShowTooltip(false)

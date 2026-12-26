@@ -1,4 +1,3 @@
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("./manip") external saveImage: {"uri": string} => promise<unit> = "saveImageToMediaLibrary"
 
 // The iOS SDK call passes exactly one argument, not an extra undefined slot.
@@ -7,7 +6,7 @@ external requestWriteOnly: bool => promise<ExpoMediaLibrary.permissionResponse> 
   "requestPermissionsAsync"
 
 let ensureNative = () => {
-  if !isNative {
+  if !AppEnv.isNative {
     JsError.throwWithMessage("useSaveImageToMediaLibrary is native only")
   }
 }

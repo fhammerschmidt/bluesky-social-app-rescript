@@ -32,7 +32,6 @@ external useMemo15: (
 ) => 'a = "useMemo"
 
 @module("react") external useMemo3: (unit => 'a, ('b, 'c, 'd)) => 'a = "useMemo"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/alf") external android: Style.t => Style.t = "android"
 @get external borderRadius: Style.t => float = "borderRadius"

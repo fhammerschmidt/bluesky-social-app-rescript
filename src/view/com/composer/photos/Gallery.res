@@ -25,7 +25,6 @@ type mobile = {isMobile: bool}
 external useWebMediaQueries: unit => mobile = "useWebMediaQueries"
 
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/state/gallery") external cropImage: image => promise<image> = "cropImage"
 @send external thenSync: (promise<image>, image => unit) => promise<unit> = "then"
 @get external white: Ui.palette => string = "white"
@@ -169,7 +168,7 @@ module Item = {
     }
     let onImageEdit = () => {
       ax->PostUi.metric("composer:image:edit", dict{"platform": V.toUnknown(NativeApi.Platform.os)})
-      if isNative {
+      if AppEnv.isNative {
         cropImage(image)->thenSync(next => onChange(next))->ignore
       } else {
         editControl->BadgeUi.openDialog

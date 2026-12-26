@@ -18,8 +18,6 @@ type composerProps = {
   onChangePersist?: bool => unit,
 }
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
@@ -31,10 +29,12 @@ external formPropsFromRest: dict<unknown> => PostInteractionForm.props = "%ident
 external threadPropsFromSpread: dict<unknown> => props = "%identity"
 
 let copyFormProps = (props: PostInteractionForm.props) =>
-  isNative ? JsObject.copy(props) : formPropsFromRest(JsObject.omitOwnEnumerable(props, []))
+  AppEnv.isNative ? JsObject.copy(props) : formPropsFromRest(JsObject.omitOwnEnumerable(props, []))
 
 let copyThreadProps = (props: props) =>
-  isNative ? JsObject.copy(props) : threadPropsFromSpread(JsObject.omitOwnEnumerable(props, []))
+  AppEnv.isNative
+    ? JsObject.copy(props)
+    : threadPropsFromSpread(JsObject.omitOwnEnumerable(props, []))
 
 // The form forwards onSave directly to a void-returning React callback prop. Keep the
 // original native promise as its return value rather than wrapping or discarding it.
@@ -165,7 +165,7 @@ let controlledDialog =
       let control = composerControl(props)
       let rest =
         (
-          isNative
+          AppEnv.isNative
             ? JsObject.omitBabelRest(props, ["control"])
             : JsObject.omitOwnEnumerable(props, ["control"])
         )->formPropsFromRest

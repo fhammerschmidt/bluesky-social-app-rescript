@@ -1,7 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type props = {
   link: PostEmbedUi.link,
   onOpen?: unit => unit,
@@ -49,7 +47,7 @@ let \"ExternalEmbed" = React.component((props: props) => {
     haptics.tap()
     onOpen->Option.forEach(callback => callback())
   }
-  let onShareExternal = isNative
+  let onShareExternal = AppEnv.isNative
     ? Some(
         () => {
           if JsValue.isTruthy(link.uri) {

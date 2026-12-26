@@ -104,7 +104,7 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
   // in the original handler. The .then callback adopts the native/web promise.
   let onSavePress = async () => {
     thenCapture(ref, uri =>
-      ProfileFollowListUi.isNative
+      AppEnv.isNative
         ? ShareUi.saveNativeQrCode(
             uri,
             () =>

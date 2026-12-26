@@ -315,7 +315,7 @@ let \"TopicButton" = ({did, ?value, disabled, onSelect}: props) => {
         style={Style.Array([Ui.flexShrink, U.px0, U.bgTransparent])}
         hoverStyle=U.bgTransparent
         onPress={() => {
-          if U.isNative {
+          if AppEnv.isNative {
             NativeApi.Keyboard.dismiss()
           }
           control->BadgeUi.openDialog

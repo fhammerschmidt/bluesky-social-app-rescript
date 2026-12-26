@@ -2,7 +2,7 @@ module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((_props: NuxDialogUi.enabledProps) =>
-  !NuxDialogUi.isE2e && NuxDialogUi.isNative
+  !NuxDialogUi.isE2e && AppEnv.isNative
 )
 
 type announcementProps = {inviteFriendsControl: BadgeUi.dialogControl}

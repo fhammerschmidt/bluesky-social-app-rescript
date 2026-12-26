@@ -3,7 +3,7 @@ module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
   !NuxDialogUi.isE2e &&
-  NuxDialogUi.isNative &&
+  AppEnv.isNative &&
   NuxUtils.isExistingUserAsOf("2025-12-16T00:00:00.000Z", props.currentProfile.createdAt) &&
   CountryAllowlist.isFindContactsFeatureEnabled(props.geolocation.countryCode)
 )

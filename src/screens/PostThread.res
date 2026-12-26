@@ -1,7 +1,7 @@
 module Style = NativeStyle
 module PostView = RescriptAtproto.PostView
 
-let parentChunkSize = PostThreadUi.isNative ? 5.0 : 20.0
+let parentChunkSize = AppEnv.isNative ? 5.0 : 20.0
 let childrenChunkSize = 50.0
 
 type mobileComposeProps = {onPressReply: unit => unit}

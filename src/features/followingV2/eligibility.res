@@ -1,4 +1,3 @@
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isE2E: bool = "IS_E2E"
 @get external followingV2Enable: PostUi.features => string = "FollowingV2Enable"
 
@@ -8,7 +7,7 @@ let isFollowingV2Enabled = ax =>
 
 // Native behavior is gated before consulting the remote flag. Future checks
 // can add exact feed classification, backend capability and runtime support.
-let isFollowingV2Eligible = ax => isNative && isFollowingV2Enabled(ax)
+let isFollowingV2Eligible = ax => AppEnv.isNative && isFollowingV2Enabled(ax)
 
 // The Home dot and separate Home fork also run on web, without enabling
 // native-only freshness, positioning or persistence behavior there.

@@ -127,7 +127,11 @@ let \"DialogInner" = (
   ))
   let listHeader =
     <View
-      style={Style.Array([Ui.pbXs, Style.Object(t.atoms.bg), U.isNative ? U.pt2xl : Style.False])}
+      style={Style.Array([
+        Ui.pbXs,
+        Style.Object(t.atoms.bg),
+        AppEnv.isNative ? U.pt2xl : Style.False,
+      ])}
       onLayout={evt => setHeaderHeight(evt.nativeEvent["layout"].height)}
     >
       <View style={Style.Array([Ui.flexRow, Ui.wFull, U.justifyBetween])}>
@@ -215,12 +219,12 @@ let \"DialogInner" = (
       stickyHeaderIndices={[0]}
       contentContainerStyle={Style.Array([
         U.gap0,
-        U.isNative
+        AppEnv.isNative
           ? Style.Object(dict{"paddingBottom": V.toUnknown(footerHeight +. U.xlSpace)})
           : Style.False,
       ])}
       style={Style.Array([
-        U.isNative ? U.pxLg : Style.False,
+        AppEnv.isNative ? U.pxLg : Style.False,
         U.isWeb ? Style.Object(dict{"paddingBottom": V.toUnknown(120.)}) : Style.False,
       ])}
       scrollIndicatorInsets={{top: headerHeight, bottom: footerHeight}}

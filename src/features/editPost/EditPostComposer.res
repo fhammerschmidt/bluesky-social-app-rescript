@@ -410,7 +410,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
             style={Style.Array([
               RescriptUi.mxLg,
               RescriptUi.mbLg,
-              !JsValue.isTruthy(Ui.postEmbed(post)) && Ui.isNative
+              !JsValue.isTruthy(Ui.postEmbed(post)) && AppEnv.isNative
                 ? RescriptUi.flexGrow
                 : Style.False,
             ])}
@@ -418,7 +418,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
             <NativeView
               style={Style.Array([
                 RescriptUi.flexRow,
-                Ui.isNative ? RescriptUi.flex1 : Style.False,
+                AppEnv.isNative ? RescriptUi.flex1 : Style.False,
               ])}
             >
               {

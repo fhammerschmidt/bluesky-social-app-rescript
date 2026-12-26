@@ -45,7 +45,6 @@ external putAppPreferences: RescriptAtproto.Client.method<settings, unit> = "put
 @module("#/lexicons") @scope(("chat", "bsky", "notification"))
 external putChatPreferences: RescriptAtproto.Client.method<settings, unit> = "putPreferences"
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 external settingsFromFields: dict<unknown> => settings = "%identity"
 external settingsFromChat: chatPreferences => settings = "%identity"
 @val @scope("Object") external settingsKeys: settings => array<string> = "keys"
@@ -62,7 +61,7 @@ let isChatPreferenceName = name => name === #chat || name === #chatRequest
 
 let omit = (source, excluded) =>
   (
-    isNative
+    AppEnv.isNative
       ? JsObject.omitBabelRest(source, excluded)
       : JsObject.omitOwnEnumerable(source, excluded)
   )->settingsFromFields
@@ -100,7 +99,7 @@ let splitUpdate = update => {
 let hasUpdates = update => settingsKeys(update)->Array.length > 0
 
 let mergeSettings = (old, update) =>
-  if isNative {
+  if AppEnv.isNative {
     JsObject.assignTwo(dict{}, old, update)->settingsFromFields
   } else {
     let copy = dict{}

@@ -1,6 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 type readiness =
@@ -78,7 +77,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
 
   switch readiness(preferences, pinnedFeedInfos, isLoading) {
   | Ready(preferences, pinnedFeedInfos) =>
-    <LayoutHeaderUi.Screen testID="HomeScreen" noInsetTop={isNative}>
+    <LayoutHeaderUi.Screen testID="HomeScreen" noInsetTop={AppEnv.isNative}>
       <HomeScreenUi.HeaderModeProvider>
         {React.jsx(
           HomeScreenReady.make,

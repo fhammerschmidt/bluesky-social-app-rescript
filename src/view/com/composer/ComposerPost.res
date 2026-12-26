@@ -44,7 +44,6 @@ type atoms = {
 
 @module("#/alf") external atoms: atoms = "atoms"
 @module("#/env") external isWeb: bool = "IS_WEB"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/lib/constants") external supportedMimes: array<string> = "SUPPORTED_MIME_TYPES"
 @module("#/lib/constants") external \"MAX_GRAPHEME_LENGTH": float = "MAX_GRAPHEME_LENGTH"
 
@@ -169,7 +168,7 @@ let \"ComposerPost" = (
     if (
       uri->String.startsWith("data:video/") || (isWeb && uri->String.startsWith("data:image/gif"))
     ) {
-      if !isNative {
+      if !AppEnv.isNative {
         let mimeType = uri->String.slice(~start=5)->String.split(";")->Array.getUnsafe(0)
         if supportedMimes->Array.includes(mimeType) {
           let name = `pasted.${mimeToExt(mimeType)}`
@@ -197,10 +196,10 @@ let \"ComposerPost" = (
       a.mb_sm,
       !isActive && isLastPost ? a.mb_lg : Style.False,
       !isActive ? localStyles["inactivePost"] : Style.False,
-      isTextOnly && isLastPost && isNative ? a.flex_grow : Style.False,
+      isTextOnly && isLastPost && AppEnv.isNative ? a.flex_grow : Style.False,
     ])}
   >
-    <View style={styles([a.flex_row, isNative ? a.flex_1 : Style.False])}>
+    <View style={styles([a.flex_row, AppEnv.isNative ? a.flex_1 : Style.False])}>
       <UserAvatar
         avatar={switch currentProfile {
         | Nullable.Value(profile) => Profile.avatar(profile)

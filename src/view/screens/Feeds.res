@@ -125,7 +125,7 @@ let \"FeedsScreen" = React.component((_: props) => {
   )
   let onChangeSearchFocus = React.useCallback2(focus => {
     if focus && searchBarIndex > -1 {
-      if FeedsScreenUi.isNative {
+      if AppEnv.isNative {
         switch listRef.current {
         | Nullable.Value(list) =>
           FeedsScreenUi.scrollToIndex(list, {index: searchBarIndex, animated: true})

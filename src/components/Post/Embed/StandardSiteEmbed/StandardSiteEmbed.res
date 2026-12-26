@@ -1,7 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 @module("#/lib/strings/time")
 external niceDate: (Lingui.i18n, string, [#long], [#none]) => string = "niceDate"
 
@@ -70,7 +68,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
     onEmbedInteractionCallback->Option.forEach(f => f())
     metric("embed:standardSite:article:press", view.uri)
   }
-  let onLongPress = isNative
+  let onLongPress = AppEnv.isNative
     ? Some(
         () => {
           if JsValue.isTruthy(view.uri) {
@@ -86,7 +84,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
     onEmbedInteractionCallback->Option.forEach(f => f())
     metric("embed:standardSite:publication:press", publicationUrl(view))
   }
-  let onLongPressPublication = isNative
+  let onLongPressPublication = AppEnv.isNative
     ? Some(
         () => {
           let uri = publicationUrl(view)

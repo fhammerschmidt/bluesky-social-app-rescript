@@ -76,7 +76,6 @@ let pageSize = 30.0
 type input = ReactQuery.pageParam<Nullable.t<string>>
 @get external pageParam: input => Nullable.t<string> = "pageParam"
 @obj external hydrationOptions: (~viewerDid: Nullable.t<string>) => Hydrate.options = ""
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 @val @scope("Object")
 external appendRequestedAt: (
@@ -88,7 +87,7 @@ external appendRequestedAt: (
 external copiedLoadedPage: dict<unknown> => Select.loadedPage = "%identity"
 
 let appendRequestTime = (page, requestedAt) => {
-  if isNative {
+  if AppEnv.isNative {
     appendRequestedAt(page, {"requestedAt": requestedAt})
   } else {
     let target = dict{}

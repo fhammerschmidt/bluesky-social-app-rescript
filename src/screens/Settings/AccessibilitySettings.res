@@ -74,7 +74,7 @@ let \"AccessibilitySettingsScreen" = React.component((_props: props) => {
             <Toggle.Platform />
           </Toggle.Item>
         </SettingsList.GroupComponent>
-        {LanguagePickerUi.isNative
+        {AppEnv.isNative
           ? <>
               <SettingsList.DividerComponent />
               <SettingsList.GroupComponent contentContainerStyle={Style.Array([RescriptUi.gapSm])}>

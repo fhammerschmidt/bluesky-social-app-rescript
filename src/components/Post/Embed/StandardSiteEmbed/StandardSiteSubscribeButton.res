@@ -1,7 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type focusProps = {
   tabIndex?: int,
   onFocus?: NativeEvents.focusEvent => unit,
@@ -102,7 +100,7 @@ let \"SubscribeButton" = React.component((props: props) => {
       onEmbedInteractionCallback->Option.forEach(callback => callback())
       metric("embed:standardSite:subscribe:press", "embed:standardSite:publicationCta:press")
     }
-    let onLongPress = isNative
+    let onLongPress = AppEnv.isNative
       ? Some(
           () => {
             switch view.source {

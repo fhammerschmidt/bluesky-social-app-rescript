@@ -416,7 +416,7 @@ let \"ReactionsDialog" = (props: props) => {
     }}
   >
     {React.jsx(DialogHandle.make, dict{})}
-    {ReactionUi.isNative ? header : React.null}
+    {AppEnv.isNative ? header : React.null}
     <ScrollableInner
       label={l(Lingui.msg({message: "Reactions"}))}
       contentContainerStyle={Style.Array([pt0])}

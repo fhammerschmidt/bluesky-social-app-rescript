@@ -5,7 +5,6 @@ module Lingui = Bindings.Lingui
 type props = {profile: Profile.view, moderation: Profile.decision, disableTaps?: bool}
 
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 let make = React.component(({profile, moderation, ?disableTaps}: props) => {
   let theme = RescriptUi.useTheme()
@@ -92,7 +91,7 @@ let make = React.component(({profile, moderation, ?disableTaps}: props) => {
         {React.string(
           invalidHandle
             ? l(Lingui.msgTag`⚠Invalid Handle`)
-            : Handles.sanitizeHandle(handle, Some("@"), Some(isNative)),
+            : Handles.sanitizeHandle(handle, Some("@"), Some(AppEnv.isNative)),
         )}
       </RescriptUi.Text>
       {showPronouns

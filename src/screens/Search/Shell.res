@@ -65,7 +65,7 @@ let \"SearchScreenShell" = React.component((props: props) => {
   // On web the anchored dropdown owns its own query.
   let {items: autocompleteItems, isFetching: isAutocompleteFetching} = U.useAutocomplete({
     kind: #profile,
-    query: U.isNative ? searchText : "",
+    query: AppEnv.isNative ? searchText : "",
   })
   let (showAutocomplete, setShowAutocomplete) = State.useBoolState(false)
   let {
@@ -99,7 +99,7 @@ let \"SearchScreenShell" = React.component((props: props) => {
     None
   })
   React.useEffect2(() => {
-    if U.isNative {
+    if AppEnv.isNative {
       updateSearchText(query)
     }
     None
@@ -291,7 +291,7 @@ let \"SearchScreenShell" = React.component((props: props) => {
             accessibilityViewIsModal=true
             accessibilityRole=#list
           >
-            {searchText !== "" && U.isNative
+            {searchText !== "" && AppEnv.isNative
               ? <Autocomplete
                   items=autocompleteItems
                   isFetching=isAutocompleteFetching

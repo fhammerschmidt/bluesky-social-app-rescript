@@ -208,7 +208,7 @@ let make = (props: U.baseProps) => {
             action={isWithinLeftPanel ? #navigate : #push}
             label=title
             accessibilityHint
-            accessibilityActions={showMenu && U.isNative
+            accessibilityActions={showMenu && AppEnv.isNative
               ? Some([
                   {name: "magicTap", label: l(Lingui.msg({message: "Open conversation options"}))},
                   {name: "longpress", label: l(Lingui.msg({message: "Open conversation options"}))},
@@ -216,7 +216,7 @@ let make = (props: U.baseProps) => {
               : None}
             onPressIn={() => U.precache(queryClient, convo.view)}
             onPress
-            onLongPress={showMenu && U.isNative ? Some(onLongPress) : None}
+            onLongPress={showMenu && AppEnv.isNative ? Some(onLongPress) : None}
             onAccessibilityAction={showMenu ? Some(onLongPress) : None}
           >
             {({hovered, pressed, focused}) =>
@@ -394,7 +394,7 @@ let make = (props: U.baseProps) => {
                 control: menuControl,
                 currentScreen: #list,
                 showMarkAsRead: convo.view->U.unreadCount > 0.,
-                hideTrigger: U.isNative,
+                hideTrigger: AppEnv.isNative,
                 blockInfo,
                 style: Style.Array([
                   Ui.absolute,

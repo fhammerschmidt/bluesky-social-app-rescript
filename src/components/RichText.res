@@ -56,7 +56,6 @@ let nbsp = "\u00A0"
 // Lifted from SDK facet detection without the global/multiline flags.
 let urlRegex = /(^|\s|\()((https?:\/\/[\S]+)|((?<domain>[a-z][a-z0-9]*(\.[a-z0-9]+)+)[\S]*))/i
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 type flattened = {fontSize: Nullable.t<float>}
 @module("#/alf") external flatten: Style.t => flattened = "flatten"
 @module("#/alf") @scope(("atoms", "text_sm")) external defaultFontSize: float = "fontSize"
@@ -168,7 +167,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
   let facets = SdkRichText.facetsRaw(richText)
   let rtlStyle = React.useMemo1(
     () =>
-      isNative && TextDirection.isRTLText(text)
+      AppEnv.isNative && TextDirection.isRTLText(text)
         ? Style.Object(dict{"textAlign": JsValue.toUnknown("right")})
         : Style.Null,
     [text],

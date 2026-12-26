@@ -63,7 +63,7 @@ let \"SearchInput" = React.component((props: props) => {
           "placeholder": V.toUnknown(l(Lingui.msg({message: "Search"}))),
           "returnKeyType": V.toUnknown("search"),
           "keyboardAppearance": V.toUnknown(t.scheme),
-          "selectTextOnFocus": V.toUnknown(U.isNative),
+          "selectTextOnFocus": V.toUnknown(AppEnv.isNative),
           "autoFocus": V.toUnknown(false),
           "accessibilityRole": V.toUnknown("search"),
           "autoCorrect": V.toUnknown(false),

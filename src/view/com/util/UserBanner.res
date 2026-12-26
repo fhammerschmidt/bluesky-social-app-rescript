@@ -123,7 +123,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
           </ConvoUi.Trigger>
           <ProfileMediaUi.MenuOuter showCancel=true>
             <ConvoUi.Group>
-              {ProfileFollowListUi.isNative
+              {AppEnv.isNative
                 ? <ProfileMediaUi.MenuItem
                     testID="changeBannerCameraBtn"
                     label={l(Lingui.msgTag`Upload from Camera`)}
@@ -141,7 +141,7 @@ let \"UserBanner" = React.component(({?kind, banner, ?moderation, ?onSelectNewBa
                 onPress=onOpenLibrary
               >
                 <ConvoUi.ItemText>
-                  {ProfileFollowListUi.isNative
+                  {AppEnv.isNative
                     ? Lingui.trans(Lingui.msgTag`Upload from Library`)
                     : Lingui.trans(Lingui.msgTag`Upload from Files`)}
                 </ConvoUi.ItemText>

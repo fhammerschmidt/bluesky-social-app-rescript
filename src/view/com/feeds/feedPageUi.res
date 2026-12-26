@@ -26,7 +26,6 @@ type tabState
 external getTabState: (ReactNavigation.state, string) => tabState = "getTabState"
 
 @module("#/lib/routes/helpers") @scope("TabState") external insideAtRoot: tabState = "InsideAtRoot"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
 type refreshReason = [#"soft-reset" | #"load-latest"]
@@ -40,7 +39,7 @@ type scrollOptions = {animated: bool, offset: float}
 let scrollToTop = (scrollElRef: ProfileSectionUi.listRef, headerOffset: float) =>
   switch scrollElRef.current {
   | Nullable.Value(list) =>
-    let options: scrollOptions = {animated: isNative, offset: -headerOffset}
+    let options: scrollOptions = {animated: AppEnv.isNative, offset: -headerOffset}
     list->AddMembersFlowUi.scrollToOffset(options :> AddMembersFlowUi.scrollToOffset)
   | _ => ()
   }

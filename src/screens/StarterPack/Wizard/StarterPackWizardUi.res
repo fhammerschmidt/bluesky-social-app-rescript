@@ -66,8 +66,6 @@ module SearchList = {
   @module("#/view/com/util/List") external make: React.component<props<'a>> = "List"
 }
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 module CloseButton = {

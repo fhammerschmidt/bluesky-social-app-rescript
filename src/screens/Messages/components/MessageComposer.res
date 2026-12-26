@@ -80,7 +80,7 @@ let \"ComposerContainer" = (props: containerProps) => {
         ~key=t->C.themeName,
         (),
       )}
-      {if C.isNative {
+      {if AppEnv.isNative {
         <View
           style={Style.Array([
             Style.Object(t.atoms.bg),

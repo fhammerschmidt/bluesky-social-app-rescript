@@ -75,7 +75,7 @@ let \"AutocompleteResults" = React.component((props: props) => {
               }),
             )}
             onPress={U.nativeAction(onSubmit)}
-            to={U.isNative ? None : Some("/search?q=" ++ encodeURIComponent(searchText))}
+            to={AppEnv.isNative ? None : Some("/search?q=" ++ encodeURIComponent(searchText))}
             style=U.borderB
           />
           {topics->Array.length > 0

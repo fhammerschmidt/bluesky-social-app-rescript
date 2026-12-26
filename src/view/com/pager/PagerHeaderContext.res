@@ -13,11 +13,9 @@ let \"PagerHeaderProvider" = React.component(({scrollY, headerHeight, children}:
   React.jsx(\"PagerHeaderContext"->React.Context.provider, {value, children})
 })
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 let usePagerHeaderContext = () => {
   let ctx = React.useContext(\"PagerHeaderContext")
-  if isNative {
+  if AppEnv.isNative {
     switch ctx {
     | Null.Null =>
       JsError.throwWithMessage("usePagerHeaderContext must be used within a HeaderProvider")

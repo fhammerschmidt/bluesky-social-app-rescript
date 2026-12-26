@@ -1,9 +1,8 @@
 module File = ExpoFileSystem
-@module("#/env") external isNative: bool = "IS_NATIVE"
 let imageCacheDirectory = ref(Nullable.undefined)
 
 let getImageCacheDirectory = () =>
-  if isNative {
+  if AppEnv.isNative {
     switch imageCacheDirectory.contents {
     | Nullable.Value(directory) => Null.make(directory)
     | _ =>
@@ -16,7 +15,7 @@ let getImageCacheDirectory = () =>
   }
 
 let moveIfNecessary = async from => {
-  let cacheDir = isNative ? getImageCacheDirectory() : Null.null
+  let cacheDir = AppEnv.isNative ? getImageCacheDirectory() : Null.null
   switch cacheDir {
   | Null.Value(cacheDir) if !(from->String.startsWith(cacheDir->File.directoryUri)) =>
     let source = File.make(from->String.startsWith("/") ? "file://" ++ from : from)

@@ -6,7 +6,6 @@ type selectArgs = {...Moderate.notificationModerationArgs, seenAtMs: option<floa
 type cached = {args: selectArgs, notifications: array<Types.notificationView>}
 let selectCache: WeakMap.t<loadedPage, cached> = WeakMap.make()
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @get external seenAtMs: selectArgs => option<float> = "seenAtMs"
 @get external rawSeenAtMs: selectArgs => float = "seenAtMs"
 @get external indexedAt: Types.notificationView => string = "indexedAt"
@@ -30,7 +29,7 @@ let defineData = (target, key, value) =>
   )->ignore
 
 let copyRead = (notification, isRead) => {
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copyWithOverrides(notification, {"isRead": isRead})
   } else {
     let target = dict{}
@@ -92,7 +91,7 @@ let selectNotifications = (data, args) => {
             true
           }
         })
-      if isNative {
+      if AppEnv.isNative {
         JsObject.copyWithOverrides(page, {"notifications": unique()})
       } else {
         let target = dict{}
@@ -101,7 +100,7 @@ let selectNotifications = (data, args) => {
         copiedPage(target)
       }
     })
-  if isNative {
+  if AppEnv.isNative {
     JsObject.copyWithOverrides(data, {"pages": selectedPages()})
   } else {
     let target = dict{}

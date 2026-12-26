@@ -1,5 +1,4 @@
 module Codec = RescriptAtproto.LexJson
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 let followingSnapshotVersion = 1
 let followingSnapshotMaxPages = 3
@@ -17,7 +16,7 @@ let restoreEnabled = true
 type queryHash = {queryHash: string}
 
 let isFollowingSnapshotQuery = (query: queryHash) =>
-  isNative && query.queryHash == followingSnapshotQueryHash
+  AppEnv.isNative && query.queryHash == followingSnapshotQueryHash
 
 type postRecord = {createdAt: unknown}
 type post = {indexedAt: string, record: postRecord}

@@ -2,8 +2,6 @@ module Profile = ProfileModeration
 module Animated = Reanimated
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type styles = {avi: Style.t, content: Style.t, buttonsLine: Style.t, br45: Style.t, br50: Style.t}
 
 let styles = NativeApi.StyleSheet.create({
@@ -219,7 +217,7 @@ let \"ProfileHeader" = React.component((props: ProfileHeaderUi.rootProps) => {
     React.jsx(ProfileHeaderUi.standard, childProps)
   }
   <>
-    {isNative
+    {AppEnv.isNative
       ? React.jsx(
           minimalHeader,
           {

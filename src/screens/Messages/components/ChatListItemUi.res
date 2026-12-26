@@ -97,7 +97,6 @@ type breakpoints = {gtMobile: bool}
 @get external contrast0: Ui.palette => string = "contrast_0"
 @get external contrast200: Ui.palette => string = "contrast_200"
 @get external bgContrast50: Ui.themeAtoms => Ui.colorAtom = "bg_contrast_50"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/alf") @scope("atoms") external mxSm: Style.t = "mx_sm"
 @module("#/alf") @scope("atoms") external pointerEventsNone: Style.t = "pointer_events_none"
 @module("#/alf") @scope("atoms") external roundedSm: Style.t = "rounded_sm"

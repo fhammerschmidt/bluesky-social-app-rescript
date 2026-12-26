@@ -1,6 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 type props = {style?: Style.t, hover: bool, web?: bool, native?: bool}
@@ -31,7 +30,7 @@ let \"SubtleHover" = React.component((props: props) => {
     />
   if isWeb && web->Option.getOr(true) {
     isWebTouchDevice ? React.null : element
-  } else if isNative && native->Option.getOr(false) {
+  } else if AppEnv.isNative && native->Option.getOr(false) {
     element
   } else {
     React.null

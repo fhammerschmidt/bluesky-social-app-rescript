@@ -37,6 +37,5 @@ module ClearIcon = {
 @module("#/state/events")
 external listenFocusSearch: (unit => unit) => unit => unit = "listenFocusSearch"
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/alf") @scope("atoms") external myAuto: Style.t = "my_auto"
 @module("#/alf") @scope("atoms") external inset0: Style.t = "inset_0"

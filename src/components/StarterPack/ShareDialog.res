@@ -104,7 +104,7 @@ let \"ShareDialogInner" = React.component((
               <ShareUi.ButtonIcon icon=SvgIconQrCode.\"QrCode_Stroke2_Corner0_Rounded" />
               <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Share QR code`)}</BadgeUi.ButtonText>
             </ShareUi.Button>
-            {ProfileFollowListUi.isNative
+            {AppEnv.isNative
               ? <ShareUi.Button
                   label={l(Lingui.msgTag`Save image`)} color=#secondary size=#large onPress=onSave
                 >

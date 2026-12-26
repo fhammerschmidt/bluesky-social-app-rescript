@@ -5,7 +5,6 @@ module Style = NativeStyle
 type prefs = {contentLanguages: array<string>}
 @module("#/state/preferences") external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 @module("#/env") external env: string = "ENV"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 
 @get external importContactsDisable: PostUi.features => string = "ImportContactsOnboardingDisable"
 

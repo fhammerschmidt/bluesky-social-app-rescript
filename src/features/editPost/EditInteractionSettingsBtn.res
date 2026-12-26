@@ -4,8 +4,6 @@ type props = {post: PostView.t, record: PostPresentationUi.postRecord}
 @get external rawPost: props => PostView.t = "post"
 @get external rawRecord: props => PostPresentationUi.postRecord = "record"
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 module InteractionDialog = {
   type props = {
     control: BadgeUi.dialogControl,
@@ -69,7 +67,7 @@ let \"EditInteractionSettingsBtn" = React.component(@directive("'use memo'") (pr
     ? translate(Lingui.msg({message: "Anyone can interact"}))
     : translate(Lingui.msg({message: "Interaction limited"}))
   let onPress = () => {
-    if isNative && NativeApi.Keyboard.isVisible() {
+    if AppEnv.isNative && NativeApi.Keyboard.isVisible() {
       NativeApi.Keyboard.dismiss()
     }
     BadgeUi.openDialog(control)

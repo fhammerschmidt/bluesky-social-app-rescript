@@ -452,13 +452,13 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
           isTrending
           onTogglePinned={() => onTogglePinned()->ignore}
           isFeedStateChangePending
-          onOpenShareSheet={AccountSecurityUi.isNative
+          onOpenShareSheet={AppEnv.isNative
             ? Some(() => BadgeUi.openDialog(shareSheetControl))
             : None}
         />
       </BadgeUi.DialogScrollableInner>
     </BadgeUi.DialogOuter>
-    {AccountSecurityUi.isNative
+    {AppEnv.isNative
       ? <ShareSheet
           control=shareSheetControl
           subject={{

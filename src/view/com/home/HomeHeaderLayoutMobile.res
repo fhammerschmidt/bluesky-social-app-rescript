@@ -1,6 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isLiquidGlass: bool = "IS_LIQUID_GLASS"
 @module("#/env") external isDev: bool = "IS_DEV"
 
@@ -91,14 +90,18 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
       Style.Object(theme.atoms.bg),
       Style.Object(dict{"top": JsValue.toUnknown(0)}),
       widthStyle,
-      isNative ? Style.Object(dict{"paddingTop": JsValue.toUnknown(insets.top)}) : Style.False,
+      AppEnv.isNative
+        ? Style.Object(dict{"paddingTop": JsValue.toUnknown(insets.top)})
+        : Style.False,
       headerTransform,
     ]),
     (theme.atoms.bg, insets, widthStyle, headerTransform),
   )
 
   <>
-    {isNative && !isLiquidGlass ? <StatusBarFade style=widthStyle /> : ReactElements.falseNode}
+    {AppEnv.isNative && !isLiquidGlass
+      ? <StatusBarFade style=widthStyle />
+      : ReactElements.falseNode}
     <Reanimated.View style=headerStyle onLayout>
       <LayoutHeaderUi.Outer noBottomBorder=true>
         <LayoutHeaderUi.Slot>

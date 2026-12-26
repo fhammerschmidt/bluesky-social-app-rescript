@@ -1,4 +1,3 @@
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 type value = {
@@ -40,7 +39,7 @@ let \"Provider" = React.component(({children}: providerProps) => {
   }, [windowHeight])
 
   let sendViewPosition = React.useCallback1((viewId, y) => {
-    if !isNative {
+    if !AppEnv.isNative {
       let distanceToIdealPosition = yPos => Math.abs(yPos - windowHeight / 2.5)
       let withinViewport = yPos => yPos > 0.0 && yPos < windowHeight
       if Null.Value(viewId) === activeViewIdRef.current {

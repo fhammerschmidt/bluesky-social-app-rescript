@@ -2,8 +2,6 @@ module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module Style = NativeStyle
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
-
 type innerProps = {profile: Profile.view, createdAt: string, now: float}
 
 let inner = React.component(({profile, createdAt, now}: innerProps) => {
@@ -98,7 +96,7 @@ let inner = React.component(({profile, createdAt, now}: innerProps) => {
         )
       | _ => React.null
       }}
-      {isNative
+      {AppEnv.isNative
         ? <BadgeUi.SmallStyledButton
             label={l(Lingui.msgTag`Close`)}
             color=#secondary

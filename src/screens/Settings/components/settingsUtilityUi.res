@@ -62,7 +62,6 @@ module DeletePrompt = {
 @module("#/env") external appVersion: string = "APP_VERSION"
 @module("#/env") external appMetadata: string = "APP_METADATA"
 @module("#/env") external bundleDate: float = "BUNDLE_DATE"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/lib/constants") external statusPageUrl: string = "STATUS_PAGE_URL"

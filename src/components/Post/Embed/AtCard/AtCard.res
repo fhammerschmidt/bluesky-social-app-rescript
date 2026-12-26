@@ -1,7 +1,6 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
 
-@module("#/env") external isNative: bool = "IS_NATIVE"
 let attieAccountDid = "did:plc:v7lt2fu7igydcjszoexxrvl2"
 
 type queryOptions = {did: option<string>}
@@ -81,7 +80,7 @@ let \"AtCard" = React.component((props: props) => {
       haptics.tap()
       onEmbedInteractionCallback->Option.forEach(callback => callback())
     }
-    let onLongPress = isNative
+    let onLongPress = AppEnv.isNative
       ? Some(
           () => {
             haptics.longPress()

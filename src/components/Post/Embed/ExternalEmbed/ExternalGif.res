@@ -2,7 +2,6 @@ module Style = NativeStyle
 module Image = ExpoImage.Animated
 
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/env") external isNative: bool = "IS_NATIVE"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 type props = {link: PostEmbedUi.link, params: EmbedPlayer.params}
@@ -36,7 +35,7 @@ let \"ExternalGif" = React.component(({link, params}: props) => {
       setIsAnimating(
         Modify(
           prev => {
-            if isNative {
+            if AppEnv.isNative {
               imageRef.current
               ->Nullable.toOption
               ->Option.forEach(
