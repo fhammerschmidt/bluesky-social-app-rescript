@@ -685,16 +685,6 @@
       "count": 1
     }
   },
-  "src/state/queries/bookmarks/useBookmarkMutation.ts": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
-  "src/state/queries/bookmarks/useBookmarksQuery.ts": {
-    "typescript/require-await": {
-      "count": 2
-    }
-  },
   "src/state/queries/notifications/unread.tsx": {
     "typescript/no-floating-promises": {
       "count": 2
