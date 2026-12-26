@@ -508,7 +508,7 @@ let \"PostImageScreen" = React.component((props: props) => {
         \"PostImage",
         {
           post: Nullable.getUnsafe(post),
-          postNumbering: {opThreadPostIndex, opThreadPostCount},
+          postNumbering: Const.makeNumbering(~opThreadPostIndex, ~opThreadPostCount),
           mode,
           onBack: () => ReactNavigation.goBackResult(navigation),
         },

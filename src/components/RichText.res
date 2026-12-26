@@ -57,7 +57,6 @@ let nbsp = "\u00A0"
 let urlRegex = /(^|\s|\()((https?:\/\/[\S]+)|((?<domain>[a-z][a-z0-9]*(\.[a-z0-9]+)+)[\S]*))/i
 
 @module("#/env") external isNative: bool = "IS_NATIVE"
-@module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
 type flattened = {fontSize: Nullable.t<float>}
 @module("#/alf") external flatten: Style.t => flattened = "flatten"
 @module("#/alf") @scope(("atoms", "text_sm")) external defaultFontSize: float = "fontSize"
@@ -195,7 +194,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
   | Nullable.Value(facets) => !JsValue.isTruthy(JsArray.rawLength(facets))
   | _ => true
   }
-  let emojiOnly = noFacets && isOnlyEmoji(text)
+  let emojiOnly = noFacets && RescriptUi.isOnlyEmoji(text)
   let flattened = React.useMemo2(
     () => emojiOnly ? Nullable.make(flatten(style)) : Nullable.undefined,
     (style, emojiOnly),

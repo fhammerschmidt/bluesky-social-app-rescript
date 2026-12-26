@@ -20,21 +20,6 @@ type props = {
 @get external readyCallback: props => Nullable.t<unit => unknown> = "onReady"
 @get external recordText: PostPresentationUi.postRecord => Nullable.t<string> = "text"
 
-module StoryCard = {
-  type props = {
-    post: RescriptAtproto.PostView.t,
-    postNumbering: Nullable.t<postNumbering>,
-    text: string,
-    record: Nullable.t<PostPresentationUi.postRecord>,
-    sky: sky,
-    mediaScale: float,
-    onMediaLayout: float => unit,
-  }
-
-  @module("#/features/postImage/components/StoryCard")
-  external make: React.component<props> = "StoryCard"
-}
-
 module Theme = {
   type props = {theme: [#dim | #light], children: React.element}
   @module("#/alf") external make: React.component<props> = "ThemeProvider"

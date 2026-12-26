@@ -88,3 +88,5 @@ external starterPackView: schema<RescriptAtproto.StarterPackView.t<ProfileModera
 @module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
 external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileModeration.view>> =
   "starterPackViewBasic"
+
+let tag: schema<SdkRichText.tag>
