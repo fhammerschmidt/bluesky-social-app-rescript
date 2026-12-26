@@ -2,6 +2,7 @@ type logContext = BookmarkButton.logContext
 type variant = [#compact | #normal | #large]
 
 type props = {
+  variant?: variant,
   big?: bool,
   post: RescriptAtproto.PostView.t,
   record: PostPresentationUi.postRecord,
@@ -10,24 +11,11 @@ type props = {
   onPressReply: unit => unit,
   onPostReply?: Nullable.t<string> => unit,
   logContext: logContext,
-  threadgateRecord?: PostPresentationUi.threadgateRecord,
-  postNumbering?: ThreadItemPostNumber.numbering,
-  onShowLess?: FeedFeedbackQueue.interaction => unit,
-  variant?: variant,
+  threadgateRecord?: Null.t<PostPresentationUi.threadgateRecord>,
+  postNumbering?: Null.t<ThreadItemPostNumber.numbering>,
+  onShowLess?: Null.t<FeedFeedbackQueue.interaction => unit>,
   forceGoogleTranslate?: bool,
 }
-
-@obj
-external feedProps: (
-  ~post: RescriptAtproto.PostView.t,
-  ~record: PostPresentationUi.postRecord,
-  ~richText: SdkRichText.t,
-  ~onPressReply: unit => unit,
-  ~logContext: logContext,
-  ~threadgateRecord: Nullable.t<PostPresentationUi.threadgateRecord>,
-  ~postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
-  ~onShowLess: Nullable.t<FeedFeedbackQueue.interaction => unit>,
-) => props = ""
 
 let \"PostControls": React.component<props>
 let make: React.component<props>
