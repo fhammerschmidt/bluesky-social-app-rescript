@@ -2,9 +2,6 @@ open ThreadQueryModel
 
 type cacheData = {thread: array<apiItem>}
 
-@module("#/state/queries/usePostThread/types")
-external postThreadQueryKeyRoot: string = "postThreadQueryKeyRoot"
-
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 @module("#/state/queries/util")
@@ -35,7 +32,7 @@ let queryData = entry => {
 }
 
 let entries = queryClient =>
-  ReactQuery.getQueriesData(queryClient, {queryKey: [postThreadQueryKeyRoot]})
+  ReactQuery.getQueriesData(queryClient, {queryKey: [ThreadQueryKeys.postThreadQueryKeyRoot]})
 
 let threadRows = entry =>
   switch queryData(entry) {

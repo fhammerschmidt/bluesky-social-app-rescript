@@ -16,6 +16,10 @@ import {
   TREE_VIEW_BELOW_DESKTOP,
   TREE_VIEW_BF,
 } from '#/state/queries/usePostThread/ThreadQueryConstants'
+import {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
 import {getThreadgateRecord} from '#/state/queries/usePostThread/ThreadQueryUtils'
 import * as views from '#/state/queries/usePostThread/ThreadQueryViews'
 import {
@@ -23,8 +27,6 @@ import {
   sortAndAnnotateThreadItems,
 } from '#/state/queries/usePostThread/traversal'
 import {
-  createPostThreadOtherQueryKey,
-  createPostThreadQueryKey,
   type ThreadItem,
   type UsePostThreadQueryResult,
 } from '#/state/queries/usePostThread/types'
@@ -35,9 +37,18 @@ import {IS_WEB} from '#/env'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
-export * from '#/state/queries/usePostThread/context'
+export type {PostThreadContextType} from '#/state/queries/usePostThread/context'
+export {
+  PostThreadContextProvider,
+  usePostThreadContext,
+} from '#/state/queries/usePostThread/context'
 export {useUpdatePostThreadThreadgateQueryCache} from '#/state/queries/usePostThread/queryCache'
-export * from '#/state/queries/usePostThread/types'
+export {
+  createPostThreadOtherQueryKey,
+  createPostThreadQueryKey,
+  postThreadQueryKeyRoot,
+} from '#/state/queries/usePostThread/ThreadQueryKeys'
+export type * from '#/state/queries/usePostThread/types'
 
 export function usePostThread({anchor}: {anchor?: string}) {
   const qc = useQueryClient()

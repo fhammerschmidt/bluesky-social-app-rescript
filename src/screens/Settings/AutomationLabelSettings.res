@@ -74,7 +74,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
             ->ReactQuery.resetQueries({queryKey: [SettingsAutomationUi.feedKey]})
             ->ignore
             queryClient
-            ->ReactQuery.invalidateQueries({queryKey: [SettingsAutomationUi.threadKey]})
+            ->ReactQuery.invalidateQueries({queryKey: [ThreadQueryKeys.postThreadQueryKeyRoot]})
             ->ignore
           },
         },

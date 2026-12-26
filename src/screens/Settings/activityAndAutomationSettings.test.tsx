@@ -121,9 +121,6 @@ jest.mock('#/state/queries/activity-subscriptions', () => ({
   useNotificationDeclarationMutation: () => ({mutate: mockActivityMutate}),
 }))
 jest.mock('#/state/queries/post-feed', () => ({RQKEY_ROOT: 'post-feed'}))
-jest.mock('#/state/queries/usePostThread/types', () => ({
-  postThreadQueryKeyRoot: 'post-thread-v2',
-}))
 jest.mock('#/components/verification/verificationState', () => ({
   useSimpleVerificationState: () => mockVerification,
 }))

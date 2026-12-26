@@ -4,8 +4,8 @@ type params = {view: [#tree | #linear], below: float}
 
 type options = {
   queryClient: ReactQuery.client,
-  postThreadQueryKey: ReactQuery.queryKey,
-  postThreadOtherQueryKey: ReactQuery.queryKey,
+  postThreadQueryKey: ThreadQueryKeys.key,
+  postThreadOtherQueryKey: ThreadQueryKeys.otherKey,
   params: params,
 }
 
