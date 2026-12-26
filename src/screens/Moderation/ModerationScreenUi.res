@@ -111,13 +111,6 @@ module RenderButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module AgeAdmonition = {
-  type props = {style: Style.t, children: React.element}
-
-  @module("#/components/ageAssurance/AgeAssuranceAdmonition")
-  external make: React.component<props> = "AgeAssuranceAdmonition"
-}
-
 module Switch = {
   type props = {}
   @module("#/components/forms/Toggle") external make: React.component<props> = "Switch"

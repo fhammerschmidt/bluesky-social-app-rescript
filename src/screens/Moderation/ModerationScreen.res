@@ -400,9 +400,9 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
       )}
     </NativeView>
     {header(~text=Lingui.trans(Lingui.msgTag`Content filters`), ~atoms=t.atoms, ~kind=#filters)}
-    <UI.AgeAdmonition style={Style.Array([RescriptUi.pbMd])}>
+    <AgeAssuranceAdmonition style={Style.Array([RescriptUi.pbMd])}>
       {React.string(aaCopy.notice)}
-    </UI.AgeAdmonition>
+    </AgeAssuranceAdmonition>
     <NativeView style={Style.Array([RescriptUi.gapMd])}>
       <NativeView
         style={Style.Array([

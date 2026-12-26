@@ -194,7 +194,7 @@ module Inner = {
                     )}
               </RescriptUi.Text>
               <ToggleGroup
-                disabled=groupInvitesLocked
+                disabled={Null.make(groupInvitesLocked)}
                 label={l(Lingui.msgTag`Allow group chat invites from`)}
                 kind=#radio
                 values={[groupInvitesLocked ? "none" : Util.resolveAllowGroupInvites(groupChat)]}

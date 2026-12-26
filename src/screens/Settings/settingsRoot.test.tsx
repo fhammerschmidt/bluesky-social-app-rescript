@@ -281,9 +281,10 @@ jest.mock('#/components/dialogs/SwitchAccount', () => ({
 jest.mock('#/screens/Settings/components/GrowthbookDialog', () => ({
   GrowthbookDialog: () => null,
 }))
-jest.mock('#/components/ageAssurance/AgeAssuranceDismissibleNotice', () => ({
-  AgeAssuranceDismissibleNotice: () => null,
-}))
+jest.mock('#/components/ageAssurance/AgeAssuranceDismissibleNotice', () => {
+  const make = () => null
+  return {make, AgeAssuranceDismissibleNotice: make}
+})
 jest.mock('#/components/AvatarStack', () => ({
   AvatarStackWithFetch:
     jest.requireActual<typeof import('react-native')>('react-native').View,

@@ -8,7 +8,7 @@ type fieldChange = {name: string, value: bool}
 type context = {
   values: array<string>,
   @as("type") kind: mode,
-  disabled: bool,
+  disabled: Null.t<bool>,
   maxSelectionsReached: bool,
   setFieldValue: fieldChange => unit,
 }
@@ -17,7 +17,7 @@ type context = {
 external defaultContext: (
   ~\"type": mode,
   ~values: array<string>,
-  ~disabled: bool,
+  ~disabled: Null.t<bool>,
   ~maxSelectionsReached: bool,
   ~setFieldValue: fieldChange => unit,
 ) => context = ""
@@ -26,7 +26,7 @@ let groupContext = React.createContext(
   defaultContext(
     ~\"type"=#checkbox,
     ~values=[],
-    ~disabled=false,
+    ~disabled=Null.make(false),
     ~maxSelectionsReached=false,
     ~setFieldValue=_ => (),
   ),
@@ -36,20 +36,20 @@ ReactState.setContextDisplayName(groupContext, "ToggleGroupContext")
 let useGroupContext = () => React.useContext(groupContext)
 
 type props = {
-  children: React.element,
-  values: array<string>,
-  onChange: array<string> => unit,
-  disabled?: bool,
+  label: string,
   @as("type") kind?: mode,
   maxSelections?: float,
-  label: string,
+  disabled?: Null.t<bool>,
+  values: array<string>,
+  onChange: array<string> => unit,
   style?: Style.t,
+  children: React.element,
 }
 
 @get external rawChildren: props => React.element = "children"
 @get external rawValues: props => array<string> = "values"
 @get external rawOnChange: props => array<string> => unknown = "onChange"
-@get external rawDisabled: props => option<bool> = "disabled"
+@get external rawDisabled: props => Nullable.t<bool> = "disabled"
 @get external rawKind: props => option<mode> = "type"
 @get external rawMax: props => Nullable.t<float> = "maxSelections"
 @get external rawLabel: props => string = "label"
@@ -64,7 +64,11 @@ let \"Group" = React.component(@directive("'use no memo'") (props: props) => {
   let maxSelections = rawMax(props)
   let label = rawLabel(props)
   let style = rawStyle(props)
-  let disabled = disabled->Option.getOr(false)
+  let disabled = switch disabled {
+  | Nullable.Undefined => Null.make(false)
+  | Null => Null.null
+  | Value(value) => Null.make(value)
+  }
   let kind = kind->Option.getOr(#checkbox)
   let groupRole = kind === #radio ? Some(#radiogroup) : None
   let values = React.useMemo2(

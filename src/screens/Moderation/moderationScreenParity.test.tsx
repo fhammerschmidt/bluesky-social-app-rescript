@@ -195,9 +195,10 @@ jest.mock('#/components/Admonition', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
   Button: mockComponent('cleanup'),
 }))
-jest.mock('#/components/ageAssurance/AgeAssuranceAdmonition', () => ({
-  AgeAssuranceAdmonition: mockComponent('ageNotice'),
-}))
+jest.mock('#/components/ageAssurance/AgeAssuranceAdmonition', () => {
+  const make = mockComponent('ageNotice')
+  return {make, AgeAssuranceAdmonition: make}
+})
 jest.mock('#/components/Link', () => ({
   Link: mockComponent('link'),
   InlineLinkText: mockComponent('inline'),

@@ -50,26 +50,6 @@ external listsPending: ReactQuery.observedQueryResult<
 external listsError: ReactQuery.observedQueryResult<array<RescriptAtproto.Graph.listView>> => bool =
   "isError"
 
-@obj
-external radioGroupProps: (
-  ~label: string,
-  ~\"type": ToggleGroup.mode,
-  ~maxSelections: float,
-  ~disabled: Nullable.t<bool>,
-  ~values: array<string>,
-  ~onChange: array<string> => unit,
-  ~children: React.element,
-) => ToggleGroup.props = ""
-
-@obj
-external preciseGroupProps: (
-  ~label: string,
-  ~values: array<string>,
-  ~onChange: array<string> => unit,
-  ~disabled: Nullable.t<bool>,
-  ~children: React.element,
-) => ToggleGroup.props = ""
-
 module SaveButton = {
   type props = {
     disabled: Nullable.t<bool>,
@@ -281,18 +261,16 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   , (anyone, nobody))
   let radioGroup = React.useMemo5(
     () =>
-      React.jsx(
-        ToggleGroup.make,
-        radioGroupProps(
-          ~label=radioLabel,
-          ~\"type"=#radio,
-          ~maxSelections=1.0,
-          ~disabled=replySettingsDisabled,
-          ~values=radioValues,
-          ~onChange=onChangeRadio,
-          ~children=radios,
-        ),
-      ),
+      <ToggleGroup
+        label=radioLabel
+        kind=#radio
+        maxSelections=1.0
+        disabled=?{ReactElements.optionalNullProp(replySettingsDisabled)}
+        values=radioValues
+        onChange=onChangeRadio
+      >
+        {radios}
+      </ToggleGroup>,
     (replySettingsDisabled, radioLabel, radios, onChangeRadio, radioValues),
   )
   let preciseLabel = React.useMemo1(
@@ -377,16 +355,14 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
   , (followers, following, mention, listChoices))
   let preciseGroup = React.useMemo5(
     () =>
-      React.jsx(
-        ToggleGroup.make,
-        preciseGroupProps(
-          ~label=preciseLabel,
-          ~values=toggleGroupValues,
-          ~onChange=toggleGroupOnChange,
-          ~disabled=replySettingsDisabled,
-          ~children=preciseChoices,
-        ),
-      ),
+      <ToggleGroup
+        label=preciseLabel
+        values=toggleGroupValues
+        onChange=toggleGroupOnChange
+        disabled=?{ReactElements.optionalNullProp(replySettingsDisabled)}
+      >
+        {preciseChoices}
+      </ToggleGroup>,
     (replySettingsDisabled, preciseLabel, preciseChoices, toggleGroupOnChange, toggleGroupValues),
   )
   let replies = React.useMemo4(() =>

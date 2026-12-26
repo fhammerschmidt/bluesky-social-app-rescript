@@ -595,3 +595,5 @@ module LayoutText = {
 }
 
 @get external paddingTop: Style.t => float = "paddingTop"
+
+@module("#/alf") @scope(("atoms", "px_md")) external pxMdPaddingLeft: float = "paddingLeft"

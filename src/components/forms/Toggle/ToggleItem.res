@@ -50,7 +50,7 @@ type props<'result> = {
 @get external rawHighlight: props<'result> => Nullable.t<bool> = "highlightRow"
 @get external groupValues: ToggleGroup.context => array<string> = "values"
 @get external groupMode: ToggleGroup.context => ToggleGroup.mode = "type"
-@get external groupDisabled: ToggleGroup.context => bool = "disabled"
+@get external groupDisabled: ToggleGroup.context => Null.t<bool> = "disabled"
 
 @get
 external groupSetFieldValue: ToggleGroup.context => ToggleGroup.fieldChange => unit =
@@ -114,7 +114,7 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props<'result>
   let group = ToggleGroup.useGroupContext()
   let selectedValues = groupValues(group)
   let groupKind = groupMode(group)
-  let groupDisabled = groupDisabled(group)
+  let groupDisabled = groupDisabled(group)->Null.toOption->Option.getOr(false)
   let setFieldValue = groupSetFieldValue(group)
   let maxSelectionsReached = groupLimitReached(group)
   let hover = UseInteractionState.useInteractionState()
