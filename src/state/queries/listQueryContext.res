@@ -14,3 +14,7 @@ external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "use
 @get external accountHandle: account => string = "handle"
 
 @get external sessionHasSession: session => bool = "hasSession"
+
+// The moderation hook returns undefined until its provider is ready.
+@module("#/state/preferences/moderation-opts")
+external useModerationOptsOption: unit => option<ProfileModeration.options> = "useModerationOpts"

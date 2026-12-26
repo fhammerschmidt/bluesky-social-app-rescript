@@ -25,6 +25,7 @@ external firstPageOnly: (
   ~pages: array<Select.loadedPage>,
 ) => Select.data = ""
 
+// Trim to the first cached page, including inactive feeds, before refetching.
 let refreshGroupedNotifications = async (client, feed: Types.feed) => {
   let queryKey = createGroupedNotificationsQueryKey({feed: feed})
   ReactQuery.updateQueryData(client, queryKey, data =>
@@ -44,6 +45,7 @@ let refreshGroupedNotifications = async (client, feed: Types.feed) => {
   ()
 }
 
+// Read the first loaded page directly from the cache.
 let getGroupedNotificationsTop = (client, feed: Types.feed) =>
   switch ReactQuery.getQueryData(client, createGroupedNotificationsQueryKey({feed: feed})) {
   | Nullable.Value(data) => JsArray.getNullable(rawPages(data), 0)
@@ -63,6 +65,7 @@ external pageParams: (~feed: Types.feed, ~limit: float, ~cursor: Nullable.t<stri
 
 type peek = {requestedAt: float, newestAt: option<float>}
 
+// Request only the newest group; unrelated to the unread count.
 let peekGroupedNotifications = async (client, feed) => {
   let requestedAt = Date.now()
   let res = await RescriptAtproto.Client.call(client, groupedMethod, peekParams(~feed, ~limit=1.0))
@@ -70,7 +73,7 @@ let peekGroupedNotifications = async (client, feed) => {
 }
 
 let pageSize = 30.0
-type input = {pageParam: Nullable.t<string>}
+type input = ReactQuery.pageParam<Nullable.t<string>>
 @get external pageParam: input => Nullable.t<string> = "pageParam"
 @obj external hydrationOptions: (~viewerDid: Nullable.t<string>) => Hydrate.options = ""
 @module("#/env") external isNative: bool = "IS_NATIVE"

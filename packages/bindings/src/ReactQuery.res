@@ -220,6 +220,43 @@ type infiniteQueryOptions<'key, 'page, 'param> = {
 external useInfiniteQuery: infiniteQueryOptions<'key, 'page, 'param> => infiniteQueryResult<'page> =
   "useInfiniteQuery"
 
+// Infinite queries whose pagination decision also depends on all cached pages.
+type pagedInfiniteQueryOptions<'key, 'page, 'param, 'data> = {
+  enabled: bool,
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: pageParam<Nullable.t<'param>> => promise<'page>,
+  initialPageParam: Nullable.t<'param>,
+  getNextPageParam: ('page, array<'page>) => Nullable.t<'param>,
+  select?: 'data => 'data,
+}
+
+type pagedFetchResult<'data> = {data: Nullable.t<'data>, error: Nullable.t<JsPromise.reason>}
+
+type pagedInfiniteQueryResult<'data> = {
+  data: Nullable.t<'data>,
+  isFetching: bool,
+  fetchNextPage: unit => promise<pagedFetchResult<'data>>,
+}
+
+@module("@tanstack/react-query")
+external usePagedInfiniteQuery: pagedInfiniteQueryOptions<
+  'key,
+  'page,
+  'param,
+  'data,
+> => pagedInfiniteQueryResult<'data> = "useInfiniteQuery"
+
+@get external pagedData: pagedInfiniteQueryResult<'data> => Nullable.t<'data> = "data"
+@get external pagedIsFetching: pagedInfiniteQueryResult<'data> => bool = "isFetching"
+
+@get
+external pagedFetchNextPage: pagedInfiniteQueryResult<'data> => unit => promise<
+  pagedFetchResult<'data>,
+> = "fetchNextPage"
+
+@get external inputPageParam: pageParam<'param> => 'param = "pageParam"
+
 type previousData<'page> = option<infiniteData<'page>> => option<infiniteData<'page>>
 
 @module("@tanstack/react-query")

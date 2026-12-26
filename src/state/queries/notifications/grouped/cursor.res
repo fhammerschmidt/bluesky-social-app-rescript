@@ -3,7 +3,7 @@ let maxEmptyPages = 5.0
 @get external cursor: GroupedNotificationTypes.page<'item> => option<string> = "cursor"
 
 // Stop after a run of empty hydrated pages, even if the server still has a cursor.
-let getNextCursor = pages => {
+let getNextCursorFrom = (pages, notifications, cursor) => {
   let emptyPages = ref(0.0)
   let index = ref(JsArray.rawLength(pages) - 1.0)
   while index.contents >= 0.0 {
@@ -22,3 +22,5 @@ let getNextCursor = pages => {
     }
   }
 }
+
+let getNextCursor = pages => getNextCursorFrom(pages, notifications, cursor)

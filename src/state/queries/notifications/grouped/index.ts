@@ -1,32 +1,12 @@
 import {AtUri} from '@atproto/syntax'
-import {
-  type InfiniteData,
-  type QueryClient,
-  useInfiniteQuery,
-} from '@tanstack/react-query'
+import {type InfiniteData, type QueryClient} from '@tanstack/react-query'
 
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
-import {STALE} from '#/state/queries'
-import {getNextCursor} from '#/state/queries/notifications/grouped/cursor'
+import {type GroupActorsPage} from '#/state/queries/notifications/grouped/groupActors'
 import {
-  createGroupActorsPage,
-  getNextActorDids,
-  getUnresolvedActorDids,
-  type GroupActorsPage,
-  selectLoadedActors,
-} from '#/state/queries/notifications/grouped/groupActors'
-import {
-  createGroupActorsQueryKey,
-  createGroupedNotificationsQueryKey,
   groupActorsQueryKeyRoot,
   groupedNotificationsQueryKeyRoot,
-  loadGroupedNotificationsPage,
-  pageSize as PAGE_SIZE,
 } from '#/state/queries/notifications/grouped/GroupedNotificationQueries'
-import {selectNotifications} from '#/state/queries/notifications/grouped/GroupedNotificationSelect'
 import {
-  type ActorGroup,
-  type GroupedNotificationsFeed,
   type GroupedNotificationsPage,
   type NotificationView,
 } from '#/state/queries/notifications/grouped/types'
@@ -34,11 +14,8 @@ import {
   didOrHandleUriMatches,
   embedViewRecordToPostView,
   getEmbeddedPost,
-  useAutoPagination,
 } from '#/state/queries/util'
-import {useAppviewClient, useSession} from '#/state/session'
-import {useThreadgateHiddenReplyUris} from '#/state/threadgateHiddenReplies'
-import {app} from '#/lexicons'
+import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 
 export type {
@@ -80,113 +57,10 @@ export type GroupedNotificationsPeek = Pick<
   'requestedAt' | 'newestAt'
 >
 
-/**
- * Pages of `app.bsky.notification.getGroupedNotifications`, hydrated against
- * each page's `relatedViews` and moderated.
- *
- * Never goes stale on its own; the screen decides when to refresh.
- */
-export function useGroupedNotificationsQuery({
-  feed,
-  enabled = true,
-  seenAt,
-}: {
-  feed: GroupedNotificationsFeed
-  enabled?: boolean
-  /**
-   * When set, overrides each notification's `isRead` with
-   * `indexedAt < seenAt`, as the server does. Useful when the screen has
-   * marked everything read but wants to keep showing what was new when it
-   * opened.
-   */
-  seenAt?: Date
-}) {
-  const client = useAppviewClient()
-  const {currentAccount} = useSession()
-  const moderationOpts = useModerationOpts()
-  const {uris: hiddenReplyUris} = useThreadgateHiddenReplyUris()
-  const viewerDid = currentAccount?.did
-  /*
-   * Compare by time rather than identity, so a caller passing a fresh `Date`
-   * each render doesn't invalidate the select cache.
-   */
-  const seenAtMs = seenAt?.getTime()
-
-  const query = useInfiniteQuery({
-    // Wait for moderation, so unmoderated rows never flash up
-    enabled: enabled && !!moderationOpts,
-    staleTime: STALE.INFINITY,
-    queryKey: createGroupedNotificationsQueryKey({feed}),
-    queryFn(input) {
-      return loadGroupedNotificationsPage(client, feed, viewerDid, input)
-    },
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (_lastPage, pages) => getNextCursor(pages),
-    select(data) {
-      return selectNotifications(data, {
-        moderationOpts,
-        hiddenReplyUris,
-        seenAtMs,
-      })
-    },
-  })
-
-  const itemCount =
-    query.data?.pages.reduce(
-      (count, page) => count + page.notifications.length,
-      0,
-    ) ?? 0
-  useAutoPagination(query, itemCount, PAGE_SIZE)
-
-  return query
-}
-
-/**
- * The actors in a grouped notification beyond the profiles it resolved,
- * loaded a page at a time with `app.bsky.actor.getProfiles` for "Show more".
- * Nothing loads until `fetchNextPage` is called, and loaded pages are kept
- * rather than refetched.
- *
- * Returns the loaded `actors` to show, moderated as the notification's own
- * actors are, and whether any actors are left to request (`hasMore`).
- */
-export function useGroupActorsQuery({
-  notificationId,
-  group,
-}: {
-  notificationId: string
-  group: ActorGroup
-}) {
-  const client = useAppviewClient()
-  const moderationOpts = useModerationOpts()
-  const unresolvedDids = getUnresolvedActorDids(group)
-
-  const {data, isFetching, fetchNextPage} = useInfiniteQuery({
-    // Even the first page waits for `fetchNextPage`
-    enabled: false,
-    staleTime: STALE.INFINITY,
-    queryKey: createGroupActorsQueryKey({notificationId}),
-    async queryFn({pageParam}): Promise<GroupActorsPage> {
-      const res = await client.call(app.bsky.actor.getProfiles, {
-        actors: pageParam,
-      })
-      return createGroupActorsPage(pageParam, res.profiles)
-    },
-    initialPageParam: getNextActorDids(unresolvedDids, []),
-    getNextPageParam(_lastPage, pages) {
-      const dids = getNextActorDids(unresolvedDids, pages)
-      return dids.length > 0 ? dids : undefined
-    },
-  })
-
-  const pages = data?.pages ?? []
-  return {
-    actors: selectLoadedActors(pages, unresolvedDids, moderationOpts),
-    hasMore: getNextActorDids(unresolvedDids, pages).length > 0,
-    isFetching,
-    fetchNextPage,
-  }
-}
+export {
+  useGroupActorsQuery,
+  useGroupedNotificationsQuery,
+} from './GroupedNotificationHooks'
 
 /**
  * Every post a notification holds, for the shadow and thread caches.
