@@ -479,17 +479,6 @@
       "count": 1
     }
   },
-  "src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-unsafe-call": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 4
-    }
-  },
   "src/screens/PostThread/index.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

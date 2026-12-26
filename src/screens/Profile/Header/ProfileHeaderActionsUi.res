@@ -55,7 +55,7 @@ external useRequireAuth: unit => (unit => promise<unit>) => unit = "useRequireAu
 @module("#/state/queries/profile")
 external useProfileFollowMutationQueue: (
   Profile.view,
-  [#ProfileHeader],
+  [#ProfileHeader | #PostThreadItem],
 ) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
 
 module SubscribeProfileButton = {
