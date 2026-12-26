@@ -190,3 +190,22 @@ export function createOptionalPreparation<Input, Next, Result>(
     return next.finish(value)
   }
 }
+
+/** Native generators defer the factory until the first next(), and close the
+ * nested iterators on return()/throw() as ordinary for-of loops do. */
+export function* generate<Value>(
+  factory: () => Iterable<Value>,
+): Generator<Value, undefined, unknown> {
+  for (const value of factory()) yield value
+  return undefined
+}
+
+export function* flatMapGenerator<Input, Output>(
+  source: () => Iterable<Input>,
+  mapper: (input: Input) => Iterable<Output>,
+): Generator<Output, undefined, unknown> {
+  for (const input of source()) {
+    for (const value of mapper(input)) yield value
+  }
+  return undefined
+}
