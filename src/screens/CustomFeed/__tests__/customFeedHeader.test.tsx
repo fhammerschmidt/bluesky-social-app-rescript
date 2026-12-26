@@ -257,12 +257,13 @@ jest.mock('../components/CustomFeedDialogInner', () => {
   }
   return {DialogInner: make, make}
 })
-jest.mock('#/components/ShareDialog/ShareSheet', () => ({
-  ShareSheet: (props: Record<string, unknown>) => {
+jest.mock('#/components/ShareDialog/ShareSheet', () => {
+  const ShareSheet = (props: Record<string, unknown>) => {
     mockShare = props
     return null
-  },
-}))
+  }
+  return {ShareSheet, make: ShareSheet}
+})
 function mockNormalize(v: unknown): unknown {
   if (typeof v === 'function') return '[function]'
   if (isValidElement(v))

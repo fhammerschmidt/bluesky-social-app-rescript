@@ -308,6 +308,16 @@ module TextSlot = {
 @module("#/alf") @scope("atoms") external prXl: Style.t = "pr_xl"
 
 module Toast = {
+  module ConfigProvider = {
+    type props = {
+      id: string,
+      @as("type") kind: [#success | #warning | #error],
+      children: React.element,
+    }
+
+    @module("#/components/Toast") external make: React.component<props> = "ToastConfigProvider"
+  }
+
   type children = {children: React.element}
 
   module Outer = {

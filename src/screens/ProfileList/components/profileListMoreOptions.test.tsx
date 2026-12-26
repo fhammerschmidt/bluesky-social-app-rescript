@@ -257,12 +257,14 @@ jest.mock('#/components/moderation/ReportDialog', () => ({
     return <MockText>report dialog</MockText>
   },
 }))
-jest.mock('#/components/ShareDialog/ShareSheet', () => ({
-  ShareSheet: (p: ShareProps) => {
+jest.mock('#/components/ShareDialog/ShareSheet', () => {
+  const ShareSheet = (p: ShareProps) => {
+    'use no memo'
     mockShareSheet(p)
     return <MockText>share sheet</MockText>
-  },
-}))
+  }
+  return {ShareSheet, make: ShareSheet}
+})
 jest.mock('#/components/icons/SvgIconArrowOutOfBox', () => ({
   ArrowOutOfBoxModified_Stroke2_Corner2_Rounded: () => null,
 }))

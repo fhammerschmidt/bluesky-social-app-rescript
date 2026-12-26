@@ -364,7 +364,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       }}
     />
     {ProfileFollowListUi.isNative
-      ? <ProfileListMenuUi.ShareSheet
+      ? <ShareSheet
           control=shareSheetControl
           subject={{
             kind: #list,

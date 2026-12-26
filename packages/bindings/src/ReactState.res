@@ -222,3 +222,9 @@ external useEmptyIntState: unit => (option<int>, option<int> => unit) = "useStat
 
 @module("react")
 external useMemo9: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'result = "useMemo"
+
+@module("react")
+external useLazyNullableBoolState: (unit => Nullable.t<bool>) => (
+  Nullable.t<bool>,
+  Nullable.t<bool> => unit,
+) = "useState"

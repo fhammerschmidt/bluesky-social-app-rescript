@@ -166,7 +166,7 @@ let \"ShareSheetItems" = React.component((props: props) => {
   let actions = Array.concat(saveActions, imageActions)
   let onShareATURI = () => Sharing.simpleShareText(postUri)->ignore
   let onShareAuthorDID = () => Sharing.simpleShareText(ProfileModeration.did(postAuthor))->ignore
-  <ShareSheetUi.Outer
+  <ShareSheet.Outer
     subject
     actions
     appTiles
@@ -199,7 +199,7 @@ let \"ShareSheetItems" = React.component((props: props) => {
     } else {
       ReactElements.FalsyChild.make(JsValue.toUnknown(devModeEnabled))
     }}
-  </ShareSheetUi.Outer>
+  </ShareSheet.Outer>
 })
 
 let make = \"ShareSheetItems"

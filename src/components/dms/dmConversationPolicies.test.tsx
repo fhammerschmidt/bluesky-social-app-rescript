@@ -4,6 +4,7 @@ import {renderHookAsync} from '@testing-library/react-native'
 import {castAsShadow} from '#/state/cache/types'
 import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
 import {useRecentChats} from '#/components/ShareDialog/RecentChatsQuery'
+import {useShowChatGrid} from '#/components/ShareDialog/ShareSheetChatGrid'
 import {type chat} from '#/lexicons'
 import {useGroupChatSearch} from './useGroupChatSearch'
 import {
@@ -95,6 +96,8 @@ type Page = {convos: Convo[]; cursor?: string}
 let mockRecent: {pages: Page[]} | undefined
 let mockGroups: {pages: Page[]} | undefined
 let mockLoading = false
+let mockHadChats: boolean | undefined
+const mockStorageWrites: unknown[][] = []
 const mockQueryCalls: {
   enabled?: boolean
   kind?: string
@@ -107,6 +110,12 @@ jest.mock('#/alf', () => ({
 }))
 jest.mock('#/logger', () => ({
   logger: {warn: (message: string) => mockWarnings.push(message)},
+}))
+jest.mock('#/storage', () => ({
+  account: {
+    get: () => mockHadChats,
+    set: (key: unknown, value: unknown) => mockStorageWrites.push([key, value]),
+  },
 }))
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: {did: alice.did}}),
@@ -126,6 +135,8 @@ beforeEach(() => {
   mockRecent = undefined
   mockGroups = undefined
   mockLoading = false
+  mockHadChats = undefined
+  mockStorageWrites.length = 0
 })
 
 it('preserves chat permission defaults, explicit group settings and block checks', () => {
@@ -399,6 +410,37 @@ it('share recent chats filter accepted data before truncating, preserving source
     mockRecent = undefined
     await h.rerenderAsync({layout: 'row', enabled: true})
     expect(h.result.current).toBeUndefined()
+  } finally {
+    await h.unmountAsync()
+  }
+})
+
+it('share chat grid uses its initial account preference until data loads, then persists actual results', async () => {
+  mockHadChats = false
+  const h = await renderHookAsync(useShowChatGrid, {initialProps: true})
+  try {
+    expect(h.result.current).toBe(false)
+    expect(mockStorageWrites).toEqual([])
+    mockRecent = {pages: [{convos: [group]}]}
+    await h.rerenderAsync(true)
+    expect(h.result.current).toBe(true)
+    expect(mockStorageWrites).toContainEqual([
+      [alice.did, 'shareSheetHasChats'],
+      true,
+    ])
+    mockRecent = undefined
+    await h.rerenderAsync(true)
+    expect(h.result.current).toBe(false)
+    mockRecent = {pages: [{convos: []}]}
+    await h.rerenderAsync(true)
+    expect(h.result.current).toBe(false)
+    expect(mockStorageWrites).toContainEqual([
+      [alice.did, 'shareSheetHasChats'],
+      false,
+    ])
+    await h.rerenderAsync(false)
+    expect(h.result.current).toBe(false)
+    expect(mockQueryCalls.at(-1)?.enabled).toBe(false)
   } finally {
     await h.unmountAsync()
   }

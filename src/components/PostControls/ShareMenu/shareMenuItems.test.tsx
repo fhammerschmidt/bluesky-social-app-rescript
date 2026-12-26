@@ -220,12 +220,13 @@ jest.mock('#/components/ShareDialog/SharePlatformIcon', () => ({
     return mockInstagram
   },
 }))
-jest.mock('#/components/ShareDialog/ShareSheet', () => ({
-  ShareSheetOuter: (p: Record<string, unknown>) => {
+jest.mock('#/components/ShareDialog/ShareSheet', () => {
+  const ShareSheetOuter = (p: Record<string, unknown>) => {
     mockSheet = p
     return p.children as ReactNode
-  },
-}))
+  }
+  return {ShareSheetOuter, Outer$make: ShareSheetOuter}
+})
 jest.mock('#/components/icons/SvgIconBookmark', () => ({
   Bookmark_Filled_Corner0_Rounded: () => null,
   Bookmark_Stroke2_Corner0_Rounded: () => null,
