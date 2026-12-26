@@ -2,7 +2,7 @@ import {getMain, XrpcInternalError} from '@atproto/lex'
 import {describe, expect, test} from '@jest/globals'
 
 import {AbortError} from '#/lib/async/cancelable'
-import {isNetworkError} from '#/lib/network-error'
+import {isNetworkError} from '#/lib/networkError'
 import {com} from '#/lexicons'
 
 const method = getMain(com.atproto.server.describeServer)
@@ -87,6 +87,19 @@ describe('isNetworkError', () => {
     b.cause = a
 
     expect(isNetworkError(a)).toBe(false)
+  })
+
+  test('terminates even if a cause getter creates a fresh object on every read', () => {
+    let reads = 0
+    const fresh = (): {cause: unknown} => ({
+      get cause() {
+        reads++
+        // Bounded negative control: a tail loop would reach a matching leaf.
+        return reads < 100_000 ? fresh() : 'failed to fetch'
+      },
+    })
+    expect(isNetworkError(fresh())).toBe(false)
+    expect(reads).toBeLessThan(100_000)
   })
 
   test.each([

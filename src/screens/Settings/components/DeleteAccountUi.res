@@ -15,10 +15,6 @@ external deleteAccount: Client.method<deletion, unit> = "deleteAccount"
 type sessionApi = {removeAccount: BadgeUi.account => unit}
 @module("#/state/session") external useSessionApi: unit => sessionApi = "useSessionApi"
 @get @return(nullable) external handle: BadgeUi.account => option<string> = "handle"
-type cleanedError = {raw?: string, clean?: string}
-
-@module("#/lib/hooks/useCleanError")
-external useCleanError: unit => JsPromise.reason => cleanedError = "useCleanError"
 
 type logInfo = {message: string}
 @module("#/logger") @scope("logger") external logError: (unknown, logInfo) => unit = "error"
@@ -42,15 +38,3 @@ external staticLink: React.component<dict<unknown>> = "SimpleInlineLinkText"
 
 // Original any-valued error fallback is forwarded to React unchanged.
 external rawErrorNode: unknown => React.element = "%identity"
-
-let rawMessage = (reason, result: cleanedError) =>
-  switch result.raw {
-  | Some(raw) if JsValue.isTruthy(raw) => JsValue.toUnknown(raw)
-  | _ => JsValue.toUnknown(reason)
-  }
-
-let cleanMessage = (reason, result: cleanedError) =>
-  switch result.clean {
-  | Some(clean) if JsValue.isTruthy(clean) => JsValue.toUnknown(clean)
-  | _ => rawMessage(reason, result)
-  }

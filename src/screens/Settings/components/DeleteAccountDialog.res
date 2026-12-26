@@ -8,7 +8,7 @@ module Inner = {
     let passwordRef = React.useRef(Nullable.null)
     let t = RescriptUi.useTheme()
     let {translate: l} = Lingui.useLingui()
-    let cleanError = Ui.useCleanError()
+    let cleanError = UseCleanError.useCleanError()
     let client = AccountDataDialogsUi.usePdsClient()
     let chatClient = AccountDataDialogsUi.useChatClient()
     let {?currentAccount} = BadgeUi.useSession()
@@ -33,9 +33,9 @@ module Inner = {
           },
           reason => {
             let result = cleanError(reason)
-            setError(Ui.cleanMessage(reason, result))
+            setError(UseCleanError.cleanMessage(reason, result))
             Ui.logError(
-              Ui.rawMessage(reason, result),
+              UseCleanError.rawMessage(reason, result),
               {message: "Failed to send account deletion verification email"},
             )
           },
@@ -91,8 +91,11 @@ module Inner = {
           ),
         reason => {
           let result = cleanError(reason)
-          setError(Ui.cleanMessage(reason, result))
-          Ui.logError(Ui.rawMessage(reason, result), {message: "Failed to delete account"})
+          setError(UseCleanError.cleanMessage(reason, result))
+          Ui.logError(
+            UseCleanError.rawMessage(reason, result),
+            {message: "Failed to delete account"},
+          )
           setConfirmCode("")
           setPassword("")
           setStep(#verifyCode)

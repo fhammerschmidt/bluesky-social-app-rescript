@@ -8,7 +8,7 @@ import {
   PUBLIC_APPVIEW_DID,
 } from '#/lib/constants'
 import {createLexClient} from '#/lib/lexClient'
-import {isNetworkError} from '#/lib/network-error'
+import {isNetworkError} from '#/lib/networkError'
 import {usePdsClient} from '#/state/session'
 import {usePatchAgeAssuranceServerState} from '#/ageAssurance'
 import {logger} from '#/ageAssurance/logger'
