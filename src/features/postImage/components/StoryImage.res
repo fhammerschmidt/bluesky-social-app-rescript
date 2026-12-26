@@ -20,9 +20,6 @@ type props = {
 @get external readyCallback: props => Nullable.t<unit => unknown> = "onReady"
 @get external recordText: PostPresentationUi.postRecord => Nullable.t<string> = "text"
 
-@module("#/features/postImage/components/StoryCard")
-external usePrefetchedImages: RescriptAtproto.PostView.t => bool = "usePrefetchedImages"
-
 module StoryCard = {
   type props = {
     post: RescriptAtproto.PostView.t,
@@ -54,7 +51,7 @@ let \"StoryImage" = React.component((props: props) => {
   let cardOnly = rawCardOnly(props)->Option.getOr(false)
   let onReady = readyCallback(props)
   let (isSkyReady, setIsSkyReady) = ReactState.useBoolState(cardOnly)
-  let isImagesReady = usePrefetchedImages(post)
+  let isImagesReady = StoryMediaModel.usePrefetchedImages(post)
   let hasCalledReady = React.useRef(false)
   ReactState.useEffectEveryRender(() => {
     if isSkyReady && isImagesReady && !hasCalledReady.current {

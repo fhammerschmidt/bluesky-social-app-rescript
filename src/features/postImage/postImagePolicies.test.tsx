@@ -7,6 +7,7 @@ import {type app} from '#/lexicons'
 import {createSelectedAwaitFinallyGuard} from '../../../packages/bindings/src/NativeControlNative'
 import * as capture from './capture'
 import * as geometry from './components/StoryGeometry'
+import {getStoryPhotos} from './components/StoryMediaModel'
 import * as constants from './const'
 import * as icons from './icons'
 import * as policy from './useCanSharePostImage'
@@ -321,4 +322,23 @@ test('story frame geometry preserves the original 9:16 capture proportions', () 
   expect(geometry.logoHeight).toBe(geometry.logoWidth * (17 / 64))
   expect(geometry.logoGap).toBe(Math.max(geometry.logoHeight * 1.1, 56 / 3))
   expect(geometry.minMediaScale).toBe(0.5)
+})
+
+test('story photos use full-size images without losing native enumerable extensions', () => {
+  const symbol = Symbol('extension')
+  const original = {
+    thumb: 'thumbnail',
+    fullsize: 'full',
+    alt: 'original',
+    extra: 7,
+    [symbol]: 'retained',
+  }
+  const photos = getStoryPhotos({
+    $type: 'app.bsky.embed.images#view',
+    images: [original, original, original, original, original],
+  })
+  expect(photos).toHaveLength(4)
+  expect(photos?.[0]).toEqual({...original, thumb: 'full', alt: ''})
+  expect(photos?.[0]).not.toBe(original)
+  expect(original.alt).toBe('original')
 })
