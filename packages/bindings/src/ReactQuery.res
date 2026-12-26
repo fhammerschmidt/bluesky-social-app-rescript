@@ -809,3 +809,16 @@ external useSyncOptimisticErrorMutation: syncOptimisticErrorOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+type syncOptionalSuccessMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onMutate: 'variables => unit,
+  @as("onSuccess") optionalSuccess: Nullable.t<unit => unit>,
+  onError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncOptionalSuccessMutation: syncOptionalSuccessMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

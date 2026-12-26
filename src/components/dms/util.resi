@@ -1,9 +1,10 @@
 let \"MESSAGE_GAP_THRESHOLD_MS": int
 let \"CLUSTERED_MESSAGE_THRESHOLD_MS": int
 let \"MESSAGE_BUBBLE_MAX_WIDTH": string
-type chatPrefs = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
+type chatPrefs = ProfileModeration.chatPreferences
 let canBeMessaged: ProfileModeration.view => bool
 let canBeAddedToGroup: ProfileModeration.view => bool
+let chatPrefs: ProfileModeration.view => option<chatPrefs>
 let resolveAllowGroupInvites: Nullable.t<chatPrefs> => string
 let localDateString: Date.t => string
 let hasAlreadyReacted: (DmLexicon.message, option<string>, string) => bool

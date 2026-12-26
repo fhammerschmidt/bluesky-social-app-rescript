@@ -99,7 +99,7 @@ jest.mock('#/state/queries/moderationInboxQueries', () => ({
     data: {unreadCounts: {total: mockUnread}},
   }),
 }))
-jest.mock('#/state/queries/messages/actor-declaration', () => ({
+jest.mock('#/state/queries/messages/actorDeclaration', () => ({
   useDeleteActorDeclaration: () => ({
     mutate: () => mockEvents.push('deleteDeclaration'),
   }),
