@@ -633,3 +633,21 @@ external useMutationWithVariableCallbacks: mutationWithVariableCallbacks<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+// A mutation filter may compare the actual submitted variables by identity.
+type pendingMutationState<'variables> = {variables: Nullable.t<'variables>}
+type pendingMutation<'variables> = {state: pendingMutationState<'variables>}
+
+type pendingMutationFilter<'variables> = {
+  mutationKey: array<string>,
+  predicate: pendingMutation<'variables> => bool,
+}
+
+@module("@tanstack/react-query")
+external useIsMutating: pendingMutationFilter<'variables> => float = "useIsMutating"
+
+@get
+external callbackMutate: callbackMutationResult<'variables> => ('variables, errorCallback) => unit =
+  "mutate"
+
+@get external callbackMutationPending: callbackMutationResult<'variables> => bool = "isPending"
