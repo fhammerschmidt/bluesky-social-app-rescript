@@ -2,7 +2,8 @@ import {type PropsWithChildren} from 'react'
 import {Text as MockText} from 'react-native'
 import {fireEvent, render} from '@testing-library/react-native'
 
-import {Group, Item, useItemContext} from './index'
+import {themes} from '#/alf/themes'
+import {createSharedToggleStyles, Group, Item, useItemContext} from './index'
 
 const mockToggle = jest.fn()
 jest.mock('#/lib/haptics', () => ({useHaptics: () => ({toggle: mockToggle})}))
@@ -83,4 +84,26 @@ it('provides the same item state to render children and context consumers', () =
   )
   expect(view.getByText('a-false-false')).toBeTruthy()
   expect(view.getByText('a:false:false')).toBeTruthy()
+})
+
+it('keeps disabled and invalid selection layers in their original precedence', () => {
+  const theme = themes.dark
+  const {palette} = theme
+  const styles = createSharedToggleStyles({
+    theme,
+    hovered: true,
+    focused: true,
+    selected: true,
+    disabled: true,
+    isInvalid: true,
+  })
+  expect(styles.baseStyles).toEqual([
+    {backgroundColor: palette.primary_500, borderColor: palette.primary_500},
+    {backgroundColor: palette.negative_25, borderColor: palette.negative_300},
+    {backgroundColor: palette.negative_500, borderColor: palette.negative_500},
+    {backgroundColor: palette.contrast_100, borderColor: palette.contrast_400},
+    {backgroundColor: palette.primary_100, borderColor: palette.contrast_400},
+  ])
+  expect(styles.baseHoverStyles).toEqual([])
+  expect(styles.indicatorStyles).toEqual([])
 })
