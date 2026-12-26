@@ -26,3 +26,4 @@ let authorDid = post => author(post).did
 @get external likeCount: t => Nullable.t<float> = "likeCount"
 @get external repostCount: t => Nullable.t<float> = "repostCount"
 @get external quoteCount: t => Nullable.t<float> = "quoteCount"
+@get external viewCount: t => option<float> = "viewCount"
