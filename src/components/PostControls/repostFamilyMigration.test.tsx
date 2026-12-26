@@ -134,7 +134,8 @@ test('localized native repost dialog keeps auth, haptics, and queued close actio
   const post = mockPost.at(-1)!
   const outer = mockOuter.at(-1)!
   const [repost, quote, cancel] = mockActions
-  expect(post.label).toBe(i18n._('rSoeQe', {0: 2}))
+  // Assert actual provider output without adding a test call to the message catalog.
+  expect(post.label).toBe('Reposten (2 Reposts)')
   expect(outer.nativeOptions).toEqual({preventExpansion: true})
   const invoke = (a: Record<string, unknown>, key = 'onPress') =>
     (a[key] as () => unknown)()
