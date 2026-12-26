@@ -23,7 +23,7 @@ import {CheckThick_Stroke2_Corner0_Rounded as Checkmark} from '#/components/icon
 import {Text} from '#/components/Typography'
 import {IS_NATIVE} from '#/env'
 
-export * from './Panel'
+export {Panel, PanelGroup, PanelIcon, PanelText} from './Panel'
 
 export type ItemState = {
   name: string

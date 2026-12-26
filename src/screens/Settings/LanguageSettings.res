@@ -170,16 +170,16 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                 values=contentLanguages
                 onChange=setContentLanguages
               >
-                <Toggle.PanelGroup>
+                <Panel.Group>
                   {React.array(
                     possibleLanguages->Array.mapWithIndex((language, index) => {
                       let name = LanguagePickerUi.languageName(language, langPrefs.appLanguage)
                       <Toggle.GroupItem key=language.code2 name=language.code2 label=name>
                         {({selected}) =>
-                          <Toggle.Panel active=selected adjacent={index == 0 ? #trailing : #both}>
+                          <Panel active=selected adjacent={index == 0 ? #trailing : #both}>
                             <Toggle.Checkbox />
-                            <Toggle.PanelText>{React.string(name)}</Toggle.PanelText>
-                          </Toggle.Panel>}
+                            <Panel.Text>{React.string(name)}</Panel.Text>
+                          </Panel>}
                       </Toggle.GroupItem>
                     }),
                   )}
@@ -187,14 +187,14 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                     label={l(Lingui.msgTag`Add more languages…`)}
                     onPress={LanguagePickerUi.openControl(contentLanguagePrefsControl)}
                   >
-                    <Toggle.Panel adjacent=#leading>
-                      <Toggle.PanelIcon icon=SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded" />
-                      <Toggle.PanelText>
+                    <Panel adjacent=#leading>
+                      <Panel.Icon icon=SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded" />
+                      <Panel.Text>
                         {Lingui.trans(Lingui.msg({message: "Add more languages…"}))}
-                      </Toggle.PanelText>
-                    </Toggle.Panel>
+                      </Panel.Text>
+                    </Panel>
                   </SettingsScreenUi.Button>
-                </Toggle.PanelGroup>
+                </Panel.Group>
               </Toggle.Group>
             </NativeView>
             <LanguageSelectDialog
