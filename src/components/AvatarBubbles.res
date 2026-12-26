@@ -18,7 +18,7 @@ type account = {did: string}
 type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
-@module("#/state/cache/profile-shadow")
+@module("#/state/cache/profileShadow")
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
