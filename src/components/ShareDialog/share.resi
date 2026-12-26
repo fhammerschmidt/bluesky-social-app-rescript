@@ -21,3 +21,5 @@ let openSharePlatform: (
   ShareCatalogUi.content,
   Nullable.t<options>,
 ) => promise<result>
+
+let errorStep: JsPromise.reason => step
