@@ -85,7 +85,7 @@ let \"AtCard" = React.component((props: props) => {
       ? Some(
           () => {
             haptics.longPress()
-            InviteLinkUi.shareUrl(view.uri)->ignore
+            Sharing.shareUrl(view.uri)->ignore
             false
           },
         )
