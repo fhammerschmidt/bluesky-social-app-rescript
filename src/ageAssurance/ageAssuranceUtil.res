@@ -252,10 +252,10 @@ let useAgeAssuranceRegionConfig = () => {
   let geolocation = useGeolocation()
   let {config} = AgeAssuranceServerDataUi.useContext()
   React.useMemo2(() =>
-    if JsValue.isTruthy(config) {
-      getAgeAssuranceRegionConfigForGeolocation(Nullable.getUnsafe(config), geolocation)
-    } else {
-      Nullable.undefined
+    switch config {
+    | Some(config) if JsValue.isTruthy(config) =>
+      getAgeAssuranceRegionConfigForGeolocation(config, geolocation)
+    | _ => Nullable.undefined
     }
   , (config, geolocation))
 }
