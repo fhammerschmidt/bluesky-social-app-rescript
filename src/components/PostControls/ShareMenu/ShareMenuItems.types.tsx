@@ -1,7 +1,7 @@
 import {type PressableProps, type StyleProp, type ViewStyle} from 'react-native'
 import {type RichText as RichTextAPI} from '@bsky/sdk/richtext'
 
-import {type Shadow} from '#/state/cache/post-shadow'
+import {type Shadow} from '#/state/cache/postShadow'
 import {type ThreadItemPostNumbering} from '#/screens/PostThread/components/ThreadItemPostNumber'
 import {type app} from '#/lexicons'
 

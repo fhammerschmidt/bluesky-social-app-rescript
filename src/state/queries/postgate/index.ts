@@ -6,7 +6,7 @@ import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {networkRetry, retry} from '#/lib/async/retry'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
-import {updatePostShadow} from '#/state/cache/post-shadow'
+import {updatePostShadow} from '#/state/cache/postShadow'
 import {STALE} from '#/state/queries'
 import {useGetPosts} from '#/state/queries/post'
 import {

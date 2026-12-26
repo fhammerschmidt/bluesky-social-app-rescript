@@ -3,7 +3,7 @@ import {type Insets} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {useCleanError} from '#/lib/hooks/useCleanError'
-import {type Shadow} from '#/state/cache/post-shadow'
+import {type Shadow} from '#/state/cache/postShadow'
 import {useBookmarkMutation} from '#/state/queries/bookmarks/useBookmarkMutation'
 import {useRequireAuth} from '#/state/session'
 import {useTheme} from '#/alf'

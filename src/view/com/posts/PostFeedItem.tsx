@@ -17,7 +17,7 @@ import {
   POST_TOMBSTONE,
   type Shadow,
   usePostShadow,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {unstableCacheProfileView} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {useMergedThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'

@@ -3,7 +3,7 @@ import {Text} from 'react-native'
 import {QueryClient} from '@tanstack/react-query'
 import {act, render} from '@testing-library/react-native'
 
-import type * as PostShadowModule from '#/state/cache/post-shadow'
+import type * as PostShadowModule from '#/state/cache/postShadow'
 import type * as ProfileShadowModule from '#/state/cache/profile-shadow'
 import {type app} from '#/lexicons'
 
@@ -58,7 +58,7 @@ for (const path of [
 }
 
 const {updatePostShadow, usePostShadow} =
-  require('#/state/cache/post-shadow') as typeof PostShadowModule
+  require('#/state/cache/postShadow') as typeof PostShadowModule
 const {updateProfileShadow, useProfileShadow, useApplyProfileShadow} =
   require('#/state/cache/profile-shadow') as typeof ProfileShadowModule
 

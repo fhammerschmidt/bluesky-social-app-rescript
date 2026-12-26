@@ -19,7 +19,7 @@ import {
   getShadowedPost,
   getShadowedPostRecord,
   POST_TOMBSTONE,
-} from '#/state/cache/post-shadow'
+} from '#/state/cache/postShadow'
 import {type ThreadViewOption} from '#/state/queries/preferences/useThreadPreferences'
 import {
   PostThreadContextProvider,

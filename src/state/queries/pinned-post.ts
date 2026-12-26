@@ -6,7 +6,7 @@ import {logger} from '#/logger'
 import {RQKEY as FEED_RQKEY} from '#/state/queries/post-feed'
 import * as Toast from '#/components/Toast'
 import {app, type com} from '#/lexicons'
-import {updatePostShadow} from '../cache/post-shadow'
+import {updatePostShadow} from '../cache/postShadow'
 import {useAppviewClient, useSession} from '../session'
 import {useProfileUpdateMutation} from './profile'
 
