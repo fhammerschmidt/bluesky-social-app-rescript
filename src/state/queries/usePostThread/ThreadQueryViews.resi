@@ -31,6 +31,8 @@ type row =
     })
   | @as("readMoreUp") ReadMoreUp({key: string, href: string})
   | @as("skeleton") Skeleton({key: string, item: skeletonKind})
+  | @as("replyComposer") ReplyComposer({key: string})
+  | @as("showOtherReplies") ShowOtherReplies({key: string, onPress: unit => unit})
 
 type postInput = {
   uri: string,
