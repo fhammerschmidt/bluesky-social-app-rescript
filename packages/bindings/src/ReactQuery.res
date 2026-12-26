@@ -610,3 +610,17 @@ external variableErrorObserved: variableMutationResult<'variables, 'result> => N
   "error"
 
 @get external fullLoadingObserved: fullQueryResult<'result> => bool = "isLoading"
+
+// Unlike onMutate, these optional lifecycle stages need not create a preceding
+// awaited preparation step. The callbacks receive the original variables.
+type mutationWithVariableCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useMutationWithVariableCallbacks: mutationWithVariableCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

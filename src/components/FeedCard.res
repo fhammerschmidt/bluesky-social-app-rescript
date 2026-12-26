@@ -213,8 +213,8 @@ let \"Description" = React.component(props => {
   let rt = React.useMemo1(() =>
     switch description {
     | Some(description) if JsValue.isTruthy(description) =>
-      let rt = RichText.makeText({text: description})
-      rt->RichText.detectFacetsWithoutResolution
+      let rt = SdkRichText.makeText({text: description})
+      rt->SdkRichText.detectFacetsWithoutResolution
       Some(rt)
     | _ => None
     }
