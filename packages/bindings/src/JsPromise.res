@@ -94,3 +94,7 @@ type causeOptions = {cause: reason}
 // A checked/expected Error boundary which deliberately preserves the native
 // getter's raw behavior (including throws, rather than String coercion).
 @get external errorMessageProperty: reason => string = "message"
+
+// Native Promise.all preserves undefined slots without allocating extra promises.
+@val @scope("Promise")
+external allOptional: array<option<promise<'a>>> => promise<array<option<'a>>> = "all"

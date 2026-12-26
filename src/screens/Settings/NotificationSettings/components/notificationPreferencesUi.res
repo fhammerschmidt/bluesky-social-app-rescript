@@ -1,32 +1,14 @@
 module Style = NativeStyle
 
-type name = [
-  | #like
-  | #quote
-  | #reply
-  | #follow
-  | #repost
-  | #mention
-  | #verified
-  | #unverified
-  | #likeViaRepost
-  | #subscribedPost
-  | #repostViaRepost
-  | #starterpackJoined
-  | #chat
-  | #chatRequest
-]
+type name = NotificationSettingsQuery.name
 
 // Open SDK preference records: preserve unknown own enumerable keys during spread.
-type preference = dict<unknown>
+type preference = NotificationSettingsQuery.preference
 @get external push: preference => bool = "push"
 @get external list: preference => bool = "list"
 @get external includeValue: preference => option<string> = "include"
-type mutation = {mutate: dict<preference> => unit}
-
-@module("#/state/queries/notifications/settings")
-external useNotificationSettingsUpdateMutation: unit => mutation =
-  "useNotificationSettingsUpdateMutation"
+type mutation = NotificationSettingsQuery.mutation
+let useNotificationSettingsUpdateMutation = NotificationSettingsQuery.useNotificationSettingsUpdateMutation
 
 module FilterItem = {
   type state = {selected: bool}
@@ -44,23 +26,19 @@ type dialogProps = {
   syncOthers?: array<name>,
 }
 
-type queryOptions = {enabled: bool}
-type settingsQuery = {data: Nullable.t<dict<preference>>, isError: bool}
+type queryOptions = NotificationSettingsQuery.queryOptions
+type settingsQuery = NotificationSettingsQuery.settingsQuery
+let getPreference = NotificationSettingsQuery.getPreference
+let isChatPreferenceName = NotificationSettingsQuery.isChatPreferenceName
 
-@module("#/state/queries/notifications/settings")
-external isChatPreferenceName: name => bool = "isChatPreferenceName"
+let useNotificationSettingsQuery = options =>
+  NotificationSettingsQuery.useNotificationSettingsQuery(Some(options))
 
-@module("#/state/queries/notifications/settings")
-external useNotificationSettingsQuery: queryOptions => settingsQuery =
-  "useNotificationSettingsQuery"
+let useChatNotificationSettingsQuery = options =>
+  NotificationSettingsQuery.useChatNotificationSettingsQuery(Some(options))
 
-@module("#/state/queries/notifications/settings")
-external useChatNotificationSettingsQuery: queryOptions => settingsQuery =
-  "useChatNotificationSettingsQuery"
+let useDefaultNotificationSettingsQuery = () =>
+  NotificationSettingsQuery.useNotificationSettingsQuery(None)
 
-@module("#/state/queries/notifications/settings")
-external useDefaultNotificationSettingsQuery: unit => settingsQuery = "useNotificationSettingsQuery"
-
-@module("#/state/queries/notifications/settings")
-external useDefaultChatNotificationSettingsQuery: unit => settingsQuery =
-  "useChatNotificationSettingsQuery"
+let useDefaultChatNotificationSettingsQuery = () =>
+  NotificationSettingsQuery.useChatNotificationSettingsQuery(None)

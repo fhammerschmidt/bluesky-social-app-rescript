@@ -1,7 +1,7 @@
 import {
   type NotificationSettingsPreference,
   type NotificationSettingsPreferenceName,
-} from '#/state/queries/notifications/settings'
+} from '#/state/queries/notifications/notificationSettingsQuery'
 export function PreferenceControls(props: {
   name: NotificationSettingsPreferenceName
   syncOthers?: NotificationSettingsPreferenceName[]

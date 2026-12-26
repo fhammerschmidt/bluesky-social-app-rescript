@@ -39,7 +39,7 @@ module Inner = {
     let preference =
       (isChat ? chatQuery.data : appQuery.data)
       ->Nullable.toOption
-      ->Option.flatMap(data => data->Dict.get(name :> string))
+      ->Option.flatMap(data => NotificationPreferencesUi.getPreference(data, name))
     <>
       {React.jsx(VerificationUi.DialogHandle.make, dict{})}
       <BadgeUi.DialogScrollableInner

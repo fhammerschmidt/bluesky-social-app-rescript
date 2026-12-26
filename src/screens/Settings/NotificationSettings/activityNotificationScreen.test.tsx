@@ -144,7 +144,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/state/queries/notifications/settings', () => ({
+jest.mock('#/state/queries/notifications/notificationSettingsQuery', () => ({
   isChatPreferenceName: (name: string) =>
     name === 'chat' || name === 'chatRequest',
   useNotificationSettingsQuery: (params?: {enabled: boolean}) => {
