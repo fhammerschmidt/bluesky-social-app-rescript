@@ -9,9 +9,7 @@ type link = {@as("type") kind: [#link], uri: string}
 type postgate = dict<unknown>
 type rules = array<dict<unknown>>
 
-type allowSetting = {
-  @as("type") kind: [#everybody | #nobody | #mention | #following | #followers | #list],
-}
+type allowSetting = ThreadgateTypes.setting
 
 @tag("type")
 type media =

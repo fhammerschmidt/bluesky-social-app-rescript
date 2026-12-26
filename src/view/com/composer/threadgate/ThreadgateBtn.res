@@ -173,7 +173,7 @@ let \"ThreadgateBtn" = (
     },
   })
   let isDirty = React.useMemo4(() => {
-    let everybody: array<allowSetting> = [{kind: #everybody}]
+    let everybody: array<allowSetting> = [ThreadgateTypes.Everybody({})]
     !deepEqual(
       V.toUnknown(threadgateAllowUISettings),
       V.toUnknown(prefThreadgate->Nullable.toOption->Option.getOr(everybody)),
@@ -198,7 +198,10 @@ let \"ThreadgateBtn" = (
   })
   let anyoneCanReply =
     threadgateAllowUISettings->Array.length == 1 &&
-      (threadgateAllowUISettings->Array.getUnsafe(0)).kind == #everybody
+      switch threadgateAllowUISettings->Array.getUnsafe(0) {
+      | ThreadgateTypes.Everybody(_) => true
+      | _ => false
+      }
   let anyoneCanQuote = switch postgate->embeddingRules {
   | Nullable.Value(rules) if V.isTruthy(rules) => rules->Array.length == 0
   | _ => true
