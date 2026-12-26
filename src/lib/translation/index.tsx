@@ -1,8 +1,5 @@
 import {useCallback, useContext, useMemo, useRef, useState} from 'react'
 import {LayoutAnimation, Platform} from 'react-native'
-import {getLocales} from 'expo-localization'
-import {onTranslateTask} from '@bsky.app/expo-translate-text'
-import {type TranslationTaskResult} from '@bsky.app/expo-translate-text/build/ExpoTranslateText.types'
 import {useLingui} from '@lingui/react/macro'
 import {useFocusEffect} from '@react-navigation/native'
 
@@ -11,93 +8,24 @@ import {codeToLanguageName} from '#/locale/helpers'
 import {logger} from '#/logger'
 import {useLanguagePrefs} from '#/state/preferences'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID, IS_IOS, IS_TRANSLATION_SUPPORTED} from '#/env'
-import {Context} from './context'
+import {IS_ANDROID, IS_TRANSLATION_SUPPORTED} from '#/env'
+import {
+  attemptTranslation,
+  emptyResult as E_EMPTY_RESULT,
+  sameAsSourceLanguage as E_SAME_AS_SOURCE_LANGUAGE,
+} from './TranslationAttempt'
+import {Context} from './TranslationContext'
 import {
   type ContextType,
   type TranslationFunctionParams,
   type TranslationOptions,
   type TranslationState,
 } from './types'
-import {guessLanguage} from './utils'
 
+export * from './TranslationLanguage'
 export * from './types'
-export * from './utils'
 
-const E_SAME_AS_SOURCE_LANGUAGE =
-  'Translation result is the same as the source text.'
-const E_EMPTY_RESULT = 'Translation result is empty.'
 const E_INVALID_SOURCE_LANGUAGE = 'Invalid source language'
-
-/**
- * Attempts on-device translation via @bsky.app/expo-translate-text.
- * Uses a lazy import to avoid crashing if the native module isn't linked into
- * the current build.
- */
-async function attemptTranslation(
-  input: string,
-  targetLangCodeOriginal: string,
-  sourceLangCodeOriginal?: string, // Auto-detects if not provided
-): Promise<{
-  translatedText: string
-  targetLanguage: TranslationTaskResult['targetLanguage']
-  sourceLanguage: TranslationTaskResult['sourceLanguage']
-}> {
-  // Note that Android only supports two-character language codes and will fail
-  // on other input.
-  // https://developers.google.com/android/reference/com/google/mlkit/nl/translate/TranslateLanguage
-  let targetLangCode = IS_ANDROID
-    ? targetLangCodeOriginal.split('-')[0]
-    : targetLangCodeOriginal
-  const sourceLangCode = IS_ANDROID
-    ? sourceLangCodeOriginal?.split('-')[0]
-    : sourceLangCodeOriginal
-
-  // Special cases for regional languages since iOS differentiates and missing
-  // language packs must be downloaded and installed.
-  if (IS_IOS) {
-    const deviceLocales = getLocales()
-    const primaryLanguageTag = deviceLocales[0]?.languageTag
-    switch (targetLangCodeOriginal) {
-      case 'en': // en-US, en-GB
-      case 'es': // es-419, es-ES
-      case 'pt': // pt-BR, pt-PT
-      case 'zh': // zh-Hans-CN, zh-Hant-HK, zh-Hant-TW
-        if (
-          primaryLanguageTag &&
-          primaryLanguageTag.startsWith(targetLangCodeOriginal)
-        ) {
-          targetLangCode = primaryLanguageTag
-        }
-        break
-    }
-  }
-
-  const result = await onTranslateTask({
-    input,
-    targetLangCode,
-    sourceLangCode,
-  })
-
-  // Since `input` is always a string, the result should always be a string.
-  const translatedText =
-    typeof result.translatedTexts === 'string' ? result.translatedTexts : ''
-
-  if (translatedText === input) {
-    throw new Error(E_SAME_AS_SOURCE_LANGUAGE)
-  }
-
-  if (translatedText === '') {
-    throw new Error(E_EMPTY_RESULT)
-  }
-
-  return {
-    translatedText,
-    targetLanguage: result.targetLanguage,
-    sourceLanguage:
-      result.sourceLanguage ?? sourceLangCode ?? guessLanguage(input), // iOS doesn't return the source language
-  }
-}
 
 /**
  * Native translation hook. Attempts on-device translation using Apple
