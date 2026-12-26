@@ -9,7 +9,7 @@ import {
 import {type GroupedNotificationsFeed} from '#/state/queries/notifications/grouped/types'
 import {SHOW_ROW_BORDERS} from '#/screens/Notifications/rowBorders'
 import {atoms as a, useTheme} from '#/alf'
-import {PostControlsSkeleton} from '#/components/PostControls'
+import {PostControlsSkeleton} from '#/components/PostControls/PostControls'
 import * as Skele from '#/components/Skeleton'
 import * as Item from './Item'
 

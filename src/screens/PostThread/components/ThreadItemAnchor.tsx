@@ -52,7 +52,10 @@ import {Embed, PostEmbedViewContext} from '#/components/Post/Embed/PostEmbed'
 import {KnownLikers} from '#/components/Post/KnownLikers'
 import {PostTopic} from '#/components/Post/PostTopic'
 import {TranslatedPost} from '#/components/Post/Translated'
-import {PostControls, PostControlsSkeleton} from '#/components/PostControls'
+import {
+  PostControls,
+  PostControlsSkeleton,
+} from '#/components/PostControls/PostControls'
 import {useFormatPostStatCount} from '#/components/PostControls/PostControlUtils'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'

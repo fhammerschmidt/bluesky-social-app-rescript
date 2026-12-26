@@ -212,7 +212,9 @@ jest.doMock('#/components/Post/ShowMoreTextButton', () =>
   mockNamed('ShowMoreTextButton'),
 )
 jest.doMock('#/components/Post/Translated', () => mockNamed('TranslatedPost'))
-jest.doMock('#/components/PostControls', () => mockNamed('PostControls'))
+jest.doMock('#/components/PostControls/PostControls', () =>
+  mockNamed('PostControls'),
+)
 jest.doMock('#/components/PostControls/DiscoverDebug', () =>
   mockNamed('DiscoverDebug'),
 )

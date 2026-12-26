@@ -266,10 +266,7 @@ let \"PostInner" = React.component((props: innerProps) => {
             },
           )
         }
-        {React.jsx(
-          PostPresentationUi.standaloneControls,
-          {post, record, richText, onPressReply, logContext: #Post},
-        )}
+        {React.jsx(PostControls.make, {post, record, richText, onPressReply, logContext: #Post})}
       </NativeView>
     </NativeView>
   React.jsx(

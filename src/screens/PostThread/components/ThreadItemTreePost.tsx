@@ -42,7 +42,10 @@ import {type AppModerationCause} from '#/components/Pills'
 import {Embed, PostEmbedViewContext} from '#/components/Post/Embed/PostEmbed'
 import {ShowMoreTextButton} from '#/components/Post/ShowMoreTextButton'
 import {TranslatedPost} from '#/components/Post/Translated'
-import {PostControls, PostControlsSkeleton} from '#/components/PostControls'
+import {
+  PostControls,
+  PostControlsSkeleton,
+} from '#/components/PostControls/PostControls'
 import {RichText} from '#/components/RichText'
 import * as Skele from '#/components/Skeleton'
 import {SubtleHover} from '#/components/SubtleHover'

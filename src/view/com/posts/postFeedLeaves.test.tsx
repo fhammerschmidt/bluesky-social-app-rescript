@@ -80,7 +80,7 @@ jest.mock('#/components/Skeleton', () => {
     Round$make: components.Circle,
   }
 })
-jest.mock('#/components/PostControls', () => ({
+jest.mock('#/components/PostControls/PostControls', () => ({
   PostControlsSkeleton: () =>
     mockCreateElement(MockView, {testID: 'post-controls'}),
 }))
