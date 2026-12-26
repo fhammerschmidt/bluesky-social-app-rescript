@@ -139,6 +139,17 @@ jest.mock('#/components/Button', () => ({
   ButtonText: ({children}: PropsWithChildren) =>
     mockCreateElement(MockText, null, children),
 }))
+jest.mock('#/components/forms/Toggle/Panel', () => {
+  const toggle = jest.requireMock<typeof import('#/components/forms/Toggle')>(
+    '#/components/forms/Toggle',
+  )
+  return {
+    make: toggle.Panel,
+    Group$make: toggle.PanelGroup,
+    Text$make: toggle.PanelText,
+    Icon$make: toggle.PanelIcon,
+  }
+})
 jest.mock('#/components/forms/Toggle', () => ({
   Group: (props: PropsWithChildren<Parameters<typeof mockGroup>[0]>) => {
     mockGroup(props)

@@ -221,6 +221,17 @@ jest.mock('#/components/Select', () => ({
   ItemIndicator: () => null,
   ItemText: ({children}: PropsWithChildren) => <MockText>{children}</MockText>,
 }))
+jest.mock('#/components/forms/Toggle/Panel', () => {
+  const toggle = jest.requireMock<typeof import('#/components/forms/Toggle')>(
+    '#/components/forms/Toggle',
+  )
+  return {
+    make: toggle.Panel,
+    Group$make: toggle.PanelGroup,
+    Text$make: toggle.PanelText,
+    Icon$make: toggle.PanelIcon,
+  }
+})
 jest.mock('#/components/forms/Toggle', () => ({
   Group: (props: GroupProps) => {
     mockGroup(props)

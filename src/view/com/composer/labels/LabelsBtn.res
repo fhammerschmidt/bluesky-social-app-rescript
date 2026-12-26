@@ -29,25 +29,10 @@ module ToggleGroup = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Group"
 }
 
-module PanelGroup = {
-  type props = {children: React.element}
-  @module("#/components/forms/Toggle") external make: React.component<props> = "PanelGroup"
-}
-
 module ToggleItem = {
   type selected = {selected: bool}
   type props = {name: label, label: string, hitSlop: float, children: selected => React.element}
   @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
-}
-
-module Panel = {
-  type props = {active: bool, adjacent?: [#trailing | #both | #leading], children: React.element}
-  @module("#/components/forms/Toggle") external make: React.component<props> = "Panel"
-}
-
-module PanelText = {
-  type props = {children: React.element}
-  @module("#/components/forms/Toggle") external make: React.component<props> = "PanelText"
 }
 
 @module("#/components/forms/Toggle") external checkbox: React.component<dict<unknown>> = "Checkbox"
@@ -67,7 +52,7 @@ let item = (name, label, body, adjacent) =>
     {({selected}) =>
       <Panel active=selected ?adjacent>
         {React.jsx(checkbox, dict{})}
-        <PanelText>{body}</PanelText>
+        <Panel.Text>{body}</Panel.Text>
       </Panel>}
   </ToggleItem>
 
@@ -117,7 +102,7 @@ module Inner = {
             disabled=adultLocked
             onChange={values => updateAdultLabels(values)}
           >
-            <PanelGroup>
+            <Panel.Group>
               {item(
                 #sexual,
                 l(Lingui.msg({message: "Suggestive"})),
@@ -136,7 +121,7 @@ module Inner = {
                 Lingui.trans(Lingui.msg({message: "Adult"})),
                 Some(#leading),
               )}
-            </PanelGroup>
+            </Panel.Group>
           </ToggleGroup>
           {labels->Array.includes(#sexual)
             ? <LabelDescriptionText>
