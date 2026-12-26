@@ -25,4 +25,11 @@ module Bluesky = {
 
   @get external action: result => string = "action"
   @get external target: result => Nullable.t<string> = "target"
+
+  @module("@bsky.app/expo-bluesky-swiss-army") @scope("Share")
+  external getInstalledPackages: array<string> => promise<Nullable.t<array<string>>> =
+    "getInstalledPackages"
+
+  @module("@bsky.app/expo-bluesky-swiss-army") @scope("Share")
+  external shareTextToPackage: (string, string) => promise<unknown> = "shareTextToPackage"
 }
