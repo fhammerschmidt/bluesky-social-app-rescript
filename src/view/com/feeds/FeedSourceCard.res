@@ -51,7 +51,7 @@ module Avatar = {
 }
 
 module Description = {
-  type props = {style: Style.t, value: RichText.t, numberOfLines: float}
+  type props = {style: Style.t, value: SdkRichText.t, numberOfLines: float}
   @module("#/components/RichText") external make: React.component<props> = "RichText"
 }
 

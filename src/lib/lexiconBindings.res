@@ -156,3 +156,6 @@ external quotedRecord: schema<quotedRecord> = "viewRecord"
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external generatorView: schema<RescriptAtproto.FeedView.t> = "generatorView"
+
+@module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
+external tag: schema<SdkRichText.tag> = "tag"

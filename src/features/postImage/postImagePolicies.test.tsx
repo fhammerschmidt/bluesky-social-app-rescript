@@ -3,8 +3,11 @@ import {api} from '@bsky/sdk'
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {act, renderHook} from '@testing-library/react-native'
 
-import type {app} from '#/lexicons'
+import {type app} from '#/lexicons'
+import {createSelectedAwaitFinallyGuard} from '../../../packages/bindings/src/NativeControlNative'
 import * as capture from './capture'
+import * as geometry from './components/StoryGeometry'
+import {getStoryPhotos} from './components/StoryMediaModel'
 import * as constants from './const'
 import * as icons from './icons'
 import * as policy from './useCanSharePostImage'
@@ -248,4 +251,94 @@ test('constants and SVG metadata preserve original geometry', () => {
     )
     expect(icons[name].svgViewBox).toBe('0 0 24 24')
   }
+})
+
+test('native selected await runs preflight outside the raw catch and always releases the selected action', async () => {
+  const trace: unknown[] = []
+  const reason = {
+    get RE_EXN_ID() {
+      throw new Error('must not inspect native reason')
+    },
+  }
+  const run = createSelectedAwaitFinallyGuard(
+    (action: 'skip' | 'done' | 'error' | 'before') => {
+      trace.push(action)
+      if (action === 'skip') return
+      if (action === 'before') {
+        // oxlint-disable-next-line typescript/only-throw-error -- native raw rejection
+        throw reason
+      }
+      return {
+        start: () => {
+          trace.push('start')
+          if (action === 'error') {
+            // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- native raw rejection
+            return Promise.reject(reason)
+          }
+          return Promise.resolve('saved')
+        },
+        onSuccess: value => {
+          trace.push(value)
+        },
+        onFailure: error => {
+          trace.push(error === reason)
+        },
+        onFinally: () => {
+          trace.push('release')
+        },
+      }
+    },
+  )
+  await run('skip')
+  await expect(run('before')).rejects.toBe(reason)
+  await run('done')
+  await run('error')
+  expect(trace).toEqual([
+    'skip',
+    'before',
+    'done',
+    'start',
+    'saved',
+    'release',
+    'error',
+    'start',
+    true,
+    'release',
+  ])
+})
+
+test('story frame geometry preserves the original 9:16 capture proportions', () => {
+  expect(geometry.width).toBe(360)
+  expect(geometry.height).toBe(640)
+  expect(geometry.safeTop).toBe(640 * 0.11)
+  expect(geometry.safeSide).toBe(360 * 0.06)
+  expect(geometry.safeBottom).toBe(640 * 0.2)
+  expect(geometry.safeBottomHeavy).toBe(640 * 0.1)
+  expect(geometry.cardWidth).toBe(Math.min(360 * 0.84, 360 - 360 * 0.06 * 2))
+  expect(geometry.fillWidthScale).toBe(
+    (360 - geometry.safeSide * 2) / geometry.cardWidth,
+  )
+  expect(geometry.logoWidth).toBe(360 * 0.3)
+  expect(geometry.logoHeight).toBe(geometry.logoWidth * (17 / 64))
+  expect(geometry.logoGap).toBe(Math.max(geometry.logoHeight * 1.1, 56 / 3))
+  expect(geometry.minMediaScale).toBe(0.5)
+})
+
+test('story photos use full-size images without losing native enumerable extensions', () => {
+  const symbol = Symbol('extension')
+  const original = {
+    thumb: 'thumbnail',
+    fullsize: 'full',
+    alt: 'original',
+    extra: 7,
+    [symbol]: 'retained',
+  }
+  const photos = getStoryPhotos({
+    $type: 'app.bsky.embed.images#view',
+    images: [original, original, original, original, original],
+  })
+  expect(photos).toHaveLength(4)
+  expect(photos?.[0]).toEqual({...original, thumb: 'full', alt: ''})
+  expect(photos?.[0]).not.toBe(original)
+  expect(original.alt).toBe('original')
 })
