@@ -235,3 +235,8 @@ external useSizeState: NativeEvents.size => (NativeEvents.size, NativeEvents.siz
 
 @module("react")
 external useEffectEveryRender: (unit => unit) => unit = "useEffect"
+
+module DictUpdate = {
+  @unboxed type update<'a> = Set(dict<'a>) | Modify(dict<'a> => dict<'a>)
+  @module("react") external useState: dict<'a> => (dict<'a>, update<'a> => unit) = "useState"
+}
