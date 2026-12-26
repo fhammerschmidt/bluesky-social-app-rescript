@@ -6,12 +6,10 @@ import {
 } from '@bsky/sdk/moderation'
 
 import {labelIsHideableOffense} from '#/lib/moderation'
-import {
-  isNonEmpty,
-  type NotificationView,
-} from '#/state/queries/notifications/grouped/types'
+import {type NotificationView} from '#/state/queries/notifications/grouped/types'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {isNonEmpty} from './GroupedNotificationTypes'
 
 /**
  * Notification actors are basic views, but actors loaded with "Show more"

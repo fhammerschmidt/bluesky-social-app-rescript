@@ -18,10 +18,6 @@ type StarterPackView = app.bsky.graph.defs.StarterPackViewBasic
  */
 export type NonEmptyArray<T> = [T, ...T[]]
 
-export function isNonEmpty<T>(items: T[]): items is NonEmptyArray<T> {
-  return items.length > 0
-}
-
 /**
  * A parent post that may no longer be viewable. Kept explicit so the row can
  * say "replied to a deleted post" rather than dropping the notification.
