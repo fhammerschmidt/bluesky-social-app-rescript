@@ -224,6 +224,16 @@ external useEmptyIntState: unit => (option<int>, option<int> => unit) = "useStat
 external useMemo9: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => 'result = "useMemo"
 
 @module("react")
+external useMemo10: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j)) => 'result =
+  "useMemo"
+
+@module("react")
+external useMemo17: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n, 'o, 'p, 'q),
+) => 'result = "useMemo"
+
+@module("react")
 external useLazyNullableBoolState: (unit => Nullable.t<bool>) => (
   Nullable.t<bool>,
   Nullable.t<bool> => unit,

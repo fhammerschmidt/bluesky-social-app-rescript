@@ -221,7 +221,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
     | _ => Style.Array([plainStyles, suffixStyles])
     }
   , (plainStyles, suffixStyles, emojiSize))
-  let elements = React.useMemo1(() => {
+  let elements = ReactState.useMemo10(() => {
     if noFacets {
       []
     } else {
@@ -299,18 +299,18 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
       }
       els
     }
-  }, [
-    JsValue.toUnknown(noFacets),
-    JsValue.toUnknown(authorHandle),
-    JsValue.toUnknown(disableLinks),
-    JsValue.toUnknown(disableMentionFacetValidation),
-    JsValue.toUnknown(enableTags),
-    JsValue.toUnknown(interactiveStyles),
-    JsValue.toUnknown(onLinkPress),
-    JsValue.toUnknown(richText),
-    JsValue.toUnknown(selectable),
-    JsValue.toUnknown(shouldProxyLinks),
-  ])
+  }, (
+    noFacets,
+    authorHandle,
+    disableLinks,
+    disableMentionFacetValidation,
+    enableTags,
+    interactiveStyles,
+    onLinkPress,
+    richText,
+    selectable,
+    shouldProxyLinks,
+  ))
   let children = noFacets ? React.string(text) : React.array(elements)
   let numberOfLines = emojiOnly ? Nullable.undefined : numberOfLines
   ReactState.useMemo9(() => {

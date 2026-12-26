@@ -188,7 +188,7 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props) => {
     () => ReactElements.RenderChild.render(children, state),
     (children, state),
   )
-  let pressable = React.useMemo1(() => {
+  let pressable = ReactState.useMemo17(() => {
     let start = dict{
       "accessibilityHint": JsValue.toUnknown(Nullable.undefined),
       "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop10),
@@ -221,25 +221,25 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props) => {
       start
     }
     React.jsx(NativePressable.raw, hostProps)
-  }, [
-    JsValue.toUnknown(disabled),
-    JsValue.toUnknown(isInvalid),
-    JsValue.toUnknown(label),
-    JsValue.toUnknown(onBlur),
-    JsValue.toUnknown(onFocus),
-    JsValue.toUnknown(onHoverIn),
-    JsValue.toUnknown(onHoverOut),
-    JsValue.toUnknown(onPress),
-    JsValue.toUnknown(onPressIn),
-    JsValue.toUnknown(onPressOut),
-    JsValue.toUnknown(rest),
-    JsValue.toUnknown(role),
-    JsValue.toUnknown(selected),
-    JsValue.toUnknown(disabledValue),
-    JsValue.toUnknown(accessibilityState),
-    JsValue.toUnknown(hostStyle),
-    JsValue.toUnknown(child),
-  ])
+  }, (
+    disabled,
+    isInvalid,
+    label,
+    onBlur,
+    onFocus,
+    onHoverIn,
+    onHoverOut,
+    onPress,
+    onPressIn,
+    onPressOut,
+    rest,
+    role,
+    selected,
+    disabledValue,
+    accessibilityState,
+    hostStyle,
+    child,
+  ))
   React.useMemo2(
     () => React.jsx(itemContext->React.Context.provider, {value: state, children: pressable}),
     (state, pressable),
