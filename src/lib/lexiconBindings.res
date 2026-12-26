@@ -156,3 +156,28 @@ external quotedRecord: schema<quotedRecord> = "viewRecord"
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external generatorView: schema<RescriptAtproto.FeedView.t> = "generatorView"
+
+@module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
+external tag: schema<SdkRichText.tag> = "tag"
+
+@get external quotedAuthor: quotedRecord => ProfileModeration.view = "author"
+
+@tag("success")
+type parseResult<'a> =
+  | @as(true) Valid({value: 'a})
+  | @as(false) Invalid({})
+
+@module("#/types/bsky")
+external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileViewBasic: schema<ProfileModeration.view> = "profileViewBasic"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external postView: schema<RescriptAtproto.PostView.t> = "postView"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external blockedPost: schema<RescriptAtproto.PostView.unavailable> = "blockedPost"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external notFoundPost: schema<RescriptAtproto.PostView.unavailable> = "notFoundPost"

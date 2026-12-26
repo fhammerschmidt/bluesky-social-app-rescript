@@ -53,11 +53,6 @@ external recordToSettings: threadgateRecord => Nullable.t<array<allowSetting>> =
 external settingsToRecord: array<allowSetting> => option<rules> =
   "threadgateAllowUISettingToAllowRecordValue"
 
-type postgateInput = {post: string, embeddingRules: rules}
-
-@module("#/state/queries/postgate/util")
-external createPostgateRecord: postgateInput => Nullable.t<postgate> = "createPostgateRecord"
-
 @module("fast-deep-equal") external deepEqual: (unknown, unknown) => bool = "default"
 type mutationInput = {threadgateAllowRules: option<rules>, postgateEmbeddingRules: rules}
 type mutationOptions = {onError: unknown => unit, onSettled: unit => unit}
@@ -162,18 +157,22 @@ let \"ThreadgateBtn" = (
     | _ => None
     },
   })
-  let prefPostgate = createPostgateRecord({
-    post: "",
-    embeddingRules: switch preferences
-    ->Nullable.toOption
-    ->Option.flatMap(p => p->getInteraction->Nullable.toOption)
-    ->Option.flatMap(s => s.postgateEmbeddingRules->Nullable.toOption) {
-    | Some(rules) if V.isTruthy(rules) => rules
-    | _ => []
-    },
-  })
+  let prefPostgate = Nullable.make(
+    PostgatePolicy.createPostgateRecord({
+      post: "",
+      embeddingRules: Some(
+        switch preferences
+        ->Nullable.toOption
+        ->Option.flatMap(p => p->getInteraction->Nullable.toOption)
+        ->Option.flatMap(s => s.postgateEmbeddingRules->Nullable.toOption) {
+        | Some(rules) if V.isTruthy(rules) => rules
+        | _ => []
+        },
+      ),
+    }),
+  )
   let isDirty = React.useMemo4(() => {
-    let everybody: array<allowSetting> = [{kind: #everybody}]
+    let everybody: array<allowSetting> = [ThreadgateTypes.Everybody({})]
     !deepEqual(
       V.toUnknown(threadgateAllowUISettings),
       V.toUnknown(prefThreadgate->Nullable.toOption->Option.getOr(everybody)),
@@ -198,7 +197,10 @@ let \"ThreadgateBtn" = (
   })
   let anyoneCanReply =
     threadgateAllowUISettings->Array.length == 1 &&
-      (threadgateAllowUISettings->Array.getUnsafe(0)).kind == #everybody
+      switch threadgateAllowUISettings->Array.getUnsafe(0) {
+      | ThreadgateTypes.Everybody(_) => true
+      | _ => false
+      }
   let anyoneCanQuote = switch postgate->embeddingRules {
   | Nullable.Value(rules) if V.isTruthy(rules) => rules->Array.length == 0
   | _ => true

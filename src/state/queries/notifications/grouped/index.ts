@@ -15,7 +15,7 @@ import {
   getUnresolvedActorDids,
   type GroupActorsPage,
   selectLoadedActors,
-} from '#/state/queries/notifications/grouped/group-actors'
+} from '#/state/queries/notifications/grouped/groupActors'
 import {
   getNewestAt,
   hydratePage,
@@ -38,7 +38,7 @@ import {
   useAutoPagination,
 } from '#/state/queries/util'
 import {useAppviewClient, useSession} from '#/state/session'
-import {useThreadgateHiddenReplyUris} from '#/state/threadgate-hidden-replies'
+import {useThreadgateHiddenReplyUris} from '#/state/threadgateHiddenReplies'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 

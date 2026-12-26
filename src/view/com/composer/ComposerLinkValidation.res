@@ -149,7 +149,7 @@ let reportDraftSaved = (ax, posts: array<T.post>, isNewDraft) => {
   ax->draftSaveMetric({
     isNewDraft,
     hasText: posts->Array.some(post =>
-      post.T.richtext->RichText.text->String.trim->String.length > 0
+      post.T.richtext->SdkRichText.text->String.trim->String.length > 0
     ),
     hasImages: posts->Array.some(post =>
       switch post.embed.media {
@@ -172,7 +172,7 @@ let reportDraftSaved = (ax, posts: array<T.post>, isNewDraft) => {
     hasQuote: posts->Array.some(post => V.isTruthy(post.embed.quote)),
     hasLink: posts->Array.some(post => V.isTruthy(post.embed.link)),
     postCount: posts->Array.length,
-    textLength: (posts->Array.getUnsafe(0)).richtext->RichText.text->String.length,
+    textLength: (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
   })
 }
 
@@ -189,7 +189,7 @@ let validatePublishPolls = (posts: array<T.post>, composerDispatch, setPollQuest
   } else {
     switch posts->Array.find(post =>
       switch post.poll {
-      | Some(poll) if V.isTruthy(poll) => !PollState.hasVisibleText(post.richtext->RichText.text)
+      | Some(poll) if V.isTruthy(poll) => !PollState.hasVisibleText(post.richtext->SdkRichText.text)
       | _ => false
       }
     ) {
