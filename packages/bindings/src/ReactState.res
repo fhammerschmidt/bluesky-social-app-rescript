@@ -254,3 +254,10 @@ external useSetUpdaterState: Set.t<'a> => (Set.t<'a>, (Set.t<'a> => Set.t<'a>) =
 
 @module("react")
 external useBoolUpdaterState: bool => (bool, (bool => bool) => unit) = "useState"
+
+// State starts as undefined; the consumer forwards the native direct setter.
+@module("react")
+external useUninitializedDataState: unit => (option<'a>, 'a => unit) = "useState"
+
+@module("react")
+external useCallback11: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k)) => 'fn = "useCallback"
