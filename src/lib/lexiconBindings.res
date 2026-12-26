@@ -169,3 +169,15 @@ type parseResult<'a> =
 
 @module("#/types/bsky")
 external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileViewBasic: schema<ProfileModeration.view> = "profileViewBasic"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external postView: schema<RescriptAtproto.PostView.t> = "postView"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external blockedPost: schema<RescriptAtproto.PostView.unavailable> = "blockedPost"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external notFoundPost: schema<RescriptAtproto.PostView.unavailable> = "notFoundPost"

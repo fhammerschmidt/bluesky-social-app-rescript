@@ -37,3 +37,7 @@ let authorDid = post => author(post).did
 @set external setReplyCount: (t, float) => unit = "replyCount"
 
 @set external setViewer: (t, viewer) => unit = "viewer"
+
+// Both unavailable feed view kinds carry the original URI.
+type unavailable
+@get external unavailableUri: unavailable => string = "uri"
