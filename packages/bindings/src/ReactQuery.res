@@ -242,6 +242,15 @@ type storedQueryOptions<'key, 'result> = {
   queryFn: unit => promise<'result>,
 }
 
+@obj
+external storedOptions: (
+  ~queryKey: 'key,
+  ~queryFn: unit => promise<'result>,
+  ~staleTime: float,
+  ~gcTime: float,
+  ~enabled: bool,
+) => storedQueryOptions<'key, 'result> = ""
+
 @module("@tanstack/react-query")
 external useStoredQuery: storedQueryOptions<'key, 'result> => fullQueryResult<'result> = "useQuery"
 
@@ -610,3 +619,103 @@ external variableErrorObserved: variableMutationResult<'variables, 'result> => N
   "error"
 
 @get external fullLoadingObserved: fullQueryResult<'result> => bool = "isLoading"
+
+// Unlike onMutate, these optional lifecycle stages need not create a preceding
+// awaited preparation step. The callbacks receive the original variables.
+type mutationWithVariableCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useMutationWithVariableCallbacks: mutationWithVariableCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+// A mutation filter may compare the actual submitted variables by identity.
+type pendingMutationState<'variables> = {variables: Nullable.t<'variables>}
+type pendingMutation<'variables> = {state: pendingMutationState<'variables>}
+
+type pendingMutationFilter<'variables> = {
+  mutationKey: array<string>,
+  predicate: pendingMutation<'variables> => bool,
+}
+
+@module("@tanstack/react-query")
+external useIsMutating: pendingMutationFilter<'variables> => float = "useIsMutating"
+
+@get
+external callbackMutate: callbackMutationResult<'variables> => ('variables, errorCallback) => unit =
+  "mutate"
+
+@get external callbackMutationPending: callbackMutationResult<'variables> => bool = "isPending"
+
+@get
+external variableMutateRawObserved: variableMutationResult<
+  'variables,
+  'result,
+> => 'variables => unknown = "mutate"
+
+type queryContext<'meta>
+@get external queryMeta: queryContext<'meta> => Nullable.t<'meta> = "meta"
+@set external setQueryMeta: (queryContext<'meta>, 'meta) => unit = "meta"
+
+type contextualQueryOptions<'key, 'result, 'meta> = {
+  enabled: bool,
+  queryKey: 'key,
+  queryFn: queryContext<'meta> => promise<'result>,
+  placeholderData: unit => option<'result>,
+  select: 'result => 'result,
+}
+
+@module("@tanstack/react-query")
+external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => fullQueryResult<
+  'result,
+> = "useQuery"
+
+@get external fullFetchingObserved: fullQueryResult<'result> => bool = "isFetching"
+@get external fullErrorFlagObserved: fullQueryResult<'result> => bool = "isError"
+
+@get
+external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =
+  "error"
+
+type nullablePlaceholderOptions<'key, 'record> = {
+  enabled: bool,
+  queryKey: 'key,
+  placeholderData: Nullable.t<'record>,
+  staleTime: float,
+  queryFn: unit => promise<Null.t<'record>>,
+}
+
+@module("@tanstack/react-query")
+external useNullablePlaceholderQuery: nullablePlaceholderOptions<'key, 'record> => fullQueryResult<
+  Null.t<'record>,
+> = "useQuery"
+
+@get external fullNullResultData: fullQueryResult<Null.t<'a>> => Nullable.t<'a> = "data"
+
+type asyncSuccessMutationOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: ('result, 'variables) => promise<unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessMutation: asyncSuccessMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type variableSuccessErrorOptions<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => unit,
+  onError: (JsPromise.reason, 'variables) => unit,
+}
+
+@module("@tanstack/react-query")
+external useVariableSuccessErrorMutation: variableSuccessErrorOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

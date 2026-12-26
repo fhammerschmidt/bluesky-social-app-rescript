@@ -2,7 +2,7 @@ import {RichText} from '@bsky/sdk/richtext'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {type ComposerImage, type InitialImage} from '#/state/gallery'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {
   composerReducer,
   type ComposerState,
@@ -34,8 +34,9 @@ jest.mock('#/logger', () => ({
 // Use the actual pure threadgate conversion, without importing unrelated query hooks.
 jest.mock('#/state/queries/threadgate', () => ({
   threadgateRecordToAllowUISetting: jest.requireActual<
-    typeof import('#/state/queries/threadgate/util')
-  >('#/state/queries/threadgate/util').threadgateRecordToAllowUISetting,
+    typeof import('#/state/queries/threadgate/ThreadgatePolicy')
+  >('#/state/queries/threadgate/ThreadgatePolicy')
+    .threadgateRecordToAllowUISetting,
 }))
 
 const image = (id: string): ComposerImage => ({

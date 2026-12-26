@@ -144,7 +144,7 @@ jest.mock('#/state/queries/join-links', () => {
 jest.mock('#/state/queries/resolveLink', () => ({
   useResolveLinkQuery: (uri: string) => mockQuery(uri),
 }))
-jest.mock('#/state/queries/postgate/util', () => ({
+jest.mock('#/state/queries/postgate/PostgateEmbeds', () => ({
   createEmbedViewRecordFromPost: (post: unknown) => mockCreateRecord(post),
 }))
 jest.mock('#/lib/icons', () => ({InfoCircleIcon: mockComponent('info-icon')}))

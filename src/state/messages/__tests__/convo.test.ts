@@ -12,7 +12,7 @@ import {chat} from '#/lexicons'
  * The real modules pull in most of the app (Reanimated, GrowthBook, every
  * query), none of which these tests touch.
  */
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   isProfileShadowApplied: () => false,
   listenProfileShadowUpdate: () => () => {},
   mergeShadow: (a: object, b: object) => ({...a, ...b}),

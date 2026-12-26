@@ -16,3 +16,10 @@ type props = {
 }
 
 let \"ComposerFooter": props => React.element
+
+module Camera: {
+  type props = {disabled: bool, onAdd: array<ComposerDraftTypes.image> => unit}
+
+  @module("#/view/com/composer/photos/OpenCameraBtn")
+  external make: React.component<props> = "OpenCameraBtn"
+}

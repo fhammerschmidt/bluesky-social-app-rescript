@@ -98,7 +98,7 @@ jest.mock('#/analytics', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: app.bsky.actor.defs.ProfileViewBasic) =>
     mockShadow ?? profile,
 }))
