@@ -1,5 +1,5 @@
-import {memo, useMemo, useRef, useState} from 'react'
-import {Text as RNText, View} from 'react-native'
+import {memo, useMemo} from 'react'
+import {View} from 'react-native'
 import {AtUri} from '@atproto/syntax'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {Plural, Trans, useLingui} from '@lingui/react/macro'
@@ -9,7 +9,6 @@ import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {makeProfileLink} from '#/lib/routes/links'
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {niceDate} from '#/lib/strings/time'
 import {
   getShadowedPostRecord,
   POST_TOMBSTONE,
@@ -22,9 +21,9 @@ import {useSession} from '#/state/session'
 import {type OnPostSuccessData} from '#/state/shell/composer'
 import {useMergedThreadgateHiddenReplies} from '#/state/threadgate-hidden-replies'
 import {PreviewableUserAvatar} from '#/view/com/util/UserAvatar'
+import {ExpandedPostDetails} from '#/screens/PostThread/components/ExpandedPostDetails'
 import {LikesStat} from '#/screens/PostThread/components/LikesStat'
 import {PostTopicCard} from '#/screens/PostThread/components/PostTopicCard'
-import {PostViewCount} from '#/screens/PostThread/components/PostViewCount'
 import {ThreadItemAnchorFollowButton} from '#/screens/PostThread/components/ThreadItemAnchorFollowButton'
 import {
   POST_NUMBER_INLINE_OFFSET,
@@ -37,9 +36,7 @@ import {
   REPLY_LINE_WIDTH,
 } from '#/screens/PostThread/const'
 import {atoms as a, useTheme} from '#/alf'
-import {Button} from '#/components/Button'
 import {DebugFieldDisplay} from '#/components/DebugFieldDisplay'
-import {CalendarClock_Stroke2_Corner0_Rounded as CalendarClockIcon} from '#/components/icons/SvgIconCalendar'
 import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/SvgIconTrash'
 import {GalleryBleed} from '#/components/images/Gallery/ImageGallery'
 import {Link} from '#/components/Link'
@@ -47,7 +44,6 @@ import {ContentHider} from '#/components/moderation/ContentHider'
 import {PostAlerts} from '#/components/moderation/PostAlerts'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
 import {type AppModerationCause} from '#/components/Pills'
-import {EditedLabel} from '#/components/Post/Edited'
 import {Embed, PostEmbedViewContext} from '#/components/Post/Embed/PostEmbed'
 import {KnownLikers} from '#/components/Post/KnownLikers'
 import {PostTopic} from '#/components/Post/PostTopic'
@@ -59,16 +55,13 @@ import {
 import {useFormatPostStatCount} from '#/components/PostControls/PostControlUtils'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'
-import * as Prompt from '#/components/Prompt'
 import {RichText} from '#/components/RichText'
 import * as Skele from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
-import {WhoCanReply} from '#/components/WhoCanReply'
 import {Features, useAnalytics} from '#/analytics'
 import {useFeedItemFeedback} from '#/features/feedFeedback/FeedFeedback'
 import {useActorStatus} from '#/features/liveNow'
-import {app} from '#/lexicons'
-import * as bsky from '#/types/bsky'
+import {type app} from '#/lexicons'
 
 export function ThreadItemAnchor({
   item,
@@ -519,239 +512,6 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
     </>
   )
 })
-
-function ExpandedPostDetails({
-  post,
-  editedAt,
-  isThreadAuthor,
-  showViewCount,
-}: {
-  post: Extract<ThreadItem, {type: 'threadPost'}>['value']['post']
-  editedAt: string | undefined
-  isThreadAuthor: boolean
-  showViewCount: boolean
-}) {
-  const t = useTheme()
-  const {i18n} = useLingui()
-  const isRootPost = !('reply' in post.record)
-
-  const [widths, setWidths] = useState({
-    available: 0,
-    date: 0,
-    meta: 0,
-    reply: 0,
-  })
-  const hasMeta = widths.meta > 0
-  const wrapMeta =
-    hasMeta &&
-    widths.available > 0 &&
-    widths.date + a.gap_md.gap + widths.meta + widths.reply > widths.available
-
-  const wrapReply =
-    widths.reply > 0 &&
-    widths.available > 0 &&
-    widths.date + widths.reply > widths.available
-
-  /*
-   * Only at very large font sizes, where the views and edited labels don't fit
-   * side by side even on their own line.
-   */
-  const wrapMetaItems = widths.available > 0 && widths.meta > widths.available
-
-  function measure(part: keyof typeof widths, width: number) {
-    setWidths(prev => (prev[part] === width ? prev : {...prev, [part]: width}))
-  }
-
-  const metaRowRef = useRef<React.ComponentRef<typeof View>>(null)
-  const editedRef = useRef<React.ComponentRef<typeof View>>(null)
-
-  /*
-   * The row's own width is capped at its parent's, so with an edited label the
-   * natural width comes from that label's right edge, which isn't. It's read
-   * from the row's onLayout because on web that only fires on size changes,
-   * and the label can move without resizing. Once the label has wrapped to a
-   * second line, keep the last value: the row wraps only while that is wider
-   * than the available space, and unwraps (and re-measures) by itself if the
-   * labels shrink.
-   */
-  function measureMetaRow(width: number) {
-    const row = metaRowRef.current
-    const edited = editedRef.current
-    if (!row || !edited) {
-      measure('meta', width)
-      return
-    }
-    edited.measureLayout(row, (x, y, editedWidth, editedHeight) => {
-      if (y < editedHeight) {
-        measure('meta', x + editedWidth)
-      }
-    })
-  }
-
-  const meta =
-    showViewCount || editedAt ? (
-      <View
-        key="meta"
-        style={[
-          {maxWidth: '100%'},
-          (wrapMeta && !wrapReply) || wrapMetaItems
-            ? {width: '100%'}
-            : {marginLeft: hasMeta && !wrapMeta ? a.gap_md.gap : 0},
-        ]}>
-        {/*
-         * Only wraps when it has a definite width. Yoga sizes a content-sized
-         * wrapping row to exactly its children's width, then a sub-pixel
-         * rounding difference can push the last child onto a second line.
-         */}
-        <View
-          ref={metaRowRef}
-          onLayout={e => measureMetaRow(e.nativeEvent.layout.width)}
-          style={[
-            a.flex_row,
-            a.align_center,
-            a.gap_md,
-            wrapMetaItems
-              ? [a.flex_wrap, {rowGap: a.gap_xs.gap}]
-              : a.self_start,
-          ]}>
-          {showViewCount && <PostViewCount key={post.uri} post={post} />}
-          {editedAt && (
-            <View ref={editedRef}>
-              <EditedLabel post={post} />
-            </View>
-          )}
-        </View>
-      </View>
-    ) : null
-  const reply = isRootPost ? (
-    <View
-      key="reply"
-      onLayout={e => measure('reply', e.nativeEvent.layout.width)}
-      style={{marginLeft: 'auto', paddingLeft: a.gap_md.gap, maxWidth: '100%'}}>
-      <WhoCanReply post={post} isThreadAuthor={isThreadAuthor} plain />
-    </View>
-  ) : null
-
-  return (
-    <View style={[a.gap_md, a.pt_md, a.align_start]}>
-      <BackdatedPostIndicator post={post} />
-      <View
-        onLayout={e => measure('available', e.nativeEvent.layout.width)}
-        style={[
-          a.self_stretch,
-          a.flex_row,
-          a.align_center,
-          a.flex_wrap,
-          {rowGap: a.gap_sm.gap},
-        ]}>
-        <View
-          style={[
-            a.flex_row,
-            a.align_center,
-            wrapReply && {width: '100%'},
-            {maxWidth: '100%'},
-          ]}>
-          <Text
-            onLayout={e => measure('date', e.nativeEvent.layout.width)}
-            style={[
-              a.text_sm,
-              t.atoms.text_contrast_medium,
-              {maxWidth: '100%'},
-            ]}>
-            {niceDate(i18n, post.indexedAt, 'dot separated')}
-          </Text>
-        </View>
-        {wrapMeta && !wrapReply ? [reply, meta] : [meta, reply]}
-      </View>
-    </View>
-  )
-}
-
-function BackdatedPostIndicator({post}: {post: app.bsky.feed.defs.PostView}) {
-  const t = useTheme()
-  const {t: l, i18n} = useLingui()
-  const control = Prompt.usePromptControl()
-
-  const indexedAt = new Date(post.indexedAt)
-  const createdAt = bsky.isType(app.bsky.feed.post, post.record)
-    ? new Date(post.record.createdAt)
-    : new Date(post.indexedAt)
-
-  // backdated if createdAt is 24 hours or more before indexedAt
-  const isBackdated =
-    indexedAt.getTime() - createdAt.getTime() > 24 * 60 * 60 * 1000
-
-  if (!isBackdated) return null
-
-  return (
-    <>
-      <Button
-        label={l`Archived post`}
-        accessibilityHint={l`Shows information about when this post was created`}
-        onPress={e => {
-          e.preventDefault()
-          e.stopPropagation()
-          control.open()
-        }}>
-        {({hovered, pressed}) => (
-          <View
-            style={[
-              a.flex_row,
-              a.align_center,
-              a.rounded_full,
-              t.atoms.bg_contrast_25,
-              (hovered || pressed) && t.atoms.bg_contrast_50,
-              {
-                gap: 3,
-                paddingHorizontal: 6,
-                paddingVertical: 3,
-              },
-            ]}>
-            <CalendarClockIcon fill={t.palette.yellow} size="sm" aria-hidden />
-            <Text
-              style={[
-                a.text_xs,
-                a.font_semi_bold,
-                a.leading_tight,
-                t.atoms.text_contrast_medium,
-              ]}>
-              <Trans>Archived from {niceDate(i18n, createdAt, 'medium')}</Trans>
-            </Text>
-          </View>
-        )}
-      </Button>
-
-      <Prompt.Outer control={control}>
-        <Prompt.Content>
-          <Prompt.TitleText>
-            <Trans>Archived post</Trans>
-          </Prompt.TitleText>
-          <Prompt.DescriptionText>
-            <Trans>
-              This post claims to have been created on{' '}
-              <RNText style={[a.font_semi_bold]}>
-                {niceDate(i18n, createdAt)}
-              </RNText>
-              , but was first seen by Bluesky on{' '}
-              <RNText style={[a.font_semi_bold]}>
-                {niceDate(i18n, indexedAt)}
-              </RNText>
-              .
-            </Trans>
-          </Prompt.DescriptionText>
-          <Prompt.DescriptionText>
-            <Trans>
-              Bluesky cannot confirm the authenticity of the claimed date.
-            </Trans>
-          </Prompt.DescriptionText>
-        </Prompt.Content>
-        <Prompt.Actions>
-          <Prompt.Action cta={l`Okay`} onPress={() => {}} />
-        </Prompt.Actions>
-      </Prompt.Outer>
-    </>
-  )
-}
 
 function getThreadAuthor(
   post: app.bsky.feed.defs.PostView,
