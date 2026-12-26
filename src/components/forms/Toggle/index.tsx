@@ -1,65 +1,16 @@
-import {createContext, useCallback, useContext, useMemo} from 'react'
-import {
-  Pressable,
-  type PressableProps,
-  type StyleProp,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import {useMemo} from 'react'
+import {type StyleProp, View, type ViewStyle} from 'react-native'
 import Animated, {Easing, LinearTransition} from 'react-native-reanimated'
 
-import {HITSLOP_10} from '#/lib/constants'
-import {useHaptics} from '#/lib/haptics'
-import {
-  atoms as a,
-  native,
-  platform,
-  type TextStyleProp,
-  useTheme,
-  type ViewStyleProp,
-} from '#/alf'
-import {useInteractionState} from '#/components/hooks/useInteractionState'
+import {atoms as a, native, platform, type TextStyleProp, useTheme} from '#/alf'
 import {CheckThick_Stroke2_Corner0_Rounded as Checkmark} from '#/components/icons/SvgIconCheck'
 import {Text} from '#/components/Typography'
 import {IS_NATIVE} from '#/env'
+import {type ItemState, useItemContext} from './ToggleItem'
 
-export * from './Panel'
-
-export type ItemState = {
-  name: string
-  selected: boolean
-  disabled: boolean
-  isInvalid: boolean
-  hovered: boolean
-  pressed: boolean
-  focused: boolean
-}
-
-const ItemContext = createContext<ItemState>({
-  name: '',
-  selected: false,
-  disabled: false,
-  isInvalid: false,
-  hovered: false,
-  pressed: false,
-  focused: false,
-})
-ItemContext.displayName = 'ToggleItemContext'
-
-const GroupContext = createContext<{
-  values: string[]
-  disabled: boolean
-  type: 'radio' | 'checkbox'
-  maxSelectionsReached: boolean
-  setFieldValue: (props: {name: string; value: boolean}) => void
-}>({
-  type: 'checkbox',
-  values: [],
-  disabled: false,
-  maxSelectionsReached: false,
-  setFieldValue: () => {},
-})
-GroupContext.displayName = 'ToggleGroupContext'
+export {Panel, PanelGroup, PanelIcon, PanelText} from './Panel'
+export type {ItemProps, ItemState} from './ToggleItem'
+export {Item, useItemContext} from './ToggleItem'
 
 export type GroupProps = React.PropsWithChildren<{
   type?: 'radio' | 'checkbox'
@@ -71,187 +22,7 @@ export type GroupProps = React.PropsWithChildren<{
   style?: StyleProp<ViewStyle>
 }>
 
-export type ItemProps = ViewStyleProp & {
-  type?: 'radio' | 'checkbox'
-  name: string
-  label: string
-  value?: boolean
-  disabled?: boolean
-  onChange?: (selected: boolean) => void
-  isInvalid?: boolean
-  children: ((props: ItemState) => React.ReactNode) | React.ReactNode
-  hitSlop?: PressableProps['hitSlop']
-  highlightRow?: boolean
-  testID?: string
-}
-
-export function useItemContext() {
-  return useContext(ItemContext)
-}
-
-export function Group({
-  children,
-  values: providedValues,
-  onChange,
-  disabled = false,
-  type = 'checkbox',
-  maxSelections,
-  label,
-  style,
-}: GroupProps) {
-  const groupRole = type === 'radio' ? 'radiogroup' : undefined
-  const values = type === 'radio' ? providedValues.slice(0, 1) : providedValues
-
-  const setFieldValue = useCallback<
-    (props: {name: string; value: boolean}) => void
-  >(
-    ({name, value}) => {
-      if (type === 'checkbox') {
-        const pruned = values.filter(v => v !== name)
-        const next = value ? pruned.concat(name) : pruned
-        onChange(next)
-      } else {
-        onChange([name])
-      }
-    },
-    [type, onChange, values],
-  )
-
-  const maxReached = !!(
-    type === 'checkbox' &&
-    maxSelections &&
-    values.length >= maxSelections
-  )
-
-  const context = useMemo(
-    () => ({
-      values,
-      type,
-      disabled,
-      maxSelectionsReached: maxReached,
-      setFieldValue,
-    }),
-    [values, disabled, type, maxReached, setFieldValue],
-  )
-
-  return (
-    <GroupContext.Provider value={context}>
-      <View
-        style={[a.w_full, style]}
-        role={groupRole}
-        {...(groupRole === 'radiogroup'
-          ? {
-              'aria-label': label,
-              accessibilityLabel: label,
-              accessibilityRole: groupRole,
-            }
-          : {})}>
-        {children}
-      </View>
-    </GroupContext.Provider>
-  )
-}
-
-export function Item({
-  children,
-  name,
-  value = false,
-  disabled: itemDisabled = false,
-  onChange,
-  isInvalid,
-  style,
-  type = 'checkbox',
-  label,
-  highlightRow,
-  ...rest
-}: ItemProps) {
-  const t = useTheme()
-
-  const {
-    values: selectedValues,
-    type: groupType,
-    disabled: groupDisabled,
-    setFieldValue,
-    maxSelectionsReached,
-  } = useContext(GroupContext)
-  const {
-    state: hovered,
-    onIn: onHoverIn,
-    onOut: onHoverOut,
-  } = useInteractionState()
-  const {
-    state: pressed,
-    onIn: onPressIn,
-    onOut: onPressOut,
-  } = useInteractionState()
-  const {state: focused, onIn: onFocus, onOut: onBlur} = useInteractionState()
-  const haptics = useHaptics()
-
-  const role = groupType === 'radio' ? 'radio' : type
-  const selected = selectedValues.includes(name) || !!value
-  const disabled =
-    groupDisabled || itemDisabled || (!selected && maxSelectionsReached)
-
-  const onPress = useCallback(() => {
-    const next = !selected
-    haptics.toggle(groupType === 'radio' || next)
-    setFieldValue({name, value: next})
-    onChange?.(next)
-  }, [haptics, groupType, name, selected, onChange, setFieldValue])
-
-  const state = useMemo(
-    () => ({
-      name,
-      selected,
-      disabled: disabled ?? false,
-      isInvalid: isInvalid ?? false,
-      hovered,
-      pressed,
-      focused,
-    }),
-    [name, selected, disabled, hovered, pressed, focused, isInvalid],
-  )
-
-  const highlightStyle = highlightRow
-    ? [
-        a.rounded_full,
-        a.p_md,
-        hovered && t.atoms.bg_contrast_25,
-        selected && {backgroundColor: t.palette.primary_50},
-      ]
-    : null
-
-  return (
-    <ItemContext.Provider value={state}>
-      <Pressable
-        accessibilityHint={undefined} // optional
-        hitSlop={HITSLOP_10}
-        {...rest}
-        disabled={disabled}
-        aria-disabled={disabled ?? false}
-        aria-checked={selected}
-        aria-invalid={isInvalid}
-        aria-label={label}
-        role={role}
-        accessibilityRole={role}
-        accessibilityState={{
-          disabled: disabled ?? false,
-          selected: selected,
-        }}
-        accessibilityLabel={label}
-        onPress={onPress}
-        onHoverIn={onHoverIn}
-        onHoverOut={onHoverOut}
-        onPressIn={onPressIn}
-        onPressOut={onPressOut}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        style={[a.flex_row, a.align_center, a.gap_sm, highlightStyle, style]}>
-        {typeof children === 'function' ? children(state) : children}
-      </Pressable>
-    </ItemContext.Provider>
-  )
-}
+export {Group} from './ToggleGroup'
 
 export function LabelText({
   children,
@@ -517,7 +288,7 @@ export function Switch() {
 }
 
 export function Radio() {
-  const props = useContext(ItemContext)
+  const props = useItemContext()
 
   return <BaseRadio {...props} />
 }

@@ -15,7 +15,6 @@ type mutation = {mutate: (update, mutationCallbacks) => unit, isPending: bool}
 external useProfileUpdateMutation: unit => mutation = "useProfileUpdateMutation"
 
 @module("#/state/queries/post-feed") external feedKey: string = "RQKEY_ROOT"
-@module("#/state/queries/usePostThread/types") external threadKey: string = "postThreadQueryKeyRoot"
 
 module UserAvatar = {
   type props = {size: float, avatar: Nullable.t<string>, @as("type") kind: [#labeler | #user]}

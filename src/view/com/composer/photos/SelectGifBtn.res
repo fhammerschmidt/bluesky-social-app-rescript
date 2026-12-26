@@ -75,3 +75,4 @@ let \"SelectGifBtn" = ({?onClose, onSelectGif, ?disabled}: props) => {
 }
 
 let \"SelectGifBtn" = React.component(\"SelectGifBtn")
+let make = \"SelectGifBtn"

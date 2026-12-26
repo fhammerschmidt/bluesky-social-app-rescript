@@ -29,6 +29,9 @@ module StyleSheet = {
   type sheet = {hairlineWidth: float}
   @module("react-native") external value: sheet = "StyleSheet"
 
+  @module("react-native") @scope("StyleSheet")
+  external absoluteFill: NativeStyle.t = "absoluteFill"
+
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
 }
@@ -51,6 +54,9 @@ module Linking = {
 
   @module("react-native") @scope("Linking")
   external openSettings: unit => promise<unit> = "openSettings"
+
+  @module("react-native") @scope("Linking")
+  external canOpenURL: string => promise<bool> = "canOpenURL"
 
   @module("react-native") @scope("Linking") external openURL: string => promise<unknown> = "openURL"
 }
@@ -96,6 +102,10 @@ module Image = {
 
 module AppState = {
   type status = [#active | #background | #inactive | #unknown | #extension]
+
+  @module("react-native") @scope("AppState")
+  external currentState: Nullable.t<status> = "currentState"
+
   type subscription
 
   @module("react-native") @scope("AppState")
