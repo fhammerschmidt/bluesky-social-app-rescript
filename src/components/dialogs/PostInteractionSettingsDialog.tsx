@@ -1,37 +1,21 @@
-import {useCallback, useMemo, useState} from 'react'
 import {View} from 'react-native'
-import {AtUri} from '@atproto/syntax'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {
-  usePostgateQuery,
-  useWritePostgateMutation,
-} from '#/state/queries/postgate'
-import {
-  createPostgateRecord,
-  embeddingRules,
-} from '#/state/queries/postgate/PostgatePolicy'
-import {
-  type ThreadgateAllowUISetting,
-  threadgateViewToAllowUISetting,
-  useSetThreadgateAllowMutation,
-  useThreadgateViewQuery,
-} from '#/state/queries/threadgate'
+import {embeddingRules} from '#/state/queries/postgate/PostgatePolicy'
 import {
   PostThreadContextProvider,
   usePostThreadContext,
 } from '#/state/queries/usePostThread/context'
-import {useSession} from '#/state/session'
 import {atoms as a, web} from '#/alf'
 import * as Dialog from '#/components/Dialog'
 import {Loader} from '#/components/Loader'
-import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {type app} from '#/lexicons'
+import {useController} from './PostInteractionController'
 import {
   make as PostInteractionSettingsForm,
   type PostInteractionSettingsFormProps,
@@ -131,108 +115,24 @@ export function PostInteractionSettingsDialog(
 export function PostInteractionSettingsDialogControlledInner(
   props: PostInteractionSettingsDialogProps,
 ) {
-  const ax = useAnalytics()
-  const {_} = useLingui()
-  const {currentAccount} = useSession()
-  const [isSaving, setIsSaving] = useState(false)
-
-  const {data: threadgateViewLoaded, isLoading: isLoadingThreadgate} =
-    useThreadgateViewQuery({postUri: props.rootPostUri})
-  const {data: postgate, isLoading: isLoadingPostgate} = usePostgateQuery({
-    postUri: props.postUri,
-  })
-
-  const {mutateAsync: writePostgateRecord} = useWritePostgateMutation()
-  const {mutateAsync: setThreadgateAllow} = useSetThreadgateAllowMutation()
-
-  const [editedPostgate, setEditedPostgate] =
-    useState<app.bsky.feed.postgate.Main>()
-  const [editedAllowUISettings, setEditedAllowUISettings] =
-    useState<ThreadgateAllowUISetting[]>()
-
-  const isLoading = isLoadingThreadgate || isLoadingPostgate
-  const threadgateView = threadgateViewLoaded || props.initialThreadgateView
-  const isThreadgateOwnedByViewer = useMemo(() => {
-    return currentAccount?.did === new AtUri(props.rootPostUri).host
-  }, [props.rootPostUri, currentAccount?.did])
-
-  const postgateValue = useMemo(() => {
-    return (
-      editedPostgate || postgate || createPostgateRecord({post: props.postUri})
-    )
-  }, [postgate, editedPostgate, props.postUri])
-  const allowUIValue = useMemo(() => {
-    return (
-      editedAllowUISettings || threadgateViewToAllowUISetting(threadgateView)
-    )
-  }, [threadgateView, editedAllowUISettings])
-
-  const onSave = useCallback(async () => {
-    if (!editedPostgate && !editedAllowUISettings) {
-      props.control.close()
-      return
-    }
-
-    setIsSaving(true)
-
-    try {
-      const requests = []
-
-      if (editedPostgate) {
-        requests.push(
-          writePostgateRecord({
-            postUri: props.postUri,
-            postgate: editedPostgate,
-          }),
-        )
-      }
-
-      if (editedAllowUISettings && isThreadgateOwnedByViewer) {
-        requests.push(
-          setThreadgateAllow({
-            postUri: props.rootPostUri,
-            allow: editedAllowUISettings,
-          }),
-        )
-      }
-
-      await Promise.all(requests)
-
-      props.control.close()
-    } catch (e: any) {
-      ax.logger.error(`Failed to save post interaction settings`, {
-        source: 'PostInteractionSettingsDialogControlledInner',
-        safeMessage: e.message,
-      })
-      Toast.show(
-        _(
-          msg`There was an issue. Please check your internet connection and try again.`,
-        ),
-        {
-          type: 'error',
-        },
-      )
-    }
-    setIsSaving(false)
-  }, [
-    _,
-    ax,
-    props.postUri,
-    props.rootPostUri,
-    props.control,
-    editedPostgate,
-    editedAllowUISettings,
-    setIsSaving,
-    writePostgateRecord,
-    setThreadgateAllow,
+  'use no memo'
+  const {
+    translate: _,
+    phase,
+    isSaving,
     isThreadgateOwnedByViewer,
-  ])
+    postgateValue,
+    allowUIValue,
+    setEditedPostgate,
+    setEditedAllowUISettings,
+    onSave,
+  } = useController(props)
 
   return (
     <Dialog.ScrollableInner
       label={_(msg`Edit post interaction settings`)}
       style={[web({maxWidth: 400}), a.w_full]}>
-      {isLoading ? (
+      {phase === 'waiting' ? (
         <View
           style={[
             a.flex_1,

@@ -250,13 +250,7 @@
     }
   },
   "src/components/dialogs/PostInteractionSettingsDialog.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
       "count": 1
     }
   },
