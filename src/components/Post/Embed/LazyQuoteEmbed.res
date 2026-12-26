@@ -5,10 +5,6 @@ type props = {uri: string, linkDisabled?: bool}
 @get external resultKind: ResolveLink.resolvedLink => string = "kind"
 @get external postView: ResolveLink.resolvedLink => RescriptAtproto.PostView.t = "view"
 
-@module("#/state/queries/postgate/util")
-external createEmbedViewRecordFromPost: RescriptAtproto.PostView.t => Post.postRecord =
-  "createEmbedViewRecordFromPost"
-
 let \"LazyQuoteEmbed" = React.component(({uri, ?linkDisabled}: props) => {
   let theme = RescriptUi.useTheme()
   let data = ResolveLink.useResolveLinkQuery(uri)->ReactQuery.fullNullableData
@@ -16,7 +12,7 @@ let \"LazyQuoteEmbed" = React.component(({uri, ?linkDisabled}: props) => {
     switch data {
     | Nullable.Value(data)
       if JsValue.isTruthy(data) && resultType(data) == "record" && resultKind(data) == "post" =>
-      Some(createEmbedViewRecordFromPost(postView(data)))
+      Some(PostgateEmbeds.createEmbedViewRecordFromPost(postView(data)))
     | _ => None
     }
   , [data])

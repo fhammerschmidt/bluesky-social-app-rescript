@@ -68,7 +68,10 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     if !JsValue.isTruthy(currentAccount) || !JsValue.isTruthy(PostView.embed(post)) {
       Nullable.undefined
     } else {
-      PostMenuUi.maybeQuote({viewerDid: Nullable.getUnsafe(currentAccount).did, post})
+      PostgateEmbeds.getMaybeDetachedQuoteEmbed({
+        viewerDid: Nullable.getUnsafe(currentAccount).did,
+        post,
+      })
     }
   }, (post, currentAccount))
   let root = switch record.reply {

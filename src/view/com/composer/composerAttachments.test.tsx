@@ -6,7 +6,7 @@ import {fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {type ComposerImage} from '#/state/gallery'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {type ThreadgateAllowUISetting} from '#/state/queries/threadgate/types'
 import {type Gif} from '#/features/gifPicker/types'
 import {createPollDraft} from '#/features/polls/pollState'

@@ -44,7 +44,7 @@ import {
 import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
 import {useGetJoinLinkPreview} from '#/state/queries/join-links'
 import {useGetPost} from '#/state/queries/post'
-import {createEmbedViewRecordFromPost} from '#/state/queries/postgate/util'
+import {createEmbedViewRecordFromPost} from '#/state/queries/postgate/PostgateEmbeds'
 import {useAppviewClient, useSession} from '#/state/session'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {MessageComposer} from '#/screens/Messages/components/MessageComposer'

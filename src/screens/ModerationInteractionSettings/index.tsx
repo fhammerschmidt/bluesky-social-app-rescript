@@ -8,7 +8,7 @@ import deepEqual from 'fast-deep-equal'
 
 import {logger} from '#/logger'
 import {usePostInteractionSettingsMutation} from '#/state/queries/post-interaction-settings'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {
   usePreferencesQuery,
   type UsePreferencesQueryResponse,

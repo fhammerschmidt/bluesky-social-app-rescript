@@ -11,7 +11,7 @@ type metricContext = {
 
 type account = {did: string, handle: string}
 type deleteInput = {uri: string}
-type quoteEmbed = {uri: RescriptAtproto.AtUri.uriString, isDetached: bool, isOwnedByViewer: bool}
+type quoteEmbed = PostgateEmbeds.quoteEmbed
 
 type quoteInput = {
   post: RescriptAtproto.PostView.t,

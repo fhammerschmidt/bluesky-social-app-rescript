@@ -12,7 +12,7 @@ import {act, renderAsync, within} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {type ComposerOptsPostRef} from '#/state/shell/composer'
 import {type ComposerPills as PillsComponent} from './ComposerAttachments'
 import {type ComposerFooter as FooterComponent} from './ComposerFooter'

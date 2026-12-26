@@ -2,7 +2,7 @@ import {RichText} from '@bsky/sdk/richtext'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
 import {type ComposerImage, type InitialImage} from '#/state/gallery'
-import {createPostgateRecord} from '#/state/queries/postgate/util'
+import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {
   composerReducer,
   type ComposerState,
