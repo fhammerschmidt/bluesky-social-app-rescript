@@ -100,7 +100,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let openComposer = PostMenuUi.useOpenComposer().openComposer
   let isRootPostAuthor =
     Some(RescriptAtproto.AtUri.make(rootUri)->RescriptAtproto.AtUri.host) === accountDid()
-  let threadgateHiddenReplies = PostPresentationUi.useMergedThreadgateHiddenReplies({
+  let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({
     threadgateRecord: threadgateRecord,
   })
   let isReplyHiddenByThreadgate = Set.has(threadgateHiddenReplies, postUri)

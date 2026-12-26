@@ -51,12 +51,6 @@ external useActorStatus: ProfileModeration.view => LiveStatusTypes.status = "use
 // existing app APIs without reconstructing the viewer or author records.
 external knownLikersPost: RescriptAtproto.PostView.t => KnownLikers.post = "%identity"
 
-type threadgateProps = {threadgateRecord: Nullable.t<threadgateRecord>}
-
-@module("#/state/threadgate-hidden-replies")
-external useMergedThreadgateHiddenReplies: threadgateProps => Set.t<string> =
-  "useMergedThreadgateHiddenReplies"
-
 type userSource = {@as("type") kind: [#user], did: Nullable.t<string>}
 
 // Additional moderation causes are a narrower app-created source shape.

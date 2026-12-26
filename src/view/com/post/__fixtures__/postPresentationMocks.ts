@@ -127,7 +127,7 @@ jest.doMock('#/features/feedFeedback/postSource', () => ({
   },
 }))
 jest.doMock('#/features/liveNow', () => ({useActorStatus: () => mockLive}))
-jest.doMock('#/state/threadgate-hidden-replies', () => ({
+jest.doMock('#/state/threadgateHiddenReplies', () => ({
   useMergedThreadgateHiddenReplies: (props: unknown) => {
     mockTrace.push(['threadgate', props])
     return mockHidden
