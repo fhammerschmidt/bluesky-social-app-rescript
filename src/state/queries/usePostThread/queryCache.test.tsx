@@ -1,4 +1,6 @@
-import {QueryClient} from '@tanstack/react-query'
+import {type ReactNode} from 'react'
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
+import {act, renderHook} from '@testing-library/react-native'
 
 import {updatePostShadow} from '#/state/cache/postShadow'
 import {findAllPostsInQueryData as findAllPostsInBookmarksQueryData} from '#/state/queries/bookmarks/useBookmarksQuery'
@@ -13,6 +15,7 @@ import {
 } from '#/state/queries/post-feed'
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/post-quotes'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
+import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
 import {
   createPostThreadOtherQueryKey,
   createPostThreadQueryKey,
@@ -23,6 +26,7 @@ import {
   findAllPostsInQueryData,
   findAllProfilesInQueryData,
   getThreadPlaceholder,
+  useUpdatePostThreadThreadgateQueryCache,
 } from './queryCache'
 
 jest.mock('#/state/cache/postShadow', () => ({
@@ -50,7 +54,9 @@ jest.mock('#/state/queries/search-posts-v2', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
 jest.mock('#/state/queries/usePostThread', () => ({
-  usePostThreadContext: jest.fn(),
+  usePostThreadContext: jest.requireActual<
+    typeof import('#/state/queries/usePostThread/context')
+  >('#/state/queries/usePostThread/context').usePostThreadContext,
 }))
 
 const finders = [
@@ -225,5 +231,59 @@ it('updates the shared raw cached post and inserts a reply into both queries', (
     expect(cached?.thread[0]).toBe(root)
     expect(cached?.thread[1]).toBe(reply)
   }
+  queryClient.clear()
+})
+
+it('copies only anchor rows when applying a threadgate through the real context', () => {
+  const queryClient = new QueryClient()
+  const uri = 'at://did:plc:alice/app.bsky.feed.post/1'
+  const context = {
+    postThreadQueryKey: createPostThreadQueryKey({
+      anchor: uri,
+      sort: 'oldest',
+      view: 'tree',
+    }),
+    postThreadOtherQueryKey: createPostThreadOtherQueryKey({anchor: uri}),
+  }
+  const root = {
+    uri,
+    depth: 0,
+    value: {
+      $type: 'app.bsky.unspecced.defs#threadItemPost',
+      post: post(uri, 0),
+      moreParents: false,
+      moreReplies: 0,
+      opThread: false,
+      hiddenByThreadgate: false,
+      mutedByViewer: false,
+    },
+  } satisfies app.bsky.unspecced.getPostThreadV2.ThreadItem
+  const child = {
+    ...root,
+    uri: 'at://did:plc:alice/app.bsky.feed.post/2',
+    depth: 1,
+  }
+  queryClient.setQueryData(context.postThreadQueryKey, {
+    thread: [root, child],
+    hasOtherReplies: false,
+  })
+  const wrapper = ({children}: {children: ReactNode}) => (
+    <QueryClientProvider client={queryClient}>
+      <PostThreadContextProvider context={context}>
+        {children}
+      </PostThreadContextProvider>
+    </QueryClientProvider>
+  )
+  const hook = renderHook(useUpdatePostThreadThreadgateQueryCache, {wrapper})
+  const gate: app.bsky.feed.defs.ThreadgateView = {record: {test: true}}
+  act(() => hook.result.current(gate))
+  const cached = queryClient.getQueryData<{thread: (typeof root)[]}>(
+    context.postThreadQueryKey,
+  )
+  expect(cached?.thread[0]).not.toBe(root)
+  expect(cached?.thread[0].value.post.threadgate).toBe(gate)
+  expect(root.value.post.threadgate).toBeUndefined()
+  expect(cached?.thread[1]).toBe(child)
+  hook.unmount()
   queryClient.clear()
 })
