@@ -577,7 +577,10 @@ let \"FeedItemInner" = React.memo(
   }),
 )
 
-let \"PostFeedItem" = React.component((props: props) => {
+// Keep the foreign props reads in their original eager order. Record patterns
+// currently emit them in reverse; forward the raw optional values unchanged.
+@react.componentWithProps
+let make = (props: props) => {
   let props = rawProps(props)
   let post = props.post
   let recordProp = props.record
@@ -654,6 +657,6 @@ let \"PostFeedItem" = React.component((props: props) => {
     )
   | _ => React.null
   }
-})
+}
 
-let make = \"PostFeedItem"
+let \"PostFeedItem" = make

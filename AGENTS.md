@@ -20,6 +20,11 @@ Prefer using the latest features available for each of these libraries (exact ve
 
 ## ReScript migration style
 
+- Prefer ordinary typed records, variants, record destructuring and JSX PPX
+  (@react.component or @react.componentWithProps) before raw component or
+  foreign-value forms. Preserve observable JavaScript behavior, including getter
+  order. Justify unavoidable temporary bridges at their boundary and remove them
+  when typed callers and surrounding dependencies make them unnecessary.
 - Omit redundant outer braces around single-expression function bodies. Prefer
   `let f = x => switch x { ... }` over `let f = x => { switch x { ... } }`.
   Use blocks only for multiple statements or when the parser requires them.
