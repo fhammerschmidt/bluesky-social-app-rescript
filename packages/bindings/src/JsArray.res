@@ -62,3 +62,12 @@ external babelPair: (('a, 'b), @as(json`2`) _) => ('a, 'b) = "default"
 // Read the Babel pair in source order without reversing its element getters.
 @get_index external pairFirst: (('a, 'b), @as(json`0`) _) => 'a = ""
 @get_index external pairSecond: (('a, 'b), @as(json`1`) _) => 'b = ""
+
+module BabelHead = {
+  type t<'a>
+
+  @module("@babel/runtime/helpers/slicedToArray")
+  external fromPair: (('a, 'b), @as(json`1`) _) => t<'a> = "default"
+
+  @get_index external read: (t<'a>, @as(json`0`) _) => 'a = ""
+}

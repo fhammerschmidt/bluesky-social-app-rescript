@@ -8,6 +8,13 @@ import {messages as en} from '#/locale/locales/en/messages'
 const mockTrace: unknown[][] = []
 let mockItems: Record<string, Record<string, unknown>> = {}
 let mockNativeProps: Record<PropertyKey, unknown>
+let mockSheet: Record<string, unknown>
+let mockImage = true,
+  mockStory = true,
+  mockSaved = false
+const mockClient = {sentinel: true}
+const mockPrecacheResult = {precache: true}
+const mockInstagram = {brand: 'instagram'}
 let mockEmbedProps: Record<string, unknown> | undefined
 let mockChatProps: Record<string, unknown> | undefined
 let mockSession = true,
@@ -142,6 +149,7 @@ jest.mock('#/components/Menu', () => {
   return {
     Item,
     Outer: Container,
+    Group: Container,
     ItemText: Container,
     LabelText: Container,
     ItemIcon: () => null,
@@ -160,12 +168,13 @@ jest.mock('#/components/dms/dialogs/ShareViaChatDialog', () => ({
     return null
   },
 }))
-jest.mock('#/components/PostControls/ShareMenu/ShareSheetItems', () => ({
-  ShareSheetItems: (props: Record<PropertyKey, unknown>) => {
+jest.mock('#/components/PostControls/ShareMenu/ShareSheetItems', () => {
+  const ShareSheetItems = (props: Record<PropertyKey, unknown>) => {
     mockNativeProps = props
     return null
-  },
-}))
+  }
+  return {ShareSheetItems, make: ShareSheetItems}
+})
 jest.mock('#/components/icons/SvgIconArrowOutOfBox', () => ({
   ArrowOutOfBoxModified_Stroke2_Corner2_Rounded: () => null,
 }))
@@ -180,6 +189,49 @@ jest.mock('#/components/icons/SvgIconCodeBrackets', () => ({
 }))
 jest.mock('#/components/icons/SvgIconPaperPlane', () => ({
   PaperPlane_Stroke2_Corner0_Rounded: () => null,
+}))
+jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockClient}))
+jest.mock('#/state/queries/post', () => ({
+  precachePost: (client: unknown, uri: unknown, post: unknown) => {
+    mockTrace.push(['precache', client === mockClient, uri, post === mockPost])
+    return mockPrecacheResult
+  },
+}))
+jest.mock('#/components/PostControls/BookmarkButton', () => ({
+  usePostBookmark: () => ({
+    isBookmarked: mockSaved,
+    toggleBookmark: () => {
+      mockTrace.push(['toggleBookmark'])
+      return Promise.resolve('saved')
+    },
+  }),
+}))
+jest.mock('#/features/postImage/useCanSharePostImage', () => ({
+  useCanSharePostImage: () => mockImage,
+}))
+jest.mock('#/features/postImage/useInstagramStoryAvailable', () => ({
+  useInstagramStoryAvailable: (props: {enabled: boolean}) => {
+    mockTrace.push(['storyEnabled', props.enabled])
+    return mockStory
+  },
+}))
+jest.mock('#/components/ShareDialog/SharePlatformIcon', () => ({
+  get INSTAGRAM_APPEARANCE() {
+    return mockInstagram
+  },
+}))
+jest.mock('#/components/ShareDialog/ShareSheet', () => ({
+  ShareSheetOuter: (p: Record<string, unknown>) => {
+    mockSheet = p
+    return p.children as ReactNode
+  },
+}))
+jest.mock('#/components/icons/SvgIconBookmark', () => ({
+  Bookmark_Filled_Corner0_Rounded: () => null,
+  Bookmark_Stroke2_Corner0_Rounded: () => null,
+}))
+jest.mock('#/components/icons/SvgIconImage', () => ({
+  Image_Stroke2_Corner2_Rounded: () => null,
 }))
 const Port: typeof import('./ShareMenuItems') = require('./ShareMenuItems.web.res.js')
 const NativePort: typeof import('./ShareMenuItems') = require('./ShareMenuItems.res.js')
@@ -366,5 +418,80 @@ test('native wrapper retains actual loose-spread props, symbols and references',
   expect(mockNativeProps.onShare).toBe(onShare)
   expect(mockNativeProps[symbol]).toBe(extra)
   expect(mockNativeProps.unknownField).toBe(extra)
+  view.unmount()
+})
+
+test('native post sheet preserves image actions, route inputs and precache result', () => {
+  const {ShareSheetItems} = jest.requireActual<
+    typeof import('./ShareSheetItems')
+  >('./ShareSheetItems.res.js')
+  mockSession = true
+  mockDev = true
+  mockHide = true
+  mockImage = true
+  mockStory = true
+  mockSaved = true
+  reset()
+  const view = render(
+    createElement(ShareSheetItems, {
+      ...props,
+      postNumbering: {opThreadPostIndex: 2, opThreadPostCount: 7},
+    }),
+    {wrapper},
+  )
+  expect(mockSheet.subject).toEqual({
+    type: 'post',
+    uri: mockPost.uri,
+    authorDid: mockAuthor.did,
+    url: 'https://bsky.app/post/abc',
+    title: 'Post by @shadow.test on Bluesky',
+    loggedInOnlyNotice: 'This post is only visible to logged-in users.',
+    chatEmbed: mockPost.uri,
+  })
+  const actions = mockSheet.actions as {
+    id: string
+    active?: boolean
+    stayOpen?: boolean
+    onPress: () => unknown
+  }[]
+  const tiles = mockSheet.appTiles as {
+    id: string
+    appearance: unknown
+    onPress: () => unknown
+  }[]
+  expect(actions.map(a => a.id)).toEqual(['save', 'shareAsImage'])
+  expect(actions[0]).toMatchObject({active: true, stayOpen: true})
+  expect(tiles[0].appearance).toBe(mockInstagram)
+  mockTrace.length = 0
+  expect(actions[0].onPress()).toBeUndefined()
+  tiles[0].onPress()
+  expect(mockTrace).toEqual([
+    ['toggleBookmark'],
+    [
+      'metric',
+      true,
+      'share:press:postImage',
+      {uri: mockPost.uri, authorDid: mockAuthor.did, mode: 'story'},
+    ],
+    ['onShare', false],
+    [
+      'navigate',
+      true,
+      'PostImage',
+      {
+        name: mockAuthor.did,
+        rkey: 'abc',
+        mode: 'story',
+        opThreadPostIndex: 2,
+        opThreadPostCount: 7,
+      },
+    ],
+  ])
+  expect((mockSheet.onBeforeSendToChat as () => unknown)()).toBe(
+    mockPrecacheResult,
+  )
+  mockTrace.length = 0
+  ;(mockItems.postAtUriShareBtn.onPress as () => unknown)()
+  expect(mockTrace).toEqual([['simpleShareText', mockPost.uri]])
   view.unmount()
 })
