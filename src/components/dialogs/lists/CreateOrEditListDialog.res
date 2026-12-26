@@ -1,7 +1,7 @@
 module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Graph = RescriptAtproto.Graph
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 
 let \"DISPLAY_NAME_MAX_GRAPHEMES" = 64.0
 let \"DESCRIPTION_MAX_GRAPHEMES" = 300.0

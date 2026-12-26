@@ -50,6 +50,12 @@ module BareActivityIndicator = {
 
 module ScrollView = {
   type props = {
+    showsVerticalScrollIndicator?: bool,
+    scrollEventThrottle?: float,
+    onScroll?: NativeEvents.scrollEvent => unit,
+    style?: NativeStyle.t,
+    alwaysBounceHorizontal?: bool,
+    nestedScrollEnabled?: bool,
     contentContainerStyle?: NativeStyle.t,
     horizontal?: bool,
     bounces?: bool,
@@ -186,4 +192,16 @@ module TouchableWithoutFeedback = {
   }
 
   @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
+}
+
+module AssetImage = {
+  type source
+  type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Image"
+}
+
+module UriImage = {
+  type source = {uri: string}
+  type props = {source: source, accessibilityIgnoresInvertColors: bool, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "Image"
 }

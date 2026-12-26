@@ -1,5 +1,5 @@
 module U = ComposerTextInputUi
-module RichText = Bindings.RichText
+module RichText = Bindings.SdkRichText
 module Style = NativeStyle
 module V = JsValue
 module View = NativeView
