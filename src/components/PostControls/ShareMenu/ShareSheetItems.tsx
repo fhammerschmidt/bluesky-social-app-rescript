@@ -32,7 +32,7 @@ import {
 } from '#/features/postImage'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {usePostBookmark} from '../BookmarkButton'
-import {isPostLoggedInOnly} from '../util'
+import {isPostLoggedInOnly} from '../PostControlUtils'
 import {type ShareMenuItemsProps} from './ShareMenuItems.types'
 
 /**

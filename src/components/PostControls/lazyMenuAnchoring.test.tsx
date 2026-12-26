@@ -84,7 +84,7 @@ jest.mock('#/components/icons/SvgIconDotGrid', () => ({
 jest.mock('#/components/icons/SvgIconArrowShareRight', () => ({
   ArrowShareRight_Stroke2_Corner2_Rounded: () => null,
 }))
-jest.mock('#/components/PostControls/util', () => ({
+jest.mock('#/components/PostControls/PostControlUtils', () => ({
   useFormatPostStatCount: () => String,
 }))
 jest.mock('#/analytics', () => ({

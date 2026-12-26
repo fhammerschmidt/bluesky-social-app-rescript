@@ -104,3 +104,12 @@ external nullableTextMsgTag: taggedTemplate<Nullable.t<string>, descriptor> = "m
 
 type datePartsOptions = {month: [#short], day: [#numeric], year: option<[#numeric]>}
 @send external dateWithParts: (i18n, Date.t, datePartsOptions) => string = "date"
+
+// Post counters truncate compact values instead of rounding up.
+type compactTruncOptions = {
+  notation: [#compact],
+  maximumFractionDigits: int,
+  roundingMode: [#trunc],
+}
+
+@send external numberCompactTrunc: (i18n, float, compactTruncOptions) => string = "number"
