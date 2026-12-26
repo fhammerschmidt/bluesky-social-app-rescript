@@ -196,7 +196,7 @@ jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
     ref: object,
   ) => mockWrite(pds, appview, dids, ref),
 }))
-jest.mock('#/state/cache/profile-shadow', () => ({
+jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (...args: unknown[]) => {
     mockTrace.push(['shadow', ...args])
   },

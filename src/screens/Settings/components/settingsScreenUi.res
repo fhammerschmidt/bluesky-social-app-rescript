@@ -102,27 +102,8 @@ module Toggle = {
     @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
   }
 
-  module PanelGroup = {
-    @module("#/components/forms/Toggle")
-    external make: React.component<childrenProps> = "PanelGroup"
-  }
-
-  module Panel = {
-    type props = {active?: bool, adjacent: [#leading | #trailing | #both], children: React.element}
-    @module("#/components/forms/Toggle") external make: React.component<props> = "Panel"
-  }
-
   module Checkbox = {
     @module("#/components/forms/Toggle") external make: React.component<emptyProps> = "Checkbox"
-  }
-
-  module PanelText = {
-    @module("#/components/forms/Toggle") external make: React.component<childrenProps> = "PanelText"
-  }
-
-  module PanelIcon = {
-    type props = {icon: TEMPLATE.icon}
-    @module("#/components/forms/Toggle") external make: React.component<props> = "PanelIcon"
   }
 
   module LabelText = LanguagePickerUi.ToggleLabel
