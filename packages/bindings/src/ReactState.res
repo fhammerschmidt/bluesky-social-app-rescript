@@ -251,3 +251,6 @@ external useNullableFloatState: Nullable.t<float> => (Nullable.t<float>, float =
 
 @module("react")
 external useSetUpdaterState: Set.t<'a> => (Set.t<'a>, (Set.t<'a> => Set.t<'a>) => unit) = "useState"
+
+@module("react")
+external useBoolUpdaterState: bool => (bool, (bool => bool) => unit) = "useState"

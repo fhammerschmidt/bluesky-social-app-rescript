@@ -43,15 +43,6 @@ module DisclosureButton = {
 }
 
 @obj
-external listItemProps: (
-  ~name: string,
-  ~\"type": ToggleGroup.mode,
-  ~label: string,
-  ~hitSlop: NativeEvents.hitSlopInput,
-  ~children: RenderChild.t<ToggleItem.state>,
-) => ToggleItem.props = ""
-
-@obj
 external listAvatarProps: (
   ~size: float,
   ~\"type": [#list],
@@ -166,7 +157,7 @@ let make = React.component(@directive("'use no memo'") (props: props) => {
             )
             React.jsxKeyed(
               ToggleItem.make,
-              listItemProps(
+              ToggleItem.hitSlopProps(
                 ~name,
                 ~\"type"=#checkbox,
                 ~label,
