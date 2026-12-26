@@ -19,6 +19,7 @@ type count = {length: float}
 @new external newSparse: int => array<'a> = "Array"
 
 @send external at: (array<'a>, int) => option<'a> = "at"
+@send external atNullable: (array<'a>, float) => Nullable.t<'a> = "at"
 
 // Native map retains sparse holes and the source array's own method behavior.
 @send external map: (array<'a>, 'a => 'b) => array<'b> = "map"

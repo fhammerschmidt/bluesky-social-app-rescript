@@ -33,6 +33,8 @@ type row =
     })
   | @as("readMoreUp") ReadMoreUp({key: string, href: string})
   | @as("skeleton") Skeleton({key: string, item: skeletonKind})
+  | @as("replyComposer") ReplyComposer({key: string})
+  | @as("showOtherReplies") ShowOtherReplies({key: string, onPress: unit => unit})
 
 @get external itemUri: apiItem => string = "uri"
 @get external itemDepth: apiItem => float = "depth"
