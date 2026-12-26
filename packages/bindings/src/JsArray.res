@@ -135,3 +135,5 @@ external babelToArray: array<'a> => array<'a> = "default"
 external babelArrayLikeToArray: array<'a> => array<'a> = "default"
 
 @send external sliceFrom: (array<'a>, float) => array<'a> = "slice"
+
+@send external every: (array<'a>, 'a => bool) => bool = "every"
