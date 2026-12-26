@@ -32,7 +32,7 @@ module Description = {
     style: NativeStyle.t,
     numberOfLines: int,
     selectable?: bool,
-    value: RichText.t,
+    value: SdkRichText.t,
     enableTags: bool,
     authorHandle: string,
     shouldProxyLinks: bool,
@@ -55,7 +55,7 @@ external useRequireAuth: unit => (unit => promise<unit>) => unit = "useRequireAu
 @module("#/state/queries/profile")
 external useProfileFollowMutationQueue: (
   Profile.view,
-  [#ProfileHeader],
+  [#ProfileHeader | #PostThreadItem],
 ) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
 
 module SubscribeProfileButton = {
