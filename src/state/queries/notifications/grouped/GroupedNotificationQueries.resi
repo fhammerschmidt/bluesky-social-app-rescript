@@ -5,7 +5,7 @@ type feedArgs = {feed: Types.feed}
 type groupArgs = {notificationId: string}
 type keyOptions = {}
 type peek = {requestedAt: float, newestAt: option<float>}
-type input = {pageParam: Nullable.t<string>}
+type input = ReactQuery.pageParam<Nullable.t<string>>
 let groupedNotificationsQueryKeyRoot: string
 let groupActorsQueryKeyRoot: string
 let createGroupedNotificationsQueryKey: feedArgs => (string, feedArgs, keyOptions)
