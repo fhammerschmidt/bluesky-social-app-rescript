@@ -16,14 +16,11 @@ import {
   type GroupActorsPage,
   selectLoadedActors,
 } from '#/state/queries/notifications/grouped/groupActors'
+import {selectNotifications} from '#/state/queries/notifications/grouped/GroupedNotificationSelect'
 import {
   getNewestAt,
   hydratePage,
 } from '#/state/queries/notifications/grouped/hydrate'
-import {
-  moderateNotification,
-  type NotificationModerationArgs,
-} from '#/state/queries/notifications/grouped/moderate'
 import {
   type ActorGroup,
   type GroupedNotificationsFeed,
@@ -203,72 +200,6 @@ export function useGroupedNotificationsQuery({
   useAutoPagination(query, itemCount, PAGE_SIZE)
 
   return query
-}
-
-type SelectArgs = NotificationModerationArgs & {
-  seenAtMs: number | undefined
-}
-
-/**
- * Per-page select results, keyed by the cached page. Pages are immutable once
- * fetched, so only new pages (or changed args) need moderating again, as in
- * the legacy notifications query.
- */
-const selectCache = new WeakMap<
-  GroupedNotificationsPage,
-  {args: SelectArgs; notifications: NotificationView[]}
->()
-
-function selectNotifications(
-  data: InfiniteData<LoadedGroupedNotificationsPage, string | undefined>,
-  args: SelectArgs,
-): InfiniteData<LoadedGroupedNotificationsPage, string | undefined> {
-  const seenIds = new Set<string>()
-  return {
-    ...data,
-    pages: data.pages.map(page => {
-      let cached = selectCache.get(page)
-      if (
-        !cached ||
-        cached.args.moderationOpts !== args.moderationOpts ||
-        cached.args.hiddenReplyUris !== args.hiddenReplyUris ||
-        cached.args.seenAtMs !== args.seenAtMs
-      ) {
-        cached = {
-          args,
-          notifications: page.notifications.flatMap(notification => {
-            const selected = selectNotification(notification, args)
-            return selected ? [selected] : []
-          }),
-        }
-        selectCache.set(page, cached)
-      }
-      return {
-        ...page,
-        // Pages can overlap if new notifications arrive while paginating.
-        notifications: cached.notifications.filter(notification => {
-          if (seenIds.has(notification.id)) return false
-          seenIds.add(notification.id)
-          return true
-        }),
-      }
-    }),
-  }
-}
-
-/**
- * Applies moderation and the `isRead` override to one notification. Returns
- * the same object when nothing changes, a new wrapper when something does,
- * or `undefined` to drop it. Views are never copied.
- */
-function selectNotification(
-  notification: NotificationView,
-  args: SelectArgs,
-): NotificationView | undefined {
-  const moderated = moderateNotification(notification, args)
-  if (!moderated || args.seenAtMs === undefined) return moderated
-  const isRead = new Date(moderated.indexedAt).getTime() < args.seenAtMs
-  return isRead === moderated.isRead ? moderated : {...moderated, isRead}
 }
 
 const groupActorsQueryKeyRoot = 'group-actors'
