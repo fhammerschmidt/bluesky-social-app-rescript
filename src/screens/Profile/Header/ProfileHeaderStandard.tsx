@@ -9,7 +9,7 @@ import {type useLingui} from '@lingui/react'
 
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {logger} from '#/logger'
-import {type Shadow} from '#/state/cache/profile-shadow'
+import {type Shadow} from '#/state/cache/profileShadow'
 import * as Toast from '#/components/Toast'
 import {type app} from '#/lexicons'
 import {useHeaderStandardButtonsCore} from './ProfileHeaderStandardButtons'

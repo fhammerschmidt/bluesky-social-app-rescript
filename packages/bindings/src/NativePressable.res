@@ -349,3 +349,15 @@ module HoverDynamicAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module Propagation = {
+  type props = {
+    accessible: bool,
+    hitSlop: float,
+    style: NativeStyle.t,
+    onPress: E.propagationEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
