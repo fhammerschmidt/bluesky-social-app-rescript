@@ -582,8 +582,21 @@ type topRect = {top: float, height: float}
 module HoverRegion = {
   type props = {
     style: NativeStyle.t,
+    onClick?: unit => unit,
     onMouseOver?: unit => unit,
     onMouseOut?: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module AccessibilityHidden = {
+  type props = {
+    style: NativeStyle.t,
+    @as("aria-hidden") ariaHidden: bool,
+    accessibilityElementsHidden: bool,
+    importantForAccessibility: [#"no-hide-descendants"],
     children: React.element,
   }
 
