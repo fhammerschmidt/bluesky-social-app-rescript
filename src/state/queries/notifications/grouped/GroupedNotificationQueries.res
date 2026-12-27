@@ -6,15 +6,12 @@ let groupedNotificationsQueryKeyRoot = "grouped-notifications"
 let groupActorsQueryKeyRoot = "group-actors"
 type feedArgs = {feed: Types.feed}
 type groupArgs = {notificationId: string}
-type keyOptions = {}
-
-@module("#/state/queries/util")
-external createKey: (string, 'args) => (string, 'args, keyOptions) = "createQueryKey"
 
 let createGroupedNotificationsQueryKey = (args: feedArgs) =>
-  createKey(groupedNotificationsQueryKeyRoot, args)
+  StructuredQueryKey.createQueryKey(groupedNotificationsQueryKeyRoot, args, None)
 
-let createGroupActorsQueryKey = (args: groupArgs) => createKey(groupActorsQueryKeyRoot, args)
+let createGroupActorsQueryKey = (args: groupArgs) =>
+  StructuredQueryKey.createQueryKey(groupActorsQueryKeyRoot, args, None)
 
 @get external rawPageParams: Select.data => array<option<string>> = "pageParams"
 @get external rawPages: Select.data => array<Select.loadedPage> = "pages"

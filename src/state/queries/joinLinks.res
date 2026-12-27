@@ -4,15 +4,10 @@ module Lex = LexiconBindings
 
 type previewData = Types.previewData
 type keyArgs = {codes: array<string>, hasSession: bool}
-type persisted = {persistedVersion: int}
 let joinLinkPreviewQueryKeyRoot = "join-link-preview"
 
-@module("#/state/queries/util")
-external createQueryKey: (string, keyArgs, persisted) => (string, keyArgs, persisted) =
-  "createQueryKey"
-
 let createJoinLinkPreviewQueryKey = (args: keyArgs) =>
-  createQueryKey(joinLinkPreviewQueryKeyRoot, args, {persistedVersion: 1})
+  StructuredQueryKey.createQueryKey(joinLinkPreviewQueryKeyRoot, args, Some({persistedVersion: 1.}))
 
 let isKnownJoinLinkPreview = preview =>
   Lex.isType(Types.activePreviewSchema, preview) ||

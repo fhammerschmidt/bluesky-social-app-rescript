@@ -4,21 +4,6 @@ type cacheData = {thread: array<apiItem>}
 
 @module("#/env") external isWeb: bool = "IS_WEB"
 
-@module("#/state/queries/util")
-external didOrHandleUriMatches: (RescriptAtproto.AtUri.t, RescriptAtproto.PostView.t) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external quotedMatches: (RescriptAtproto.AtUri.t, LexiconBindings.quotedRecord) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external getEmbeddedPost: unknown => Nullable.t<LexiconBindings.quotedRecord> = "getEmbeddedPost"
-
-@module("#/state/queries/util")
-external embedViewRecordToPostView: LexiconBindings.quotedRecord => RescriptAtproto.PostView.t =
-  "embedViewRecordToPostView"
-
 let queryData = entry => {
   // Native production Babel uses its tuple helper; web retains native
   // destructuring and therefore consumes the entry's iterator.
@@ -47,13 +32,16 @@ let postsInItem = (item: apiItem, atUri) =>
       () =>
         [
           () =>
-            didOrHandleUriMatches(atUri, checkedPostValue(item).post)
+            QueryPostViews.matchesPost(atUri, checkedPostValue(item).post)
               ? [checkedPostValue(item).post]
               : [],
           () =>
-            switch getEmbeddedPost(RescriptAtproto.PostView.embed(checkedPostValue(item).post)) {
-            | Nullable.Value(quote) if JsValue.isTruthy(quote) && quotedMatches(atUri, quote) => [
-                embedViewRecordToPostView(quote),
+            switch QueryPostViews.getEmbeddedPost(
+              RescriptAtproto.PostView.embed(checkedPostValue(item).post),
+            ) {
+            | Some(quote)
+              if JsValue.isTruthy(quote) && QueryPostViews.matchesQuote(atUri, quote) => [
+                QueryPostViews.embedViewRecordToPostView(quote),
               ]
             | _ => []
             },
@@ -101,8 +89,10 @@ let profilesInItem = (item: apiItem, did) =>
               actor => (ProfileModeration.did(actor) === did ? [actor] : [])->Array.asIterable,
             ),
           () =>
-            switch getEmbeddedPost(RescriptAtproto.PostView.embed(checkedPostValue(item).post)) {
-            | Nullable.Value(quote)
+            switch QueryPostViews.getEmbeddedPost(
+              RescriptAtproto.PostView.embed(checkedPostValue(item).post),
+            ) {
+            | Some(quote)
               if JsValue.isTruthy(quote) &&
               ProfileModeration.did(LexiconBindings.quotedAuthor(quote)) === did =>
               [LexiconBindings.quotedAuthor(quote)]->Array.asIterable
@@ -133,7 +123,7 @@ external notificationPosts: postFinder = "findAllPostsInQueryData"
 @module("#/state/queries/post-feed")
 external feedPosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/post-quotes")
+@module("#/state/queries/QuoteQueryCache")
 external quotedPosts: postFinder = "findAllPostsInQueryData"
 
 @module("#/state/queries/search-posts-v2")

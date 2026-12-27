@@ -10,7 +10,7 @@ import {
 } from '#/lib/routes/types'
 import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {usePostQuery} from '#/state/queries/post'
-import {type QuotesSort} from '#/state/queries/post-quotes'
+import {type QuotesSort} from '#/state/queries/PostQuotesQuery'
 import {Pager} from '#/view/com/pager/Pager'
 import {TabBar} from '#/view/com/pager/TabBar'
 import {PostQuotes as PostQuotesComponent} from '#/view/com/post-thread/PostQuotes'

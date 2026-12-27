@@ -42,8 +42,7 @@ type position = Parent | Root
 @get external reqIdValue: Types.item => option<string> = "reqId"
 @get external reasonIndexedAt: Types.reason => option<string> = "indexedAt"
 
-@module("#/lexicons") @scope(("app", "bsky", "feed"))
-external postSchema: LexiconBindings.schema<postRecord> = "post"
+let postSchema = LexiconBindings.feedPostRecord
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external blockedPost: LexiconBindings.schema<Post.unavailable> = "blockedPost"

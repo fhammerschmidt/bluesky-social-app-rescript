@@ -27,7 +27,7 @@ jest.mock('#/lib/constants', () => ({
 jest.mock('#/state/queries', () => ({
   STALE: {MINUTES: {ONE: 60000}, SECONDS: {THIRTY: 30000}},
 }))
-jest.mock('#/state/queries/util', () => ({
+jest.mock('#/state/queries/StructuredQueryKey', () => ({
   createQueryKey: (root: unknown, args: unknown, options = {}) => [
     root,
     args,

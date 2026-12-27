@@ -5,7 +5,7 @@ type member = {
 
 type page = {listsWithMembership: array<member>, cursor: option<string>}
 type keyArgs = {actor: string}
-let createListsWithMembershipQueryKey: keyArgs => (string, keyArgs, dict<unknown>)
+let createListsWithMembershipQueryKey: keyArgs => StructuredQueryKey.structured<keyArgs>
 type queryProps = {actor: Nullable.t<string>, enabled?: bool}
 let useListsWithMembershipQuery: queryProps => ReactQuery.infiniteQueryResult<page>
 type partialSubject = {did: string, handle: string, displayName: Nullable.t<string>}

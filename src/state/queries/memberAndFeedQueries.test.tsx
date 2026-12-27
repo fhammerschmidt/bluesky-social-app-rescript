@@ -46,7 +46,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/queries/util', () => ({
+jest.mock('#/state/queries/StructuredQueryKey', () => ({
   createQueryKey: (root: string, args: object, options: object = {}) => [
     root,
     args,

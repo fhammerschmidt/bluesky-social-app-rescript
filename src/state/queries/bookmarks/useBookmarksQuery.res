@@ -17,21 +17,6 @@ external postViewSchema: LexiconBindings.schema<PostView.t> = "postView"
 @get external itemAsPost: bookmark => PostView.t = "item"
 @get external rawPages: cacheData => array<page> = "pages"
 
-@module("#/state/queries/util")
-external didOrHandleUriMatches: (RescriptAtproto.AtUri.t, PostView.t) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external getEmbeddedPost: unknown => Nullable.t<LexiconBindings.quotedRecord> = "getEmbeddedPost"
-
-@module("#/state/queries/util")
-external quotedMatches: (RescriptAtproto.AtUri.t, LexiconBindings.quotedRecord) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external embedViewRecordToPostView: LexiconBindings.quotedRecord => PostView.t =
-  "embedViewRecordToPostView"
-
 let bookmarksQueryKeyRoot = "bookmarks"
 let createBookmarksQueryKey = () => [bookmarksQueryKeyRoot]
 
@@ -121,12 +106,13 @@ let postsInBookmark = (bookmark, atUri) =>
     NativeControl.flatMapGenerator(
       () =>
         [
-          () => didOrHandleUriMatches(atUri, itemAsPost(bookmark)) ? [itemAsPost(bookmark)] : [],
           () =>
-            switch getEmbeddedPost(PostView.embed(itemAsPost(bookmark))) {
-            | Nullable.Value(quoted)
-              if JsValue.isTruthy(quoted) && quotedMatches(atUri, quoted) => [
-                embedViewRecordToPostView(quoted),
+            QueryPostViews.matchesPost(atUri, itemAsPost(bookmark)) ? [itemAsPost(bookmark)] : [],
+          () =>
+            switch QueryPostViews.getEmbeddedPost(PostView.embed(itemAsPost(bookmark))) {
+            | Some(quoted)
+              if JsValue.isTruthy(quoted) && QueryPostViews.matchesQuote(atUri, quoted) => [
+                QueryPostViews.embedViewRecordToPostView(quoted),
               ]
             | _ => []
             },

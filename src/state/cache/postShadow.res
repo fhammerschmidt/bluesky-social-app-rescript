@@ -303,7 +303,7 @@ external threadPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
 external searchPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
-@module("#/state/queries/post-quotes")
+@module("#/state/queries/QuoteQueryCache")
 external quotePosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 

@@ -13,7 +13,7 @@ import {
   findAllPostsInQueryData as findAllPostsInFeedQueryData,
   findPostNumberingInQueryData as findPostNumberingInFeedQueryData,
 } from '#/state/queries/post-feed'
-import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/post-quotes'
+import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/QuoteQueryCache'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
 import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
 import {
@@ -48,7 +48,7 @@ jest.mock('#/state/queries/post-feed', () => ({
   findAllPostsInQueryData: jest.fn(),
   findPostNumberingInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/post-quotes', () => ({
+jest.mock('#/state/queries/QuoteQueryCache', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
 jest.mock('#/state/queries/search-posts-v2', () => ({

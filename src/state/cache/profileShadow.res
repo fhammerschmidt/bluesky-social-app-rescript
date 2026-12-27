@@ -316,7 +316,7 @@ external atmospherePublicationsProfiles: (
 external listMembersProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/post-quotes")
+@module("#/state/queries/QuoteQueryCache")
 external postQuotesProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 

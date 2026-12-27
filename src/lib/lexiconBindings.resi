@@ -111,3 +111,6 @@ external blockedPost: schema<RescriptAtproto.PostView.unavailable> = "blockedPos
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external notFoundPost: schema<RescriptAtproto.PostView.unavailable> = "notFoundPost"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecord: schema<RescriptAtproto.PostRecord.t<unknown>> = "post"

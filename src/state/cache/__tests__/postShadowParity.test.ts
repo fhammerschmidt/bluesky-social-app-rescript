@@ -11,7 +11,7 @@ const walkers = [
   '#/state/queries/notifications/grouped',
   '#/state/queries/usePostThread/queryCache',
   '#/state/queries/search-posts-v2',
-  '#/state/queries/post-quotes',
+  '#/state/queries/QuoteQueryCache',
   '#/state/queries/explore-feed-previews',
   '#/state/queries/bookmarks/useBookmarksQuery',
 ]

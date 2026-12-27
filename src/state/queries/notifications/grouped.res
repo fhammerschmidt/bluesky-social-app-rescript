@@ -132,30 +132,15 @@ let cachedNotifications = queryClient =>
     page => notifications(page)->Array.asIterable,
   )
 
-@module("#/state/queries/util")
-external didOrHandleUriMatches: (RescriptAtproto.AtUri.t, PostView.t) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external getEmbeddedPost: unknown => Nullable.t<LexiconBindings.quotedRecord> = "getEmbeddedPost"
-
-@module("#/state/queries/util")
-external quotedMatches: (RescriptAtproto.AtUri.t, LexiconBindings.quotedRecord) => bool =
-  "didOrHandleUriMatches"
-
-@module("#/state/queries/util")
-external embedViewRecordToPostView: LexiconBindings.quotedRecord => PostView.t =
-  "embedViewRecordToPostView"
-
 let matchingPosts = (post, atUri) =>
   NativeControl.flatMapGenerator(
     () =>
       [
-        () => didOrHandleUriMatches(atUri, post) ? [post] : [],
+        () => QueryPostViews.matchesPost(atUri, post) ? [post] : [],
         () =>
-          switch getEmbeddedPost(PostView.embed(post)) {
-          | Nullable.Value(quote) if JsValue.isTruthy(quote) && quotedMatches(atUri, quote) => [
-              embedViewRecordToPostView(quote),
+          switch QueryPostViews.getEmbeddedPost(PostView.embed(post)) {
+          | Some(quote) if JsValue.isTruthy(quote) && QueryPostViews.matchesQuote(atUri, quote) => [
+              QueryPostViews.embedViewRecordToPostView(quote),
             ]
           | _ => []
           },
@@ -188,8 +173,8 @@ let profilesInPost = (post, did) =>
       [
         () => PostView.authorDid(post) === did ? [PostModeration.author(post)] : [],
         () =>
-          switch getEmbeddedPost(PostView.embed(post)) {
-          | Nullable.Value(quote) if Profile.did(LexiconBindings.quotedAuthor(quote)) === did => [
+          switch QueryPostViews.getEmbeddedPost(PostView.embed(post)) {
+          | Some(quote) if Profile.did(LexiconBindings.quotedAuthor(quote)) === did => [
               LexiconBindings.quotedAuthor(quote),
             ]
           | _ => []

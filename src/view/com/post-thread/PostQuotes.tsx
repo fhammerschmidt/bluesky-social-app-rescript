@@ -12,7 +12,7 @@ import {
   fetchNextNonEmptyPage,
   type QuotesSort,
   usePostQuotesQuery,
-} from '#/state/queries/post-quotes'
+} from '#/state/queries/PostQuotesQuery'
 import {useResolveUriQuery} from '#/state/queries/resolveUri'
 import {Post} from '#/view/com/post/PostCard'
 import {ListFooter, ListMaybePlaceholder} from '#/components/Lists'

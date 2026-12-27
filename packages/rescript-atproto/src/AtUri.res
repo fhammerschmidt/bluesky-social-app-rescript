@@ -26,3 +26,5 @@ external makeRecord: (string, string, string) => t = "make"
 
 @get external collectionSafe: t => string = "collectionSafe"
 @get external rkeySafe: t => string = "rkeySafe"
+
+@get external href: t => string = "href"

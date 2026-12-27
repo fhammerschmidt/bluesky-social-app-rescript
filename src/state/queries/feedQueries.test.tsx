@@ -43,7 +43,7 @@ jest.mock('#/state/queries/resolveUri', () => ({
 jest.mock('#/state/queries/listQueries', () => ({
   RQKEY: (uri: string) => ['list', uri],
 }))
-jest.mock('#/state/queries/util', () => ({
+jest.mock('#/state/queries/StructuredQueryKey', () => ({
   createQueryKey: (root: string, args: object, options: object) => [
     root,
     args,

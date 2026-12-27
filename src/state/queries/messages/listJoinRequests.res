@@ -2,14 +2,11 @@ module Client = RescriptAtproto.Client
 module Types = GroupChatQueryTypes
 
 type keyArgs = {convoId: string}
-type keyOptions = {}
 let \"JOIN_REQUESTS_THRESHOLD" = 20
 let queryKeyRoot = "list-join-requests"
 
-@module("#/state/queries/util")
-external createKey: (string, keyArgs) => (string, keyArgs, keyOptions) = "createQueryKey"
-
-let createListJoinRequestsQueryKey = (args: keyArgs) => createKey(queryKeyRoot, args)
+let createListJoinRequestsQueryKey = (args: keyArgs) =>
+  StructuredQueryKey.createQueryKey(queryKeyRoot, args, None)
 
 type request = {requestedBy: ProfileModeration.view}
 type page = {requests: array<request>, cursor: option<string>}

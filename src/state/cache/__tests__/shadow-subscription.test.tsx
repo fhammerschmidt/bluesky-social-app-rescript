@@ -38,7 +38,7 @@ for (const path of [
   '#/state/queries/myMutedAccounts',
   '#/state/queries/notifications/grouped',
   '#/state/queries/post-feed',
-  '#/state/queries/post-quotes',
+  '#/state/queries/QuoteQueryCache',
   '#/state/queries/profile',
   '#/state/queries/search-posts-v2',
   '#/state/queries/suggestedFollowsQueries',
