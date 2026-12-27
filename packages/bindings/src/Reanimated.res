@@ -58,7 +58,9 @@ module View = {
   type props = {
     style?: NativeStyle.t,
     onLayout?: NativeEvents.layoutEvent => unit,
-    pointerEvents?: [#none],
+    pointerEvents?: [#none | #auto | #"box-none"],
+    accessibilityElementsHidden?: bool,
+    importantForAccessibility?: [#auto | #"no-hide-descendants"],
     layout?: builder,
     entering?: builder,
     exiting?: builder,
@@ -93,6 +95,7 @@ type easing
 type easingTimingConfig = {duration: float, easing: easing}
 @module("react-native-reanimated") @scope("Easing") external back: float => easing = "back"
 @module("react-native-reanimated") @scope("Easing") external out: easing => easing = "out"
+@module("react-native-reanimated") @scope("Easing") external inward: easing => easing = "in"
 @module("react-native-reanimated") @scope("Easing") external quad: easing = "quad"
 @module("react-native-reanimated") @scope("Easing") external inOut: easing => easing = "inOut"
 
