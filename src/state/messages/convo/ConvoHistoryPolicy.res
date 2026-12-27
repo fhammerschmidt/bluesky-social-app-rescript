@@ -14,6 +14,8 @@ type logger
 @module("#/logger") @scope("Logger") external createLogger: string => logger = "create"
 @send external debug: (logger, string, 'data) => unit = "debug"
 @send external error: (logger, string, 'data) => unit = "error"
+@send external warn: (logger, string, 'data) => unit = "warn"
+@send external debugMessage: (logger, string) => unit = "debug"
 
 @module("#/lib/strings/errors")
 external isErrorMaybeAppPasswordPermissions: JsPromise.reason => bool =

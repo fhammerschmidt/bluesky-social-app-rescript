@@ -262,3 +262,11 @@ let asActive = state => {
   }
   isActive(state) ? Some(View.narrow(state)) : None
 }
+
+type groupDetails = {
+  name: string,
+  joinLink?: GroupChatQueryTypes.link,
+  lockStatus: string,
+  lockStatusModerationOverride: bool,
+  memberCount: float,
+}

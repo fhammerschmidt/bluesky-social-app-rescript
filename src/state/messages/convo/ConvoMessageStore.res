@@ -19,6 +19,11 @@ type historyError = {retry: unit => unit}
 // through the typed declaration. These maps and cursor writes stay in place.
 type service = {
   senderUserDid: string,
+  mutable convo: option<Util.convoWithDetails>,
+  profileShadows: Map.t<string, ProfileShadow.patch>,
+  recipients: option<array<ProfileModeration.view>>,
+  emitter: EventEmitter3.t,
+  mutable isProcessingPendingMessages: bool,
   convoId: string,
   chatClient: RescriptAtproto.Client.t,
   mutable oldestRev: Nullable.t<string>,
@@ -33,7 +38,7 @@ type service = {
   mutable isFetchingHistory: bool,
   mutable needsResync: bool,
   mutable isResyncing: bool,
-  pendingMessageFailure: Null.t<pendingFailure>,
+  mutable pendingMessageFailure: Null.t<pendingFailure>,
   mutable fetchMessageHistoryError: option<historyError>,
   firehoseError: option<ChatEventBus.busError>,
 }
