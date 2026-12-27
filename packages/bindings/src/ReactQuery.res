@@ -978,3 +978,15 @@ external useSelectedStaleQuery: selectedStaleQueryOptions<
 > => fullQueryResult<'data> = "useQuery"
 
 @get external fullRefetchingObserved: fullQueryResult<'result> => bool = "isRefetching"
+
+type optionalCallbackMutation<'variables, 'result> = {
+  @as("mutationFn") run: 'variables => promise<'result>,
+  @as("onSuccess") success?: unit => unit,
+  @as("onError") failure?: unit => unit,
+}
+
+@module("@tanstack/react-query")
+external useMutationWithOptionalCallbacks: optionalCallbackMutation<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

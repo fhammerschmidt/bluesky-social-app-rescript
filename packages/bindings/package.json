@@ -65,6 +65,7 @@
     "expo-sms": "58.0.2",
     "expo-task-manager": "58.0.13",
     "expo-updates": "58.0.21",
+    "expo-web-browser": "58.0.7",
     "expo-widgets": "58.0.27",
     "idb-keyval": "6.2.2",
     "lande": "1.0.10",

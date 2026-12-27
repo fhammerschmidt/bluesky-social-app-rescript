@@ -67,6 +67,7 @@ module Linking = {
 @module("react-native") @scope("Platform") external platformVersion: unknown = "Version"
 
 module Alert = {
+  @module("react-native") @scope("Alert") external message: (string, string) => unit = "alert"
   type button = {text: string, style: [#cancel | #default], onPress?: unit => unit}
 
   @module("react-native") @scope("Alert")
