@@ -4,6 +4,7 @@ type accessValues = AgeAssuranceTypes.accessValues
 
 type context = {
   state: state,
+  flags: AgeAssuranceTypes.flags,
   @as("Status") status: statusValues,
   @as("Access") access: accessValues,
 }
@@ -106,3 +107,64 @@ module BannerLink = {
 
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
+
+type initDialogMetric = {hasInitiatedPreviously: bool}
+
+@send
+external metricInitDialogOpen: (PostUi.analytics, string, initDialogMetric) => unknown = "metric"
+
+module InitDialog = {
+  type props = {control: BadgeUi.dialogControl}
+
+  @module("#/components/ageAssurance/AgeAssuranceInitDialog")
+  external make: React.component<props> = "AgeAssuranceInitDialog"
+}
+
+module AppealDialog = {
+  type props = {control: BadgeUi.dialogControl}
+
+  @module("#/components/ageAssurance/AgeAssuranceAppealDialog")
+  external make: React.component<props> = "AgeAssuranceAppealDialog"
+}
+
+module Warning = {
+  type props = {@as("type") kind: [#warning], children: React.element}
+  @module("#/components/Admonition") external make: React.component<props> = "Admonition"
+}
+
+module VerifyButton = {
+  type props = {
+    label: string,
+    size: [#small],
+    color: [#primary | #secondary],
+    disabled: bool,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
+type locationAcquired = {
+  geolocation: GeolocationTypes.t,
+  setDialogError: string => unit,
+  disableDialogAction: unit => unit,
+  closeDialog: (unit => unit) => unit,
+}
+
+module DeviceLocationRequestDialog = {
+  type props = {control: BadgeUi.dialogControl, onLocationAcquired: locationAcquired => unit}
+
+  @module("#/components/dialogs/DeviceLocationRequestDialog")
+  external make: React.component<props> = "DeviceLocationRequestDialog"
+}
+
+type deviceGeolocationApi = {setDeviceGeolocation: GeolocationTypes.t => unit}
+
+@module("#/geolocation")
+external useDeviceGeolocationApi: unit => deviceGeolocationApi = "useDeviceGeolocationApi"
+
+type dateOptions = {dateStyle: [#medium], timeStyle: [#medium]}
+
+@module("#/lib/strings/time")
+external formatDateTime: (Lingui.i18n, string, dateOptions) => string = "formatDateTime"

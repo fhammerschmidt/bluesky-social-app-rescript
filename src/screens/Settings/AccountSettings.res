@@ -139,7 +139,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
             label={l(Lingui.msgTag`Edit`)} onPress={_ => BadgeUi.openDialog(birthdayControl)}
           />
         </SettingsList.ItemComponent>
-        <SettingsAccountUi.AgeAssuranceAccountCard
+        <AgeAssuranceAccountCard
           style={Style.Array([
             SettingsAccountUi.pxXl,
             SettingsAccountUi.ptXs,

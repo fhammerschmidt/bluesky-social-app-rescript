@@ -35,3 +35,15 @@ external getOtherRequiredDataFromCache: didInput => Nullable.t<requiredData> =
 @module("#/ageAssurance/data")
 external getDeviceSignalsFromCacheForRegion: regionInput => Nullable.t<ExpoAgeRange.response> =
   "getDeviceSignalsFromCacheForRegion"
+
+@module("#/ageAssurance/data")
+external getDeviceSignals: unit => promise<option<ExpoAgeRange.response>> = "getDeviceSignals"
+
+type regionSignals = {
+  did: string,
+  region: RescriptAtproto.AgeAssurance.region,
+  signals: ExpoAgeRange.response,
+}
+
+@module("#/ageAssurance/data")
+external setDeviceSignalsForRegion: regionSignals => unit = "setDeviceSignalsForRegion"

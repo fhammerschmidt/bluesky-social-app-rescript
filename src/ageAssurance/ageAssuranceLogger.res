@@ -6,3 +6,5 @@ let logger = create(context)
 @send external warn: (t, string) => unknown = "warn"
 
 @send external debug: (t, string, 'payload) => unknown = "debug"
+
+@send external debugMessage: (t, string) => unknown = "debug"
