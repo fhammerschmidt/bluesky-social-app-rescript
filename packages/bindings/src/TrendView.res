@@ -9,3 +9,5 @@ type t = {
 
 @get external topic: t => string = "topic"
 @get external category: t => Nullable.t<string> = "category"
+
+@get external displayNameNullable: t => Nullable.t<string> = "displayName"

@@ -14,8 +14,6 @@ let finalWidth = Style.Object(dict{"width": JsValue.toUnknown(finalCardWidth)})
 type suggestion = SuggestedFollowsQueries.suggestion
 
 @module("#/alf") @scope("atoms") external marginBottomAuto: Style.t = "mb_auto"
-type gutters = (float, [#base])
-@module("#/alf") external useGutters: gutters => Style.t = "useGutters"
 type logger
 @get external analyticsLogger: PostUi.analytics => logger = "logger"
 @send external debug: (logger, string) => unit = "debug"
@@ -428,7 +426,7 @@ module ProfileGridView = {
     let {translate} = Lingui.useLingui()
     let moderationOpts = PostUi.useModerationOpts()
     let {gtMobile} = RescriptUi.useBreakpoints()
-    let gutters = useGutters((0.0, #base))
+    let gutters = RescriptUi.useBaseGutters((0.0, #base))
     let followDialogControl = BadgeUi.useDialogControl()
     let viewContext = viewContext->Option.getOr(#feed)
     let isVisible = isVisible->Option.getOr(true)

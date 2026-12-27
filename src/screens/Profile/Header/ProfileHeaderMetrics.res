@@ -13,8 +13,8 @@ let count = value =>
 let make = React.component(({profile}: props) => {
   let theme = RescriptUi.useTheme()
   let {translate: l, i18n} = Lingui.useLingui()
-  let following = TopicPickerUi.formatCount(i18n, count(profile->Profile.followsCount))
-  let followers = TopicPickerUi.formatCount(i18n, count(profile->Profile.followersCount))
+  let following = Format.formatCount(i18n, count(profile->Profile.followsCount))
+  let followers = Format.formatCount(i18n, count(profile->Profile.followersCount))
   // Retain original unnamed ICU interpolation keys by passing the actual
   // count expression, rather than a new named placeholder.
   let pluralizedFollowers = Lingui.pluralText(
@@ -72,7 +72,7 @@ let make = React.component(({profile}: props) => {
         RescriptUi.textMd,
       ])}
     >
-      {React.string(TopicPickerUi.formatCount(i18n, count(profile->Profile.postsCount)))}
+      {React.string(Format.formatCount(i18n, count(profile->Profile.postsCount)))}
       {React.string(" ")}
       <RescriptUi.Text
         style={Style.Array([

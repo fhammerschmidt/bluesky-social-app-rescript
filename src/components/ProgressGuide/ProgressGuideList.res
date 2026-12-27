@@ -124,7 +124,7 @@ let make = ({?style}: props) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let {gtPhone} = RescriptUi.useBreakpoints()
-  let {rightNavVisible} = LiveEventBannerUi.useLayoutBreakpoints()
+  let {rightNavVisible} = RescriptUi.useLayoutBreakpoints()
   let {currentAccount} = SessionAccount.useSession()
   let followGuide = ProgressGuide.useProgressGuide(#"follow-10")
   let followAndLikeGuide = ProgressGuide.useProgressGuide(#"like-10-and-follow-7")

@@ -27,9 +27,6 @@ type topicInput = {value: string}
 @module("#/lexicons") @scope(("app", "bsky", "feed", "post", "topic"))
 external matches: topicInput => bool = "matches"
 
-@module("#/view/com/util/numeric/format")
-external formatCount: (Lingui.i18n, float) => string = "formatCount"
-
 module HeaderButton = {
   type props = {
     testID: string,
