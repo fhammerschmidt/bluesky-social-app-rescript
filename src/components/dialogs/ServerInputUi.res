@@ -1,7 +1,7 @@
 module Outer = {
   type props = {
     control: BadgeUi.dialogControl,
-    onClose: unit => unit,
+    onClose?: unit => unit,
     nativeOptions: BadgeUi.DialogOuter.nativeOptions,
     children: React.element,
   }
@@ -69,4 +69,9 @@ module Admonition = {
 module Link = {
   type props = {label: string, to: string, children: React.element}
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
+}
+
+module Close = {
+  type props = {}
+  @module("#/components/Dialog") external make: React.component<props> = "Close"
 }
