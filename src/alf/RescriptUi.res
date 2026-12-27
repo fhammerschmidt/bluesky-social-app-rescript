@@ -667,5 +667,5 @@ external nativePressable: NativeControls.pressableComponent => option<
 
 type baseGutters = (float, [#base])
 @module("#/alf") external useBaseGutters: baseGutters => Style.t = "useGutters"
-type layoutBreakpoints = {rightNavVisible: bool}
+type layoutBreakpoints = {rightNavVisible: bool, centerColumnOffset: bool}
 @module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"

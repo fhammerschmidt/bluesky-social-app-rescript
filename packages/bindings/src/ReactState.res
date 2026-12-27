@@ -309,3 +309,7 @@ external useOptionalDispatchState: unit => (option<'a>, dispatcher<option<'a>>) 
 @module("react")
 external useMemo11: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k)) => 'result =
   "useMemo"
+
+// A concrete data initial state with the original native dispatcher.
+@module("react")
+external useDataDispatchState: 'value => ('value, dispatcher<'value>) = "useState"

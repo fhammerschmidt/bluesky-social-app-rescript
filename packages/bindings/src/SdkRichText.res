@@ -80,3 +80,10 @@ module TextInput = {
   type props = {text: t}
   @module("@bsky/sdk/richtext") @new external make: props => richText = "RichText"
 }
+
+type constructionOptions = {cleanNewlines: bool}
+
+@module("@bsky/sdk/richtext") @new
+external makeTextWithOptions: (textProps, constructionOptions) => t = "RichText"
+
+@get external unicodeGraphemeLength: unicodeString => float = "graphemeLength"

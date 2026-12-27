@@ -194,9 +194,12 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/screens/Messages/components/splitView/context', () => ({
-  useIsWithinSplitView: () => ({isWithinSplitView: mockSplit}),
-}))
+jest.mock(
+  '#/screens/Messages/components/splitView/MessagesSplitViewContext',
+  () => ({
+    useIsWithinSplitView: () => ({isWithinSplitView: mockSplit}),
+  }),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: mockDetails}),
   unstableCacheProfileView: (...args: unknown[]) => mockCache(...args),
