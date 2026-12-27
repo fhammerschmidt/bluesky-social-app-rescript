@@ -53,7 +53,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/state/preferences/large-alt-badge', () => ({
+jest.mock('#/state/preferences/LargeAltBadge', () => ({
   useLargeAltBadgeEnabled: () => mockLargeAlt,
 }))
 jest.mock('#/alf', () => ({

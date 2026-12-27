@@ -27,7 +27,7 @@ import {
   isExternalUrl,
   linkRequiresWarning,
 } from '#/lib/strings/urlHelpers'
-import {useInAppBrowser} from '#/state/preferences/in-app-browser'
+import {useInAppBrowser} from '#/state/preferences/InAppBrowser'
 import {atoms as a, flatten, type TextStyleProp, useTheme, web} from '#/alf'
 import {Button, type ButtonProps} from '#/components/Button'
 import {useInteractionState} from '#/components/hooks/useInteractionState'

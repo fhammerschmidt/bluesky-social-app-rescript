@@ -5,9 +5,6 @@ module Animated = Reanimated
 module View = NativeView
 module Pressable = NativePressable.DynamicImage
 
-@module("#/state/preferences/large-alt-badge")
-external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
-
 type constrainedProps = {
   aspectRatio: float,
   fullBleed?: bool,
@@ -91,7 +88,7 @@ let \"AutoSizedImage" = React.component((props: props) => {
   let onDimsChange = onDimsChangeValue(props)
   let theme = RescriptUi.useTheme()
   let translate = Lingui.useLingui().translate
-  let largeAlt = useLargeAltBadgeEnabled()
+  let largeAlt = LargeAltBadge.useLargeAltBadgeEnabled() === Some(true)
   let containerRef = Animated.useViewAnimatedRef()
   let fetchedDimsRef = React.useRef(Null.null)
   React.useEffect2(() => {

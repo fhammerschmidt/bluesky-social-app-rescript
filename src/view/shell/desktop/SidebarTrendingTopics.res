@@ -17,7 +17,7 @@ module Inner = {
       UseGetTrendsQuery.\"DEFAULT_LIMIT",
     )
     let trendingPrompt = DraftUi.usePromptControl()
-    let {setTrendingDisabled} = TrendingPresentation.useTrendingSettingsApi()
+    let {setTrendingDisabled} = TrendingPreferences.useTrendingSettingsApi()
     let query = UseGetTrendsQuery.useGetTrendsQuery(Some({refetchOnWindowFocus: true}))
     let trending = ReactQuery.fullData(query)
     let error = ReactQuery.fullErrorObserved(query)
@@ -196,6 +196,6 @@ module Inner = {
 @react.componentWithProps
 let \"SidebarTrendingTopics" = (_: emptyProps) => {
   let {enabled} = TrendingPresentation.useTrendingConfig()
-  let {trendingDisabled} = TrendingPresentation.useTrendingSettings()
+  let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 }

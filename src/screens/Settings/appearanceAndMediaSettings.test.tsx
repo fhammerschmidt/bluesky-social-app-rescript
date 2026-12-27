@@ -158,11 +158,11 @@ jest.mock('#/state/preferences', () => ({
   useAutoplayDisabled: () => mockAutoplay,
   useSetAutoplayDisabled: () => mockSetAutoplay,
 }))
-jest.mock('#/state/preferences/in-app-browser', () => ({
+jest.mock('#/state/preferences/InAppBrowser', () => ({
   useInAppBrowser: () => mockBrowser,
   useSetInAppBrowser: () => mockSetBrowser,
 }))
-jest.mock('#/state/preferences/trending', () => ({
+jest.mock('#/state/preferences/TrendingPreferences', () => ({
   useTrendingSettings: () => ({
     trendingDisabled: mockTrendingDisabled,
     trendingVideoDisabled: mockTrendingVideosDisabled,

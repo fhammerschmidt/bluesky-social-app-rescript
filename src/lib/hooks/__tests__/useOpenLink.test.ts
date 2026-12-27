@@ -5,7 +5,7 @@ import {act, renderHook} from '@testing-library/react-native'
 
 import {useOpenLink} from '#/lib/hooks/useOpenLink'
 import {createProxiedUrl} from '#/lib/strings/urlHelpers'
-import {useInAppBrowser} from '#/state/preferences/in-app-browser'
+import {useInAppBrowser} from '#/state/preferences/InAppBrowser'
 
 const mockMetric = jest.fn()
 const mockConsentOpen = jest.fn()
@@ -23,7 +23,7 @@ jest.mock('expo-web-browser', () => ({
   WebBrowserResultType: {CANCEL: 'cancel'},
 }))
 
-jest.mock('#/state/preferences/in-app-browser', () => ({
+jest.mock('#/state/preferences/InAppBrowser', () => ({
   useInAppBrowser: jest.fn(),
 }))
 

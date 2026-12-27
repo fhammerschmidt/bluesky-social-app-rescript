@@ -54,7 +54,7 @@ jest.mock('react-native', () => {
     },
   )
 })
-jest.mock('#/state/preferences/large-alt-badge', () => ({
+jest.mock('#/state/preferences/LargeAltBadge', () => ({
   useLargeAltBadgeEnabled: () => mockLargeAlt,
 }))
 jest.mock('#/alf', () => ({

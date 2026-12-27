@@ -15,9 +15,6 @@ type props = {
 @get @return(nullable) external onPressValue: props => option<LightboxTypes.imagePress> = "onPress"
 @get @return(nullable) external onPressInValue: props => option<int => unit> = "onPressIn"
 
-@module("#/state/preferences/large-alt-badge")
-external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
-
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
@@ -81,7 +78,7 @@ let \"Gallery" = React.component((props: props) => {
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
   let {screenReaderEnabled} = RescriptUi.useA11y()
-  let largeAltBadge = useLargeAltBadgeEnabled()
+  let largeAltBadge = LargeAltBadge.useLargeAltBadgeEnabled() === Some(true)
   let bps = RescriptUi.useBreakpoints()
   let contentHeight = GallerySizing.getContentHeight({
     isWithinChat: viewContext === Some(#ChatMessage),

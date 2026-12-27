@@ -23,9 +23,6 @@ type props = {
 @get external imageStyleValue: props => Style.t = "imageStyle"
 @get external insetStyleValue: props => Style.t = "insetBorderStyle"
 
-@module("#/state/preferences/large-alt-badge")
-external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
-
 // The original always supplies the raw style property, including undefined.
 module InsetBorder = {
   type props = {style: Style.t}
@@ -46,7 +43,7 @@ let \"GalleryItem" = React.component((props: props) => {
   let thumbDimsRef = props.thumbDimsRef
   let theme = RescriptUi.useTheme()
   let translate = Lingui.useLingui().translate
-  let largeAltBadge = useLargeAltBadgeEnabled()
+  let largeAltBadge = LargeAltBadge.useLargeAltBadgeEnabled() === Some(true)
   let image = images->Array.getUnsafe(index)
   let hasAlt = JsValue.isTruthy(image.alt)
   let aspect = Post.aspectRatioIfPositiveHeight(image)

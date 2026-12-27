@@ -29,7 +29,7 @@ const mockLabelProps: Array<{text: string; position?: string}> = []
 jest.mock('#/state/preferences', () => ({
   useAutoplayDisabled: () => mockAutoplayDisabled,
 }))
-jest.mock('#/state/preferences/large-alt-badge', () => ({
+jest.mock('#/state/preferences/LargeAltBadge', () => ({
   useLargeAltBadgeEnabled: () => mockLargeBadge,
 }))
 jest.mock('#/components/dms/MessageContext', () => ({

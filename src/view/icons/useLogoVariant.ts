@@ -1,4 +1,4 @@
-import {useKawaiiMode} from '#/state/preferences/kawaii'
+import {useKawaiiMode} from '#/state/preferences/Kawaii'
 
 export type LogoVariant = 'default' | 'kawaii'
 

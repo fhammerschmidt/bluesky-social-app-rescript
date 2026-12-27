@@ -12,7 +12,7 @@ import {
   toNiceDomain,
 } from '#/lib/strings/urlHelpers'
 import {logger} from '#/logger'
-import {useInAppBrowser} from '#/state/preferences/in-app-browser'
+import {useInAppBrowser} from '#/state/preferences/InAppBrowser'
 import {useTheme} from '#/alf'
 import {useDialogContext} from '#/components/Dialog'
 import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'

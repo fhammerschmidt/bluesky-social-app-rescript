@@ -30,7 +30,7 @@ import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {usePostAuthorShadowFilter} from '#/state/cache/profileShadow'
 import {listenPostCreated} from '#/state/events'
-import {useTrendingSettings} from '#/state/preferences/trending'
+import {useTrendingSettings} from '#/state/preferences/TrendingPreferences'
 import {STALE} from '#/state/queries'
 import {
   type AuthorFilter,

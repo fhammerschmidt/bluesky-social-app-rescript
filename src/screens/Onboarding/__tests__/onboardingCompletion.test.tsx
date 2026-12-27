@@ -152,7 +152,7 @@ jest.mock('#/state/shell/landing', () => ({
   useActiveStarterPack: () => mockActive,
   useSetActiveStarterPack: () => mockSetActive,
 }))
-jest.mock('#/state/preferences/used-starter-packs', () => ({
+jest.mock('#/state/preferences/UsedStarterPacks', () => ({
   useSetHasCheckedForStarterPack: () => mockSetChecked,
 }))
 jest.mock('#/state/shell/progressGuide', () => ({
