@@ -27,7 +27,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => undefined,
 }))
-jest.mock('#/state/shell', () => ({useTickEveryMinute: jest.fn()}))
+jest.mock('#/state/ShellState', () => ({useTickEveryMinute: jest.fn()}))
 jest.mock('#/lib/link-meta/linkMeta', () => ({
   getLinkMeta: jest.fn(),
   LikelyType: {HTML: 'html'},

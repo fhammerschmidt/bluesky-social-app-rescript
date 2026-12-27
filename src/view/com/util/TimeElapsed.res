@@ -6,7 +6,7 @@ type props = {
   timeToString?: (Lingui.i18n, string) => string,
 }
 
-@module("#/state/shell") external useTickEveryMinute: unit => float = "useTickEveryMinute"
+@module("#/state/ShellState") external useTickEveryMinute: unit => float = "useTickEveryMinute"
 // These primitive state values use React's direct setter rather than an updater.
 @module("react") external useTickState: float => (float, float => unit) = "useState"
 @module("react") external useStringState: string => (string, string => unit) = "useState"

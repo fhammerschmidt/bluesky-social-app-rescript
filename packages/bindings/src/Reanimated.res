@@ -723,3 +723,26 @@ module LayoutStyle = {
 }
 
 @module("react-native-reanimated") @scope("Easing") external exp: easing = "exp"
+
+// A no-op numeric SharedValue used before a shell provider is mounted. It
+// implements the same actual raw fallback value/methods as the native API.
+type emptyFloatSharedValue = {
+  mutable value: float,
+  addListener: unit => unit,
+  removeListener: unit => unit,
+  modify: unit => unit,
+  get: unit => float,
+  set: unit => unit,
+}
+
+external emptySharedValueView: emptyFloatSharedValue => sharedValue<float> = "%identity"
+
+let createEmptyFloatSharedValue = () =>
+  emptySharedValueView({
+    value: 0.,
+    addListener: () => (),
+    removeListener: () => (),
+    modify: () => (),
+    get: () => 0.,
+    set: () => (),
+  })

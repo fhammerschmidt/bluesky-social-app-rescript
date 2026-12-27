@@ -145,7 +145,7 @@ jest.mock('#/state/session', () => ({
   usePdsClient: () => mockPds,
   useAppviewClient: () => mockAppview,
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useOnboardingDispatch: () => mockOnboardDispatch,
 }))
 jest.mock('#/state/shell/landing', () => ({

@@ -95,7 +95,7 @@ jest.mock('#/state/queries/profile', () => ({
   },
 }))
 jest.mock('#/state/queries', () => ({STALE: {INFINITY: Infinity}}))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useOnboardingState: () => ({isActive: mockOnboarding}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))

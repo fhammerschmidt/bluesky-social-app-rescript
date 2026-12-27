@@ -1,4 +1,4 @@
-@module("#/state/shell") external useTickEveryMinute: bool => float = "useTickEveryMinute"
+@module("#/state/ShellState") external useTickEveryMinute: bool => float = "useTickEveryMinute"
 
 module Group = {
   type props = {

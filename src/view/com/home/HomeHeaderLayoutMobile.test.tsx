@@ -98,7 +98,7 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockSession}),
 }))
-jest.mock('#/state/shell/shell-layout', () => ({
+jest.mock('#/state/shell/shellLayout', () => ({
   useShellHeaderLayout: () => ({onLayout: mockLayout}),
 }))
 jest.mock('#/view/com/util/MainScrollProvider', () => ({

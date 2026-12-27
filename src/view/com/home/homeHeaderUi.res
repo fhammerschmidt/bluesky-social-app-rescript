@@ -38,7 +38,7 @@ module TabBar = {
 
 type headerLayout = {onLayout: NativeEvents.layoutEvent => unit}
 
-@module("#/state/shell/shell-layout")
+@module("#/state/shell/shellLayout")
 external useShellHeaderLayout: unit => headerLayout = "useShellHeaderLayout"
 
 @module("#/view/icons/useLogoVariant") external useLogoVariant: unit => string = "useLogoVariant"

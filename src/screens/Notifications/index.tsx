@@ -31,7 +31,7 @@ import {
 } from '#/state/queries/notifications/grouped'
 import {useUnreadNotificationsApi} from '#/state/queries/notifications/unread'
 import {useAppviewClient} from '#/state/session'
-import {useShellHeaderLayout} from '#/state/shell/shell-layout'
+import {useShellHeaderLayout} from '#/state/shell/shellLayout'
 import {FAB} from '#/view/com/util/fab/FAB'
 import {
   HomeHeaderModeProvider,

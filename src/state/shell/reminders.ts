@@ -2,7 +2,7 @@ import {simpleAreDatesEqual} from '#/lib/strings/time'
 import {logger} from '#/logger'
 import * as persisted from '#/state/persisted'
 import {type SessionAccount} from '../session'
-import {isOnboardingActive} from './onboarding'
+import {isOnboardingActive} from './shellOnboarding'
 
 export function shouldRequestEmailConfirmation(account: SessionAccount) {
   // ignore logged out

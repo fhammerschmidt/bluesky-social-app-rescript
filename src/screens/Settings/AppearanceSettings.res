@@ -24,8 +24,8 @@ type fonts = {
 }
 
 type alf = {fonts: fonts}
-@module("#/state/shell") external useThemePrefs: unit => prefs = "useThemePrefs"
-@module("#/state/shell") external useSetThemePrefs: unit => setters = "useSetThemePrefs"
+@module("#/state/ShellState") external useThemePrefs: unit => prefs = "useThemePrefs"
+@module("#/state/ShellState") external useSetThemePrefs: unit => setters = "useSetThemePrefs"
 @module("#/alf") external useAlf: unit => alf = "useAlf"
 
 type item<'value> = {label: string, name: 'value}

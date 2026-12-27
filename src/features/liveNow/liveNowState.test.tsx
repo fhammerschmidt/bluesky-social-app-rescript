@@ -91,7 +91,7 @@ jest.mock('#/state/preferences/moderation-opts', () => ({
 jest.mock('@bsky/sdk/moderation', () => ({
   moderateStatus: (actor: unknown, opts: unknown) => mockModerate(actor, opts),
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useTickEveryMinute: (enabled: boolean) => mockTickFn(enabled),
 }))
 jest.mock('#/lib/link-meta/linkMeta', () => ({

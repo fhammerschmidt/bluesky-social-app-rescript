@@ -64,7 +64,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockSession}),
 }))
-jest.mock('#/state/shell/shell-layout', () => ({
+jest.mock('#/state/shell/shellLayout', () => ({
   useShellHeaderLayout: () => ({onLayout: mockOnLayout}),
 }))
 jest.mock('#/view/icons/useLogoVariant', () => ({

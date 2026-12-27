@@ -3,7 +3,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {plural} from '@lingui/core/macro'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {useShellLayout} from '#/state/shell/shell-layout'
+import {useShellLayout} from '#/state/shell/shellLayout'
 import {useHomeHeaderMode} from '#/view/com/util/MainScrollProvider'
 import {atoms as a} from '#/alf'
 import {NewPostsPill, type NewPostsPillAuthor} from '#/components/NewPostsPill'

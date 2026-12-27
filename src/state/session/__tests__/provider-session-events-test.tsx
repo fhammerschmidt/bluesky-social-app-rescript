@@ -54,7 +54,7 @@ jest.mock('#/analytics', () => ({
   useAnalyticsBase: () => ({metric() {}, logger: {debug() {}, error() {}}}),
   utils: {accountToSessionMetadata: () => ({}), useMeta: () => undefined},
 }))
-jest.mock('#/state/shell/onboarding', () => ({
+jest.mock('#/state/shell/shellOnboarding', () => ({
   useOnboardingDispatch: () => () => {},
 }))
 jest.mock('#/ageAssurance/data', () => ({

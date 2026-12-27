@@ -91,7 +91,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockHasSession, accounts: mockAccounts}),
 }))
-jest.mock('#/state/shell/shell-layout', () => ({
+jest.mock('#/state/shell/shellLayout', () => ({
   useShellLayout: () => ({footerHeight: mockFooter}),
 }))
 jest.mock('#/storage', () => ({

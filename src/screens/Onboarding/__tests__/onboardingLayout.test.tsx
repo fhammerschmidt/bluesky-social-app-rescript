@@ -99,7 +99,7 @@ jest.mock('#/env', () => ({
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => mockInsets,
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useOnboardingDispatch: () => mockOnboardDispatch,
 }))
 jest.mock('#/components/Layout', () => ({HEADER_SLOT_SIZE: 40}))

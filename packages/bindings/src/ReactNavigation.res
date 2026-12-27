@@ -51,3 +51,6 @@ external removeLifecycleListener: (navigation, lifecycleEvent, unit => unit) => 
 @get external navigateFunction: navigation => string => unknown = "navigate"
 
 @send external goBackResult: navigation => unknown = "goBack"
+
+@module("@react-navigation/native")
+external useFocusEffectOptionalCleanup: (unit => option<unit => unit>) => unit = "useFocusEffect"

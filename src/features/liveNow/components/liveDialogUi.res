@@ -9,7 +9,7 @@ type config = {currentAccountAllowedHosts: Set.t<string>}
 @module("#/features/liveNow")
 external useActorStatus: ProfileModeration.view => statusView = "useActorStatus"
 
-@module("#/state/shell") external useTickEveryMinute: unit => float = "useTickEveryMinute"
+@module("#/state/ShellState") external useTickEveryMinute: unit => float = "useTickEveryMinute"
 
 @module("#/lib/hooks/useDebouncedValue")
 external useDebouncedUrl: (Null.t<string>, float) => Null.t<string> = "useDebouncedValue"

@@ -1,4 +1,4 @@
-import {useSetThemePrefs, useThemePrefs} from '#/state/shell'
+import {useSetThemePrefs, useThemePrefs} from '#/state/ShellState'
 import {Button, ButtonIcon} from '#/components/Button'
 import {SettingsGear2_Stroke2_Corner0_Rounded as SettingsIcon} from '#/components/icons/SvgIconSettings'
 import * as Menu from '#/components/Menu'

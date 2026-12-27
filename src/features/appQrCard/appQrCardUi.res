@@ -12,7 +12,7 @@ external useDismissedAt: (storage, array<string>) => (Nullable.t<float>, float =
 
 type shellLayout = {footerHeight: Reanimated.sharedValue<float>}
 
-@module("#/state/shell/shell-layout")
+@module("#/state/shell/shellLayout")
 external useShellLayout: unit => shellLayout = "useShellLayout"
 
 type lightPalette = {

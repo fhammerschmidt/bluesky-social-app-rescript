@@ -32,7 +32,7 @@ jest.mock('#/state/session', () => ({
       : undefined,
   }),
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useSetDrawerOpen: () => mockSetDrawerOpen,
 }))
 jest.mock('#/state/events', () => ({emitSoftReset: jest.fn()}))
