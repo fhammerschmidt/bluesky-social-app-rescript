@@ -56,7 +56,7 @@ jest.mock('../SessionCore', () => ({
   createSessionBundleAndLogin: (...args: unknown[]) => mockLogin(...args),
   disposeBundle: (bundle: unknown) => mockDisposeBundle(bundle),
 }))
-jest.mock('../create-account', () => ({
+jest.mock('../CreateAccount', () => ({
   createSessionBundleAndCreateAccount: (...args: unknown[]) =>
     mockCreateAccount(...args),
 }))

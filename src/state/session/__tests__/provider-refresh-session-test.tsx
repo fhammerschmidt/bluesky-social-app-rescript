@@ -57,7 +57,7 @@ jest.mock('../SessionCore', () => ({
   ...jest.requireActual<object>('../SessionCore'),
   createSessionBundleAndLogin: (...args: unknown[]) => mockLogin(...args),
 }))
-jest.mock('../create-account', () => ({
+jest.mock('../CreateAccount', () => ({
   createSessionBundleAndCreateAccount: () => new Promise(() => {}),
 }))
 

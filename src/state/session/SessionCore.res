@@ -93,6 +93,14 @@ let buildBundle = (session, storedPdsUrl) => {
 type context = {message: string}
 @module("#/logger") @scope("logger") external logHookError: (loggedError, context) => unit = "error"
 
+let logFailure = (reason, message) => {
+  let error = switch reason {
+  | JsPromise.Error(error) => Error(error)
+  | _ => Text(JsPromise.stringify(reason))
+  }
+  logHookError(error, {message: message})
+}
+
 type hookInput = {
   onSessionChange: onSessionChange,
   getBundle: unit => activeBundle,
@@ -120,16 +128,8 @@ let makeSessionHooks = ({onSessionChange, getBundle, getDid}: hookInput): hooks 
             SessionLogging.addSessionErrorLog(did, event)
           }
         },
-        reason => {
-          let error = switch reason {
-          | JsPromise.Error(error) => Error(error)
-          | _ => Text(JsPromise.stringify(reason))
-          }
-          logHookError(
-            error,
-            {message: `session: onSessionChange threw for a '${(event :> string)}' event`},
-          )
-        },
+        reason =>
+          logFailure(reason, `session: onSessionChange threw for a '${(event :> string)}' event`),
       )
     }
   let diagnostics = SessionDiagnostics.createSessionDiagnostics(SessionNetwork.networkAwareFetch)
@@ -234,6 +234,9 @@ external asSdkHooks: hooks => PasswordSession.resumeOptions<
 // Preserve the actual bundle identity; the narrow consumer sees its two clients.
 external moderationClients: activeBundle => SessionModeration.moderationSession = "%identity"
 
+let configureModeration = (bundle, account) =>
+  SessionModeration.configureModerationForAccount(moderationClients(bundle), account)
+
 let createSessionBundleAndResume = async (storedAccount: SessionAccount.t, onSessionChange) => {
   let gates = refreshGates({strategy: #"prefer-low-latency"})
   let (deferred, getBundle) = deferredBundle()
@@ -248,7 +251,7 @@ let createSessionBundleAndResume = async (storedAccount: SessionAccount.t, onSes
   deferred := Some(bundle)
   registerBundleKillSwitch(bundle, hooks.kill)
   let earlyAccount = accountFromSession(session, storedAccount.pdsUrl)->Option.getOr(storedAccount)
-  SessionModeration.configureModerationForAccount(moderationClients(bundle), earlyAccount)
+  configureModeration(bundle, earlyAccount)
   let aa = prefetchAge(bundle)
   let account = await finishPreparation(bundle, Promise.all2((gates, aa)), () =>
     accountFromSession(session, storedAccount.pdsUrl)->Option.getOr(storedAccount)
@@ -304,7 +307,7 @@ let createSessionBundleAndLogin = async (
   let earlyAccount = sessionDataToSessionAccountOrThrow(session)
   accountDid := earlyAccount.did
   let gates = refreshGates({strategy: #"prefer-fresh-gates"})
-  SessionModeration.configureModerationForAccount(moderationClients(bundle), earlyAccount)
+  configureModeration(bundle, earlyAccount)
   let aa = prefetchAge(bundle)
   let account = await finishPreparation(bundle, Promise.all2((gates, aa)), () =>
     sessionDataToSessionAccountOrThrow(session)
@@ -327,7 +330,7 @@ let createSessionBundleFromStoredAccount = (
   let bundle = buildBundle(session, storedAccount.pdsUrl)
   deferred := Some(bundle)
   registerBundleKillSwitch(bundle, hooks.kill)
-  SessionModeration.configureModerationForAccount(moderationClients(bundle), storedAccount)
+  configureModeration(bundle, storedAccount)
   let account = if PasswordSession.destroyed(session) {
     storedAccount
   } else {

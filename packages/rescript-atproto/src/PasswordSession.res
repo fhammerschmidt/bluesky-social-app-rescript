@@ -79,3 +79,23 @@ external make: (data, resumeOptions<'input, 'init, 'response>) => t = "PasswordS
 external login: loginOptions<'input, 'init, 'response> => promise<t> = "login"
 
 @get external destroyed: t => bool = "destroyed"
+
+type signupInput = {
+  email: string,
+  password: string,
+  handle: string,
+  inviteCode?: string,
+  verificationPhone?: string,
+  verificationCode?: string,
+}
+
+type createAccountOptions<'input, 'init, 'response> = {
+  ...resumeOptions<'input, 'init, 'response>,
+  service: string,
+}
+
+@module("@atproto/lex-password-session") @scope("PasswordSession")
+external createAccount: (
+  signupInput,
+  createAccountOptions<'input, 'init, 'response>,
+) => promise<t> = "createAccount"

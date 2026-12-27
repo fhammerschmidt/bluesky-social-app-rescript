@@ -20,7 +20,7 @@ import {AnalyticsContext, useAnalyticsBase, utils} from '#/analytics'
 import {IS_WEB} from '#/env'
 import {com} from '#/lexicons'
 import {emitSessionDropped} from '../events'
-import {createSessionBundleAndCreateAccount} from './create-account'
+import {createSessionBundleAndCreateAccount} from './CreateAccount'
 import {getPublicAppviewClient} from './SessionClients'
 import {
   type AtpSessionEvent,
