@@ -59,3 +59,5 @@ let \"DateDivider" = (props: props) => {
 }
 
 let \"DateDivider" = React.memo(React.component(\"DateDivider"))
+
+let make = \"DateDivider"

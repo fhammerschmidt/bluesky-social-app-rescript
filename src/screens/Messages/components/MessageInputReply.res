@@ -89,10 +89,13 @@ let \"MessageInputReplyInner" = (props: replyProps) => {
 
 let \"MessageInputReplyInner" = React.component(\"MessageInputReplyInner")
 
-let \"MessageInputReply" = (_props: dict<unknown>) =>
+type props = {}
+
+@react.componentWithProps
+let make = (_props: props) =>
   switch MessageReplies.useMessageReplies().replyTo {
   | Null.Value(replyTo) => React.jsx(\"MessageInputReplyInner", {replyTo: replyTo})
   | Null.Null => React.null
   }
 
-let \"MessageInputReply" = React.component(\"MessageInputReply")
+let \"MessageInputReply" = make

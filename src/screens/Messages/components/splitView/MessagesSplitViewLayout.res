@@ -25,11 +25,6 @@ module LockScroll = {
   @module("#/components/LockScroll") external make: React.component<props> = "LockScroll"
 }
 
-module ScrollProvider = {
-  type props = {children: React.element, onScroll: Reanimated.scrollEvent => unit}
-  @module("#/lib/ScrollContext") external make: React.component<props> = "ScrollProvider"
-}
-
 let transformStyle = (translateX: float, scrollbarOffset: string) => Style.Object(
   dict{
     "transform": JsValue.toUnknown([
@@ -98,9 +93,9 @@ module Inner = {
           ])}
         >
           <ChatList.HeaderView newChatControl chatStatus />
-          <ScrollProvider onScroll=onLeftColumnScroll>
+          <ScrollContext onScroll=onLeftColumnScroll>
             <ChatList.ChatListView newChatControl ?selectedChat chatStatus />
-          </ScrollProvider>
+          </ScrollContext>
           <NewChatDialog onNewChat control=newChatControl />
         </NativeView>
       </MessagesSplitViewContext>

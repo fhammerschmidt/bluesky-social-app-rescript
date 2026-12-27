@@ -50,14 +50,14 @@ external useComposerInternalApiRef: unit => React.ref<Nullable.t<composerApi>> =
 @send external blur: input => unit = "blur"
 @get external element: input => Nullable.t<inputElement> = "element"
 
-@get external rawReply: MessageReplies.context => Nullable.t<dict<unknown>> = "replyTo"
+@get external rawReply: MessageReplies.context => Nullable.t<ConvoStateTypes.message> = "replyTo"
 @val external requestFrame: (unit => unit) => unknown = "requestAnimationFrame"
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
 type anchorRef = NativeView.anchorRef
 @module("#/alf") external nativeRef: anchorRef => option<anchorRef> = "native"
-type spaces = {sm: float, lg: float}
+type spaces = {sm: float, md: float, lg: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"
 type platformNumber = {web: float, @as("default") default_: float}

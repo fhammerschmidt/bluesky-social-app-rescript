@@ -8,3 +8,5 @@ type props = {
 
 let \"MessageItem": React.component<props>
 let \"MessageItemMetadata": React.component<MessageItemParts.metadataProps>
+
+let make: React.component<props>

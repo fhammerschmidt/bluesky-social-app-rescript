@@ -9,6 +9,7 @@ let \"MessageListError" = (props: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let item = props.item
+  let ItemError({code, ?retry}): ConvoStateTypes.failureItem = item
   let {description, help, cta} = React.useMemo2(() => {
     // The original table eagerly translates both messages before choosing.
     let firehose = {
@@ -21,11 +22,11 @@ let \"MessageListError" = (props: props) => {
       help: l(Lingui.msg({message: "Press to retry"})),
       cta: l(Lingui.msg({message: "Retry"})),
     }
-    switch item.code {
-    | #firehoseFailed => firehose
-    | #historyFailed => history
+    switch code {
+    | FirehoseFailed => firehose
+    | HistoryFailed => history
     }
-  }, (l, item.code))
+  }, (l, code))
   <View style={Style.Array([Status.myMd, Ui.wFull, Ui.flexRow, Ui.justifyCenter])}>
     <View
       style={Style.Array([
@@ -46,7 +47,7 @@ let \"MessageListError" = (props: props) => {
       )}
       <Ui.Text style={Style.Array([Ui.leadingSnug, Style.Object(t.atoms.text_contrast_medium)])}>
         {React.string(description)}
-        {item.retry->Option.isSome
+        {retry->Option.isSome
           ? <>
               {React.string(" ")}
               {React.string("· ")}
@@ -55,7 +56,7 @@ let \"MessageListError" = (props: props) => {
                 dict{
                   "label": JsValue.toUnknown(help),
                   ...Status.createStaticClick(() => {
-                    if item.retry->Option.isSome {
+                    if retry->Option.isSome {
                       item->Status.retryError
                     }
                   }),
@@ -70,3 +71,5 @@ let \"MessageListError" = (props: props) => {
 }
 
 let \"MessageListError" = React.component(\"MessageListError")
+
+let make = \"MessageListError"

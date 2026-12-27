@@ -4,7 +4,7 @@ module Style = NativeStyle
 module View = NativeView
 module Profile = ProfileModeration
 
-type props = {convoState: Util.convoState}
+type props = {convoState: ConvoStateTypes.activeState}
 type inviterProps = {profile: Profile.view, moderationOpts: Profile.options}
 
 let \"InviterHeader" = (props: inviterProps) => {
@@ -66,8 +66,8 @@ let \"ChatStatusInfo" = (props: props) => {
   let moderationOpts = ConvoHeaderUi.useModerationOpts()
   let leaveConvoControl = DmReactionUi.usePromptControl()
   let convoState = props.convoState
-  let onAcceptChat = React.useCallback1(() => convoState->Request.markConvoAccepted, [convoState])
-  let convo = convoState->DmMessageActionUi.activeDetails
+  let onAcceptChat = React.useCallback1(() => convoState.markConvoAccepted(), [convoState])
+  let convo = convoState.convo
   let otherUser = convo.primaryMember
   switch moderationOpts {
   | Nullable.Value(moderationOpts) =>
@@ -172,3 +172,5 @@ let \"ChatStatusInfo" = (props: props) => {
 }
 
 let \"ChatStatusInfo" = React.component(\"ChatStatusInfo")
+
+let make = \"ChatStatusInfo"

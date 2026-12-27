@@ -71,3 +71,5 @@ let \"MessageRepliesProvider" = (props: props) => {
 }
 
 let \"MessageRepliesProvider" = React.component(\"MessageRepliesProvider")
+
+let make = \"MessageRepliesProvider"

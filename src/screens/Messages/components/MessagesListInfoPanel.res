@@ -105,3 +105,5 @@ let \"MessagesListInfoPanel" = (props: props) => {
 }
 
 let \"MessagesListInfoPanel" = React.component(\"MessagesListInfoPanel")
+
+let make = \"MessagesListInfoPanel"

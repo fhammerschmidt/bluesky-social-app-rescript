@@ -98,11 +98,7 @@ module PendingIcon = {
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 
-type errorItem = {
-  @as("type") kind: [#error],
-  code: [#firehoseFailed | #historyFailed],
-  retry?: unit => unit,
-}
+type errorItem = ConvoStateTypes.failureItem
 
 @send external retryError: errorItem => unit = "retry"
 

@@ -7,10 +7,11 @@ module Ui = RescriptUi
 let minHeight = 40.0
 let \"MAX_DM_GRAPHEME_LENGTH" = C.maxDmGraphemeLength
 type embed = MessageInputEmbed.messageEmbedState
+type replyTag = {@as("$type") tag: string}
 
 type props = {
   textInputId?: string,
-  onSendMessage: (string, option<embed>, option<dict<unknown>>) => unit,
+  onSendMessage: (string, option<embed>, option<ConvoStateTypes.message>) => unit,
   messageEmbed: option<embed>,
   setEmbed: option<string> => unit,
   children?: React.element,
@@ -267,7 +268,11 @@ let \"MessageComposer" = (props: props) => {
             embed,
             switch replyTo {
             | Nullable.Value(replyTo) =>
-              Some(dict{...replyTo, "$type": JsValue.toUnknown("chat.bsky.convo.defs#messageView")})
+              Some(
+                GroupChatQueryTypes.copyUpdate(replyTo, (): replyTag => {
+                  tag: "chat.bsky.convo.defs#messageView",
+                }),
+              )
             | _ => None
             },
           )
@@ -422,3 +427,5 @@ let \"MessageComposer" = (props: props) => {
 }
 
 let \"MessageComposer" = React.component(\"MessageComposer")
+
+let make = \"MessageComposer"

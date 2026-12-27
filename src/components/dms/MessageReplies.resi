@@ -16,3 +16,5 @@ type props = {
 
 let useMessageReplies: unit => context
 let \"MessageRepliesProvider": React.component<props>
+
+let make: React.component<props>

@@ -87,6 +87,8 @@ module ToggleGroup = {
 type listMethods
 type scrollToOffset = {offset: float, animated: bool}
 @send external scrollToOffset: (listMethods, scrollToOffset) => unit = "scrollToOffset"
+type scrollIndex = {index: int, viewPosition: float, animated: bool}
+@send external scrollToIndex: (listMethods, scrollIndex) => unit = "scrollToIndex"
 @val external setImmediate: (unit => unit) => unknown = "setImmediate"
 type scrollIndicatorInsets = {top: float, bottom: float}
 

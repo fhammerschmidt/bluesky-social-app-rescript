@@ -3,8 +3,7 @@ module Ui = RescriptUi
 module Style = NativeStyle
 module View = NativeView
 
-type systemMessage = {data: unknown}
-type item = {message: systemMessage}
+type item = ConvoStateTypes.systemItem
 type props = {item: item, relatedProfiles: GetSystemMessageInfo.relatedProfiles}
 
 @module("#/lib/routes/links") external makeProfileLink: Profile.view => string = "makeProfileLink"
@@ -34,7 +33,9 @@ let \"SystemMessageItem" = (props: props) => {
   let {i18n, translate: l} = Lingui.useLingui()
   let inviteLinkControl = InviteLinkDialogProvider.useInviteLinkDialog()
   switch GetSystemMessageInfo.getSystemMessageInfo(
-    props.item.message.data,
+    switch props.item {
+    | SystemMessage({message}) => message.data
+    },
     props.relatedProfiles,
     None,
   ) {
@@ -100,3 +101,5 @@ let \"SystemMessageItem" = (props: props) => {
 }
 
 let \"SystemMessageItem" = React.component(\"SystemMessageItem")
+
+let make = \"SystemMessageItem"

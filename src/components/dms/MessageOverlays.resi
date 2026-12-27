@@ -7,3 +7,5 @@ type context = {
 type props = {children: React.element}
 let useMessageDialogs: unit => context
 let \"MessageOverlays": React.component<props>
+
+let make: React.component<props>
