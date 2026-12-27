@@ -1,8 +1,9 @@
 type handlers = Reanimated.contextualScrollHandlers<dict<unknown>>
 type offsetOverride = {contentOffset: {"x": float, "y": float}}
 
-// The original ScrollContext JS ABI accepts contextual handlers. Its current
-// ReScript view narrows known context consumers to the event argument only.
+// Both views use contextual worklet functions. ScrollContext preserves all
+// four own fields (including undefined); the Reanimated type permits missing
+// fields. Preserve the actual context object rather than copying it.
 external contextualHandlers: ScrollContext.handlers => handlers = "%identity"
 
 // Capture the worklet function rather than its whole module on the UI runtime.

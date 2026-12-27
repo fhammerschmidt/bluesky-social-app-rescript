@@ -31,7 +31,7 @@ module List = {
     updateCellsBatchingPeriod: float,
     onItemSeen: PostFeedRows.row => unit,
     maintainVisibleContentPosition?: anchor,
-    onLayout?: NativeEvents.layoutEvent => unit,
+    onLayout?: unit => unit,
   }
 
   @module("#/view/com/util/List") external make: React.component<props> = "List"
@@ -125,3 +125,87 @@ let fixedHeight = desktopFixedHeightOffset =>
 let contentStyle = () => Style.Object(
   dict{"minHeight": JsValue.toUnknown(NativeDimensions.get("window").height * 1.5)},
 )
+
+// Both original feed roots memoize these same inputs. Keep their row
+// identity contract while sharing the dependency list rather than adding
+// another even larger memo arity for the anchored fork. The production React
+// Compiler otherwise replaces this explicit field-based memo with return input,
+// so keep the local memo opt-out to preserve original List data identity.
+let usePlanInput =
+  @directive("'use no memo'") (input: PostFeedRows.input) =>
+    ReactState.useMemo21(
+      () => input,
+      (
+        input.description,
+        input.isFetched,
+        input.isError,
+        input.isEmpty,
+        input.lastFetchedAt,
+        input.data,
+        input.feed,
+        input.feedType,
+        input.feedUriOrActorDid,
+        input.feedTab,
+        input.hasSession,
+        input.showProgressInterstitial,
+        input.trendingVideoDisabled,
+        input.videoGridColumns,
+        input.isVideoFeed,
+        input.areVideoFeedsEnabled,
+        input.hasPressedShowLessUris,
+        input.ageAssuranceBannerState,
+        input.isCurrentFeedAtStartupSelected,
+        input.blockedOrMutedAuthors,
+        input.trendingIndices,
+      ),
+    )
+
+let useRenderContext = (context: PostFeedRender.context, rawError, rawFeedTab) =>
+  ReactState.useCallback14(
+    () => context,
+    (
+      context.renderEmptyState,
+      context.isPageFillLimited,
+      context.feed,
+      rawError,
+      context.onPressTryAgain,
+      context.savedFeedConfig,
+      context.translate,
+      context.onPressRetryLoadMore,
+      context.feedType,
+      context.feedUriOrActorDid,
+      rawFeedTab,
+      context.feedCacheKey,
+      context.onPressShowLess,
+      context.theme,
+    ),
+  )
+
+let useShowLess = () => {
+  let (pressed, setPressed) = ReactState.useLazyDataDispatchState(() => Set.make())
+  let onPressShowLess = React.useCallback0((interaction: FeedFeedbackQueue.interaction) => {
+    switch interaction.item {
+    | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
+      let uri = RescriptAtproto.Identifiers.uriToString(uri)
+      ReactState.dispatchUpdate(setPressed)(prev => {
+        let next = Set.fromArray(Set.values(prev)->IteratorObject.asIterable->Array.fromIterable)
+        Set.add(next, uri)->ignore
+        next
+      })
+      NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
+    | _ => ()
+    }
+  })
+  (pressed, onPressShowLess)
+}
+
+let scrollToTop = (scrollElRef: option<listRef>, headerOffset: float, animated) =>
+  switch scrollElRef {
+  | Some(ref) =>
+    switch ref.current {
+    | Nullable.Value(list) =>
+      AddMembersFlowUi.scrollToOffset(list, {offset: -headerOffset, animated})
+    | _ => ()
+    }
+  | None => ()
+  }

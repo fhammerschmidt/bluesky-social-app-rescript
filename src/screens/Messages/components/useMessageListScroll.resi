@@ -19,7 +19,7 @@ type result = {
   pendingSendScroll: React.ref<bool>,
   onContentSizeChange: (float, float) => unit,
   onStartReached: unit => unit,
-  onScroll: Reanimated.scrollEvent => unit,
+  onScroll: ScrollContext.handler,
   scrollToEndOnPress: unit => unit,
 }
 

@@ -90,23 +90,7 @@ let component = (props: props) => {
   let {rightNavVisible} = RescriptUi.useLayoutBreakpoints()
   let areVideoFeedsEnabled = AppEnv.isNative
   let trendingIndices = FeedRootUi.useTrendingIndices(analytics)
-  let (
-    hasPressedShowLessUris,
-    setHasPressedShowLessUris,
-  ) = ReactState.useLazyDataDispatchState(() => Set.make())
-  let onPressShowLess = React.useCallback0((interaction: FeedFeedbackQueue.interaction) => {
-    switch interaction.item {
-    | Nullable.Value(uri) if JsValue.isTruthy(uri) =>
-      let uri = RescriptAtproto.Identifiers.uriToString(uri)
-      ReactState.dispatchUpdate(setHasPressedShowLessUris)(prev => {
-        let next = Set.fromArray(Set.values(prev)->IteratorObject.asIterable->Array.fromIterable)
-        Set.add(next, uri)->ignore
-        next
-      })
-      NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
-    | _ => ()
-    }
-  })
+  let (hasPressedShowLessUris, onPressShowLess) = FeedRootUi.useShowLess()
   let feedCacheKey = feedParams->Option.flatMap(params => params.feedCacheKey)
   let opts: LegacyPostFeedQuery.opts = React.useMemo2(
     (): LegacyPostFeedQuery.opts => {?enabled, ?ignoreFilterFor},
@@ -227,55 +211,30 @@ let component = (props: props) => {
     },
   )
 
-  // Preserve the original List data identity: production React Compiler
-  // rejects the lowered ref JSX, and an unrelated render otherwise replans rows.
-  let feedItems = ReactState.useMemo21(() =>
-    PostFeedRows.planLegacy({
-      description: Nullable.fromOption(description),
-      isFetched,
-      isError,
-      isEmpty,
-      lastFetchedAt: Nullable.fromOption(lastFetchedAt),
-      data: Nullable.fromOption(data->Option.map(planData)),
-      feed,
-      feedType,
-      feedUriOrActorDid: Nullable.fromOption(feedUriOrActorDid),
-      feedTab: Nullable.fromOption(feedTab),
-      hasSession,
-      showProgressInterstitial,
-      trendingVideoDisabled,
-      videoGridColumns: Int.toFloat(videoGridColumns),
-      isVideoFeed,
-      areVideoFeedsEnabled,
-      hasPressedShowLessUris,
-      ageAssuranceBannerState: (ageAssuranceBannerState :> PostFeedRows.ageAssuranceBannerState),
-      isCurrentFeedAtStartupSelected,
-      blockedOrMutedAuthors,
-      trendingIndices,
-    })
-  , (
-    description,
+  let common = FeedRootUi.usePlanInput({
+    description: Nullable.fromOption(description),
     isFetched,
     isError,
     isEmpty,
-    lastFetchedAt,
-    data,
+    lastFetchedAt: Nullable.fromOption(lastFetchedAt),
+    data: Nullable.fromOption(data->Option.map(planData)),
     feed,
     feedType,
-    feedUriOrActorDid,
-    feedTab,
+    feedUriOrActorDid: Nullable.fromOption(feedUriOrActorDid),
+    feedTab: Nullable.fromOption(feedTab),
     hasSession,
     showProgressInterstitial,
     trendingVideoDisabled,
-    videoGridColumns,
+    videoGridColumns: Int.toFloat(videoGridColumns),
     isVideoFeed,
     areVideoFeedsEnabled,
     hasPressedShowLessUris,
-    ageAssuranceBannerState,
+    ageAssuranceBannerState: (ageAssuranceBannerState :> PostFeedRows.ageAssuranceBannerState),
     isCurrentFeedAtStartupSelected,
     blockedOrMutedAuthors,
     trendingIndices,
-  ))
+  })
+  let feedItems = React.useMemo1(() => PostFeedRows.planLegacy(common), [common])
 
   let refreshFeed = NativeControl.createSelectedAwaitGuard(() =>
     if enabled === Some(true) {
@@ -340,43 +299,31 @@ let component = (props: props) => {
     onHasNew->Option.forEach(callback => callback(false))
   }, (refetch, onHasNew))
   let onPressRetryLoadMore = React.useCallback1(() => fetchNextPage()->ignore, [fetchNextPage])
-  let renderItem = ReactState.useCallback14(({item, index}: FeedRootUi.rowInfo) =>
-    PostFeedRender.renderLegacy(
-      {
-        renderEmptyState,
-        isPageFillLimited,
-        feed,
-        error: ?(error->Nullable.toOption),
-        onPressTryAgain,
-        ?savedFeedConfig,
-        translate,
-        onPressRetryLoadMore,
-        feedType,
-        ?feedUriOrActorDid,
-        feedTab: ?FeedRootUi.authorFilter(feedTab),
-        ?feedCacheKey,
-        onPressShowLess,
-        theme,
-      },
-      item,
-      index,
-    )
-  , (
-    renderEmptyState,
-    isPageFillLimited,
-    feed,
+  let renderContext = FeedRootUi.useRenderContext(
+    {
+      renderEmptyState,
+      isPageFillLimited,
+      feed,
+      error: ?(error->Nullable.toOption),
+      onPressTryAgain,
+      ?savedFeedConfig,
+      translate,
+      onPressRetryLoadMore,
+      feedType,
+      ?feedUriOrActorDid,
+      feedTab: ?FeedRootUi.authorFilter(feedTab),
+      ?feedCacheKey,
+      onPressShowLess,
+      theme,
+    },
     error,
-    onPressTryAgain,
-    savedFeedConfig,
-    translate,
-    onPressRetryLoadMore,
-    feedType,
-    feedUriOrActorDid,
     feedTab,
-    feedCacheKey,
-    onPressShowLess,
-    theme,
-  ))
+  )
+  let renderItem = React.useCallback1(
+    ({item, index}: FeedRootUi.rowInfo) =>
+      PostFeedRender.renderLegacy(renderContext(), item, index),
+    [renderContext],
+  )
   let shouldRenderPageFillLimit = isPageFillLimited && !isEmpty && !isFetching && !isError
   let shouldRenderEndOfFeed =
     !hasNextPage &&

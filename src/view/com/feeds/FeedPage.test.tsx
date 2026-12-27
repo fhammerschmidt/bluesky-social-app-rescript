@@ -215,7 +215,7 @@ jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
     return mockLegacyPost
   },
 }))
-jest.mock('#/features/followingV2/home/PostFeed', () => ({
+jest.mock('#/features/followingV2/home/FollowingV2PostFeed', () => ({
   get PostFeed() {
     return mockV2Post
   },

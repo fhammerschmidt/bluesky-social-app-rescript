@@ -2,7 +2,7 @@ import {type RefObject} from 'react'
 
 import {type useAnalytics} from '#/analytics'
 import {type StateContext} from '#/features/feedFeedback/FeedFeedback'
-import {type FeedRow as FollowingV2Row} from '#/features/followingV2/home/PostFeed'
+import {type FeedRow as FollowingV2Row} from '#/features/followingV2/home/FollowingV2PostFeed'
 import {type LiveNowConfig} from '#/features/liveNow/liveNowState'
 import {type FeedRow} from './LegacyPostFeed'
 

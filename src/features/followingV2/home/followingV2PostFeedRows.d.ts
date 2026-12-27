@@ -1,5 +1,5 @@
 import {type PlanInput} from '#/view/com/posts/postFeedRows'
-import {type FeedRow} from './PostFeed'
+import {type FeedRow} from './FollowingV2PostFeed'
 
 export type PlanFollowingV2Input = {
   common: PlanInput
