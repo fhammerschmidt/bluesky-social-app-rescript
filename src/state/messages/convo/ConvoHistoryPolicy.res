@@ -2,12 +2,10 @@ module Store = ConvoMessageStore
 module Client = RescriptAtproto.Client
 module State = ConvoStateTypes
 
-// These are bound/ordinary methods on the existing service. Its class remains
-// the lifecycle owner until the remaining sending and setup policies land.
-@send external fetchAgain: Store.service => promise<unit> = "fetchMessageHistory"
-@send external refreshConvo: Store.service => promise<unit> = "refreshConvo"
-@send external startNewHistoryGeneration: Store.service => unit = "startNewHistoryGeneration"
-@send external resyncAgain: Store.service => promise<unit> = "resync"
+let fetchAgain = (service: Store.service) => service.fetchMessageHistory()
+let refreshConvo = (service: Store.service) => service.refreshConvo()
+let startNewHistoryGeneration = (service: Store.service) => service.startNewHistoryGeneration()
+let resyncAgain = (service: Store.service) => service.resync()
 
 type logger
 @module("#/logger") @scope(("Logger", "Context")) external logContext: string = "ConversationAgent"

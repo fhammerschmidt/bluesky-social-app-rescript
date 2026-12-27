@@ -2,7 +2,7 @@ import {type Client, XrpcFetchError, XrpcResponseError} from '@atproto/lex'
 import {afterEach, describe, expect, it, jest} from '@jest/globals'
 
 import {type MessagesEventBusEvent} from '#/state/messages/ChatEventBus'
-import {Convo} from '#/state/messages/convo/agent'
+import {Convo} from '#/state/messages/convo/ConvoAgent'
 import {HISTORY_PAGE_SIZE} from '#/state/messages/convo/convoConstants'
 import {ConvoStatus} from '#/state/messages/convo/ConvoStateTypes'
 import {type MessagesEventBus} from '#/state/messages/events/messagesEventBusAgent'

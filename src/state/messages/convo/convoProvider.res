@@ -1,35 +1,5 @@
 module State = ConvoStateTypes
 
-// Transitional binding to the existing conversation service while its policies
-// and state machine are ported in subsequent chapters. The service methods
-// used by useSyncExternalStore are already bound by the constructor.
-type agent
-type placeholder = {convo: DmLexicon.convo}
-
-type params = {
-  convoId: string,
-  chatClient: RescriptAtproto.Client.t,
-  events: ChatEventBus.t,
-  placeholderData: option<placeholder>,
-}
-
-@module("#/state/messages/convo/agent") @new external createAgent: params => agent = "Convo"
-@get external subscribe: agent => (unit => unit) => unit => unit = "subscribe"
-@get external getSnapshot: agent => unit => State.t = "getSnapshot"
-@send external updateClient: (agent, RescriptAtproto.Client.t) => unit = "updateClient"
-@send external resume: agent => unit = "resume"
-@send external background: agent => unit = "background"
-@send external on: (agent, State.event => unit) => unit => unit = "on"
-@get external currentConvo: agent => option<Util.convoWithDetails> = "convo"
-@send external updateMuted: (agent, bool) => unit = "updateMuted"
-@send external updateGroupName: (agent, string) => unit = "updateGroupName"
-
-@send
-external updateGroupMembers: (agent, array<ProfileModeration.view>, float) => unit =
-  "updateGroupMembers"
-
-@send external updateJoinLink: (agent, option<GroupChatQueryTypes.link>) => unit = "updateJoinLink"
-@send external updateLockStatus: (agent, string, bool) => unit = "updateLockStatus"
 @module("#/lib/appState") external useAppState: unit => string = "useAppState"
 @get external muted: DmLexicon.convo => bool = "muted"
 
@@ -47,37 +17,37 @@ let membersChanged = (a: array<ProfileModeration.view>, b: array<ProfileModerati
   }
 }
 
-let updateConvoFromCache = (agent, data: DmLexicon.convo) => {
-  switch currentConvo(agent) {
-  | Some(convo) if muted(data) !== muted(convo.view) => updateMuted(agent, muted(data))
+let updateConvoFromCache = (agent: ConvoMessageStore.service, data: DmLexicon.convo) => {
+  switch agent.convo {
+  | Some(convo) if muted(data) !== muted(convo.view) => agent.updateMuted(muted(data))
   | _ => ()
   }
-  switch (LexiconBindings.asType(groupSchema, data.kind), currentConvo(agent)) {
+  switch (LexiconBindings.asType(groupSchema, data.kind), agent.convo) {
   | (Nullable.Value(group), Some(convo)) if convo.kind === #group =>
     if group.name !== groupDetails(convo).name {
-      updateGroupName(agent, group.name)
+      agent.updateGroupName(group.name)
     }
-    let details = currentConvo(agent)->Option.getUnsafe->groupDetails
+    let details = agent.convo->Option.getUnsafe->groupDetails
     if group.joinLink !== details.joinLink {
-      updateJoinLink(agent, group.joinLink)
+      agent.updateJoinLink(group.joinLink)
     }
-    let details = currentConvo(agent)->Option.getUnsafe->groupDetails
+    let details = agent.convo->Option.getUnsafe->groupDetails
     if (
       group.lockStatus !== details.lockStatus ||
         group.lockStatusModerationOverride !== details.lockStatusModerationOverride
     ) {
-      updateLockStatus(agent, group.lockStatus, group.lockStatusModerationOverride)
+      agent.updateLockStatus(group.lockStatus, group.lockStatusModerationOverride)
     }
   | _ => ()
   }
   // Re-read the service after earlier updates: commit notifies subscribers.
-  switch (LexiconBindings.asType(groupSchema, data.kind), currentConvo(agent)) {
+  switch (LexiconBindings.asType(groupSchema, data.kind), agent.convo) {
   | (Nullable.Value(group), Some(convo)) if convo.kind === #group =>
     if (
       membersChanged(data.members, convo.members) ||
       group.memberCount !== groupDetails(convo).memberCount
     ) {
-      updateGroupMembers(agent, data.members, group.memberCount)
+      agent.updateGroupMembers(data.members, group.memberCount)
     }
   | _ => ()
   }
@@ -117,30 +87,32 @@ let \"ConvoProvider" = ({children, convoId}: props) => {
       queryClient,
       ConversationQueries.\"RQKEY"(convoId),
     )
-    createAgent({
+    ConvoAgent.make({
       convoId,
       chatClient,
       events,
-      placeholderData: placeholderData->Nullable.toOption->Option.map(convo => {convo: convo}),
+      placeholderData: ?(
+        placeholderData->Nullable.toOption->Option.map(convo => {ConvoAgent.convo: convo})
+      ),
     })
   })
   let service = React.useSyncExternalStore(
-    ~subscribe=subscribe(agent),
-    ~getSnapshot=getSnapshot(agent),
+    ~subscribe=agent.subscribe,
+    ~getSnapshot=agent.getSnapshot,
   )
   let markAsRead = ConversationQueries.useMarkAsReadMutation().mutate
   React.useEffect2(() => {
-    updateClient(agent, chatClient)
+    agent.updateClient(chatClient)
     None
   }, (agent, chatClient))
   let isActive = useAppState() === "active"
   ReactNavigation.useFocusEffectOptionalCleanup(React.useCallback4(() => {
       if isActive {
-        resume(agent)
+        agent.resume()
         markAsRead({convoId: convoId})
         Some(
           () => {
-            background(agent)
+            agent.background()
             markAsRead({convoId: convoId})
           },
         )
@@ -149,7 +121,7 @@ let \"ConvoProvider" = ({children, convoId}: props) => {
       }
     }, (isActive, agent, convoId, markAsRead)))
   React.useEffect2(() => Some(
-    on(agent, event =>
+    agent.on(event =>
       switch event {
       | InvalidateBlockState({accountDids}) =>
         for did of Array.asIterable(accountDids) {
