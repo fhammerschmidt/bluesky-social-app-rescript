@@ -112,6 +112,11 @@ external useCallback8: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'fn = "useCall
 @module("react")
 external useMemo8: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h)) => 'result = "useMemo"
 
+// A nullable native state can receive a present string-valued status directly.
+@module("react")
+external useNullableVariantValueState: Nullable.t<[> ] as 'a> => (Nullable.t<'a>, 'a => unit) =
+  "useState"
+
 @module("react")
 external useNullableStringState: Nullable.t<string> => (
   Nullable.t<string>,
