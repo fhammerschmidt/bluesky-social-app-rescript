@@ -24,3 +24,9 @@ external useChatClient: unit => RescriptAtproto.Client.t = "useChatClient"
 
 @module("#/state/queries/profile")
 external profileKey: string => array<string> = "RQKEY"
+
+type optionalProfileInput = {did: option<string>}
+type optionalProfileQuery = {data: Nullable.t<ProfileModeration.view>}
+
+@module("#/state/queries/profile")
+external useOptionalProfileQuery: optionalProfileInput => optionalProfileQuery = "useProfileQuery"

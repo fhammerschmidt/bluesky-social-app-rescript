@@ -179,7 +179,7 @@ jest.mock('#/logger', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockEvents.push(['toast', ...args]),
 }))
-jest.mock('#/state/queries/messages/add-group-members', () => ({
+jest.mock('#/state/queries/messages/addGroupMembers', () => ({
   useAddGroupMembers: (id: string, options: AddOptions) => {
     mockAddOptions(id, options)
     return {

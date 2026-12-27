@@ -355,11 +355,7 @@ external actorSearchProfiles: (ReactQuery.client, string) => Iterable.t<ProfileM
 external listConvosProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/messages/list-conversation-requests")
-external listConvoRequestsProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
+let listConvoRequestsProfiles = ListConversationRequests.findAllProfilesInQueryData
 
 @module("#/state/queries/post-feed")
 external feedsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
@@ -393,9 +389,7 @@ external notifsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModera
 external contactMatchesProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/messages/list-convo-members")
-external messagesProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
+let messagesProfiles = ListConvoMembers.findAllProfilesInQueryData
 
 @module("#/state/queries/messages/conversation")
 external getConvoProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =

@@ -1,5 +1,5 @@
 module Types = GroupChatQueryTypes
-@module("./list-conversation-requests") external requestsKeyRoot: string = "RQKEY_ROOT"
+let requestsKeyRoot = ListConversationRequests.\"RQKEY_ROOT"
 
 let useRequestJoinGroupChat = (options: option<Types.mutationCallbacks<Types.joinResponse>>) => {
   let client = ListQueryContext.useChatClient()

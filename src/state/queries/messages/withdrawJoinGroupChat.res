@@ -1,10 +1,6 @@
 module Types = GroupChatQueryTypes
-@module("./list-conversation-requests") external requestsKeyRoot: string = "RQKEY_ROOT"
-type requestList
-
-@module("./list-conversation-requests")
-external optimisticDeleteJoinRequest: (string, Nullable.t<requestList>) => Nullable.t<requestList> =
-  "optimisticDeleteJoinRequest"
+let requestsKeyRoot = ListConversationRequests.\"RQKEY_ROOT"
+let optimisticDeleteJoinRequest = ListConversationRequests.optimisticDeleteJoinRequest
 
 let useWithdrawJoinGroupChatRequest = (
   options: option<Types.mutationCallbacks<Types.withdrawalResponse>>,

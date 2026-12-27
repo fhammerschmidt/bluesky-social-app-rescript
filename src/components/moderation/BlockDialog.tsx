@@ -12,8 +12,8 @@ import {useLeaveConvo} from '#/state/queries/messages/leave-conversation'
 import {
   createListMutualGroupsQueryKey,
   useListMutualGroupsQuery,
-} from '#/state/queries/messages/list-mutual-groups'
-import {useRemoveFromGroupChat} from '#/state/queries/messages/remove-from-group'
+} from '#/state/queries/messages/listMutualGroups'
+import {useRemoveFromGroupChat} from '#/state/queries/messages/removeFromGroup'
 import {useSession} from '#/state/session'
 import {atoms as a, platform, useBreakpoints, useTheme, web} from '#/alf'
 import {AvatarBubbles} from '#/components/AvatarBubbles'

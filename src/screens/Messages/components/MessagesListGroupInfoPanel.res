@@ -21,16 +21,17 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
   let inviteLinkControl = BadgeUi.useDialogControl()
   let {currentAccount} = Panel.useSession()
   let {mutate: addGroupMembers} = Panel.useAddGroupMembers(
-    convoId,
+    Some(convoId),
     {
-      onSuccess: () => {
+      onSuccess: _ => {
         ax->PostUi.metric(
           "groupchat:owner:inviteMember",
           dict{"convoId": JsValue.toUnknown(convoId)},
         )
         addMembersControl->BadgeUi.close
       },
-      onError: e => {
+      onError: reason => {
+        let e = JsValue.toUnknown(reason)
         DmStatusUi.logError("Failed to add group chat members", {message: e})
         DmMessageActionUi.toastWithOptions(
           l(GetAddGroupMembersErrorMessage.getAddGroupMembersErrorMessage(e)),

@@ -5,15 +5,15 @@ import {useChatClient} from '#/state/session'
 import {chat} from '#/lexicons'
 import {RQKEY_PARTIAL as UNREAD_COUNTS_PARTIAL_KEY} from './get-unread-counts'
 import {
-  type ConvoRequestListQueryData,
-  markAllRead as markAllRequestsRead,
-  RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
-} from './list-conversation-requests'
-import {
   type ConvoListQueryData,
   RQKEY_PARTIAL as CONVO_LIST_PARTIAL_KEY,
   RQKEY_ROOT as CONVO_LIST_ROOT_KEY,
 } from './list-conversations'
+import {
+  type ConvoRequestListQueryData,
+  markAllRead as markAllRequestsRead,
+  RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
+} from './listConversationRequests'
 
 export function useUpdateAllRead(
   status: 'accepted' | 'request',

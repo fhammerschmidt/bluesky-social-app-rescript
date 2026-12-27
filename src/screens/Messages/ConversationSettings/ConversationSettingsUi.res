@@ -32,12 +32,7 @@ external navigateRequests: (
 type group = {memberCount: float, memberLimit: float}
 @get external details: Util.convoWithDetails => group = "details"
 @module("#/components/Link") external inlineLink: React.component<dict<unknown>> = "InlineLinkText"
-type addResult = {addedMembers: Nullable.t<array<Profile.view>>}
-type addOptions = {onSuccess: addResult => unit, onError: unknown => unit}
-type addMutation = {mutate: DmInfoPanelUi.addParams => unit, isPending: bool}
-
-@module("#/state/queries/messages/add-group-members")
-external useAdd: (string, addOptions) => addMutation = "useAddGroupMembers"
+let useAdd = AddGroupMembers.useAddGroupMembers
 
 type interacting = {interacting: bool}
 

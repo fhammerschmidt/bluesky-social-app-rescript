@@ -313,7 +313,7 @@ jest.mock('expo-linear-gradient', () => ({
     return null
   },
 }))
-jest.mock('#/state/queries/messages/list-join-requests', () => ({
+jest.mock('#/state/queries/messages/listJoinRequests', () => ({
   JOIN_REQUESTS_THRESHOLD: 20,
 }))
 jest.mock('#/components/GlassView', () => ({

@@ -7,7 +7,7 @@ import {createSanitizedDisplayName} from '#/lib/moderation/createSanitizedDispla
 import {logger} from '#/logger'
 import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
-import {useRemoveFromGroupChat} from '#/state/queries/messages/remove-from-group'
+import {useRemoveFromGroupChat} from '#/state/queries/messages/removeFromGroup'
 import {useProfileFollowMutationQueue} from '#/state/queries/profile'
 import {useRequireAuth, useSession} from '#/state/session'
 import {atoms as a, native, useTheme, web} from '#/alf'
