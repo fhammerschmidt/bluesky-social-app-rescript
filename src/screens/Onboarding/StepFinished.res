@@ -8,7 +8,7 @@ external useSetHasCheckedForStarterPack: unit => bool => unit = "useSetHasChecke
 
 type progressControls = {startProgressGuide: [#"follow-10"] => unit}
 
-@module("#/state/shell/progress-guide")
+@module("#/state/shell/progressGuide")
 external useProgressGuideControls: unit => progressControls = "useProgressGuideControls"
 
 @module("#/logger") @scope("logger") external logInfo: string => unit = "info"

@@ -321,7 +321,7 @@ jest.mock('#/state/shell/landing', () => ({useSetActiveStarterPack: jest.fn()}))
 jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: jest.fn(),
 }))
-jest.mock('#/state/shell/progress-guide', () => ({
+jest.mock('#/state/shell/progressGuide', () => ({
   useProgressGuideControls: jest.fn(),
   ProgressGuideAction: {Follow: 'Follow'},
 }))

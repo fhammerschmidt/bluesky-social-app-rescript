@@ -392,3 +392,15 @@ module FocusableButton = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module LabeledAction = {
+  type props = {
+    style: NativeStyle.t,
+    onPress: unit => unit,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

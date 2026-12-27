@@ -10,7 +10,7 @@ import {useActorSearch} from '#/state/queries/actorSearchQueries'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useGetSuggestedUsersForSeeMoreQuery} from '#/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery'
 import {useSession} from '#/state/session'
-import {type Follow10ProgressGuide} from '#/state/shell/progress-guide'
+import {type Follow10ProgressGuide} from '#/state/shell/progressGuide'
 import {type ListMethods} from '#/view/com/util/List'
 import {
   atoms as a,

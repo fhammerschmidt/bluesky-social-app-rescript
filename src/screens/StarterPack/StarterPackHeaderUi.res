@@ -11,7 +11,7 @@ external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutView
 
 type progressControls = {captureAction: ([#follow], int) => unit}
 
-@module("#/state/shell/progress-guide")
+@module("#/state/shell/progressGuide")
 external useProgressGuideControls: unit => progressControls = "useProgressGuideControls"
 
 type packReference = {uri: string, cid: string}

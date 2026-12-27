@@ -44,7 +44,7 @@ import {
 } from '#/state/queries/post-feed'
 import {truncateAndInvalidate} from '#/state/queries/util'
 import {useSession} from '#/state/session'
-import {useProgressGuide} from '#/state/shell/progress-guide'
+import {useProgressGuide} from '#/state/shell/progressGuide'
 import {useSelectedFeed} from '#/state/shell/selectedFeed'
 import {track} from '#/view/com/posts/postFeedImpressions'
 import {

@@ -155,7 +155,7 @@ jest.mock('#/state/shell/landing', () => ({
 jest.mock('#/state/preferences/used-starter-packs', () => ({
   useSetHasCheckedForStarterPack: () => mockSetChecked,
 }))
-jest.mock('#/state/shell/progress-guide', () => ({
+jest.mock('#/state/shell/progressGuide', () => ({
   useProgressGuideControls: () => ({startProgressGuide: mockStartGuide}),
 }))
 jest.mock('#/lib/notifications/notifications', () => ({

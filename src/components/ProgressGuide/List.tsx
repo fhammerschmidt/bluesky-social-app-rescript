@@ -12,7 +12,7 @@ import {useSession} from '#/state/session'
 import {
   useProgressGuide,
   useProgressGuideControls,
-} from '#/state/shell/progress-guide'
+} from '#/state/shell/progressGuide'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useBreakpoints, useLayoutBreakpoints, useTheme} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
