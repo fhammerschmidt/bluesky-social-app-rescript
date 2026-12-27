@@ -98,3 +98,7 @@ type causeOptions = {cause: reason}
 // Native Promise.all preserves undefined slots without allocating extra promises.
 @val @scope("Promise")
 external allOptional: array<option<promise<'a>>> => promise<array<option<'a>>> = "all"
+
+@val @scope("Promise")
+external allSettledOptional: array<option<promise<'a>>> => promise<array<settlement<'a>>> =
+  "allSettled"

@@ -11,3 +11,8 @@ type response = {
 }
 
 @get external lowerBound: response => Nullable.t<float> = "lowerBound"
+
+type thresholds = {threshold1: float, threshold2: float, threshold3: float}
+
+@module("expo-age-range")
+external requestAgeRange: thresholds => promise<response> = "requestAgeRangeAsync"

@@ -4,7 +4,7 @@ import {
 } from '#/ageAssurance/ageAssuranceUtil'
 import {type app} from '#/lexicons'
 
-jest.mock('#/ageAssurance/data')
+jest.mock('#/ageAssurance/data', () => ({}))
 
 /*
  * Platform scoping is applied locally in `util.ts` (the SDK region matcher

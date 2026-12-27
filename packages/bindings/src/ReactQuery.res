@@ -834,3 +834,99 @@ external useRetryVariableMutation: retryVariableOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+module Dedicated = {
+  // A custom query client with manually managed garbage collection.
+  type gcOptions = {gcTime: float}
+  type defaultQueryOptions = {queries: gcOptions}
+  type clientOptions = {defaultOptions: defaultQueryOptions}
+
+  @module("@tanstack/react-query") @new
+  external makeConfiguredClient: clientOptions => client = "QueryClient"
+
+  type cachedQueryState = {dataUpdatedAt: float}
+  @send external getQueryState: (client, 'key) => option<cachedQueryState> = "getQueryState"
+  @send external getQueryDataOptional: (client, 'key) => option<'data> = "getQueryData"
+  type exactKeyOptions<'key> = {queryKey: 'key, exact: bool}
+  @send external removeQueries: (client, exactKeyOptions<'key>) => unit = "removeQueries"
+  @send external clear: client => unit = "clear"
+
+  type customQueryResult<'data> = {
+    data: option<'data>,
+    refetch: unit => promise<unknown>,
+    status: [#pending | #error | #success],
+    errorUpdatedAt: float,
+  }
+
+  type customInitialValueOptions<'key, 'data> = {
+    staleTime: float,
+    initialData: option<'data>,
+    initialDataUpdatedAt: unit => option<float>,
+    queryKey: 'key,
+    queryFn: unit => promise<'data>,
+  }
+
+  @module("@tanstack/react-query")
+  external useCustomInitialValueQuery: (
+    customInitialValueOptions<'key, 'data>,
+    client,
+  ) => customQueryResult<'data> = "useQuery"
+
+  type customInitialQueryOptions<'key, 'data> = {
+    enabled: bool,
+    initialData: unit => option<'data>,
+    queryKey: 'key,
+    queryFn: unit => promise<'data>,
+  }
+
+  @module("@tanstack/react-query")
+  external useCustomInitialQuery: (
+    customInitialQueryOptions<'key, 'data>,
+    client,
+  ) => customQueryResult<'data> = "useQuery"
+
+  type customRetryOptions<'key, 'data> = {
+    retry: (float, JsPromise.reason) => bool,
+    enabled: bool,
+    initialData: unit => option<'data>,
+    queryKey: 'key,
+    retryOnMount: bool,
+    queryFn: unit => promise<'data>,
+  }
+
+  @module("@tanstack/react-query")
+  external useCustomRetryQuery: (
+    customRetryOptions<'key, 'data>,
+    client,
+  ) => customQueryResult<'data> = "useQuery"
+
+  type fetchRetryOptions<'key, 'data> = {
+    retry: (float, JsPromise.reason) => bool,
+    queryKey: 'key,
+    queryFn: unit => promise<'data>,
+  }
+
+  @send
+  external fetchRetryQuery: (client, fetchRetryOptions<'key, 'data>) => promise<'data> =
+    "fetchQuery"
+
+  type customSelectedOptions<'key, 'data, 'selected> = {
+    enabled: bool,
+    initialData: option<'data>,
+    queryKey: 'key,
+    queryFn: unit => option<'data>,
+    select: 'data => option<'selected>,
+  }
+
+  @module("@tanstack/react-query")
+  external useCustomSelectedQuery: (
+    customSelectedOptions<'key, 'data, 'selected>,
+    client,
+  ) => customQueryResult<'selected> = "useQuery"
+
+  @module("@tanstack/react-query") @scope("focusManager")
+  external subscribeFocus: (unit => unit) => unit => unit = "subscribe"
+
+  @module("@tanstack/react-query") @scope("focusManager")
+  external isFocused: unit => bool = "isFocused"
+}

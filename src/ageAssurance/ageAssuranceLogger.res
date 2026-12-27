@@ -10,3 +10,6 @@ let logger = create(context)
 @send external debugMessage: (t, string) => unknown = "debug"
 
 @send external errorWithDetails: (t, string, {"safeMessage": JsPromise.reason}) => unknown = "error"
+
+@send external warnWithDetails: (t, string, {"safeMessage": unknown}) => unknown = "warn"
+@send external errorRawDetails: (t, string, {"safeMessage": unknown}) => unknown = "error"
