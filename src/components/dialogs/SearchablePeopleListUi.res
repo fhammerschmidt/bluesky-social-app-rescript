@@ -6,7 +6,7 @@ module U = InitiateChatFlowUi
 
 type convoQuery = {enabled: option<bool>, status: [#accepted], lockStatus: [#unlocked]}
 
-@module("#/state/queries/messages/list-conversations")
+@module("#/state/queries/messages/listConversations")
 external useConvos: convoQuery => U.convosResult = "useListConvosQuery"
 
 @module("react") external useStringState: string => (string, string => unit) = "useState"

@@ -4,37 +4,27 @@ type data = Types.listData
 type row = Types.convo
 type snapshot<'data> = array<(ReactQuery.queryKey, Nullable.t<'data>)>
 type status = [#accepted | #request]
-type statusFilter = [#accepted | #request | #all]
-type readFilter = [#all | #unread]
-@module("./list-conversations") external rootKey: string = "RQKEY_ROOT"
-@module("./list-conversations") external partialKey: statusFilter => array<string> = "RQKEY_PARTIAL"
+type statusFilter = ConversationListCore.statusFilter
+type readFilter = ConversationListCore.readFilter
+let rootKey = ConversationListCore.rootKey
+let partialKey = ConversationListCore.partialKey
+let partialReadKey = ConversationListCore.partialReadKey
+let findConvo = ConversationListCore.findConvo
+let optimisticDelete = ConversationListCore.optimisticDelete
+let convoPredicate = ConversationListCore.convoPredicate
+let useOnMarkAsRead = ConversationListCore.useOnMarkAsRead
 
-@module("./list-conversations")
-external partialReadKey: (statusFilter, readFilter) => array<string> = "RQKEY_PARTIAL"
-
-@module("./list-conversations")
-external findConvo: (string, data) => Nullable.t<row> = "getConvoFromQueryData"
-
-@module("./list-conversations")
-external optimisticDelete: (string, Nullable.t<data>) => Nullable.t<data> = "optimisticDelete"
-
-@module("./list-conversations")
-external convoPredicate: row => ReactQuery.query => bool = "convoListQueryPredicate"
-
-@module("./list-conversations") external useOnMarkAsRead: unit => string => unit = "useOnMarkAsRead"
-
-@get external unreadCount: row => float = "unreadCount"
-@get external rowStatus: row => string = "status"
-type unreadOverride = {@as("unreadCount") nextUnreadCount: float}
-let clearUnread = row => Types.copyUpdate(row, () => {nextUnreadCount: 0.0})
+let unreadCount = ConversationListCore.unreadCount
+let rowStatus = ConversationListCore.rowStatus
+let clearUnread = ConversationListCore.clearUnread
 let accept = Types.acceptedConvo
 
 let mapRows = (old: Nullable.t<data>, f) =>
   switch old {
   | Nullable.Value(data) =>
     Types.copyUpdate(data, () => {
-      Types.pages: data.pages->JsArray.map(page =>
-        Types.copyUpdate(page, () => {Types.convos: f(page.convos)})
+      Types.updatedListPages: data.pages->JsArray.map(page =>
+        Types.copyUpdate(page, () => {Types.updatedPageConvos: f(page.convos)})
       ),
     })->Nullable.make
   | _ => old
@@ -44,8 +34,8 @@ let mapRowsWithIndex = (old: Nullable.t<data>, f) =>
   switch old {
   | Nullable.Value(data) =>
     Types.copyUpdate(data, () => {
-      Types.pages: data.pages->JsArray.mapWithIndex((page, index) =>
-        Types.copyUpdate(page, () => {Types.convos: f(page.convos, index)})
+      Types.updatedListPages: data.pages->JsArray.mapWithIndex((page, index) =>
+        Types.copyUpdate(page, () => {Types.updatedPageConvos: f(page.convos, index)})
       ),
     })->Nullable.make
   | _ => old

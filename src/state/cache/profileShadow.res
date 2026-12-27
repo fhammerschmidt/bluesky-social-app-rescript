@@ -351,9 +351,7 @@ external profileFollowsProfiles: (ReactQuery.client, string) => Iterable.t<Profi
 external actorSearchProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/messages/list-conversations")
-external listConvosProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
+let listConvosProfiles = ListConversations.findAllProfilesInQueryData
 
 let listConvoRequestsProfiles = ListConversationRequests.findAllProfilesInQueryData
 

@@ -1,6 +1,6 @@
-import {CurrentConvoIdProvider} from '#/state/messages/current-convo-id'
+import {CurrentConvoIdProvider} from '#/state/messages/currentConvoId'
 import {MessagesEventBusProvider} from '#/state/messages/events'
-import {ListConvosProvider} from '#/state/queries/messages/list-conversations'
+import {ListConvosProvider} from '#/state/queries/messages/listConversations'
 import {MessageDraftsProvider} from './message-drafts'
 
 export function MessagesProvider({children}: {children: React.ReactNode}) {

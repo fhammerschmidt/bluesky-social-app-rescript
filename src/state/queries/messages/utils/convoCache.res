@@ -6,7 +6,7 @@ type snapshot = {
 }
 
 let convoKey = ConversationQueries.\"RQKEY"
-@module("../list-conversations") external convoListKey: string = "RQKEY_ROOT"
+let convoListKey = ConversationListCore.rootKey
 
 let updateConvoOptimistic = (queryClient, convoId, updater: Types.convo => option<Types.convo>) => {
   let prevConvo = ReactQuery.getQueryData(queryClient, convoKey(convoId))
@@ -23,12 +23,12 @@ let updateConvoOptimistic = (queryClient, convoId, updater: Types.convo => optio
     switch prev {
     | Nullable.Value(data) if JsValue.isTruthy(data.pages) =>
       Types.copyUpdate(data, () => {
-        Types.pages: data.pages->JsArray.map(
+        Types.updatedListPages: data.pages->JsArray.map(
           page =>
             Types.copyUpdate(
               page,
               () => {
-                Types.convos: page.convos->JsArray.map(
+                Types.updatedPageConvos: page.convos->JsArray.map(
                   convo => convo.id == convoId ? updater(convo)->Option.getOr(convo) : convo,
                 ),
               },

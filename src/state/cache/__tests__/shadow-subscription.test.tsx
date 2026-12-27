@@ -34,7 +34,7 @@ for (const path of [
   '#/state/queries/listMembersQueries',
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversationRequests',
-  '#/state/queries/messages/list-conversations',
+  '#/state/queries/messages/listConversations',
   '#/state/queries/messages/listConvoMembers',
   '#/state/queries/my-blocked-accounts',
   '#/state/queries/my-muted-accounts',

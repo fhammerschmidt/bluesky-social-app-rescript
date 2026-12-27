@@ -233,7 +233,7 @@ jest.mock('#/state/queries/actor-autocomplete', () => ({
 jest.mock('#/state/queries/profile-follows', () => ({
   useProfileFollowsQuery: () => ({data: mockUseContext(mockContext).follows}),
 }))
-jest.mock('#/state/queries/messages/list-conversations', () => ({
+jest.mock('#/state/queries/messages/listConversations', () => ({
   useListConvosQuery: (params: unknown) => {
     mockConvosQuery(params)
     const {convos, convoError} = mockUseContext(mockContext)
