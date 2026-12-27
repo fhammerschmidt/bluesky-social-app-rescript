@@ -7,7 +7,7 @@ import {
 } from 'react'
 import {type AtUriString} from '@atproto/syntax'
 
-import * as persisted from '#/state/persisted'
+import * as persisted from '#/state/persisted/PersistedStore'
 import {app} from '#/lexicons'
 import {useAppviewClient, useSession} from '../session'
 

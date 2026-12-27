@@ -41,7 +41,7 @@ module DialogInner = {
     let listRef = React.useRef((Nullable.null: Nullable.t<FollowGuideUi.listMethods>))
     let (headerHeight, setHeaderHeight) = ReactState.useFloatState(0.)
     let {currentAccount} = SessionAccount.useSession()
-    let currentDid = currentAccount->Option.map(account => account.SessionAccount.did)
+    let currentDid = currentAccount->Option.map(account => account.did)
     React.useEffect2(() => {
       lastSearchText.contents = searchText
       lastSelectedInterest.contents = selectedInterest

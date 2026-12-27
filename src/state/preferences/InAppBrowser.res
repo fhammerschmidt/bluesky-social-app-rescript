@@ -1,6 +1,6 @@
 let stateContext = PreferenceBooleans.createContext(
   "InAppBrowserStateContext",
-  PreferenceBooleans.defaults.useInAppBrowser,
+  PersistedStore.defaults.useInAppBrowser,
 )
 
 let setContext = PreferenceBooleans.createContext("InAppBrowserSetContext", (_: option<bool>) => ())
@@ -17,7 +17,7 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (value, setValue) = PreferenceBooleans.useOptional(#useInAppBrowser)
+  let (value, setValue) = PreferenceBooleans.useOptional(PersistedSchema.Key.useInAppBrowser)
   <StateProvider value>
     <SetProvider value=setValue>{children->Option.getOr(React.null)}</SetProvider>
   </StateProvider>

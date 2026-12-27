@@ -39,7 +39,9 @@ jest.mock('#/state/queries/threadgate', () => ({
 jest.mock('#/components/Toast', () => ({show: jest.fn()}))
 jest.mock('#/state/events', () => ({emitPostCreated: () => mockEmit()}))
 jest.mock('#/analytics', () => ({AnalyticsContext: {}, utils: {}}))
-jest.mock('#/state/persisted', () => ({defaults: {languagePrefs: {}}}))
+jest.mock('#/state/persisted/PersistedStore', () => ({
+  defaults: {languagePrefs: {}},
+}))
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 const post = (id: string, text = ''): PostDraft => ({
   id,

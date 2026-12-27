@@ -1,6 +1,6 @@
 import {type SessionData} from '@atproto/lex-password-session'
 
-import {type Schema} from '../persisted'
+import {type Schema} from '../persisted/PersistedStore'
 import {type Action, type State} from './reducer'
 import {type AtpSessionEvent, type SessionAccount} from './types'
 

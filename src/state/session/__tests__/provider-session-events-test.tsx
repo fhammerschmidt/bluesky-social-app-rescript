@@ -2,7 +2,7 @@ import {type SessionData} from '@atproto/lex-password-session'
 import {beforeEach, describe, expect, it, jest} from '@jest/globals'
 import {act, render} from '@testing-library/react-native'
 
-import {type Schema} from '#/state/persisted/schema'
+import {type Schema} from '#/state/persisted/PersistedSchema'
 import {type SessionAccount} from '../types'
 
 /*
@@ -24,10 +24,10 @@ const mockPersisted: {session: Schema['session']; latest: Schema['session']} = {
  * exists to catch.
  */
 const mockPersistedListeners: ((value: Schema['session']) => void)[] = []
-jest.mock('#/state/persisted', () => {
+jest.mock('#/state/persisted/PersistedStore', () => {
   const {
     defaults,
-  }: typeof import('#/state/persisted/schema') = require('#/state/persisted/schema')
+  }: typeof import('#/state/persisted/PersistedSchema') = require('#/state/persisted/PersistedSchema')
   return {
     defaults,
     get: (key: string) =>

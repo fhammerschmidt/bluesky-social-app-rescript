@@ -45,12 +45,6 @@ external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutView
 @module("#/state/util")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
 
-@module("#/state/persisted") external clearStorage: unit => promise<unit> = "clearStorage"
-@module("#/state/persisted") external getReminders: [#reminders] => dict<unknown> = "get"
-
-@module("#/state/persisted")
-external writeReminders: ([#reminders], dict<unknown>) => promise<unknown> = "write"
-
 type startAction = {@as("type") kind: [#start]}
 
 @module("#/state/ShellState")

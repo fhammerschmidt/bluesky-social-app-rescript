@@ -714,7 +714,7 @@ module FollowButtonView = {
     let {currentAccount, hasSession} = SessionAccount.useSession()
     let isMe =
       Some(ProfileModeration.did(props.profile)) ===
-        currentAccount->Option.map(account => account.SessionAccount.did)
+        currentAccount->Option.map(account => account.did)
     if hasSession && !isMe {
       // The public Partial<ButtonProps> rest must still forward own data/Symbol
       // fields to the native button, not reconstruct only the known fields.

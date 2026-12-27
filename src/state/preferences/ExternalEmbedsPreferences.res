@@ -1,17 +1,16 @@
-type preference = [#show | #hide]
+type preference = PersistedSchema.embedPreference
 type state = option<dict<preference>>
 type setter = (EmbedPlayer.source, option<preference>) => unit
 type missing = {}
 @unboxed type availableSetter = Missing(missing) | Set(setter)
-@module("#/state/persisted") @scope("defaults") external defaultValue: state = "externalEmbeds"
-@module("#/state/persisted") external get: [#externalEmbeds] => state = "get"
-@module("#/state/persisted") external write: ([#externalEmbeds], state) => promise<unit> = "write"
-
-@module("#/state/persisted")
-external onUpdate: ([#externalEmbeds], state => unit) => unit => unit = "onUpdate"
 
 @set_index external setPreference: (dict<preference>, string, option<preference>) => unit = ""
-let stateContext = PreferenceBooleans.createContext("ExternalEmbedsPrefsStateContext", defaultValue)
+
+let stateContext = PreferenceBooleans.createContext(
+  "ExternalEmbedsPrefsStateContext",
+  PersistedStore.defaults.externalEmbeds,
+)
+
 let setContext = PreferenceBooleans.createContext("ExternalEmbedsPrefsSetContext", Missing({}))
 
 module StateProvider = {
@@ -32,19 +31,24 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (state, updateState) = ReactState.OptionalDictUpdate.useState(get(#externalEmbeds))
+  let (state, updateState) = ReactState.OptionalDictUpdate.useState(
+    PersistedStore.get(PersistedSchema.Key.externalEmbeds),
+  )
   let set = React.useCallback1((source, value) =>
     updateState(
       Modify(
         previous => {
-          write(#externalEmbeds, Some(copyWithPreference(previous, source, value)))->ignore
+          PersistedStore.write(
+            PersistedSchema.Key.externalEmbeds,
+            Some(copyWithPreference(previous, source, value)),
+          )->ignore
           Some(copyWithPreference(previous, source, value))
         },
       ),
     )
   , [updateState])
   React.useEffect1(() => Some(
-    onUpdate(#externalEmbeds, next =>
+    PersistedStore.onUpdate(PersistedSchema.Key.externalEmbeds, next =>
       switch next {
       | Some(value) => updateState(Set(value))
       | None => updateState(Clear)

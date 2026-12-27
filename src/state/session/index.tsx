@@ -13,7 +13,7 @@ import {type Client} from '@atproto/lex'
 import {type SessionData} from '@atproto/lex-password-session'
 
 import {isBlueskyModerationService} from '#/lib/constants'
-import * as persisted from '#/state/persisted'
+import * as persisted from '#/state/persisted/PersistedStore'
 import {useCloseAllActiveElements} from '#/state/util'
 import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'
 import {AnalyticsContext, useAnalyticsBase, utils} from '#/analytics'

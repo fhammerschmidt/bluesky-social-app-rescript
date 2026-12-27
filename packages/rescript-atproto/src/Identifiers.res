@@ -11,3 +11,5 @@ external uriToString: uriString => string = "%identity"
 external isValidDidUnknown: unknown => bool = "isValidDid"
 
 @module("@atproto/syntax") external currentDatetimeString: unit => string = "currentDatetimeString"
+
+@module("@atproto/lex") external isDidString: string => bool = "isDidString"

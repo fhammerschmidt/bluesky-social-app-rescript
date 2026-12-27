@@ -236,7 +236,7 @@ module DevOptions = {
       FindContactsSettingsUi.showToast(l(Lingui.msgTag`Onboarding reset`))
     }
     let clearAllStorage = async () => {
-      await SettingsRootUi.clearStorage()
+      await PersistedStore.clearStorage()
       FindContactsSettingsUi.showToast(
         l(Lingui.msgTag`Storage cleared, you need to restart the app now.`),
       )
@@ -244,12 +244,12 @@ module DevOptions = {
     let onPressUnsnoozeReminder = () => {
       let lastEmailConfirm = Date.make()
       Date.setDate(lastEmailConfirm, Date.getDate(lastEmailConfirm) - 3)->ignore
-      SettingsRootUi.writeReminders(
-        #reminders,
-        dict{
-          ...SettingsRootUi.getReminders(#reminders),
-          "lastEmailConfirm": JsValue.toUnknown(Date.toISOString(lastEmailConfirm)),
-        },
+      PersistedStore.write(
+        PersistedSchema.Key.reminders,
+        JsObject.copyWithOverrides(
+          PersistedStore.get(PersistedSchema.Key.reminders),
+          ({lastEmailConfirm: Some(Date.toISOString(lastEmailConfirm))}: PersistedSchema.reminders),
+        ),
       )->ignore
       FindContactsSettingsUi.showToast(l(Lingui.msgTag`You probably want to restart the app now.`))
     }

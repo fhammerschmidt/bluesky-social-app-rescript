@@ -14,13 +14,15 @@ type props = {children: React.element}
 @react.componentWithProps
 let make = ({children}: props) => {
   let (value, setValue) = ReactState.useLazyOptionalBoolState(() =>
-    PreferenceBooleans.get(#hasCheckedForStarterPack)
+    PersistedStore.get(PersistedSchema.Key.hasCheckedForStarterPack)
   )
   let set = next => {
     setValue(Some(next))
-    PreferenceBooleans.write(#hasCheckedForStarterPack, Some(next))->ignore
+    PersistedStore.write(PersistedSchema.Key.hasCheckedForStarterPack, Some(next))->ignore
   }
-  React.useEffect0(() => Some(PreferenceBooleans.onUpdate(#hasCheckedForStarterPack, setValue)))
+  React.useEffect0(() => Some(
+    PersistedStore.onUpdate(PersistedSchema.Key.hasCheckedForStarterPack, setValue),
+  ))
   <StateProvider value>
     <SetProvider value=set>{children}</SetProvider>
   </StateProvider>

@@ -1,10 +1,4 @@
-type state = {
-  primaryLanguage: string,
-  contentLanguages: array<string>,
-  postLanguage: string,
-  postLanguageHistory: array<string>,
-  appLanguage: string,
-}
+type state = PersistedSchema.languagePrefs
 
 type api = {
   setPrimaryLanguage: string => unit,
@@ -23,14 +17,11 @@ module AnalyticsContext = {
 }
 
 @module("#/analytics") @scope("utils") external useMeta: metadata => metadata = "useMeta"
-@module("#/state/persisted") @scope("defaults") external defaultValue: state = "languagePrefs"
-@module("#/state/persisted") external get: [#languagePrefs] => state = "get"
-@module("#/state/persisted") external write: ([#languagePrefs], state) => promise<unit> = "write"
 
-@module("#/state/persisted")
-external onUpdate: ([#languagePrefs], state => unit) => unit => unit = "onUpdate"
-
-let stateContext = PreferenceBooleans.createContext("LanguagePrefsStateContext", defaultValue)
+let stateContext = PreferenceBooleans.createContext(
+  "LanguagePrefsStateContext",
+  PersistedStore.defaults.languagePrefs,
+)
 
 let apiContext = PreferenceBooleans.createContext(
   "LanguagePrefsApiContext",
@@ -55,14 +46,19 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (state, dispatcher) = ReactState.useLazyDataDispatchState(() => get(#languagePrefs))
+  let (state, dispatcher) = ReactState.useLazyDataDispatchState(() =>
+    PersistedStore.get(PersistedSchema.Key.languagePrefs)
+  )
   let setState = ReactState.dispatchValue(dispatcher)
   let update = React.useCallback1(change => {
-    let next = change(get(#languagePrefs))
+    let next = change(PersistedStore.get(PersistedSchema.Key.languagePrefs))
     setState(next)
-    write(#languagePrefs, next)->ignore
+    PersistedStore.write(PersistedSchema.Key.languagePrefs, next)->ignore
   }, [setState])
-  React.useEffect1(() => Some(onUpdate(#languagePrefs, setState)), [update])
+  React.useEffect1(
+    () => Some(PersistedStore.onUpdate(PersistedSchema.Key.languagePrefs, setState)),
+    [update],
+  )
   let api = React.useMemo1(() => {
     setPrimaryLanguage: primaryLanguage => update(value => {...value, primaryLanguage}),
     setPostLanguage: postLanguage => update(value => {...value, postLanguage}),
@@ -98,11 +94,15 @@ let make = ({?children}: props) => {
 let \"Provider" = make
 let useLanguagePrefs = () => React.useContext(stateContext)
 let useLanguagePrefsApi = () => React.useContext(apiContext)
-let getContentLanguages = () => get(#languagePrefs).contentLanguages
+
+let getContentLanguages = () =>
+  PersistedStore.get(PersistedSchema.Key.languagePrefs).contentLanguages
 
 // PWI uses two-letter content language rather than the regional UI language.
 let getAppLanguageAsContentLanguage = () =>
-  get(#languagePrefs).appLanguage->String.split("-")->Array.getUnsafe(0)
+  PersistedStore.get(PersistedSchema.Key.languagePrefs).appLanguage
+  ->String.split("-")
+  ->Array.getUnsafe(0)
 
 let toPostLanguages = language => language->String.split(",")->Array.filter(code => code !== "")
 let fromPostLanguages = languages => languages->Array.filter(code => code !== "")->Array.join(",")
