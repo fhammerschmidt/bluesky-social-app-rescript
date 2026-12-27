@@ -11,27 +11,7 @@ let mobileWidth = Style.Object(dict{"width": JsValue.toUnknown(mobileCardWidth)}
 let finalWidth = Style.Object(dict{"width": JsValue.toUnknown(finalCardWidth)})
 
 // The current application query contracts, not third-party API bindings.
-type suggestion = {actor: Profile.view, recId?: string}
-
-type suggestedQuery = {
-  profiles: array<suggestion>,
-  recId: option<string>,
-  onDismiss: string => unit,
-  isLoading: bool,
-  error: Null.t<JsError.t>,
-}
-
-type actorOptions = {did: string}
-
-@module("#/state/queries/suggested-follows")
-external useSuggestedFollows: actorOptions => suggestedQuery =
-  "useSuggestedFollowsByActorWithDismiss"
-
-type discoverData = {actors: array<Profile.view>, recId: option<string>}
-type discoverQuery = {data: option<discoverData>, isLoading: bool, error: Null.t<JsError.t>}
-
-@module("#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery")
-external useDiscover: unit => discoverQuery = "useGetSuggestedUsersForDiscoverQuery"
+type suggestion = SuggestedFollowsQueries.suggestion
 
 @module("#/alf") @scope("atoms") external marginBottomAuto: Style.t = "mb_auto"
 type gutters = (float, [#base])
@@ -696,7 +676,13 @@ module SuggestedFollowsProfileView = {
 
   @react.componentWithProps
   let make = ({did}: props) => {
-    let {profiles, recId, onDismiss, isLoading, error} = useSuggestedFollows({did: did})
+    let {
+      profiles,
+      recId,
+      onDismiss,
+      isLoading,
+      error,
+    } = SuggestedFollowsQueries.useSuggestedFollowsByActorWithDismiss({did: did})
     <ProfileGridView
       isSuggestionsLoading=isLoading profiles ?recId error viewContext=#profile onDismiss
     />
@@ -708,7 +694,10 @@ let \"SuggestedFollowsProfile" = SuggestedFollowsProfileView.make
 module SuggestedFollowsHomeView = {
   @react.componentWithProps
   let make = (_: emptyProps) => {
-    let {isLoading, data, error} = useDiscover()
+    let query = UseGetSuggestedUsersForDiscoverQuery.useGetSuggestedUsersForDiscoverQuery(None)
+    let isLoading = ReactQuery.fullLoadingObserved(query)
+    let data = ReactQuery.fullData(query)
+    let error = ReactQuery.fullDefaultError(query)
     let profiles = data->Option.map(data => data.actors)
     let recId = data->Option.flatMap(data => data.recId)
     let (dismissedDids, setDismissedDids) = React.useState(() => Set.make())
@@ -720,7 +709,7 @@ module SuggestedFollowsHomeView = {
       })
     )
     let allProfiles = React.useMemo2(() => {
-      let result = []
+      let result: array<suggestion> = []
       for actor of Array.asIterable(profiles->Option.getOr([])) {
         result->Array.push({actor, ?recId})->ignore
       }

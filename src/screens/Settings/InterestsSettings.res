@@ -100,9 +100,24 @@ module Inner = {
                   NativeControl.pending: Promise.all([
                     Q.resetQueries(qc, {queryKey: Ui.starterPacksKey()}),
                     Q.resetQueries(qc, {queryKey: Ui.feedsKey()}),
-                    Q.resetQueries(qc, {queryKey: Ui.discoverKey({})}),
-                    Q.resetQueries(qc, {queryKey: Ui.exploreKey({})}),
-                    Q.resetQueries(qc, {queryKey: Ui.seeMoreKey({})}),
+                    Q.resetQueries(
+                      qc,
+                      {
+                        queryKey: UseGetSuggestedUsersForDiscoverQuery.createGetSuggestedUsersForDiscoverQueryKey({}),
+                      },
+                    ),
+                    Q.resetQueries(
+                      qc,
+                      {
+                        queryKey: UseGetSuggestedUsersForExploreQuery.createGetSuggestedUsersForExploreQueryKey({}),
+                      },
+                    ),
+                    Q.resetQueries(
+                      qc,
+                      {
+                        queryKey: UseGetSuggestedUsersForSeeMoreQuery.createGetSuggestedUsersForSeeMoreQueryKey({}),
+                      },
+                    ),
                   ]),
                   value: (),
                 }

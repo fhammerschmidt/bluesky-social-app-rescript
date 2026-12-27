@@ -46,7 +46,7 @@ jest.mock('#/state/preferences/moderation-opts', () => ({
 jest.mock('#/state/queries/feedQueries', () => ({
   useGetPopularFeedsQuery: jest.fn(),
 }))
-jest.mock('#/state/queries/suggested-follows', () => ({
+jest.mock('#/state/queries/suggestedFollowsQueries', () => ({
   useSuggestedFollowsByActorWithDismiss: jest.fn(),
 }))
 jest.mock(
