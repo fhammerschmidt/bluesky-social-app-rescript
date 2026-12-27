@@ -335,9 +335,10 @@ module.exports = function (_config) {
                     'systemMedium',
                     'systemLarge',
                   ],
-                  // lets the widget render before the app is first opened
+                  // pnpm res:build prepares this native registry input;
+                  // Expo's registry does not load the app Babel config.
                   initialLayout:
-                    'src/features/trendingWidget/TrendingTopicsWidget.ios.tsx',
+                    'src/features/trendingWidget/TrendingTopicsWidget.ios.registry.res.js',
                 },
                 android: {
                   // 4x3 cells, or 250x180dp on Android 11 and lower
@@ -345,9 +346,10 @@ module.exports = function (_config) {
                   minHeight: 180,
                   targetCellWidth: 4,
                   targetCellHeight: 3,
-                  // lets the widget render before the app is first opened
+                  // pnpm res:build prepares this native registry input;
+                  // Expo's registry does not load the app Babel config.
                   initialLayout:
-                    'src/features/trendingWidget/TrendingTopicsWidget.android.tsx',
+                    'src/features/trendingWidget/TrendingTopicsWidget.android.registry.res.js',
                 },
               },
             ],
