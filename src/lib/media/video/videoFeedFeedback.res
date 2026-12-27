@@ -86,7 +86,7 @@ let buildVideoWatchInteraction = (options: interactionOptions): interaction => {
   }
 }
 
-type sourceLoad = {videoSource: unknown, duration: float}
+type sourceLoad = ExpoVideo.sourceLoad
 
 // Pooled native players load other sources; only use the matching source length.
 let getSourceLoadDurationSeconds = (load: sourceLoad, playlist) => {

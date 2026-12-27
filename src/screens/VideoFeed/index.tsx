@@ -19,10 +19,9 @@ import {
   useSafeAreaFrame,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context'
-import {useEvent, useEventListener} from 'expo'
 import {Image, type ImageStyle} from 'expo-image'
 import {LinearGradient} from 'expo-linear-gradient'
-import {createVideoPlayer, type VideoPlayer, VideoView} from 'expo-video'
+import {createVideoPlayer, type VideoPlayer} from 'expo-video'
 import {AtUri} from '@atproto/syntax'
 import {type ModerationDecision} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
@@ -40,22 +39,10 @@ import {
 } from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
-import {getCurrentState, useOnAppStateChange} from '#/lib/appState'
 import {HITSLOP_20} from '#/lib/constants'
-import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
-import {
-  createPlaybackTelemetry,
-  type PlaybackTelemetry,
-} from '#/lib/media/video/playbackTelemetry'
-import {hasPlaybackStarted} from '#/lib/media/video/videoAnalytics'
-import {
-  createBoundPlaybackDurationTracker,
-  getSourceLoadDurationSeconds,
-  getVideoMediaKey,
-  sendVideoWatchSegment,
-} from '#/lib/media/video/videoFeedFeedback'
+import {getVideoMediaKey} from '#/lib/media/video/videoFeedFeedback'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {
   type CommonNavigatorParams,
@@ -64,7 +51,6 @@ import {
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {cleanError} from '#/lib/strings/errors'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {logger} from '#/logger'
 import {useA11y} from '#/state/a11y'
 import {
   POST_TOMBSTONE,
@@ -77,7 +63,6 @@ import {
   type FeedPostSliceItem,
   usePostFeedQuery,
 } from '#/state/queries/LegacyPostFeedQuery'
-import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {useProfileFollowMutationQueue} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {useSetLightStatusBar} from '#/state/shell/lightStatusBar'
@@ -103,37 +88,25 @@ import {PostControls} from '#/components/PostControls/PostControls'
 import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID} from '#/env'
 import {
   FeedFeedbackProvider,
   FeedItemProvider,
   useFeedFeedback,
   useFeedFeedbackContext,
-  useFeedItemFeedback,
-  useVideoWatchBinding,
 } from '#/features/feedFeedback/FeedFeedback'
 import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {
+  isTallAspectRatio,
+  markUserStartedPlayback,
+  PlayPauseTapArea,
+  VideoItemInner,
+} from './components/VideoFeedPlayback'
+import {
   Scrubber,
   VIDEO_PLAYER_BOTTOM_INSET,
 } from './components/VideoFeedScrubber'
-
-/**
- * Players whose next play was started by the user rather than by becoming the
- * active item, for video watch feedback's `autoplay`.
- */
-const userStartedPlayers = new WeakSet<VideoPlayer>()
-
-function markUserStartedPlayback(player: VideoPlayer) {
-  userStartedPlayers.add(player)
-}
-
-/** Whether the user started this play, clearing the mark. */
-function consumeUserStartedPlayback(player: VideoPlayer) {
-  return userStartedPlayers.delete(player)
-}
 
 function createThreeVideoPlayers(
   sources?: [string, string, string],
@@ -662,224 +635,6 @@ let VideoItem = ({
 }
 VideoItem = memo(VideoItem)
 
-function VideoItemInner({
-  player,
-  embed,
-  post,
-  active,
-}: {
-  player: VideoPlayer
-  embed: app.bsky.embed.video.View
-  post: app.bsky.feed.defs.PostView
-  active: boolean
-}) {
-  const {bottom} = useSafeAreaInsets()
-  const [isReady, setIsReady] = useState(!IS_ANDROID)
-  const reportDialogMetadata =
-    ReportDialogMetadataContext.useReportDialogMetadataContext()
-  const ax = useAnalytics()
-  const playbackStartTrackedRef = useRef(false)
-  const videoWatchBinding = useVideoWatchBinding()
-  const videoDurationSeconds = useRef<number | undefined>(undefined)
-  const [durationTracker] = useState(() => {
-    const tracker = createBoundPlaybackDurationTracker({
-      enabled: embed.presentation !== 'gif',
-      binding: videoWatchBinding,
-      // There's no fullscreen mode here, and the active item plays by itself.
-      mode: {muted: player.muted, fullscreen: false, autoplay: true},
-      onSegment: (segment, binding, mode) => {
-        ax.metric('video:playback:duration', {
-          ...segment,
-          postUri: post.uri,
-          postAuthorDid: post.author.did,
-          context: 'immersiveFeed',
-          presentation: embed.presentation === 'gif' ? 'gif' : 'video',
-        })
-        sendVideoWatchSegment({
-          binding,
-          segment,
-          mode,
-          context: 'immersiveFeed',
-          videoDurationSeconds: videoDurationSeconds.current,
-        })
-      },
-    })
-    tracker.setForeground(getCurrentState() === 'active')
-    return tracker
-  })
-
-  useOnAppStateChange(state => {
-    durationTracker.setForeground(state === 'active')
-  })
-
-  useEffect(() => {
-    durationTracker.setActive(active)
-  }, [active, durationTracker])
-
-  useEffect(() => {
-    durationTracker.rebind(videoWatchBinding)
-  }, [durationTracker, videoWatchBinding])
-
-  useEffect(() => {
-    return () => durationTracker.flush('unmounted')
-  }, [durationTracker])
-
-  usePlaybackTelemetry({
-    player,
-    active,
-    playlist: embed.playlist,
-    presentation: embed.presentation === 'gif' ? 'gif' : 'video',
-  })
-
-  useEventListener(player, 'timeUpdate', evt => {
-    durationTracker.observeProgress(evt.currentTime)
-    if (IS_ANDROID && !isReady && evt.currentTime >= 0.05) {
-      setIsReady(true)
-    }
-    /*
-     * Players are pooled and reassigned as the user swipes. Only trust the item
-     * that's actually on screen.
-     */
-    if (
-      active &&
-      embed.presentation !== 'gif' &&
-      reportDialogMetadata &&
-      Number.isFinite(evt.currentTime) &&
-      evt.currentTime >= 0
-    ) {
-      reportDialogMetadata.current.videoTimestampSeconds = evt.currentTime
-    }
-    if (
-      active &&
-      !playbackStartTrackedRef.current &&
-      hasPlaybackStarted(evt.currentTime)
-    ) {
-      playbackStartTrackedRef.current = true
-      ax.metric('video:playback:start', {
-        postUri: post.uri,
-        postAuthorDid: post.author.did,
-        context: 'immersiveFeed',
-        presentation: embed.presentation === 'gif' ? 'gif' : 'video',
-        autoplay: true,
-      })
-    }
-  })
-
-  useEventListener(player, 'playingChange', evt => {
-    if (evt.isPlaying) {
-      durationTracker.setMode({autoplay: !consumeUserStartedPlayback(player)})
-    }
-    durationTracker.setPlaying(evt.isPlaying)
-  })
-
-  useEventListener(player, 'mutedChange', evt => {
-    durationTracker.setMode({muted: evt.muted})
-  })
-
-  /*
-   * Players are pooled and preloaded with other items' sources, so only trust
-   * a length reported for this item's own source. If that load happened before
-   * this component mounted, the length stays unknown and is omitted.
-   */
-  useEventListener(player, 'sourceLoad', evt => {
-    const seconds = getSourceLoadDurationSeconds(evt, embed.playlist)
-    if (seconds !== undefined) {
-      videoDurationSeconds.current = seconds
-    }
-  })
-
-  useEventListener(player, 'statusChange', evt => {
-    if (evt.status === 'error') durationTracker.flush('error')
-  })
-
-  return (
-    <VideoView
-      accessible={false}
-      style={[
-        a.absolute,
-        {
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: bottom + VIDEO_PLAYER_BOTTOM_INSET,
-        },
-        !isReady && {opacity: 0},
-      ]}
-      player={player}
-      nativeControls={false}
-      contentFit={isTallAspectRatio(embed.aspectRatio) ? 'cover' : 'contain'}
-      accessibilityIgnoresInvertColors
-    />
-  )
-}
-
-/**
- * Opens a Sentry playback span while this item is the active video. Adjacent
- * players are preloaded by updateVideoState, so record whether the player was
- * already ready at activation to separate load time from swipe latency.
- */
-function usePlaybackTelemetry({
-  player,
-  active,
-  playlist,
-  presentation,
-}: {
-  player: VideoPlayer
-  active: boolean
-  playlist: string
-  presentation: 'video' | 'gif'
-}) {
-  const ax = useAnalytics()
-  const telemetryRef = useRef<PlaybackTelemetry | null>(null)
-
-  useEffect(() => {
-    if (!active) return
-    if (telemetryRef.current == null) {
-      telemetryRef.current = createPlaybackTelemetry({
-        surface: 'immersiveFeed',
-        presentation,
-      })
-    }
-    const telemetry = telemetryRef.current
-    const preloaded = player.status === 'readyToPlay'
-    telemetry.activated({preloaded})
-    if (preloaded) {
-      telemetry.ready()
-    }
-    return () => {
-      telemetry.deactivated()
-    }
-  }, [active, player, presentation])
-
-  useEventListener(player, 'statusChange', evt => {
-    if (evt.status === 'readyToPlay') {
-      telemetryRef.current?.ready()
-    } else if (evt.status === 'error') {
-      const message = evt.error?.message ?? 'unknown'
-      telemetryRef.current?.error(message)
-      /*
-       * Adjacent players are preloaded and can error before the user ever
-       * swipes to them - only count failures the user actually sees.
-       */
-      if (active) {
-        ax.metric('video:playback:failed', {
-          surface: 'immersiveFeed',
-          presentation,
-          errorClass: 'PlayerError',
-          errorMessage: message.slice(0, 256),
-          playlist,
-        })
-      }
-    }
-  })
-
-  useEventListener(player, 'playingChange', evt => {
-    if (evt.isPlaying) {
-      telemetryRef.current?.playing()
-    }
-  })
-}
-
 function ModerationOverlay({
   embed,
   onPressShow,
@@ -1287,80 +1042,6 @@ function VideoItemPlaceholder({
   ) : null
 }
 
-function PlayPauseTapArea({
-  player,
-  post,
-}: {
-  player: VideoPlayer
-  post: Shadow<app.bsky.feed.defs.PostView>
-}) {
-  const {t: l} = useLingui()
-  const doubleTapRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const haptics = useHaptics()
-  // TODO: implement viaRepost -sfn
-  const [queueLike] = usePostLikeMutationQueue(
-    post,
-    undefined,
-    undefined,
-    'ImmersiveVideo',
-  )
-  const feedItem = useFeedItemFeedback()
-  const {isPlaying} = useEvent(player, 'playingChange', {
-    isPlaying: player.playing,
-  })
-  const isMounted = useRef(false)
-
-  useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  const togglePlayPause = useNonReactiveCallback(() => {
-    // gets called after a timeout, so guard against being called after unmount -sfn
-    if (!player || !isMounted.current) return
-    doubleTapRef.current = null
-    try {
-      if (player.playing) {
-        player.pause()
-      } else {
-        markUserStartedPlayback(player)
-        player.play()
-      }
-    } catch (err) {
-      logger.error('Could not toggle play/pause', {safeMessage: err})
-    }
-  })
-
-  const onPress = () => {
-    if (doubleTapRef.current) {
-      clearTimeout(doubleTapRef.current)
-      doubleTapRef.current = null
-      haptics.tap()
-      void queueLike()
-      feedItem.send('app.bsky.feed.defs#interactionLike')
-    } else {
-      doubleTapRef.current = setTimeout(togglePlayPause, 200)
-    }
-  }
-
-  return (
-    <Button
-      disabled={!player}
-      aria-valuetext={isPlaying ? l`Video is playing` : l`Video is paused`}
-      label={l`Video from ${sanitizeHandle(
-        post.author.handle,
-        '@',
-      )}. Tap to play or pause the video`}
-      accessibilityHint={l`Double tap to like`}
-      onPress={onPress}
-      style={[a.absolute, a.inset_0, a.z_10]}>
-      <View />
-    </Button>
-  )
-}
-
 function EndMessage() {
   const navigation = useNavigation<NavigationProp>()
   const {t: l} = useLingui()
@@ -1425,15 +1106,4 @@ function EndMessage() {
       </Button>
     </View>
   )
-}
-
-/*
- * If the video is taller than 9:16
- */
-function isTallAspectRatio(
-  aspectRatio: app.bsky.embed.video.View['aspectRatio'],
-) {
-  const videoAspectRatio =
-    (aspectRatio?.width ?? 1) / (aspectRatio?.height ?? 1)
-  return videoAspectRatio <= 9 / 16
 }
