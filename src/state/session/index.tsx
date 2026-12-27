@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useInsertionEffect,
   useMemo,
@@ -12,16 +10,12 @@ import {
 import {type Client} from '@atproto/lex'
 import {type SessionData} from '@atproto/lex-password-session'
 
-import {isBlueskyModerationService} from '#/lib/constants'
 import * as persisted from '#/state/persisted/PersistedStore'
-import {useCloseAllActiveElements} from '#/state/util'
-import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'
 import {AnalyticsContext, useAnalyticsBase, utils} from '#/analytics'
 import {IS_WEB} from '#/env'
 import {com} from '#/lexicons'
 import {emitSessionDropped} from '../events'
 import {createSessionBundleAndCreateAccount} from './CreateAccount'
-import {getPublicAppviewClient} from './SessionClients'
 import {
   type AtpSessionEvent,
   createSessionBundleAndLogin,
@@ -34,12 +28,6 @@ import {
 } from './SessionCore'
 import {reportSessionFailure} from './SessionDiagnostics'
 import {pickExpiryRescueCandidate} from './SessionExpiryRescue'
-import {
-  type Action,
-  getInitialState,
-  reducer,
-  type State,
-} from './SessionReducer'
 export {isSignupQueued} from './SessionData'
 import {
   addSessionDebugLog,
@@ -47,103 +35,45 @@ import {
   redactAccount,
   redactPersistedSession,
   redactSessionData,
-  redactState,
 } from './SessionLogging'
 export type {SessionAccount} from '#/state/session/types'
 
 import {clearPersistedQueryStorage} from '#/lib/persistedQueryStorage'
-import {
-  type SessionApiContext,
-  type SessionStateContext,
-} from '#/state/session/types'
+import {type SessionApiContext} from '#/state/session/types'
 import {useOnboardingDispatch} from '#/state/shell/shellOnboarding'
 import {
   clearAgeAssuranceServerDataForAll,
   clearAgeAssuranceServerDataForDid,
 } from '#/ageAssurance/data'
-
-const StateContext = createContext<SessionStateContext>({
-  accounts: [],
-  currentAccount: undefined,
-  hasSession: false,
-})
-StateContext.displayName = 'SessionStateContext'
-
-/** Active account bundle, or the public bundle when logged out. */
-const BundleContext = createContext<SessionBundle | PublicSessionBundle | null>(
-  null,
-)
-BundleContext.displayName = 'SessionBundleContext'
-
-/**
- * Live check against the session store. See {@link useIsCurrentSessionClient}.
- */
-const IsCurrentSessionClientContext = createContext<
-  (client: Client) => boolean
->(() => false)
-IsCurrentSessionClientContext.displayName = 'IsCurrentSessionClientContext'
-
-const ApiContext = createContext<SessionApiContext>({
-  createAccount: async () => {},
-  login: async () => {},
-  logoutCurrentAccount: () => {},
-  logoutEveryAccount: () => {},
-  resumeSession: async () => {},
-  removeAccount: () => {},
-  partialRefreshSession: async () => {},
-  refreshSession: () => Promise.resolve(undefined),
-})
-ApiContext.displayName = 'SessionApiContext'
-
-class SessionStore {
-  private state: State
-  private listeners = new Set<() => void>()
-
-  constructor() {
-    // Careful: By the time this runs, `persisted` needs to already be filled.
-    const initialState = getInitialState(persisted.get('session').accounts)
-    addSessionDebugLog({type: 'reducer:init', state: redactState(initialState)})
-    this.state = initialState
-  }
-
-  getState = (): State => {
-    return this.state
-  }
-
-  subscribe = (listener: () => void) => {
-    this.listeners.add(listener)
-    return () => {
-      this.listeners.delete(listener)
-    }
-  }
-
-  dispatch = (action: Action) => {
-    const nextState = reducer(this.state, action)
-    this.state = nextState
-    // Persist synchronously without waiting for the React render cycle.
-    if (nextState.needsPersist) {
-      nextState.needsPersist = false
-      const persistedData = {
-        accounts: nextState.accounts,
-        currentAccount: nextState.accounts.find(
-          a => a.did === nextState.currentBundleState.did,
-        ),
-      }
-      addSessionDebugLog({
-        type: 'persisted:broadcast',
-        data: redactPersistedSession(persistedData),
-      })
-      void persisted.write('session', persistedData)
-    }
-    this.listeners.forEach(listener => listener())
-  }
-}
+import {
+  apiContext as ApiContext,
+  bundleContext as BundleContext,
+  isCurrentSessionClientContext as IsCurrentSessionClientContext,
+  stateContext as StateContext,
+  useOneTaskAtATime,
+} from './SessionContexts'
+import {make as makeSessionStore} from './SessionStore'
+export {
+  useAppviewClient,
+  useChatClient,
+  useFirstPartyProxyClient,
+  useIsCurrentSessionClient,
+  useLabelerProxyClient,
+  useMaybeChatClient,
+  useMaybePdsClient,
+  usePdsClient,
+  usePublicAppviewClient,
+  useRequireAuth,
+  useSession,
+  useSessionApi,
+  useThirdPartyProxyClient,
+} from './SessionContexts'
 
 export function Provider({children}: React.PropsWithChildren<{}>) {
   const ax = useAnalyticsBase()
   const cancelPendingTask = useOneTaskAtATime()
   // eslint-disable-next-line react/hook-use-state
-  const [store] = useState(() => new SessionStore())
+  const [store] = useState(() => makeSessionStore())
   const state = useSyncExternalStore(store.subscribe, store.getState)
   const onboardingDispatch = useOnboardingDispatch()
 
@@ -779,152 +709,4 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
       </StateContext.Provider>
     </BundleContext.Provider>
   )
-}
-
-function useOneTaskAtATime() {
-  const abortController = useRef<AbortController | null>(null)
-  const cancelPendingTask = useCallback(() => {
-    if (abortController.current) {
-      abortController.current.abort()
-    }
-    abortController.current = new AbortController()
-    return abortController.current.signal
-  }, [])
-  return cancelPendingTask
-}
-
-export function useSession() {
-  return useContext(StateContext)
-}
-
-export function useSessionApi() {
-  return useContext(ApiContext)
-}
-
-export function useRequireAuth() {
-  const {hasSession} = useSession()
-  const closeAll = useCloseAllActiveElements()
-  const {signinDialogControl} = useGlobalDialogsControlContext()
-
-  return useCallback(
-    (fn: () => unknown) => {
-      if (hasSession) {
-        fn()
-      } else {
-        closeAll()
-        signinDialogControl.open()
-      }
-    },
-    [hasSession, signinDialogControl, closeAll],
-  )
-}
-
-/**
- * Client for appview reads. Logged out, this is the bundle's public client,
- * which dispatches unauthenticated against the public appview.
- */
-export function useAppviewClient(): Client {
-  const bundle = useContext(BundleContext)
-  if (!bundle) {
-    throw Error('useAppviewClient() must be below <SessionProvider>.')
-  }
-  return bundle.appviewClient
-}
-
-/**
- * Returns a stable function that checks, at call time, whether `client` is one
- * of the signed-in account's current appview or proxy clients. Use it to gate private data that
- * may be sent late, e.g. from cleanup in a subtree that a logout or account
- * switch is removing, before React has re-rendered with the new session.
- * Always false when logged out.
- */
-export function useIsCurrentSessionClient() {
-  return useContext(IsCurrentSessionClientContext)
-}
-
-/**
- * Client for account-host requests. It shares the active session's auth
- * lifecycle but sets no proxy or labeler headers, so calls target the PDS.
- * Logged out, calls throw `NotAuthenticatedError` before network I/O. Use
- * {@link useMaybePdsClient} when the caller must branch on authentication.
- */
-export function usePdsClient(): Client {
-  const bundle = useContext(BundleContext)
-  if (!bundle) {
-    throw Error('usePdsClient() must be below <SessionProvider>.')
-  }
-  return bundle.pdsClient
-}
-
-/**
- * Client for `chat.bsky.*` calls. Logged-out calls throw
- * `NotAuthenticatedError`; use {@link useMaybeChatClient} to branch on auth.
- */
-export function useChatClient(): Client {
-  const bundle = useContext(BundleContext)
-  if (!bundle) {
-    throw Error('useChatClient() must be below <SessionProvider>.')
-  }
-  return bundle.chatClient
-}
-
-/**
- * Client for calls the PDS proxies to Bluesky services other than the appview
- * and chat (moderation service, our feed generators). Pass `service` on every
- * call. Logged out, calls throw `NotAuthenticatedError`.
- */
-export function useFirstPartyProxyClient(): Client {
-  const bundle = useContext(BundleContext)
-  if (!bundle) {
-    throw Error('useFirstPartyProxyClient() must be below <SessionProvider>.')
-  }
-  return bundle.firstPartyProxyClient
-}
-
-/**
- * Client for calls the PDS proxies to services anyone can run (labelers,
- * third-party feed generators). Pass `service` on every call. Logged out,
- * calls throw `NotAuthenticatedError`.
- */
-export function useThirdPartyProxyClient(): Client {
-  const bundle = useContext(BundleContext)
-  if (!bundle) {
-    throw Error('useThirdPartyProxyClient() must be below <SessionProvider>.')
-  }
-  return bundle.thirdPartyProxyClient
-}
-
-/**
- * The proxy client for calls to a labeler: first-party for Bluesky's
- * moderation service, third-party for anyone else's.
- */
-export function useLabelerProxyClient(labelerDid: string | undefined): Client {
-  const firstParty = useFirstPartyProxyClient()
-  const thirdParty = useThirdPartyProxyClient()
-  return labelerDid && isBlueskyModerationService(labelerDid)
-    ? firstParty
-    : thirdParty
-}
-
-/**
- * Account-host client for the active session, or `null` when logged out.
- */
-export function useMaybePdsClient(): Client | null {
-  const bundle = useContext(BundleContext)
-  return bundle?.session ? bundle.pdsClient : null
-}
-
-/**
- * Chat client for the active session, or `null` when logged out.
- */
-export function useMaybeChatClient(): Client | null {
-  const bundle = useContext(BundleContext)
-  return bundle?.session ? bundle.chatClient : null
-}
-
-/**
- * The unauthenticated client for public appview reads.
- */
-export function usePublicAppviewClient(): Client {
-  return getPublicAppviewClient()
 }
