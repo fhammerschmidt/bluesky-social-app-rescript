@@ -113,3 +113,6 @@ type compactTruncOptions = {
 }
 
 @send external numberCompactTrunc: (i18n, float, compactTruncOptions) => string = "number"
+
+type timezoneOptions = {timeZone: [#UTC]}
+@send external dateInTimezone: (i18n, JsDate.value, timezoneOptions) => string = "date"

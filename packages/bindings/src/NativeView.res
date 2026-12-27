@@ -578,3 +578,14 @@ module RefLayoutMarker = {
 
 type topRect = {top: float, height: float}
 @send external getBoundingClientRectWithTop: node => topRect = "getBoundingClientRect"
+
+module HoverRegion = {
+  type props = {
+    style: NativeStyle.t,
+    onMouseOver?: unit => unit,
+    onMouseOut?: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

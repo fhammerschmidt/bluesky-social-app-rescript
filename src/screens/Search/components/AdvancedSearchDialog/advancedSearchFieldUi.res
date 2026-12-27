@@ -38,21 +38,6 @@ module DialogInput = {
   @module("#/components/Dialog") external make: React.component<props> = "Input"
 }
 
-module DateField = {
-  type props = {
-    label: string,
-    value: string,
-    placeholder: string,
-    accessibilityHint: option<string>,
-    maximumDate: string,
-    minimumDate: option<string>,
-    onChangeDate: string => unit,
-    onConfirm: string => unit,
-  }
-
-  @module("#/components/forms/DateField") external make: React.component<props> = "DateField"
-}
-
 let clearButton = (~label, ~onClear, ~right) =>
   <View
     style={Style.Array([

@@ -5,3 +5,5 @@
 @send external setMinutesFloat: (Date.t, float) => unit = "setMinutes"
 
 @new external makeWithYMDNumeric: (float, float, float) => Date.t = "Date"
+
+@unboxed type value = Text(string) | Date(Date.t)

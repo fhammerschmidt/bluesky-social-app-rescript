@@ -26,7 +26,7 @@ let overAge = (date, minimumAge) =>
 let focusInput = ref => ref.React.current->Nullable.toOption->Option.forEach(NativeTextInput.focus)
 
 let focusBirthdate = ref =>
-  ref.React.current->Nullable.toOption->Option.forEach(SignupInfoUi.DateField.focus)
+  ref.React.current->Nullable.toOption->Option.forEach(handle => handle.DateFieldTypes.focus())
 
 type props = {
   onPressBack: unit => unit,
@@ -218,14 +218,14 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
         />
       </NativeView>
       <NativeView>
-        <SignupInfoUi.DateField.LabelText>
+        <TextFieldUi.LabelText>
           {Lingui.trans(Lingui.msgTag`Your birth date`)}
-        </SignupInfoUi.DateField.LabelText>
-        <SignupInfoUi.DateField
+        </TextFieldUi.LabelText>
+        <DateField
           testID="date"
-          inputRef=birthdateInputRef
+          inputRef={ReactRef.Object(birthdateInputRef)}
           value={switch state.dateOfBirth {
-          | Some(date) => SignupInfoUi.DateField.Date(date)
+          | Some(date) => JsDate.Date(date)
           | None => Text("")
           }}
           isInvalid={state.errorField === Some(#"date-of-birth")}
@@ -238,7 +238,7 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
           label={l(Lingui.msgTag`Date of birth`)}
           placeholder={l(Lingui.msgTag`Select your date of birth`)}
           accessibilityHint={l(Lingui.msgTag`Select your date of birth`)}
-          maximumDate={Date.make()}
+          maximumDate={JsDate.Date(Date.make())}
         />
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.gapSm])}>

@@ -33,3 +33,22 @@ module Dialog = {
   @module("@expo/ui/community/datetime-picker")
   external make: React.component<props> = "DateTimePicker"
 }
+
+module DateSpinner = {
+  type props = {
+    style: NativeStyle.t,
+    value: Date.t,
+    onValueChange: (event, option<Date.t>) => unit,
+    mode: [#date],
+    display: [#spinner],
+    timeZoneName: [#UTC],
+    themeVariant: themeVariant,
+    locale: string,
+    testID: string,
+    maximumDate?: Date.t,
+    minimumDate?: Date.t,
+  }
+
+  @module("@expo/ui/community/datetime-picker")
+  external make: React.component<props> = "DateTimePicker"
+}

@@ -6,8 +6,7 @@ type props = {value: Date.t, onChange: (Date.t, option<options>) => unit, minimu
 @send
 external changed: ((Date.t, option<options>) => unit, option<unknown>, Date.t) => unit = "call"
 
-@module("#/components/forms/DateField/utils")
-external toAppleLocale: string => string = "toAppleLocale"
+let toAppleLocale = DateFieldUtils.toAppleLocale
 
 type timeOptions = {timeStyle: [#short]}
 

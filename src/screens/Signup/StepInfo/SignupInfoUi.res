@@ -52,31 +52,6 @@ module PasswordField = {
   external make: React.component<props> = "PasswordField"
 }
 
-module DateField = {
-  type target
-  @send external focus: target => unit = "focus"
-  @unboxed type value = Text(string) | Date(Date.t)
-
-  type props = {
-    testID: string,
-    inputRef: React.ref<Nullable.t<target>>,
-    value: value,
-    isInvalid: bool,
-    onChangeDate: string => unit,
-    label: string,
-    placeholder: string,
-    accessibilityHint: string,
-    maximumDate: Date.t,
-  }
-
-  @module("#/components/forms/DateField") external make: React.component<props> = "DateField"
-
-  module LabelText = {
-    type props = {children: React.element}
-    @module("#/components/forms/DateField") external make: React.component<props> = "LabelText"
-  }
-}
-
 module Loader = {
   type props = {size: [#xl]}
   @module("#/components/Loader") external make: React.component<props> = "Loader"
