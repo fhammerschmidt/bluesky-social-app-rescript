@@ -204,7 +204,7 @@ jest.mock('#/view/com/util/List', () => {
     },
   }
 })
-jest.mock('#/view/com/posts/PostFeed', () => {
+jest.mock('#/view/com/posts/LegacyPostFeed', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

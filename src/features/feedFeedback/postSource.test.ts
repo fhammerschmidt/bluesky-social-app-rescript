@@ -13,7 +13,9 @@ import {
 jest.mock('#/state/queries/feedQueries', () => ({
   isFeedSourceFeedInfo: () => false,
 }))
-jest.mock('#/view/com/posts/PostFeed', () => ({getItemsForFeedback: () => []}))
+jest.mock('#/view/com/posts/postFeedRows', () => ({
+  getItemsForFeedback: () => [],
+}))
 jest.mock('#/state/session', () => ({useAppviewClient: () => ({})}))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({})}))
 

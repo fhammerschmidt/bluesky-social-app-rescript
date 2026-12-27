@@ -2,7 +2,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
 import {type CommonNavigatorParams} from '#/lib/routes/types'
-import {PostFeed} from '#/view/com/posts/PostFeed'
+import {PostFeed} from '#/view/com/posts/LegacyPostFeed'
 import {EmptyState} from '#/view/com/util/EmptyState'
 import {EditBig_Stroke1_Corner0_Rounded as EditIcon} from '#/components/icons/SvgIconEditBig'
 import * as Layout from '#/components/Layout'

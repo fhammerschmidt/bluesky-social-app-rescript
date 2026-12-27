@@ -343,3 +343,14 @@ module OptionalDictUpdate = {
 
 @module("react")
 external useLazyDataDispatchState: (unit => 'value) => ('value, dispatcher<'value>) = "useState"
+
+// Legacy feed planner and row callback retain the original measured memo dependencies.
+@module("react")
+external useMemo21: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n, 'o, 'p, 'q, 'r, 's, 't, 'u),
+) => 'result = "useMemo"
+
+@module("react")
+external useCallback14: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n)) => 'fn =
+  "useCallback"

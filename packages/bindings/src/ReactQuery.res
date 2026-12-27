@@ -1212,6 +1212,18 @@ module SelectedInfinite = {
   @get external selectedIsLoading: selectedInfiniteResult<'data> => bool = "isLoading"
   @get external selectedError: selectedInfiniteResult<'data> => Nullable.t<unknown> = "error"
 
+  @get external selectedIsFetching: selectedInfiniteResult<'data> => bool = "isFetching"
+  @get external selectedIsFetched: selectedInfiniteResult<'data> => bool = "isFetched"
+  @get external selectedIsError: selectedInfiniteResult<'data> => bool = "isError"
+
+  @get
+  external selectedRawError: selectedInfiniteResult<'data> => Nullable.t<JsPromise.reason> = "error"
+
+  @get
+  external selectedRefetch: selectedInfiniteResult<'data> => unit => promise<
+    selectedInfiniteResult<'data>,
+  > = "refetch"
+
   @get external selectedHasNextPage: selectedInfiniteResult<'data> => bool = "hasNextPage"
 
   @get

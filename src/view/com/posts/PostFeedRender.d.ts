@@ -3,7 +3,7 @@ import {type MessageDescriptor} from '@lingui/core'
 import {type AuthorFilter} from '#/state/queries/LegacyPostFeedQuery'
 import {type useTheme} from '#/alf'
 import {type app} from '#/lexicons'
-import {type FeedRow as LegacyRow} from './PostFeed'
+import {type FeedRow as LegacyRow} from './LegacyPostFeed'
 
 export type Context = {
   renderEmptyState: () => React.ReactElement

@@ -123,7 +123,7 @@ jest.mock('#/view/com/lists/ListMembers', () => {
   }
   return {ListMembers: component, make: component}
 })
-jest.mock('#/view/com/posts/PostFeed', () => ({
+jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
   PostFeed: (props: PostProps) => {
     mockPost(props)
     return <MockView>{props.renderEmptyState()}</MockView>

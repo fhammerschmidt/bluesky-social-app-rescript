@@ -31,7 +31,10 @@ import {
   createSuggestedStarterPacksQueryKey,
   useSuggestedStarterPacksQuery,
 } from '#/state/queries/useSuggestedStarterPacksQuery'
-import {isThreadChildAt, isThreadParentAt} from '#/view/com/posts/PostFeed'
+import {
+  isThreadChildAt,
+  isThreadParentAt,
+} from '#/view/com/posts/LegacyPostFeed'
 import {PostFeedItem} from '#/view/com/posts/PostFeedItem'
 import {ViewFullThread} from '#/view/com/posts/ViewFullThread'
 import {List} from '#/view/com/util/List'

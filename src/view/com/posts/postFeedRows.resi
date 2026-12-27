@@ -1,7 +1,6 @@
 type item = FeedPostTypes.item
 type slice = FeedPostTypes.slice
 type page
-type feedRow
 
 @tag("type")
 type row =
@@ -34,6 +33,8 @@ type row =
       feedContexts: array<Nullable.t<string>>,
       reqIds: array<Nullable.t<string>>,
     })
+
+type feedRow = row
 
 type feedback = {item: item, feedContext: Nullable.t<string>, reqId: Nullable.t<string>}
 let getItemsForFeedback: feedRow => array<feedback>

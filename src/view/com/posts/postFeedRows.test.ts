@@ -3,7 +3,7 @@ import {
   type FeedPostSlice,
   type FeedPostSliceItem,
 } from '#/state/queries/LegacyPostFeedQuery'
-import {type FeedRow} from './PostFeed'
+import {type FeedRow} from './LegacyPostFeed'
 import {
   appendSliceRows,
   appendVideoRows,

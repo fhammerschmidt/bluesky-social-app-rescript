@@ -38,7 +38,7 @@ type row =
     })
 
 // Feedback is called for every list row; only these two kinds contribute.
-type feedRow
+type feedRow = row
 @get external rowKind: feedRow => string = "type"
 @get external rowSlice: feedRow => slice = "slice"
 @get external rowItems: feedRow => array<item> = "items"

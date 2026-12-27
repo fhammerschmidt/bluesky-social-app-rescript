@@ -10,7 +10,7 @@ import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type PostFeedRef} from '#/view/com/posts/PostFeed'
+import {type PostFeedRef} from '#/view/com/posts/LegacyPostFeed'
 import {type EmptyStateButtonProps} from '#/view/com/util/EmptyState'
 import {ProfileFeedSection} from './Feed'
 import {LabelerListHeader, ProfileLabelsSection} from './Labels'
@@ -83,7 +83,7 @@ jest.mock('#/view/com/util/listNativeTag', () => ({
 jest.mock('#/lib/hooks/useInitialNumToRender', () => ({
   useInitialNumToRender: (v: unknown) => mockRenderCount(v),
 }))
-jest.mock('#/view/com/posts/PostFeed', () => ({
+jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
   PostFeed: (p: P) => {
     'use no memo'
     mockPostFeed(p)

@@ -62,7 +62,7 @@ module PostFeed = {
     isVideoFeed: bool,
   }
 
-  @module("#/view/com/posts/PostFeed") external make: React.component<props> = "PostFeed"
+  @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
 
 module PostLikedBy = {
