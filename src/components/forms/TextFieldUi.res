@@ -67,3 +67,13 @@ module PhoneNumberInput = {
 
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
+
+type sharedInputStyles = {
+  chromeHover: NativeStyle.t,
+  chromeFocus: NativeStyle.t,
+  chromeError: NativeStyle.t,
+  chromeErrorHover: NativeStyle.t,
+}
+
+@module("#/components/forms/TextField")
+external useSharedInputStyles: unit => sharedInputStyles = "useSharedInputStyles"

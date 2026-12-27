@@ -271,3 +271,10 @@ external useUninitializedDataState: unit => (option<'a>, 'a => unit) = "useState
 
 @module("react")
 external useCallback11: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k)) => 'fn = "useCallback"
+
+@module("react")
+external useImperativeHandleRef3: (
+  option<ReactRef.t<'value>>,
+  unit => 'value,
+  ('a, 'b, 'c),
+) => unit = "useImperativeHandle"

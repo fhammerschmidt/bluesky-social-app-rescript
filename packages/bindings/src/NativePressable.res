@@ -375,3 +375,20 @@ module HintedAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module FocusableButton = {
+  type props = {
+    @as("aria-label") ariaLabel: string,
+    accessibilityLabel: string,
+    accessibilityHint?: string,
+    onPress: unit => unit,
+    onPressIn: unit => unit,
+    onPressOut: unit => unit,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

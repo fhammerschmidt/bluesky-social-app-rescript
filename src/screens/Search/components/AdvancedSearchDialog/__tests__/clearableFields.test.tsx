@@ -27,12 +27,13 @@ jest.mock('#/alf', () => ({
   },
   useTheme: () => ({scheme: mockScheme}),
 }))
-jest.mock('#/components/forms/DateField', () => ({
-  DateField: (props: DateFieldProps) => {
+jest.mock('#/components/forms/DateField', () => {
+  const dateField = (props: DateFieldProps) => {
     mockDateField(props)
     return null
-  },
-}))
+  }
+  return {DateField: dateField, make: dateField}
+})
 jest.mock('#/components/forms/TextField', () => ({
   Root: ({children}: PropsWithChildren) => children,
 }))
