@@ -154,7 +154,7 @@ jest.mock('#/state/queries/resolveShortLink', () => ({
 jest.mock('#/state/queries/shortenLink', () => ({
   useShortenLink: () => mockShorten,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/session', () => ({

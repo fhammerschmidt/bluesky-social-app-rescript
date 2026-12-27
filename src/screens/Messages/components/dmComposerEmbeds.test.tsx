@@ -124,7 +124,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/state/queries/post', () => ({
   usePostQuery: () => mockUseContext(mockInputsContext).query,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockInputsContext).moderation,
 }))
 jest.mock('#/lib/routes/links', () => ({

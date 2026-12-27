@@ -108,7 +108,7 @@ jest.mock('#/components/Toast', () => ({
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
 jest.mock('#/lib/hooks/useOpenLink', () => ({useOpenLink: () => mockOpenLink}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => (mockModeration ? mockModOpts : undefined),
 }))
 jest.mock('#/state/queries/profile', () => ({

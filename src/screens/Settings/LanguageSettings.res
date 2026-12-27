@@ -9,10 +9,11 @@ type api = {
   setContentLanguages: array<string> => unit,
 }
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useLanguagePrefs: unit => LanguagePickerUi.prefs = "useLanguagePrefs"
 
-@module("#/state/preferences") external useLanguagePrefsApi: unit => api = "useLanguagePrefsApi"
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefsApi: unit => api = "useLanguagePrefsApi"
 
 @module("#/locale/helpers")
 external sanitizeAppLanguageSetting: string => string = "sanitizeAppLanguageSetting"

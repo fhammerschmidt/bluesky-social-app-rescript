@@ -134,7 +134,7 @@ jest.mock('#/components/forms/Toggle', () => ({
     return mockCreateElement(MockText, null, 'checkbox')
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 const mockOpts = opts

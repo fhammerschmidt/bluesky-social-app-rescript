@@ -59,3 +59,6 @@ external callWithHeaders: (
   'params,
   headersOptions,
 ) => promise<'response> = "call"
+
+@module("@atproto/lex") @scope("Client")
+external appLabelers: array<string> = "appLabelers"

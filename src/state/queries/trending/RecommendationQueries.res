@@ -9,7 +9,7 @@ type preferenceQuery = {data: option<preferences>}
 @module("#/state/queries/preferences")
 external usePreferences: unit => preferenceQuery = "usePreferencesQuery"
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external getContentLanguages: unit => array<string> = "getContentLanguages"
 
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external threeMinutes: float = "THREE"

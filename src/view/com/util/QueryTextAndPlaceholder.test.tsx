@@ -61,7 +61,7 @@ jest.mock('#/state/queries/feedSourceInfo', () => ({
     return mockFeedQuery
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/logger', () => ({

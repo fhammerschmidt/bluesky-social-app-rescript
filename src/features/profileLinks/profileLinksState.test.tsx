@@ -36,7 +36,7 @@ const mockIsNetwork = jest.fn((e: unknown) => e === mockNetwork)
 let mockModeration: ModerationOpts | undefined
 let mockRestricted = false
 jest.mock('#/state/session', () => ({usePdsClient: () => mockPds}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/ageAssurance', () => ({

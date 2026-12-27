@@ -46,7 +46,7 @@ const mockDefs = {
     },
   ],
 }
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLabelDefinitions: () => ({labelDefs: mockDefs}),
 }))
 jest.mock('#/alf', () => ({

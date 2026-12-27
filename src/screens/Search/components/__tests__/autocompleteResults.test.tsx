@@ -85,7 +85,7 @@ jest.mock('#/state/queries/unstableProfileCache', () => ({
   unstableCacheProfileView: (qc: unknown, profile: unknown) =>
     mockCache(qc, profile),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/lib/routes/links', () => ({

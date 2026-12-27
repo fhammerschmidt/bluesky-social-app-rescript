@@ -21,7 +21,7 @@ jest.mock('#/state/queries/starterPackQueries', () => ({
     return {data: mockStarterPack}
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 const did = 'did:plc:abcdefghijklmnopqrstuvwx'

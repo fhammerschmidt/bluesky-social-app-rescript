@@ -3,7 +3,9 @@ external useGoogleTranslate: unit => (string, string, Nullable.t<string>) => pro
   "useGoogleTranslate"
 
 type prefs = {appLanguage: string}
-@module("#/state/preferences") external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
+
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 
 @module("#/locale/helpers")
 external codeToLanguageName: (string, string) => string = "codeToLanguageName"

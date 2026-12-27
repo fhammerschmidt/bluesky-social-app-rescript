@@ -92,7 +92,7 @@ jest.mock('#/alf', () => ({
   }),
   flattenToCSS: (styles: object[]) => Object.assign({}, ...styles),
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useAutoplayDisabled: () => mockUseContext(mockAutoplayDisabled),
 }))
 jest.mock('#/components/images/AutoSizedImage', () => ({

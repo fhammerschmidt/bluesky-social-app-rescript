@@ -55,7 +55,7 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => mockShadow(profile),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/shell/lightStatusBar', () => ({

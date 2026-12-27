@@ -14,7 +14,7 @@ import {
 } from '#/lib/routes/types'
 import {makeRecordUri} from '#/lib/strings/urlHelpers'
 import {matchXrpcError} from '#/lib/xrpc-error'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {usePostVersionsQuery} from '#/state/queries/post-versions'
 import {useSession} from '#/state/session'
 import {PostMeta} from '#/view/com/util/PostMeta'

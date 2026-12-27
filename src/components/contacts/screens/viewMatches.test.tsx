@@ -36,7 +36,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => mockAppview,
   usePdsClient: () => mockPds,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => null,
 }))
 jest.mock('#/state/cache/profileShadow', () => ({

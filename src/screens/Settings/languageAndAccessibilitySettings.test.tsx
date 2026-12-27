@@ -130,7 +130,7 @@ jest.mock('#/env', () => ({
     return !mockNative
   },
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLanguagePrefs: () => mockUseContext(mockPrefsContext),
   useLanguagePrefsApi: () => mockApi,
   useRequireAltTextEnabled: () => mockRequireAlt,

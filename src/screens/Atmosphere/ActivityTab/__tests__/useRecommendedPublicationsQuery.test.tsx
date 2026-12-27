@@ -4,8 +4,8 @@ import {renderHook, waitFor} from '@testing-library/react-native'
 
 import {useApplyProfileShadow} from '#/state/cache/profileShadow'
 import {castAsShadow} from '#/state/cache/types'
-import {useLanguagePrefs} from '#/state/preferences/languages'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useLanguagePrefs} from '#/state/preferences/LanguagePreferences'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useAppviewClient} from '#/state/session'
 import {
@@ -24,10 +24,10 @@ import {app} from '#/lexicons'
 jest.mock('#/state/cache/profileShadow', () => ({
   useApplyProfileShadow: jest.fn(),
 }))
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: jest.fn(),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: jest.fn(),
 }))
 jest.mock('#/state/queries/preferences', () => ({

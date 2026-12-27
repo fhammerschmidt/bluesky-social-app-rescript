@@ -103,7 +103,7 @@ jest.mock('#/components/Autocomplete', () => ({
     return null
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/components/forms/TextField', () => ({

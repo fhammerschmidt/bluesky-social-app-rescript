@@ -335,3 +335,6 @@ module OptionalDictUpdate = {
   @module("react")
   external useState: option<dict<'a>> => (option<dict<'a>>, update<'a> => unit) = "useState"
 }
+
+@module("react")
+external useLazyDataDispatchState: (unit => 'value) => ('value, dispatcher<'value>) = "useState"

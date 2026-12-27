@@ -14,7 +14,7 @@ import {createLexClient} from '#/lib/lexClient'
 import {
   getAppLanguageAsContentLanguage,
   getContentLanguages,
-} from '#/state/preferences/languages'
+} from '#/state/preferences/LanguagePreferences'
 import {app} from '#/lexicons'
 import {type FeedAPI, type FeedAPIResponse} from './types'
 

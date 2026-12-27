@@ -69,10 +69,10 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockHasSession, currentAccount: mockAccount}),
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLabelDefinitions: () => ({labelDefs: {}}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/state/queries/labeler', () => ({

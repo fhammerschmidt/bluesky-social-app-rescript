@@ -18,7 +18,7 @@ import {
   type ValidFeedPostNumbering,
 } from '#/lib/api/feed-manip'
 import {cleanError} from '#/lib/strings/errors'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {STALE} from '#/state/queries'
 import {
   type FeedPostSlice,

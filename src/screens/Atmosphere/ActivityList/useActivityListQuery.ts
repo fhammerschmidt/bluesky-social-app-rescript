@@ -9,7 +9,7 @@ import {
 } from '@tanstack/react-query'
 
 import {useApplyProfileShadow} from '#/state/cache/profileShadow'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
 import {useAppviewClient, useSession} from '#/state/session'

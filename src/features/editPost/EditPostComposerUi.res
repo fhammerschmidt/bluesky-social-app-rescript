@@ -33,7 +33,7 @@ type dialogControls = {closeAllDialogs: unit => bool}
 @module("#/state/dialogs")
 external useDialogStateControlContext: unit => dialogControls = "useDialogStateControlContext"
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external toPostLanguages: string => array<string> = "toPostLanguages"
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"

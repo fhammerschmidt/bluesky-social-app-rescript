@@ -30,7 +30,7 @@ jest.mock('#/lib/hooks/useGoogleTranslate', () => {
   const googleTranslate = async () => {}
   return {useGoogleTranslate: () => googleTranslate}
 })
-jest.mock('#/state/preferences', () => {
+jest.mock('#/state/preferences/PreferenceProviders', () => {
   const langPrefs = {appLanguage: 'en'}
   return {
     useLanguagePrefs: () => {

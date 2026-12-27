@@ -52,7 +52,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => ({atoms: {bg: {backgroundColor: 'white'}}}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLanguagePrefs: () => ({contentLanguages: mockLanguages}),
 }))
 jest.mock('#/env', () => ({

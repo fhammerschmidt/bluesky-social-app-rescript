@@ -14,12 +14,12 @@ import {type PlanInput, planLegacy} from './postFeedRows'
 
 // The existing post-feed query tests stub these hook dependencies; the planner
 // uses the real findGaps implementation and never runs the query hooks.
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))
-jest.mock('#/state/preferences/feed-tuners', () => ({useFeedTuners: () => []}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/FeedTuners', () => ({useFeedTuners: () => []}))
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/state/queries/preferences', () => ({

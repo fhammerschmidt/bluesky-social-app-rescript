@@ -10,11 +10,11 @@ import {mimeToExt} from '#/lib/media/video/videoUtil'
 import {type NavigationProp} from '#/lib/routes/types'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
-import {useRequireAltTextEnabled} from '#/state/preferences'
 import {
   useLanguagePrefs,
   useLanguagePrefsApi,
-} from '#/state/preferences/languages'
+} from '#/state/preferences/LanguagePreferences'
+import {useRequireAltTextEnabled} from '#/state/preferences/PreferenceProviders'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {resolveLinkQueryOptions} from '#/state/queries/resolveLink'
 import {

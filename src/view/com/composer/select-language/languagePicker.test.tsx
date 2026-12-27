@@ -19,7 +19,7 @@ import {codeToLanguageName, languageName} from '#/locale/helpers'
 import {type Language, LANGUAGES, LANGUAGES_MAP_CODE2} from '#/locale/languages'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type fromPostLanguages} from '#/state/preferences/languages'
+import {type fromPostLanguages} from '#/state/preferences/LanguagePreferences'
 import {type DialogControlProps} from '#/components/Dialog'
 import {
   DialogInner,
@@ -185,11 +185,11 @@ jest.mock('#/state/persisted', () => ({
     },
   },
 }))
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: () => mockUseContext(mockPrefs),
   fromPostLanguages: jest.requireActual<{
     fromPostLanguages: typeof fromPostLanguages
-  }>('#/state/preferences/languages').fromPostLanguages,
+  }>('#/state/preferences/LanguagePreferences').fromPostLanguages,
 }))
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => mockControl,

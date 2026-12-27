@@ -20,7 +20,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => mockClient,
   useSession: () => ({hasSession: true}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/lib/notifications/notifications', () => ({

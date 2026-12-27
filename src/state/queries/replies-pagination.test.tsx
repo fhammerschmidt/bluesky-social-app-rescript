@@ -12,12 +12,12 @@ import {usePostFeedQuery as useV2PostFeedQuery} from '#/features/followingV2/hom
 import {type app} from '#/lexicons'
 
 jest.unmock('multiformats/cid')
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: () => ({contentLanguages: []}),
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/queries/preferences', () => ({

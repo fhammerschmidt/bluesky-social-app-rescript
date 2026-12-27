@@ -36,7 +36,7 @@ jest.mock('#/alf', () => ({
     },
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/session', () => ({

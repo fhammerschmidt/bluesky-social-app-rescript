@@ -101,7 +101,7 @@ jest.mock('#/state/queries/preferences/useThreadPreferences', () => ({
     }
   },
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useExternalEmbedsPrefs: () => mockSources,
   useSetExternalEmbedPref: () => mockSetExternal,
 }))

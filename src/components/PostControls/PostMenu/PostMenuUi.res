@@ -3,13 +3,16 @@ module PostView = RescriptAtproto.PostView
 type session = {hasSession: bool, currentAccount: Nullable.t<PostMenuActions.account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 type languagePrefs = {primaryLanguage: string}
-@module("#/state/preferences") external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
+
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
+
 type hiddenPostsApi = {hidePost: PostMenuActions.deleteInput => unknown}
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useHiddenPosts: unit => Nullable.t<array<string>> = "useHiddenPosts"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useHiddenPostsApi: unit => hiddenPostsApi = "useHiddenPostsApi"
 
 type mutation<'input> = {mutateAsync: 'input => promise<unknown>, isPending: bool}

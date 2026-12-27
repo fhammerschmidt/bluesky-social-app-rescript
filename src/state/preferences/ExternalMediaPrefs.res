@@ -1,10 +1,10 @@
 type embedPreference = [#show | #hide]
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useExternalEmbedsPrefs: unit => Nullable.t<dict<embedPreference>> =
   "useExternalEmbedsPrefs"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useSetExternalEmbedPref: unit => (EmbedPlayer.source, embedPreference) => unit =
   "useSetExternalEmbedPref"
 

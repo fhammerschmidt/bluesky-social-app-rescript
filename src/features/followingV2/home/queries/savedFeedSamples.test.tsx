@@ -12,14 +12,14 @@ import {type app} from '#/lexicons'
 import {type FeedPage} from './postFeed'
 import {RQKEY, useSavedFeedSamples} from './savedFeedSamples'
 
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))
-jest.mock('#/state/preferences/feed-tuners', () => ({
+jest.mock('#/state/preferences/FeedTuners', () => ({
   useFeedTuners: () => mockFeedTuners,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/queries/preferences', () => ({

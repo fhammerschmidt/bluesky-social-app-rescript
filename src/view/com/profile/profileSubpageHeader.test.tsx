@@ -85,7 +85,7 @@ jest.mock('#/view/com/util/LoadingPlaceholder', () => {
   }
   return {LoadingPlaceholder: component, make: component}
 })
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/alf', () => ({

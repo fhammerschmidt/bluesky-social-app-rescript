@@ -69,7 +69,7 @@ jest.mock('#/state/queries/profile', () => ({
     return {data: mockProfile}
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('expo-clipboard', () => ({

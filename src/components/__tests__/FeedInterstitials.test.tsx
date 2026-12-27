@@ -40,7 +40,7 @@ jest.mock('#/alf', () => ({
   native: () => undefined,
 }))
 jest.mock('@react-navigation/native', () => ({useNavigation: () => ({})}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => ({}),
 }))
 jest.mock('#/state/queries/feedQueries', () => ({

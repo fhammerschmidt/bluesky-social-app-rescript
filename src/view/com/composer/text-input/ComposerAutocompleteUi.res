@@ -65,7 +65,7 @@ module PressableScale = {
   external make: React.component<props> = "PressableScale"
 }
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 module ProfileHeader = {

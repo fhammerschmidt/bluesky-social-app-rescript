@@ -46,7 +46,7 @@ jest.mock('#/alf', () => ({
   native: (value: unknown) => (mockNative ? value : undefined),
   web: (value: unknown) => (mockNative ? undefined : value),
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLabelDefinitions: () => ({labelDefs: {}}),
 }))
 jest.mock('#/lib/moderation/useModerationCauseDescription', () => ({

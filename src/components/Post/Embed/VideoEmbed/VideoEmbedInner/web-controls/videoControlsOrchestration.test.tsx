@@ -35,7 +35,7 @@ const mockSetSubtitles = jest.fn<void, [boolean]>()
 const mockToggleFullscreen = jest.fn()
 
 jest.mock('./videoElement', () => ({useVideoElement: () => mockPlayer}))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useAutoplayDisabled: () => mockAutoplayDisabled,
   useSubtitlesEnabled: () => mockSubtitles,
   useSetSubtitlesEnabled: () => mockSetSubtitles,

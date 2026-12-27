@@ -161,7 +161,7 @@ jest.mock('#/components/icons/community/SvgIconCommunityGrain', () => ({
 jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: jest.fn(() => null),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/components/atmosphere/standardSite/Document', () => {

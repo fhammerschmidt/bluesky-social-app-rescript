@@ -5,7 +5,7 @@ type splitView = {isWithinSplitView: bool}
 @module("#/screens/Messages/components/splitView/MessagesSplitViewContext")
 external useSplitView: unit => splitView = "useIsWithinSplitView"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 @module("#/state/cache/profileShadow")

@@ -20,7 +20,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: jest.fn(),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: jest.fn(),
 }))
 jest.mock('#/state/queries/resolveUri', () => ({

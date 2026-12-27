@@ -41,7 +41,7 @@ jest.mock('#/alf', () => ({
   },
   useBreakpoints: () => ({gtMobile: mockMobile}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/queries/useOnboardingSuggestedStarterPacksQuery', () => ({

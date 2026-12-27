@@ -102,7 +102,7 @@ jest.mock('#/state/queries/trending/useGetTrendsQuery', () => ({
   DEFAULT_FETCH_LIMIT: 20,
   useGetTrendsQuery: (params: Record<string, unknown>) => mockQuery(params),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => (mockModeration ? {} : undefined),
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

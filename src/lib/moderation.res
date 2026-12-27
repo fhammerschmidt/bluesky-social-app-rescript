@@ -77,10 +77,8 @@ let labelerDid = labeler =>
   | View(labeler) => labeler.creator.did
   }
 
-@module("@atproto/lex") @scope("Client")
-external appLabelers: array<string> = "appLabelers"
-
-let isAppLabeler = labeler => appLabelers->Array.includes(labelerDid(labeler))
+let isAppLabeler = labeler =>
+  RescriptAtproto.Client.appLabelers->Array.includes(labelerDid(labeler))
 
 type labelerPreference = {did: string}
 type prefs = {labelers: array<labelerPreference>}

@@ -19,7 +19,7 @@ type labelInfo = {
   labeler: option<labeler>,
 }
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useLabelDefinitions: unit => labelDefinitions = "useLabelDefinitions"
 
 @get external locale: Lingui.i18n => string = "locale"

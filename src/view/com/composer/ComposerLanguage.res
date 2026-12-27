@@ -1,6 +1,6 @@
 module V = JsValue
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external toPostLanguages: string => array<string> = "toPostLanguages"
 
 type session = {

@@ -76,7 +76,7 @@ jest.mock('#/alf', () => ({
   platform: ({native, web}: {native: unknown; web: unknown}) =>
     mockWeb ? web : native,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/ShellState', () => ({useTickEveryMinute: () => mockTick}))

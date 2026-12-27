@@ -85,7 +85,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
   updateProfileShadow: (client: QueryClient, did: string, value: unknown) =>
     mockShadowUpdate(client, did, value),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

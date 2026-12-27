@@ -133,7 +133,7 @@ jest.mock('#/alf', () => ({
     return {gtMobile: !!gtMobile, gtTablet: !!gtTablet}
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockData).mod,
 }))
 jest.mock('#/state/queries/listMembersQueries', () => ({

@@ -22,7 +22,7 @@ module Autocomplete = {
 @module("#/components/Autocomplete")
 external itemProfile: React.component<dict<unknown>> = "AutocompleteItemProfile"
 
-@module("#/state/preferences/moderation-opts") @return(nullable)
+@module("#/state/preferences/ModerationOptions") @return(nullable)
 external useModerationOpts: unit => option<Profile.options> = "useModerationOpts"
 
 module Header = DmProfilePickerUi.Header

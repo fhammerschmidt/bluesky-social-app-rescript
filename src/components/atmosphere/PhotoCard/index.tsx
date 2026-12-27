@@ -8,7 +8,7 @@ import {plural} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react/macro'
 
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, native, ThemeProvider, useTheme, utils, web} from '#/alf'
 import * as ActionButton from '#/components/atmosphere/ActionButton'

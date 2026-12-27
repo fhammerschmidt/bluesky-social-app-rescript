@@ -40,7 +40,7 @@ jest.mock('#/analytics', () => ({
     features: {PostImageEnable: 'post_image:enable', enabled: mockFeature},
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/components/icons/nano', () => ({

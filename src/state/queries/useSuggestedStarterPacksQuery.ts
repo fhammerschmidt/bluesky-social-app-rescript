@@ -4,7 +4,7 @@ import {
   aggregateUserInterests,
   createBskyTopicsHeader,
 } from '#/lib/api/feed/feedRequestHeaders'
-import {getContentLanguages} from '#/state/preferences/languages'
+import {getContentLanguages} from '#/state/preferences/LanguagePreferences'
 import {STALE} from '#/state/queries'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useAppviewClient} from '#/state/session'

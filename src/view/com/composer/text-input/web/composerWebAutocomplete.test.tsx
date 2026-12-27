@@ -79,7 +79,7 @@ jest.mock('tippy.js', () => ({
   __esModule: true,
   default: (selector: string, options: Data) => mockTippy(selector, options),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseModeration(),
 }))
 jest.mock('#/alf', () => ({

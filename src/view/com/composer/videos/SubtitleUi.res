@@ -96,4 +96,6 @@ module DialogInput = {
 let titleStyle = Style.Array([textXl, U.fontSemiBold, U.leadingTight])
 let selectStyle = ReactDOM.Style.unsafeAddStyle({}, {"maxWidth": 200, "flex": 1})
 type languagePrefs = {primaryLanguage: string}
-@module("#/state/preferences") external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
+
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
