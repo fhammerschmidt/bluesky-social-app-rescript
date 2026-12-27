@@ -11,7 +11,7 @@ type feedViewPrefs
 type feedParams = {mergeFeedEnabled: bool, mergeFeedSources: array<string>}
 
 @module("#/lib/hooks/useSetTitle") external useSetTitle: Nullable.t<string> => unit = "useSetTitle"
-@module("#/lib/hooks/useOTAUpdates") external useOTAUpdates: unit => unit = "useOTAUpdates"
+let useOTAUpdates = UseOTAUpdates.useOTAUpdates
 
 @module("#/lib/notifications/notifications")
 external useRequestNotificationsPermission: unit => [#Home] => promise<unit> =

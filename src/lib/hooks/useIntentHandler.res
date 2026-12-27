@@ -115,7 +115,7 @@ let useIntentHandler = () => {
   let verifyEmailIntent = useVerifyEmailIntent()
   let groupChatJoinIntent = useGroupChatJoinIntent()
   let {currentAccount} = SessionAccount.useSession()
-  let {tryApplyUpdate} = UseIntentUi.useApplyPullRequestOTAUpdate()
+  let {tryApplyUpdate} = UseOTAUpdates.useApplyPullRequestOTAUpdate()
   React.useEffect7(() => {
     let handleIncomingURL = async url => {
       if AppEnv.isIos {
@@ -182,8 +182,8 @@ let useIntentHandler = () => {
             )
             let appVersion = switch (releaseVersion, buildNumber) {
             | (Null.Value(version), Null.Value(build)) if version !== "" && build !== "" =>
-              Null.Value(`${version}.${build}`)
-            | _ => Null.Null
+              Nullable.Value(`${version}.${build}`)
+            | _ => Nullable.Null
             }
             switch channel {
             | Null.Value(channel) if channel !== "" => tryApplyUpdate(channel, appVersion)->ignore

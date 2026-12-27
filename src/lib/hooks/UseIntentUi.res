@@ -13,11 +13,6 @@ type composer = {openComposer: composerParams => unit}
 @module("#/lib/hooks/useOpenComposer")
 external useOpenComposer: unit => composer = "useOpenComposer"
 
-type updateApi = {tryApplyUpdate: (string, Null.t<string>) => unit}
-
-@module("#/lib/hooks/useOTAUpdates")
-external useApplyPullRequestOTAUpdate: unit => updateApi = "useApplyPullRequestOTAUpdate"
-
 type metricData = {to: string, referrer: string, hostname: string}
 
 @send

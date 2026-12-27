@@ -68,10 +68,19 @@ module Linking = {
 
 module Alert = {
   @module("react-native") @scope("Alert") external message: (string, string) => unit = "alert"
-  type button = {text: string, style: [#cancel | #default], onPress?: unit => unit}
+  type button = {text: string, style: [#cancel | #default | #destructive], onPress?: unit => unit}
 
   @module("react-native") @scope("Alert")
   external alert: (string, string, array<button>) => unit = "alert"
+
+  type asyncButton = {
+    text: string,
+    style: [#cancel | #default | #destructive],
+    onPress?: unit => promise<unit>,
+  }
+
+  @module("react-native") @scope("Alert")
+  external alertAsync: (string, string, array<asyncButton>) => unit = "alert"
 
   type promptButton = {
     text: string,
@@ -97,6 +106,12 @@ external announceForAccessibilityWithOptions: (string, accessibilityAnnouncement
   "announceForAccessibilityWithOptions"
 
 module Image = {
+  type asset
+  type resolvedAsset = {uri: string}
+
+  @module("react-native") @scope("Image")
+  external resolveAssetSource: asset => resolvedAsset = "resolveAssetSource"
+
   @module("react-native") @scope("Image")
   external getSize: (string, (float, float) => unit, unknown => unit) => unit = "getSize"
 }
@@ -114,6 +129,10 @@ module AppState = {
 
   @module("react-native") @scope("AppState")
   external addChangeListener: (@as("change") _, status => unit) => subscription = "addEventListener"
+
+  @module("react-native") @scope("AppState")
+  external addAsyncChangeListener: (@as("change") _, status => promise<unit>) => subscription =
+    "addEventListener"
 
   @send external remove: subscription => unit = "remove"
 }

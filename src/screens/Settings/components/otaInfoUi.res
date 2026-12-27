@@ -1,5 +1,4 @@
-@module("#/lib/hooks/useOTAUpdates")
-external splash: [#light | #dark] => ExpoUpdates.reloadScreen = "splash"
+let splash = OtaSplash.splash
 
 @get external errorMessage: JsPromise.reason => string = "message"
 type toastOptions = {@as("type") kind: [#error]}
