@@ -36,8 +36,8 @@ module AccessSection = {
       Style.Object(theme.atoms.text_contrast_medium),
     ])
     <>
-      <AgeAssuranceUi.InitDialog control />
-      <AgeAssuranceUi.AppealDialog control=appealControl />
+      <AgeAssuranceInitDialog control />
+      <AgeAssuranceAppealDialog control=appealControl />
       <NativeView style={Style.Array([RescriptUi.gapXl])}>
         {switch status {
         | #blocked =>

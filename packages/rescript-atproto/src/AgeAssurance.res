@@ -22,3 +22,11 @@ type serverState = {
 }
 
 type stateMetadata = {accountCreatedAt?: string, @as("$type") tag?: string}
+
+type beginInput = {email: string, language: string}
+type beginParams = {...beginInput, countryCode: string, regionCode: option<string>}
+type appealSubject = {@as("$type") tag: [#"com.atproto.admin.defs#repoRef"], did: string}
+type appealParams = {subject: appealSubject, reason: string}
+
+@module("@atproto/lex") @instanceOf("XrpcResponseError")
+type xrpcResponseError

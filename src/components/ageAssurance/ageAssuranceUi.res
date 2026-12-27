@@ -61,9 +61,6 @@ module AccountLink = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-@module("#/components/ageAssurance/AgeAssuranceInitDialog")
-external useDialogControl: unit => BadgeUi.dialogControl = "useDialogControl"
-
 module InlineSettingsLink = {
   type props = {label: string, to: string, style: NativeStyle.t, onPress: unit => unit}
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
@@ -112,20 +109,6 @@ type initDialogMetric = {hasInitiatedPreviously: bool}
 
 @send
 external metricInitDialogOpen: (PostUi.analytics, string, initDialogMetric) => unknown = "metric"
-
-module InitDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/ageAssurance/AgeAssuranceInitDialog")
-  external make: React.component<props> = "AgeAssuranceInitDialog"
-}
-
-module AppealDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/ageAssurance/AgeAssuranceAppealDialog")
-  external make: React.component<props> = "AgeAssuranceAppealDialog"
-}
 
 module Warning = {
   type props = {@as("type") kind: [#warning], children: React.element}

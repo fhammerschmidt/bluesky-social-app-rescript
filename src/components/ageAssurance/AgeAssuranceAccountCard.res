@@ -98,7 +98,7 @@ module Inner = {
     let theme = RescriptUi.useTheme()
     let {translate, i18n} = Lingui.useLingui()
     let analytics = PostUi.useAnalytics()
-    let control = AgeAssuranceUi.useDialogControl()
+    let control = AgeAssuranceInitDialog.useDialogControl()
     let appealControl = BadgeUi.useDialogControl()
     let getTimeAgo = UseTimeAgo.useGetTimeAgo(None)
     let {gtPhone} = RescriptUi.useBreakpoints()
@@ -130,8 +130,8 @@ module Inner = {
       Style.Object(theme.atoms.text_contrast_medium),
     ])
     <>
-      <AgeAssuranceUi.InitDialog control />
-      <AgeAssuranceUi.AppealDialog control=appealControl />
+      <AgeAssuranceInitDialog control />
+      <AgeAssuranceAppealDialog control=appealControl />
       <NativeView style={style->Option.getOr(Style.Undefined)}>
         <NativeView
           style={Style.Array([
