@@ -1,4 +1,4 @@
-@module("#/geolocation")
+@module("#/geolocation/geolocationProvider")
 external useGeolocation: unit => InternationalTelephoneCodes.location = "useGeolocation"
 
 @module("#/env") external isDev: bool = "IS_DEV"

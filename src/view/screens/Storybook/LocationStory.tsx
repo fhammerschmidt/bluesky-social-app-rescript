@@ -2,7 +2,7 @@ import {Button, ButtonText} from '#/components/Button'
 import {
   useDeviceGeolocationApi,
   useRequestDeviceGeolocation,
-} from '#/geolocation'
+} from '#/geolocation/geolocationProvider'
 
 export default function LocationStory() {
   const requestDeviceGeolocation = useRequestDeviceGeolocation()

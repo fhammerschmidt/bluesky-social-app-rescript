@@ -9,3 +9,6 @@ type rec t = {
 
 @get external countryCode: t => Nullable.t<string> = "countryCode"
 @get external regionCode: t => Nullable.t<string> = "regionCode"
+
+@set external setServiceGeolocation: (t, t) => unit = "serviceGeolocation"
+@set external setDeviceGeolocation: (t, t) => unit = "deviceGeolocation"

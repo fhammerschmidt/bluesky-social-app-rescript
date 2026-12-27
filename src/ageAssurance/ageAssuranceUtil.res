@@ -23,7 +23,6 @@ external declaredOverAge: LexiconBindings.schema<Region.rule> = "configRegionRul
 external declaredUnderAge: LexiconBindings.schema<Region.rule> =
   "configRegionRuleIfDeclaredUnderAge"
 
-@module("#/geolocation") external useGeolocation: unit => geolocation = "useGeolocation"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 let accountCreatedAt = metadata =>
@@ -249,7 +248,7 @@ let canBirthdateUpdateIncreaseAccess = input => {
  * undefined, which indicates no regional age assurance rules apply.
  */
 let useAgeAssuranceRegionConfig = () => {
-  let geolocation = useGeolocation()
+  let geolocation = GeolocationProvider.useGeolocation()
   let {config} = AgeAssuranceServerDataUi.useContext()
   React.useMemo2(() =>
     switch config {
@@ -378,13 +377,10 @@ let computeAgeAssuranceFlags = (input: flagsInput): Types.flags => {
   }
 }
 
-@module("#/geolocation/util")
-external usRegionNameToRegionCode: dict<string> = "USRegionNameToRegionCode"
-
 @module("#/locale/helpers") external regionName: (string, string) => string = "regionName"
 
 let usRegionCodeToRegionName =
-  usRegionNameToRegionCode
+  GeolocationUtil.usRegionNameToRegionCode
   ->JsObject.entries
   ->JsArray.map(((name, code)) => (code, name))
   ->JsObject.fromEntries
@@ -407,3 +403,5 @@ let createGeolocationString = (geolocation, appLang) => {
     }
   }
 }
+
+let useGeolocation = GeolocationProvider.useGeolocation

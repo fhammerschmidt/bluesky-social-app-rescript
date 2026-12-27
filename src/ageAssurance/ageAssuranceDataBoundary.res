@@ -15,17 +15,6 @@ external configMethod: Client.method<unit, Age.config> = "getConfig"
 @module("#/lexicons") @scope(("app", "bsky", "ageassurance"))
 external stateMethod: Client.method<Age.regionKey, Nullable.t<Server.serverData>> = "getState"
 
-@module("#/lib/async/retry")
-external networkRetry: (float, unit => promise<'data>) => promise<'data> = "networkRetry"
-
-@module("#/lib/async/retry")
-external isRetryableRequestError: JsPromise.reason => bool = "isRetryableRequestError"
-
-@module("#/storage") @scope("device")
-external getGeolocation: array<string> => Nullable.t<GeolocationTypes.t> = "get"
-
-@module("#/geolocation") external useGeolocation: unit => GeolocationTypes.t = "useGeolocation"
-
 @module("#/state/birthdate")
 external hasSnoozedBirthdate: Nullable.t<string> => bool = "hasSnoozedBirthdateUpdateForDid"
 

@@ -51,7 +51,9 @@ const mockClient = {
   },
 }
 jest.mock('#/state/session', () => ({useAppviewClient: () => mockClient}))
-jest.mock('#/geolocation', () => ({useGeolocation: () => mockLocation}))
+jest.mock('#/geolocation/geolocationProvider', () => ({
+  useGeolocation: () => mockLocation,
+}))
 jest.mock('#/env', () => ({
   get IS_DEV() {
     return mockDev

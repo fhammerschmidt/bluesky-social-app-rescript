@@ -16,7 +16,10 @@ import {PinLocation_Stroke2_Corner0_Rounded as LocationIcon} from '#/components/
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
-import {type Geolocation, useRequestDeviceGeolocation} from '#/geolocation'
+import {
+  type Geolocation,
+  useRequestDeviceGeolocation,
+} from '#/geolocation/geolocationProvider'
 
 export type Props = {
   onLocationAcquired?: (props: {

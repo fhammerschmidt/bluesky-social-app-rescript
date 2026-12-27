@@ -33,7 +33,7 @@ import {IS_NATIVE} from '#/env'
 import {
   useDeviceGeolocationApi,
   useIsDeviceGeolocationGranted,
-} from '#/geolocation'
+} from '#/geolocation/geolocationProvider'
 import {BackNextButtons} from '../BackNextButtons'
 
 function sanitizeDate(date: Date): Date {

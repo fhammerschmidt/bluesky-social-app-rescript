@@ -1,13 +1,13 @@
 import type * as AgeRange from 'expo-age-range'
 
-import type {
-  AgeAssuranceFlags,
-  AgeAssuranceMetadata,
-  AgeAssuranceState,
+import {
+  type AgeAssuranceFlags,
+  type AgeAssuranceMetadata,
+  type AgeAssuranceState,
 } from '#/ageAssurance/ageAssuranceTypes'
-import type {OtherRequiredDataStatus} from '#/ageAssurance/data'
-import type {Geolocation} from '#/geolocation'
-import type {app} from '#/lexicons'
+import {type OtherRequiredDataStatus} from '#/ageAssurance/data'
+import {type Geolocation} from '#/geolocation/geolocationProvider'
+import {type app} from '#/lexicons'
 
 export function computeAgeAssuranceState(input: {
   hasSession: boolean

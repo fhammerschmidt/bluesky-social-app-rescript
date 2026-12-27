@@ -175,11 +175,10 @@ let unsafeGetAndComputeAgeAssurance = ({did}: Server.didInput): computed => {
 
 type session = {hasSession: bool}
 @module("#/state/session") external useSession: unit => session = "useSession"
-@module("#/geolocation") external useGeolocation: unit => GeolocationTypes.t = "useGeolocation"
 
 let useAgeAssuranceState = () => {
   let {hasSession} = useSession()
-  let geolocation = useGeolocation()
+  let geolocation = GeolocationProvider.useGeolocation()
   let {config, state, metadata, otherRequiredDataStatus, deviceSignals} = Server.useContext()
   React.useMemo7(() =>
     computeAgeAssuranceState({

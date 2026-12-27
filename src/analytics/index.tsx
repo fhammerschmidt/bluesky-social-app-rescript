@@ -32,7 +32,7 @@ import {
 import {type Metrics, metrics} from '#/analytics/metrics'
 import * as refParams from '#/analytics/misc/refParams'
 import * as env from '#/env'
-import {useGeolocationServiceResponse} from '#/geolocation/service'
+import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
 import {account, device} from '#/storage'
 
 export * as utils from '#/analytics/utils'

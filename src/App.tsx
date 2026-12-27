@@ -86,7 +86,7 @@ import {
   Provider as LiveEventsProvider,
 } from '#/features/liveEvents/LiveEventContext'
 import {TrendingTopicsWidgetSync} from '#/features/trendingWidget/Sync'
-import * as Geo from '#/geolocation'
+import * as Geo from '#/geolocation/geolocationProvider'
 import {Splash} from '#/Splash'
 
 void identifyDevice(getDeviceId(), setupDeviceId)
