@@ -67,7 +67,7 @@ jest.mock('#/view/shell/BlockDrawerGesture', () => ({
   ),
 }))
 jest.mock('#/components/VideoPostCard', () => ({
-  CompactVideoPostCard: (
+  Compact$make: (
     props: Record<string, unknown> & {
       post: Item['post']
       onInteract: () => void
@@ -83,7 +83,7 @@ jest.mock('#/components/VideoPostCard', () => ({
       />
     )
   },
-  CompactVideoPostCardPlaceholder: () => {
+  CompactPlaceholder$make: () => {
     mockPlaceholders()
     return <MockView testID="placeholder" />
   },

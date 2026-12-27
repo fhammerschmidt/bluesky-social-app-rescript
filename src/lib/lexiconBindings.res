@@ -40,6 +40,7 @@ external mention: schema<facetMention> = "mention"
 // unknown fields with native record spread when transforming matched media.
 type recordEmbed
 type viewEmbed
+@get external viewThumbnail: viewEmbed => Nullable.t<string> = "thumbnail"
 type labelSet
 type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}
 

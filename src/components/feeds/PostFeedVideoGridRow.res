@@ -4,24 +4,6 @@ module Post = RescriptAtproto.PostView
 @unboxed type gutter = Pixels(float) | @as("base") Base
 @module("#/alf") external useGutters: array<gutter> => Style.t = "useGutters"
 
-module VideoCard = {
-  type props = {
-    post: Post.t,
-    moderation: ProfileModeration.decision,
-    sourceContext: VideoFeedSource.t,
-    onInteract?: unit => unit,
-  }
-
-  @module("#/components/VideoPostCard") external make: React.component<props> = "VideoPostCard"
-}
-
-module Placeholder = {
-  type props = {}
-
-  @module("#/components/VideoPostCard")
-  external make: React.component<props> = "VideoPostCardPlaceholder"
-}
-
 let useVideoGridColumns = () => RescriptUi.useBreakpoints().gtMobile ? 3 : 2
 
 type props = {items: array<FeedPostTypes.item>, sourceContext: VideoFeedSource.t}
@@ -44,7 +26,7 @@ let make = ({items, sourceContext}: props) => {
           {posts
           ->Array.map(item =>
             <Grid.Col key={Post.uri(item.post)} width={1. / Int.toFloat(columns)}>
-              <VideoCard
+              <VideoPostCard.Full
                 post=item.post
                 sourceContext
                 moderation=item.moderation
@@ -74,7 +56,7 @@ module RowPlaceholder = {
     <NativeView style={Style.Array([gutters])}>
       <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.gapSm])}>
         {Array.make(~length=columns, 0)
-        ->Array.mapWithIndex((_, index) => <Placeholder key={Int.toString(index)} />)
+        ->Array.mapWithIndex((_, index) => <VideoPostCard.Placeholder key={Int.toString(index)} />)
         ->React.array}
       </NativeView>
     </NativeView>

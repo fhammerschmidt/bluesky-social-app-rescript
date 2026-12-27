@@ -68,8 +68,7 @@ module Description = {
 
 @module("#/lib/constants") external videoFeedUri: string = "VIDEO_FEED_URI"
 type feedParams = {feedCacheKey: [#explore]}
-type moderation
-type item = {post: Post.t, moderation: moderation}
+type item = {post: Post.t, moderation: ProfileModeration.decision}
 type slice = {items: array<Nullable.t<item>>}
 type page = {slices: array<slice>}
 type feedData = {pages: array<page>}
@@ -84,27 +83,6 @@ external queryKey: (string, feedParams) => ReactQuery.queryKey = "RQKEY"
 @module("#/lib/routes/links")
 external makeCustomFeedLink: (string, string, option<string>, [#explore]) => string =
   "makeCustomFeedLink"
-
-type sourceContext = {@as("type") kind: [#feedgen], uri: string, sourceInterstitial: [#explore]}
-
-module VideoCard = {
-  type props = {
-    post: Post.t,
-    moderation: moderation,
-    sourceContext: sourceContext,
-    onInteract: unit => unit,
-  }
-
-  @module("#/components/VideoPostCard")
-  external make: React.component<props> = "CompactVideoPostCard"
-}
-
-module VideoPlaceholder = {
-  type props = {children?: React.element}
-
-  @module("#/components/VideoPostCard")
-  external make: React.component<props> = "CompactVideoPostCardPlaceholder"
-}
 
 module VideoLink = {
   type props = {

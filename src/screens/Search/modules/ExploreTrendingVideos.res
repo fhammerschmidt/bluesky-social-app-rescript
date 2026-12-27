@@ -43,10 +43,13 @@ module VideoCards = {
           key={Post.uri(item.post)}
           style={Style.Array([Style.Object(dict{"width": V.toUnknown(cardWidth)})])}
         >
-          <U.VideoCard
+          <VideoPostCard.Compact
             post=item.post
             moderation=item.moderation
-            sourceContext={{kind: #feedgen, uri: U.videoFeedUri, sourceInterstitial: #explore}}
+            sourceContext={VideoFeedSource.Feedgen({
+              uri: U.videoFeedUri,
+              sourceInterstitial: #explore,
+            })}
             onInteract={() =>
               ax->PostUi.metric(
                 "videoCard:click",
@@ -151,7 +154,7 @@ let \"ExploreTrendingVideos" = React.component(() => {
                     key={Int.toString(index)}
                     style={Style.Array([Style.Object(dict{"width": V.toUnknown(cardWidth)})])}
                   >
-                    <U.VideoPlaceholder />
+                    <VideoPostCard.CompactPlaceholder />
                   </View>
                 )
                 ->React.array

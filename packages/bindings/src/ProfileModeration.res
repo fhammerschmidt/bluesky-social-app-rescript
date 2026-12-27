@@ -98,6 +98,12 @@ external moderateFeedGenerator: (RescriptAtproto.FeedView.t, Nullable.t<options>
 @get external filter: ui => bool = "filter"
 
 type filterCause
+@get external alerts: ui => array<filterCause> = "alerts"
+@get external informs: ui => array<filterCause> = "informs"
+@set external setAlerts: (ui, array<filterCause>) => unit = "alerts"
+@set external setBlurs: (ui, array<filterCause>) => unit = "blurs"
+@set external setFilters: (ui, array<filterCause>) => unit = "filters"
+@set external setInforms: (ui, array<filterCause>) => unit = "informs"
 @get external blurs: ui => array<filterCause> = "blurs"
 @get external filters: ui => array<filterCause> = "filters"
 @get external causeType: filterCause => string = "type"
