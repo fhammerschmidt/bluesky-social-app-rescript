@@ -639,3 +639,7 @@ module LayoutText = {
 @module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"
 @module("#/alf") external flattenStyleObject: Style.t => dict<unknown> = "flatten"
 @module("#/alf") external applyFonts: (dict<unknown>, fontFamily) => unit = "applyFonts"
+
+type platformAllStyles = {web: Style.t, ios: Style.t, android: Style.t}
+@module("#/alf") external platformAllStyles: platformAllStyles => Style.t = "platform"
+@get external bgContrast300: themeAtoms => colorAtom = "bg_contrast_300"

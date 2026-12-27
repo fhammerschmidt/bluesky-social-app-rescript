@@ -173,14 +173,14 @@ let createInput = (component: React.component<dict<unknown>>) => {
       inputRef,
       style: inputStyle,
     } = fields(props)
-    let rest = TextFieldOpenProps.omit(props, inputExcluded)
+    let rest = FormControlProps.omit(props, inputExcluded)
     let theme = RescriptUi.useTheme()
     let {fonts} = RescriptUi.useAlf()
     let ctx = useTextFieldContext()
     let {chromeHover, chromeFocus, chromeError, chromeErrorHover} = useSharedInputStyles()
     switch ctx.inputRef->Null.toOption {
     | None =>
-      let forwarded = TextFieldOpenProps.merge(
+      let forwarded = FormControlProps.merge(
         dict{
           "label": JsValue.toUnknown(label),
           "placeholder": JsValue.toUnknown(placeholder),
@@ -261,7 +261,7 @@ let createInput = (component: React.component<dict<unknown>>) => {
         ctx.onBlur()
         onBlur->Option.forEach(callback => callback(event)->ignore)
       }
-      let forwarded = TextFieldOpenProps.merge(
+      let forwarded = FormControlProps.merge(
         dict{
           "accessibilityHint": JsValue.toUnknown(None),
           "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop20),
