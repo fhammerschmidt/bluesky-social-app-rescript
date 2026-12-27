@@ -100,13 +100,22 @@ type messageInput = {
 }
 
 @tag("type")
-type item =
+type messageItem =
   | @as("message") Message({key: string, message: message})
   | @as("pending-message")
   PendingMessage({key: string, message: message, failed: bool, retry: option<unit => unit>})
-  | @as("deleted-message") DeletedMessage({key: string, message: deletedMessage})
-  | @as("system-message") SystemMessage({key: string, message: systemMessage})
-  | @as("error") ItemError({code: itemError, key: string, retry?: unit => unit})
+
+@tag("type")
+type deletedItem = | @as("deleted-message") DeletedMessage({key: string, message: deletedMessage})
+
+@tag("type")
+type systemItem = | @as("system-message") SystemMessage({key: string, message: systemMessage})
+
+@tag("type")
+type failureItem = | @as("error") ItemError({code: itemError, key: string, retry?: unit => unit})
+
+@tag("type")
+type item = | ...messageItem | ...deletedItem | ...systemItem | ...failureItem
 
 // The optimistic embed argument is closed, unlike the SDK's forward-compatible
 // received message embed. Its nested record/preview is still an open SDK union.

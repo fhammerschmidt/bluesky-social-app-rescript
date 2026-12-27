@@ -138,7 +138,7 @@ let useMessageListScroll = (args: args): result => {
   React.useEffect2(() => {
     if pendingSendScroll.current {
       switch renderItems->Array.get(renderItems->Array.length - 1) {
-      | Some(item) if item.kind === "pending-message" =>
+      | Some(GroupSystemMessages.PendingMessage(_)) =>
         pendingSendScroll.current = false
         startSendScrollBurst()
       | _ => ()

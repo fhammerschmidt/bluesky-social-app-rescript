@@ -197,3 +197,5 @@ let \"MessageOverlays" = (props: props) => {
 }
 
 let \"MessageOverlays" = React.component(\"MessageOverlays")
+
+let make = \"MessageOverlays"

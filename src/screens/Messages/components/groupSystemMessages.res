@@ -1,87 +1,103 @@
-type rec item = {@as("type") kind: string, key: string, items?: array<item>, sentAt?: string}
-type message = {sentAt: string}
-@get external message: item => message = "message"
-@get_index external at: (array<item>, int) => item = ""
-@new external date: string => Date.t = "Date"
+module State = ConvoStateTypes
 
-let getSentAt = item =>
-  switch item.kind {
-  | "message" | "pending-message" | "deleted-message" | "system-message" =>
-    Null.make((item->message).sentAt)
-  | _ => Null.null
+@tag("type")
+type groupItem =
+  | @as("system-message-group") SystemMessageGroup({key: string, items: array<State.systemItem>})
+
+@tag("type")
+type item =
+  | ...State.item
+  | ...groupItem
+  | @as("system-message-date-divider") SystemMessageDateDivider({key: string, sentAt: string})
+
+let key = item =>
+  switch item {
+  | Message({key})
+  | PendingMessage({key})
+  | DeletedMessage({key})
+  | SystemMessage({key})
+  | ItemError({key})
+  | SystemMessageGroup({key})
+  | SystemMessageDateDivider({key}) => key
   }
 
-let groupSystemMessages = items => {
+let systemKey = (State.SystemMessage({key}): State.systemItem) => key
+let systemSentAt = (State.SystemMessage({message}): State.systemItem) => message.sentAt
+@new external date: string => Date.t = "Date"
+
+let getSentAt = (item: State.item) =>
+  switch item {
+  | Message({message}) | PendingMessage({message}) => Some(message.sentAt)
+  | DeletedMessage({message}) => Some(message.sentAt)
+  | SystemMessage({message}) => Some(message.sentAt)
+  | ItemError(_) => None
+  }
+
+let groupSystemMessages = (items: array<State.item>): array<item> => {
   let result = []
-  let run = ref([])
-  let lastSentAt = ref(Null.null)
-  let runAnchor = ref(Null.null)
+  let run: ref<array<State.systemItem>> = ref([])
+  let lastSentAt = ref(None)
+  let runAnchor = ref(None)
   let flush = () => {
-    if run.contents->Array.length > 0 {
-      let first = run.contents->at(0)
-      let firstSentAt = (first->message).sentAt
+    switch run.contents->Array.get(0) {
+    | None => ()
+    | Some(first) =>
+      let firstSentAt = systemSentAt(first)
       let hasLargeGap = switch runAnchor.contents {
-      | Null.Null => true
-      | Null.Value(anchor) =>
-        date(firstSentAt)->Date.getTime -. date(anchor)->Date.getTime >
+      | None => true
+      | Some(anchor) =>
+        date(firstSentAt)->Date.getTime - date(anchor)->Date.getTime >
           Int.toFloat(Util.\"MESSAGE_GAP_THRESHOLD_MS")
       }
       if hasLargeGap {
         result
-        ->Array.push({
-          kind: "system-message-date-divider",
-          key: `system-message-date-divider:${first.key}`,
-          sentAt: firstSentAt,
-        })
+        ->Array.push(
+          SystemMessageDateDivider({
+            key: `system-message-date-divider:${systemKey(first)}`,
+            sentAt: firstSentAt,
+          }),
+        )
         ->ignore
       }
       if run.contents->Array.length < 4 {
-        run.contents->Array.forEach(item => result->Array.push(item)->ignore)
+        for item of run.contents {
+          result->Array.push(item :> item)->ignore
+        }
       } else {
         // Keep the first member's key stable when new system messages arrive.
         result
-        ->Array.push({
-          kind: "system-message-group",
-          key: `system-message-group:${first.key}`,
-          items: run.contents,
-        })
+        ->Array.push(
+          SystemMessageGroup({
+            key: `system-message-group:${systemKey(first)}`,
+            items: run.contents,
+          }),
+        )
         ->ignore
       }
       run := []
     }
   }
-  let iterator = items->Array.values
-  let rec visit = () =>
-    switch iterator->IteratorObject.next {
-    | Iterator.Return(_) => ()
-    | Iterator.Yield({value: item}) =>
-      if item.kind == "system-message" {
-        let day = (item->message).sentAt->date->Util.localDateString
-        let lastDay = if run.contents->Array.length > 0 {
-          let last = run.contents->at(run.contents->Array.length - 1)
-          Null.make((last->message).sentAt->date->Util.localDateString)
-        } else {
-          Null.null
-        }
-        switch lastDay {
-        | Null.Value(lastDay) if lastDay != day => flush()
-        | _ => ()
-        }
-        if run.contents->Array.length == 0 {
-          runAnchor := lastSentAt.contents
-        }
-        run.contents->Array.push(item)->ignore
-      } else {
-        flush()
-        result->Array.push(item)->ignore
+  for item of items {
+    switch item {
+    | ...State.systemItem as systemItem =>
+      let day = systemSentAt(systemItem)->date->Util.localDateString
+      switch run.contents->Array.get(run.contents->Array.length - 1) {
+      | Some(last) if systemSentAt(last)->date->Util.localDateString !== day => flush()
+      | _ => ()
       }
-      let sentAt = getSentAt(item)
-      if JsValue.isTruthy(sentAt) {
-        lastSentAt := sentAt
+      if run.contents->Array.length === 0 {
+        runAnchor := lastSentAt.contents
       }
-      visit()
+      run.contents->Array.push(systemItem)->ignore
+    | _ =>
+      flush()
+      result->Array.push(item :> item)->ignore
     }
-  visit()
+    switch getSentAt(item) {
+    | Some(sentAt) if sentAt !== "" => lastSentAt := Some(sentAt)
+    | _ => ()
+    }
+  }
   flush()
   result
 }

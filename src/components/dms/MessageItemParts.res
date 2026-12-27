@@ -15,20 +15,21 @@ let \"MessageItemMetadata" = (props: metadataProps) => {
   let l = Lingui.useLingui().translate
   let item = props.item
   let handleRetry = event =>
-    switch item.retry {
-    | Some(_) if item.kind === #"pending-message" =>
+    switch item {
+    | PendingMessage({retry: Some(_)}) =>
       event->Item.preventDefault
       item->Item.retryMessage
       Some(false)
     | _ => None
     }
   let errorColor = t.palette->Item.negative400
-  if item.kind === #"pending-message" && item.failed->Option.getOr(false) {
+  switch item {
+  | PendingMessage({failed: true, retry}) =>
     <Ui.Text style={Style.Array([Ui.textXs, Item.my2xs, color(errorColor), props.style])}>
       <Ui.Text style={Style.Array([Ui.textXs, color(errorColor)])}>
         {Lingui.trans(Lingui.msg({message: "Message failed to send."}))}
       </Ui.Text>
-      {item.retry->Option.isSome
+      {retry->Option.isSome
         ? <>
             {React.string(" ")}
             <Item.RetryLink
@@ -43,8 +44,7 @@ let \"MessageItemMetadata" = (props: metadataProps) => {
           </>
         : React.null}
     </Ui.Text>
-  } else {
-    React.null
+  | _ => React.null
   }
 }
 

@@ -127,12 +127,12 @@ module InnerReady = {
       {switch phase {
       | Waiting => React.null
       | Active | ChatDisabled =>
-        <ConversationScreenUi.MessagesList
+        <MessagesList
           hasScrolled
           setHasScrolled
           hasAcceptOverride={JsValue.isTruthy(params.accept)}
           transparentHeaderHeight={RescriptUi.isLiquidGlass ? headerHeight : 0.0}
-          footer
+          footer={Null.make(footer)}
         />
       }}
     </>

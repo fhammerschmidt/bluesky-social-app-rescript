@@ -259,11 +259,6 @@
       "count": 1
     }
   },
-  "src/lib/ScrollContext.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 3
-    }
-  },
   "src/lib/api/feed/demo.ts": {
     "typescript/require-await": {
       "count": 2

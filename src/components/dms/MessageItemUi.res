@@ -36,12 +36,11 @@ let senderDid = reply =>
   | BeforeJoined => None
   }
 
-type messageItem = {
-  @as("type") kind: [#message | #"pending-message"],
-  message: DmLexicon.message,
-  failed?: bool,
-  retry?: unit => unit,
-}
+type messageItem = ConvoStateTypes.messageItem
+
+// The state message's required sender and optional SDK fields (undefined)
+// widen to the nullable SDK view. Keep the actual raw object and its fields.
+external asDmMessage: ConvoStateTypes.message => DmLexicon.message = "%identity"
 
 @send external retryMessage: messageItem => unit = "retry"
 

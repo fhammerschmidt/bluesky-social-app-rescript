@@ -4,7 +4,7 @@ module Style = NativeStyle
 module View = NativeView
 
 type props = {
-  item: GroupSystemMessages.item,
+  item: GroupSystemMessages.groupItem,
   expanded: bool,
   onToggle: string => unit,
   relatedProfiles: GetSystemMessageInfo.relatedProfiles,
@@ -13,15 +13,14 @@ type props = {
 module Pressable = NativePressable.Expandable
 
 type rotate = {rotate: string}
-@get external groupItems: GroupSystemMessages.item => array<SystemMessageItem.item> = "items"
-@get external childKey: SystemMessageItem.item => string = "key"
+let childKey = (ConvoStateTypes.SystemMessage({key}): ConvoStateTypes.systemItem) => key
 let animationDurationMs = 200.0
 
 let \"SystemMessageGroup" = (props: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let expanded = props.expanded
-  let items = props.item->groupItems
+  let SystemMessageGroup({key, items}): GroupSystemMessages.groupItem = props.item
   let count = items->Array.length->Int.toFloat
   let label = Lingui.pluralText(count, {one: "# chat update", other: "# chat updates"})
 
@@ -46,7 +45,7 @@ let \"SystemMessageGroup" = (props: props) => {
         : l(Lingui.msg({message: "Show group chat updates"}))}
       accessibilityState={{expanded: expanded}}
       hitSlop={Ui.hitSlop10}
-      onPress={() => props.onToggle(props.item.key)}
+      onPress={() => props.onToggle(key)}
       style={Style.Array([
         Ui.wFull,
         Ui.flexRow,
@@ -95,7 +94,7 @@ let \"SystemMessageGroup" = (props: props) => {
                   {item: child, relatedProfiles: props.relatedProfiles},
                 ),
               },
-              ~key=child->childKey,
+              ~key=childKey(child),
               (),
             )
           )
@@ -106,3 +105,5 @@ let \"SystemMessageGroup" = (props: props) => {
 }
 
 let \"SystemMessageGroup" = React.component(\"SystemMessageGroup")
+
+let make = \"SystemMessageGroup"

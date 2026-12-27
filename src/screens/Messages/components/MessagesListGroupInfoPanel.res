@@ -223,3 +223,5 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
 }
 
 let \"MessagesListGroupInfoPanel" = React.component(\"MessagesListGroupInfoPanel")
+
+let make = \"MessagesListGroupInfoPanel"

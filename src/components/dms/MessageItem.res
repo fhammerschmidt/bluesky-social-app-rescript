@@ -65,7 +65,10 @@ let \"MessageItem" = (props: props) => {
   let moderationOpts = ConvoHeaderUi.useModerationOpts()
   let queryClient = ReactQuery.useQueryClient()
   let item = props.item
-  let message = item.message
+  let (message, isPending) = switch item {
+  | Message({message}) => (Item.asDmMessage(message), false)
+  | PendingMessage({message}) => (Item.asDmMessage(message), true)
+  }
   let relatedProfiles = props.relatedProfiles
   let isGroupChat = props.isGroupChat->Option.getOr(false)
   let profile = Item.useMaybeProfileShadow(
@@ -83,7 +86,6 @@ let \"MessageItem" = (props: props) => {
   | Some(id) if id !== "" => Some(() => scrollToMessage(id))
   | _ => None
   }
-  let isPending = item.kind === #"pending-message"
   let displayName = switch profile {
   | Some(profile) => Null.make(Parts.displayName(profile))
   | None => Null.null
@@ -550,3 +552,5 @@ let \"MessageItem" = (props: props) => {
 
 let \"MessageItem" = React.memo(React.component(\"MessageItem"))
 let \"MessageItemMetadata" = Parts.\"MessageItemMetadata"
+
+let make = \"MessageItem"

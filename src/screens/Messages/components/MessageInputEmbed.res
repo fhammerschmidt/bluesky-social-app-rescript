@@ -304,3 +304,5 @@ let \"MessageInputEmbed" = (props: props) => {
 }
 
 let \"MessageInputEmbed" = React.component(\"MessageInputEmbed")
+
+let make = \"MessageInputEmbed"

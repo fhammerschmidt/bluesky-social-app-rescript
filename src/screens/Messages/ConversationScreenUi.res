@@ -27,19 +27,6 @@ module ErrorView = {
   @module("#/components/Error") external make: React.component<props> = "Error"
 }
 
-module MessagesList = {
-  type props = {
-    hasScrolled: bool,
-    setHasScrolled: bool => unit,
-    hasAcceptOverride: bool,
-    transparentHeaderHeight: float,
-    footer: React.element,
-  }
-
-  @module("#/screens/Messages/components/MessagesList")
-  external make: React.component<props> = "MessagesList"
-}
-
 type conversationParams = {conversation: string}
 
 @module("#/lib/hooks/useBottomBarOffset")

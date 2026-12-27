@@ -4,7 +4,7 @@ type handler = {onEnd: event => unit}
 @module("react-native-keyboard-controller")
 external useHandler: handler => unit = "useKeyboardHandler"
 
-type animation = {progress: Reanimated.sharedValue<float>}
+type animation = {progress: Reanimated.sharedValue<float>, height: Reanimated.sharedValue<float>}
 
 @module("react-native-keyboard-controller")
 external useAnimation: unit => animation = "useReanimatedKeyboardAnimation"
@@ -47,3 +47,23 @@ module PaddingView = {
   @module("react-native-keyboard-controller")
   external make: React.component<props> = "KeyboardAvoidingView"
 }
+
+module GestureArea = {
+  type props = {
+    interpolator: [#ios],
+    offset: float,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardGestureArea"
+}
+
+// VirtualizedList passes a superset of native ScrollViewProps and clones the
+// returned component with its scroll ref and children. The open native object
+// must be forwarded, not rebuilt from a subset of known keys.
+type scrollHostProps
+
+@module("react-native-keyboard-controller")
+external rawChatScrollView: React.component<dict<unknown>> = "KeyboardChatScrollView"

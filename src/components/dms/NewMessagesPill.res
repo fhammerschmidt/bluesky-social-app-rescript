@@ -86,3 +86,5 @@ let \"NewMessagesPill" = (props: props) => {
 }
 
 let \"NewMessagesPill" = React.component(\"NewMessagesPill")
+
+let make = \"NewMessagesPill"
