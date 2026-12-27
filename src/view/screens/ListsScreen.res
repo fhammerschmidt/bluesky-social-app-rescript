@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 let make = () => {
   let l = Lingui.useLingui().translate
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = ChatCreationUi.useRequireEmailVerification()
+  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
   let createListDialogControl = BadgeUi.useDialogControl()
   let onPressNewList = React.useCallback1(
     () => createListDialogControl->BadgeUi.openDialog,

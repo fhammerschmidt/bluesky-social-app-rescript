@@ -3,28 +3,6 @@ module JsValue = Bindings.JsValue
 module Ui = RescriptUi
 module X = GroupChatJoinUi
 
-type responseConvo = {id: string, lastMessage: Nullable.t<unknown>}
-type response = {convo: responseConvo}
-type options = {onSuccess: response => unit, onError: unknown => unit}
-type createDirect = {mutate: array<string> => unit}
-type groupParams = {members: array<string>, name: string}
-type createGroup = {mutate: groupParams => unit}
-
-@module("#/state/queries/messages/get-convo-for-members")
-external useDirect: options => createDirect = "useGetConvoForMembers"
-
-@module("#/state/queries/messages/create-group-chat")
-external useGroup: options => createGroup = "useCreateGroupChat"
-
-type status = {chatDisabled: bool}
-type statusQuery = {data: Nullable.t<status>}
-
-@module("#/state/queries/messages/get-status")
-external useStatus: unit => statusQuery = "useChatActorStatusQuery"
-
-type safeError = {safeMessage: unknown}
-@module("#/logger") @scope("logger") external logError: (string, safeError) => unit = "error"
-
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external getConvoMethod: X.method = "getConvoForMembers"
 
@@ -83,7 +61,7 @@ let groupError = (l, error) => {
 }
 
 let useCreation = (~l, ~ax, ~selectChat, ~logContext, ~directErrorLog, ~groupErrorLog) => {
-  let {mutate: createChat} = useDirect({
+  let {mutate: createChat} = GetConvoForMembers.useGetConvoForMembers({
     onSuccess: data => {
       selectChat(data.convo.id)
       if !JsValue.isTruthy(data.convo.lastMessage) {
@@ -92,18 +70,18 @@ let useCreation = (~l, ~ax, ~selectChat, ~logContext, ~directErrorLog, ~groupErr
       ax->PostUi.metric("chat:open", dict{"logContext": JsValue.toUnknown(logContext)})
     },
     onError: error => {
-      logError(directErrorLog, {safeMessage: error})
-      DmMessageActionUi.toastWithOptions(directError(l, error), {kind: #error})
+      GroupChatQueryTypes.logError(directErrorLog, {safeMessage: error})
+      DmMessageActionUi.toastWithOptions(directError(l, JsValue.toUnknown(error)), {kind: #error})
     },
   })
-  let {mutate: createGroupChat} = useGroup({
+  let {mutate: createGroupChat} = CreateGroupChat.useCreateGroupChat({
     onSuccess: data => {
       selectChat(data.convo.id)
       ax->PostUi.metric("groupchat:create", dict{"logContext": JsValue.toUnknown(logContext)})
     },
     onError: error => {
-      logError(groupErrorLog, {safeMessage: error})
-      DmMessageActionUi.toastWithOptions(groupError(l, error), {kind: #error})
+      GroupChatQueryTypes.logError(groupErrorLog, {safeMessage: error})
+      DmMessageActionUi.toastWithOptions(groupError(l, JsValue.toUnknown(error)), {kind: #error})
     },
   })
   (createChat, createGroupChat)
@@ -146,10 +124,5 @@ module Fab = {
 
 @unboxed type numberUpdate = Update(float => float)
 @module("react") external useFlowKey: float => (float, numberUpdate => unit) = "useState"
-type emailInstructions = {instructions: array<React.element>}
-type verifyEmail = (unit => unit, emailInstructions) => unit => unit
-
-@module("#/lib/hooks/useRequireEmailVerification")
-external useRequireEmailVerification: unit => verifyEmail = "useRequireEmailVerification"
 
 @get external groupChatsDisable: PostUi.features => string = "GroupChatsDisable"

@@ -28,7 +28,7 @@ type profileParams = {name: string}
 type menuControl
 
 module Root = {
-  type props = {control: option<menuControl>, children: React.element}
+  type props = {control?: menuControl, children: React.element}
   @module("#/components/Menu") external make: React.component<props> = "Root"
 }
 

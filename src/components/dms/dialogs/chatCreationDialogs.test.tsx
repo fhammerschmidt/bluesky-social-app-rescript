@@ -106,16 +106,16 @@ jest.mock('#/lib/hooks/useRequireEmailVerification', () => ({
       }
     },
 }))
-jest.mock('#/state/queries/messages/get-status', () => ({
+jest.mock('#/state/queries/messages/getChatStatus', () => ({
   useChatActorStatusQuery: () => ({data: {chatDisabled: mockChatDisabled}}),
 }))
-jest.mock('#/state/queries/messages/get-convo-for-members', () => ({
+jest.mock('#/state/queries/messages/getConvoForMembers', () => ({
   useGetConvoForMembers: (opts: Options) => {
     mockDirectOpts(opts)
     return {mutate: (dids: string[]) => mockEvents.push(['direct', dids])}
   },
 }))
-jest.mock('#/state/queries/messages/create-group-chat', () => ({
+jest.mock('#/state/queries/messages/createGroupChat', () => ({
   useCreateGroupChat: (opts: Options) => {
     mockGroupOpts(opts)
     return {mutate: (params: unknown) => mockEvents.push(['group', params])}

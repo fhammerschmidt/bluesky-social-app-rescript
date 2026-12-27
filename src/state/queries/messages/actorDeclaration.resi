@@ -16,3 +16,5 @@ type fetchInput = {client: RescriptAtproto.Client.t, did?: string}
 let useUpdateActorDeclaration: options => mutation
 let useDeleteActorDeclaration: unit => deleteMutation
 let fetchActorDeclarationRecord: fetchInput => promise<option<declaration>>
+
+let declarationSchema: RescriptAtproto.Client.recordSchema<declaration>

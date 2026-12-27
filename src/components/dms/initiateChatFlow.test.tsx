@@ -271,7 +271,7 @@ jest.mock('#/state/queries/messages/listConversations', () => ({
     return {data: convos, isError: !!convoError}
   },
 }))
-jest.mock('#/state/queries/messages/get-status', () => ({
+jest.mock('#/state/queries/messages/getChatStatus', () => ({
   useChatActorStatusQuery: () => {
     const {canCreateGroups, groupMemberLimit} = mockUseContext(mockContext)
     return {data: {canCreateGroups, groupMemberLimit}}

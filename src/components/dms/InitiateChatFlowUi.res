@@ -25,12 +25,6 @@ type convosResult = {data: Nullable.t<S.convos>, isError: bool}
 @module("#/state/queries/messages/listConversations")
 external useConvos: convoQuery => convosResult = "useListConvosQuery"
 
-type actorStatus = {canCreateGroups: Nullable.t<bool>, groupMemberLimit: Nullable.t<float>}
-type statusResult = {data: Nullable.t<actorStatus>}
-
-@module("#/state/queries/messages/get-status")
-external useStatus: unit => statusResult = "useChatActorStatusQuery"
-
 type flags = {groupChatDisabled: bool}
 type ageAssurance = {flags: flags}
 @module("#/ageAssurance") external useAgeAssurance: unit => ageAssurance = "useAgeAssurance"

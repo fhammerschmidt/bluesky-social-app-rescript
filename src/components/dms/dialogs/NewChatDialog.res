@@ -15,10 +15,9 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = U.useRequireEmailVerification()
-  let {data: chatStatus} = U.useStatus()
-  let chatDisabled =
-    chatStatus->Nullable.toOption->Option.map(status => status.chatDisabled)->Option.getOr(false)
+  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let chatStatus = GetChatStatus.useChatActorStatusQuery()->ReactQuery.fullData
+  let chatDisabled = chatStatus->Option.map(status => status.chatDisabled)->Option.getOr(false)
   let features = ax->PostUi.features
   let isGroupChatEnabled = !(features->PostUi.enabled(features->U.groupChatsDisable))
   let (createChat, createGroupChat) = U.useCreation(
