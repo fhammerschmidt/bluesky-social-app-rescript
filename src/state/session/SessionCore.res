@@ -1,24 +1,16 @@
+open SessionBundleTypes
 module PasswordSession = RescriptAtproto.PasswordSession
-module Client = RescriptAtproto.Client
 @module("#/lib/constants") external publicService: string = "PUBLIC_BSKY_SERVICE"
 type refreshOptions = {strategy: [#"prefer-low-latency" | #"prefer-fresh-gates"]}
 
 @module("#/analytics") @scope("features")
 external refreshGates: refreshOptions => promise<unit> = "refresh"
 
-type clients<'session> = {
-  session: 'session,
-  appviewClient: Client.t,
-  pdsClient: Client.t,
-  chatClient: Client.t,
-  firstPartyProxyClient: Client.t,
-  thirdPartyProxyClient: Client.t,
-}
-
-type bundle<'session> = {...clients<'session>, service: Url.t}
-type activeBundle = bundle<PasswordSession.t>
-type publicBundle = bundle<Null.t<unit>>
-type bundleView = bundle<Nullable.t<PasswordSession.t>>
+type clients<'session> = SessionBundleTypes.clients<'session>
+type bundle<'session> = SessionBundleTypes.bundle<'session>
+type activeBundle = SessionBundleTypes.active
+type publicBundle = SessionBundleTypes.public
+type bundleView = SessionBundleTypes.view
 
 type onSessionChange = (
   activeBundle,
@@ -39,8 +31,11 @@ external addServiceGetter: (
 
 // Widen the existing raw bundle object without recreating it; all keys retain
 // their identity. The actual compiler cannot width-coerce these record types.
-external activeView: activeBundle => bundleView = "%identity"
+let activeView = SessionBundleTypes.activeView
 external diagnosticKey: activeBundle => SessionDiagnostics.scopeIdentity = "%identity"
+
+let reportFailure = (bundle, context) =>
+  SessionDiagnostics.reportSessionFailure(diagnosticKey(bundle), context)
 
 let bundleKillSwitches: WeakMap.t<activeBundle, unit => unit> = WeakMap.make()
 

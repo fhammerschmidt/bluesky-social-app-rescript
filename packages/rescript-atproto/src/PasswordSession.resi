@@ -28,6 +28,7 @@ type resumeOptions<'input, 'init, 'response> = {
 
 let resume: (data, resumeOptions<'input, 'init, 'response>) => promise<t>
 let data: t => data
+let refresh: t => promise<data>
 
 let did: t => string
 let fetchHandler: (t, string, 'init) => promise<'response>

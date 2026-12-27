@@ -1,6 +1,3 @@
-// The reducer sees only the service; preserve the real public bundle identity.
-external reducerBundle: SessionCore.publicBundle => SessionReducerTypes.bundle = "%identity"
-
 @module("#/lib/notifications/notifications")
 external unregisterPushToken: array<SessionUtil.temporaryClient> => promise<unit> =
   "unregisterPushToken"
@@ -67,7 +64,7 @@ let clearTokens = account =>
   AccountCopy.update(account, ({refreshJwt: None, accessJwt: None}: clearedTokens))
 
 let createPublicBundleState = (): SessionReducerTypes.bundleState => {
-  bundle: reducerBundle(SessionCore.createPublicSessionBundle()),
+  bundle: SessionBundleTypes.publicView(SessionCore.createPublicSessionBundle()),
   did: None,
 }
 

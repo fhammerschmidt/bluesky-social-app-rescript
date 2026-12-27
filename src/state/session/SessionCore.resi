@@ -1,16 +1,8 @@
-type clients<'session> = {
-  session: 'session,
-  appviewClient: RescriptAtproto.Client.t,
-  pdsClient: RescriptAtproto.Client.t,
-  chatClient: RescriptAtproto.Client.t,
-  firstPartyProxyClient: RescriptAtproto.Client.t,
-  thirdPartyProxyClient: RescriptAtproto.Client.t,
-}
-
-type bundle<'session> = {...clients<'session>, service: Url.t}
-type activeBundle = bundle<RescriptAtproto.PasswordSession.t>
-type publicBundle = bundle<Null.t<unit>>
-type bundleView = bundle<Nullable.t<RescriptAtproto.PasswordSession.t>>
+type clients<'session> = SessionBundleTypes.clients<'session>
+type bundle<'session> = SessionBundleTypes.bundle<'session>
+type activeBundle = SessionBundleTypes.active
+type publicBundle = SessionBundleTypes.public
+type bundleView = SessionBundleTypes.view
 
 type onSessionChange = (
   activeBundle,
@@ -67,3 +59,5 @@ let deferredBundle: unit => (ref<option<activeBundle>>, unit => activeBundle)
 let configureModeration: (activeBundle, SessionAccount.t) => unit
 let prefetchAge: activeBundle => promise<array<JsPromise.settlement<unit>>>
 let logFailure: (JsPromise.reason, string) => unit
+
+let reportFailure: (activeBundle, SessionDiagnostics.context) => unit

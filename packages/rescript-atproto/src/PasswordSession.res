@@ -58,6 +58,7 @@ type resumeOptions<'input, 'init, 'response> = {
 external resume: (data, resumeOptions<'input, 'init, 'response>) => promise<t> = "resume"
 
 @get external data: t => data = "session"
+@send external refresh: t => promise<data> = "refresh"
 
 @get external did: t => string = "did"
 @send external fetchHandler: (t, string, 'init) => promise<'response> = "fetchHandler"
