@@ -3,7 +3,7 @@ module Style = NativeStyle
 let validWebLink = url =>
   url->Option.filter(url => String.startsWith(url, "http://") || String.startsWith(url, "https://"))
 
-type props = {serviceDescription: SignupInfoUi.serviceDescription}
+type props = {serviceDescription: SignupState.serviceDescription}
 
 @react.componentWithProps
 let make = ({serviceDescription}: props) => {

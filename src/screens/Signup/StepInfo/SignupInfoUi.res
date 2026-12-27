@@ -1,35 +1,4 @@
 // Typed app boundary until the signup state and forms are fully migrated.
-type links = {termsOfService?: string, privacyPolicy?: string}
-type serviceDescription = {inviteCodeRequired?: bool, links?: links}
-type errorField = [#"invite-code" | #email | #handle | #password | #"date-of-birth"]
-
-type state = {
-  activeStep: int,
-  serviceUrl: string,
-  serviceDescription?: serviceDescription,
-  dateOfBirth: option<Date.t>,
-  email: string,
-  password: string,
-  inviteCode: string,
-  error: string,
-  errorField?: errorField,
-  isLoading: bool,
-}
-
-@tag("type")
-type action =
-  | @as("setError") SetError({value: string, field?: errorField})
-  | @as("setServiceUrl") SetServiceUrl({value: string})
-  | @as("setEmail") SetEmail({value: string})
-  | @as("setPassword") SetPassword({value: string})
-  | @as("setInviteCode") SetInviteCode({value: string})
-  | @as("setDateOfBirth") SetDateOfBirth({value: Date.t})
-  | @as("clearError") ClearError({})
-  | @as("next") Next({})
-
-type context = {state: state, dispatch: action => unit}
-@module("#/screens/Signup/state") external useSignupContext: unit => context = "useSignupContext"
-
 @module("#/components/PolicyUpdateOverlay/usePreemptivelyCompleteActivePolicyUpdate")
 external usePreemptivelyCompleteActivePolicyUpdate: unit => unit => unit =
   "usePreemptivelyCompleteActivePolicyUpdate"

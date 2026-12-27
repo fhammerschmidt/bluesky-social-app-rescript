@@ -1,4 +1,4 @@
-import {type SignupState} from '#/screens/Signup/state'
+import {type SignupState} from '#/screens/Signup/signupState'
 
 export type CaptchaFailureReason =
   'state-mismatch' | 'webview-error' | 'http-error'
