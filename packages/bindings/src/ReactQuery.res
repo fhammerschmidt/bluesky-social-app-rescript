@@ -930,3 +930,5 @@ module Dedicated = {
   @module("@tanstack/react-query") @scope("focusManager")
   external isFocused: unit => bool = "isFocused"
 }
+
+@get external fullPendingObserved: fullQueryResult<'result> => bool = "isPending"

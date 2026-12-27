@@ -627,3 +627,7 @@ module LayoutText = {
 @module("#/alf") @scope("atoms") external p2xl: Style.t = "p_2xl"
 
 @module("#/alf") @scope("atoms") external pb3xl: Style.t = "pb_3xl"
+
+@get external themeShadowSm: themeAtoms => NativeStyle.t = "shadow_sm"
+@module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusSm: float = "sm"
+@module("#/alf") @scope("atoms") external borderB0: NativeStyle.t = "border_b_0"

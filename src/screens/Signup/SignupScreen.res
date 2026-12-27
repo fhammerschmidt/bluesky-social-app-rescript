@@ -212,7 +212,7 @@ let make = (~onPressBack) => {
                       isServerError=isError
                       refetchServer={() => refetch()->ignore}
                     />
-                  | Handle => <SignupRootUi.StepHandle />
+                  | Handle => <SignupStepHandle />
                   | Captcha => <SignupRootUi.StepCaptcha />
                   }}
                   <Divider />

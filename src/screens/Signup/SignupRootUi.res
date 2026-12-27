@@ -21,11 +21,6 @@ module LoggedOutLayout = {
   external make: React.component<props> = "LoggedOutLayout"
 }
 
-module StepHandle = {
-  type props = {}
-  @module("#/screens/Signup/StepHandle") external make: React.component<props> = "StepHandle"
-}
-
 module StepCaptcha = {
   type props = {}
   @module("#/screens/Signup/StepCaptcha") external make: React.component<props> = "StepCaptcha"

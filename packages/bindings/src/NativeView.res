@@ -159,7 +159,14 @@ type scrollEnd = {animated: bool}
 @val external requestAnimationFrame: (unit => unit) => float = "requestAnimationFrame"
 
 module AnchorLayout = {
-  type props = {collapsable: bool, ref: anchorRef, onLayout: unit => unit, children: React.element}
+  type props = {
+    collapsable: bool,
+    ref?: anchorRef,
+    onLayout?: unit => unit,
+    style?: NativeStyle.t,
+    children: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }
 
