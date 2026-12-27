@@ -27,18 +27,6 @@ module ActionButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module CompactCard = {
-  type props = {
-    post: Post.t,
-    moderation: ProfileModeration.decision,
-    sourceContext: VideoFeedSource.t,
-    onInteract: unit => unit,
-  }
-
-  @module("#/components/VideoPostCard")
-  external make: React.component<props> = "CompactVideoPostCard"
-}
-
 module ViewMoreCard = {
   @react.component
   let make = () => {
@@ -118,7 +106,7 @@ module VideoCards = {
           key={Post.uri(item.post)}
           style={Style.Array([Style.Object(dict{"width": JsValue.toUnknown(cardWidth)})])}
         >
-          <CompactCard
+          <VideoPostCard.Compact
             post=item.post
             moderation=item.moderation
             sourceContext={VideoFeedSource.Feedgen({
@@ -257,7 +245,7 @@ let make = () => {
                   key={Int.toString(index)}
                   style={Style.Array([Style.Object(dict{"width": JsValue.toUnknown(cardWidth)})])}
                 >
-                  <ExploreRecommendationsUi.VideoPlaceholder />
+                  <VideoPostCard.CompactPlaceholder />
                 </NativeView>
               )
               ->React.array

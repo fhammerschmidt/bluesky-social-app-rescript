@@ -5,7 +5,8 @@ module Thumbnail = {
     source: source,
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors: bool,
-    useAppleWebpCodec: bool,
+    useAppleWebpCodec?: bool,
+    blurRadius?: float,
   }
 
   @module("expo-image") external make: React.component<props> = "Image"
