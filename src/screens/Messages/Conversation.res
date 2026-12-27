@@ -213,8 +213,10 @@ let \"MessagesConversationScreenInner" = ({route}: ConversationScreenUi.props) =
     minimalShell=true
     testID="convoScreen"
     noInsetTop={RescriptUi.isLiquidGlass}
-    style={RescriptUi.web(
-      Style.Array([Style.Object(dict{"minHeight": JsValue.toUnknown(0)}), RescriptUi.flex1]),
+    style=?{Style.optionalProp(
+      RescriptUi.web(
+        Style.Array([Style.Object(dict{"minHeight": JsValue.toUnknown(0)}), RescriptUi.flex1]),
+      ),
     )}
   >
     <ExpoScrollEdgeEffect.Provider>

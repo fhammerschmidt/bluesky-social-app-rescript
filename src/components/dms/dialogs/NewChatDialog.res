@@ -95,3 +95,5 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
 }
 
 let \"NewChat" = React.component(\"NewChat")
+
+let make = \"NewChat"

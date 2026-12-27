@@ -2,11 +2,11 @@ module Style = NativeStyle
 module Ui = RescriptUi
 module S = DmRequestListUi
 module Lingui = Bindings.Lingui
-type props = {count: float, variant: option<string>, action: option<[#navigate | #push]>}
+type props = {count: float, variant?: string, action?: [#navigate | #push]}
 let \"UNREAD_REQUEST_CAP" = S.unreadCap
 
 let \"InboxRequests" = (props: props) => {
-  let {count, variant, action} = props
+  let {count, ?variant, ?action} = props
   let l = Lingui.useLingui().translate
   let unread = count > 0.
   let overflow = count >= \"UNREAD_REQUEST_CAP"
@@ -65,3 +65,5 @@ let \"InboxRequests" = (props: props) => {
 }
 
 let \"InboxRequests" = React.component(\"InboxRequests")
+
+let make = \"InboxRequests"

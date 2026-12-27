@@ -189,7 +189,7 @@ const mockTheme = {
   scheme: 'light',
 }
 jest.mock('#/alf', () => ({
-  atoms: {rounded_md: {borderRadius: 8}},
+  atoms: {rounded_md: {borderRadius: 8}, pt_xs: {paddingTop: 4}},
   platform: (p: {default: unknown}) => p.default,
   useTheme: () => mockTheme,
   web: (p: unknown) => (mockWeb ? p : undefined),
@@ -362,6 +362,9 @@ const follows = {pages: [{follows: [alice, bob, blocked, bob]}]}
 
 test('legacy recent and search order preserve duplicate follows and the one-argument comparator', async () => {
   const result = await renderAsync(wrap({...initial, follows}))
+  expect(
+    result.UNSAFE_getAllByType(MockView).map(view => view.props.style),
+  ).not.toContainEqual({BS_PRIVATE_NESTED_SOME_NONE: 0})
   expect(keys()).toEqual(Array.from({length: 10}, (_, i) => String(i)))
   expect(mockConvosQuery.mock.lastCall?.[0]).toEqual({
     enabled: true,
@@ -464,6 +467,9 @@ test('web search input, escape and close, disabled sorting and German messages',
       {showRecentConvos: undefined, sortByMessageDeclaration: undefined},
     ),
   )
+  expect(
+    result.UNSAFE_getAllByType(MockView).map(view => view.props.style),
+  ).toContainEqual([{paddingTop: 4}])
   await act(async () => {
     await new Promise<void>(resolve => setImmediate(resolve))
   })

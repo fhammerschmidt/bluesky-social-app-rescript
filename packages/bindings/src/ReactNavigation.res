@@ -59,3 +59,5 @@ type route<'params> = {params: 'params}
 
 @module("@react-navigation/native")
 external useRoute: unit => route<'params> = "useRoute"
+
+@send external pushRoute: (navigation, string) => unit = "push"

@@ -8,3 +8,6 @@ type location
 @val @scope(("window", "location")) external search: string = "search"
 
 @get external href: location => string = "href"
+
+@val @scope("history")
+external replaceState: (Null.t<unknown>, string, string) => unit = "replaceState"

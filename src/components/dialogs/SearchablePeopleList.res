@@ -192,7 +192,7 @@ let \"SearchablePeopleList" = (
             </U.CloseButton>
           : React.null}
       </View>
-      <View style={Ui.web(Style.Array([A.ptXs]))}>
+      <View style=?{Style.optionalProp(Ui.web(Style.Array([A.ptXs])))}>
         {React.jsx(
           C.\"SearchInput",
           {

@@ -146,3 +146,5 @@ let \"ChatListItem" = (props: U.props) => {
 }
 
 let \"ChatListItem" = React.component(\"ChatListItem")
+
+let make = \"ChatListItem"
