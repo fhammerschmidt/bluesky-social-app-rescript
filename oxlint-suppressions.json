@@ -587,19 +587,6 @@
       "count": 1
     }
   },
-  "src/view/screens/ModerationBlockedAccounts.tsx": {
-    "typescript/no-misused-promises": {
-      "count": 3
-    }
-  },
-  "src/view/screens/ModerationMutedAccounts.tsx": {
-    "typescript/no-misused-promises": {
-      "count": 3
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/view/screens/Storybook/ListContained.tsx": {
     "typescript/no-unsafe-call": {
       "count": 1

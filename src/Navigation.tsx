@@ -76,9 +76,11 @@ import {CopyrightPolicyScreen} from '#/view/screens/CopyrightPolicy'
 import {DebugModScreen} from '#/view/screens/DebugMod'
 import {FeedsScreen} from '#/view/screens/Feeds'
 import {ListsScreen} from '#/view/screens/ListsScreen'
-import {ModerationBlockedAccounts} from '#/view/screens/ModerationBlockedAccounts'
+import {
+  ModerationBlockedAccounts,
+  ModerationMutedAccounts,
+} from '#/view/screens/ModerationAccounts'
 import {ModerationModlistsScreen} from '#/view/screens/ModerationModlists'
-import {ModerationMutedAccounts} from '#/view/screens/ModerationMutedAccounts'
 import {NotFoundScreen} from '#/view/screens/NotFound'
 import {PostThreadScreen} from '#/view/screens/PostThread'
 import {PrivacyPolicyScreen} from '#/view/screens/PrivacyPolicy'
