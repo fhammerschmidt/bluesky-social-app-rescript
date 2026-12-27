@@ -14,7 +14,7 @@ import {useSetHasCheckedForStarterPack} from '#/state/preferences/used-starter-p
 import {
   type HostingProviderState,
   useHostingProvider,
-} from '#/state/queries/pds-detection'
+} from '#/state/queries/pdsDetection'
 import {useSession, useSessionApi} from '#/state/session'
 import {useLoggedOutViewControls} from '#/state/shell/logged-out'
 import {atoms as a, native, useBreakpoints, useTheme} from '#/alf'

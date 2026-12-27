@@ -5,3 +5,10 @@ type retryOptions = {maxRetries: int, retryable: unknown => bool}
 
 @module("@atproto/common-web")
 external retry: (unit => promise<'a>, retryOptions) => promise<'a> = "retry"
+
+// A parsed DID document is passed through to the SDK; this is not validation.
+type didDocument
+external didDocumentFromJson: JSON.t => didDocument = "%identity"
+
+@module("@atproto/common-web") @return(nullable)
+external getPdsEndpoint: didDocument => option<string> = "getPdsEndpoint"

@@ -193,3 +193,19 @@ external createPreparedAwaitRecovery: (
   ('context, 'value) => 'result,
   ('context, JsPromise.reason) => 'result,
 ) => 'input => promise<'result> = "createPreparedAwaitRecovery"
+
+type preparedAwaitOptions<'context> = {
+  guardPreparation: bool,
+  onFinally?: 'context => unit,
+}
+
+@module("./NativeControlNative")
+external createPreparedAwaitRecoveryWithOptions: (
+  'input => 'context,
+  'context => option<unit => promise<'prepared>>,
+  ('context, 'prepared) => unit,
+  'context => promise<'value>,
+  ('context, 'value) => 'result,
+  ('context, JsPromise.reason) => 'result,
+  preparedAwaitOptions<'context>,
+) => 'input => promise<'result> = "createPreparedAwaitRecovery"

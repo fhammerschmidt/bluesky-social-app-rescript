@@ -310,9 +310,10 @@ export function createAwaitBranchGuard<Input, Context, Result>(
   }
 }
 
-/** One optional native await outside the catch, followed by one native await
+/** One optional native await outside the catch by default, followed by one native await
  * and result transform inside it. The selected thunk is awaited even if a
- * legacy JS implementation returns undefined instead of a Promise. */
+ * legacy JS implementation returns undefined instead of a Promise. Options
+ * can guard the preparation and run a synchronous finally after settlement. */
 export function createPreparedAwaitRecovery<
   Input,
   Context,
@@ -328,15 +329,27 @@ export function createPreparedAwaitRecovery<
   start: (context: Context) => Promise<Value>,
   onSuccess: (context: Context, value: Value) => Result,
   onFailure: (context: Context, reason: unknown) => Result,
+  options?: {
+    guardPreparation: boolean
+    onFinally?: (context: Context) => void
+  },
 ): (input: Input) => Promise<Result> {
   return async input => {
     const context = prepare(input)
-    const preparation = selectPreparation(context)
-    if (preparation) finishPreparation(context, await preparation())
+    if (!options?.guardPreparation) {
+      const preparation = selectPreparation(context)
+      if (preparation) finishPreparation(context, await preparation())
+    }
     try {
+      if (options?.guardPreparation) {
+        const preparation = selectPreparation(context)
+        if (preparation) finishPreparation(context, await preparation())
+      }
       return onSuccess(context, await start(context))
     } catch (reason) {
       return onFailure(context, reason)
+    } finally {
+      options?.onFinally?.(context)
     }
   }
 }

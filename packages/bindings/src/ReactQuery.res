@@ -932,3 +932,14 @@ module Dedicated = {
 }
 
 @get external fullPendingObserved: fullQueryResult<'result> => bool = "isPending"
+
+// A successful null value is valid data; undefined still represents no data.
+@module("@tanstack/react-query")
+external useEnabledNullableStaleQuery: enabledStaleQueryOptions<
+  'key,
+  Null.t<'record>,
+> => observedQueryResult<'record> = "useQuery"
+
+@send
+external ensureStaleQueryData: (client, staleQueryOptions<'key, 'result>) => promise<'result> =
+  "ensureQueryData"

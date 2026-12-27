@@ -38,3 +38,14 @@ type listResult<'a> = {cursor: option<string>, records: array<listedRecord<'a>>}
 
 type serviceAuthParams = {aud: string, lxm: string, exp?: float}
 type serviceAuthResult = {token: string}
+
+// A caller supplies its platform's AbortSignal representation.
+type signalOptions<'signal> = {signal: 'signal}
+
+@send
+external callWithSignal: (
+  t,
+  method<'params, 'response>,
+  'params,
+  signalOptions<'signal>,
+) => promise<'response> = "call"
