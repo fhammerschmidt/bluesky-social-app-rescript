@@ -10,33 +10,14 @@ let valueForChoice = choice =>
 
 let choiceForValue = value => value === "custom" ? Custom : Bluesky
 
-type formHandle = {getFormState: unit => Null.t<string>}
+type formHandle = ServerAddress.formHandle
 type props = {control: BadgeUi.dialogControl, onSelect: string => unit}
 
-@module("#/state/persisted")
-external readHistory: [#pdsAddressHistory] => option<array<string>> = "get"
-
-@module("#/state/persisted")
-external writeHistory: ([#pdsAddressHistory], array<string>) => promise<unit> = "write"
-
-let resolveAddress = (choice, address) => {
-  let address = switch choice {
-  | Bluesky => UrlHelpers.bskyService
-  | Custom => address->String.trim->String.toLowerCase
+let resolveAddress = (choice, address) =>
+  switch choice {
+  | Bluesky => Null.make(ServerAddress.ensureScheme(UrlHelpers.bskyService))
+  | Custom => ServerAddress.normalize(address)
   }
-  if address === "" {
-    Null.null
-  } else {
-    let url = if String.startsWith(address, "http://") || String.startsWith(address, "https://") {
-      address
-    } else if address === "localhost" || String.startsWith(address, "localhost:") {
-      `http://${address}`
-    } else {
-      `https://${address}`
-    }
-    Null.make(url)
-  }
-}
 
 module DialogInner = {
   type props = {
@@ -54,20 +35,15 @@ module DialogInner = {
     let accounts = BadgeUi.useSession()->BadgeUi.accounts
     let {gtMobile} = RescriptUi.useBreakpoints()
     let (customAddress, setCustomAddress) = ReactState.useStringState(initialCustomAddress)
-    let (pdsAddressHistory, setPdsAddressHistory) = ReactState.useStringArrayState(
-      readHistory(#pdsAddressHistory)->Option.getOr([]),
-    )
+    let (pdsAddressHistory, setPdsAddressHistory) = ServerAddress.useHistory()
     ReactState.useImperativeHandleRef3(
       Some(formRef),
       () => {
         getFormState: () => {
           let url = resolveAddress(fixedOption, customAddress)
           switch (fixedOption, url->Null.toOption) {
-          | (Custom, Some(address)) if !(pdsAddressHistory->Array.includes(address)) =>
-            let newHistory =
-              [address]->Array.concat(pdsAddressHistory->Array.slice(~start=0, ~end=4))
-            setPdsAddressHistory(newHistory)
-            writeHistory(#pdsAddressHistory, newHistory)->ignore
+          | (Custom, Some(address)) =>
+            ServerAddress.remember(address, pdsAddressHistory, setPdsAddressHistory)
           | _ => ()
           }
           url
@@ -223,7 +199,7 @@ let make = ({control, onSelect}: props) => {
     formRef.current
     ->Nullable.toOption
     ->Option.forEach(handle =>
-      handle.getFormState()
+      handle.ServerAddress.getFormState()
       ->Null.toOption
       ->Option.forEach(
         result => {
