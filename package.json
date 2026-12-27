@@ -50,7 +50,7 @@
   "scripts": {
     "prepare": "is-ci || husky",
     "postinstall": "pnpm lexicons:generate && pnpm intl:compile-if-needed && pnpm res:build",
-    "prebuild": "EXPO_NO_GIT_STATUS=1 expo prebuild --clean",
+    "prebuild": "pnpm res:build && EXPO_NO_GIT_STATUS=1 expo prebuild --clean",
     "patch:react-native": "rm -rf node_modules/.patch-react-native && pnpm patch react-native@0.88.1 --ignore-existing --edit-dir node_modules/.patch-react-native && git apply --directory=node_modules/.patch-react-native patches/react-native/*.patch && pnpm patch-commit node_modules/.patch-react-native && pnpm update react-native --depth 0",
     "android": "pnpm res:build && expo run:android --variant debugOptimized",
     "android:prod": "pnpm res:build && expo run:android --variant release",
@@ -84,8 +84,8 @@
     "typecheck:android": "tsc --project ./tsconfig.check.android.json",
     "typecheck:web": "tsc --project ./tsconfig.check.web.json",
     "e2e:mock-server": "cd dev-env && pnpm start",
-    "e2e:build": "EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo prebuild --platform ios && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo run:ios",
-    "e2e:build-android": "EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo prebuild --platform android && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo run:android",
+    "e2e:build": "pnpm res:build && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo prebuild --platform ios && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo run:ios",
+    "e2e:build-android": "pnpm res:build && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo prebuild --platform android && EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo run:android",
     "e2e:start": "EXPO_PUBLIC_ENV=e2e NODE_ENV=development RN_SRC_EXT=e2e.ts,e2e.tsx expo start -c",
     "e2e:run": "maestro test",
     "perf:test": "NODE_ENV=test maestro test",
@@ -113,11 +113,12 @@
     "icons:check": "node ./scripts/icons/generate.mts --check",
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
     "prettier": "prettier --check .",
-    "res:build": "rescript build",
+    "res:build": "rescript build && node scripts/prepare-widget-registry.cjs",
     "res:smoke": "pnpm res:build && node scripts/check-rescript-modules.mjs",
     "res:watch": "rescript watch",
     "res:build:bindings": "pnpm --filter rescript-atproto res:build && pnpm --filter bindings res:build",
-    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && rescript format"
+    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && rescript format",
+    "res:prepare-widgets": "node scripts/prepare-widget-registry.cjs"
   },
   "dependencies": {
     "@atproto/common-web": "0.5.10",

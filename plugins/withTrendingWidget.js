@@ -1,6 +1,9 @@
 const {withDangerousMod, withXcodeProject} = require('expo/config-plugins')
 const fs = require('fs')
 const path = require('path')
+const {
+  prepareWidgetRegistry,
+} = require('../scripts/prepare-widget-registry.cjs')
 
 const SOURCE_DIRECTORY = 'modules/TrendingTopicsWidget'
 const ANDROID_WIDGET_INFO_FILE = 'trending_topics_widget_info.xml'
@@ -30,6 +33,7 @@ function withAndroidPreview(config) {
   return withDangerousMod(config, [
     'android',
     config => {
+      prepareWidgetRegistry(config.modRequest.projectRoot, 'android', true)
       const resDirectory = path.join(
         config.modRequest.platformProjectRoot,
         'app/src/main/res',
@@ -75,6 +79,7 @@ function withAndroidPreview(config) {
  */
 function withIosAssetCatalog(config) {
   return withXcodeProject(config, config => {
+    prepareWidgetRegistry(config.modRequest.projectRoot, 'ios', true)
     const project = config.modResults
     fs.cpSync(
       path.join(
