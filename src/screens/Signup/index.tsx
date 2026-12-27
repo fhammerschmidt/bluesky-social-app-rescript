@@ -21,7 +21,7 @@ import {
 } from '#/screens/Signup/state'
 import {StepCaptcha} from '#/screens/Signup/StepCaptcha'
 import {StepHandle} from '#/screens/Signup/StepHandle'
-import {StepInfo} from '#/screens/Signup/StepInfo'
+import {StepInfo} from '#/screens/Signup/StepInfo/signupStepInfo'
 import {atoms as a, native, useBreakpoints, useTheme} from '#/alf'
 import {AppLanguageDropdown} from '#/components/AppLanguageDropdown'
 import {Divider} from '#/components/Divider'

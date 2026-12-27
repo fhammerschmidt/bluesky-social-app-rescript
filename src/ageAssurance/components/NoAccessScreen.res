@@ -114,7 +114,7 @@ let make = () => {
   let birthdateUpdateAllowed = AgeAssuranceScreenUi.useIsBirthdateUpdateAllowed()
   let {logoutCurrentAccount} = AgeAssuranceScreenUi.useSessionApi()
   let geolocation = AgeAssuranceUtil.useGeolocation()
-  let {setDeviceGeolocation} = AgeAssuranceUi.useDeviceGeolocationApi()
+  let {setDeviceGeolocation} = GeolocationProvider.useDeviceGeolocationApi()
   let locationControl = BadgeUi.useDialogControl()
   let computeAccess = UseComputeAgeAssuranceRegionAccess.useComputeAgeAssuranceRegionAccess()
   let {state: {status}, flags, access: accessValues} = AgeAssuranceUi.useAgeAssurance()
@@ -275,7 +275,7 @@ let make = () => {
                                 )}
                               </RescriptUi.SimpleStaticLinkSlot>
                             }
-                            <AgeAssuranceUi.DeviceLocationRequestDialog
+                            <DeviceLocationRequestDialog
                               control=locationControl
                               onLocationAcquired={({
                                 geolocation,
@@ -285,7 +285,7 @@ let make = () => {
                               }) =>
                                 if computeAccess(geolocation) === accessValues.full {
                                   closeDialog(() => {
-                                    setDeviceGeolocation(geolocation)
+                                    setDeviceGeolocation(Some(geolocation))
                                     RescriptUi.Toast.showText(
                                       translate(Lingui.msgTag`Thanks! You're all set.`),
                                       {kind: #success},

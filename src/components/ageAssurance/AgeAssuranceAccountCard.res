@@ -6,7 +6,7 @@ module RegionNotice = {
     let {translate, i18n} = Lingui.useLingui()
     let {access: accessValues} = AgeAssuranceUi.useAgeAssurance()
     let geolocation = AgeAssuranceUtil.useGeolocation()
-    let {setDeviceGeolocation} = AgeAssuranceUi.useDeviceGeolocationApi()
+    let {setDeviceGeolocation} = GeolocationProvider.useDeviceGeolocationApi()
     let computeAccess = UseComputeAgeAssuranceRegionAccess.useComputeAgeAssuranceRegionAccess()
     let locationControl = BadgeUi.useDialogControl()
     let region = AgeAssuranceUtil.createGeolocationString(geolocation, Lingui.locale(i18n))
@@ -17,13 +17,13 @@ module RegionNotice = {
       AppEnv.isNative
     <>
       {AppEnv.isNative
-        ? <AgeAssuranceUi.DeviceLocationRequestDialog
+        ? <DeviceLocationRequestDialog
             control=locationControl
             onLocationAcquired={({geolocation, disableDialogAction, setDialogError, closeDialog}) =>
               if computeAccess(geolocation) === accessValues.full {
                 closeDialog(() => {
                   // Persist the new location after the dialog closes.
-                  setDeviceGeolocation(geolocation)
+                  setDeviceGeolocation(Some(geolocation))
                   RescriptUi.Toast.showText(
                     translate(Lingui.msgTag`Thanks! You're all set.`),
                     {kind: #success},
