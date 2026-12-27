@@ -108,7 +108,7 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
       // value back from the SDK, rather than a raw preference-array lookup.
       await pdsClient->RescriptAtproto.Client.call(Sdk.updateLiveEventPreferences, action)
       let {liveEventPreferences: prefs} = await pdsClient->RescriptAtproto.Client.callWithoutParams(
-        Sdk.getPreferences,
+        BskyPreferences.getPreferences,
       )
       switch Sdk.kind(action) {
       | "hideFeed" | "unhideFeed" =>

@@ -12,7 +12,9 @@ jest.mock('jwt-decode', () => ({
 }))
 
 jest.mock('../../birthdate')
-jest.mock('../../../ageAssurance/data')
+jest.mock('../../../ageAssurance/data', () => ({
+  prefetchAgeAssuranceServerData: jest.fn(),
+}))
 jest.mock('../../../ageAssurance/ageAssuranceState', () => ({
   unsafeGetAndComputeAgeAssurance: () => ({state: {}}),
 }))

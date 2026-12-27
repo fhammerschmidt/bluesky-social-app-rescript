@@ -14,3 +14,6 @@ type callback<'input> = 'input => unknown
 external effectWithOptions: ('input => unit, float, options) => callback<'input> = "default"
 
 @send external flushEffect: callback<'input> => unknown = "flush"
+
+@module("lodash.debounce")
+external noArgs: (unit => promise<'result>, int) => unit => option<promise<'result>> = "default"

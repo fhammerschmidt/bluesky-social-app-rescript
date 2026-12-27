@@ -18,3 +18,15 @@ external nuxSchema: ZodSchema.t = "nuxSchema"
 
 @module("@bsky/sdk")
 external upsertNux: RescriptAtproto.Client.method<dict<unknown>, unknown> = "upsertNux"
+
+type declaredAge = {isOverAge18: bool, isOverAge16: bool, isOverAge13: bool}
+type liveEventPreferences = {hideAllFeeds: bool, hiddenFeedIds: array<string>}
+
+type preferences = {
+  birthDate: Nullable.t<Date.t>,
+  declaredAge: Nullable.t<declaredAge>,
+  liveEventPreferences: liveEventPreferences,
+}
+
+@module("@bsky/sdk")
+external getPreferences: RescriptAtproto.Client.method<unit, preferences> = "getPreferences"
