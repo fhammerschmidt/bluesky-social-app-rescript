@@ -14,16 +14,16 @@ import {
   useInfiniteQuery,
 } from '@tanstack/react-query'
 
-import {AuthorFeedAPI} from '#/lib/api/feed/author'
-import {CustomFeedAPI} from '#/lib/api/feed/custom'
-import {DemoFeedAPI} from '#/lib/api/feed/demo'
+import {AuthorFeedAPI} from '#/lib/api/feed/AuthorFeedApi'
+import {CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
+import {DemoFeedAPI} from '#/lib/api/feed/DemoFeedApi'
 import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
-import {FollowingFeedAPI} from '#/lib/api/feed/following'
+import {FollowingFeedAPI} from '#/lib/api/feed/FollowingFeedApi'
 import {HomeFeedAPI} from '#/lib/api/feed/home'
-import {LikesFeedAPI} from '#/lib/api/feed/likes'
-import {ListFeedAPI} from '#/lib/api/feed/list'
+import {LikesFeedAPI} from '#/lib/api/feed/LikesFeedApi'
+import {ListFeedAPI} from '#/lib/api/feed/ListFeedApi'
 import {MergeFeedAPI} from '#/lib/api/feed/merge'
-import {PostListFeedAPI} from '#/lib/api/feed/posts'
+import {PostListFeedAPI} from '#/lib/api/feed/PostListFeedApi'
 import {type FeedAPI, type ReasonFeedSource} from '#/lib/api/feed/types'
 import {
   createFeedViewPostsSlices,
@@ -449,7 +449,7 @@ function createApi({
       if (enableFollowingToDiscoverFallback) {
         return new HomeFeedAPI({client, userInterests})
       } else {
-        return new FollowingFeedAPI({client})
+        return FollowingFeedAPI({client})
       }
     }
   } else if (feedDesc.startsWith('author')) {
@@ -458,37 +458,37 @@ function createApi({
      * The descriptor is split out of an internally-built string, so neither the
      * actor identifier nor the filter token is narrowed by the compiler here.
      */
-    return new AuthorFeedAPI({
+    return AuthorFeedAPI({
       client,
       feedParams: {actor: actor as AtIdentifierString, filter},
     })
   } else if (feedDesc.startsWith('likes')) {
     const [__, actor] = feedDesc.split('|')
-    return new LikesFeedAPI({
+    return LikesFeedAPI({
       client,
       feedParams: {actor: actor as AtIdentifierString},
     })
   } else if (feedDesc.startsWith('feedgen')) {
     const [__, feed] = feedDesc.split('|')
-    return new CustomFeedAPI({
+    return CustomFeedAPI({
       client,
       feedParams: {feed: feed as AtUriString},
       userInterests,
     })
   } else if (feedDesc.startsWith('list')) {
     const [__, list] = feedDesc.split('|')
-    return new ListFeedAPI({client, feedParams: {list: list as AtUriString}})
+    return ListFeedAPI({client, feedParams: {list: list as AtUriString}})
   } else if (feedDesc.startsWith('posts')) {
     const [__, uriList] = feedDesc.split('|')
-    return new PostListFeedAPI({
+    return PostListFeedAPI({
       client,
       feedParams: {uris: uriList.split(',').filter(Boolean) as AtUriString[]},
     })
   } else if (feedDesc === 'demo') {
-    return new DemoFeedAPI({client})
+    return DemoFeedAPI({client})
   } else {
     // shouldnt happen
-    return new FollowingFeedAPI({client})
+    return FollowingFeedAPI({client})
   }
 }
 

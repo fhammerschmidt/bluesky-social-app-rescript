@@ -1,7 +1,7 @@
 import {type Client} from '@atproto/lex'
 import {type AtUriString} from '@atproto/syntax'
 
-import {PostListFeedAPI} from './posts'
+import {PostListFeedAPI} from './PostListFeedApi'
 
 function setup(count: number) {
   const uris = Array.from(
@@ -11,7 +11,7 @@ function setup(count: number) {
   const call = jest.fn((_method: unknown, {uris}: {uris: string[]}) =>
     Promise.resolve({posts: uris.map(uri => ({uri}))}),
   )
-  const api = new PostListFeedAPI({
+  const api = PostListFeedAPI({
     client: {call} as unknown as Client,
     feedParams: {uris},
   })

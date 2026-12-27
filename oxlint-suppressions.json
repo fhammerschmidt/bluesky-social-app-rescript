@@ -259,16 +259,6 @@
       "count": 1
     }
   },
-  "src/lib/api/feed/demo.ts": {
-    "typescript/require-await": {
-      "count": 2
-    }
-  },
-  "src/lib/api/feed/posts.ts": {
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/lib/async/retry.ts": {
     "typescript/no-explicit-any": {
       "count": 2

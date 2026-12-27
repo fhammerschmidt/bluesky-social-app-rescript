@@ -10,7 +10,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import {CustomFeedAPI} from '#/lib/api/feed/custom'
+import {CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
 import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {
   createFeedViewPostsSlices,
@@ -154,7 +154,7 @@ export function useFeedPreviews(
         staleTime: STALE.MINUTES.THREE,
         gcTime: STALE.MINUTES.THREE,
         queryFn: async () => {
-          const api = new CustomFeedAPI({
+          const api = CustomFeedAPI({
             client,
             feedParams: {feed: feed.uri},
             userInterests,

@@ -2,8 +2,8 @@ import {Platform} from 'react-native'
 import {type Client} from '@atproto/lex'
 
 import {DISCOVER_FEED_URI} from '#/lib/constants'
-import {CustomFeedAPI as FollowingV2CustomFeedAPI} from '#/features/followingV2/home/api/custom'
-import {CustomFeedAPI as LegacyCustomFeedAPI} from './custom'
+import {FollowingV2CustomFeedAPI} from './CustomFeedApi'
+import {CustomFeedAPI as LegacyCustomFeedAPI} from './CustomFeedApi'
 
 jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
@@ -46,7 +46,7 @@ describe.each([
     'gates platform and geolocation headers for authenticated fetches and peeks: %s',
     async feed => {
       const call = jest.fn().mockResolvedValue({feed: []})
-      const api = new CustomFeedAPI({
+      const api = CustomFeedAPI({
         client: {did: 'did:plc:test', call} as unknown as Client,
         feedParams: {feed},
         userInterests: 'music',
@@ -87,7 +87,7 @@ describe.each([
       did: 'did:plc:test',
       call,
     } as unknown as Client
-    const api = new CustomFeedAPI({
+    const api = CustomFeedAPI({
       client,
       feedParams: {
         feed: 'at://did:example:feed/app.bsky.feed.generator/test',
@@ -110,7 +110,7 @@ describe.each([
       fetchMock
         .mockResolvedValueOnce(Response.json({feed: []}))
         .mockResolvedValueOnce(Response.json({feed: [], cursor: 'next'}))
-      const api = new CustomFeedAPI({
+      const api = CustomFeedAPI({
         client: {did: undefined} as unknown as Client,
         feedParams: {feed},
       })
