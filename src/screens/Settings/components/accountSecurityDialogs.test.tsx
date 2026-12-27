@@ -151,8 +151,8 @@ jest.mock('#/components/dialogs/EmailDialog/components/TokenField', () => ({
         {...p, testID: p.testID ?? 'resetCode'},
       ),
 }))
-jest.mock('#/components/forms/PasswordField', () => ({
-  PasswordField: (p: {
+jest.mock('#/components/forms/PasswordField', () => {
+  const PasswordField = (p: {
     label: string
     value: string
     onChangeText: (v: string) => void
@@ -168,8 +168,9 @@ jest.mock('#/components/forms/PasswordField', () => ({
           value: p.value,
           onChangeText: p.onChangeText,
         },
-      ),
-}))
+      )
+  return {PasswordField, make: PasswordField}
+})
 const locales = [
   setupI18n({locale: 'en', messages: {en: {}}}),
   setupI18n({locale: 'de', messages: {de}}),

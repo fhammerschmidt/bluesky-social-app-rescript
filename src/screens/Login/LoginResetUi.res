@@ -40,25 +40,6 @@ module EmailInput = {
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
 
-module NewPasswordInput = {
-  type props = {
-    testID: string,
-    label: string,
-    returnKeyType: [#done],
-    autoComplete: [#"new-password"],
-    passwordRules: string,
-    clearButtonMode: [#"while-editing"],
-    value: string,
-    onChangeText: string => unit,
-    onSubmitEditing: unit => unit,
-    editable: bool,
-    accessibilityHint: string,
-  }
-
-  @module("#/components/forms/PasswordField")
-  external make: React.component<props> = "PasswordField"
-}
-
 @module("#/logger") @scope("logger")
 external warn: (string, {"error": JsPromise.reason}) => unit = "warn"
 

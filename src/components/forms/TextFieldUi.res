@@ -8,8 +8,6 @@ module Icon = {
   let make = TextField.\"Icon"
 }
 
-let rawInput = TextField.\"Input"
-
 module DialogInput = {
   type props = {
     testID: string,

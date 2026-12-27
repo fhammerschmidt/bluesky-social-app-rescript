@@ -97,14 +97,13 @@ jest.mock('#/components/dialogs/EmailDialog/components/TokenField', () => {
 })
 jest.mock('#/components/forms/PasswordField', () => {
   const {TextInput} = require('react-native') as typeof import('react-native')
-  return {
-    PasswordField: ({
-      label,
-      ...rest
-    }: React.ComponentProps<typeof TextInput> & {label: string}) => (
-      <TextInput {...rest} testID="newPassword" aria-label={label} />
-    ),
-  }
+  const passwordField = ({
+    label,
+    ...rest
+  }: React.ComponentProps<typeof TextInput> & {label: string}) => (
+    <TextInput {...rest} testID="newPassword" aria-label={label} />
+  )
+  return {PasswordField: passwordField, make: passwordField}
 })
 
 const control = {open: jest.fn(), close: jest.fn()}

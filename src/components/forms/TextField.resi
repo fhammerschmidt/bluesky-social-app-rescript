@@ -36,5 +36,16 @@ type sharedInputStyles = {
 }
 
 let useSharedInputStyles: unit => sharedInputStyles
-let createInput: React.component<dict<unknown>> => React.component<dict<unknown>>
-let \"Input": React.component<dict<unknown>>
+
+type baseInputProps = {
+  ...NativeTextInput.Field.options,
+  label: string,
+  placeholder?: Null.t<string>,
+  isInvalid?: bool,
+  inputRef?: ReactRef.t<NativeTextInput.target>,
+}
+
+type inputProps = {...baseInputProps, secureTextEntry?: bool, children?: React.element}
+
+let createInput: React.component<NativeTextInput.Field.props> => React.component<inputProps>
+let \"Input": React.component<inputProps>

@@ -131,22 +131,22 @@ let useSharedInputStyles = () => {
   }, [theme])
 }
 
-// TextField is a foreign React Native prop-forwarding boundary: callers may
-// supply any native input prop or a custom input component. Split known fields
-// once, retain all other enumerable string and symbol props unchanged.
-type inputFields = {
+// ReScript exposes the shared form-field props. The TS/native and custom
+// component boundary also forwards any extra own enumerable properties.
+type baseInputProps = {
+  ...NativeTextInput.Field.options,
   label: string,
-  placeholder: Nullable.t<string>,
-  value: option<string>,
-  onChangeText: option<string => unit>,
-  onFocus: option<NativeEvents.focusEvent => unit>,
-  onBlur: option<NativeEvents.focusEvent => unit>,
-  isInvalid: option<bool>,
-  inputRef: Nullable.t<ReactRef.t<NativeTextInput.target>>,
-  style: Style.t,
+  placeholder?: Null.t<string>,
+  isInvalid?: bool,
+  inputRef?: ReactRef.t<NativeTextInput.target>,
 }
 
-external fields: dict<unknown> => inputFields = "%identity"
+type inputProps = {...baseInputProps, secureTextEntry?: bool, children?: React.element}
+
+// These internal views are applied only after merging the actual open foreign
+// props with the required typed input fields, preserving native string/symbol rest.
+external forwardedInputProps: dict<unknown> => inputProps = "%identity"
+external forwardedNativeProps: dict<unknown> => NativeTextInput.Field.props = "%identity"
 
 let inputExcluded = [
   "label",
@@ -160,19 +160,20 @@ let inputExcluded = [
   "style",
 ]
 
-let createInput = (component: React.component<dict<unknown>>) => {
-  let rec \"Input" = props => {
+let createInput = (component: React.component<NativeTextInput.Field.props>) => {
+  @react.componentWithProps
+  let rec \"Input" = (props: inputProps) => {
     let {
       label,
-      placeholder,
-      value,
-      onChangeText,
-      onFocus,
-      onBlur,
-      isInvalid,
-      inputRef,
-      style: inputStyle,
-    } = fields(props)
+      ?placeholder,
+      ?value,
+      ?onChangeText,
+      ?onFocus,
+      ?onBlur,
+      ?isInvalid,
+      ?inputRef,
+      style: ?inputStyle,
+    } = props
     let rest = FormControlProps.omit(props, inputExcluded)
     let theme = RescriptUi.useTheme()
     let {fonts} = RescriptUi.useAlf()
@@ -192,12 +193,17 @@ let createInput = (component: React.component<dict<unknown>>) => {
         dict{},
       )
       <RootComponent isInvalid=?isInvalid>
-        {React.jsx(React.component(\"Input"), forwarded)}
+        {React.jsx(React.component(\"Input"), forwardedInputProps(forwarded))}
       </RootComponent>
     | Some(contextRef) =>
       let refs =
         [ReactRef.Object(contextRef)]
-        ->Array.concat(inputRef->Nullable.toOption->Option.map(ref => [ref])->Option.getOr([]))
+        ->Array.concat(
+          switch inputRef {
+          | Some(ReactRef.Null | Undefined) | None => []
+          | Some(ref) => [ref]
+          },
+        )
         ->ReactRefInterop.mergeRefs
       let multiline = rest->Dict.get("multiline")->Option.map(JsValue.isTruthy)->Option.getOr(false)
       let layout = style(
@@ -231,7 +237,7 @@ let createInput = (component: React.component<dict<unknown>>) => {
           RescriptUi.pxXs,
           layout,
           webMargins,
-          inputStyle,
+          inputStyle->Option.getOr(Style.Undefined),
         ]),
       )
       if AppEnv.isWeb {
@@ -249,9 +255,12 @@ let createInput = (component: React.component<dict<unknown>>) => {
       | _ => ()
       }
       let placeholder = switch placeholder {
-      | Nullable.Null => AppEnv.isAndroid ? Some(" ") : None
-      | Undefined => Some(label)
-      | Value(text) => Some(text === "" ? label : text)
+      | None => Some(label)
+      | Some(placeholder) =>
+        switch Null.toOption(placeholder) {
+        | None => AppEnv.isAndroid ? Some(" ") : None
+        | Some(text) => Some(text === "" ? label : text)
+        }
       }
       let focus = event => {
         ctx.onFocus()
@@ -284,7 +293,7 @@ let createInput = (component: React.component<dict<unknown>>) => {
       )
       let invalid = ctx.isInvalid || isInvalid->Option.getOr(false)
       <>
-        {React.jsx(component, forwarded)}
+        {React.jsx(component, forwardedNativeProps(forwarded))}
         <NativeView
           style={Style.Array([
             RescriptUi.z10,
@@ -310,7 +319,7 @@ let createInput = (component: React.component<dict<unknown>>) => {
   React.component(\"Input")
 }
 
-let \"Input" = createInput(NativeTextInput.raw)
+let \"Input" = createInput(NativeTextInput.Field.make)
 
 module LabelComponent = {
   type props = labelProps

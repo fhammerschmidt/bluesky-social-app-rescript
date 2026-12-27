@@ -26,25 +26,6 @@ module TextInput = {
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
 
-module PasswordField = {
-  type props = {
-    isInvalid: bool,
-    testID: string,
-    inputRef: NativeTextInput.inputRef,
-    onChangeText: string => unit,
-    label: string,
-    value: string,
-    autoComplete: [#"new-password"],
-    returnKeyType: [#next],
-    submitBehavior: option<[#blurAndSubmit]>,
-    onSubmitEditing: option<unit => unit>,
-    passwordRules: string,
-  }
-
-  @module("#/components/forms/PasswordField")
-  external make: React.component<props> = "PasswordField"
-}
-
 module Loader = {
   type props = {size: [#xl]}
   @module("#/components/Loader") external make: React.component<props> = "Loader"
