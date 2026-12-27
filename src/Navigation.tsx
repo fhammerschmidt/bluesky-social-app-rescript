@@ -60,7 +60,6 @@ import {bskyTitle} from '#/lib/strings/headings'
 import {emitSoftReset} from '#/state/events'
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useSession} from '#/state/session'
-import {useOnboardingState} from '#/state/shell'
 import {
   useLoggedOutView,
   useLoggedOutViewControls,
@@ -69,7 +68,8 @@ import {
   shouldRequestEmailConfirmation,
   snoozeEmailConfirmationPrompt,
 } from '#/state/shell/reminders'
-import {useShellLayout} from '#/state/shell/shell-layout'
+import {useShellLayout} from '#/state/shell/shellLayout'
+import {useOnboardingState} from '#/state/ShellState'
 import {useCloseAllActiveElements} from '#/state/util'
 import {CommunityGuidelinesScreen} from '#/view/screens/CommunityGuidelines'
 import {CopyrightPolicyScreen} from '#/view/screens/CopyrightPolicy'

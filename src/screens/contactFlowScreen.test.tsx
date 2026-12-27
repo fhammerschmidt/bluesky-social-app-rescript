@@ -35,7 +35,7 @@ jest.mock('@react-navigation/native', () => ({
   usePreventRemove: (value: boolean, callback: () => void) =>
     mockPrevent(value, callback),
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useEnableMinimalShellMode: () => mockMinimal(),
 }))
 jest.mock('#/components/contacts/FindContactsFlow', () => {

@@ -54,7 +54,7 @@ jest.mock('#/components/Typography', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockCurrentAccount}),
 }))
-jest.mock('#/state/shell', () => ({useTickEveryMinute: () => mockTick}))
+jest.mock('#/state/ShellState', () => ({useTickEveryMinute: () => mockTick}))
 jest.mock('@react-navigation/native', () => ({useRoute: () => mockRoute}))
 jest.mock('#/components/ProfileHoverCard', () => ({
   ProfileHoverCard: ({

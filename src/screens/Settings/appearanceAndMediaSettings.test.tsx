@@ -139,7 +139,7 @@ jest.mock('#/env', () => ({
     return !mockNative
   },
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useThemePrefs: () => mockUseContext(mockThemePrefsContext),
   useSetThemePrefs: () => ({
     setColorMode: mockSetMode,

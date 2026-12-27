@@ -609,11 +609,6 @@
       "count": 1
     }
   },
-  "src/state/shell/onboarding.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 5
-    }
-  },
   "src/state/shell/progress-guide.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

@@ -5,7 +5,7 @@ import {E2E_APPVIEW_DID} from '../../../../dev-env/constants'
 import {BLUESKY_PROXY_HEADER} from '#/lib/constants'
 import {useSessionApi} from '#/state/session'
 import {useLoggedOutViewControls} from '#/state/shell/loggedOutState'
-import {useOnboardingDispatch} from '#/state/shell/onboarding'
+import {useOnboardingDispatch} from '#/state/shell/shellOnboarding'
 import {navigate, resetToTab} from '#/Navigation'
 
 LogBox.ignoreAllLogs()

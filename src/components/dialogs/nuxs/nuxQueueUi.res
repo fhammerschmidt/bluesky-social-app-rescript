@@ -17,7 +17,7 @@ external useProfileQuery: profileOptions => profileResult = "useProfileQuery"
 
 @module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
 type onboarding = {isActive: bool}
-@module("#/state/shell") external useOnboardingState: unit => onboarding = "useOnboardingState"
+@module("#/state/ShellState") external useOnboardingState: unit => onboarding = "useOnboardingState"
 @get external features: PostUi.analytics => NuxDialogUi.featureGates = "features"
 
 @module("#/geolocation/geolocationProvider")

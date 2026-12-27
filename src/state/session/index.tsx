@@ -51,7 +51,7 @@ import {
   type SessionApiContext,
   type SessionStateContext,
 } from '#/state/session/types'
-import {useOnboardingDispatch} from '#/state/shell/onboarding'
+import {useOnboardingDispatch} from '#/state/shell/shellOnboarding'
 import {
   clearAgeAssuranceServerDataForAll,
   clearAgeAssuranceServerDataForDid,

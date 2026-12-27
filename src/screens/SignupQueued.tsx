@@ -7,7 +7,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {logger} from '#/logger'
 import {isSignupQueued, usePdsClient, useSessionApi} from '#/state/session'
-import {useOnboardingDispatch} from '#/state/shell'
+import {useOnboardingDispatch} from '#/state/ShellState'
 import {Logo} from '#/view/icons/Logo'
 import {atoms as a, native, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'

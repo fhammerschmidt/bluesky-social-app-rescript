@@ -12,7 +12,7 @@ type breakpoints = {gtPhone: bool, gtMobile: bool}
 @module("#/alf") @return(nullable) external webNumber: float => option<float> = "web"
 @tag("type") type shellAction = | @as("skip") Skip({}) | @as("finish") Finish({})
 
-@module("#/state/shell")
+@module("#/state/ShellState")
 external useOnboardingDispatch: unit => shellAction => unit = "useOnboardingDispatch"
 
 @module("#/alf") @scope("atoms") external fixed: Style.t = "fixed"

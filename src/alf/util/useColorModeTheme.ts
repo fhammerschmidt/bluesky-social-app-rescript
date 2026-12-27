@@ -2,7 +2,7 @@ import {useLayoutEffect} from 'react'
 import {type ColorSchemeName, useColorScheme} from 'react-native'
 import {type ThemeName} from '@bsky.app/alf'
 
-import {useThemePrefs} from '#/state/shell'
+import {useThemePrefs} from '#/state/ShellState'
 import {dark, dim, light} from '#/alf/themes'
 import {IS_WEB} from '#/env'
 

@@ -79,7 +79,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/shell', () => ({useTickEveryMinute: () => mockTick}))
+jest.mock('#/state/ShellState', () => ({useTickEveryMinute: () => mockTick}))
 jest.mock('#/features/liveNow', () => {
   const utils =
     jest.requireActual<typeof import('../liveNowUtils')>('../liveNowUtils')

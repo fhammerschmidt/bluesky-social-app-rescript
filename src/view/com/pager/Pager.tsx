@@ -27,7 +27,7 @@ import {updateActiveVideoViewAsync} from '@bsky.app/video'
 import {useFocusEffect} from '@react-navigation/native'
 
 import {usePagerFade} from '#/lib/hooks/usePagerFade'
-import {useSetDrawerSwipeDisabled} from '#/state/shell'
+import {useSetDrawerSwipeDisabled} from '#/state/ShellState'
 import {atoms as a, native} from '#/alf'
 
 export type PageSelectedEvent = PagerViewOnPageSelectedEvent

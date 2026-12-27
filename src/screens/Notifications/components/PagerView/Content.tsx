@@ -26,7 +26,7 @@ import {scheduleOnRN} from 'react-native-worklets'
 import {useFocusEffect} from '@react-navigation/native'
 
 import {usePagerFade} from '#/lib/hooks/usePagerFade'
-import {useSetDrawerSwipeDisabled} from '#/state/shell'
+import {useSetDrawerSwipeDisabled} from '#/state/ShellState'
 import {atoms as a} from '#/alf'
 import {usePagerContext} from './context'
 

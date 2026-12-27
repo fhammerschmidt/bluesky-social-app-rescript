@@ -127,7 +127,7 @@ jest.mock('#/state/shell/loggedOutState', () => ({
 jest.mock('#/state/util', () => ({
   useCloseAllActiveElements: () => () => mockEvents.push('closeAll'),
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useOnboardingDispatch: () => (action: unknown) =>
     mockEvents.push(['onboarding', action]),
 }))

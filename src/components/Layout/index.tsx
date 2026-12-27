@@ -12,8 +12,8 @@ import Animated, {
 } from 'react-native-reanimated'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
-import {useEnableMinimalShellModeForScreen} from '#/state/shell'
-import {useShellLayout} from '#/state/shell/shell-layout'
+import {useShellLayout} from '#/state/shell/shellLayout'
+import {useEnableMinimalShellModeForScreen} from '#/state/ShellState'
 import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/context'
 import {
   atoms as a,

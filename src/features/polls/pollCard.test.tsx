@@ -65,7 +65,7 @@ jest.mock('#/alf', () => ({
   ),
   useTheme: () => mockTheme,
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useTickEveryMinute: (enabled: boolean) => mockTick(enabled),
 }))
 jest.mock('#/components/forms/Toggle', () => {

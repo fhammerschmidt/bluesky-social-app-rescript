@@ -111,7 +111,7 @@ jest.mock('#/state/queries/profile', () => ({
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: true}),
 }))
-jest.mock('#/state/shell', () => ({
+jest.mock('#/state/ShellState', () => ({
   useTickEveryMinute: () => Date.parse('2026-01-01T00:01:00Z'),
 }))
 jest.mock('#/components/Typography', () => ({

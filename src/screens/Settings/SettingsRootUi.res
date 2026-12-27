@@ -53,7 +53,7 @@ external writeReminders: ([#reminders], dict<unknown>) => promise<unknown> = "wr
 
 type startAction = {@as("type") kind: [#start]}
 
-@module("#/state/shell")
+@module("#/state/ShellState")
 external useOnboardingDispatch: unit => startAction => unit = "useOnboardingDispatch"
 
 let useDeleteActorDeclaration = ActorDeclaration.useDeleteActorDeclaration
