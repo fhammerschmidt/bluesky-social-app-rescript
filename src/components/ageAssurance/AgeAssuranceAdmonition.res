@@ -116,7 +116,7 @@ module Inner = {
 
 @react.componentWithProps
 let make = ({children, ?style}: props) => {
-  let control = AgeAssuranceUi.useDialogControl()
+  let control = AgeAssuranceInitDialog.useDialogControl()
   let aa = AgeAssuranceUi.useAgeAssurance()
   if aa.state.access == aa.access.full {
     React.null

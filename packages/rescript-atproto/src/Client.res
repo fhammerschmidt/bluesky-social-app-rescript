@@ -35,3 +35,6 @@ type listResult<'a> = {cursor: option<string>, records: array<listedRecord<'a>>}
 @send external list: (t, recordSchema<'a>, listParams) => promise<listResult<'a>> = "list"
 
 @get external did: t => Nullable.t<string> = "did"
+
+type serviceAuthParams = {aud: string, lxm: string, exp?: float}
+type serviceAuthResult = {token: string}

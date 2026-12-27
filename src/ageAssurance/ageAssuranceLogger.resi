@@ -5,3 +5,5 @@ let logger: t
 @send external debug: (t, string, 'payload) => unknown = "debug"
 
 @send external debugMessage: (t, string) => unknown = "debug"
+
+@send external errorWithDetails: (t, string, {"safeMessage": JsPromise.reason}) => unknown = "error"
