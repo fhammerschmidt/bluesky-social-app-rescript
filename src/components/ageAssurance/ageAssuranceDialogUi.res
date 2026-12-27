@@ -1,7 +1,7 @@
 module Style = NativeStyle
 
 module Outer = {
-  type props = {control: BadgeUi.dialogControl, children: React.element}
+  type props = {control: BadgeUi.dialogControl, onClose?: unit => unit, children: React.element}
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
 

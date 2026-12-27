@@ -190,6 +190,17 @@ module DetailedLayout = {
 type verticalScrollPosition = {y: float, animated: bool}
 @send external scrollToY: (scrollView, verticalScrollPosition) => unit = "scrollTo"
 
+module DialogRole = {
+  type props = {
+    role: [#dialog],
+    @as("aria-role") ariaRole: [#dialog],
+    @as("aria-label") ariaLabel: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
 module Dialog = {
   type props = {
     @as("aria-modal") ariaModal: bool,

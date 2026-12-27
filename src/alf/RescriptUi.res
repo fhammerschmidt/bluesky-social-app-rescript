@@ -625,3 +625,5 @@ module LayoutText = {
 
 @module("#/alf") @scope("atoms") external utilScreenOuter: Style.t = "util_screen_outer"
 @module("#/alf") @scope("atoms") external p2xl: Style.t = "p_2xl"
+
+@module("#/alf") @scope("atoms") external pb3xl: Style.t = "pb_3xl"
