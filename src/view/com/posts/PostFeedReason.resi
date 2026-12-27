@@ -1,4 +1,4 @@
-type reason
+type reason = FeedApiTypes.reason
 
 type props = {
   reason: reason,

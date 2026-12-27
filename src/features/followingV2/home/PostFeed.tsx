@@ -8,19 +8,17 @@ import {
   useState,
 } from 'react'
 import {
-  ActivityIndicator,
   AppState,
   Dimensions,
   LayoutAnimation,
   type ListRenderItemInfo,
   type StyleProp,
-  StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
 import {useSharedValue} from 'react-native-reanimated'
 import {type RichText as RichTextType} from '@bsky/sdk/richtext'
-import {useLingui} from '@lingui/react/macro'
+import {useLingui} from '@lingui/react'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {DISCOVER_FEED_URI} from '#/lib/constants'
@@ -28,7 +26,7 @@ import {useBottomBarOffset} from '#/lib/hooks/useBottomBarOffset'
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {ScrollProvider} from '#/lib/ScrollContext'
-import {cleanError, isNetworkError} from '#/lib/strings/errors'
+import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {usePostAuthorShadowFilter} from '#/state/cache/profileShadow'
 import {listenPostCreated} from '#/state/events'
@@ -38,48 +36,25 @@ import {truncateAndInvalidate} from '#/state/queries/util'
 import {useSession} from '#/state/session'
 import {useProgressGuide} from '#/state/shell/progressGuide'
 import {useSelectedFeed} from '#/state/shell/selectedFeed'
-import {ComposerPrompt} from '#/view/com/feeds/ComposerPrompt'
-import {DiscoverFallbackHeader} from '#/view/com/posts/DiscoverFallbackHeader'
-import {FeedShutdownMsg} from '#/view/com/posts/FeedShutdownMsg'
-import {PostFeedErrorMessage} from '#/view/com/posts/PostFeedErrorMessage'
 import {track} from '#/view/com/posts/postFeedImpressions'
-import {PostFeedItem} from '#/view/com/posts/PostFeedItem'
+import {renderFooter} from '#/view/com/posts/PostFeedRender'
 import {
   getItemsForFeedback as feedbackItems,
   getPostPosition as feedPostPosition,
   isThreadChildAt as threadChildAt,
   isThreadParentAt as threadParentAt,
 } from '#/view/com/posts/postFeedRows'
-import {ShowLessFollowup} from '#/view/com/posts/ShowLessFollowup'
-import {ViewFullThread} from '#/view/com/posts/ViewFullThread'
-import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import {List, type ListRef} from '#/view/com/util/List'
-import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
-import {type VideoFeedSourceContext} from '#/screens/VideoFeed/types'
-import {atoms as a, useBreakpoints, useLayoutBreakpoints, useTheme} from '#/alf'
-import {
-  AgeAssuranceDismissibleFeedBanner,
-  useInternalState as useAgeAssuranceBannerState,
-} from '#/components/ageAssurance/AgeAssuranceDismissibleFeedBanner'
-import {ProgressGuide, SuggestedFollows} from '#/components/FeedInterstitials'
-import {
-  PostFeedVideoGridRow,
-  PostFeedVideoGridRowPlaceholder,
-} from '#/components/feeds/PostFeedVideoGridRow'
-import {RepliesFeedLimited} from '#/components/feeds/RepliesFeedLimited'
-import {FeedTrendingTopicsInterstitial} from '#/components/interstitials/FeedTrendingTopics'
-import {TrendingVideos as TrendingVideosInterstitial} from '#/components/interstitials/TrendingVideos'
-import {PostFeedSkeleton} from '#/components/PostFeedSkeleton'
-import {RichText} from '#/components/RichText'
+import {useBreakpoints, useLayoutBreakpoints, useTheme} from '#/alf'
+import {useInternalState as useAgeAssuranceBannerState} from '#/components/ageAssurance/AgeAssuranceDismissibleFeedBanner'
 import {useAnalytics} from '#/analytics'
-import {IS_IOS, IS_NATIVE, IS_WEB} from '#/env'
+import {IS_IOS, IS_NATIVE} from '#/env'
 import {useFeedFeedbackContext} from '#/features/feedFeedback/FeedFeedback'
 import {isFollowingV2Eligible} from '#/features/followingV2/eligibility'
-import {DiscoverFeedLiveEventFeedsAndTrendingBanner} from '#/features/liveEvents/components/DiscoverFeedLiveEventFeedsAndTrendingBanner'
 import {useLiveNowConfig} from '#/features/liveNow'
 import {type app} from '#/lexicons'
+import {renderFollowingV2} from './FollowingV2FeedRender'
 import {plan as planFollowingV2} from './followingV2PostFeedRows'
-import {GapRow} from './GapRow'
 import {mixSamples} from './mixSamples'
 import {PrependPill} from './PrependPill'
 import {
@@ -294,7 +269,7 @@ let PostFeed = ({
 }): React.ReactNode => {
   const ax = useAnalytics()
   const t = useTheme()
-  const {t: l} = useLingui()
+  const {_: l} = useLingui()
   const queryClient = useQueryClient()
   const {currentAccount, hasSession} = useSession()
   const initialNumToRender = useInitialNumToRender()
@@ -780,143 +755,27 @@ let PostFeed = ({
 
   const renderItem = useCallback(
     ({item: row, index: rowIndex}: ListRenderItemInfo<FeedRow>) => {
-      if (row.type === 'empty') {
-        return isPageFillLimited ? <RepliesFeedLimited /> : renderEmptyState()
-      } else if (row.type === 'error') {
-        return (
-          <PostFeedErrorMessage
-            feedDesc={feed}
-            error={refreshError ?? error ?? undefined}
-            onPressTryAgain={onPressTryAgain}
-            savedFeedConfig={savedFeedConfig}
-          />
-        )
-      } else if (row.type === 'refreshError') {
-        return (
-          <ErrorMessage
-            message={cleanError(row.error)}
-            onPressTryAgain={onPressTryAgain}
-          />
-        )
-      } else if (row.type === 'loadMoreError') {
-        return (
-          <LoadMoreRetryBtn
-            label={l`There was an issue fetching posts. Tap here to try again.`}
-            onPress={onPressRetryLoadMore}
-          />
-        )
-      } else if (row.type === 'loading') {
-        return <PostFeedSkeleton />
-      } else if (row.type === 'feedShutdownMsg') {
-        return <FeedShutdownMsg feedUri={feedUriOrActorDid} />
-      } else if (row.type === 'description') {
-        return (
-          <RichText
-            value={row.value}
-            style={[
-              a.m_md,
-              a.text_md,
-              a.leading_snug,
-              t.atoms.text_contrast_high,
-            ]}
-          />
-        )
-      } else if (row.type === 'interstitialFollows') {
-        return <SuggestedFollows feed={feed} />
-      } else if (row.type === 'interstitialProgressGuide') {
-        return <ProgressGuide />
-      } else if (row.type === 'ageAssuranceBanner') {
-        return <AgeAssuranceDismissibleFeedBanner />
-      } else if (row.type === 'interstitialFeedTrendingTopics') {
-        return (
-          <FeedTrendingTopicsInterstitial feedSliceIndex={row.feedSliceIndex} />
-        )
-      } else if (row.type === 'liveEventFeedsAndTrendingBanner') {
-        return <DiscoverFeedLiveEventFeedsAndTrendingBanner />
-      } else if (row.type === 'composerPrompt') {
-        return <ComposerPrompt />
-      } else if (row.type === 'interstitialTrendingVideos') {
-        return <TrendingVideosInterstitial />
-      } else if (row.type === 'fallbackMarker') {
-        // HACK
-        // tell the user we fell back to discover
-        // see home.ts (feed api) for more info
-        // -prf
-        return <DiscoverFallbackHeader />
-      } else if (row.type === 'sliceItem') {
-        const slice = row.slice
-        const indexInSlice = row.indexInSlice
-        const item = slice.items[indexInSlice]
-        return (
-          <PostFeedItem
-            post={item.post}
-            record={item.record}
-            postNumbering={item.postNumbering}
-            reason={indexInSlice === 0 ? slice.reason : undefined}
-            feedContext={slice.feedContext}
-            reqId={slice.reqId}
-            moderation={item.moderation}
-            parentAuthor={item.parentAuthor}
-            showReplyTo={row.showReplyTo}
-            isThreadParent={isThreadParentAt(slice.items, indexInSlice)}
-            isThreadChild={isThreadChildAt(slice.items, indexInSlice)}
-            isThreadLastChild={
-              isThreadChildAt(slice.items, indexInSlice) &&
-              slice.items.length === indexInSlice + 1
-            }
-            isParentBlocked={item.isParentBlocked}
-            isParentNotFound={item.isParentNotFound}
-            hideTopBorder={rowIndex === 0 && indexInSlice === 0}
-            rootPost={slice.items[0].post}
-            onShowLess={onPressShowLess}
-          />
-        )
-      } else if (row.type === 'sliceViewFullThread') {
-        return <ViewFullThread uri={row.uri} />
-      } else if (row.type === 'videoGridRowPlaceholder') {
-        return (
-          <View>
-            <PostFeedVideoGridRowPlaceholder />
-            <PostFeedVideoGridRowPlaceholder />
-            <PostFeedVideoGridRowPlaceholder />
-          </View>
-        )
-      } else if (row.type === 'videoGridRow') {
-        let sourceContext: VideoFeedSourceContext
-        if (feedType === 'author') {
-          sourceContext = {
-            type: 'author',
-            did: feedUriOrActorDid,
-            filter: feedTab as AuthorFilter,
-          }
-        } else {
-          sourceContext = {
-            type: 'feedgen',
-            uri: row.sourceFeedUri,
-            sourceInterstitial: feedCacheKey ?? 'none',
-            followingV2: true,
-          }
-        }
-
-        return (
-          <PostFeedVideoGridRow
-            items={row.items}
-            sourceContext={sourceContext}
-          />
-        )
-      } else if (row.type === 'showLessFollowup') {
-        return <ShowLessFollowup />
-      } else if (row.type === 'gap') {
-        return (
-          <GapRow
-            isOpen={row.isOpen}
-            onFill={() => onFillGap(row.cursor)}
-            hideTopBorder={rowIndex === 0}
-          />
-        )
-      } else {
-        return null
-      }
+      return renderFollowingV2(
+        {
+          renderEmptyState,
+          isPageFillLimited,
+          feed,
+          error: refreshError ?? error ?? undefined,
+          onPressTryAgain,
+          savedFeedConfig,
+          translate: l,
+          onPressRetryLoadMore,
+          feedType,
+          feedUriOrActorDid,
+          feedTab: feedTab as AuthorFilter,
+          feedCacheKey,
+          onPressShowLess,
+          theme: t,
+        },
+        onFillGap,
+        row,
+        rowIndex,
+      )
     },
     [
       renderEmptyState,
@@ -959,30 +818,14 @@ let PostFeed = ({
     !!renderEndOfFeed
   const bottomBarOffset = useBottomBarOffset()
   const FeedFooter = useCallback(() => {
-    /*
-     * A bit of padding at the bottom of the feed as you scroll and when you
-     * reach the end, so that content isn't cut off by the bottom of the
-     * screen. On mobile web, also clear the fixed bottom bar; on native the
-     * doubled headerOffset already covers the tab bar.
-     */
-    const offset =
-      Math.max(headerOffset, 32) * (IS_WEB ? 1 : 2) +
-      (IS_WEB ? bottomBarOffset : 0)
-
-    return isFetchingNextPage ? (
-      <View style={[styles.feedFooter]}>
-        <ActivityIndicator />
-        <View style={{height: offset}} />
-      </View>
-    ) : shouldRenderPageFillLimit ? (
-      <View style={{minHeight: offset}}>
-        <RepliesFeedLimited hasPosts />
-      </View>
-    ) : shouldRenderEndOfFeed ? (
-      <View style={{minHeight: offset}}>{renderEndOfFeed()}</View>
-    ) : (
-      <View style={{height: offset}} />
-    )
+    return renderFooter({
+      isFetchingNextPage,
+      shouldRenderPageFillLimit,
+      shouldRenderEndOfFeed,
+      renderEndOfFeed,
+      headerOffset,
+      bottomBarOffset,
+    })
   }, [
     isFetchingNextPage,
     shouldRenderPageFillLimit,
@@ -1076,10 +919,6 @@ let PostFeed = ({
 }
 PostFeed = memo(PostFeed)
 export {PostFeed}
-
-const styles = StyleSheet.create({
-  feedFooter: {paddingTop: 20},
-})
 
 export function isThreadParentAt<T>(arr: Array<T>, i: number) {
   return threadParentAt(arr, i)
