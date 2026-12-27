@@ -4,8 +4,8 @@ type api = {setTrendingDisabled: bool => unit, setTrendingVideoDisabled: bool =>
 let stateContext = PreferenceBooleans.createContext(
   "TrendingStateContext",
   {
-    trendingDisabled: PreferenceBooleans.defaults.trendingDisabled->Option.getOr(false),
-    trendingVideoDisabled: PreferenceBooleans.defaults.trendingVideoDisabled->Option.getOr(false),
+    trendingDisabled: PersistedStore.defaults.trendingDisabled->Option.getOr(false),
+    trendingVideoDisabled: PersistedStore.defaults.trendingVideoDisabled->Option.getOr(false),
   },
 )
 
@@ -29,9 +29,11 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (trendingDisabled, setTrendingDisabled) = PreferenceBooleans.useLazyBoolean(#trendingDisabled)
+  let (trendingDisabled, setTrendingDisabled) = PreferenceBooleans.useLazyBoolean(
+    PersistedSchema.Key.trendingDisabled,
+  )
   let (trendingVideoDisabled, setTrendingVideoDisabled) = PreferenceBooleans.useLazyBoolean(
-    #trendingVideoDisabled,
+    PersistedSchema.Key.trendingVideoDisabled,
   )
   let state = React.useMemo2(
     () => {trendingDisabled, trendingVideoDisabled},

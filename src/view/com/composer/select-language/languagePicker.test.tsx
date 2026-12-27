@@ -176,7 +176,7 @@ jest.mock('#/analytics', () => ({
     metric: (name: string, data: unknown) => mockMetric(name, data),
   }),
 }))
-jest.mock('#/state/persisted', () => ({
+jest.mock('#/state/persisted/PersistedStore', () => ({
   defaults: {
     languagePrefs: {
       primaryLanguage: 'en',

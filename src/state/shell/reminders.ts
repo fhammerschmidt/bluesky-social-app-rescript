@@ -1,6 +1,6 @@
 import {simpleAreDatesEqual} from '#/lib/strings/time'
 import {logger} from '#/logger'
-import * as persisted from '#/state/persisted'
+import * as persisted from '#/state/persisted/PersistedStore'
 import {type SessionAccount} from '../session'
 import {isOnboardingActive} from './shellOnboarding'
 

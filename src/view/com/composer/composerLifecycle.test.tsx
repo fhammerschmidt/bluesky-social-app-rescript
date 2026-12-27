@@ -62,7 +62,9 @@ jest.mock('#/env', () => ({
   },
 }))
 jest.mock('#/analytics', () => ({AnalyticsContext: {}, utils: {}}))
-jest.mock('#/state/persisted', () => ({defaults: {languagePrefs: {}}}))
+jest.mock('#/state/persisted/PersistedStore', () => ({
+  defaults: {languagePrefs: {}},
+}))
 jest.mock('#/lib/appState', () => ({useAppState: () => mockAppState}))
 jest.mock('#/alf', () => ({
   useTheme: () => ({atoms: {border_contrast_medium: {borderColor: '#123'}}}),

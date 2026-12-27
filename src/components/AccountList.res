@@ -158,7 +158,7 @@ let make = ({onSelectAccount, onSelectOther, ?otherLabel, pendingDid}: props) =>
   let theme = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let profiles = AccountListUi.useProfilesQuery({
-    handles: accounts->Array.map(account => account.SessionAccount.did),
+    handles: accounts->Array.map(account => account.did),
   })->ReactQuery.fullData
   let onPressAddAccount = React.useCallback1(() => onSelectOther(), [onSelectOther])
   let pending = JsValue.isTruthy(pendingDid)
@@ -184,7 +184,7 @@ let make = ({onSelectAccount, onSelectOther, ?otherLabel, pendingDid}: props) =>
           account
           onSelect=onSelectAccount
           isCurrentAccount={Some(account.did) ===
-            currentAccount->Option.map(account => account.SessionAccount.did)}
+            currentAccount->Option.map(account => account.did)}
           isPendingAccount={Null.Value(account.did) === pendingDid}
         />
         <NativeView

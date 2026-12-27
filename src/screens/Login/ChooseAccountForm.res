@@ -18,9 +18,7 @@ let make = ({onSelectAccount, onPressBack}: props) => {
       } else if !JsValue.isTruthy(account.accessJwt) {
         onSelectAccount(Some(account))
         None
-      } else if (
-        Some(account.did) === currentAccount->Option.map(account => account.SessionAccount.did)
-      ) {
+      } else if Some(account.did) === currentAccount->Option.map(account => account.did) {
         setShowLoggedOut(false)
         LoginRootUi.toast(l(Lingui.msgTag`Already signed in as @${Lingui.Text(account.handle)}`))
         None

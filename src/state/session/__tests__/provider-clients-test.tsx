@@ -11,10 +11,10 @@ import {type SessionAccount} from '../types'
  * account factories. These mocks cut the tree back to the session lifecycle
  * itself, mirroring provider-abort-test.tsx.
  */
-jest.mock('#/state/persisted', () => {
+jest.mock('#/state/persisted/PersistedStore', () => {
   const {
     defaults,
-  }: typeof import('#/state/persisted/schema') = require('#/state/persisted/schema')
+  }: typeof import('#/state/persisted/PersistedSchema') = require('#/state/persisted/PersistedSchema')
   return {
     defaults,
     get: (key: keyof typeof defaults) => defaults[key],

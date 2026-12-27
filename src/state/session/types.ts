@@ -1,4 +1,4 @@
-import {type PersistedAccount} from '#/state/persisted'
+import {type PersistedAccount} from '#/state/persisted/PersistedStore'
 import {type Metrics} from '#/analytics/metrics'
 
 export type SessionAccount = PersistedAccount

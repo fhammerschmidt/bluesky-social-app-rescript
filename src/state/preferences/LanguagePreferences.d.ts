@@ -1,7 +1,7 @@
-import type {ReactNode} from 'react'
+import {type ReactNode} from 'react'
 
-import type {AppLanguage} from '#/locale/languages'
-import type {Schema} from '#/state/persisted'
+import {type AppLanguage} from '#/locale/languages'
+import {type Schema} from '#/state/persisted/PersistedStore'
 export function Provider(props: {children?: ReactNode}): ReactNode
 export function useLanguagePrefs(): Schema['languagePrefs']
 export function useLanguagePrefsApi(): {

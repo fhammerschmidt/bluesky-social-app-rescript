@@ -131,7 +131,7 @@ jest.mock('#/state/ShellState', () => ({
   useOnboardingDispatch: () => (action: unknown) =>
     mockEvents.push(['onboarding', action]),
 }))
-jest.mock('#/state/persisted', () => ({
+jest.mock('#/state/persisted/PersistedStore', () => ({
   clearStorage: () => {
     mockEvents.push('clearStorage')
     return Promise.resolve()

@@ -1,4 +1,4 @@
-type persisted = {step: string}
+type persisted = PersistedSchema.onboarding
 type state = {step: string, isActive: bool, isComplete: bool}
 
 @tag("type")
@@ -23,20 +23,13 @@ let \"OnboardingScreenSteps" = {
   home: #Home,
 }
 
-@module("#/state/persisted") @scope("defaults") external defaultOnboarding: persisted = "onboarding"
-@module("#/state/persisted") external getOnboarding: [#onboarding] => persisted = "get"
-@module("#/state/persisted") external writeOnboarding: ([#onboarding], persisted) => unit = "write"
-
-@module("#/state/persisted")
-external onOnboarding: ([#onboarding], persisted => unit) => unit => unit = "onUpdate"
-
 let compute = ({step}: persisted) => {
   step,
   isActive: step !== "Home",
   isComplete: step === "Home",
 }
 
-let stateContext = React.createContext(compute(defaultOnboarding))
+let stateContext = React.createContext(compute(PersistedStore.defaults.onboarding))
 ReactState.setContextDisplayName(stateContext, "OnboardingStateContext")
 let dispatchContext = React.createContext((_: action) => ())
 ReactState.setContextDisplayName(dispatchContext, "OnboardingDispatchContext")
@@ -50,7 +43,7 @@ module DispatchProvider = {
 }
 
 let updateStep = step => {
-  writeOnboarding(#onboarding, {step: step})
+  PersistedStore.write(PersistedSchema.Key.onboarding, {step: step})->ignore
   compute({step: step})
 }
 
@@ -80,9 +73,12 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (state, dispatch) = React.useReducer(reducer, compute(getOnboarding(#onboarding)))
+  let (state, dispatch) = React.useReducer(
+    reducer,
+    compute(PersistedStore.get(PersistedSchema.Key.onboarding)),
+  )
   React.useEffect2(() => Some(
-    onOnboarding(#onboarding, next => {
+    PersistedStore.onUpdate(PersistedSchema.Key.onboarding, next => {
       if state.step !== next.step {
         dispatch(Set({step: next.step}))
       }
@@ -96,4 +92,4 @@ let make = ({?children}: props) => {
 let \"Provider" = make
 let useOnboardingState = () => React.useContext(stateContext)
 let useOnboardingDispatch = () => React.useContext(dispatchContext)
-let isOnboardingActive = () => compute(getOnboarding(#onboarding)).isActive
+let isOnboardingActive = () => compute(PersistedStore.get(PersistedSchema.Key.onboarding)).isActive

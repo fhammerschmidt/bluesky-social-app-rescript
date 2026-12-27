@@ -134,7 +134,7 @@ let make = ({?style}: props) => {
   }
   let {endProgressGuide} = ProgressGuide.useProgressGuideControls()
   let {data: follows} = useProfileFollowsQuery(
-    currentAccount->Option.map(account => account.SessionAccount.did),
+    currentAccount->Option.map(account => account.did),
     {limit: totalAvatars->Int.toFloat},
   )
   let followedProfiles = {

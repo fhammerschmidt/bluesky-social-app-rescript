@@ -740,7 +740,7 @@ let \"SuggestedFollows" = ({feed}: suggestedFollowsProps) => {
   switch fields->Array.get(0) {
   | Some("author") =>
     let did = fields->Array.get(1)
-    if currentAccount->Option.map(a => a.SessionAccount.did) === did {
+    if currentAccount->Option.map(a => a.did) === did {
       React.null
     } else {
       <SuggestedFollowsProfileView did={did->Option.getOr("")} />

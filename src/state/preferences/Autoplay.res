@@ -1,6 +1,6 @@
 let stateContext = PreferenceBooleans.createContext(
   "AutoplayStateContext",
-  PreferenceBooleans.defaults.disableAutoplay->Option.getOr(false),
+  PersistedStore.defaults.disableAutoplay->Option.getOr(false),
 )
 
 let setContext = PreferenceBooleans.createContext("AutoplaySetContext", (_: bool) => ())
@@ -17,7 +17,7 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (value, setValue) = PreferenceBooleans.useBoolean(#disableAutoplay)
+  let (value, setValue) = PreferenceBooleans.useBoolean(PersistedSchema.Key.disableAutoplay)
   <StateProvider value>
     <SetProvider value=setValue>{children->Option.getOr(React.null)}</SetProvider>
   </StateProvider>

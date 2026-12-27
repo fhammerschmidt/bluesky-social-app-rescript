@@ -1,6 +1,6 @@
 import {type ComponentType, type PropsWithChildren} from 'react'
 
-import {type Schema} from '#/state/persisted'
+import {type Schema} from '#/state/persisted/PersistedStore'
 export const OnboardingScreenSteps: {
   readonly Welcome: 'Welcome'
   readonly RecommendedFeeds: 'RecommendedFeeds'

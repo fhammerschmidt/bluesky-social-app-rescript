@@ -29,7 +29,7 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
   let {requestedAccountSwitchTo} = LoggedOutState.useLoggedOutView()
   let requestedAccount =
     JsArray.findRaw(accounts, account =>
-      Some(account.SessionAccount.did) === requestedAccountSwitchTo
+      Some(account.did) === requestedAccountSwitchTo
     )->Nullable.toOption
   let (error, setError) = ReactState.useStringState("")
   let (serviceUrl, setServiceUrl) = ReactState.useStringState(
@@ -39,7 +39,7 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
     },
   )
   let (initialHandle, setInitialHandle) = ReactState.useStringState(
-    requestedAccount->Option.map(account => account.SessionAccount.handle)->Option.getOr(""),
+    requestedAccount->Option.map(account => account.handle)->Option.getOr(""),
   )
   let (currentForm, setCurrentForm) = ReactState.useVariantState(
     (
@@ -64,14 +64,12 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
     setScreenTransitionDirection(formOrder(currentForm) < formOrder(form) ? #Forward : #Backward)
     setCurrentForm(form)
   }
-  let onSelectAccount = account => {
+  let onSelectAccount = (account: option<SessionAccount.t>) => {
     switch account {
-    | Some(account) if account.SessionAccount.service != "" => setServiceUrl(account.service)
+    | Some(account) if account.service != "" => setServiceUrl(account.service)
     | _ => ()
     }
-    setInitialHandle(
-      account->Option.map(account => account.SessionAccount.handle)->Option.getOr(""),
-    )
+    setInitialHandle(account->Option.map(account => account.handle)->Option.getOr(""))
     gotoForm(#login)
   }
 

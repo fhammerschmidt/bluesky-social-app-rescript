@@ -1,6 +1,6 @@
 let stateContext = PreferenceBooleans.createContext(
   "KawaiiStateContext",
-  PreferenceBooleans.defaults.kawaii,
+  PersistedStore.defaults.kawaii,
 )
 
 module StateProvider = {
@@ -11,7 +11,7 @@ type props = {children?: React.element}
 
 @react.componentWithProps
 let make = ({?children}: props) => {
-  let (value, setValue) = PreferenceBooleans.useOptional(#kawaii)
+  let (value, setValue) = PreferenceBooleans.useOptional(PersistedSchema.Key.kawaii)
   React.useEffect1(() => {
     if AppEnv.isWeb {
       switch Url.get(Url.params(BrowserLocation.search), "kawaii") {

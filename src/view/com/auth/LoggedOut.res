@@ -29,7 +29,7 @@ let make = ({?onDismiss}: props) => {
   let {accounts} = SessionAccount.useSession()
   let client = ListQueryContext.useAppviewClient()
   React.useEffect3(() => {
-    let actors = accounts->Array.map(account => account.SessionAccount.did)
+    let actors = accounts->Array.map(account => account.did)
     if Array.length(actors) > 0 {
       ReactQuery.prefetchQuery(
         queryClient,

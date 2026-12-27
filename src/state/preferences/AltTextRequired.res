@@ -1,6 +1,6 @@
 let stateContext = PreferenceBooleans.createContext(
   "AltTextRequiredStateContext",
-  PreferenceBooleans.defaults.requireAltTextEnabled,
+  PersistedStore.defaults.requireAltTextEnabled,
 )
 
 let setContext = PreferenceBooleans.createContext("AltTextRequiredSetContext", (_: bool) => ())

@@ -206,3 +206,5 @@ external addWindowResize: (@as("resize") _, unit => unit, passive) => unit = "ad
 
 @val @scope("window")
 external removeWindowResize: (@as("resize") _, unit => unit) => unit = "removeEventListener"
+
+@set external setOnStorage: (windowObject, unit => unit) => unit = "onstorage"

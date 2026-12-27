@@ -37,6 +37,7 @@
     "@tiptap/extension-text": "2.27.2",
     "@tiptap/pm": "2.27.2",
     "@tiptap/react": "2.27.2",
+    "bcp-47": "2.1.0",
     "bcp-47-match": "2.0.3",
     "bidi-js": "1.0.3",
     "date-fns": "4.4.0",
@@ -94,6 +95,7 @@
     "tippy.js": "6.3.7",
     "tlds": "1.261.0",
     "tldts": "6.1.86",
-    "unicode-segmenter": "0.14.5"
+    "unicode-segmenter": "0.14.5",
+    "zod": "3.25.76"
   }
 }
