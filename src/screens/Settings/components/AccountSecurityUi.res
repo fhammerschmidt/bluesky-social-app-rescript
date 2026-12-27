@@ -8,15 +8,7 @@ type sessionApi = {
 }
 
 @module("#/state/session") external useSessionApi: unit => sessionApi = "useSessionApi"
-type emailInput = {email: string}
-type resetInput = {token: string, password: string}
 type updateInput = {email: string, token: string, emailAuthFactor: bool}
-
-@module("#/lexicons") @scope(("com", "atproto", "server"))
-external requestPasswordReset: Client.method<emailInput, unit> = "requestPasswordReset"
-
-@module("#/lexicons") @scope(("com", "atproto", "server"))
-external resetPassword: Client.method<resetInput, unit> = "resetPassword"
 
 @module("#/lexicons") @scope(("com", "atproto", "server"))
 external requestEmailUpdate: Client.method<unit, unknown> = "requestEmailUpdate"
@@ -91,17 +83,8 @@ module Button = {
 }
 
 module TokenField = {
-  type props<'result> = {
-    testID?: string,
-    autoFocus?: bool,
-    value: string,
-    onChangeText: string => unit,
-    onSubmitEditing?: unit => 'result,
-    editable?: bool,
-  }
-
-  @module("#/components/dialogs/EmailDialog/components/TokenField")
-  external make: React.component<props<'result>> = "TokenField"
+  type props<'result> = TokenField.props<'result>
+  let make = TokenField.\"TokenField"
 }
 
 module PasswordField = {

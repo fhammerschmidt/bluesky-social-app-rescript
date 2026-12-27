@@ -33,7 +33,7 @@ module Inner = {
         setError("")
         setIsProcessing(true)
         NativeControl.createAwaitGuard(
-          () => RescriptAtproto.Client.call(client, Ui.requestPasswordReset, {email: email}),
+          () => RescriptAtproto.Client.call(client, Service.requestPasswordReset, {email: email}),
           () => {
             setStage(#ChangePassword)
             setIsProcessing(false)
@@ -72,7 +72,7 @@ module Inner = {
           () =>
             RescriptAtproto.Client.call(
               client,
-              Ui.resetPassword,
+              Service.resetPassword,
               {token: formattedCode, password: newPassword},
             ),
           () => {
@@ -91,7 +91,7 @@ module Inner = {
           reason => {
             if Ui.isNetworkError(reason) {
               setError(networkError())
-            } else if Ui.matchError(reason, Ui.resetPassword) === Some("InvalidToken") {
+            } else if Ui.matchError(reason, Service.resetPassword) === Some("InvalidToken") {
               setError(l(Lingui.msgTag`This confirmation code is not valid. Please try again.`))
             } else {
               Ui.logError("Failed to set new password", {safeMessage: reason})

@@ -22,3 +22,13 @@ let useServiceQuery = serviceUrl =>
       await Client.callWithoutParams(createServiceClient(serviceUrl), describeServer),
     enabled: isValidUrl(serviceUrl),
   })
+
+@module("#/lexicons") @scope(("com", "atproto", "server"))
+external requestPasswordReset: Client.method<
+  RescriptAtproto.Server.requestPasswordResetInput,
+  unit,
+> = "requestPasswordReset"
+
+@module("#/lexicons") @scope(("com", "atproto", "server"))
+external resetPassword: Client.method<RescriptAtproto.Server.resetPasswordInput, unit> =
+  "resetPassword"

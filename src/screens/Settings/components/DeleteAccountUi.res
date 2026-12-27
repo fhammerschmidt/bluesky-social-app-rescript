@@ -30,8 +30,7 @@ module Loader = {
   @module("#/components/Loader") external make: React.component<props> = "Loader"
 }
 
-@module("#/components/dialogs/EmailDialog/components/TokenField")
-external isValidCode: string => bool = "isValidCode"
+let isValidCode = value => TokenField.isValidCode(Some(value))
 
 @module("#/components/Link")
 external staticLink: React.component<dict<unknown>> = "SimpleInlineLinkText"

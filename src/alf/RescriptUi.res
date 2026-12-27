@@ -643,3 +643,6 @@ module LayoutText = {
 type platformAllStyles = {web: Style.t, ios: Style.t, android: Style.t}
 @module("#/alf") external platformAllStyles: platformAllStyles => Style.t = "platform"
 @get external bgContrast300: themeAtoms => colorAtom = "bg_contrast_300"
+
+type wideGutters = (float, [#wide])
+@module("#/alf") external useWideGutters: wideGutters => Style.t = "useGutters"
