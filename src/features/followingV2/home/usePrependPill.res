@@ -1,4 +1,4 @@
-type author = {did: string, avatar?: string}
+type author = Presentation.author
 type offer = {keys: array<string>, count: int, authors: array<author>}
 type liveOffer = {topKey: option<string>, authors: array<author>}
 type page = V2PostFeedTypes.page
@@ -18,7 +18,7 @@ let faceOf = (slice: FeedPostSelection.t) => {
   switch avatar {
   | Nullable.Value(avatar)
     if avatar !== "" && !ProfileModeration.blur(ui) && !ProfileModeration.filter(ui) =>
-    Some({did, avatar})
+    Some(({did, avatar}: author))
   | _ => None
   }
 }
@@ -28,7 +28,7 @@ let getPrependOffer = (rows: array<row>, page: page) => {
   let slices = Set.fromArray(page.slices)
   let counted = Set.make()
   let keys = []
-  let authors = []
+  let authors: array<author> = []
   for row of Array.asIterable(rows) {
     switch row {
     | PostFeedRows.SliceItem({key, slice})

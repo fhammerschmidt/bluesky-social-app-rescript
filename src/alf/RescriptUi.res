@@ -546,6 +546,7 @@ module Heading2 = {
 module LayoutCenter = {
   type props = {
     style?: Style.t,
+    pointerEvents?: [#"box-none" | #none | #auto],
     onLayout?: NativeEvents.sizeEvent => unit,
     children: React.element,
   }

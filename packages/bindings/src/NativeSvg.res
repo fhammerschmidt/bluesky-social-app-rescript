@@ -25,7 +25,7 @@ module FilledPath = {
 }
 
 module Group = {
-  type props = {key?: string, children: React.element}
+  type props = {key?: string, mask?: string, children: React.element}
   @module("react-native-svg") external make: React.component<props> = "G"
 }
 
@@ -45,7 +45,7 @@ module Rect = {
 }
 
 module Circle = {
-  type props = {key?: string, cx: float, cy: float, r: float}
+  type props = {key?: string, cx: float, cy: float, r: float, fill?: string}
   @module("react-native-svg") external make: React.component<props> = "Circle"
 }
 
@@ -173,4 +173,33 @@ module Ellipse = {
 module ViewBoxFillRoot = {
   type props = {width: float, height: float, viewBox: string, fill: string, children: React.element}
   @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+// Native SVG mask and image geometry used by overlapping avatar facepiles.
+module Mask = {
+  type props = {
+    key?: string,
+    id: string,
+    maskUnits: [#userSpaceOnUse | #objectBoundingBox],
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "Mask"
+}
+
+module Image = {
+  type props = {
+    href?: string,
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    preserveAspectRatio: string,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "Image"
 }

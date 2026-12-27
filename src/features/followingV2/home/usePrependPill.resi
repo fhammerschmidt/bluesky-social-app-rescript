@@ -1,4 +1,4 @@
-type author = {did: string, avatar?: string}
+type author = Presentation.author
 type offer = {keys: array<string>, count: int, authors: array<author>}
 type liveOffer = {topKey: option<string>, authors: array<author>}
 type page = V2PostFeedTypes.page
