@@ -67,29 +67,29 @@ module DialogInner = {
         >
           {Lingui.trans(Lingui.msgTag`Choose your hosting provider`)}
         </RescriptUi.Text>
-        <SegmentedControlUi.Root
+        <SegmentedControl.RootView
           kind=#tabs
           label={l(Lingui.msgTag`Hosting provider`)}
           value={valueForChoice(fixedOption)}
           onChange=onChangeChoice
         >
-          <SegmentedControlUi.Item
+          <SegmentedControl.ItemView
             testID="bskyServiceSelectBtn"
             value=UrlHelpers.bskyService
             label={l(Lingui.msgTag`Bluesky`)}
           >
-            <SegmentedControlUi.ItemText>
+            <SegmentedControl.ItemTextView>
               {React.string(l(Lingui.msgTag`Bluesky`))}
-            </SegmentedControlUi.ItemText>
-          </SegmentedControlUi.Item>
-          <SegmentedControlUi.Item
+            </SegmentedControl.ItemTextView>
+          </SegmentedControl.ItemView>
+          <SegmentedControl.ItemView
             testID="customSelectBtn" value="custom" label={l(Lingui.msgTag`Custom`)}
           >
-            <SegmentedControlUi.ItemText>
+            <SegmentedControl.ItemTextView>
               {React.string(l(Lingui.msgTag`Custom`))}
-            </SegmentedControlUi.ItemText>
-          </SegmentedControlUi.Item>
-        </SegmentedControlUi.Root>
+            </SegmentedControl.ItemTextView>
+          </SegmentedControl.ItemView>
+        </SegmentedControl.RootView>
         {switch (fixedOption, isFirstTimeUser) {
         | (Bluesky, true) =>
           <NativeView.LabeledRole role=#tabpanel>
