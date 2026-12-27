@@ -1,11 +1,11 @@
 import {type Client} from '@atproto/lex'
 import {type AtUriString} from '@atproto/syntax'
 
+import {FollowingV2CustomFeedAPI as CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
 import {PROD_DEFAULT_FEED} from '#/lib/constants'
 import {type app} from '#/lexicons'
-import {CustomFeedAPI} from './custom'
-import {FollowingFeedAPI} from './following'
 import {type FeedAPI, type FeedAPIResponse, type FeedSource} from './types'
+import {FollowingFeedAPI} from './V2FollowingFeedApi'
 
 // HACK
 // the feed API does not include any facilities for passing down
@@ -40,7 +40,7 @@ export const FALLBACK_MARKER_POST = {
  */
 export class HomeFeedAPI implements FeedAPI {
   following: FollowingFeedAPI
-  discover: CustomFeedAPI
+  discover: ReturnType<typeof CustomFeedAPI>
 
   constructor({
     userInterests,
@@ -49,8 +49,8 @@ export class HomeFeedAPI implements FeedAPI {
     userInterests?: string
     client: Client
   }) {
-    this.following = new FollowingFeedAPI({client})
-    this.discover = new CustomFeedAPI({
+    this.following = FollowingFeedAPI({client})
+    this.discover = CustomFeedAPI({
       client,
       feedParams: {feed: PROD_DEFAULT_FEED('whats-hot') as AtUriString},
       userInterests,

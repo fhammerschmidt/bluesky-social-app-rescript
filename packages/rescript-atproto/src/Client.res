@@ -118,3 +118,13 @@ module Factory = {
   @module("@atproto/lex") @new
   external make: (agentInput<'init, 'response>, options<'headers>) => t = "Client"
 }
+
+type signalHeadersOptions<'signal> = {signal: option<'signal>, headers: dict<string>}
+
+@send
+external callWithSignalAndHeaders: (
+  t,
+  method<'params, 'response>,
+  'params,
+  signalHeadersOptions<'signal>,
+) => promise<'response> = "call"

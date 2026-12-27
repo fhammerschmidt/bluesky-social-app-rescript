@@ -18,7 +18,7 @@ jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (message: unknown) => String(message)}),
 }))
 
-jest.mock('#/lib/api/feed/custom', () => ({
+jest.mock('#/lib/api/feed/CustomFeedApi', () => ({
   CustomFeedAPI: jest.fn().mockImplementation(() => ({
     fetch: mockFetchFeed,
   })),

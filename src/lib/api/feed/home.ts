@@ -3,8 +3,8 @@ import {type AtUriString} from '@atproto/syntax'
 
 import {PROD_DEFAULT_FEED} from '#/lib/constants'
 import {type app} from '#/lexicons'
-import {CustomFeedAPI} from './custom'
-import {FollowingFeedAPI} from './following'
+import {CustomFeedAPI} from './CustomFeedApi'
+import {FollowingFeedAPI} from './FollowingFeedApi'
 import {type FeedAPI, type FeedAPIResponse} from './types'
 
 // HACK
@@ -49,8 +49,8 @@ export class HomeFeedAPI implements FeedAPI {
     client: Client
   }) {
     this.client = client
-    this.following = new FollowingFeedAPI({client})
-    this.discover = new CustomFeedAPI({
+    this.following = FollowingFeedAPI({client})
+    this.discover = CustomFeedAPI({
       client,
       feedParams: {feed: PROD_DEFAULT_FEED('whats-hot') as AtUriString},
     })
@@ -58,8 +58,8 @@ export class HomeFeedAPI implements FeedAPI {
   }
 
   reset() {
-    this.following = new FollowingFeedAPI({client: this.client})
-    this.discover = new CustomFeedAPI({
+    this.following = FollowingFeedAPI({client: this.client})
+    this.discover = CustomFeedAPI({
       client: this.client,
       feedParams: {feed: PROD_DEFAULT_FEED('whats-hot') as AtUriString},
       userInterests: this.userInterests,
