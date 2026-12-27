@@ -93,7 +93,6 @@ module.exports = function (api) {
     plugins: [
       './scripts/lingui/rescript-macro-imports.cjs',
       './scripts/rescript-worklet-imports.cjs',
-      './scripts/rescript-widget-imports.cjs',
       '@lingui/babel-plugin-lingui-macro',
       ['babel-plugin-react-compiler', {target: '19'}],
       [

@@ -113,12 +113,12 @@
     "icons:check": "node ./scripts/icons/generate.mts --check",
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
     "prettier": "prettier --check .",
-    "res:build": "rescript build && node scripts/prepare-widget-registry.cjs",
+    "res:build": "rescript build && node scripts/check-widget-layouts.cjs",
     "res:smoke": "pnpm res:build && node scripts/check-rescript-modules.mjs",
     "res:watch": "rescript watch",
     "res:build:bindings": "pnpm --filter rescript-atproto res:build && pnpm --filter bindings res:build",
-    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && rescript format",
-    "res:prepare-widgets": "node scripts/prepare-widget-registry.cjs"
+    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && pnpm --filter widgets res:format && rescript format",
+    "res:check-widgets": "node scripts/check-widget-layouts.cjs"
   },
   "dependencies": {
     "@atproto/common-web": "0.5.10",
@@ -299,6 +299,7 @@
     "tlds": "^1.234.0",
     "tldts": "^6.1.46",
     "unicode-segmenter": "0.14.5",
+    "widgets": "workspace:*",
     "zod": "^3.25.76"
   },
   "devDependencies": {

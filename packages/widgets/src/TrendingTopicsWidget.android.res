@@ -1,10 +1,17 @@
+@@jsxConfig({version: 4, module_: "WidgetRuntime"})
+
+let registry = WidgetNative.registryModule()
+let () = WidgetNative.importCompose()
+let () = WidgetNative.importComposeModifiers()
+let () = WidgetNative.importJsxRuntime()
+
 let layout =
   @directive("'widget'") (
-    props: TrendingWidgetTypes.layoutProps,
-    environment: ExpoWidgets.androidEnvironment,
+    props: LayoutTypes.layoutProps,
+    environment: WidgetNative.androidEnvironment,
   ) => {
     let isDark = environment.colorScheme === "dark"
-    let topics = switch TrendingWidgetTypes.layoutTopics(props) {
+    let topics = switch LayoutTypes.layoutTopics(props) {
     | Nullable.Value(topics) => topics
     | _ => []
     }
@@ -35,8 +42,8 @@ let layout =
           <ExpoWidgetCompose.Text
             color=textColor maxLines=1.0 style={{fontSize: 15., fontWeight: Bold}}
           >
-            {React.string(
-              switch TrendingWidgetTypes.layoutTitle(props) {
+            {WidgetRuntime.string(
+              switch LayoutTypes.layoutTitle(props) {
               | Nullable.Value(title) => title
               | _ => "Trending on Bluesky"
               },
@@ -44,10 +51,10 @@ let layout =
           </ExpoWidgetCompose.Text>
         </ExpoWidgetCompose.Row>
       </ExpoWidgetCompose.Button>
-      {if JsArray.rawLength(topics) > 0.0 {
+      {if Array.length(topics)->Int.toFloat > 0.0 {
         <ExpoWidgetCompose.LazyColumn modifiers={[ExpoWidgetCompose.fillMaxSize()]}>
-          {React.array(
-            topics->JsArray.mapWithIndex((topic: TrendingWidgetTypes.topic, index) =>
+          {WidgetRuntime.array(
+            topics->Array.mapWithIndex((topic: LayoutTypes.topic, index) =>
               <ExpoWidgetCompose.Column
                 key=topic.destination modifiers={[ExpoWidgetCompose.fillMaxWidth()]}
               >
@@ -65,27 +72,27 @@ let layout =
                       style={{fontSize: 14., fontWeight: Medium}}
                       modifiers={[ExpoWidgetCompose.width(22.)]}
                     >
-                      {React.string(Float.toString(Int.toFloat(index) + 1.0) ++ ".")}
+                      {WidgetRuntime.string(Float.toString(Int.toFloat(index) + 1.0) ++ ".")}
                     </ExpoWidgetCompose.Text>
                     <ExpoWidgetCompose.Column modifiers={[ExpoWidgetCompose.fillMaxWidth()]}>
                       <ExpoWidgetCompose.Text
                         color=textColor style={{fontSize: 14., fontWeight: Bold}}
                       >
-                        {React.string(topic.displayName)}
+                        {WidgetRuntime.string(topic.displayName)}
                       </ExpoWidgetCompose.Text>
                       {switch topic.description {
                       | Nullable.Value(description) if description != "" =>
                         <ExpoWidgetCompose.Text
                           color=secondaryTextColor maxLines=1.0 style={{fontSize: 12.}}
                         >
-                          {React.string(description)}
+                          {WidgetRuntime.string(description)}
                         </ExpoWidgetCompose.Text>
-                      | _ => React.null
+                      | _ => WidgetRuntime.null
                       }}
                     </ExpoWidgetCompose.Column>
                   </ExpoWidgetCompose.Row>
                 </ExpoWidgetCompose.Button>
-                {if Int.toFloat(index) < JsArray.rawLength(topics) - 1.0 {
+                {if Int.toFloat(index) < Array.length(topics)->Int.toFloat - 1.0 {
                   <ExpoWidgetCompose.Box
                     modifiers={[
                       ExpoWidgetCompose.fillMaxWidth(),
@@ -94,7 +101,7 @@ let layout =
                     ]}
                   />
                 } else {
-                  React.null
+                  WidgetRuntime.null
                 }}
               </ExpoWidgetCompose.Column>
             ),
@@ -109,15 +116,15 @@ let layout =
             ]}
           >
             <ExpoWidgetCompose.Text color=secondaryTextColor maxLines=3.0 style={{fontSize: 13.}}>
-              {React.string(
-                switch TrendingWidgetTypes.layoutEmptyMessage(props) {
+              {WidgetRuntime.string(
+                switch LayoutTypes.layoutEmptyMessage(props) {
                 | Nullable.Value(message) => message
                 | _ => "Open Bluesky to load trending topics."
                 },
               )}
             </ExpoWidgetCompose.Text>
-            {switch TrendingWidgetTypes.layoutTopics(props) {
-            | Nullable.Value(_) => React.null
+            {switch LayoutTypes.layoutTopics(props) {
+            | Nullable.Value(_) => WidgetRuntime.null
             | _ =>
               <ExpoWidgetCompose.Column>
                 <ExpoWidgetCompose.Spacer modifiers={[ExpoWidgetCompose.height(12.)]} />
@@ -131,7 +138,7 @@ let layout =
                   <ExpoWidgetCompose.Text
                     color="#FFFFFF" maxLines=1.0 style={{fontSize: 13., fontWeight: Bold}}
                   >
-                    {React.string("Open Bluesky")}
+                    {WidgetRuntime.string("Open Bluesky")}
                   </ExpoWidgetCompose.Text>
                 </ExpoWidgetCompose.Row>
               </ExpoWidgetCompose.Column>
@@ -142,4 +149,4 @@ let layout =
     </ExpoWidgetCompose.Column>
   }
 
-let default = ExpoWidgets.createWidget("TrendingTopicsWidget", layout, {})
+let default = WidgetNative.createWidget(registry, "TrendingTopicsWidget", layout, {})
