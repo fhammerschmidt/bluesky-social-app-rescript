@@ -1,9 +1,6 @@
 let taskName = "bluesky-trending-widget-refresh"
 let configKey = "bluesky-trending-widget-background-config"
 
-@module("#/state/session/clients")
-external publicAppviewClient: unit => RescriptAtproto.Client.t = "getPublicAppviewClient"
-
 @val @scope("JSON") external parseConfig: string => TrendingWidgetTypes.backgroundConfig = "parse"
 
 @val @scope("JSON")
@@ -16,7 +13,7 @@ let refresh = async () => {
     switch storedConfig {
     | Null.Value(storedConfig) if storedConfig != "" =>
       let config = parseConfig(storedConfig)
-      let client = publicAppviewClient()
+      let client = SessionClients.getPublicAppviewClient()
       let headers = FeedRequestHeaders.createBskyTopicsHeader(Some(config.interests))
       headers->Dict.set("Accept-Language", config.contentLanguages->Array.join(","))
       let data = await RescriptAtproto.Client.callWithHeaders(

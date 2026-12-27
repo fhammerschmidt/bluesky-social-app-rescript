@@ -19,7 +19,7 @@ import {
   getPublicAppviewClient,
   getUnauthenticatedThrowingClient,
   routeSessionToPds,
-} from './clients'
+} from './SessionClients'
 import {
   isSessionExpired,
   sessionAccountToSessionData,

@@ -34,7 +34,7 @@ external availabilityMethod: Client.method<availabilityInput, rawResult> = "chec
 
 let checkHandleAvailability = async (handle, targetDid, {?email, ?birthDate}: extras) => {
   if targetDid == serviceDid {
-    let client = Service.createServiceClient(serviceUrl)
+    let client = LexClient.createServiceClient(serviceUrl)
     let data = await Client.call(client, availabilityMethod, {handle, birthDate, email})
     if LexiconBindings.isType(availableSchema, data.result) {
       Available({})
@@ -51,7 +51,7 @@ let checkHandleAvailability = async (handle, targetDid, {?email, ?birthDate}: ex
       }
     }
   } else {
-    let client = Service.createServiceClient(publicService)
+    let client = LexClient.createServiceClient(publicService)
     try {
       let data = await Client.call(client, HandleQueries.resolveHandle, {handle: handle})
       JsValue.isTruthy(data.did) ? Unavailable({}) : Available({})

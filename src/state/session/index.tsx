@@ -20,7 +20,6 @@ import {AnalyticsContext, useAnalyticsBase, utils} from '#/analytics'
 import {IS_WEB} from '#/env'
 import {com} from '#/lexicons'
 import {emitSessionDropped} from '../events'
-import {getPublicAppviewClient} from './clients'
 import {createSessionBundleAndCreateAccount} from './create-account'
 import {
   type AtpSessionEvent,
@@ -32,6 +31,7 @@ import {
   type SessionBundle,
   sessionDataToSessionAccount,
 } from './session-core'
+import {getPublicAppviewClient} from './SessionClients'
 import {reportSessionFailure} from './SessionDiagnostics'
 import {pickExpiryRescueCandidate} from './SessionExpiryRescue'
 import {

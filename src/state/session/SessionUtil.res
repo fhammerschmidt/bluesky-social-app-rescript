@@ -1,7 +1,3 @@
-@module("#/lib/lexClient")
-external createClient: RescriptAtproto.PasswordSession.t => RescriptAtproto.Client.t =
-  "createLexClient"
-
 type temporaryClient = {client: RescriptAtproto.Client.t, service: string, handle: string}
 let isSessionExpired = SessionData.isSessionExpired
 let isSignupQueued = SessionData.isSignupQueued
@@ -22,7 +18,7 @@ let createTemporaryClientsAndResume = async accounts => {
       SessionData.sessionAccountToSessionData(account),
       {fetch: SessionNetwork.networkAwareFetch},
     )
-    let client = createClient(session)
+    let client = LexClient.createLexClient(RescriptAtproto.PasswordSession.asAgent(session), None)
     let data = RescriptAtproto.PasswordSession.data(session)
     {client, service: data.service, handle: data.handle}
   })

@@ -34,3 +34,16 @@ type init
 type requestFn = (input, option<init>) => promise<response>
 @get external requestUrl: request => string = "url"
 @val external globalFetch: requestFn = "fetch"
+
+// Header inputs may be native Headers, a sequence of pairs, or a record.
+@instanceOf("Headers")
+type headers
+
+@unboxed
+type headersInput =
+  NativeHeaders(headers) | HeaderPairs(array<(string, string)>) | HeaderRecord(dict<string>)
+
+@get external initHeaders: init => option<headersInput> = "headers"
+@new external headers: option<headersInput> => headers = "Headers"
+@send external setHeader: (headers, string, string) => unit = "set"
+type headersOverride = {headers: headers}

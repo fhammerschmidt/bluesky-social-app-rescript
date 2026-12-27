@@ -1,6 +1,5 @@
 module Client = RescriptAtproto.Client
 type describeServer = RescriptAtproto.Server.describeServer
-@module("#/lib/lexClient") external createServiceClient: string => Client.t = "createServiceClient"
 
 @module("#/lexicons") @scope(("com", "atproto", "server"))
 external describeServer: Client.method<unit, describeServer> = "describeServer"
@@ -19,7 +18,7 @@ let useServiceQuery = serviceUrl =>
   ReactQuery.useEnabledQuery({
     queryKey: \"RQKEY"(serviceUrl),
     queryFn: async () =>
-      await Client.callWithoutParams(createServiceClient(serviceUrl), describeServer),
+      await Client.callWithoutParams(LexClient.createServiceClient(serviceUrl), describeServer),
     enabled: isValidUrl(serviceUrl),
   })
 

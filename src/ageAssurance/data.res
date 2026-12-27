@@ -81,7 +81,7 @@ let getConfig = assimilateConfig(async () =>
     PendingConfig(Debug.resolve(Debug.config)->nativePromise)
   } else {
     let config = await Client.callWithoutParams(
-      Boundary.publicAppviewClient(),
+      SessionClients.getPublicAppviewClient(),
       Boundary.configMethod,
     )
     Config(config)

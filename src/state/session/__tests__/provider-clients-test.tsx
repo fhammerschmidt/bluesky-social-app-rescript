@@ -75,6 +75,7 @@ import {
   useSessionApi,
 } from '#/state/session'
 import {type SessionApiContext} from '#/state/session/types'
+import {type SessionBundle} from '../session-core'
 import {
   buildAppviewClient,
   buildChatClient,
@@ -82,8 +83,7 @@ import {
   buildPdsClient,
   buildThirdPartyProxyClient,
   getUnauthenticatedThrowingClient,
-} from '../clients'
-import {type SessionBundle} from '../session-core'
+} from '../SessionClients'
 import {sessionAccountToSessionData} from '../SessionData'
 import {asFetch, makeAccount, makeMockFetch} from './mock-fetch'
 
