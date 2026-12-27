@@ -18,3 +18,15 @@ external make: React.component<props> = "ScrollEdgeEffect"
 @module("@bsky.app/expo-scroll-edge-effect")
 external useScrollEdgeEffectRef: unit => ReactRef.t<Reanimated.scrollView> =
   "useScrollEdgeEffectRef"
+
+module Header = {
+  type props = {
+    edge: [#top],
+    style: NativeStyle.t,
+    onLayout: NativeEvents.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("@bsky.app/expo-scroll-edge-effect")
+  external make: React.component<props> = "ScrollEdgeEffect"
+}

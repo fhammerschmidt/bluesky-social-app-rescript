@@ -54,3 +54,8 @@ external removeLifecycleListener: (navigation, lifecycleEvent, unit => unit) => 
 
 @module("@react-navigation/native")
 external useFocusEffectOptionalCleanup: (unit => option<unit => unit>) => unit = "useFocusEffect"
+
+type route<'params> = {params: 'params}
+
+@module("@react-navigation/native")
+external useRoute: unit => route<'params> = "useRoute"

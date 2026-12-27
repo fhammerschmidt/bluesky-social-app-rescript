@@ -6,3 +6,5 @@ type props = {
 }
 
 let \"MessagesListBlockedFooter": React.component<props>
+
+let make: React.component<props>

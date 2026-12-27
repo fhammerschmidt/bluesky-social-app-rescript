@@ -153,3 +153,5 @@ let \"MessagesListBlockedFooter" = (props: props) => {
 }
 
 let \"MessagesListBlockedFooter" = React.component(\"MessagesListBlockedFooter")
+
+let make = \"MessagesListBlockedFooter"

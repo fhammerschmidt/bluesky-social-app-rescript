@@ -531,3 +531,5 @@ let \"InviteLinkDialog" = (props: props) => {
 }
 
 let \"InviteLinkDialog" = React.component(\"InviteLinkDialog")
+
+let make = \"InviteLinkDialog"

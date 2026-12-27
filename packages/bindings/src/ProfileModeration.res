@@ -134,3 +134,7 @@ type verification = {
 type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
 @get external rawAssociated: view => Nullable.t<associated> = "associated"
 @get external associatedChat: associated => Nullable.t<chatPreferences> = "chat"
+
+@get external blocked: decision => bool = "blocked"
+type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"]}
+@get @return(nullable) external blockCause: decision => option<blockCause> = "blockCause"

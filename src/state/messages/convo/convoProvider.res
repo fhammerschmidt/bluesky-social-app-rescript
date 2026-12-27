@@ -156,3 +156,5 @@ let \"ConvoProvider" = ({children, convoId}: props) => {
   ), (agent, convoId, queryClient))
   <ContextProvider value={Null.make(service)}>{children}</ContextProvider>
 }
+
+let make = \"ConvoProvider"

@@ -263,3 +263,5 @@ let \"MessagesListHeader" = (props: props) => {
 }
 
 let \"MessagesListHeader" = React.component(\"MessagesListHeader")
+
+let make = \"MessagesListHeader"

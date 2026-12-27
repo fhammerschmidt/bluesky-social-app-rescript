@@ -175,3 +175,5 @@ let \"ChatDisabled" = (props: props) => {
 }
 
 let \"ChatDisabled" = React.component(\"ChatDisabled")
+
+let make = \"ChatDisabled"
