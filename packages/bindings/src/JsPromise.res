@@ -104,3 +104,6 @@ external allSettledOptional: array<option<promise<'a>>> => promise<array<settlem
   "allSettled"
 
 @val @scope("Promise") external race: array<promise<'a>> => promise<'a> = "race"
+
+// A native rejection callback may return an arbitrary value or thenable.
+@send external catchUnknown: (promise<'a>, reason => unknown) => promise<unknown> = "catch"

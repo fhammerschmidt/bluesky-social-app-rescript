@@ -31,3 +31,7 @@ external applyOne: ('arg => 'result, 'receiver, array<'arg>) => 'result = "apply
 @send external methodToStringNullable: unknown => Nullable.t<string> = "toString"
 
 @val @scope("console") external consoleWarn: string => unit = "warn"
+
+// Capture the original console function as a first-class raw rejection callback.
+type consoleErrorReporter = JsPromise.reason => unknown
+@val @scope("console") external consoleErrorReporter: consoleErrorReporter = "error"

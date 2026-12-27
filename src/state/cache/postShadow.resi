@@ -18,6 +18,11 @@ type patch = {
   edit?: Nullable.t<edit>,
 }
 
+// Own undefined clears the raw JS shadow field; the optional Nullable record
+// representation would box it. These are required foreign ABI fields.
+@obj external likePatch: (~likeUri: Nullable.t<string>) => patch = ""
+@obj external repostPatch: (~repostUri: Nullable.t<string>) => patch = ""
+
 // The unboxed variant needs a recognized object representation. Only this
 // module can construct the private raw shadow view from a complete SDK post.
 type shadowedPost = private {uri: string}

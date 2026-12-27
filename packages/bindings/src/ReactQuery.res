@@ -1179,3 +1179,5 @@ external usePreviousPlaceholderQuery: previousPlaceholderQueryOptions<
   'key,
   'result,
 > => fullQueryResult<'result> = "useQuery"
+
+@send external fetchQuery: (client, queryOptions<'data>) => promise<'data> = "fetchQuery"

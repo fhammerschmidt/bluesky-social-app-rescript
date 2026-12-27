@@ -57,16 +57,6 @@ external recordFollowSuggestion: array<string> => unit = "followSuggestion"
 
 type toggle<'state> = (unit => promise<'state>, unit => promise<'state>)
 
-type toggleOptions<'state> = {
-  initialState: 'state,
-  runMutation: ('state, bool) => promise<'state>,
-  onSuccess: 'state => unit,
-}
-
-@module("#/lib/hooks/useToggleMutationQueue")
-external useToggleMutationQueue: toggleOptions<'state> => bool => promise<'state> =
-  "useToggleMutationQueue"
-
 @module("#/state/queries/post-feed")
 external resetProfilePostsQueries: (ReactQuery.client, string, float) => unit =
   "resetProfilePostsQueries"
@@ -193,7 +183,7 @@ let useProfileFollowMutationQueue = (profile, logContext, position, contextProfi
     ->Option.flatMap(viewer => viewer.following->Nullable.toOption)
   let followMutation = useProfileFollowMutation(logContext, profile, position, contextProfileDid)
   let unfollowMutation = useProfileUnfollowMutation(logContext)
-  let queueToggle = useToggleMutationQueue({
+  let queueToggle = ToggleMutationQueue.useToggleMutationQueue({
     initialState: initialFollowingUri,
     runMutation: async (previous, shouldFollow) =>
       if shouldFollow {
@@ -338,7 +328,7 @@ let useMuteQueue = (policy, profile) => {
   let initialState = policy.readInitial(profile)
   let muteMutation = useMuteMutation(scope)
   let unmuteMutation = useUnmuteMutation()
-  let queueToggle = useToggleMutationQueue({
+  let queueToggle = ToggleMutationQueue.useToggleMutationQueue({
     initialState,
     runMutation: async (_, shouldMute) => {
       if shouldMute {
@@ -422,7 +412,7 @@ let useProfileBlockMutationQueue = profile => {
     ->Option.flatMap(viewer => Profile.blocking(viewer)->Nullable.toOption)
   let blockMutation = useProfileBlockMutation()
   let unblockMutation = useProfileUnblockMutation()
-  let queueToggle = useToggleMutationQueue({
+  let queueToggle = ToggleMutationQueue.useToggleMutationQueue({
     initialState: initialBlockingUri,
     runMutation: async (previous, shouldBlock) =>
       if shouldBlock {
