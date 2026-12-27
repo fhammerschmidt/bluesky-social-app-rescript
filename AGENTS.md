@@ -41,6 +41,8 @@ Prefer using the latest features available for each of these libraries (exact ve
 - Use descriptive local names when they carry domain meaning, such as `theme`
   for `RescriptUi.useTheme()` instead of `t`. Reserve `t` for the conventional
   primary module type; short loop indices and mathematical variables are fine.
+- Prefer ordinary expression `if / else if / else` over nested ternaries;
+  keep a single short ternary only where it is clearer.
 - Prefer exhaustive switch expressions over long if/else-if chains that
   discriminate the same value or mutually exclusive domain states. Keep ordered
   heterogeneous predicates as conditionals when switching would change

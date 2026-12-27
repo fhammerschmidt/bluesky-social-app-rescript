@@ -44,11 +44,13 @@ type listProps = {
 
 let maintainVisibleContentPosition: visiblePosition = {minIndexForVisible: 0}
 
-let paddingBottom = AppEnv.isWeb
-  ? 0.0
-  : AppEnv.isAndroid
-  ? MessageComposerUi.tokens.space.md
-  : MessageComposerUi.tokens.space.lg
+let paddingBottom = if AppEnv.isWeb {
+  0.0
+} else if AppEnv.isAndroid {
+  MessageComposerUi.tokens.space.md
+} else {
+  MessageComposerUi.tokens.space.lg
+}
 
 let contentContainerStyle = Style.Object(dict{"paddingBottom": JsValue.toUnknown(paddingBottom)})
 
