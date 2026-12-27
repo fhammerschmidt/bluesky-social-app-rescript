@@ -22,7 +22,7 @@ import {type Metrics, metrics} from '#/analytics/metrics'
 import {MetricsClient} from '#/analytics/metrics/client'
 import {recordSessionActivity} from '#/analytics/useSessionActivity/index.web'
 import {useMeta} from '#/analytics/utils'
-import {useGeolocationServiceResponse} from '#/geolocation/service'
+import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
 import {account, device} from '#/storage'
 
 jest.mock('#/lib/appState', () => ({
@@ -51,7 +51,7 @@ jest.mock('#/analytics/identifiers/device', () => ({
   getDeviceId: jest.fn(),
   getAndMigrateDeviceId: () => Promise.resolve('device-a'),
 }))
-jest.mock('#/geolocation/service', () => ({
+jest.mock('#/geolocation/geolocationService', () => ({
   useGeolocationServiceResponse: jest.fn(),
 }))
 

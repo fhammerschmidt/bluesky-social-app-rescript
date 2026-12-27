@@ -5,3 +5,5 @@
 
 @module("#/env") external isDev: bool = "IS_DEV"
 @module("#/env") external isE2e: bool = "IS_E2E"
+
+@module("#/env") external isAndroid: bool = "IS_ANDROID"

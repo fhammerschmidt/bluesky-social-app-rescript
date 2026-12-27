@@ -1,13 +1,13 @@
 import type * as AgeRange from 'expo-age-range'
-import type {ModerationPrefs} from '@bsky/sdk/moderation'
+import {type ModerationPrefs} from '@bsky/sdk/moderation'
 
-import type {
-  AgeAssuranceFlags,
-  AgeAssuranceMetadata,
-  AgeAssuranceState,
+import {
+  type AgeAssuranceFlags,
+  type AgeAssuranceMetadata,
+  type AgeAssuranceState,
 } from '#/ageAssurance/ageAssuranceTypes'
-import type {Geolocation} from '#/geolocation'
-import type {app} from '#/lexicons'
+import {type Geolocation} from '#/geolocation/geolocationProvider'
+import {type app} from '#/lexicons'
 
 export function getAgeAssuranceRegionConfigForGeolocation(
   config: app.bsky.ageassurance.defs.Config,

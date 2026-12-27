@@ -106,7 +106,7 @@ let prefetchConfig = () => {
           () => (),
           () => {
             debug("prefetchAgeAssuranceConfig: resolving...")
-            Boundary.networkRetry(3.0, getConfig)
+            RetryInterop.networkRetry(3.0, getConfig)
           },
           reason => warn("prefetchAgeAssuranceConfig: failed", reason),
           () => (),
@@ -154,7 +154,7 @@ let getServerState = assimilateState(async ({appviewClient}: clientInput) => {
   | (true, Some(serverState)) if JsValue.isTruthy(serverState) =>
     PendingState(Debug.resolve(Null.make(serverState))->nativePromise)
   | _ =>
-    switch Boundary.getGeolocation(["mergedGeolocation"])->Nullable.toOption {
+    switch GeolocationStorage.get(["mergedGeolocation"]) {
     | Some(geolocation) =>
       switch GeolocationTypes.countryCode(geolocation)->Nullable.toOption {
       | Some(countryCode) if countryCode !== "" =>
@@ -199,7 +199,7 @@ let prefetchServerState = async ({appviewClient}: clientInput) => {
         () => (),
         () => {
           debug("prefetchServerState: resolving...")
-          Boundary.networkRetry(3.0, () => getServerState({appviewClient: appviewClient}))
+          RetryInterop.networkRetry(3.0, () => getServerState({appviewClient: appviewClient}))
         },
         reason => warn("prefetchServerState: failed", reason),
         () => (),
@@ -224,7 +224,7 @@ let refetchServerState = async ({appviewClient}: clientInput) => {
   switch Client.did(appviewClient)->Nullable.toOption {
   | Some(did) if did !== "" =>
     debug("refetchServerState: fetching...")
-    let result = await Boundary.networkRetry(3.0, () =>
+    let result = await RetryInterop.networkRetry(3.0, () =>
       getServerState({appviewClient: appviewClient})
     )
     switch Null.toOption(result) {
@@ -291,7 +291,7 @@ let useServerStateQuery = () => {
       switch did {
       | Some(did) if did !== "" && ReactQuery.Dedicated.isFocused() =>
         let config = getConfigFromCache()
-        let geolocation = Boundary.getGeolocation(["mergedGeolocation"])->Nullable.toOption
+        let geolocation = GeolocationStorage.get(["mergedGeolocation"])
         let required = switch (config, geolocation) {
         | (Some(config), Some(geolocation)) =>
           AgeAssuranceUtil.getAgeAssuranceRegionConfigForGeolocation(config, geolocation)
@@ -311,7 +311,7 @@ let useServerStateQuery = () => {
 
 // Other required data, including account password fallback and optimistic cache.
 let shouldRetry = (failureCount, error) =>
-  failureCount < 2.0 && Boundary.isRetryableRequestError(error)
+  failureCount < 2.0 && RetryInterop.isRetryableRequestError(error)
 
 let createOtherRequiredDataQueryKey = ({did}: didInput) => ["otherRequiredData", did]
 let otherKey = did => [Nullable.make("otherRequiredData"), did]
@@ -502,7 +502,7 @@ let useDeviceSignalsQuery = () => {
   let appviewClient = ListQueryContext.useAppviewClient()
   let rawDid = Client.did(appviewClient)
   let {data: config} = useConfigQuery()
-  let geolocation = Boundary.useGeolocation()
+  let geolocation = GeolocationProvider.useGeolocation()
   let regionKey =
     config
     ->Option.flatMap(config =>

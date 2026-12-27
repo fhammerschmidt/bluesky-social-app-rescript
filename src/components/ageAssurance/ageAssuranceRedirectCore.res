@@ -22,14 +22,6 @@ type clientInput = {appviewClient: RescriptAtproto.Client.t}
 external refetchState: clientInput => promise<Nullable.t<AgeAssuranceServerDataUi.serverData>> =
   "refetchAgeAssuranceServerState"
 
-@module("#/lib/async/retry")
-external retry: (
-  float,
-  JsPromise.reason => bool,
-  unit => promise<option<AgeAssuranceServerDataUi.serverData>>,
-  float,
-) => promise<option<AgeAssuranceServerDataUi.serverData>> = "retry"
-
 // Both redirect surfaces poll independently, with the original mount guard
 // and cleanup behavior. The dialog also retains its control dependency.
 let usePolling = dependency => {
@@ -46,7 +38,7 @@ let usePolling = dependency => {
       PostUi.metricRaw(analytics, "ageAssurance:redirectDialogOpen", dict{})->ignore
       Wait.wait(
         3000.0,
-        retry(
+        RetryInterop.retry(
           5.0,
           _ => true,
           async () => {

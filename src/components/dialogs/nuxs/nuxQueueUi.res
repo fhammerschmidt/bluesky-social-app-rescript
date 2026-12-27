@@ -20,7 +20,7 @@ type onboarding = {isActive: bool}
 @module("#/state/shell") external useOnboardingState: unit => onboarding = "useOnboardingState"
 @get external features: PostUi.analytics => NuxDialogUi.featureGates = "features"
 
-@module("#/geolocation")
+@module("#/geolocation/geolocationProvider")
 external useGeolocation: unit => InternationalTelephoneCodes.location = "useGeolocation"
 
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"

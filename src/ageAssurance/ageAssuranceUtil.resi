@@ -35,4 +35,4 @@ let makeAgeRestrictedModerationPrefs: SdkModeration.fullPrefs => SdkModeration.f
 let computeAgeAssuranceFlags: flagsInput => AgeAssuranceTypes.flags
 let createGeolocationString: (geolocation, string) => option<string>
 
-@module("#/geolocation") external useGeolocation: unit => geolocation = "useGeolocation"
+let useGeolocation: unit => geolocation

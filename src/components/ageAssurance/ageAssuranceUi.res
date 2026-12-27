@@ -144,7 +144,7 @@ module DeviceLocationRequestDialog = {
 
 type deviceGeolocationApi = {setDeviceGeolocation: GeolocationTypes.t => unit}
 
-@module("#/geolocation")
+@module("#/geolocation/geolocationProvider")
 external useDeviceGeolocationApi: unit => deviceGeolocationApi = "useDeviceGeolocationApi"
 
 type dateOptions = {dateStyle: [#medium], timeStyle: [#medium]}

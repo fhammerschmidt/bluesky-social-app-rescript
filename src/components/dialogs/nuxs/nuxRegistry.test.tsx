@@ -99,7 +99,9 @@ jest.mock('#/state/shell', () => ({
   useOnboardingState: () => ({isActive: mockOnboarding}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/geolocation', () => ({useGeolocation: () => mockGeo}))
+jest.mock('#/geolocation/geolocationProvider', () => ({
+  useGeolocation: () => mockGeo,
+}))
 jest.mock('#/logger', () => ({
   logger: {
     debug: (message: string) => mockDebug(message),

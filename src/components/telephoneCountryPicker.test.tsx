@@ -61,7 +61,9 @@ jest.mock('#/env', () => ({
     return mockDev
   },
 }))
-jest.mock('#/geolocation', () => ({useGeolocation: () => mockLocation}))
+jest.mock('#/geolocation/geolocationProvider', () => ({
+  useGeolocation: () => mockLocation,
+}))
 jest.mock('#/alf', () => ({
   get atoms() {
     return mockAtoms

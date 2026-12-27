@@ -1,7 +1,7 @@
 import type * as AgeRange from 'expo-age-range'
 
 import {type OtherRequiredData} from '#/ageAssurance/data'
-import {type Geolocation} from '#/geolocation'
+import {type Geolocation} from '#/geolocation/geolocationProvider'
 import {type app} from '#/lexicons'
 export const enabled: boolean
 export const geolocation: Geolocation | undefined
