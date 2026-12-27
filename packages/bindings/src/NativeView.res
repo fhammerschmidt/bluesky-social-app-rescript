@@ -148,7 +148,13 @@ external scrollIntoViewMethod: node => option<scrollIntoViewMethod> = "scrollInt
 external callScrollIntoView: (scrollIntoViewMethod, node, scrollIntoViewOptions) => unit = "call"
 
 module RefView = {
-  type props = {ref: React.ref<Null.t<node>>, style: NativeStyle.t, children: React.element}
+  type props = {
+    ref: React.ref<Null.t<node>>,
+    style: NativeStyle.t,
+    pointerEvents?: [#auto | #none | #"box-none"],
+    children: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }
 
@@ -619,6 +625,18 @@ module PositionedLayout = {
   type props = {
     style: NativeStyle.t,
     onLayout: NativeEvents.layoutEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module ProgressChildren = {
+  type props = {
+    style: NativeStyle.t,
+    accessibilityRole: [#progressbar],
+    accessibilityLabel: string,
+    accessibilityHint: string,
     children: React.element,
   }
 

@@ -94,6 +94,9 @@ module LinkView = {
   type props = {
     profile: profile,
     children: ReactElements.RenderChild.t<RescriptUi.interaction>,
+    ref?: ReactRef.callback<unknown>,
+    tabIndex?: int,
+    onFocus?: unit => unit,
     style?: Style.t,
     testID?: string,
     onPress?: RescriptUi.gestureEvent => unit,
@@ -477,6 +480,7 @@ type followProps = {
   withIcon?: bool,
   position?: float,
   contextProfileDid?: string,
+  style?: Style.t,
   shape?: [#round | #square | #rectangular | #default],
 }
 
