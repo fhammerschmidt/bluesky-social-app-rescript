@@ -13,7 +13,6 @@ import {
   isErrorMaybeAppPasswordPermissions,
   isNetworkError,
 } from '#/lib/strings/errors'
-import {Logger} from '#/logger'
 import {
   isProfileShadowApplied,
   listenProfileShadowUpdate,
@@ -24,9 +23,15 @@ import {type MessagesEventBusError} from '#/state/messages/ChatEventBus'
 import {
   ACTIVE_POLL_INTERVAL,
   BACKGROUND_POLL_INTERVAL,
-  HISTORY_PAGE_SIZE,
   NETWORK_FAILURE_STATUSES,
 } from '#/state/messages/convo/convoConstants'
+import {ingest} from '#/state/messages/convo/ConvoFirehosePolicy'
+import {
+  fetchHistory,
+  logger,
+  resync,
+} from '#/state/messages/convo/ConvoHistoryPolicy'
+import {getItems as assembleItems} from '#/state/messages/convo/ConvoMessageStore'
 import {generate} from '#/state/messages/convo/convoSnapshot'
 import {
   type ConvoDispatch,
@@ -35,7 +40,6 @@ import {
   ConvoErrorCode,
   type ConvoEvent,
   type ConvoItem,
-  ConvoItemError,
   type ConvoParams,
   type ConvoState,
   ConvoStatus,
@@ -49,54 +53,7 @@ import {
 import {type app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
-const logger = Logger.create(Logger.Context.ConversationAgent)
-
-export function isConvoItemMessage(
-  item: ConvoItem,
-): item is ConvoItem & {type: 'message'} {
-  if (!item) return false
-  return (
-    item.type === 'message' ||
-    item.type === 'deleted-message' ||
-    item.type === 'pending-message'
-  )
-}
-
-function toSystemMessageView(
-  ev: chat.bsky.convo.getLog.$OutputBody['logs'][number],
-): chat.bsky.convo.defs.SystemMessageView | null {
-  const isSystem =
-    bsky.isType(chat.bsky.convo.defs.logAddMember, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logRemoveMember, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logMemberJoin, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logMemberLeave, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logLockConvo, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logUnlockConvo, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logLockConvoPermanently, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logEditGroup, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logCreateJoinLink, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logEditJoinLink, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logEnableJoinLink, ev) ||
-    bsky.isType(chat.bsky.convo.defs.logDisableJoinLink, ev)
-  if (!isSystem) return null
-  return ev.message
-}
-
-/**
- * Derive a deleted-message tombstone from a (now-deleted) message, preserving
- * the fields the deleted view carries so a reply can render it as deleted.
- */
-function toDeletedMessageView(
-  m: chat.bsky.convo.defs.MessageView,
-): $Typed<chat.bsky.convo.defs.DeletedMessageView> {
-  return {
-    $type: 'chat.bsky.convo.defs#deletedMessageView',
-    id: m.id,
-    rev: m.rev,
-    sender: m.sender,
-    sentAt: m.sentAt,
-  }
-}
+export {isConvoItemMessage} from '#/state/messages/convo/ConvoMessageStore'
 
 export class Convo {
   private id: string
@@ -694,101 +651,7 @@ export class Convo {
 
   private fetchMessageHistoryError: {retry: () => void} | undefined
   async fetchMessageHistory() {
-    logger.debug('fetch message history', {})
-
-    /*
-     * If oldestRev is null, we've fetched all history.
-     * Needs to explicitly check for `null` since this is initially `undefined`.
-     */
-    if (this.oldestRev === null) return
-
-    /*
-     * Don't fetch again if a fetch is already in progress
-     */
-    if (this.isFetchingHistory) return
-
-    /*
-     * If we've rendered a retry state for history fetching, exit. Upon retry,
-     * this will be removed and we'll try again.
-     */
-    if (this.fetchMessageHistoryError) return
-
-    const generation = this.historyGeneration
-
-    try {
-      this.isFetchingHistory = true
-      this.commit()
-
-      const nextCursor = this.oldestRev // for TS
-      const response = await networkRetry(2, () => {
-        return this.chatClient.call(chat.bsky.convo.getMessages, {
-          cursor: nextCursor,
-          convoId: this.convoId,
-          limit: HISTORY_PAGE_SIZE,
-        })
-      })
-      const {cursor, messages, relatedProfiles} = response
-
-      /*
-       * The loaded messages were replaced while we were fetching (see
-       * `resync`), so this page no longer joins up with them.
-       */
-      if (generation !== this.historyGeneration) return
-
-      // Trust the cursor for pagination. We can't infer "no more pages" from a
-      // short page: the server pages by raw rows but strips deleted messages
-      // from the response, so a full page containing a deleted message (e.g.
-      // from a deleted account) comes back short *with* a valid cursor. Using a
-      // count heuristic here would stop history fetching early and hide
-      // messages. The tradeoff is one extra empty fetch at the true top.
-      this.oldestRev = cursor ?? null
-
-      if (relatedProfiles) {
-        for (const profile of relatedProfiles) {
-          this.relatedProfiles.set(profile.did, profile)
-        }
-        this.applyProfileShadows()
-      }
-
-      for (const message of messages) {
-        if (
-          bsky.isType(chat.bsky.convo.defs.messageView, message) ||
-          bsky.isType(chat.bsky.convo.defs.deletedMessageView, message) ||
-          bsky.isType(chat.bsky.convo.defs.systemMessageView, message)
-        ) {
-          /*
-           * If this message is already in new messages, it was added by the
-           * firehose ingestion, and we can safely overwrite it. This trusts
-           * the server on ordering, and keeps it in sync.
-           */
-          if (this.newMessages.has(message.id)) {
-            this.newMessages.delete(message.id)
-          }
-          this.pastMessages.set(message.id, message)
-        }
-      }
-    } catch (err) {
-      const e = err as Error
-      if (!isNetworkError(e) && !isErrorMaybeAppPasswordPermissions(e)) {
-        logger.error('failed to fetch message history', {
-          safeMessage: e.message,
-        })
-      }
-
-      if (generation === this.historyGeneration) {
-        this.fetchMessageHistoryError = {
-          retry: () => {
-            void this.fetchMessageHistory()
-          },
-        }
-      }
-    } finally {
-      // a newer generation may have started its own fetch by now
-      if (generation === this.historyGeneration) {
-        this.isFetchingHistory = false
-      }
-      this.commit()
-    }
+    return fetchHistory(this)
   }
 
   private cleanupFirehoseConnection: (() => void) | undefined
@@ -863,211 +726,11 @@ export class Convo {
    * resume.
    */
   private async resync() {
-    if (!this.needsResync || this.isResyncing) return
-    this.isResyncing = true
-    /*
-     * Cleared before fetching, so that another gap during the fetch sets it
-     * again and we fetch once more: this page may predate that gap.
-     */
-    this.needsResync = false
-    const updates = new Map<string, chat.bsky.convo.defs.MessageView | null>()
-    this.updatesDuringResync = updates
-
-    const generation = this.historyGeneration
-    /*
-     * Messages from before the gap are either in the new page, or older than
-     * it and no longer contiguous with it. Anything that arrives while we
-     * fetch is newer than the gap, so keep that.
-     */
-    const staleMessageIds = new Set(this.newMessages.keys())
-
-    void this.refreshConvo()
-
-    try {
-      const {cursor, messages, relatedProfiles} = await networkRetry(2, () => {
-        return this.chatClient.call(chat.bsky.convo.getMessages, {
-          convoId: this.convoId,
-          limit: HISTORY_PAGE_SIZE,
-        })
-      })
-
-      // reset() already threw everything away while we were fetching
-      if (generation !== this.historyGeneration) return
-
-      this.startNewHistoryGeneration()
-      this.oldestRev = cursor ?? null
-      this.fetchMessageHistoryError = undefined
-
-      if (relatedProfiles) {
-        for (const profile of relatedProfiles) {
-          this.relatedProfiles.set(profile.did, profile)
-        }
-        this.applyProfileShadows()
-      }
-
-      this.pastMessages = new Map()
-      for (const message of messages) {
-        if (
-          bsky.isType(chat.bsky.convo.defs.messageView, message) ||
-          bsky.isType(chat.bsky.convo.defs.deletedMessageView, message) ||
-          bsky.isType(chat.bsky.convo.defs.systemMessageView, message)
-        ) {
-          this.pastMessages.set(message.id, message)
-        }
-      }
-      for (const id of this.newMessages.keys()) {
-        if (staleMessageIds.has(id) || this.pastMessages.has(id)) {
-          this.newMessages.delete(id)
-        }
-      }
-      for (const [id, update] of updates) {
-        if (update === null) {
-          this.pastMessages.delete(id)
-          this.newMessages.delete(id)
-        } else {
-          if (this.pastMessages.has(id)) this.pastMessages.set(id, update)
-          if (this.newMessages.has(id)) this.newMessages.set(id, update)
-        }
-      }
-
-      this.commit()
-    } catch (err) {
-      const e = err as Error
-      if (!isNetworkError(e) && !isErrorMaybeAppPasswordPermissions(e)) {
-        logger.error('failed to resync messages', {
-          safeMessage: e.message,
-        })
-      }
-      // unless reset() already started over
-      if (generation === this.historyGeneration) {
-        this.needsResync = true
-      }
-      return
-    } finally {
-      this.isResyncing = false
-      this.updatesDuringResync = undefined
-    }
-
-    // another gap arrived while we were fetching
-    if (this.needsResync) void this.resync()
+    return resync(this)
   }
 
   ingestFirehose(events: chat.bsky.convo.getLog.$OutputBody['logs']) {
-    let needsCommit = false
-
-    for (const ev of events) {
-      /*
-       * If there's a rev, we should handle it. If there's not a rev, we don't
-       * know what it is.
-       */
-      if ('rev' in ev && typeof ev.rev === 'string') {
-        const isUninitialized = !this.latestRev
-        const isNewEvent = this.latestRev && ev.rev > this.latestRev
-
-        /*
-         * We received an event prior to fetching any history, so we can safely
-         * use this as the initial history cursor
-         */
-        if (this.oldestRev === undefined && isUninitialized) {
-          this.oldestRev = ev.rev
-        }
-
-        /*
-         * We only care about new events
-         */
-        if (isNewEvent || isUninitialized) {
-          /*
-           * Update rev regardless of if it's a ev type we care about or not
-           */
-          this.latestRev = ev.rev
-
-          if ('relatedProfiles' in ev && Array.isArray(ev.relatedProfiles)) {
-            for (const profile of ev.relatedProfiles) {
-              this.relatedProfiles.set(profile.did, profile)
-            }
-            this.applyProfileShadows()
-          }
-
-          if (
-            bsky.isType(chat.bsky.convo.defs.logCreateMessage, ev) &&
-            bsky.isType(chat.bsky.convo.defs.messageView, ev.message)
-          ) {
-            /*
-             * If this message is already in past messages, the initial
-             * history fetch raced this log event and already returned it.
-             * Update in place rather than inserting a duplicate into new
-             * messages.
-             */
-            if (this.pastMessages.has(ev.message.id)) {
-              this.pastMessages.set(ev.message.id, ev.message)
-            } else {
-              /**
-               * If this message is already in new messages, it was added by our
-               * sending logic, and is based on client-ordering. When we receive
-               * the "committed" event from the log, we should replace this
-               * reference and re-insert in order to respect the order we received
-               * from the log.
-               */
-              if (this.newMessages.has(ev.message.id)) {
-                this.newMessages.delete(ev.message.id)
-              }
-              this.newMessages.set(ev.message.id, ev.message)
-            }
-            needsCommit = true
-          } else if (
-            bsky.isType(chat.bsky.convo.defs.logDeleteMessage, ev) &&
-            bsky.isType(chat.bsky.convo.defs.deletedMessageView, ev.message)
-          ) {
-            /*
-             * Remove the message itself, and keep its id in `deletedMessages`
-             * so any message that quotes it keeps rendering a deleted-message
-             * tombstone (see `tombstoneDeletedReplyTo`) rather than reverting
-             * to the original hydrated text. We add here rather than relying on
-             * the optimistic entry so deletes from elsewhere (e.g. another
-             * device) are covered too.
-             */
-            this.pastMessages.delete(ev.message.id)
-            this.newMessages.delete(ev.message.id)
-            this.deletedMessages.add(ev.message.id)
-            this.updatesDuringResync?.set(ev.message.id, null)
-            needsCommit = true
-          } else if (
-            (bsky.isType(chat.bsky.convo.defs.logAddReaction, ev) ||
-              bsky.isType(chat.bsky.convo.defs.logRemoveReaction, ev)) &&
-            bsky.isType(chat.bsky.convo.defs.messageView, ev.message)
-          ) {
-            /*
-             * Replace the message wholesale if we have it in state. A resync's
-             * page may have it even if we don't, so that gets it too.
-             */
-            this.updatesDuringResync?.set(ev.message.id, ev.message)
-            if (this.pastMessages.has(ev.message.id)) {
-              this.pastMessages.set(ev.message.id, ev.message)
-              needsCommit = true
-            }
-            if (this.newMessages.has(ev.message.id)) {
-              this.newMessages.set(ev.message.id, ev.message)
-              needsCommit = true
-            }
-          } else {
-            const systemView = toSystemMessageView(ev)
-            if (systemView) {
-              // same as above: avoid duplicating if history fetch won the race
-              if (this.pastMessages.has(systemView.id)) {
-                this.pastMessages.set(systemView.id, systemView)
-              } else {
-                this.newMessages.set(systemView.id, systemView)
-              }
-              needsCommit = true
-            }
-          }
-        }
-      }
-    }
-
-    if (needsCommit) {
-      this.commit()
-    }
+    ingest(this, events)
   }
 
   private pendingMessageFailure: 'recoverable' | 'unrecoverable' | null = null
@@ -1375,135 +1038,8 @@ export class Convo {
     }
   }
 
-  /**
-   * When a message is deleted locally, it's removed from the list, but other
-   * messages that reply to it still carry a hydrated `replyTo` with the
-   * original text until the server re-sends them. Swap that `replyTo` for a
-   * deleted-message tombstone so the quote reflects the deletion immediately,
-   * matching what the server returns on refresh.
-   */
-  private tombstoneDeletedReplyTo(
-    m: chat.bsky.convo.defs.MessageView,
-  ): chat.bsky.convo.defs.MessageView {
-    const {replyTo} = m
-    if (
-      !bsky.isType(chat.bsky.convo.defs.messageView, replyTo) ||
-      !this.deletedMessages.has(replyTo.id)
-    ) {
-      return m
-    }
-    return {...m, replyTo: toDeletedMessageView(replyTo)}
-  }
-
-  /*
-   * Items in reverse order, since FlatList inverts
-   */
   getItems(): ConvoItem[] {
-    const items: ConvoItem[] = []
-
-    this.pastMessages.forEach(m => {
-      if (bsky.isType(chat.bsky.convo.defs.messageView, m)) {
-        items.unshift({
-          type: 'message',
-          key: m.id,
-          message: this.tombstoneDeletedReplyTo(m),
-        })
-      } else if (bsky.isType(chat.bsky.convo.defs.deletedMessageView, m)) {
-        items.unshift({
-          type: 'deleted-message',
-          key: m.id,
-          message: m,
-        })
-      } else if (bsky.isType(chat.bsky.convo.defs.systemMessageView, m)) {
-        items.unshift({
-          type: 'system-message',
-          key: m.id,
-          message: m,
-        })
-      }
-    })
-
-    if (this.fetchMessageHistoryError) {
-      items.unshift({
-        type: 'error',
-        code: ConvoItemError.HistoryFailed,
-        key: ConvoItemError.HistoryFailed,
-        retry: () => {
-          this.maybeRecoverFromNetworkError()
-        },
-      })
-    }
-
-    this.newMessages.forEach(m => {
-      if (bsky.isType(chat.bsky.convo.defs.messageView, m)) {
-        items.push({
-          type: 'message',
-          key: m.id,
-          message: this.tombstoneDeletedReplyTo(m),
-        })
-      } else if (bsky.isType(chat.bsky.convo.defs.deletedMessageView, m)) {
-        items.push({
-          type: 'deleted-message',
-          key: m.id,
-          message: m,
-        })
-      } else if (bsky.isType(chat.bsky.convo.defs.systemMessageView, m)) {
-        items.push({
-          type: 'system-message',
-          key: m.id,
-          message: m,
-        })
-      }
-    })
-
-    this.pendingMessages.forEach(m => {
-      const optimisticReplyTo =
-        m.optimisticReplyTo && this.deletedMessages.has(m.optimisticReplyTo.id)
-          ? toDeletedMessageView(m.optimisticReplyTo)
-          : m.optimisticReplyTo
-      items.push({
-        type: 'pending-message',
-        key: m.id,
-        message: {
-          ...m.message,
-          embed: m.optimisticEmbedView,
-          replyTo: optimisticReplyTo,
-          $type: 'chat.bsky.convo.defs#messageView',
-          id: nanoid(),
-          rev: '__fake__',
-          sentAt: toDatetimeString(new Date()),
-          sender: {
-            $type: 'chat.bsky.convo.defs#messageViewSender',
-            did: this.senderUserDid,
-          },
-        },
-        failed: this.pendingMessageFailure !== null,
-        retry:
-          this.pendingMessageFailure === 'recoverable'
-            ? () => {
-                this.maybeRecoverFromNetworkError()
-              }
-            : undefined,
-      })
-    })
-
-    if (this.firehoseError) {
-      items.push({
-        type: 'error',
-        code: ConvoItemError.FirehoseFailed,
-        key: ConvoItemError.FirehoseFailed,
-        retry: () => {
-          this.firehoseError?.retry()
-        },
-      })
-    }
-
-    return items.filter(item => {
-      if (isConvoItemMessage(item)) {
-        return !this.deletedMessages.has(item.message.id)
-      }
-      return true
-    })
+    return assembleItems(this)
   }
 
   /**
