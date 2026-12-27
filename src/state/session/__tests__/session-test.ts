@@ -1,8 +1,13 @@
 import {type SessionData} from '@atproto/lex-password-session'
 import {describe, expect, it, jest} from '@jest/globals'
 
-import {type Action, getInitialState, reducer, type State} from '../reducer'
 import {sessionDataToSessionAccount} from '../session-core'
+import {
+  type Action,
+  getInitialState,
+  reducer,
+  type State,
+} from '../SessionReducer'
 import {type SessionAccount} from '../types'
 
 jest.mock('jwt-decode', () => ({

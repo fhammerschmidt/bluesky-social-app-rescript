@@ -5,8 +5,6 @@ type options = {handles: array<string>}
 external useProfilesQuery: options => ReactQuery.fullQueryResult<profilesResult> =
   "useProfilesQuery"
 
-@module("#/lib/jwt") external isJwtExpired: string => bool = "isJwtExpired"
-
 module RenderButton = {
   type props = {
     testID: string,

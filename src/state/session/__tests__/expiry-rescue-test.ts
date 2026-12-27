@@ -3,7 +3,7 @@ import {describe, expect, it} from '@jest/globals'
 import {
   MAX_EXPIRY_RESCUE_GENERATIONS,
   pickExpiryRescueCandidate,
-} from '../expiry-rescue'
+} from '../SessionExpiryRescue'
 import {type SessionAccount} from '../types'
 
 function makeAccount(overrides: Partial<SessionAccount> = {}): SessionAccount {

@@ -23,3 +23,21 @@ let isAuthFactorError = value =>
   | AuthFactor(_) => true
   | _ => false
   }
+
+// The session SDK's validated createSession output plus login service.
+type data = {
+  accessJwt: string,
+  active?: bool,
+  did: string,
+  didDoc?: CommonWeb.didDocument,
+  email?: string,
+  emailAuthFactor?: bool,
+  emailConfirmed?: bool,
+  handle: string,
+  refreshJwt: string,
+  status?: string,
+  service: string,
+}
+
+@module("@atproto/lex-password-session") @return(nullable)
+external extractPdsEndpoint: option<CommonWeb.didDocument> => option<string> = "extractPdsEndpoint"

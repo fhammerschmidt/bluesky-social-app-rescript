@@ -1084,6 +1084,9 @@ importers:
       idb-keyval:
         specifier: 6.2.2
         version: 6.2.2
+      jwt-decode:
+        specifier: 4.0.0
+        version: 4.0.0
       lande:
         specifier: 1.0.10
         version: 1.0.10
