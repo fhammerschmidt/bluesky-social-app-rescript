@@ -101,7 +101,7 @@ type item =
   PendingMessage({key: string, message: message, failed: bool, retry: option<unit => unit>})
   | @as("deleted-message") DeletedMessage({key: string, message: deletedMessage})
   | @as("system-message") SystemMessage({key: string, message: systemMessage})
-  | @as("error") ItemError({key: string, code: itemError, retry?: unit => unit})
+  | @as("error") ItemError({code: itemError, key: string, retry?: unit => unit})
 
 // The optimistic embed argument is closed, unlike the SDK's forward-compatible
 // received message embed. Its nested record/preview is still an open SDK union.
