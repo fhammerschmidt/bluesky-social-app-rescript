@@ -3,7 +3,7 @@ type mergeParams = {mergeFeedEnabled?: bool, mergeFeedSources?: array<string>}
 type params = {
   client: RescriptAtproto.Client.t,
   feedParams: mergeParams,
-  feedTuners: array<FeedTuners.tuner>,
+  feedTuners: array<FeedTuner.tunerFn>,
   userInterests?: string,
 }
 

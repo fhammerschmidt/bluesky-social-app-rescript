@@ -26,12 +26,19 @@ import {MergeFeedAPI} from '#/lib/api/feed/MergeFeedApi'
 import {PostListFeedAPI} from '#/lib/api/feed/PostListFeedApi'
 import {type FeedAPI, type ReasonFeedSource} from '#/lib/api/feed/types'
 import {
-  createFeedViewPostsSlices,
+  createSlices as createFeedViewPostsSlices,
+  feedContext as sliceFeedContext,
   type FeedPostNumbering,
-  FeedTuner,
-  type FeedTunerFn,
+  reason as sliceReason,
+  reqId as sliceReqId,
   type ValidFeedPostNumbering,
-} from '#/lib/api/feed-manip'
+} from '#/lib/api/FeedSlice'
+import {
+  type FeedTuner,
+  type FeedTunerFn,
+  make as makeFeedTuner,
+  tune as tuneFeed,
+} from '#/lib/api/FeedTuner'
 import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
@@ -250,7 +257,7 @@ export function usePostFeedQuery(
         const {feedTuners, moderationOpts, ignoreFilterFor, isDiscover} =
           selectArgs
 
-        const tuner = new FeedTuner(feedTuners)
+        const tuner = makeFeedTuner(feedTuners)
 
         // Keep track of the last run and whether we can reuse
         // some already selected pages from there.
@@ -276,7 +283,7 @@ export function usePostFeedQuery(
               if (data.pages[i] && lastData.pages[i] === data.pages[i]) {
                 reusedPages.push(lastResult.pages[i])
                 // Keep the tuner in sync so that the end result is deterministic.
-                tuner.tune(lastData.pages[i].feed)
+                tuneFeed(tuner, lastData.pages[i].feed, false)
                 continue
               }
               // Stop as soon as pages stop matching up.
@@ -294,8 +301,7 @@ export function usePostFeedQuery(
               tuner,
               cursor: page.cursor,
               fetchedAt: page.fetchedAt,
-              slices: tuner
-                .tune(page.feed)
+              slices: tuneFeed(tuner, page.feed, false)
                 .map(slice => {
                   const moderations = slice.items.map(item =>
                     moderatePost(item.post, moderationOpts!),
@@ -322,8 +328,8 @@ export function usePostFeedQuery(
                   if (isDiscover) {
                     userActionHistory.seen(
                       slice.items.map(item => ({
-                        feedContext: slice.feedContext,
-                        reqId: slice.reqId,
+                        feedContext: sliceFeedContext(slice),
+                        reqId: sliceReqId(slice),
                         likeCount: item.post.likeCount ?? 0,
                         repostCount: item.post.repostCount ?? 0,
                         replyCount: item.post.replyCount ?? 0,
@@ -340,9 +346,9 @@ export function usePostFeedQuery(
                     _isFeedPostSlice: true,
                     isIncompleteThread: slice.isIncompleteThread,
                     isFallbackMarker: slice.isFallbackMarker,
-                    feedContext: slice.feedContext,
-                    reqId: slice.reqId,
-                    reason: slice.reason,
+                    feedContext: sliceFeedContext(slice),
+                    reqId: sliceReqId(slice),
+                    reason: sliceReason(slice),
                     feedPostUri: slice.feedPostUri,
                     items: slice.items.map((item, i) => {
                       const feedPostSliceItem: FeedPostSliceItem = {
@@ -411,9 +417,7 @@ export async function pollLatest(page: FeedPage | undefined) {
   logger.debug('usePostFeedQuery: pollLatest')
   const post = await page.api.peekLatest()
   if (post) {
-    const slices = page.tuner.tune([post], {
-      dryRun: true,
-    })
+    const slices = tuneFeed(page.tuner, [post], true)
     if (slices[0]) {
       return true
     }

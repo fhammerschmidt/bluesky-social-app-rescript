@@ -1,6 +1,6 @@
 import {renderHook} from '@testing-library/react-native'
 
-import {FeedTuner} from '#/lib/api/feed-manip'
+import {removeReposts} from '#/lib/api/FeedTuner'
 import {useFeedTuners} from './FeedTuners'
 
 jest.mock('#/lib/api/feed/HomeFeedApi', () => ({
@@ -26,7 +26,7 @@ describe('Replies feed tuners', () => {
       const {result} = renderHook(() =>
         useFeedTuners(`author|did:plc:alice|${filter}`),
       )
-      expect(result.current).toEqual([FeedTuner.removeReposts])
+      expect(result.current).toEqual([removeReposts])
     },
   )
 })

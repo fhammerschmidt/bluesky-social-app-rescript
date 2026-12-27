@@ -5,7 +5,7 @@ import {useInfiniteQuery} from '@tanstack/react-query'
 
 import {FollowingV2CustomFeedAPI as CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
 import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
-import {FeedTuner} from '#/lib/api/feed-manip'
+import {make as makeFeedTuner, tune as tuneFeed} from '#/lib/api/FeedTuner'
 import {feedUriToHref} from '#/lib/strings/urlHelpers'
 import {useFeedTuners} from '#/state/preferences/FeedTuners'
 import {useModerationOpts} from '#/state/preferences/ModerationOptions'
@@ -111,10 +111,9 @@ export function useSavedFeedSamples({
           ? {cursors: page.cursors, offset: page.offset}
           : undefined,
       select: ({pages}) => {
-        const tuner = new FeedTuner(feedTuners)
+        const tuner = makeFeedTuner(feedTuners)
         return pages.map(page =>
-          tuner
-            .tune(page.feed)
+          tuneFeed(tuner, page.feed, false)
             .map(slice =>
               toFeedPostSlice(slice, {moderationOpts: moderationOpts!}),
             )

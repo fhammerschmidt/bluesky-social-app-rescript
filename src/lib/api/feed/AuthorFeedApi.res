@@ -3,13 +3,6 @@ module Client = RescriptAtproto.Client
 module Post = RescriptAtproto.PostView
 
 type params = {client: Client.t, feedParams: Types.authorParams}
-type reason
-
-@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
-external reasonRepost: LexiconBindings.schema<reason> = "reasonRepost"
-
-@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
-external reasonPin: LexiconBindings.schema<reason> = "reasonPin"
 
 let rec isAuthorReplyChain = (actor, post: Types.item, posts: array<Types.item>) => {
   if Post.authorDid(post.post) !== actor {
@@ -40,8 +33,8 @@ let filter = (params, feed: array<Types.item>) =>
   if authorThreads(params) {
     feed->Array.filter(post => {
       let reply = post.reply
-      let repost = LexiconBindings.isType(reasonRepost, post.reason)
-      let pin = LexiconBindings.isType(reasonPin, post.reason)
+      let repost = LexiconBindings.isType(Types.reasonRepost, post.reason)
+      let pin = LexiconBindings.isType(Types.reasonPin, post.reason)
       !JsValue.isTruthy(reply) || repost || pin || isAuthorReplyChain(params.actor, post, feed)
     })
   } else {

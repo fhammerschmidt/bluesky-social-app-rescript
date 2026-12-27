@@ -1,7 +1,7 @@
 import {type $Typed} from '@atproto/lex'
 import {type QueryClient} from '@tanstack/react-query'
 
-import {type ValidFeedPostNumbering} from '#/lib/api/feed-manip'
+import {type ValidFeedPostNumbering} from '#/lib/api/FeedSlice'
 import {
   type createPostThreadOtherQueryKey,
   type createPostThreadQueryKey,

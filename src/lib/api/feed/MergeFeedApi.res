@@ -6,7 +6,7 @@ type mergeParams = {mergeFeedEnabled?: bool, mergeFeedSources?: array<string>}
 type params = {
   client: Client.t,
   feedParams: mergeParams,
-  feedTuners: array<FeedTuners.tuner>,
+  feedTuners: array<FeedTuner.tunerFn>,
   userInterests?: string,
 }
 
@@ -29,18 +29,7 @@ type api = {
   fetch: Types.fetchParams => promise<Types.page>,
 }
 
-type tuner
 type sourceReason = {@as("$type") tag: [#reasonFeedSource], uri: string, href: string}
-
-@module("#/lib/api/feed-manip") @new
-external createTuner: array<FeedTuners.tuner> => tuner = "FeedTuner"
-
-@send
-external tune: (
-  tuner,
-  array<Types.item>,
-  {dryRun: bool},
-) => array<{@as("_feedPost") feedPost: Types.item}> = "tune"
 
 @module("#/lib/async/bundle")
 external bundle: ('a => promise<'b>) => 'a => promise<'b> = "bundleAsync"
@@ -84,14 +73,14 @@ let makeSource = (getPage: (option<string>, float) => promise<option<Types.page>
 }
 
 let followingSource = (client, feedTuners) => {
-  let tuner = createTuner(feedTuners)
+  let tuner = FeedTuner.make(feedTuners)
   makeSource(async (cursor, limit) => {
     let {?cursor, feed}: Types.timelinePage = await client->Client.call(
       Types.timeline,
       {cursor, limit},
     )
-    let slices = tuner->tune(feed, {dryRun: false})
-    Some({?cursor, feed: slices->Array.map(slice => slice.feedPost)})
+    let slices = FeedTuner.tune(tuner, feed, false)
+    Some({?cursor, feed: slices->Array.map(slice => slice.FeedSlice.feedPost)})
   }, ~capped=false)
 }
 

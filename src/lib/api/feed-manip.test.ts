@@ -1,5 +1,6 @@
 import {type app} from '#/lexicons'
-import {createFeedViewPostsSlices} from './feed-manip'
+import {createSlices as createFeedViewPostsSlices} from './FeedSlice'
+import {make, tune} from './FeedTuner'
 
 jest.mock('./feed/HomeFeedApi', () => ({
   FALLBACK_MARKER_POST: {post: {uri: 'at://did:plc:test/app.bsky.feed.post/1'}},
@@ -47,5 +48,23 @@ describe('createFeedViewPostsSlices', () => {
       [parent.uri, {opThreadPostIndex: 2, opThreadPostCount: 4}],
       [selected.uri, {opThreadPostIndex: 3, opThreadPostCount: 4}],
     ])
+  })
+})
+
+describe('feed tuner cache', () => {
+  it('does not consume seen keys in a dry run and drops repeated leading context', () => {
+    const root = post('root')
+    const parent = post('parent')
+    const reply = post('reply')
+    const tuner = make([])
+    const feed = [{post: root}, {post: reply, reply: {root, parent}}]
+    expect(tune(tuner, feed, true)).toHaveLength(2)
+    expect(tuner.seenUris.size).toBe(0)
+    const selected = tune(tuner, feed, false)
+    expect(selected[1].items.map(item => item.post.uri)).toEqual([
+      parent.uri,
+      reply.uri,
+    ])
+    expect(tune(tuner, feed, false)).toEqual([])
   })
 })
