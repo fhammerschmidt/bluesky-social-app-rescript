@@ -180,7 +180,7 @@ jest.mock('#/state/shell/landing', () => ({
 jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({requestSwitchToAccount: mockRequest}),
 }))
-jest.mock('#/state/shell/progress-guide', () => ({
+jest.mock('#/state/shell/progressGuide', () => ({
   useProgressGuideControls: () => ({captureAction: mockCapture}),
   ProgressGuideAction: {Follow: 'follow'},
 }))

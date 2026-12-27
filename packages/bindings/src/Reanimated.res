@@ -746,3 +746,6 @@ let createEmptyFloatSharedValue = () =>
     get: () => 0.,
     set: () => (),
   })
+
+@module("react-native-reanimated")
+external withTimingEasingCallback: (float, easingTimingConfig, unit => unit) => float = "withTiming"

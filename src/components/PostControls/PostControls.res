@@ -57,7 +57,7 @@ external useOpenComposer: unit => composer = "useOpenComposer"
 
 type progressGuide = {captureAction: [#like] => unit}
 
-@module("#/state/shell/progress-guide")
+@module("#/state/shell/progressGuide")
 external useProgressGuideControls: unit => progressGuide = "useProgressGuideControls"
 
 type metricData = {

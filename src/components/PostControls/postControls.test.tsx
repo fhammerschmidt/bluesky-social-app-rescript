@@ -142,7 +142,7 @@ jest.mock('#/state/session', () => ({useRequireAuth: () => mockRequireAuth}))
 jest.mock('#/lib/hooks/useOpenComposer', () => ({
   useOpenComposer: () => ({openComposer: mockComposer}),
 }))
-jest.mock('#/state/shell/progress-guide', () => ({
+jest.mock('#/state/shell/progressGuide', () => ({
   ProgressGuideAction: {Like: 'like'},
   useProgressGuideControls: () => ({captureAction: mockCapture}),
 }))
