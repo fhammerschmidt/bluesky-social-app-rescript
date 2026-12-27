@@ -266,7 +266,7 @@ module ChatListView = {
         AddMembersFlowUi.scrollToOffset(list, {animated: Screen.isNative, offset: 0.0})
       )
       if isWithinSplitView {
-        LeftColumnScroll.splitViewLeftScroll.current = 0.0
+        LeftColumnScroll.splitViewLeftScroll := 0.
         restoredRef.current = true
       }
       NativeControl.createAwaitGuard(
@@ -281,7 +281,7 @@ module ChatListView = {
     }, (scrollElRef, refetch, isWithinSplitView))
     let onContentSizeChange = React.useCallback2((_width: float, height: float) => {
       if isWithinSplitView && !restoredRef.current {
-        let offset = LeftColumnScroll.splitViewLeftScroll.current
+        let offset = LeftColumnScroll.splitViewLeftScroll.contents
         if offset > 0.0 && height >= offset {
           scrollElRef.current
           ->Nullable.toOption
