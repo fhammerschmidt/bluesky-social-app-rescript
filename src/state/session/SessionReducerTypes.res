@@ -1,5 +1,5 @@
-// Reducers see identity and the service only, never the live password session.
-type bundle = {service: Url.t}
+// The reducer retains the actual bundle object; stale callback rejection uses identity.
+type bundle = SessionBundleTypes.view
 type bundleState = {bundle: bundle, did: option<string>}
 
 type state = {
