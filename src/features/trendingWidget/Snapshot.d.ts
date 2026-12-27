@@ -9,7 +9,7 @@ export type TrendingWidgetCopy = {
 type Trend = app.bsky.unspecced.getTrends.$OutputBody['trends'][number]
 
 export function updateTrendingWidgetSnapshot(
-  _trends: Trend[],
-  _copy: TrendingWidgetCopy,
-  _recId?: string,
-) {}
+  trends: Trend[],
+  copy: TrendingWidgetCopy,
+  recId?: string,
+): void

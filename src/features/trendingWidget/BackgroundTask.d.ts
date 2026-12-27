@@ -8,12 +8,12 @@ type BackgroundConfig = {
   mutedWords: Parameters<typeof filterTrends>[1]
 }
 
-export async function registerTrendingWidgetBackgroundTask() {}
+export function registerTrendingWidgetBackgroundTask(): Promise<void>
 
-export async function unregisterTrendingWidgetBackgroundTask() {}
+export function unregisterTrendingWidgetBackgroundTask(): Promise<void>
 
-export async function saveTrendingWidgetBackgroundConfig(
+export function saveTrendingWidgetBackgroundConfig(
   _config: BackgroundConfig,
-) {}
+): Promise<void>
 
-export async function clearTrendingWidgetBackgroundConfig() {}
+export function clearTrendingWidgetBackgroundConfig(): Promise<void>
