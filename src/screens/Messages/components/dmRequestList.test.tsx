@@ -123,7 +123,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/queries/messages/get-unread-counts', () => ({
+jest.mock('#/state/queries/messages/getUnreadCounts', () => ({
   UNREAD_REQUEST_CAP: 100,
 }))
 jest.mock('#/components/Skeleton', () => ({

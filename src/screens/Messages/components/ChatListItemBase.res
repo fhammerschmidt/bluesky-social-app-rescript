@@ -42,11 +42,11 @@ let make = (props: U.baseProps) => {
   let {currentAccount} = DmInfoPanelUi.useSession()
   let menuControl = U.useMenuControl()
   let leaveConvoControl = BadgeUi.useDialogControl()
-  let {mutate: markAsRead} = ConvoUi.useMarkAsRead()
+  let {mutate: markAsRead} = ConversationQueries.useMarkAsReadMutation()
   let {gtMobile} = U.useBreakpoints()
   let {isWithinLeftPanel} = U.useSplitView()
   let haptics = U.useHaptics()
-  let queryClient = ConvoUi.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let isGroupConvo = convo.kind == #group
   let details = convo->Util.groupDetails
   let hasUnread =
@@ -151,7 +151,7 @@ let make = (props: U.baseProps) => {
   })
   let onPress = React.useCallback5(e => {
     convo.view.members->Array.forEach(member => ConvoUi.cacheProfile(queryClient, member))
-    U.precache(queryClient, convo.view)
+    ConversationQueries.precacheConvoQuery(queryClient, convo.view)
     U.decrementBadgeCount(convo.view->U.unreadCount)->ignore
     if isDeletedAccount {
       e->U.preventDefault
@@ -214,7 +214,7 @@ let make = (props: U.baseProps) => {
                   {name: "longpress", label: l(Lingui.msg({message: "Open conversation options"}))},
                 ])
               : None}
-            onPressIn={() => U.precache(queryClient, convo.view)}
+            onPressIn={() => ConversationQueries.precacheConvoQuery(queryClient, convo.view)}
             onPress
             onLongPress={showMenu && AppEnv.isNative ? Some(onLongPress) : None}
             onAccessibilityAction={showMenu ? Some(onLongPress) : None}

@@ -25,8 +25,8 @@ let \"DoneStep" = (props: doneProps) => {
   let shadow = Report.useProfileShadow(props.profile)
   let (queueBlock, _) = Report.useBlockMutationQueue(shadow)
 
-  let {mutate: leaveConvo} = Report.useLeaveConvo(
-    props.convoId,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(props.convoId),
     {
       onMutate: () => {
         if props.currentScreen == #conversation {
@@ -35,7 +35,7 @@ let \"DoneStep" = (props: doneProps) => {
           )
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(l(Lingui.msg({message: "Could not leave chat"})), {kind: #error}),
     },
   )

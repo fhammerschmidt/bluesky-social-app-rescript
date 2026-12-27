@@ -83,3 +83,8 @@ type editOverride = {
 }
 
 type statusOverride = {@as("enabledStatus") updatedStatus: string}
+
+// A pure copy used both by accepted-request navigation and list-cache updates.
+// Keep it separate from query hooks and their module initialization.
+type acceptedStatus = {@as("status") acceptedStatus: [#accepted]}
+let acceptedConvo = (convo: convo): convo => copyUpdate(convo, () => {acceptedStatus: #accepted})

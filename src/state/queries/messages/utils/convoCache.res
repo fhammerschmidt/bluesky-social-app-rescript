@@ -5,7 +5,7 @@ type snapshot = {
   prevListEntries: array<(ReactQuery.queryKey, Nullable.t<Types.listData>)>,
 }
 
-@module("../conversation") external convoKey: string => array<string> = "RQKEY"
+let convoKey = ConversationQueries.\"RQKEY"
 @module("../list-conversations") external convoListKey: string = "RQKEY_ROOT"
 
 let updateConvoOptimistic = (queryClient, convoId, updater: Types.convo => option<Types.convo>) => {

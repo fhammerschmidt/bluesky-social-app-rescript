@@ -1058,3 +1058,45 @@ external useSyncSnapshotErrorMutation: syncSnapshotErrorOptions<
   'result,
   'context,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+type syncVariableSnapshotOptions<'variables, 'result, 'context> = {
+  @as("mutationFn") runVariableSnapshot: 'variables => promise<'result>,
+  @as("onMutate") prepareVariableSnapshot: 'variables => option<'context>,
+  @as("onSuccess") commitVariableSnapshot: ('result, 'variables) => unit,
+  @as("onError") failVariableSnapshot: (JsPromise.reason, 'variables, option<'context>) => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncVariableSnapshotMutation: syncVariableSnapshotOptions<
+  'variables,
+  'result,
+  'context,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type syncKeyedSnapshotOptions<'key, 'variables, 'result, 'context> = {
+  @as("mutationKey") snapshotMutationKey: 'key,
+  @as("mutationFn") runKeyedSnapshot: 'variables => promise<'result>,
+  @as("onMutate") prepareKeyedSnapshot: 'variables => option<'context>,
+  @as("onSuccess") commitKeyedSnapshot: 'result => unit,
+  @as("onError") failKeyedSnapshot: (JsPromise.reason, 'variables, option<'context>) => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncKeyedSnapshotMutation: syncKeyedSnapshotOptions<
+  'key,
+  'variables,
+  'result,
+  'context,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type keyPredicateOptions<'key> = {
+  @as("queryKey") matchingKey: 'key,
+  @as("predicate") keyPredicate: query => bool,
+}
+
+@send
+external updateMatchingKey: (
+  client,
+  keyPredicateOptions<'key>,
+  Nullable.t<'result> => Nullable.t<'result>,
+) => array<(queryKey, Nullable.t<'result>)> = "setQueriesData"

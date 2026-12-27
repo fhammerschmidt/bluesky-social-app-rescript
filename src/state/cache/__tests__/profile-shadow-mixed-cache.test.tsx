@@ -13,7 +13,7 @@ for (const path of [
   '#/state/queries/explore-feed-previews',
   '#/state/queries/findContactsQueries',
   '#/state/queries/known-followers',
-  '#/state/queries/messages/conversation',
+  '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/list-conversations',
   '#/state/queries/my-blocked-accounts',
   '#/state/queries/my-muted-accounts',

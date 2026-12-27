@@ -159,7 +159,7 @@ jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => mockQuery,
   useProfileBlockMutationQueue: (shadow: unknown) => mockBlockHook(shadow),
 }))
-jest.mock('#/state/queries/messages/leave-conversation', () => ({
+jest.mock('#/state/queries/messages/leaveConversation', () => ({
   useLeaveConvo: (id: string, options: MutationOptions) => {
     mockLeaveOptions(id, options)
     return {mutate: mockLeave}

@@ -24,10 +24,10 @@ let \"ChatEnded" = (props: props) => {
   | _ => false
   }
 
-  let {mutate: leaveConvo} = Status.useLeaveConvo(
-    convo.view.id,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(convo.view.id),
     {
-      onSuccess: () =>
+      onSuccess: _ =>
         navigation->AfterReportUi.dispatch(
           AfterReportUi.navigationAction(
             {animation: #pop},
@@ -35,7 +35,8 @@ let \"ChatEnded" = (props: props) => {
             #replace,
           ),
         ),
-      onError: e => {
+      onError: reason => {
+        let e = JsValue.toUnknown(reason)
         Status.logError("Failed to leave group chat", {message: e})
         Actions.toastWithOptions(
           l(Lingui.msg({message: "Failed to leave group chat", context: "toast"})),

@@ -8,7 +8,7 @@ import {isNetworkError} from '#/lib/strings/errors'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {type Shadow} from '#/state/cache/types'
-import {useLeaveConvo} from '#/state/queries/messages/leave-conversation'
+import {useLeaveConvo} from '#/state/queries/messages/leaveConversation'
 import {
   createListMutualGroupsQueryKey,
   useListMutualGroupsQuery,

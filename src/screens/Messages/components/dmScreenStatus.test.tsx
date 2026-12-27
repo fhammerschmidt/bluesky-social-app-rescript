@@ -157,13 +157,13 @@ jest.mock('@tanstack/react-query', () => ({
     return {mutate: mockMutate, isPending: mockPending}
   },
 }))
-jest.mock('#/state/queries/messages/leave-conversation', () => ({
+jest.mock('#/state/queries/messages/leaveConversation', () => ({
   useLeaveConvo: (id: string, options: LeaveOptions) => {
     mockLeaveOptions(id, options)
     return {mutate: mockLeave}
   },
 }))
-jest.mock('#/state/queries/messages/lock-conversation', () => ({
+jest.mock('#/state/queries/messages/lockConversation', () => ({
   useLockConvo: (id: string, options: LeaveOptions) => {
     mockLockOptions(id, options)
     return {mutate: mockLock}

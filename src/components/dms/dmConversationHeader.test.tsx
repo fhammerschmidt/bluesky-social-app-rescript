@@ -206,11 +206,11 @@ jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
 }))
-jest.mock('#/state/queries/messages/conversation', () => ({
+jest.mock('#/state/queries/messages/conversationQueries', () => ({
   useConvoQuery: () => ({data: mockConvoData}),
   useMarkAsReadMutation: () => ({mutate: mockMark}),
 }))
-jest.mock('#/state/queries/messages/mute-conversation', () => ({
+jest.mock('#/state/queries/messages/muteConversation', () => ({
   useMuteConvo: (id: string, options: MuteOptions) => {
     mockMuteOptions(id, options)
     return {mutate: mockMute}

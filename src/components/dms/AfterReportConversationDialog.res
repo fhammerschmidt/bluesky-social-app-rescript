@@ -29,8 +29,8 @@ let \"DoneStep" = (props: doneProps) => {
       setActions(newActions)
     }
   }
-  let {mutate: leaveConvo} = Report.useLeaveConvo(
-    props.convoId,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(props.convoId),
     {
       onMutate: () => {
         if props.currentScreen == #conversation {
@@ -39,7 +39,7 @@ let \"DoneStep" = (props: doneProps) => {
           )
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(l(Lingui.msg({message: "Could not leave chat"})), {kind: #error}),
     },
   )

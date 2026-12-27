@@ -83,9 +83,6 @@ type longPressEvent = {currentTarget: unknown}
 @send external openLongPressMenu: (ConvoUi.menuControl, longPressEvent) => unit = "open"
 @send external preventDefault: Ui.gestureEvent => unit = "preventDefault"
 
-@module("#/state/queries/messages/conversation")
-external precache: (ConvoUi.queryClient, DmLexicon.convo) => unit = "precacheConvoQuery"
-
 @module("#/lib/notifications/notifications")
 external decrementBadgeCount: float => promise<unknown> = "decrementBadgeCount"
 

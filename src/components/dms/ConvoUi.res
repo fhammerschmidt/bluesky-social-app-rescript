@@ -7,8 +7,7 @@ type blockInfo = {
   userBlock: option<BlockedByListDialog.cause>,
 }
 
-type queryClient
-@module("@tanstack/react-query") external useQueryClient: unit => queryClient = "useQueryClient"
+type queryClient = ReactQuery.client
 
 @module("#/state/queries/profile")
 external cacheProfile: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
@@ -19,26 +18,7 @@ external useBlockMutationQueue: Profile.view => (
   unit => promise<unknown>,
 ) = "useProfileBlockMutationQueue"
 
-type conversation = {id: string, muted: bool}
 @get external muted: DmLexicon.convo => bool = "muted"
-type queryParams = {convoId: string}
-type convoQuery = {data: Nullable.t<conversation>}
-
-@module("#/state/queries/messages/conversation")
-external useConvoQuery: queryParams => convoQuery = "useConvoQuery"
-
-type readMutation = {mutate: queryParams => unit}
-
-@module("#/state/queries/messages/conversation")
-external useMarkAsRead: unit => readMutation = "useMarkAsReadMutation"
-
-type muteParams = {mute: bool}
-type muteResult = {convo: conversation}
-type muteOptions = {onSuccess: muteResult => unit, onError: unit => unit}
-type muteMutation = {mutate: muteParams => unit}
-
-@module("#/state/queries/messages/mute-conversation")
-external useMuteConvo: (string, muteOptions) => muteMutation = "useMuteConvo"
 
 type navigation
 type profileParams = {name: string}

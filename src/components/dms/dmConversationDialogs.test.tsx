@@ -164,7 +164,7 @@ jest.mock('#/lib/routes/navigation', () => ({
     ...args: Parameters<typeof mockNavigationAction>
   ) => mockNavigationAction(...args),
 }))
-jest.mock('#/state/queries/messages/leave-conversation', () => ({
+jest.mock('#/state/queries/messages/leaveConversation', () => ({
   useLeaveConvo: (...args: Parameters<typeof mockLeaveOptions>) => {
     mockLeaveOptions(...args)
     return {mutate: mockLeave}

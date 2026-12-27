@@ -192,16 +192,16 @@ jest.mock('@react-navigation/native', () => ({
   StackActions: {pop: () => mockPop},
   useNavigation: () => mockNav,
 }))
-jest.mock('#/state/queries/messages/accept-conversation', () => ({
+jest.mock('#/state/queries/messages/acceptConversation', () => ({
   useAcceptConversation: (id: string, options: Options) => {
     mockAcceptOptions(id, options)
     return {mutate: mockAccept, isPending: mockPending}
   },
 }))
-jest.mock('#/state/queries/messages/conversation', () => ({
+jest.mock('#/state/queries/messages/conversationQueries', () => ({
   precacheConvoQuery: (...args: unknown[]) => mockPrecache(...args),
 }))
-jest.mock('#/state/queries/messages/leave-conversation', () => ({
+jest.mock('#/state/queries/messages/leaveConversation', () => ({
   useLeaveConvo: (id: string, options: Options) => {
     mockLeaveOptions(id, options)
     return {mutate: mockLeave}
