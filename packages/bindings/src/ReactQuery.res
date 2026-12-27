@@ -1148,3 +1148,34 @@ type persistedSelectedQueryOptions<'key, 'result> = {
 external usePersistedSelectedQuery: persistedSelectedQueryOptions<'key, 'result> => fullQueryResult<
   'result,
 > = "useQuery"
+
+type focusPlaceholderQueryOptions<'key, 'result> = {
+  @as("staleTime") focusPlaceholderStaleTime: float,
+  refetchOnWindowFocus: bool,
+  @as("queryKey") focusPlaceholderKey: 'key,
+  @as("queryFn") focusPlaceholderRun: unit => promise<'result>,
+  @as("placeholderData") focusPlaceholder: unit => option<'result>,
+  @as("enabled") focusPlaceholderEnabled: bool,
+}
+
+@module("@tanstack/react-query")
+external useFocusPlaceholderQuery: focusPlaceholderQueryOptions<'key, 'result> => fullQueryResult<
+  'result,
+> = "useQuery"
+
+type keepData<'result> = option<'result> => option<'result>
+@module("@tanstack/react-query") external keepLatestData: keepData<'result> = "keepPreviousData"
+
+type previousPlaceholderQueryOptions<'key, 'result> = {
+  @as("enabled") previousPlaceholderEnabled: bool,
+  @as("staleTime") previousPlaceholderStaleTime: float,
+  @as("queryKey") previousPlaceholderKey: 'key,
+  @as("queryFn") previousPlaceholderRun: unit => promise<'result>,
+  @as("placeholderData") previousPlaceholder: option<keepData<'result>>,
+}
+
+@module("@tanstack/react-query")
+external usePreviousPlaceholderQuery: previousPlaceholderQueryOptions<
+  'key,
+  'result,
+> => fullQueryResult<'result> = "useQuery"

@@ -1,42 +1,22 @@
 import {useCallback} from 'react'
-import {type Client, type Un$Typed} from '@atproto/lex'
 import {
-  type AtIdentifierString,
   AtUri,
   type AtUriString,
   type DidString,
   toDatetimeString,
 } from '@atproto/syntax'
-import {
-  deleteFollow,
-  follow,
-  muteActor,
-  unmuteActor,
-  upsertProfile,
-} from '@bsky/sdk'
+import {deleteFollow, follow, muteActor, unmuteActor} from '@bsky/sdk'
 import {
   type InfiniteData,
-  keepPreviousData,
-  type QueryClient,
   useMutation,
-  useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
 
-import {uploadBlob} from '#/lib/api'
-import {until} from '#/lib/async/until'
 import {useToggleMutationQueue} from '#/lib/hooks/useToggleMutationQueue'
 import {updateProfileShadow} from '#/state/cache/profileShadow'
 import {type Shadow} from '#/state/cache/types'
-import {type ImageMeta} from '#/state/gallery'
-import {STALE} from '#/state/queries'
 import {resetProfilePostsQueries} from '#/state/queries/post-feed'
 import {RQKEY as PROFILE_FOLLOWS_RQKEY} from '#/state/queries/profile-follows'
-import {
-  unstableCacheProfileView,
-  useUnstableProfileViewCache,
-} from '#/state/queries/unstableProfileCache'
-import {useUpdateProfileVerificationCache} from '#/state/queries/verification/useUpdateProfileVerificationCache'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import * as userActionHistory from '#/state/userActionHistory'
 import {useAnalytics} from '#/analytics'
@@ -50,227 +30,21 @@ import {
 import {RQKEY_ROOT as RQKEY_LIST_CONVOS} from './messages/listConversations'
 import {RQKEY as RQKEY_MY_BLOCKED} from './myBlockedAccounts'
 import {RQKEY as RQKEY_MY_MUTED} from './myMutedAccounts'
+import {findProfileQueryData} from './ProfileQueries'
 
-export * from '#/state/queries/unstableProfileCache'
-/**
- * @deprecated use {@link unstableCacheProfileView} instead
- */
-export const precacheProfile = unstableCacheProfileView
-
-const RQKEY_ROOT = 'profile'
-export const RQKEY = (did: string) => [RQKEY_ROOT, did]
-
-export const profilesQueryKeyRoot = 'profiles'
-export const profilesQueryKey = (handles: string[]) => [
+export {
+  findAllProfilesInQueryData,
+  findProfileQueryData,
+  precacheProfile,
+  profilesQueryKey,
   profilesQueryKeyRoot,
-  handles,
-]
-
-export function useProfileQuery({
-  did,
-  staleTime = STALE.SECONDS.FIFTEEN,
-}: {
-  did: string | undefined
-  staleTime?: number
-}) {
-  const client = useAppviewClient()
-  const {getUnstableProfile} = useUnstableProfileViewCache()
-  return useQuery<app.bsky.actor.defs.ProfileViewDetailed>({
-    // WARNING
-    // this staleTime is load-bearing
-    // if you remove it, the UI infinite-loops
-    // -prf
-    staleTime,
-    refetchOnWindowFocus: true,
-    queryKey: RQKEY(did ?? ''),
-    queryFn: async () => {
-      return await client.call(app.bsky.actor.getProfile, {
-        actor: (did ?? '') as AtIdentifierString,
-      })
-    },
-    placeholderData: () => {
-      if (!did) return
-      return getUnstableProfile(did) as app.bsky.actor.defs.ProfileViewDetailed
-    },
-    enabled: !!did,
-  })
-}
-
-export function useProfilesQuery({
-  handles,
-  maintainData,
-}: {
-  handles: string[]
-  maintainData?: boolean
-}) {
-  const client = useAppviewClient()
-  return useQuery({
-    enabled: handles.length > 0,
-    staleTime: STALE.MINUTES.FIVE,
-    queryKey: profilesQueryKey(handles),
-    queryFn: async () => {
-      return await client.call(app.bsky.actor.getProfiles, {
-        actors: handles as AtIdentifierString[],
-      })
-    },
-    placeholderData: maintainData ? keepPreviousData : undefined,
-  })
-}
-
-export function usePrefetchProfileQuery() {
-  const client = useAppviewClient()
-  const queryClient = useQueryClient()
-  const prefetchProfileQuery = useCallback(
-    async (did: string) => {
-      await queryClient.prefetchQuery({
-        staleTime: STALE.SECONDS.THIRTY,
-        queryKey: RQKEY(did),
-        queryFn: async () => {
-          return await client.call(app.bsky.actor.getProfile, {
-            actor: (did || '') as AtIdentifierString,
-          })
-        },
-      })
-    },
-    [queryClient, client],
-  )
-  return prefetchProfileQuery
-}
-
-interface ProfileUpdateParams {
-  profile: app.bsky.actor.defs.ProfileViewDetailed
-  updates:
-    | Un$Typed<app.bsky.actor.profile.Main>
-    | ((
-        existing: Un$Typed<app.bsky.actor.profile.Main>,
-      ) => Un$Typed<app.bsky.actor.profile.Main>)
-  newUserAvatar?: ImageMeta | undefined | null
-  newUserBanner?: ImageMeta | undefined | null
-  checkCommitted?: (
-    profile: app.bsky.actor.getProfile.$OutputBody | undefined,
-    err: unknown,
-  ) => boolean
-}
-export function useProfileUpdateMutation() {
-  const queryClient = useQueryClient()
-  const pdsClient = usePdsClient()
-  const appviewClient = useAppviewClient()
-  const updateProfileVerificationCache = useUpdateProfileVerificationCache()
-  return useMutation<void, Error, ProfileUpdateParams>({
-    mutationFn: async ({
-      profile,
-      updates,
-      newUserAvatar,
-      newUserBanner,
-      checkCommitted,
-    }) => {
-      let newUserAvatarPromise: ReturnType<typeof uploadBlob> | undefined
-      if (newUserAvatar) {
-        newUserAvatarPromise = uploadBlob(
-          pdsClient,
-          newUserAvatar.path,
-          newUserAvatar.mime,
-        )
-      }
-      let newUserBannerPromise: ReturnType<typeof uploadBlob> | undefined
-      if (newUserBanner) {
-        newUserBannerPromise = uploadBlob(
-          pdsClient,
-          newUserBanner.path,
-          newUserBanner.mime,
-        )
-      }
-      await pdsClient.call(upsertProfile, async existing => {
-        let next: Un$Typed<app.bsky.actor.profile.Main> = existing || {}
-        if (typeof updates === 'function') {
-          next = updates(next)
-        } else {
-          next.displayName = updates.displayName || undefined
-          next.description = updates.description || undefined
-          if ('pinnedPost' in updates) {
-            next.pinnedPost = updates.pinnedPost
-          }
-          if ('links' in updates) {
-            next.links = updates.links
-          }
-          if ('pronouns' in updates) {
-            next.pronouns = updates.pronouns || undefined
-          }
-        }
-        if (newUserAvatarPromise) {
-          const res = await newUserAvatarPromise
-          next.avatar = res.blob
-        } else if (newUserAvatar === null) {
-          next.avatar = undefined
-        }
-        if (newUserBannerPromise) {
-          const res = await newUserBannerPromise
-          next.banner = res.blob
-        } else if (newUserBanner === null) {
-          next.banner = undefined
-        }
-        return next
-      })
-      await whenAppViewReady(
-        appviewClient,
-        profile.did,
-        checkCommitted ||
-          (fresh => {
-            if (!fresh) return false
-            if (typeof newUserAvatar !== 'undefined') {
-              if (newUserAvatar === null && fresh.avatar) {
-                // url hasn't cleared yet
-                return false
-              } else if (fresh.avatar === profile.avatar) {
-                // url hasn't changed yet
-                return false
-              }
-            }
-            if (typeof newUserBanner !== 'undefined') {
-              if (newUserBanner === null && fresh.banner) {
-                // url hasn't cleared yet
-                return false
-              } else if (fresh.banner === profile.banner) {
-                // url hasn't changed yet
-                return false
-              }
-            }
-            if (typeof updates === 'function') {
-              return true
-            }
-            if (
-              'links' in updates &&
-              (fresh.links ?? []).map(link => link.cid).join() !==
-                (updates.links ?? []).map(ref => ref.cid).join()
-            ) {
-              // links come from separate records, so compare those too
-              return false
-            }
-            if (
-              'pronouns' in updates &&
-              (fresh.pronouns || undefined) !== (updates.pronouns || undefined)
-            ) {
-              return false
-            }
-            return (
-              fresh.displayName === updates.displayName &&
-              fresh.description === updates.description
-            )
-          }),
-      )
-    },
-    async onSuccess(_, variables) {
-      // invalidate cache
-      void queryClient.invalidateQueries({
-        queryKey: RQKEY(variables.profile.did),
-      })
-      void queryClient.invalidateQueries({
-        queryKey: [profilesQueryKeyRoot, [variables.profile.did]],
-      })
-      await updateProfileVerificationCache({profile: variables.profile})
-    },
-  })
-}
+  RQKEY,
+  usePrefetchProfileQuery,
+  useProfileQuery,
+  useProfilesQuery,
+} from './ProfileQueries'
+export {useProfileUpdateMutation} from './ProfileUpdate'
+export * from '#/state/queries/unstableProfileCache'
 
 export function useProfileFollowMutationQueue(
   profile: Shadow<bsky.profile.AnyProfileView>,
@@ -697,64 +471,4 @@ function useProfileUnblockMutation() {
       resetProfilePostsQueries(queryClient, did, 1000)
     },
   })
-}
-
-async function whenAppViewReady(
-  client: Client,
-  actor: string,
-  fn: (
-    profile: app.bsky.actor.getProfile.$OutputBody | undefined,
-    err: unknown,
-  ) => boolean,
-) {
-  await until(
-    5, // 5 tries
-    1e3, // 1s delay between tries
-    fn,
-    async () =>
-      await client.call(app.bsky.actor.getProfile, {
-        actor: actor as AtIdentifierString,
-      }),
-  )
-}
-
-export function* findAllProfilesInQueryData(
-  queryClient: QueryClient,
-  did: string,
-): Generator<app.bsky.actor.defs.ProfileViewDetailed, void> {
-  const profileQueryDatas =
-    queryClient.getQueriesData<app.bsky.actor.defs.ProfileViewDetailed>({
-      queryKey: [RQKEY_ROOT],
-    })
-  for (const [_queryKey, queryData] of profileQueryDatas) {
-    if (!queryData) {
-      continue
-    }
-    if (queryData.did === did) {
-      yield queryData
-    }
-  }
-  const profilesQueryDatas =
-    queryClient.getQueriesData<app.bsky.actor.getProfiles.$OutputBody>({
-      queryKey: [profilesQueryKeyRoot],
-    })
-  for (const [_queryKey, queryData] of profilesQueryDatas) {
-    if (!queryData) {
-      continue
-    }
-    for (let profile of queryData.profiles) {
-      if (profile.did === did) {
-        yield profile
-      }
-    }
-  }
-}
-
-export function findProfileQueryData(
-  queryClient: QueryClient,
-  did: string,
-): app.bsky.actor.defs.ProfileViewDetailed | undefined {
-  return queryClient.getQueryData<app.bsky.actor.defs.ProfileViewDetailed>(
-    RQKEY(did),
-  )
 }

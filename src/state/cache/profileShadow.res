@@ -321,10 +321,6 @@ external postRepostedByProfiles: (ReactQuery.client, string) => Iterable.t<Profi
 external postQuotesProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/profile")
-external profileProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
-
 @module("#/state/queries/profile-followers")
 external profileFollowersProfiles: (
   ReactQuery.client,
@@ -398,7 +394,7 @@ let updateProfileShadow = (queryClient, did, value) => {
   updateProfiles(postLikedByProfiles(queryClient, did))
   updateProfiles(postRepostedByProfiles(queryClient, did))
   updateProfiles(postQuotesProfiles(queryClient, did))
-  updateProfiles(profileProfiles(queryClient, did))
+  updateProfiles(ProfileQueryCache.findAllProfilesInQueryData(queryClient, did))
   updateProfiles(profileFollowersProfiles(queryClient, did))
   updateProfiles(profileFollowsProfiles(queryClient, did))
   updateProfiles(

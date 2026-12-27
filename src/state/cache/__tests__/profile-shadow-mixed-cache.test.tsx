@@ -5,7 +5,7 @@ import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 // Only unrelated delegates are stubbed. Actor-search and both list-member
-// family walkers, blocked/muted accounts, grouped notifications and group-chat members/requests read
+// family walkers, blocked/muted accounts, profile reads, grouped notifications and group-chat members/requests read
 // the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
@@ -19,7 +19,6 @@ for (const path of [
   '#/state/queries/post-liked-by',
   '#/state/queries/post-quotes',
   '#/state/queries/post-reposted-by',
-  '#/state/queries/profile',
   '#/state/queries/profile-followers',
   '#/state/queries/profile-follows',
   '#/state/queries/search-posts-v2',
@@ -43,7 +42,7 @@ jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
 const shadow =
   require('#/state/cache/profileShadow') as typeof ProfileShadowModule
 
-test('real mixed actor-search, lists, blocked/muted accounts and grouped notification cache families receive one batched shadow update by raw object identity', () => {
+test('real mixed actor-search, lists, blocked/muted accounts, profiles and grouped notification cache families receive one batched shadow update by raw object identity', () => {
   const client = new QueryClient()
   const did = 'did:plc:abcdefghijklmnopqrstuvwx'
   const following = 'at://did:plc:me/app.bsky.graph.follow/follow'
@@ -115,6 +114,15 @@ test('real mixed actor-search, lists, blocked/muted accounts and grouped notific
     ],
     pageParams: [undefined],
   })
+  const singleProfileKey = ['profile', did]
+  const manyProfilesKey = ['profiles', [did]]
+  client.setQueryData(singleProfileKey, profile('single.test'))
+  client.setQueryData(manyProfilesKey, {profiles: [profile('many.test')]})
+  const singleProfile =
+    client.getQueryData<app.bsky.actor.defs.ProfileView>(singleProfileKey)!
+  const manyProfile = client.getQueryData<{
+    profiles: app.bsky.actor.defs.ProfileView[]
+  }>(manyProfilesKey)!.profiles[0]
   const blockedKey = ['my-blocked-accounts']
   const mutedKey = ['my-muted-accounts']
   client.setQueryData(blockedKey, {
@@ -174,8 +182,10 @@ test('real mixed actor-search, lists, blocked/muted accounts and grouped notific
       outgoingOwner,
       blockedProfile,
       mutedProfile,
+      singleProfile,
+      manyProfile,
     ]).size,
-  ).toBe(10)
+  ).toBe(12)
   const broad = jest.fn()
   const unlisten = shadow.listenProfileShadowUpdate(broad)
   let renders = 0
@@ -192,6 +202,8 @@ test('real mixed actor-search, lists, blocked/muted accounts and grouped notific
       outgoingOwner: shadow.useProfileShadow(outgoingOwner),
       blocked: shadow.useProfileShadow(blockedProfile),
       muted: shadow.useProfileShadow(mutedProfile),
+      single: shadow.useProfileShadow(singleProfile),
+      many: shadow.useProfileShadow(manyProfile),
       copy: shadow.useProfileShadow(copy),
       unrelated: shadow.useProfileShadow(unrelated),
       apply: shadow.useApplyProfileShadow(),
@@ -215,6 +227,8 @@ test('real mixed actor-search, lists, blocked/muted accounts and grouped notific
     'outgoingOwner',
     'blocked',
     'muted',
+    'single',
+    'many',
   ] as const)
     expect(hook.result.current[key].viewer?.following).toBe(following)
   for (const raw of [
@@ -228,6 +242,8 @@ test('real mixed actor-search, lists, blocked/muted accounts and grouped notific
     outgoingOwner,
     blockedProfile,
     mutedProfile,
+    singleProfile,
+    manyProfile,
   ])
     expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
   expect(hook.result.current.copy.viewer?.following).toBeUndefined()
