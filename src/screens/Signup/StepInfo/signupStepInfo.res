@@ -28,6 +28,101 @@ let focusInput = ref => ref.React.current->Nullable.toOption->Option.forEach(Nat
 let focusBirthdate = ref =>
   ref.React.current->Nullable.toOption->Option.forEach(handle => handle.DateFieldTypes.focus())
 
+type contentState = Loading | MissingServiceDescription | Ready(SignupState.serviceDescription)
+
+let contentState = (state: SignupState.state, starterPackLoading) =>
+  if state.isLoading || starterPackLoading {
+    Loading
+  } else {
+    switch state.serviceDescription {
+    | None => MissingServiceDescription
+    | Some(description) => Ready(description)
+    }
+  }
+
+type appMinimum = MeetsAppMinimum | BelowAppMinimum
+type agePolicy = NoBirthdate | RegionBlocked(appMinimum) | AppBlocked | Minor | Adult
+
+let agePolicy = (date, regionMinimum) => {
+  let meetsRegion = overAge(date, regionMinimum)
+  let meetsApp = overAge(date, AgeAssuranceConstants.minAccessAge)
+  let isAdult = overAge(date, 18.0)
+  switch date {
+  | None => NoBirthdate
+  | Some(_) if !meetsRegion => RegionBlocked(meetsApp ? MeetsAppMinimum : BelowAppMinimum)
+  | Some(_) if !meetsApp => AppBlocked
+  | Some(_) => isAdult ? Adult : Minor
+  }
+}
+
+let isRegionBlocked = policy =>
+  switch policy {
+  | RegionBlocked(_) => true
+  | _ => false
+  }
+
+let canCorrectRegion = policy =>
+  switch policy {
+  | RegionBlocked(MeetsAppMinimum) => true
+  | _ => false
+  }
+
+type fieldProblem =
+  | MissingInviteCode
+  | MissingEmail
+  | InvalidEmail
+  | MissingPassword
+  | ShortPassword
+  | MissingBirthdate
+
+let validateIdentity = (state: SignupState.state) => {
+  let requiresInvite =
+    state.serviceDescription
+    ->Option.map(info => info.inviteCodeRequired === Some(true))
+    ->Option.getOr(false)
+  switch (requiresInvite, state.inviteCode, state.email) {
+  | (true, "", _) => Error(MissingInviteCode)
+  | (_, _, "") => Error(MissingEmail)
+  | (_, _, email) if !EmailValidator.validate(email) => Error(InvalidEmail)
+  | _ => Ok()
+  }
+}
+
+let validatePasswordAndBirthdate = (state: SignupState.state) =>
+  switch state.password {
+  | "" => Error(MissingPassword)
+  | password if String.length(password) < 8 => Error(ShortPassword)
+  | _ => state.dateOfBirth->Option.isNone ? Error(MissingBirthdate) : Ok()
+  }
+
+let fieldError = (l, problem): SignupState.action =>
+  switch problem {
+  | MissingInviteCode =>
+    SetError({
+      value: l(Lingui.msg({message: "Please enter your invite code."})),
+      field: #"invite-code",
+    })
+  | MissingEmail =>
+    SetError({value: l(Lingui.msg({message: "Please enter your email."})), field: #email})
+  | InvalidEmail =>
+    SetError({value: l(Lingui.msg({message: "Your email appears to be invalid."})), field: #email})
+  | MissingPassword =>
+    SetError({value: l(Lingui.msg({message: "Please choose your password."})), field: #password})
+  | ShortPassword =>
+    SetError({
+      value: l(Lingui.msg({message: "Your password must be at least 8 characters long."})),
+      field: #password,
+    })
+  | MissingBirthdate =>
+    SetError({
+      value: l(Lingui.msg({message: "Please enter your date of birth."})),
+      field: #"date-of-birth",
+    })
+  }
+
+type emailWarning = [#Unwarned | #ConfirmationRequested]
+type emailCheck = ConfirmChangedAddress | ContinueValidation
+
 type props = {
   onPressBack: unit => unit,
   isServerError: bool,
@@ -48,11 +143,9 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
   let aaRegionConfig = AgeAssuranceUtil.useAgeAssuranceRegionConfigWithFallback()
   let {setDeviceGeolocation} = GeolocationProvider.useDeviceGeolocationApi()
   let locationControl = BadgeUi.useDialogControl()
-  let isOverRegionMinAccessAge = overAge(state.dateOfBirth, aaRegionConfig.minAccessAge)
-  let isOverAppMinAccessAge = overAge(state.dateOfBirth, AgeAssuranceConstants.minAccessAge)
-  let isOverMinAdultAge = overAge(state.dateOfBirth, 18.0)
+  let agePolicy = agePolicy(state.dateOfBirth, aaRegionConfig.minAccessAge)
   let isDeviceGeolocationGranted = GeolocationProvider.useIsDeviceGeolocationGranted()
-  let (hasWarnedEmail, setHasWarnedEmail) = ReactState.useBoolState(false)
+  let (emailWarning, setEmailWarning) = ReactState.useVariantState((#Unwarned: emailWarning))
   let tldtsRef = React.useRef(None)
   React.useEffect0(() => {
     loadTLDs()->Promise.thenResolve(tldts => tldtsRef.current = Some(tldts))->ignore
@@ -60,82 +153,59 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
     None
   })
   let onNextPress = () => {
-    let {inviteCode, email, password} = state
+    let email = state.email
     let emailChanged = prevEmailValueRef.current !== email
-    if !isOverRegionMinAccessAge {
-      ()
-    } else if (
-      state.serviceDescription
-      ->Option.map(info => info.inviteCodeRequired === Some(true))
-      ->Option.getOr(false) && inviteCode === ""
-    ) {
-      dispatch(
-        SetError({value: l(Lingui.msgTag`Please enter your invite code.`), field: #"invite-code"}),
-      )
-    } else if email === "" {
-      dispatch(SetError({value: l(Lingui.msgTag`Please enter your email.`), field: #email}))
-    } else if !EmailValidator.validate(email) {
-      dispatch(
-        SetError({value: l(Lingui.msgTag`Your email appears to be invalid.`), field: #email}),
-      )
-    } else {
-      let emailNeedsConfirmation = switch (emailChanged, tldtsRef.current) {
-      | (true, Some(tldts)) => Email.isEmailMaybeInvalid(email, tldts)
-      | _ =>
-        if hasWarnedEmail {
-          setHasWarnedEmail(false)
+    switch agePolicy {
+    | RegionBlocked(_) => ()
+    | _ =>
+      switch validateIdentity(state) {
+      | Error(problem) => dispatch(fieldError(l, problem))
+      | Ok() =>
+        let check = switch (emailChanged, tldtsRef.current) {
+        | (true, Some(tldts)) =>
+          Email.isEmailMaybeInvalid(email, tldts) ? ConfirmChangedAddress : ContinueValidation
+        | _ =>
+          if emailWarning === #ConfirmationRequested {
+            setEmailWarning(#Unwarned)
+          }
+          ContinueValidation
         }
-        false
-      }
-      if emailNeedsConfirmation {
         prevEmailValueRef.current = email
-        setHasWarnedEmail(true)
-        dispatch(
-          SetError({
-            value: l(
-              Lingui.msgTag`Please double-check that you have entered your email address correctly.`,
-            ),
-          }),
-        )
-      } else {
-        prevEmailValueRef.current = email
-        if password === "" {
-          dispatch(
-            SetError({value: l(Lingui.msgTag`Please choose your password.`), field: #password}),
-          )
-        } else if String.length(password) < 8 {
+        switch check {
+        | ConfirmChangedAddress =>
+          setEmailWarning(#ConfirmationRequested)
           dispatch(
             SetError({
-              value: l(Lingui.msgTag`Your password must be at least 8 characters long.`),
-              field: #password,
+              value: l(
+                Lingui.msg({
+                  message: "Please double-check that you have entered your email address correctly.",
+                }),
+              ),
             }),
           )
-        } else if Option.isNone(state.dateOfBirth) {
-          dispatch(
-            SetError({
-              value: l(Lingui.msgTag`Please enter your date of birth.`),
-              field: #"date-of-birth",
-            }),
-          )
-        } else {
-          preemptivelyCompleteActivePolicyUpdate()
-          dispatch(Next({}))
-          PostUi.metricRaw(
-            analytics,
-            "signup:nextPressed",
-            dict{"activeStep": JsValue.toUnknown(state.activeStep)},
-          )->ignore
+        | ContinueValidation =>
+          switch validatePasswordAndBirthdate(state) {
+          | Error(problem) => dispatch(fieldError(l, problem))
+          | Ok() =>
+            preemptivelyCompleteActivePolicyUpdate()
+            dispatch(Next({}))
+            PostUi.metricRaw(
+              analytics,
+              "signup:nextPressed",
+              dict{"activeStep": JsValue.toUnknown(state.activeStep)},
+            )->ignore
+          }
         }
       }
     }
   }
-  let content = switch (state.isLoading || isLoadingStarterPack, state.serviceDescription) {
-  | (true, _) =>
+  let content = switch contentState(state, isLoadingStarterPack) {
+  | Loading =>
     <NativeView style={Style.Array([RescriptUi.alignCenter])}>
       <SignupInfoUi.Loader size=#xl />
     </NativeView>
-  | (_, None) => React.null
-  | (_, Some(serviceDescription)) =>
+  | MissingServiceDescription => React.null
+  | Ready(serviceDescription) =>
     <>
       {serviceDescription.inviteCodeRequired === Some(true)
         ? <NativeView>
@@ -174,8 +244,8 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
             onChangeText={value => {
               let trimmed = String.trim(value)
               dispatch(SetEmail({value: trimmed}))
-              if hasWarnedEmail {
-                setHasWarnedEmail(false)
+              if emailWarning === #ConfirmationRequested {
+                setEmailWarning(#Unwarned)
               }
               if (
                 state.errorField === Some(#email) &&
@@ -243,8 +313,8 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.gapSm])}>
         <Policies serviceDescription />
-        {switch (isOverRegionMinAccessAge && isOverAppMinAccessAge, isOverMinAdultAge) {
-        | (false, _) =>
+        {switch agePolicy {
+        | RegionBlocked(_) | AppBlocked =>
           <SignupInfoUi.Admonition.Outer kind=#error>
             <SettingsAccountUi.Admonition.Row>
               <SettingsAccountUi.Admonition.Icon />
@@ -261,7 +331,7 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
                     )}`,
                   )}
                 </SettingsAccountUi.Admonition.Text>
-                {AppEnv.isNative && !isDeviceGeolocationGranted && isOverAppMinAccessAge
+                {AppEnv.isNative && !isDeviceGeolocationGranted && canCorrectRegion(agePolicy)
                   ? <SettingsAccountUi.Admonition.Text>
                       {
                         let label = l(Lingui.msgTag`Tap here to update your location with GPS.`)
@@ -278,7 +348,7 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
               </SettingsAccountUi.Admonition.Content>
             </SettingsAccountUi.Admonition.Row>
           </SignupInfoUi.Admonition.Outer>
-        | (true, false) =>
+        | Minor =>
           <SignupInfoUi.Admonition kind=#warning>
             {Lingui.trans(
               Lingui.msgTag`If you are not yet an adult according to the laws of your country, your parent or legal guardian must read these Terms on your behalf.`,
@@ -315,13 +385,15 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
       {content}
     </NativeView>
     <BackNextButtons
-      hideNext={!isOverRegionMinAccessAge}
+      hideNext={isRegionBlocked(agePolicy)}
       showRetry=isServerError
       isLoading=state.isLoading
       onBackPress=onPressBack
       onNextPress
       onRetryPress=refetchServer
-      overrideNextText=?{hasWarnedEmail ? Some(l(Lingui.msgTag`It's correct`)) : None}
+      overrideNextText=?{emailWarning === #ConfirmationRequested
+        ? Some(l(Lingui.msgTag`It's correct`))
+        : None}
     />
   </>
 }

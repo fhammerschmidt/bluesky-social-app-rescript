@@ -7,25 +7,25 @@ type submitTask = {verificationCode: option<string>, mutable mutableProcessed: b
 type errorField = [#"invite-code" | #email | #handle | #password | #"date-of-birth"]
 
 type state = {
-  mutable analytics: option<PostUi.analytics>,
-  mutable hasPrev: bool,
-  mutable activeStep: step,
-  mutable screenTransitionDirection: [#Forward | #Backward],
-  mutable serviceUrl: string,
-  mutable serviceDescription: option<serviceDescription>,
-  mutable userDomain: string,
-  mutable dateOfBirth: option<Date.t>,
-  mutable email: string,
-  mutable password: string,
-  mutable inviteCode: string,
-  mutable handle: string,
-  mutable error: string,
-  mutable errorField: option<errorField>,
-  mutable isLoading: bool,
-  mutable pendingSubmit: Null.t<submitTask>,
+  analytics: option<PostUi.analytics>,
+  hasPrev: bool,
+  activeStep: step,
+  screenTransitionDirection: [#Forward | #Backward],
+  serviceUrl: string,
+  serviceDescription: option<serviceDescription>,
+  userDomain: string,
+  dateOfBirth: option<Date.t>,
+  email: string,
+  password: string,
+  inviteCode: string,
+  handle: string,
+  error: string,
+  errorField: option<errorField>,
+  isLoading: bool,
+  pendingSubmit: Null.t<submitTask>,
   signupStartTime: float,
   fieldErrors: dict<float>,
-  mutable backgroundCount: float,
+  backgroundCount: float,
 }
 
 @tag("type")
@@ -95,52 +95,56 @@ let initialState: state = {
 let is13 = date => getAge(date) >= 13.0
 let is18 = date => getAge(date) >= 18.0
 
-let clearError = next => {
-  next.error = ""
-  next.errorField = None
+let transition = (state: state, activeStep, screenTransitionDirection) => {
+  ...state,
+  activeStep,
+  screenTransitionDirection,
+  hasPrev: activeStep !== Info,
+  error: "",
+  errorField: None,
 }
 
 let reducer = (state: state, action: action) => {
-  let next = JsObject.copy(state)
-  switch action {
-  | SetAnalytics({value}) => next.analytics = Some(value)
+  let hasPrev = state.activeStep !== Info
+  let next = switch action {
+  | SetAnalytics({value}) => {...state, analytics: Some(value), hasPrev}
   | Prev(_) =>
     switch state.activeStep {
-    | Info => ()
-    | Handle | Captcha =>
-      next.screenTransitionDirection = #Backward
-      next.activeStep = state.activeStep === Handle ? Info : Handle
-      clearError(next)
+    | Info => {...state, hasPrev}
+    | Handle => transition(state, Info, #Backward)
+    | Captcha => transition(state, Handle, #Backward)
     }
   | Next(_) =>
     switch state.activeStep {
-    | Captcha => ()
-    | Info | Handle =>
-      next.screenTransitionDirection = #Forward
-      next.activeStep = state.activeStep === Info ? Handle : Captcha
-      clearError(next)
+    | Captcha => {...state, hasPrev}
+    | Info => transition(state, Handle, #Forward)
+    | Handle => transition(state, Captcha, #Forward)
     }
-  | SetStep({value}) => next.activeStep = value
-  | SetServiceUrl({value}) => next.serviceUrl = value
+  | SetStep({value}) => {...state, activeStep: value, hasPrev: value !== Info}
+  | SetServiceUrl({value}) => {...state, serviceUrl: value, hasPrev}
   | SetServiceDescription({value}) =>
     NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)
-    next.serviceDescription = value
-    next.userDomain = value->Option.flatMap(info => info.availableUserDomains[0])->Option.getOr("")
-    next.isLoading = false
-  | SetEmail({value}) => next.email = value
-  | SetPassword({value}) => next.password = value
-  | SetDateOfBirth({value}) => next.dateOfBirth = value
-  | SetInviteCode({value}) => next.inviteCode = value
-  | SetHandle({value}) => next.handle = value
-  | SetIsLoading({value}) => next.isLoading = value
+    {
+      ...state,
+      serviceDescription: value,
+      userDomain: value->Option.flatMap(info => info.availableUserDomains[0])->Option.getOr(""),
+      isLoading: false,
+      hasPrev,
+    }
+  | SetEmail({value}) => {...state, email: value, hasPrev}
+  | SetPassword({value}) => {...state, password: value, hasPrev}
+  | SetDateOfBirth({value}) => {...state, dateOfBirth: value, hasPrev}
+  | SetInviteCode({value}) => {...state, inviteCode: value, hasPrev}
+  | SetHandle({value}) => {...state, handle: value, hasPrev}
+  | SetIsLoading({value}) => {...state, isLoading: value, hasPrev}
   | SetError({value, ?field}) =>
-    next.error = value
-    next.errorField = field
+    // The original reducer shares the metrics accumulator
+    // between snapshots; submitted state can already be held by its effect.
     field->Option.forEach(field => {
       let key = (field :> string)
       let count =
-        Dict.get(next.fieldErrors, key)->Option.filter(JsValue.isTruthy)->Option.getOr(0.0) + 1.0
-      Dict.set(next.fieldErrors, key, count)
+        Dict.get(state.fieldErrors, key)->Option.filter(JsValue.isTruthy)->Option.getOr(0.0) + 1.0
+      Dict.set(state.fieldErrors, key, count)
       state.analytics->Option.forEach(analytics =>
         PostUi.metric(
           analytics,
@@ -149,28 +153,29 @@ let reducer = (state: state, action: action) => {
             "field": JsValue.toUnknown(field),
             "errorCount": JsValue.toUnknown(count),
             "errorMessage": JsValue.toUnknown(value),
-            "activeStep": JsValue.toUnknown(next.activeStep),
+            "activeStep": JsValue.toUnknown(state.activeStep),
           },
         )
       )
     })
-  | ClearError(_) => clearError(next)
-  | Submit({task}) => next.pendingSubmit = Null.make(task)
+    {...state, error: value, errorField: field, hasPrev}
+  | ClearError(_) => {...state, error: "", errorField: None, hasPrev}
+  | Submit({task}) => {...state, pendingSubmit: Null.make(task), hasPrev}
   | IncrementBackgroundCount(_) =>
-    next.backgroundCount = state.backgroundCount + 1.0
+    let backgroundCount = state.backgroundCount + 1.0
     state.analytics->Option.forEach(analytics =>
       PostUi.metric(
         analytics,
         "signup:backgrounded",
         dict{
-          "activeStep": JsValue.toUnknown(next.activeStep),
-          "backgroundCount": JsValue.toUnknown(next.backgroundCount),
+          "activeStep": JsValue.toUnknown(state.activeStep),
+          "backgroundCount": JsValue.toUnknown(backgroundCount),
         },
       )
     )
-  | Finish(_) => ()
+    {...state, backgroundCount, hasPrev}
+  | Finish(_) => {...state, hasPrev}
   }
-  next.hasPrev = next.activeStep !== Info
   state.analytics->Option.forEach(analytics => {
     PostUi.logger(analytics)->debugState("signup", next)
     if state.activeStep !== next.activeStep {
