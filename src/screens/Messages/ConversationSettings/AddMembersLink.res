@@ -18,7 +18,7 @@ let \"AddMembersLink" = ({convo, ?disabled}: props) => {
   let addMembersControl = BadgeUi.useDialogControl()
   let convoId = convo.view.id
   let {mutate: addGroupMembers, isPending: isAddPending} = U.useAdd(
-    convoId,
+    Some(convoId),
     {
       onSuccess: data => {
         ax->PostUi.metric(
@@ -86,7 +86,8 @@ let \"AddMembersLink" = ({convo, ?disabled}: props) => {
           }
         })
       },
-      onError: e => {
+      onError: reason => {
+        let e = JsValue.toUnknown(reason)
         DmStatusUi.logError("Failed to add group chat members", {message: e})
         DmMessageActionUi.toastWithOptions(
           l(GetAddGroupMembersErrorMessage.getAddGroupMembersErrorMessage(e)),

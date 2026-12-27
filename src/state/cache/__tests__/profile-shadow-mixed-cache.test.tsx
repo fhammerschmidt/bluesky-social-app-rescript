@@ -5,7 +5,8 @@ import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 // Only unrelated delegates are stubbed. Actor-search and both list-member
-// family walkers and grouped notifications read the actual TanStack Query cache below.
+// family walkers, grouped notifications and group-chat members/requests read
+// the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
   '#/state/queries/activity-subscriptions',
@@ -13,9 +14,7 @@ for (const path of [
   '#/state/queries/findContactsQueries',
   '#/state/queries/known-followers',
   '#/state/queries/messages/conversation',
-  '#/state/queries/messages/list-conversation-requests',
   '#/state/queries/messages/list-conversations',
-  '#/state/queries/messages/list-convo-members',
   '#/state/queries/my-blocked-accounts',
   '#/state/queries/my-muted-accounts',
   '#/state/queries/post-feed',
@@ -98,6 +97,38 @@ test('real mixed actor-search, lists, and grouped notification cache families re
     pages: [{dids: [did], profiles: [profile('show-more.test')]}],
     pageParams: [[did]],
   })
+  const groupMembersKey = ['listConvoMembers', {convoId: 'group'}, {}]
+  const convoRequestsKey = ['convo-request-list', 10]
+  client.setQueryData(groupMembersKey, [profile('member.test')])
+  client.setQueryData(convoRequestsKey, {
+    pages: [
+      {
+        requests: [
+          {
+            $type: 'chat.bsky.convo.defs#convoView',
+            members: [profile('incoming.test')],
+          },
+          {
+            $type: 'chat.bsky.group.defs#joinRequestConvoView',
+            owner: profile('outgoing.test'),
+          },
+        ],
+      },
+    ],
+    pageParams: [undefined],
+  })
+  const groupMember =
+    client.getQueryData<app.bsky.actor.defs.ProfileView[]>(groupMembersKey)![0]
+  const [incoming, outgoing] = client.getQueryData<{
+    pages: Array<{
+      requests: Array<{
+        members?: app.bsky.actor.defs.ProfileView[]
+        owner?: app.bsky.actor.defs.ProfileView
+      }>
+    }>
+  }>(convoRequestsKey)!.pages[0].requests
+  const incomingMember = incoming.members![0]
+  const outgoingOwner = outgoing.owner!
   const notificationProfile = client.getQueryData<{
     pages: Array<{
       notifications: Array<{actors: app.bsky.actor.defs.ProfileView[]}>
@@ -124,8 +155,11 @@ test('real mixed actor-search, lists, and grouped notification cache families re
       actorProfile,
       notificationProfile,
       loadedProfile,
+      groupMember,
+      incomingMember,
+      outgoingOwner,
     ]).size,
-  ).toBe(5)
+  ).toBe(8)
   const broad = jest.fn()
   const unlisten = shadow.listenProfileShadowUpdate(broad)
   let renders = 0
@@ -137,6 +171,9 @@ test('real mixed actor-search, lists, and grouped notification cache families re
       actor: shadow.useProfileShadow(actorProfile),
       notification: shadow.useProfileShadow(notificationProfile),
       loaded: shadow.useProfileShadow(loadedProfile),
+      groupMember: shadow.useProfileShadow(groupMember),
+      incomingMember: shadow.useProfileShadow(incomingMember),
+      outgoingOwner: shadow.useProfileShadow(outgoingOwner),
       copy: shadow.useProfileShadow(copy),
       unrelated: shadow.useProfileShadow(unrelated),
       apply: shadow.useApplyProfileShadow(),
@@ -149,7 +186,16 @@ test('real mixed actor-search, lists, and grouped notification cache families re
   expect(renders - before).toBe(1)
   expect(hook.result.current.apply).not.toBe(initialApply)
   expect(broad.mock.calls).toEqual([[{did, shadow: {followingUri: following}}]])
-  for (const key of ['list', 'all', 'actor', 'notification', 'loaded'] as const)
+  for (const key of [
+    'list',
+    'all',
+    'actor',
+    'notification',
+    'loaded',
+    'groupMember',
+    'incomingMember',
+    'outgoingOwner',
+  ] as const)
     expect(hook.result.current[key].viewer?.following).toBe(following)
   for (const raw of [
     listProfile,
@@ -157,6 +203,9 @@ test('real mixed actor-search, lists, and grouped notification cache families re
     actorProfile,
     notificationProfile,
     loadedProfile,
+    groupMember,
+    incomingMember,
+    outgoingOwner,
   ])
     expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
   expect(hook.result.current.copy.viewer?.following).toBeUndefined()

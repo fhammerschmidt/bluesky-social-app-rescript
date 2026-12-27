@@ -66,12 +66,8 @@ type inviteLinkProps = {
   control: BadgeUi.dialogControl,
 }
 
-type addOptions = {onSuccess: unit => unit, onError: unknown => unit}
-type addParams = {members: array<string>, profiles: array<Profile.view>}
-type addMutation = {mutate: addParams => unit}
-
-@module("#/state/queries/messages/add-group-members")
-external useAddGroupMembers: (string, addOptions) => addMutation = "useAddGroupMembers"
+type addParams = AddGroupMembers.variables
+let useAddGroupMembers = AddGroupMembers.useAddGroupMembers
 
 @get external rawOpen: BadgeUi.dialogControl => unit => unit = "open"
 

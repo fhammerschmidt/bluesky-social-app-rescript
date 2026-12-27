@@ -60,7 +60,8 @@ type split = {isWithinLeftPanel: bool}
 @get
 external unreadJoinRequestCount: DmLexicon.groupDetails => option<float> = "unreadJoinRequestCount"
 
-@module("#/state/queries/messages/list-join-requests")
+// Retain the named Lingui interpolation; a direct constant is folded to 20.
+@module("#/state/queries/messages/listJoinRequests")
 external joinThreshold: float = "JOIN_REQUESTS_THRESHOLD"
 
 type deleted = {sentAt: string}

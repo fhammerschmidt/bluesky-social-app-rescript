@@ -4,12 +4,12 @@ import {logger} from '#/logger'
 import {invalidateJoinLinkPreviewsForConvo} from '#/state/queries/joinLinks'
 import {useChatClient} from '#/state/session'
 import {chat} from '#/lexicons'
+import {RQKEY_ROOT as CONVO_LIST_KEY} from './list-conversations'
 import {
   type ConvoRequestListQueryData,
   optimisticDelete as optimisticDeleteRequest,
   RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
-} from './list-conversation-requests'
-import {RQKEY_ROOT as CONVO_LIST_KEY} from './list-conversations'
+} from './listConversationRequests'
 
 const RQKEY_ROOT = 'leave-convo'
 export function RQKEY(convoId: string | undefined) {

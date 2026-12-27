@@ -4,11 +4,6 @@ import {logger} from '#/logger'
 import {useChatClient} from '#/state/session'
 import {chat} from '#/lexicons'
 import {
-  type ConvoRequestListQueryData,
-  optimisticDelete as optimisticDeleteRequest,
-  RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
-} from './list-conversation-requests'
-import {
   type ConvoListQueryData,
   convoListQueryPredicate,
   getConvoFromQueryData,
@@ -16,6 +11,11 @@ import {
   RQKEY_PARTIAL as CONVO_LIST_PARTIAL_KEY,
   RQKEY_ROOT as CONVO_LIST_ROOT_KEY,
 } from './list-conversations'
+import {
+  type ConvoRequestListQueryData,
+  optimisticDelete as optimisticDeleteRequest,
+  RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
+} from './listConversationRequests'
 
 export function useAcceptConversation(
   convoId: string,

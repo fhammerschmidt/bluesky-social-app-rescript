@@ -214,6 +214,7 @@ type infiniteQueryOptions<'key, 'page, 'param> = {
   placeholderData?: option<infiniteData<'page>> => option<infiniteData<'page>>,
   select?: infiniteData<'page> => infiniteData<'page>,
   staleTime?: float,
+  gcTime?: float,
 }
 
 @module("@tanstack/react-query")
@@ -1028,6 +1029,31 @@ type syncOptimisticOptions<'variables, 'result, 'context> = {
 
 @module("@tanstack/react-query")
 external useSyncOptimisticMutation: syncOptimisticOptions<
+  'variables,
+  'result,
+  'context,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+type placeholderValueOptions<'key, 'result> = {
+  @as("queryKey") valuePlaceholderKey: 'key,
+  @as("queryFn") valuePlaceholderRun: unit => promise<'result>,
+  @as("staleTime") valuePlaceholderStaleTime: float,
+  @as("placeholderData") valuePlaceholder: option<'result>,
+}
+
+@module("@tanstack/react-query")
+external usePlaceholderValueQuery: placeholderValueOptions<'key, 'result> => observedQueryResult<
+  'result,
+> = "useQuery"
+
+type syncSnapshotErrorOptions<'variables, 'result, 'context> = {
+  @as("mutationFn") runOptimisticError: 'variables => promise<'result>,
+  @as("onMutate") prepareOptimisticError: 'variables => option<'context>,
+  @as("onError") failOptimisticError: (JsPromise.reason, 'variables, option<'context>) => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncSnapshotErrorMutation: syncSnapshotErrorOptions<
   'variables,
   'result,
   'context,

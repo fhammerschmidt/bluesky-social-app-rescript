@@ -33,11 +33,11 @@ import {
   optimisticDeleteJoinRequest,
   optimisticUpdate as optimisticUpdateRequest,
   RQKEY_ROOT as REQUESTS_RQKEY_ROOT,
-} from './list-conversation-requests'
+} from './listConversationRequests'
 import {
   listConvoMembersQueryKey,
   RQKEY_ROOT as LIST_CONVO_MEMBERS_RQKEY_ROOT,
-} from './list-convo-members'
+} from './listConvoMembers'
 
 const DEFAULT_LIMIT = 10
 

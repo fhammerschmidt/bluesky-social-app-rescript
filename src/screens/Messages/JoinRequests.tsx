@@ -17,11 +17,11 @@ import {logger} from '#/logger'
 import {ConvoProvider, useConvo} from '#/state/messages/convo'
 import {ConvoStatus} from '#/state/messages/convo/types'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
-import {useJoinRequestMutation} from '#/state/queries/messages/join-requests'
+import {useJoinRequestMutation} from '#/state/queries/messages/joinRequests'
 import {
   createListJoinRequestsQueryKey,
   useListJoinRequestsQuery,
-} from '#/state/queries/messages/list-join-requests'
+} from '#/state/queries/messages/listJoinRequests'
 import {useSession} from '#/state/session'
 import {List} from '#/view/com/util/List'
 import {atoms as a, useTheme} from '#/alf'

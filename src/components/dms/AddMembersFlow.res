@@ -39,11 +39,11 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
   )
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data: follows} = U.useFollows(currentDid)
-  let {data: ?memberListData, isPending: isMemberListPending} = U.useMembers({
+  let {data: memberListData, isPending: isMemberListPending} = U.useMembers({
     convoId: convo.view.id,
     placeholderData: convo.members,
   })
-  let memberListData = memberListData->Option.getOr([])
+  let memberListData = memberListData->Nullable.toOption->Option.getOr([])
   let memberDidSet = React.useMemo1(
     () => memberListData->Array.map(Profile.did)->Set.fromArray,
     [memberListData],

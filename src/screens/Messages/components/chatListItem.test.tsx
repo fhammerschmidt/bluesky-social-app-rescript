@@ -191,7 +191,7 @@ jest.mock('#/state/queries/messages/conversation', () => ({
     mutate: (params: unknown) => mockEvents.push(['mark', params]),
   }),
 }))
-jest.mock('#/state/queries/messages/list-join-requests', () => ({
+jest.mock('#/state/queries/messages/listJoinRequests', () => ({
   JOIN_REQUESTS_THRESHOLD: 20,
 }))
 jest.mock('#/components/Menu', () => ({useMenuControl: () => mockMenu}))

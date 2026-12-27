@@ -100,7 +100,8 @@ module Avatar = {
 
 @module("#/components/Typography") external rawText: React.component<dict<unknown>> = "Text"
 
-@module("#/state/queries/messages/list-join-requests")
+// Retain the named Lingui interpolation; a direct constant is folded to 20.
+@module("#/state/queries/messages/listJoinRequests")
 external joinThreshold: float = "JOIN_REQUESTS_THRESHOLD"
 
 @module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"

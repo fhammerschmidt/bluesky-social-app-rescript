@@ -224,7 +224,7 @@ jest.mock('#/components/ProfileCardMain', () => ({
     return null
   },
 }))
-jest.mock('#/state/queries/messages/add-group-members', () => ({
+jest.mock('#/state/queries/messages/addGroupMembers', () => ({
   useAddGroupMembers: (id: string, options: AddOptions) => {
     mockAddOptions(id, options)
     return {mutate: mockAdd}

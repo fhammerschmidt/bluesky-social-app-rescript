@@ -14,11 +14,7 @@ type followsResult = {data: Nullable.t<State.follows>}
 @module("#/state/queries/profile-follows")
 external useFollows: option<string> => followsResult = "useProfileFollowsQuery"
 
-type memberParams = {convoId: string, placeholderData: array<Profile.view>}
-type membersResult = {data?: array<Profile.view>, isPending: bool}
-
-@module("#/state/queries/messages/list-convo-members")
-external useMembers: memberParams => membersResult = "useListConvoMembersQuery"
+let useMembers = ListConvoMembers.useListConvoMembersQuery
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
