@@ -46,7 +46,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/lib/hooks/usePalette', () => ({
   usePalette: () => ({text: mockPaletteText}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

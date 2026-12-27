@@ -63,7 +63,7 @@ type post = {
 type query = {data: option<post>, status: [#pending | #error | #success]}
 @module("#/state/queries/post") external usePostQuery: string => query = "usePostQuery"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => option<Profile.options> = "useModerationOpts"
 
 @module("@bsky/sdk/moderation")

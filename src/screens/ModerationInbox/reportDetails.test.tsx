@@ -35,7 +35,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockHasSession}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/queries/labeler', () => ({

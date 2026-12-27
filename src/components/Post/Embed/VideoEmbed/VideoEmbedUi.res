@@ -1,7 +1,8 @@
 // App-specific composition contracts, not third-party native bindings.
 module Style = NativeStyle
 
-@module("#/state/preferences") external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
+@module("#/state/preferences/PreferenceProviders")
+external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
 
 @module("#/components/dms/MessageContext")
 external useIsWithinMessage: unit => bool = "useIsWithinMessage"
@@ -65,9 +66,10 @@ module HoverButton = {
   external make: React.component<props> = "PressableWithHover"
 }
 
-@module("#/state/preferences") external useSubtitlesEnabled: unit => bool = "useSubtitlesEnabled"
+@module("#/state/preferences/PreferenceProviders")
+external useSubtitlesEnabled: unit => bool = "useSubtitlesEnabled"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useSetSubtitlesEnabled: unit => bool => unit = "useSetSubtitlesEnabled"
 
 module Loader = {

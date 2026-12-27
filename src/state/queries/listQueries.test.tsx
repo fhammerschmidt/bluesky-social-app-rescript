@@ -103,7 +103,7 @@ jest.mock('#/lib/async/until', () => ({
 jest.mock('#/state/queries/feedQueries', () => ({
   FEED_INFO_RQKEY_ROOT: 'feed-info',
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: jest.fn(),
 }))
 

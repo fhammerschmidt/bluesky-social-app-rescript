@@ -5,7 +5,7 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {makeProfileLink} from '#/lib/routes/links'
 import {sanitizeHandle} from '#/lib/strings/handles'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {type NotificationView} from '#/state/queries/notifications/grouped/types'
 import {unstableCacheProfileView} from '#/state/queries/unstableProfileCache'
 import {PreviewableUserAvatar} from '#/view/com/util/UserAvatar'

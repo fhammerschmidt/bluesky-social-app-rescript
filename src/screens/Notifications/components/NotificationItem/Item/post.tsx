@@ -16,7 +16,7 @@ import {
   type Shadow,
   usePostShadow,
 } from '#/state/cache/postShadow'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {type ParentPost} from '#/state/queries/notifications/grouped/types'
 import {useSession} from '#/state/session'
 import {atoms as a, tokens, useTheme, web} from '#/alf'

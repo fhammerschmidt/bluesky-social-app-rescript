@@ -31,7 +31,7 @@ let mockSnapshotPending = false
 
 jest.mock('#/state/queries/post', () => ({usePostQuery: () => mockPostQuery}))
 jest.mock('#/state/queries/profile', () => ({useProfileQuery: () => ({})}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/session', () => ({

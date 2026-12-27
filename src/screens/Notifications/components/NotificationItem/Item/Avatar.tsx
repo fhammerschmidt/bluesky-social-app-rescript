@@ -1,7 +1,7 @@
 import {View} from 'react-native'
 import {moderateProfile} from '@bsky/sdk/moderation'
 
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {PreviewableUserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme} from '#/alf'
 import {type Props as SVGIconProps, sizes} from '#/components/icons/common'

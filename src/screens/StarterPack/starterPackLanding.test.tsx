@@ -103,7 +103,7 @@ jest.mock('#/state/queries/starterPackQueries', () => ({
     isFetching: mockFetching,
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/shell/landing', () => ({

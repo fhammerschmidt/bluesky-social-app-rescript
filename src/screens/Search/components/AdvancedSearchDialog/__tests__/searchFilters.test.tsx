@@ -42,8 +42,10 @@ jest.mock('#/alf', () => ({
     mockNative ? value.native : value.default,
   native: (value: unknown) => (mockNative ? value : undefined),
 }))
-jest.mock('#/state/preferences', () => ({useLanguagePrefs: () => mockPrefs}))
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
+  useLanguagePrefs: () => mockPrefs,
+}))
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: () => mockPrefs,
 }))
 jest.mock('#/components/icons/SvgIconChevron', () => ({

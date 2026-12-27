@@ -29,7 +29,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/state/preferences', () => {
+jest.mock('#/state/preferences/PreferenceProviders', () => {
   const {createContext, useContext} =
     jest.requireActual<typeof import('react')>('react')
   const Context = createContext<Prefs>(undefined)
@@ -40,7 +40,7 @@ jest.mock('#/state/preferences', () => {
 })
 const {PrefsProvider} = jest.requireMock<{
   PrefsProvider: ComponentType<{value: Prefs; children: ReactNode}>
-}>('#/state/preferences')
+}>('#/state/preferences/PreferenceProviders')
 jest.mock('#/lib/haptics', () => ({
   useHaptics: () => ({
     tap: () => mockOrder.push('tap'),

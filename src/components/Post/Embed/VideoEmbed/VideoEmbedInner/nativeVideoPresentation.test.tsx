@@ -26,7 +26,7 @@ let mockFocused = true
 let mockThemeName = 'light'
 const mockLabelProps: Array<{text: string; position?: string}> = []
 
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useAutoplayDisabled: () => mockAutoplayDisabled,
 }))
 jest.mock('#/state/preferences/LargeAltBadge', () => ({

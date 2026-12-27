@@ -33,7 +33,7 @@ let mockPending = false
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: mockProfile, isPending: mockPending}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/session', () => ({useSession: () => ({currentAccount: {}})}))

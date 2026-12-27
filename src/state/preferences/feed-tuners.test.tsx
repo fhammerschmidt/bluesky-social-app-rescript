@@ -1,7 +1,7 @@
 import {renderHook} from '@testing-library/react-native'
 
 import {FeedTuner} from '#/lib/api/feed-manip'
-import {useFeedTuners} from './feed-tuners'
+import {useFeedTuners} from './FeedTuners'
 
 jest.mock('#/lib/api/feed/home', () => ({
   FALLBACK_MARKER_POST: {post: {uri: 'at://did:plc:test/app.bsky.feed.post/1'}},
@@ -15,7 +15,7 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: undefined}),
 }))
 
-jest.mock('./languages', () => ({
+jest.mock('./LanguagePreferences', () => ({
   useLanguagePrefs: () => ({contentLanguages: []}),
 }))
 

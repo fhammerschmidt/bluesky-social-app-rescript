@@ -154,7 +154,7 @@ jest.mock('#/state/queries/preferences', () => ({
     isPending: mockSaving,
   }),
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useAutoplayDisabled: () => mockAutoplay,
   useSetAutoplayDisabled: () => mockSetAutoplay,
 }))

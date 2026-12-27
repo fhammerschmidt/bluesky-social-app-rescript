@@ -9,7 +9,7 @@ import {
 import {fetchActivityListPage} from '../useActivityListQuery'
 
 jest.mock('#/state/session', () => ({}))
-jest.mock('#/state/preferences/moderation-opts', () => ({}))
+jest.mock('#/state/preferences/ModerationOptions', () => ({}))
 jest.mock('#/state/cache/profileShadow', () => ({}))
 
 function makeUris(count: number) {

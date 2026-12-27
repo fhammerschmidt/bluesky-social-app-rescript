@@ -5,7 +5,7 @@ import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {CustomFeedAPI as FollowingV2CustomFeedAPI} from '#/features/followingV2/home/api/custom'
 import {CustomFeedAPI as LegacyCustomFeedAPI} from './custom'
 
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))

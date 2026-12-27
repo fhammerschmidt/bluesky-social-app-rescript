@@ -3,7 +3,7 @@ import {type Client} from '@atproto/lex'
 import {app} from '#/lexicons'
 import {FALLBACK_MARKER_POST, HomeFeedAPI} from './home'
 
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))

@@ -56,7 +56,7 @@ import {messages as messagesVi} from '#/locale/locales/vi/messages'
 import {messages as messagesZh_CN} from '#/locale/locales/zh-CN/messages'
 import {messages as messagesZh_HK} from '#/locale/locales/zh-HK/messages'
 import {messages as messagesZh_TW} from '#/locale/locales/zh-TW/messages'
-import {useLanguagePrefs} from '#/state/preferences'
+import {useLanguagePrefs} from '#/state/preferences/PreferenceProviders'
 
 /**
  * We do a dynamic import of just the catalog that we need

@@ -1,7 +1,7 @@
 module Client = RescriptAtproto.Client
 module Types = ProfileLinkTypes
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<ProfileLinkModeration.options> = "useModerationOpts"
 
 @get

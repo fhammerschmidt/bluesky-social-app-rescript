@@ -20,10 +20,10 @@ type safeError = {safeMessage: unknown}
 @module("#/components/Toast") external showToast: string => unit = "show"
 @module("#/lib/strings/errors") external isNetworkError: unknown => bool = "isNetworkError"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useAutoplayDisabled: unit => Nullable.t<bool> = "useAutoplayDisabled"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useSetAutoplayDisabled: unit => bool => unit = "useSetAutoplayDisabled"
 
 type trendingConfig = {enabled: bool}

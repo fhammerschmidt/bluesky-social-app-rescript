@@ -97,7 +97,7 @@ jest.mock('#/state/shell/landing', () => ({
     code: mockUseContext(mockContext).code,
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockContext).moderation,
 }))
 jest.mock('#/state/queries/joinLinks', () => ({

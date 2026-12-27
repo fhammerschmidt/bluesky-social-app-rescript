@@ -20,7 +20,9 @@ let aspectRatio = asset => {
   }
 }
 
-@module("#/state/preferences") external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
+@module("#/state/preferences/PreferenceProviders")
+external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
+
 @module("#/alf") @scope("atoms") external absolute: Style.t = "absolute"
 @module("#/alf") @scope("atoms") external inset0: Style.t = "inset_0"
 @module("#/alf") @scope("atoms") external ptXs: Style.t = "pt_xs"

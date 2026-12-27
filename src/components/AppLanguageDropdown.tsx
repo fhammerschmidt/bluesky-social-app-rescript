@@ -5,7 +5,10 @@ import {useQueryClient} from '@tanstack/react-query'
 
 import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
-import {useLanguagePrefs, useLanguagePrefsApi} from '#/state/preferences'
+import {
+  useLanguagePrefs,
+  useLanguagePrefsApi,
+} from '#/state/preferences/PreferenceProviders'
 import {resetPostsFeedQueries} from '#/state/queries/post-feed'
 import {atoms as a, platform, useTheme, web} from '#/alf'
 import * as Select from '#/components/Select'

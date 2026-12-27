@@ -95,7 +95,7 @@ jest.mock('#/analytics', () => ({
     },
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/cache/profileShadow', () => ({

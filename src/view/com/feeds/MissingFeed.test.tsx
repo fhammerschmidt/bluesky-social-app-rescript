@@ -47,7 +47,7 @@ jest.mock('#/state/queries/feedSourceInfo', () => ({
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (params: {did: string}) => mockUseProfile(params),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/lib/strings/errors', () => ({

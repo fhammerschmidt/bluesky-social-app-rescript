@@ -92,7 +92,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   web: (styles: unknown) => (mockWeb ? styles : undefined),
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLanguagePrefs: () => ({primaryLanguage: mockPrimary}),
 }))
 jest.mock('#/components/Dialog', () => ({

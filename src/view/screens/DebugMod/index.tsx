@@ -23,7 +23,7 @@ import {
 import {
   moderationOptsOverrideContext,
   useModerationOpts,
-} from '#/state/preferences/moderation-opts'
+} from '#/state/preferences/ModerationOptions'
 import {threadPost} from '#/state/queries/usePostThread/ThreadQueryViews'
 import {useSession} from '#/state/session'
 import {PagerHeaderProvider} from '#/view/com/pager/PagerHeaderContext'

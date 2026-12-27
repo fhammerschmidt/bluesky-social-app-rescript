@@ -230,7 +230,7 @@ jest.doMock('#/screens/PostThread/components/ThreadItemPostNumber', () => ({
 }))
 
 let mockModerationOpts: unknown = {opts: true}
-jest.doMock('#/state/preferences/moderation-opts', () => ({
+jest.doMock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.doMock('@bsky/sdk/moderation', () => ({

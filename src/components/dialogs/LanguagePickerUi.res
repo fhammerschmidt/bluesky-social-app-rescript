@@ -12,10 +12,10 @@ type prefs = {
   contentLanguages: array<string>,
 }
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external fromPostLanguages: array<string> => string = "fromPostLanguages"
 
 @module("#/locale/helpers") external languageName: (language, string) => string = "languageName"

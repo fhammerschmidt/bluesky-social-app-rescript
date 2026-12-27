@@ -164,7 +164,7 @@ jest.mock('#/state/queries/activity-subscriptions', () => ({
     return {...mockActivity, fetchNextPage: mockFetch}
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => {
     mockUseContext(mockEpochContext)
     return mockModeration

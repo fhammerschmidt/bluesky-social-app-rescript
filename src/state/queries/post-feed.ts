@@ -41,8 +41,8 @@ import * as userActionHistory from '#/state/userActionHistory'
 import {KnownError} from '#/view/com/posts/PostFeedErrorMessage'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {useFeedTuners} from '../preferences/feed-tuners'
-import {useModerationOpts} from '../preferences/moderation-opts'
+import {useFeedTuners} from '../preferences/FeedTuners'
+import {useModerationOpts} from '../preferences/ModerationOptions'
 import {usePreferencesQuery} from './preferences'
 import {
   didOrHandleUriMatches,

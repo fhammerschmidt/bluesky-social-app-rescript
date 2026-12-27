@@ -54,7 +54,7 @@ jest.mock('#/analytics', () => ({
   }),
 }))
 jest.mock('#/alf', () => ({atoms: {mt_sm: {marginTop: 8}}}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/components/moderation/ContentHider', () => ({

@@ -19,7 +19,7 @@ import {HITSLOP_10} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics'
 import {isNetworkError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {useGroupActorsQuery} from '#/state/queries/notifications/grouped'
 import {
   getNotificationGroup,

@@ -72,7 +72,7 @@ jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
   PublicationIcon: () => null,
 }))
 let mockModerationOpts: ModerationOpts | undefined
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))

@@ -34,7 +34,7 @@ jest.mock('#/state/queries/preferences', () => ({
     isLoading: mockPrefsLoading,
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/queries/resolveUri', () => ({

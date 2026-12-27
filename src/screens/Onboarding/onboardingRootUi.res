@@ -3,7 +3,10 @@ module Ui = RescriptUi
 module Style = NativeStyle
 
 type prefs = {contentLanguages: array<string>}
-@module("#/state/preferences") external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
+
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
+
 @module("#/env") external env: string = "ENV"
 
 @get external importContactsDisable: PostUi.features => string = "ImportContactsOnboardingDisable"

@@ -1,6 +1,6 @@
 // Preserve the complete SDK-owned view (including labels) and decision.
 type view
-type options
+type options = SdkModerationTypes.options
 type decision
 type ui = {filter: bool, blur: bool}
 @get external uri: view => RescriptAtproto.AtUri.uriString = "uri"

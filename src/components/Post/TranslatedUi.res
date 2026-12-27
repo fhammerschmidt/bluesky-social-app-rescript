@@ -1,6 +1,6 @@
 module Style = NativeStyle
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useLanguagePrefs: unit => LanguagePickerUi.prefs = "useLanguagePrefs"
 
 @module("#/locale/helpers")

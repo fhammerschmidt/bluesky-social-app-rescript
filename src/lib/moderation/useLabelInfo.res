@@ -29,7 +29,7 @@ type fallbackDefinition = {
   locales: array<Strings.strings>,
 }
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useLabelDefinitions: unit => labelDefinitions = "useLabelDefinitions"
 
 @module("@bsky/sdk/moderation") external labels: dict<definition> = "LABELS"

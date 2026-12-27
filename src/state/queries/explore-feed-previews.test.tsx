@@ -6,7 +6,7 @@ import {
 } from '@tanstack/react-query'
 import {act, renderHook, waitFor} from '@testing-library/react-native'
 
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useAppviewClient} from '#/state/session'
 import {type app} from '#/lexicons'
@@ -28,7 +28,7 @@ jest.mock('#/lib/api/feed/feedRequestHeaders', () => ({
   aggregateUserInterests: jest.fn(),
 }))
 
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: jest.fn(),
 }))
 

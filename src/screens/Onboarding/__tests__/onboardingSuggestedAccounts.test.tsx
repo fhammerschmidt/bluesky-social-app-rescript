@@ -83,10 +83,10 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/logger', () => ({
   logger: {error: (name: string, data: object) => mockLog(name, data)},
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLanguagePrefs: () => ({contentLanguages: mockLanguages}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/session', () => ({

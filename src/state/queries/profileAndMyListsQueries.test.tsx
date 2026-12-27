@@ -38,7 +38,7 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
   useAppviewClient: () => ({call: mockCall}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

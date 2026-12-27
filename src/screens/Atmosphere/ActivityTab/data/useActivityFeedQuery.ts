@@ -12,8 +12,8 @@ import {
   createBskyTopicsHeader,
 } from '#/lib/api/feed/feedRequestHeaders'
 import {useApplyProfileShadow} from '#/state/cache/profileShadow'
-import {useLanguagePrefs} from '#/state/preferences/languages'
-import {useModerationOpts} from '#/state/preferences/moderation-opts'
+import {useLanguagePrefs} from '#/state/preferences/LanguagePreferences'
+import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {STALE} from '#/state/queries'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {createQueryKey} from '#/state/queries/util'

@@ -30,7 +30,7 @@ import {type FeedPageUnselected, type PostFeedData} from './postFeed'
 
 // The app-wide mock of `multiformats/cid` can't tell a CID from anything else.
 jest.unmock('multiformats/cid')
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))

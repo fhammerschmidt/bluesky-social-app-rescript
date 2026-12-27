@@ -66,7 +66,7 @@ jest.mock('#/analytics', () => ({
     },
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/lib/routes/links', () => ({

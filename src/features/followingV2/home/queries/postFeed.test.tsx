@@ -72,14 +72,14 @@ import {
 
 // The app-wide mock of `multiformats/cid` can't tell a CID from anything else.
 jest.unmock('multiformats/cid')
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
   getContentLanguages: () => [],
 }))
-jest.mock('#/state/preferences/feed-tuners', () => ({
+jest.mock('#/state/preferences/FeedTuners', () => ({
   useFeedTuners: () => mockFeedTuners,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/queries/preferences', () => ({

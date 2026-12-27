@@ -56,7 +56,7 @@ jest.mock('#/env', () => ({IS_INTERNAL: false}))
 jest.mock('#/components/icons/nano', () => ({
   withNanoGlyph: (icon: unknown) => icon,
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLabelDefinitions: () => ({labelDefs: mockDefs, labelers: mockLabelers}),
 }))
 jest.mock('#/state/session', () => ({

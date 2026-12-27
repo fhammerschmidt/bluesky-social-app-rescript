@@ -11,7 +11,7 @@ module Style = NativeStyle
 @module("#/lib/routes/links") @variadic
 external makeProfileLink: (Profile.view, array<string>) => string = "makeProfileLink"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 type analytics

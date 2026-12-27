@@ -6,7 +6,7 @@ type account = {did: string}
 type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 @get external handle: Profile.view => string = "handle"

@@ -150,7 +150,7 @@ jest.mock('#/logger', () => ({
 jest.mock('#/lib/strings/errors', () => ({
   cleanError: (error: unknown) => (error ? 'cleaned' : ''),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockContext).moderation,
 }))
 jest.mock('#/state/queries/myListsQueries', () => ({

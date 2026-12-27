@@ -134,7 +134,7 @@ jest.mock('#/state/queries/listQueries', () => ({
 jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: () => ({data: mockHasPrefs ? mockPrefs : undefined}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => (mockHasModeration ? mockModeration : null),
 }))
 jest.mock('#/state/session', () => ({

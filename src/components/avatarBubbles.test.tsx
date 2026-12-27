@@ -63,7 +63,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: (profile: typeof mockAlice | undefined) =>
     profile === mockAlice ? mockShadowAlice : profile,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockContext),
 }))
 jest.mock('#/view/com/util/UserAvatar', () => ({

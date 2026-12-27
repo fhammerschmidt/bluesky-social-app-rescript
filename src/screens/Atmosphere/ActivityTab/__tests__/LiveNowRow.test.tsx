@@ -42,7 +42,7 @@ jest.mock('#/components/atmosphere/metrics/context', () => ({
   useLogContentPress: () => mockContentPress,
   useLogProfilePress: () => mockProfilePress,
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))

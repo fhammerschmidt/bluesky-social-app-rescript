@@ -14,7 +14,7 @@ type appTheme = {atoms: themeAtoms}
 @module("#/alf") @scope("atoms") external textXl: Style.t = "text_xl"
 @module("#/alf") @scope("atoms") external fontBold: Style.t = "font_bold"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 module LogoAvatar = {

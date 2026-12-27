@@ -116,7 +116,7 @@ jest.mock('#/state/queries/findContactsQueries', () => ({
   optimisticRemoveMatch: (_client: unknown, did: string) =>
     mockEvents.push(['optimistic', did]),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/cache/profileShadow', () => ({

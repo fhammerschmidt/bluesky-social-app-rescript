@@ -128,7 +128,7 @@ const mockEditButton = jest.fn(
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: self}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/queries/profile', () => ({

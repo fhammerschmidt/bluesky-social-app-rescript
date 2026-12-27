@@ -104,7 +104,7 @@ jest.mock('#/state/queries/messages/actorDeclaration', () => ({
     mutate: () => mockEvents.push('deleteDeclaration'),
   }),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/cache/profileShadow', () => ({

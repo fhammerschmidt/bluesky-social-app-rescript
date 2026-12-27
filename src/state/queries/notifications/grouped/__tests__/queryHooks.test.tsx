@@ -26,7 +26,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => mockClient,
   useSession: () => ({currentAccount: {did: mockViewerDid}}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
 jest.mock('#/state/threadgateHiddenReplies', () => ({

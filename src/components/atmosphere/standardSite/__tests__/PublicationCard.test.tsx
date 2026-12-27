@@ -26,7 +26,7 @@ jest.mock('#/lib/haptics', () => ({
   useHaptics: () => ({tap: jest.fn(), longPress: jest.fn()}),
 }))
 jest.mock('#/lib/sharing', () => ({shareUrl: jest.fn()}))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => ({}),
 }))
 jest.mock('#/state/session', () => ({

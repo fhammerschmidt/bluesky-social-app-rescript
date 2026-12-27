@@ -24,7 +24,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: () => undefined,
   updateProfileShadow: jest.fn(),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/state/ShellState', () => ({useTickEveryMinute: jest.fn()}))

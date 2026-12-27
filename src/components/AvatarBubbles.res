@@ -22,7 +22,7 @@ type session = {currentAccount: Nullable.t<account>}
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => option<Profile.options> = "useModerationOpts"
 
 @module("#/alf") @scope("atoms") external p2xs: Style.t = "p_2xs"

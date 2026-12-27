@@ -15,7 +15,7 @@ type dialogs = {
 @module("#/components/intents/IntentDialogs")
 external useIntentDialogs: unit => dialogs = "useIntentDialogs"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 @module("#/lib/once") external useCallOnce: unit => (unit => unit) => unit = "useCallOnce"

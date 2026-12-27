@@ -7,7 +7,7 @@ import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {useAppviewClient} from '#/state/session'
 import {app} from '#/lexicons'
-import {useModerationOpts} from '../preferences/moderation-opts'
+import {useModerationOpts} from '../preferences/ModerationOptions'
 import {DEFAULT_LOGGED_OUT_PREFERENCES} from './preferences'
 
 const DEFAULT_MOD_OPTS = {

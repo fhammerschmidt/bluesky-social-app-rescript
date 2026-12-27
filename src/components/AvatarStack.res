@@ -25,7 +25,7 @@ type item = {
 @get external numPending: props => Nullable.t<float> = "numPending"
 @get external backgroundColor: props => Nullable.t<string> = "backgroundColor"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
 type associated = {labeler?: bool}

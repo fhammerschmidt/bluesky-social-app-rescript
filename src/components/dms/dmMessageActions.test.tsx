@@ -153,7 +153,7 @@ jest.mock('#/state/messages/convo/convoProvider', () => ({
 jest.mock('#/state/cache/profileShadow', () => ({
   useMaybeProfileShadow: (x: unknown) => x,
 }))
-jest.mock('#/state/preferences', () => ({
+jest.mock('#/state/preferences/PreferenceProviders', () => ({
   useLanguagePrefs: () => ({primaryLanguage: 'de'}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))

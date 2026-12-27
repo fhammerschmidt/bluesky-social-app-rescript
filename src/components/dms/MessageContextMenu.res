@@ -7,7 +7,9 @@ module Profile = ProfileModeration
 type props = Actions.menuProps
 
 type languagePrefs = {primaryLanguage: string}
-@module("#/state/preferences") external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
+
+@module("#/state/preferences/PreferenceProviders")
+external useLanguagePrefs: unit => languagePrefs = "useLanguagePrefs"
 
 @module("#/lib/hooks/useGoogleTranslate")
 external useGoogleTranslate: unit => (string, string) => promise<unit> = "useGoogleTranslate"

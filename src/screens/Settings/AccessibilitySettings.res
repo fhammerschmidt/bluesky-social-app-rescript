@@ -2,16 +2,16 @@ module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module Toggle = SettingsScreenUi.Toggle
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useRequireAltTextEnabled: unit => Nullable.t<bool> = "useRequireAltTextEnabled"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useSetRequireAltTextEnabled: unit => bool => unit = "useSetRequireAltTextEnabled"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useHapticsDisabled: unit => Nullable.t<bool> = "useHapticsDisabled"
 
-@module("#/state/preferences")
+@module("#/state/preferences/PreferenceProviders")
 external useSetHapticsDisabled: unit => bool => unit = "useSetHapticsDisabled"
 
 type props = {key?: string}

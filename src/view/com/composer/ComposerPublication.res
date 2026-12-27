@@ -145,7 +145,7 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
   }
 }
 
-@module("#/state/preferences/languages")
+@module("#/state/preferences/LanguagePreferences")
 external fromPostLanguages: array<string> => string = "fromPostLanguages"
 
 type postCreateMetric = {

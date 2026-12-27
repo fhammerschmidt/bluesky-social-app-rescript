@@ -16,7 +16,7 @@ const mockQuery = jest.fn((_params: Record<string, unknown>) => ({
   data: mockData,
 }))
 const mockPress = jest.fn<void, [string]>()
-jest.mock('#/state/preferences/languages', () => ({
+jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: () => ({appLanguage: mockAppLanguage}),
 }))
 jest.mock('#/state/queries/search-posts-v2', () => ({

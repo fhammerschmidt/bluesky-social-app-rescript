@@ -12,7 +12,7 @@ type externalView = {
   labels: option<array<label>>,
 }
 
-type mutedWord
+type mutedWord = SdkModerationTypes.mutedWord
 type mutedWordMatch
 type prefs = {mutedWords: array<mutedWord>, hiddenPosts: Nullable.t<array<string>>}
 @get external userDid: Profile.options => option<string> = "userDid"
@@ -79,13 +79,6 @@ type statusView = {
 
 @get external profileStatus: Profile.view => Nullable.t<statusView> = "status"
 
-type labelPreference = [#ignore | #warn | #hide]
-type prefsLabeler = {did: string, labels: dict<labelPreference>}
-
-type fullPrefs = {
-  adultContentEnabled: bool,
-  labels: dict<labelPreference>,
-  labelers: array<prefsLabeler>,
-  mutedWords: array<mutedWord>,
-  hiddenPosts: array<string>,
-}
+type labelPreference = SdkModerationTypes.labelPreference
+type prefsLabeler = SdkModerationTypes.prefsLabeler
+type fullPrefs = SdkModerationTypes.fullPrefs

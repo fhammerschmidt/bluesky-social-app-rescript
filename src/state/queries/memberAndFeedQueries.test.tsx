@@ -43,7 +43,7 @@ const mockModerate = jest.fn((view: {uri: string}, _opts: unknown) => ({
 jest.mock('#/state/session', () => ({
   useAppviewClient: () => ({call: mockCall}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
 jest.mock('#/state/queries/util', () => ({

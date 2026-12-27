@@ -110,7 +110,7 @@ jest.mock('#/state/queries/profile', () => ({
     return {data: mockProfile, isPending: mockCreatorPending}
   },
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/session', () => ({

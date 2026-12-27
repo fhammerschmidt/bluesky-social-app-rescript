@@ -241,7 +241,7 @@ jest.mock('#/env', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockViewer}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
 jest.mock('#/state/queries/actor-autocomplete', () => ({

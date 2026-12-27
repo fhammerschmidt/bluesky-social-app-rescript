@@ -72,7 +72,7 @@ jest.mock('#/state/queries/resolveUri', () => ({
 jest.mock('#/state/queries/starterPackQueries', () => ({
   precacheStarterPack: (...args: unknown[]) => mockPrecache(...args),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => (mockModeration ? {} : undefined),
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

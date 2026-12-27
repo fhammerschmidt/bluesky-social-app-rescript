@@ -62,7 +62,7 @@ let preferenceFeeds = preferences =>
   | _ => Nullable.undefined
   }
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "useModerationOpts"
 
 type options = {limit?: float, enabled?: bool}

@@ -8,7 +8,7 @@ external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"
 @module("#/state/session") external usePdsClient: unit => RescriptAtproto.Client.t = "usePdsClient"
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "useModerationOpts"
 
 @get external accountHandle: account => string = "handle"
@@ -16,7 +16,7 @@ external useModerationOpts: unit => Nullable.t<ProfileModeration.options> = "use
 @get external sessionHasSession: session => bool = "hasSession"
 
 // The moderation hook returns undefined until its provider is ready.
-@module("#/state/preferences/moderation-opts")
+@module("#/state/preferences/ModerationOptions")
 external useModerationOptsOption: unit => option<ProfileModeration.options> = "useModerationOpts"
 
 @module("#/state/session")

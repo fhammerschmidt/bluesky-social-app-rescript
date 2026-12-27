@@ -135,7 +135,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockUseContext(mockContext).hasSession}),
 }))
-jest.mock('#/state/preferences/moderation-opts', () => ({
+jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockUseContext(mockContext).moderation,
 }))
 jest.mock('#/components/intents/IntentDialogs', () => ({
