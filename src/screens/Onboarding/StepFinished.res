@@ -14,20 +14,6 @@ external useProgressGuideControls: unit => progressControls = "useProgressGuideC
 external logRawError: JsPromise.reason => unit = "error"
 
 @module("#/lib/constants") external bskyAppAccountDid: string = "BSKY_APP_ACCOUNT_DID"
-@module("#/lib/constants") external discoverSavedFeed: dict<unknown> = "DISCOVER_SAVED_FEED"
-@module("#/lib/constants") external timelineSavedFeed: dict<unknown> = "TIMELINE_SAVED_FEED"
-@module("#/lib/constants") external videoSavedFeed: dict<unknown> = "VIDEO_SAVED_FEED"
-
-// Default feed objects are spread as in the original (including extra fields).
-module SavedFeedRecord: {
-  let withId: dict<unknown> => RescriptAtproto.SavedFeed.write
-} = {
-  external asWrite: dict<unknown> => RescriptAtproto.SavedFeed.write = "%identity"
-
-  let withId = base =>
-    asWrite(dict{...base, "id": JsValue.toUnknown(RescriptAtproto.Tid.nextString())})
-}
-
 type pack = Pack.t<Profile.view>
 
 type setup = {
@@ -60,9 +46,9 @@ external finishOnboarding: finishOperations<'saved, 'invalidated> => promise<uni
 let saveInterestsAndFeeds = async (pdsClient, selectedInterests, starterPack) => {
   let _ = await Client.call(pdsClient, BskyPreferences.setInterestsPref, {tags: selectedInterests})
   let feedsToSave = [
-    SavedFeedRecord.withId(discoverSavedFeed),
-    SavedFeedRecord.withId(timelineSavedFeed),
-    SavedFeedRecord.withId(videoSavedFeed),
+    DefaultSavedFeeds.withId(DefaultSavedFeeds.discover),
+    DefaultSavedFeeds.withId(DefaultSavedFeeds.timeline),
+    DefaultSavedFeeds.withId(DefaultSavedFeeds.video),
   ]
   switch starterPack {
   | Some(pack) if JsValue.isTruthy(pack) =>

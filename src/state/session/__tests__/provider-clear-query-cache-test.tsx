@@ -45,7 +45,7 @@ jest.mock('#/lib/notifications/notifications', () => ({
   unregisterPushToken: () => Promise.resolve(),
 }))
 jest.mock('jwt-decode', () => ({jwtDecode: () => ({})}))
-jest.mock('../create-account', () => ({
+jest.mock('../CreateAccount', () => ({
   createSessionBundleAndCreateAccount: () => new Promise(() => {}),
 }))
 

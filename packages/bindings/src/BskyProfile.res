@@ -17,3 +17,8 @@ type starterPackReference = {uri: string, cid: string}
 
 @set
 external setJoinedViaStarterPack: (record, starterPackReference) => unit = "joinedViaStarterPack"
+
+// The SDK also accepts a synchronous record updater without an extra await.
+@module("@bsky/sdk")
+external upsertProfileSync: RescriptAtproto.Client.method<Nullable.t<record> => record, unit> =
+  "upsertProfile"

@@ -10,7 +10,7 @@ external removeNuxs: RescriptAtproto.Client.method<array<string>, unknown> = "re
 @module("@bsky/sdk")
 external overwriteSavedFeeds: RescriptAtproto.Client.method<
   array<RescriptAtproto.SavedFeed.write>,
-  unknown,
+  unit,
 > = "overwriteSavedFeeds"
 
 @module("@bsky/sdk/utils")
@@ -30,3 +30,10 @@ type preferences = {
 
 @module("@bsky/sdk")
 external getPreferences: RescriptAtproto.Client.method<unit, preferences> = "getPreferences"
+
+// Initial account preferences set a real Date value.
+type personalDetails = {birthDate: Date.t}
+
+@module("@bsky/sdk")
+external setPersonalDetails: RescriptAtproto.Client.method<personalDetails, unit> =
+  "setPersonalDetails"

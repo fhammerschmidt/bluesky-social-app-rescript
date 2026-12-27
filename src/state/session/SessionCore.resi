@@ -60,3 +60,10 @@ let sessionDataToSessionAccount: (
 ) => option<SessionAccount.t>
 
 let networkAwareFetch: Fetch.requestFn
+
+type refreshOptions = {strategy: [#"prefer-low-latency" | #"prefer-fresh-gates"]}
+let refreshGates: refreshOptions => promise<unit>
+let deferredBundle: unit => (ref<option<activeBundle>>, unit => activeBundle)
+let configureModeration: (activeBundle, SessionAccount.t) => unit
+let prefetchAge: activeBundle => promise<array<JsPromise.settlement<unit>>>
+let logFailure: (JsPromise.reason, string) => unit

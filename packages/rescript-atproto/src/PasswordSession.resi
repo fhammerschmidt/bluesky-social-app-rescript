@@ -45,3 +45,19 @@ type loginOptions<'input, 'init, 'response> = {
 let make: (data, resumeOptions<'input, 'init, 'response>) => t
 let login: loginOptions<'input, 'init, 'response> => promise<t>
 let destroyed: t => bool
+
+type signupInput = {
+  email: string,
+  password: string,
+  handle: string,
+  inviteCode?: string,
+  verificationPhone?: string,
+  verificationCode?: string,
+}
+
+type createAccountOptions<'input, 'init, 'response> = {
+  ...resumeOptions<'input, 'init, 'response>,
+  service: string,
+}
+
+let createAccount: (signupInput, createAccountOptions<'input, 'init, 'response>) => promise<t>
