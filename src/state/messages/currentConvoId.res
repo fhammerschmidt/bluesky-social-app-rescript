@@ -23,3 +23,5 @@ let \"CurrentConvoIdProvider" = ({children}: props) => {
   let value = React.useMemo1(() => {currentConvoId, setCurrentConvoId}, [currentConvoId])
   <Provider value>{children}</Provider>
 }
+
+let make = \"CurrentConvoIdProvider"

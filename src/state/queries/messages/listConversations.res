@@ -187,3 +187,5 @@ let \"ListConvosProvider" = ({children}: providerProps) => {
     <>{children}</>
   }
 }
+
+let make = \"ListConvosProvider"

@@ -13,13 +13,6 @@ module Animated = Reanimated
 type haptics
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
-type draft = {getDraft: unit => string, clearDraft: unit => unit}
-
-@module("#/state/messages/message-drafts")
-external useMessageDraft: unit => draft = "useMessageDraft"
-
-@module("#/state/messages/message-drafts")
-external useSaveMessageDraft: string => unit = "useSaveMessageDraft"
 
 @module("react") external useTextState: (unit => string) => (string, string => unit) = "useState"
 

@@ -85,3 +85,5 @@ let \"MembersAndRequests" = ({convo, requestCount, hasMoreRequests, isOwner}: pr
 }
 
 let \"MembersAndRequests" = React.component(\"MembersAndRequests")
+
+let make = \"MembersAndRequests"

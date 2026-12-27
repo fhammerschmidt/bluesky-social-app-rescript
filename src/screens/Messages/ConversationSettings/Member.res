@@ -238,3 +238,5 @@ let \"Member" = ({convo, profile: profileUnshadowed, status, isOwner}: props) =>
   | _ => <Placeholder />
   }
 }
+
+let make = \"Member"

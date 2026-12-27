@@ -29,3 +29,5 @@ let \"ReportConversationDialog" = (props: props) =>
   )
 
 let \"ReportConversationDialog" = React.component(\"ReportConversationDialog")
+
+let make = \"ReportConversationDialog"

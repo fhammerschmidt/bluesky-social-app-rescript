@@ -404,3 +404,15 @@ module LabeledAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module HintHitSlopAction = {
+  type props = {
+    accessibilityRole: [#button],
+    accessibilityHint: string,
+    hitSlop: NativeEvents.hitSlop,
+    onPress: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
