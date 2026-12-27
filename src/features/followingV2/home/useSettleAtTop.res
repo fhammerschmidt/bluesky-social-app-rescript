@@ -1,7 +1,6 @@
 // A reader's actual rest at the top triggers a compare-and-swap settle.
-let settleAtTopLimit = 5.
 let settleQuietMs = 250.
-let \"SETTLE_AT_TOP_LIMIT" = settleAtTopLimit
+@inline(5.) let \"SETTLE_AT_TOP_LIMIT" = 5.
 let \"SETTLE_QUIET_MS" = settleQuietMs
 
 type handlers = {
@@ -26,7 +25,7 @@ let useSettleAtTop = (feedDesc, params, {enabled, ?onRestAtTop}: props) => {
   React.useEffect0(() => Some(cancel))
   let onRest = offsetY => {
     cancel()
-    if enabled && !isDragging.current && !(offsetY > settleAtTopLimit) {
+    if enabled && !isDragging.current && !(offsetY > \"SETTLE_AT_TOP_LIMIT") {
       let before = V2PostFeedCache.data(client, key)
       timeout.current = Some(Timer.setTimeout(() => {
           timeout.current = None

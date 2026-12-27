@@ -185,6 +185,7 @@ type scrollEvent = {
   contentOffset: {"x": float, "y": float},
   contentSize: NativeEvents.size,
   layoutMeasurement: NativeEvents.size,
+  velocity: Nullable.t<{"x": float, "y": Nullable.t<float>}>,
 }
 
 type scrollHandlers = {onScroll: scrollEvent => unit}
