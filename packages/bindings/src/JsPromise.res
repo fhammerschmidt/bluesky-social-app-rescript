@@ -102,3 +102,5 @@ external allOptional: array<option<promise<'a>>> => promise<array<option<'a>>> =
 @val @scope("Promise")
 external allSettledOptional: array<option<promise<'a>>> => promise<array<settlement<'a>>> =
   "allSettled"
+
+@val @scope("Promise") external race: array<promise<'a>> => promise<'a> = "race"

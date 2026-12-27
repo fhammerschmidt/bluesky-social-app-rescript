@@ -7,3 +7,5 @@
 @module("#/env") external isE2e: bool = "IS_E2E"
 
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
+
+@module("#/env") external gcpProjectId: float = "GCP_PROJECT_ID"
