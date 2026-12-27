@@ -106,7 +106,7 @@ module VideoCards = {
 }
 
 let \"ExploreTrendingVideos" = React.component(() => {
-  let gutters = ExploreTrendingUi.useGutters((0., #base))
+  let gutters = RescriptUi.useBaseGutters((0., #base))
   let {data, isLoading, error} = U.usePostFeedQuery(feedDesc, feedParams)
   let queryClient = Query.useQueryClient()
   // Refetch on tab change only when no other observer is using the query.

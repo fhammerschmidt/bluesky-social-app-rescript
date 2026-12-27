@@ -539,7 +539,7 @@ let \"StoryCard" = React.component(@directive("'use memo'") (props: props) => {
           <RescriptUi.Text
             style={Style.Array([RescriptUi.text2Xs, RescriptUi.fontSemiBold, color(colors.text)])}
           >
-            {React.string(TopicPickerUi.formatCount(i18n, stat.count))}
+            {React.string(Format.formatCount(i18n, stat.count))}
           </RescriptUi.Text>
         </NativeView>
       )

@@ -172,7 +172,7 @@ let \"PollCard" = React.component(({poll, ?isVotePending, ?onVote, ?onClosePoll}
   PollCardUi.useTickEveryMinute(!isEnded)->ignore
   let votedOption = poll.viewer.votedOption
   let canVote = votedOption->Option.isNone && !isEnded && !poll.viewer.isCreator
-  let formattedVotes = TopicPickerUi.formatCount(i18n, poll.totalVotes)
+  let formattedVotes = Format.formatCount(i18n, poll.totalVotes)
   let percents =
     poll.options->Array.map(option => option.voteCount)->PollVotePercentages.getVotePercents
   let (justVoted, setJustVoted) = ReactState.useBoolState(false)

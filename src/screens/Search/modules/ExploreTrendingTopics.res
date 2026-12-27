@@ -13,23 +13,6 @@ let useRankWidth = () => {
   28. *. fonts.scaleMultiplier *. nativeFontScale
 }
 
-let useModerateTrendingActors = actors => {
-  let moderationOpts = PostUi.useModerationOpts()
-  React.useMemo2(() =>
-    switch moderationOpts {
-    | Nullable.Value(opts) =>
-      actors
-      ->Array.filter(actor => {
-        let decision = Profile.moderate(actor, opts)
-        !PostUi.filtered(Profile.ui(decision, "avatar")) &&
-        !PostUi.blurred(Profile.ui(decision, "avatar"))
-      })
-      ->Array.slice(~start=0, ~end=3)
-    | _ => []
-    }
-  , (actors, moderationOpts))
-}
-
 type rowProps = {
   trend: Trend.t,
   rank: float,
@@ -42,10 +25,10 @@ let \"TrendRow" = React.component((props: rowProps) => {
   let {trend, rank, ?recId, ?children, ?onPress} = props
   let t = Ui.useTheme()
   let {translate: l, i18n} = Lingui.useLingui()
-  let gutters = U.useGutters((0., #base))
+  let gutters = RescriptUi.useBaseGutters((0., #base))
   let rankWidth = useRankWidth()
-  let actors = useModerateTrendingActors(trend.actors)
-  let formattedPostCount = TopicPickerUi.formatCount(i18n, trend.postCount)
+  let actors = TrendingPresentation.useModerateTrendingActors(trend.actors)
+  let formattedPostCount = Format.formatCount(i18n, trend.postCount)
   U.useTrendingTopicSeen(
     #explore,
     TrendingTopics.getTrendingTopicFeedUri(trend :> TrendingTopics.linkOnly),
@@ -63,7 +46,7 @@ let \"TrendRow" = React.component((props: rowProps) => {
     }
   , [trend.description])
 
-  <U.Link
+  <TrendingPresentation.TrendLink
     testID=trend.link
     label={l(Lingui.msgTag`Browse topic ${Lingui.Text(trend.displayName)}`)}
     to=trend.link
@@ -133,7 +116,7 @@ let \"TrendRow" = React.component((props: rowProps) => {
       </View>
       {children->Option.getOr(React.null)}
     </>}
-  </U.Link>
+  </TrendingPresentation.TrendLink>
 })
 
 let useCategoryDisplayName = category => {
@@ -152,7 +135,7 @@ type skeletonProps = {children?: React.element}
 
 let \"TrendingTopicRowSkeleton" = React.component((_: skeletonProps) => {
   let t = Ui.useTheme()
-  let gutters = U.useGutters((0., #base))
+  let gutters = RescriptUi.useBaseGutters((0., #base))
   let rankWidth = useRankWidth()
   <View
     style={Style.Array([
@@ -219,13 +202,13 @@ module Inner = {
     let ax = PostUi.useAnalytics()
     let {translate: l} = Lingui.useLingui()
     let features = ax->PostUi.features
-    let topicCount = U.getValue(
+    let topicCount = TrendingPresentation.getValue(
       features,
-      features->U.topicsFeature,
+      features->TrendingPresentation.topicsFeature,
       UseGetTrendsQuery.\"DEFAULT_LIMIT",
     )
     let trendingPrompt = DraftUi.usePromptControl()
-    let {setTrendingDisabled} = U.useTrendingSettingsApi()
+    let {setTrendingDisabled} = TrendingPresentation.useTrendingSettingsApi()
     let query = UseGetTrendsQuery.useGetTrendsQuery(
       Some({
         fetchLimit: Math.min(topicCount * 2., UseGetTrendsQuery.\"DEFAULT_FETCH_LIMIT"),
@@ -292,7 +275,7 @@ module Inner = {
               | _ => React.null
               }}
         </View>
-        <U.Prompt
+        <TrendingPresentation.Prompt
           control=trendingPrompt
           onConfirm={() => {
             ax->PostUi.metric(
@@ -308,7 +291,7 @@ module Inner = {
 }
 
 let \"ExploreTrendingTopics" = React.component(() => {
-  let {enabled} = U.useTrendingConfig()
-  let {trendingDisabled} = U.useTrendingSettings()
+  let {enabled} = TrendingPresentation.useTrendingConfig()
+  let {trendingDisabled} = TrendingPresentation.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 })

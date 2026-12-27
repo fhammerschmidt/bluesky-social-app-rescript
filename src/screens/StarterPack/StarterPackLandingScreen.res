@@ -214,7 +214,7 @@ module LandingScreenLoaded = {
               >
                 {Lingui.trans(
                   Lingui.msgTag`${Lingui.Text(
-                    TopicPickerUi.formatCount(i18n, StarterPackLandingUi.joinedThisWeek),
+                    Format.formatCount(i18n, StarterPackLandingUi.joinedThisWeek),
                   )} joined this week`,
                 )}
               </Ui.Text>

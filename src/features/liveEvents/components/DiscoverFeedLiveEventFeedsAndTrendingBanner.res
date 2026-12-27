@@ -38,7 +38,7 @@ let \"DiscoverFeedLiveEventFeedsAndTrendingBanner" = React.component((
   _props: SettingsScreenUi.emptyProps,
 ) => {
   let events = LiveEventContext.useUserPreferencedLiveEvents()
-  let {rightNavVisible} = LiveEventBannerUi.useLayoutBreakpoints()
+  let {rightNavVisible} = RescriptUi.useLayoutBreakpoints()
 
   // On desktop, we show in the sidebar.
   if events.feeds->Array.length == 0 || rightNavVisible {

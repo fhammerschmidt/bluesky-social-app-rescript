@@ -143,7 +143,7 @@ module TopicPicker = {
     let formatPostCount = ({postCount, postCountWindow}: T.topic) => {
       let recent = postCountWindow > 0.
       let count = recent ? postCountWindow : postCount
-      let formatted = U.formatCount(i18n, count)
+      let formatted = Format.formatCount(i18n, count)
       recent
         ? Lingui.pluralText(
             count,

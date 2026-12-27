@@ -15,10 +15,7 @@ let \"PostTopicCard" = React.component((props: props) => {
   let countLabel = switch RecentTopics.useRecentTopic(topic)->Option.flatMap(postCount) {
   | Some(count) =>
     Some(
-      Lingui.pluralText(
-        count,
-        {one: "# post", other: `${TopicPickerUi.formatCount(i18n, count)} posts`},
-      ),
+      Lingui.pluralText(count, {one: "# post", other: `${Format.formatCount(i18n, count)} posts`}),
     )
   | _ => None
   }

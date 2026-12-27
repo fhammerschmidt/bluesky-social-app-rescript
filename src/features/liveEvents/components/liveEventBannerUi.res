@@ -2,9 +2,6 @@ module Style = NativeStyle
 module Lingui = Bindings.Lingui
 module V = JsValue
 
-type layoutBreakpoints = {rightNavVisible: bool}
-@module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"
-
 module Button = {
   type props = {
     label: string,

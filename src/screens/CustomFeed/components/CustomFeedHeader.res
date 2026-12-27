@@ -339,7 +339,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
                                 ])}
                                 numberOfLines=1.
                               >
-                                {React.string(TopicPickerUi.formatCount(i18n, likeCount))}
+                                {React.string(Format.formatCount(i18n, likeCount))}
                               </RescriptUi.Text>
                             </NativeView>
                           : React.null}
