@@ -13,7 +13,7 @@ import {
 import {usePrefetchJoinLinkPreviews} from '#/state/queries/join-links'
 import {useSession} from '#/state/session'
 import {useSetActiveLanding} from '#/state/shell/landing'
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useLoggedOutViewControls} from '#/state/shell/loggedOutState'
 import {useCloseAllActiveElements} from '#/state/util'
 import {useIntentDialogs} from '#/components/intents/IntentDialogs'
 import {getTrendingTopicFeedUri} from '#/components/TrendingTopics'

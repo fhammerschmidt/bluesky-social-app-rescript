@@ -58,7 +58,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockOpts,
 }))
-jest.mock('#/state/shell/light-status-bar', () => ({
+jest.mock('#/state/shell/lightStatusBar', () => ({
   useSetLightStatusBar: (light: boolean) => mockStatusBar(light),
 }))
 jest.mock('@bsky/sdk/moderation', () => ({

@@ -286,3 +286,22 @@ module HorizontalPosition = {
   @module("react")
   external useState: Null.t<position> => (Null.t<position>, update => unit) = "useState"
 }
+
+// React 19 use() may subscribe to a context conditionally, unlike useContext.
+@module("react") external useContextConditionally: React.Context.t<'value> => 'value = "use"
+
+@module("react")
+external useLazyOptionalVariantState: (unit => option<[> ] as 'a>) => (
+  option<'a>,
+  option<'a> => unit,
+) = "useState"
+
+// Native React.Dispatch has value and functional-update overloads. The
+// typed views retain the single native setter function identity.
+type dispatcher<'value>
+external dispatchValue: dispatcher<'value> => 'value => unit = "%identity"
+external dispatchUpdate: dispatcher<'value> => ('value => 'value) => unit = "%identity"
+external asDispatcher: ('value => unit) => dispatcher<'value> = "%identity"
+
+@module("react")
+external useOptionalDispatchState: unit => (option<'a>, dispatcher<option<'a>>) = "useState"

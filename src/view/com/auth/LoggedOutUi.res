@@ -1,16 +1,4 @@
 module Style = NativeStyle
-type loggedOutControls = {clearRequestedAccount: unit => unit}
-
-@module("#/state/shell/logged-out")
-external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutViewControls"
-
-@tag("type")
-type landing =
-  | @as("starterpack") StarterPack({uri: string, isClip?: bool})
-  | @as("groupchat") GroupChat({uri: string, code: string})
-
-@module("#/state/shell/landing")
-external useSetActiveLanding: unit => option<landing> => unit = "useSetActiveLanding"
 
 type actorsParams = {actors: array<string>}
 

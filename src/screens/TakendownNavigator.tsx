@@ -7,7 +7,7 @@ import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {
   useLoggedOutView,
   useLoggedOutViewControls,
-} from '#/state/shell/logged-out'
+} from '#/state/shell/loggedOutState'
 import {LoggedOut} from '#/view/com/auth/LoggedOut'
 import {ModerationInboxScreen} from '#/screens/ModerationInbox/ModerationInboxScreen'
 import {ModerationInboxSettingsScreen} from '#/screens/ModerationInbox/ModerationInboxSettings'

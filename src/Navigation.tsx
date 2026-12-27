@@ -64,7 +64,7 @@ import {useOnboardingState} from '#/state/shell'
 import {
   useLoggedOutView,
   useLoggedOutViewControls,
-} from '#/state/shell/logged-out'
+} from '#/state/shell/loggedOutState'
 import {
   shouldRequestEmailConfirmation,
   snoozeEmailConfirmationPrompt,

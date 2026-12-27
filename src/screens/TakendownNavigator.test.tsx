@@ -18,7 +18,7 @@ jest.mock('#/lib/notifications/notifications', () => ({
 jest.mock('#/components/dialogs/InAppBrowserConsent', () => ({
   InAppBrowserConsentDialog: () => null,
 }))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutView: () => ({showLoggedOut: mockShowLoggedOut}),
   useLoggedOutViewControls: () => ({setShowLoggedOut: jest.fn()}),
 }))

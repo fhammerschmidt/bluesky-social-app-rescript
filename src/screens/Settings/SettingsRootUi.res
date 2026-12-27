@@ -39,7 +39,7 @@ type features
 @module("#/lib/constants") external helpDeskUrl: string = "HELP_DESK_URL"
 type loggedOutControls = {setShowLoggedOut: bool => unit}
 
-@module("#/state/shell/logged-out")
+@module("#/state/shell/loggedOutState")
 external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutViewControls"
 
 @module("#/state/util")

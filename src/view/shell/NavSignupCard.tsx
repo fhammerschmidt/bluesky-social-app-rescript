@@ -4,7 +4,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useLoggedOutViewControls} from '#/state/shell/loggedOutState'
 import {useCloseAllActiveElements} from '#/state/util'
 import {Logo} from '#/view/icons/Logo'
 import {atoms as a} from '#/alf'

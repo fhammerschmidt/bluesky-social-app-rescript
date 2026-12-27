@@ -26,7 +26,7 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
   let failedAttemptCountRef = React.useRef(0)
   let (startTime, _) = ReactState.useLazyFloatState(() => Date.now())
   let {accounts} = SessionAccount.useSession()
-  let {?requestedAccountSwitchTo} = LoginRootUi.useLoggedOutView()
+  let {requestedAccountSwitchTo} = LoggedOutState.useLoggedOutView()
   let requestedAccount =
     JsArray.findRaw(accounts, account =>
       Some(account.SessionAccount.did) === requestedAccountSwitchTo

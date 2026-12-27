@@ -177,7 +177,7 @@ jest.mock('@react-navigation/native', () => ({useNavigation: () => mockNav}))
 jest.mock('#/state/shell/landing', () => ({
   useSetActiveStarterPack: () => mockActive,
 }))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({requestSwitchToAccount: mockRequest}),
 }))
 jest.mock('#/state/shell/progress-guide', () => ({

@@ -19,11 +19,11 @@ let make = ({?onDismiss}: props) => {
   let theme = RescriptUi.useTheme()
   let insets = NativeSafeArea.useInsets()
   ContactDiscoveryUi.useEnableMinimalShellMode()
-  let {?requestedAccountSwitchTo} = LoginRootUi.useLoggedOutView()
+  let {requestedAccountSwitchTo} = LoggedOutState.useLoggedOutView()
   let initialScreenState = initialState(requestedAccountSwitchTo)
   let (screenState, setScreenState) = LoggedOutScreenState.useState(initialScreenState)
-  let {clearRequestedAccount} = LoggedOutUi.useLoggedOutViewControls()
-  let setActiveLanding = LoggedOutUi.useSetActiveLanding()
+  let {clearRequestedAccount} = LoggedOutState.useLoggedOutViewControls()
+  let setActiveLanding = Landing.useSetActiveLanding()
 
   let queryClient = ReactQuery.useQueryClient()
   let {accounts} = SessionAccount.useSession()
@@ -48,7 +48,7 @@ let make = ({?onDismiss}: props) => {
     onDismiss->Option.forEach(callback => callback())
     clearRequestedAccount()
     // Dismissing a modal also clears the original landing context.
-    setActiveLanding(None)
+    ReactState.dispatchValue(setActiveLanding)(None)
   }, (clearRequestedAccount, onDismiss, setActiveLanding))
 
   // Back returns to the screen that opened this flow. Direct entry into login

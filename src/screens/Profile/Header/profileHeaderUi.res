@@ -43,5 +43,5 @@ module LabelerButtons = {
   external make: React.component<props> = "HeaderLabelerButtons"
 }
 
-@module("#/state/shell/light-status-bar")
+@module("#/state/shell/lightStatusBar")
 external useSetLightStatusBar: bool => unit = "useSetLightStatusBar"

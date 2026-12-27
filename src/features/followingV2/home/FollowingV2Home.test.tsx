@@ -129,7 +129,7 @@ jest.mock('#/env', () => ({
     return !mockWeb
   },
 }))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({setShowLoggedOut: mockShowLoggedOut}),
 }))
 jest.mock('#/state/queries/preferences', () => ({

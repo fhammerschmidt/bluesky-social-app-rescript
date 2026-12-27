@@ -21,10 +21,7 @@ external preferencesData: ProfileListScreenUi.preferencesQuery => Nullable.t<
   ProfileListScreenUi.preferences,
 > = "data"
 
-type loggedOutControls = {setShowLoggedOut: bool => unit}
-
-@module("#/state/shell/logged-out")
-external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutViewControls"
+let useLoggedOutViewControls = LoggedOutState.useLoggedOutViewControls
 
 module HeaderModeProvider = {
   type props = {children: React.element}

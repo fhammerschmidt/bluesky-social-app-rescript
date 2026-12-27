@@ -119,7 +119,7 @@ jest.mock('#/lib/hooks/useAccountSwitcher', () => ({
     },
   }),
 }))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({
     setShowLoggedOut: (b: boolean) => mockEvents.push(['loggedOut', b]),
   }),

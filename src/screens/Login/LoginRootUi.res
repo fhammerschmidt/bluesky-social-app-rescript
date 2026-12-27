@@ -1,8 +1,3 @@
-type loggedOutView = {requestedAccountSwitchTo?: string}
-
-@module("#/state/shell/logged-out")
-external useLoggedOutView: unit => loggedOutView = "useLoggedOutView"
-
 module Header = {
   module Outer = {
     type props = AuthLayoutHeader.outerProps
