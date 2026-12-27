@@ -1264,3 +1264,5 @@ module FetchState = {
   type exactOptions<'key> = {queryKey: 'key, exact: bool}
   @send external cancelExact: (client, exactOptions<'key>) => promise<unit> = "cancelQueries"
 }
+
+@get external isLoadingWithError: queryResultWithError<'a> => bool = "isLoading"

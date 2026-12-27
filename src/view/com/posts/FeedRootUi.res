@@ -160,14 +160,14 @@ let usePlanInput =
       ),
     )
 
-let useRenderContext = (context: PostFeedRender.context, rawError, rawFeedTab) =>
+let useRenderContext = (context: PostFeedRender.context, rawFeedTab) =>
   ReactState.useCallback14(
     () => context,
     (
       context.renderEmptyState,
       context.isPageFillLimited,
       context.feed,
-      rawError,
+      context.error,
       context.onPressTryAgain,
       context.savedFeedConfig,
       context.translate,

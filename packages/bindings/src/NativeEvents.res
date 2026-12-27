@@ -57,3 +57,5 @@ type textLayoutEvent = {nativeEvent: {"lines": array<textLayoutLine>}}
 @unboxed type linkPressResult = | @as(undefined) Void | @as(false) False
 type linkPress = gestureResponderEvent => linkPressResult
 @send external stopGesturePropagation: gestureResponderEvent => unit = "stopPropagation"
+
+@get external defaultPrevented: gestureResponderEvent => bool = "defaultPrevented"

@@ -493,7 +493,6 @@ let component = (props: props) => {
       onPressShowLess,
       theme,
     },
-    error,
     feedTab,
   )
   let renderItem = React.useCallback4(
