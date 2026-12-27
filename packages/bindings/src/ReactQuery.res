@@ -1118,3 +1118,33 @@ external useResultCallbackMutation: resultCallbackMutationOptions<
 // reading the generic cache state for a known query family.
 type cacheEvent = {@as("type") cacheEventType: string, @as("query") cacheEventQuery: query}
 @send external subscribeCache: (queryCache, cacheEvent => unit) => unit => unit = "subscribe"
+
+// Preserve optional native callbacks directly (including any additional
+// arguments the real TanStack lifecycle passes at call time).
+type optionalResultCallbacks<'variables, 'result> = {
+  @as("mutationFn") mutationRun: 'variables => promise<'result>,
+  @as("onSuccess") mutationSuccess: option<('result, 'variables) => unit>,
+  @as("onError") mutationFailure: option<JsPromise.reason => unit>,
+}
+
+@module("@tanstack/react-query")
+external useOptionalResultCallbacksMutation: optionalResultCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"
+
+// A persisted selected query with its own structural-sharing implementation.
+type persistedSelectedQueryOptions<'key, 'result> = {
+  @as("queryKey") persistedKey: 'key,
+  @as("staleTime") persistedStaleTime: float,
+  @as("gcTime") persistedGcTime: float,
+  @as("refetchOnWindowFocus") persistedFocus: bool,
+  @as("queryFn") persistedQuery: unit => promise<'result>,
+  @as("structuralSharing") persistedSharing: (option<'result>, 'result) => 'result,
+  @as("select") persistedSelect: 'result => 'result,
+}
+
+@module("@tanstack/react-query")
+external usePersistedSelectedQuery: persistedSelectedQueryOptions<'key, 'result> => fullQueryResult<
+  'result,
+> = "useQuery"
