@@ -25,10 +25,12 @@ let useCanEditProfileLinks = () => !useAgeAssurance().flags.isAgeRestricted
 
 type keyArgs = {did: string}
 
-@module("#/state/queries/util")
-external createQueryKey: (string, keyArgs) => ReactQuery.queryKey = "createQueryKey"
-
-let ownProfileLinksQueryKey = did => createQueryKey("ownProfileLinks", {did: did})
+let ownProfileLinksQueryKey = did =>
+  StructuredQueryKey.createQueryKey(
+    "ownProfileLinks",
+    ({did: did}: keyArgs),
+    None,
+  )->StructuredQueryKey.asQueryKey
 
 let iconCid = (icon: option<RescriptAtproto.BlobRef.t>) =>
   switch icon->Nullable.fromOption {

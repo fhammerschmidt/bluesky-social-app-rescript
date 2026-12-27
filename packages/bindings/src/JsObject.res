@@ -121,3 +121,5 @@ type getterDescriptor<'a> = {get: unit => 'a, enumerable: bool, configurable: bo
 
 @val @scope("Object")
 external defineGetter: ('target, string, getterDescriptor<'a>) => 'target = "defineProperty"
+
+@val @scope("Object") external isSame: ('a, 'a) => bool = "is"

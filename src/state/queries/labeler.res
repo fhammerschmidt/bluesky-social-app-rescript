@@ -12,14 +12,13 @@ let labelersInfoQueryKey = dids => {
 }
 
 type detailedArgs = {dids: array<string>}
-type persisted = {persistedVersion: int}
-
-@module("#/state/queries/util")
-external createQueryKey: (string, detailedArgs, persisted) => (string, detailedArgs, persisted) =
-  "createQueryKey"
 
 let createLabelersDetailedInfoQueryKey = dids =>
-  createQueryKey("labelers-detailed-info", {dids: dids}, {persistedVersion: 1})
+  StructuredQueryKey.createQueryKey(
+    "labelers-detailed-info",
+    ({dids: dids}: detailedArgs),
+    Some({persistedVersion: 1.}),
+  )
 
 type serviceParams = {dids: array<option<string>>, detailed: bool}
 type servicesParams = {dids: array<string>, detailed?: bool}

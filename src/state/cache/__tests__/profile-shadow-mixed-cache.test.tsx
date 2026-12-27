@@ -14,7 +14,7 @@ for (const path of [
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversations',
   '#/state/queries/post-feed',
-  '#/state/queries/post-quotes',
+  '#/state/queries/QuoteQueryCache',
   '#/state/queries/search-posts-v2',
   '#/state/queries/suggestedFollowsQueries',
   '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery',

@@ -18,12 +18,11 @@ let enabled = (session, did) => session.hasSession && JsValue.isTruthy(did)
 @module("#/lib/constants") external modProxyService: string = "MOD_PROXY_SERVICE"
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 @module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
-type key = (string, dict<unknown>, dict<unknown>)
+type key = StructuredQueryKey.structured<dict<unknown>>
 
-@module("#/state/queries/util")
-external createQueryKey: (string, dict<unknown>) => key = "createQueryKey"
+let queryKey = (args: dict<unknown>): key =>
+  StructuredQueryKey.createQueryKey("moderation-inbox", args, None)
 
-let queryKey = args => createQueryKey("moderation-inbox", args)
 let service = moderationService => {Client.service: `${moderationService}#atproto_labeler`}
 let firstPartyService = () => {Client.service: modProxyService}
 

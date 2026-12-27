@@ -2,13 +2,10 @@ module Client = RescriptAtproto.Client
 module Types = GroupChatQueryTypes
 
 type keyArgs = {convoId: string}
-type keyOptions = {}
 let \"RQKEY_ROOT" = "listConvoMembers"
 
-@module("#/state/queries/util")
-external createKey: (string, keyArgs) => (string, keyArgs, keyOptions) = "createQueryKey"
-
-let listConvoMembersQueryKey = convoId => createKey(\"RQKEY_ROOT", {convoId: convoId})
+let listConvoMembersQueryKey = convoId =>
+  StructuredQueryKey.createQueryKey(\"RQKEY_ROOT", ({convoId: convoId}: keyArgs), None)
 
 type params = {convoId: string, cursor: option<string>, limit: int}
 type page = {members: array<ProfileModeration.view>, cursor: option<string>}

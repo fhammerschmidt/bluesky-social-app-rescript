@@ -1,5 +1,4 @@
-type persistedKeyOptions = {persistedVersion: int}
-type key = (string, dict<unit>, persistedKeyOptions)
+type key = StructuredQueryKey.structured<dict<unit>>
 
 type response = {
   mutable birthDate: option<JsDate.value>,

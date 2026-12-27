@@ -8,17 +8,13 @@ let findAllProfilesInQueryData: (
   string,
 ) => IterableIterator.t<GroupedNotificationTypes.profile, unit, unit>
 
-let createGroupedNotificationsQueryKey: GroupedNotificationQueries.feedArgs => (
-  string,
+let createGroupedNotificationsQueryKey: GroupedNotificationQueries.feedArgs => StructuredQueryKey.structured<
   GroupedNotificationQueries.feedArgs,
-  GroupedNotificationQueries.keyOptions,
-)
+>
 
-let createGroupActorsQueryKey: GroupedNotificationQueries.groupArgs => (
-  string,
+let createGroupActorsQueryKey: GroupedNotificationQueries.groupArgs => StructuredQueryKey.structured<
   GroupedNotificationQueries.groupArgs,
-  GroupedNotificationQueries.keyOptions,
-)
+>
 
 let refreshGroupedNotifications: (ReactQuery.client, GroupedNotificationTypes.feed) => promise<unit>
 

@@ -449,14 +449,6 @@
       "count": 3
     }
   },
-  "src/state/queries/util.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/state/shell/reminders.ts": {
     "typescript/no-floating-promises": {
       "count": 1

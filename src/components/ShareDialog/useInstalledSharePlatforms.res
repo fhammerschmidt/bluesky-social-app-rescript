@@ -7,9 +7,6 @@ type profileOptions = {did: Nullable.t<string>}
 @module("#/state/queries/profile")
 external useProfileQuery: profileOptions => PostUi.profileQuery = "useProfileQuery"
 
-@module("#/state/queries/util")
-external createQueryKey: (string, Detect.options) => ReactQuery.queryKey = "createQueryKey"
-
 let useInstalledSharePlatforms = ({enabled}: props) => {
   let {currentAccount} = useSession()
   let profile = useProfileQuery({
@@ -24,7 +21,11 @@ let useInstalledSharePlatforms = ({enabled}: props) => {
   }
   let result = ReactQuery.useStoredQuery(
     ReactQuery.storedOptions(
-      ~queryKey=createQueryKey("useInstalledSharePlatforms", {associated: associated}),
+      ~queryKey=StructuredQueryKey.createQueryKey(
+        "useInstalledSharePlatforms",
+        ({associated: associated}: Detect.options),
+        None,
+      )->StructuredQueryKey.asQueryKey,
       ~queryFn=() =>
         Detect.getInstalledSharePlatforms(Nullable.make({Detect.associated: associated})),
       ~staleTime=0.0,

@@ -29,7 +29,9 @@ jest.mock('#/state/queries/resolveUri', () => ({
 jest.mock('#/state/queries/listQueries', () => ({
   RQKEY: (uri: string) => ['list', uri],
 }))
-jest.mock('#/state/queries/util', () => ({createQueryKey: jest.fn()}))
+jest.mock('#/state/queries/StructuredQueryKey', () => ({
+  createQueryKey: jest.fn(),
+}))
 
 const creator = {
   did: 'did:plc:abcdefghijklmnopqrstuvwx',

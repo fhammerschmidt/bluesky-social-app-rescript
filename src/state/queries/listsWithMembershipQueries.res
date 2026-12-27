@@ -15,10 +15,9 @@ external dataFields: ReactQuery.infiniteData<page> => dict<unknown> = "%identity
 external dataFromFields: dict<unknown> => ReactQuery.infiniteData<page> = "%identity"
 type keyArgs = {actor: string}
 
-@module("#/state/queries/util")
-external createKey: (string, keyArgs) => (string, keyArgs, dict<unknown>) = "createQueryKey"
+let createListsWithMembershipQueryKey = (args: keyArgs) =>
+  StructuredQueryKey.createQueryKey("lists-with-membership", args, None)
 
-let createListsWithMembershipQueryKey = args => createKey("lists-with-membership", args)
 type queryProps = {actor: Nullable.t<string>, enabled?: bool}
 type params = {actor: Nullable.t<string>, limit: int, cursor: option<string>}
 

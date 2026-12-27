@@ -1,13 +1,13 @@
 module Client = RescriptAtproto.Client
 module Prefs = BskyPreferences
 
-type persistedKeyOptions = {persistedVersion: int}
-type key = (string, dict<unit>, persistedKeyOptions)
+type key = StructuredQueryKey.structured<dict<unit>>
 
-@module("#/state/queries/util")
-external createQueryKey: (string, dict<unit>, persistedKeyOptions) => key = "createQueryKey"
-
-let preferencesQueryKey = createQueryKey("getPreferences", dict{}, {persistedVersion: 1})
+let preferencesQueryKey = StructuredQueryKey.createQueryKey(
+  "getPreferences",
+  dict{},
+  Some({persistedVersion: 1.}),
+)
 
 type response = {
   mutable birthDate: option<JsDate.value>,

@@ -298,17 +298,13 @@ let discoverStub = emptySource(
 
 let \"FEED_INFO_RQKEY_ROOT" = "feed-info"
 type pinnedQueryArgs = {kind: [#pinned | #saved], feedUris: array<string>}
-type persisted = {persistedVersion: int}
-
-@module("#/state/queries/util")
-external createQueryKey: (
-  string,
-  pinnedQueryArgs,
-  persisted,
-) => (string, pinnedQueryArgs, persisted) = "createQueryKey"
 
 let createPinnedFeedInfosQueryKey = (kind, feedUris) =>
-  createQueryKey(\"FEED_INFO_RQKEY_ROOT", {kind, feedUris}, {persistedVersion: 1})
+  StructuredQueryKey.createQueryKey(
+    \"FEED_INFO_RQKEY_ROOT",
+    ({kind, feedUris}: pinnedQueryArgs),
+    Some({persistedVersion: 1.}),
+  )
 
 @module("#/state/queries") @scope("GCTIME") external gcInfinity: float = "INFINITY"
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external fifteenMinutes: float = "FIFTEEN"
