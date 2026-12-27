@@ -749,3 +749,11 @@ let createEmptyFloatSharedValue = () =>
 
 @module("react-native-reanimated")
 external withTimingEasingCallback: (float, easingTimingConfig, unit => unit) => float = "withTiming"
+
+// Reanimated's contextual handlers forward the same UI-runtime event/context.
+type contextualScrollHandlers<'context> = {
+  onBeginDrag?: (scrollEvent, 'context) => unit,
+  onEndDrag?: (scrollEvent, 'context) => unit,
+  onScroll?: (scrollEvent, 'context) => unit,
+  onMomentumEnd?: (scrollEvent, 'context) => unit,
+}
