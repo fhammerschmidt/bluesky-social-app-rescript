@@ -34,3 +34,5 @@ let getBirthdateStringFromAge: float => string
 let makeAgeRestrictedModerationPrefs: SdkModeration.fullPrefs => SdkModeration.fullPrefs
 let computeAgeAssuranceFlags: flagsInput => AgeAssuranceTypes.flags
 let createGeolocationString: (geolocation, string) => option<string>
+
+@module("#/geolocation") external useGeolocation: unit => geolocation = "useGeolocation"

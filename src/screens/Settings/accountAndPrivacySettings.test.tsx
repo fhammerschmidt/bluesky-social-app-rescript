@@ -188,12 +188,13 @@ jest.mock('#/screens/Settings/components/DeleteAccountDialog', () => ({
     return null
   },
 }))
-jest.mock('#/components/ageAssurance/AgeAssuranceAccountCard', () => ({
-  AgeAssuranceAccountCard: (props: {style: unknown}) => {
+jest.mock('#/components/ageAssurance/AgeAssuranceAccountCard', () => {
+  const card = (props: {style: unknown}) => {
     mockAge(props)
     return <MockView testID="age-card" />
-  },
-}))
+  }
+  return {AgeAssuranceAccountCard: card, make: card}
+})
 jest.mock('#/screens/Settings/components/Email2FAToggle', () => ({
   Email2FAToggle: () => <MockView testID="email-2fa" />,
 }))

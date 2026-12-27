@@ -69,13 +69,6 @@ module DeleteAccountDialog = {
   external make: React.component<props> = "DeleteAccountDialog"
 }
 
-module AgeAssuranceAccountCard = {
-  type props = {style: Style.t}
-
-  @module("#/components/ageAssurance/AgeAssuranceAccountCard")
-  external make: React.component<props> = "AgeAssuranceAccountCard"
-}
-
 module Email2FAToggle = {
   @module("#/screens/Settings/components/Email2FAToggle")
   external make: React.component<emptyProps> = "Email2FAToggle"

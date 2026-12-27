@@ -57,6 +57,7 @@ module Text = {
     nativeID?: string,
     accessibilityLabel?: string,
     accessibilityHint?: string,
+    title?: string,
   }
 
   @module("#/components/Typography") external make: React.component<props> = "Text"
@@ -104,6 +105,22 @@ module InlineLinkText = {
   }
 
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
+}
+
+type staticClick = {to: string, onPress: gestureEvent => bool}
+
+@module("#/components/Link")
+external createStaticClick: (unit => unit) => staticClick = "createStaticClick"
+
+// Lingui supplies translated children to these app link slots.
+module StaticLinkSlot = {
+  type props = {label: string, to: string, onPress: gestureEvent => bool}
+  @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
+}
+
+module SimpleStaticLinkSlot = {
+  type props = StaticLinkSlot.props
+  @module("#/components/Link") external make: React.component<props> = "SimpleInlineLinkText"
 }
 
 @module("#/alf") @scope("atoms") external selfStart: Style.t = "self_start"
@@ -349,10 +366,11 @@ module Toast = {
     @module("#/components/Toast") external make: React.component<props<'result>> = "Action"
   }
 
-  type options = {@as("type") kind: [#success | #warning | #error]}
+  type options = {@as("type") kind: [#success | #warning | #error | #info]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
   @module("#/components/Toast") external showDefault: React.element => unit = "show"
   @module("#/components/Toast") external showRaw: (unknown, options) => unit = "show"
+  @module("#/components/Toast") external showText: (string, options) => unit = "show"
 }
 
 @module("#/alf") @scope("atoms") external pointerEventsNone: Style.t = "pointer_events_none"
