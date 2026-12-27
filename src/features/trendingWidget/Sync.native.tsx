@@ -3,7 +3,7 @@ import {AppState} from 'react-native'
 import {WidgetInfo} from '@bsky.app/expo-bluesky-swiss-army'
 import {useLingui} from '@lingui/react/macro'
 
-import {aggregateUserInterests} from '#/lib/api/feed/utils'
+import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {logger} from '#/logger'
 import {useLanguagePrefs} from '#/state/preferences'
 import {usePreferencesQuery} from '#/state/queries/preferences'

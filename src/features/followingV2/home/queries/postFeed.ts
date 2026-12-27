@@ -18,9 +18,9 @@ import {
 
 import {AuthorFeedAPI} from '#/lib/api/feed/author'
 import {DemoFeedAPI} from '#/lib/api/feed/demo'
+import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {LikesFeedAPI} from '#/lib/api/feed/likes'
 import {PostListFeedAPI} from '#/lib/api/feed/posts'
-import {aggregateUserInterests} from '#/lib/api/feed/utils'
 import {
   type FeedPostNumbering,
   FeedTuner,

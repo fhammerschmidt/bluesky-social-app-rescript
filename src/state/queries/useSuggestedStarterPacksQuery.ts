@@ -3,7 +3,7 @@ import {useQuery} from '@tanstack/react-query'
 import {
   aggregateUserInterests,
   createBskyTopicsHeader,
-} from '#/lib/api/feed/utils'
+} from '#/lib/api/feed/feedRequestHeaders'
 import {getContentLanguages} from '#/state/preferences/languages'
 import {STALE} from '#/state/queries'
 import {usePreferencesQuery} from '#/state/queries/preferences'

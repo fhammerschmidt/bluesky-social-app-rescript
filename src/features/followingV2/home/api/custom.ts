@@ -8,7 +8,7 @@ import {
   createBskyFeedHeaders,
   createBskyTopicsHeader,
   isBlueskyOwnedFeed,
-} from '#/lib/api/feed/utils'
+} from '#/lib/api/feed/feedRequestHeaders'
 import {PUBLIC_APPVIEW} from '#/lib/constants'
 import {createLexClient} from '#/lib/lexClient'
 import {

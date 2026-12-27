@@ -959,3 +959,22 @@ external useOptionalEnabledStaleQuery: optionalEnabledStaleQueryOptions<
 > => fullQueryResult<'result> = "useQuery"
 
 @get external fullDefaultError: fullQueryResult<'result> => Null.t<JsError.t> = "error"
+
+// Native TanStack selection, with optional focus behavior kept as raw undefined.
+type selectedStaleQueryOptions<'key, 'response, 'data> = {
+  enabled: bool,
+  refetchOnWindowFocus: option<bool>,
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'response>,
+  select: 'response => 'data,
+}
+
+@module("@tanstack/react-query")
+external useSelectedStaleQuery: selectedStaleQueryOptions<
+  'key,
+  'response,
+  'data,
+> => fullQueryResult<'data> = "useQuery"
+
+@get external fullRefetchingObserved: fullQueryResult<'result> => bool = "isRefetching"

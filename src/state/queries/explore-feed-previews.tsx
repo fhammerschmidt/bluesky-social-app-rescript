@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-query'
 
 import {CustomFeedAPI} from '#/lib/api/feed/custom'
-import {aggregateUserInterests} from '#/lib/api/feed/utils'
+import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {
   createFeedViewPostsSlices,
   FeedTuner,

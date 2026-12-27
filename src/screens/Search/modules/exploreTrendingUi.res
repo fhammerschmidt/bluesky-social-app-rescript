@@ -15,40 +15,17 @@ external useTrendingSettingsApi: unit => settingsApi = "useTrendingSettingsApi"
 
 @get external topicsFeature: PostUi.features => unknown = "TrendingExploreTopicsCountValue"
 @send external getValue: (PostUi.features, unknown, float) => float = "getValue"
-@module("#/state/queries/trending/useGetTrendsQuery") external defaultLimit: float = "DEFAULT_LIMIT"
-
-@module("#/state/queries/trending/useGetTrendsQuery")
-external defaultFetchLimit: float = "DEFAULT_FETCH_LIMIT"
-
-type queryProps = {fetchLimit: float, limit: float}
-type trends = {trends: Nullable.t<array<Trend.t>>, recId: Nullable.t<string>}
-
-type query = {
-  data: Nullable.t<trends>,
-  error: Nullable.t<unknown>,
-  isLoading: bool,
-  isRefetching: bool,
-}
-
-@module("#/state/queries/trending/useGetTrendsQuery")
-external useGetTrendsQuery: queryProps => query = "useGetTrendsQuery"
-
 type gutters = (float, [#base])
 @module("#/alf") external useGutters: gutters => Style.t = "useGutters"
 @get external textContrastLow: Ui.themeAtoms => Style.t = "text_contrast_low"
 
+// The existing Explore call supplies four JS arguments (no feed slice).
 @module("#/components/TrendingTopics")
-external getTrendingTopicFeedUri: Trend.t => option<string> = "getTrendingTopicFeedUri"
-
-@module("#/components/TrendingTopics")
-external useTrendingTopicSeen: ([#explore], option<string>, float, Nullable.t<string>) => unit =
+external useTrendingTopicSeen: ([#explore], option<string>, float, option<string>) => unit =
   "useTrendingTopicSeen"
 
 module Prompt = {
-  type props = {control: BadgeUi.dialogControl, onConfirm: unit => unit}
-
-  @module("#/components/TrendingTopics")
-  external make: React.component<props> = "TrendingTopicsPrompt"
+  let make = TrendingTopics.\"TrendingTopicsPrompt"
 }
 
 module Link = {
@@ -56,7 +33,7 @@ module Link = {
     testID: string,
     label: string,
     to: string,
-    onPress: Nullable.t<unit => unit>,
+    onPress?: unit => unit,
     style: Style.t,
     @as("PressableComponent") pressableComponent: NativeControls.pressableComponent,
     children: Ui.interaction => React.element,

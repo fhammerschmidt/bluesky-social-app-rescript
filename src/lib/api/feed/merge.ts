@@ -11,15 +11,15 @@ import {app} from '#/lexicons'
 import {FeedTuner} from '../feed-manip'
 import {type FeedTunerFn} from '../feed-manip'
 import {
+  createBskyFeedHeaders,
+  createBskyTopicsHeader,
+  isBlueskyOwnedFeed,
+} from './feedRequestHeaders'
+import {
   type FeedAPI,
   type FeedAPIResponse,
   type ReasonFeedSource,
 } from './types'
-import {
-  createBskyFeedHeaders,
-  createBskyTopicsHeader,
-  isBlueskyOwnedFeed,
-} from './utils'
 
 const REQUEST_WAIT_MS = 500 // 500ms
 const POST_AGE_CUTOFF = 60e3 * 60 * 24 // 24hours

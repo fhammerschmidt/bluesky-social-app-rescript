@@ -11,12 +11,12 @@ import {
   getContentLanguages,
 } from '#/state/preferences/languages'
 import {app} from '#/lexicons'
-import {type FeedAPI, type FeedAPIResponse} from './types'
 import {
   createBskyFeedHeaders,
   createBskyTopicsHeader,
   isBlueskyOwnedFeed,
-} from './utils'
+} from './feedRequestHeaders'
+import {type FeedAPI, type FeedAPIResponse} from './types'
 
 type GetCustomFeedParams = XrpcRequestParams<typeof app.bsky.feed.getFeed.main>
 

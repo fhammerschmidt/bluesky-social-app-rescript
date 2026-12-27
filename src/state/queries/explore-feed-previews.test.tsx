@@ -24,7 +24,7 @@ jest.mock('#/lib/api/feed/custom', () => ({
   })),
 }))
 
-jest.mock('#/lib/api/feed/utils', () => ({
+jest.mock('#/lib/api/feed/feedRequestHeaders', () => ({
   aggregateUserInterests: jest.fn(),
 }))
 

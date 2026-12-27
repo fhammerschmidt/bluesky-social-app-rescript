@@ -33,20 +33,25 @@ let useModerateTrendingActors = actors => {
 type rowProps = {
   trend: Trend.t,
   rank: float,
-  recId: Nullable.t<string>,
+  recId?: string,
   children?: React.element,
-  onPress: Nullable.t<unit => unit>,
+  onPress?: unit => unit,
 }
 
 let \"TrendRow" = React.component((props: rowProps) => {
-  let {trend, rank, recId, ?children, onPress} = props
+  let {trend, rank, ?recId, ?children, ?onPress} = props
   let t = Ui.useTheme()
   let {translate: l, i18n} = Lingui.useLingui()
   let gutters = U.useGutters((0., #base))
   let rankWidth = useRankWidth()
   let actors = useModerateTrendingActors(trend.actors)
   let formattedPostCount = TopicPickerUi.formatCount(i18n, trend.postCount)
-  U.useTrendingTopicSeen(#explore, U.getTrendingTopicFeedUri(trend), rank, recId)
+  U.useTrendingTopicSeen(
+    #explore,
+    TrendingTopics.getTrendingTopicFeedUri(trend :> TrendingTopics.linkOnly),
+    rank,
+    recId,
+  )
 
   let description = React.useMemo1(() =>
     switch trend.description {
@@ -62,7 +67,7 @@ let \"TrendRow" = React.component((props: rowProps) => {
     testID=trend.link
     label={l(Lingui.msgTag`Browse topic ${Lingui.Text(trend.displayName)}`)}
     to=trend.link
-    onPress
+    ?onPress
     style={Style.Array([SearchResultsUi.borderB, Style.Object(t.atoms.border_contrast_low)])}
     pressableComponent=NativeControls.pressableComponent
   >
@@ -214,14 +219,24 @@ module Inner = {
     let ax = PostUi.useAnalytics()
     let {translate: l} = Lingui.useLingui()
     let features = ax->PostUi.features
-    let topicCount = U.getValue(features, features->U.topicsFeature, U.defaultLimit)
+    let topicCount = U.getValue(
+      features,
+      features->U.topicsFeature,
+      UseGetTrendsQuery.\"DEFAULT_LIMIT",
+    )
     let trendingPrompt = DraftUi.usePromptControl()
     let {setTrendingDisabled} = U.useTrendingSettingsApi()
-    let {data: trending, error, isLoading, isRefetching} = U.useGetTrendsQuery({
-      fetchLimit: Math.min(topicCount *. 2., U.defaultFetchLimit),
-      limit: topicCount,
-    })
-    let trends = trending->Nullable.toOption->Option.flatMap(data => data.trends->Nullable.toOption)
+    let query = UseGetTrendsQuery.useGetTrendsQuery(
+      Some({
+        fetchLimit: Math.min(topicCount * 2., UseGetTrendsQuery.\"DEFAULT_FETCH_LIMIT"),
+        limit: topicCount,
+      }),
+    )
+    let trending = ReactQuery.fullData(query)
+    let error = ReactQuery.fullErrorObserved(query)
+    let isLoading = ReactQuery.fullLoadingObserved(query)
+    let isRefetching = ReactQuery.fullRefetchingObserved(query)
+    let trends = trending->Option.map(data => data.trends)
     let noTopics =
       !isLoading &&
       !V.isTruthy(error) &&
@@ -248,33 +263,32 @@ module Inner = {
               ->Array.mapWithIndex((_, index) => <Skeleton key={Int.toString(index)} />)
               ->React.array
             : switch trending {
-              | Nullable.Value(data) =>
-                switch data.trends {
-                | Nullable.Value(items) =>
-                  items
-                  ->Array.mapWithIndex((trend, index) => {
-                    let rank = (index + 1)->Int.toFloat
-                    <Row
-                      key=trend.link
-                      trend
-                      rank
-                      recId=data.recId
-                      onPress={Nullable.make(() =>
-                        ax->PostUi.metric(
-                          "trendingTopic:click",
-                          dict{
-                            "context": V.toUnknown("explore"),
-                            "feedUri": V.toUnknown(U.getTrendingTopicFeedUri(trend)),
-                            "rank": V.toUnknown(rank),
-                            "recId": V.toUnknown(data.recId),
-                          },
-                        )
+              | Some(data) =>
+                data.trends
+                ->Array.mapWithIndex((trend, index) => {
+                  let rank = (index + 1)->Int.toFloat
+                  <Row
+                    key=trend.link
+                    trend
+                    rank
+                    recId=?data.recId
+                    onPress={() =>
+                      ax->PostUi.metric(
+                        "trendingTopic:click",
+                        dict{
+                          "context": V.toUnknown("explore"),
+                          "feedUri": V.toUnknown(
+                            TrendingTopics.getTrendingTopicFeedUri(
+                              trend :> TrendingTopics.linkOnly,
+                            ),
+                          ),
+                          "rank": V.toUnknown(rank),
+                          "recId": V.toUnknown(data.recId),
+                        },
                       )}
-                    />
-                  })
-                  ->React.array
-                | _ => React.null
-                }
+                  />
+                })
+                ->React.array
               | _ => React.null
               }}
         </View>

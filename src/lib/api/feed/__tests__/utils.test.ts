@@ -13,7 +13,7 @@ import {
   aggregateUserInterests,
   createBskyFeedHeaders,
   createBskyTopicsHeader,
-} from '../utils'
+} from '../feedRequestHeaders'
 
 beforeEach(() => {
   jest.mocked(device.get).mockReset()

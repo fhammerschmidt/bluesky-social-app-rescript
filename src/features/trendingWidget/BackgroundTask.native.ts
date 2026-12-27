@@ -3,7 +3,7 @@ import * as TaskManager from 'expo-task-manager'
 import {WidgetInfo} from '@bsky.app/expo-bluesky-swiss-army'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-import {createBskyTopicsHeader} from '#/lib/api/feed/utils'
+import {createBskyTopicsHeader} from '#/lib/api/feed/feedRequestHeaders'
 import {logger} from '#/logger'
 import {
   DEFAULT_FETCH_LIMIT,

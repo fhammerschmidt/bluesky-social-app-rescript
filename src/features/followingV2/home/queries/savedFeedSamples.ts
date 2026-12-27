@@ -3,7 +3,7 @@ import {type Client} from '@atproto/lex'
 import {type AtUriString} from '@atproto/syntax'
 import {useInfiniteQuery} from '@tanstack/react-query'
 
-import {aggregateUserInterests} from '#/lib/api/feed/utils'
+import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {FeedTuner} from '#/lib/api/feed-manip'
 import {feedUriToHref} from '#/lib/strings/urlHelpers'
 import {useFeedTuners} from '#/state/preferences/feed-tuners'
