@@ -9,6 +9,9 @@ external loggedOutPreferences: prefs = "DEFAULT_LOGGED_OUT_PREFERENCES"
 
 external interestsView: prefs => FeedRequestHeaders.preferences = "%identity"
 
+let aggregateUserInterests = prefs =>
+  FeedRequestHeaders.aggregateUserInterests(prefs->Option.map(interestsView))
+
 let create = (feedDesc, userInterests, client, fallback) =>
   switch PostFeedDescriptor.parse(feedDesc) {
   | Following if fallback => V2HomeFeedApi.make({client, ?userInterests})->Types.homeApi
@@ -25,9 +28,7 @@ let create = (feedDesc, userInterests, client, fallback) =>
 
 let usePostFeedFetcher = feedDesc => {
   let preferences = usePreferencesQuery()->ReactQuery.fullData
-  let userInterests = FeedRequestHeaders.aggregateUserInterests(
-    preferences->Option.map(interestsView),
-  )
+  let userInterests = aggregateUserInterests(preferences)
   let followingPinnedIndex =
     preferences
     ->Option.map(interestsView)

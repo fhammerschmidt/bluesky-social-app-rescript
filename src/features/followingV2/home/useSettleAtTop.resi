@@ -6,6 +6,6 @@ type handlers = {
 }
 
 type props = {enabled: bool, onRestAtTop?: unit => unit}
-let \"SETTLE_AT_TOP_LIMIT": float
+@inline(5.) let \"SETTLE_AT_TOP_LIMIT": float
 let \"SETTLE_QUIET_MS": float
 let useSettleAtTop: (string, option<V2PostFeedTypes.params>, props) => handlers
