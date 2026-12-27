@@ -11,3 +11,6 @@ type result = {
 
 @send external parse: (t, string) => result = "parse"
 @send external parseWithOptions: (t, string, options) => result = "parse"
+
+// Literal dynamic import keeps the Public Suffix List out of the initial bundle.
+@val external loadCjsModule: @as("tldts/dist/index.cjs.min.js") _ => promise<t> = "import"

@@ -128,25 +128,6 @@ module VerifyButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-type locationAcquired = {
-  geolocation: GeolocationTypes.t,
-  setDialogError: string => unit,
-  disableDialogAction: unit => unit,
-  closeDialog: (unit => unit) => unit,
-}
-
-module DeviceLocationRequestDialog = {
-  type props = {control: BadgeUi.dialogControl, onLocationAcquired: locationAcquired => unit}
-
-  @module("#/components/dialogs/DeviceLocationRequestDialog")
-  external make: React.component<props> = "DeviceLocationRequestDialog"
-}
-
-type deviceGeolocationApi = {setDeviceGeolocation: GeolocationTypes.t => unit}
-
-@module("#/geolocation/geolocationProvider")
-external useDeviceGeolocationApi: unit => deviceGeolocationApi = "useDeviceGeolocationApi"
-
 type dateOptions = {dateStyle: [#medium], timeStyle: [#medium]}
 
 @module("#/lib/strings/time")
