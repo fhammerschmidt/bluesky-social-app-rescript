@@ -56,7 +56,9 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
 }))
-jest.mock('#/state/messages/convo', () => ({useConvoActive: () => mockConvo}))
+jest.mock('#/state/messages/convo/convoProvider', () => ({
+  useConvoActive: () => mockConvo,
+}))
 jest.mock('#/components/Toast', () => ({
   show: (text: string) => mockToast(text),
 }))

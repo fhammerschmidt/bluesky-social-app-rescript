@@ -2,7 +2,10 @@ import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {renderHookAsync} from '@testing-library/react-native'
 
 import {castAsShadow} from '#/state/cache/types'
-import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
+import {
+  type ConvoState,
+  ConvoStatus,
+} from '#/state/messages/convo/ConvoStateTypes'
 import {useRecentChats} from '#/components/ShareDialog/RecentChatsQuery'
 import {useShowChatGrid} from '#/components/ShareDialog/ShareSheetChatGrid'
 import {type chat} from '#/lexicons'

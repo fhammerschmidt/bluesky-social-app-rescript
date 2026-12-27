@@ -14,8 +14,8 @@ import {
 } from '#/lib/routes/types'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
-import {ConvoProvider, useConvo} from '#/state/messages/convo'
-import {ConvoStatus} from '#/state/messages/convo/types'
+import {ConvoProvider, useConvo} from '#/state/messages/convo/convoProvider'
+import {ConvoStatus} from '#/state/messages/convo/ConvoStateTypes'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useJoinRequestMutation} from '#/state/queries/messages/joinRequests'
 import {

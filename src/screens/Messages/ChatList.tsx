@@ -19,7 +19,7 @@ import {
 import {cleanError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {listenSoftReset} from '#/state/events'
-import {MESSAGE_SCREEN_POLL_INTERVAL} from '#/state/messages/convo/const'
+import {MESSAGE_SCREEN_POLL_INTERVAL} from '#/state/messages/convo/convoConstants'
 import {useMessagesEventBus} from '#/state/messages/events/messagesEventBusProvider'
 import {useChatActorStatusQuery} from '#/state/queries/messages/getChatStatus'
 import {useUnreadCountsQuery} from '#/state/queries/messages/getUnreadCounts'

@@ -26,7 +26,8 @@ import {
   BACKGROUND_POLL_INTERVAL,
   HISTORY_PAGE_SIZE,
   NETWORK_FAILURE_STATUSES,
-} from '#/state/messages/convo/const'
+} from '#/state/messages/convo/convoConstants'
+import {generate} from '#/state/messages/convo/convoSnapshot'
 import {
   type ConvoDispatch,
   ConvoDispatchEvent,
@@ -38,7 +39,7 @@ import {
   type ConvoParams,
   type ConvoState,
   ConvoStatus,
-} from '#/state/messages/convo/types'
+} from '#/state/messages/convo/ConvoStateTypes'
 import {type MessagesEventBus} from '#/state/messages/events/messagesEventBusAgent'
 import {
   type ConvoWithDetails,
@@ -260,130 +261,23 @@ export class Convo {
   }
 
   private generateSnapshot(): ConvoState {
-    const shared = {
+    return generate({
+      status: this.status,
+      convo: this.convo,
+      error: this.error,
       isFetchingHistory: this.isFetchingHistory,
-      // Explicit null check since the value is initially undefined.
       hasAllHistory: this.oldestRev === null,
-    }
-
-    const methods = {
-      deleteMessage: this.deleteMessage,
-      sendMessage: this.sendMessage,
-      fetchMessageHistory: this.fetchMessageHistory,
-      markConvoAccepted: this.markConvoAccepted,
-      addReaction: this.addReaction,
-      removeReaction: this.removeReaction,
-    }
-
-    const emptyMethods = {
-      deleteMessage: undefined,
-      sendMessage: undefined,
-      fetchMessageHistory: undefined,
-      markConvoAccepted: undefined,
-      addReaction: undefined,
-      removeReaction: undefined,
-    }
-
-    /*
-     * Captured as a local so the `if (convo)` narrowing below survives the
-     * `this.getItems()` call - TS discards narrowing on mutable `this` members
-     * after a method call, but not on a const.
-     */
-    const convo = this.convo
-
-    /*
-     * A lifecycle event (e.g. `Background` or `Suspend`) can move us into an
-     * active status before `setup()` has resolved and populated `convo`. The
-     * active states declare `convo` as non-optional, so we can't build one
-     * without it - fall back to reporting `Initializing` until the convo lands.
-     * This keeps the snapshot's type and runtime in agreement, so consumers can
-     * trust that an active status always has a `convo`.
-     */
-    const stillInitializing = (): ConvoState => ({
-      status: ConvoStatus.Initializing,
-      items: [],
-      convo,
-      error: undefined,
-      ...shared,
-      ...emptyMethods,
+      methods: {
+        deleteMessage: this.deleteMessage,
+        sendMessage: this.sendMessage,
+        fetchMessageHistory: this.fetchMessageHistory,
+        markConvoAccepted: this.markConvoAccepted,
+        addReaction: this.addReaction,
+        removeReaction: this.removeReaction,
+      },
+      relatedProfiles: this.relatedProfiles,
+      getItems: () => this.getItems(),
     })
-
-    switch (this.status) {
-      case ConvoStatus.Initializing: {
-        return stillInitializing()
-      }
-      case ConvoStatus.Disabled: {
-        if (!convo) return stillInitializing()
-        return {
-          status: ConvoStatus.Disabled,
-          items: this.getItems(),
-          convo,
-          relatedProfiles: this.relatedProfiles,
-          error: undefined,
-          ...shared,
-          ...methods,
-        }
-      }
-      case ConvoStatus.Suspended: {
-        if (!convo) return stillInitializing()
-        return {
-          status: ConvoStatus.Suspended,
-          items: this.getItems(),
-          convo,
-          relatedProfiles: this.relatedProfiles,
-          error: undefined,
-          ...shared,
-          ...methods,
-        }
-      }
-      case ConvoStatus.Backgrounded: {
-        if (!convo) return stillInitializing()
-        return {
-          status: ConvoStatus.Backgrounded,
-          items: this.getItems(),
-          convo,
-          relatedProfiles: this.relatedProfiles,
-          error: undefined,
-          ...shared,
-          ...methods,
-        }
-      }
-      case ConvoStatus.Ready: {
-        if (!convo) return stillInitializing()
-        return {
-          status: ConvoStatus.Ready,
-          items: this.getItems(),
-          convo,
-          relatedProfiles: this.relatedProfiles,
-          error: undefined,
-          ...shared,
-          ...methods,
-        }
-      }
-      case ConvoStatus.Error: {
-        return {
-          status: ConvoStatus.Error,
-          items: [],
-          convo: undefined,
-          error: this.error!,
-          isFetchingHistory: false,
-          hasAllHistory: false,
-          ...emptyMethods,
-        }
-      }
-      default: {
-        return {
-          status: ConvoStatus.Uninitialized,
-          items: [],
-          convo: this.convo,
-          error: undefined,
-          isFetchingHistory: false,
-          // Explicit null check since the value is initially undefined.
-          hasAllHistory: this.oldestRev === null,
-          ...emptyMethods,
-        }
-      }
-    }
   }
 
   dispatch(action: ConvoDispatch) {

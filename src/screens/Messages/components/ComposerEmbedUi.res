@@ -20,7 +20,7 @@ let transformStyle = (name, value) => Style.Object(
   dict{"transform": JsValue.toUnknown([Dict.fromArray([(name, value)])])},
 )
 
-@module("#/state/messages/convo")
+@module("#/state/messages/convo/convoProvider")
 external useConvoActive: unit => Util.convoState = "useConvoActive"
 
 @get external relatedProfiles: Util.convoState => Util.relatedProfiles = "relatedProfiles"

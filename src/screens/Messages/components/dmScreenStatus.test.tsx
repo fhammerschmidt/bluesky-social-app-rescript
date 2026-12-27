@@ -11,7 +11,10 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {MOD_PROXY_SERVICE} from '#/lib/constants'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ConvoItem, ConvoItemError} from '#/state/messages/convo/types'
+import {
+  type ConvoItem,
+  ConvoItemError,
+} from '#/state/messages/convo/ConvoStateTypes'
 import {type DialogControlProps} from '#/components/Dialog'
 import {parseConvoView} from '#/components/dms/util'
 import {chat, tools} from '#/lexicons'

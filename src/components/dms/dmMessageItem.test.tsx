@@ -13,7 +13,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ConvoItem} from '#/state/messages/convo/types'
+import {type ConvoItem} from '#/state/messages/convo/ConvoStateTypes'
 import {type chat} from '#/lexicons'
 import {
   MessageItem,
@@ -206,7 +206,9 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockOpts,
 }))
-jest.mock('#/state/messages/convo', () => ({useConvoActive: () => ({})}))
+jest.mock('#/state/messages/convo/convoProvider', () => ({
+  useConvoActive: () => ({}),
+}))
 jest.mock('#/state/queries/profile', () => ({
   useProfileBlockMutationQueue: () => [jest.fn(), mockUnblock],
 }))

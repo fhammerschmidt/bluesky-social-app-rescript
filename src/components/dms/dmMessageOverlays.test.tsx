@@ -69,7 +69,7 @@ const mockAfter = jest.fn((_props: AfterProps) => {})
 const mockReactions = jest.fn((_props: ReactionProps) => {})
 const mockBasic = jest.fn((_props: PromptProps) => {})
 const mockToast = jest.fn((text: string) => mockEvents.push(['toast', text]))
-jest.mock('#/state/messages/convo', () => ({
+jest.mock('#/state/messages/convo/convoProvider', () => ({
   useConvoActive: () => mockUseContext(mockConvoContext),
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))

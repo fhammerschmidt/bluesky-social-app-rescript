@@ -131,7 +131,7 @@ jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (...args: Parameters<typeof mockMakeLink>) =>
     mockMakeLink(...args),
 }))
-jest.mock('#/state/messages/convo', () => ({
+jest.mock('#/state/messages/convo/convoProvider', () => ({
   useConvoActive: () => ({relatedProfiles: mockProfiles}),
 }))
 jest.mock('#/components/dms/MessageReplies', () => ({

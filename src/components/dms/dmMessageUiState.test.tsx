@@ -17,7 +17,7 @@ import {
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ConvoItem} from '#/state/messages/convo/types'
+import {type ConvoItem} from '#/state/messages/convo/ConvoStateTypes'
 import {
   groupSystemMessages,
   type SystemMessageItem as GroupedItem,
