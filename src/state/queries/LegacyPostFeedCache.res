@@ -1,7 +1,7 @@
 module Types = LegacyPostFeedTypes
 module Post = RescriptAtproto.PostView
 
-let root = "post-feed"
+let root = PostFeedDescriptor.root
 let key = (descriptor, params: option<Types.params>) => (root, descriptor, params->Option.getOr({}))
 
 let entries = (client): array<(ReactQuery.queryKey, Nullable.t<Types.unselectedData>)> =>

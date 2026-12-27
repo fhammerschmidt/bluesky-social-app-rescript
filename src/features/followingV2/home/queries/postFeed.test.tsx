@@ -92,8 +92,8 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/view/com/posts/PostFeedErrorMessage', () => ({
   KnownError: {FeedSignedInOnly: 'FeedSignedInOnly'},
 }))
-jest.mock('#/state/queries/util', () => ({
-  ...jest.requireActual('#/state/queries/util'),
+jest.mock('#/state/queries/QueryPagination', () => ({
+  ...jest.requireActual('#/state/queries/QueryPagination'),
   useAutoPagination: jest.fn(),
 }))
 /*

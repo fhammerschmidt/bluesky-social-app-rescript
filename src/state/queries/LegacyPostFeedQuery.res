@@ -21,7 +21,10 @@ type debugFetch = {feedDesc: string, cursor: option<string>}
 // Both views are structural projections of the actual preference/cache
 // object; no copying, coercion of values or new representation.
 external interestsView: PreferenceQueries.response => FeedRequestHeaders.preferences = "%identity"
-external fillPages: array<Types.page> => array<QueryPagination.fillPage<Types.item>> = "%identity"
+
+external fillPages: array<Types.page> => array<QueryPagination.fillPage<FeedPostSelection.item>> =
+  "%identity"
+
 external paginationView: result => QueryPagination.query = "%identity"
 
 let \"RQKEY_ROOT" = LegacyPostFeedCache.root
@@ -59,7 +62,7 @@ let usePostFeedQuery = (feedDesc, params: option<Types.params>, opts: option<opt
   let isDiscover = feedDesc->String.includes(discoverFeedUri)
   let ignoreFilterFor = opts->Option.flatMap(opts => opts.ignoreFilterFor)
   let selectArgs = React.useMemo4(() => {
-    Select.feedTuners,
+    FeedPostSelection.feedTuners,
     moderationOpts,
     ignoreFilterFor,
     isDiscover,
@@ -91,7 +94,7 @@ let usePostFeedQuery = (feedDesc, params: option<Types.params>, opts: option<opt
       }
       let response = await Types.fetch(api, {cursor, limit: minPosts})
       if !hasSession {
-        Select.assertModeration(
+        FeedPostSelection.assertModeration(
           response.feed,
           switch preferences {
           | Some(p) if JsValue.isTruthy(p.moderationPrefs) => p.moderationPrefs
