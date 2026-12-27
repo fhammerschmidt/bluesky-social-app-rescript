@@ -8,6 +8,13 @@ type patch = {
   status?: Nullable.t<LiveStatusTypes.status>,
 }
 
+// The JS Partial<ProfileShadow> ABI distinguishes a missing key from an own
+// key with value undefined (clear). A typed optional Nullable record literal
+// boxes Some(undefined); these required foreign fields retain the raw value.
+@obj external followingPatch: (~followingUri: Nullable.t<string>) => patch = ""
+@obj external blockingPatch: (~blockingUri: Nullable.t<string>) => patch = ""
+@obj external mutedPatch: (~muted: Nullable.t<bool>) => patch = ""
+
 type feedItem = {post: RescriptAtproto.PostView.t}
 type feedSlice = {items: array<feedItem>}
 type feedPage = {slices: array<feedSlice>}

@@ -4,28 +4,7 @@ type profile = ProfileModeration.view
 type moderationOpts = ProfileModeration.options
 type cardLogContext = [#ProfileCard | #StarterPackProfilesList]
 
-type followLogContext = [
-  | #RecommendedFollowsItem
-  | #PostThreadItem
-  | #ProfileCard
-  | #ProfileHeader
-  | #ProfileHeaderSuggestedFollows
-  | #ProfileMenu
-  | #ProfileHoverCard
-  | #AvatarButton
-  | #StarterPackProfilesList
-  | #FeedInterstitial
-  | #PostOnboardingFindFollows
-  | #ImmersiveVideo
-  | #ExploreSuggestedAccounts
-  | #OnboardingSuggestedAccounts
-  | #FindContacts
-  | #GroupChat
-  | #NotificationExpandedProfileCard
-  | #NotificationFollowRow
-  | #NotificationFollowersTabRow
-  | #NotificationContactMatchRow
-]
+type followLogContext = ProfileMutations.followLogContext
 
 @module("#/lib/strings/constants") external nonBreakingSpace: string = "NON_BREAKING_SPACE"
 
