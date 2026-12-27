@@ -37,7 +37,7 @@ jest.mock('#/lib/notifications/notifications', () => ({
  * happens to be running at that moment. Stubbing the module keeps the side
  * effect synchronous and offline.
  */
-jest.mock('../util', () => ({
+jest.mock('../SessionUtil', () => ({
   createTemporaryClientsAndResume: () => Promise.resolve([]),
 }))
 

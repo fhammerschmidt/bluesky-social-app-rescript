@@ -15,3 +15,13 @@ type data = {
 }
 
 let extractPdsEndpoint: option<CommonWeb.didDocument> => option<string>
+
+@module("@atproto/lex-password-session") @instanceOf("PasswordSession")
+type t
+
+type resumeOptions<'input, 'init, 'response> = {
+  fetch: ('input, option<'init>) => promise<'response>,
+}
+
+let resume: (data, resumeOptions<'input, 'init, 'response>) => promise<t>
+let data: t => data

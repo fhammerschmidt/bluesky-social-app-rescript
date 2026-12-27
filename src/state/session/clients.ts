@@ -7,7 +7,7 @@ import {
   PUBLIC_BSKY_SERVICE,
 } from '#/lib/constants'
 import {createLexClient} from '#/lib/lexClient'
-import {networkAwareFetch} from './network'
+import {networkAwareFetch} from './SessionNetwork'
 
 /**
  * Build the signed-in appview {@link Client}.

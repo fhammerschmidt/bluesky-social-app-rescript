@@ -24,3 +24,13 @@ type jsonRequestOptions = {
 
 @val external fetchJsonRequest: (string, jsonRequestOptions) => promise<response> = "fetch"
 @send external text: response => promise<string> = "text"
+
+// Standard fetch boundary: forward the actual Request/URL/string and init.
+@instanceOf("Request")
+type request
+
+type init
+@unboxed type input = String(string) | Url(Url.t) | Request(request)
+type requestFn = (input, option<init>) => promise<response>
+@get external requestUrl: request => string = "url"
+@val external globalFetch: requestFn = "fetch"

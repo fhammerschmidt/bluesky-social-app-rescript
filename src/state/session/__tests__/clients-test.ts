@@ -20,7 +20,6 @@ jest.mock('jwt-decode', () => ({
 
 import {BLUESKY_PROXY_HEADER, CHAT_PROXY_SERVICE} from '#/lib/constants'
 import {app, chat, com} from '#/lexicons'
-import {configureGlobalAppLabelers} from '../additional-moderation-authorities'
 import {
   buildAppviewClient,
   buildChatClient,
@@ -31,6 +30,7 @@ import {
   NotAuthenticatedError,
   routeSessionToPds,
 } from '../clients'
+import {configureGlobalAppLabelers} from '../ModerationAuthorities'
 import {sessionAccountToSessionData} from '../SessionData'
 import {
   asFetch,

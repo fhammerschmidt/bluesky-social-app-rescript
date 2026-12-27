@@ -50,10 +50,6 @@ type ageAssurance = {flags: flags, state: ageState, @as("Access") access: access
 @module("#/state/birthdate")
 external useIsBirthdateUpdateAllowed: unit => bool = "useIsBirthdateUpdateAllowed"
 
-@module("#/state/session/additional-moderation-authorities")
-external isNonConfigurableModerationAuthority: string => bool =
-  "isNonConfigurableModerationAuthority"
-
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("@bsky/sdk/moderation") external labels: dict<UseLabelInfo.definition> = "LABELS"
 @get_index external labelAt: (dict<UseLabelInfo.definition>, string) => UseLabelInfo.definition = ""

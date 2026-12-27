@@ -127,8 +127,6 @@ let \"LabelBase" = React.component((
   </RenderButton>
 })
 
-@module("@bsky/sdk") @scope(("api", "moderation")) external moderationDid: string = "did"
-
 @module("#/components/moderation/ModerationDetailsDialog")
 external useModerationDetailsDialogControl: unit => BadgeUi.dialogControl =
   "useModerationDetailsDialogControl"
@@ -150,7 +148,8 @@ let \"Label" = React.component(({cause, ?size, ?disableDetailsDialog, ?noBg}: la
   let control = useModerationDetailsDialogControl()
   let desc = UseModerationCauseDescription.useModerationCauseDescription(Nullable.make(cause))
   let isLabeler = JsValue.isTruthy(desc.sourceType) && JsValue.isTruthy(desc.sourceDid)
-  let isBlueskyLabel = desc.sourceType === Some("labeler") && desc.sourceDid === Some(moderationDid)
+  let isBlueskyLabel =
+    desc.sourceType === Some("labeler") && desc.sourceDid === Some(BskyModeration.did)
   let size = size->Option.getOr(#sm)
   let avi = size === #lg ? 16.0 : 12.0
   <>

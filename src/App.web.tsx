@@ -39,7 +39,7 @@ import {
   useSession,
   useSessionApi,
 } from '#/state/session'
-import {readLastActiveAccount} from '#/state/session/util'
+import {readLastActiveAccount} from '#/state/session/SessionUtil'
 import {Provider as ComposerProvider} from '#/state/shell/composer'
 import {Provider as LandingProvider} from '#/state/shell/landing'
 import {Provider as LoggedOutViewProvider} from '#/state/shell/loggedOutState'

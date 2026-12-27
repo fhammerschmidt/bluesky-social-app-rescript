@@ -154,7 +154,7 @@ jest.mock('#/state/birthdate', () => ({
 jest.mock('#/components/ageAssurance/useAgeAssuranceCopy', () => ({
   useAgeAssuranceCopy: () => ({notice: 'Age assurance notice'}),
 }))
-jest.mock('#/state/session/additional-moderation-authorities', () => ({
+jest.mock('#/state/session/ModerationAuthorities', () => ({
   isNonConfigurableModerationAuthority: (did: string) => did === protectedDid,
 }))
 jest.mock('#/env', () => ({

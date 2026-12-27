@@ -1,15 +1,9 @@
 @module("./session-core")
 external createPublicSessionBundle: unit => SessionReducerTypes.bundle = "createPublicSessionBundle"
 
-type temporaryClient = {client: RescriptAtproto.Client.t, service: string, handle: string}
-
-@module("./util")
-external createTemporaryClientsAndResume: array<SessionAccount.t> => promise<
-  array<temporaryClient>,
-> = "createTemporaryClientsAndResume"
-
 @module("#/lib/notifications/notifications")
-external unregisterPushToken: array<temporaryClient> => promise<unit> = "unregisterPushToken"
+external unregisterPushToken: array<SessionUtil.temporaryClient> => promise<unit> =
+  "unregisterPushToken"
 
 type pushLog = {did: string}
 type pushFailure = {did: string, error: JsPromise.reason}
@@ -31,7 +25,7 @@ external pushError: (string, pushFailure) => unit = "error"
 external serializeAccount: option<SessionAccount.t> => option<string> = "stringify"
 
 let revokePush = (accounts, did: option<string>) =>
-  createTemporaryClientsAndResume(accounts)
+  SessionUtil.createTemporaryClientsAndResume(accounts)
   ->JsPromise.thenMap(clients => unregisterPushToken(clients))
   ->JsPromise.thenDo(_ =>
     switch did {

@@ -22,7 +22,6 @@ import {
 } from '#/ageAssurance/data'
 import {features} from '#/analytics'
 import {type app} from '#/lexicons'
-import {configureModerationForAccount} from './moderation'
 import {
   buildBundle,
   finishPreparation,
@@ -32,6 +31,7 @@ import {
   type SessionBundle,
 } from './session-core'
 import {sessionDataToSessionAccount} from './SessionData'
+import {configureModerationForAccount} from './SessionModeration'
 import {type SessionAccount} from './types'
 
 /** Create an account, prepare its session, and start post-signup writes. */

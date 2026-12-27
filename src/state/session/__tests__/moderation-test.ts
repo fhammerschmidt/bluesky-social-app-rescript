@@ -13,8 +13,8 @@ jest.mock('#/storage', () => ({
 }))
 
 import {account} from '#/storage'
-import {configureGlobalAppLabelers} from '../additional-moderation-authorities'
-import {configureModerationForAccount} from '../moderation'
+import {configureGlobalAppLabelers} from '../ModerationAuthorities'
+import {configureModerationForAccount} from '../SessionModeration'
 import {makeAccount} from './mock-fetch'
 
 describe('configureModerationForAccount', () => {

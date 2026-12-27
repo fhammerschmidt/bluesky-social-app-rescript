@@ -206,7 +206,7 @@ let renderLabeler = (labeler, index, count, atoms) => {
       LabelingServiceCard.\"Description",
       {value: ?Profile.description(creator), handle: Profile.handle(creator)},
     )
-    let regional = UI.isNonConfigurableModerationAuthority(Profile.did(creator))
+    let regional = ModerationAuthorities.isNonConfigurableModerationAuthority(Profile.did(creator))
       ? React.jsx(LabelingServiceCard.\"RegionalNotice", {})
       : ReactElements.falseNode
     let content = React.jsxs(
@@ -253,7 +253,7 @@ let \"ModerationScreenInner" = React.component(({preferences}: innerProps) => {
     subscribedDids->Array.filter(did =>
       !Set.has(returnedDids, did) &&
       !Moderation.isAppLabeler(Moderation.Did(did)) &&
-      !UI.isNonConfigurableModerationAuthority(did)
+      !ModerationAuthorities.isNonConfigurableModerationAuthority(did)
     )
   let handleCleanup = NativeControl.createAwaitGuard(
     _ => removeLabelers({dids: unavailableDids}),

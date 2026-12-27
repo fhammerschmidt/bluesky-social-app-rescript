@@ -28,9 +28,6 @@ type description = {
 @set external setSubjectAccount: (description, bool) => unit = "isSubjectAccount"
 @set external setAvatar: (description, option<string>) => unit = "sourceAvi"
 
-@module("@bsky/sdk") @scope(("api", "moderation"))
-external moderationDid: string = "did"
-
 let useModerationCauseDescription = (cause: Nullable.t<cause>) => {
   let {?currentAccount} = BadgeUi.useSession()
   let {i18n, translate: l} = Lingui.useLingui()
@@ -122,7 +119,7 @@ let useModerationCauseDescription = (cause: Nullable.t<cause>) => {
         let (source, sourceDisplayName) = switch source {
         | Some(source) if JsValue.isTruthy(source) => (source, sourceDisplayName)
         | _ =>
-          cause.label.src == moderationDid
+          cause.label.src == BskyModeration.did
             ? ("moderation.bsky.app", Some("Bluesky Moderation Service"))
             : (l(Lingui.msg({message: "an unknown labeler"})), sourceDisplayName)
         }

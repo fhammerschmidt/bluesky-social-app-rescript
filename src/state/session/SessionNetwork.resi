@@ -1,0 +1,1 @@
+let networkAwareFetch: Fetch.requestFn
