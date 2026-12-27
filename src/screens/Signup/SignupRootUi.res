@@ -1,6 +1,5 @@
 module Style = NativeStyle
 
-@module("#/env") external gcpProjectId: float = "GCP_PROJECT_ID"
 @module("#/logger") @scope("logger") external logError: JsPromise.reason => unit = "error"
 
 @module("#/lib/constants")
@@ -19,11 +18,6 @@ module LoggedOutLayout = {
 
   @module("#/view/com/util/layouts/LoggedOutLayout")
   external make: React.component<props> = "LoggedOutLayout"
-}
-
-module StepCaptcha = {
-  type props = {}
-  @module("#/screens/Signup/StepCaptcha") external make: React.component<props> = "StepCaptcha"
 }
 
 module LinearGradientBackground = {

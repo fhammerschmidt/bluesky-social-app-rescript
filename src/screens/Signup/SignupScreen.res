@@ -105,7 +105,7 @@ let make = (~onPressBack) => {
   })
   React.useEffect0(() => {
     if AppEnv.isAndroid {
-      DeviceAttest.warmupIntegrity(SignupRootUi.gcpProjectId)
+      DeviceAttest.warmupIntegrity(AppEnv.gcpProjectId)
       ->JsPromise.catchRaw(SignupRootUi.logError)
       ->ignore
     }
@@ -213,7 +213,7 @@ let make = (~onPressBack) => {
                       refetchServer={() => refetch()->ignore}
                     />
                   | Handle => <SignupStepHandle />
-                  | Captcha => <SignupRootUi.StepCaptcha />
+                  | Captcha => <SignupStepCaptcha />
                   }}
                   <Divider />
                   <NativeView
