@@ -7,3 +7,5 @@
 @new external makeWithYMDNumeric: (float, float, float) => Date.t = "Date"
 
 @unboxed type value = Text(string) | Date(Date.t)
+
+@new external fromValue: value => Date.t = "Date"
