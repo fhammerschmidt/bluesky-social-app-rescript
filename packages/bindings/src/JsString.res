@@ -10,3 +10,6 @@
 
 // Native parseInt can produce NaN and need not fit a ReScript int.
 @val external parseIntRadix: (string, int) => float = "parseInt"
+
+// Native ToString coercion, including rejection of Symbol values, for JS template interpolation.
+@send external concatReason: (string, JsPromise.reason) => string = "concat"

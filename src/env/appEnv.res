@@ -9,3 +9,5 @@
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 
 @module("#/env") external gcpProjectId: float = "GCP_PROJECT_ID"
+@module("#/env") external appVersion: string = "APP_VERSION"
+@module("#/env") external isTestFlight: bool = "IS_TESTFLIGHT"

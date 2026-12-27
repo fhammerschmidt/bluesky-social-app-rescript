@@ -74,7 +74,7 @@ jest.mock('expo-updates', () => ({
   fetchUpdateAsync: () => mockFetch(),
   reloadAsync: (options: unknown) => mockReload(options),
 }))
-jest.mock('#/lib/hooks/useOTAUpdates', () => ({
+jest.mock('#/lib/hooks/OtaSplash', () => ({
   splash: (scheme: string) => mockSplash(scheme),
 }))
 jest.mock('@tanstack/react-query', () => ({
