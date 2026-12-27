@@ -23,5 +23,6 @@ module PostFeed = {
     ref: React.ref<Nullable.t<postFeedRef>>,
   }
 
-  @module("#/features/followingV2/home/PostFeed") external make: React.component<props> = "PostFeed"
+  @module("#/features/followingV2/home/FollowingV2PostFeed")
+  external make: React.component<props> = "PostFeed"
 }

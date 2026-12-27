@@ -1,4 +1,4 @@
-type handler = Reanimated.scrollEvent => unit
+type handler = (Reanimated.scrollEvent, dict<unknown>) => unit
 
 type handlers = {
   onBeginDrag: option<handler>,

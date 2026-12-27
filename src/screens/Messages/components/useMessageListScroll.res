@@ -23,7 +23,7 @@ type result = {
   pendingSendScroll: React.ref<bool>,
   onContentSizeChange: (float, float) => unit,
   onStartReached: unit => unit,
-  onScroll: Reanimated.scrollEvent => unit,
+  onScroll: ScrollContext.handler,
   scrollToEndOnPress: unit => unit,
 }
 
@@ -200,18 +200,21 @@ let useMessageListScroll = (args: args): result => {
     () => convoState.fetchMessageHistory()->ignore,
     [convoState],
   )
-  let onScroll = React.useCallback4(@directive("'worklet'") (event: Reanimated.scrollEvent) => {
-    layoutHeight->Reanimated.set(event.layoutMeasurement.height)
-    let bottomOffset = event.contentOffset["y"] + event.layoutMeasurement.height
-    isAtBottom->Reanimated.set(event.contentSize.height - 100.0 < bottomOffset)
-    isAtTop->Reanimated.set(event.contentOffset["y"] <= 1.0)
-    switch newMessagesPill {
-    | Showing({startContentOffset})
-      if event.contentOffset["y"] > startContentOffset + 200.0 || isAtBottom->Reanimated.get =>
-      Reanimated.scheduleOnRN1(setNewMessagesPill, Hidden({}))
-    | _ => ()
-    }
-  }, (layoutHeight, newMessagesPill, isAtBottom, isAtTop))
+  let onScroll = React.useCallback4(
+    @directive("'worklet'") (event: Reanimated.scrollEvent, _context) => {
+      layoutHeight->Reanimated.set(event.layoutMeasurement.height)
+      let bottomOffset = event.contentOffset["y"] + event.layoutMeasurement.height
+      isAtBottom->Reanimated.set(event.contentSize.height - 100.0 < bottomOffset)
+      isAtTop->Reanimated.set(event.contentOffset["y"] <= 1.0)
+      switch newMessagesPill {
+      | Showing({startContentOffset})
+        if event.contentOffset["y"] > startContentOffset + 200.0 || isAtBottom->Reanimated.get =>
+        Reanimated.scheduleOnRN1(setNewMessagesPill, Hidden({}))
+      | _ => ()
+      }
+    },
+    (layoutHeight, newMessagesPill, isAtBottom, isAtTop),
+  )
   let scrollToEndOnPress = React.useCallback1(
     () => scrollToOffset(flatListRef, prevContentHeight.current, true),
     [flatListRef],
