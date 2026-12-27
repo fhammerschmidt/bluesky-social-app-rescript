@@ -126,7 +126,7 @@ type props = {
   shape?: shape,
   size: float,
   avatar?: Null.t<string>,
-  moderation?: Null.t<ProfileModeration.ui>,
+  moderation?: ProfileModeration.ui,
   usePlainRNImage?: bool,
   onLoad?: unit => unit,
   style?: Style.t,
@@ -158,7 +158,7 @@ let falseLikeNode = value =>
 
 let isBlurred = moderation =>
   switch moderation {
-  | Nullable.Value(value) => value->ProfileModeration.blur
+  | Some(value) => value->ProfileModeration.blur
   | _ => false
   }
 
@@ -180,7 +180,6 @@ let \"UserAvatar" = (
 ) => {
   let shape = shape->Nullable.fromOption
   let avatar = avatar->Option.mapOr(Nullable.undefined, Null.asNullable)
-  let moderation = moderation->Option.mapOr(Nullable.undefined, Null.asNullable)
   let style = style->Option.getOr(Style.Undefined)
   let live = live->Nullable.fromOption
   let hideLiveBadge = hideLiveBadge->Nullable.fromOption
@@ -217,7 +216,7 @@ let \"UserAvatar" = (
   ]), (aviStyle->Dict.getUnsafe("borderRadius"), live, t, size))
   let readAlert = () =>
     switch moderation {
-    | Nullable.Value(value) => value->ProfileModeration.alert
+    | Some(value) => value->ProfileModeration.alert
     | _ => Nullable.undefined
     }
   let alert = React.useMemo3(() =>

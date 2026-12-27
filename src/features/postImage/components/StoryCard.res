@@ -35,8 +35,8 @@ let useModeration = post =>
 
 let moderationUi = (decision, context) =>
   switch decision {
-  | Nullable.Value(decision) => Nullable.make(ProfileModeration.ui(decision, context))
-  | _ => Nullable.undefined
+  | Nullable.Value(decision) => Some(ProfileModeration.ui(decision, context))
+  | _ => None
   }
 
 let avatarKind = profile =>
@@ -234,7 +234,7 @@ module Quote = {
     let name = CreateSanitizedDisplayName.createSanitizedDisplayName(
       quoted.author,
       Some(false),
-      moderationUi(moderation, "displayName"),
+      moderationUi(moderation, "displayName")->Nullable.fromOption,
     )
     let numbering = Nullable.make(quoted.numbering)
     let showPostNumber = ThreadItemPostNumber.useHasThreadItemPostNumber(numbering)
@@ -264,7 +264,7 @@ module Quote = {
       >
         {
           let avatar = ProfileModeration.avatar(quoted.author)
-          let moderation = moderationUi(moderation, "avatar")->ReactElements.optionalNullProp
+          let moderation = moderationUi(moderation, "avatar")
           let kind = avatarKind(quoted.author)
           <UserAvatar
             avatar=?{ReactElements.optionalNullProp(avatar)}
@@ -359,7 +359,7 @@ let \"StoryCard" = React.component(@directive("'use memo'") (props: props) => {
   let displayName = CreateSanitizedDisplayName.createSanitizedDisplayName(
     PostModeration.author(post),
     Some(false),
-    moderationUi(moderation, "displayName"),
+    moderationUi(moderation, "displayName")->Nullable.fromOption,
   )
   let verification = VerificationState.useSimpleVerificationState(
     verificationProps(~profile=PostModeration.author(post)),
@@ -428,7 +428,7 @@ let \"StoryCard" = React.component(@directive("'use memo'") (props: props) => {
       {
         let avatar = ProfileModeration.avatar(PostModeration.author(post))
         let kind = avatarKind(PostModeration.author(post))
-        let moderation = moderationUi(moderation, "avatar")->ReactElements.optionalNullProp
+        let moderation = moderationUi(moderation, "avatar")
         <UserAvatar
           avatar=?{ReactElements.optionalNullProp(avatar)}
           size={92.0 / 3.0}
