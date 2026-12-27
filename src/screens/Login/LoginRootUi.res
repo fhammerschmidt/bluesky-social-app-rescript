@@ -1,12 +1,3 @@
-type navigation = {goBack: unit => unit}
-
-@module("#/screens/Login/components/AuthLayout/context")
-external navigationContext: React.Context.t<Null.t<navigation>> = "AuthLayoutNavigationContext"
-
-module Navigation = {
-  let make = React.Context.provider(navigationContext)
-}
-
 type loggedOutView = {requestedAccountSwitchTo?: string}
 
 @module("#/state/shell/logged-out")
@@ -14,27 +5,25 @@ external useLoggedOutView: unit => loggedOutView = "useLoggedOutView"
 
 module Header = {
   module Outer = {
-    type props = {children: React.element}
-
-    @module("#/screens/Login/components/AuthLayout") @scope("Header")
-    external make: React.component<props> = "Outer"
+    type props = AuthLayoutHeader.outerProps
+    let make = AuthLayoutHeader.\"Outer"
   }
 
-  type emptyProps = {}
-
   module BackButton = {
-    @module("#/screens/Login/components/AuthLayout") @scope("Header")
-    external make: React.component<emptyProps> = "BackButton"
+    type props = {}
+
+    @module("#/screens/Login/components/AuthLayout/AuthLayoutHeader")
+    external make: React.component<props> = "BackButton"
   }
 
   module Content = {
-    @module("#/screens/Login/components/AuthLayout") @scope("Header")
-    external make: React.component<emptyProps> = "Content"
+    type props = AuthLayoutHeader.contentProps
+    let make = AuthLayoutHeader.\"Content"
   }
 
   module Slot = {
-    @module("#/screens/Login/components/AuthLayout") @scope("Header")
-    external make: React.component<emptyProps> = "Slot"
+    type props = AuthLayoutHeader.slotProps
+    let make = AuthLayoutHeader.\"Slot"
   }
 }
 

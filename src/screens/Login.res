@@ -184,11 +184,11 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
     )
   }
   let navigation = switch goBack {
-  | Some(goBack) => Null.Value(({goBack: goBack}: LoginRootUi.navigation))
+  | Some(goBack) => Null.Value(({goBack: goBack}: AuthLayoutNavigation.navigation))
   | None => Null.null
   }
 
-  <LoginRootUi.Navigation value=navigation>
+  <AuthLayoutNavigation.Provider value=navigation>
     <NativeKeyboardController.AvoidingView
       testID="signIn" behavior=#padding style=RescriptUi.flex1 automaticOffset=true
     >
@@ -197,17 +197,17 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
         <LoginRootUi.Header.Content />
         <LoginRootUi.Header.Slot />
       </LoginRootUi.Header.Outer>
-      <SignupRootUi.LoggedOutLayout leadin="" title description scrollable=true>
+      <LoggedOutLayout leadin="" title description scrollable=true>
         <Reanimated.LayoutConfig skipEntering=true>
-          <ScreenTransitionUi
+          <ScreenTransition
             key={formKey(currentForm)} direction=screenTransitionDirection style=RescriptUi.flex1
           >
             {content}
-          </ScreenTransitionUi>
+          </ScreenTransition>
         </Reanimated.LayoutConfig>
-      </SignupRootUi.LoggedOutLayout>
+      </LoggedOutLayout>
     </NativeKeyboardController.AvoidingView>
-  </LoginRootUi.Navigation>
+  </AuthLayoutNavigation.Provider>
 }
 
 let \"Login" = make
