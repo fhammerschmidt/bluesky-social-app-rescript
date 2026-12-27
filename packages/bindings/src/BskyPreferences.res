@@ -163,3 +163,9 @@ external setHidePostViewCounts: RescriptAtproto.Client.method<bool, unit> = "set
 @module("@bsky/sdk")
 external setVerificationPrefs: RescriptAtproto.Client.method<verificationPrefs, unit> =
   "setVerificationPrefs"
+
+@module("@bsky/sdk")
+external addLabeler: RescriptAtproto.Client.method<string, unit> = "addLabeler"
+
+@module("@bsky/sdk")
+external removeLabeler: RescriptAtproto.Client.method<string, unit> = "removeLabeler"

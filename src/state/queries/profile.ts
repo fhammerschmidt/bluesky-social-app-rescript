@@ -48,8 +48,8 @@ import {
   useProgressGuideControls,
 } from '../shell/progressGuide'
 import {RQKEY_ROOT as RQKEY_LIST_CONVOS} from './messages/listConversations'
-import {RQKEY as RQKEY_MY_BLOCKED} from './my-blocked-accounts'
-import {RQKEY as RQKEY_MY_MUTED} from './my-muted-accounts'
+import {RQKEY as RQKEY_MY_BLOCKED} from './myBlockedAccounts'
+import {RQKEY as RQKEY_MY_MUTED} from './myMutedAccounts'
 
 export * from '#/state/queries/unstableProfileCache'
 /**

@@ -309,18 +309,6 @@ external atmospherePublicationsProfiles: (
 external listMembersProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/my-blocked-accounts")
-external myBlockedAccountsProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/my-muted-accounts")
-external myMutedAccountsProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
 @module("#/state/queries/post-liked-by")
 external postLikedByProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
@@ -405,8 +393,8 @@ let updateProfileShadow = (queryClient, did, value) => {
   updateProfiles(atmosphereActivityFeedProfiles(queryClient, did))
   updateProfiles(atmospherePublicationsProfiles(queryClient, did))
   updateProfiles(listMembersProfiles(queryClient, did))
-  updateProfiles(myBlockedAccountsProfiles(queryClient, did))
-  updateProfiles(myMutedAccountsProfiles(queryClient, did))
+  updateProfiles(MyBlockedAccounts.findAllProfilesInQueryData(queryClient, did))
+  updateProfiles(MyMutedAccounts.findAllProfilesInQueryData(queryClient, did))
   updateProfiles(postLikedByProfiles(queryClient, did))
   updateProfiles(postRepostedByProfiles(queryClient, did))
   updateProfiles(postQuotesProfiles(queryClient, did))
