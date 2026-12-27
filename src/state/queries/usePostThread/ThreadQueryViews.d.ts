@@ -1,7 +1,7 @@
 import {type $Typed} from '@atproto/lex'
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 
-import {type ValidFeedPostNumbering} from '#/lib/api/feed-manip'
+import {type ValidFeedPostNumbering} from '#/lib/api/FeedSlice'
 import {
   type ApiThreadItem,
   type ThreadItem,

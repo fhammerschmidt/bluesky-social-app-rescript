@@ -24,10 +24,17 @@ import {LikesFeedAPI} from '#/lib/api/feed/LikesFeedApi'
 import {ListFeedAPI} from '#/lib/api/feed/ListFeedApi'
 import {PostListFeedAPI} from '#/lib/api/feed/PostListFeedApi'
 import {
+  feedContext as sliceFeedContext,
   type FeedPostNumbering,
-  FeedTuner,
   type FeedViewPostsSlice,
-} from '#/lib/api/feed-manip'
+  reason as sliceReason,
+  reqId as sliceReqId,
+} from '#/lib/api/FeedSlice'
+import {
+  type FeedTuner,
+  make as makeFeedTuner,
+  tune as tuneFeed,
+} from '#/lib/api/FeedTuner'
 import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {isNetworkError} from '#/lib/strings/errors'
@@ -232,7 +239,7 @@ export function usePostFeedQuery(
           return undefined
         }
 
-        const tuner = new FeedTuner(feedTuners)
+        const tuner = makeFeedTuner(feedTuners)
 
         /*
          * Pages are tuned in the order they were fetched, and rendered in data
@@ -272,7 +279,7 @@ export function usePostFeedQuery(
           if (canReuse && last?.page === page) {
             pages[i] = last.selected
             // Keep the tuner in sync so that the end result is deterministic.
-            tuner.tune(page.feed)
+            tuneFeed(tuner, page.feed, false)
             continue
           }
           // Stop as soon as pages stop matching up.
@@ -284,8 +291,7 @@ export function usePostFeedQuery(
             since: page.since,
             source: page.source,
             fetchedAt: page.fetchedAt,
-            slices: tuner
-              .tune(page.feed)
+            slices: tuneFeed(tuner, page.feed, false)
               .map(slice =>
                 toFeedPostSlice(slice, {
                   moderationOpts,
@@ -372,8 +378,8 @@ export function toFeedPostSlice(
   if (isDiscover) {
     userActionHistory.seen(
       slice.items.map(item => ({
-        feedContext: slice.feedContext,
-        reqId: slice.reqId,
+        feedContext: sliceFeedContext(slice),
+        reqId: sliceReqId(slice),
         likeCount: item.post.likeCount ?? 0,
         repostCount: item.post.repostCount ?? 0,
         replyCount: item.post.replyCount ?? 0,
@@ -388,9 +394,9 @@ export function toFeedPostSlice(
     _isFeedPostSlice: true,
     isIncompleteThread: slice.isIncompleteThread,
     isFallbackMarker: slice.isFallbackMarker,
-    feedContext: slice.feedContext,
-    reqId: slice.reqId,
-    reason: slice.reason,
+    feedContext: sliceFeedContext(slice),
+    reqId: sliceReqId(slice),
+    reason: sliceReason(slice),
     feedPostUri: slice.feedPostUri,
     items: slice.items.map((item, i) => {
       const feedPostSliceItem: FeedPostSliceItem = {
@@ -1188,7 +1194,7 @@ export function hasUnseenPosts(
   page: FeedPage | undefined,
   feed: app.bsky.feed.defs.FeedViewPost[],
 ) {
-  return !!page && page.tuner.tune(feed, {dryRun: true}).length > 0
+  return !!page && tuneFeed(page.tuner, feed, true).length > 0
 }
 
 function createApi({

@@ -1,30 +1,10 @@
-type tuner
-type followedReplies = {userDid: string}
+type tuner = FeedTuner.tunerFn
 type feedViewPrefs = {hideReposts: bool, hideReplies: bool, hideQuotePosts: bool}
 type prefs = {feedViewPrefs: feedViewPrefs}
 type query = {data: option<prefs>}
 
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => query = "usePreferencesQuery"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner") external removeReposts: tuner = "removeReposts"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner")
-external preferredLangOnly: array<string> => tuner = "preferredLangOnly"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner")
-external removeMutedThreads: tuner = "removeMutedThreads"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner") external removeOrphans: tuner = "removeOrphans"
-@module("#/lib/api/feed-manip") @scope("FeedTuner") external removeReplies: tuner = "removeReplies"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner")
-external followedRepliesOnly: followedReplies => tuner = "followedRepliesOnly"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner")
-external removeQuotePosts: tuner = "removeQuotePosts"
-
-@module("#/lib/api/feed-manip") @scope("FeedTuner") external dedupThreads: tuner = "dedupThreads"
 
 let useFeedTuners = feedDesc => {
   let {contentLanguages} = LanguagePreferences.useLanguagePrefs()
@@ -40,24 +20,24 @@ let useFeedTuners = feedDesc => {
       (String.endsWith(feedDesc, "|posts_with_replies") ||
       String.endsWith(feedDesc, "|posts_and_replies_only"))
     ) {
-      [removeReposts]
+      [FeedTuner.removeReposts]
     } else if String.startsWith(feedDesc, "feedgen") {
-      [preferredLangOnly(contentLanguages), removeMutedThreads]
+      [FeedTuner.preferredLangOnly(contentLanguages), FeedTuner.removeMutedThreads]
     } else if feedDesc === "following" || String.startsWith(feedDesc, "list") {
-      let tuners = [removeOrphans]
+      let tuners = [FeedTuner.removeOrphans]
       if hideReposts === Some(true) {
-        tuners->Array.push(removeReposts)->ignore
+        tuners->Array.push(FeedTuner.removeReposts)->ignore
       }
       if hideReplies === Some(true) {
-        tuners->Array.push(removeReplies)->ignore
+        tuners->Array.push(FeedTuner.removeReplies)->ignore
       } else {
-        tuners->Array.push(followedRepliesOnly({userDid: userDid->Option.getOr("")}))->ignore
+        tuners->Array.push(FeedTuner.followedRepliesOnly(userDid->Option.getOr("")))->ignore
       }
       if hideQuotePosts === Some(true) {
-        tuners->Array.push(removeQuotePosts)->ignore
+        tuners->Array.push(FeedTuner.removeQuotePosts)->ignore
       }
-      tuners->Array.push(dedupThreads)->ignore
-      tuners->Array.push(removeMutedThreads)->ignore
+      tuners->Array.push(FeedTuner.dedupThreads)->ignore
+      tuners->Array.push(FeedTuner.removeMutedThreads)->ignore
       tuners
     } else {
       []

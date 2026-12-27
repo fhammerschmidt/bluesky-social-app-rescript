@@ -13,10 +13,13 @@ import {
 import {CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
 import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {
-  createFeedViewPostsSlices,
-  FeedTuner,
+  createSlices as createFeedViewPostsSlices,
+  feedContext as sliceFeedContext,
+  reason as sliceReason,
+  reqId as sliceReqId,
   type ValidFeedPostNumbering,
-} from '#/lib/api/feed-manip'
+} from '#/lib/api/FeedSlice'
+import {make as makeFeedTuner, tune as tuneFeed} from '#/lib/api/FeedTuner'
 import {cleanError} from '#/lib/strings/errors'
 import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {STALE} from '#/state/queries'
@@ -217,11 +220,11 @@ export function useFeedPreviews(
             }
 
             // default feed tuner - we just want it to slice up the feed
-            const tuner = new FeedTuner([])
+            const tuner = makeFeedTuner([])
             const slices: FeedPreviewItem[] = []
 
             let rowIndex = 0
-            for (const item of tuner.tune(page.posts)) {
+            for (const item of tuneFeed(tuner, page.posts, false)) {
               if (item.isFallbackMarker) continue
 
               const moderations = item.items.map(item =>
@@ -238,9 +241,9 @@ export function useFeedPreviews(
                 _isFeedPostSlice: true,
                 isFallbackMarker: false,
                 isIncompleteThread: item.isIncompleteThread,
-                feedContext: item.feedContext,
-                reqId: item.reqId,
-                reason: item.reason,
+                feedContext: sliceFeedContext(item),
+                reqId: sliceReqId(item),
+                reason: sliceReason(item),
                 feedPostUri: item.feedPostUri,
                 items: item.items
                   .slice(0, 6)

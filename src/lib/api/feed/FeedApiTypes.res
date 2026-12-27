@@ -3,7 +3,7 @@ module Post = RescriptAtproto.PostView
 
 type replyParent
 type reason
-type reply = {parent: replyParent}
+type reply = {parent: replyParent, root: replyParent, grandparentAuthor?: ProfileModeration.view}
 type item = {post: Post.t, reply?: reply, reason?: reason}
 type page = {cursor?: string, feed: array<item>}
 type source = [#discover]
@@ -97,3 +97,11 @@ type mergeRequest = {cursor: option<string>, limit: float, feed: string}
 
 @module("#/lexicons") @scope(("app", "bsky", "feed"))
 external customFeedMerge: Client.method<mergeRequest, page> = "getFeed"
+
+@get external replyParentUri: replyParent => string = "uri"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external reasonRepost: LexiconBindings.schema<reason> = "reasonRepost"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
+external reasonPin: LexiconBindings.schema<reason> = "reasonPin"

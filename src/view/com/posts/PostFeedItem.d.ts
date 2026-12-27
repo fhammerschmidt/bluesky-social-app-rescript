@@ -1,7 +1,7 @@
 import {type ModerationDecision} from '@bsky/sdk/moderation'
 
 import {type ReasonFeedSource} from '#/lib/api/feed/types'
-import {type FeedPostNumbering} from '#/lib/api/feed-manip'
+import {type FeedPostNumbering} from '#/lib/api/FeedSlice'
 import {type app} from '#/lexicons'
 
 interface FeedItemProps {

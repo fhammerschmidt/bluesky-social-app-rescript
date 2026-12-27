@@ -1,6 +1,6 @@
 import {type Client} from '@atproto/lex'
 
-import {type FeedTunerFn} from '#/lib/api/feed-manip'
+import {type FeedTunerFn} from '#/lib/api/FeedTuner'
 import {type FeedParams} from '#/state/queries/post-feed'
 import {type app} from '#/lexicons'
 import {type FeedAPIResponse} from './types'
