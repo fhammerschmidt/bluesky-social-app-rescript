@@ -24,7 +24,7 @@ module AccountItem = {
     )
     let onPress = React.useCallback2(() => onSelect(account), (account, onSelect))
     let isLoggedOut = switch account.refreshJwt {
-    | Some(token) if token != "" => AccountListUi.isJwtExpired(token)
+    | Some(token) if token != "" => Jwt.isJwtExpired(token)
     | _ => true
     }
     let avatar = switch profile {

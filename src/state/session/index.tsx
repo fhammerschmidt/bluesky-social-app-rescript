@@ -23,8 +23,6 @@ import {emitSessionDropped} from '../events'
 import {getPublicAppviewClient} from './clients'
 import {createSessionBundleAndCreateAccount} from './create-account'
 import {reportSessionFailure} from './diagnostics'
-import {pickExpiryRescueCandidate} from './expiry-rescue'
-import {type Action, getInitialState, reducer, type State} from './reducer'
 import {
   type AtpSessionEvent,
   createSessionBundleAndLogin,
@@ -35,7 +33,14 @@ import {
   type SessionBundle,
   sessionDataToSessionAccount,
 } from './session-core'
-export {isSignupQueued} from './session-data'
+import {pickExpiryRescueCandidate} from './SessionExpiryRescue'
+import {
+  type Action,
+  getInitialState,
+  reducer,
+  type State,
+} from './SessionReducer'
+export {isSignupQueued} from './SessionData'
 import {
   addSessionDebugLog,
   getBundleId,
@@ -43,7 +48,7 @@ import {
   redactPersistedSession,
   redactSessionData,
   redactState,
-} from './logging'
+} from './SessionLogging'
 export type {SessionAccount} from '#/state/session/types'
 
 import {clearPersistedQueryStorage} from '#/lib/persistedQueryStorage'

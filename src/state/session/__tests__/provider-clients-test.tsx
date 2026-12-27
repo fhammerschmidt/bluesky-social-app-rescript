@@ -84,7 +84,7 @@ import {
   getUnauthenticatedThrowingClient,
 } from '../clients'
 import {type SessionBundle} from '../session-core'
-import {sessionAccountToSessionData} from '../session-data'
+import {sessionAccountToSessionData} from '../SessionData'
 import {asFetch, makeAccount, makeMockFetch} from './mock-fetch'
 
 type Clients = {

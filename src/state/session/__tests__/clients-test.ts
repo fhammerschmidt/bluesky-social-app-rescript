@@ -31,7 +31,7 @@ import {
   NotAuthenticatedError,
   routeSessionToPds,
 } from '../clients'
-import {sessionAccountToSessionData} from '../session-data'
+import {sessionAccountToSessionData} from '../SessionData'
 import {
   asFetch,
   DID,

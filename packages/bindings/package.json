@@ -70,6 +70,7 @@
     "expo-web-browser": "58.0.7",
     "expo-widgets": "58.0.27",
     "idb-keyval": "6.2.2",
+    "jwt-decode": "4.0.0",
     "lande": "1.0.10",
     "libphonenumber-js": "1.13.1",
     "lodash.debounce": "4.0.8",

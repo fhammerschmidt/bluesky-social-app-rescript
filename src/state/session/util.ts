@@ -4,10 +4,10 @@ import {createLexClient} from '#/lib/lexClient'
 import {type TemporaryPushClient} from '#/lib/notifications/notifications'
 import * as persisted from '#/state/persisted/PersistedStore'
 import {networkAwareFetch} from './network'
-import {sessionAccountToSessionData} from './session-data'
+import {sessionAccountToSessionData} from './SessionData'
 import {type SessionAccount} from './types'
 
-export {isSessionExpired, isSignupQueued} from './session-data'
+export {isSessionExpired, isSignupQueued} from './SessionData'
 
 export function readLastActiveAccount() {
   const {currentAccount, accounts} = persisted.get('session')

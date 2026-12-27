@@ -21,7 +21,6 @@ import {
   routeSessionToPds,
 } from './clients'
 import {createSessionDiagnostics, reportSessionFailure} from './diagnostics'
-import {addSessionErrorLog} from './logging'
 import {
   configureModerationForAccount,
   configureModerationForGuest,
@@ -31,7 +30,8 @@ import {
   isSessionExpired,
   sessionAccountToSessionData,
   sessionDataToSessionAccount,
-} from './session-data'
+} from './SessionData'
+import {addSessionErrorLog} from './SessionLogging'
 import {type AtpSessionEvent, type SessionAccount} from './types'
 
 export {networkAwareFetch} from './network'
@@ -39,7 +39,7 @@ export {
   isSignupQueued,
   sessionAccountToSessionData,
   sessionDataToSessionAccount,
-} from './session-data'
+} from './SessionData'
 export type {AtpSessionEvent} from './types'
 
 /**

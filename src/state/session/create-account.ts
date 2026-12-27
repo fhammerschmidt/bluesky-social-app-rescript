@@ -31,7 +31,7 @@ import {
   registerBundleKillSwitch,
   type SessionBundle,
 } from './session-core'
-import {sessionDataToSessionAccount} from './session-data'
+import {sessionDataToSessionAccount} from './SessionData'
 import {type SessionAccount} from './types'
 
 /** Create an account, prepare its session, and start post-signup writes. */

@@ -22,10 +22,11 @@ let lastRawData = ref(None)
 let lastResult = ref(None)
 
 let readFromStorage = () => {
-  let raw = NativeControl.tryCatchSync(
-    () => BrowserStorage.getItem(BrowserStorage.localStorage, storageKey),
-    _ => Null.null,
-  )
+  let raw = try {
+    BrowserStorage.getItem(BrowserStorage.localStorage, storageKey)
+  } catch {
+  | _ => Null.null
+  }
   switch raw {
   | Null.Value(raw) if raw !== "" =>
     if lastRawData.contents === Some(raw) {
@@ -98,21 +99,22 @@ let readLatest = key =>
 let writeToStorage = value =>
   switch PersistedSchema.tryStringify(value) {
   | Some(raw) if raw !== "" =>
-    NativeControl.tryCatchSync(
-      () => BrowserStorage.setItem(BrowserStorage.localStorage, storageKey, Nullable.make(raw)),
-      _ => (),
-    )
+    try {
+      BrowserStorage.setItem(BrowserStorage.localStorage, storageKey, Nullable.make(raw))
+    } catch {
+    | _ => ()
+    }
   | _ => ()
   }
 
 let write = async (key, value) => {
   readFromStorage()->Option.forEach(next => state := next)
-  let unchanged = NativeControl.tryCatchSync(
-    () =>
-      JsObject.stringify(JsValue.toUnknown(({v: get(key)}: comparison<_>))) ===
-        JsObject.stringify(JsValue.toUnknown(({v: value}: comparison<_>))),
-    _ => false,
-  )
+  let unchanged = try {
+    JsObject.stringify(JsValue.toUnknown(({v: get(key)}: comparison<_>))) ===
+      JsObject.stringify(JsValue.toUnknown(({v: value}: comparison<_>)))
+  } catch {
+  | _ => false
+  }
   if !unchanged {
     state :=
       PersistedNormalize.withValue(state.contents, key, value)->PersistedNormalize.normalizeData
@@ -137,7 +139,6 @@ let onUpdate = (key, cb) => {
 }
 
 let clearStorage = async () =>
-  NativeControl.tryCatchSync(
-    () => BrowserStorage.removeItem(BrowserStorage.localStorage, storageKey),
-    _ => (),
-  )
+  try {BrowserStorage.removeItem(BrowserStorage.localStorage, storageKey)} catch {
+  | _ => ()
+  }
