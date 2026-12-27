@@ -232,12 +232,12 @@ module ScreenInner = {
 }
 
 @react.componentWithProps
-let \"MessagesConversationScreen" = (props: ConversationScreenUi.props) => {
+let \"MessagesConversationScreen" = ({route}: ConversationScreenUi.props) => {
   let {translate} = Lingui.useLingui()
   let copy = UseAgeAssuranceCopy.useAgeAssuranceCopy()
   <AgeRestrictedScreen
     screenTitle={translate(Lingui.msgTag`Conversation`)} infoText={copy.chatsInfoText}
   >
-    <ScreenInner route={props.route} />
+    <ScreenInner route />
   </AgeRestrictedScreen>
 }
