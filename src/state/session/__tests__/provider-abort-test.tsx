@@ -51,8 +51,8 @@ jest.mock('jwt-decode', () => ({jwtDecode: () => ({})}))
 const mockLogin = jest.fn<(...args: unknown[]) => Promise<unknown>>()
 const mockCreateAccount = jest.fn<(...args: unknown[]) => Promise<unknown>>()
 const mockDisposeBundle = jest.fn()
-jest.mock('../session-core', () => ({
-  ...jest.requireActual<object>('../session-core'),
+jest.mock('../SessionCore', () => ({
+  ...jest.requireActual<object>('../SessionCore'),
   createSessionBundleAndLogin: (...args: unknown[]) => mockLogin(...args),
   disposeBundle: (bundle: unknown) => mockDisposeBundle(bundle),
 }))

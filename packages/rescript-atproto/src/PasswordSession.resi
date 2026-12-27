@@ -21,6 +21,9 @@ type t
 
 type resumeOptions<'input, 'init, 'response> = {
   fetch: ('input, option<'init>) => promise<'response>,
+  onUpdated?: data => unit,
+  onDeleted?: data => unit,
+  onUpdateFailure?: (data, unknown) => unit,
 }
 
 let resume: (data, resumeOptions<'input, 'init, 'response>) => promise<t>
@@ -29,3 +32,16 @@ let data: t => data
 let did: t => string
 let fetchHandler: (t, string, 'init) => promise<'response>
 let asAgent: t => Client.Factory.agentInput<'init, 'response>
+
+type loginOptions<'input, 'init, 'response> = {
+  ...resumeOptions<'input, 'init, 'response>,
+  service: string,
+  identifier: string,
+  password: string,
+  authFactorToken?: string,
+  allowTakendown?: bool,
+}
+
+let make: (data, resumeOptions<'input, 'init, 'response>) => t
+let login: loginOptions<'input, 'init, 'response> => promise<t>
+let destroyed: t => bool

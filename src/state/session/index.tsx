@@ -21,6 +21,7 @@ import {IS_WEB} from '#/env'
 import {com} from '#/lexicons'
 import {emitSessionDropped} from '../events'
 import {createSessionBundleAndCreateAccount} from './create-account'
+import {getPublicAppviewClient} from './SessionClients'
 import {
   type AtpSessionEvent,
   createSessionBundleAndLogin,
@@ -30,8 +31,7 @@ import {
   type PublicSessionBundle,
   type SessionBundle,
   sessionDataToSessionAccount,
-} from './session-core'
-import {getPublicAppviewClient} from './SessionClients'
+} from './SessionCore'
 import {reportSessionFailure} from './SessionDiagnostics'
 import {pickExpiryRescueCandidate} from './SessionExpiryRescue'
 import {

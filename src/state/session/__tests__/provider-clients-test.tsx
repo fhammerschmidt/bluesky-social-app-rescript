@@ -55,8 +55,8 @@ jest.mock('#/state/events', () => ({
 }))
 
 const mockLogin = jest.fn<(...args: unknown[]) => Promise<unknown>>()
-jest.mock('../session-core', () => ({
-  ...jest.requireActual<object>('../session-core'),
+jest.mock('../SessionCore', () => ({
+  ...jest.requireActual<object>('../SessionCore'),
   createSessionBundleAndLogin: (...args: unknown[]) => mockLogin(...args),
 }))
 jest.mock('../create-account', () => ({
@@ -75,7 +75,6 @@ import {
   useSessionApi,
 } from '#/state/session'
 import {type SessionApiContext} from '#/state/session/types'
-import {type SessionBundle} from '../session-core'
 import {
   buildAppviewClient,
   buildChatClient,
@@ -84,6 +83,7 @@ import {
   buildThirdPartyProxyClient,
   getUnauthenticatedThrowingClient,
 } from '../SessionClients'
+import {type SessionBundle} from '../SessionCore'
 import {sessionAccountToSessionData} from '../SessionData'
 import {asFetch, makeAccount, makeMockFetch} from './mock-fetch'
 
