@@ -45,7 +45,7 @@ type interactionOptions = {
 }
 
 let buildVideoWatchInteraction: interactionOptions => interaction
-type sourceLoad = {videoSource: unknown, duration: float}
+type sourceLoad = ExpoVideo.sourceLoad
 let getSourceLoadDurationSeconds: (sourceLoad, string) => option<float>
 let isFinalVideoWatchSegment: interaction => bool
 type mediaKey = {postUri?: string, playlist: string}

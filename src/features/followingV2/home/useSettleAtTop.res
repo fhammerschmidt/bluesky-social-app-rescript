@@ -1,6 +1,6 @@
 // A reader's actual rest at the top triggers a compare-and-swap settle.
 let settleQuietMs = 250.
-@inline(5.) let \"SETTLE_AT_TOP_LIMIT" = 5.
+@inline let \"SETTLE_AT_TOP_LIMIT" = 5.
 let \"SETTLE_QUIET_MS" = settleQuietMs
 
 type handlers = {
