@@ -11,7 +11,7 @@ external useAutocomplete: (string, bool, float) => autocomplete = "useActorAutoc
 
 type followsResult = {data: Nullable.t<State.follows>}
 
-@module("#/state/queries/profile-follows")
+@module("#/state/queries/ProfileFollowsQueries")
 external useFollows: option<string> => followsResult = "useProfileFollowsQuery"
 
 let useMembers = ListConvoMembers.useListConvoMembersQuery

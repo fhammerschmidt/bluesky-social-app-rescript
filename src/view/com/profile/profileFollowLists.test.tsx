@@ -97,11 +97,11 @@ jest.mock('#/lib/routes/navigation', () => ({
 jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolve(name),
 }))
-jest.mock('#/state/queries/profile-followers', () => ({
+jest.mock('#/state/queries/ProfileFollowersQueries', () => ({
   useProfileFollowersQuery: (id: string | undefined, options: unknown) =>
     mockQuery(id, options),
 }))
-jest.mock('#/state/queries/profile-follows', () => ({
+jest.mock('#/state/queries/ProfileFollowsQueries', () => ({
   useProfileFollowsQuery: (id: string | undefined, options: unknown) =>
     mockQuery(id, options),
 }))

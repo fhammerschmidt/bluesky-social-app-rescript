@@ -158,7 +158,7 @@ jest.mock('#/state/queries/notifications/notificationSettingsQuery', () => ({
     return mockChatQuery
   },
 }))
-jest.mock('#/state/queries/activity-subscriptions', () => ({
+jest.mock('#/state/queries/ActivitySubscriptionsQueries', () => ({
   useActivitySubscriptionsQuery: () => {
     mockUseContext(mockEpochContext)
     return {...mockActivity, fetchNextPage: mockFetch}

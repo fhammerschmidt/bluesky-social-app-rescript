@@ -9,18 +9,12 @@ import {type app} from '#/lexicons'
 // the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
-  '#/state/queries/activity-subscriptions',
   '#/state/queries/explore-feed-previews',
   '#/state/queries/findContactsQueries',
-  '#/state/queries/known-followers',
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversations',
   '#/state/queries/post-feed',
-  '#/state/queries/post-liked-by',
   '#/state/queries/post-quotes',
-  '#/state/queries/post-reposted-by',
-  '#/state/queries/profile-followers',
-  '#/state/queries/profile-follows',
   '#/state/queries/search-posts-v2',
   '#/state/queries/suggestedFollowsQueries',
   '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery',
@@ -123,6 +117,47 @@ test('real mixed actor-search, lists, blocked/muted accounts, profiles and group
   const manyProfile = client.getQueryData<{
     profiles: app.bsky.actor.defs.ProfileView[]
   }>(manyProfilesKey)!.profiles[0]
+  function related<T>(
+    key: string[],
+    page: T,
+    get: (page: T) => app.bsky.actor.defs.ProfileView,
+  ) {
+    client.setQueryData(key, {pages: [page], pageParams: [undefined]})
+    return get(client.getQueryData<{pages: T[]}>(key)!.pages[0])
+  }
+  const postUri = 'at://did:plc:creator/app.bsky.feed.post/post'
+  const relatedProfiles = [
+    related(
+      ['profile-follows', did, 'latest'],
+      {follows: [profile('follows.test')]},
+      page => page.follows[0],
+    ),
+    related(
+      ['profile-followers', did, 'latest'],
+      {followers: [profile('followers.test')]},
+      page => page.followers[0],
+    ),
+    related(
+      ['profile-known-followers', did],
+      {followers: [profile('known.test')]},
+      page => page.followers[0],
+    ),
+    related(
+      ['liked-by', postUri],
+      {likes: [{actor: profile('liked.test')}]},
+      page => page.likes[0].actor,
+    ),
+    related(
+      ['post-reposted-by', postUri],
+      {repostedBy: [profile('reposted.test')]},
+      page => page.repostedBy[0],
+    ),
+    related(
+      ['activity-subscriptions'],
+      {subscriptions: [profile('subscribed.test')]},
+      page => page.subscriptions[0],
+    ),
+  ]
   const blockedKey = ['my-blocked-accounts']
   const mutedKey = ['my-muted-accounts']
   client.setQueryData(blockedKey, {
@@ -184,8 +219,9 @@ test('real mixed actor-search, lists, blocked/muted accounts, profiles and group
       mutedProfile,
       singleProfile,
       manyProfile,
+      ...relatedProfiles,
     ]).size,
-  ).toBe(12)
+  ).toBe(18)
   const broad = jest.fn()
   const unlisten = shadow.listenProfileShadowUpdate(broad)
   let renders = 0
@@ -244,6 +280,7 @@ test('real mixed actor-search, lists, blocked/muted accounts, profiles and group
     mutedProfile,
     singleProfile,
     manyProfile,
+    ...relatedProfiles,
   ])
     expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
   expect(hook.result.current.copy.viewer?.following).toBeUndefined()

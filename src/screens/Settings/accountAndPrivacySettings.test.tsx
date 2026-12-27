@@ -124,7 +124,7 @@ jest.mock('#/state/queries/profile', () => ({
 jest.mock('#/state/queries/appPasswordQueries', () => ({
   useAppPasswordsQuery: () => ({data: mockPasswords}),
 }))
-jest.mock('#/state/queries/activity-subscriptions', () => ({
+jest.mock('#/state/queries/ActivitySubscriptionsQueries', () => ({
   useNotificationDeclarationQuery: () => ({
     data: mockDeclaration,
     isPending: mockPending,

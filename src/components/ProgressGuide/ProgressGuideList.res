@@ -4,7 +4,7 @@ let totalAvatars = 10
 type followsPage = {follows: array<ProfileModeration.view>}
 type followsOptions = {limit: float}
 
-@module("#/state/queries/profile-follows")
+@module("#/state/queries/ProfileFollowsQueries")
 external useProfileFollowsQuery: (
   option<string>,
   followsOptions,

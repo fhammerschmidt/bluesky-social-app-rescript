@@ -20,7 +20,7 @@ type declaration = {allowSubscriptions: Nullable.t<string>}
 type declarationData = {value: Nullable.t<declaration>}
 type declarationQuery = {data: Nullable.t<declarationData>, isPending: bool, isError: bool}
 
-@module("#/state/queries/activity-subscriptions")
+@module("#/state/queries/ActivitySubscriptionsQueries")
 external useNotificationDeclarationQuery: unit => declarationQuery =
   "useNotificationDeclarationQuery"
 

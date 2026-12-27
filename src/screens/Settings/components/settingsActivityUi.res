@@ -4,14 +4,14 @@ type declaration = {allowSubscriptions: option<string>}
 type declarationData = {value: declaration}
 type declarationQuery = {data: declarationData, isPending: bool, isError: bool}
 
-@module("#/state/queries/activity-subscriptions")
+@module("#/state/queries/ActivitySubscriptionsQueries")
 external useNotificationDeclarationQuery: unit => declarationQuery =
   "useNotificationDeclarationQuery"
 
 type declarationUpdate = {@as("$type") tag: string, allowSubscriptions: option<string>}
 type declarationMutation = {mutate: declarationUpdate => unit}
 
-@module("#/state/queries/activity-subscriptions")
+@module("#/state/queries/ActivitySubscriptionsQueries")
 external useNotificationDeclarationMutation: unit => declarationMutation =
   "useNotificationDeclarationMutation"
 

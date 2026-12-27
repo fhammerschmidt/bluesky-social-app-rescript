@@ -230,7 +230,7 @@ jest.mock('#/state/queries/actor-autocomplete', () => ({
     }
   },
 }))
-jest.mock('#/state/queries/profile-follows', () => ({
+jest.mock('#/state/queries/ProfileFollowsQueries', () => ({
   useProfileFollowsQuery: () => ({data: mockUseContext(mockContext).follows}),
 }))
 jest.mock('#/state/queries/messages/listConversations', () => ({
