@@ -3,7 +3,7 @@ module PostView = RescriptAtproto.PostView
 type props = {
   testID: string,
   post: PostView.t,
-  big?: Null.t<bool>,
+  big?: bool,
   record: PostPresentationUi.postRecord,
   richText: SdkRichText.t,
   timestamp: string,
@@ -13,8 +13,6 @@ type props = {
   hitSlop?: NativeEvents.insets,
   logContext: BookmarkButton.logContext,
 }
-
-@get external rawBig: props => Nullable.t<bool> = "big"
 
 @get
 external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord> =
@@ -57,7 +55,7 @@ external resultMetric: (
 let \"ShareMenuButton" = React.component((props: props) => {
   let testID = props.testID
   let post = props.post
-  let big = rawBig(props)
+  let {?big} = props
   let record = props.record
   let richText = props.richText
   let timestamp = props.timestamp
@@ -86,7 +84,7 @@ let \"ShareMenuButton" = React.component((props: props) => {
             authorDid: ProfileModeration.did(PostModeration.author(post)),
             logContext,
             feedDescriptor,
-            postContext: JsValue.isTruthy(big) ? #thread : #feed,
+            postContext: big->Option.getOr(false) ? #thread : #feed,
           },
         )->ignore
       },

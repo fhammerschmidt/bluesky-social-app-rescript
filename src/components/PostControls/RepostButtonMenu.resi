@@ -3,7 +3,7 @@ type props = {
   repostCount?: float,
   onRepost: unit => unit,
   onQuote: unit => unit,
-  big?: Null.t<bool>,
+  big?: bool,
   embeddingDisabled: bool,
   longPressToQuote?: bool,
 }

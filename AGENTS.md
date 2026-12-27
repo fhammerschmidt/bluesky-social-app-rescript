@@ -71,6 +71,9 @@ Prefer using the latest features available for each of these libraries (exact ve
   getters/returns when null and undefined mean the same thing. Use
   `Nullable.t`/`Null.t` or raw typed values when JS property presence, null versus
   undefined, forwarded identities, or nested payload shape is observable.
+  App-owned optional fields use `x?: t` / `option<t>` for undefined-only
+  contracts; use `x?: Null.t<t>` only if explicit null belongs to the original
+  supported contract or real callers need that distinction.
 - Put reusable third-party and JavaScript bindings in the private bindings
   workspace (or a compatible published binding package), with generic ATProto
   bindings in `rescript-atproto`. Reuse existing definitions; keep app-only

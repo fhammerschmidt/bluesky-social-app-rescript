@@ -6,13 +6,12 @@ type props = {
   repostCount?: float,
   onRepost: unit => unit,
   onQuote: unit => unit,
-  big?: Null.t<bool>,
+  big?: bool,
   embeddingDisabled: bool,
   longPressToQuote?: bool,
 }
 
 @get external rawCount: props => Nullable.t<float> = "repostCount"
-@get external rawBig: props => Nullable.t<bool> = "big"
 @get external rawLongPress: props => Nullable.t<bool> = "longPressToQuote"
 @get external rawRepost: props => unit => unknown = "onRepost"
 @get external rawQuote: props => unit => unknown = "onQuote"
@@ -56,7 +55,7 @@ external menuProps: (
   ~active: bool,
   ~activeColor: string,
   ~label: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
 ) => PostControlButton.props = ""
 
 @obj
@@ -65,7 +64,7 @@ external guestProps: (
   ~active: bool,
   ~activeColor: string,
   ~label: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~children: RenderChild.t<PostControlButton.buttonContext>,
 ) => PostControlButton.props = ""
 
@@ -98,7 +97,7 @@ let \"RepostButtonMenu" = React.component((props: props) => {
   let repostCount = rawCount(props)
   let onRepost = rawRepost(props)
   let onQuote = rawQuote(props)
-  let big = rawBig(props)
+  let {?big} = props
   let embeddingDisabled = props.embeddingDisabled
   let longPressToQuote = rawLongPress(props)
   let theme = RescriptUi.useTheme()

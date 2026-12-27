@@ -21,7 +21,6 @@ type props = {
   forceGoogleTranslate?: bool,
 }
 
-@get external rawBig: props => Nullable.t<bool> = "big"
 @get external rawStyle: props => Style.t = "style"
 @get external rawVariant: props => Nullable.t<variant> = "variant"
 @get external rawOnPostReply: props => Nullable.t<Nullable.t<string> => unit> = "onPostReply"
@@ -77,7 +76,7 @@ external postMetric: (
 
 let useSecondaryControlSpacingStyles = (variant, big, gtPhone) => React.useMemo3(() => {
     let gap = variant !== Nullable.make(#compact) ? RescriptUi.gapValue(RescriptUi.gapXs) : 0.0
-    let gap = JsValue.isTruthy(big) || gtPhone ? RescriptUi.gapValue(RescriptUi.gapSm) : gap
+    let gap = big->Option.getOr(false) || gtPhone ? RescriptUi.gapValue(RescriptUi.gapSm) : gap
     Style.Object(dict{"gap": JsValue.toUnknown(gap)})
   }, (variant, big, gtPhone))
 
@@ -99,14 +98,14 @@ external replyButtonProps: (
   ~testID: string,
   ~onPress: option<unit => unknown>,
   ~label: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~children: RenderChild.t<PostControlButton.buttonContext>,
 ) => PostControlButton.props = ""
 
 @obj
 external likeButtonProps: (
   ~testID: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~active: bool,
   ~activeColor: string,
   ~onPress: unit => unknown,
@@ -189,7 +188,7 @@ let useRepostAction =
   }
 
 let \"PostControls" = React.component((props: props) => {
-  let big = rawBig(props)
+  let {?big} = props
   let post = props.post
   let record = props.record
   let richText = props.richText
@@ -261,7 +260,7 @@ let \"PostControls" = React.component((props: props) => {
   let onShare = () =>
     PostActionUtils.sendRaw(feedItem, Nullable.make("app.bsky.feed.defs#interactionShare"))->ignore
   let secondaryControlSpacingStyles = useSecondaryControlSpacingStyles(variant, big, gtPhone)
-  let bigValue = JsValue.isTruthy(big)
+  let bigValue = big->Option.getOr(false)
   <NativeView
     style={Style.Array([
       RescriptUi.flexRow,
@@ -348,7 +347,7 @@ let \"PostControls" = React.component((props: props) => {
           defaultCount(PostView.quoteCount(post))}
           onRepost={() => onRepost()->ignore}
           onQuote
-          big=?{ReactElements.optionalNullProp(big)}
+          ?big
           embeddingDisabled={JsValue.isTruthy(
             PostActionUtils.viewerValue(post, viewer => viewer.embeddingDisabled),
           )}
@@ -392,7 +391,7 @@ let \"PostControls" = React.component((props: props) => {
               React.array([
                 <LikeIcon
                   isLiked={JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like))}
-                  big=?{ReactElements.optionalNullProp(big)}
+                  ?big
                   hasBeenToggled=hasLikeIconBeenToggled
                 />,
                 React.jsx(
@@ -424,14 +423,14 @@ let \"PostControls" = React.component((props: props) => {
     >
       <BookmarkButton
         post
-        big=?{ReactElements.optionalNullProp(big)}
+        ?big
         logContext
         hitSlop={right: RescriptUi.gapValue(secondaryControlSpacingStyles) / 2.0}
       />
       <ShareMenuButton
         testID="postShareBtn"
         post
-        big=?{ReactElements.optionalNullProp(big)}
+        ?big
         record
         richText
         timestamp={PostView.indexedAt(post)}
@@ -447,7 +446,7 @@ let \"PostControls" = React.component((props: props) => {
       <PostMenuButton
         testID="postDropdownBtn"
         post
-        big=?{ReactElements.optionalNullProp(big)}
+        ?big
         record
         richText
         timestamp={PostView.indexedAt(post)}
@@ -465,16 +464,15 @@ let \"PostControls" = React.memo(\"PostControls")
 let make = \"PostControls"
 
 type skeletonProps = {big?: bool, style?: Style.t, variant?: variant}
-@get external skeletonBig: skeletonProps => Nullable.t<bool> = "big"
 @get external skeletonStyle: skeletonProps => Style.t = "style"
 @get external skeletonVariant: skeletonProps => Nullable.t<variant> = "variant"
 
 let \"PostControlsSkeleton" = React.component((props: skeletonProps) => {
-  let big = skeletonBig(props)
+  let {?big} = props
   let style = skeletonStyle(props)
   let variant = skeletonVariant(props)
   let {gtPhone} = RescriptUi.useBreakpoints()
-  let rowHeight = JsValue.isTruthy(big) ? 32.0 : 28.0
+  let rowHeight = big->Option.getOr(false) ? 32.0 : 28.0
   let padding = 4.0
   let size = rowHeight - padding * 2.0
   let secondaryControlSpacingStyles = useSecondaryControlSpacingStyles(variant, big, gtPhone)

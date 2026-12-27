@@ -27,7 +27,7 @@ module Root = {
 @obj
 external buttonStart: (
   ~testID: string,
-  ~big: Nullable.t<bool>,
+  ~big: option<bool>,
   ~label: string,
 ) => PostControlButton.props = ""
 
