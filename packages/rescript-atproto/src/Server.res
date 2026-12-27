@@ -31,3 +31,6 @@ type createAccountOutput = {
   accessJwt: string,
   refreshJwt: string,
 }
+
+type requestPasswordResetInput = {email: string}
+type resetPasswordInput = {token: string, password: string}

@@ -68,3 +68,27 @@ module PhoneNumberInput = {
 }
 
 let useSharedInputStyles = TextField.useSharedInputStyles
+
+module TokenInput = {
+  type props<'result> = {
+    testID?: string,
+    accessibilityHint?: string,
+    autoCapitalize: [#characters],
+    autoComplete: [#off | #"one-time-code" | #"sms-otp"],
+    autoCorrect: bool,
+    spellCheck: bool,
+    keyboardType: [#"visible-password" | #"ascii-capable"],
+    autoFocus?: bool,
+    blurOnSubmit?: bool,
+    editable?: bool,
+    isInvalid: bool,
+    label: string,
+    returnKeyType?: [#done | #next | #go | #search | #send | #default],
+    value?: string,
+    onChangeText: string => unit,
+    onFocus?: NativeEvents.focusEvent => unit,
+    onSubmitEditing?: unit => 'result,
+  }
+
+  @module("#/components/forms/TextField") external make: React.component<props<'result>> = "Input"
+}

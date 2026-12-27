@@ -7,7 +7,7 @@ external startPhoneVerification: RescriptAtproto.Client.method<phoneRequest, uni
   "startPhoneVerification"
 
 type gutters = (float, [#wide])
-@module("#/alf") external useGutters: gutters => Style.t = "useGutters"
+let useGutters = RescriptUi.useWideGutters
 type phoneKeyboard = {ios: [#"number-pad" | #"phone-pad"], android: [#"number-pad" | #"phone-pad"]}
 
 @module("#/alf")
