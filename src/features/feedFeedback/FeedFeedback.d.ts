@@ -6,7 +6,7 @@ import {
   type VideoWatchPayload,
 } from '#/lib/media/video/videoFeedFeedback'
 import {type FeedSourceInfo} from '#/state/queries/feedQueries'
-import {type FeedDescriptor} from '#/state/queries/post-feed'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import {type app} from '#/lexicons'
 
 export const FEEDBACK_FEEDS: string[]

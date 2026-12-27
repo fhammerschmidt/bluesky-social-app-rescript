@@ -4,7 +4,7 @@ import {DISCOVER_FEED_URI, KNOWN_SHUTDOWN_FEEDS} from '#/lib/constants'
 import {
   type FeedPostSlice,
   type FeedPostSliceItem,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {
   plan as planV2,
   type PlanFollowingV2Input,

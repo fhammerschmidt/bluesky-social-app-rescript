@@ -2,7 +2,7 @@ import {type RichText} from '@bsky/sdk/richtext'
 import {type QueryClient, type UseQueryResult} from '@tanstack/react-query'
 
 import {type app} from '#/lexicons'
-import {type FeedDescriptor} from './post-feed'
+import {type FeedDescriptor} from './LegacyPostFeedQuery'
 export type FeedSourceFeedInfo = {
   type: 'feed'
   view?: app.bsky.feed.defs.GeneratorView

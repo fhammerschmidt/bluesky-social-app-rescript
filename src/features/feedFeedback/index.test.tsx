@@ -8,7 +8,7 @@ import {
   TRENDING_DID,
 } from '#/lib/constants'
 import {type FeedSourceFeedInfo} from '#/state/queries/feedQueries'
-import {type FeedPostSliceItem} from '#/state/queries/post-feed'
+import {type FeedPostSliceItem} from '#/state/queries/LegacyPostFeedQuery'
 import {getItemsForFeedback} from '#/view/com/posts/PostFeed'
 import {
   FeedFeedbackProvider,

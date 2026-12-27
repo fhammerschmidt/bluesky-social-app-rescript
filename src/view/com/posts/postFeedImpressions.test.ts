@@ -1,7 +1,7 @@
 import {
   type FeedPostSlice,
   type FeedPostSliceItem,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {type FeedRow} from './PostFeed'
 import {type ImpressionContext, track} from './postFeedImpressions'
 import {getPostPosition} from './postFeedRows'

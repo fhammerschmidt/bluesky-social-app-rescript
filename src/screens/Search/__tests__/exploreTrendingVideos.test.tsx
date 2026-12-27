@@ -55,7 +55,7 @@ jest.mock('#/alf', () => ({
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (callback: () => () => void) => mockFocus.push(callback),
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   usePostFeedQuery: (desc: string, params: Record<string, unknown>) =>
     mockQuery(desc, params),
   RQKEY: (desc: string, params: Record<string, unknown>) =>

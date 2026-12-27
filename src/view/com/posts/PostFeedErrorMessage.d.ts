@@ -1,6 +1,6 @@
 import {type JSX} from 'react'
 
-import {type FeedDescriptor} from '#/state/queries/post-feed'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import {type app} from '#/lexicons'
 export enum KnownError {
   Block = 'Block',

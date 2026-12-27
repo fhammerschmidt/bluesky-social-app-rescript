@@ -21,7 +21,7 @@ import {
   resetProfilePostsQueries,
   RQKEY as LEGACY_RQKEY,
   RQKEY_ROOT,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
 import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/V2HomeFeedApi'
 import {

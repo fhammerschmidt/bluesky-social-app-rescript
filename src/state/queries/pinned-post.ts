@@ -3,7 +3,7 @@ import {useLingui} from '@lingui/react'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {logger} from '#/logger'
-import {RQKEY as FEED_RQKEY} from '#/state/queries/post-feed'
+import {RQKEY as FEED_RQKEY} from '#/state/queries/LegacyPostFeedQuery'
 import * as Toast from '#/components/Toast'
 import {app, type com} from '#/lexicons'
 import {updatePostShadow} from '../cache/postShadow'

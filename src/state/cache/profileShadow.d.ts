@@ -1,6 +1,6 @@
 import {type QueryClient} from '@tanstack/react-query'
 
-import {type FeedPage} from '#/state/queries/post-feed'
+import {type FeedPage} from '#/state/queries/LegacyPostFeedQuery'
 import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 import {type Shadow} from './types'

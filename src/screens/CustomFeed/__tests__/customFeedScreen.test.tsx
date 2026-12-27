@@ -93,7 +93,7 @@ jest.mock('#/state/queries/preferences', () => ({
     return {data: mockPreferences}
   },
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => {
     mockTrace.push(['key', feed])
     return ['post-feed', feed, {}]

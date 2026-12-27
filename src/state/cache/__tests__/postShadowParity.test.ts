@@ -7,7 +7,7 @@ type Post = app.bsky.feed.defs.PostView
 const queryClient = new QueryClient()
 const uri = 'at://did:plc:a/app.bsky.feed.post/1' as Post['uri']
 const walkers = [
-  '#/state/queries/post-feed',
+  '#/state/queries/LegacyPostFeedCache',
   '#/state/queries/notifications/grouped',
   '#/state/queries/usePostThread/queryCache',
   '#/state/queries/search-posts-v2',

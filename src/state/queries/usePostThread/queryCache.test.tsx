@@ -8,11 +8,11 @@ import {
   findAllPostsInQueryData as findAllPostsInExploreFeedPreviewsQueryData,
   findPostNumberingInQueryData as findPostNumberingInExploreFeedPreviewsQueryData,
 } from '#/state/queries/explore-feed-previews'
-import {findAllPostsInQueryData as findAllPostsInNotifsQueryData} from '#/state/queries/notifications/grouped'
 import {
   findAllPostsInQueryData as findAllPostsInFeedQueryData,
   findPostNumberingInQueryData as findPostNumberingInFeedQueryData,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedCache'
+import {findAllPostsInQueryData as findAllPostsInNotifsQueryData} from '#/state/queries/notifications/grouped'
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/QuoteQueryCache'
 import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
 import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
@@ -44,7 +44,7 @@ jest.mock('#/state/queries/explore-feed-previews', () => ({
 jest.mock('#/state/queries/notifications/grouped', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedCache', () => ({
   findAllPostsInQueryData: jest.fn(),
   findPostNumberingInQueryData: jest.fn(),
 }))

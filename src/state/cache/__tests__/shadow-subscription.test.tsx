@@ -37,7 +37,7 @@ for (const path of [
   '#/state/queries/myBlockedAccounts',
   '#/state/queries/myMutedAccounts',
   '#/state/queries/notifications/grouped',
-  '#/state/queries/post-feed',
+  '#/state/queries/LegacyPostFeedCache',
   '#/state/queries/QuoteQueryCache',
   '#/state/queries/profile',
   '#/state/queries/search-posts-v2',

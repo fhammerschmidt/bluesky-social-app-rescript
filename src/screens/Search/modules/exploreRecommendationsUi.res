@@ -75,10 +75,10 @@ type page = {slices: array<slice>}
 type feedData = {pages: array<page>}
 type feedQuery = {data: Nullable.t<feedData>, isLoading: bool, error: Nullable.t<unknown>}
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedQuery")
 external usePostFeedQuery: (string, feedParams) => feedQuery = "usePostFeedQuery"
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedQuery")
 external queryKey: (string, feedParams) => ReactQuery.queryKey = "RQKEY"
 
 @module("#/lib/routes/links")

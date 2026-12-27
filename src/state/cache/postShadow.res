@@ -287,7 +287,7 @@ let getShadowedPostRecord = (post, record: 'record): 'record =>
 
 @module("#/lib/batchedUpdates") external batchedUpdates: (unit => unit) => unit = "batchedUpdates"
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedCache")
 external feedPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 

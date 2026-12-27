@@ -9,7 +9,7 @@ import {
   useLanguagePrefs,
   useLanguagePrefsApi,
 } from '#/state/preferences/PreferenceProviders'
-import {resetPostsFeedQueries} from '#/state/queries/post-feed'
+import {resetPostsFeedQueries} from '#/state/queries/LegacyPostFeedQuery'
 import {atoms as a, platform, useTheme, web} from '#/alf'
 import * as Select from '#/components/Select'
 import {Button, ButtonIcon} from './Button'

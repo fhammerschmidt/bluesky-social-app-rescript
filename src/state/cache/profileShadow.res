@@ -328,7 +328,7 @@ let listConvosProfiles = ListConversations.findAllProfilesInQueryData
 
 let listConvoRequestsProfiles = ListConversationRequests.findAllProfilesInQueryData
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedCache")
 external feedsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 

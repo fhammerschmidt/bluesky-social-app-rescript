@@ -105,3 +105,5 @@ external reasonRepost: LexiconBindings.schema<reason> = "reasonRepost"
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external reasonPin: LexiconBindings.schema<reason> = "reasonPin"
+
+@get @return(nullable) external replyOf: item => option<reply> = "reply"

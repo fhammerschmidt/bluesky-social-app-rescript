@@ -120,7 +120,7 @@ type postFinder = (ReactQuery.client, string) => Iterable.t<RescriptAtproto.Post
 @module("#/state/queries/notifications/grouped")
 external notificationPosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedCache")
 external feedPosts: postFinder = "findAllPostsInQueryData"
 
 @module("#/state/queries/QuoteQueryCache")
@@ -135,7 +135,7 @@ external bookmarkedPosts: postFinder = "findAllPostsInQueryData"
 @module("#/state/queries/explore-feed-previews")
 external explorePosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedCache")
 external feedNumbering: (ReactQuery.client, string) => Nullable.t<ThreadQueryViews.numbering> =
   "findPostNumberingInQueryData"
 

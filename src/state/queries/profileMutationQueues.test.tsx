@@ -33,7 +33,7 @@ jest.mock('#/analytics/metrics', () => ({toClout: jest.fn()}))
 jest.mock('#/state/shell/progressGuide', () => ({
   useProgressGuideControls: () => ({captureAction: jest.fn()}),
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   resetProfilePostsQueries: jest.fn(),
 }))
 jest.mock('#/state/queries/messages/listConversations', () => ({
