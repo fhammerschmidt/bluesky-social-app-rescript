@@ -25,8 +25,10 @@ type activePreview = {code: string, convoId: string, viewer: option<viewer>}
 type previewOverride = {@as("viewer") updatedViewer: viewer}
 type previewData = {joinLinkPreviews: array<unknown>}
 type previewParams = {codes: array<string>}
-type page = {convos: array<convo>}
-type listData = {pages: array<page>}
+type page = {convos: array<convo>, cursor: option<string>}
+type listData = {pages: array<page>, pageParams: array<option<string>>}
+type listPagesOverride = {@as("pages") updatedListPages: array<page>}
+type pageConvosOverride = {@as("convos") updatedPageConvos: array<convo>}
 
 @module("#/lexicons") @scope(("chat", "bsky", "group", "defs"))
 external activePreviewSchema: Lex.schema<activePreview> = "joinLinkPreviewView"

@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-query'
 
 import {type chat} from '#/lexicons'
-import {type ConvoListQueryData} from './list-conversations'
+import {type ConvoListQueryData} from './listConversations'
 export const RQKEY_ROOT: 'convo'
 export function RQKEY(convoId: string): string[]
 export function useConvoQuery(args: {

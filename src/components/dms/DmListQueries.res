@@ -10,7 +10,7 @@ type page = {convos: array<DmLexicon.convo>, cursor: Nullable.t<string>}
 type queryData = {pages: array<page>}
 type queryResult = {data: Nullable.t<queryData>, isLoading: bool}
 
-@module("#/state/queries/messages/list-conversations")
+@module("#/state/queries/messages/listConversations")
 external useListConvosQuery: queryOptions => queryResult = "useListConvosQuery"
 
 @obj

@@ -63,7 +63,7 @@ jest.mock('#/lib/notifications/util', () => ({
 }))
 jest.mock('#/lib/routes/navigation', () => ({}))
 jest.mock('#/state/events', () => ({}))
-jest.mock('#/state/messages/current-convo-id', () => ({
+jest.mock('#/state/messages/currentConvoId', () => ({
   useCurrentConvoId: () => ({}),
 }))
 jest.mock('#/state/session', () => ({

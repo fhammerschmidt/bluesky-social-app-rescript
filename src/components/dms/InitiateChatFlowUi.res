@@ -22,7 +22,7 @@ external useFollows: option<string> => followsResult = "useProfileFollowsQuery"
 type convoQuery = {enabled: bool, status: [#accepted], lockStatus: [#unlocked]}
 type convosResult = {data: Nullable.t<S.convos>, isError: bool}
 
-@module("#/state/queries/messages/list-conversations")
+@module("#/state/queries/messages/listConversations")
 external useConvos: convoQuery => convosResult = "useListConvosQuery"
 
 type actorStatus = {canCreateGroups: Nullable.t<bool>, groupMemberLimit: Nullable.t<float>}

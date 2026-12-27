@@ -120,7 +120,7 @@ jest.mock('#/storage', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: {did: alice.did}}),
 }))
-jest.mock('#/state/queries/messages/list-conversations', () => ({
+jest.mock('#/state/queries/messages/listConversations', () => ({
   useListConvosQuery: (options: (typeof mockQueryCalls)[number]) => {
     mockQueryCalls.push(options)
     return options.kind === 'group'

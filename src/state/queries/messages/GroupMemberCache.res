@@ -47,12 +47,12 @@ let updateList = (queryClient, convoId, updater) =>
     switch prev {
     | Nullable.Value(data) if JsValue.isTruthy(data.pages) =>
       Types.copyUpdate(data, () => {
-        Types.pages: data.pages->JsArray.map(
+        Types.updatedListPages: data.pages->JsArray.map(
           page =>
             Types.copyUpdate(
               page,
               () => {
-                Types.convos: page.convos->JsArray.map(
+                Types.updatedPageConvos: page.convos->JsArray.map(
                   convo => convo.id == convoId ? updater(convo) : convo,
                 ),
               },

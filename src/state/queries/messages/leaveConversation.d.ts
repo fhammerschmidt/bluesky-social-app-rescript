@@ -7,8 +7,8 @@ import {
 } from '@tanstack/react-query'
 
 import {type chat} from '#/lexicons'
-import {type ConvoListQueryData} from './list-conversations'
 import {type ConvoRequestListQueryData} from './listConversationRequests'
+import {type ConvoListQueryData} from './listConversations'
 type Snapshot = {
   prevConvoListQueries: Array<[QueryKey, ConvoListQueryData | undefined]>
   prevRequestsQueries: Array<[QueryKey, ConvoRequestListQueryData | undefined]>

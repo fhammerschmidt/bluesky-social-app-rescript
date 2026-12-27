@@ -7,7 +7,7 @@ import {
   useReducer,
 } from 'react'
 
-import {useCurrentConvoId} from './current-convo-id'
+import {useCurrentConvoId} from './currentConvoId'
 
 const MessageDraftsContext = createContext<{
   state: State
