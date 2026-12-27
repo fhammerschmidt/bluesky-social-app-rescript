@@ -379,3 +379,5 @@ module Landing = {
 }
 
 let \"LandingScreen" = Landing.make
+
+let make = Landing.make

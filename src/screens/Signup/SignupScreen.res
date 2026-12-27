@@ -162,7 +162,7 @@ let make = (~onPressBack) => {
   >
     <SignupContext value={Some({state, dispatch})}>
       <SignupKeyboardAvoidingView enabled={state.activeStep !== SignupState.Captcha}>
-        <SignupRootUi.LoggedOutLayout
+        <LoggedOutLayout
           leadin=""
           title={l(Lingui.msgTag`Create account`)}
           description={l(Lingui.msgTag`We’re so excited to have you join us!`)}
@@ -171,7 +171,7 @@ let make = (~onPressBack) => {
           <NativeView testID="createAccount" style=RescriptUi.flex1>
             {starterPackCard}
             <Reanimated.LayoutConfig skipEntering=true>
-              <ScreenTransitionUi
+              <ScreenTransition
                 key={Float.toString(stepNumber(state.activeStep) - 1.0)}
                 direction=state.screenTransitionDirection
                 style=RescriptUi.flex1
@@ -259,10 +259,10 @@ let make = (~onPressBack) => {
                     </NativeView>
                   </NativeView>
                 </NativeView>
-              </ScreenTransitionUi>
+              </ScreenTransition>
             </Reanimated.LayoutConfig>
           </NativeView>
-        </SignupRootUi.LoggedOutLayout>
+        </LoggedOutLayout>
       </SignupKeyboardAvoidingView>
     </SignupContext>
   </Reanimated.View>

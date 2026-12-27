@@ -321,3 +321,5 @@ let \"JoinRequest" = (props: props) => {
 }
 
 let \"JoinRequest" = React.component(\"JoinRequest")
+
+let make = \"JoinRequest"

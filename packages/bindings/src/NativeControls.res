@@ -61,6 +61,7 @@ module ScrollView = {
     horizontal?: bool,
     bounces?: bool,
     keyboardShouldPersistTaps?: [#always | #handled | #never],
+    keyboardDismissMode?: [#none | #"on-drag" | #interactive],
     showsHorizontalScrollIndicator?: bool,
     decelerationRate?: [#fast | #normal],
     snapToInterval?: float,

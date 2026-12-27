@@ -38,13 +38,9 @@ type query = {data: Nullable.t<Invite.previewData>, error: Nullable.t<unknown>}
 @module("#/state/queries/join-links")
 external useJoinLinkPreviewsQuery: queryProps => query = "useJoinLinkPreviewsQuery"
 
-type screenState
-
-@module("#/view/com/auth/LoggedOut") @scope("LoggedOutScreenState")
-external login: screenState = "S_Login"
-
-@module("#/view/com/auth/LoggedOut") @scope("LoggedOutScreenState")
-external createAccount: screenState = "S_CreateAccount"
+type screenState = LoggedOutScreenState.t
+let login = LoggedOutScreenState.Login
+let createAccount = LoggedOutScreenState.CreateAccount
 
 @module("#/alf") @scope("atoms") external utilScreenOuter: Style.t = "util_screen_outer"
 @module("#/alf") @scope("atoms") external mbSm: Style.t = "mb_sm"

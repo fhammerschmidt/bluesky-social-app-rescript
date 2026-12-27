@@ -6,8 +6,7 @@ external useActiveStarterPack: unit => option<activePack> = "useActiveStarterPac
 @module("#/state/shell/landing")
 external useSetActiveStarterPack: unit => option<activePack> => unit = "useSetActiveStarterPack"
 
-@module("#/view/com/auth/LoggedOut") @scope("LoggedOutScreenState")
-external loginOrCreateAccount: JoinRequestUi.screenState = "S_LoginOrCreateAccount"
+let loginOrCreateAccount = LoggedOutScreenState.Splash
 
 @module("#/components/hooks/useRichText")
 external useRichText: string => (SdkRichText.t, bool) = "useRichText"
