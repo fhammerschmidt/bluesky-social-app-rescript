@@ -116,3 +116,8 @@ type compactTruncOptions = {
 
 type timezoneOptions = {timeZone: [#UTC]}
 @send external dateInTimezone: (i18n, JsDate.value, timezoneOptions) => string = "date"
+
+type zeroPluralOptions = {@as("=0") zero: string, one: string, other: string}
+
+@module("@lingui/core/macro")
+external pluralWithZero: (float, zeroPluralOptions) => string = "plural"

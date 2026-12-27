@@ -42,7 +42,12 @@ type emailScreen
 @module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
 external verify: emailScreen = "Verify"
 
-type emailConfig = {id: emailScreen, instructions: array<React.element>}
+type emailConfig = {
+  id: emailScreen,
+  instructions: array<React.element>,
+  onCloseWithoutVerifying?: unit => unit,
+}
+
 @send external openEmail: (emailControl, emailConfig) => unit = "open"
 
 module Root = {

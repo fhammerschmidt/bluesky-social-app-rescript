@@ -95,3 +95,5 @@ let \"RequestStatus" = (props: props) => {
 }
 
 let \"RequestStatus" = React.component(\"RequestStatus")
+
+let make = \"RequestStatus"
