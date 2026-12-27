@@ -42,13 +42,13 @@ import {hasReachedPageFillLimit, useAutoPagination} from '#/state/queries/util'
 import {useAppviewClient, useSession} from '#/state/session'
 import * as userActionHistory from '#/state/userActionHistory'
 import {KnownError} from '#/view/com/posts/PostFeedErrorMessage'
-import {HomeFeedAPI} from '#/features/followingV2/home/api/home'
 import {
   type FeedAPI,
   type FeedSource,
   type ReasonFeedSource,
 } from '#/features/followingV2/home/api/types'
 import {FollowingFeedAPI} from '#/features/followingV2/home/api/V2FollowingFeedApi'
+import {HomeFeedAPI} from '#/features/followingV2/home/api/V2HomeFeedApi'
 import {type NewPostsCheckTrigger} from '#/features/followingV2/home/useNewPostsCheck'
 import {type app} from '#/lexicons'
 
@@ -1204,7 +1204,7 @@ function createApi({
 }): FeedAPI {
   if (feedDesc === 'following') {
     if (enableFollowingToDiscoverFallback) {
-      return new HomeFeedAPI({client, userInterests})
+      return HomeFeedAPI({client, userInterests})
     } else {
       return FollowingFeedAPI({client})
     }

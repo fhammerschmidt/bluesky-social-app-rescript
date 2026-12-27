@@ -5,7 +5,7 @@ import {DISCOVER_FEED_URI} from '#/lib/constants'
 import {getContentLanguages} from '#/state/preferences/LanguagePreferences'
 import {app} from '#/lexicons'
 import {device} from '#/storage'
-import {MergeFeedAPI} from './merge'
+import {MergeFeedAPI} from './MergeFeedApi'
 
 const post = {} as app.bsky.feed.defs.FeedViewPost
 
@@ -19,7 +19,7 @@ describe('MergeFeedAPI', () => {
     })
     const call = jest.fn().mockResolvedValue({feed: []})
     const thirdPartyFeed = 'at://did:example:feed/app.bsky.feed.generator/test'
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {call} as unknown as Client,
       feedParams: {
         mergeFeedEnabled: true,
@@ -35,6 +35,11 @@ describe('MergeFeedAPI', () => {
       await api.fetch({cursor: 'started', limit: 10})
 
       expect(call).toHaveBeenCalledTimes(2)
+      // SDK query encoding preserves the insertion order of these parameters.
+      expect(call.mock.calls.map(([, params]) => Object.keys(params))).toEqual([
+        ['cursor', 'limit', 'feed'],
+        ['cursor', 'limit', 'feed'],
+      ])
       expect(call).toHaveBeenCalledWith(
         app.bsky.feed.getFeed,
         expect.objectContaining({feed: DISCOVER_FEED_URI}),
@@ -61,7 +66,7 @@ describe('MergeFeedAPI', () => {
   })
 
   it('drains a terminal following queue without restarting the source', async () => {
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {} as Client,
       feedParams: {},
       feedTuners: [],
@@ -84,7 +89,7 @@ describe('MergeFeedAPI', () => {
       .fn()
       .mockResolvedValueOnce({feed: [], cursor: 'a'})
       .mockResolvedValueOnce({feed: [], cursor: 'a'})
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {call} as unknown as Client,
       feedParams: {},
       feedTuners: [],
@@ -100,7 +105,7 @@ describe('MergeFeedAPI', () => {
 
   it('stops when the following source returns an empty cursor', async () => {
     const call = jest.fn().mockResolvedValue({feed: [], cursor: ''})
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {call} as unknown as Client,
       feedParams: {},
       feedTuners: [],
@@ -118,7 +123,7 @@ describe('MergeFeedAPI', () => {
       .mockResolvedValueOnce({feed: [], cursor: 'a'})
       .mockResolvedValueOnce({feed: [], cursor: 'b'})
       .mockResolvedValueOnce({feed: [], cursor: 'a'})
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {call} as unknown as Client,
       feedParams: {},
       feedTuners: [],
@@ -134,7 +139,7 @@ describe('MergeFeedAPI', () => {
 
   it('drains a terminal custom-feed queue without restarting the source', async () => {
     const call = jest.fn()
-    const api = new MergeFeedAPI({
+    const api = MergeFeedAPI({
       client: {call} as unknown as Client,
       feedParams: {
         mergeFeedEnabled: true,

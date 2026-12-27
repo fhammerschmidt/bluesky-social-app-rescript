@@ -84,3 +84,14 @@ let aggregateUserInterests = preferences => {
   | _ => interests
   }
 }
+
+type topicPolicy = NoTopics | Topics(option<string>)
+
+let requestHeaders = (feed, languages, topics) => {
+  let headers = createBskyFeedHeaders(feed)
+  let headers = switch topics {
+  | NoTopics => headers
+  | Topics(interests) => ObjectSpread.copyUpdate(headers, () => createBskyTopicsHeader(interests))
+  }
+  ObjectSpread.copyUpdate(headers, () => dict{"Accept-Language": languages})
+}

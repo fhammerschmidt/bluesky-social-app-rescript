@@ -3,7 +3,7 @@ import {renderHook} from '@testing-library/react-native'
 import {FeedTuner} from '#/lib/api/feed-manip'
 import {useFeedTuners} from './FeedTuners'
 
-jest.mock('#/lib/api/feed/home', () => ({
+jest.mock('#/lib/api/feed/HomeFeedApi', () => ({
   FALLBACK_MARKER_POST: {post: {uri: 'at://did:plc:test/app.bsky.feed.post/1'}},
 }))
 

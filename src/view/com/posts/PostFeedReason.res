@@ -5,7 +5,6 @@ type reason
 type repostReason
 type pinReason
 type props = {reason: reason, moderation?: Profile.decision, onOpenReposter?: unit => unit}
-@module("#/lib/api/feed/types") external isReasonFeedSource: reason => bool = "isReasonFeedSource"
 @get external sourceHref: reason => string = "href"
 @get external sourceUri: reason => string = "uri"
 
@@ -81,7 +80,7 @@ let \"PostFeedReason" = React.component((props: props) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let {currentAccount} = useSession()
-  if isReasonFeedSource(reason) {
+  if FeedApiTypes.isReasonFeedSource(reason) {
     <FeedLink label={translate(Lingui.msgTag`Go to feed`)} to={sourceHref(reason)}>
       <RescriptUi.Text
         style={Style.Array([

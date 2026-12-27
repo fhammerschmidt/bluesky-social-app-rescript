@@ -13,7 +13,7 @@ import {
 } from '@tanstack/react-query-persist-client'
 
 import {isQueryPersisted} from '#/state/queries/util'
-import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/home'
+import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/V2HomeFeedApi'
 import {type app} from '#/lexicons'
 import {
   type FollowingSnapshot,

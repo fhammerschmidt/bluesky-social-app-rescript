@@ -1,7 +1,7 @@
 import {type Client} from '@atproto/lex'
 
 import {app} from '#/lexicons'
-import {FALLBACK_MARKER_POST, HomeFeedAPI} from './home'
+import {FALLBACK_MARKER_POST, HomeFeedAPI} from './V2HomeFeedApi'
 
 jest.mock('#/state/preferences/LanguagePreferences', () => ({
   getAppLanguageAsContentLanguage: () => '',
@@ -40,7 +40,7 @@ function createHomeApi({
       throw new Error('Unexpected request')
     },
   )
-  const api = new HomeFeedAPI({
+  const api = HomeFeedAPI({
     client: {did: 'did:plc:viewer', call} as unknown as Client,
   })
   const requested = () =>

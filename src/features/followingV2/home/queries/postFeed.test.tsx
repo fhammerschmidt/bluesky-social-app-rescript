@@ -23,7 +23,7 @@ import {
   RQKEY_ROOT,
 } from '#/state/queries/post-feed'
 import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
-import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/home'
+import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/V2HomeFeedApi'
 import {
   LIST_REST_QUIET_MS,
   useListRest,

@@ -1,29 +1,11 @@
 module Types = FeedApiTypes
 module Client = RescriptAtproto.Client
 
-type feedParams = {feed: string, limit?: float, cursor?: string}
+type feedParams = Types.customParams
 type params = {client: Client.t, feedParams: feedParams, userInterests?: string}
 type request = {params: feedParams, languages: string, signal: option<Abort.signal>}
 
-@module("#/lexicons") @scope(("app", "bsky", "feed"))
-external getFeed: Client.method<feedParams, Nullable.t<Types.page>> = "getFeed"
-
-@module("#/lexicons") @scope(("app", "bsky", "feed"))
-external getFeedPeek: Client.method<feedParams, Types.page> = "getFeed"
-
 @module("#/lib/constants") external publicAppview: string = "PUBLIC_APPVIEW"
-
-type topicPolicy = NoTopics | Topics(option<string>)
-
-let headers = (feed, languages, topics) => {
-  let headers = FeedRequestHeaders.createBskyFeedHeaders(feed)
-  let headers = switch topics {
-  | NoTopics => headers
-  | Topics(interests) =>
-    ObjectSpread.copyUpdate(headers, () => FeedRequestHeaders.createBskyTopicsHeader(interests))
-  }
-  ObjectSpread.copyUpdate(headers, () => dict{"Accept-Language": languages})
-}
 
 // Each Following architecture retains its own lazy direct-appview instance and
 // its original device-session header policy. The direct host varies on language.
@@ -48,11 +30,15 @@ let createLoggedOutFetch = includeDeviceSessionHeaders => {
     request => {
       let client = getClient()
       client->Client.callWithSignalAndHeaders(
-        getFeed,
+        Types.customFeed,
         request.params,
         {
           signal: request.signal,
-          headers: headers(request.params.feed, request.languages, NoTopics),
+          headers: FeedRequestHeaders.requestHeaders(
+            request.params.feed,
+            request.languages,
+            FeedRequestHeaders.NoTopics,
+          ),
         },
       )
     },
@@ -78,9 +64,15 @@ let createApi = loggedOutFetch =>
     peekLatest: async () => {
       let languages = LanguagePreferences.getContentLanguages()->Array.join(",")
       let {feed}: Types.page = await client->Client.callWithHeaders(
-        getFeedPeek,
+        Types.customFeedPage,
         Types.withLimit(feedParams, 1.0),
-        {headers: headers(feedParams.feed, languages, NoTopics)},
+        {
+          headers: FeedRequestHeaders.requestHeaders(
+            feedParams.feed,
+            languages,
+            FeedRequestHeaders.NoTopics,
+          ),
+        },
       )
       feed->Array.get(0)
     },
@@ -90,11 +82,15 @@ let createApi = loggedOutFetch =>
       let params = Types.withPage(feedParams, cursor, limit)
       let data = if JsValue.isTruthy(Client.did(client)) {
         let result = await client->Client.callWithSignalAndHeaders(
-          getFeed,
+          Types.customFeed,
           params,
           {
             signal,
-            headers: headers(feedParams.feed, languages, owned ? Topics(userInterests) : NoTopics),
+            headers: FeedRequestHeaders.requestHeaders(
+              feedParams.feed,
+              languages,
+              owned ? FeedRequestHeaders.Topics(userInterests) : FeedRequestHeaders.NoTopics,
+            ),
           },
         )
         result->Nullable.toOption
