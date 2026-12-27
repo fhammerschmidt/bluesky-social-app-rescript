@@ -12,8 +12,6 @@ external queryKey: (string, LegacyPostFeedTypes.params) => ReactQuery.queryKey =
 external makeCustomFeedLink: (string, string, option<string>, [#discover]) => string =
   "makeCustomFeedLink"
 
-@module("#/alf") @scope("atoms") external overflowVisible: Style.t = "overflow_visible"
-
 module ActionButton = {
   type props = {
     label: string,
@@ -237,7 +235,7 @@ let make = () => {
           showsHorizontalScrollIndicator=false
           decelerationRate=#fast
           snapToInterval={cardWidth + RescriptUi.gap(RescriptUi.gapMd)}
-          style={Style.Array([overflowVisible])}
+          style={Style.Array([RescriptUi.overflowVisible])}
         >
           <NativeView
             style={Style.Array([

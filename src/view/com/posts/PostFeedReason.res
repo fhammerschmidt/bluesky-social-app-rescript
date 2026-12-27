@@ -1,7 +1,7 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
 module Lex = LexiconBindings
-type reason
+type reason = FeedApiTypes.reason
 type repostReason
 type pinReason
 type props = {reason: reason, moderation?: Profile.decision, onOpenReposter?: unit => unit}
