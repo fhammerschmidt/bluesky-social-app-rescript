@@ -32,7 +32,12 @@ let \"ConvoErrorCode" = {
   "InitFailed": InitFailed,
 }
 
-type error = {code: errorCode, @as("exception") exception_?: JsPromise.reason, retry: unit => unit}
+// The setup failure stores the actual raw rejection, including undefined.
+type error = {
+  @as("exception") exception_: JsPromise.reason,
+  code: errorCode,
+  retry: unit => unit,
+}
 
 @tag("event")
 type action =

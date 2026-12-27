@@ -5,8 +5,8 @@ module Log = ConvoHistoryPolicy
 module Xrpc = RescriptAtproto.XrpcError
 
 @get external convoStatus: DmLexicon.convo => string = "status"
-@send external processPending: Store.service => promise<unit> = "processPendingMessages"
-@send external dispatch: (Store.service, State.action) => unit = "dispatch"
+let processPending = (service: Store.service) => service.processPendingMessages()
+let dispatch = (service: Store.service, action) => service.dispatch(action)
 
 type sendParams = {convoId: string, message: State.messageInput}
 type batchParams = {items: array<sendParams>}

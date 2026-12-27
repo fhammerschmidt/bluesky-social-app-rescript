@@ -441,9 +441,9 @@ module ProfileGridView = {
     let fireSeen = React.useCallback6(() => {
       if !isLoading && !JsValue.isTruthy(error) && Array.length(profiles) > 0 && !tracked.current {
         tracked.current = true
-        profiles
-        ->Array.slice(~start=0, ~end=maxLength)
-        ->Array.forEachWithIndex((profile, position) => {
+        let profilesToShow = profiles->Array.slice(~start=0, ~end=maxLength)
+        for position in 0 to profilesToShow->Array.length - 1 {
+          let profile = profilesToShow->Array.getUnsafe(position)
           let did = Profile.did(profile.actor)
           if !(seenProfiles.current->Set.has(did)) {
             seenProfiles.current->Set.add(did)
@@ -459,7 +459,7 @@ module ProfileGridView = {
               },
             )
           }
-        })
+        }
       }
     }, (isLoading, error, profiles, maxLength, analytics, logContext))
     React.useEffect3(() => {
