@@ -26,7 +26,7 @@ for (const path of [
   '#/state/queries/profile-followers',
   '#/state/queries/profile-follows',
   '#/state/queries/search-posts-v2',
-  '#/state/queries/suggested-follows',
+  '#/state/queries/suggestedFollowsQueries',
   '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery',
   '#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery',
   '#/state/queries/trending/useGetSuggestedUsersForExploreQuery',

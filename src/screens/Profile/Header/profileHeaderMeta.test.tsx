@@ -102,7 +102,7 @@ jest.mock('#/components/Link', () => ({
     )
   },
 }))
-jest.mock('#/state/queries/suggested-follows', () => ({
+jest.mock('#/state/queries/suggestedFollowsQueries', () => ({
   useSuggestedFollowsByActorWithDismiss: (p: {did: string}) => mockQuery(p),
 }))
 jest.mock('#/components/FeedInterstitials', () => ({

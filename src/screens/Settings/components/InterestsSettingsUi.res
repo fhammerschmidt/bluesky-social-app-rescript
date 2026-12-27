@@ -16,17 +16,6 @@ external starterPacksKey: unit => queryKey = "createSuggestedStarterPacksQueryKe
 @module("#/state/queries/trending/useGetSuggestedFeedsQuery")
 external feedsKey: unit => queryKey = "createGetSuggestedFeedsQueryKey"
 
-type empty = {}
-
-@module("#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery")
-external discoverKey: empty => queryKey = "createGetSuggestedUsersForDiscoverQueryKey"
-
-@module("#/state/queries/trending/useGetSuggestedUsersForExploreQuery")
-external exploreKey: empty => queryKey = "createGetSuggestedUsersForExploreQueryKey"
-
-@module("#/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery")
-external seeMoreKey: empty => queryKey = "createGetSuggestedUsersForSeeMoreQueryKey"
-
 @module("#/alf") external useGutters: array<[#base]> => Style.t = "useGutters"
 type itemContext = {hovered: bool, focused: bool, pressed: bool, selected: bool}
 @module("#/components/forms/Toggle") external useItemContext: unit => itemContext = "useItemContext"
@@ -56,6 +45,8 @@ module Loader = {
   type props = {size?: [#xl]}
   @module("#/components/Loader") external make: React.component<props> = "Loader"
 }
+
+type empty = {}
 
 module Divider = {
   @module("#/components/Divider") external make: React.component<empty> = "Divider"

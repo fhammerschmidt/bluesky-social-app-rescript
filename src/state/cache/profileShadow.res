@@ -347,36 +347,6 @@ external profileFollowersProfiles: (
 external profileFollowsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/trending/useGetSuggestedOnboardingUsersQuery")
-external suggestedOnboardingUsersProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery")
-external suggestedUsersForDiscoverProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/trending/useGetSuggestedUsersForExploreQuery")
-external suggestedUsersForExploreProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery")
-external suggestedUsersForSeeMoreProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/suggested-follows")
-external suggestedFollowsProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
 @module("#/state/queries/actorSearchQueries")
 external actorSearchProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
@@ -453,11 +423,36 @@ let updateProfileShadow = (queryClient, did, value) => {
   updateProfiles(profileProfiles(queryClient, did))
   updateProfiles(profileFollowersProfiles(queryClient, did))
   updateProfiles(profileFollowsProfiles(queryClient, did))
-  updateProfiles(suggestedOnboardingUsersProfiles(queryClient, did))
-  updateProfiles(suggestedUsersForDiscoverProfiles(queryClient, did))
-  updateProfiles(suggestedUsersForExploreProfiles(queryClient, did))
-  updateProfiles(suggestedUsersForSeeMoreProfiles(queryClient, did))
-  updateProfiles(suggestedFollowsProfiles(queryClient, did))
+  updateProfiles(
+    UseGetSuggestedOnboardingUsersQuery.findAllProfilesInQueryData(
+      queryClient,
+      did,
+    )->IterableIterator.asIterable,
+  )
+  updateProfiles(
+    UseGetSuggestedUsersForDiscoverQuery.findAllProfilesInQueryData(
+      queryClient,
+      did,
+    )->IterableIterator.asIterable,
+  )
+  updateProfiles(
+    UseGetSuggestedUsersForExploreQuery.findAllProfilesInQueryData(
+      queryClient,
+      did,
+    )->IterableIterator.asIterable,
+  )
+  updateProfiles(
+    UseGetSuggestedUsersForSeeMoreQuery.findAllProfilesInQueryData(
+      queryClient,
+      did,
+    )->IterableIterator.asIterable,
+  )
+  updateProfiles(
+    SuggestedFollowsQueries.findAllProfilesInQueryData(
+      queryClient,
+      did,
+    )->IterableIterator.asIterable,
+  )
   updateProfiles(actorSearchProfiles(queryClient, did))
   updateProfiles(listConvosProfiles(queryClient, did))
   updateProfiles(listConvoRequestsProfiles(queryClient, did))

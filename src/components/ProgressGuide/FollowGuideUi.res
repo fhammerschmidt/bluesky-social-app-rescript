@@ -7,19 +7,6 @@ type preferencesQuery = {data: Nullable.t<preferences>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => preferencesQuery = "usePreferencesQuery"
 
-type suggestionResult = {actors: array<ProfileModeration.view>, recId: option<string>}
-type suggestionsOptions = {category: option<string>, limit: float}
-
-type suggestionsQuery = {
-  data: Nullable.t<suggestionResult>,
-  isFetching: bool,
-  error: Nullable.t<unknown>,
-}
-
-@module("#/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery")
-external useSuggestions: suggestionsOptions => suggestionsQuery =
-  "useGetSuggestedUsersForSeeMoreQuery"
-
 type listMethods = AddMembersFlowUi.listMethods
 type viewToken = {item: FollowGuideItems.item}
 type viewableItems = {viewableItems: array<viewToken>}

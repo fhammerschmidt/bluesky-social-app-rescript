@@ -52,10 +52,12 @@ module DialogInner = {
       data: suggestions,
       isFetching: isFetchingSuggestions,
       error: suggestionsError,
-    } = FollowGuideUi.useSuggestions({
-      category: isForYou ? None : Some(selectedInterest),
-      limit: 50.,
-    })
+    } = UseGetSuggestedUsersForSeeMoreQuery.useGetSuggestedUsersForSeeMoreQuery(
+      Some({
+        category: ?(isForYou ? None : Some(Null.Value(selectedInterest))),
+        limit: 50.,
+      }),
+    )
     let {
       data: searchResults,
       isFetching: isFetchingSearchResults,

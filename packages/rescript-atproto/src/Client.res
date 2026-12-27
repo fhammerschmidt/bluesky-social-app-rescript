@@ -49,3 +49,13 @@ external callWithSignal: (
   'params,
   signalOptions<'signal>,
 ) => promise<'response> = "call"
+
+type headersOptions = {headers: dict<string>}
+
+@send
+external callWithHeaders: (
+  t,
+  method<'params, 'response>,
+  'params,
+  headersOptions,
+) => promise<'response> = "call"

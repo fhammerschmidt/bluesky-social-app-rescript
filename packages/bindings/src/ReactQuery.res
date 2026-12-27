@@ -943,3 +943,19 @@ external useEnabledNullableStaleQuery: enabledStaleQueryOptions<
 @send
 external ensureStaleQueryData: (client, staleQueryOptions<'key, 'result>) => promise<'result> =
   "ensureQueryData"
+
+// The explicit undefined enabled flag is observable when TanStack defaults are merged.
+type optionalEnabledStaleQueryOptions<'key, 'result> = {
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+  enabled: option<bool>,
+}
+
+@module("@tanstack/react-query")
+external useOptionalEnabledStaleQuery: optionalEnabledStaleQueryOptions<
+  'key,
+  'result,
+> => fullQueryResult<'result> = "useQuery"
+
+@get external fullDefaultError: fullQueryResult<'result> => Null.t<JsError.t> = "error"

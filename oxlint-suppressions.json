@@ -596,11 +596,6 @@
       "count": 3
     }
   },
-  "src/state/queries/suggested-follows.ts": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "src/state/queries/util.ts": {
     "typescript/no-explicit-any": {
       "count": 1
