@@ -33,18 +33,10 @@ external updateGroupMembers: (agent, array<ProfileModeration.view>, float) => un
 @module("#/lib/appState") external useAppState: unit => string = "useAppState"
 @get external muted: DmLexicon.convo => bool = "muted"
 
-type groupDetails = {
-  name: string,
-  joinLink?: GroupChatQueryTypes.link,
-  lockStatus: string,
-  lockStatusModerationOverride: bool,
-  memberCount: float,
-}
-
 @module("#/lexicons") @scope(("chat", "bsky", "convo", "defs"))
-external groupSchema: LexiconBindings.schema<groupDetails> = "groupConvo"
+external groupSchema: LexiconBindings.schema<State.groupDetails> = "groupConvo"
 
-@get external groupDetails: Util.convoWithDetails => groupDetails = "details"
+@get external groupDetails: Util.convoWithDetails => State.groupDetails = "details"
 
 let membersChanged = (a: array<ProfileModeration.view>, b: array<ProfileModeration.view>) => {
   if a->Array.length !== b->Array.length {

@@ -28,5 +28,4 @@ type beginParams = {...beginInput, countryCode: string, regionCode: option<strin
 type appealSubject = {@as("$type") tag: [#"com.atproto.admin.defs#repoRef"], did: string}
 type appealParams = {subject: appealSubject, reason: string}
 
-@module("@atproto/lex") @instanceOf("XrpcResponseError")
-type xrpcResponseError
+type xrpcResponseError = XrpcError.responseError
