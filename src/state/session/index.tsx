@@ -22,7 +22,6 @@ import {com} from '#/lexicons'
 import {emitSessionDropped} from '../events'
 import {getPublicAppviewClient} from './clients'
 import {createSessionBundleAndCreateAccount} from './create-account'
-import {reportSessionFailure} from './diagnostics'
 import {
   type AtpSessionEvent,
   createSessionBundleAndLogin,
@@ -33,6 +32,7 @@ import {
   type SessionBundle,
   sessionDataToSessionAccount,
 } from './session-core'
+import {reportSessionFailure} from './SessionDiagnostics'
 import {pickExpiryRescueCandidate} from './SessionExpiryRescue'
 import {
   type Action,

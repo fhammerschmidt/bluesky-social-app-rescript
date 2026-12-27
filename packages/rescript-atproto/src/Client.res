@@ -62,3 +62,7 @@ external callWithHeaders: (
 
 @module("@atproto/lex") @scope("Client")
 external appLabelers: array<string> = "appLabelers"
+
+type labelerOptions = {appLabelers: array<string>}
+@module("@atproto/lex") @scope("Client") external configure: labelerOptions => unit = "configure"
+@send external setLabelers: (t, array<string>) => unit = "setLabelers"

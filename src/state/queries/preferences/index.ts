@@ -40,7 +40,10 @@ import {
 } from '#/state/queries/preferences/types'
 import {createQueryKey} from '#/state/queries/util'
 import {useAppviewClient, useChatClient, usePdsClient} from '#/state/session'
-import {applyLabelersToClient, saveLabelers} from '#/state/session/moderation'
+import {
+  applyLabelersToClient,
+  saveLabelers,
+} from '#/state/session/SessionModeration'
 import {useAgeAssurance} from '#/ageAssurance'
 import {makeAgeRestrictedModerationPrefs} from '#/ageAssurance/ageAssuranceUtil'
 import {useAnalytics} from '#/analytics'

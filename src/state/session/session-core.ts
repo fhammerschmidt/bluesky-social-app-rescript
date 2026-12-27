@@ -20,26 +20,29 @@ import {
   getUnauthenticatedThrowingClient,
   routeSessionToPds,
 } from './clients'
-import {createSessionDiagnostics, reportSessionFailure} from './diagnostics'
-import {
-  configureModerationForAccount,
-  configureModerationForGuest,
-} from './moderation'
-import {networkAwareFetch} from './network'
 import {
   isSessionExpired,
   sessionAccountToSessionData,
   sessionDataToSessionAccount,
 } from './SessionData'
+import {
+  createSessionDiagnostics,
+  reportSessionFailure,
+} from './SessionDiagnostics'
 import {addSessionErrorLog} from './SessionLogging'
+import {
+  configureModerationForAccount,
+  configureModerationForGuest,
+} from './SessionModeration'
+import {networkAwareFetch} from './SessionNetwork'
 import {type AtpSessionEvent, type SessionAccount} from './types'
 
-export {networkAwareFetch} from './network'
 export {
   isSignupQueued,
   sessionAccountToSessionData,
   sessionDataToSessionAccount,
 } from './SessionData'
+export {networkAwareFetch} from './SessionNetwork'
 export type {AtpSessionEvent} from './types'
 
 /**

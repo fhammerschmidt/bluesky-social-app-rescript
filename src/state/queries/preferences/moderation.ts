@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 import {Client} from '@atproto/lex'
 import {interpretLabelValueDefinitions} from '@bsky/sdk/moderation'
 
-import {isNonConfigurableModerationAuthority} from '#/state/session/additional-moderation-authorities'
+import {isNonConfigurableModerationAuthority} from '#/state/session/ModerationAuthorities'
 import {useLabelersDetailedInfoQuery} from '../labeler'
 import {usePreferencesQuery} from './index'
 

@@ -29,3 +29,5 @@ external applyOne: ('arg => 'result, 'receiver, array<'arg>) => 'result = "apply
 
 // Invoke the native receiver's method, not String coercion.
 @send external methodToStringNullable: unknown => Nullable.t<string> = "toString"
+
+@val @scope("console") external consoleWarn: string => unit = "warn"

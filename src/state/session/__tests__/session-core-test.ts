@@ -67,7 +67,7 @@ jest.mock('#/analytics', () => ({
  */
 const mockConfigureModerationForAccount =
   jest.fn<(bundle: unknown, account: unknown) => void>()
-jest.mock('../moderation', () => ({
+jest.mock('../SessionModeration', () => ({
   configureModerationForAccount: (bundle: unknown, account: unknown) =>
     mockConfigureModerationForAccount(bundle, account),
   configureModerationForGuest: () => {},
