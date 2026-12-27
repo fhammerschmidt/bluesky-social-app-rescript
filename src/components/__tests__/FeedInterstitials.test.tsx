@@ -57,12 +57,14 @@ jest.mock('#/state/session', () => ({useSession: () => ({})}))
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => ({open: mockOpenFollowDialog}),
 }))
-jest.mock('#/components/ProgressGuide/FollowDialog', () => ({
-  FollowDialogWithoutGuide: () => null,
-}))
-jest.mock('#/components/ProgressGuide/ProgressGuideList', () => ({
-  ProgressGuideList: () => null,
-}))
+jest.mock('#/components/ProgressGuide/FollowDialog', () => {
+  const dialog = () => null
+  return {FollowDialogWithoutGuide: dialog, WithoutGuide$make: dialog}
+})
+jest.mock('#/components/ProgressGuide/ProgressGuideList', () => {
+  const guide = () => null
+  return {ProgressGuideList: guide, make: guide}
+})
 jest.mock('#/components/FeedCard', () => ({}))
 jest.mock('#/components/Link', () => ({InlineLinkText: () => null}))
 jest.mock('#/components/icons/SvgIconArrow', () => ({
@@ -114,7 +116,7 @@ jest.mock('#/components/Button', () => {
 jest.mock('#/components/ProfileCardMain', () => {
   const {Pressable, Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const card = {
     Link: ({
       profile,
       children,
@@ -142,6 +144,19 @@ jest.mock('#/components/ProfileCardMain', () => {
     NamePlaceholder: () => null,
     DescriptionPlaceholder: () => null,
     FollowButtonPlaceholder: () => null,
+  }
+  return {
+    ...card,
+    OuterView$make: card.Outer,
+    AvatarPlaceholderView$make: card.AvatarPlaceholder,
+    NamePlaceholderView$make: card.NamePlaceholder,
+    DescriptionPlaceholderView$make: card.DescriptionPlaceholder,
+    FollowButtonPlaceholderView$make: card.FollowButtonPlaceholder,
+    LinkView$make: card.Link,
+    AvatarView$make: card.Avatar,
+    NameView$make: card.Name,
+    DescriptionView$make: card.Description,
+    FollowButtonView$make: card.FollowButton,
   }
 })
 

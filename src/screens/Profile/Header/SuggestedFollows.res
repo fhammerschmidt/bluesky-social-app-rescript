@@ -1,4 +1,4 @@
-type suggestion = {actor: ProfileModeration.view, recId?: string}
+type suggestion = FeedInterstitials.suggestion
 
 type query = {
   profiles: array<suggestion>,
@@ -13,18 +13,7 @@ type queryOptions = {did: string}
 external useSuggestedFollows: queryOptions => query = "useSuggestedFollowsByActorWithDismiss"
 
 module ProfileGrid = {
-  type props = {
-    isSuggestionsLoading: bool,
-    profiles: array<suggestion>,
-    totalProfileCount: int,
-    error: Null.t<JsError.t>,
-    viewContext: [#profileHeader],
-    onDismiss: string => unit,
-    isVisible: bool,
-    onRequestHide: unit => unit,
-  }
-
-  @module("#/components/FeedInterstitials") external make: React.component<props> = "ProfileGrid"
+  let make = FeedInterstitials.\"ProfileGrid"
 }
 
 type props = {isExpanded: bool, actorDid: string, onRequestHide: unit => unit}
