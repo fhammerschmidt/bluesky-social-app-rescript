@@ -1,4 +1,4 @@
-type feedback
+type feedback = FeedFeedback.state
 type rowKind = [#sliceItem | #videoGridRow]
 
 type context = {

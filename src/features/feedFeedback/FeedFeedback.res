@@ -279,9 +279,7 @@ let useFeedFeedbackCore = (props: coreProps): core => {
 @get external feedViewRaw: FeedSourceInfo.t => Nullable.t<RescriptAtproto.FeedView.t> = "view"
 @get external feedUriRaw: FeedSourceInfo.t => Nullable.t<string> = "uri"
 
-@module("#/view/com/posts/PostFeed")
-external getItemsForFeedback: PostFeedRows.feedRow => array<PostFeedRows.feedback> =
-  "getItemsForFeedback"
+let getItemsForFeedback = PostFeedRows.getItemsForFeedback
 
 @get external feedbackItem: PostFeedRows.feedback => PostFeedRows.item = "item"
 @get external feedbackContextRaw: PostFeedRows.feedback => Nullable.t<string> = "feedContext"

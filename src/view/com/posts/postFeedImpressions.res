@@ -2,7 +2,7 @@
 // their existing post impression bookkeeping and retain the original Set refs.
 module PostView = RescriptAtproto.PostView
 
-type feedback
+type feedback = FeedFeedback.state
 @get external feedDescriptor: feedback => Nullable.t<string> = "feedDescriptor"
 
 type rowKind = [#sliceItem | #videoGridRow]

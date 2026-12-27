@@ -36,7 +36,9 @@ jest.mock('#/state/session', () => ({
   useThirdPartyProxyClient: () => mockClient,
   useIsCurrentSessionClient: () => mockIsCurrentSessionClient,
 }))
-jest.mock('#/view/com/posts/PostFeed', () => ({getItemsForFeedback: () => []}))
+jest.mock('#/view/com/posts/postFeedRows', () => ({
+  getItemsForFeedback: () => [],
+}))
 jest.mock('#/state/queries/feedQueries', () => ({
   isFeedSourceFeedInfo: (feed: {type: string}) => feed.type === 'feed',
 }))

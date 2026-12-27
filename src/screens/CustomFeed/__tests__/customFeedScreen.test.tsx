@@ -205,7 +205,7 @@ jest.mock('#/components/PostFeedSkeleton', () => {
     PostFeedSkeleton: () => R.createElement(View, {testID: 'feed-skeleton'}),
   }
 })
-jest.mock('#/view/com/posts/PostFeed', () => ({
+jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
   PostFeed: (p: Record<string, unknown>) => {
     mockPostProps = p
     return (p.renderEmptyState as () => React.ReactNode)()

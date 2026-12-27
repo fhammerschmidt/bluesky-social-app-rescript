@@ -9,7 +9,7 @@ import {
 } from '#/lib/constants'
 import {type FeedSourceFeedInfo} from '#/state/queries/feedQueries'
 import {type FeedPostSliceItem} from '#/state/queries/LegacyPostFeedQuery'
-import {getItemsForFeedback} from '#/view/com/posts/PostFeed'
+import {getItemsForFeedback} from '#/view/com/posts/postFeedRows'
 import {
   FeedFeedbackProvider,
   type FeedFeedbackViewContext,
@@ -49,7 +49,9 @@ jest.mock('#/state/session', () => ({
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 // Only used by onItemSeen, and importing it pulls in the whole feed list.
-jest.mock('#/view/com/posts/PostFeed', () => ({getItemsForFeedback: jest.fn()}))
+jest.mock('#/view/com/posts/postFeedRows', () => ({
+  getItemsForFeedback: jest.fn(),
+}))
 // The real module imports Reanimated, which needs its native half.
 jest.mock('#/state/queries/feedQueries', () => ({
   isFeedSourceFeedInfo: (feed: {type: string}) => feed.type === 'feed',

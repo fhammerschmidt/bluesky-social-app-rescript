@@ -5,7 +5,7 @@ import {
 } from '#/state/queries/LegacyPostFeedQuery'
 import {type FeedRow as FollowingV2Row} from '#/features/followingV2/home/PostFeed'
 import {type FeedPage as FollowingV2Page} from '#/features/followingV2/home/queries/postFeed'
-import {type FeedRow} from './PostFeed'
+import {type FeedRow} from './LegacyPostFeed'
 
 type Feedback = {
   item: FeedPostSliceItem

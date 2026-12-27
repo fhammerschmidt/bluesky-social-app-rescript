@@ -80,7 +80,8 @@ type postFeedProps = {
 }
 
 module PostFeed = {
-  @module("#/view/com/posts/PostFeed") external make: React.component<postFeedProps> = "PostFeed"
+  @module("#/view/com/posts/LegacyPostFeed")
+  external make: React.component<postFeedProps> = "PostFeed"
 }
 
 module LoadLatestBtn = {

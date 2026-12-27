@@ -1,5 +1,5 @@
 import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
-import {type PostFeedRef} from '#/view/com/posts/PostFeed'
+import {type PostFeedRef} from '#/view/com/posts/LegacyPostFeed'
 import {
   type EmptyState,
   type EmptyStateButtonProps,

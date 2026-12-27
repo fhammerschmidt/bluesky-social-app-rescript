@@ -210,7 +210,7 @@ jest.mock('#/lib/constants', () => ({
 jest.mock('#/lexicons', () => ({
   app: {bsky: {feed: {defs: {contentModeVideo: {value: 'mode-video'}}}}},
 }))
-jest.mock('#/view/com/posts/PostFeed', () => ({
+jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
   get PostFeed() {
     return mockLegacyPost
   },
