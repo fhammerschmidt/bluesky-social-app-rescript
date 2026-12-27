@@ -41,3 +41,5 @@ let shortLinkToHref: string => string
 let getHostnameFromUrl: Url.input => Null.t<string>
 let getServiceAuthAudFromUrl: Url.input => Null.t<string>
 let definitelyUrl: string => Null.t<string>
+
+let bskyService: string

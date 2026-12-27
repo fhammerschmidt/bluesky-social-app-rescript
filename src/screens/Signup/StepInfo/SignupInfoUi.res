@@ -8,13 +8,6 @@ external logDateError: (string, {"hasDate": bool}) => unit = "error"
 
 @module("#/alf") external native: 'a => option<'a> = "native"
 
-module HostingProvider = {
-  type props = {minimal: bool, serviceUrl: string, onSelectServiceUrl: string => unit}
-
-  @module("#/components/forms/HostingProvider")
-  external make: React.component<props> = "HostingProvider"
-}
-
 module TextInput = {
   type props = {
     testID?: string,

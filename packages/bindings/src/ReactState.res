@@ -278,3 +278,11 @@ external useImperativeHandleRef3: (
   unit => 'value,
   ('a, 'b, 'c),
 ) => unit = "useImperativeHandle"
+
+module HorizontalPosition = {
+  type position = {x: float, width: float}
+  @unboxed type update = Set(position) | Modify(Null.t<position> => Null.t<position>)
+
+  @module("react")
+  external useState: Null.t<position> => (Null.t<position>, update => unit) = "useState"
+}

@@ -602,3 +602,25 @@ module AccessibilityHidden = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module LabeledRole = {
+  type props = {
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
+    style?: NativeStyle.t,
+    role: [#tablist | #radiogroup | #tabpanel],
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module PositionedLayout = {
+  type props = {
+    style: NativeStyle.t,
+    onLayout: NativeEvents.layoutEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

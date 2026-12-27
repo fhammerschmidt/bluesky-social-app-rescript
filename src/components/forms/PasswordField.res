@@ -92,9 +92,9 @@ let \"PasswordField" = React.component(props => {
       right: 0.0,
     }),
   )
-  let rest = TextFieldOpenProps.omit(props, excluded)
+  let rest = FormControlProps.omit(props, excluded)
   let (revealPassword, setRevealPassword) = React.useState(() => false)
-  let forwarded = TextFieldOpenProps.merge(
+  let forwarded = FormControlProps.merge(
     dict{},
     rest,
     dict{

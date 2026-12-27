@@ -307,7 +307,7 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
       {state.error !== ""
         ? <SignupInfoUi.Admonition kind=#error>{React.string(state.error)}</SignupInfoUi.Admonition>
         : React.null}
-      <SignupInfoUi.HostingProvider
+      <HostingProvider
         minimal=true
         serviceUrl=state.serviceUrl
         onSelectServiceUrl={value => dispatch(SetServiceUrl({value: value}))}
