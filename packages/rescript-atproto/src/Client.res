@@ -66,3 +66,55 @@ external appLabelers: array<string> = "appLabelers"
 type labelerOptions = {appLabelers: array<string>}
 @module("@atproto/lex") @scope("Client") external configure: labelerOptions => unit = "configure"
 @send external setLabelers: (t, array<string>) => unit = "setLabelers"
+
+module Factory = {
+  // The SDK accepts an Agent, service config, host URL/string, or fetch handler.
+  // Typed constructors preserve their native representation without a wrapper.
+  type agentInput<'init, 'response>
+  type agent<'init, 'response>
+  type fetchHandler<'init, 'response> = (string, 'init) => promise<'response>
+
+  type agentRecord<'init, 'response> = {
+    did: option<string>,
+    fetchHandler: fetchHandler<'init, 'response>,
+  }
+
+  type agentConfig<'service, 'headers, 'input, 'init, 'response> = {
+    service: 'service,
+    did?: string,
+    headers?: 'headers,
+    fetch?: ('input, option<'init>) => promise<'response>,
+  }
+
+  external fromAgentRecord: agentRecord<'init, 'response> => agentInput<'init, 'response> =
+    "%identity"
+
+  external fromAgentConfig: agentConfig<'service, 'headers, 'input, 'init, 'response> => agentInput<
+    'init,
+    'response,
+  > = "%identity"
+
+  external fromBuiltAgent: agent<'init, 'response> => agentInput<'init, 'response> = "%identity"
+
+  @module("@atproto/lex")
+  external buildAgent: agentInput<'init, 'response> => agent<'init, 'response> = "buildAgent"
+
+  @get external agentDid: agent<'init, 'response> => option<string> = "did"
+
+  @send
+  external fetchHandler: (agent<'init, 'response>, string, 'init) => promise<'response> =
+    "fetchHandler"
+
+  type options<'headers> = {
+    headers?: 'headers,
+    service?: Null.t<string>,
+    labelers?: Null.t<Iterable.t<string>>,
+    appLabelers?: Null.t<Iterable.t<string>>,
+    validateRequest?: bool,
+    validateResponse?: bool,
+    strictResponseProcessing?: bool,
+  }
+
+  @module("@atproto/lex") @new
+  external make: (agentInput<'init, 'response>, options<'headers>) => t = "Client"
+}

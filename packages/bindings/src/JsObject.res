@@ -115,3 +115,9 @@ external defineTypedProperty: (dict<'a>, string, typedDataDescriptor<'a>) => dic
 
 @val @scope("Object") external entries: dict<'a> => array<(string, 'a)> = "entries"
 @val @scope("Object") external fromEntries: array<(string, 'a)> => dict<'a> = "fromEntries"
+
+// Native accessor descriptor, preserving enumerable/configurable property shape.
+type getterDescriptor<'a> = {get: unit => 'a, enumerable: bool, configurable: bool}
+
+@val @scope("Object")
+external defineGetter: ('target, string, getterDescriptor<'a>) => 'target = "defineProperty"

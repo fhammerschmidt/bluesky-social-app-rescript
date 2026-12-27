@@ -32,7 +32,7 @@ let make = (
           {
             start: () =>
               RescriptAtproto.Client.call(
-                Service.createServiceClient(serviceUrl),
+                LexClient.createServiceClient(serviceUrl),
                 Service.requestPasswordReset,
                 {email: email},
               ),

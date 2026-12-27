@@ -63,14 +63,14 @@ jest.mock('../create-account', () => ({
 
 import {Provider, useSession, useSessionApi} from '#/state/session'
 import {type SessionApiContext} from '#/state/session/types'
+import {type SessionBundle} from '../session-core'
 import {
   buildAppviewClient,
   buildChatClient,
   buildFirstPartyProxyClient,
   buildPdsClient,
   buildThirdPartyProxyClient,
-} from '../clients'
-import {type SessionBundle} from '../session-core'
+} from '../SessionClients'
 import {sessionAccountToSessionData} from '../SessionData'
 import {
   asFetch,

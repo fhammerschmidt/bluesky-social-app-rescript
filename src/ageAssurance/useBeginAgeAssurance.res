@@ -31,9 +31,12 @@ let useBeginAgeAssurance = () => {
       )
       // One-use service-auth client: keep the original static token, trusted
       // appview host, device-session headers and exact response validation.
-      let scopedClient = AgeAssuranceApiUi.createScopedClient(
-        {service: appview, headers: dict{"authorization": `Bearer ${token}`}},
-        {includeDeviceSessionHeaders: true, validateResponse: false},
+      let scopedClient = LexClient.createLexClient(
+        RescriptAtproto.Client.Factory.fromAgentConfig({
+          service: appview,
+          headers: Fetch.HeaderRecord(dict{"authorization": `Bearer ${token}`}),
+        }),
+        Some({includeDeviceSessionHeaders: true, validateResponse: false}),
       )
       AgeAssuranceApiUi.metricBegin(
         analytics,

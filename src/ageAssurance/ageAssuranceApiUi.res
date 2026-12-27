@@ -13,12 +13,6 @@ external serviceAuth: Client.method<Client.serviceAuthParams, Client.serviceAuth
 @module("#/lexicons") @scope(("app", "bsky", "ageassurance"))
 external begin: Client.method<Age.beginParams, Age.serverState> = "begin"
 
-type scopedAgent = {service: string, headers: dict<string>}
-type scopedOptions = {includeDeviceSessionHeaders: bool, validateResponse: bool}
-
-@module("#/lib/lexClient")
-external createScopedClient: (scopedAgent, scopedOptions) => Client.t = "createLexClient"
-
 @module("#/ageAssurance")
 external usePatchState: unit => Age.serverState => unit = "usePatchAgeAssuranceServerState"
 

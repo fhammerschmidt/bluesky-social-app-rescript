@@ -100,12 +100,7 @@ let invalidateJoinLinkPreviewsForConvo = (queryClient, convoId) =>
 let invalidateAllJoinLinkPreviews = queryClient =>
   ReactQuery.invalidateQueries(queryClient, {queryKey: [joinLinkPreviewQueryKeyRoot]})
 
-type service = {service: string}
-type clientOptions = {validateResponse: bool}
 @module("#/lib/constants") external chatService: string = "CHAT_SERVICE"
-
-@module("#/lib/lexClient")
-external createPublicClient: (service, clientOptions) => Client.t = "createLexClient"
 
 let publicChatClient = ref(None)
 
@@ -114,7 +109,10 @@ let getPublicChatClient = () =>
   switch publicChatClient.contents {
   | Some(client) => client
   | None =>
-    let client = createPublicClient({service: chatService}, {validateResponse: false})
+    let client = LexClient.createLexClient(
+      RescriptAtproto.Client.Factory.fromAgentConfig({service: chatService}),
+      Some({validateResponse: false}),
+    )
     publicChatClient := Some(client)
     client
   }

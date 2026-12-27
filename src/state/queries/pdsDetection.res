@@ -5,9 +5,6 @@ type resolved = {did: string, pdsUrl: Null.t<string>}
 type handleInput = {handle: string}
 type resolvedHandle = {did: string}
 
-@module("#/state/session/clients")
-external publicAppviewClient: unit => Client.t = "getPublicAppviewClient"
-
 @module("#/lexicons") @scope(("com", "atproto", "identity"))
 external resolveHandle: Client.method<handleInput, resolvedHandle> = "resolveHandle"
 
@@ -136,7 +133,7 @@ type resolutionContext = {norm: string, client: Client.t, mutable did: string}
 let resolvePdsForIdentifier = NativeControl.createPreparedAwaitRecoveryWithOptions(
   identifier => {
     let norm = normalizeIdentifier(identifier)
-    {norm, client: publicAppviewClient(), did: norm}
+    {norm, client: SessionClients.getPublicAppviewClient(), did: norm}
   },
   context =>
     context.norm->String.startsWith("did:")

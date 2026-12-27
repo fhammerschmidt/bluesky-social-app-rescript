@@ -2,7 +2,7 @@ import {createPreparedAwaitRecovery} from '../../../packages/bindings/src/Native
 import {resolvePdsForIdentifier} from './pdsDetection'
 
 const mockCall = jest.fn()
-jest.mock('#/state/session/clients', () => ({
+jest.mock('#/state/session/SessionClients', () => ({
   getPublicAppviewClient: () => ({call: mockCall}),
 }))
 jest.mock('#/logger', () => ({logger: {debug: jest.fn()}}))

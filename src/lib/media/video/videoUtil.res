@@ -1,8 +1,4 @@
 @module("#/lib/constants") external videoService: string = "VIDEO_SERVICE"
-type clientOptions = {service: string, headers?: dict<string>}
-
-@module("#/lib/lexClient")
-external createLexClient: clientOptions => RescriptAtproto.Client.t = "createLexClient"
 
 let createVideoEndpointUrl = (route, params) => {
   let url = Url.make(videoService)
@@ -19,9 +15,19 @@ let createVideoEndpointUrl = (route, params) => {
 
 // A non-refreshing single-use client scoped to the video service.
 let createVideoServiceClient = token =>
-  createLexClient({service: videoService, headers: dict{"authorization": `Bearer ${token}`}})
+  LexClient.createLexClient(
+    RescriptAtproto.Client.Factory.fromAgentConfig({
+      service: videoService,
+      headers: Fetch.HeaderRecord(dict{"authorization": `Bearer ${token}`}),
+    }),
+    None,
+  )
 
-let createTokenlessVideoServiceClient = () => createLexClient({service: videoService})
+let createTokenlessVideoServiceClient = () =>
+  LexClient.createLexClient(
+    RescriptAtproto.Client.Factory.fromAgentConfig({service: videoService}),
+    None,
+  )
 
 let mimeToExt = mimeType =>
   switch mimeType {

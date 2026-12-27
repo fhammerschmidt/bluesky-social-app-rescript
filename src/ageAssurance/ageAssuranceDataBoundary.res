@@ -6,9 +6,6 @@ type requiredData = {birthdate: option<string>, actorDeclaration?: ActorDeclarat
 type clientInput = {appviewClient: Client.t}
 type accountInput = {accountClient: Client.t}
 
-@module("#/state/session/clients")
-external publicAppviewClient: unit => Client.t = "getPublicAppviewClient"
-
 @module("#/lexicons") @scope(("app", "bsky", "ageassurance"))
 external configMethod: Client.method<unit, Age.config> = "getConfig"
 

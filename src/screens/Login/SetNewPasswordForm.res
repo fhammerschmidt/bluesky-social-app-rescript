@@ -33,7 +33,7 @@ let make = ({error, serviceUrl, setError, onPressBack, onPasswordSet}: props) =>
           {
             start: () =>
               RescriptAtproto.Client.call(
-                Service.createServiceClient(serviceUrl),
+                LexClient.createServiceClient(serviceUrl),
                 Service.resetPassword,
                 {token: formattedCode, password},
               ),
