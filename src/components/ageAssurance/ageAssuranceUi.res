@@ -135,7 +135,7 @@ module Warning = {
 module VerifyButton = {
   type props = {
     label: string,
-    size: [#small],
+    size: [#small | #large],
     color: [#primary | #secondary],
     disabled: bool,
     onPress: unit => unit,

@@ -114,7 +114,14 @@ external createStaticClick: (unit => unit) => staticClick = "createStaticClick"
 
 // Lingui supplies translated children to these app link slots.
 module StaticLinkSlot = {
-  type props = {label: string, to: string, onPress: gestureEvent => bool}
+  type props = {
+    label: string,
+    to: string,
+    onPress: gestureEvent => bool,
+    style?: Style.t,
+    children?: React.element,
+  }
+
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
 }
 
@@ -615,3 +622,6 @@ module LayoutText = {
 @get external paddingTop: Style.t => float = "paddingTop"
 
 @module("#/alf") @scope(("atoms", "px_md")) external pxMdPaddingLeft: float = "paddingLeft"
+
+@module("#/alf") @scope("atoms") external utilScreenOuter: Style.t = "util_screen_outer"
+@module("#/alf") @scope("atoms") external p2xl: Style.t = "p_2xl"
