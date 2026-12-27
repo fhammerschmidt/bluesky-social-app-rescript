@@ -1209,6 +1209,9 @@ module SelectedInfinite = {
   @get @return(nullable)
   external selectedInfiniteData: selectedInfiniteResult<'data> => option<'data> = "data"
 
+  @get external selectedIsLoading: selectedInfiniteResult<'data> => bool = "isLoading"
+  @get external selectedError: selectedInfiniteResult<'data> => Nullable.t<unknown> = "error"
+
   @get external selectedHasNextPage: selectedInfiniteResult<'data> => bool = "hasNextPage"
 
   @get

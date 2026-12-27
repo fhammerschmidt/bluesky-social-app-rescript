@@ -1,29 +1,7 @@
 module Post = RescriptAtproto.PostView
-module Api = FeedApiTypes
 
-type item = {
-  @as("_reactKey") reactKey: string,
-  uri: string,
-  post: Post.t,
-  record: FeedSlice.postRecord,
-  postNumbering: option<FeedSlice.numbering>,
-  moderation: ProfileModeration.decision,
-  parentAuthor: option<ProfileModeration.view>,
-  isParentBlocked: bool,
-  isParentNotFound: bool,
-}
-
-type t = {
-  @as("_reactKey") reactKey: string,
-  @as("_isFeedPostSlice") isFeedPostSlice: bool,
-  isIncompleteThread: bool,
-  isFallbackMarker: bool,
-  feedContext: option<string>,
-  reqId: option<string>,
-  reason: option<Api.reason>,
-  feedPostUri: string,
-  items: array<item>,
-}
+type item = FeedPostTypes.item
+type t = FeedPostTypes.slice
 
 type args = {
   feedTuners: array<FeedTuner.tunerFn>,
@@ -103,7 +81,7 @@ let toFeedPostSlice = (
       items: slice.items->Array.mapWithIndex((item, index) => {
         let uri = Post.uri(item.post)
         {
-          reactKey: `${slice.reactKey}-${Int.toString(index)}-${uri}`,
+          FeedPostTypes.reactKey: `${slice.reactKey}-${Int.toString(index)}-${uri}`,
           uri,
           post: item.post,
           record: item.record,

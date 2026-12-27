@@ -1,5 +1,5 @@
-type item
-type slice
+type item = FeedPostTypes.item
+type slice = FeedPostTypes.slice
 type page
 type feedRow
 
