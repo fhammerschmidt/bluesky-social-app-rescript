@@ -1,15 +1,14 @@
 module Root = {
-  type props = {isInvalid?: bool, children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "Root"
+  type props = TextField.rootProps
+  let make = TextField.\"Root"
 }
 
 module Icon = {
-  type props = {icon: TEMPLATE.icon}
-  @module("#/components/forms/TextField") external make: React.component<props> = "Icon"
+  type props = TextField.iconProps
+  let make = TextField.\"Icon"
 }
 
-@module("#/components/forms/TextField")
-external rawInput: React.component<dict<unknown>> = "Input"
+let rawInput = TextField.\"Input"
 
 module DialogInput = {
   type props = {
@@ -32,13 +31,13 @@ module DialogInput = {
 }
 
 module SuffixText = {
-  type props = {label: string, style?: NativeStyle.t, children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "SuffixText"
+  type props = TextField.suffixProps
+  let make = TextField.\"SuffixText"
 }
 
 module LabelText = {
-  type props = {children: React.element}
-  @module("#/components/forms/TextField") external make: React.component<props> = "LabelText"
+  type props = TextField.labelProps
+  let make = TextField.\"LabelText"
 }
 
 module ControlledInput = {
@@ -68,12 +67,4 @@ module PhoneNumberInput = {
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
 
-type sharedInputStyles = {
-  chromeHover: NativeStyle.t,
-  chromeFocus: NativeStyle.t,
-  chromeError: NativeStyle.t,
-  chromeErrorHover: NativeStyle.t,
-}
-
-@module("#/components/forms/TextField")
-external useSharedInputStyles: unit => sharedInputStyles = "useSharedInputStyles"
+let useSharedInputStyles = TextField.useSharedInputStyles

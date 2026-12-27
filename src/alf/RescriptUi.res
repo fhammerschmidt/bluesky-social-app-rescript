@@ -631,3 +631,11 @@ module LayoutText = {
 @get external themeShadowSm: themeAtoms => NativeStyle.t = "shadow_sm"
 @module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusSm: float = "sm"
 @module("#/alf") @scope("atoms") external borderB0: NativeStyle.t = "border_b_0"
+
+@module("#/alf") @scope("atoms") external prXs: Style.t = "pr_xs"
+@get external negative25: palette => string = "negative_25"
+@get external negative300: palette => string = "negative_300"
+@module("#/alf") @scope(("tokens", "space")) external spaceXs: float = "xs"
+@module("#/alf") @scope(("tokens", "space")) external spaceSm: float = "sm"
+@module("#/alf") external flattenStyleObject: Style.t => dict<unknown> = "flatten"
+@module("#/alf") external applyFonts: (dict<unknown>, fontFamily) => unit = "applyFonts"
