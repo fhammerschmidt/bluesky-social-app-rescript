@@ -313,3 +313,25 @@ external useMemo11: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, '
 // A concrete data initial state with the original native dispatcher.
 @module("react")
 external useDataDispatchState: 'value => ('value, dispatcher<'value>) = "useState"
+
+@module("react")
+external useOptionalBoolState: option<bool> => (option<bool>, option<bool> => unit) = "useState"
+
+@module("react")
+external useLazyOptionalBoolState: (unit => option<bool>) => (option<bool>, option<bool> => unit) =
+  "useState"
+
+@module("react")
+external useOptionalArrayState: option<array<'a>> => (
+  option<array<'a>>,
+  option<array<'a>> => unit,
+) = "useState"
+
+module OptionalDictUpdate = {
+  @unboxed
+  type update<'a> =
+    Set(dict<'a>) | @as(undefined) Clear | Modify(option<dict<'a>> => option<dict<'a>>)
+
+  @module("react")
+  external useState: option<dict<'a>> => (option<dict<'a>>, update<'a> => unit) = "useState"
+}

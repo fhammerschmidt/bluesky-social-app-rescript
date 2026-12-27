@@ -8,7 +8,7 @@ import {
   httpStarterPackUriToAtUri,
 } from '#/lib/strings/starterPack'
 import {chatInviteCodeRegex as CHAT_INVITE_CODE_REGEX} from '#/lib/strings/urlHelpers'
-import {useHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
+import {useHasCheckedForStarterPack} from '#/state/preferences/UsedStarterPacks'
 import {
   useSetActiveLanding,
   useSetActiveStarterPack,

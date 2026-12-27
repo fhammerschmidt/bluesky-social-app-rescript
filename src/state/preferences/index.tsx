@@ -1,30 +1,30 @@
-import {Provider as AltTextRequiredProvider} from './alt-text-required'
-import {Provider as AutoplayProvider} from './autoplay'
-import {Provider as DisableHapticsProvider} from './disable-haptics'
-import {Provider as ExternalEmbedsProvider} from './external-embeds-prefs'
-import {Provider as HiddenPostsProvider} from './hidden-posts'
-import {Provider as InAppBrowserProvider} from './in-app-browser'
-import {Provider as KawaiiProvider} from './kawaii'
+import {Provider as AltTextRequiredProvider} from './AltTextRequired'
+import {Provider as AutoplayProvider} from './Autoplay'
+import {Provider as DisableHapticsProvider} from './DisableHaptics'
+import {Provider as ExternalEmbedsProvider} from './ExternalEmbedsPreferences'
+import {Provider as HiddenPostsProvider} from './HiddenPosts'
+import {Provider as InAppBrowserProvider} from './InAppBrowser'
+import {Provider as KawaiiProvider} from './Kawaii'
 import {Provider as LanguagesProvider} from './languages'
-import {Provider as LargeAltBadgeProvider} from './large-alt-badge'
-import {Provider as SubtitlesProvider} from './subtitles'
-import {Provider as TrendingSettingsProvider} from './trending'
-import {Provider as UsedStarterPacksProvider} from './used-starter-packs'
+import {Provider as LargeAltBadgeProvider} from './LargeAltBadge'
+import {Provider as SubtitlesProvider} from './Subtitles'
+import {Provider as TrendingSettingsProvider} from './TrendingPreferences'
+import {Provider as UsedStarterPacksProvider} from './UsedStarterPacks'
 
 export {
   useRequireAltTextEnabled,
   useSetRequireAltTextEnabled,
-} from './alt-text-required'
-export {useAutoplayDisabled, useSetAutoplayDisabled} from './autoplay'
-export {useHapticsDisabled, useSetHapticsDisabled} from './disable-haptics'
+} from './AltTextRequired'
+export {useAutoplayDisabled, useSetAutoplayDisabled} from './Autoplay'
+export {useHapticsDisabled, useSetHapticsDisabled} from './DisableHaptics'
 export {
   useExternalEmbedsPrefs,
   useSetExternalEmbedPref,
-} from './external-embeds-prefs'
-export {useHiddenPosts, useHiddenPostsApi} from './hidden-posts'
+} from './ExternalEmbedsPreferences'
+export {useHiddenPosts, useHiddenPostsApi} from './HiddenPosts'
 export {useLabelDefinitions} from './label-defs'
 export {useLanguagePrefs, useLanguagePrefsApi} from './languages'
-export {useSetSubtitlesEnabled, useSubtitlesEnabled} from './subtitles'
+export {useSetSubtitlesEnabled, useSubtitlesEnabled} from './Subtitles'
 
 export function Provider({children}: React.PropsWithChildren<{}>) {
   return (

@@ -26,29 +26,10 @@ external useAutoplayDisabled: unit => Nullable.t<bool> = "useAutoplayDisabled"
 @module("#/state/preferences")
 external useSetAutoplayDisabled: unit => bool => unit = "useSetAutoplayDisabled"
 
-@module("#/state/preferences/in-app-browser")
-external useInAppBrowser: unit => Nullable.t<bool> = "useInAppBrowser"
-
-@module("#/state/preferences/in-app-browser")
-external useSetInAppBrowser: unit => bool => unit = "useSetInAppBrowser"
-
 type trendingConfig = {enabled: bool}
-
-type trendingSettings = {
-  trendingDisabled: Nullable.t<bool>,
-  trendingVideoDisabled: Nullable.t<bool>,
-}
-
-type trendingApi = {setTrendingDisabled: bool => unit, setTrendingVideoDisabled: bool => unit}
 
 @module("#/state/service-config")
 external useTrendingConfig: unit => trendingConfig = "useTrendingConfig"
-
-@module("#/state/preferences/trending")
-external useTrendingSettings: unit => trendingSettings = "useTrendingSettings"
-
-@module("#/state/preferences/trending")
-external useTrendingSettingsApi: unit => trendingApi = "useTrendingSettingsApi"
 
 let linkRow = (to, label, icon, title) =>
   <SettingsList.LinkItemComponent to={SettingsList.Path(to)} label>
@@ -98,11 +79,11 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
   }
   let autoplayDisabledPref = useAutoplayDisabled()
   let setAutoplayDisabledPref = useSetAutoplayDisabled()
-  let inAppBrowserPref = useInAppBrowser()
-  let setUseInAppBrowser = useSetInAppBrowser()
+  let inAppBrowserPref = InAppBrowser.useInAppBrowser()
+  let setUseInAppBrowser = InAppBrowser.useSetInAppBrowser()
   let {enabled: trendingEnabled} = useTrendingConfig()
-  let {trendingDisabled, trendingVideoDisabled} = useTrendingSettings()
-  let {setTrendingDisabled, setTrendingVideoDisabled} = useTrendingSettingsApi()
+  let {trendingDisabled, trendingVideoDisabled} = TrendingPreferences.useTrendingSettings()
+  let {setTrendingDisabled, setTrendingVideoDisabled} = TrendingPreferences.useTrendingSettingsApi()
   <SettingsScreenUi.Screen>
     <SettingsScreenUi.HeaderOuter>
       <SettingsScreenUi.BackButton />
@@ -172,8 +153,8 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
           ? <Toggle.Item
               name="use_in_app_browser"
               label={l(Lingui.msgTag`Use in-app browser to open links`)}
-              value={inAppBrowserPref->Nullable.toOption->Option.getOr(false)}
-              onChange={value => setUseInAppBrowser(value)}
+              value={inAppBrowserPref === Some(true)}
+              onChange={value => setUseInAppBrowser(Some(value))}
             >
               {toggleRow(
                 SvgIconWindow.\"Window_Stroke2_Corner2_Rounded",
@@ -198,7 +179,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
               <Toggle.Item
                 name="show_trending_topics"
                 label={l(Lingui.msgTag`Enable trending topics`)}
-                value={!JsValue.isTruthy(trendingDisabled)}
+                value={!trendingDisabled}
                 onChange={value => {
                   let hide = !value
                   ax->PostUi.metric(
@@ -216,7 +197,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
               <Toggle.Item
                 name="show_trending_videos"
                 label={l(Lingui.msgTag`Enable trending videos in your Discover feed`)}
-                value={!JsValue.isTruthy(trendingVideoDisabled)}
+                value={!trendingVideoDisabled}
                 onChange={value => {
                   let hide = !value
                   ax->PostUi.metric(

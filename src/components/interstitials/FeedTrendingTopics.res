@@ -165,7 +165,7 @@ module Inner = {
     let gutters = RescriptUi.useBaseGutters((0.0, #base))
     let analytics = PostUi.useAnalytics()
     let trendingPrompt = DraftUi.usePromptControl()
-    let {setTrendingDisabled} = TrendingPresentation.useTrendingSettingsApi()
+    let {setTrendingDisabled} = TrendingPreferences.useTrendingSettingsApi()
     let query = UseGetTrendsQuery.useGetTrendsQuery(Some({limit: Int.toFloat(topicCount)}))
     let trending = ReactQuery.fullData(query)
     let error = ReactQuery.fullErrorObserved(query)
@@ -314,7 +314,7 @@ module Inner = {
 @react.componentWithProps
 let \"FeedTrendingTopicsInterstitial" = ({feedSliceIndex}: props) => {
   let {enabled} = TrendingPresentation.useTrendingConfig()
-  let {trendingDisabled} = TrendingPresentation.useTrendingSettings()
+  let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   let {rightNavVisible} = RescriptUi.useLayoutBreakpoints()
   enabled && !trendingDisabled && !rightNavVisible ? <Inner feedSliceIndex /> : React.null
 }

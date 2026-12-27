@@ -9,7 +9,7 @@ import {
 } from 'expo-haptics'
 
 import {type AndroidHaptic, resolveAndroidHaptic} from '#/lib/haptics/android'
-import {useHapticsDisabled} from '#/state/preferences/disable-haptics'
+import {useHapticsDisabled} from '#/state/preferences/DisableHaptics'
 import {IS_ANDROID, IS_IOS, IS_WEB} from '#/env'
 
 export {type AndroidHaptic, resolveAndroidHaptic} from '#/lib/haptics/android'

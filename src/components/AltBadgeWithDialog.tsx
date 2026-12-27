@@ -1,7 +1,7 @@
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {HITSLOP_20} from '#/lib/constants'
-import {useLargeAltBadgeEnabled} from '#/state/preferences/large-alt-badge'
+import {useLargeAltBadgeEnabled} from '#/state/preferences/LargeAltBadge'
 import {atoms as a, useTheme} from '#/alf'
 import {Pressable} from '#/components/Pressable'
 import * as Prompt from '#/components/Prompt'

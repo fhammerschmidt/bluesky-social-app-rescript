@@ -6,7 +6,7 @@ let \"GifPresentationControls" = React.component((props: props) => {
   let {onPress, isPlaying} = props
   let l = Lingui.useLingui().translate
   let t = RescriptUi.useTheme()
-  let largeBadge = VideoEmbedUi.useLargeAltBadgeEnabled()
+  let largeBadge = LargeAltBadge.useLargeAltBadgeEnabled() === Some(true)
   <>
     <VideoEmbedUi.OverlayButton
       label={isPlaying

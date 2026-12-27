@@ -3,9 +3,6 @@ module Pack = RescriptAtproto.StarterPackView
 module Profile = ProfileModeration
 module Graph = RescriptAtproto.Graph
 
-@module("#/state/preferences/used-starter-packs")
-external useSetHasCheckedForStarterPack: unit => bool => unit = "useSetHasCheckedForStarterPack"
-
 type progressControls = {startProgressGuide: [#"follow-10"] => unit}
 
 @module("#/state/shell/progressGuide")
@@ -145,7 +142,7 @@ let \"StepFinished" = React.component((_props: props) => {
   let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
   let activeStarterPack = StarterPackLandingUi.useActiveStarterPack()
   let setActiveStarterPack = StarterPackLandingUi.useSetActiveStarterPack()
-  let setHasCheckedForStarterPack = useSetHasCheckedForStarterPack()
+  let setHasCheckedForStarterPack = UsedStarterPacks.useSetHasCheckedForStarterPack()
   let {startProgressGuide} = useProgressGuideControls()
 
   let finish = ReactState.useCallback12(() =>

@@ -3,9 +3,6 @@ module Style = NativeStyle
 
 @module("#/state/preferences") external useAutoplayDisabled: unit => bool = "useAutoplayDisabled"
 
-@module("#/state/preferences/large-alt-badge")
-external useLargeAltBadgeEnabled: unit => bool = "useLargeAltBadgeEnabled"
-
 @module("#/components/dms/MessageContext")
 external useIsWithinMessage: unit => bool = "useIsWithinMessage"
 

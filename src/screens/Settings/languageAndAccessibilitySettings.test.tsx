@@ -138,7 +138,7 @@ jest.mock('#/state/preferences', () => ({
   useHapticsDisabled: () => mockHaptics,
   useSetHapticsDisabled: () => mockSetHaptics,
 }))
-jest.mock('#/state/preferences/large-alt-badge', () => ({
+jest.mock('#/state/preferences/LargeAltBadge', () => ({
   useLargeAltBadgeEnabled: () => mockLargeBadge,
   useSetLargeAltBadgeEnabled: () => mockSetBadge,
 }))

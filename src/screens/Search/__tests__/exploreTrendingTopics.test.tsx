@@ -93,7 +93,7 @@ jest.mock('#/analytics', () => ({
 jest.mock('#/state/service-config', () => ({
   useTrendingConfig: () => ({enabled: mockEnabled}),
 }))
-jest.mock('#/state/preferences/trending', () => ({
+jest.mock('#/state/preferences/TrendingPreferences', () => ({
   useTrendingSettings: () => ({trendingDisabled: mockDisabled}),
   useTrendingSettingsApi: () => ({setTrendingDisabled: mockSetDisabled}),
 }))

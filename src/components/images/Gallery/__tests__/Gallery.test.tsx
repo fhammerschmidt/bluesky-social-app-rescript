@@ -52,7 +52,7 @@ jest.mock('#/analytics', () => ({
 jest.mock('#/state/a11y', () => ({
   useA11y: () => ({screenReaderEnabled: mockEnv.screenReader}),
 }))
-jest.mock('#/state/preferences/large-alt-badge', () => ({
+jest.mock('#/state/preferences/LargeAltBadge', () => ({
   useLargeAltBadgeEnabled: () => mockEnv.largeAlt,
 }))
 jest.mock('#/alf', () => {

@@ -10,9 +10,6 @@ type loginInput = {
 type sessionApi = {login: (loginInput, [#LoginForm]) => promise<unit>}
 @module("#/state/session") external useSessionApi: unit => sessionApi = "useSessionApi"
 
-@module("#/state/preferences/used-starter-packs")
-external useSetHasCheckedForStarterPack: unit => bool => unit = "useSetHasCheckedForStarterPack"
-
 @module("#/lib/constants") external defaultService: string = "DEFAULT_SERVICE"
 @module("#/logger") @scope("logger") external debug: (string, {error: string}) => unit = "debug"
 @module("#/logger") @scope("logger") external warn: (string, {error: string}) => unit = "warn"

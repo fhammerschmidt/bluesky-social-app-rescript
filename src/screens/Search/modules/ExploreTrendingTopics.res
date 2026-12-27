@@ -208,7 +208,7 @@ module Inner = {
       UseGetTrendsQuery.\"DEFAULT_LIMIT",
     )
     let trendingPrompt = DraftUi.usePromptControl()
-    let {setTrendingDisabled} = TrendingPresentation.useTrendingSettingsApi()
+    let {setTrendingDisabled} = TrendingPreferences.useTrendingSettingsApi()
     let query = UseGetTrendsQuery.useGetTrendsQuery(
       Some({
         fetchLimit: Math.min(topicCount * 2., UseGetTrendsQuery.\"DEFAULT_FETCH_LIMIT"),
@@ -292,6 +292,6 @@ module Inner = {
 
 let \"ExploreTrendingTopics" = React.component(() => {
   let {enabled} = TrendingPresentation.useTrendingConfig()
-  let {trendingDisabled} = TrendingPresentation.useTrendingSettings()
+  let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 })

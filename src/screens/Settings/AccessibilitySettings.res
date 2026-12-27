@@ -14,12 +14,6 @@ external useHapticsDisabled: unit => Nullable.t<bool> = "useHapticsDisabled"
 @module("#/state/preferences")
 external useSetHapticsDisabled: unit => bool => unit = "useSetHapticsDisabled"
 
-@module("#/state/preferences/large-alt-badge")
-external useLargeAltBadgeEnabled: unit => Nullable.t<bool> = "useLargeAltBadgeEnabled"
-
-@module("#/state/preferences/large-alt-badge")
-external useSetLargeAltBadgeEnabled: unit => bool => unit = "useSetLargeAltBadgeEnabled"
-
 type props = {key?: string}
 
 let \"AccessibilitySettingsScreen" = React.component((_props: props) => {
@@ -28,8 +22,8 @@ let \"AccessibilitySettingsScreen" = React.component((_props: props) => {
   let setRequireAltTextEnabled = useSetRequireAltTextEnabled()
   let hapticsDisabled = useHapticsDisabled()
   let setHapticsDisabled = useSetHapticsDisabled()
-  let largeAltBadgeEnabled = useLargeAltBadgeEnabled()
-  let setLargeAltBadgeEnabled = useSetLargeAltBadgeEnabled()
+  let largeAltBadgeEnabled = LargeAltBadge.useLargeAltBadgeEnabled()
+  let setLargeAltBadgeEnabled = LargeAltBadge.useSetLargeAltBadgeEnabled()
   <SettingsScreenUi.Screen>
     <SettingsScreenUi.HeaderOuter>
       <SettingsScreenUi.BackButton />
@@ -64,8 +58,8 @@ let \"AccessibilitySettingsScreen" = React.component((_props: props) => {
           <Toggle.Item
             name="large_alt_badge"
             label={l(Lingui.msgTag`Display larger alt text badges`)}
-            value={JsValue.isTruthy(largeAltBadgeEnabled)}
-            onChange={value => setLargeAltBadgeEnabled(value)}
+            value={largeAltBadgeEnabled === Some(true)}
+            onChange={value => setLargeAltBadgeEnabled(Some(value))}
             style={Style.Array([RescriptUi.wFull])}
           >
             <Toggle.LabelText style={Style.Array([RescriptUi.flex1])}>
