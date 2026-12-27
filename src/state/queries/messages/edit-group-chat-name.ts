@@ -7,7 +7,7 @@ import * as bsky from '#/types/bsky'
 import {
   rollbackConvoOptimistic,
   updateConvoOptimistic,
-} from './utils/convo-cache'
+} from './utils/convoCache'
 
 export function useEditGroupChatName(
   convoId: string | undefined,

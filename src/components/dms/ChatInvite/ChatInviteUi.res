@@ -28,12 +28,8 @@ external previewSchema: Lex.schema<preview> = "joinLinkPreviewView"
 
 type session = {hasSession: bool}
 @module("#/state/session") external useSession: unit => session = "useSession"
-type previewData = {joinLinkPreviews: array<Context.preview>}
-type queryProps = {codes: array<string>, hasSession: bool, initialData: option<previewData>}
-type query = {data: Nullable.t<previewData>, error: Nullable.t<unknown>, isPending: bool}
-
-@module("#/state/queries/join-links")
-external useJoinLinkPreviewsQuery: queryProps => query = "useJoinLinkPreviewsQuery"
+type previewData = JoinLinks.previewData
+let useJoinLinkPreviewsQuery = JoinLinks.useJoinLinkPreviewsQuery
 
 type navigation
 type routeParams = {conversation: string}

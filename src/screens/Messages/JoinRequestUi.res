@@ -35,7 +35,7 @@ external useActiveGroupChatJoinRequest: unit => Nullable.t<landing> =
 type queryProps = {codes: option<array<string>>, hasSession: bool}
 type query = {data: Nullable.t<Invite.previewData>, error: Nullable.t<unknown>}
 
-@module("#/state/queries/join-links")
+@module("#/state/queries/joinLinks")
 external useJoinLinkPreviewsQuery: queryProps => query = "useJoinLinkPreviewsQuery"
 
 type screenState = LoggedOutScreenState.t

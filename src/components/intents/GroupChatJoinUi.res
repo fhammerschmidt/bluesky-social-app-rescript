@@ -20,37 +20,13 @@ external useModerationOpts: unit => Nullable.t<Profile.options> = "useModeration
 
 @module("#/lib/once") external useCallOnce: unit => (unit => unit) => unit = "useCallOnce"
 
-type queryClient
-@module("@tanstack/react-query") external useQueryClient: unit => queryClient = "useQueryClient"
-type previewData = Invite.previewData
-type queryProps = {codes: option<array<string>>, hasSession: bool, staleTime: float}
-type query = {data: Nullable.t<previewData>, error: Nullable.t<unknown>, isLoading: bool}
-
-@module("#/state/queries/join-links")
-external useJoinLinkPreviewsQuery: queryProps => query = "useJoinLinkPreviewsQuery"
-
-@module("#/state/queries/join-links")
-external setRequested: (queryClient, string, bool) => unit = "setJoinLinkPreviewRequestedForCode"
-
-@module("#/state/queries/join-links")
-external invalidate: (queryClient, string) => promise<unknown> = "invalidateJoinLinkPreviewsForCode"
-
-type joinedConvo = {id: string}
-type joinResponse = {status: string, convo: Nullable.t<joinedConvo>}
-@get external joinedConvo: joinResponse => joinedConvo = "convo"
-type joinOptions = {onSuccess: joinResponse => unit, onError: unknown => unit}
-type codeParams = {code: string}
-type joinMutation = {mutate: codeParams => unit, isPending: bool}
-
-@module("#/state/queries/messages/request-join-group-chat")
-external useJoin: joinOptions => joinMutation = "useRequestJoinGroupChat"
-
-type withdrawOptions = {onSuccess: unit => unit, onError: unknown => unit}
-type convoParams = {convoId: string}
-type withdrawMutation = {mutate: convoParams => unit, isPending: bool}
-
-@module("#/state/queries/messages/withdraw-join-group-chat")
-external useWithdraw: withdrawOptions => withdrawMutation = "useWithdrawJoinGroupChatRequest"
+let useQueryClient = ReactQuery.useQueryClient
+let useJoinLinkPreviewsQuery = JoinLinks.useJoinLinkPreviewsQuery
+let setRequested = JoinLinks.setJoinLinkPreviewRequestedForCode
+let invalidate = JoinLinks.invalidateJoinLinkPreviewsForCode
+@get external joinedConvo: GroupChatQueryTypes.joinResponse => DmLexicon.convo = "convo"
+let useJoin = RequestJoinGroupChat.useRequestJoinGroupChat
+let useWithdraw = WithdrawJoinGroupChat.useWithdrawJoinGroupChatRequest
 
 type navigation
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"

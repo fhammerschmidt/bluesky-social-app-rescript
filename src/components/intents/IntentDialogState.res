@@ -20,13 +20,11 @@ module Provider = {
   let make = React.Context.provider(context)
 }
 
-type prefetchArgs = {codes: array<string>, hasSession: bool}
+type prefetchArgs = JoinLinks.keyArgs
 
-@module("#/state/queries/join-links")
-external usePrefetchJoinLinkPreviews: unit => prefetchArgs => promise<unit> =
-  "usePrefetchJoinLinkPreviews"
+let usePrefetchJoinLinkPreviews = JoinLinks.usePrefetchJoinLinkPreviews
 
-let prefetchBeforeOpen = (prefetch, code, openDialog) => {
-  let pending = prefetch({codes: [code], hasSession: true})
+let prefetchBeforeOpen = (prefetch: prefetchArgs => promise<unit>, code, openDialog) => {
+  let pending = prefetch({JoinLinks.codes: [code], hasSession: true})
   JsPromise.race([pending, Timeout.timeout(200.0)])->JsPromise.finallyDo(openDialog)->ignore
 }

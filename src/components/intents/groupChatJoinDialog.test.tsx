@@ -21,7 +21,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ChatInvitePreview} from '#/state/queries/join-links'
+import {type ChatInvitePreview} from '#/state/queries/joinLinks'
 import {chat} from '#/lexicons'
 import {GroupChatJoinDialog} from './GroupChatJoinDialog'
 
@@ -149,7 +149,7 @@ jest.mock('@react-navigation/native', () => ({
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockClient}))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
-jest.mock('#/state/queries/join-links', () => ({
+jest.mock('#/state/queries/joinLinks', () => ({
   useJoinLinkPreviewsQuery: (props: unknown) => {
     mockQuery(props)
     return mockUseContext(mockContext).query
@@ -161,7 +161,7 @@ jest.mock('#/state/queries/join-links', () => ({
     return Promise.resolve()
   },
 }))
-jest.mock('#/state/queries/messages/request-join-group-chat', () => ({
+jest.mock('#/state/queries/messages/requestJoinGroupChat', () => ({
   useRequestJoinGroupChat: (options: JoinOptions) => {
     mockJoinOpts(options)
     return {
@@ -170,7 +170,7 @@ jest.mock('#/state/queries/messages/request-join-group-chat', () => ({
     }
   },
 }))
-jest.mock('#/state/queries/messages/withdraw-join-group-chat', () => ({
+jest.mock('#/state/queries/messages/withdrawJoinGroupChat', () => ({
   useWithdrawJoinGroupChatRequest: (options: WithdrawOptions) => {
     mockWithdrawOpts(options)
     return {

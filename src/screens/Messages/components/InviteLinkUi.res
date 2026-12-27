@@ -14,22 +14,10 @@ type link = {
 
 type group = {joinLink: Nullable.t<link>, memberLimit: float}
 @get external details: Util.convoWithDetails => group = "details"
-type mutationOptions = {onSuccess?: unit => unit, onError: unit => unit}
-type params = {joinRule: string, requireApproval: bool}
-type ruleMutation = {mutate: params => unit, isPending: bool}
-type mutation = {mutate: unit => unit, isPending: bool}
-
-@module("#/state/queries/messages/create-join-link")
-external useCreate: (string, mutationOptions) => ruleMutation = "useCreateJoinLink"
-
-@module("#/state/queries/messages/edit-join-link")
-external useEdit: (string, mutationOptions) => ruleMutation = "useEditJoinLink"
-
-@module("#/state/queries/messages/disable-join-link")
-external useDisable: (string, mutationOptions) => mutation = "useDisableJoinLink"
-
-@module("#/state/queries/messages/enable-join-link")
-external useEnable: (string, mutationOptions) => mutation = "useEnableJoinLink"
+let useCreate = CreateJoinLink.useCreateJoinLink
+let useEdit = EditJoinLink.useEditJoinLink
+let useDisable = DisableJoinLink.useDisableJoinLink
+let useEnable = EnableJoinLink.useEnableJoinLink
 
 type composerParams = {text: string, logContext: string}
 type composer = {openComposer: composerParams => unit}

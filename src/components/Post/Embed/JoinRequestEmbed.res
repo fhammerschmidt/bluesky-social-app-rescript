@@ -1,6 +1,6 @@
 module Style = NativeStyle
 
-@module("#/state/queries/join-links")
+@module("#/state/queries/joinLinks")
 external isKnownJoinLinkPreview: option<ChatInviteContext.preview> => bool =
   "isKnownJoinLinkPreview"
 

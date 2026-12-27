@@ -10,29 +10,32 @@ let \"OutgoingRequestListItem" = ({convo: convoView}: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let prompt = DmReactionUi.usePromptControl()
-  let {mutate: withdrawRequest, isPending: isWithdrawPending} = GroupChatJoinUi.useWithdraw({
-    onSuccess: () => GroupChatJoinUi.toast(l(Lingui.msg({message: "Join request rescinded."}))),
-    onError: error => {
-      let errorMessage = l(
-        Lingui.msg({message: "Failed to rescind your request. Please try again."}),
-      )
-      let errorMessage = if GroupChatJoinUi.isNetworkError(error) {
-        l(
-          Lingui.msg({
-            message: "There was a problem with your internet connection, please try again",
-          }),
+  let {mutate: withdrawRequest, isPending: isWithdrawPending} = GroupChatJoinUi.useWithdraw(
+    Some({
+      onSuccess: _ => GroupChatJoinUi.toast(l(Lingui.msg({message: "Join request rescinded."}))),
+      onError: reason => {
+        let error = JsValue.toUnknown(reason)
+        let errorMessage = l(
+          Lingui.msg({message: "Failed to rescind your request. Please try again."}),
         )
-      } else if (
-        GroupChatJoinUi.matchError(error, GroupChatJoinUi.withdrawJoinRequest) ==
-          Some("InvalidJoinRequest")
-      ) {
-        l(Lingui.msg({message: "Invalid rescind request."}))
-      } else {
-        errorMessage
-      }
-      GroupChatJoinUi.toast(errorMessage)
-    },
-  })
+        let errorMessage = if GroupChatJoinUi.isNetworkError(error) {
+          l(
+            Lingui.msg({
+              message: "There was a problem with your internet connection, please try again",
+            }),
+          )
+        } else if (
+          GroupChatJoinUi.matchError(error, GroupChatJoinUi.withdrawJoinRequest) ==
+            Some("InvalidJoinRequest")
+        ) {
+          l(Lingui.msg({message: "Invalid rescind request."}))
+        } else {
+          errorMessage
+        }
+        GroupChatJoinUi.toast(errorMessage)
+      },
+    }),
+  )
   <>
     {React.jsx(
       S.rawLink,

@@ -4,7 +4,7 @@ import {type ModerationOpts, type ModerationUI} from '@bsky/sdk/moderation'
 import {act, render, screen} from '@testing-library/react-native'
 
 import {type ResolvedLink} from '#/lib/api/resolve'
-import {type ChatInvitePreview} from '#/state/queries/join-links'
+import {type ChatInvitePreview} from '#/state/queries/joinLinks'
 import {type app} from '#/lexicons'
 import {type EmbedType} from '#/types/bsky/post'
 import {ChatInviteEmbed} from './ChatInviteEmbed'
@@ -130,7 +130,7 @@ jest.mock('#/components/Post/Embed/PostEmbed', () => ({
   QuoteEmbed: mockComponent('quote'),
 }))
 // Isolate the query service, retaining its exact real schema predicates.
-jest.mock('#/state/queries/join-links', () => {
+jest.mock('#/state/queries/joinLinks', () => {
   const {chat} = jest.requireActual<typeof import('#/lexicons')>('#/lexicons')
   const {isType} =
     jest.requireActual<typeof import('#/types/bsky')>('#/types/bsky')

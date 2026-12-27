@@ -15,7 +15,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ChatInvitePreview} from '#/state/queries/join-links'
+import {type ChatInvitePreview} from '#/state/queries/joinLinks'
 import {LoggedOutScreenState} from '#/view/com/auth/LoggedOut'
 import {JoinRequest} from './JoinRequest'
 
@@ -100,7 +100,7 @@ jest.mock('#/state/shell/landing', () => ({
 jest.mock('#/state/preferences/moderation-opts', () => ({
   useModerationOpts: () => mockUseContext(mockContext).moderation,
 }))
-jest.mock('#/state/queries/join-links', () => ({
+jest.mock('#/state/queries/joinLinks', () => ({
   useJoinLinkPreviewsQuery: (props: unknown) => {
     mockQuery(props)
     const {data, error} = mockUseContext(mockContext)

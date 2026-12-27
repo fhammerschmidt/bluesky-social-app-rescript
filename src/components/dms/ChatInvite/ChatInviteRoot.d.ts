@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
 
-import {type ChatInvitePreview} from '#/state/queries/join-links'
+import {type ChatInvitePreview} from '#/state/queries/joinLinks'
 
 export function Root(props: {
   code: string

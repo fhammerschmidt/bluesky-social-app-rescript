@@ -38,115 +38,125 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
     None
   }, (ax, hasSession, logViewOnce))
   let {data, error, isLoading} = Join.useJoinLinkPreviewsQuery({
-    codes: JsValue.isTruthy(code) ? code->Option.map(code => [code]) : None,
+    codes: ?{JsValue.isTruthy(code) ? code->Option.map(code => [code]) : None},
     hasSession,
     staleTime: 0.0,
   })
-  let {mutate: joinGroupChat, isPending: isJoinPending} = Join.useJoin({
-    onSuccess: data =>
-      switch data.status {
-      | "pending" =>
-        codeAction(code, code => Join.setRequested(queryClient, code, true))
-        ax->PostUi.metric("groupchat:inviteLink:redeem", dict{})
-        control->BadgeUi.closeThen(() =>
-          Join.toast(
-            l(Lingui.msg({message: "Access requested! The group owner will review your request."})),
-          )
-        )
-      | "joined" =>
-        switch data.convo {
-        | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
-          codeAction(code, code => Join.invalidate(queryClient, code)->ignore)
+  let {mutate: joinGroupChat, isPending: isJoinPending} = Join.useJoin(
+    Some({
+      onSuccess: data =>
+        switch data.status {
+        | "pending" =>
+          codeAction(code, code => Join.setRequested(queryClient, code, true))
           ax->PostUi.metric("groupchat:inviteLink:redeem", dict{})
-          control->BadgeUi.closeThen(() => {
-            Join.toast(l(Lingui.msg({message: "Successfully joined the group chat!"})))
-            navigation->Join.navigate(
-              #MessagesConversation,
-              {conversation: (data->Join.joinedConvo).id},
+          control->BadgeUi.closeThen(() =>
+            Join.toast(
+              l(
+                Lingui.msg({
+                  message: "Access requested! The group owner will review your request.",
+                }),
+              ),
             )
-          })
-        | _ =>
-          Join.warn(
-            "Request to join group chat returned no convo ID",
-            {
-              status: data.status,
-              convoId: data.convo->Nullable.toOption->Option.map(convo => convo.id),
-            },
           )
-        }
-      | _ => ()
-      },
-    onError: error => {
-      let defaultError = l(
-        Lingui.msg({message: "Failed to join the group chat. Please try again."}),
-      )
-      let errorMessage = if Join.isNetworkError(error) {
-        l(
-          Lingui.msg({
-            message: "There was a problem with your internet connection, please try again",
-          }),
-        )
-      } else {
-        switch Join.matchError(error, Join.requestJoin) {
-        | Some("ConvoLocked") => l(Lingui.msg({message: "This conversation is locked."}))
-        | Some("FollowRequired") =>
-          l(Lingui.msg({message: "Only followers can join this group chat."}))
-        | Some("InvalidCode") => l(Lingui.msg({message: "Invalid group chat code."}))
-        | Some("LinkDisabled") => l(Lingui.msg({message: "This invite link has been disabled."}))
-        | Some("MemberLimitReached") =>
-          let text = l(Lingui.msg({message: "The member limit has been reached."}))
-          let preview =
-            data->Nullable.toOption->Option.flatMap(data => data.joinLinkPreviews->Array.get(0))
-          switch Lex.asType(Invite.previewSchema, preview) {
-          | Nullable.Value(preview) =>
-            switch preview.convo {
-            | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
-              ax->PostUi.metric(
-                "groupchat:join:memberLimitReached",
-                dict{"convoId": JsValue.toUnknown(convo.id)},
+        | "joined" =>
+          switch data.convo {
+          | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
+            codeAction(code, code => Join.invalidate(queryClient, code)->ignore)
+            ax->PostUi.metric("groupchat:inviteLink:redeem", dict{})
+            control->BadgeUi.closeThen(() => {
+              Join.toast(l(Lingui.msg({message: "Successfully joined the group chat!"})))
+              navigation->Join.navigate(
+                #MessagesConversation,
+                {conversation: (data->Join.joinedConvo).id},
               )
-            | _ => ()
-            }
-          | _ => ()
+            })
+          | _ =>
+            Join.warn(
+              "Request to join group chat returned no convo ID",
+              {
+                status: data.status,
+                convoId: data.convo->Nullable.toOption->Option.map(convo => convo.id),
+              },
+            )
           }
-          text
-        | Some("UserKicked") =>
+        | _ => ()
+        },
+      onError: reason => {
+        let error = JsValue.toUnknown(reason)
+        let defaultError = l(
+          Lingui.msg({message: "Failed to join the group chat. Please try again."}),
+        )
+        let errorMessage = if Join.isNetworkError(error) {
           l(
             Lingui.msg({
-              message: "You have been previously removed from this group and can’t join it using this link.",
+              message: "There was a problem with your internet connection, please try again",
             }),
           )
-        | _ => defaultError
+        } else {
+          switch Join.matchError(error, Join.requestJoin) {
+          | Some("ConvoLocked") => l(Lingui.msg({message: "This conversation is locked."}))
+          | Some("FollowRequired") =>
+            l(Lingui.msg({message: "Only followers can join this group chat."}))
+          | Some("InvalidCode") => l(Lingui.msg({message: "Invalid group chat code."}))
+          | Some("LinkDisabled") => l(Lingui.msg({message: "This invite link has been disabled."}))
+          | Some("MemberLimitReached") =>
+            let text = l(Lingui.msg({message: "The member limit has been reached."}))
+            let preview =
+              data->Nullable.toOption->Option.flatMap(data => data.joinLinkPreviews->Array.get(0))
+            switch Lex.asType(Invite.previewSchema, preview) {
+            | Nullable.Value(preview) =>
+              switch preview.convo {
+              | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
+                ax->PostUi.metric(
+                  "groupchat:join:memberLimitReached",
+                  dict{"convoId": JsValue.toUnknown(convo.id)},
+                )
+              | _ => ()
+              }
+            | _ => ()
+            }
+            text
+          | Some("UserKicked") =>
+            l(
+              Lingui.msg({
+                message: "You have been previously removed from this group and can’t join it using this link.",
+              }),
+            )
+          | _ => defaultError
+          }
         }
-      }
-      Join.toast(errorMessage)
-    },
-  })
-  let {mutate: withdrawRequest, isPending: isWithdrawPending} = Join.useWithdraw({
-    onSuccess: () => {
-      codeAction(code, code => Join.setRequested(queryClient, code, false))
-      control->BadgeUi.closeThen(() =>
-        Join.toast(l(Lingui.msg({message: "Join request rescinded."})))
-      )
-    },
-    onError: error => {
-      let defaultError = l(
-        Lingui.msg({message: "Failed to rescind your request. Please try again."}),
-      )
-      let errorMessage = if Join.isNetworkError(error) {
-        l(
-          Lingui.msg({
-            message: "There was a problem with your internet connection, please try again",
-          }),
+        Join.toast(errorMessage)
+      },
+    }),
+  )
+  let {mutate: withdrawRequest, isPending: isWithdrawPending} = Join.useWithdraw(
+    Some({
+      onSuccess: _ => {
+        codeAction(code, code => Join.setRequested(queryClient, code, false))
+        control->BadgeUi.closeThen(() =>
+          Join.toast(l(Lingui.msg({message: "Join request rescinded."})))
         )
-      } else if Join.matchError(error, Join.withdrawJoinRequest) == Some("InvalidJoinRequest") {
-        l(Lingui.msg({message: "Invalid rescind request."}))
-      } else {
-        defaultError
-      }
-      Join.toast(errorMessage)
-    },
-  })
+      },
+      onError: reason => {
+        let error = JsValue.toUnknown(reason)
+        let defaultError = l(
+          Lingui.msg({message: "Failed to rescind your request. Please try again."}),
+        )
+        let errorMessage = if Join.isNetworkError(error) {
+          l(
+            Lingui.msg({
+              message: "There was a problem with your internet connection, please try again",
+            }),
+          )
+        } else if Join.matchError(error, Join.withdrawJoinRequest) == Some("InvalidJoinRequest") {
+          l(Lingui.msg({message: "Invalid rescind request."}))
+        } else {
+          defaultError
+        }
+        Join.toast(errorMessage)
+      },
+    }),
+  )
   let {
     state: interacted,
     onIn: onInteract,

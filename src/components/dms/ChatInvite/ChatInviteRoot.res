@@ -16,13 +16,14 @@ let \"Root" = (props: props) => {
   let navigation = Invite.useNavigation()
   let {groupChatJoinDialogControl, setGroupChatJoinState} = Invite.useIntentDialogs()
   let initialData = switch props.initialPreview {
-  | Some(preview) if JsValue.isTruthy(preview) => Some({Invite.joinLinkPreviews: [preview]})
+  | Some(preview) if JsValue.isTruthy(preview) =>
+    Some({GroupChatQueryTypes.joinLinkPreviews: [preview]})
   | _ => None
   }
   let {data, error, isPending} = Invite.useJoinLinkPreviewsQuery({
     codes: [props.code],
     hasSession,
-    initialData,
+    ?initialData,
   })
   let preview = data->Nullable.toOption->Option.flatMap(data => data.joinLinkPreviews->Array.get(0))
   let status = if isPending && !JsValue.isTruthy(preview) {

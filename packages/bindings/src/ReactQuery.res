@@ -990,3 +990,45 @@ external useMutationWithOptionalCallbacks: optionalCallbackMutation<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+// Typed filters for cache scans driven by the existing TanStack query objects.
+type predicateOptions = {predicate: query => bool}
+@get external queryKey: query => array<unknown> = "queryKey"
+type cacheState<'data> = {@as("data") cacheData: Nullable.t<'data>}
+@get external queryState: query => cacheState<'data> = "state"
+@send external invalidateMatching: (client, predicateOptions) => promise<unit> = "invalidateQueries"
+
+@send
+external updateMatching: (
+  client,
+  predicateOptions,
+  Nullable.t<'result> => Nullable.t<'result>,
+) => array<(queryKey, Nullable.t<'result>)> = "setQueriesData"
+
+type initialValueOptions<'key, 'result> = {
+  @as("queryKey") initialValueKey: 'key,
+  @as("queryFn") initialValueRun: unit => promise<'result>,
+  @as("initialData") initialValue: option<'result>,
+  @as("staleTime") initialValueStaleTime: float,
+  @as("enabled") initialValueEnabled: bool,
+}
+
+@module("@tanstack/react-query")
+external useInitialValueQuery: initialValueOptions<'key, 'result> => observedQueryResult<'result> =
+  "useQuery"
+
+// onMutate can return a synchronous optional snapshot, unlike the async-prepared
+// mutation options above. Keep the actual native callbacks and their results.
+type syncOptimisticOptions<'variables, 'result, 'context> = {
+  @as("mutationFn") runOptimistic: 'variables => promise<'result>,
+  @as("onMutate") prepareOptimistic: 'variables => option<'context>,
+  @as("onSuccess") commitOptimistic: 'result => unit,
+  @as("onError") failOptimistic: (JsPromise.reason, 'variables, option<'context>) => unit,
+}
+
+@module("@tanstack/react-query")
+external useSyncOptimisticMutation: syncOptimisticOptions<
+  'variables,
+  'result,
+  'context,
+> => variableMutationResult<'variables, 'result> = "useMutation"

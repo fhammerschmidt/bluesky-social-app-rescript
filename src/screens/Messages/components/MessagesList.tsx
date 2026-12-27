@@ -42,7 +42,7 @@ import {
   useConvoActive,
 } from '#/state/messages/convo'
 import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
-import {useGetJoinLinkPreview} from '#/state/queries/join-links'
+import {useGetJoinLinkPreview} from '#/state/queries/joinLinks'
 import {useGetPost} from '#/state/queries/post'
 import {createEmbedViewRecordFromPost} from '#/state/queries/postgate/PostgateEmbeds'
 import {useAppviewClient, useSession} from '#/state/session'
