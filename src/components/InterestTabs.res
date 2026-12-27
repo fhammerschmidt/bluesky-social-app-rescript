@@ -325,3 +325,5 @@ let boostInterests = boosts =>
     let rankB = indexB === -1 ? Float.Constants.positiveInfinity : indexB->Int.toFloat
     rankA -. rankB
   }
+
+let make = \"InterestTabs"

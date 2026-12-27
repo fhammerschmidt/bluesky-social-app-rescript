@@ -173,5 +173,6 @@ module SmallActionButton = {
 }
 
 @get external openCallback: dialogControl => unit => unit = "open"
+@get external closeCallback: dialogControl => unit => unit = "close"
 
 @get external accounts: session => array<account> = "accounts"

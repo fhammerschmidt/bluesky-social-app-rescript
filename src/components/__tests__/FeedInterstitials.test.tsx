@@ -60,7 +60,7 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/components/ProgressGuide/FollowDialog', () => ({
   FollowDialogWithoutGuide: () => null,
 }))
-jest.mock('#/components/ProgressGuide/List', () => ({
+jest.mock('#/components/ProgressGuide/ProgressGuideList', () => ({
   ProgressGuideList: () => null,
 }))
 jest.mock('#/components/FeedCard', () => ({}))
