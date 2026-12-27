@@ -4,13 +4,13 @@ type sortOptions = {sort: sort}
 type followersPage = {followers: array<Profile.view>}
 type followsPage = {follows: array<Profile.view>}
 
-@module("#/state/queries/profile-followers")
+@module("#/state/queries/ProfileFollowersQueries")
 external useProfileFollowersQuery: (
   option<string>,
   sortOptions,
 ) => ProfileListUi.result<followersPage> = "useProfileFollowersQuery"
 
-@module("#/state/queries/profile-follows")
+@module("#/state/queries/ProfileFollowsQueries")
 external useProfileFollowsQuery: (
   option<string>,
   sortOptions,

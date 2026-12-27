@@ -67,9 +67,6 @@ type toggleOptions<'state> = {
 external useToggleMutationQueue: toggleOptions<'state> => bool => promise<'state> =
   "useToggleMutationQueue"
 
-@module("#/state/queries/profile-follows")
-external profileFollowsKey: string => array<string> = "RQKEY"
-
 @module("#/state/queries/post-feed")
 external resetProfilePostsQueries: (ReactQuery.client, string, float) => unit =
   "resetProfilePostsQueries"
@@ -133,7 +130,7 @@ type pagesOverride = {pages: array<followsPage>}
 
 let updateFollowsCache = (queryClient, accountDid, profile, followingUri) =>
   queryClient
-  ->ReactQuery.updateQueryData(profileFollowsKey(accountDid), (
+  ->ReactQuery.updateQueryData(ProfileRelationCache.followsKey(accountDid, None), (
     old: Nullable.t<ReactQuery.infiniteData<followsPage>>,
   ) =>
     switch old {

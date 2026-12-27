@@ -445,11 +445,6 @@
       "count": 1
     }
   },
-  "src/state/queries/activity-subscriptions.ts": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/state/queries/pinned-post.ts": {
     "typescript/no-explicit-any": {
       "count": 1

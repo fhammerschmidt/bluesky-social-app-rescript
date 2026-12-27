@@ -52,10 +52,10 @@ jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolveDid(name),
   useResolveUriQuery: (uri: string) => mockResolveUri(uri),
 }))
-jest.mock('#/state/queries/known-followers', () => ({
+jest.mock('#/state/queries/KnownFollowersQueries', () => ({
   useProfileKnownFollowersQuery: (id: string | undefined) => mockQuery(id),
 }))
-jest.mock('#/state/queries/post-liked-by', () => ({
+jest.mock('#/state/queries/PostLikedByQueries', () => ({
   useLikedByQuery: (id: string | undefined) => mockQuery(id),
 }))
 jest.mock('#/lib/strings/errors', () => ({

@@ -316,26 +316,8 @@ external atmospherePublicationsProfiles: (
 external listMembersProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/post-liked-by")
-external postLikedByProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
-
-@module("#/state/queries/post-reposted-by")
-external postRepostedByProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
-
 @module("#/state/queries/post-quotes")
 external postQuotesProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
-
-@module("#/state/queries/profile-followers")
-external profileFollowersProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/profile-follows")
-external profileFollowsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
 @module("#/state/queries/actorSearchQueries")
@@ -354,18 +336,8 @@ external feedsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModerat
 external postThreadV2Profiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/known-followers")
-external knownFollowersProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
-
 @module("#/state/queries/explore-feed-previews")
 external exploreFeedPreviewsProfiles: (
-  ReactQuery.client,
-  string,
-) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
-
-@module("#/state/queries/activity-subscriptions")
-external activitySubscriptionsProfiles: (
   ReactQuery.client,
   string,
 ) => Iterable.t<ProfileModeration.view> = "findAllProfilesInQueryData"
@@ -398,12 +370,12 @@ let updateProfileShadow = (queryClient, did, value) => {
   updateProfiles(listMembersProfiles(queryClient, did))
   updateProfiles(MyBlockedAccounts.findAllProfilesInQueryData(queryClient, did))
   updateProfiles(MyMutedAccounts.findAllProfilesInQueryData(queryClient, did))
-  updateProfiles(postLikedByProfiles(queryClient, did))
-  updateProfiles(postRepostedByProfiles(queryClient, did))
+  updateProfiles(ProfileRelationCache.findLikes(queryClient, did))
+  updateProfiles(ProfileRelationCache.findReposts(queryClient, did))
   updateProfiles(postQuotesProfiles(queryClient, did))
   updateProfiles(ProfileQueryCache.findAllProfilesInQueryData(queryClient, did))
-  updateProfiles(profileFollowersProfiles(queryClient, did))
-  updateProfiles(profileFollowsProfiles(queryClient, did))
+  updateProfiles(ProfileRelationCache.findFollowers(queryClient, did))
+  updateProfiles(ProfileRelationCache.findFollows(queryClient, did))
   updateProfiles(
     UseGetSuggestedOnboardingUsersQuery.findAllProfilesInQueryData(
       queryClient,
@@ -439,9 +411,9 @@ let updateProfileShadow = (queryClient, did, value) => {
   updateProfiles(listConvoRequestsProfiles(queryClient, did))
   updateProfiles(feedsProfiles(queryClient, did))
   updateProfiles(postThreadV2Profiles(queryClient, did))
-  updateProfiles(knownFollowersProfiles(queryClient, did))
+  updateProfiles(ProfileRelationCache.findKnownFollowers(queryClient, did))
   updateProfiles(exploreFeedPreviewsProfiles(queryClient, did))
-  updateProfiles(activitySubscriptionsProfiles(queryClient, did))
+  updateProfiles(ProfileRelationCache.findSubscriptions(queryClient, did))
   updateProfiles(notifsProfiles(queryClient, did))
   updateProfiles(contactMatchesProfiles(queryClient, did))
   updateProfiles(messagesProfiles(queryClient, did))

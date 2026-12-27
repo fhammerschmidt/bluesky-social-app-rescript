@@ -40,7 +40,7 @@ type knownPage = {followers: array<Profile.view>}
 type like = {actor: Profile.view}
 type likePage = {likes: array<like>}
 
-@module("#/state/queries/known-followers")
+@module("#/state/queries/KnownFollowersQueries")
 external useProfileKnownFollowersQuery: option<string> => result<knownPage> =
   "useProfileKnownFollowersQuery"
 
@@ -50,7 +50,7 @@ type resolvedUriQuery = {data: Nullable.t<resolvedUri>, error: Nullable.t<unknow
 @module("#/state/queries/resolveUri")
 external useResolveUriQuery: string => resolvedUriQuery = "useResolveUriQuery"
 
-@module("#/state/queries/post-liked-by")
+@module("#/state/queries/PostLikedByQueries")
 external useLikedByQuery: option<string> => result<likePage> = "useLikedByQuery"
 
 @module("#/lib/hooks/useInitialNumToRender")

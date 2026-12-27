@@ -112,7 +112,7 @@ jest.mock('#/state/queries/profile', () => ({
     isPending: mockUpdatePending,
   }),
 }))
-jest.mock('#/state/queries/activity-subscriptions', () => ({
+jest.mock('#/state/queries/ActivitySubscriptionsQueries', () => ({
   useNotificationDeclarationQuery: () => ({
     data: mockDeclaration,
     isPending: mockPending,

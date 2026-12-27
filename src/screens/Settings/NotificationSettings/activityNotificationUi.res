@@ -14,7 +14,7 @@ type activityQuery = {
   hasNextPage: bool,
 }
 
-@module("#/state/queries/activity-subscriptions")
+@module("#/state/queries/ActivitySubscriptionsQueries")
 external useActivitySubscriptionsQuery: unit => activityQuery = "useActivitySubscriptionsQuery"
 
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"

@@ -2,7 +2,7 @@
 // iterator control primitive and do not read a cache family until first next().
 @get external cachedPages: ReactQuery.infiniteData<'page> => Nullable.t<array<'page>> = "pages"
 
-let findPagedProfiles = (queryClient, root, did, profiles) =>
+let findPagedProfilesBy = (queryClient, root, did, items, profileOf) =>
   NativeControl.flatMapGenerator(
     () => {
       let queries: array<(ReactQuery.queryKey, Nullable.t<ReactQuery.infiniteData<'page>>)> =
@@ -22,9 +22,15 @@ let findPagedProfiles = (queryClient, root, did, profiles) =>
         () => pages->Array.asIterable,
         page =>
           NativeControl.flatMapGenerator(
-            () => profiles(page)->Array.asIterable,
-            profile => (ProfileModeration.did(profile) === did ? [profile] : [])->Array.asIterable,
+            () => items(page)->Array.asIterable,
+            item => {
+              let profile = profileOf(item)
+              (ProfileModeration.did(profile) === did ? [profile] : [])->Array.asIterable
+            },
           ),
       )
     },
   )
+
+let findPagedProfiles = (queryClient, root, did, profiles) =>
+  findPagedProfilesBy(queryClient, root, did, profiles, profile => profile)
