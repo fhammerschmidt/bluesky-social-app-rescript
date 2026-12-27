@@ -37,7 +37,7 @@ jest.mock('#/ageAssurance/data', () => ({
 const mockClearPersistedQueryStorage = jest.fn((_id: string) =>
   Promise.resolve(),
 )
-jest.mock('#/lib/persisted-query-storage', () => ({
+jest.mock('#/lib/persistedQueryStorage', () => ({
   clearPersistedQueryStorage: (id: string) =>
     mockClearPersistedQueryStorage(id),
 }))

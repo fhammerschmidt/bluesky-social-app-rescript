@@ -12,7 +12,7 @@ import {
   PersistQueryClientProvider,
 } from '@tanstack/react-query-persist-client'
 
-import {createPersistedQueryStorage} from '#/lib/persisted-query-storage'
+import {createPersistedQueryStorage} from '#/lib/persistedQueryStorage'
 import {listenNetworkConfirmed, listenNetworkLost} from '#/state/events'
 import {isQueryPersisted} from '#/state/queries/util'
 import * as env from '#/env'

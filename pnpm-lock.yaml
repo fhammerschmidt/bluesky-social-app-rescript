@@ -1054,6 +1054,9 @@ importers:
       expo-updates:
         specifier: 58.0.21
         version: 58.0.21(patch_hash=021469e7879209d5939504c15c39a9d94eda4e82cae30457ddc11f5f820a19e8)(expo-dev-client@58.0.18(expo@58.0.23)(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)))(expo@58.0.23)(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
+      idb-keyval:
+        specifier: 6.2.2
+        version: 6.2.2
       lande:
         specifier: 1.0.10
         version: 1.0.10
@@ -1078,6 +1081,9 @@ importers:
       react-native-keyboard-controller:
         specifier: 1.25.0
         version: 1.25.0(7bb06b40806dbeed134faa8bc0e2258f)
+      react-native-mmkv:
+        specifier: 3.3.3
+        version: 3.3.3(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       react-native-pager-view:
         specifier: 9.0.11
         version: 9.0.11(patch_hash=41db87b051f5bad7b513f0b65af5eeb02a843349e0d02fa11e8be28d1b9a74fd)(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)

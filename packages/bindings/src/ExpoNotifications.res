@@ -15,3 +15,6 @@ external getPermissionsAsync: unit => promise<permissions> = "getPermissionsAsyn
 
 @module("expo-notifications")
 external requestPermissionsAsync: requestOptions => promise<permissions> = "requestPermissionsAsync"
+
+// Native push token passed through to the registration service.
+type devicePushToken

@@ -39,7 +39,7 @@ jest.mock('#/ageAssurance/data', () => ({
   clearAgeAssuranceServerDataForAll: () => {},
   clearAgeAssuranceServerDataForDid: () => {},
 }))
-jest.mock('#/lib/persisted-query-storage', () => ({
+jest.mock('#/lib/persistedQueryStorage', () => ({
   clearPersistedQueryStorage: () => Promise.resolve(),
 }))
 jest.mock('#/lib/notifications/notifications', () => ({

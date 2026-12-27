@@ -6,9 +6,6 @@ type requiredData = {birthdate: option<string>, actorDeclaration?: ActorDeclarat
 type clientInput = {appviewClient: Client.t}
 type accountInput = {accountClient: Client.t}
 
-@module("#/lib/persisted-query-storage")
-external createStorage: string => ReactQueryPersistence.storage = "createPersistedQueryStorage"
-
 @module("#/state/session/clients")
 external publicAppviewClient: unit => Client.t = "getPublicAppviewClient"
 
@@ -17,19 +14,6 @@ external configMethod: Client.method<unit, Age.config> = "getConfig"
 
 @module("#/lexicons") @scope(("app", "bsky", "ageassurance"))
 external stateMethod: Client.method<Age.regionKey, Nullable.t<Server.serverData>> = "getState"
-
-@module("#/ageAssurance/debug") external debugEnabled: bool = "enabled"
-@module("#/ageAssurance/debug") external debugConfig: Age.config = "config"
-@module("#/ageAssurance/debug") external debugServerState: option<Server.serverData> = "serverState"
-@module("#/ageAssurance/debug") external debugOtherRequiredData: requiredData = "otherRequiredData"
-
-@module("#/ageAssurance/debug")
-external useMockDeviceSignals: bool = "useMockDeviceSignalsAPIResponse"
-
-@module("#/ageAssurance/debug")
-external debugDeviceSignals: option<ExpoAgeRange.response> = "deviceSignals"
-
-@module("#/ageAssurance/debug") external debugResolve: 'data => promise<'data> = "resolve"
 
 @module("#/lib/async/retry")
 external networkRetry: (float, unit => promise<'data>) => promise<'data> = "networkRetry"
@@ -49,8 +33,6 @@ external hasSnoozedBirthdate: Nullable.t<string> => bool = "hasSnoozedBirthdateU
 external snoozeBirthdate: Nullable.t<string> => unit = "snoozeBirthdateUpdateAllowedForDid"
 
 @module("#/lib/strings/time") external getAge: Date.t => float = "getAge"
-
-@module("#/env") external isDev: bool = "IS_DEV"
 
 @set
 external setAccountCreatedAt: (Nullable.t<Age.stateMetadata>, option<string>) => unit =
