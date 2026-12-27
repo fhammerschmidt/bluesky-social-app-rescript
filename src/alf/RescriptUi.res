@@ -654,3 +654,13 @@ type wideGutters = (float, [#wide])
 @module("#/alf") @scope("atoms") external myAuto: Style.t = "my_auto"
 
 @module("#/alf") @scope("atoms") external pb5xl: Style.t = "pb_5xl"
+
+@module("#/alf") @scope("atoms") external textLeft: Style.t = "text_left"
+
+@module("#/lib/custom-animations/PressableScale")
+external pressableScale: NativeControls.pressableComponent = "PressableScale"
+
+@module("#/alf")
+external nativePressable: NativeControls.pressableComponent => option<
+  NativeControls.pressableComponent,
+> = "native"

@@ -21,7 +21,7 @@ let useGetSuggestedUsersForSeeMoreQuery = (props: option<props>) => {
     }),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() =>
-        RecommendationQueries.aggregateUserInterests(preferences)
+        FeedRequestHeaders.aggregateUserInterests(preferences)
       )
       let data = await RescriptAtproto.Client.callWithHeaders(
         client,

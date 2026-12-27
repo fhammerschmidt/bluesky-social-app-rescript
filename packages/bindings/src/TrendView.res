@@ -6,3 +6,6 @@ type t = {
   postCount: float,
   actors: array<ProfileModeration.view>,
 }
+
+@get external topic: t => string = "topic"
+@get external category: t => Nullable.t<string> = "category"

@@ -16,7 +16,7 @@ let useGetSuggestedUsersForExploreQuery = (props: option<props>) => {
     queryKey: createGetSuggestedUsersForExploreQueryKey(props),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() =>
-        RecommendationQueries.aggregateUserInterests(preferences)
+        FeedRequestHeaders.aggregateUserInterests(preferences)
       )
       let data = await RescriptAtproto.Client.callWithHeaders(
         client,

@@ -5,7 +5,7 @@ import {
   aggregateUserInterests,
   createBskyAppviewHeaders,
   createBskyTopicsHeader,
-} from '#/lib/api/feed/utils'
+} from '#/lib/api/feed/feedRequestHeaders'
 import {useApplyProfileShadow} from '#/state/cache/profileShadow'
 import {useLanguagePrefs} from '#/state/preferences/languages'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'

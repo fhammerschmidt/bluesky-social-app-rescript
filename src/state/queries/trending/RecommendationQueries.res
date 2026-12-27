@@ -3,7 +3,7 @@ type profile = ProfileModeration.view
 type actorData = {actors: array<profile>, recIdStr?: string, recId?: string}
 type recIdOverride = {recId: option<string>}
 external responseFromFields: dict<unknown> => actorData = "%identity"
-type preferences
+type preferences = FeedRequestHeaders.preferences
 type preferenceQuery = {data: option<preferences>}
 
 @module("#/state/queries/preferences")
@@ -12,18 +12,15 @@ external usePreferences: unit => preferenceQuery = "usePreferencesQuery"
 @module("#/state/preferences/languages")
 external getContentLanguages: unit => array<string> = "getContentLanguages"
 
-@module("#/lib/api/feed/utils")
-external aggregateUserInterests: option<preferences> => string = "aggregateUserInterests"
-
-@module("#/lib/api/feed/utils")
-external createBskyTopicsHeader: string => dict<string> = "createBskyTopicsHeader"
-
 @module("#/state/queries") @scope(("STALE", "MINUTES")) external threeMinutes: float = "THREE"
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 
 let headers = interests => {
   let contentLangs = getContentLanguages()->Array.join(",")
-  dict{...createBskyTopicsHeader(interests()), "Accept-Language": contentLangs}
+  dict{
+    ...FeedRequestHeaders.createBskyTopicsHeader(Some(interests())),
+    "Accept-Language": contentLangs,
+  }
 }
 
 let aliasRecId = (data: actorData, message) => {

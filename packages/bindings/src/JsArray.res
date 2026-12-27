@@ -144,3 +144,5 @@ external babelArrayLikeToArray: array<'a> => array<'a> = "default"
 type truthinessPredicate
 @val external booleanPredicate: truthinessPredicate = "Boolean"
 @send external filterPresent: (array<option<'a>>, truthinessPredicate) => array<'a> = "filter"
+
+@send external flatMapWithIndex: (array<'a>, ('a, int) => array<'b>) => array<'b> = "flatMap"
