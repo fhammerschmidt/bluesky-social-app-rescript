@@ -145,7 +145,5 @@ type truthinessPredicate
 @val external booleanPredicate: truthinessPredicate = "Boolean"
 @send external filterPresent: (array<option<'a>>, truthinessPredicate) => array<'a> = "filter"
 
-@send external flatMapWithIndex: (array<'a>, ('a, int) => array<'b>) => array<'b> = "flatMap"
-
 // The caller checks Array.isArray on a foreign value before invoking includes.
 @send external includesUnknown: (unknown, 'a) => bool = "includes"

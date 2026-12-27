@@ -47,17 +47,7 @@ export interface FeedAPI {
   }): Promise<FeedAPIResponse>
 }
 
-export interface ReasonFeedSource {
-  $type: 'reasonFeedSource'
-  uri: string
-  href: string
-}
-
-export function isReasonFeedSource(v: unknown): v is ReasonFeedSource {
-  return (
-    !!v &&
-    typeof v === 'object' &&
-    '$type' in v &&
-    v.$type === 'reasonFeedSource'
-  )
-}
+export {
+  isReasonFeedSource,
+  type ReasonFeedSource,
+} from '#/lib/api/feed/FeedApiTypes'

@@ -31,7 +31,7 @@ let useGetSuggestedFeedsQuery = ({?enabled}: props) => {
         {headers: headers},
       )
       // Preserve original recommendation rank even when a saved feed is filtered.
-      let feeds = JsArray.flatMapWithIndex(response.feeds, (feed, position) => {
+      let feeds = Array.flatMapWithIndex(response.feeds, (feed, position) => {
         let saved =
           savedFeeds->Option.mapOr(false, saved =>
             JsValue.isTruthy(

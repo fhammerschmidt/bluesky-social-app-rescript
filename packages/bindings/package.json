@@ -74,6 +74,7 @@
     "lande": "1.0.10",
     "libphonenumber-js": "1.13.1",
     "lodash.debounce": "4.0.8",
+    "lodash.shuffle": "4.2.0",
     "lodash.throttle": "4.1.1",
     "nanoid": "5.1.11",
     "react-native": "0.88.1",

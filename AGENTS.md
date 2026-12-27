@@ -65,6 +65,9 @@ Prefer using the latest features available for each of these libraries (exact ve
   when the caught reason is ignored. Retain a native raw-catch boundary only
   where using the caught value would trigger ReScript exception normalization
   and change observable identity or behavior.
+- Prefer inline nested record types for single-use shapes when this improves
+  readability. Keep meaningful named types for reused/public contracts and
+  external boundaries that need them.
 - Prefer checked coercions (`:>`) over unchecked casts and keep unavoidable
   foreign-value conversions narrowly typed at their interop boundary.
 - Prefer `option<'a>` for absence-only APIs and `@return(nullable)` on foreign
@@ -86,6 +89,15 @@ Prefer using the latest features available for each of these libraries (exact ve
 - Use `let?` when it makes Option/Result control flow genuinely clearer; preserve
   original evaluation order and null/undefined/error semantics. Do not restyle
   unrelated code.
+
+### Final migration cleanup
+
+Compare matched original and ReScript application implementation LOC by source
+family, excluding interfaces (`.resi`), TS declarations, tests, and reusable
+bindings (report them separately). Review the largest absolute and relative
+growth for avoidable scaffolding, duplicated contracts, single-use record types,
+and ordinary PPX/JSX opportunities. Preserve behavior, readability and genuine
+foreign ABI semantics; do not optimize for LOC alone.
 
 ## Essential Commands
 

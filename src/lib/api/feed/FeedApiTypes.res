@@ -6,12 +6,14 @@ type reason
 type reply = {parent: replyParent}
 type item = {post: Post.t, reply?: reply, reason?: reason}
 type page = {cursor?: string, feed: array<item>}
-type timelinePage = {cursor?: string, startCursor?: string, feed: array<item>}
+type source = [#discover]
+type timelinePage = {cursor?: string, startCursor?: string, source?: source, feed: array<item>}
 type fetchParams = {cursor: option<string>, limit: float, signal?: Abort.signal}
 
 type timelineFetchParams = {
   cursor: option<string>,
   since?: string,
+  source?: source,
   limit: float,
   signal?: Abort.signal,
 }
@@ -26,6 +28,15 @@ type timelineApi = {
 type timelineParams = {cursor: option<string>, limit: float}
 type timelineParamsV2 = {cursor: option<string>, since: option<string>, limit: float}
 type peekParams = {limit: float}
+@val external dev: bool = "__DEV__"
+type customParams = {feed: string, limit?: float, cursor?: string}
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external customFeed: Client.method<customParams, Nullable.t<page>> = "getFeed"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external customFeedPage: Client.method<customParams, page> = "getFeed"
+
 type actorParams = {actor: string, limit?: float, cursor?: string}
 
 type authorParams = {
@@ -71,3 +82,18 @@ let fetch = async (client, method, params) => {
   let {?cursor, feed}: page = await client->Client.call(method, params)
   ({?cursor, feed}: page)
 }
+
+@get external reasonTag: 'a => option<string> = "$type"
+
+let isReasonFeedSource = reason =>
+  JsValue.isTruthy(reason) &&
+  typeof(reason) === #object &&
+  JsObject.hasProperty(reason, "$type") &&
+  reasonTag(reason) === Some("reasonFeedSource")
+
+// The merged-source request always has these fields in this order; preserve
+// the existing SDK query-string order rather than the open custom params view.
+type mergeRequest = {cursor: option<string>, limit: float, feed: string}
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external customFeedMerge: Client.method<mergeRequest, page> = "getFeed"

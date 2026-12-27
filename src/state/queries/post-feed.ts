@@ -19,10 +19,10 @@ import {CustomFeedAPI} from '#/lib/api/feed/CustomFeedApi'
 import {DemoFeedAPI} from '#/lib/api/feed/DemoFeedApi'
 import {aggregateUserInterests} from '#/lib/api/feed/feedRequestHeaders'
 import {FollowingFeedAPI} from '#/lib/api/feed/FollowingFeedApi'
-import {HomeFeedAPI} from '#/lib/api/feed/home'
+import {HomeFeedAPI} from '#/lib/api/feed/HomeFeedApi'
 import {LikesFeedAPI} from '#/lib/api/feed/LikesFeedApi'
 import {ListFeedAPI} from '#/lib/api/feed/ListFeedApi'
-import {MergeFeedAPI} from '#/lib/api/feed/merge'
+import {MergeFeedAPI} from '#/lib/api/feed/MergeFeedApi'
 import {PostListFeedAPI} from '#/lib/api/feed/PostListFeedApi'
 import {type FeedAPI, type ReasonFeedSource} from '#/lib/api/feed/types'
 import {
@@ -439,7 +439,7 @@ function createApi({
 }) {
   if (feedDesc === 'following') {
     if (feedParams.mergeFeedEnabled) {
-      return new MergeFeedAPI({
+      return MergeFeedAPI({
         client,
         feedParams,
         feedTuners,
@@ -447,7 +447,7 @@ function createApi({
       })
     } else {
       if (enableFollowingToDiscoverFallback) {
-        return new HomeFeedAPI({client, userInterests})
+        return HomeFeedAPI({client, userInterests})
       } else {
         return FollowingFeedAPI({client})
       }

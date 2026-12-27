@@ -1,7 +1,7 @@
 import {type app} from '#/lexicons'
 import {createFeedViewPostsSlices} from './feed-manip'
 
-jest.mock('./feed/home', () => ({
+jest.mock('./feed/HomeFeedApi', () => ({
   FALLBACK_MARKER_POST: {post: {uri: 'at://did:plc:test/app.bsky.feed.post/1'}},
 }))
 
