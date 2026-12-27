@@ -15,10 +15,10 @@ type joinOption = {name: string, owner: string, member: string}
 let joinLinkToKey = (link: U.link) =>
   `${link.joinRule}${link.requireApproval ? ":requireApproval" : ""}`
 
-let keyToJoinLink = key => {
+let keyToJoinLink = (key): GroupChatQueryTypes.updateRule => {
   let parts = key->String.split(":")
   {
-    U.joinRule: parts->Array.getUnsafe(0),
+    GroupChatQueryTypes.joinRule: parts->Array.getUnsafe(0),
     requireApproval: parts->Array.get(1) == Some("requireApproval"),
   }
 }
@@ -59,13 +59,13 @@ let \"InviteLinkDialog" = (props: props) => {
       dict{"convoId": JsValue.toUnknown(convoId), "method": JsValue.toUnknown(method)},
     )
   let {mutate: createJoinLink, isPending: isCreating} = U.useCreate(
-    convoId,
+    Some(convoId),
     {
-      onSuccess: () => {
+      onSuccess: _ => {
         metric("groupchat:owner:inviteLink:create")
         setStep(Manage)
       },
-      onError: () =>
+      onError: _ =>
         DmMessageActionUi.toastWithOptions(
           l(Lingui.msg({message: "Failed to create invite link"})),
           {kind: #error},
@@ -73,10 +73,10 @@ let \"InviteLinkDialog" = (props: props) => {
     },
   )
   let {mutate: editJoinLink, isPending: isEditing} = U.useEdit(
-    convoId,
+    Some(convoId),
     {
-      onSuccess: () => setStep(Manage),
-      onError: () =>
+      onSuccess: _ => setStep(Manage),
+      onError: _ =>
         DmMessageActionUi.toastWithOptions(
           l(Lingui.msg({message: "Failed to edit invite link"})),
           {kind: #error},
@@ -84,10 +84,10 @@ let \"InviteLinkDialog" = (props: props) => {
     },
   )
   let {mutate: disableJoinLink, isPending: isDisabling} = U.useDisable(
-    convoId,
+    Some(convoId),
     {
-      onSuccess: () => metric("groupchat:owner:inviteLink:disable"),
-      onError: () =>
+      onSuccess: _ => metric("groupchat:owner:inviteLink:disable"),
+      onError: _ =>
         DmMessageActionUi.toastWithOptions(
           l(Lingui.msg({message: "Failed to disable invite link"})),
           {kind: #error},
@@ -95,9 +95,9 @@ let \"InviteLinkDialog" = (props: props) => {
     },
   )
   let {mutate: enableJoinLink, isPending: isEnabling} = U.useEnable(
-    convoId,
+    Some(convoId),
     {
-      onError: () =>
+      onError: _ =>
         DmMessageActionUi.toastWithOptions(
           l(Lingui.msg({message: "Failed to enable invite link"})),
           {kind: #error},

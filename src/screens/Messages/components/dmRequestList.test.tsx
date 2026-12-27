@@ -220,7 +220,7 @@ jest.mock('#/components/Prompt', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockEvents.push(['toast', ...args]),
 }))
-jest.mock('#/state/queries/messages/withdraw-join-group-chat', () => ({
+jest.mock('#/state/queries/messages/withdrawJoinGroupChat', () => ({
   useWithdrawJoinGroupChatRequest: (options: WithdrawOptions) => {
     mockOptions(options)
     return {

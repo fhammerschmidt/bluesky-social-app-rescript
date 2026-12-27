@@ -158,19 +158,19 @@ jest.mock('react-native-reanimated', () => ({
   ZoomIn: mockAnimation,
   FadeOutUp: mockAnimation,
 }))
-jest.mock('#/state/queries/messages/create-join-link', () => ({
+jest.mock('#/state/queries/messages/createJoinLink', () => ({
   useCreateJoinLink: (id: string, options: Options) =>
     mockMutation('create', id, options),
 }))
-jest.mock('#/state/queries/messages/edit-join-link', () => ({
+jest.mock('#/state/queries/messages/editJoinLink', () => ({
   useEditJoinLink: (id: string, options: Options) =>
     mockMutation('edit', id, options),
 }))
-jest.mock('#/state/queries/messages/disable-join-link', () => ({
+jest.mock('#/state/queries/messages/disableJoinLink', () => ({
   useDisableJoinLink: (id: string, options: Options) =>
     mockMutation('disable', id, options),
 }))
-jest.mock('#/state/queries/messages/enable-join-link', () => ({
+jest.mock('#/state/queries/messages/enableJoinLink', () => ({
   useEnableJoinLink: (id: string, options: Options) =>
     mockMutation('enable', id, options),
 }))

@@ -12,7 +12,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ChatInvitePreview} from '#/state/queries/join-links'
+import {type ChatInvitePreview} from '#/state/queries/joinLinks'
 import {type chat} from '#/lexicons'
 import {
   Card,
@@ -105,7 +105,7 @@ jest.mock('#/alf', () => ({atoms: {}, useTheme: () => mockTheme}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockUseContext(mockInputs).hasSession}),
 }))
-jest.mock('#/state/queries/join-links', () => ({
+jest.mock('#/state/queries/joinLinks', () => ({
   useJoinLinkPreviewsQuery: (props: unknown) => {
     mockQuery(props)
     return mockUseContext(mockInputs).query

@@ -15,7 +15,7 @@ type props = {
 type activeConvo = {convo: Util.convoWithDetails}
 @module("#/state/messages/convo") external useConvoActive: unit => activeConvo = "useConvoActive"
 
-@module("#/state/queries/join-links")
+@module("#/state/queries/joinLinks")
 external isKnownJoinLinkPreview: unknown => bool = "isKnownJoinLinkPreview"
 
 @get external previewCode: unknown => string = "code"

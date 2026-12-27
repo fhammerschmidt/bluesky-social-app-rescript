@@ -14,7 +14,7 @@ import {useMessagesEventBus} from '#/state/messages/events'
 import {
   invalidateAllJoinLinkPreviews,
   invalidateJoinLinkPreviewsForConvo,
-} from '#/state/queries/join-links'
+} from '#/state/queries/joinLinks'
 import {useChatClient, useSession} from '#/state/session'
 import {chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'

@@ -1,7 +1,7 @@
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
 import {logger} from '#/logger'
-import {invalidateJoinLinkPreviewsForConvo} from '#/state/queries/join-links'
+import {invalidateJoinLinkPreviewsForConvo} from '#/state/queries/joinLinks'
 import {useChatClient} from '#/state/session'
 import {chat} from '#/lexicons'
 import {

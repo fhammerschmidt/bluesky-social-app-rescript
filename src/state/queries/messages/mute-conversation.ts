@@ -5,7 +5,7 @@ import {chat} from '#/lexicons'
 import {
   rollbackConvoOptimistic,
   updateConvoOptimistic,
-} from './utils/convo-cache'
+} from './utils/convoCache'
 
 export function useMuteConvo(
   convoId: string | undefined,

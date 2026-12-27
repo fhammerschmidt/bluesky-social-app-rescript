@@ -129,7 +129,7 @@ jest.mock('#/components/dms/ChatInvite', () => ({
 jest.mock('#/state/messages/convo', () => ({
   useConvoActive: () => ({convo: {view: {id: 'conversation'}}}),
 }))
-jest.mock('#/state/queries/join-links', () => ({
+jest.mock('#/state/queries/joinLinks', () => ({
   isKnownJoinLinkPreview: (x: {code?: string}) => typeof x.code === 'string',
 }))
 const local = setupI18n({locale: 'en', messages: {en}})
