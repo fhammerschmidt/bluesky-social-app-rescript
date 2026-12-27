@@ -22,7 +22,7 @@ jest.mock('react-native-mmkv', () => ({
   },
 }))
 
-import {createPersistedQueryStorage} from '../persisted-query-storage'
+import {createPersistedQueryStorage} from '../persistedQueryStorage'
 
 describe('createPersistedQueryStorage', () => {
   it('should create isolated storage instances', async () => {

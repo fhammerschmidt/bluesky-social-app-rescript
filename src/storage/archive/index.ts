@@ -1,4 +1,4 @@
-import {create} from '#/storage/archive/db'
+import {create} from '#/storage/archive/db/archiveDb'
 import {type DB} from '#/storage/archive/db/types'
 import {type Device} from '#/storage/archive/schema'
 

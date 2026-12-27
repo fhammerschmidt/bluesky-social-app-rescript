@@ -46,7 +46,7 @@ import {
 } from './logging'
 export type {SessionAccount} from '#/state/session/types'
 
-import {clearPersistedQueryStorage} from '#/lib/persisted-query-storage'
+import {clearPersistedQueryStorage} from '#/lib/persistedQueryStorage'
 import {
   type SessionApiContext,
   type SessionStateContext,

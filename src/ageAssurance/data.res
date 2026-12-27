@@ -19,7 +19,7 @@ let queryClient = ReactQuery.Dedicated.makeConfiguredClient({
 })
 
 let persister = ReactQueryPersistence.createAsyncStoragePersister({
-  storage: Boundary.createStorage("age-assurance"),
+  storage: PersistedQueryStorage.createPersistedQueryStorage("age-assurance"),
   key: "age-assurance-query-client",
 })
 
@@ -77,8 +77,8 @@ external assimilateRequired: (accountInput => promise<requiredReturn>) => accoun
 > = "%identity"
 
 let getConfig = assimilateConfig(async () =>
-  if Boundary.debugEnabled {
-    PendingConfig(Boundary.debugResolve(Boundary.debugConfig)->nativePromise)
+  if Debug.enabled {
+    PendingConfig(Debug.resolve(Debug.config)->nativePromise)
   } else {
     let config = await Client.callWithoutParams(
       Boundary.publicAppviewClient(),
@@ -129,7 +129,7 @@ let refetchConfig = async () => {
 let useConfigQuery = () =>
   ReactQuery.Dedicated.useCustomInitialValueQuery(
     {
-      staleTime: Boundary.isDev ? 5_000.0 : 3_600_000.0,
+      staleTime: AppEnv.isDev ? 5_000.0 : 3_600_000.0,
       initialData: getConfigFromCache(),
       initialDataUpdatedAt: () =>
         ReactQuery.Dedicated.getQueryState(queryClient, configQueryKey)->Option.map(state =>
@@ -150,9 +150,9 @@ let createServerStateQueryKey = ({did}: didInput) => ["serverState", did]
 let serverKey = did => [Nullable.make("serverState"), did]
 
 let getServerState = assimilateState(async ({appviewClient}: clientInput) => {
-  switch (Boundary.debugEnabled, Boundary.debugServerState) {
+  switch (Debug.enabled, Debug.serverState) {
   | (true, Some(serverState)) if JsValue.isTruthy(serverState) =>
-    PendingState(Boundary.debugResolve(Null.make(serverState))->nativePromise)
+    PendingState(Debug.resolve(Null.make(serverState))->nativePromise)
   | _ =>
     switch Boundary.getGeolocation(["mergedGeolocation"])->Nullable.toOption {
     | Some(geolocation) =>
@@ -317,8 +317,8 @@ let createOtherRequiredDataQueryKey = ({did}: didInput) => ["otherRequiredData",
 let otherKey = did => [Nullable.make("otherRequiredData"), did]
 
 let getOtherRequiredData = assimilateRequired(async ({accountClient}: accountInput) =>
-  if Boundary.debugEnabled {
-    PendingRequired(Boundary.debugResolve(Boundary.debugOtherRequiredData)->nativePromise)
+  if Debug.enabled {
+    PendingRequired(Debug.resolve(Debug.otherRequiredData)->nativePromise)
   } else {
     let did = Client.did(accountClient)
     let (prefs, actorDeclaration) = await Promise.all2((
@@ -455,12 +455,10 @@ let requestDeviceSignals = NativeControl.createPreparedAwaitRecovery(
   },
 )
 
-let debugDeviceSignals = JsPromise.assimilatedAsync(async () =>
-  Boundary.debugResolve(Boundary.debugDeviceSignals)
-)
+let debugDeviceSignals = JsPromise.assimilatedAsync(async () => Debug.resolve(Debug.deviceSignals))
 
 let getDeviceSignals = () =>
-  if Boundary.debugEnabled && Boundary.useMockDeviceSignals {
+  if Debug.enabled && Debug.useMockDeviceSignalsAPIResponse {
     debugDeviceSignals()
   } else if !AgeAssuranceConstants.deviceSignalsSupported {
     Promise.resolve(None)
