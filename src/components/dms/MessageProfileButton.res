@@ -7,25 +7,6 @@ type navigation
 type navigateParams = {conversation: string}
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external navigate: (navigation, [#MessagesConversation], navigateParams) => unit = "navigate"
-type emailInstructions = {instructions: array<React.element>}
-type verifyEmail = (unit => unit, emailInstructions) => unit => unit
-
-@module("#/lib/hooks/useRequireEmailVerification")
-external useRequireEmailVerification: unit => verifyEmail = "useRequireEmailVerification"
-
-type convo = {id: string}
-type availability = {canChat: bool, convo: Nullable.t<convo>}
-type query = {data: Nullable.t<availability>}
-
-@module("#/state/queries/messages/get-convo-availability")
-external useAvailability: string => query = "useGetConvoAvailabilityQuery"
-
-type initiation = {convo: convo}
-type initiateOptions = {onSuccess: initiation => unit, onError: unit => unit}
-type initiateMutation = {mutate: array<string> => unit}
-
-@module("#/state/queries/messages/get-convo-for-members")
-external useInitiate: initiateOptions => initiateMutation = "useGetConvoForMembers"
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 
@@ -60,22 +41,22 @@ let \"MessageProfileButton" = (props: props) => {
   let t = Ui.useTheme()
   let ax = PostUi.useAnalytics()
   let navigation = useNavigation()
-  let requireEmail = useRequireEmailVerification()
+  let requireEmail = DmEmailVerification.useRequireEmailVerification()
   let profile = props.profile
   let did = profile->Profile.did
-  let {data: convoAvailability} = useAvailability(did)
-  let {mutate: initiateConvo} = useInitiate({
+  let convoAvailability = GetConvoAvailability.useGetConvoAvailabilityQuery(did, None).data
+  let {mutate: initiateConvo} = GetConvoForMembers.useGetConvoForMembers({
     onSuccess: ({convo}) => {
       ax->PostUi.metric("chat:open", logContext())
       navigation->navigate(#MessagesConversation, {conversation: convo.id})
     },
-    onError: () => showToast(l(Lingui.msg({message: "Failed to create conversation"}))),
+    onError: _ => showToast(l(Lingui.msg({message: "Failed to create conversation"}))),
   })
   let onPress = React.useCallback5(() => {
     switch convoAvailability {
     | Nullable.Value(data) if data.canChat =>
       switch data.convo {
-      | Nullable.Value(convo) =>
+      | Some(convo) =>
         ax->PostUi.metric("chat:open", logContext())
         navigation->navigate(#MessagesConversation, {conversation: convo.id})
       | _ =>

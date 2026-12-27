@@ -1100,3 +1100,16 @@ external updateMatchingKey: (
   keyPredicateOptions<'key>,
   Nullable.t<'result> => Nullable.t<'result>,
 ) => array<(queryKey, Nullable.t<'result>)> = "setQueriesData"
+
+// Both native lifecycle callbacks use only the result/rejection, not variables.
+type resultCallbackMutationOptions<'variables, 'result> = {
+  @as("mutationFn") runResult: 'variables => promise<'result>,
+  @as("onSuccess") resultSuccess: 'result => unit,
+  @as("onError") resultError: JsPromise.reason => unit,
+}
+
+@module("@tanstack/react-query")
+external useResultCallbackMutation: resultCallbackMutationOptions<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

@@ -54,16 +54,12 @@ let \"InitiateChatFlow" = (
     status: #accepted,
     lockStatus: #unlocked,
   })
-  let {data: chatStatus} = U.useStatus()
+  let chatStatus = GetChatStatus.useChatActorStatusQuery()->ReactQuery.fullData
   let canCreateGroups =
     chatStatus
-    ->Nullable.toOption
-    ->Option.flatMap(status => status.canCreateGroups->Nullable.toOption)
+    ->Option.flatMap(status => status.canCreateGroups)
     ->Option.getOr(true)
-  let groupMemberLimit =
-    chatStatus
-    ->Nullable.toOption
-    ->Option.flatMap(status => status.groupMemberLimit->Nullable.toOption)
+  let groupMemberLimit = chatStatus->Option.flatMap(status => status.groupMemberLimit)
   let (state, dispatch) = React.useReducer(
     S.reducer,
     {

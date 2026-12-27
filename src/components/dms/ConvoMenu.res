@@ -178,7 +178,7 @@ let \"ConvoMenu" = (props: props) => {
   let {listBlocks} = props.blockInfo
   let reportSubject = Util.getConvoReportSubject(props.convo, Actions.accountDid(currentAccount))
   <>
-    <Menu.Root control={props.control}>
+    <Menu.Root control=?{props.control}>
       {props.hideTrigger->Option.getOr(false)
         ? React.null
         : <View style={Style.Array([props.style->Option.getOr(Style.Undefined)])}>

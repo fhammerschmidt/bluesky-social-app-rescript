@@ -179,10 +179,10 @@ jest.mock('#/state/queries/profile', () => ({
 jest.mock('#/lib/hooks/useRequireEmailVerification', () => ({
   useRequireEmailVerification: () => mockVerify,
 }))
-jest.mock('#/state/queries/messages/get-convo-availability', () => ({
+jest.mock('#/state/queries/messages/getConvoAvailability', () => ({
   useGetConvoAvailabilityQuery: () => ({data: mockAvailability}),
 }))
-jest.mock('#/state/queries/messages/get-convo-for-members', () => ({
+jest.mock('#/state/queries/messages/getConvoForMembers', () => ({
   useGetConvoForMembers: (...args: Parameters<typeof mockInitiateOptions>) => {
     mockInitiateOptions(...args)
     return {mutate: mockInitiate}
