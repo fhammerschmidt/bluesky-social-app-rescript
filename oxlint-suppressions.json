@@ -430,11 +430,6 @@
       "count": 1
     }
   },
-  "src/state/cache/thread-mutes.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "src/state/cache/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1

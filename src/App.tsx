@@ -27,7 +27,7 @@ import {
   prefetchAppConfig,
   Provider as AppConfigProvider,
 } from '#/state/appConfig'
-import {Provider as MutedThreadsProvider} from '#/state/cache/thread-mutes'
+import {Provider as MutedThreadsProvider} from '#/state/cache/ThreadMutes'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
 import {Provider as EmailVerificationProvider} from '#/state/email-verification'
 import {listenSessionDropped} from '#/state/events'

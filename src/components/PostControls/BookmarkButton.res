@@ -1,7 +1,7 @@
 module PostView = RescriptAtproto.PostView
 module RenderChild = ReactElements.RenderChild
 
-type logContext = [#FeedItem | #PostThreadItem | #Post | #ImmersiveVideo]
+type logContext = PostMutations.logContext
 type entryPoint = [#BookmarkButton | #PostMenu | #ShareMenu]
 
 type props = {

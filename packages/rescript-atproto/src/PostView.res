@@ -41,3 +41,5 @@ let authorDid = post => author(post).did
 // Both unavailable feed view kinds carry the original URI.
 type unavailable
 @get external unavailableUri: unavailable => string = "uri"
+
+@get external threadMuted: viewer => Nullable.t<bool> = "threadMuted"
