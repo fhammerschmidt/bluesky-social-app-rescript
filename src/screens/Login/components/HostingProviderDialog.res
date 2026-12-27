@@ -64,27 +64,27 @@ module DialogInner = {
         >
           {Lingui.trans(Lingui.msgTag`Choose your hosting provider`)}
         </RescriptUi.Text>
-        <SegmentedControlUi.Root
+        <SegmentedControl.RootView
           kind=#tabs
           label={l(Lingui.msgTag`Hosting provider`)}
           value={fixedOption :> string}
           onChange=onChangeChoice
         >
-          <SegmentedControlUi.Item
+          <SegmentedControl.ItemView
             testID="automaticSelectBtn" value="automatic" label={l(Lingui.msgTag`Automatic`)}
           >
-            <SegmentedControlUi.ItemText>
+            <SegmentedControl.ItemTextView>
               {React.string(l(Lingui.msgTag`Automatic`))}
-            </SegmentedControlUi.ItemText>
-          </SegmentedControlUi.Item>
-          <SegmentedControlUi.Item
+            </SegmentedControl.ItemTextView>
+          </SegmentedControl.ItemView>
+          <SegmentedControl.ItemView
             testID="manualSelectBtn" value="manual" label={l(Lingui.msgTag`Manual`)}
           >
-            <SegmentedControlUi.ItemText>
+            <SegmentedControl.ItemTextView>
               {React.string(l(Lingui.msgTag`Manual`))}
-            </SegmentedControlUi.ItemText>
-          </SegmentedControlUi.Item>
-        </SegmentedControlUi.Root>
+            </SegmentedControl.ItemTextView>
+          </SegmentedControl.ItemView>
+        </SegmentedControl.RootView>
         {switch fixedOption {
         | #automatic =>
           <NativeView.LabeledRole role=#tabpanel>

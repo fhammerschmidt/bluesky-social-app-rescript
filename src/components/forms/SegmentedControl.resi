@@ -36,3 +36,23 @@ let \"Root": React.component<rootProps>
 let \"Item": React.component<itemProps>
 let \"ItemText": React.component<itemTextProps>
 let \"ItemIcon": React.component<itemIconProps>
+
+module RootView: {
+  type props = rootProps
+  let make: React.component<props>
+}
+
+module ItemView: {
+  type props = itemProps
+  let make: React.component<props>
+}
+
+module ItemTextView: {
+  type props = itemTextProps
+  let make: React.component<props>
+}
+
+module ItemIconView: {
+  type props = itemIconProps
+  let make: React.component<props>
+}
