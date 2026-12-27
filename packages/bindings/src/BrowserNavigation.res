@@ -145,6 +145,10 @@ type horizontalScrollOptions = {x: float, animated: bool}
 type historyEntry = {lightbox: bool}
 type historyState = {lightbox: option<bool>}
 @val @scope("history") external pushHistoryEntry: (historyEntry, string) => unit = "pushState"
+
+@val @scope("history")
+external pushNullHistoryEntry: (@as(json`null`) _, string, string) => unit = "pushState"
+
 @val @scope("history") external historyState: Nullable.t<historyState> = "state"
 @val @scope("history") external historyBack: unit => unit = "back"
 
