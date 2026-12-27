@@ -40,7 +40,7 @@ let mixSamples = (pages: array<page>, batches) => {
       batches
       ->Array.get(rank)
       ->Option.getOr([])
-      ->Array.filter(sample => !(seen->Set.has(sample.FeedPostSelection.feedPostUri)))
+      ->Array.filter(sample => !(seen->Set.has(sample.FeedPostTypes.feedPostUri)))
     let slices = []
     let next = ref(0)
     for slice of Array.asIterable(page.slices) {

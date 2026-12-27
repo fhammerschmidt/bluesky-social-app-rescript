@@ -1,7 +1,7 @@
 // Pure row construction shared by the independent feed screens. Keep the
 // cached SDK objects intact; rows hold their original slices and items.
-type item
-type slice
+type item = FeedPostTypes.item
+type slice = FeedPostTypes.slice
 type page
 type feedback = {item: item, feedContext: Nullable.t<string>, reqId: Nullable.t<string>}
 

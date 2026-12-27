@@ -4,9 +4,6 @@ type liveOffer = {topKey: option<string>, authors: array<author>}
 type page = V2PostFeedTypes.page
 type row = PostFeedRows.row
 
-// Row planning bridges both feeds and remains opaque to avoid an initialization
-// cycle; both actual query implementations now share this slice representation.
-external feedSlice: PostFeedRows.slice => FeedPostSelection.t = "%identity"
 let faceLimit = 3
 
 let faceOf = (slice: FeedPostSelection.t) => {
@@ -31,9 +28,7 @@ let getPrependOffer = (rows: array<row>, page: page) => {
   let authors: array<author> = []
   for row of Array.asIterable(rows) {
     switch row {
-    | PostFeedRows.SliceItem({key, slice})
-      if JsValue.isTruthy(slice) && slices->Set.has(feedSlice(slice)) =>
-      let slice = feedSlice(slice)
+    | PostFeedRows.SliceItem({key, slice}) if JsValue.isTruthy(slice) && slices->Set.has(slice) =>
       keys->Array.push(key)
       if !(counted->Set.has(slice)) {
         counted->Set.add(slice)->ignore
@@ -63,7 +58,7 @@ let livePrependOffer = (offer: offer, rows: array<row>) => {
       if topKey.contents === None {
         topKey := Some(key)
       }
-      faceOf(feedSlice(slice))->Option.forEach(face => faces->Set.add(face.did)->ignore)
+      faceOf(slice)->Option.forEach(face => faces->Set.add(face.did)->ignore)
     | _ => ()
     }
   }
