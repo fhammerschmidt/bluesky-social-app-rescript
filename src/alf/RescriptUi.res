@@ -648,3 +648,5 @@ type wideGutters = (float, [#wide])
 @module("#/alf") external useWideGutters: wideGutters => Style.t = "useGutters"
 
 @module("#/alf") @scope("atoms") external mlAuto: Style.t = "ml_auto"
+
+@module("#/alf") @scope("atoms") external pr2xl: Style.t = "pr_2xl"
