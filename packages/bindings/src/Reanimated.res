@@ -721,3 +721,5 @@ module LayoutStyle = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@module("react-native-reanimated") @scope("Easing") external exp: easing = "exp"
