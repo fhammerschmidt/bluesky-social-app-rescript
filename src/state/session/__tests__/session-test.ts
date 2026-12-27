@@ -1,7 +1,7 @@
 import {type SessionData} from '@atproto/lex-password-session'
 import {describe, expect, it, jest} from '@jest/globals'
 
-import {sessionDataToSessionAccount} from '../session-core'
+import {sessionDataToSessionAccount} from '../SessionCore'
 import {
   type Action,
   getInitialState,

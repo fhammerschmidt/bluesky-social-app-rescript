@@ -109,8 +109,8 @@ const mockRebuild = jest.fn(
     return activated ? {bundle, account} : undefined
   },
 )
-jest.mock('../session-core', () => ({
-  ...jest.requireActual<object>('../session-core'),
+jest.mock('../SessionCore', () => ({
+  ...jest.requireActual<object>('../SessionCore'),
   createSessionBundleAndLogin: (...args: unknown[]) => mockLogin(...args),
   createSessionBundleAndResume: (...args: unknown[]) => mockResume(...args),
   createSessionBundleFromStoredAccount: (...args: unknown[]) =>
@@ -126,7 +126,7 @@ import {Provider, useSession, useSessionApi} from '#/state/session'
 import {
   type OnSessionChange,
   type SessionBundle,
-} from '#/state/session/session-core'
+} from '#/state/session/SessionCore'
 import {type SessionApiContext} from '#/state/session/types'
 
 const DID = 'did:plc:example123'

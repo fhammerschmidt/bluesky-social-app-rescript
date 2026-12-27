@@ -29,7 +29,7 @@ import {
   type OnSessionChange,
   registerBundleKillSwitch,
   type SessionBundle,
-} from './session-core'
+} from './SessionCore'
 import {sessionDataToSessionAccount} from './SessionData'
 import {configureModerationForAccount} from './SessionModeration'
 import {type SessionAccount} from './types'

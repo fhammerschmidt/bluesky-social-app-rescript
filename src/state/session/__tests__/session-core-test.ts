@@ -101,7 +101,7 @@ import {
   sessionAccountToSessionData,
   type SessionBundle,
   sessionDataToSessionAccount,
-} from '../session-core'
+} from '../SessionCore'
 import {
   asFetch,
   DID,
@@ -792,14 +792,13 @@ describe('PasswordSession.refresh through armed hooks', () => {
  */
 async function withFreshFactory(
   fetch: typeof globalThis.fetch,
-  run: (core: typeof import('../session-core')) => Promise<void>,
+  run: (core: typeof import('../SessionCore')) => Promise<void>,
 ) {
   const realFetch = globalThis.fetch
   globalThis.fetch = fetch
   try {
     await jest.isolateModulesAsync(async () => {
-      const core =
-        require('../session-core') as typeof import('../session-core')
+      const core = require('../SessionCore') as typeof import('../SessionCore')
       await run(core)
     })
   } finally {

@@ -161,3 +161,5 @@ let reportSessionFailure = (identity, context: context) =>
   } catch {
   | _ => ()
   }
+
+let getIdentity = ScopeKey.diagnostics
