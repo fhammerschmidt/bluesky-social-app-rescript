@@ -102,7 +102,7 @@ external optionalNumericMacroTemplate: taggedTemplate<option<float>, string> = "
 @module("@lingui/core/macro")
 external nullableTextMsgTag: taggedTemplate<Nullable.t<string>, descriptor> = "msg"
 
-type datePartsOptions = {month: [#short], day: [#numeric], year: option<[#numeric]>}
+type datePartsOptions = {month: [#short | #long], day: [#numeric], year: option<[#numeric]>}
 @send external dateWithParts: (i18n, Date.t, datePartsOptions) => string = "date"
 
 // Post counters truncate compact values instead of rounding up.

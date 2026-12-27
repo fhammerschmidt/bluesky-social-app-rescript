@@ -144,3 +144,19 @@ let \"RemoveMemberPrompt" = ({control, displayName, onConfirm}: removeProps) => 
 }
 
 let \"RemoveMemberPrompt" = React.component(\"RemoveMemberPrompt")
+
+module EditNameView = {
+  let make = \"EditNamePrompt"
+}
+
+module LockChatView = {
+  let make = \"LockChatPrompt"
+}
+
+module LeaveChatView = {
+  let make = \"LeaveChatPrompt"
+}
+
+module LeaveAndLockChatView = {
+  let make = \"LeaveAndLockChatPrompt"
+}

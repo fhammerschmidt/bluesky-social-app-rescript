@@ -170,3 +170,5 @@ let \"AddMembersLink" = ({convo, ?disabled}: props) => {
 }
 
 let \"AddMembersLink" = React.component(\"AddMembersLink")
+
+let make = \"AddMembersLink"

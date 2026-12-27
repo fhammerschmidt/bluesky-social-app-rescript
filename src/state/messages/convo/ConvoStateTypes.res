@@ -278,6 +278,7 @@ let asActive = state => {
 }
 
 type groupDetails = {
+  createdAt: string,
   name: string,
   joinLink?: GroupChatQueryTypes.link,
   lockStatus: string,

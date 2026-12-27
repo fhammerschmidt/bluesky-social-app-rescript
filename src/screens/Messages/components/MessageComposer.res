@@ -186,13 +186,13 @@ let \"MessageComposer" = (props: props) => {
   let {needsEmailVerification} = RequestUi.useEmail()
   let loading = props.loading->Option.getOr(false)
   let editable = !needsEmailVerification && !loading
-  let {getDraft, clearDraft} = C.useMessageDraft()
+  let {getDraft, clearDraft} = MessageDrafts.useMessageDraft()
   let composerInternalApiRef = C.useComposerInternalApiRef()
   let replies = MessageReplies.useMessageReplies()
   let replyTo = replies->C.rawReply
   let clearReply = replies.clearReply
   let (text, setText) = C.useTextState(getDraft)
-  C.useSaveMessageDraft(text)
+  MessageDrafts.useSaveMessageDraft(text)
   let route = C.useRoute()
   let navigation = C.useNavigation()
   let pendingText = route.params.text

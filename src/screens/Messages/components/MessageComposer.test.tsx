@@ -24,7 +24,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/state/email-verification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmailVerification}),
 }))
-jest.mock('#/state/messages/message-drafts', () => ({
+jest.mock('#/state/messages/MessageDrafts', () => ({
   useMessageDraft: () => ({getDraft: () => mockDraft, clearDraft: () => {}}),
   useSaveMessageDraft: (text: string) => mockSaveDraft(text),
 }))

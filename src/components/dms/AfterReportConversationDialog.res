@@ -211,3 +211,5 @@ let \"BlockOrLeaveDialogInner" = (props: props) => {
 }
 
 let \"AfterReportConversationDialog" = React.memo(React.component(\"BlockOrLeaveDialogInner"))
+
+let make = \"AfterReportConversationDialog"

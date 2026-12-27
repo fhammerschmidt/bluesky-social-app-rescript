@@ -6,3 +6,5 @@ type props = {
 }
 
 let \"ReportConversationDialog": React.component<props>
+
+let make: React.component<props>

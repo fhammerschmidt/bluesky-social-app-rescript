@@ -107,7 +107,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/state/email-verification', () => ({
   useEmail: () => ({needsEmailVerification: mockLocked}),
 }))
-jest.mock('#/state/messages/message-drafts', () => ({
+jest.mock('#/state/messages/MessageDrafts', () => ({
   useMessageDraft: () => mockDraftApi,
   useSaveMessageDraft: () => {},
 }))

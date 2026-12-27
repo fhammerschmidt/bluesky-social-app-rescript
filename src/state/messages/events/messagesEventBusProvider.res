@@ -39,3 +39,5 @@ let \"MessagesEventBusProvider" = ({children}: props) => {
 
 let \"MessagesEventBusProviderInner" = Inner.make
 let useMessagesEventBus = ChatEventBus.useMessagesEventBus
+
+let make = \"MessagesEventBusProvider"

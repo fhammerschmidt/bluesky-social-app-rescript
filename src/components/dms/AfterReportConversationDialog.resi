@@ -5,3 +5,5 @@ type props = {
 }
 
 let \"AfterReportConversationDialog": React.component<props>
+
+let make: React.component<props>
