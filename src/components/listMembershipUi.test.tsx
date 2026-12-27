@@ -176,7 +176,7 @@ jest.mock('#/components/dialogs/SearchablePeopleList', () => ({
     )
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: () => null,
   Name: ({profile}: {profile: bsky.profile.AnyProfileView}) =>

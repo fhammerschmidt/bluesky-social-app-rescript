@@ -43,7 +43,7 @@ module UserAvatar = {
 
 module Labels = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Labels"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Labels"
 }
 
 module Button = {

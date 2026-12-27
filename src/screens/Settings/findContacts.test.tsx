@@ -242,7 +242,7 @@ jest.mock('#/components/Link', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {InlineLinkText: Text, Link: View}
 })
-jest.mock('#/components/ProfileCard', () => {
+jest.mock('#/components/ProfileCardMain', () => {
   const R = jest.requireActual<typeof import('react')>('react'),
     {View, Text, Pressable} =
       jest.requireActual<typeof import('react-native')>('react-native')

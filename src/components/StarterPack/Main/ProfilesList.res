@@ -132,9 +132,6 @@ let \"ProfilesListImpl" = ({listUri, moderationOpts, headerHeight, scrollElRef}:
         profile={Profile.listItemSubjectProfile(item)}
         moderationOpts
         logContext=#StarterPackProfilesList
-        position=None
-        contextProfileDid=None
-        onPress=None
       />
       {JsValue.isTruthy(Graph.subjectOptedOut(item))
         ? <OptedOutControls item listUri canRemove=isOwn />

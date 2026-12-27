@@ -35,7 +35,7 @@ module Outer = {
 
 module Avatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module Button = {

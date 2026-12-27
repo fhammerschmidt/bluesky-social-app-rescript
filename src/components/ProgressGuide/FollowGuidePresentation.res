@@ -170,7 +170,7 @@ module CardOuter = {
 module FollowProfileCardInner = {
   type props = {
     profile: ProfileModeration.view,
-    moderationOpts: Nullable.t<ProfileModeration.options>,
+    moderationOpts: ProfileModeration.options,
     onFollow?: unit => unit,
     noBorder?: bool,
     position: int,
@@ -186,7 +186,7 @@ module FollowProfileCardInner = {
     let control = BadgeUi.useDialogContext()
     let theme = RescriptUi.useTheme()
     let analytics = PostUi.useAnalytics()
-    <FollowGuideUi.CardLink
+    <ProfileCardUi.RenderLink
       profile style={Style.Array([RescriptUi.flex1])} onPress={() => control->BadgeUi.close}
     >
       {({hovered, pressed}: RescriptUi.interaction) =>
@@ -203,14 +203,14 @@ module FollowProfileCardInner = {
         >
           <ProfileCardUi.Outer>
             <ProfileCardUi.Header>
-              <FollowGuideUi.CardAvatar disabledPreview={!AppEnv.isWeb} profile moderationOpts />
-              <FollowGuideUi.CardNameAndHandle profile moderationOpts />
-              <FollowGuideUi.FollowButton
+              <ProfileCardUi.Avatar disabledPreview={!AppEnv.isWeb} profile moderationOpts />
+              <ProfileCardUi.NameAndHandle profile moderationOpts />
+              <ProfileCardUi.FollowButton
                 profile
                 moderationOpts
                 logContext=#PostOnboardingFindFollows
                 shape=#round
-                onPress={() => {
+                onPress={_ => {
                   analytics->PostUi.metric(
                     "suggestedUser:follow",
                     dict{
@@ -230,17 +230,17 @@ module FollowProfileCardInner = {
                 colorInverted=true
               />
             </ProfileCardUi.Header>
-            <FollowGuideUi.CardDescription profile numberOfLines=2. />
+            <ProfileCardUi.Description profile numberOfLines=2. />
           </ProfileCardUi.Outer>
         </CardOuter>}
-    </FollowGuideUi.CardLink>
+    </ProfileCardUi.RenderLink>
   }
 }
 
 module FollowProfileCard = {
   type props = {
     profile: ProfileModeration.view,
-    moderationOpts: Nullable.t<ProfileModeration.options>,
+    moderationOpts: ProfileModeration.options,
     noBorder?: bool,
     position: int,
     recSource?: [#Search],

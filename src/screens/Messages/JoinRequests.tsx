@@ -36,7 +36,7 @@ import {CircleInfo_Stroke2_Corner0_Rounded as ErrorIcon} from '#/components/icon
 import {KnownFollowers} from '#/components/KnownFollowers'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

@@ -92,7 +92,7 @@ jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_target, key) => ({[String(key)]: true})}),
   useTheme: () => ({atoms: {border_contrast_low: {borderColor: 'light'}}}),
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Default: (props: Record<string, unknown>) => {
     mockCard(props)
     return <MockText>card</MockText>

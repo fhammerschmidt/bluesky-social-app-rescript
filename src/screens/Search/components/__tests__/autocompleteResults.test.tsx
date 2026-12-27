@@ -119,7 +119,7 @@ jest.mock('#/components/Loader', () => ({
 jest.mock('#/components/Typography', () => ({
   Text: ({children}: PropsWithChildren) => <MockText>{children}</MockText>,
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Outer: ({children}: PropsWithChildren) => children,
   Header: ({children}: PropsWithChildren) => children,
   Avatar: (props: Record<string, unknown>) => {

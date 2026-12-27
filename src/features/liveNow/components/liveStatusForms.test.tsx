@@ -168,7 +168,7 @@ jest.mock('#/components/forms/TextField', () => ({
     return <MockTextInput testID="live-link-input" {...props} />
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Avatar: (props: Record<string, unknown>) => {
     mockProfile('avatar', props)

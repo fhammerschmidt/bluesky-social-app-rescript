@@ -28,7 +28,7 @@ import {
 import * as Dialog from '#/components/Dialog'
 import * as Toggle from '#/components/forms/Toggle'
 import {Loader} from '#/components/Loader'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'

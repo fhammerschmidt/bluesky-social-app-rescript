@@ -40,5 +40,5 @@ module ProfileCard = {
     moderationOpts: ProfileModeration.options,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Default"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Default"
 }

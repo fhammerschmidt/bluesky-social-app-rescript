@@ -259,7 +259,9 @@ jest.mock('#/components/dms/MessageItemInviteEmbed', () => ({
     return <MockText>invite</MockText>
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({AvatarPlaceholder: () => null}))
+jest.mock('#/components/ProfileCardMain', () => ({
+  AvatarPlaceholder: () => null,
+}))
 jest.mock('#/view/com/util/UserAvatar', () => ({
   PreviewableUserAvatar: (props: unknown) => {
     mockAvatar(props)

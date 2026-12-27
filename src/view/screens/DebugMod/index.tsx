@@ -44,7 +44,7 @@ import {
 } from '#/components/icons/SvgIconChevron'
 import * as Layout from '#/components/Layout'
 import {ScreenHider} from '#/components/moderation/ScreenHider'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import {H1, H3, P, Text} from '#/components/Typography'
 import {type app, type com} from '#/lexicons'
 import {GroupedNotifications, type LabelTarget} from './GroupedNotifications'

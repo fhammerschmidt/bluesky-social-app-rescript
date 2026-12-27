@@ -82,7 +82,7 @@ module FollowButton = {
     onFollow: unit => unit,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "FollowButton"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "FollowButton"
 }
 
 module List = {

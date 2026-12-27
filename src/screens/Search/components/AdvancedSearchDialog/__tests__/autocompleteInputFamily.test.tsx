@@ -115,7 +115,7 @@ jest.mock('#/components/Dialog', () => ({
     return null
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: (props: Record<string, unknown>) => {
     mockAvatar(props)

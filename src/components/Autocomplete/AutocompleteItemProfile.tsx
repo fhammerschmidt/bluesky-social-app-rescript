@@ -2,7 +2,7 @@ import {SiftItem} from '@bsky.app/sift'
 
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {atoms as a, useTheme} from '#/alf'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import {type AutocompleteItemProps} from './types'
 
 export function AutocompleteItemProfile({

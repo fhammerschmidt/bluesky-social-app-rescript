@@ -70,17 +70,17 @@ external useModerationOpts: unit => Nullable.t<Profile.options> = "useModeration
 
 module ProfileHeader = {
   type props = {children: React.element}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Header"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Header"
 }
 
 module ProfileAvatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disabledPreview: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module ProfileName = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "NameAndHandle"
 }
 
 // Keep the full TipTap suggestion record and raw editor/ref identities. Only

@@ -86,7 +86,7 @@ jest.mock('#/alf', () => ({
   atoms: {flex_1: {flex: 1}, flex_row: {flexDirection: 'row'}},
   useTheme: () => mockTheme,
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: (props: {children: ReactNode}) =>
     mockCreateElement(MockView, null, props.children),
   Avatar: (props: Data) => {

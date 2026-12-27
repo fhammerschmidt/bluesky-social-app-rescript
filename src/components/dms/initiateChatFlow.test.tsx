@@ -367,7 +367,7 @@ jest.mock('#/components/forms/TextField', () => ({
     return mockCreateElement(MockText, null, props.value || 'group name empty')
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: () => null,
   Name: ({profile}: {profile: Profile}) =>

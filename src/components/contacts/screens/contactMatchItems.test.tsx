@@ -70,7 +70,7 @@ jest.mock('#/view/com/util/UserAvatar', () => {
       R.createElement(View, {...props, testID: 'contact-avatar'}),
   }
 })
-jest.mock('#/components/ProfileCard', () => {
+jest.mock('#/components/ProfileCardMain', () => {
   const R = jest.requireActual<typeof import('react')>('react'),
     {View, Pressable} =
       jest.requireActual<typeof import('react-native')>('react-native')

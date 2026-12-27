@@ -34,7 +34,7 @@ module CreatorLink = {
     children: React.element,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Link"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Link"
 }
 
 module CreatorAvatar = {
@@ -44,7 +44,7 @@ module CreatorAvatar = {
     disabledPreview: bool,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module DialogInner = {

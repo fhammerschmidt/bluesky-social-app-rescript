@@ -37,12 +37,12 @@ module ProfileLink = {
     children: Ui.interaction => React.element,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Link"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Link"
 }
 
 module Avatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disableLink: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module Follow = {
@@ -54,12 +54,12 @@ module Follow = {
     onFollow: unit => unit,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "FollowButton"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "FollowButton"
 }
 
 module Description = {
   type props = {profile: Profile.view, numberOfLines: float}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Description"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Description"
 }
 
 @module("#/alf") @scope("atoms") external borderT: Style.t = "border_t"

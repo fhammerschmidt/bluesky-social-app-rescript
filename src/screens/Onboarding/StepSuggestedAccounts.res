@@ -71,7 +71,7 @@ module Admonition = {
 
 module CardAvatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disabledPreview: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module CardFollow = {
@@ -83,7 +83,7 @@ module CardFollow = {
     onFollow: unit => unit,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "FollowButton"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "FollowButton"
 }
 
 module InterestTabs = {

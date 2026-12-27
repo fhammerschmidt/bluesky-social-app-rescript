@@ -48,7 +48,7 @@ module Avatar = {
     disabledPreview: bool,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 @module("#/lib/hooks/useOpenLink")

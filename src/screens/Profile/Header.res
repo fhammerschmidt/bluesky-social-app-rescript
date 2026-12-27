@@ -165,7 +165,7 @@ let minimalHeader = React.component((
           <ProfileCardUi.Name
             profile moderationOpts textStyle={Style.Array([RescriptUi.fontBold])}
           />
-        | _ => React.jsx(ProfileCardUi.NamePlaceholder.make, dict{})
+        | _ => <ProfileCardUi.NamePlaceholder />
         }}
         <LayoutHeaderUi.SubtitleText>
           {React.string(Handles.sanitizeHandle(profile->Profile.handle, Some("@"), None))}

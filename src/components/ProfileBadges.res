@@ -33,7 +33,7 @@ let sizes = size =>
 let inlineOffset = 0.75
 
 let \"ProfileBadges" = React.component((props: props) => {
-  let shadowed = ProfileCardUi.useProfileShadow(props.profile)
+  let shadowed = ProfileShadow.useProfileShadow(props.profile)
   let verification = VerificationState.useSimpleVerificationState({profile: props.profile})
   let badgeVisibility = [
     verification.showBadge,

@@ -31,11 +31,13 @@ module Input = NativeTextInput
 
 module AvatarPlaceholder = {
   type props = {size: float}
-  @module("#/components/ProfileCard") external make: React.component<props> = "AvatarPlaceholder"
+
+  @module("#/components/ProfileCardMain")
+  external make: React.component<props> = "AvatarPlaceholder"
 }
 
 module NameAndHandlePlaceholder = {
-  @module("#/components/ProfileCard")
+  @module("#/components/ProfileCardMain")
   external make: React.component<dict<unknown>> = "NameAndHandlePlaceholder"
 }
 
@@ -51,14 +53,14 @@ module Avatar = {
     disabledPreview: bool,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module Name = ProfileCardUi.Name
 
 module Handle = {
   type props = {profile: Profile.view}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Handle"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Handle"
 }
 
 module ToggleItem = {

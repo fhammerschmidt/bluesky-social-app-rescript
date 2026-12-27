@@ -119,7 +119,7 @@ module DialogInner = {
       | FollowGuideItems.Profile({profile}) =>
         <FollowGuidePresentation.FollowProfileCard
           profile
-          moderationOpts
+          moderationOpts={Nullable.getUnsafe(moderationOpts)}
           noBorder={index === 0}
           position=index
           recSource=?recSource
