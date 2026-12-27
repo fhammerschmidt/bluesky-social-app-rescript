@@ -84,7 +84,7 @@ import {useSetLightStatusBar} from '#/state/shell/lightStatusBar'
 import {List} from '#/view/com/util/List'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {ThreadComposePrompt} from '#/screens/PostThread/components/ThreadComposePrompt'
-import {Header} from '#/screens/VideoFeed/components/Header'
+import {Header} from '#/screens/VideoFeed/components/VideoFeedHeader'
 import {atoms as a, ios, platform, ThemeProvider, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -115,7 +115,10 @@ import {
 import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {Scrubber, VIDEO_PLAYER_BOTTOM_INSET} from './components/Scrubber'
+import {
+  Scrubber,
+  VIDEO_PLAYER_BOTTOM_INSET,
+} from './components/VideoFeedScrubber'
 
 /**
  * Players whose next play was started by the user rather than by becoming the

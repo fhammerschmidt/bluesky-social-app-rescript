@@ -761,3 +761,6 @@ type contextualScrollHandlers<'context> = {
   onScroll?: (scrollEvent, 'context) => unit,
   onMomentumEnd?: (scrollEvent, 'context) => unit,
 }
+
+@module("react-native-worklets")
+external scheduleOnUI2: (('a, 'b) => unit, 'a, 'b) => unit = "scheduleOnUI"

@@ -119,3 +119,22 @@ type sortablePanConfig = {
 
 @module("react-native-gesture-handler")
 external useSortablePanGesture: sortablePanConfig => panGesture = "usePanGesture"
+
+type nativeGesture
+
+@module("react-native-gesture-handler")
+external useNativeGesture: unit => nativeGesture = "useNativeGesture"
+
+type horizontalPanEvent = {x: float}
+
+type blockedHorizontalPanConfig = {
+  block: nativeGesture,
+  activeOffsetX: array<float>,
+  failOffsetY: array<float>,
+  onActivate: unit => unit,
+  onUpdate: horizontalPanEvent => unit,
+  onDeactivate: horizontalPanEvent => unit,
+}
+
+@module("react-native-gesture-handler")
+external useBlockedHorizontalPan: blockedHorizontalPanConfig => panGesture = "usePanGesture"
