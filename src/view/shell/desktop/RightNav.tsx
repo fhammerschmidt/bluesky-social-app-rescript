@@ -22,7 +22,7 @@ import {AppLanguageDropdown} from '#/components/AppLanguageDropdown'
 import {CENTER_COLUMN_OFFSET} from '#/components/Layout'
 import {InlineLinkText} from '#/components/Link'
 import {Portal} from '#/components/Portal'
-import {ProgressGuideList} from '#/components/ProgressGuide/List'
+import {ProgressGuideList} from '#/components/ProgressGuide/ProgressGuideList'
 import {Text} from '#/components/Typography'
 import {
   APP_QR_CARD_MARGIN,

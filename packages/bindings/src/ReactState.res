@@ -305,3 +305,7 @@ external asDispatcher: ('value => unit) => dispatcher<'value> = "%identity"
 
 @module("react")
 external useOptionalDispatchState: unit => (option<'a>, dispatcher<option<'a>>) = "useState"
+
+@module("react")
+external useMemo11: (unit => 'result, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k)) => 'result =
+  "useMemo"
