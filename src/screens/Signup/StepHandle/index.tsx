@@ -21,7 +21,7 @@ import {
   checkHandleAvailability,
   useHandleAvailabilityQuery,
 } from '#/state/queries/handleAvailability'
-import {useSignupContext} from '#/screens/Signup/state'
+import {useSignupContext} from '#/screens/Signup/signupState'
 import {atoms as a, native, useTheme} from '#/alf'
 import * as TextField from '#/components/forms/TextField'
 import {useThrottledValue} from '#/components/hooks/useThrottledValue'

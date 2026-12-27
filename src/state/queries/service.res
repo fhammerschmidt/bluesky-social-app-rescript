@@ -1,5 +1,5 @@
 module Client = RescriptAtproto.Client
-type describeServer = {availableUserDomains: array<string>}
+type describeServer = RescriptAtproto.Server.describeServer
 @module("#/lib/lexClient") external createServiceClient: string => Client.t = "createServiceClient"
 
 @module("#/lexicons") @scope(("com", "atproto", "server"))

@@ -6,7 +6,7 @@ import {nanoid} from 'nanoid/non-secure'
 
 import {createFullHandle} from '#/lib/strings/handles'
 import {logger} from '#/logger'
-import {useSignupContext} from '#/screens/Signup/state'
+import {useSignupContext} from '#/screens/Signup/signupState'
 import {CaptchaWebView} from '#/screens/Signup/StepCaptcha/CaptchaWebView'
 import {type CaptchaError} from '#/screens/Signup/StepCaptcha/CaptchaWebView.shared'
 import {atoms as a, useTheme} from '#/alf'

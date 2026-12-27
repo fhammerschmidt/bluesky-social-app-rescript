@@ -39,7 +39,7 @@ type props = {
 let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: props) => {
   let {translate: l} = Lingui.useLingui()
   let analytics = PostUi.useAnalytics()
-  let {state, dispatch} = SignupInfoUi.useSignupContext()
+  let {state, dispatch} = SignupState.useSignupContext()
   let preemptivelyCompleteActivePolicyUpdate = SignupInfoUi.usePreemptivelyCompleteActivePolicyUpdate()
   let prevEmailValueRef = React.useRef(state.email)
   let emailInputRef = React.useRef(Nullable.null)
@@ -230,7 +230,7 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
           }}
           isInvalid={state.errorField === Some(#"date-of-birth")}
           onChangeDate={date => {
-            dispatch(SetDateOfBirth({value: sanitizeDate(Date.fromString(date))}))
+            dispatch(SetDateOfBirth({value: Some(sanitizeDate(Date.fromString(date)))}))
             if state.errorField === Some(#"date-of-birth") {
               dispatch(ClearError({}))
             }

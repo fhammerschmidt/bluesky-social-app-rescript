@@ -11,9 +11,9 @@ external useAnimation: unit => animation = "useReanimatedKeyboardAnimation"
 
 module AvoidingView = {
   type props = {
-    testID: string,
+    testID?: string,
     behavior: [#padding | #height],
-    keyboardVerticalOffset: float,
+    keyboardVerticalOffset?: float,
     automaticOffset: bool,
     style: NativeStyle.t,
     children: React.element,
