@@ -72,7 +72,7 @@ jest.mock('#/state/session', () => ({
     accounts: mockAccounts,
   }),
 }))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({setShowLoggedOut: mockSetShowLoggedOut}),
 }))
 jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => mockClose}))

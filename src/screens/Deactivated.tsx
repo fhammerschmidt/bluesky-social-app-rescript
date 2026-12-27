@@ -15,7 +15,7 @@ import {
   useSession,
   useSessionApi,
 } from '#/state/session'
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useLoggedOutViewControls} from '#/state/shell/loggedOutState'
 import {Logo} from '#/view/icons/Logo'
 import {atoms as a, useTheme} from '#/alf'
 import {AccountList} from '#/components/AccountList'

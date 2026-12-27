@@ -318,7 +318,7 @@ jest.mock('#/state/queries/listMembersQueries', () => ({
   getAllListMembers: jest.fn(),
 }))
 jest.mock('#/state/shell/landing', () => ({useSetActiveStarterPack: jest.fn()}))
-jest.mock('#/state/shell/logged-out', () => ({
+jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: jest.fn(),
 }))
 jest.mock('#/state/shell/progress-guide', () => ({

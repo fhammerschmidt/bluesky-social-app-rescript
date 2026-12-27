@@ -11,7 +11,7 @@ jest.mock('#/lib/routes/navigation', () => ({}))
 jest.mock('#/state/events', () => ({}))
 jest.mock('#/state/messages/current-convo-id', () => ({}))
 jest.mock('#/state/session', () => ({}))
-jest.mock('#/state/shell/logged-out', () => ({}))
+jest.mock('#/state/shell/loggedOutState', () => ({}))
 jest.mock('#/state/util', () => ({}))
 jest.mock('#/routes', () => ({}))
 

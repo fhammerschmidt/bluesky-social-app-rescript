@@ -4,7 +4,7 @@ import {useLingui} from '@lingui/react'
 
 import {logger} from '#/logger'
 import {type SessionAccount, useSessionApi} from '#/state/session'
-import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useLoggedOutViewControls} from '#/state/shell/loggedOutState'
 import * as Toast from '#/components/Toast'
 import {useAnalytics} from '#/analytics'
 import {type Metrics} from '#/analytics/metrics'

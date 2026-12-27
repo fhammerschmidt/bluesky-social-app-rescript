@@ -6,7 +6,7 @@ type session = {currentAccount: Nullable.t<StarterPackCardUi.account>, hasSessio
 type requestAccount = {requestedAccount: [#new]}
 type loggedOutControls = {requestSwitchToAccount: requestAccount => unit}
 
-@module("#/state/shell/logged-out")
+@module("#/state/shell/loggedOutState")
 external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutViewControls"
 
 type progressControls = {captureAction: ([#follow], int) => unit}

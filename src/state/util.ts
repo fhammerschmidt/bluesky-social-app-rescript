@@ -3,7 +3,7 @@ import {useCallback} from 'react'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {useLightboxControls} from '#/components/Lightbox/lightboxState'
 import {useComposerControls} from './shell/composer'
-import {useSetDrawerOpen} from './shell/drawer-open'
+import {useSetDrawerOpen} from './shell/drawerOpen'
 
 /**
  * returns true if something was closed
