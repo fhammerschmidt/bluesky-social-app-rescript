@@ -66,23 +66,20 @@ module RevealPasswordButton = {
   }
 }
 
-// The public password control accepts the same open native prop set as TextField,
-// with secure entry controlled internally rather than by callers.
-type fields = {
-  isInvalid: option<bool>,
-  value: option<string>,
-  autoCapitalize: option<string>,
-  autoCorrect: option<bool>,
-  hitSlop: option<NativeEvents.hitSlopInput>,
-}
+// Secure entry is controlled internally rather than by callers.
+type props = TextField.baseInputProps
 
-external fields: dict<unknown> => fields = "%identity"
+// The existing TS/native component forwards its open own properties; the
+// public ReScript record is typed, and the internal merged object supplies
+// the controlled secure entry flag before passing it to TextField.
+external forwardedInputProps: dict<unknown> => TextField.inputProps = "%identity"
 let excluded = ["isInvalid", "value", "autoCapitalize", "autoCorrect", "hitSlop"]
 
-let \"PasswordField" = React.component(props => {
-  let {value, isInvalid, autoCapitalize, autoCorrect, hitSlop} = fields(props)
+@react.componentWithProps
+let \"PasswordField" = (props: props) => {
+  let {?value, ?isInvalid, ?autoCapitalize, ?autoCorrect, ?hitSlop} = props
   let invalid = isInvalid->Option.getOr(false)
-  let autoCapitalize = autoCapitalize->Option.getOr("none")
+  let autoCapitalize = autoCapitalize->Option.getOr(#none)
   let autoCorrect = autoCorrect->Option.getOr(false)
   let hitSlop = hitSlop->Option.getOr(
     NativeEvents.Insets({
@@ -107,13 +104,13 @@ let \"PasswordField" = React.component(props => {
   )
   <TextFieldUi.Root isInvalid=invalid>
     <TextFieldUi.Icon icon=SvgIconLock.\"Lock_Stroke2_Corner0_Rounded" />
-    {React.jsx(TextField.\"Input", forwarded)}
+    {React.jsx(TextField.\"Input", forwardedInputProps(forwarded))}
     <RevealPasswordButton
       active=revealPassword
       hasPassword={value->Option.map(JsValue.isTruthy)->Option.getOr(false)}
       onPress={() => setRevealPassword(previous => !previous)}
     />
   </TextFieldUi.Root>
-})
+}
 
 let make = \"PasswordField"

@@ -79,7 +79,7 @@ let make = ({error, serviceUrl, setError, onPressBack, onPasswordSet}: props) =>
     </NativeView>
     <NativeView>
       <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`New password`)}</TextFieldUi.LabelText>
-      <LoginResetUi.NewPasswordInput
+      <PasswordField
         testID="newPasswordInput"
         label={l(Lingui.msgTag`Enter a password`)}
         returnKeyType=#done
@@ -88,7 +88,7 @@ let make = ({error, serviceUrl, setError, onPressBack, onPasswordSet}: props) =>
         clearButtonMode=#"while-editing"
         value=password
         onChangeText=setPassword
-        onSubmitEditing={() => submit()->ignore}
+        onSubmitEditing={_ => submit()->ignore}
         editable={!processing}
         accessibilityHint={l(Lingui.msgTag`Input new password`)}
       />

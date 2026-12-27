@@ -91,3 +91,236 @@ module SearchField = {
 
   @module("react-native") external make: React.component<props> = "TextInput"
 }
+
+// The common optional RN TextInput props used by form fields. Native and web
+// custom inputs retain their own additional host props at their boundary.
+module Field = {
+  type autoComplete = [
+    | #"2fa-app-otp"
+    | #"additional-name"
+    | #"address-line1"
+    | #"address-line2"
+    | #"birthdate-day"
+    | #"birthdate-full"
+    | #"birthdate-month"
+    | #"birthdate-year"
+    | #"cc-csc"
+    | #"cc-exp"
+    | #"cc-exp-day"
+    | #"cc-exp-month"
+    | #"cc-exp-year"
+    | #"cc-number"
+    | #"cc-name"
+    | #"cc-given-name"
+    | #"cc-middle-name"
+    | #"cc-family-name"
+    | #"cc-type"
+    | #country
+    | #"current-password"
+    | #email
+    | #"email-otp"
+    | #"flight-confirmation-code"
+    | #"flight-number"
+    | #"family-name"
+    | #gender
+    | #"gift-card-number"
+    | #"gift-card-pin"
+    | #"given-name"
+    | #"honorific-prefix"
+    | #"honorific-suffix"
+    | #"loyalty-account-number"
+    | #name
+    | #"name-family"
+    | #"name-given"
+    | #"name-middle"
+    | #"name-middle-initial"
+    | #"name-prefix"
+    | #"name-suffix"
+    | #"new-password"
+    | #nickname
+    | #"one-time-code"
+    | #organization
+    | #"organization-title"
+    | #password
+    | #"password-new"
+    | #"postal-address"
+    | #"postal-address-country"
+    | #"postal-address-dependent-locality"
+    | #"postal-address-extended"
+    | #"postal-address-extended-postal-code"
+    | #"postal-address-locality"
+    | #"postal-address-region"
+    | #"postal-address-unit"
+    | #"postal-code"
+    | #"promo-code"
+    | #"street-address"
+    | #"sms-otp"
+    | #tel
+    | #"tel-country-code"
+    | #"tel-national"
+    | #"tel-device"
+    | #"upi-vpa"
+    | #url
+    | #"wifi-password"
+    | #username
+    | #"username-new"
+    | #off
+  ]
+
+  type keyboardType = [
+    | #default
+    | #"email-address"
+    | #numeric
+    | #"phone-pad"
+    | #"number-pad"
+    | #"decimal-pad"
+    | #url
+    | #"ascii-capable"
+    | #"numbers-and-punctuation"
+    | #"name-phone-pad"
+    | #twitter
+    | #"web-search"
+    | #"ascii-capable-number-pad"
+    | #"visible-password"
+  ]
+
+  type returnKeyType = [
+    | #done
+    | #go
+    | #next
+    | #search
+    | #send
+    | #default
+    | #"emergency-call"
+    | #google
+    | #join
+    | #route
+    | #yahoo
+    | #none
+    | #previous
+  ]
+
+  type inputMode = [#none | #text | #decimal | #numeric | #tel | #search | #email | #url]
+  type submitBehavior = [#submit | #blurAndSubmit | #newline]
+
+  type textContentType = [
+    | #none
+    | #URL
+    | #addressCity
+    | #addressCityAndState
+    | #addressState
+    | #countryName
+    | #creditCardNumber
+    | #creditCardExpiration
+    | #creditCardExpirationMonth
+    | #creditCardExpirationYear
+    | #creditCardSecurityCode
+    | #creditCardType
+    | #creditCardName
+    | #creditCardGivenName
+    | #creditCardMiddleName
+    | #creditCardFamilyName
+    | #emailAddress
+    | #familyName
+    | #fullStreetAddress
+    | #givenName
+    | #jobTitle
+    | #location
+    | #middleName
+    | #name
+    | #namePrefix
+    | #nameSuffix
+    | #nickname
+    | #organizationName
+    | #postalCode
+    | #streetAddressLine1
+    | #streetAddressLine2
+    | #sublocality
+    | #telephoneNumber
+    | #username
+    | #password
+    | #newPassword
+    | #oneTimeCode
+    | #birthdate
+    | #birthdateDay
+    | #birthdateMonth
+    | #birthdateYear
+    | #cellularEID
+    | #cellularIMEI
+    | #dateTime
+    | #flightNumber
+    | #shipmentTrackingNumber
+  ]
+
+  type editingEvent = {nativeEvent: {text: string, eventCount: float, target: float}}
+  type contentSizeEvent = {nativeEvent: {contentSize: {width: float, height: float}}}
+
+  type options = {
+    accessibilityHint?: string,
+    accessibilityLabel?: string,
+    accessibilityRole?: [#none | #text | #search | #button],
+    accessibilityState?: NativeEvents.accessibilityState,
+    accessible?: bool,
+    allowFontScaling?: bool,
+    autoCapitalize?: [#none | #sentences | #words | #characters],
+    autoComplete?: autoComplete,
+    autoCorrect?: bool,
+    autoFocus?: bool,
+    blurOnSubmit?: bool,
+    caretHidden?: bool,
+    clearButtonMode?: [#never | #"while-editing" | #"unless-editing" | #always],
+    clearTextOnFocus?: bool,
+    contextMenuHidden?: bool,
+    cursorColor?: string,
+    defaultValue?: string,
+    editable?: bool,
+    enablesReturnKeyAutomatically?: bool,
+    hitSlop?: NativeEvents.hitSlopInput,
+    inputAccessoryViewID?: string,
+    inputMode?: inputMode,
+    keyboardAppearance?: [#default | #light | #dark],
+    keyboardType?: keyboardType,
+    maxFontSizeMultiplier?: float,
+    maxLength?: float,
+    multiline?: bool,
+    nativeID?: string,
+    numberOfLines?: float,
+    onBlur?: NativeEvents.focusEvent => unit,
+    onChange?: editingEvent => unit,
+    onChangeText?: string => unit,
+    onContentSizeChange?: contentSizeEvent => unit,
+    onEndEditing?: editingEvent => unit,
+    onFocus?: NativeEvents.focusEvent => unit,
+    onKeyPress?: NativeEvents.keyEvent => unit,
+    onLayout?: NativeEvents.layoutEvent => unit,
+    onPress?: NativeEvents.gestureResponderEvent => unit,
+    onScroll?: NativeEvents.scrollEvent => unit,
+    onSelectionChange?: selectionEvent => unit,
+    onSubmitEditing?: editingEvent => unit,
+    passwordRules?: string,
+    placeholderTextColor?: string,
+    readOnly?: bool,
+    returnKeyType?: returnKeyType,
+    scrollEnabled?: bool,
+    selectTextOnFocus?: bool,
+    selection?: selection,
+    selectionColor?: string,
+    showSoftInputOnFocus?: bool,
+    spellCheck?: bool,
+    style?: NativeStyle.t,
+    submitBehavior?: submitBehavior,
+    testID?: string,
+    textContentType?: textContentType,
+    value?: string,
+  }
+
+  type props = {
+    ...options,
+    ref?: ReactRef.t<target>,
+    placeholder?: string,
+    secureTextEntry?: bool,
+    children?: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "TextInput"
+}

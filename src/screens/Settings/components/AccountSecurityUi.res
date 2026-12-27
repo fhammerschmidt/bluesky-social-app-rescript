@@ -86,22 +86,3 @@ module TokenField = {
   type props<'result> = TokenField.props<'result>
   let make = TokenField.\"TokenField"
 }
-
-module PasswordField = {
-  type props = {
-    label: string,
-    placeholder?: string,
-    inputRef?: NativeTextInput.inputRef,
-    testID?: string,
-    returnKeyType?: [#done],
-    clearButtonMode?: [#"while-editing"],
-    onSubmitEditing?: unit => unit,
-    value: string,
-    onChangeText: string => unit,
-    autoComplete: [#"new-password" | #off],
-    passwordRules: string,
-  }
-
-  @module("#/components/forms/PasswordField")
-  external make: React.component<props> = "PasswordField"
-}

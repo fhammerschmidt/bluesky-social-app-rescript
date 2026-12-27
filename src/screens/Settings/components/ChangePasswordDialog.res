@@ -142,9 +142,9 @@ module Inner = {
                 <TextFieldUi.LabelText>
                   {Lingui.trans(Lingui.msgTag`New password`)}
                 </TextFieldUi.LabelText>
-                <Ui.PasswordField
+                <PasswordField
                   label={l(Lingui.msgTag`New password`)}
-                  placeholder={l(Lingui.msgTag`At least 8 characters`)}
+                  placeholder={Null.make(l(Lingui.msgTag`At least 8 characters`))}
                   value=newPassword
                   onChangeText=setNewPassword
                   autoComplete=#"new-password"

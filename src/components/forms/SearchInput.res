@@ -1,3 +1,6 @@
+// The existing search field forwards open native props after composing its own typed input fields.
+external forwardedInputProps: dict<unknown> => TextField.inputProps = "%identity"
+
 module U = SearchInputUi
 module Ui = RescriptUi
 module Style = NativeStyle
@@ -46,34 +49,38 @@ let \"SearchInput" = React.component((props: props) => {
     <U.Root>
       <U.Icon icon={SvgIconMagnifyingGlass.\"MagnifyingGlass_Stroke2_Corner0_Rounded"} />
       {React.jsx(
-        TextFieldUi.rawInput,
-        dict{
-          // Defer mergeRefs until the actual callback, matching React Compiler's
-          // original ref-handling boundary and cleanup return.
-          "inputRef": V.toUnknown(node =>
-            ReactRefInterop.mergeRefs([Ref.Object(internalRef), ref])(node)
-          ),
-          "label": V.toUnknown(
-            switch label {
-            | Nullable.Value(label) if label !== "" => label
-            | _ => l(Lingui.msg({message: "Search"}))
-            },
-          ),
-          "value": V.toUnknown(value),
-          "placeholder": V.toUnknown(l(Lingui.msg({message: "Search"}))),
-          "returnKeyType": V.toUnknown("search"),
-          "keyboardAppearance": V.toUnknown(t.scheme),
-          "selectTextOnFocus": V.toUnknown(AppEnv.isNative),
-          "autoFocus": V.toUnknown(false),
-          "accessibilityRole": V.toUnknown("search"),
-          "autoCorrect": V.toUnknown(false),
-          "autoComplete": V.toUnknown("off"),
-          "autoCapitalize": V.toUnknown("none"),
-          "style": V.toUnknown(
-            Style.Array([Style.Object(showClear ? dict{"paddingRight": V.toUnknown(24)} : dict{})]),
-          ),
-          ...rest,
-        },
+        TextField.\"Input",
+        forwardedInputProps(
+          dict{
+            // Defer mergeRefs until the actual callback, matching React Compiler's
+            // original ref-handling boundary and cleanup return.
+            "inputRef": V.toUnknown(node =>
+              ReactRefInterop.mergeRefs([Ref.Object(internalRef), ref])(node)
+            ),
+            "label": V.toUnknown(
+              switch label {
+              | Nullable.Value(label) if label !== "" => label
+              | _ => l(Lingui.msg({message: "Search"}))
+              },
+            ),
+            "value": V.toUnknown(value),
+            "placeholder": V.toUnknown(l(Lingui.msg({message: "Search"}))),
+            "returnKeyType": V.toUnknown("search"),
+            "keyboardAppearance": V.toUnknown(t.scheme),
+            "selectTextOnFocus": V.toUnknown(AppEnv.isNative),
+            "autoFocus": V.toUnknown(false),
+            "accessibilityRole": V.toUnknown("search"),
+            "autoCorrect": V.toUnknown(false),
+            "autoComplete": V.toUnknown("off"),
+            "autoCapitalize": V.toUnknown("none"),
+            "style": V.toUnknown(
+              Style.Array([
+                Style.Object(showClear ? dict{"paddingRight": V.toUnknown(24)} : dict{}),
+              ]),
+            ),
+            ...rest,
+          },
+        ),
       )}
     </U.Root>
     {showClear

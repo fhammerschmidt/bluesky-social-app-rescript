@@ -268,10 +268,10 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
       </NativeView>
       <NativeView>
         <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`Password`)}</TextFieldUi.LabelText>
-        <SignupInfoUi.PasswordField
+        <PasswordField
           isInvalid={state.errorField === Some(#password)}
           testID="passwordInput"
-          inputRef=passwordInputRef
+          inputRef={ReactRef.Object(passwordInputRef)}
           onChangeText={value => {
             dispatch(SetPassword({value: value}))
             if state.errorField === Some(#password) && String.length(value) >= 8 {
@@ -282,8 +282,8 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
           value=state.password
           autoComplete=#"new-password"
           returnKeyType=#next
-          submitBehavior={SignupInfoUi.native(#blurAndSubmit)}
-          onSubmitEditing={SignupInfoUi.native(() => focusBirthdate(birthdateInputRef))}
+          submitBehavior=?{SignupInfoUi.native(#blurAndSubmit)}
+          onSubmitEditing=?{SignupInfoUi.native(_ => focusBirthdate(birthdateInputRef))}
           passwordRules="minlength: 8;"
         />
       </NativeView>

@@ -246,8 +246,8 @@ module Inner = {
         </RescriptUi.Text>
         <NativeView style={Style.Array([RescriptUi.mbXl])}>
           <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`Password`)}</TextFieldUi.LabelText>
-          <AccountSecurityUi.PasswordField
-            inputRef=passwordRef
+          <PasswordField
+            inputRef={ReactRef.Object(passwordRef)}
             testID="newPasswordInput"
             label={l(Lingui.msgTag`Enter your password`)}
             returnKeyType=#done
@@ -256,7 +256,7 @@ module Inner = {
             passwordRules="minlength: 8};"
             value=password
             onChangeText=setPassword
-            onSubmitEditing=handleDeleteAccount
+            onSubmitEditing={_ => handleDeleteAccount()}
           />
         </NativeView>
         <Prompt.Actions>

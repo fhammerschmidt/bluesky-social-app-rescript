@@ -42,30 +42,6 @@ module UsernameInput = {
   @module("#/components/forms/TextField") external make: React.component<props> = "Input"
 }
 
-module PasswordInput = {
-  type props = {
-    isInvalid: bool,
-    testID: string,
-    inputRef: NativeTextInput.inputRef,
-    label: string,
-    placeholder: Null.t<string>,
-    autoFocus: bool,
-    autoComplete: [#"current-password"],
-    returnKeyType: [#done],
-    enablesReturnKeyAutomatically: bool,
-    value: string,
-    onChangeText: string => unit,
-    onSubmitEditing: unit => unit,
-    blurOnSubmit: bool,
-    editable: bool,
-    accessibilityHint: string,
-    onLayout?: unit => unit,
-  }
-
-  @module("#/components/forms/PasswordField")
-  external make: React.component<props> = "PasswordField"
-}
-
 module Button = {
   type props = {
     label: string,

@@ -376,10 +376,10 @@ let make = (
 
     <NativeView>
       <TextFieldUi.LabelText>{Lingui.trans(Lingui.msgTag`Password`)}</TextFieldUi.LabelText>
-      <LoginFormUi.PasswordInput
+      <PasswordField
         isInvalid={errorField == #password}
         testID="loginPasswordInput"
-        inputRef=passwordRef
+        inputRef={ReactRef.Object(passwordRef)}
         label={l(Lingui.msgTag`Password`)}
         placeholder=Null.null
         autoFocus={!AppEnv.isIos && initialHandle != ""}
@@ -391,11 +391,11 @@ let make = (
           setPassword(value)
           setErrorField(#none)
         }}
-        onSubmitEditing={() => onPressNext()->ignore}
+        onSubmitEditing={_ => onPressNext()->ignore}
         blurOnSubmit=false
         editable={!processing}
         accessibilityHint={l(Lingui.msgTag`Enter your password`)}
-        onLayout=?{AppEnv.isIos ? Some(onPasswordLayout) : None}
+        onLayout=?{AppEnv.isIos ? Some(_ => onPasswordLayout()) : None}
       />
       {!authFactorTokenNeeded
         ? <LoginFormUi.Button
