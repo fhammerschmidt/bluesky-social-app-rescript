@@ -1,23 +1,30 @@
+@@jsxConfig({version: 4, module_: "WidgetRuntime"})
+
+let registry = WidgetNative.registryModule()
+let () = WidgetNative.importSwiftUi()
+let () = WidgetNative.importSwiftModifiers()
+let () = WidgetNative.importJsxRuntime()
+
 let layout =
   @directive("'widget'") (
-    props: TrendingWidgetTypes.layoutProps,
-    environment: ExpoWidgets.iosEnvironment,
+    props: LayoutTypes.layoutProps,
+    environment: WidgetNative.iosEnvironment,
   ) => {
     let isDark = environment.colorScheme === "dark"
     let isSmall = environment.widgetFamily === "systemSmall"
     let isMedium = environment.widgetFamily === "systemMedium"
-    let topicLimit = isSmall || isMedium ? 3.0 : 5.0
-    let topics = switch TrendingWidgetTypes.layoutTopics(props) {
+    let topicLimit = isSmall || isMedium ? 3 : 5
+    let topics = switch LayoutTypes.layoutTopics(props) {
     | Nullable.Value(topics) => topics
     | _ => []
-    }->JsArray.slice(0.0, topicLimit)
+    }->Array.slice(~start=0, ~end=topicLimit)
     let leadingWidth = isSmall ? 12.0 : 14.0
     let backgroundColor = isDark ? "#10161F" : "#FFFFFF"
     let textColor = isDark ? "#F1F3F5" : "#0A0A0A"
     let secondaryTextColor = isDark ? "#AEBBC9" : "#536471"
     let borderColor = isDark ? "#2E4052" : "#E5E7EB"
     let rootDestination = `https://bsky.app/search?ref_src=widget&ref_size=${environment.widgetFamily}`
-    let topicRow = (topic: TrendingWidgetTypes.topic, rank: float) => {
+    let topicRow = (topic: LayoutTypes.topic, rank: float) => {
       let row = if isSmall {
         <ExpoWidgetSwiftUi.HStack
           alignment=#top spacing=5.0 modifiers={[ExpoWidgetSwiftUi.padding({vertical: 3.0})]}
@@ -29,8 +36,8 @@ let layout =
               ExpoWidgetSwiftUi.foregroundStyle(secondaryTextColor),
             ]}
           >
-            {React.float(rank)}
-            {React.string(".")}
+            {WidgetRuntime.float(rank)}
+            {WidgetRuntime.string(".")}
           </ExpoWidgetSwiftUi.Text>
           <ExpoWidgetSwiftUi.Text
             modifiers={[
@@ -40,7 +47,7 @@ let layout =
               ExpoWidgetSwiftUi.minimumScaleFactor(0.8),
             ]}
           >
-            {React.string(topic.displayName)}
+            {WidgetRuntime.string(topic.displayName)}
           </ExpoWidgetSwiftUi.Text>
           <ExpoWidgetSwiftUi.Spacer minLength=0.0 />
         </ExpoWidgetSwiftUi.HStack>
@@ -57,8 +64,8 @@ let layout =
               ExpoWidgetSwiftUi.foregroundStyle(secondaryTextColor),
             ]}
           >
-            {React.float(rank)}
-            {React.string(".")}
+            {WidgetRuntime.float(rank)}
+            {WidgetRuntime.string(".")}
           </ExpoWidgetSwiftUi.Text>
           <ExpoWidgetSwiftUi.VStack alignment=#leading spacing=2.0>
             <ExpoWidgetSwiftUi.Text
@@ -69,7 +76,7 @@ let layout =
                 ExpoWidgetSwiftUi.minimumScaleFactor(0.8),
               ]}
             >
-              {React.string(topic.displayName)}
+              {WidgetRuntime.string(topic.displayName)}
             </ExpoWidgetSwiftUi.Text>
             {switch topic.description {
             | Nullable.Value(description) if description != "" =>
@@ -80,9 +87,9 @@ let layout =
                   ExpoWidgetSwiftUi.lineLimit(2.),
                 ]}
               >
-                {React.string(description)}
+                {WidgetRuntime.string(description)}
               </ExpoWidgetSwiftUi.Text>
-            | _ => React.null
+            | _ => WidgetRuntime.null
             }}
           </ExpoWidgetSwiftUi.VStack>
           <ExpoWidgetSwiftUi.Spacer minLength=0.0 />
@@ -121,14 +128,14 @@ let layout =
             ExpoWidgetSwiftUi.lineLimit(1.),
           ]}
         >
-          {React.string(
+          {WidgetRuntime.string(
             if isSmall {
-              switch TrendingWidgetTypes.layoutShortTitle(props) {
+              switch LayoutTypes.layoutShortTitle(props) {
               | Nullable.Value(title) => title
               | _ => "Trending"
               }
             } else {
-              switch TrendingWidgetTypes.layoutTitle(props) {
+              switch LayoutTypes.layoutTitle(props) {
               | Nullable.Value(title) => title
               | _ => "Trending on Bluesky"
               }
@@ -140,20 +147,20 @@ let layout =
       <ExpoWidgetSwiftUi.Spacer
         minLength=0.0 modifiers={[ExpoWidgetSwiftUi.frame({maxHeight: 6.0})]}
       />
-      {if JsArray.rawLength(topics) > 0.0 {
+      {if Array.length(topics)->Int.toFloat > 0.0 {
         <ExpoWidgetSwiftUi.VStack
           alignment=#leading spacing=0.0 modifiers={[ExpoWidgetSwiftUi.layoutPriority(1.0)]}
         >
-          {React.array(
-            topics->JsArray.mapWithIndex((topic: TrendingWidgetTypes.topic, index) =>
+          {WidgetRuntime.array(
+            topics->Array.mapWithIndex((topic: LayoutTypes.topic, index) =>
               <ExpoWidgetSwiftUi.VStack key=topic.destination alignment=#leading spacing=0.0>
                 {topicRow(topic, Int.toFloat(index) + 1.0)}
-                {if Int.toFloat(index) < JsArray.rawLength(topics) - 1.0 {
+                {if Int.toFloat(index) < Array.length(topics)->Int.toFloat - 1.0 {
                   <ExpoWidgetSwiftUi.Divider
                     modifiers={[ExpoWidgetSwiftUi.foregroundStyle(borderColor)]}
                   />
                 } else {
-                  React.null
+                  WidgetRuntime.null
                 }}
               </ExpoWidgetSwiftUi.VStack>
             ),
@@ -170,15 +177,15 @@ let layout =
               ExpoWidgetSwiftUi.lineLimit(3.0),
             ]}
           >
-            {React.string(
-              switch TrendingWidgetTypes.layoutEmptyMessage(props) {
+            {WidgetRuntime.string(
+              switch LayoutTypes.layoutEmptyMessage(props) {
               | Nullable.Value(message) => message
               | _ => "Open Bluesky to load trending topics."
               },
             )}
           </ExpoWidgetSwiftUi.Text>
-          {switch TrendingWidgetTypes.layoutTopics(props) {
-          | Nullable.Value(_) => React.null
+          {switch LayoutTypes.layoutTopics(props) {
+          | Nullable.Value(_) => WidgetRuntime.null
           | _ =>
             <ExpoWidgetSwiftUi.Text
               modifiers={[
@@ -190,7 +197,7 @@ let layout =
                 ExpoWidgetSwiftUi.padding({top: 6.0}),
               ]}
             >
-              {React.string("Open Bluesky")}
+              {WidgetRuntime.string("Open Bluesky")}
             </ExpoWidgetSwiftUi.Text>
           }}
         </ExpoWidgetSwiftUi.VStack>
@@ -198,4 +205,4 @@ let layout =
     </ExpoWidgetSwiftUi.VStack>
   }
 
-let default = ExpoWidgets.createWidget("TrendingTopicsWidget", layout, {})
+let default = WidgetNative.createWidget(registry, "TrendingTopicsWidget", layout, {})

@@ -1,0 +1,14 @@
+{
+  "name": "widgets",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "res:build": "rescript build",
+    "res:format": "rescript format"
+  },
+  "dependencies": {
+    "@expo/ui": "58.0.27",
+    "expo-widgets": "58.0.27",
+    "react": "19.3.0"
+  }
+}
