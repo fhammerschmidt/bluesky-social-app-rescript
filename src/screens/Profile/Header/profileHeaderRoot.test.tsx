@@ -123,7 +123,7 @@ jest.mock('#/components/Layout', () => ({
     },
   },
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Name: (props: Record<string, unknown>) => {
     'use no memo'
     mockName(props)

@@ -84,7 +84,7 @@ module Tab = {
             | _ =>
               <>
                 <U.AvatarPlaceholder size=24. />
-                {React.jsx(U.NamePlaceholder.make, dict{})}
+                {<U.NamePlaceholder />}
               </>
             },
             <U.TabButton

@@ -30,7 +30,7 @@ module Avatar = VerificationUi.CardAvatar
 
 module NameAndHandle = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "NameAndHandle"
 }
 
 @module("#/alf") @scope("atoms") external mbXs: Style.t = "mb_xs"

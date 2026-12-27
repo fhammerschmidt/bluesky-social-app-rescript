@@ -204,7 +204,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   let queryClient = ReactQuery.useQueryClient()
   let status = LiveNowState.useActorStatus(Nullable.make(profile))
   let liveControl = BadgeUi.useDialogControl()
-  let haptics = ProfileHeaderShellUi.useHaptics()
+  let haptics = ProfileHeaderActionsUi.useHaptics()
   let onPress = React.useCallback3(() => {
     switch onBeforePress {
     | Nullable.Value(callback) => callback()->ignore

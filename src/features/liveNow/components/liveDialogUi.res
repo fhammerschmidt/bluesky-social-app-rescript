@@ -119,7 +119,7 @@ external inputProps: (
 
 module ProfileHeader = {
   type props = {children: React.element}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Header"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Header"
 }
 
 module ProfileAvatar = {
@@ -130,7 +130,7 @@ module ProfileAvatar = {
     disabledPreview: bool,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module ProfileNameAndHandle = {
@@ -139,7 +139,7 @@ module ProfileNameAndHandle = {
     moderationOpts: ProfileModeration.options,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "NameAndHandle"
 }
 
 module Select = {

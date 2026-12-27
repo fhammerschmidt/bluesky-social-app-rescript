@@ -245,7 +245,7 @@ jest.mock('#/components/Lists', () => {
     Placeholder$make: Placeholder,
   }
 })
-jest.mock('#/components/ProfileCard', () => {
+jest.mock('#/components/ProfileCardMain', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

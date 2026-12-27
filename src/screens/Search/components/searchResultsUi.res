@@ -19,14 +19,14 @@ module ProfileLink = {
 
 module Outer = {
   type props = {children: React.element}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Outer"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Outer"
 }
 
 module Header = DmProfilePickerUi.Header
 
 module Avatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module NameAndHandle = AdvancedSearchAutocompleteUi.NameAndHandle

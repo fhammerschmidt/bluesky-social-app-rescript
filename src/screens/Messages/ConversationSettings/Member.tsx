@@ -17,7 +17,7 @@ import {
   type GroupConvoMember,
 } from '#/components/dms/util'
 import {createStaticClick, SimpleInlineLinkText} from '#/components/Link'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'

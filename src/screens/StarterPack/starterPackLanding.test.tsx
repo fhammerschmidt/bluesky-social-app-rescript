@@ -207,7 +207,7 @@ jest.mock('#/components/Prompt', () => {
     },
   }
 })
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Default: (props: object) => {
     'use no memo'
     mockProfile(props)

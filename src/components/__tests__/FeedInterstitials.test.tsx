@@ -111,7 +111,7 @@ jest.mock('#/components/Button', () => {
     ButtonIcon: () => null,
   }
 })
-jest.mock('#/components/ProfileCard', () => {
+jest.mock('#/components/ProfileCardMain', () => {
   const {Pressable, Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

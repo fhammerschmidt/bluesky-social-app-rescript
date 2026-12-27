@@ -92,7 +92,9 @@ module Avatar = {
 
 module AvatarPlaceholder = {
   type props = {size: float}
-  @module("#/components/ProfileCard") external make: React.component<props> = "AvatarPlaceholder"
+
+  @module("#/components/ProfileCardMain")
+  external make: React.component<props> = "AvatarPlaceholder"
 }
 
 module RichTextView = {

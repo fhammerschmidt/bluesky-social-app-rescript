@@ -28,7 +28,7 @@ import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/ico
 import {Hashtag_Stroke2_Corner0_Rounded as Hashtag} from '#/components/icons/SvgIconHashtag'
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/SvgIconTimes'
 import {InlineLinkText} from '#/components/Link'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import {ProgressGuideList} from '#/components/ProgressGuide/ProgressGuideList'
 import {Text} from '#/components/Typography'
 import {type Metrics, useAnalytics} from '#/analytics'

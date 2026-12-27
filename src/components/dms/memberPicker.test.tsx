@@ -104,7 +104,7 @@ jest.mock('#/components/icons/SvgIconMagnifyingGlass', () => ({
 jest.mock('#/components/icons/SvgIconTimes', () => ({
   TimesLarge_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: (props: unknown) => {
     mockAvatar(props)

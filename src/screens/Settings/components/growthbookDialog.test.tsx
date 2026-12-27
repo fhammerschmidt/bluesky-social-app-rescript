@@ -128,7 +128,7 @@ jest.mock('#/components/Typography', () => ({
     <MockText style={style}>{children}</MockText>
   ),
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Avatar: (props: unknown) => {
     mockProfileCard(props)

@@ -128,7 +128,7 @@ jest.mock('#/components/Lists', () => {
   }
   return {ListFooter: component, Footer$make: component}
 })
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Link: (p: {profile: unknown; children: ReactNode}) => {
     mockProfile(p)
     return <MockView>{p.children}</MockView>

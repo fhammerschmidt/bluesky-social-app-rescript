@@ -213,7 +213,7 @@ jest.mock('#/components/Admonition', () => ({
     </MockView>
   ),
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Outer: ({children}: {children: React.ReactNode}) => (
     <MockView>{children}</MockView>
   ),

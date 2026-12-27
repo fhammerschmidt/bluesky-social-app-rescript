@@ -29,9 +29,9 @@ let \"ProfileCardWithFollowBtn" = React.component((
         profile
         moderationOpts
         logContext={logContext->Option.getOr(#ProfileCard)}
-        position
-        contextProfileDid
-        onPress
+        ?position
+        ?contextProfileDid
+        ?onPress
       />
     </NativeView>
   | _ => React.null

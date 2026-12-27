@@ -305,7 +305,7 @@ jest.mock('#/components/Error', () => ({
   Error: ({message}: {message: string}) =>
     mockCreateElement(MockText, null, message),
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: () => null,
   Name: ({profile}: {profile: Profile}) =>

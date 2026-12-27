@@ -59,7 +59,7 @@ import {StarterPackMultiPathLarge as StarterPackIcon} from '#/components/icons/S
 import {UserCircle_Stroke2_Corner0_Rounded as Person} from '#/components/icons/SvgIconUserCircle'
 import {boostInterests} from '#/components/InterestTabs'
 import {Loader} from '#/components/Loader'
-import * as ProfileCard from '#/components/ProfileCard'
+import * as ProfileCard from '#/components/ProfileCardMain'
 import {SubtleHover} from '#/components/SubtleHover'
 import {Text} from '#/components/Typography'
 import {type Metrics, useAnalytics} from '#/analytics'

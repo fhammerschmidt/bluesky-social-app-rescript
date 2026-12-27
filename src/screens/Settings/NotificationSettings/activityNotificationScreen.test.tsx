@@ -296,7 +296,7 @@ jest.mock('#/components/icons/SvgIconBellRinging', () => ({
   BellRinging_Stroke2_Corner0_Rounded: () => null,
   BellRinging_Filled_Corner0_Rounded: () => <MockView testID="bell" />,
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Outer: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Header: ({children}: PropsWithChildren) => <>{children}</>,
   Avatar: () => null,

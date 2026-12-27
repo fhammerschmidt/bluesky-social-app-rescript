@@ -88,20 +88,20 @@ module ButtonIcon = {
 
 module CardOuter = {
   type props = {children: React.element}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Outer"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Outer"
 }
 
 module CardHeader = {
-  @module("#/components/ProfileCard") external make: React.component<CardOuter.props> = "Header"
+  @module("#/components/ProfileCardMain") external make: React.component<CardOuter.props> = "Header"
 }
 
 module CardAvatarPlaceholder = {
-  @module("#/components/ProfileCard")
+  @module("#/components/ProfileCardMain")
   external make: React.component<dict<unknown>> = "AvatarPlaceholder"
 }
 
 module CardNameAndHandlePlaceholder = {
-  @module("#/components/ProfileCard")
+  @module("#/components/ProfileCardMain")
   external make: React.component<dict<unknown>> = "NameAndHandlePlaceholder"
 }
 
@@ -113,17 +113,17 @@ module CardLink = {
     children: React.element,
   }
 
-  @module("#/components/ProfileCard") external make: React.component<props> = "Link"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Link"
 }
 
 module CardAvatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disabledPreview: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module CardName = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Name"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Name"
 }
 
 type dateOptions = {dateStyle: [#long]}

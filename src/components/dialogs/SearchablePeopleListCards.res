@@ -25,7 +25,7 @@ let cardStyle = (t, enabled, interaction) => Style.Array([
 
 module LegacyAvatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, disabledPreview: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 @get external memberCount: DmLexicon.groupDetails => float = "memberCount"

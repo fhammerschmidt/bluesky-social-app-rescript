@@ -45,12 +45,12 @@ module List = {
 
 module CardAvatar = {
   type props = {profile: Profile.view, moderationOpts: Profile.options}
-  @module("#/components/ProfileCard") external make: React.component<props> = "Avatar"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "Avatar"
 }
 
 module CardNameAndHandle = {
   type props = {profile: Profile.view, moderationOpts: Profile.options, inline: bool}
-  @module("#/components/ProfileCard") external make: React.component<props> = "NameAndHandle"
+  @module("#/components/ProfileCardMain") external make: React.component<props> = "NameAndHandle"
 }
 
 module EditButton = {

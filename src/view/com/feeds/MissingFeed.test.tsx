@@ -88,7 +88,7 @@ jest.mock('#/components/Divider', () => ({Divider: () => null}))
 jest.mock('#/components/icons/SvgIconWarning', () => ({
   Warning_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Link: ({children, ...props}: PropsWithChildren<Record<string, unknown>>) => {
     'use no memo'
     mockLinks(props)

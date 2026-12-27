@@ -218,7 +218,7 @@ jest.mock('#/components/ProfileBadges', () => {
   }
   return {ProfileBadges: component, make: component}
 })
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Labels: (props: unknown) => {
     mockLabels(props)
     return null

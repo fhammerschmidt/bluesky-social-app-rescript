@@ -91,7 +91,7 @@ jest.mock('#/components/InterestTabs', () => {
     },
   }
 })
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Link: (
     props: Record<string, unknown> & {
       children: (state: {hovered: boolean; pressed: boolean}) => React.ReactNode

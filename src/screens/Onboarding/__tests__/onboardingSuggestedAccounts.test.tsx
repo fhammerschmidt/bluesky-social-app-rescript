@@ -190,7 +190,7 @@ jest.mock('#/components/InterestTabs', () => ({
     </MockView>
   ),
 }))
-jest.mock('#/components/ProfileCard', () => ({
+jest.mock('#/components/ProfileCardMain', () => ({
   Outer: ({children}: PropsWithChildren) => <>{children}</>,
   Header: ({children}: PropsWithChildren) => <>{children}</>,
   Avatar: () => null,
