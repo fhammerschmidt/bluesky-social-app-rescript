@@ -50,8 +50,3 @@ module ErrorBoundary = {
   type props = {children: React.element}
   @module("#/view/com/util/ErrorBoundary") external make: React.component<props> = "ErrorBoundary"
 }
-
-module SplashScreen = {
-  type props = {onPressSignin: unit => unit, onPressCreateAccount: unit => unit}
-  @module("#/view/com/auth/SplashScreen") external make: React.component<props> = "SplashScreen"
-}

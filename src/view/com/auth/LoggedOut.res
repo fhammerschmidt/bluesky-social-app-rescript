@@ -107,7 +107,7 @@ let make = ({?onDismiss}: props) => {
       | StarterPack => <StarterPackLandingScreen setScreenState />
       | GroupChatJoinRequest => <JoinRequest setScreenState />
       | Splash =>
-        <LoggedOutUi.SplashScreen
+        <SplashScreen
           onPressSignin={() => {
             setScreenState(LoggedOutScreenState.Login)
             PostUi.metric(analytics, "splash:signInPressed", dict{})

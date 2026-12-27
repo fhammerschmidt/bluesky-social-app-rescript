@@ -381,3 +381,17 @@ module LazyThumbnail = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+type contentOffset = {top: string, left: string}
+@unboxed type contentPosition = | @as("center") Center | Offset(contentOffset)
+
+module Artwork = {
+  type props = {
+    accessibilityIgnoresInvertColors: bool,
+    source: asset,
+    contentPosition: contentPosition,
+    style: NativeStyle.t,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
