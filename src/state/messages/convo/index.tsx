@@ -20,7 +20,7 @@ import {
   type ConvoStateSuspended,
 } from '#/state/messages/convo/types'
 import {isConvoActive} from '#/state/messages/convo/util'
-import {useMessagesEventBus} from '#/state/messages/events'
+import {useMessagesEventBus} from '#/state/messages/events/messagesEventBusProvider'
 import {
   RQKEY as getConvoKey,
   useMarkAsReadMutation,

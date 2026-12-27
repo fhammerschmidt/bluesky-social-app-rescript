@@ -20,6 +20,7 @@ import {
   mergeShadow,
   type ProfileShadow,
 } from '#/state/cache/profileShadow'
+import {type MessagesEventBusError} from '#/state/messages/ChatEventBus'
 import {
   ACTIVE_POLL_INTERVAL,
   BACKGROUND_POLL_INTERVAL,
@@ -38,8 +39,7 @@ import {
   type ConvoState,
   ConvoStatus,
 } from '#/state/messages/convo/types'
-import {type MessagesEventBus} from '#/state/messages/events/agent'
-import {type MessagesEventBusError} from '#/state/messages/events/types'
+import {type MessagesEventBus} from '#/state/messages/events/messagesEventBusAgent'
 import {
   type ConvoWithDetails,
   type GroupConvoMember,

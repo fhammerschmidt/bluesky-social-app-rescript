@@ -18,7 +18,7 @@ import {
 import {cleanError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {MESSAGE_SCREEN_POLL_INTERVAL} from '#/state/messages/convo/const'
-import {useMessagesEventBus} from '#/state/messages/events'
+import {useMessagesEventBus} from '#/state/messages/events/messagesEventBusProvider'
 import {useUnreadCountsQuery} from '#/state/queries/messages/getUnreadCounts'
 import {useListConvoRequests} from '#/state/queries/messages/listConversationRequests'
 import {useUpdateAllRead} from '#/state/queries/messages/updateAllRead'

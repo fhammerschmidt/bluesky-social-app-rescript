@@ -1,11 +1,11 @@
 import {type Client, XrpcFetchError, XrpcResponseError} from '@atproto/lex'
 import {afterEach, describe, expect, it, jest} from '@jest/globals'
 
+import {type MessagesEventBusEvent} from '#/state/messages/ChatEventBus'
 import {Convo} from '#/state/messages/convo/agent'
 import {HISTORY_PAGE_SIZE} from '#/state/messages/convo/const'
 import {ConvoStatus} from '#/state/messages/convo/types'
-import {type MessagesEventBus} from '#/state/messages/events/agent'
-import {type MessagesEventBusEvent} from '#/state/messages/events/types'
+import {type MessagesEventBus} from '#/state/messages/events/messagesEventBusAgent'
 import {chat} from '#/lexicons'
 
 /*
