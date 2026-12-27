@@ -7,7 +7,7 @@ export type MessagesEventBusParams = {
   chatClient: Client
 }
 
-export enum MessagesEventBusStatus {
+export declare enum MessagesEventBusStatus {
   Initializing = 'initializing',
   Ready = 'ready',
   Error = 'error',
@@ -15,7 +15,7 @@ export enum MessagesEventBusStatus {
   Suspended = 'suspended',
 }
 
-export enum MessagesEventBusDispatchEvent {
+export declare enum MessagesEventBusDispatchEvent {
   Ready = 'ready',
   Error = 'error',
   Background = 'background',
@@ -24,7 +24,7 @@ export enum MessagesEventBusDispatchEvent {
   UpdatePoll = 'updatePoll',
 }
 
-export enum MessagesEventBusErrorCode {
+export declare enum MessagesEventBusErrorCode {
   Unknown = 'unknown',
   InitFailed = 'initFailed',
   PollFailed = 'pollFailed',

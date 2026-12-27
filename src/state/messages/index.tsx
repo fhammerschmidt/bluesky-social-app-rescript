@@ -1,5 +1,5 @@
 import {CurrentConvoIdProvider} from '#/state/messages/currentConvoId'
-import {MessagesEventBusProvider} from '#/state/messages/events'
+import {MessagesEventBusProvider} from '#/state/messages/events/messagesEventBusProvider'
 import {ListConvosProvider} from '#/state/queries/messages/listConversations'
 import {MessageDraftsProvider} from './message-drafts'
 

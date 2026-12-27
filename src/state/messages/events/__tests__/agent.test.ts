@@ -1,13 +1,13 @@
 import {type Client} from '@atproto/lex'
 import {afterEach, beforeEach, describe, expect, it, jest} from '@jest/globals'
 
-import {MessagesEventBus} from '#/state/messages/events/agent'
+import {type MessagesEventBusEvent} from '#/state/messages/ChatEventBus'
+import {MessagesEventBus} from '#/state/messages/events/messagesEventBusAgent'
 import {
   DEFAULT_POLL_INTERVAL,
   LOG_PAGE_SIZE,
   MAX_CATCH_UP_PAGES,
-} from '#/state/messages/events/const'
-import {type MessagesEventBusEvent} from '#/state/messages/events/types'
+} from '#/state/messages/events/messagesEventBusConstants'
 import {chat} from '#/lexicons'
 
 type Log = chat.bsky.convo.getLog.$OutputBody['logs'][number]
@@ -90,7 +90,7 @@ function revsOf(events: MessagesEventBusEvent[]) {
   )
 }
 
-describe(`#/state/messages/events/agent`, () => {
+describe(`#/state/messages/events/messagesEventBusAgent`, () => {
   beforeEach(() => {
     jest.useFakeTimers()
   })
