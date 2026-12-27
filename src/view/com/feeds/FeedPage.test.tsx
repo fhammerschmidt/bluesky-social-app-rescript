@@ -196,7 +196,7 @@ jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
 jest.mock('#/view/com/util/MainScrollProvider', () => ({
   MainScrollProvider: ({children}: PropsWithChildren) => children,
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => mockKey(feed),
 }))
 jest.mock('#/state/queries/util', () => ({

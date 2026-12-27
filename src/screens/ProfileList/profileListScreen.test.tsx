@@ -153,7 +153,7 @@ jest.mock('@bsky/sdk/moderation', () => ({
   moderateUserList: (list: object, options: object) =>
     mockModerate(list, options),
 }))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => ['post-feed', feed, {}],
 }))
 jest.mock('#/state/queries/util', () => ({

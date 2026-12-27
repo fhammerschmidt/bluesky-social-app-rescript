@@ -6,9 +6,9 @@ import {type Platform} from 'react-native'
 
 import {type NotificationReason} from '#/lib/hooks/useNotificationHandler'
 import {type VideoCompressSkipReason} from '#/lib/media/video/types'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import {type GroupedNotificationsFeed} from '#/state/queries/notifications/grouped/types'
 import {type NotificationType} from '#/state/queries/notifications/types'
-import {type FeedDescriptor} from '#/state/queries/post-feed'
 import {
   type AtmosphereAppMetricContext,
   type AtmosphereContentMetricContext,

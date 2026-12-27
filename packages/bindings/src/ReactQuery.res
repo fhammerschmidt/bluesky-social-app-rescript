@@ -1181,3 +1181,46 @@ external usePreviousPlaceholderQuery: previousPlaceholderQueryOptions<
 > => fullQueryResult<'result> = "useQuery"
 
 @send external fetchQuery: (client, queryOptions<'data>) => promise<'data> = "fetchQuery"
+
+// An infinite query whose observer selection changes the complete data shape.
+module SelectedInfinite = {
+  type selectedInfiniteOptions<'key, 'page, 'param, 'raw, 'data> = {
+    enabled: bool,
+    staleTime: float,
+    queryKey: 'key,
+    queryFn: pageParam<'param> => promise<'page>,
+    initialPageParam: 'param,
+    getNextPageParam: 'page => 'param,
+    select: 'raw => 'data,
+  }
+
+  type selectedInfiniteResult<'data>
+  type fetchNextOptions = {cancelRefetch?: bool, throwOnError?: bool}
+
+  @module("@tanstack/react-query")
+  external useSelectedInfiniteQuery: selectedInfiniteOptions<
+    'key,
+    'page,
+    'param,
+    'raw,
+    'data,
+  > => selectedInfiniteResult<'data> = "useInfiniteQuery"
+
+  @get @return(nullable)
+  external selectedInfiniteData: selectedInfiniteResult<'data> => option<'data> = "data"
+
+  @get external selectedHasNextPage: selectedInfiniteResult<'data> => bool = "hasNextPage"
+
+  @send
+  external fetchSelectedNextPage: (
+    selectedInfiniteResult<'data>,
+    fetchNextOptions,
+  ) => promise<selectedInfiniteResult<'data>> = "fetchNextPage"
+
+  @send
+  external fetchSelectedNextPageDefault: selectedInfiniteResult<'data> => promise<
+    selectedInfiniteResult<'data>,
+  > = "fetchNextPage"
+}
+
+@send external resetMatching: (client, predicateOptions) => promise<unit> = "resetQueries"

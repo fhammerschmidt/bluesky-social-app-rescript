@@ -3,7 +3,7 @@ module Style = NativeStyle
 
 let animatedBlurView = Animated.createAnimatedComponent(ExpoBlur.make)
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/state/queries/post-feed") external feedKey: string = "RQKEY_ROOT"
+@module("#/state/queries/LegacyPostFeedQuery") external feedKey: string = "RQKEY_ROOT"
 
 let useIsProfileFetching = () =>
   [

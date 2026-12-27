@@ -97,7 +97,7 @@ jest.mock('#/lib/routes/navigation', () => ({
   },
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
-jest.mock('#/state/queries/post-feed', () => ({
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => ['post-feed', feed, {}],
 }))
 jest.mock('#/state/events', () => ({

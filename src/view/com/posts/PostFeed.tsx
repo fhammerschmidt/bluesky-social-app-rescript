@@ -41,7 +41,7 @@ import {
   pollLatest,
   RQKEY,
   usePostFeedQuery,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {truncateAndInvalidate} from '#/state/queries/util'
 import {useSession} from '#/state/session'
 import {useProgressGuide} from '#/state/shell/progressGuide'

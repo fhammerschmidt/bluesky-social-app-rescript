@@ -138,3 +138,6 @@ type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nu
 @get external blocked: decision => bool = "blocked"
 type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"]}
 @get @return(nullable) external blockCause: decision => option<blockCause> = "blockCause"
+
+@get external causes: decision => array<filterCause> = "causes"
+@set external setCauses: (decision, array<filterCause>) => unit = "causes"

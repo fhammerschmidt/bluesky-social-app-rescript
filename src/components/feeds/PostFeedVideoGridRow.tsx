@@ -1,6 +1,6 @@
 import {View} from 'react-native'
 
-import {type FeedPostSliceItem} from '#/state/queries/post-feed'
+import {type FeedPostSliceItem} from '#/state/queries/LegacyPostFeedQuery'
 import {type VideoFeedSourceContext} from '#/screens/VideoFeed/types'
 import {atoms as a, useBreakpoints, useGutters} from '#/alf'
 import * as Grid from '#/components/Grid'

@@ -71,7 +71,9 @@ jest.mock('#/lib/routes/navigation', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }))
-jest.mock('#/state/queries/post-feed', () => ({RQKEY: () => mockQueryKey}))
+jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
+  RQKEY: () => mockQueryKey,
+}))
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (q: unknown, k: unknown) => mockTruncate(q, k),
 }))

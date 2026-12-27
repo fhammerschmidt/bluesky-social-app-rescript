@@ -1,7 +1,7 @@
 import {createElement} from 'react'
 import {act, cleanup, render, renderHook} from '@testing-library/react-native'
 
-import {type FeedDescriptor} from '#/state/queries/post-feed'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import * as SelectedFeed from '#/state/shell/selectedFeed'
 
 let mockWeb = false

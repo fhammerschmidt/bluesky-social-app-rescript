@@ -26,7 +26,7 @@ import {STALE} from '#/state/queries'
 import {
   type FeedPostSlice,
   type FeedPostSliceItem,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {
   didOrHandleUriMatches,

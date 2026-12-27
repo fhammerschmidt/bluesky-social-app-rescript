@@ -1,6 +1,6 @@
 import {type ComponentType} from 'react'
 
-import {type FeedDescriptor} from '#/state/queries/post-feed'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import type * as bsky from '#/types/bsky'
 
 export const SuggestedFollowPlaceholder: ComponentType<{}>

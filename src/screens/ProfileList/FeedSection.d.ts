@@ -1,4 +1,4 @@
-import {type FeedDescriptor} from '#/state/queries/post-feed'
+import {type FeedDescriptor} from '#/state/queries/LegacyPostFeedQuery'
 import {type ListRef} from '#/view/com/util/List'
 
 interface SectionRef {

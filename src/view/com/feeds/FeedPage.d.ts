@@ -1,7 +1,10 @@
 import {type JSX} from 'react'
 
 import {type FeedSourceInfo} from '#/state/queries/feedQueries'
-import {type FeedDescriptor, type FeedParams} from '#/state/queries/post-feed'
+import {
+  type FeedDescriptor,
+  type FeedParams,
+} from '#/state/queries/LegacyPostFeedQuery'
 import {type app} from '#/lexicons'
 
 export function FeedPage(props: {

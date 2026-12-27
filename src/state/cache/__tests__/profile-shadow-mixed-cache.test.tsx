@@ -13,7 +13,7 @@ for (const path of [
   '#/state/queries/findContactsQueries',
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversations',
-  '#/state/queries/post-feed',
+  '#/state/queries/LegacyPostFeedCache',
   '#/state/queries/QuoteQueryCache',
   '#/state/queries/search-posts-v2',
   '#/state/queries/suggestedFollowsQueries',

@@ -16,7 +16,7 @@ external findListNativeTag: AddMembersFlowUi.listMethods => Null.t<float> = "fin
 @module("#/alf") @scope("atoms") external py5xl: Style.t = "py_5xl"
 @module("#/alf") @scope(("tokens", "borderRadius")) external radiusMd: float = "md"
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedQuery")
 external feedKey: string => ReactQuery.queryKey = "RQKEY"
 
 @module("#/state/queries/util")

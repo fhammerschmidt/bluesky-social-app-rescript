@@ -73,11 +73,11 @@ import {
 } from '#/state/cache/postShadow'
 import {useProfileShadow} from '#/state/cache/profileShadow'
 import {useFeedInfo} from '#/state/queries/feedQueries'
-import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {
   type FeedPostSliceItem,
   usePostFeedQuery,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
+import {usePostLikeMutationQueue} from '#/state/queries/post'
 import {useProfileFollowMutationQueue} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {useSetLightStatusBar} from '#/state/shell/lightStatusBar'

@@ -2,7 +2,7 @@ import {
   type FeedPage,
   type FeedPostSlice,
   type FeedPostSliceItem,
-} from '#/state/queries/post-feed'
+} from '#/state/queries/LegacyPostFeedQuery'
 import {type FeedRow as FollowingV2Row} from '#/features/followingV2/home/PostFeed'
 import {type FeedPage as FollowingV2Page} from '#/features/followingV2/home/queries/postFeed'
 import {type FeedRow} from './PostFeed'

@@ -57,7 +57,7 @@ external recordFollowSuggestion: array<string> => unit = "followSuggestion"
 
 type toggle<'state> = (unit => promise<'state>, unit => promise<'state>)
 
-@module("#/state/queries/post-feed")
+@module("#/state/queries/LegacyPostFeedQuery")
 external resetProfilePostsQueries: (ReactQuery.client, string, float) => unit =
   "resetProfilePostsQueries"
 
