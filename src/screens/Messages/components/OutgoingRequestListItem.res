@@ -127,3 +127,5 @@ let \"OutgoingRequestListItem" = ({convo: convoView}: props) => {
 }
 
 let \"OutgoingRequestListItem" = React.component(\"OutgoingRequestListItem")
+
+let make = \"OutgoingRequestListItem"

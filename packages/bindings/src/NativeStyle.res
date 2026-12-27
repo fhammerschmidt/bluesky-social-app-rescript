@@ -8,3 +8,11 @@ type rec t =
   | @as(null) Null
   | @as(undefined) Undefined
   | @as(false) False
+
+// An optional component prop must not wrap a native undefined style in
+// Some(undefined), whose ReScript runtime representation is a boxed value.
+let optionalProp = style =>
+  switch style {
+  | Undefined => None
+  | _ => Some(style)
+  }

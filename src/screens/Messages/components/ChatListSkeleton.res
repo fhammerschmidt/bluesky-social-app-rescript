@@ -42,7 +42,8 @@ module ChatItemSkeleton = {
   }
 }
 
-let \"ChatListSkeleton" = (_: dict<unknown>) => <>
+@react.component
+let make = () => <>
   {React.array(
     Array.fromInitializer(~length=12, index =>
       <ChatItemSkeleton key={Int.toString(index)} index />
@@ -50,4 +51,4 @@ let \"ChatListSkeleton" = (_: dict<unknown>) => <>
   )}
 </>
 
-let \"ChatListSkeleton" = React.component(\"ChatListSkeleton")
+let \"ChatListSkeleton" = make

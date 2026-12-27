@@ -27,3 +27,7 @@ let useUnreadCountsQuery = () => {
     enabled: hasSession,
   })
 }
+
+// Preserve raw SDK/cache values and the chat
+// header's original nullish fallback for either absence.
+@get @return(nullable) external unreadRequestCount: counts => option<float> = "unreadRequestConvos"

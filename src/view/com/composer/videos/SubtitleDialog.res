@@ -228,7 +228,7 @@ module Inner = {
                 : React.null}
             </>
           : React.null}
-        <View style={Ui.web(Style.Array([Ui.flexRow, U.justifyEnd]))}>
+        <View style=?{Style.optionalProp(Ui.web(Style.Array([Ui.flexRow, U.justifyEnd])))}>
           <U.Button
             label={l(Lingui.msg({message: "Done"}))}
             size={AddMembersFlowUi.isWeb ? #small : #large}

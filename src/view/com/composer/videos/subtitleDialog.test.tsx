@@ -9,6 +9,7 @@ import {
   Pressable as MockPressable,
   Text as MockText,
   TextInput as MockTextInput,
+  View as MockView,
 } from 'react-native'
 import {setupI18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
@@ -83,7 +84,11 @@ jest.mock('#/env', () => ({
   },
 }))
 jest.mock('#/alf', () => ({
-  atoms: {},
+  atoms: {
+    gap_md: {gap: 12},
+    flex_row: {flexDirection: 'row'},
+    justify_end: {justifyContent: 'flex-end'},
+  },
   useTheme: () => mockTheme,
   web: (styles: unknown) => (mockWeb ? styles : undefined),
 }))
@@ -213,6 +218,9 @@ it('keeps native keyboard dismissal, alt text and close ordering, and excludes c
     mockEvents.push('dismiss')
   })
   const r = await renderAsync(wrap(<Dialog />))
+  expect(
+    r.UNSAFE_getAllByType(MockView).map(view => view.props.style),
+  ).not.toContainEqual({BS_PRIVATE_NESTED_SOME_NONE: 0})
   fireEvent.press(r.getByRole('button', {name: 'Alt text'}))
   expect(visible).toHaveBeenCalled()
   expect(dismiss).toHaveBeenCalled()
@@ -239,6 +247,9 @@ it('keeps native keyboard dismissal, alt text and close ordering, and excludes c
 it('preserves web IME/shortcut semantics, grapheme validation, and raw caption selection/update/removal', async () => {
   mockWeb = true
   const r = await renderAsync(wrap(<Dialog />))
+  expect(
+    r.UNSAFE_getAllByType(MockView).map(view => view.props.style),
+  ).toContainEqual([{flexDirection: 'row'}, {justifyContent: 'flex-end'}])
   const input = r.getByLabelText('Alt text')
   fireEvent.changeText(input, 'new')
   const composing = key({key: 'Enter', ctrlKey: true, isComposing: true})
