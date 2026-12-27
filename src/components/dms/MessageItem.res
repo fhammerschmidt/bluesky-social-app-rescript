@@ -63,7 +63,7 @@ let \"MessageItem" = (props: props) => {
   let {currentAccount} = DmEmojiUi.useSession()
   let l = Lingui.useLingui().translate
   let moderationOpts = ConvoHeaderUi.useModerationOpts()
-  let queryClient = ConvoUi.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let item = props.item
   let message = item.message
   let relatedProfiles = props.relatedProfiles

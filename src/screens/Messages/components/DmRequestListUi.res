@@ -9,7 +9,7 @@ module Ui = RescriptUi
 @module("#/alf") @scope(("tokens", "space")) external spaceMd: float = "md"
 @module("#/alf") @scope(("tokens", "space")) external spaceLg: float = "lg"
 
-@module("#/state/queries/messages/get-unread-counts")
+@module("#/state/queries/messages/getUnreadCounts")
 external unreadCap: float = "UNREAD_REQUEST_CAP"
 
 @module("#/components/Link") external rawLink: React.component<dict<unknown>> = "Link"

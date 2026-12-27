@@ -24,12 +24,13 @@ let \"ChatLocked" = (props: props) => {
   | _ => false
   }
   let isModerationLock = convo->Util.groupDetails->Status.moderationOverride
-  let {mutate: lockConvo} = Status.useLockConvo(
-    convo.view.id,
+  let {mutate: lockConvo} = LockConversation.useLockConvo(
+    Some(convo.view.id),
     {
-      onSuccess: () =>
+      onSuccess: (_, _) =>
         Actions.toast(l(Lingui.msg({message: "Group chat unlocked", context: "toast"}))),
-      onError: e => {
+      onError: (reason, _) => {
+        let e = JsValue.toUnknown(reason)
         if Status.matchError(e, Status.unlockConvoMethod) === Some(#ConvoLockedByModeration) {
           Actions.toastWithOptions(
             l(Lingui.msg({message: "This chat is locked by a moderation action"})),
@@ -45,10 +46,10 @@ let \"ChatLocked" = (props: props) => {
       },
     },
   )
-  let {mutate: leaveConvo} = Status.useLeaveConvo(
-    convo.view.id,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(convo.view.id),
     {
-      onSuccess: () =>
+      onSuccess: _ =>
         navigation->AfterReportUi.dispatch(
           AfterReportUi.navigationAction(
             {animation: #pop},
@@ -56,7 +57,8 @@ let \"ChatLocked" = (props: props) => {
             #replace,
           ),
         ),
-      onError: e => {
+      onError: reason => {
+        let e = JsValue.toUnknown(reason)
         Status.logError("Failed to leave group chat", {message: e})
         Actions.toastWithOptions(
           l(Lingui.msg({message: "Failed to leave group chat", context: "toast"})),

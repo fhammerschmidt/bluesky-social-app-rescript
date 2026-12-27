@@ -391,9 +391,7 @@ external contactMatchesProfiles: (ReactQuery.client, string) => Iterable.t<Profi
 
 let messagesProfiles = ListConvoMembers.findAllProfilesInQueryData
 
-@module("#/state/queries/messages/conversation")
-external getConvoProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
-  "findAllProfilesInQueryData"
+let getConvoProfiles = ConversationQueries.findAllProfilesInQueryData
 
 external mergedPatch: dict<unknown> => patch = "%identity"
 

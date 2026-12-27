@@ -184,7 +184,7 @@ jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (...args: unknown[]) =>
     mockEvents.push(['cache', ...args]),
 }))
-jest.mock('#/state/queries/messages/conversation', () => ({
+jest.mock('#/state/queries/messages/conversationQueries', () => ({
   precacheConvoQuery: (...args: unknown[]) =>
     mockEvents.push(['precache', ...args]),
   useMarkAsReadMutation: () => ({

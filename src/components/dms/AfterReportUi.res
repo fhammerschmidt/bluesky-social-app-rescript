@@ -30,12 +30,6 @@ type actionParams = {animation: [#pop]}
 external navigationAction: (actionParams, state, [#replace]) => action =
   "getMessagesNavigationAction"
 
-type mutationOptions = {onMutate: unit => unit, onError: unit => unit}
-type mutation = {mutate: unit => unit}
-
-@module("#/state/queries/messages/leave-conversation")
-external useLeaveConvo: (string, mutationOptions) => mutation = "useLeaveConvo"
-
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 

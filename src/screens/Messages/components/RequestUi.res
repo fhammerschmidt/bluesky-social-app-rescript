@@ -5,8 +5,7 @@ module JsValue = Bindings.JsValue
 // JS dictionary so rest/spread retains unknown enumerable properties and symbols.
 type rawProps = dict<unknown>
 @get external convoDetails: rawProps => Util.convoWithDetails = "convo"
-@get external convoView: rawProps => dict<unknown> = "convo"
-@get external convoId: dict<unknown> => string = "id"
+@get external convoView: rawProps => DmLexicon.convo = "convo"
 @get external profile: rawProps => Profile.view = "profile"
 @get external size: rawProps => option<string> = "size"
 @get external color: rawProps => option<string> = "color"
@@ -30,15 +29,6 @@ type navigateParams = {conversation: string, accept: bool}
 @send
 external navigate: (AfterReportUi.navigation, [#MessagesConversation], navigateParams) => unit =
   "navigate"
-
-@module("#/state/queries/messages/conversation")
-external precache: (ConvoUi.queryClient, dict<unknown>) => unit = "precacheConvoQuery"
-
-type acceptOptions = {onMutate: unit => unit, onError: unit => unit}
-type acceptMutation = {mutate: unit => unit, isPending: bool}
-
-@module("#/state/queries/messages/accept-conversation")
-external useAccept: (string, acceptOptions) => acceptMutation = "useAcceptConversation"
 
 type email = {needsEmailVerification: bool}
 @module("#/state/email-verification") external useEmail: unit => email = "useEmail"

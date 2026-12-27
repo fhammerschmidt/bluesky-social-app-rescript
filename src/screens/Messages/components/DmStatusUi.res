@@ -13,18 +13,6 @@ module JsValue = Bindings.JsValue
 
 module FooterPressable = NativePressable
 
-type leaveOptions = {onSuccess: unit => unit, onError: unknown => unit}
-type mutation = {mutate: unit => unit}
-
-@module("#/state/queries/messages/leave-conversation")
-external useLeaveConvo: (string, leaveOptions) => mutation = "useLeaveConvo"
-
-type lockParams = {lock: bool}
-type lockMutation = {mutate: lockParams => unit}
-
-@module("#/state/queries/messages/lock-conversation")
-external useLockConvo: (string, leaveOptions) => lockMutation = "useLockConvo"
-
 type method
 
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))

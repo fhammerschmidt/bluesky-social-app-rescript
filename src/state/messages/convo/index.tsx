@@ -24,7 +24,7 @@ import {useMessagesEventBus} from '#/state/messages/events'
 import {
   RQKEY as getConvoKey,
   useMarkAsReadMutation,
-} from '#/state/queries/messages/conversation'
+} from '#/state/queries/messages/conversationQueries'
 import {RQKEY_ROOT as ListConvosQueryKeyRoot} from '#/state/queries/messages/list-conversations'
 import {RQKEY as createProfileQueryKey} from '#/state/queries/profile'
 import {useChatClient} from '#/state/session'

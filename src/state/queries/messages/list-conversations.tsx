@@ -21,12 +21,12 @@ import * as bsky from '#/types/bsky'
 import {
   RQKEY as CONVO_KEY,
   RQKEY_ROOT as CONVO_RQKEY_ROOT,
-} from './conversation'
+} from './conversationQueries'
 import {
   RQKEY_PARTIAL as UNREAD_COUNTS_RQKEY_PARTIAL,
   UNREAD_ACCEPTED_CAP,
   useUnreadCountsQuery,
-} from './get-unread-counts'
+} from './getUnreadCounts'
 import {
   type ConvoRequestListQueryData,
   optimisticDelete as optimisticDeleteRequest,

@@ -4,7 +4,7 @@ import {useMutation, useQueryClient} from '@tanstack/react-query'
 import {logger} from '#/logger'
 import {useChatClient} from '#/state/session'
 import {chat} from '#/lexicons'
-import {precacheConvoQuery} from './conversation'
+import {precacheConvoQuery} from './conversationQueries'
 
 export function useCreateGroupChat({
   onSuccess,

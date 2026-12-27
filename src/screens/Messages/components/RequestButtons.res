@@ -21,16 +21,16 @@ let \"RejectMenu" = (raw: Request.rawProps) => {
   let {currentAccount} = DmEmojiUi.useSession()
   let shadowedProfile = ConvoHeaderUi.useProfileShadow(profile)
   let navigation = AfterReportUi.useNavigation()
-  let queryClient = Menu.useQueryClient()
-  let {mutate: leaveConvo} = AfterReportUi.useLeaveConvo(
-    convo.view.id,
+  let queryClient = ReactQuery.useQueryClient()
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(convo.view.id),
     {
       onMutate: () => {
         if currentScreen === #conversation {
           navigation->AfterReportUi.dispatch(Request.stackPop())
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(
           l(Lingui.msg({context: "toast", message: "Failed to delete chat"})),
           {kind: #error},
@@ -168,24 +168,27 @@ let \"AcceptChatButton" = (raw: Request.rawProps) => {
     ["convo", "size", "color", "label", "icon", "currentScreen", "onAcceptConvo"],
   )
   let l = Lingui.useLingui().translate
-  let queryClient = Menu.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let navigation = AfterReportUi.useNavigation()
   let {needsEmailVerification} = Request.useEmail()
   let emailDialogControl = Request.useEmailControl()
-  let {mutate: acceptConvo, isPending} = Request.useAccept(
-    convo->Request.convoId,
+  let {mutate: acceptConvo, isPending} = AcceptConversation.useAcceptConversation(
+    convo.id,
     {
       onMutate: () => {
         onAcceptConvo->Option.forEach(f => f())
         if currentScreen === #list {
-          Request.precache(queryClient, dict{...convo, "status": JsValue.toUnknown("accepted")})
+          ConversationQueries.precacheConvoQuery(
+            queryClient,
+            GroupChatQueryTypes.acceptedConvo(convo),
+          )
           navigation->Request.navigate(
             #MessagesConversation,
-            {conversation: convo->Request.convoId, accept: true},
+            {conversation: convo.id, accept: true},
           )
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(
           l(Lingui.msg({context: "toast", message: "Failed to accept chat"})),
           {kind: #error},
@@ -256,15 +259,15 @@ let \"DeleteChatButton" = (raw: Request.rawProps) => {
   let props = Request.rest(raw, ["convo", "size", "color", "label", "icon", "currentScreen"])
   let l = Lingui.useLingui().translate
   let navigation = AfterReportUi.useNavigation()
-  let {mutate: leaveConvo} = AfterReportUi.useLeaveConvo(
-    convo->Request.convoId,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(convo.id),
     {
       onMutate: () => {
         if currentScreen === #conversation {
           navigation->AfterReportUi.dispatch(Request.stackPop())
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(
           l(Lingui.msg({context: "toast", message: "Failed to delete chat"})),
           {kind: #error},

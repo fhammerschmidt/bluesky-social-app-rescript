@@ -27,12 +27,6 @@ external leaveConvoMethod: method = "leaveConvo"
 external matchError: (unknown, method) => option<[#InvalidConvo | #OwnerCannotLeave]> =
   "matchXrpcError"
 
-type mutationOptions = {onMutate: unit => unit, onError: unknown => unit}
-type mutation = {mutate: unit => unit}
-
-@module("#/state/queries/messages/leave-conversation")
-external useLeaveConvo: (string, mutationOptions) => mutation = "useLeaveConvo"
-
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
 
@@ -52,8 +46,8 @@ module Basic = {
 let \"LeaveConvoPrompt" = (props: props) => {
   let l = Lingui.useLingui().translate
   let navigation = useNavigation()
-  let {mutate: leaveConvo} = useLeaveConvo(
-    props.convoId,
+  let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
+    Some(props.convoId),
     {
       onMutate: () => {
         if props.currentScreen == #conversation {
@@ -62,7 +56,8 @@ let \"LeaveConvoPrompt" = (props: props) => {
           )
         }
       },
-      onError: error => {
+      onError: reason => {
+        let error = JsValue.toUnknown(reason)
         // Preserve the original eager translation before classification.
         let fallback = l(Lingui.msg({message: "Could not leave chat"}))
         let message = if isNetworkError(error) {

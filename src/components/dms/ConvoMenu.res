@@ -29,28 +29,28 @@ type contentProps = {
 let \"MenuContent" = (props: contentProps) => {
   let navigation = Menu.useNavigation()
   let l = Lingui.useLingui().translate
-  let {mutate: markAsRead} = Menu.useMarkAsRead()
+  let {mutate: markAsRead} = ConversationQueries.useMarkAsReadMutation()
   let {listBlocks, userBlock} = props.blockInfo
   let isBlocking = userBlock->Option.isSome || listBlocks->Array.length > 0
   let isDeletedAccount = PostUi.handle(props.profile) === "missing.invalid"
   let isGroupConvo = props.convo.kind === #group
   let convoId = props.convo.view.id
-  let {data: convo} = Menu.useConvoQuery({convoId: convoId})
+  let convo = ConversationQueries.useConvoQuery({convoId: convoId})->ReactQuery.fullNullableData
   let onNavigateToProfile = React.useCallback2(
     () => navigation->Menu.navigate(#Profile, {name: props.profile->Profile.did}),
     (navigation, props.profile->Profile.did),
   )
-  let {mutate: muteConvo} = Menu.useMuteConvo(
-    convoId,
+  let {mutate: muteConvo} = MuteConversation.useMuteConvo(
+    Some(convoId),
     {
       onSuccess: data => {
-        if data.convo.muted {
+        if Menu.muted(data.convo) {
           Actions.toast(l(Lingui.msg({message: "Chat muted", context: "toast"})))
         } else {
           Actions.toast(l(Lingui.msg({message: "Chat unmuted", context: "toast"})))
         }
       },
-      onError: () =>
+      onError: _ =>
         Actions.toastWithOptions(l(Lingui.msg({message: "Could not mute chat"})), {kind: #error}),
     },
   )
@@ -75,7 +75,7 @@ let \"MenuContent" = (props: contentProps) => {
     </Menu.Item>
   } else {
     let muted = switch convo {
-    | Nullable.Value(convo) => convo.muted
+    | Nullable.Value(convo) => Menu.muted(convo)
     | _ => false
     }
     <>
@@ -169,7 +169,7 @@ let \"MenuContent" = React.component(\"MenuContent")
 
 let \"ConvoMenu" = (props: props) => {
   let l = Lingui.useLingui().translate
-  let queryClient = Menu.useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let {currentAccount} = DmEmojiUi.useSession()
   let leaveConvoControl = DmReactionUi.usePromptControl()
   let reportControl = DmReactionUi.usePromptControl()
