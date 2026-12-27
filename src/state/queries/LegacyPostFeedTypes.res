@@ -7,30 +7,6 @@ type params = {
   feedCacheKey?: [#discover | #explore],
 }
 
-type item = {
-  @as("_reactKey") reactKey: string,
-  uri: string,
-  post: Post.t,
-  record: FeedSlice.postRecord,
-  postNumbering: option<FeedSlice.numbering>,
-  moderation: ProfileModeration.decision,
-  parentAuthor: option<ProfileModeration.view>,
-  isParentBlocked: bool,
-  isParentNotFound: bool,
-}
-
-type slice = {
-  @as("_reactKey") reactKey: string,
-  @as("_isFeedPostSlice") isFeedPostSlice: bool,
-  isIncompleteThread: bool,
-  isFallbackMarker: bool,
-  feedContext: option<string>,
-  reqId: option<string>,
-  reason: option<Api.reason>,
-  feedPostUri: string,
-  items: array<item>,
-}
-
 // Every native feed source has the same fetch/peek methods, including the
 // broader Merge state. Keep its actual raw object on cached pages.
 type api
@@ -47,7 +23,7 @@ type page = {
   tuner: FeedTuner.t,
   cursor: option<string>,
   fetchedAt: float,
-  slices: array<slice>,
+  slices: array<FeedPostSelection.t>,
 }
 
 type pageParam = {api: api, cursor: string}
