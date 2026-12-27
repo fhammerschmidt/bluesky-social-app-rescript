@@ -1224,3 +1224,20 @@ module SelectedInfinite = {
 }
 
 @send external resetMatching: (client, predicateOptions) => promise<unit> = "resetQueries"
+
+// Compare-and-swap clients inspect the native query fetch state. fetchMeta is
+// explicitly null for ordinary top fetches and carries fetchMore for paging.
+module FetchState = {
+  type status = [#pending | #success | #error]
+  type fetchStatus = [#idle | #fetching | #paused]
+
+  type state = {
+    status: status,
+    fetchStatus: fetchStatus,
+    fetchMeta: Nullable.t<{fetchMore?: unknown}>,
+  }
+
+  @send external get: (client, 'key) => option<state> = "getQueryState"
+  type exactOptions<'key> = {queryKey: 'key, exact: bool}
+  @send external cancelExact: (client, exactOptions<'key>) => promise<unit> = "cancelQueries"
+}

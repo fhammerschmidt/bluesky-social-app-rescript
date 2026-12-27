@@ -122,3 +122,12 @@ let pollLatest = async (page: option<Types.page>, api) =>
     | _ => Some(false)
     }
   }
+
+let usePostFeedFetcher = V2PostFeedApi.usePostFeedFetcher
+let usePostFeedRefresh = V2PostFeedLifecycle.usePostFeedRefresh
+let usePostFeedGapFill = V2PostFeedLifecycle.usePostFeedGapFill
+let usePostFeedSettle = V2PostFeedLifecycle.usePostFeedSettle
+let usePostFeedPrepend = V2PostFeedPrepend.usePostFeedPrepend
+let \"PROCESS_STARTED_AT" = V2PostFeedCache.processStartedAt
+let gapBelow = V2PostFeedCache.gapBelow
+let findGaps = V2PostFeedCache.findGaps
