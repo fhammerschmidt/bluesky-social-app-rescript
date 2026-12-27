@@ -103,7 +103,7 @@ module RecentChatItem = {
             avatar=?{ReactElements.optionalNullProp(avatar)}
             size=avatarSize
             kind
-            moderation={Null.make(Profile.ui(moderation, "avatar"))}
+            moderation={Profile.ui(moderation, "avatar")}
           />
         }}
         <NativeView
