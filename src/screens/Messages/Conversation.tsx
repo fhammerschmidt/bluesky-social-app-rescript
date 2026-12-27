@@ -25,8 +25,12 @@ import {
 } from '#/lib/routes/types'
 import {useMaybeProfileShadow} from '#/state/cache/profileShadow'
 import {useEmail} from '#/state/email-verification'
-import {ConvoProvider, isConvoActive, useConvo} from '#/state/messages/convo'
-import {ConvoStatus} from '#/state/messages/convo/types'
+import {
+  ConvoProvider,
+  isConvoActive,
+  useConvo,
+} from '#/state/messages/convo/convoProvider'
+import {ConvoStatus} from '#/state/messages/convo/ConvoStateTypes'
 import {useCurrentConvoId} from '#/state/messages/currentConvoId'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useConvoQuery} from '#/state/queries/messages/conversationQueries'

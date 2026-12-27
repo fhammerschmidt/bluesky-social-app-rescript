@@ -11,7 +11,10 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ConvoStateReady, ConvoStatus} from '#/state/messages/convo/types'
+import {
+  type ConvoStateReady,
+  ConvoStatus,
+} from '#/state/messages/convo/ConvoStateTypes'
 import {type DialogControlProps} from '#/components/Dialog'
 import {parseConvoView} from '#/components/dms/util'
 import {type chat} from '#/lexicons'

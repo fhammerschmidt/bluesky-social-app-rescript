@@ -136,7 +136,9 @@ type reactionInput = {
 type alert = {@as("type") kind: string}
 @get external blocked: Profile.decision => bool = "blocked"
 @get external alerts: Profile.ui => array<alert> = "alerts"
-@module("#/state/messages/convo/types") @scope("ConvoStatus") external disabled: string = "Disabled"
+
+@module("#/state/messages/convo/ConvoStateTypes") @scope("ConvoStatus")
+external disabled: string = "Disabled"
 
 let isLocked = convo => {
   let lockStatus = (convo->groupDetails).lockStatus

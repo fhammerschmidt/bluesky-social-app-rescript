@@ -14,7 +14,7 @@ export type ConvoParams = {
   }
 }
 
-export enum ConvoStatus {
+export declare enum ConvoStatus {
   Uninitialized = 'uninitialized',
   Initializing = 'initializing',
   Ready = 'ready',
@@ -24,7 +24,7 @@ export enum ConvoStatus {
   Disabled = 'disabled',
 }
 
-export enum ConvoItemError {
+export declare enum ConvoItemError {
   /**
    * Error connecting to event firehose
    */
@@ -35,7 +35,7 @@ export enum ConvoItemError {
   HistoryFailed = 'historyFailed',
 }
 
-export enum ConvoErrorCode {
+export declare enum ConvoErrorCode {
   InitFailed = 'initFailed',
 }
 
@@ -45,7 +45,7 @@ export type ConvoError = {
   retry: () => void
 }
 
-export enum ConvoDispatchEvent {
+export declare enum ConvoDispatchEvent {
   Init = 'init',
   Ready = 'ready',
   Resume = 'resume',

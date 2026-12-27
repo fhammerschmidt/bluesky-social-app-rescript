@@ -1113,3 +1113,8 @@ external useResultCallbackMutation: resultCallbackMutationOptions<
   'variables,
   'result,
 > => variableMutationResult<'variables, 'result> = "useMutation"
+
+// Query-cache listeners receive events for every query; inspect the key before
+// reading the generic cache state for a known query family.
+type cacheEvent = {@as("type") cacheEventType: string, @as("query") cacheEventQuery: query}
+@send external subscribeCache: (queryCache, cacheEvent => unit) => unit => unit = "subscribe"

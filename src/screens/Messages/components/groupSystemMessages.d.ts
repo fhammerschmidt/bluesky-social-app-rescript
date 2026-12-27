@@ -1,4 +1,4 @@
-import {type ConvoItem} from '#/state/messages/convo/types'
+import {type ConvoItem} from '#/state/messages/convo/ConvoStateTypes'
 
 export type SystemMessageItem = Extract<ConvoItem, {type: 'system-message'}>
 

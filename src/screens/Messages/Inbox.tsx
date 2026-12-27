@@ -17,7 +17,7 @@ import {
 } from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {MESSAGE_SCREEN_POLL_INTERVAL} from '#/state/messages/convo/const'
+import {MESSAGE_SCREEN_POLL_INTERVAL} from '#/state/messages/convo/convoConstants'
 import {useMessagesEventBus} from '#/state/messages/events/messagesEventBusProvider'
 import {useUnreadCountsQuery} from '#/state/queries/messages/getUnreadCounts'
 import {useListConvoRequests} from '#/state/queries/messages/listConversationRequests'

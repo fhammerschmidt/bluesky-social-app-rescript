@@ -126,7 +126,7 @@ jest.mock('#/components/dms/ChatInvite', () => ({
   Card: () => <MockText>card</MockText>,
   JoinButton: () => <MockText>join</MockText>,
 }))
-jest.mock('#/state/messages/convo', () => ({
+jest.mock('#/state/messages/convo/convoProvider', () => ({
   useConvoActive: () => ({convo: {view: {id: 'conversation'}}}),
 }))
 jest.mock('#/state/queries/joinLinks', () => ({

@@ -1,0 +1,1 @@
+let isConvoActive = ConvoStateTypes.isActive

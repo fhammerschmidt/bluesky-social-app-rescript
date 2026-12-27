@@ -19,7 +19,7 @@ type wrapperProps = {
   children: React.element,
 }
 
-@module("#/state/messages/convo")
+@module("#/state/messages/convo/convoProvider")
 external useConvoActive: unit => Util.convoState = "useConvoActive"
 
 // useConvoActive guarantees the active conversation and native mutation methods.

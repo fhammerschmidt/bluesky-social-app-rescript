@@ -2,7 +2,7 @@ import {type $Typed} from '@atproto/lex'
 import {type ModerationOpts} from '@bsky/sdk/moderation'
 
 import {type Shadow} from '#/state/cache/profileShadow'
-import {type ConvoState} from '#/state/messages/convo/types'
+import {type ConvoState} from '#/state/messages/convo/ConvoStateTypes'
 import {type ReportSubject} from '#/components/moderation/ReportDialog/types'
 import {type chat} from '#/lexicons'
 import type * as bsky from '#/types/bsky'

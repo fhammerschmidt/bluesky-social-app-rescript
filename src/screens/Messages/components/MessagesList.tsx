@@ -40,8 +40,11 @@ import {
   type ActiveConvoStates,
   isConvoActive,
   useConvoActive,
-} from '#/state/messages/convo'
-import {type ConvoState, ConvoStatus} from '#/state/messages/convo/types'
+} from '#/state/messages/convo/convoProvider'
+import {
+  type ConvoState,
+  ConvoStatus,
+} from '#/state/messages/convo/ConvoStateTypes'
 import {useGetJoinLinkPreview} from '#/state/queries/joinLinks'
 import {useGetPost} from '#/state/queries/post'
 import {createEmbedViewRecordFromPost} from '#/state/queries/postgate/PostgateEmbeds'
