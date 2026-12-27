@@ -308,11 +308,6 @@
       "count": 1
     }
   },
-  "src/lib/hooks/useIntentHandler.ts": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "src/lib/hooks/useNonReactiveCallback.ts": {
     "typescript/no-explicit-any": {
       "count": 1

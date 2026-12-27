@@ -498,7 +498,8 @@ let \"GroupChatJoinDialogInner" = (props: contentProps) => {
 
 let \"GroupChatJoinDialogInner" = React.component(\"GroupChatJoinDialogInner")
 
-let \"GroupChatJoinDialog" = (_props: dict<unknown>) => {
+@react.component
+let make = () => {
   let {groupChatJoinDialogControl, groupChatJoinState} = Join.useIntentDialogs()
   <BadgeUi.DialogOuter control=groupChatJoinDialogControl nativeOptions={{preventExpansion: true}}>
     {React.jsx(AfterReportUi.Handle.make, dict{})}
@@ -509,4 +510,4 @@ let \"GroupChatJoinDialog" = (_props: dict<unknown>) => {
   </BadgeUi.DialogOuter>
 }
 
-let \"GroupChatJoinDialog" = React.component(\"GroupChatJoinDialog")
+let \"GroupChatJoinDialog" = make
