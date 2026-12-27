@@ -158,7 +158,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => profile,
   useMaybeProfileShadow: (profile: unknown) => profile,
 }))
-jest.mock('./splitView/context', () => ({
+jest.mock('./splitView/MessagesSplitViewContext', () => ({
   useIsWithinSplitView: () => ({isWithinLeftPanel: mockLeft}),
 }))
 jest.mock('#/lib/custom-animations/GestureActionView', () => ({

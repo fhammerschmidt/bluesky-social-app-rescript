@@ -2,7 +2,7 @@ import {forwardRef, memo, useContext} from 'react'
 import {StyleSheet, View, type ViewProps} from 'react-native'
 import Animated from 'react-native-reanimated'
 
-import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/context'
+import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/MessagesSplitViewContext'
 import {useBreakpoints, useTheme} from '#/alf'
 import {shouldCenterNativeTabletContent} from '#/alf/breakpoints.shared'
 import {useDialogContext} from '#/components/Dialog/context'

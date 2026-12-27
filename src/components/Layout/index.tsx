@@ -14,7 +14,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context'
 
 import {useShellLayout} from '#/state/shell/shellLayout'
 import {useEnableMinimalShellModeForScreen} from '#/state/ShellState'
-import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/context'
+import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/MessagesSplitViewContext'
 import {
   atoms as a,
   useBreakpoints,

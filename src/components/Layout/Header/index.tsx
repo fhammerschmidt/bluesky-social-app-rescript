@@ -8,7 +8,7 @@ import {useNavigation} from '@react-navigation/native'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
 import {useSetDrawerOpen} from '#/state/ShellState'
-import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/context'
+import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/MessagesSplitViewContext'
 import {
   atoms as a,
   platform,

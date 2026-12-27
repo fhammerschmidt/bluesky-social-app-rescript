@@ -51,7 +51,10 @@ external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
 type split = {isWithinLeftPanel: bool}
-@module("./splitView/context") external useSplitView: unit => split = "useIsWithinSplitView"
+
+@module("./splitView/MessagesSplitViewContext")
+external useSplitView: unit => split = "useIsWithinSplitView"
+
 @get external blocked: Profile.decision => bool = "blocked"
 @get external alerts: Profile.ui => array<BlockedByListDialog.cause> = "alerts"
 @get external unreadCount: DmLexicon.convo => float = "unreadCount"

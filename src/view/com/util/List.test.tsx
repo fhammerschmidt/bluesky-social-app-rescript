@@ -19,9 +19,12 @@ jest.mock('#/alf', () => ({
   web: (style: unknown) => style,
 }))
 jest.mock('#/lib/ScrollContext', () => ({useScrollHandlers: () => ({})}))
-jest.mock('#/screens/Messages/components/splitView/context', () => ({
-  useIsWithinSplitView: () => ({isWithinSplitView: false}),
-}))
+jest.mock(
+  '#/screens/Messages/components/splitView/MessagesSplitViewContext',
+  () => ({
+    useIsWithinSplitView: () => ({isWithinSplitView: false}),
+  }),
+)
 jest.mock('#/components/Dialog/context', () => ({
   useDialogContext: () => ({isWithinDialog: false}),
 }))
