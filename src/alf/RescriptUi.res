@@ -646,3 +646,5 @@ type platformAllStyles = {web: Style.t, ios: Style.t, android: Style.t}
 
 type wideGutters = (float, [#wide])
 @module("#/alf") external useWideGutters: wideGutters => Style.t = "useGutters"
+
+@module("#/alf") @scope("atoms") external mlAuto: Style.t = "ml_auto"
