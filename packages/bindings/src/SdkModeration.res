@@ -82,3 +82,8 @@ type statusView = {
 type labelPreference = SdkModerationTypes.labelPreference
 type prefsLabeler = SdkModerationTypes.prefsLabeler
 type fullPrefs = SdkModerationTypes.fullPrefs
+
+@module("@bsky/sdk/moderation")
+external interpretLabelValueDefinitions: Profile.labeler => array<
+  SdkModerationTypes.interpretedLabelDefinition,
+> = "interpretLabelValueDefinitions"

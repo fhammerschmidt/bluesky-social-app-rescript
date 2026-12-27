@@ -5,7 +5,7 @@ import type * as ProfileShadowModule from '#/state/cache/profileShadow'
 import {type app} from '#/lexicons'
 
 // Only unrelated delegates are stubbed. Actor-search and both list-member
-// family walkers, grouped notifications and group-chat members/requests read
+// family walkers, blocked/muted accounts, grouped notifications and group-chat members/requests read
 // the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
@@ -15,8 +15,6 @@ for (const path of [
   '#/state/queries/known-followers',
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversations',
-  '#/state/queries/my-blocked-accounts',
-  '#/state/queries/my-muted-accounts',
   '#/state/queries/post-feed',
   '#/state/queries/post-liked-by',
   '#/state/queries/post-quotes',
@@ -45,7 +43,7 @@ jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
 const shadow =
   require('#/state/cache/profileShadow') as typeof ProfileShadowModule
 
-test('real mixed actor-search, lists, and grouped notification cache families receive one batched shadow update by raw object identity', () => {
+test('real mixed actor-search, lists, blocked/muted accounts and grouped notification cache families receive one batched shadow update by raw object identity', () => {
   const client = new QueryClient()
   const did = 'did:plc:abcdefghijklmnopqrstuvwx'
   const following = 'at://did:plc:me/app.bsky.graph.follow/follow'
@@ -117,6 +115,22 @@ test('real mixed actor-search, lists, and grouped notification cache families re
     ],
     pageParams: [undefined],
   })
+  const blockedKey = ['my-blocked-accounts']
+  const mutedKey = ['my-muted-accounts']
+  client.setQueryData(blockedKey, {
+    pages: [{blocks: [profile('blocked.test')]}],
+    pageParams: [undefined],
+  })
+  client.setQueryData(mutedKey, {
+    pages: [{mutes: [profile('muted.test')]}],
+    pageParams: [undefined],
+  })
+  const blockedProfile = client.getQueryData<{
+    pages: Array<{blocks: app.bsky.actor.defs.ProfileView[]}>
+  }>(blockedKey)!.pages[0].blocks[0]
+  const mutedProfile = client.getQueryData<{
+    pages: Array<{mutes: app.bsky.actor.defs.ProfileView[]}>
+  }>(mutedKey)!.pages[0].mutes[0]
   const groupMember =
     client.getQueryData<app.bsky.actor.defs.ProfileView[]>(groupMembersKey)![0]
   const [incoming, outgoing] = client.getQueryData<{
@@ -158,8 +172,10 @@ test('real mixed actor-search, lists, and grouped notification cache families re
       groupMember,
       incomingMember,
       outgoingOwner,
+      blockedProfile,
+      mutedProfile,
     ]).size,
-  ).toBe(8)
+  ).toBe(10)
   const broad = jest.fn()
   const unlisten = shadow.listenProfileShadowUpdate(broad)
   let renders = 0
@@ -174,6 +190,8 @@ test('real mixed actor-search, lists, and grouped notification cache families re
       groupMember: shadow.useProfileShadow(groupMember),
       incomingMember: shadow.useProfileShadow(incomingMember),
       outgoingOwner: shadow.useProfileShadow(outgoingOwner),
+      blocked: shadow.useProfileShadow(blockedProfile),
+      muted: shadow.useProfileShadow(mutedProfile),
       copy: shadow.useProfileShadow(copy),
       unrelated: shadow.useProfileShadow(unrelated),
       apply: shadow.useApplyProfileShadow(),
@@ -195,6 +213,8 @@ test('real mixed actor-search, lists, and grouped notification cache families re
     'groupMember',
     'incomingMember',
     'outgoingOwner',
+    'blocked',
+    'muted',
   ] as const)
     expect(hook.result.current[key].viewer?.following).toBe(following)
   for (const raw of [
@@ -206,6 +226,8 @@ test('real mixed actor-search, lists, and grouped notification cache families re
     groupMember,
     incomingMember,
     outgoingOwner,
+    blockedProfile,
+    mutedProfile,
   ])
     expect(hook.result.current.apply(raw).viewer?.following).toBe(following)
   expect(hook.result.current.copy.viewer?.following).toBeUndefined()
