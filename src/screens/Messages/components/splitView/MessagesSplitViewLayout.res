@@ -55,7 +55,7 @@ module Inner = {
     let splitViewLeftScroll = readLeftOffset()
     let onLeftColumnScroll = React.useCallback0(@directive("'worklet'") (
       event: Reanimated.scrollEvent,
-    ) => splitViewLeftScroll.current = event.contentOffset["y"])
+    ) => splitViewLeftScroll := event.contentOffset["y"])
     let onNewChat = conversation =>
       ReactNavigation.navigateWithParams(
         navigation,
