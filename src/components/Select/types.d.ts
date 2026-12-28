@@ -121,11 +121,11 @@ export type TriggerChildProps =
  * If you're passing items of a different shape than {value: string, label: string},
  * you'll need to pass a function to `children` that extracts the label from an item.
  */
-export type ValueProps = {
+export type ValueProps<T = unknown> = {
   /**
    * Only needed for native. Extracts the label from an item. Defaults to `item => item.label`
    */
-  children?: (value: any) => React.ReactNode
+  children?: (value: T) => React.ReactNode
   placeholder?: string
   style?: StyleProp<TextStyle>
   /**
@@ -134,7 +134,7 @@ export type ValueProps = {
    *
    * @platform web
    */
-  webOverrideValue?: any
+  webOverrideValue?: T
 }
 
 /*
@@ -175,7 +175,7 @@ export type ContentProps<T> = {
     item: T,
     index: number,
     selectedValue?: string | null,
-  ) => React.ReactElement<any>
+  ) => React.ReactElement
   /*
    * Extracts the value from an item. Defaults to `item => item.value`
    */
