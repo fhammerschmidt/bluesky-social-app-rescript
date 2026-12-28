@@ -30,9 +30,6 @@ external onBlur: props => option<NativeEvents.focusEvent => unit> = "onBlur"
 @module("#/components/forms/SearchInput")
 external searchInput: React.component<props> = "SearchInput"
 
-@module("#/components/Autocomplete/useTopicAutocomplete")
-external useSearchAutocomplete: string => array<Item.t> = "useSearchAutocomplete"
-
 module Dropdown = {
   type props = {
     sift: Sift.t,

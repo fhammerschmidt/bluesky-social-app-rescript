@@ -4,11 +4,6 @@ module Profile = ProfileModeration
 module State = AddMembersFlowState
 module Lingui = Bindings.Lingui
 
-type autocomplete = {data: Nullable.t<array<Profile.view>>, isError: bool, isFetching: bool}
-
-@module("#/state/queries/actor-autocomplete")
-external useAutocomplete: (string, bool, float) => autocomplete = "useActorAutocompleteQuery"
-
 type followsResult = {data: Nullable.t<State.follows>}
 
 @module("#/state/queries/ProfileFollowsQueries")

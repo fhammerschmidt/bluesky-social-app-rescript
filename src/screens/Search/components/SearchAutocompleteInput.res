@@ -37,7 +37,7 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
   let inputRef = React.useRef(Nullable.null)
   let sift = Sift.useSift({offset: U.pSm->AdvancedSearchAutocompleteUi.padding, placement: #bottom})
   let active = focused && !dismissed
-  let items = U.useSearchAutocomplete(active && !fixedParams ? value : "")
+  let items = TopicAutocomplete.useSearchAutocomplete(active && !fixedParams ? value : "")
   let showDropdown = active && !fixedParams && value->String.length > 0 && items->Array.length > 0
 
   let onSelect = item => {

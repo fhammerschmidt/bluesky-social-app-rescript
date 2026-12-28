@@ -22,7 +22,7 @@ let \"AutocompleteInput" = React.component((props: props) => {
     dynamicWidth: true,
   })
   let lastToken = Shared.lastTokenOf(props.value)
-  let {items} = Auto.useAutocomplete({kind: #profile, query: lastToken})
+  let {items} = AutocompleteQuery.useAutocomplete({kind: #profile, query: lastToken})
   let showDropdown =
     focused && !dismissedByScroll && lastToken->String.length > 0 && items->Array.length > 0
 

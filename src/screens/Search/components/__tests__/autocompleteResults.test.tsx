@@ -92,7 +92,7 @@ jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (p: {did: string}) => '/profile/' + p.did,
   makeTopicLink: (value: string) => '/topic/' + value,
 }))
-jest.mock('#/components/Autocomplete/useTopicAutocomplete', () => ({
+jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
   useTopicAutocomplete: (query: string) => {
     mockTopicsHook(query)
     return mockTopics

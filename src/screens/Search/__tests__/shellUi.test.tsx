@@ -411,3 +411,8 @@ test('native focused inline results, then empty recent history; fixed params sup
   expect(shell.queryByTestId('history')).toBeNull()
   expect(shell.queryByTestId('results')).toBeNull()
 })
+
+// The canonical query module exposes the same original mock.
+jest.mock('#/components/Autocomplete/AutocompleteQuery', () =>
+  jest.requireMock('#/components/Autocomplete'),
+)

@@ -17,10 +17,6 @@ let styles = U.styles
 let unknown = V.toUnknown
 let emitter = TextInputWebEmitter.textInputWebEmitter
 
-@module("#/state/queries/actor-autocomplete")
-external useActorAutocomplete: unit => ComposerAutocompleteUi.autocomplete =
-  "useActorAutocompleteFn"
-
 @module("#/lib/hooks/useColorSchemeStyle")
 external useColorSchemeStyle: (string, string) => string = "useColorSchemeStyle"
 
@@ -100,7 +96,7 @@ let \"TextInput" = (
   }: U.props,
 ) => {
   let {U.theme: t, fonts} = U.useAlf()
-  let autocomplete = useActorAutocomplete()
+  let autocomplete = ActorAutocomplete.useActorAutocompleteFn()
   let modeClass = useColorSchemeStyle("ProseMirror-light", "ProseMirror-dark")
   let (isDropping, setIsDropping) = U.useValueState(false)
   let autocompleteRef = React.useRef(Nullable.null)

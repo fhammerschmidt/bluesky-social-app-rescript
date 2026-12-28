@@ -4,16 +4,6 @@ module Style = NativeStyle
 module Ui = RescriptUi
 module A = AddMembersFlowUi
 
-type autocomplete = {
-  data: Nullable.t<array<Profile.view>>,
-  isError: bool,
-  isFetching: bool,
-  isPlaceholderData: bool,
-}
-
-@module("#/state/queries/actor-autocomplete")
-external useAutocomplete: (string, bool, float) => autocomplete = "useActorAutocompleteQuery"
-
 type followsResult = {data: Nullable.t<S.follows>}
 
 @module("#/state/queries/ProfileFollowsQueries")

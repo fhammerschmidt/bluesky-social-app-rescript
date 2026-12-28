@@ -97,7 +97,7 @@ jest.mock('@bsky.app/sift', () => ({
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({navigate: mockNavigate}),
 }))
-jest.mock('#/components/Autocomplete/useTopicAutocomplete', () => ({
+jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
   useSearchAutocomplete: (query: string) => {
     mockUseSearch(query)
     return mockItems

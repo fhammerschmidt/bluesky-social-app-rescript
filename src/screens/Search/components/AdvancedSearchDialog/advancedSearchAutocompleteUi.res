@@ -3,10 +3,6 @@ module Profile = ProfileModeration
 module Shared = AutocompleteInputShared
 module Sift = Bindings.Sift
 
-type query = {@as("type") kind: [#profile], query: string}
-type results = {items: array<Shared.item>}
-@module("#/components/Autocomplete") external useAutocomplete: query => results = "useAutocomplete"
-
 module Autocomplete = {
   type props = {
     sift: Sift.t,
