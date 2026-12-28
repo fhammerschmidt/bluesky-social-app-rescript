@@ -316,7 +316,7 @@ let toActivityRow = (raw, fallbackKey, profiles: profiles, opts) =>
     | Some(_) =>
       let sorted = SortGroupItems.sortGroupItemsBy(
         cards,
-        card => {SortGroupItems.content: card.content, moderation: card.moderation},
+        card => (card :> SortGroupItems.rankable),
         opts,
       )
       let groupItems = Array.map(sorted, card => {

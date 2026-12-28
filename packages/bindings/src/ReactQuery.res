@@ -204,6 +204,7 @@ external infiniteData: infiniteQueryResult<'page> => option<infiniteData<'page>>
 @get external infiniteHasNextPage: infiniteQueryResult<'page> => bool = "hasNextPage"
 @send external fetchNextPage: infiniteQueryResult<'page> => promise<unknown> = "fetchNextPage"
 type pageParam<'param> = {pageParam: 'param}
+@get external pageParamSignal: pageParam<'param> => Abort.signal = "signal"
 
 type infiniteQueryOptions<'key, 'page, 'param> = {
   enabled?: bool,
@@ -1286,6 +1287,8 @@ external pagedRefetch: pagedInfiniteQueryResult<'data> => unit => promise<pagedF
 type signalContext = {signal: Abort.signal}
 
 type selectedRetrySignalOptions<'key, 'response, 'data> = {
+  enabled?: bool,
+  staleTime?: float,
   queryKey: 'key,
   retry: int,
   queryFn: signalContext => promise<'response>,
