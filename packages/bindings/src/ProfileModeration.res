@@ -62,6 +62,7 @@ type knownFollowers
 @get external knownFollowers: viewer => Nullable.t<knownFollowers> = "knownFollowers"
 type blockingList
 @get external blockingByList: viewer => Nullable.t<blockingList> = "blockingByList"
+@get external mutedByList: viewer => Nullable.t<blockingList> = "mutedByList"
 
 type subscription
 
@@ -143,6 +144,9 @@ type verification = {
 }
 
 @get external verification: view => Nullable.t<verification> = "verification"
+
+@get
+external verificationEntries: verification => Nullable.t<array<verificationEntry>> = "verifications"
 
 type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
 @get external rawAssociated: view => Nullable.t<associated> = "associated"

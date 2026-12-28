@@ -210,7 +210,7 @@ let useHeaderStandardButtonsCore = (
         React.null
       }
     }}
-    <ProfileHeaderActionsUi.ProfileMenu profile />
+    <ProfileMenu profile />
     <DraftUi.Prompt.Basic
       control=unblockPromptControl
       title={l(Lingui.msgTag`Unblock Account?`)}

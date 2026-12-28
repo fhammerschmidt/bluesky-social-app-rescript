@@ -190,7 +190,7 @@ let useLabelerButtonsCore = (
     } else {
       React.null
     }}
-    <ProfileHeaderActionsUi.ProfileMenu profile />
+    <ProfileMenu profile />
     <CantSubscribePrompt control=cantSubscribePrompt />
   </>
 }
