@@ -700,3 +700,5 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 @module("#/alf") @scope(("tokens", "lineHeight")) external lineHeightSnug: float = "snug"
 
 @get external contrast1000: palette => string = "contrast_1000"
+
+@get external bgContrast200: themeAtoms => colorAtom = "bg_contrast_200"

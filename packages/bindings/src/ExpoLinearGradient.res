@@ -14,8 +14,8 @@ module Background = {
   type props = {
     colors: array<string>,
     locations: array<float>,
-    start: point,
-    end: point,
+    start?: point,
+    end?: point,
     style: NativeStyle.t,
   }
 

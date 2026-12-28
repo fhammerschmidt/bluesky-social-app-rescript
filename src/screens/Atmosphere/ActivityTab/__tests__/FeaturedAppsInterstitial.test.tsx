@@ -36,12 +36,14 @@ jest.mock('#/components/atmosphere/apps/AtmosphereAppMetric', () => ({
   }),
 }))
 jest.mock('expo-image', () => ({Image: () => null}))
-jest.mock('#/components/atmosphere/apps/AppBanner', () => ({
-  AppBanner: () => null,
-}))
-jest.mock('#/components/AvatarStack', () => ({
-  AvatarStack: () => null,
-}))
+jest.mock('#/components/atmosphere/apps/AppBanner', () => {
+  const AppBanner = () => null
+  return {AppBanner, make: AppBanner}
+})
+jest.mock('#/components/AvatarStack', () => {
+  const AvatarStack = () => null
+  return {AvatarStack, make: AvatarStack}
+})
 jest.mock('#/alf', () => ({
   atoms: new Proxy(
     {text_sm: {fontSize: 14}},
@@ -57,15 +59,17 @@ jest.mock('#/alf', () => ({
 }))
 jest.mock('expo-linear-gradient', () => ({LinearGradient: () => null}))
 jest.mock('react-native-reanimated', () => ({useReducedMotion: () => true}))
-jest.mock('#/components/atmosphere/AppThemeProvider', () => ({
-  AppThemeProvider: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/atmosphere/AppThemeProvider', () => {
+  const AppThemeProvider = ({children}: {children: React.ReactNode}) => children
+  return {AppThemeProvider, make: AppThemeProvider}
+})
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => ({open: jest.fn()}),
 }))
-jest.mock('#/components/atmosphere/apps/AppDialog', () => ({
-  AppDialog: () => null,
-}))
+jest.mock('#/components/atmosphere/apps/AppDialog', () => {
+  const AppDialog = () => null
+  return {AppDialog, make: AppDialog}
+})
 jest.mock('#/components/Gallery/GenericGallery', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')

@@ -16,6 +16,8 @@ module Thumbnail = {
 
 module StringSource = {
   type props = {
+    onLoad?: unit => unit,
+    onError?: unit => unit,
     source: string,
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors?: bool,

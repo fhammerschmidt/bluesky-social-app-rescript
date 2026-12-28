@@ -13,10 +13,9 @@ jest.mock('#/components/Typography', () => {
 })
 jest.mock('#/components/AvatarStack', () => {
   const {Text} = jest.requireActual('react-native')
-  return {
-    AvatarStack: ({profiles}: {profiles: {did: string}[]}) =>
-      profiles.map(profile => <Text key={profile.did}>{profile.did}</Text>),
-  }
+  const AvatarStack = ({profiles}: {profiles: {did: string}[]}) =>
+    profiles.map(profile => <Text key={profile.did}>{profile.did}</Text>)
+  return {AvatarStack, make: AvatarStack}
 })
 
 const profiles = ['a', 'b', 'c'].map(
