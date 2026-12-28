@@ -728,3 +728,24 @@ module Linked = {
   type props = {style: option<NativeStyle.t>, href: option<string>, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module HeaderMeasureView = {
+  type props = {
+    ref: React.ref<Null.t<node>>,
+    pointerEvents: [#auto | #"box-none"],
+    collapsable: bool,
+    onLayout: E.sizeEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+@send
+external measureOptionalHeight: (node, (float, float, float, option<float>) => unit) => unit =
+  "measure"
+
+module CollapsableLayoutMarker = {
+  type props = {collapsable: bool, onLayout: E.sizeEvent => unit}
+  @module("react-native") external make: React.component<props> = "View"
+}

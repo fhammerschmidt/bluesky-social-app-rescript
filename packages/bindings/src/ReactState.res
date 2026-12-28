@@ -381,3 +381,5 @@ external useEffect12: (
 ) => unit = "useEffect"
 
 @module("react") external useEffectEvent2: (('a, 'b) => unit) => ('a, 'b) => unit = "useEffectEvent"
+
+@module("react-dom") external flushSync: (unit => unit) => unit = "flushSync"
