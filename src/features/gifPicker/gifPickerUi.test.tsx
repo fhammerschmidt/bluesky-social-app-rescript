@@ -315,9 +315,10 @@ jest.mock('#/view/com/util/EmptyState', () => ({
   EmptyState: ({message}: {message: string}) =>
     mockCreateElement(MockText, null, message),
 }))
-jest.mock('#/view/com/util/Views', () => ({
-  CenteredView: ({children}: PropsWithChildren) => children,
-}))
+jest.mock('#/view/com/util/Views', () => {
+  const centeredView = ({children}: PropsWithChildren) => children
+  return {CenteredView: centeredView, Centered$make: centeredView}
+})
 jest.mock('expo-image', () => ({
   Image: (props: Parameters<typeof mockImage>[0]) => {
     mockImage(props)

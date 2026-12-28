@@ -28,11 +28,6 @@ module RetryButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module CenteredView = {
-  type props = {style: Style.t, sideBorders: bool, topBorder?: bool, children: React.element}
-  @module("#/view/com/util/Views") external make: React.component<props> = "CenteredView"
-}
-
 module Error = {
   type props = {
     title: string,
@@ -217,7 +212,7 @@ let \"ListMaybePlaceholder" = (
   let errorMessage = errorMessage->Option.getOr(Nullable.undefined)
   let sideBorders = sideBorders->Option.getOr(Nullable.undefined)
   if isLoading {
-    <CenteredView
+    <Views.Centered
       style={Style.Array([
         hFullVh,
         Ui.alignCenter,
@@ -231,7 +226,7 @@ let \"ListMaybePlaceholder" = (
       <View style={Style.Array([Ui.wFull, Ui.alignCenter, obj(dict{"top": V.toUnknown(100.)})])}>
         <AddMembersFlowUi.Loader size=#xl />
       </View>
-    </CenteredView>
+    </Views.Centered>
   } else if isError->Option.getOr(false) {
     <Error
       title={switch errorTitle {
@@ -247,7 +242,7 @@ let \"ListMaybePlaceholder" = (
       hideBackButton
     />
   } else if useEmptyState->Option.getOr(false) {
-    <CenteredView
+    <Views.Centered
       style={Style.Array([Style.Object(t.atoms.border_contrast_low)])}
       sideBorders={sideBorders->Nullable.toOption->Option.getOr(gtMobile)}
     >
@@ -262,7 +257,7 @@ let \"ListMaybePlaceholder" = (
         }}
         button=emptyStateButton
       />
-    </CenteredView>
+    </Views.Centered>
   } else if !(noEmpty->Option.getOr(false)) {
     <Error
       title={switch emptyTitle {

@@ -74,9 +74,10 @@ jest.mock('#/components/Button', () => ({
   ButtonText: mockComponent('buttonText'),
 }))
 jest.mock('#/view/com/util/Link', () => ({Link: mockComponent('link')}))
-jest.mock('#/view/com/util/Views', () => ({
-  CenteredView: mockComponent('centered'),
-}))
+jest.mock('#/view/com/util/Views', () => {
+  const centeredView = mockComponent('centered')
+  return {CenteredView: centeredView, Centered$make: centeredView}
+})
 const mockNavigation = {
   canGoBack: jest.fn(),
   goBack: jest.fn(),

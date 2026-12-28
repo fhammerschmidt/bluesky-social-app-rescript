@@ -9,7 +9,7 @@ import {
 import {
   getLayoutBreakpoints,
   shouldCenterNativeTabletContent,
-} from '#/alf/breakpoints.shared'
+} from '#/alf/breakpointsShared'
 import * as env from '#/env'
 
 jest.mock('#/env', () => ({__esModule: true, IS_IPAD: true, IS_WEB: false}))
@@ -95,6 +95,19 @@ describe('native responsive layout', () => {
       })
     })
     expect(result.current).toBe(before)
+  })
+
+  it('retains the native responsive layout result when the width is unchanged', () => {
+    setWindowWidth(1024)
+    const {result, rerender} = renderHook(useLayoutBreakpoints)
+    const before = result.current
+    rerender({})
+    expect(result.current).toBe(before)
+
+    setWindowWidth(1100)
+    rerender({})
+    expect(result.current).not.toBe(before)
+    expect(result.current).toEqual(before)
   })
 
   it('keeps native centered columns centered without a right rail', () => {

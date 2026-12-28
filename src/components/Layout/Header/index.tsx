@@ -29,7 +29,7 @@ import {
   HEADER_SLOT_SIZE,
   SCROLLBAR_OFFSET,
 } from '#/components/Layout/const'
-import {ScrollbarOffsetContext} from '#/components/Layout/context'
+import {ScrollbarOffsetContext} from '#/components/Layout/LayoutContext'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS} from '#/env'

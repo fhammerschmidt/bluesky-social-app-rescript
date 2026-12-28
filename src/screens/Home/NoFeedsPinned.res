@@ -32,7 +32,7 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
       ]->Array.concat(remainingSavedFeeds)
     let _ = await overwriteSavedFeeds(toSave)
   }, (overwriteSavedFeeds, savedFeeds))
-  <Lists.CenteredView sideBorders=true style={Style.Array([Lists.hFullVh])}>
+  <Views.Centered sideBorders=true style={Style.Array([Lists.hFullVh])}>
     <NativeView
       style={Style.Array([
         RescriptUi.alignCenter,
@@ -102,7 +102,7 @@ let \"NoFeedsPinned" = React.component(({preferences}: props) => {
         </FeedDefaultsUi.Link>
       </NativeView>
     </NativeView>
-  </Lists.CenteredView>
+  </Views.Centered>
 })
 
 let make = \"NoFeedsPinned"

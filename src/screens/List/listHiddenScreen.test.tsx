@@ -118,9 +118,10 @@ jest.mock('#/components/Toast', () => ({
 jest.mock('#/components/moderation/Hider', () => ({
   useHider: () => ({setIsContentVisible: mockVisible}),
 }))
-jest.mock('#/view/com/util/Views', () => ({
-  CenteredView: (p: PropsWithChildren) => <MockView {...p} />,
-}))
+jest.mock('#/view/com/util/Views', () => {
+  const centeredView = (p: PropsWithChildren) => <MockView {...p} />
+  return {CenteredView: centeredView, Centered$make: centeredView}
+})
 jest.mock('#/components/Typography', () => ({
   Text: (p: PropsWithChildren) => <MockText {...p} />,
 }))

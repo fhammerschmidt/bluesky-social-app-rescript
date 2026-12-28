@@ -218,12 +218,13 @@ jest.mock('#/view/com/util/EmptyState', () => ({
     return mockCreateElement(MockText, null, props.message)
   },
 }))
-jest.mock('#/view/com/util/Views', () => ({
-  CenteredView: (props: Parameters<typeof mockCentered>[0]) => {
+jest.mock('#/view/com/util/Views', () => {
+  const centeredView = (props: Parameters<typeof mockCentered>[0]) => {
     mockCentered(props)
     return props.children
-  },
-}))
+  }
+  return {CenteredView: centeredView, Centered$make: centeredView}
+})
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 function wrap(data: Data, child: ReactNode) {
   return (

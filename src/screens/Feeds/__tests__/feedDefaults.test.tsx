@@ -92,10 +92,11 @@ jest.mock('#/components/hooks/useHeaderOffset', () => ({
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
-jest.mock('#/view/com/util/Views', () => ({
-  CenteredView:
-    jest.requireActual<typeof import('react-native')>('react-native').View,
-}))
+jest.mock('#/view/com/util/Views', () => {
+  const centeredView =
+    jest.requireActual<typeof import('react-native')>('react-native').View
+  return {CenteredView: centeredView, Centered$make: centeredView}
+})
 jest.mock('#/components/Button', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const RN = jest.requireActual<typeof import('react-native')>('react-native')

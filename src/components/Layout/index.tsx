@@ -22,14 +22,14 @@ import {
   useTheme,
   web,
 } from '#/alf'
-import {shouldCenterNativeTabletContent} from '#/alf/breakpoints.shared'
+import {shouldCenterNativeTabletContent} from '#/alf/breakpointsShared'
 import {useDialogContext} from '#/components/Dialog'
 import {
   CENTER_COLUMN_OFFSET,
   CENTER_COLUMN_WIDTH,
   SCROLLBAR_OFFSET,
 } from '#/components/Layout/const'
-import {ScrollbarOffsetContext} from '#/components/Layout/context'
+import {ScrollbarOffsetContext} from '#/components/Layout/LayoutContext'
 import {IS_IPAD, IS_WEB} from '#/env'
 
 export * from '#/components/Layout/const'

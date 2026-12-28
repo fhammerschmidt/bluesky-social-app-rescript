@@ -38,7 +38,7 @@ let \"ScreenHider" = React.component((props: props) => {
     </NativeView.TestChildrenView>
   } else {
     let isNoPwi = Moderation.hasNoPwi(modui)
-    <Lists.CenteredView
+    <Views.Centered
       style={Style.Array([
         RescriptUi.flex1,
         Style.Object(
@@ -182,7 +182,7 @@ let \"ScreenHider" = React.component((props: props) => {
             </ModerationDialogUi.Button>
           : ReactElements.falseNode}
       </NativeView>
-    </Lists.CenteredView>
+    </Views.Centered>
   }
 })
 
