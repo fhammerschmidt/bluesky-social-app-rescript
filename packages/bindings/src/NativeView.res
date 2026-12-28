@@ -178,6 +178,7 @@ module AnchorLayout = {
 
 module RefLayout = {
   type props = {
+    pointerEvents?: [#"box-none"],
     ref: React.ref<Nullable.t<node>>,
     onLayout: E.sizeEvent => unit,
     style: NativeStyle.t,
