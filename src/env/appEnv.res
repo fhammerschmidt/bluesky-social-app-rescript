@@ -11,3 +11,5 @@
 @module("#/env") external gcpProjectId: float = "GCP_PROJECT_ID"
 @module("#/env") external appVersion: string = "APP_VERSION"
 @module("#/env") external isTestFlight: bool = "IS_TESTFLIGHT"
+
+@module("#/env") external isIpad: bool = "IS_IPAD"

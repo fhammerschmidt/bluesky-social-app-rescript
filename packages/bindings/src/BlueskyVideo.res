@@ -44,3 +44,9 @@ type props = {
 @send external togglePlayback: t => unit = "togglePlayback"
 @send external toggleMuted: t => unit = "toggleMuted"
 @send external enterFullscreen: (t, bool) => unit = "enterFullscreen"
+
+// Keep the actual first-class callable for Worklets/main-thread scheduling.
+type updateVideoFn = unit => promise<unit>
+
+@module("@bsky.app/video")
+external updateActiveVideoViewAsync: updateVideoFn = "updateActiveVideoViewAsync"

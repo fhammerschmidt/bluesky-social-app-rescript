@@ -232,3 +232,16 @@ module TextStyleSlot = {
   type props = {style: NativeStyle.t}
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+module ListRefreshControl = {
+  type props = {
+    refreshing: bool,
+    onRefresh: option<unit => unit>,
+    tintColor: string,
+    titleColor: string,
+    progressViewOffset: option<float>,
+  }
+
+  @module("react-native")
+  external make: React.component<props> = "RefreshControl"
+}

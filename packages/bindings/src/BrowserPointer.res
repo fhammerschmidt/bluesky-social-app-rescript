@@ -43,3 +43,5 @@ external borderBoxSize: resizeEntry => option<array<resizeBox>> = "borderBoxSize
 external resizeObserverEntries: (array<resizeEntry> => unit) => resizeObserver = "ResizeObserver"
 
 @send external unobserve: (resizeObserver, Dom.element) => unit = "unobserve"
+
+@get external contentRect: resizeEntry => NativeEvents.size = "contentRect"
