@@ -98,8 +98,6 @@ module Headline = {
     </NativeView>
 }
 
-let \"HeadlineWithButton" = Headline.make
-
 let useIsSelfOrSignedOut = profile => {
   let {currentAccount, hasSession} = SessionContexts.useSession()
   !hasSession ||
@@ -188,8 +186,6 @@ module FollowButtonView = {
     useIsSelfOrSignedOut(profile) ? React.null : <FollowButtonInner profile logContext />
 }
 
-let \"FollowButton" = FollowButtonView.make
-
 module SayHelloInner = {
   @react.component
   let make = (~profile: Profile.view) => {
@@ -240,8 +236,6 @@ module SayHelloView = {
   let make = (~profile: Profile.view) =>
     useIsSelfOrSignedOut(profile) ? React.null : <SayHelloInner profile />
 }
-
-let \"SayHelloButton" = SayHelloView.make
 
 let knownFollowers = profile =>
   switch Profile.viewer(profile) {
@@ -305,8 +299,6 @@ module SocialProofView = {
     }
   }
 }
-
-let \"SocialProof" = SocialProofView.make
 
 module StarterPackInlineLink = {
   type props = {
@@ -381,8 +373,6 @@ module ViaStarterPackView = {
   }
 }
 
-let \"ViaStarterPack" = ViaStarterPackView.make
-
 module StarterPackLink = {
   type props = {
     to: string,
@@ -443,8 +433,6 @@ module StarterPackCardView = {
     }
   }
 }
-
-let \"StarterPackCard" = StarterPackCardView.make
 
 let rowFadeDuration = 150.0
 let rowStagger = 25.0
@@ -553,8 +541,6 @@ module ActorListItemView = {
   }
 }
 
-let \"ActorListItem" = ActorListItemView.make
-
 module ActorListView = {
   @react.component
   let make = (~actors: array<Profile.view>, ~starterPack: option<pack>=?, ~children=?) => {
@@ -588,8 +574,6 @@ module ActorListView = {
     </NativeView>
   }
 }
-
-let \"ActorList" = ActorListView.make
 
 module ShowMoreAction = {
   type props = {
@@ -652,5 +636,3 @@ module ShowMoreActorsView = {
     </ShowMoreAction>
   }
 }
-
-let \"ShowMoreActorsButton" = ShowMoreActorsView.make

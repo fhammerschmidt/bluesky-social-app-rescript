@@ -12,7 +12,7 @@ import {
   getFollowers,
   isFollowerNotification,
   NotificationItem,
-} from '#/screens/Notifications/components/NotificationItem'
+} from '#/screens/Notifications/components/NotificationItem/NotificationItem'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {H1, H3} from '#/components/Typography'

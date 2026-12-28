@@ -9,7 +9,7 @@ import {
   type NotificationView,
 } from '#/state/queries/notifications/grouped/types'
 import {useSession} from '#/state/session'
-import {NotificationItem} from '#/screens/Notifications/components/NotificationItem'
+import {NotificationItem} from '#/screens/Notifications/components/NotificationItem/NotificationItem'
 import {atoms as a, useTheme} from '#/alf'
 import * as ToggleButton from '#/components/forms/ToggleButton'
 import {P, Text} from '#/components/Typography'

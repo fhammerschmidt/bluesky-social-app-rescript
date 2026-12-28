@@ -39,8 +39,6 @@ module Secondary = {
   }
 }
 
-let \"SecondaryText" = Secondary.make
-
 module StrongText = {
   @react.component
   let make = (~children, ~style=?) =>
@@ -56,8 +54,6 @@ module StrongText = {
       {children}
     </RescriptUi.Text>
 }
-
-let \"Strong" = StrongText.make
 
 let useDisplayName = profile => {
   let opts = ListQueryContext.useModerationOptsOption()
@@ -137,5 +133,3 @@ module TimestampText = {
     </TimeElapsed>
   }
 }
-
-let \"Timestamp" = TimestampText.make

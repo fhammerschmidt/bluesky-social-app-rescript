@@ -60,6 +60,7 @@ module Text = {
     nativeID?: string,
     accessibilityLabel?: string,
     accessibilityHint?: string,
+    accessibilityRole?: [#header],
     title?: string,
   }
 

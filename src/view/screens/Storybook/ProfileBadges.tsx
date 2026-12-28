@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import * as Item from '#/screens/Notifications/components/NotificationItem/Item'
+import * as Item from '#/screens/Notifications/components/NotificationItem/Item/NotificationText'
 import {atoms as a, ThemeProvider, useAlf, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {ProfileBadges as Badges, type Size} from '#/components/ProfileBadges'

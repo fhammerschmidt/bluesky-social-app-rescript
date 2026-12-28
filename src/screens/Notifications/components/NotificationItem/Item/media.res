@@ -156,8 +156,6 @@ module InlineImagesView = {
   }
 }
 
-let \"InlineImages" = InlineImagesView.make
-
 module CardView = {
   @react.component
   let make = (~style=?, ~children) => {
@@ -178,8 +176,6 @@ module CardView = {
     </NativeView>
   }
 }
-
-let \"Card" = CardView.make
 
 module UserAvatar = {
   type props = {
@@ -241,5 +237,3 @@ module FeedCardView = {
     </CardView>
   }
 }
-
-let \"FeedCard" = FeedCardView.make
