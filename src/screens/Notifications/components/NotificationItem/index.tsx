@@ -14,7 +14,7 @@ import {
   RepostNotification,
   RepostViaRepostNotification,
   SubscribedPostNotification,
-} from './kinds/aggregate'
+} from './kinds/NotificationAggregateKinds'
 import {
   MentionNotification,
   QuoteNotification,

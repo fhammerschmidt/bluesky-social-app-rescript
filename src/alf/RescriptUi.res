@@ -52,6 +52,7 @@ module Text = {
     children: React.element,
     numberOfLines?: float,
     maxFontSizeMultiplier?: float,
+    allowFontScaling?: bool,
     testID?: string,
     emoji?: bool,
     accessible?: bool,
