@@ -38,11 +38,15 @@ jest.mock('#/alf', () => ({
   }),
 }))
 
+function mockUseDialogContext() {
+  return {isWithinDialog: mockWithinDialog, close: mockDialogClose}
+}
+
 jest.mock('#/components/Dialog', () => ({
-  useDialogContext: () => ({
-    isWithinDialog: mockWithinDialog,
-    close: mockDialogClose,
-  }),
+  useDialogContext: mockUseDialogContext,
+}))
+jest.mock('#/components/Dialog/DialogContext', () => ({
+  useDialogContext: mockUseDialogContext,
 }))
 
 jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
