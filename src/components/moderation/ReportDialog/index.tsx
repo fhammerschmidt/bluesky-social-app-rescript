@@ -1,35 +1,20 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from 'react'
+import {useCallback, useMemo, useReducer, useRef, useState} from 'react'
 import {Pressable, type ScrollView, View} from 'react-native'
 import {api} from '@bsky/sdk'
 import {Trans, useLingui} from '@lingui/react/macro'
 
 import {wait} from '#/lib/async/wait'
-import {formatTime} from '#/lib/media/video/formatTime'
-import {getLabelingServiceTitle} from '#/lib/moderation'
 import {useCallOnce} from '#/lib/once'
-import {sanitizeHandle} from '#/lib/strings/handles'
 import {useMyLabelersQuery} from '#/state/queries/preferences'
 import {CharProgress} from '#/view/com/composer/char-progress/CharProgress'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, useGutters, useTheme, web} from '#/alf'
+import {atoms as a, useTheme, web} from '#/alf'
 import * as Admonition from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
-import * as Toggle from '#/components/forms/Toggle'
 import {useDelayedLoading} from '#/components/hooks/useDelayedLoading'
 import {ArrowRotateCounterClockwise_Stroke2_Corner0_Rounded as RetryIcon} from '#/components/icons/SvgIconArrow'
-import {
-  Check_Stroke2_Corner0_Rounded as CheckThinIcon,
-  CheckThick_Stroke2_Corner0_Rounded as CheckIcon,
-} from '#/components/icons/SvgIconCheck'
+import {Check_Stroke2_Corner0_Rounded as CheckThinIcon} from '#/components/icons/SvgIconCheck'
 import {PaperPlane_Stroke2_Corner0_Rounded as PaperPlaneIcon} from '#/components/icons/SvgIconPaperPlane'
 import {SquareArrowTopRight_Stroke2_Corner0_Rounded as SquareArrowTopRightIcon} from '#/components/icons/SvgIconSquare'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/SvgIconTimesLarge'
@@ -39,32 +24,31 @@ import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
-import {type app} from '#/lexicons'
-import {useSubmitReportMutation} from './action'
 import {
   BSKY_LABELER_ONLY_REPORT_REASONS,
   BSKY_LABELER_ONLY_SUBJECT_TYPES,
-  NCII_FORM,
   NEW_TO_OLD_REASONS_MAP,
   SUPPORT_PAGE,
 } from './ReportConstants'
 import {useCopyForSubject} from './ReportCopy'
 import {useReportDialogMetadataContext} from './ReportDialogMetadataContext'
-import {classifyReportError} from './ReportErrors'
 import {
-  getNciiQualificationOutcome,
-  initialState,
-  type NciiQualification as NciiQualificationState,
-  reducer,
-  type ReportAction,
-} from './ReportState'
+  ActionOnce,
+  CategoryCard,
+  IncludeVideoTimestampToggle,
+  LabelerCard,
+  NciiQualification,
+  OptionCard,
+  OptionCardSkeleton,
+  StepOuter,
+  StepTitle,
+} from './ReportDialogSteps'
+import {classifyReportError} from './ReportErrors'
+import {initialState, reducer} from './ReportState'
+import {useSubmitReportMutation} from './ReportSubmission'
 import {type ReportDialogProps, type ReportSubject} from './types'
 import {parseReportSubject} from './utils/parseReportSubject'
-import {
-  type ReportCategoryConfig,
-  type ReportOption,
-  useReportOptions,
-} from './utils/useReportOptions'
+import {useReportOptions} from './utils/useReportOptions'
 
 export {useCopyForSubject, useGetCopyForSubject} from './ReportCopy'
 export {type ReportSubject} from './types'
@@ -703,420 +687,5 @@ function Inner(
       </View>
       <Dialog.Close />
     </Dialog.ScrollableInner>
-  )
-}
-
-/**
- * Opt-in for attaching how far the viewer had watched to a video report. Only
- * rendered once we have a position and the report is going to Bluesky.
- */
-function IncludeVideoTimestampToggle({
-  seconds,
-  selected,
-  onChange,
-}: {
-  seconds: number
-  selected: boolean
-  onChange: (selected: boolean) => void
-}) {
-  const {t: l} = useLingui()
-  const videoTimestamp = formatTime(seconds)
-  const label = l({
-    message: `Include video timestamp (${videoTimestamp})`,
-    comment:
-      'Checkbox shown when reporting a video. The value is the current playback position, formatted as minutes:seconds.',
-  })
-  return (
-    <Toggle.Item
-      testID="report:includeVideoTimestamp"
-      name="includeVideoTimestamp"
-      type="checkbox"
-      label={label}
-      value={selected}
-      onChange={onChange}>
-      <Toggle.Checkbox />
-      <Toggle.LabelText style={[a.flex_1, a.font_normal, a.leading_snug]}>
-        {label}
-      </Toggle.LabelText>
-    </Toggle.Item>
-  )
-}
-
-function ActionOnce({
-  check,
-  callback,
-}: {
-  check: () => boolean
-  callback: () => void
-}) {
-  useEffect(() => {
-    if (check()) {
-      callback()
-    }
-  }, [check, callback])
-  return null
-}
-
-function StepOuter({children}: {children: React.ReactNode}) {
-  return <View style={[a.gap_md, a.w_full]}>{children}</View>
-}
-
-function StepTitle({
-  index,
-  title,
-  activeIndex1,
-}: {
-  index: number
-  title: string
-  activeIndex1: number
-}) {
-  const t = useTheme()
-  const active = activeIndex1 === index
-  const completed = activeIndex1 > index
-  return (
-    <View style={[a.flex_row, a.gap_sm, a.pr_3xl]}>
-      <View
-        style={[
-          a.justify_center,
-          a.align_center,
-          a.rounded_full,
-          a.border,
-          {
-            width: 24,
-            height: 24,
-            backgroundColor: active
-              ? t.palette.primary_500
-              : completed
-                ? t.palette.primary_100
-                : t.atoms.bg_contrast_25.backgroundColor,
-            borderColor: active
-              ? t.palette.primary_500
-              : completed
-                ? t.palette.primary_400
-                : t.atoms.border_contrast_low.borderColor,
-          },
-        ]}>
-        {completed ? (
-          <CheckIcon width={12} />
-        ) : (
-          <Text
-            style={[
-              a.font_bold,
-              a.text_center,
-              t.atoms.text,
-              {
-                color: active
-                  ? 'white'
-                  : completed
-                    ? t.palette.primary_700
-                    : t.atoms.text_contrast_medium.color,
-                fontVariant: ['tabular-nums'],
-                width: 24,
-                height: 24,
-                lineHeight: 24,
-              },
-            ]}>
-            {index}
-          </Text>
-        )}
-      </View>
-
-      <Text
-        style={[
-          a.flex_1,
-          a.font_bold,
-          a.text_lg,
-          a.leading_snug,
-          active ? t.atoms.text : t.atoms.text_contrast_medium,
-          {
-            top: 1,
-          },
-        ]}>
-        {title}
-      </Text>
-    </View>
-  )
-}
-
-function CategoryCard({
-  option,
-  onSelect,
-}: {
-  option: ReportCategoryConfig
-  onSelect?: (option: ReportCategoryConfig) => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const gutters = useGutters(['compact'])
-  const onPress = useCallback(() => {
-    onSelect?.(option)
-  }, [onSelect, option])
-  return (
-    <Button
-      testID={`report:category:${option.title}`}
-      label={l`Create report for ${option.title}`}
-      onPress={onPress}
-      disabled={!onSelect}>
-      {({hovered, pressed}) => (
-        <View
-          style={[
-            a.w_full,
-            gutters,
-            a.py_sm,
-            a.rounded_sm,
-            a.border,
-            t.atoms.bg_contrast_25,
-            hovered || pressed
-              ? [t.atoms.border_contrast_high]
-              : [t.atoms.border_contrast_low],
-          ]}>
-          <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>
-            {option.title}
-          </Text>
-          <Text
-            style={[a.text_sm, , a.leading_snug, t.atoms.text_contrast_medium]}>
-            {option.description}
-          </Text>
-        </View>
-      )}
-    </Button>
-  )
-}
-
-function OptionCard({
-  option,
-  onSelect,
-}: {
-  option: ReportOption
-  onSelect?: (option: ReportOption) => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const gutters = useGutters(['compact'])
-  const onPress = useCallback(() => {
-    onSelect?.(option)
-  }, [onSelect, option])
-  return (
-    <Button
-      testID={`report:option:${option.title}`}
-      label={l({
-        message: `Create report for ${option.title}`,
-        comment:
-          'Accessibility label for button to create a moderation report for the selected option',
-      })}
-      onPress={onPress}
-      disabled={!onSelect}>
-      {({hovered, pressed}) => (
-        <View
-          style={[
-            a.w_full,
-            gutters,
-            a.py_sm,
-            a.rounded_sm,
-            a.border,
-            t.atoms.bg_contrast_25,
-            hovered || pressed
-              ? [t.atoms.border_contrast_high]
-              : [t.atoms.border_contrast_low],
-          ]}>
-          <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>
-            {option.title}
-          </Text>
-        </View>
-      )}
-    </Button>
-  )
-}
-
-/**
- * Qualifying question shown when the NCII reason is selected. The depicted
- * person (or their authorized representative) is directed to the external
- * NCII report form; everyone else continues with the normal in-app
- * submission.
- */
-function NciiQualification({
-  ncii,
-  dispatch,
-}: {
-  ncii: NciiQualificationState
-  dispatch: React.Dispatch<ReportAction>
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const outcome = getNciiQualificationOutcome(ncii)
-  return (
-    <View style={[a.gap_md]}>
-      <YesNoQuestion
-        testID="report:ncii:isDepicted"
-        question={l`Are you the person depicted, or an authorized representative acting on behalf of the person depicted?`}
-        value={ncii.isDepicted}
-        onAnswer={answer => {
-          dispatch({
-            type: 'answerNciiQuestion',
-            question: 'isDepicted',
-            answer,
-          })
-        }}
-      />
-      {outcome === 'externalForm' && (
-        <Link
-          to={NCII_FORM}
-          label={l({
-            message:
-              'Submit your report through the Report non-consensual intimate imagery (NCII) form',
-            context: 'english-only-resource',
-          })}>
-          {({hovered, pressed}) => (
-            <View
-              style={[
-                a.flex_row,
-                a.align_center,
-                a.w_full,
-                a.px_md,
-                a.py_sm,
-                a.rounded_sm,
-                a.border,
-                hovered || pressed
-                  ? [t.atoms.border_contrast_high]
-                  : [t.atoms.border_contrast_low],
-              ]}>
-              <Text style={[a.flex_1, a.italic, a.leading_snug]}>
-                <Trans context="english-only-resource">
-                  Please submit your report through the Report non-consensual
-                  intimate imagery (NCII) form.
-                </Trans>
-              </Text>
-              <SquareArrowTopRightIcon size="sm" fill={t.atoms.text.color} />
-            </View>
-          )}
-        </Link>
-      )}
-    </View>
-  )
-}
-
-function YesNoQuestion({
-  question,
-  value,
-  onAnswer,
-  testID,
-}: {
-  question: string
-  value?: boolean
-  onAnswer: (answer: boolean) => void
-  testID?: string
-}) {
-  const {t: l} = useLingui()
-  return (
-    <View style={[a.gap_sm]}>
-      <Text style={[a.text_sm, a.leading_snug]}>{question}</Text>
-      <View style={[a.flex_row, a.gap_sm]}>
-        <View style={[a.flex_1]}>
-          <Button
-            testID={testID ? `${testID}:yes` : undefined}
-            label={l({
-              message: 'Yes',
-              context: 'Answer to a yes/no question',
-            })}
-            accessibilityHint={question}
-            size="small"
-            color={value === true ? 'primary' : 'secondary'}
-            onPress={() => onAnswer(true)}>
-            <ButtonText>
-              <Trans context="Answer to a yes/no question">Yes</Trans>
-            </ButtonText>
-          </Button>
-        </View>
-        <View style={[a.flex_1]}>
-          <Button
-            testID={testID ? `${testID}:no` : undefined}
-            label={l({
-              message: 'No',
-              context: 'Answer to a yes/no question',
-            })}
-            accessibilityHint={question}
-            size="small"
-            color={value === false ? 'primary' : 'secondary'}
-            onPress={() => onAnswer(false)}>
-            <ButtonText>
-              <Trans context="Answer to a yes/no question">No</Trans>
-            </ButtonText>
-          </Button>
-        </View>
-      </View>
-    </View>
-  )
-}
-
-function OptionCardSkeleton() {
-  const t = useTheme()
-  return (
-    <View
-      style={[
-        a.w_full,
-        a.rounded_sm,
-        a.border,
-        t.atoms.bg_contrast_25,
-        t.atoms.border_contrast_low,
-        {height: 55}, // magic, based on web
-      ]}
-    />
-  )
-}
-
-function LabelerCard({
-  labeler,
-  onSelect,
-}: {
-  labeler: app.bsky.labeler.defs.LabelerViewDetailed
-  onSelect?: (option: app.bsky.labeler.defs.LabelerViewDetailed) => void
-}) {
-  const t = useTheme()
-  const {t: l} = useLingui()
-  const onPress = useCallback(() => {
-    onSelect?.(labeler)
-  }, [onSelect, labeler])
-  const title = getLabelingServiceTitle({
-    displayName: labeler.creator.displayName,
-    handle: labeler.creator.handle,
-  })
-  return (
-    <Button
-      testID={`report:labeler:${labeler.creator.handle}`}
-      label={l`Send report to ${title}`}
-      onPress={onPress}
-      disabled={!onSelect}>
-      {({hovered, pressed}) => (
-        <View
-          style={[
-            a.w_full,
-            a.p_sm,
-            a.flex_row,
-            a.align_center,
-            a.gap_sm,
-            a.rounded_md,
-            a.border,
-            t.atoms.bg_contrast_25,
-            hovered || pressed
-              ? [t.atoms.border_contrast_high]
-              : [t.atoms.border_contrast_low],
-          ]}>
-          <UserAvatar
-            type="labeler"
-            size={36}
-            avatar={labeler.creator.avatar}
-          />
-          <View style={[a.flex_1]}>
-            <Text style={[a.text_md, a.font_semi_bold, a.leading_snug]}>
-              {title}
-            </Text>
-            <Text
-              style={[a.text_sm, a.leading_snug, t.atoms.text_contrast_medium]}>
-              <Trans>By {sanitizeHandle(labeler.creator.handle, '@')}</Trans>
-            </Text>
-          </View>
-        </View>
-      )}
-    </Button>
   )
 }

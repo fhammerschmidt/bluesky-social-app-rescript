@@ -732,3 +732,6 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 @module("#/alf") @scope("atoms") external slideOutLeft: Style.t = "slide_out_left"
 
 @module("#/alf") @scope("atoms") external userSelectNone: Style.t = "user_select_none"
+
+@module("#/alf") @scope("atoms") external pr3xl: Style.t = "pr_3xl"
+@module("#/alf") external useCompactGutters: array<[#compact]> => Style.t = "useGutters"

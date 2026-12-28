@@ -158,3 +158,5 @@ type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"
 
 @get external causes: decision => array<filterCause> = "causes"
 @set external setCauses: (decision, array<filterCause>) => unit = "causes"
+
+@get external labelerReasonTypes: labeler => Nullable.t<array<string>> = "reasonTypes"

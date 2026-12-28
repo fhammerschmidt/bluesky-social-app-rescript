@@ -141,3 +141,13 @@ external callWithSignalAndHeaders: (
   'params,
   signalHeadersOptions<'signal>,
 ) => promise<'response> = "call"
+
+type responseOptions = {service: string, validateResponse: bool, strictResponseProcessing: bool}
+
+@send
+external callWithResponseOptions: (
+  t,
+  method<'params, 'response>,
+  'params,
+  responseOptions,
+) => promise<'response> = "call"
