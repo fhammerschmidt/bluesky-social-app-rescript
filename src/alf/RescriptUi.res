@@ -702,3 +702,6 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 @get external contrast1000: palette => string = "contrast_1000"
 
 @get external bgContrast200: themeAtoms => colorAtom = "bg_contrast_200"
+
+@module("#/alf") @scope("atoms")
+external transitionTimingDefault: Style.t = "transition_timing_default"
