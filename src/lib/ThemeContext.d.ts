@@ -1,9 +1,6 @@
 import {type ReactNode} from 'react'
-import {createContext, useContext} from 'react'
 import {type TextStyle, type ViewStyle} from 'react-native'
 import {type ThemeName} from '@bsky.app/alf'
-
-import {darkTheme, defaultTheme, dimTheme} from './themes'
 
 export type ColorScheme = 'light' | 'dark'
 
@@ -82,31 +79,6 @@ export interface ThemeProviderProps {
   theme: ThemeName
 }
 
-export const ThemeContext = createContext<Theme>(defaultTheme)
-ThemeContext.displayName = 'ThemeContext'
-
-export const useTheme = () => useContext(ThemeContext)
-
-function getTheme(theme: ThemeName) {
-  switch (theme) {
-    case 'light':
-      return defaultTheme
-    case 'dim':
-      return dimTheme
-    case 'dark':
-      return darkTheme
-    default:
-      return defaultTheme
-  }
-}
-
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({
-  theme,
-  children,
-}) => {
-  const themeValue = getTheme(theme)
-
-  return (
-    <ThemeContext.Provider value={themeValue}>{children}</ThemeContext.Provider>
-  )
-}
+export const ThemeContext: React.Context<Theme>
+export function useTheme(): Theme
+export const ThemeProvider: React.FC<ThemeProviderProps>
