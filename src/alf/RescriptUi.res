@@ -735,3 +735,6 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 
 @module("#/alf") @scope("atoms") external pr3xl: Style.t = "pr_3xl"
 @module("#/alf") external useCompactGutters: array<[#compact]> => Style.t = "useGutters"
+
+@get external shadowXs: themeAtoms => colorAtom = "shadow_xs"
+@module("#/alf") @scope(("atoms", "rounded_2xs")) external rounded2xsRadius: float = "borderRadius"

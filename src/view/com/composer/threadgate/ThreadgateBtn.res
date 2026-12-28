@@ -65,28 +65,6 @@ type logger
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, {"safeMessage": unknown}) => unit = "error"
 
-module TooltipOuter = {
-  type props = {
-    modal: bool,
-    visible: bool,
-    onVisibleChange: bool => unit,
-    position: [#top],
-    children: React.element,
-  }
-
-  @module("#/components/Tooltip") external make: React.component<props> = "Outer"
-}
-
-module TooltipTarget = {
-  type props = {children: React.element}
-  @module("#/components/Tooltip") external make: React.component<props> = "Target"
-}
-
-module TooltipBubble = {
-  type props = {label: string, children: React.element}
-  @module("#/components/Tooltip") external make: React.component<props> = "BubbleText"
-}
-
 module InteractionDialog = {
   type props = {
     control: BadgeUi.dialogControl,
@@ -209,8 +187,10 @@ let \"ThreadgateBtn" = (
     ? l(Lingui.msg({message: "Anyone can interact"}))
     : l(Lingui.msg({message: "Interaction limited"}))
   <>
-    <TooltipOuter modal=false visible=showTooltip onVisibleChange=onDismissTooltip position=#top>
-      <TooltipTarget>
+    <Tooltip.OuterView
+      modal=false visible=showTooltip onVisibleChange=onDismissTooltip position=#top
+    >
+      <Tooltip.TargetView>
         <U.Button
           color={showTooltip ? #primary_subtle : #secondary}
           size=#small
@@ -233,13 +213,13 @@ let \"ThreadgateBtn" = (
             icon={SvgIconChevron.\"TinyChevronBottom_Stroke2_Corner0_Rounded"} size=#"2xs"
           />
         </U.Button>
-      </TooltipTarget>
-      <TooltipBubble
+      </Tooltip.TargetView>
+      <Tooltip.BubbleTextView
         label={l(Lingui.msg({message: "Psst! You can edit who can interact with this post."}))}
       >
         {Lingui.trans(Lingui.msg({message: "Psst! You can edit who can interact with this post."}))}
-      </TooltipBubble>
-    </TooltipOuter>
+      </Tooltip.BubbleTextView>
+    </Tooltip.OuterView>
     <InteractionDialog
       control
       onSave={() => {

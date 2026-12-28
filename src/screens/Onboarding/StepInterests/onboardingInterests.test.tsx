@@ -144,7 +144,7 @@ jest.mock('#/components/Tooltip', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {View, Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     Outer: ({
       children,
       visible,
@@ -163,6 +163,12 @@ jest.mock('#/components/Tooltip', () => {
       ),
     Target: View,
     BubbleText: Text,
+  }
+  return {
+    ...mock,
+    OuterView$make: mock.Outer,
+    TargetView$make: mock.Target,
+    BubbleTextView$make: mock.BubbleText,
   }
 })
 const locales = [
