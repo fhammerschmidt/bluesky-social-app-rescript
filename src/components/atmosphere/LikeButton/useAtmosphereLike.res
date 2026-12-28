@@ -142,15 +142,6 @@ let useAtmosphereLikeCount = (view, kind) => {
   likeCount
 }
 
-type mutationQueue<'a> = {
-  initialState: 'a,
-  runMutation: ('a, bool) => promise<'a>,
-  onSuccess: 'a => unit,
-}
-
-@module("#/lib/hooks/useToggleMutationQueue")
-external useToggleMutationQueue: mutationQueue<'a> => bool => promise<'a> = "useToggleMutationQueue"
-
 type haptics
 @module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external tap: haptics => unknown = "tap"
@@ -213,7 +204,7 @@ let useAtmosphereLike = (view, kind, source, welcome: welcome): result => {
   let logAction = AtmosphereMetricsContext.useLogContentAction()
   let firstActionWelcome = AtmosphereWelcomeState.useAtmosphereFirstActionWelcome()
   let (did, subjectUri, key, like, likeCount) = useLikeState(view, kind)
-  let queueToggle = useToggleMutationQueue({
+  let queueToggle = ToggleMutationQueue.useToggleMutationQueue({
     initialState: saved(like),
     runMutation: async (prevUri, shouldLike) =>
       switch (did, subjectUri, shouldLike, prevUri) {
