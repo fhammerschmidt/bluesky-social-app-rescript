@@ -42,6 +42,7 @@ type callbackMutationResult<'variables> = {
 
 type keyOptions<'key> = {queryKey: 'key}
 @send external resetQueries: (client, keyOptions<'key>) => promise<unit> = "resetQueries"
+@send external refetchQueries: (client, keyOptions<'key>) => promise<unit> = "refetchQueries"
 @send external invalidateQueries: (client, keyOptions<'key>) => promise<unit> = "invalidateQueries"
 
 type nullableQueryOptions<'data> = {

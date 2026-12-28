@@ -8,17 +8,6 @@ external useProfileBlockMutationQueue: Profile.view => (
 
 @module("#/env") external isIos: bool = "IS_IOS"
 
-@module("#/screens/Profile/components/GermButton")
-external isGermButtonShown: (Nullable.t<Profile.germ>, Profile.view, option<string>) => bool =
-  "isGermButtonShown"
-
-module GermButton = {
-  type props = {profile: Profile.view, germ: Profile.germ}
-
-  @module("#/screens/Profile/components/GermButton")
-  external make: React.component<props> = "GermButton"
-}
-
 module DebugFieldDisplay = {
   type props = {subject: Profile.view}
 
@@ -73,7 +62,7 @@ let germButton = (profile, viewerDid) => {
   | Some(associated) => associated->Profile.germ
   | None => Nullable.undefined
   }
-  if isGermButtonShown(germ, profile, viewerDid) {
+  if GermButton.isGermButtonShown(germ, profile, viewerDid) {
     switch germ {
     | Nullable.Value(germ) => Some(<GermButton germ profile />)
     | _ => None

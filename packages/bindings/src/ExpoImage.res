@@ -79,6 +79,7 @@ module IconImage = {
 
 module AssetWithCodec = {
   type props = {
+    contentFit?: [#cover | #contain],
     source: asset,
     accessibilityIgnoresInvertColors: bool,
     style: NativeStyle.t,
