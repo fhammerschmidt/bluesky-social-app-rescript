@@ -437,3 +437,16 @@ module NavigationRow = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module NavigationLink = {
+  type props = {
+    accessibilityRole: [#link],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: E.gestureResponderEvent => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

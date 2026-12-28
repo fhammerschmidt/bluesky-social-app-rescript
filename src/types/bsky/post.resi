@@ -59,3 +59,6 @@ let nestedView: embed => Nullable.t<LexiconBindings.viewEmbed>
 let aspectRatioIfPositiveHeight: viewImage => option<float>
 
 let recordWithMediaSchema: LexiconBindings.schema<recordWithMediaView>
+
+let externalSchema: LexiconBindings.schema<externalView>
+let recordSchema: LexiconBindings.schema<recordView>

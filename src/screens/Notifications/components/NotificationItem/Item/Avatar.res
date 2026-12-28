@@ -39,6 +39,7 @@ module PreviewableAvatar = {
     moderation?: ProfileModeration.ui,
     @as("type") kind: [#labeler | #user],
     hideLiveBadge: bool,
+    disableNavigation?: bool,
   }
 
   @module("#/view/com/util/UserAvatar")
