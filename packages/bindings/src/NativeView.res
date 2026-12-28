@@ -600,6 +600,8 @@ module HoverRegion = {
 module AccessibilityHidden = {
   type props = {
     style: NativeStyle.t,
+    accessible?: bool,
+    pointerEvents?: [#none],
     @as("aria-hidden") ariaHidden: bool,
     accessibilityElementsHidden: bool,
     importantForAccessibility: [#"no-hide-descendants"],
@@ -640,5 +642,15 @@ module ProgressChildren = {
     children: React.element,
   }
 
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+// Native measurement APIs shared by scrollable tab controls.
+type rectEdges = {left: float, top: float, width: float, height: float}
+@send external nodeBoundingRect: node => rectEdges = "getBoundingClientRect"
+@send external scrollBoundingRect: scrollView => rectEdges = "getBoundingClientRect"
+
+module CallbackLayout = {
+  type props = {ref: anchorRef, onLayout: unit => unit, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
