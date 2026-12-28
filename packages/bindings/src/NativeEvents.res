@@ -68,3 +68,12 @@ type linkPress = gestureResponderEvent => linkPressResult
 @get external defaultPrevented: gestureResponderEvent => bool = "defaultPrevented"
 
 type pointerEvent = {nativeEvent: {pointerType: string}}
+
+@get @return(nullable)
+external preventGestureDefaultMethod: gestureResponderEvent => option<unit => unit> =
+  "preventDefault"
+
+let preventGestureDefaultIfPresent = event =>
+  if Option.isSome(preventGestureDefaultMethod(event)) {
+    preventGestureDefault(event)
+  }

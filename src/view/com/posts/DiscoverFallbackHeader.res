@@ -7,7 +7,7 @@ module InfoCircle = {
 
 module TextLink = {
   type props = {@as("type") kind: [#"md-medium"], href: string, text: string, style: Style.t}
-  @module("#/view/com/util/Link") external make: React.component<props> = "TextLink"
+  @module("#/view/com/util/LegacyLink") external make: React.component<props> = "TextLink"
 }
 
 type props = {}

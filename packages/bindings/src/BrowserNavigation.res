@@ -237,3 +237,23 @@ external clickCurrentTarget: NativeEvents.gestureResponderEvent => Nullable.t<Do
   "currentTarget"
 
 @get external anchorTarget: Dom.element => option<string> = "target"
+
+@get external mouseTarget: ReactEvent.Mouse.t => node = "target"
+@send @return(nullable) external closest: (node, string) => option<node> = "closest"
+type mouseDispatch
+
+@new
+external makeClick: (@as("click") _, {metaKey: bool, bubbles: bool}) => mouseDispatch = "MouseEvent"
+
+@send external dispatchMouse: (node, mouseDispatch) => bool = "dispatchEvent"
+
+@get @return(nullable)
+external clickButtonOptional: NativeEvents.gestureResponderEvent => option<int> = "button"
+
+@send @return(nullable) external targetAttribute: (node, string) => option<string> = "getAttribute"
+type nativeClick = {which: option<int>}
+
+@get @return(nullable)
+external clickNativeEvent: NativeEvents.gestureResponderEvent => option<nativeClick> = "nativeEvent"
+
+@get @return(nullable) external clickAnchorTarget: Dom.element => option<string> = "target"

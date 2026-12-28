@@ -135,7 +135,7 @@ jest.mock('#/lib/icons', () => ({
     return mockCreateElement(MockView, {testID: 'info-circle'})
   },
 }))
-jest.mock('#/view/com/util/Link', () => ({
+jest.mock('#/view/com/util/LegacyLink', () => ({
   TextLink: (props: Record<string, unknown>) => {
     mockLegacyLink(props)
     return mockCreateElement(

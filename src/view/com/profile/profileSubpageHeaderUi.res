@@ -23,7 +23,7 @@ module TextLink = {
     numberOfLines?: float,
   }
 
-  @module("#/view/com/util/Link") external make: React.component<props> = "TextLink"
+  @module("#/view/com/util/LegacyLink") external make: React.component<props> = "TextLink"
 }
 
 module Text = {

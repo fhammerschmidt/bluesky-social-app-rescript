@@ -38,8 +38,10 @@ type standaloneLink = {
   ref: ReactRef.t<NativeView.node>,
 }
 
-@module("#/view/com/util/Link") external feedLink: React.component<feedLink> = "Link"
-@module("#/view/com/util/Link") external standaloneLink: React.component<standaloneLink> = "Link"
+@module("#/view/com/util/LegacyLink") external feedLink: React.component<feedLink> = "Link"
+
+@module("#/view/com/util/LegacyLink")
+external standaloneLink: React.component<standaloneLink> = "Link"
 
 // Keep local hover updates in the link chrome. The original production
 // compiler keeps its post children stable. Bleed injects the actual host ref

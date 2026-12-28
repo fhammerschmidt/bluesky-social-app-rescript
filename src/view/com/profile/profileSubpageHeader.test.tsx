@@ -68,7 +68,7 @@ jest.mock('#/state/events', () => ({
 jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (p: {did: string}) => '/profile/' + p.did,
 }))
-jest.mock('#/view/com/util/Link', () => ({
+jest.mock('#/view/com/util/LegacyLink', () => ({
   TextLink: (props: {text: ReactNode; testID?: string}) => {
     mockLink(props)
     return <MockText testID={props.testID}>{props.text}</MockText>

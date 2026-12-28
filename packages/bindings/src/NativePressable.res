@@ -476,3 +476,60 @@ module AccessibleAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+@unboxed
+type styleInput =
+  | Object(dict<unknown>)
+  | Registered(float)
+  | Array(array<NativeStyle.t>)
+  | @as(null) Null
+  | @as(undefined) Undefined
+  | @as(false) False
+  | Callback(pressedState => NativeStyle.t)
+
+module Hover = {
+  type overrides = {
+    ref: option<ReactRef.t<NativeView.node>>,
+    children: React.element,
+    style: styleInput,
+    onHoverIn: unit => unit,
+    onHoverOut: unit => unit,
+  }
+
+  @val @scope("Object")
+  external pressProps: (@as(json`{}`) _, dict<unknown>, overrides) => overrides = "assign"
+
+  @module("react-native") external make: React.component<overrides> = "Pressable"
+}
+
+module LegacyLink = {
+  type defaults = {
+    testID: option<string>,
+    style?: NativeStyle.t,
+    onPress: option<E.gestureResponderEvent> => unit,
+    accessible: option<bool>,
+    accessibilityRole: [#link],
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
+    accessibilityActions?: array<E.accessibilityActionInfo>,
+    onAccessibilityAction?: E.accessibilityActionEvent => unit,
+    href?: string,
+    dataSet: option<NativeView.dataSet>,
+  }
+
+  type renderProps = {...defaults, children: React.element}
+  type ripple = {android_ripple: {color: string}}
+  @module("react-native") external make: React.component<renderProps> = "Pressable"
+
+  @val @scope("Object")
+  external renderProps: (defaults, dict<unknown>, {children: React.element}) => renderProps =
+    "assign"
+
+  @val @scope("Object")
+  external rippleProps: (
+    defaults,
+    dict<unknown>,
+    ripple,
+    {children: React.element},
+  ) => renderProps = "assign"
+}
