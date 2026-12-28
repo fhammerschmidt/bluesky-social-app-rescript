@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-query'
 import {act, render, waitFor} from '@testing-library/react-native'
 
-import {AtmosphereActivityListScreen} from '#/screens/Atmosphere/ActivityList'
+import {AtmosphereActivityListScreen} from '#/screens/Atmosphere/ActivityList/AtmosphereActivityList'
 import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 
 const mockMetric = jest.fn()
@@ -31,7 +31,10 @@ jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
-jest.mock('#/components/Lists', () => ({ListFooter: () => null}))
+jest.mock('#/components/Lists', () => {
+  const Mock = () => null
+  return {ListFooter: Mock, Footer$make: Mock}
+})
 jest.mock('#/components/Layout', () => {
   const {View, Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
@@ -47,15 +50,19 @@ jest.mock('#/components/Layout', () => {
   }
 })
 jest.mock('#/view/screens/NotFound', () => ({NotFoundScreen: () => null}))
-jest.mock('#/view/com/util/error/ErrorMessage', () => ({
-  ErrorMessage: () => null,
-}))
+jest.mock('#/view/com/util/error/ErrorMessage', () => {
+  const Mock = () => null
+  return {ErrorMessage: Mock, make: Mock}
+})
 jest.mock('#/view/com/util/List', () => ({
   List: jest.requireActual<typeof import('react-native')>('react-native').View,
 }))
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityContentHider',
-  () => ({ActivityContentHider: () => null}),
+  () => {
+    const Mock = () => null
+    return {ActivityContentHider: Mock, make: Mock}
+  },
 )
 jest.mock('#/screens/Atmosphere/ActivityTab/components/ActivityRow', () => ({
   ActivityRow: () => null,
@@ -63,7 +70,10 @@ jest.mock('#/screens/Atmosphere/ActivityTab/components/ActivityRow', () => ({
 }))
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityContentCard',
-  () => ({ActivityContentCard: () => null}),
+  () => {
+    const Mock = () => null
+    return {ActivityContentCard: Mock, make: Mock}
+  },
 )
 jest.mock('#/screens/Atmosphere/ActivityList/useActivityListQuery', () => ({
   useActivityListQuery: () => mockUsePages(),
