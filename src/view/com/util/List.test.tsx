@@ -4,6 +4,24 @@ import {act, render} from '@testing-library/react-native'
 import {List} from '#/view/com/util/List'
 import {List as WebList} from '#/view/com/util/List.web'
 
+// This native Jest project intentionally renders the explicit web List as well.
+// Resolve its no-default web-only dependencies to their real web variants.
+jest.mock(
+  './WebListRows',
+  () => jest.requireActual('./WebListRows.web.res.js'),
+  {virtual: true},
+)
+jest.mock(
+  './WebListTelemetry',
+  () => jest.requireActual('./WebListTelemetry.web.res.js'),
+  {virtual: true},
+)
+jest.mock(
+  './useListVirtualizer',
+  () => jest.requireActual('./useListVirtualizer.web.res.js'),
+  {virtual: true},
+)
+
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({
     metric: jest.fn(),

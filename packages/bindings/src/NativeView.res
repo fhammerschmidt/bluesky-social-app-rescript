@@ -700,6 +700,21 @@ module WebListRow = {
 }
 
 module WebRefView = {
-  type props = {ref: React.ref<Nullable.t<Dom.element>>, style: NativeStyle.t}
+  type props = {
+    ref: React.ref<Nullable.t<Dom.element>>,
+    style?: NativeStyle.t,
+    children?: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module WebListSurface = {
+  type props = {
+    ref: React.ref<Nullable.t<Dom.element>>,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }

@@ -16,16 +16,15 @@ type edgeProps = {
   onVisibleChange: bool => unit,
 }
 
-type separators
-type itemInfo = {item: ViewsTypes.row, index: int, separators: Null.t<separators>}
+type itemInfo = AppList.renderInfo<AppList.row>
 
 type rowProps = {
   rowKey: string,
-  item: ViewsTypes.row,
+  item: AppList.row,
   index: int,
   renderItem: Nullable.t<itemInfo => React.element>,
-  extraData: unknown,
-  onItemSeen: option<NativeListTypes.itemSeen>,
+  extraData: option<unknown>,
+  onItemSeen: option<AppList.itemSeen<AppList.row>>,
   registerRowNode: (int, Nullable.t<Dom.element>) => unit,
   observeRow: option<(string, Nullable.t<Dom.element>) => unit>,
 }

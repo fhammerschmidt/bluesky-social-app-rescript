@@ -85,10 +85,8 @@ let visibilityImpl = (
   />
 }
 
-let \"Visibility" = React.memo(visibilityImpl)
-
-module VisibilityView = {
-  let make = \"Visibility"
+module Visibility = {
+  let make = React.memo(visibilityImpl)
 }
 
 @react.componentWithProps
@@ -97,12 +95,14 @@ let edgeVisibility = (
 ) => {
   let (containerHeight, setContainerHeight) = ReactState.useLazyFloatState(() => 0.0)
   useResizeObserver(containerRef, Some((_, height) => setContainerHeight(height)))
-  <VisibilityView
+  <Visibility
     key={JsValue.toString(containerHeight)} ?root ?topMargin ?bottomMargin onVisibleChange
   />
 }
 
-let \"EdgeVisibility" = edgeVisibility
+module EdgeVisibility = {
+  let make = edgeVisibility
+}
 
 @react.componentWithProps
 let rowImpl = (
@@ -198,7 +198,9 @@ let rowImpl = (
   }
 }
 
-let \"Row" = React.memo(rowImpl)
+module Row = {
+  let make = React.memo(rowImpl)
+}
 
 // React only types the hidden attribute as a boolean; the browser supports until-found.
 let setHiddenUntilFound = ReactDOM.Ref.callbackDomRef(node => {
@@ -221,4 +223,6 @@ let placeholderImpl = ({height, text}: placeholderProps) =>
     {React.string(text)}
   </div>
 
-let \"FindablePlaceholder" = React.memo(placeholderImpl)
+module FindablePlaceholder = {
+  let make = React.memo(placeholderImpl)
+}

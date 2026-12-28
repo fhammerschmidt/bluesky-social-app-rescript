@@ -32,4 +32,6 @@ export type ListProps<ItemT = any> = Omit<
 }
 export type ListRef = React.RefObject<FlatList_INTERNAL | null>
 
-export {List} from './NativeList'
+export const List: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<ListProps> & React.RefAttributes<ListMethods>
+>
