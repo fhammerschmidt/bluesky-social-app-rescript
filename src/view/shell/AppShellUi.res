@@ -27,11 +27,6 @@ module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
 }
 
-module Report = {
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<emptyProps> = "GlobalReportDialog"
-}
-
 module PortalOutlet = {
   @module("#/components/Portal") external make: React.component<emptyProps> = "Outlet"
 }

@@ -119,7 +119,7 @@ module Inner = {
       <LinkWarning />
       <Lightbox />
       <AppShellUi.Nux />
-      <AppShellUi.Report />
+      <ReportDialog.GlobalView />
       <AtmosphereFirstActionWelcomeDialog.Global />
       {policy.completed
         ? <>

@@ -50,8 +50,6 @@ module VideoTimestampToggle = {
   }
 }
 
-let \"IncludeVideoTimestampToggle" = VideoTimestampToggle.make
-
 module ActionOnceView = {
   type props = {check: unit => bool, callback: unit => unit}
 
@@ -67,8 +65,6 @@ module ActionOnceView = {
   }
 }
 
-let \"ActionOnce" = ActionOnceView.make
-
 module StepOuterView = {
   type props = {children: React.element}
 
@@ -76,8 +72,6 @@ module StepOuterView = {
   let make = ({children}: props) =>
     <NativeView style={Style.Array([Ui.gapMd, Ui.wFull])}>{children}</NativeView>
 }
-
-let \"StepOuter" = StepOuterView.make
 
 type stepPhase = Active | Completed | Upcoming
 
@@ -163,8 +157,6 @@ module StepTitleView = {
   }
 }
 
-let \"StepTitle" = StepTitleView.make
-
 let cardStyle = (theme: Ui.theme, gutters, hovered, pressed) => Style.Array([
   Ui.wFull,
   gutters,
@@ -214,8 +206,6 @@ module CategoryCardView = {
   }
 }
 
-let \"CategoryCard" = CategoryCardView.make
-
 module OptionCardView = {
   type props = {
     option: UseReportOptions.reportOption,
@@ -252,8 +242,6 @@ module OptionCardView = {
     </Button.Render>
   }
 }
-
-let \"OptionCard" = OptionCardView.make
 
 module YesNoQuestion = {
   type props = {question: string, value?: bool, onAnswer: bool => unit, testID?: string}
@@ -364,8 +352,6 @@ module NciiQualificationView = {
   }
 }
 
-let \"NciiQualification" = NciiQualificationView.make
-
 module OptionCardSkeletonView = {
   @react.component
   let make = () => {
@@ -382,8 +368,6 @@ module OptionCardSkeletonView = {
     />
   }
 }
-
-let \"OptionCardSkeleton" = OptionCardSkeletonView.make
 
 module LabelerCardView = {
   type props = {labeler: ProfileModeration.labeler, onSelect?: ProfileModeration.labeler => unit}
@@ -451,5 +435,3 @@ module LabelerCardView = {
     </Button.Render>
   }
 }
-
-let \"LabelerCard" = LabelerCardView.make
