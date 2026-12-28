@@ -122,3 +122,5 @@ external addStateListenerCallback: (navigation, @as("state") _, unit => unit) =>
 @send
 external removeStateListenerCallback: (navigation, @as("state") _, unit => unit) => unit =
   "removeListener"
+
+@send external setTitle: (navigation, {title: string}) => unit = "setOptions"

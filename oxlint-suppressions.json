@@ -500,13 +500,5 @@
     "typescript/no-unsafe-member-access": {
       "count": 2
     }
-  },
-  "src/view/shell/createNativeStackNavigatorWithAuth.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-call": {
-      "count": 1
-    }
   }
 }
