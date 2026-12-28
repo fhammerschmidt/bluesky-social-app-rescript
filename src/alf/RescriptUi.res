@@ -707,3 +707,8 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 external transitionTimingDefault: Style.t = "transition_timing_default"
 
 @module("#/alf") external useNamedTheme: [#light | #dark | #dim] => theme = "useTheme"
+
+@get external negative50: palette => string = "negative_50"
+@get external negative100: palette => string = "negative_100"
+@get external negative200: palette => string = "negative_200"
+@get external negative700: palette => string = "negative_700"

@@ -9,8 +9,6 @@ type centeredProps = {
 }
 
 @unboxed type desktopHeight = Fixed(bool) | Offset(float)
-@unboxed type dataValue = Text(string) | Number(float) | Boolean(bool)
-type dataSet = dict<dataValue>
 type row
 type offsetOptions = {animated?: Null.t<bool>, offset: float}
 type endOptions = {animated?: Null.t<bool>}
@@ -28,7 +26,7 @@ type flatProps = {
   style?: Style.t,
   contentOffset?: NativeEvents.contentOffset,
   desktopFixedHeight?: desktopHeight,
-  dataSet?: dataSet,
+  dataSet?: NativeView.dataSet,
   data?: Null.t<array<row>>,
   children?: React.element,
   ref?: ReactRef.t<flatHandle>,

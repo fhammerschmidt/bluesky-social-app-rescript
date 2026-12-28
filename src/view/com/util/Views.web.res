@@ -63,8 +63,8 @@ module Centered = {
   let make = \"CenteredView"
 }
 
-@get external getDataSet: dict<unknown> => Nullable.t<dataSet> = "dataSet"
-@set external setDataSet: (dict<unknown>, dataSet) => unit = "dataSet"
+@get external getDataSet: dict<unknown> => Nullable.t<NativeView.dataSet> = "dataSet"
+@set external setDataSet: (dict<unknown>, NativeView.dataSet) => unit = "dataSet"
 
 let addStableGutters = rest => {
   let dataSet = switch rest->getDataSet {
@@ -72,7 +72,7 @@ let addStableGutters = rest => {
   | _ => Dict.make()
   }
   rest->setDataSet(dataSet)
-  dataSet->Dict.set("stableGutters", Text("1"))
+  dataSet->Dict.set("stableGutters", NativeView.Text("1"))
 }
 
 let flatListImpl = (props: flatProps, ref: ReactRef.t<flatHandle>) => {
