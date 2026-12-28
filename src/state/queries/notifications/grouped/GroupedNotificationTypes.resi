@@ -65,13 +65,15 @@ type notificationView =
 // input shape for the group-specific people UI instead of accepting any kind.
 @tag("type")
 type groupNotification =
-  | @as("like") GroupLike({...actorGroup, count: float})
-  | @as("repost") GroupRepost({...actorGroup, count: float})
-  | @as("likeViaRepost") GroupLikeViaRepost({...actorGroup, count: float})
-  | @as("repostViaRepost") GroupRepostViaRepost({...actorGroup, count: float})
-  | @as("generatorLike") GroupGeneratorLike({...actorGroup, count: float})
-  | @as("follow") GroupFollow({...actorGroup, count: float})
-  | @as("subscribedPost") GroupSubscribedPost({items: nonEmptyArray<subscribedItem>})
+  | @as("like") GroupLike({...base, ...actorGroup, post: post})
+  | @as("repost") GroupRepost({...base, ...actorGroup, post: post})
+  | @as("likeViaRepost") GroupLikeViaRepost({...base, ...actorGroup, post: post, viaRepost: string})
+  | @as("repostViaRepost")
+  GroupRepostViaRepost({...base, ...actorGroup, post: post, viaRepost: string})
+  | @as("generatorLike") GroupGeneratorLike({...base, ...actorGroup, generator: generator})
+  | @as("follow") GroupFollow({...base, ...actorGroup, starterPack?: starterPack})
+  | @as("subscribedPost")
+  GroupSubscribedPost({...base, ...postGroup, items: nonEmptyArray<subscribedItem>})
 
 type viewType = [
   | #like
