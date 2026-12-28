@@ -264,3 +264,14 @@ module SheetModal = {
 
   @module("react-native") external make: React.component<props> = "Modal"
 }
+
+module OutsideTouchable = {
+  type props = {
+    onPress: NativeEvents.gestureResponderEvent => unit,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
+}

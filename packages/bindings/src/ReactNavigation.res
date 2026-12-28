@@ -114,3 +114,11 @@ type stateEvent = {data: {state: state}}
 @send
 external addStateListener: (navigation, @as("state") _, stateEvent => unit) => unit => unit =
   "addListener"
+
+@send
+external addStateListenerCallback: (navigation, @as("state") _, unit => unit) => unit => unit =
+  "addListener"
+
+@send
+external removeStateListenerCallback: (navigation, @as("state") _, unit => unit) => unit =
+  "removeListener"

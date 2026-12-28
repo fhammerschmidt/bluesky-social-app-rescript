@@ -1,10 +1,16 @@
 module StatusBar = {
-  type props = {animated: bool, style: [#light], hidden: bool}
+  type props = {
+    animated: bool,
+    style: [#light | #dark],
+    hidden: bool,
+    verticalBarBehaviorIOS?: [#automatic | #disabled],
+  }
+
   @module("expo-status-bar") external make: React.component<props> = "StatusBar"
 }
 
 module NavigationBar = {
-  type props = {style: [#light], hidden: bool}
+  type props = {style: [#light | #dark], hidden: bool}
   @module("expo-navigation-bar") external make: React.component<props> = "NavigationBar"
 }
 

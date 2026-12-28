@@ -728,3 +728,5 @@ external scrollbarOffsetTransforms: array<dict<unknown>> = "transform"
 type sidebarGutters = ([#base], float, [#base], [#wide])
 @module("#/alf") external useSidebarGutters: sidebarGutters => Style.t = "useGutters"
 @get external paddingLeft: Style.t => float = "paddingLeft"
+@module("#/alf") @scope("atoms") external slideInLeft: Style.t = "slide_in_left"
+@module("#/alf") @scope("atoms") external slideOutLeft: Style.t = "slide_out_left"
