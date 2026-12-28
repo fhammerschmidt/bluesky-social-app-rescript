@@ -6,7 +6,7 @@ import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, ThemeProvider, useTheme, utils, web} from '#/alf'
 import {contrastRatio} from '#/alf/util/colorGeneration'
-import {type AppMetric} from '#/components/atmosphere/apps/utils'
+import {type AppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
 import {AppThemeProvider} from '#/components/atmosphere/AppThemeProvider'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
 import {Button} from '#/components/Button'
@@ -19,7 +19,7 @@ import {useAnalytics} from '#/analytics'
 import {type app} from '#/lexicons'
 import {AppFollowers} from './AppCardParts'
 import {AppDialog} from './AppDialog'
-import {useAtmosphereAppCategories} from './categories'
+import {useAtmosphereAppCategories} from './AtmosphereAppCategories'
 
 const LOGO_SIZE = 60
 const LOGO_SHADOW = '0 2px 8px rgba(0, 0, 0, 0.3)'

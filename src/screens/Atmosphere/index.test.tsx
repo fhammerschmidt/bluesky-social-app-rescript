@@ -72,7 +72,7 @@ jest.mock('./ActivityTab', () => {
     ),
   }
 })
-jest.mock('./AppsTab', () => {
+jest.mock('./AppsTab/AtmosphereAppsTab', () => {
   const {View} = jest.requireActual('react-native')
   return {AtmosphereAppsTab: () => <View testID="atmosphereAppsTab" />}
 })

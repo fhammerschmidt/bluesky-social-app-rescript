@@ -222,3 +222,5 @@ external removeWindowScroll: (@as("scroll") _, unit => unit) => unit = "removeEv
 
 type windowScroll = {top: float, behavior: [#instant]}
 @val @scope("window") external scrollWindowTo: windowScroll => unit = "scrollTo"
+
+@val @scope("window") external scrollWindowToTop: {top: float} => unit = "scrollTo"

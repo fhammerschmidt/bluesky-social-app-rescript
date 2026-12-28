@@ -6,7 +6,7 @@ import {useOpenLink} from '#/lib/hooks/useOpenLink'
 import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
 import {atoms as a, useTheme, web} from '#/alf'
-import {type AppMetric} from '#/components/atmosphere/apps/utils'
+import {type AppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
 import {
   AtmosphereMetricsRestore,
   useAtmosphereMetricContext,

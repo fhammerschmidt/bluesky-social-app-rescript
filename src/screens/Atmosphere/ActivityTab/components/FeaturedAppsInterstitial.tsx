@@ -18,7 +18,7 @@ import {
   APP_FEATURED_CARD_WIDTH,
   AppFeaturedCard,
 } from '#/components/atmosphere/apps/AppFeaturedCard'
-import {getAppMetric} from '#/components/atmosphere/apps/utils'
+import {getAppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
 import {type AtmosphereInterstitial} from '#/components/atmosphere/metrics/types'
 import * as Gallery from '#/components/Gallery/GenericGallery'

@@ -3,7 +3,7 @@ import {Image} from 'expo-image'
 import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useTheme} from '#/alf'
-import {type AppMetric} from '#/components/atmosphere/apps/utils'
+import {type AppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
 import {FacePile} from '#/components/atmosphere/FacePile'
 import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
 import {Button} from '#/components/Button'
@@ -14,7 +14,7 @@ import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {type app} from '#/lexicons'
 import {AppDialog} from './AppDialog'
-import {useAtmosphereAppCategories} from './categories'
+import {useAtmosphereAppCategories} from './AtmosphereAppCategories'
 
 const LOGO_SIZE = 52
 const RANK_SIZE = 24

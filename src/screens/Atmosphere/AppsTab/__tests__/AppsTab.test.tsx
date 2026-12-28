@@ -2,7 +2,7 @@ import {type RefreshControlProps} from 'react-native'
 import {createDeferrable} from '@atproto/common-web'
 import {act, fireEvent, render, screen} from '@testing-library/react-native'
 
-import {AtmosphereAppsTab} from '#/screens/Atmosphere/AppsTab'
+import {AtmosphereAppsTab} from '#/screens/Atmosphere/AppsTab/AtmosphereAppsTab'
 import {
   type AtmosphereApp,
   useAtmosphereAppsQuery,
@@ -49,7 +49,7 @@ jest.mock('#/components/KnownFollowers', () => ({
 jest.mock('#/screens/Atmosphere/AppsTab/AppsForYou', () => {
   const {Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     AppsForYou: ({apps}: {apps: {id: string; title: string}[]}) => (
       <View testID="appsForYou">
         {apps.map(app => (
@@ -58,6 +58,7 @@ jest.mock('#/screens/Atmosphere/AppsTab/AppsForYou', () => {
       </View>
     ),
   }
+  return {...mock, make: mock.AppsForYou}
 })
 
 const mockRefetchFeatured = jest.fn()
@@ -87,7 +88,7 @@ jest.mock('#/components/Loader', () => {
 jest.mock('#/view/com/util/error/ErrorMessage', () => {
   const {Pressable, Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     ErrorMessage: ({
       message,
       onPressTryAgain,
@@ -105,6 +106,7 @@ jest.mock('#/view/com/util/error/ErrorMessage', () => {
       </View>
     ),
   }
+  return {...mock, make: mock.ErrorMessage}
 })
 
 jest.mock('#/components/atmosphere/apps/AppListCard', () => {
@@ -118,7 +120,7 @@ jest.mock('#/components/atmosphere/apps/AppListCard', () => {
 jest.mock('#/screens/Notifications/components/TabPills', () => {
   const {Pressable, Text, View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     TabPills: ({
       tabs,
       selectedTab,
@@ -142,6 +144,7 @@ jest.mock('#/screens/Notifications/components/TabPills', () => {
       </View>
     ),
   }
+  return {...mock, make: mock.TabPills}
 })
 
 const mockQuery = jest.mocked(useAtmosphereAppsQuery)

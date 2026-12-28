@@ -48,6 +48,8 @@ type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 
 module Text = {
   type props = {
+    role?: [#heading],
+    @as("aria-level") ariaLevel?: int,
     style?: Style.t,
     children: React.element,
     numberOfLines?: float,
