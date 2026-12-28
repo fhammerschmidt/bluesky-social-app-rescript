@@ -31,9 +31,10 @@ type galleryImage = {
 }
 
 type galleryView = {items: array<galleryItem>}
-type externalContent = {uri: string, title: string, thumb: option<string>}
+type externalContent = {uri: string, title: string, description: string, thumb: option<string>}
 type externalView = {@as("external") external_: externalContent}
 type videoView = {thumbnail: option<string>, alt: option<string>, presentation: option<string>}
+@get @return(nullable) external videoAlt: videoView => option<string> = "alt"
 type recordView = {record: unknown}
 type recordWithMediaView = {record: recordView, media: Lex.viewEmbed}
 

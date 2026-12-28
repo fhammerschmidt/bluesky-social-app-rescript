@@ -103,6 +103,7 @@ module InlineLinkText = {
     to: string,
     label: string,
     disableMismatchWarning?: bool,
+    disableUnderline?: bool,
     emoji?: bool,
     onPress?: gestureEvent => unit,
   }
@@ -685,3 +686,7 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 // Pure sizing helpers must not initialize the ALF UI barrel (and its native dependencies).
 @module("#/alf/tokens") @scope("space") external tokenSpaceSm: float = "sm"
 @module("#/alf/tokens") @scope("space") external tokenSpaceXs: float = "xs"
+
+@module("#/alf") @scope(("tokens", "borderRadius")) external borderRadius2xs: float = "_2xs"
+
+@send external preventDefault: gestureEvent => unit = "preventDefault"

@@ -43,8 +43,8 @@ import * as bsky from '#/types/bsky'
 import {AVATAR_SIZE} from './Avatar'
 import {SuppressHoverContext, useRowHover, useSuppressHover} from './hover'
 import {Card} from './media'
+import {useDisplayName} from './NotificationText'
 import {ROW_GAP, ROW_GUTTER} from './Root'
-import {useDisplayName} from './text'
 
 type FollowLogContext = Metrics['profile:follow']['logContext'] &
   Metrics['profile:unfollow']['logContext']
