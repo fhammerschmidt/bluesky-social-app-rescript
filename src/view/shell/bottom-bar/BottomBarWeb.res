@@ -5,8 +5,6 @@ module Navigation = ReactNavigation
 let styles = BottomBarStyles.styles
 
 type activeState = {isActive: bool}
-type profileParams = {name: string}
-@get external profileParams: Navigation.stateRoute => profileParams = "params"
 
 module NavItem = {
   @react.component
@@ -33,9 +31,9 @@ module NavItem = {
     let differentProfile =
       name === "Profile" &&
       routeName === "Profile" &&
-      profileParams(currentRoute).name !== currentHandle->Option.getUnsafe
+      NavigationRoutes.profileParams(currentRoute).name !== currentHandle->Option.getUnsafe
     let isActive = if name === "Profile" {
-      let profileName = profileParams(currentRoute).name
+      let profileName = NavigationRoutes.profileParams(currentRoute).name
       NavigationRoutes.isTab(name, routeName) &&
       profileName === (routeName === "Profile" ? currentHandle->Option.getUnsafe : profileName)
     } else {

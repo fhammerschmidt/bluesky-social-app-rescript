@@ -10,6 +10,7 @@ type props = {
   testID?: string,
   accessible?: bool,
   accessibilityRole?: string,
+  role?: [#link],
   accessibilityLabel?: string,
   accessibilityHint?: string,
   accessibilityState?: NativeEvents.accessibilityState,

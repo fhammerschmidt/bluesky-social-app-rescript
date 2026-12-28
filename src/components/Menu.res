@@ -18,9 +18,6 @@ module RootView = {
   }
 }
 
-external openOptions: NativeEvents.gestureResponderEvent => option<DialogTypes.openOptions> =
-  "%identity"
-
 external nullableOptions: NativeEvents.gestureResponderEvent => Nullable.t<
   DialogTypes.openOptions,
 > = "%identity"
@@ -44,7 +41,7 @@ module TriggerView = {
         )
         context.control.open_(Some({sourceViewTag: ?sourceViewTag}))
       } else {
-        context.control.open_(openOptions(event))
+        context.control.open_(DialogTypes.eventOptions(event))
       }
     }
     children(

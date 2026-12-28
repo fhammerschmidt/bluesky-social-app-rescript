@@ -58,6 +58,7 @@ module ScrollView = {
     onScroll?: NativeEvents.scrollEvent => unit,
     style?: NativeStyle.t,
     alwaysBounceHorizontal?: bool,
+    alwaysBounceVertical?: bool,
     nestedScrollEnabled?: bool,
     contentContainerStyle?: NativeStyle.t,
     horizontal?: bool,

@@ -14,7 +14,7 @@ external findNodeHandle: node => option<float> = "findNodeHandle"
 type props = {
   @as("aria-label") ariaLabel?: string,
   ref?: Nullable.t<node> => unit,
-  role?: [#group],
+  role?: [#group | #navigation],
   onPointerEnter?: E.pointerEvent => unit,
   onPointerLeave?: unit => unit,
   style?: NativeStyle.t,

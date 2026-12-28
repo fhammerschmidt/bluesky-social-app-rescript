@@ -141,3 +141,7 @@ type tabFlags = {
   isAtMyProfile: bool,
   isAtMessages: bool,
 }
+
+// A Profile route exposes this parameter only after its name is checked.
+type profileParams = {name: string}
+@get external profileParams: Navigation.stateRoute => profileParams = "params"
