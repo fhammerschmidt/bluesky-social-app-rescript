@@ -35,6 +35,21 @@ jest.mock('#/components/Dialog', () => ({
     close: jest.fn(),
   }),
 }))
+jest.mock('#/components/Dialog/DialogPresentation', () => ({
+  OuterView$make: jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  ).Outer,
+}))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {
+    HandleView$make: dialog.Handle,
+    ScrollableInnerView$make: dialog.ScrollableInner,
+  }
+})
+
 jest.mock('#/components/InlineMenu/native', () => {
   const {View} = require('react-native')
   return {
@@ -48,11 +63,14 @@ jest.mock('#/components/InlineMenu/native', () => {
     NativeItem: jest.fn(() => null),
   }
 })
-jest.mock('#/components/Button', () => ({
-  Button: () => null,
-  ButtonText: () => null,
-}))
-jest.mock('#/components/Typography', () => ({Text: () => null}))
+jest.mock('#/components/Button', () => {
+  const ButtonText = () => null
+  return {Button: () => null, ButtonText, Text$make: ButtonText}
+})
+jest.mock('#/components/Typography', () => {
+  const Text = () => null
+  return {Text, make: Text}
+})
 const mockGateEnabled = jest.fn(() => true)
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({
