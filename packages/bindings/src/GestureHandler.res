@@ -143,3 +143,8 @@ module NativeDetector = {
   type props = {gesture: nativeGesture, children: React.element}
   @module("react-native-gesture-handler") external make: React.component<props> = "GestureDetector"
 }
+
+type nativeGestureFailure = {requireToFail: option<panGesture>}
+
+@module("react-native-gesture-handler")
+external useNativeGestureWithFailure: nativeGestureFailure => nativeGesture = "useNativeGesture"

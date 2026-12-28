@@ -38,7 +38,7 @@ import {
   useHomeHeaderMode,
 } from '#/view/com/util/MainScrollProvider'
 import {PageList} from '#/screens/Notifications/components/PageList'
-import * as Pager from '#/screens/Notifications/components/PagerView'
+import * as Pager from '#/screens/Notifications/components/PagerView/NotificationPager'
 import {TabPills} from '#/screens/Notifications/components/TabPills'
 import {
   type FeedLoad,

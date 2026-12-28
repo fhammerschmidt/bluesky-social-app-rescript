@@ -8,15 +8,12 @@ import {
 } from '@jest/globals'
 import {renderHook} from '@testing-library/react-native'
 
-import {useWindowScrollPerPage} from '#/screens/Notifications/components/PagerView/Content.web'
+import {useWindowScrollPerPage} from '#/screens/Notifications/components/PagerView/NotificationWindowScroll'
 
 let mockIsFocused = true
 jest.mock('@react-navigation/native', () => ({
   useIsFocused: () => mockIsFocused,
 }))
-// The pager's own needs, which the hook doesn't use and can't load here
-jest.mock('#/alf', () => ({atoms: {}}))
-jest.mock('react-native-reanimated', () => ({}))
 
 /*
  * jest-expo's environment uses the global object as the window, without its
