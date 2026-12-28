@@ -8,6 +8,10 @@ type anchorRef = Null.t<node> => unit
 external findNodeHandle: node => option<float> = "findNodeHandle"
 
 type props = {
+  ref?: Nullable.t<node> => unit,
+  role?: [#group],
+  onPointerEnter?: E.pointerEvent => unit,
+  onPointerLeave?: unit => unit,
   style?: NativeStyle.t,
   children?: React.element,
   testID?: string,
@@ -656,3 +660,6 @@ module CallbackLayout = {
   type props = {ref: anchorRef, onLayout: unit => unit, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// The React Native Web ref is a DOM element; call only behind the web guard.
+@send external setAttribute: (node, string, string) => unit = "setAttribute"

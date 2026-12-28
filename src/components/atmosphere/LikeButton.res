@@ -170,7 +170,7 @@ let make = (props: props) => {
   | Recommend({view, ?testID, ?leadingProfiles}) => (
       Like.articleView(view),
       #recommend,
-      Like.Recommend({view: view}),
+      AtmosphereWelcomeState.Recommend({view: view}),
       testID,
       leadingProfiles,
       recommend,
@@ -178,7 +178,7 @@ let make = (props: props) => {
   | Favorite({view, ?testID, ?leadingProfiles}) => (
       Like.galleryView(view),
       #favorite,
-      Like.Favorite({view: view}),
+      AtmosphereWelcomeState.Favorite({view: view}),
       testID,
       leadingProfiles,
       favorite,

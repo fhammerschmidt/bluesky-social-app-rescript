@@ -193,9 +193,10 @@ jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => ({
 jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => ({
   AtmosphereCardMenu: () => null,
 }))
-jest.mock('#/components/atmosphere/PhotoCard', () => ({
-  PhotoCard: jest.fn(() => null),
-}))
+jest.mock('#/components/atmosphere/PhotoCard', () => {
+  const Mock = jest.fn(() => null)
+  return {PhotoCard: Mock, make: Mock}
+})
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityGroupList',
   () => {

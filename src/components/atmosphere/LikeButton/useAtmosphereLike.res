@@ -36,18 +36,7 @@ external publicationRefs: AtmosphereContent.publicationView => Nullable.t<
 external articleView: AtmosphereContent.articleView => view = "%identity"
 external galleryView: AtmosphereContent.galleryView => view = "%identity"
 
-@tag("kind")
-type welcomeSubject =
-  | @as("recommend") Recommend({view: AtmosphereContent.articleView})
-  | @as("favorite") Favorite({view: AtmosphereContent.galleryView})
-  | @as("subscribe") Subscribe({view: AtmosphereContent.publicationView})
-
-type welcome = {subject: option<welcomeSubject>}
-type firstActionWelcome = {onCreate: welcomeSubject => unit}
-
-@module("#/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog")
-external useAtmosphereFirstActionWelcome: unit => firstActionWelcome =
-  "useAtmosphereFirstActionWelcome"
+type welcome = {subject: option<AtmosphereWelcomeState.subject>}
 
 let toSubscribableView = (publication: AtmosphereContent.publicationView): view => {
   title: Nullable.make(publication.title),
@@ -222,7 +211,7 @@ let useAtmosphereLike = (view, kind, source, welcome: welcome): result => {
   let requireAuth = SessionAuth.useRequireAuth()
   let sendFeedback = AtmosphereFeedback.useAtmosphereFeedback()
   let logAction = AtmosphereMetricsContext.useLogContentAction()
-  let firstActionWelcome = useAtmosphereFirstActionWelcome()
+  let firstActionWelcome = AtmosphereWelcomeState.useAtmosphereFirstActionWelcome()
   let (did, subjectUri, key, like, likeCount) = useLikeState(view, kind)
   let queueToggle = useToggleMutationQueue({
     initialState: saved(like),

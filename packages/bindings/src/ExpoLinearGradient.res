@@ -12,6 +12,7 @@ type props = {
 
 module Background = {
   type props = {
+    testID?: string,
     colors: array<string>,
     locations: array<float>,
     start?: point,

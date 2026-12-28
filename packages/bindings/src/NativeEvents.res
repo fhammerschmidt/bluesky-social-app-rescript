@@ -59,3 +59,5 @@ type linkPress = gestureResponderEvent => linkPressResult
 @send external stopGesturePropagation: gestureResponderEvent => unit = "stopPropagation"
 
 @get external defaultPrevented: gestureResponderEvent => bool = "defaultPrevented"
+
+type pointerEvent = {nativeEvent: {pointerType: string}}

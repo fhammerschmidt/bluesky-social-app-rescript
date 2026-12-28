@@ -23,12 +23,25 @@ type dialogControl
 
 module DialogOuter = {
   type nativeOptions = {preventExpansion: bool}
-  type props = {control: dialogControl, nativeOptions: nativeOptions, children: React.element}
+
+  type props = {
+    control: dialogControl,
+    nativeOptions?: nativeOptions,
+    testID?: string,
+    children: React.element,
+  }
+
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
 
 module DialogScrollableInner = {
-  type props = {label: string, style: Style.t, children: React.element}
+  type props = {
+    label: string,
+    style: Style.t,
+    contentContainerStyle?: Style.t,
+    children: React.element,
+  }
+
   @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
 }
 
@@ -176,3 +189,13 @@ module SmallActionButton = {
 @get external closeCallback: dialogControl => unit => unit = "close"
 
 @get external accounts: session => array<account> = "accounts"
+
+module Handle = {
+  type props = {}
+  @module("#/components/Dialog") external make: React.component<props> = "Handle"
+}
+
+module Close = {
+  type props = {}
+  @module("#/components/Dialog") external make: React.component<props> = "Close"
+}

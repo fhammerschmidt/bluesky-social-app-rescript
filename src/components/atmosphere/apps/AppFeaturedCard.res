@@ -13,8 +13,6 @@ module ThemeProvider = {
   @module("#/alf") external make: React.component<props> = "ThemeProvider"
 }
 
-@module("#/alf") external useNamedTheme: [#light | #dark] => RescriptUi.theme = "useTheme"
-
 module Button = {
   type props = {
     testID: string,
@@ -41,8 +39,8 @@ let make = (
 ) => {
   let {translate} = Lingui.useLingui()
   let overlayColor = getOverlayColor(app)
-  let lightTheme = useNamedTheme(#light)
-  let darkTheme = useNamedTheme(#dark)
+  let lightTheme = RescriptUi.useNamedTheme(#light)
+  let darkTheme = RescriptUi.useNamedTheme(#dark)
   let themeName = switch overlayColor {
   | Some(color)
     if ColorGeneration.contrastRatioOption(

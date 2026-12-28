@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react-native'
 
+import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {type app} from '#/lexicons'
-import {PhotoCard} from '../index'
 
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),
@@ -30,9 +30,10 @@ jest.mock('expo-linear-gradient', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {LinearGradient: View}
 })
-jest.mock('#/components/atmosphere/PhotoCard/Blur', () => ({
-  PhotoCardBlur: () => null,
-}))
+jest.mock('#/components/atmosphere/PhotoCard/Blur', () => {
+  const Mock = () => null
+  return {PhotoCardBlur: Mock, make: Mock}
+})
 jest.mock('#/components/Link', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
@@ -49,20 +50,24 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
 jest.mock('#/view/com/util/UserAvatar', () => ({
   UserAvatar: () => null,
 }))
-jest.mock('#/components/atmosphere/LikeButton', () => ({
-  LikeButton: () => null,
-}))
-jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => ({
-  AtmosphereCardMenu: () => null,
-}))
+jest.mock('#/components/atmosphere/LikeButton', () => {
+  const Mock = () => null
+  return {LikeButton: Mock, make: Mock}
+})
+jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => {
+  const Mock = () => null
+  return {AtmosphereCardMenu: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/ActionButton', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {Row: View, RowSpacer: () => null}
+  const Spacer = () => null
+  return {Row: View, RowSpacer: Spacer, RowView$make: View, Spacer$make: Spacer}
 })
-jest.mock('#/components/atmosphere/AtmosphereShareMenu', () => ({
-  AtmosphereShareMenu: () => null,
-}))
+jest.mock('#/components/atmosphere/AtmosphereShareMenu', () => {
+  const Mock = () => null
+  return {AtmosphereShareMenu: Mock, make: Mock}
+})
 
 const author = {
   did: 'did:plc:abcdefghijklmnopqrstuvwx',

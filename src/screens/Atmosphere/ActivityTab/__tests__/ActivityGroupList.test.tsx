@@ -98,9 +98,10 @@ jest.mock('#/components/MediaInsetBorder', () => {
   const Mock = () => null
   return {MediaInsetBorder: Mock, make: Mock}
 })
-jest.mock('#/components/atmosphere/PhotoCard', () => ({
-  PhotoCard: jest.fn(() => null),
-}))
+jest.mock('#/components/atmosphere/PhotoCard', () => {
+  const Mock = jest.fn(() => null)
+  return {PhotoCard: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => {
   const Mock = jest.fn(() => null)
   return {PublicationIcon: Mock, make: Mock}
