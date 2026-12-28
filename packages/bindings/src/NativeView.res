@@ -24,7 +24,7 @@ type props = {
   accessible?: bool,
   accessibilityLabel?: string,
   accessibilityHint?: string,
-  accessibilityRole?: [#progressbar],
+  accessibilityRole?: [#progressbar | #tablist],
   accessibilityState?: E.accessibilityState,
   accessibilityElementsHidden?: bool,
   importantForAccessibility?: [#auto | #yes | #no | #"no-hide-descendants"],
@@ -66,7 +66,13 @@ module Styled = {
 }
 
 module AriaHidden = {
-  type props = {style: NativeStyle.t, @as("aria-hidden") ariaHidden: bool, children: React.element}
+  type props = {
+    style: NativeStyle.t,
+    @as("aria-hidden") ariaHidden: bool,
+    testID?: string,
+    children?: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }
 
@@ -749,3 +755,7 @@ module CollapsableLayoutMarker = {
   type props = {collapsable: bool, onLayout: E.sizeEvent => unit}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+@module("react-native") external rawScroll: React.component<dict<unknown>> = "ScrollView"
+@send external scrollableDomNode: scrollView => Nullable.t<Dom.element> = "getScrollableNode"
+@send external horizontalRect: node => BrowserGeometry.horizontalRect = "getBoundingClientRect"

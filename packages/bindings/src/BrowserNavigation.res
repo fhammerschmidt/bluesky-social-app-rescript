@@ -104,7 +104,7 @@ external applySelection: (getSelection, windowObject, array<unknown>) => Nullabl
 @send external removeAllRanges: selection => unit = "removeAllRanges"
 
 type mouseType = [#mousedown | #dragstart]
-type clickOnce = {once: bool, capture: bool}
+type clickOnce = {once: bool, capture?: bool}
 type capture = {capture: bool}
 @send external addMouseListener: (node, mouseType, mouseEvent => unit) => unit = "addEventListener"
 
