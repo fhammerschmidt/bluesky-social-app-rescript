@@ -4,7 +4,7 @@ import * as Notifications from 'expo-notifications'
 import {useLingui} from '@lingui/react/macro'
 
 import {type NotificationReason} from '#/lib/hooks/useNotificationHandler'
-import {logger} from '#/lib/notifications/util'
+import {logger} from '#/lib/notifications/NotificationLogger'
 import {IS_ANDROID} from '#/env'
 
 /**

@@ -12,7 +12,7 @@ import {
   PUBLIC_APPVIEW_DID,
   PUBLIC_STAGING_APPVIEW_DID,
 } from '#/lib/constants'
-import {logger as notyLogger} from '#/lib/notifications/util'
+import {logger as notyLogger} from '#/lib/notifications/NotificationLogger'
 import {isNetworkError} from '#/lib/strings/errors'
 import {type SessionAccount, usePdsClient, useSession} from '#/state/session'
 import {useAgeAssurance} from '#/ageAssurance'

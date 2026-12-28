@@ -373,3 +373,9 @@ external useImperativeHandleRef2: (ReactRef.t<'value>, unit => 'value, ('a, 'b))
 
 @module("react")
 external useCallback10: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j)) => 'fn = "useCallback"
+
+@module("react")
+external useEffect12: (
+  unit => option<unit => unit>,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l),
+) => unit = "useEffect"
