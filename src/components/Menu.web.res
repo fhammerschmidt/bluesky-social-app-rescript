@@ -282,7 +282,7 @@ module ItemView = {
 
 module ItemTextView = {
   @react.componentWithProps
-  let make = (props: itemTextProps) => {
+  let make = ({?children, ?style}: itemTextProps) => {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
     <Typography
@@ -292,13 +292,13 @@ module ItemTextView = {
             Ui.flex1,
             Ui.fontSemiBold,
             Style.Object(theme.atoms.text_contrast_high),
-            styleOrUndefined(props.style),
+            styleOrUndefined(style),
           ],
           textColor(theme, context),
         ),
       )}
     >
-      {MenuTypes.children(props.children)}
+      {MenuTypes.children(children)}
     </Typography>
   }
 }
@@ -339,7 +339,7 @@ module ContainerItemView = {
 
 module LabelTextView = {
   @react.componentWithProps
-  let make = (props: labelProps) => {
+  let make = ({children, ?style}: labelProps) => {
     let theme = Ui.useTheme()
     <Typography
       style={Style.Array([
@@ -348,10 +348,10 @@ module LabelTextView = {
         Style.Object(Ui.textContrastLow(theme.atoms)),
         Ui.leadingSnug,
         Style.Object(dict{"paddingHorizontal": JsValue.toUnknown(10.)}),
-        styleOrUndefined(props.style),
+        styleOrUndefined(style),
       ])}
     >
-      {props.children}
+      {children}
     </Typography>
   }
 }
