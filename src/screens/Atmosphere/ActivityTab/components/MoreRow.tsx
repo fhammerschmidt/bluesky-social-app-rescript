@@ -18,7 +18,7 @@ import {
   CardBackgroundTint,
   useCardBackgroundColor,
 } from '#/components/atmosphere/CardBackgroundTint'
-import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
+import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {PublicationIcon} from '#/components/atmosphere/standardSite/PublicationIcon'
 import {getPublicationAuthor} from '#/components/atmosphere/standardSite/publicationUtils'
 import {useInteractionState} from '#/components/hooks/useInteractionState'

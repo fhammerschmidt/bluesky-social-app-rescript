@@ -17,12 +17,12 @@ import {ActivityWarning} from '#/screens/Atmosphere/ActivityTab/components/Activ
 import {parseActivityListUris} from '#/screens/Atmosphere/ActivityTab/data/activityListLinks'
 import {useLoadMetrics} from '#/screens/Atmosphere/metrics/useLoadMetrics'
 import {atoms as a} from '#/alf'
-import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
+import {getContentMetricContextProps} from '#/components/atmosphere/metrics/AtmosphereContentMetric'
 import {
   AtmosphereContentItem,
   AtmosphereMetricsScope,
   useLogContentImpression,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import * as Layout from '#/components/Layout'
 import {ListFooter} from '#/components/Lists'
 import {Loader} from '#/components/Loader'

@@ -31,8 +31,8 @@ import {
 import {
   type AtmosphereFeedback,
   AtmosphereFeedbackProvider,
-} from '#/components/atmosphere/feedFeedback'
-import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/AtmosphereFeedback'
+import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {type app} from '#/lexicons'
 

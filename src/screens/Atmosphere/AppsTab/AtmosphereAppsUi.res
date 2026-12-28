@@ -34,14 +34,3 @@ module Content = {
   @module("#/components/Layout")
   external make: React.component<props> = "Content"
 }
-
-type metricContext = {tab?: [#combined | #apps], surface: [#tab | #activityList | #appDialog]}
-
-@module("#/components/atmosphere/metrics/context")
-external useAtmosphereMetricContext: unit => option<metricContext> = "useAtmosphereMetricContext"
-
-type loadMetrics = {logRefresh: unit => unit}
-
-@module("#/screens/Atmosphere/metrics/useLoadMetrics")
-external useLoadMetrics: {hasData: bool, isError: bool, itemCount: int} => loadMetrics =
-  "useLoadMetrics"

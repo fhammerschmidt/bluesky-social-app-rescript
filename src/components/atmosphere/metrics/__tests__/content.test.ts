@@ -1,5 +1,5 @@
 import {place, site, social} from '#/lexicons'
-import {getContentMetricContextProps} from '../content'
+import {getContentMetricContextProps} from '../AtmosphereContentMetric'
 
 const AUTHOR = 'did:plc:6ayddqghxhciedbaofoxkcbs'
 const OTHER = 'did:plc:ifn645rwvsuolxg7o3w7ouo4'

@@ -8,7 +8,7 @@ import {
   useLogContentImpression,
   useLogContentPress,
   useLogInterstitialSeen,
-} from '../context'
+} from '../AtmosphereMetricsContext'
 
 const mockMetric = jest.fn()
 jest.mock('#/analytics', () => ({

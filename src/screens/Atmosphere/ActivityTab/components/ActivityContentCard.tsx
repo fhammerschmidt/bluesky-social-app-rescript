@@ -1,6 +1,6 @@
 import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
-import {useAtmosphereFeedback} from '#/components/atmosphere/feedFeedback'
-import {useLogContentPress} from '#/components/atmosphere/metrics/context'
+import {useAtmosphereFeedback} from '#/components/atmosphere/AtmosphereFeedback'
+import {useLogContentPress} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {
   Document,

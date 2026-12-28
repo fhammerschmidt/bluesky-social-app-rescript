@@ -14,7 +14,7 @@ import {HEADER_AVATAR_SIZE} from '#/screens/Atmosphere/ActivityTab/const'
 import {type ActivityCardRow} from '#/screens/Atmosphere/ActivityTab/data/rows'
 import {atoms as a, useTheme} from '#/alf'
 import {AppName} from '#/components/atmosphere/AppName'
-import {useLogProfilePress} from '#/components/atmosphere/metrics/context'
+import {useLogProfilePress} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {
   type AtmosphereProvider,
   getAtmosphereProvider,

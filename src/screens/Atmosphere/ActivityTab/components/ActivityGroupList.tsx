@@ -4,11 +4,11 @@ import {ActivityContentCard} from '#/screens/Atmosphere/ActivityTab/components/A
 import {ActivityContentHider} from '#/screens/Atmosphere/ActivityTab/components/ActivityContentHider'
 import {MoreRow} from '#/screens/Atmosphere/ActivityTab/components/MoreRow'
 import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
+import {getActivityCardMetric} from '#/screens/Atmosphere/ActivityTab/data/AtmosphereActivityMetrics'
 import {type ActivityGroupLayout} from '#/screens/Atmosphere/ActivityTab/data/groupLayout'
-import {getActivityCardMetric} from '#/screens/Atmosphere/ActivityTab/data/metrics'
 import {type ActivityCardRow} from '#/screens/Atmosphere/ActivityTab/data/rows'
 import {atoms as a} from '#/alf'
-import {AtmosphereContentItem} from '#/components/atmosphere/metrics/context'
+import {AtmosphereContentItem} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 
 /**
  * The rest of an actor group, below its lead card: compact cards, then a row

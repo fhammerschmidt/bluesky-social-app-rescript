@@ -9,12 +9,12 @@ import {type NavigationProp} from '#/lib/routes/types'
 import {useSession} from '#/state/session'
 import * as ActionButton from '#/components/atmosphere/ActionButton'
 import {AppThemeProvider} from '#/components/atmosphere/AppThemeProvider'
+import {useAtmosphereFeedback} from '#/components/atmosphere/AtmosphereFeedback'
 import {useAtmosphereShareMenu} from '#/components/atmosphere/AtmosphereShareMenu'
-import {useAtmosphereFeedback} from '#/components/atmosphere/feedFeedback'
 import {
   useAtmosphereContentContext,
   useLogProfilePress,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {getAtmosphereProvider} from '#/components/atmosphere/providers'
 import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/SvgIconClipboard'
 import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/SvgIconDotGrid'
