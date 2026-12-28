@@ -7,8 +7,8 @@ import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {renderHook} from '@testing-library/react-native'
 
 import {app} from '#/lexicons'
+import * as state from './profileLinksState'
 import {type ProfileLink} from './profileLinkTypes'
-import * as state from './state'
 
 const mockPut = jest.fn((_schema: unknown, _record: unknown, _opts: unknown) =>
   Promise.resolve<unknown>(undefined),

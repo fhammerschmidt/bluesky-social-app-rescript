@@ -1,8 +1,8 @@
-import {type l} from '@atproto/lex'
+import {type BlobRef, type l} from '@atproto/lex'
 import {type DidString} from '@atproto/syntax'
+import {type UseQueryResult} from '@tanstack/react-query'
 
 import {type StructuredQueryKey} from '#/state/queries/util'
-import {type usePdsClient} from '#/state/session'
 import {type app} from '#/lexicons'
 import {type ProfileLink} from './profileLinkTypes'
 export type StrongRef = {uri: l.AtUriString; cid: l.CidString}
@@ -13,13 +13,7 @@ export function useCanEditProfileLinks(): boolean
 export function ownProfileLinksQueryKey(
   did: string,
 ): StructuredQueryKey<{did: string}>
-export function useWriteProfileLinksCore(
-  deleteRemovedFor: (
-    client: ReturnType<typeof usePdsClient>,
-    did: DidString,
-    removed: ProfileLink[],
-  ) => () => Promise<void>,
-): (
+export function useWriteProfileLinks(): (
   did: DidString,
   links: ProfileLink[],
   existing: ProfileLink[],
@@ -29,3 +23,11 @@ export function useSetOwnProfileLinksCache(): (
   links: ProfileLink[],
   refs: StrongRef[],
 ) => void
+
+export function useOwnProfileLinksQuery(
+  did: DidString,
+  options?: {enabled?: boolean},
+): UseQueryResult<ProfileLink[], Error>
+export function useUploadLinkIcon(): (
+  url: string,
+) => Promise<{icon: BlobRef; previewUrl: string} | undefined>
