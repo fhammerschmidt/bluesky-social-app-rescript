@@ -15,9 +15,6 @@ module BoolUpdate = ReactState.BoolUpdate
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isIpad: bool = "IS_IPAD"
 
-@module("#/alf/util/systemUI")
-external setSystemUITheme: ([#theme | #lightbox], RescriptUi.theme) => unit = "setSystemUITheme"
-
 type orientation = [#portrait | #landscape]
 
 type props = {
@@ -606,8 +603,8 @@ module ImageView = {
     // Set Android system UI style for the lightbox and restore on unmount.
     let t = RescriptUi.useTheme()
     React.useEffect1(() => {
-      setSystemUITheme(#lightbox, t)
-      Some(() => setSystemUITheme(#theme, t))
+      RescriptUi.setSystemUITheme(#lightbox, t)
+      Some(() => RescriptUi.setSystemUITheme(#theme, t))
     }, [t])
 
     <Animated.StyledView style={Style.Array([styles.container, containerStyle])}>

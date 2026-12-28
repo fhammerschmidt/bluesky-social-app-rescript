@@ -43,6 +43,7 @@ module Screen = {
   type props = {
     testID?: string,
     minimalShell?: bool,
+    fullBleed?: bool,
     noInsetTop?: bool,
     style?: NativeStyle.t,
     children: React.element,

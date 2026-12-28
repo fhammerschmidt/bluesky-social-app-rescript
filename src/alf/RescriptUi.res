@@ -676,3 +676,6 @@ type baseGutters = (float, [#base])
 @module("#/alf") external useBaseGutters: baseGutters => Style.t = "useGutters"
 type layoutBreakpoints = {rightNavVisible: bool, centerColumnOffset: bool}
 @module("#/alf") external useLayoutBreakpoints: unit => layoutBreakpoints = "useLayoutBreakpoints"
+
+@module("#/alf/util/systemUI")
+external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUITheme"

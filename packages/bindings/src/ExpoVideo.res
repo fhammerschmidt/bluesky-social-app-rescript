@@ -54,3 +54,9 @@ module View = {
 
   @module("expo-video") external make: React.component<props> = "VideoView"
 }
+
+@module("expo-video") external createPlayer: string => player = "createVideoPlayer"
+@set external setLoop: (player, bool) => unit = "loop"
+@set external setTimeUpdateInterval: (player, float) => unit = "timeUpdateEventInterval"
+@send external replace: (player, string) => unit = "replace"
+@send external release: player => unit = "release"

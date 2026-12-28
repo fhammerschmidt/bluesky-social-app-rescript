@@ -300,6 +300,3 @@ module TapArea = {
     </Button>
   }
 }
-
-let \"VideoItemInner" = Item.make
-let \"PlayPauseTapArea" = TapArea.make

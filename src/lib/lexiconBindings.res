@@ -185,3 +185,6 @@ external notFoundPost: schema<RescriptAtproto.PostView.unavailable> = "notFoundP
 
 @module("#/lexicons") @scope(("app", "bsky", "feed"))
 external feedPostRecord: schema<RescriptAtproto.PostRecord.t<unknown>> = "post"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "video"))
+external typedVideoView: schema<RescriptAtproto.VideoView.t> = "view"
