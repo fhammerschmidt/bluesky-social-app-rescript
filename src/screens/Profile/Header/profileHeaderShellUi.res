@@ -4,7 +4,7 @@ module Style = NativeStyle
 
 @module("#/lib/constants") external backHitslop: NativeEvents.hitSlop = "BACK_HITSLOP"
 type haptics = {tap: unit => unit}
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
 // State and action objects are owned by the active app navigator.
 @module("#/lib/routes/navigation")

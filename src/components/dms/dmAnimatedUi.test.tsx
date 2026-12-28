@@ -95,7 +95,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({tap: mockTap})}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => ({tap: mockTap})}))
 jest.mock('#/components/Typography', () => ({Text: MockText}))
 jest.mock('#/components/icons/SvgIconChevron', () => ({
   ChevronBottom_Stroke2_Corner0_Rounded: MockView,

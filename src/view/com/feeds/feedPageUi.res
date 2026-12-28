@@ -14,8 +14,6 @@ external savedFeedConfig: rawProps => Nullable.t<RescriptAtproto.SavedFeed.t> = 
 
 @get external feedInfo: rawProps => FeedSourceInfo.t = "feedInfo"
 
-@module("#/state/home-badge") external useSetHomeBadge: unit => bool => unit = "useSetHomeBadge"
-
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
 type refreshReason = [#"soft-reset" | #"load-latest"]

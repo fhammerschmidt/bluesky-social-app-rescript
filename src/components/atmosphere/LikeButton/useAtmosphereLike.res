@@ -143,7 +143,7 @@ let useAtmosphereLikeCount = (view, kind) => {
 }
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external tap: haptics => unknown = "tap"
 type logInfo = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logInfo) => unit = "error"

@@ -12,7 +12,7 @@ type props = {
 }
 
 type haptics = {threshold: unit => unit}
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 type spaces = {md: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"

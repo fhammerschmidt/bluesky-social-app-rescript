@@ -94,7 +94,7 @@ jest.mock('#/state/session', () => ({
   useRequireAuth: () => mockRequireAuth,
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (p: unknown) => mockShadow(p),
 }))

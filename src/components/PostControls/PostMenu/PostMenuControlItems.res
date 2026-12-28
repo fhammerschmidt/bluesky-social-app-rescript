@@ -3,7 +3,7 @@ module PostView = RescriptAtproto.PostView
 type props = {post: PostView.t, logContext: BookmarkButton.logContext}
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
 type quoteParams = {quote: PostView.t, logContext: [#QuotePost]}

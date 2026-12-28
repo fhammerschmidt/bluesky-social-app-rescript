@@ -20,7 +20,7 @@ jest.mock('#/state/session', () => ({
   usePdsClient: () => ({create: mockCreate, delete: jest.fn()}),
   useRequireAuth: () => (fn: () => Promise<void>) => fn(),
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({tap: mockTap})}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => ({tap: mockTap})}))
 jest.mock('#/components/atmosphere/AtmosphereFeedback', () => ({
   useAtmosphereFeedback: () => undefined,
 }))

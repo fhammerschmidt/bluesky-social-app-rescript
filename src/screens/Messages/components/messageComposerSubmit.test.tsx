@@ -114,7 +114,7 @@ jest.mock('#/state/messages/MessageDrafts', () => ({
 jest.mock('#/components/dms/MessageReplies', () => ({
   useMessageReplies: () => ({replyTo: mockReply, clearReply: mockClearReply}),
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/lib/custom-animations/PressableScale', () => ({
   PressableScale: MockPressable,
 }))

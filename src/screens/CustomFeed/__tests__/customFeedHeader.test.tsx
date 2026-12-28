@@ -136,7 +136,7 @@ jest.mock('#/env', () => ({
   },
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockHasSession}),
 }))

@@ -131,7 +131,7 @@ const mockConfig = {
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_target, key) => ({[String(key)]: true})}),
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/lib/routes/links', () => ({
   makeListLink: (handle: string, rkey: string) =>
     '/profile/' + handle + '/lists/' + rkey,

@@ -42,7 +42,7 @@ jest.mock('#/alf', () => ({
   },
   useTheme: () => mockTheme,
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/components/Button', () => ({
   Button: (props: Record<string, unknown>) => {
     mockCaptured.push(props)

@@ -22,7 +22,7 @@ jest.mock('#/env', () => ({
   },
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: jest.fn()})}))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({tap: jest.fn(), longPress: jest.fn()}),
 }))
 jest.mock('#/lib/sharing', () => ({shareUrl: jest.fn()}))

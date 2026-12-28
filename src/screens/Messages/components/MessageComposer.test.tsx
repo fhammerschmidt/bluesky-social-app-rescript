@@ -31,7 +31,9 @@ jest.mock('#/state/messages/MessageDrafts', () => ({
 jest.mock('#/components/dms/MessageReplies', () => ({
   useMessageReplies: () => ({replyTo: undefined, clearReply: () => {}}),
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({confirm: () => {}})}))
+jest.mock('#/lib/haptics/Haptics', () => ({
+  useHaptics: () => ({confirm: () => {}}),
+}))
 jest.mock('#/lib/custom-animations/PressableScale', () => ({
   PressableScale:
     jest.requireActual<typeof import('react-native')>('react-native').Pressable,

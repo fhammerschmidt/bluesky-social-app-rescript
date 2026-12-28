@@ -61,7 +61,7 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({
     tap: () => {
       mockOrder.push('tap')

@@ -88,7 +88,7 @@ external useHomeHeaderTransform: unit => NativeStyle.t = "useHomeHeaderTransform
 external buttonVisualAlignmentOffset: float = "BUTTON_VISUAL_ALIGNMENT_OFFSET"
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external tap: haptics => unknown = "tap"
 
 module PressableScale = {

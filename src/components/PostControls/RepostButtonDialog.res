@@ -22,7 +22,7 @@ external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"
 @get external dialogQuote: dialogProps => unit => unknown = "onQuote"
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
 module ScrollableInner = {

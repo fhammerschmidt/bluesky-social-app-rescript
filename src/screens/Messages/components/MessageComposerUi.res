@@ -11,7 +11,7 @@ module Animated = Reanimated
 @module("unicode-segmenter/grapheme") external countGraphemes: string => int = "countGraphemes"
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
 @module("react") external useTextState: (unit => string) => (string, string => unit) = "useState"

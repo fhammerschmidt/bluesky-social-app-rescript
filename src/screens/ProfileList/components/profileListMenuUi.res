@@ -20,7 +20,7 @@ external savedFeeds: ProfileListScreenUi.preferences => option<array<RescriptAtp
   "savedFeeds"
 
 type haptics = {confirm: unit => unit}
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
 type moderationMetric = {listType: [#mute | #block]}
 

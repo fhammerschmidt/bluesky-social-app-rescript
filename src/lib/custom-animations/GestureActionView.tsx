@@ -15,7 +15,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import {scheduleOnRN} from 'react-native-worklets'
 
-import {useHaptics} from '#/lib/haptics'
+import {useHaptics} from '#/lib/haptics/Haptics'
 import {atoms as a} from '#/alf'
 import {type GestureActions} from './GestureActionView.shared'
 

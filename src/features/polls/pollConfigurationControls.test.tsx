@@ -71,7 +71,7 @@ jest.mock('#/alf', () => ({
   useBreakpoints: () => ({gtPhone: mockGtPhone}),
   web: (style: unknown) => style,
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 function MockNativePressable(props: PressableProps) {
   mockPress(props)
   const NativePressable =

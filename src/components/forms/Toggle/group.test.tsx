@@ -13,7 +13,9 @@ import {
 } from '../Toggle'
 
 const mockToggle = jest.fn()
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({toggle: mockToggle})}))
+jest.mock('#/lib/haptics/Haptics', () => ({
+  useHaptics: () => ({toggle: mockToggle}),
+}))
 jest.mock('#/alf', () => ({
   atoms: {},
   native: (value: unknown) => value,

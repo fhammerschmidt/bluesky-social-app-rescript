@@ -4,7 +4,7 @@ import * as env from '#/env'
 import {RepostButton} from './RepostButton'
 
 jest.mock('#/env', () => ({__esModule: true, IS_IPAD: false}))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({longPress: jest.fn()}),
 }))
 jest.mock('#/components/PostControls/RepostButtonMenu', () => {

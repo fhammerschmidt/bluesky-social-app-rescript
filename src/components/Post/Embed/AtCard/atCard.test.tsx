@@ -64,7 +64,7 @@ jest.mock('#/state/queries/profile', () => {
 const {QueryProvider} = jest.requireMock<{
   QueryProvider: ComponentType<{value: Queries; children: ReactNode}>
 }>('#/state/queries/profile')
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({
     tap: () => {
       mockOrder.push('tap')

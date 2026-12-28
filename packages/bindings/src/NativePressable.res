@@ -533,3 +533,19 @@ module LegacyLink = {
     {children: React.element},
   ) => renderProps = "assign"
 }
+
+module Scale = {
+  type defaults = {
+    accessibilityRole: [#button],
+    onPressIn: E.gestureResponderEvent => unit,
+    onPressOut: E.gestureResponderEvent => unit,
+    style: NativeStyle.t,
+  }
+
+  type renderProps = {...defaults, children: React.element}
+  @module("react-native") external make: React.component<renderProps> = "Pressable"
+
+  @val @scope("Object")
+  external renderProps: (defaults, dict<unknown>, {children: React.element}) => renderProps =
+    "assign"
+}

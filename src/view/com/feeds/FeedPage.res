@@ -19,7 +19,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let feedFeedback = CustomFeedUi.useFeedFeedback(feedInfo, hasSession, #feed)
   let scrollElRef: ProfileSectionUi.listRef = React.useRef(Nullable.null)
   let (hasNew, setHasNew) = ReactState.useBoolState(false)
-  let setHomeBadge = FeedPageUi.useSetHomeBadge()
+  let setHomeBadge = HomeBadge.useSetHomeBadge()
   let isVideoFeed = React.useMemo1(() => {
     let isBskyVideoFeed = CustomFeedUi.videoFeedUris->Array.includes(FeedSourceInfo.uri(feedInfo))
     let feedIsVideoMode =

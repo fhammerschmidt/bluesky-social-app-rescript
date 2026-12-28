@@ -42,7 +42,7 @@ jest.mock(
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({tap: mockTap}),
 }))
 jest.mock('#/alf', () => ({

@@ -37,7 +37,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   tokens: {space: {md: 12}},
 }))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({threshold: mockThreshold}),
 }))
 jest.mock('#/components/icons/nano', () => ({

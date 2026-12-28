@@ -162,7 +162,7 @@ type itemProps = {
 }
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external selection: haptics => unit = "selection"
 
 @module("#/lib/hooks/useNonReactiveCallback")

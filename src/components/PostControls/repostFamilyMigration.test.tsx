@@ -51,7 +51,7 @@ jest.mock('#/alf', () => ({
   },
   useTheme: () => mockTheme,
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/state/session', () => ({
   useRequireAuth: () => mockAuth,
   useSession: () => ({hasSession: true}),

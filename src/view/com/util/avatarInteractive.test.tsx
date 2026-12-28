@@ -244,7 +244,7 @@ jest.mock('#/components/MediaInsetBorder', () => ({
 jest.mock('#/lib/media/mediaUtil', () => ({
   convertCdnPreset: (uri: string) => uri,
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({tap: mockTap})}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => ({tap: mockTap})}))
 jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (p: unknown) => mockLinkTo(p),
 }))

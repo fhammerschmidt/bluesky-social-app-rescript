@@ -3,7 +3,7 @@ import {type ModerationOpts} from '@bsky/sdk/moderation'
 import {type RichText} from '@bsky/sdk/richtext'
 import {type useLingui} from '@lingui/react'
 
-import {type useHaptics} from '#/lib/haptics'
+import {type useHaptics} from '#/lib/haptics/Haptics'
 import {type Shadow} from '#/state/cache/types'
 import {
   type useLikeMutation,

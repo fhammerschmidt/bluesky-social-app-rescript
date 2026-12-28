@@ -13,3 +13,5 @@
 @module("#/env") external isTestFlight: bool = "IS_TESTFLIGHT"
 
 @module("#/env") external isIpad: bool = "IS_IPAD"
+@module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
+@module("#/env") external androidApiLevel: float = "ANDROID_API_LEVEL"
