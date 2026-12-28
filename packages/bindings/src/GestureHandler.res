@@ -148,3 +148,10 @@ type nativeGestureFailure = {requireToFail: option<panGesture>}
 
 @module("react-native-gesture-handler")
 external useNativeGestureWithFailure: nativeGestureFailure => nativeGesture = "useNativeGesture"
+
+module RootView = {
+  type props = {style?: NativeStyle.t, children: React.element}
+
+  @module("react-native-gesture-handler")
+  external make: React.component<props> = "GestureHandlerRootView"
+}

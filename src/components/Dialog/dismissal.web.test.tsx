@@ -6,10 +6,15 @@ import {type DialogControlProps} from '#/components/Dialog/types'
 
 let mockOnDismiss: (() => void) | undefined
 
+// This native Jest project explicitly exercises the web entry point.
+jest.mock('#/components/Dialog/DialogPresentation', () =>
+  jest.requireActual('#/components/Dialog/DialogPresentation.web'),
+)
+
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),
 }))
-jest.mock('#/state/dialogs', () => ({
+jest.mock('#/state/dialogs/DialogStateContext', () => ({
   useDialogStateControlContext: () => ({setDialogIsOpen: jest.fn()}),
 }))
 jest.mock('#/state/a11y', () => ({
