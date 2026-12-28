@@ -79,7 +79,7 @@ module ToggleGroup = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Group"
 }
 
-type listMethods
+type listMethods = ViewsTypes.listMethods
 type scrollToOffset = {offset: float, animated: bool}
 @send external scrollToOffset: (listMethods, scrollToOffset) => unit = "scrollToOffset"
 type scrollIndex = {index: int, viewPosition: float, animated: bool}

@@ -1,4 +1,4 @@
-type scrollRef = React.ref<Nullable.t<Reanimated.scrollView>>
+type scrollRef = React.ref<Nullable.t<ViewsTypes.listMethods>>
 type childParams = {headerHeight: float, isFocused: bool, scrollElRef: scrollRef}
 type childRenderer = childParams => React.element
 @unboxed type children = Single(childRenderer) | Multiple(array<Null.t<childRenderer>>)
@@ -32,7 +32,7 @@ let noop = _ => ()
 module PagerItem = {
   @react.component
   let make = (~isFocused, ~renderTab: childRenderer) => {
-    let scrollElRef = Reanimated.useAnimatedRef()
+    let scrollElRef = Reanimated.useAnimatedNodeRef()
     renderTab({headerHeight: 0., isFocused, scrollElRef})
   }
 }

@@ -1,4 +1,4 @@
-type scrollRef = React.ref<Nullable.t<Reanimated.scrollView>>
+type scrollRef = React.ref<Nullable.t<ViewsTypes.listMethods>>
 type childParams = {headerHeight: float, isFocused: bool, scrollElRef: scrollRef}
 type childRenderer = childParams => React.element
 @unboxed type children = Single(childRenderer) | Multiple(array<Null.t<childRenderer>>)
@@ -29,7 +29,7 @@ let visibleChildren = children =>
 
 let roundedHeight = height => Math.round(height * 2.) / 2.
 let noop = @directive("'worklet'") (_, _) => ()
-let scrollTo = Reanimated.scrollToValue
+let scrollTo: Reanimated.scrollToNodeFn<ViewsTypes.listMethods> = Reanimated.scrollToNodeValue
 
 module PagerItem = {
   @react.component
@@ -42,7 +42,7 @@ module PagerItem = {
     ~onScrollWorklet,
     ~renderTab: childRenderer,
   ) => {
-    let scrollElRef = Reanimated.useAnimatedRef()
+    let scrollElRef = Reanimated.useAnimatedNodeRef()
     React.useEffect3(() => {
       registerRef(Nullable.make(scrollElRef), index)
       Some(() => registerRef(Nullable.null, index))
