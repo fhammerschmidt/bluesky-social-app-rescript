@@ -1,31 +1,17 @@
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {
-  LayoutAnimation,
-  type ListRenderItem,
-  Pressable,
-  ScrollView,
-  View,
-} from 'react-native'
+import {type ListRenderItem, View} from 'react-native'
 import {
   GestureDetector,
   type NativeGesture,
   useNativeGesture,
 } from 'react-native-gesture-handler'
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-} from 'react-native-reanimated'
 import {
   useSafeAreaFrame,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context'
-import {Image, type ImageStyle} from 'expo-image'
-import {LinearGradient} from 'expo-linear-gradient'
 import {createVideoPlayer, type VideoPlayer} from 'expo-video'
-import {AtUri} from '@atproto/syntax'
 import {type ModerationDecision} from '@bsky/sdk/moderation'
-import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
-import {Trans, useLingui} from '@lingui/react/macro'
+import {Trans} from '@lingui/react/macro'
 import {
   type ListViewToken as ViewToken,
   type ViewabilityConfig,
@@ -34,58 +20,30 @@ import {
   type RouteProp,
   useFocusEffect,
   useIsFocused,
-  useNavigation,
   useRoute,
 } from '@react-navigation/native'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
-import {HITSLOP_20} from '#/lib/constants'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
 import {getVideoMediaKey} from '#/lib/media/video/videoFeedFeedback'
-import {getHomeNavigationAction} from '#/lib/routes/navigation'
-import {
-  type CommonNavigatorParams,
-  type NavigationProp,
-} from '#/lib/routes/types'
-import {sanitizeDisplayName} from '#/lib/strings/displayNames'
+import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
-import {sanitizeHandle} from '#/lib/strings/handles'
-import {useA11y} from '#/state/a11y'
-import {
-  POST_TOMBSTONE,
-  type Shadow,
-  usePostShadow,
-} from '#/state/cache/postShadow'
-import {useProfileShadow} from '#/state/cache/profileShadow'
+import {POST_TOMBSTONE, usePostShadow} from '#/state/cache/postShadow'
 import {useFeedInfo} from '#/state/queries/feedQueries'
 import {
   type FeedPostSliceItem,
   usePostFeedQuery,
 } from '#/state/queries/LegacyPostFeedQuery'
-import {useProfileFollowMutationQueue} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
 import {useSetLightStatusBar} from '#/state/shell/lightStatusBar'
 import {List} from '#/view/com/util/List'
-import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {ThreadComposePrompt} from '#/screens/PostThread/components/ThreadComposePrompt'
 import {Header} from '#/screens/VideoFeed/components/VideoFeedHeader'
 import {atoms as a, ios, platform, ThemeProvider, useTheme} from '#/alf'
 import {setSystemUITheme} from '#/alf/util/systemUI'
-import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {Divider} from '#/components/Divider'
-import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon} from '#/components/icons/SvgIconArrow'
-import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/SvgIconCheck'
-import {EyeSlash_Stroke2_Corner0_Rounded as Eye} from '#/components/icons/SvgIconEyeSlash'
-import {Leaf_Stroke2_Corner0_Rounded as LeafIcon} from '#/components/icons/SvgIconLeaf'
 import {KeepAwake} from '#/components/KeepAwake'
 import * as Layout from '#/components/Layout'
-import {Link} from '#/components/Link'
 import {ListFooter} from '#/components/Lists'
-import * as Hider from '#/components/moderation/Hider'
 import * as ReportDialogMetadataContext from '#/components/moderation/ReportDialog/ReportDialogMetadataContext'
-import {PostControls} from '#/components/PostControls/PostControls'
-import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {
@@ -98,15 +56,11 @@ import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/follow
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {
-  isTallAspectRatio,
-  markUserStartedPlayback,
-  PlayPauseTapArea,
-  VideoItemInner,
-} from './components/VideoFeedPlayback'
-import {
-  Scrubber,
-  VIDEO_PLAYER_BOTTOM_INSET,
-} from './components/VideoFeedScrubber'
+  EndMessage,
+  Overlay,
+  VideoItemPlaceholder,
+} from './components/VideoFeedOverlay'
+import {VideoItemInner} from './components/VideoFeedPlayback'
 
 function createThreeVideoPlayers(
   sources?: [string, string, string],
@@ -634,476 +588,3 @@ let VideoItem = ({
   )
 }
 VideoItem = memo(VideoItem)
-
-function ModerationOverlay({
-  embed,
-  onPressShow,
-}: {
-  embed: app.bsky.embed.video.View
-  onPressShow: () => void
-}) {
-  const {t: l} = useLingui()
-  const hider = Hider.useHider()
-  const {bottom} = useSafeAreaInsets()
-
-  const onShow = useCallback(() => {
-    hider.setIsContentVisible(true)
-    onPressShow()
-  }, [hider, onPressShow])
-
-  return (
-    <View style={[a.absolute, a.inset_0, a.z_20]}>
-      <VideoItemPlaceholder blur embed={embed} />
-      <View
-        style={[
-          a.absolute,
-          a.inset_0,
-          a.z_20,
-          a.justify_center,
-          a.align_center,
-          {backgroundColor: 'rgba(0, 0, 0, 0.8)'},
-        ]}>
-        <View style={[a.align_center, a.gap_sm]}>
-          <Eye width={36} fill="white" />
-          <Text style={[a.text_center, a.leading_snug, a.pb_xs]}>
-            <Trans>Hidden by your moderation settings.</Trans>
-          </Text>
-          <Button
-            label={l`Show anyway`}
-            size="small"
-            variant="solid"
-            color="secondary_inverted"
-            onPress={onShow}>
-            <ButtonText>
-              <Trans>Show anyway</Trans>
-            </ButtonText>
-          </Button>
-        </View>
-        <View
-          style={[
-            a.absolute,
-            a.inset_0,
-            a.px_xl,
-            a.pt_4xl,
-            {
-              top: 'auto',
-              paddingBottom: bottom,
-            },
-          ]}>
-          <LinearGradient
-            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.4)']}
-            style={[a.absolute, a.inset_0]}
-          />
-          <Divider style={{borderColor: 'white'}} />
-          <View>
-            <Button
-              label={l`View details`}
-              onPress={() => {
-                hider.showInfoDialog()
-              }}
-              style={[
-                a.w_full,
-                {
-                  height: 60,
-                },
-              ]}>
-              {({pressed}) => (
-                <Text
-                  style={[
-                    a.text_sm,
-                    a.font_semi_bold,
-                    a.text_center,
-                    {opacity: pressed ? 0.5 : 1},
-                  ]}>
-                  <Trans>View details</Trans>
-                </Text>
-              )}
-            </Button>
-          </View>
-        </View>
-      </View>
-    </View>
-  )
-}
-
-function Overlay({
-  player,
-  post,
-  embed,
-  active,
-  scrollGesture,
-  moderation,
-}: {
-  player?: VideoPlayer
-  post: Shadow<app.bsky.feed.defs.PostView>
-  embed: app.bsky.embed.video.View
-  active: boolean
-  scrollGesture: NativeGesture
-  moderation: ModerationDecision
-}) {
-  const {t: l} = useLingui()
-  const t = useTheme()
-  const {openComposer} = useOpenComposer()
-  const {currentAccount} = useSession()
-  const navigation = useNavigation<NavigationProp>()
-  const seekingAnimationSV = useSharedValue(0)
-
-  const profile = useProfileShadow(post.author)
-  const [queueFollow, queueUnfollow] = useProfileFollowMutationQueue(
-    profile,
-    'ImmersiveVideo',
-  )
-
-  const rkey = new AtUri(post.uri).rkey
-  const record = bsky.isType(app.bsky.feed.post, post.record)
-    ? post.record
-    : undefined
-  const richText = new RichTextAPI({
-    text: record?.text || '',
-    facets: record?.facets,
-  })
-  const handle = sanitizeHandle(post.author.handle, '@')
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: 1 - seekingAnimationSV.get(),
-  }))
-
-  const onPressShow = useCallback(() => {
-    if (player) markUserStartedPlayback(player)
-    player?.play()
-  }, [player])
-
-  const mergedModui = useMemo(() => {
-    const modui = moderation.ui('contentView')
-    const mediaModui = moderation.ui('contentMedia')
-    modui.alerts = [...modui.alerts, ...mediaModui.alerts]
-    modui.blurs = [...modui.blurs, ...mediaModui.blurs]
-    modui.filters = [...modui.filters, ...mediaModui.filters]
-    modui.informs = [...modui.informs, ...mediaModui.informs]
-    return modui
-  }, [moderation])
-
-  const onPressReply = useCallback(() => {
-    openComposer({
-      replyTo: {
-        uri: post.uri,
-        cid: post.cid,
-        text: record?.text || '',
-        author: post.author,
-        embed: post.embed,
-        langs: record?.langs,
-      },
-      logContext: 'PostReply',
-    })
-  }, [openComposer, post, record])
-
-  return (
-    <Hider.Outer modui={mergedModui}>
-      <Hider.Mask>
-        <ModerationOverlay embed={embed} onPressShow={onPressShow} />
-      </Hider.Mask>
-      <Hider.Content>
-        <View style={[a.absolute, a.inset_0, a.z_20]}>
-          <View style={[a.flex_1]}>
-            {player && <PlayPauseTapArea player={player} post={post} />}
-          </View>
-
-          <LinearGradient
-            colors={[
-              'rgba(0,0,0,0)',
-              'rgba(0,0,0,0.7)',
-              'rgba(0,0,0,0.95)',
-              'rgba(0,0,0,0.95)',
-            ]}
-            style={[a.w_full, a.pt_md]}>
-            <Animated.View style={[a.px_md, animatedStyle]}>
-              <View style={[a.w_full, a.flex_row, a.align_center, a.gap_md]}>
-                <Link
-                  label={l`View ${sanitizeDisplayName(
-                    post.author.displayName || post.author.handle,
-                  )}'s profile`}
-                  to={{
-                    screen: 'Profile',
-                    params: {name: post.author.did},
-                  }}
-                  style={[a.flex_1, a.flex_row, a.gap_md, a.align_center]}>
-                  <UserAvatar
-                    type="user"
-                    avatar={post.author.avatar}
-                    size={32}
-                  />
-                  <View style={[a.flex_1]}>
-                    <Text
-                      style={[a.text_md, a.font_bold]}
-                      emoji
-                      numberOfLines={1}>
-                      {sanitizeDisplayName(
-                        post.author.displayName || post.author.handle,
-                      )}
-                    </Text>
-                    <Text
-                      style={[a.text_sm, t.atoms.text_contrast_high]}
-                      numberOfLines={1}>
-                      {handle}
-                    </Text>
-                  </View>
-                </Link>
-                {/* show button based on non-reactive version, so it doesn't hide on press */}
-                {post.author.did !== currentAccount?.did &&
-                  !post.author.viewer?.following && (
-                    <Button
-                      label={
-                        profile.viewer?.following
-                          ? l`Following ${handle}`
-                          : l`Follow ${handle}`
-                      }
-                      accessibilityHint={
-                        profile.viewer?.following ? l`Unfollows the user` : ''
-                      }
-                      size="small"
-                      variant="solid"
-                      color="secondary_inverted"
-                      style={[a.mb_xs]}
-                      onPress={() =>
-                        profile.viewer?.following
-                          ? void queueUnfollow()
-                          : void queueFollow()
-                      }>
-                      {!!profile.viewer?.following && (
-                        <ButtonIcon icon={CheckIcon} />
-                      )}
-                      <ButtonText>
-                        {profile.viewer?.following ? (
-                          <Trans>Following</Trans>
-                        ) : (
-                          <Trans>Follow</Trans>
-                        )}
-                      </ButtonText>
-                    </Button>
-                  )}
-              </View>
-              {record?.text?.trim() && (
-                <ExpandableRichTextView
-                  value={richText}
-                  authorHandle={post.author.handle}
-                />
-              )}
-              {record && (
-                <View style={[{left: -5}]}>
-                  <PostControls
-                    richText={richText}
-                    post={post}
-                    record={record}
-                    logContext="FeedItem"
-                    forceGoogleTranslate={true}
-                    onPressReply={() =>
-                      navigation.navigate('PostThread', {
-                        name: post.author.did,
-                        rkey,
-                      })
-                    }
-                    big
-                  />
-                </View>
-              )}
-            </Animated.View>
-            <Scrubber
-              active={active}
-              player={player}
-              seekingAnimationSV={seekingAnimationSV}
-              scrollGesture={scrollGesture}>
-              <ThreadComposePrompt
-                onPressCompose={onPressReply}
-                style={[a.pt_md, a.pb_sm]}
-              />
-            </Scrubber>
-          </LinearGradient>
-        </View>
-        {/*
-        {IS_ANDROID && status === 'loading' && (
-          <View
-            style={[
-              a.absolute,
-              a.inset_0,
-              a.align_center,
-              a.justify_center,
-              a.z_10,
-            ]}
-            pointerEvents="none">
-            <Loader size="2xl" />
-          </View>
-        )}
-          */}
-      </Hider.Content>
-    </Hider.Outer>
-  )
-}
-
-function ExpandableRichTextView({
-  value,
-  authorHandle,
-}: {
-  value: RichTextAPI
-  authorHandle?: string
-}) {
-  const {height: screenHeight} = useSafeAreaFrame()
-  const [expanded, setExpanded] = useState(false)
-  const [hasBeenExpanded, setHasBeenExpanded] = useState(false)
-  const [constrained, setConstrained] = useState(false)
-  const [contentHeight, setContentHeight] = useState(0)
-  const {t: l} = useLingui()
-  const {screenReaderEnabled} = useA11y()
-
-  if (expanded && !hasBeenExpanded) {
-    setHasBeenExpanded(true)
-  }
-
-  return (
-    <ScrollView
-      scrollEnabled={expanded}
-      onContentSizeChange={(_w, h) => {
-        if (hasBeenExpanded) {
-          LayoutAnimation.configureNext({
-            duration: 500,
-            update: {type: 'spring', springDamping: 0.6},
-          })
-        }
-        setContentHeight(h)
-      }}
-      style={{height: Math.min(contentHeight, screenHeight * 0.5)}}
-      contentContainerStyle={[
-        a.py_sm,
-        a.gap_xs,
-        expanded ? [a.align_start] : a.flex_row,
-      ]}>
-      <RichText
-        value={value}
-        style={[a.text_sm, a.flex_1, a.leading_relaxed]}
-        authorHandle={authorHandle}
-        enableTags
-        numberOfLines={
-          expanded || screenReaderEnabled ? undefined : constrained ? 2 : 2
-        }
-        onTextLayout={evt => {
-          if (!constrained && evt.nativeEvent.lines.length > 1) {
-            setConstrained(true)
-          }
-        }}
-      />
-      {constrained && !screenReaderEnabled && (
-        <Pressable
-          accessibilityHint={l`Expands or collapses post text`}
-          accessibilityLabel={expanded ? l`Read less` : l`Read more`}
-          hitSlop={HITSLOP_20}
-          onPress={() => setExpanded(prev => !prev)}
-          style={[a.absolute, a.inset_0]}
-        />
-      )}
-    </ScrollView>
-  )
-}
-
-function VideoItemPlaceholder({
-  embed,
-  style,
-  blur,
-}: {
-  embed: app.bsky.embed.video.View
-  style?: ImageStyle
-  blur?: boolean
-}) {
-  const {bottom} = useSafeAreaInsets()
-  const src = embed.thumbnail
-  let contentFit = isTallAspectRatio(embed.aspectRatio)
-    ? ('cover' as const)
-    : ('contain' as const)
-  if (blur) {
-    contentFit = 'cover' as const
-  }
-  return src ? (
-    <Image
-      accessibilityIgnoresInvertColors
-      source={{uri: src}}
-      style={[
-        a.absolute,
-        blur
-          ? a.inset_0
-          : {
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: bottom + VIDEO_PLAYER_BOTTOM_INSET,
-            },
-        style,
-      ]}
-      contentFit={contentFit}
-      blurRadius={blur ? 100 : 0}
-    />
-  ) : null
-}
-
-function EndMessage() {
-  const navigation = useNavigation<NavigationProp>()
-  const {t: l} = useLingui()
-  const t = useTheme()
-  return (
-    <View
-      style={[
-        a.w_full,
-        a.gap_3xl,
-        a.px_lg,
-        a.mx_auto,
-        a.align_center,
-        {maxWidth: 350},
-      ]}>
-      <View
-        style={[
-          {height: 100, width: 100},
-          a.rounded_full,
-          t.atoms.bg_contrast_700,
-          a.align_center,
-          a.justify_center,
-        ]}>
-        <LeafIcon width={64} fill="black" />
-      </View>
-      <View style={[a.w_full, a.gap_md]}>
-        <Text style={[a.text_3xl, a.text_center, a.font_bold]}>
-          <Trans>That's everything!</Trans>
-        </Text>
-        <Text
-          style={[
-            a.text_lg,
-            a.text_center,
-            t.atoms.text_contrast_high,
-            a.leading_snug,
-          ]}>
-          <Trans>
-            You've run out of videos to watch. Maybe it's a good time to take a
-            break?
-          </Trans>
-        </Text>
-      </View>
-      <Button
-        testID="videoFeedGoBackButton"
-        onPress={() => {
-          if (navigation.canGoBack()) {
-            navigation.goBack()
-          } else {
-            navigation.dispatch(
-              getHomeNavigationAction(navigation.getState(), 'navigate'),
-            )
-          }
-        }}
-        variant="solid"
-        color="secondary_inverted"
-        size="small"
-        label={l`Go back`}
-        accessibilityHint={l`Returns to previous page`}>
-        <ButtonIcon icon={ArrowLeftIcon} />
-        <ButtonText>
-          <Trans>Go back</Trans>
-        </ButtonText>
-      </Button>
-    </View>
-  )
-}

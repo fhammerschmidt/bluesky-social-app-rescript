@@ -49,27 +49,8 @@ let blackColor = theme =>
     },
   )
 
-let useMergedModeration = moderation => React.useMemo1(() => {
-    let list = ProfileModeration.ui(moderation, "contentList")
-    let media = ProfileModeration.ui(moderation, "contentMedia")
-    ProfileModeration.setAlerts(
-      list,
-      Array.concat(ProfileModeration.alerts(list), ProfileModeration.alerts(media)),
-    )
-    ProfileModeration.setBlurs(
-      list,
-      Array.concat(ProfileModeration.blurs(list), ProfileModeration.blurs(media)),
-    )
-    ProfileModeration.setFilters(
-      list,
-      Array.concat(ProfileModeration.filters(list), ProfileModeration.filters(media)),
-    )
-    ProfileModeration.setInforms(
-      list,
-      Array.concat(ProfileModeration.informs(list), ProfileModeration.informs(media)),
-    )
-    list
-  }, [moderation])
+let useMergedModeration = moderation =>
+  React.useMemo1(() => VideoModeration.mergeUi(moderation, "contentList"), [moderation])
 
 let size = value => Style.Object(
   dict{"width": JsValue.toUnknown(value), "height": JsValue.toUnknown(value)},

@@ -8,8 +8,6 @@ module Style = NativeStyle
 @module("#/lib/routes/links")
 external makeLikedByLink: (string, string, [#"liked-by"]) => string = "makeCustomFeedLink"
 
-@module("#/alf") @scope("atoms") external leadingRelaxed: Style.t = "leading_relaxed"
-
 module UserAvatar = {
   type props = {@as("type") kind: [#algo], size: float, avatar: Nullable.t<string>}
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"

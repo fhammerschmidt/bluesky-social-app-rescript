@@ -113,7 +113,7 @@ let \"DialogInner" = React.component((
         <RescriptUi.Text
           style={Style.Array([
             RescriptUi.textSm,
-            CustomFeedDialogUi.leadingRelaxed,
+            RescriptUi.leadingRelaxed,
             Style.Object(t.atoms.text_contrast_medium),
           ])}
           numberOfLines=1.
