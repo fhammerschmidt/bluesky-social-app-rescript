@@ -119,8 +119,8 @@ jest.mock('#/components/moderation/ReportDialog', () => ({
   >('#/components/moderation/ReportDialog/utils/parseReportSubject')
     .getAssociatedReportSubjects,
   useGetCopyForSubject: jest.requireActual<
-    typeof import('#/components/moderation/ReportDialog/copy')
-  >('#/components/moderation/ReportDialog/copy').useGetCopyForSubject,
+    typeof import('#/components/moderation/ReportDialog/ReportCopy')
+  >('#/components/moderation/ReportDialog/ReportCopy').useGetCopyForSubject,
   useGlobalReportDialogControl: () => ({open: mockOpenReport}),
 }))
 jest.mock('#/components/Button', () => {
