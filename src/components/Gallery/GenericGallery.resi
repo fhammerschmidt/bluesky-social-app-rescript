@@ -31,3 +31,11 @@ let \"ITEM_GAP": float
 let useGalleryBleed: unit => Bleed.context
 let useGalleryContext: unit => GalleryContext.context
 let useItemCursorStyle: unit => NativeStyle.t
+
+module RootView: {
+  let make: React.component<rootProps>
+}
+
+module ItemView: {
+  let make: React.component<itemProps>
+}

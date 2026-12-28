@@ -14,7 +14,14 @@ module Thumbnail = {
 }
 
 module StringSource = {
-  type props = {source: string, style: NativeStyle.t, accessibilityIgnoresInvertColors: bool}
+  type props = {
+    source: string,
+    style: NativeStyle.t,
+    accessibilityIgnoresInvertColors?: bool,
+    accessible?: bool,
+    contentFit?: [#cover | #contain],
+  }
+
   @module("expo-image") external make: React.component<props> = "Image"
 }
 

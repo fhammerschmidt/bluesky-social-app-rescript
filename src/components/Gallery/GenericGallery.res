@@ -562,3 +562,11 @@ let \"Item" = React.component((props: itemProps) => {
     )
   }
 })
+
+module RootView = {
+  let make = \"Root"
+}
+
+module ItemView = {
+  let make = \"Item"
+}

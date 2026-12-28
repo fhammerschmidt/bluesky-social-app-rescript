@@ -52,8 +52,8 @@ module FeaturedSection = {
             )}
           />
           {switch phase {
-          | Loading => <AtmosphereAppsUi.FeaturedAppsSkeleton />
-          | Ready(apps) => <AtmosphereAppsUi.FeaturedApps apps />
+          | Loading => <FeaturedAppsInterstitial.LoadingCarousel />
+          | Ready(apps) => <FeaturedAppsInterstitial.Cards apps />
           | Hidden => React.null
           }}
         </NativeView>

@@ -120,3 +120,10 @@ external viewAllMetric: (
   @as("atmosphere:activity:group:viewAll") _,
   groupViewAll,
 ) => unit = "metric"
+
+@send
+external featuredSeeMoreMetric: (
+  PostUi.analytics,
+  @as("atmosphere:interstitial:featuredApps:seeMore") _,
+  context,
+) => unit = "metric"
