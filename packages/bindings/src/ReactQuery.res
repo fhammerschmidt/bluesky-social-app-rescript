@@ -1234,6 +1234,10 @@ module SelectedInfinite = {
     selectedInfiniteResult<'data>,
   > = "fetchNextPage"
 
+  @get
+  external selectedFetchNextPageUnknown: selectedInfiniteResult<'data> => unit => promise<unknown> =
+    "fetchNextPage"
+
   @send
   external fetchSelectedNextPage: (
     selectedInfiniteResult<'data>,

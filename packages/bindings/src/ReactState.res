@@ -354,3 +354,7 @@ external useMemo21: (
 @module("react")
 external useCallback14: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n)) => 'fn =
   "useCallback"
+
+@module("react")
+external useEffect9: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => unit =
+  "useEffect"

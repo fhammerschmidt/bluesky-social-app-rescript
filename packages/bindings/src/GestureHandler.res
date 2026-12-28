@@ -138,3 +138,8 @@ type blockedHorizontalPanConfig = {
 
 @module("react-native-gesture-handler")
 external useBlockedHorizontalPan: blockedHorizontalPanConfig => panGesture = "usePanGesture"
+
+module NativeDetector = {
+  type props = {gesture: nativeGesture, children: React.element}
+  @module("react-native-gesture-handler") external make: React.component<props> = "GestureDetector"
+}

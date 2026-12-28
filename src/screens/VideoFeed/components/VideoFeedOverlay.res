@@ -556,7 +556,3 @@ module EndMessageView = {
     </NativeView>
   }
 }
-
-let \"Overlay" = make
-let \"VideoItemPlaceholder" = Placeholder.make
-let \"EndMessage" = EndMessageView.make

@@ -44,6 +44,7 @@ type externalGalleryImage = {alt: Nullable.t<string>}
 let externalGalleryViewImage: schema<externalGalleryImage>
 
 let videoView: schema<viewEmbed>
+let typedVideoView: schema<RescriptAtproto.VideoView.t>
 
 type starterPackRecord = {
   name: string,

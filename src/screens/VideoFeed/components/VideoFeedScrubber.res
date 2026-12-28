@@ -263,5 +263,3 @@ let make = ({active, ?player, seekingAnimationSV, scrollGesture, ?children}: pro
     </GestureHandler.Detector>
   </>
 }
-
-let \"Scrubber" = make

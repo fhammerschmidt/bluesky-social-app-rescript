@@ -17,3 +17,7 @@ type t =
       followingV2?: bool,
     })
   | @as("author") Author({did: string, filter: authorFilter, initialPostUri?: string})
+
+@get external kind: t => string = "type"
+// The header hides for any present value, including #none, on raw route input.
+@get external sourceInterstitial: t => option<[#discover | #explore | #none]> = "sourceInterstitial"

@@ -120,12 +120,6 @@ module Placeholder = {
     </NativeView>
 }
 
-// Navigation still receives external route objects, including raw navigation input
-// with an absent source field. The original header hides for any present value.
-@get
-external sourceInterstitial: VideoFeedSource.t => option<[#discover | #explore | #none]> =
-  "sourceInterstitial"
-
 module FeedHeader = {
   type phase = Hidden | Loading | Ready(FeedSourceInfo.t)
 
@@ -136,7 +130,7 @@ module FeedHeader = {
     let info = query.data
     let isLoading = ReactQuery.isLoadingWithError(query)
     let error = query.error
-    let phase = if sourceInterstitial(sourceContext)->Option.isSome {
+    let phase = if VideoFeedSource.sourceInterstitial(sourceContext)->Option.isSome {
       Hidden
     } else if isLoading {
       Loading
@@ -211,5 +205,3 @@ let make = (~sourceContext: VideoFeedSource.t) => {
     <LayoutHeaderUi.Content align=#left>{content}</LayoutHeaderUi.Content>
   </LayoutHeaderUi.Outer>
 }
-
-let \"Header" = make
