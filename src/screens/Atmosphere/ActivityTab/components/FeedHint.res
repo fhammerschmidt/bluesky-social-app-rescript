@@ -83,5 +83,3 @@ let make = () => {
   | _ => React.null
   }
 }
-
-let \"FeedHint" = make

@@ -192,7 +192,7 @@ let useLogInterstitialSeen = (items, getSlot) => {
   useLogSeen(
     items,
     (row, position) =>
-      getSlot(row, position)->Option.mapOr([], slot => [
+      getSlot(row, position)->Option.mapOr([], (slot: slot) => [
         {key: slot.key, interstitial: slot.interstitial, position},
       ]),
     (slot: seenSlot) => slot.key,

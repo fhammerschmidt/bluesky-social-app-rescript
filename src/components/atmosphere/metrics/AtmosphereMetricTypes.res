@@ -127,3 +127,12 @@ external featuredSeeMoreMetric: (
   @as("atmosphere:interstitial:featuredApps:seeMore") _,
   context,
 ) => unit = "metric"
+
+type liveNowSeenContext = {...context, streamCount: int}
+
+@send
+external liveNowSeen: (
+  PostUi.analytics,
+  @as("atmosphere:interstitial:liveNow:seen") _,
+  liveNowSeenContext,
+) => unit = "metric"

@@ -3,7 +3,7 @@ import {I18nProvider} from '@lingui/react'
 import {fireEvent, render} from '@testing-library/react-native'
 
 import {BetaFeaturesFeedbackDialog} from '#/screens/Settings/components/BetaFeaturesFeedbackDialog'
-import {AtmosphereScreen} from './index'
+import {AtmosphereScreen} from './AtmosphereScreen'
 
 type ChildrenProps = {children?: React.ReactNode; testID?: string}
 
@@ -56,9 +56,9 @@ jest.mock('#/view/screens/NotFound', () => {
   const {View} = jest.requireActual('react-native')
   return {NotFoundScreen: () => <View testID="notFoundScreen" />}
 })
-jest.mock('./ActivityTab', () => {
+jest.mock('./ActivityTab/AtmosphereActivityTab', () => {
   const {Pressable, Text, View} = jest.requireActual('react-native')
-  return {
+  const result = {
     ActivityTab: ({onPressSeeMoreApps}: {onPressSeeMoreApps?: () => void}) => (
       <View testID="activityFeedTab">
         <Pressable
@@ -71,10 +71,12 @@ jest.mock('./ActivityTab', () => {
       </View>
     ),
   }
+  return {...result, make: result.ActivityTab}
 })
 jest.mock('./AppsTab/AtmosphereAppsTab', () => {
   const {View} = jest.requireActual('react-native')
-  return {AtmosphereAppsTab: () => <View testID="atmosphereAppsTab" />}
+  const result = {AtmosphereAppsTab: () => <View testID="atmosphereAppsTab" />}
+  return {...result, make: result.AtmosphereAppsTab}
 })
 jest.mock('#/view/com/pager/Pager', () => {
   const React = jest.requireActual<typeof import('react')>('react')
@@ -232,7 +234,7 @@ jest.mock('#/screens/Settings/components/BetaFeaturesFeedbackDialog', () => {
   const {Outer} = jest.requireMock<typeof import('#/components/Dialog')>(
     '#/components/Dialog',
   )
-  return {
+  const result = {
     BetaFeaturesFeedbackDialog: jest.fn(
       ({
         control,
@@ -241,6 +243,7 @@ jest.mock('#/screens/Settings/components/BetaFeaturesFeedbackDialog', () => {
       }) => <Outer control={control} testID="atmosphereFeedbackDialog" />,
     ),
   }
+  return {...result, make: result.BetaFeaturesFeedbackDialog}
 })
 jest.mock('#/components/Link', () => ({Link: () => null}))
 jest.mock('expo-image', () => ({Image: () => null}))

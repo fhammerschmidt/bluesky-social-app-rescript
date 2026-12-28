@@ -137,11 +137,6 @@ module LoadingCarousel = {
   }
 }
 
-let recommendationSource = context =>
-  context
-  ->Option.flatMap(context => String.split(context, ":")->Array.get(0))
-  ->Option.filter(source => source !== "")
-
 type phase = Loading | Hidden | Ready(array<ActivityRowTypes.recommendedItem>)
 
 @react.component
@@ -202,7 +197,9 @@ let make = () => {
                             {
                               interstitial: #recommendedPublications,
                               position: index,
-                              recommendationSource: ?recommendationSource(item.feedContext),
+                              recommendationSource: ?AtmosphereContentMetric.recommendationSource(
+                                item.feedContext,
+                              ),
                             },
                           )}
                         >
