@@ -32,10 +32,11 @@ module Tab = {
   type props = {
     accessibilityRole: [#tab],
     accessibilityState: E.accessibilityState,
+    accessibilityLabel?: string,
     accessibilityHint: string,
-    hitSlop: E.hitSlop,
+    hitSlop?: E.hitSlop,
     style: NativeStyle.t,
-    onLayout: E.layoutEvent => unit,
+    onLayout?: E.layoutEvent => unit,
     onPress: unit => unit,
     children: React.element,
   }

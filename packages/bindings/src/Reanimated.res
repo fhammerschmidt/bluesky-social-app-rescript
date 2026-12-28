@@ -57,6 +57,7 @@ type layoutWorklet = unit => layoutAnimation
 module View = {
   type props = {
     style?: NativeStyle.t,
+    accessible?: bool,
     onLayout?: NativeEvents.layoutEvent => unit,
     pointerEvents?: [#none | #auto | #"box-none"],
     accessibilityElementsHidden?: bool,
@@ -790,3 +791,16 @@ type motionTimingConfig = {duration: float, reduceMotion: reduceMotion}
 @module("react-native-reanimated")
 external withTimingMotionFinished: (float, motionTimingConfig, option<bool> => unit) => float =
   "withTiming"
+
+type rgbOptions = {gamma: float}
+type interpolateRgbFn = (float, array<float>, array<string>, [#RGB], rgbOptions) => string
+
+@module("react-native-reanimated")
+external interpolateRgbValue: interpolateRgbFn = "interpolateColor"
+
+module StyledText = {
+  type props = {style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "Text"
+}
