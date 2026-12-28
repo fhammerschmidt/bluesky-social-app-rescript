@@ -193,7 +193,7 @@ jest.mock('#/logger', () => ({
   logger: {error: (m: string, p: unknown) => mockLog(m, p)},
 }))
 jest.mock('#/components/Dialog', () => ({useDialogControl: () => mockControl}))
-jest.mock('#/components/Dialog/sheet-wrapper', () => ({
+jest.mock('#/components/Dialog/DialogSheetWrapper', () => ({
   useSheetWrapper: () => mockSheet,
 }))
 jest.mock('#/view/com/composer/photos/EditImageDialog', () => ({

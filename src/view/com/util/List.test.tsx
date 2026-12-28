@@ -25,7 +25,7 @@ jest.mock(
     useIsWithinSplitView: () => ({isWithinSplitView: false}),
   }),
 )
-jest.mock('#/components/Dialog/context', () => ({
+jest.mock('#/components/Dialog/DialogContext', () => ({
   useDialogContext: () => ({isWithinDialog: false}),
 }))
 jest.mock('#/components/Layout', () => ({

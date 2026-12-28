@@ -65,7 +65,7 @@ jest.mock('#/lib/media/picker', () => ({
     videoMaxDurationMs: number
   }) => mockOpenPicker(options),
 }))
-jest.mock('#/components/Dialog/sheet-wrapper', () => ({
+jest.mock('#/components/Dialog/DialogSheetWrapper', () => ({
   useSheetWrapper: () => mockSheet,
 }))
 jest.mock('#/components/Toast', () => ({

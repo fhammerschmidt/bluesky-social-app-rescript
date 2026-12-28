@@ -31,7 +31,7 @@ import {useDialogStateControlContext} from '#/state/dialogs'
 import {type ListMethods} from '#/view/com/util/List'
 import {atoms as a, flatten, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
-import {Context} from '#/components/Dialog/context'
+import {Context} from '#/components/Dialog/DialogContext'
 import {
   type DialogControlProps,
   type DialogInnerProps,
@@ -40,10 +40,13 @@ import {
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/SvgIconTimes'
 import {Portal} from '#/components/Portal'
 
-export {useDialogContext, useDialogControl} from '#/components/Dialog/context'
-export * from '#/components/Dialog/shared'
+export {
+  useDialogContext,
+  useDialogControl,
+} from '#/components/Dialog/DialogContext'
+export * from '#/components/Dialog/DialogShared'
+export * from '#/components/Dialog/DialogUtils'
 export * from '#/components/Dialog/types'
-export * from '#/components/Dialog/utils'
 export {Input} from '#/components/forms/TextField'
 
 // 100 minus 10vh of paddingVertical

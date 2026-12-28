@@ -1,14 +1,14 @@
 import {type GestureResponderEvent} from 'react-native'
 import {renderHook} from '@testing-library/react-native'
 
-import {useDialogControl} from '#/components/Dialog/context'
+import {useDialogControl} from '#/components/Dialog/DialogContext'
 import {type DialogControlRefProps} from '#/components/Dialog/types'
 
 const mockActiveDialogs = {
   current: new Map<string, React.RefObject<DialogControlRefProps | null>>(),
 }
 
-jest.mock('#/state/dialogs', () => ({
+jest.mock('#/state/dialogs/DialogStateContext', () => ({
   useDialogStateContext: () => ({activeDialogs: mockActiveDialogs}),
 }))
 jest.mock('#/env', () => ({IS_DEV: true}))

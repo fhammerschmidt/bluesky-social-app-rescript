@@ -3,7 +3,7 @@ module Image = MediaImageTypes
 
 type selection = Null.t<Image.pickerImage> => unknown
 
-@module("#/components/Dialog/sheet-wrapper")
+@module("#/components/Dialog/DialogSheetWrapper")
 external useSheetWrapper: unit => promise<array<Image.pickerImage>> => promise<
   array<Image.pickerImage>,
 > = "useSheetWrapper"

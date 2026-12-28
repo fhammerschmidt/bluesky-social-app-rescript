@@ -13,7 +13,7 @@ type asset = ExpoImagePicker.asset
 @module("#/view/com/composer/state/composer")
 external maxGalleryImages: float = "MAX_GALLERY_IMAGES"
 
-@module("#/components/Dialog/sheet-wrapper")
+@module("#/components/Dialog/DialogSheetWrapper")
 external useSheetWrapper: unit => promise<ExpoImagePicker.result> => promise<
   ExpoImagePicker.result,
 > = "useSheetWrapper"

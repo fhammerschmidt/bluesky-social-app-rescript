@@ -36,7 +36,7 @@ external publicationRefs: AtmosphereContent.publicationView => Nullable.t<
 external articleView: AtmosphereContent.articleView => view = "%identity"
 external galleryView: AtmosphereContent.galleryView => view = "%identity"
 
-type welcome = {subject: option<AtmosphereWelcomeState.subject>}
+type welcome = {subject: option<AtmosphereContent.actionSubject>}
 
 let toSubscribableView = (publication: AtmosphereContent.publicationView): view => {
   title: Nullable.make(publication.title),

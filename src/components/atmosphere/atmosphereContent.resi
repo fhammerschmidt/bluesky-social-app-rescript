@@ -100,3 +100,9 @@ let getPublicationAuthor: publicationView => option<ProfileModeration.view>
 let getArticlePublicationAuthor: articleView => option<ProfileModeration.view>
 
 type recommenders = {actors: array<ProfileModeration.view>, actorCount: int}
+
+@tag("kind")
+type actionSubject =
+  | @as("recommend") Recommend({view: articleView})
+  | @as("favorite") Favorite({view: galleryView})
+  | @as("subscribe") Subscribe({view: publicationView})

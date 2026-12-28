@@ -36,7 +36,7 @@ import * as PeekMenu from '#/components/PeekMenu'
 import {Text, type TextProps} from '#/components/Typography'
 import {IS_IOS, IS_NATIVE, IS_WEB} from '#/env'
 import {router} from '#/routes'
-import {useGlobalDialogsControlContext} from './dialogs/Context'
+import {useGlobalDialogsControlContext} from './dialogs/GlobalDialogControls'
 
 /**
  * Only available within a `Link`, since that inherits from `Button`.

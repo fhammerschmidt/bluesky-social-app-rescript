@@ -1,6 +1,6 @@
 import {type ReactElement} from 'react'
 
-import {type StatefulControl} from '#/components/dialogs/Context'
+import {type StatefulControl} from '#/components/dialogs/GlobalDialogControls'
 export type AgeAssuranceRedirectDialogState = {
   result: 'success' | 'unknown'
   actorDid: string

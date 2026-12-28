@@ -45,7 +45,7 @@ jest.mock('#/components/Dialog', () => ({
   }),
 }))
 
-jest.mock('#/components/dialogs/Context', () => ({
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useGlobalDialogsControlContext: () => ({
     inAppBrowserConsentControl: {open: mockConsentOpen},
   }),

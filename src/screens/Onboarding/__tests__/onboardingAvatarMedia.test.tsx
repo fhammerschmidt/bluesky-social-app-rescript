@@ -90,7 +90,7 @@ jest.mock('#/lib/notifications/notifications', () => ({
   useRequestNotificationsPermission: () => mockNotify,
 }))
 jest.mock('#/components/Dialog', () => ({useDialogControl: () => mockControl}))
-jest.mock('#/components/Dialog/sheet-wrapper', () => ({
+jest.mock('#/components/Dialog/DialogSheetWrapper', () => ({
   useSheetWrapper: () => mockSheet,
 }))
 jest.mock('#/lib/constants', () => ({

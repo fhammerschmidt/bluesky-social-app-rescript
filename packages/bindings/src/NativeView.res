@@ -663,3 +663,6 @@ module CallbackLayout = {
 
 // The React Native Web ref is a DOM element; call only behind the web guard.
 @send external setAttribute: (node, string, string) => unit = "setAttribute"
+
+// Native host event targets can be raw objects. The caller validates the result.
+@module("react-native") external findNodeHandleRaw: unknown => unknown = "findNodeHandle"

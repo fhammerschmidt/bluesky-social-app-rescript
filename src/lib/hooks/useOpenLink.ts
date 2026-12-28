@@ -15,7 +15,7 @@ import {logger} from '#/logger'
 import {useInAppBrowser} from '#/state/preferences/InAppBrowser'
 import {useTheme} from '#/alf'
 import {useDialogContext} from '#/components/Dialog'
-import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'
+import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 
