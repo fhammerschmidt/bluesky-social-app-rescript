@@ -109,7 +109,7 @@ module Inner = {
         <NavigationTree.FlatNavigatorView layout=drawerLayout />
       </AppShellUi.ErrorBoundary>
       <ShellComposer />
-      <AppShellUi.MutedWords />
+      <MutedWordsDialog />
       <AppShellUi.Signin />
       <AppShellUi.Email />
       <AgeAssuranceRedirectDialog />

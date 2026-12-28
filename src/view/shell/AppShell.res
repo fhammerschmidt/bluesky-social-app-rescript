@@ -111,7 +111,7 @@ module Inner = {
         </AppShellUi.ErrorBoundary>
       </NativeView>
       <ShellComposer />
-      <AppShellUi.MutedWords />
+      <MutedWordsDialog />
       <AppShellUi.Signin />
       <AppShellUi.Email />
       <AgeAssuranceRedirectDialog />
