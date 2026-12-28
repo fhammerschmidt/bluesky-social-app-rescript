@@ -452,7 +452,7 @@ type alf = {theme: theme, fonts: fonts, flags: dict<unknown>}
 @module("#/alf") external useAlf: unit => alf = "useAlf"
 type normalizeOptions = {fontScale: float, fontFamily: fontFamily, flags: dict<unknown>}
 
-@module("#/alf/typography")
+@module("#/alf/typographyStyles")
 external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "normalizeTextStyles"
 
 @get external negative600: palette => string = "negative_600"
@@ -608,7 +608,7 @@ module LegacyText = {
 @get external borderColor: colorAtom => string = "borderColor"
 type fontStyle = {fontSize: Nullable.t<float>}
 @module("#/alf") external flattenNativeStyle: Style.t => Nullable.t<fontStyle> = "flatten"
-@module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
+@module("#/alf/typographyStyles") external isOnlyEmoji: string => bool = "isOnlyEmoji"
 
 module Heading3 = {
   type props = {children: React.element}

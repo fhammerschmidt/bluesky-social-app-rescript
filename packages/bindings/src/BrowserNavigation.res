@@ -224,3 +224,16 @@ type windowScroll = {top: float, behavior: [#instant]}
 @val @scope("window") external scrollWindowTo: windowScroll => unit = "scrollTo"
 
 @val @scope("window") external scrollWindowToTop: {top: float} => unit = "scrollTo"
+
+// RN Web forwards its actual DOM click fields on the gesture event, not on nativeEvent.
+@get external clickMetaKey: NativeEvents.gestureResponderEvent => bool = "metaKey"
+@get external clickAltKey: NativeEvents.gestureResponderEvent => bool = "altKey"
+@get external clickCtrlKey: NativeEvents.gestureResponderEvent => bool = "ctrlKey"
+@get external clickShiftKey: NativeEvents.gestureResponderEvent => bool = "shiftKey"
+@get external clickButton: NativeEvents.gestureResponderEvent => int = "button"
+
+@get
+external clickCurrentTarget: NativeEvents.gestureResponderEvent => Nullable.t<Dom.element> =
+  "currentTarget"
+
+@get external anchorTarget: Dom.element => option<string> = "target"

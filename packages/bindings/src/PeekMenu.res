@@ -11,7 +11,7 @@ type preview =
     })
 
 module Root = {
-  type props = {style: NativeStyle.t, children: React.element}
+  type props = {style?: NativeStyle.t, children: React.element}
   @module("@bsky.app/peek-menu") external make: React.component<props> = "Root"
 }
 
