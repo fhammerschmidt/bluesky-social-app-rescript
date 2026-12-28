@@ -107,7 +107,7 @@ These files stay in this repository because the app needs them to build. **If yo
 These are third-party artworks that appear in the app with attribution. We hold no license that lets us pass rights to them on to you.
 
 - `assets/kawaii.png` and `assets/kawaii_smol.png` — **rights holder:
-  [@sawaratsuki.bsky.social](https://bsky.app/profile/sawaratsuki.bsky.social)**. Shown as an opt-in variant and credited in `src/view/shell/Drawer.res` and `src/view/shell/desktop/RightNav.tsx`.
+  [@sawaratsuki.bsky.social](https://bsky.app/profile/sawaratsuki.bsky.social)**. Shown as an opt-in variant and credited in `src/view/shell/Drawer.res` and `src/view/shell/desktop/RightNav.res`.
 
 Replace or remove these if you fork. If you want to use them, contact the artist.
 
