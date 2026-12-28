@@ -34,3 +34,5 @@ let \"SidebarLiveEventFeedsBanner" = React.component((_props: SettingsScreenUi.e
   let events = LiveEventContext.useUserPreferencedLiveEvents()
   events.feeds->Array.map(feed => <Inner feed key=feed.id />)->React.array
 })
+
+let make = \"SidebarLiveEventFeedsBanner"

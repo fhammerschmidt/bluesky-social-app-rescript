@@ -8,3 +8,7 @@ type group = {
 }
 
 @module("#/components/Portal") external createGroup: unit => group = "createPortalGroup"
+
+module Portal = {
+  @module("#/components/Portal") external make: React.component<childrenProps> = "Portal"
+}

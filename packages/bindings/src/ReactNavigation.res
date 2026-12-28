@@ -108,3 +108,9 @@ type linkingActionOptions = {screens?: dict<{initialRouteName: string}>}
 @module("@react-navigation/native")
 external getActionFromState: (state, option<linkingActionOptions>) => option<action> =
   "getActionFromState"
+
+type stateEvent = {data: {state: state}}
+
+@send
+external addStateListener: (navigation, @as("state") _, stateEvent => unit) => unit => unit =
+  "addListener"

@@ -199,3 +199,5 @@ let \"SidebarTrendingTopics" = (_: emptyProps) => {
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 }
+
+let make = \"SidebarTrendingTopics"
