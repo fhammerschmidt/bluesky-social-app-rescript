@@ -51,6 +51,8 @@ module BareActivityIndicator = {
 
 module ScrollView = {
   type props = {
+    scrollEnabled?: bool,
+    onContentSizeChange?: (float, float) => unit,
     showsVerticalScrollIndicator?: bool,
     scrollEventThrottle?: float,
     onScroll?: NativeEvents.scrollEvent => unit,

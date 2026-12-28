@@ -399,7 +399,8 @@ module LabeledAction = {
     onPress: unit => unit,
     accessibilityLabel: string,
     accessibilityHint: string,
-    children: React.element,
+    hitSlop?: NativeEvents.hitSlop,
+    children?: React.element,
   }
 
   @module("react-native") external make: React.component<props> = "Pressable"

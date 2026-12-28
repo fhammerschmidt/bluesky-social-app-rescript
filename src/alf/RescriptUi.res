@@ -35,6 +35,7 @@ type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") @scope("atoms") external textXs: Style.t = "text_xs"
 @module("#/alf") @scope("atoms") external textSm: Style.t = "text_sm"
 @module("#/alf") @scope("atoms") external leadingSnug: Style.t = "leading_snug"
+@module("#/alf") @scope("atoms") external leadingRelaxed: Style.t = "leading_relaxed"
 @module("#/alf") @scope("atoms") external pbXs: Style.t = "pb_xs"
 @module("#/alf") @scope("atoms") external fontSemiBold: Style.t = "font_semi_bold"
 @module("#/alf") @scope("atoms") external leadingTight: Style.t = "leading_tight"
@@ -236,6 +237,7 @@ external nativeHitSlop: NativeEvents.hitSlop => option<NativeEvents.hitSlop> = "
 @module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
 
 @get external bgContrast50: themeAtoms => colorAtom = "bg_contrast_50"
+@get external bgContrast700: themeAtoms => colorAtom = "bg_contrast_700"
 @module("#/alf") @scope("atoms") external inset0: Style.t = "inset_0"
 type mobileStyles = {ios: Style.t, android: Style.t}
 @module("#/alf") external mobileStyle: mobileStyles => Style.t = "platform"

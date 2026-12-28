@@ -7,6 +7,7 @@ module Thumbnail = {
     accessibilityIgnoresInvertColors: bool,
     useAppleWebpCodec?: bool,
     blurRadius?: float,
+    contentFit?: [#cover | #contain],
   }
 
   @module("expo-image") external make: React.component<props> = "Image"
