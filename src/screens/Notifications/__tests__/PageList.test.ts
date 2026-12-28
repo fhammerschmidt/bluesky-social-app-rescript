@@ -1,24 +1,10 @@
-import {describe, expect, it, jest} from '@jest/globals'
+import {describe, expect, it} from '@jest/globals'
 
 import {type NotificationView} from '#/state/queries/notifications/grouped/types'
 import {
   buildRows,
   getPlaceholderRow,
-} from '#/screens/Notifications/components/PageList'
-
-// The placeholder helper doesn't need the native runtime or analytics setup.
-jest.mock('#/lib/hooks/useBottomBarOffset', () => ({}))
-jest.mock('#/state/queries/notifications/grouped', () => ({}))
-jest.mock('#/state/queries/notifications/unread', () => ({}))
-jest.mock('#/view/com/util/List', () => ({}))
-jest.mock(
-  '#/screens/Notifications/components/NotificationItem/NotificationItem',
-  () => ({}),
-)
-jest.mock('#/screens/Notifications/components/PagerView', () => ({}))
-jest.mock('#/screens/Notifications/components/RefreshPill', () => ({}))
-jest.mock('#/components/Link', () => ({}))
-jest.mock('#/analytics', () => ({}))
+} from '#/screens/Notifications/components/PageListRows'
 
 describe('getPlaceholderRow', () => {
   it('shows the skeleton before the first load', () => {

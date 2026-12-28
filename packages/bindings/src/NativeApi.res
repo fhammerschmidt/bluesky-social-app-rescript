@@ -136,3 +136,6 @@ module AppState = {
 
   @send external remove: subscription => unit = "remove"
 }
+
+@module("react-native") @scope("PixelRatio")
+external roundToNearestPixel: float => float = "roundToNearestPixel"

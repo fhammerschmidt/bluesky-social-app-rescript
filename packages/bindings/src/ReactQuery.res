@@ -1270,3 +1270,15 @@ module FetchState = {
 }
 
 @get external isLoadingWithError: queryResultWithError<'a> => bool = "isLoading"
+
+@get external pagedIsFetched: pagedInfiniteQueryResult<'data> => bool = "isFetched"
+@get external pagedIsError: pagedInfiniteQueryResult<'data> => bool = "isError"
+@get external pagedError: pagedInfiniteQueryResult<'data> => Nullable.t<JsPromise.reason> = "error"
+@get external pagedHasNextPage: pagedInfiniteQueryResult<'data> => bool = "hasNextPage"
+
+@get
+external pagedIsFetchingNextPage: pagedInfiniteQueryResult<'data> => bool = "isFetchingNextPage"
+
+@get
+external pagedRefetch: pagedInfiniteQueryResult<'data> => unit => promise<pagedFetchResult<'data>> =
+  "refetch"
