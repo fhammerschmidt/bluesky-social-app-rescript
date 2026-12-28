@@ -7,6 +7,7 @@ external useFocusEffect: (unit => unit) => unit = "useFocusEffect"
 external useFocusEffectCleanup: (unit => unit => unit) => unit = "useFocusEffect"
 
 type navigation
+@send external isFocused: navigation => bool = "isFocused"
 @send external replace: (navigation, string) => unit = "replace"
 
 @send external canGoBack: navigation => bool = "canGoBack"

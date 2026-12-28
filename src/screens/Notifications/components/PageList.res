@@ -469,5 +469,3 @@ let make = (
     />
   </>
 }
-
-let \"PageList" = make

@@ -1,6 +1,7 @@
 module Outer = {
   type props = {
     noBottomBorder?: bool,
+    sticky?: bool,
     headerRef?: React.ref<Nullable.t<NativeView.node>>,
     children: React.element,
   }
@@ -68,7 +69,8 @@ module Center = {
   type props = {
     style?: NativeStyle.t,
     onLayout?: NativeEvents.layoutEvent => unit,
-    children: React.element,
+    pointerEvents?: [#none],
+    children?: React.element,
   }
 
   @module("#/components/Layout") external make: React.component<props> = "Center"
