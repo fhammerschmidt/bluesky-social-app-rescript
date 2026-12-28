@@ -11,3 +11,5 @@ type location
 
 @val @scope("history")
 external replaceState: (Null.t<unknown>, string, string) => unit = "replaceState"
+
+@val @scope(("window", "location")) external origin: string = "origin"

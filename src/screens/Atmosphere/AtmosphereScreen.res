@@ -58,13 +58,6 @@ module HeaderButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module AboutAtmosphereDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/atmosphere/dialogs/AboutAtmosphereDialog")
-  external make: React.component<props> = "AboutAtmosphereDialog"
-}
-
 let tabs: array<AtmosphereMetricTypes.tab> = [#combined, #apps]
 let appsTabIndex = 1
 

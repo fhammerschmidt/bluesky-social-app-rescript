@@ -549,7 +549,7 @@ type allPlatformStyles = {android: Style.t, ios: Style.t, web: Style.t}
 @module("#/alf/util/dimensions") external useNativeFontScale: unit => float = "useNativeFontScale"
 
 module Heading2 = {
-  type props = {accessibilityRole?: [#header], style: Style.t, children: React.element}
+  type props = {accessibilityRole?: [#header], style?: Style.t, children: React.element}
   @module("#/components/Typography") external make: React.component<props> = "H2"
 }
 
