@@ -544,7 +544,7 @@ let make = () => {
     }, [theme]))
   let isFocused = ReactNavigation.useIsFocused()
   LightStatusBar.useSetLightStatusBar(isFocused)
-  <RescriptUi.DarkTheme theme=#dark>
+  <RescriptUi.ThemeProvider theme=#dark>
     <LayoutHeaderUi.Screen
       minimalShell=true
       fullBleed=true
@@ -570,7 +570,7 @@ let make = () => {
       </NativeView>
       <Feed />
     </LayoutHeaderUi.Screen>
-  </RescriptUi.DarkTheme>
+  </RescriptUi.ThemeProvider>
 }
 
 let \"VideoFeed" = make

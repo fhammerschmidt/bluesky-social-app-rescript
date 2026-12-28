@@ -58,3 +58,45 @@ external galleryRefs: galleryView => Nullable.t<array<PublicationUtils.strongRef
   "associatedRefs"
 
 @get external galleryImageThumbnail: galleryImage => string = "thumbnail"
+
+@get external articleDescription: articleView => string = "description"
+@get @return(nullable) external articleImage: articleView => option<string> = "image"
+
+@get @return(nullable)
+external articlePublisher: articleView => option<publicationView> = "publisher"
+
+@get
+external articleProfiles: articleView => Nullable.t<array<ProfileModeration.view>> =
+  "associatedProfiles"
+
+@get
+external articleRefs: articleView => Nullable.t<array<PublicationUtils.strongRef>> =
+  "associatedRefs"
+
+@get
+external publicationRefs: publicationView => Nullable.t<array<PublicationUtils.strongRef>> =
+  "associatedRefs"
+
+@get
+external publicationProfiles: publicationView => Nullable.t<array<ProfileModeration.view>> =
+  "associatedProfiles"
+
+@get @return(nullable)
+external publicationDescription: publicationView => option<string> = "description"
+
+@get @return(nullable)
+external publicationSubscribers: publicationView => option<array<ProfileModeration.view>> =
+  "subscribers"
+
+type subscriberViewer = {
+  knownSubscriberCount: Nullable.t<float>,
+  knownSubscribers: Nullable.t<array<ProfileModeration.view>>,
+}
+
+@get @return(nullable)
+external publicationSubscriberViewer: publicationView => option<subscriberViewer> = "viewer"
+
+let getPublicationAuthor: publicationView => option<ProfileModeration.view>
+let getArticlePublicationAuthor: articleView => option<ProfileModeration.view>
+
+type recommenders = {actors: array<ProfileModeration.view>, actorCount: int}

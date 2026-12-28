@@ -388,6 +388,7 @@ module LazyThumbnail = {
     source: source,
     accessibilityIgnoresInvertColors: bool,
     loading: [#lazy],
+    contentFit?: [#cover],
     useAppleWebpCodec?: bool,
   }
 

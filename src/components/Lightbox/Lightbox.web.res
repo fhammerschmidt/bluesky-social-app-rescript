@@ -538,7 +538,7 @@ let \"Lightbox" = React.component((_props: props) => {
   let {closeLightbox} = LightboxState.useLightboxControls()
   switch activeLightbox {
   | Null.Value(lightbox) =>
-    <RescriptUi.DarkTheme theme=#dark>
+    <RescriptUi.ThemeProvider theme=#dark>
       <Container handleBackgroundPress=closeLightbox>
         <Gallery
           key=lightbox.id
@@ -548,7 +548,7 @@ let \"Lightbox" = React.component((_props: props) => {
           onClose=closeLightbox
         />
       </Container>
-    </RescriptUi.DarkTheme>
+    </RescriptUi.ThemeProvider>
   | Null => React.null
   }
 })

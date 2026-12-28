@@ -1,32 +1,6 @@
 type variant = [#default | #compact]
 type recommenders = ActivityRowTypes.recommenders
 
-module Document = {
-  type props = {
-    variant: variant,
-    view: AtmosphereContent.articleView,
-    recommenders: option<recommenders>,
-    enableAuthorBylineFallback: bool,
-    onPressCallback: unit => unit,
-    onShareCallback: unit => unit,
-  }
-
-  @module("#/components/atmosphere/standardSite/Document")
-  external make: React.component<props> = "Document"
-}
-
-module PublicationCard = {
-  type props = {
-    variant: variant,
-    view: AtmosphereContent.publicationView,
-    onPressCallback: unit => unit,
-    onShareCallback: unit => unit,
-  }
-
-  @module("#/components/atmosphere/standardSite/PublicationCard")
-  external make: React.component<props> = "PublicationCard"
-}
-
 @react.component
 let make = (~content, ~variant=#default, ~recommenders=?, ~enableAuthorBylineFallback=false) => {
   let logPress = AtmosphereMetricsContext.useLogContentPress()
@@ -46,7 +20,7 @@ let make = (~content, ~variant=#default, ~recommenders=?, ~enableAuthorBylineFal
     <Document
       variant
       view
-      recommenders
+      ?recommenders
       enableAuthorBylineFallback
       onPressCallback=onPress
       onShareCallback=onShare

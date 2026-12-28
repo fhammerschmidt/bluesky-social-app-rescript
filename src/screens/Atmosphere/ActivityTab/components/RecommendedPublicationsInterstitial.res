@@ -1,19 +1,6 @@
 module Style = NativeStyle
 let cardWidth = 320.0
 
-module PublicationCard = {
-  type props = {
-    view: AtmosphereContent.publicationView,
-    forceMobileLayout: bool,
-    onPressCallback: unit => unit,
-    focusProps: GenericGallery.itemFocusProps,
-    style: Style.t,
-  }
-
-  @module("#/components/atmosphere/standardSite/PublicationCard")
-  external make: React.component<props> = "PublicationCard"
-}
-
 module RecommendedPublication = {
   @react.component
   let make = (~publication, ~focusProps) => {

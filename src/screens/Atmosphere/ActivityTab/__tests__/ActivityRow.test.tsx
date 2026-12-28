@@ -168,28 +168,29 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
 jest.mock('#/components/atmosphere/standardSite/Document', () => {
   const {Pressable} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
-    Document: (props: {
-      onPressCallback: () => void
-      onShareCallback?: () => void
-    }) => {
-      mockDocumentCard(props)
-      const {onPressCallback, onShareCallback} = props
-      return (
-        <Pressable
-          testID="documentCard"
-          accessibilityLabel="Article"
-          accessibilityHint=""
-          onPress={onPressCallback}
-          onLongPress={onShareCallback}
-        />
-      )
-    },
+  const Mock = (props: {
+    onPressCallback: () => void
+    onShareCallback?: () => void
+  }) => {
+    'use no memo'
+    mockDocumentCard(props)
+    const {onPressCallback, onShareCallback} = props
+    return (
+      <Pressable
+        testID="documentCard"
+        accessibilityLabel="Article"
+        accessibilityHint=""
+        onPress={onPressCallback}
+        onLongPress={onShareCallback}
+      />
+    )
   }
+  return {Document: Mock, make: Mock}
 })
-jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => ({
-  PublicationCard: () => null,
-}))
+jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => {
+  const Mock = () => null
+  return {PublicationCard: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => ({
   AtmosphereCardMenu: () => null,
 }))

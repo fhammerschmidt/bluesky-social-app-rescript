@@ -54,9 +54,10 @@ jest.mock('#/components/Typography', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {Text}
 })
-jest.mock('#/components/atmosphere/LikeButton', () => ({
-  LikeButton: () => null,
-}))
+jest.mock('#/components/atmosphere/LikeButton', () => {
+  const Mock = () => null
+  return {LikeButton: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/LikeButton/useAtmosphereLike', () => ({
   toSubscribableView: () => ({}),
   useAtmosphereLike: () => ({canLike: false}),
@@ -68,9 +69,10 @@ jest.mock(
   }),
 )
 jest.mock('#/components/Menu', () => ({}))
-jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  PublicationIcon: () => null,
-}))
+jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => {
+  const Mock = () => null
+  return {PublicationIcon: Mock, make: Mock}
+})
 let mockModerationOpts: ModerationOpts | undefined
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
@@ -79,17 +81,20 @@ jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))
 jest.mock('#/components/MediaInsetBorder', () => ({
   MediaInsetBorder: () => null,
 }))
-jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => ({
-  AtmosphereCardMenu: () => null,
-}))
+jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => {
+  const Mock = () => null
+  return {AtmosphereCardMenu: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/ActionButton', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {Row: View, RowSpacer: () => null}
+  const Spacer = () => null
+  return {Row: View, RowSpacer: Spacer, RowView$make: View, Spacer$make: Spacer}
 })
-jest.mock('#/components/atmosphere/AtmosphereShareMenu', () => ({
-  AtmosphereShareMenu: () => null,
-}))
+jest.mock('#/components/atmosphere/AtmosphereShareMenu', () => {
+  const Mock = () => null
+  return {AtmosphereShareMenu: Mock, make: Mock}
+})
 
 i18n.loadAndActivate({locale: 'en', messages: {}})
 const render = (ui: React.ReactElement) =>

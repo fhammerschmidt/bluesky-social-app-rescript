@@ -42,25 +42,6 @@ module EventStopper = {
   @module("#/view/com/util/EventStopper") external make: React.component<props> = "EventStopper"
 }
 
-module Document = {
-  type props = {view: AtmosphereContent.articleView, onPressCallback: option<unit => unit>}
-
-  @module("#/components/atmosphere/standardSite/Document")
-  external make: React.component<props> = "Document"
-}
-
-module PublicationCard = {
-  type props = {view: AtmosphereContent.publicationView, onPressCallback: option<unit => unit>}
-
-  @module("#/components/atmosphere/standardSite/PublicationCard")
-  external make: React.component<props> = "PublicationCard"
-}
-
-module PhotoCard = {
-  type props = {view: AtmosphereContent.galleryView, onPressCallback: option<unit => unit>}
-  @module("#/components/atmosphere/PhotoCard") external make: React.component<props> = "PhotoCard"
-}
-
 type props = {
   content: AtmosphereContent.postContent,
   @as("external") external_: PostModeration.externalView,
@@ -103,9 +84,9 @@ let \"AtmospherePostEmbed" = React.component((props: props) => {
       ])}
     >
       {switch content {
-      | AtmosphereContent.PostArticle({view}) => <Document view onPressCallback=onOpen />
-      | PostPublication({view}) => <PublicationCard view onPressCallback=onOpen />
-      | PostGallery({view}) => <PhotoCard view onPressCallback=onOpen />
+      | AtmosphereContent.PostArticle({view}) => <Document view onPressCallback=?onOpen />
+      | PostPublication({view}) => <PublicationCard view onPressCallback=?onOpen />
+      | PostGallery({view}) => <PhotoCard view onPressCallback=?onOpen />
       }}
     </EventStopper>
   </ContentHider>

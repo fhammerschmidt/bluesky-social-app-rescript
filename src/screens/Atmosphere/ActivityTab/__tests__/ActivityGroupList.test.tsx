@@ -87,12 +87,14 @@ jest.mock('#/components/Link', () => {
     ),
   }
 })
-jest.mock('#/components/atmosphere/standardSite/Document', () => ({
-  Document: jest.fn(() => null),
-}))
-jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => ({
-  PublicationCard: jest.fn(() => null),
-}))
+jest.mock('#/components/atmosphere/standardSite/Document', () => {
+  const Mock = jest.fn(() => null)
+  return {Document: Mock, make: Mock}
+})
+jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => {
+  const Mock = jest.fn(() => null)
+  return {PublicationCard: Mock, make: Mock}
+})
 jest.mock('expo-image', () => ({Image: jest.fn(() => null)}))
 jest.mock('#/components/MediaInsetBorder', () => {
   const Mock = () => null
