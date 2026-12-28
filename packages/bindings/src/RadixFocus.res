@@ -9,3 +9,19 @@ module RemoveScrollBar = {
   type props = {}
   @module("react-remove-scroll-bar") external make: React.component<props> = "RemoveScrollBar"
 }
+
+module DismissableLayer = {
+  type outsideEvent
+  @send external preventDefault: outsideEvent => unit = "preventDefault"
+
+  type props = {
+    onInteractOutside: outsideEvent => unit,
+    onFocusOutside: outsideEvent => unit,
+    onDismiss: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("@radix-ui/react-dismissable-layer")
+  external make: React.component<props> = "DismissableLayer"
+}

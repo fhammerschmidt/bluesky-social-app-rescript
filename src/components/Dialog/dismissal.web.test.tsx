@@ -1,14 +1,17 @@
 import {act, createRef} from 'react'
 import {fireEvent, render, screen} from '@testing-library/react-native'
 
-import {Close, Inner, Outer} from '#/components/Dialog/index.web'
 import {type DialogControlProps} from '#/components/Dialog/types'
+import {Close, Inner, Outer} from '../Dialog'
 
 let mockOnDismiss: (() => void) | undefined
 
 // This native Jest project explicitly exercises the web entry point.
 jest.mock('#/components/Dialog/DialogPresentation', () =>
   jest.requireActual('#/components/Dialog/DialogPresentation.web'),
+)
+jest.mock('#/components/Dialog/DialogContent', () =>
+  jest.requireActual('#/components/Dialog/DialogContent.web'),
 )
 
 jest.mock('@lingui/react', () => ({
@@ -52,7 +55,7 @@ jest.mock('@radix-ui/react-dismissable-layer', () => ({
     return <>{children}</>
   },
 }))
-jest.mock('#/components/icons/SvgIconTimes', () => ({
+jest.mock('#/components/icons/SvgIconTimesLarge', () => ({
   TimesLarge_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('#/components/Button', () => {

@@ -1,4 +1,26 @@
 module Keyboard = {
+  type coordinates = {height: float, width: float, screenX: float, screenY: float}
+  type event = {endCoordinates: coordinates}
+
+  type eventName = [
+    | #keyboardDidShow
+    | #keyboardDidHide
+    | #keyboardWillShow
+    | #keyboardWillHide
+    | #keyboardWillChangeFrame
+    | #keyboardDidChangeFrame
+  ]
+
+  type subscription
+
+  @module("react-native") @scope("Keyboard") @return(nullable)
+  external metrics: unit => option<coordinates> = "metrics"
+
+  @module("react-native") @scope("Keyboard")
+  external addListener: (eventName, event => 'result) => subscription = "addListener"
+
+  @send external remove: subscription => unit = "remove"
+
   @module("react-native") @scope("Keyboard") external dismiss: unit => unit = "dismiss"
   @module("react-native") @scope("Keyboard") external isVisible: unit => bool = "isVisible"
 }

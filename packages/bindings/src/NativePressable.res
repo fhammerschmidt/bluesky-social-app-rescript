@@ -464,3 +464,15 @@ module PointerPress = {
 
   @module("react-native") external make: React.component<props<'result>> = "Pressable"
 }
+
+module AccessibleAction = {
+  type props = {
+    accessible: bool,
+    onPress: unit => unit,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
