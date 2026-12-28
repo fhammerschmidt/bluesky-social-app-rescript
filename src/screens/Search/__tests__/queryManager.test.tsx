@@ -65,10 +65,11 @@ jest.mock('#/components/Typography', () => ({
   Text: ({children}: PropsWithChildren) => <MockText>{children}</MockText>,
 }))
 jest.mock('#/lib/icons', () => ({MagnifyingGlassIcon: () => null}))
-jest.mock('../SearchResults', () => ({
-  SearchResults: (
+jest.mock('../SearchResults', () => {
+  const SearchResults = (
     props: Record<string, unknown> & {onPageSelected: (index: number) => void},
   ) => {
+    'use no memo'
     mockResults(props)
     return (
       <MockPressable
@@ -79,8 +80,9 @@ jest.mock('../SearchResults', () => ({
         <MockText>results</MockText>
       </MockPressable>
     )
-  },
-}))
+  }
+  return {SearchResults, make: SearchResults}
+})
 jest.mock('../Explore', () => ({
   Explore: (props: Record<string, unknown>) => {
     mockExplore(props)
