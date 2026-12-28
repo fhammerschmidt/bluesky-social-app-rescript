@@ -50,8 +50,8 @@ import {RedirectOverlay} from '#/ageAssurance/components/RedirectOverlay'
 import {PassiveAnalytics} from '#/analytics/PassiveAnalytics'
 import {IS_ANDROID, IS_IOS, IS_LIQUID_GLASS} from '#/env'
 import {RoutesContainer, TabsNavigator} from '#/Navigation'
-import {Composer} from './Composer'
 import {DrawerContent} from './Drawer'
+import {Composer} from './ShellComposer'
 
 function ShellInner() {
   const insets = useSafeAreaInsets()

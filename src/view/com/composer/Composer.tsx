@@ -23,8 +23,11 @@ import {
   usePdsClient,
   useSession,
 } from '#/state/session'
-import {useComposerControls} from '#/state/shell/composer'
-import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
+import {useComposerControls} from '#/state/shell/ShellComposerState'
+import {
+  type ComposerOpts,
+  type OnPostSuccessData,
+} from '#/state/shell/ShellComposerState'
 import * as Prompt from '#/components/Prompt'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID, IS_WEB} from '#/env'

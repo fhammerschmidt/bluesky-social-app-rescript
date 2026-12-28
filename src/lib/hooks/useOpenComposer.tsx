@@ -2,7 +2,7 @@ import {useMemo} from 'react'
 import {Trans} from '@lingui/react/macro'
 
 import {useRequireEmailVerification} from '#/lib/hooks/useRequireEmailVerification'
-import {useOpenComposer as useRootOpenComposer} from '#/state/shell/composer'
+import {useOpenComposer as useRootOpenComposer} from '#/state/shell/ShellComposerState'
 
 export function useOpenComposer() {
   const {openComposer} = useRootOpenComposer()

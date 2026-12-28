@@ -15,6 +15,8 @@ module DismissableLayer = {
   @send external preventDefault: outsideEvent => unit = "preventDefault"
 
   type props = {
+    role?: [#dialog],
+    @as("aria-modal") ariaModal?: bool,
     onInteractOutside: outsideEvent => unit,
     onFocusOutside: outsideEvent => unit,
     onDismiss: unit => unit,

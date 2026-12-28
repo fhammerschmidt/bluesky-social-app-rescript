@@ -2,7 +2,7 @@ import {type ImagePickerAsset} from 'expo-image-picker'
 import {RichText} from '@bsky/sdk/richtext'
 import {act, renderHook} from '@testing-library/react-native'
 
-import {type ComposerOpts} from '#/state/shell/composer'
+import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
 import * as Session from './ComposerSession'
 import {type RestoredVideo} from './drafts/state/api'

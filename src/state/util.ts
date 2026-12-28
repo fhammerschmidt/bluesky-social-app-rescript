@@ -2,8 +2,8 @@ import {useCallback} from 'react'
 
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {useLightboxControls} from '#/components/Lightbox/lightboxState'
-import {useComposerControls} from './shell/composer'
 import {useSetDrawerOpen} from './shell/drawerOpen'
+import {useComposerControls} from './shell/ShellComposerState'
 
 /**
  * returns true if something was closed

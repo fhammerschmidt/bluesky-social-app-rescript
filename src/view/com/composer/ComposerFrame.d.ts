@@ -4,7 +4,7 @@ import {type AnimatedRef} from 'react-native-reanimated'
 import {type ImagePickerAsset} from 'expo-image-picker'
 import {type RichText} from '@bsky/sdk/richtext'
 
-import {type ComposerOptsPostRef} from '#/state/shell/composer'
+import {type ComposerOptsPostRef} from '#/state/shell/ShellComposerState'
 import {type usePromptControl} from '#/components/Prompt'
 import {type useScrollTracker} from './ComposerLifecycle'
 import {type DraftSummary} from './drafts/state/schema'

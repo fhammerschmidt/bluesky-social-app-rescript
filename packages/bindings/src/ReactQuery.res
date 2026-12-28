@@ -1303,3 +1303,5 @@ external useSelectedRetrySignalQuery: selectedRetrySignalOptions<
   'response,
   'data,
 > => fullQueryResult<'data> = "useQuery"
+
+@send external removeQueries: (client, keyOptions<'key>) => unit = "removeQueries"

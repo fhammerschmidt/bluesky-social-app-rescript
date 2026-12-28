@@ -1,7 +1,7 @@
 import {type I18n} from '@lingui/core'
 
 import {type ResolvedLink} from '#/lib/api/resolve'
-import {type ComposerOpts} from '#/state/shell/composer'
+import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
 import {type ComposerState, type PostDraft} from './state/composer'
 
