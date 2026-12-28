@@ -397,3 +397,19 @@ module Artwork = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module OptionalThumbnail = {
+  type source = {uri: string}
+
+  type props = {
+    source?: source,
+    accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel?: string,
+    accessibilityHint: string,
+    blurRadius: float,
+    style: NativeStyle.t,
+    contentFit: [#cover],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

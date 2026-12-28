@@ -11,8 +11,8 @@ import {Text} from '#/components/Typography'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {getPostThumbnails} from './media'
-import {RecordCard} from './post'
-import {SecondaryText} from './text'
+import {RecordCard} from './NotificationPost'
+import {SecondaryText} from './NotificationText'
 
 /**
  * A short preview of a post's rich text, muted and ellipsized.
