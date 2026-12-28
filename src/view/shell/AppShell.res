@@ -94,7 +94,7 @@ module Inner = {
         None
       }
     , (dedupe, navigation))
-    let drawerLayout = React.useCallback0(({children}: AppShellUi.childrenProps) =>
+    let drawerLayout = React.useCallback0(({children}: NavigationStack.layoutProps) =>
       <DrawerLayoutView>{children}</DrawerLayoutView>
     )
     <>
@@ -107,7 +107,7 @@ module Inner = {
             },
           )}
         >
-          <AppShellUi.TabsNavigator layout=drawerLayout />
+          <NavigationTree.TabsNavigatorView layout=drawerLayout />
         </AppShellUi.ErrorBoundary>
       </NativeView>
       <ShellComposer />
@@ -165,9 +165,9 @@ let make = () => {
         | Unavailable => <DataUnavailableScreen />
         | NoAccess => <NoAccessScreen />
         | Ready =>
-          <AppShellUi.RoutesContainer>
+          <Navigation>
             <Inner />
-          </AppShellUi.RoutesContainer>
+          </Navigation>
         }}
         <RedirectOverlay />
       </>

@@ -101,12 +101,12 @@ module Inner = {
       () => Some(ReactNavigation.addStateListenerCallback(navigator, closeAll)),
       (navigator, closeAll),
     )
-    let drawerLayout = React.useCallback0(({children}: AppShellUi.childrenProps) =>
+    let drawerLayout = React.useCallback0(({children}: NavigationStack.layoutProps) =>
       <DrawerLayoutView>{children}</DrawerLayoutView>
     )
     <>
       <AppShellUi.ErrorBoundary>
-        <AppShellUi.FlatNavigator layout=drawerLayout />
+        <NavigationTree.FlatNavigatorView layout=drawerLayout />
       </AppShellUi.ErrorBoundary>
       <ShellComposer />
       <AppShellUi.MutedWords />
@@ -140,9 +140,9 @@ let make = () => {
         | Unavailable => <DataUnavailableScreen />
         | NoAccess => <NoAccessScreen />
         | Ready =>
-          <AppShellUi.RoutesContainer>
+          <Navigation>
             <Inner />
-          </AppShellUi.RoutesContainer>
+          </Navigation>
         }}
         <RedirectOverlay />
       </>

@@ -18,3 +18,13 @@ external requestPermissionsAsync: requestOptions => promise<permissions> = "requ
 
 // Native push token passed through to the registration service.
 type devicePushToken
+
+// The Expo SDK validates/decodes notification payloads in the application.
+type notification
+type response = {notification: notification}
+
+@module("expo-notifications") @return(nullable)
+external getLastNotificationResponse: unit => option<response> = "getLastNotificationResponse"
+
+@module("expo-notifications")
+external clearLastNotificationResponse: unit => unit = "clearLastNotificationResponse"
