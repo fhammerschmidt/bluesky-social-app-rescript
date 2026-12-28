@@ -71,8 +71,6 @@ module PostPreviewView = {
   }
 }
 
-let \"PostPreview" = PostPreviewView.make
-
 module RenderAllLink = {
   type props = {
     to: string,
@@ -112,5 +110,3 @@ module AllLink = {
     </RenderAllLink>
   }
 }
-
-let \"ViewAllLink" = AllLink.make

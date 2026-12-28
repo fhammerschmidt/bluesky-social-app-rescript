@@ -2,20 +2,12 @@ module Style = NativeStyle
 module Profile = ProfileModeration
 module Types = GroupedNotificationTypes
 
-type groupNames = {
-  actor: Profile.view,
-  name: string,
-  second: option<Profile.view>,
-  secondName: option<string>,
-  others: float,
-}
-
 type audience =
   | Single({actor: Profile.view, name: string})
   | Pair({actor: Profile.view, name: string, second: Profile.view, secondName: string})
   | Others({actor: Profile.view, name: string, others: float})
 
-let useGroupNames = notification => {
+let useAudience = notification => {
   let group = GroupActors.getNotificationGroup(notification)
   let actors = Types.asArray(group.actors)
   let actor = actors[0]->Option.getOrThrow
@@ -23,23 +15,12 @@ let useGroupNames = notification => {
   let name = NotificationText.useDisplayName(actor)
   // Both hooks run on every render, including a one-person group.
   let secondName = NotificationText.useDisplayName(second->Option.getOr(actor))
-  let isPair = group.count === 2.0 && second->Option.isSome
-  {
-    actor,
-    name,
-    second: isPair ? second : None,
-    secondName: isPair ? Some(secondName) : None,
-    others: group.count - 1.0,
+  switch second {
+  | Some(second) if group.count === 2.0 => Pair({actor, name, second, secondName})
+  | _ if group.count > 1.0 => Others({actor, name, others: group.count - 1.0})
+  | _ => Single({actor, name})
   }
 }
-
-let audience = names =>
-  switch (names.second, names.secondName) {
-  | (Some(second), Some(secondName)) =>
-    Pair({actor: names.actor, name: names.name, second, secondName})
-  | _ if names.others > 0.0 => Others({actor: names.actor, name: names.name, others: names.others})
-  | _ => Single({actor: names.actor, name: names.name})
-  }
 
 type expansion = {
   isExpanded: bool,
@@ -256,8 +237,6 @@ let make = (
   }
 }
 
-let \"GroupRoot" = make
-
 let formatRemaining = (i18n, count) => "+" ++ Format.formatCount(i18n, count)
 
 module OverflowCount = {
@@ -419,5 +398,3 @@ module AvatarRowView = {
     }
   }
 }
-
-let \"AvatarRow" = AvatarRowView.make

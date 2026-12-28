@@ -5,13 +5,6 @@ let chevronSize = 10.0
 let countGap = RescriptUi.tokenSpaceXs
 let countCharWidth = 10.0
 
-let \"PREVIEW_AVATAR_SIZE" = previewAvatarSize
-let \"AVATAR_GAP" = avatarGap
-let \"TOGGLE_PADDING_END" = togglePaddingEnd
-let \"CHEVRON_SIZE" = chevronSize
-let \"COUNT_GAP" = countGap
-let \"COUNT_CHAR_WIDTH" = countCharWidth
-
 type fitOptions = {
   width: float,
   resolved: float,

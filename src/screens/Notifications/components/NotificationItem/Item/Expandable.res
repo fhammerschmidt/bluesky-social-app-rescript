@@ -86,5 +86,3 @@ let make = (~expanded: bool, ~children) => {
     <AnimatedHeight expanded onCollapsed={() => setIsMounted(false)}>{children}</AnimatedHeight>
   }
 }
-
-let \"Expandable" = make

@@ -1,5 +1,4 @@
 let suppressHoverContext = React.createContext((_suppressed: bool) => ())
-let \"SuppressHoverContext" = suppressHoverContext
 let useSuppressHover = () => React.useContext(suppressHoverContext)
 
 type hoverProps = {onPointerEnter: unit => unit, onPointerLeave: unit => unit}

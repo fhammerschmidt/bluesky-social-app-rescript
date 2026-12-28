@@ -24,6 +24,7 @@ import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadMoreRetryBtn} from '#/view/com/util/LoadMoreRetryBtn'
 import {MainScrollProvider} from '#/view/com/util/MainScrollProvider'
 import {ActivityEmptyMessage} from '#/screens/Notifications/components/ActivityEmptyMessage'
+import {useRowBackgroundColor} from '#/screens/Notifications/components/NotificationItem/Item/Root'
 import {
   FollowedYouHeader,
   FollowerNotification,
@@ -32,8 +33,7 @@ import {
   isFollowerNotification,
   LoadingSkeleton,
   NotificationItem,
-} from '#/screens/Notifications/components/NotificationItem'
-import {useRowBackgroundColor} from '#/screens/Notifications/components/NotificationItem/Item/Root'
+} from '#/screens/Notifications/components/NotificationItem/NotificationItem'
 import {usePager} from '#/screens/Notifications/components/PagerView'
 import {RefreshPill} from '#/screens/Notifications/components/RefreshPill'
 import {isRefreshPillVisible} from '#/screens/Notifications/notificationUnreadPolicy'

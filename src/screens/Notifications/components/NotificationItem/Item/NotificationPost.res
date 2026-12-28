@@ -75,8 +75,6 @@ module AuthorView = {
   }
 }
 
-let \"Author" = AuthorView.make
-
 module ContextLineView = {
   @react.component
   let make = (~icon: TEMPLATE.icon, ~children) => {
@@ -105,8 +103,6 @@ module ContextLineView = {
     </NativeView>
   }
 }
-
-let \"ContextLine" = ContextLineView.make
 
 type replyVariant = [#reply | #inReply]
 
@@ -237,8 +233,6 @@ module ReplyContextView = {
     </ContextLineView>
 }
 
-let \"ReplyContext" = ReplyContextView.make
-
 let rendersEmbed = embed =>
   switch Post.parseEmbed(embed) {
   | Labeler(_) | Unknown(_) => false
@@ -326,8 +320,6 @@ module PostBodyView = {
   }
 }
 
-let \"PostBody" = PostBodyView.make
-
 module RecordCardView = {
   @react.component
   let make = (~embed: Post.recordView) =>
@@ -345,8 +337,6 @@ module RecordCardView = {
       </NativeView>
     }
 }
-
-let \"RecordCard" = RecordCardView.make
 
 type replyParams = {
   replyTo: {
@@ -402,5 +392,3 @@ module PostActionsView = {
       }
     }
 }
-
-let \"PostActions" = PostActionsView.make

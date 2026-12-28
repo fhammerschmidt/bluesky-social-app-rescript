@@ -287,5 +287,3 @@ let make = (~feed: GroupedNotificationTypes.feed) => {
     </>
   }
 }
-
-let \"LoadingSkeleton" = make

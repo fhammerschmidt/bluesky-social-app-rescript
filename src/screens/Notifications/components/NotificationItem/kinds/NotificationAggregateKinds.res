@@ -2,11 +2,6 @@ module Style = NativeStyle
 module PostView = RescriptAtproto.PostView
 module Types = GroupedNotificationTypes
 
-@module("../links") @variadic
-external makePostLink: (PostView.t, array<string>) => string = "makePostLink"
-
-@module("../links") external makeActivityListLink: array<string> => string = "makeActivityListLink"
-
 type reaction = Like | Repost | LikeViaRepost | RepostViaRepost | GeneratorLike
 
 let glyph = mode =>
@@ -156,8 +151,8 @@ let richOthers = (mode, actor, others) => {
   )
 }
 
-let sentence = (mode, translate, names) =>
-  switch Group.audience(names) {
+let sentence = (mode, translate, names: Group.audience) =>
+  switch names {
   | Single({actor, name}) => (labelSingle(mode, translate, name), richSingle(mode, actor))
   | Pair({actor, name, second, secondName}) => (
       labelPair(mode, translate, name, secondName),
@@ -215,7 +210,7 @@ module PostReactionRow = {
     let mediaBlurred = Media.usePostMediaBlurred(post)
     <Group
       notification
-      href={makePostLink(post, [])}
+      href={NotificationLinks.makePostLink(post)}
       label
       testID={"notification-" ++ groupId(notification)}
     >
@@ -235,7 +230,7 @@ module ReactionRow = {
   @react.component
   let make = (~notification: Types.groupNotification, ~mode: reaction) => {
     let {translate} = Lingui.useLingui()
-    let names = Group.useGroupNames(notification)
+    let names = Group.useAudience(notification)
     let (label, rich) = sentence(mode, translate, names)
     switch notification {
     | GroupLike({post})
@@ -255,14 +250,10 @@ module LikeRow = {
   let make = (~notification: Types.groupNotification) => <ReactionRow notification mode=Like />
 }
 
-let \"LikeNotification" = LikeRow.make
-
 module RepostRow = {
   @react.component
   let make = (~notification: Types.groupNotification) => <ReactionRow notification mode=Repost />
 }
-
-let \"RepostNotification" = RepostRow.make
 
 module LikeViaRepostRow = {
   @react.component
@@ -270,15 +261,11 @@ module LikeViaRepostRow = {
     <ReactionRow notification mode=LikeViaRepost />
 }
 
-let \"LikeViaRepostNotification" = LikeViaRepostRow.make
-
 module RepostViaRepostRow = {
   @react.component
   let make = (~notification: Types.groupNotification) =>
     <ReactionRow notification mode=RepostViaRepost />
 }
-
-let \"RepostViaRepostNotification" = RepostViaRepostRow.make
 
 type multiReaction =
   | MultiPostLikeMode
@@ -396,7 +383,7 @@ module MultiPostRow = {
     let {actor, posts, postUris, count} = data
     let name = NotificationText.useDisplayName(actor)
     let post = Types.asArray(posts)[0]->Option.getOrThrow
-    let href = makeActivityListLink(postUris)
+    let href = NotificationLinks.makeActivityListLink(postUris)
     let embed = PostView.embed(post)
     let hasThumbnails = !Array.isEmpty(Media.getPostThumbnails(embed))
     let mediaBlurred = Media.usePostMediaBlurred(post)
@@ -428,8 +415,6 @@ module MultiPostLikeRow = {
     }
 }
 
-let \"MultiPostLikeNotification" = MultiPostLikeRow.make
-
 module MultiPostRepostRow = {
   @react.component
   let make = (~notification: Types.notificationView) =>
@@ -438,8 +423,6 @@ module MultiPostRepostRow = {
     | None => React.null
     }
 }
-
-let \"MultiPostRepostNotification" = MultiPostRepostRow.make
 
 module MultiPostLikeViaRepostRow = {
   @react.component
@@ -450,8 +433,6 @@ module MultiPostLikeViaRepostRow = {
     }
 }
 
-let \"MultiPostLikeViaRepostNotification" = MultiPostLikeViaRepostRow.make
-
 module MultiPostRepostViaRepostRow = {
   @react.component
   let make = (~notification: Types.notificationView) =>
@@ -461,13 +442,11 @@ module MultiPostRepostViaRepostRow = {
     }
 }
 
-let \"MultiPostRepostViaRepostNotification" = MultiPostRepostViaRepostRow.make
-
 module GeneratorLikeRow = {
   @react.component
   let make = (~notification: Types.groupNotification) => {
     let {translate} = Lingui.useLingui()
-    let names = Group.useGroupNames(notification)
+    let names = Group.useAudience(notification)
     let (label, rich) = sentence(GeneratorLike, translate, names)
     switch notification {
     | GroupGeneratorLike({generator}) =>
@@ -496,8 +475,6 @@ module GeneratorLikeRow = {
   }
 }
 
-let \"GeneratorLikeNotification" = GeneratorLikeRow.make
-
 @inline(never)
 let subscriptionLabelPair = (translate, name, secondName) =>
   translate(Lingui.msgTag`New posts from ${Lingui.Text(name)} and ${Lingui.Text(secondName)}`)
@@ -521,8 +498,8 @@ let subscriptionLabelSingle = (translate, name, count, hasReply) =>
       )
 
 @inline(never)
-let subscriptionRich = (names: Group.groupNames, count, hasReply) =>
-  switch Group.audience(names) {
+let subscriptionRich = (names: Group.audience, count, hasReply) =>
+  switch names {
   | Pair({actor, second}) =>
     Lingui.transWithComponents(
       Lingui.msg({message: "New posts from <0/> and <1/>"}),
@@ -566,19 +543,26 @@ module SubscribedPostRow = {
   @react.component
   let make = (~notification: Types.groupNotification) => {
     let {translate} = Lingui.useLingui()
-    let names = Group.useGroupNames(notification)
+    let names = Group.useAudience(notification)
     switch notification {
     | GroupSubscribedPost({items, count, postUris}) =>
       let {post, ?parent} = Types.asArray(items)[0]->Option.getOrThrow
       let replyParent = count === 1.0 ? parent : None
       let hasReply = replyParent->Option.isSome
       let isOnePost = Array.length(postUris) === 1
-      let isOneAuthor = names.others === 0.0
-      let href = isOnePost ? makePostLink(post, []) : makeActivityListLink(postUris)
+      let (actor, name, others) = switch names {
+      | Single({actor, name}) => (actor, name, 0.0)
+      | Pair({actor, name}) => (actor, name, 1.0)
+      | Others({actor, name, others}) => (actor, name, others)
+      }
+      let isOneAuthor = others === 0.0
+      let href = isOnePost
+        ? NotificationLinks.makePostLink(post)
+        : NotificationLinks.makeActivityListLink(postUris)
       let embed = PostView.embed(post)
       let hasThumbnails = !Array.isEmpty(Media.getPostThumbnails(embed))
       let mediaBlurred = Media.usePostMediaBlurred(post)
-      let label = switch Group.audience(names) {
+      let label = switch names {
       | Pair({name, secondName}) => subscriptionLabelPair(translate, name, secondName)
       | Others({name, others}) => subscriptionLabelOthers(translate, name, others)
       | Single({name}) => subscriptionLabelSingle(translate, name, count, hasReply)
@@ -586,7 +570,7 @@ module SubscribedPostRow = {
       <Group notification href label testID={"notification-" ++ groupId(notification)}>
         {isOneAuthor
           ? <Avatar
-              profile=names.actor
+              profile=actor
               icon=SvgIconNotification.\"NotificationActivitySmall_Filled_Corner0_Rounded"
               tone=#activity
             />
@@ -603,9 +587,7 @@ module SubscribedPostRow = {
           <Aggregate.PostPreviewView post />
           <NotificationText.TimestampText date={groupDate(notification)} />
           {!isOnePost
-            ? <Aggregate.AllLink
-                href label={subscriptionViewAll(translate, names.name, names.others)}
-              />
+            ? <Aggregate.AllLink href label={subscriptionViewAll(translate, name, others)} />
             : ReactElements.falseNode}
         </Root.ContentView>
         <TrailingMedia embed hasThumbnails mediaBlurred />
@@ -614,5 +596,3 @@ module SubscribedPostRow = {
     }
   }
 }
-
-let \"SubscribedPostNotification" = SubscribedPostRow.make

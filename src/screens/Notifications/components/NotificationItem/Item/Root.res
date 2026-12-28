@@ -2,8 +2,6 @@ module Style = NativeStyle
 
 let rowGutter = RescriptUi.spaceMd
 let rowGap = RescriptUi.spaceMd
-let \"ROW_GUTTER" = rowGutter
-let \"ROW_GAP" = rowGap
 
 type itemContext = {isRead: bool}
 let itemContext = React.createContext({isRead: true})
@@ -106,8 +104,6 @@ let make = (
   </ItemProvider>
 }
 
-let \"Root" = make
-
 module ContentView = {
   @react.component
   let make = (~style=?, ~children) =>
@@ -122,8 +118,6 @@ module ContentView = {
     </NativeView>
 }
 
-let \"Content" = ContentView.make
-
 module TrailingView = {
   @react.component
   let make = (~style=?, ~children) =>
@@ -131,5 +125,3 @@ module TrailingView = {
       {children}
     </NativeView>
 }
-
-let \"Trailing" = TrailingView.make

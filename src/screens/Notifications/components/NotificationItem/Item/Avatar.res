@@ -7,7 +7,6 @@ let conversationPurple = "#8679FC"
 let avatarSize = 42.0
 let badgeSize = 20.0
 let badgeRing = 2.0
-let \"AVATAR_SIZE" = avatarSize
 
 let slotSize = Style.Object(
   dict{
@@ -107,8 +106,6 @@ let make = (
   </NativeView>
 }
 
-let \"Avatar" = make
-
 @module("#/components/icons/common") @scope("sizes") external iconSize: float = "xl"
 
 let iconSlot = Style.Array([
@@ -157,8 +154,6 @@ module GlyphView = {
     </NativeView>
 }
 
-let \"Icon" = GlyphView.make
-
 module AvatarPlaceholder = {
   @react.component
   let make = () => {
@@ -172,8 +167,6 @@ module AvatarPlaceholder = {
   }
 }
 
-let \"AvatarSkeleton" = AvatarPlaceholder.make
-
 module IconPlaceholder = {
   @react.component
   let make = () =>
@@ -181,5 +174,3 @@ module IconPlaceholder = {
       <Skeleton.Round size=iconSize />
     </NativeView>
 }
-
-let \"IconSkeleton" = IconPlaceholder.make

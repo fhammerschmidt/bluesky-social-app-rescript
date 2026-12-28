@@ -11,7 +11,10 @@ jest.mock('#/lib/hooks/useBottomBarOffset', () => ({}))
 jest.mock('#/state/queries/notifications/grouped', () => ({}))
 jest.mock('#/state/queries/notifications/unread', () => ({}))
 jest.mock('#/view/com/util/List', () => ({}))
-jest.mock('#/screens/Notifications/components/NotificationItem', () => ({}))
+jest.mock(
+  '#/screens/Notifications/components/NotificationItem/NotificationItem',
+  () => ({}),
+)
 jest.mock('#/screens/Notifications/components/PagerView', () => ({}))
 jest.mock('#/screens/Notifications/components/RefreshPill', () => ({}))
 jest.mock('#/components/Link', () => ({}))
