@@ -107,6 +107,20 @@ module Prompt = {
     @module("#/components/Prompt") external make: React.component<props> = "Cancel"
   }
 
+  module BasicAsync = {
+    type props = {
+      control: BadgeUi.dialogControl,
+      title: string,
+      description?: string,
+      onConfirm: unit => promise<unit>,
+      confirmButtonCta?: string,
+      confirmButtonColor?: [#negative],
+      showCancel?: bool,
+    }
+
+    @module("#/components/Prompt") external make: React.component<props> = "Basic"
+  }
+
   module Basic = {
     type props = {
       control: BadgeUi.dialogControl,

@@ -230,11 +230,6 @@
       "count": 1
     }
   },
-  "src/components/verification/VerificationRemovePrompt.tsx": {
-    "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
   "src/lib/async/retry.ts": {
     "typescript/no-explicit-any": {
       "count": 2
