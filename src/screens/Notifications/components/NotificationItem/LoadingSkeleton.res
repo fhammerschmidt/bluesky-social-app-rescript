@@ -20,11 +20,6 @@ let dimensions = (width, height) => Style.Object(
 
 let even = index => Int.mod(index, 2) === 0
 
-module HeadlineWithButton = {
-  type props = {button: React.element, children: React.element}
-  @module("./Item/profile") external make: React.component<props> = "HeadlineWithButton"
-}
-
 module PostControlsSkeleton = {
   let make = PostControls.\"PostControlsSkeleton"
 }
@@ -156,9 +151,9 @@ module FollowSkeleton = {
     <Row>
       <Avatar.AvatarPlaceholder />
       <Root.ContentView>
-        <HeadlineWithButton button={<FollowButtonSkeleton />}>
+        <NotificationProfile.Headline button={<FollowButtonSkeleton />}>
           <Lines style=RescriptUi.textMd widths={[Percent(isEven ? "60%" : "50%")]} />
-        </HeadlineWithButton>
+        </NotificationProfile.Headline>
         <Lines blend=true style=RescriptUi.textSm widths={[Percent(isEven ? "45%" : "55%")]} />
         <TimestampSkeleton />
       </Root.ContentView>

@@ -45,8 +45,8 @@ import {
 } from './avatarRow'
 import {Expandable} from './Expandable'
 import {useSuppressHover} from './hover'
+import {ActorList, ShowMoreActorsButton} from './NotificationProfile'
 import {useDisplayName} from './NotificationText'
-import {ActorList, ShowMoreActorsButton} from './profile'
 import {Root, useRowBackgroundColor} from './Root'
 
 type ProfileView = app.bsky.actor.defs.ProfileViewBasic

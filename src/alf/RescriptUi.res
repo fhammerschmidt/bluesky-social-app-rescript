@@ -690,3 +690,6 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 @module("#/alf") @scope(("tokens", "borderRadius")) external borderRadius2xs: float = "_2xs"
 
 @send external preventDefault: gestureEvent => unit = "preventDefault"
+
+@module("#/alf") @scope(("tokens", "fontSize")) external fontSizeMd: float = "md"
+@module("#/alf") @scope(("tokens", "lineHeight")) external lineHeightSnug: float = "snug"
