@@ -64,10 +64,14 @@ jest.mock(
     return {ActivityContentHider: Mock, make: Mock}
   },
 )
-jest.mock('#/screens/Atmosphere/ActivityTab/components/ActivityRow', () => ({
-  ActivityRow: () => null,
-  ActivityWarning: () => null,
-}))
+jest.mock('#/screens/Atmosphere/ActivityTab/components/ActivityRow', () => {
+  const Warning = () => null
+  return {
+    ActivityRow: () => null,
+    ActivityWarning: Warning,
+    Warning$make: Warning,
+  }
+})
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityContentCard',
   () => {

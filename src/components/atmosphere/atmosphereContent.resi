@@ -1,5 +1,5 @@
 type articleView = PublicationUtils.articleView
-type publicationView
+type publicationView = PublicationUtils.publication
 
 type galleryView = {
   items: array<unknown>,

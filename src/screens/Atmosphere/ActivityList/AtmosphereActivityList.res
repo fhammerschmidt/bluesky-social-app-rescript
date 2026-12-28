@@ -21,13 +21,6 @@ module List = {
   @module("#/view/com/util/List") external make: React.component<props> = "List"
 }
 
-module Warning = {
-  type props = {}
-
-  @module("#/screens/Atmosphere/ActivityTab/components/ActivityRow")
-  external make: React.component<props> = "ActivityWarning"
-}
-
 let keyExtractor = (item: Items.item, index) => item.uri ++ ":" ++ Int.toString(index)
 
 module Item = {
@@ -49,7 +42,7 @@ module Item = {
             <ActivityContentCard content />
           </AtmosphereMetricsContext.ContentItem>
         </ActivityContentHider>
-      | _ => <Warning />
+      | _ => <ActivityRow.Warning />
       }}
     </NativeView>
 }

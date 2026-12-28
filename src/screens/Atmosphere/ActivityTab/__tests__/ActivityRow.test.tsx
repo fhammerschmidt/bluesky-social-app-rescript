@@ -111,13 +111,14 @@ jest.mock('#/components/Admonition', () => {
     ),
   }
 })
-jest.mock('#/view/com/util/TimeElapsed', () => ({
-  TimeElapsed: ({
+jest.mock('#/view/com/util/TimeElapsed', () => {
+  const Mock = ({
     children,
   }: {
     children: (props: {timeElapsed: string}) => React.ReactNode
-  }) => children({timeElapsed: '1h'}),
-}))
+  }) => children({timeElapsed: '1h'})
+  return {TimeElapsed: Mock, make: Mock}
+})
 jest.mock('#/view/com/util/UserAvatar', () => ({
   PreviewableUserAvatar: () => null,
 }))
@@ -197,9 +198,10 @@ jest.mock('#/components/atmosphere/PhotoCard', () => ({
 }))
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityGroupList',
-  () => ({
-    ActivityGroupList: () => null,
-  }),
+  () => {
+    const Mock = () => null
+    return {ActivityGroupList: Mock, make: Mock}
+  },
 )
 
 i18n.loadAndActivate({locale: 'en', messages: {}})

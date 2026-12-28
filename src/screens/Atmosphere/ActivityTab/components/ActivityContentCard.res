@@ -1,5 +1,5 @@
 type variant = [#default | #compact]
-type recommenders = {actors: array<ProfileModeration.view>, actorCount: int}
+type recommenders = ActivityRowTypes.recommenders
 
 module Document = {
   type props = {
