@@ -10,7 +10,7 @@ const walkers = [
   '#/state/queries/LegacyPostFeedCache',
   '#/state/queries/notifications/grouped',
   '#/state/queries/usePostThread/queryCache',
-  '#/state/queries/search-posts-v2',
+  '#/state/queries/SearchPostsV2',
   '#/state/queries/QuoteQueryCache',
   '#/state/queries/ExploreFeedPreviews',
   '#/state/queries/bookmarks/useBookmarksQuery',

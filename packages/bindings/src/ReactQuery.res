@@ -1331,3 +1331,20 @@ type cachedQueryOptions<'key, 'result> = {
 @send
 external fetchCachedQuery: (client, cachedQueryOptions<'key, 'result>) => promise<'result> =
   "fetchQuery"
+
+// Native query observer passes the prior query alongside its cached data.
+type keyedQuery<'key> = {queryKey: 'key}
+
+type previousSignalOptions<'key, 'result> = {
+  @as("queryKey") previousSignalKey: 'key,
+  @as("enabled") previousSignalEnabled: bool,
+  @as("staleTime") previousSignalStaleTime: float,
+  @as("queryFn") previousSignalRun: signalContext => promise<'result>,
+  @as("placeholderData")
+  previousSignalPlaceholder?: (option<'result>, option<keyedQuery<'key>>) => option<'result>,
+}
+
+@module("@tanstack/react-query")
+external usePreviousSignalQuery: previousSignalOptions<'key, 'result> => observedQueryResult<
+  'result,
+> = "useQuery"

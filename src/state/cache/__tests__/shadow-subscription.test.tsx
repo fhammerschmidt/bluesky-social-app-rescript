@@ -40,7 +40,7 @@ for (const path of [
   '#/state/queries/LegacyPostFeedCache',
   '#/state/queries/QuoteQueryCache',
   '#/state/queries/profile',
-  '#/state/queries/search-posts-v2',
+  '#/state/queries/SearchPostsV2',
   '#/state/queries/suggestedFollowsQueries',
   '#/state/queries/trending/useGetSuggestedOnboardingUsersQuery',
   '#/state/queries/trending/useGetSuggestedUsersForDiscoverQuery',

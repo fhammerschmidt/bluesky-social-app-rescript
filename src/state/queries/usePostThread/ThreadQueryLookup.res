@@ -123,9 +123,6 @@ external notificationPosts: postFinder = "findAllPostsInQueryData"
 @module("#/state/queries/QuoteQueryCache")
 external quotedPosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/search-posts-v2")
-external searchPosts: postFinder = "findAllPostsInQueryData"
-
 @module("#/state/queries/bookmarks/useBookmarksQuery")
 external bookmarkedPosts: postFinder = "findAllPostsInQueryData"
 
@@ -143,7 +140,8 @@ let getThreadPlaceholderCandidates = (queryClient, uri, postNumbering) =>
               uri,
             )->IterableIterator.asIterable,
           () => quotedPosts(queryClient, uri),
-          () => searchPosts(queryClient, uri),
+          () =>
+            SearchPostsV2.findAllPostsInQueryData(queryClient, uri)->IterableIterator.asIterable,
           () => bookmarkedPosts(queryClient, uri),
           () =>
             ExploreFeedPreviews.findAllPostsInQueryData(
