@@ -13,10 +13,6 @@ type feedParams = {mergeFeedEnabled: bool, mergeFeedSources: array<string>}
 @module("#/lib/hooks/useSetTitle") external useSetTitle: Nullable.t<string> => unit = "useSetTitle"
 let useOTAUpdates = UseOTAUpdates.useOTAUpdates
 
-@module("#/lib/notifications/notifications")
-external useRequestNotificationsPermission: unit => [#Home] => promise<unit> =
-  "useRequestNotificationsPermission"
-
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiveCallback"
 

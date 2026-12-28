@@ -7,6 +7,6 @@
   "sources": [{"dir": "src", "subdirs": true}],
   "package-specs": {"module": "esmodule", "in-source": true},
   "suffix": ".res.js",
-  "module-variants": ["android", "ios", "native", "web"],
+  "module-variants": ["android", "ios", "native", "web", "e2e"],
   "sourceMap": {"enabled": "always", "mode": "linked", "sourcesContent": true}
 }

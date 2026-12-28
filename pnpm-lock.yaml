@@ -904,6 +904,9 @@ importers:
       '@braintree/sanitize-url':
         specifier: 6.0.4
         version: 6.0.4
+      '@bsky.app/expo-background-notification-handler':
+        specifier: link:../../modules/expo-background-notification-handler
+        version: link:../../modules/expo-background-notification-handler
       '@bsky.app/expo-bluesky-image-compressor':
         specifier: link:../../modules/expo-bluesky-image-compressor
         version: link:../../modules/expo-bluesky-image-compressor

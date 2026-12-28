@@ -152,7 +152,7 @@ let make = (props: U.baseProps) => {
   let onPress = React.useCallback5(e => {
     convo.view.members->Array.forEach(member => ConvoUi.cacheProfile(queryClient, member))
     ConversationQueries.precacheConvoQuery(queryClient, convo.view)
-    U.decrementBadgeCount(convo.view->U.unreadCount)->ignore
+    Notifications.decrementBadgeCount(convo.view->U.unreadCount)->ignore
     if isDeletedAccount {
       e->U.preventDefault
       menuControl->U.openMenu(e)

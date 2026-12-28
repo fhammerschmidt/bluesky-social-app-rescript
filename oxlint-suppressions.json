@@ -277,14 +277,6 @@
       "count": 2
     }
   },
-  "src/lib/notifications/notifications.ts": {
-    "typescript/no-floating-promises": {
-      "count": 4
-    },
-    "typescript/no-unsafe-enum-comparison": {
-      "count": 2
-    }
-  },
   "src/lib/react-query.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
