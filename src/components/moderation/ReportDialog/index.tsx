@@ -41,23 +41,23 @@ import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
 import {useSubmitReportMutation} from './action'
+import {useCopyForSubject} from './copy'
 import {
   BSKY_LABELER_ONLY_REPORT_REASONS,
   BSKY_LABELER_ONLY_SUBJECT_TYPES,
   NCII_FORM,
   NEW_TO_OLD_REASONS_MAP,
   SUPPORT_PAGE,
-} from './const'
-import {useCopyForSubject} from './copy'
-import {classifyReportError} from './errors'
+} from './ReportConstants'
 import {useReportDialogMetadataContext} from './ReportDialogMetadataContext'
+import {classifyReportError} from './ReportErrors'
 import {
   getNciiQualificationOutcome,
   initialState,
   type NciiQualification as NciiQualificationState,
   reducer,
   type ReportAction,
-} from './state'
+} from './ReportState'
 import {type ReportDialogProps, type ReportSubject} from './types'
 import {parseReportSubject} from './utils/parseReportSubject'
 import {
