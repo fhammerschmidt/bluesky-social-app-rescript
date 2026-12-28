@@ -45,7 +45,7 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
       )
     }
   }, (ax, position, recId, recommendationKey, Pack.uri(view)))
-  let onLayout = Layout.useOnboardingScrollViewVisibility(visibilityRef, onVisible)
+  let onLayout = OnboardingLayout.useOnboardingScrollViewVisibility(visibilityRef, onVisible)
 
   let onFollowAll = () =>
     StarterPackHeaderUi.followStarterPackMembers(

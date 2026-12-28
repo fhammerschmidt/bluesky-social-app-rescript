@@ -100,7 +100,7 @@ import {
 import {
   CENTER_COLUMN_OFFSET,
   CENTER_COLUMN_WIDTH,
-} from '#/components/Layout/const'
+} from '#/components/Layout/layoutConstants'
 import * as Menu from '#/components/Menu'
 import * as Prompt from '#/components/Prompt'
 import {Text} from '#/components/Typography'

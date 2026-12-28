@@ -5,7 +5,7 @@ module OffsetProvider = {
 }
 
 let centeredViewOffsetContext: LayoutContext.offset = {isWithinOffsetView: true}
-@module("#/components/Layout/const") external centerWidth: float = "CENTER_COLUMN_WIDTH"
+@module("#/components/Layout/layoutConstants") external centerWidth: float = "CENTER_COLUMN_WIDTH"
 
 @val @scope("Object")
 external composeViewProps: (viewDefaults, dict<unknown>) => viewDefaults = "assign"

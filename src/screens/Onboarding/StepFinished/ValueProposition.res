@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 module HeaderSlot = {
   type props = {children: React.element}
 
-  @module("#/screens/Onboarding/Layout") @scope("OnboardingHeaderSlot")
+  @module("#/screens/Onboarding/OnboardingLayout") @scope("OnboardingHeaderSlot")
   external make: React.component<props> = "Portal"
 }
 

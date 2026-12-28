@@ -56,7 +56,7 @@ const mockTheme = {
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_, key) => ({[String(key)]: true})}),
 }))
-jest.mock('#/screens/Onboarding/Layout', () => {
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => {
   const {View, Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

@@ -5,28 +5,28 @@ module ButtonText = BadgeUi.ButtonText
 module Position = {
   type props = {key?: string}
 
-  @module("#/screens/Onboarding/Layout")
+  @module("#/screens/Onboarding/OnboardingLayout")
   external make: React.component<props> = "OnboardingPosition"
 }
 
 module Title = {
   type props = {style: Style.t, children: React.element}
 
-  @module("#/screens/Onboarding/Layout")
+  @module("#/screens/Onboarding/OnboardingLayout")
   external make: React.component<props> = "OnboardingTitleText"
 }
 
 module Description = {
   type props = {children: React.element}
 
-  @module("#/screens/Onboarding/Layout")
+  @module("#/screens/Onboarding/OnboardingLayout")
   external make: React.component<props> = "OnboardingDescriptionText"
 }
 
 module Controls = {
   type props = {children: React.element}
 
-  @module("#/screens/Onboarding/Layout") @scope("OnboardingControls")
+  @module("#/screens/Onboarding/OnboardingLayout") @scope("OnboardingControls")
   external make: React.component<props> = "Portal"
 }
 

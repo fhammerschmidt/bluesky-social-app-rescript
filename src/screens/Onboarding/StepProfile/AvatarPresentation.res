@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 module Title = {
   type props = {children: React.element}
 
-  @module("#/screens/Onboarding/Layout")
+  @module("#/screens/Onboarding/OnboardingLayout")
   external make: React.component<props> = "OnboardingTitleText"
 }
 

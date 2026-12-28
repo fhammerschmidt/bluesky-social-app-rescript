@@ -3,7 +3,7 @@ import {atoms as baseAtoms} from '@bsky.app/alf'
 
 import {CARD_ASPECT_RATIO} from '#/lib/constants'
 import {native, platform, web} from '#/alf/util/platform'
-import * as Layout from '#/components/Layout'
+import * as Layout from '#/components/Layout/layoutConstants'
 
 const EXP_CURVE = 'cubic-bezier(0.16, 1, 0.3, 1)'
 

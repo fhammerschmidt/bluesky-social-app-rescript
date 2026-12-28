@@ -5,7 +5,7 @@ module OffsetProvider = {
   let make = React.Context.provider(LayoutContext.scrollbarOffsetContext)
 }
 
-@module("#/components/Layout/const") external centerWidth: float = "CENTER_COLUMN_WIDTH"
+@module("#/components/Layout/layoutConstants") external centerWidth: float = "CENTER_COLUMN_WIDTH"
 
 @get external atomColor: RescriptUi.colorAtom => string = "color"
 

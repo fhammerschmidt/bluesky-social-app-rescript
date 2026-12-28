@@ -65,7 +65,7 @@ jest.mock('#/screens/Onboarding/state', () => ({
     dispatch: mockDispatch,
   }),
 }))
-jest.mock('#/screens/Onboarding/Layout', () => {
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => {
   const {View, Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

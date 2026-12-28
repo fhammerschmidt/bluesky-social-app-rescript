@@ -122,7 +122,7 @@ jest.mock('#/screens/Search/util/useSuggestedOnboardingUsers', () => ({
     }
   },
 }))
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   OnboardingPosition: () => null,
   OnboardingTitleText: ({children}: PropsWithChildren) => (
     <MockText>{children}</MockText>

@@ -156,7 +156,7 @@ jest.mock('#/lib/batchedUpdates', () => ({
     mockEvents.push(['batch:end'])
   },
 }))
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   useOnboardingScrollViewVisibility: (_ref: unknown, onVisible: () => void) => {
     mockOnVisible = onVisible
     return onVisible
