@@ -109,9 +109,9 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       navigation->ReactNavigation.goBack
     } else {
       navigation->ReactNavigation.dispatch(
-        ProfileHeaderShellUi.getHomeNavigationAction(
-          navigation->ReactNavigation.getState,
-          #navigate,
+        NavigationActions.getHomeNavigationAction(
+          Some(navigation->ReactNavigation.getState),
+          Some(#navigate),
         ),
       )
     }

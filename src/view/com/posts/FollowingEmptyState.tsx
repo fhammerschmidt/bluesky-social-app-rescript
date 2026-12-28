@@ -5,7 +5,7 @@ import {useNavigation} from '@react-navigation/native'
 
 import {usePalette} from '#/lib/hooks/usePalette'
 import {MagnifyingGlassIcon} from '#/lib/icons'
-import {getTabNavigationAction} from '#/lib/routes/navigation'
+import {getTabNavigationAction} from '#/lib/routes/NavigationActions'
 import {type NavigationProp} from '#/lib/routes/types'
 import {s} from '#/lib/styles'
 import {atoms as a} from '#/alf'

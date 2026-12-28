@@ -73,7 +73,11 @@ let \"GroupChatsAnnouncement" = React.component((_props: SettingsScreenUi.emptyP
       control,
       () =>
         navigation->ReactNavigation.dispatch(
-          NuxDialogUi.groupChatAction({pushToNewGroupChat: true}),
+          NavigationActions.getMessagesNavigationAction(
+            Some({pushToNewGroupChat: true}),
+            None,
+            None,
+          ),
         ),
     )
   }, (control, navigation))

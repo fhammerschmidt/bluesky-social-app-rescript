@@ -163,7 +163,7 @@ jest.mock('#/state/session', () => ({
   usePdsClient: jest.fn(),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getHomeNavigationAction: (state: object, method: string) =>
     mockHomeAction(state, method),
 }))

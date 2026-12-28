@@ -171,9 +171,9 @@ let make = () => {
               setSelectedFeed(Nullable.make(feed))
               ReactNavigation.dispatch(
                 navigation,
-                ProfileHeaderShellUi.getHomeNavigationAction(
-                  ReactNavigation.getState(navigation),
-                  #navigate,
+                NavigationActions.getHomeNavigationAction(
+                  Some(ReactNavigation.getState(navigation)),
+                  Some(#navigate),
                 ),
               )
               if (

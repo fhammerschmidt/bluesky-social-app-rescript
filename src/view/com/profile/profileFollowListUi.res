@@ -18,9 +18,6 @@ external useProfileFollowsQuery: (
 
 @module("#/env") external isWeb: bool = "IS_WEB"
 
-@module("#/lib/routes/navigation")
-external getTabNavigationAction: string => ReactNavigation.action = "getTabNavigationAction"
-
 let userDid = () => {
   let {?currentAccount} = BadgeUi.useSession()
   currentAccount->Nullable.fromOption->Nullable.toOption->Option.map(account => account.did)

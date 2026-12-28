@@ -29,10 +29,10 @@ let \"ChatEnded" = (props: props) => {
     {
       onSuccess: _ =>
         navigation->AfterReportUi.dispatch(
-          AfterReportUi.navigationAction(
-            {animation: #pop},
-            navigation->AfterReportUi.getState,
-            #replace,
+          NavigationActions.getMessagesNavigationAction(
+            Some({animation: #pop}),
+            Some(ReactNavigation.getState(navigation)),
+            Some(#replace),
           ),
         ),
       onError: reason => {

@@ -91,7 +91,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
 }))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getTabNavigationAction: () => mockAction,
 }))
 jest.mock('#/state/queries/resolveUri', () => ({

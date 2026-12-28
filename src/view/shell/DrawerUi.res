@@ -5,18 +5,6 @@ type surface = [#drawer | #drawerHeader]
 type metric = {item: navItem, surface: surface}
 @send external navClick: (PostUi.analytics, @as("nav:click") _, metric) => unit = "metric"
 
-@module("#/lib/routes/navigation")
-external navigationAction: TabToNavItem.sidebarTab => Navigation.action = "getTabNavigationAction"
-
-@module("#/lib/routes/navigation")
-external navigationActionWithProfile: (
-  TabToNavItem.sidebarTab,
-  option<string>,
-) => Navigation.action = "getTabNavigationAction"
-
-@module("#/lib/routes/navigation")
-external resetAction: TabToNavItem.sidebarTab => Navigation.action = "getTabResetAction"
-
 let navigateInsideTab = (navigation, state, tab: TabToNavItem.sidebarTab) => {
   let tabName = (tab :> string)
   switch NavigationRoutes.getTabState(Some(state), tabName) {
@@ -33,10 +21,10 @@ let navigateInsideTab = (navigation, state, tab: TabToNavItem.sidebarTab) => {
         Navigation.stackPopToTop(),
         dict{"target": JsValue.toUnknown(target)},
       )
-    | _ => resetAction(tab)
+    | _ => NavigationActions.getTabResetAction(tab, None)
     }
     Navigation.dispatch(navigation, action)
-  | Outside => Navigation.dispatch(navigation, navigationAction(tab))
+  | Outside => Navigation.dispatch(navigation, NavigationActions.getTabNavigationAction(tab, None))
   }
 }
 
@@ -54,7 +42,7 @@ let pressTab = (
   if AppEnv.isWeb {
     Navigation.dispatch(
       navigation,
-      navigationActionWithProfile(
+      NavigationActions.getTabNavigationAction(
         tab :> TabToNavItem.sidebarTab,
         currentAccount->Option.map(account => account.handle),
       ),
@@ -78,7 +66,7 @@ let secondaryItem = (tab: secondaryTab): navItem =>
 let navigateSecondary = (~navigation, ~setDrawerOpen, tab: secondaryTab) => {
   let tab = (tab :> TabToNavItem.sidebarTab)
   if AppEnv.isWeb {
-    Navigation.dispatch(navigation, navigationAction(tab))
+    Navigation.dispatch(navigation, NavigationActions.getTabNavigationAction(tab, None))
   } else {
     navigateInsideTab(navigation, Navigation.getState(navigation), tab)
   }

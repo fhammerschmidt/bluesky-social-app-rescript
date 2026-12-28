@@ -61,7 +61,7 @@ jest.mock('#/lib/hooks/useAccountSwitcher', () => ({
 jest.mock('#/lib/notifications/util', () => ({
   logger: {error: (...args: unknown[]) => mockLogger.error(...args)},
 }))
-jest.mock('#/lib/routes/navigation', () => ({}))
+jest.mock('#/lib/routes/NavigationActions', () => ({}))
 jest.mock('#/state/events', () => ({}))
 jest.mock('#/state/messages/currentConvoId', () => ({
   useCurrentConvoId: () => ({}),

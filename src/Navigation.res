@@ -8,26 +8,8 @@ let getCurrentRouteName = () =>
 
 let isNavigationReady = () => ReactNavigation.isReady(navigationRef)
 
-type destination<'params> = {name: string, params: 'params}
-type messagesParams = {pushToConversation: string}
-
-@module("#/lib/routes/navigation")
-external getCommonNavigationAction: (
-  destination<'params>,
-  option<ReactNavigation.state>,
-) => ReactNavigation.action = "getCommonNavigationAction"
-
-@module("#/lib/routes/navigation")
-external getMessagesNavigationAction: option<messagesParams> => ReactNavigation.action =
-  "getMessagesNavigationAction"
-
+type destination<'params> = NavigationActionTypes.destination<'params>
 type primaryTab = [#Home | #Search | #Messages | #Notifications]
-
-@module("#/lib/routes/navigation")
-external getTabNavigationAction: primaryTab => ReactNavigation.action = "getTabNavigationAction"
-
-@module("#/lib/routes/navigation")
-external getTabResetAction: primaryTab => ReactNavigation.action = "getTabResetAction"
 
 let waitForState = resolve => {
   // The callback removes itself after the next navigation state event.
@@ -52,13 +34,13 @@ let dispatchNavigationAction = action =>
   }
 
 // These helpers may also be used from outside RoutesContainer.
-let navigate = destination => {
+let navigate = (destination: destination<'params>) => {
   let state = isNavigationReady() ? ReactNavigation.getRootState(navigationRef) : None
   let names = state->Option.flatMap(ReactNavigation.routeNames)
   if names->Option.mapOr(false, names => names->Array.includes(destination.name)) {
     dispatchNavigationAction(ReactNavigation.commonNavigate(destination.name, destination.params))
   } else {
-    dispatchNavigationAction(getCommonNavigationAction(destination, state))
+    dispatchNavigationAction(NavigationActions.getCommonNavigationAction(destination, state))
   }
 }
 
@@ -71,7 +53,9 @@ let navigateToPath = path =>
 
 let resetToTab = tab => {
   if isNavigationReady() {
-    dispatchNavigationAction(getTabNavigationAction(tab))->ignore
+    dispatchNavigationAction(
+      NavigationActions.getTabNavigationAction(tab :> TabToNavItem.sidebarTab, None),
+    )->ignore
     if ReactNavigation.containerCanGoBack(navigationRef) {
       ReactNavigation.dispatchContainer(navigationRef, ReactNavigation.stackPopToTop())
     }
@@ -81,7 +65,10 @@ let resetToTab = tab => {
 // Resolves after the reset's navigation state event, or after the watchdog.
 let reset = () =>
   if isNavigationReady() {
-    ReactNavigation.dispatchContainer(navigationRef, getTabResetAction(#Home))
+    ReactNavigation.dispatchContainer(
+      navigationRef,
+      NavigationActions.getTabResetAction(#Home, None),
+    )
     JsPromise.race([Timeout.timeout(1000.), Promise.make((resolve, _) => waitForState(resolve))])
   } else {
     Promise.resolve()
@@ -194,13 +181,15 @@ let make = ({?children, ?restricted}: props) => {
     if !belongsToAccount(payload) {
       prepareAccountSwitch(payload)
     } else {
-      let params = switch reason(payload) {
+      let params: option<NavigationActionTypes.messagesParams> = switch reason(payload) {
       | "chat-message" | "chat-reaction" | "chat-added-to-group" =>
         Some({pushToConversation: convoId(payload)})
       // A removed/rejected group conversation is unavailable to the recipient.
       | _ => None
       }
-      dispatchNavigationAction(getMessagesNavigationAction(params))->ignore
+      dispatchNavigationAction(
+        NavigationActions.getMessagesNavigationAction(params, None, None),
+      )->ignore
     }
   })
 

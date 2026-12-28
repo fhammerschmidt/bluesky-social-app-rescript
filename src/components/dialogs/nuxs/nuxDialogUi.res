@@ -159,10 +159,6 @@ module Footer = {
 
 type platformHeight = {native: float, web: float, @as("default") default_: float}
 @module("#/alf") external platformHeight: platformHeight => float = "platform"
-type groupAction = {pushToNewGroupChat: bool}
-
-@module("#/lib/routes/navigation")
-external groupChatAction: groupAction => ReactNavigation.action = "getMessagesNavigationAction"
 
 let marketingHeader = () => Style.Array([
   RescriptUi.alignCenter,

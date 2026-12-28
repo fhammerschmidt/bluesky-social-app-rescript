@@ -12,7 +12,7 @@ import {
 
 import {useInitialNumToRender} from '#/lib/hooks/useInitialNumToRender'
 import {usePostViewTracking} from '#/lib/hooks/usePostViewTracking'
-import {getHomeNavigationAction} from '#/lib/routes/navigation'
+import {getHomeNavigationAction} from '#/lib/routes/NavigationActions'
 import {
   type CommonNavigatorParams,
   type NativeStackScreenProps,

@@ -1,7 +1,5 @@
 module Style = NativeStyle
 
-@module("#/lib/hooks/useGoBack") external useGoBack: unit => unit => unit = "useGoBack"
-
 @get
 external savedFeeds: ProfileListScreenUi.preferences => array<RescriptAtproto.SavedFeed.t> =
   "savedFeeds"

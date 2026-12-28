@@ -146,7 +146,7 @@ src/
 │   └── persisted/          # Persistent storage layer
 ├── lib/                    # Utilities, constants, helpers
 ├── locale/                 # i18n configuration and language files
-└── Navigation.tsx          # Main navigation configuration
+└── Navigation.res          # Main navigation configuration
 ```
 
 ### Project Structure in Depth
@@ -519,7 +519,7 @@ React Navigation with type-safe route params. Type a screen with
 `NativeStackScreenProps<CommonNavigatorParams, 'X'>` (`route`/`navigation` come
 from props; params via `route.params`). Navigate programmatically with
 `useNavigation()`, or the `navigate` helper from `#/Navigation`. Config lives in
-`src/Navigation.tsx`, routes in `src/routes.ts`, types in `src/lib/routes/types.ts`.
+`src/Navigation.res`, route trees/registry/actions in `src/lib/routes/Navigation*.res`, routes in `src/routes.res`, and TS route contracts in `src/lib/routes/types.ts`.
 
 ## Platform-Specific Code
 
@@ -706,8 +706,8 @@ only rewrite Markdown references (`![alt](./file.png)`) to the uploaded URL, not
 | Theme definitions | `src/alf/themes.ts`                          |
 | Design tokens     | `src/alf/tokens.ts`                          |
 | Static atoms      | `src/alf/atoms.ts` (extends `@bsky.app/alf`) |
-| Navigation config | `src/Navigation.tsx`                         |
-| Route definitions | `src/routes.ts`                              |
+| Navigation config | `src/Navigation.res`                         |
+| Route definitions | `src/routes.res`                              |
 | Route types       | `src/lib/routes/types.ts`                    |
 | Query hooks       | `src/state/queries/*.ts`                     |
 | Session state     | `src/state/session/index.tsx`                |

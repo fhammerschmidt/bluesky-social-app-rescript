@@ -5,18 +5,6 @@ type props = {
   hasMessages?: bool,
 }
 
-type navigation
-type state
-type action
-type actionParams = {animation: [#pop]}
-@module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
-@send external getState: navigation => state = "getState"
-@send external dispatch: (navigation, action) => unit = "dispatch"
-
-@module("#/lib/routes/navigation")
-external getMessagesNavigationAction: (actionParams, state, [#replace]) => action =
-  "getMessagesNavigationAction"
-
 @module("#/lib/strings/errors") external isNetworkError: unknown => bool = "isNetworkError"
 type method
 
@@ -45,14 +33,18 @@ module Basic = {
 
 let \"LeaveConvoPrompt" = (props: props) => {
   let l = Lingui.useLingui().translate
-  let navigation = useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let {mutate: leaveConvo} = LeaveConversation.useLeaveConvo(
     Some(props.convoId),
     {
       onMutate: () => {
         if props.currentScreen == #conversation {
-          navigation->dispatch(
-            getMessagesNavigationAction({animation: #pop}, navigation->getState, #replace),
+          navigation->ReactNavigation.dispatch(
+            NavigationActions.getMessagesNavigationAction(
+              Some({animation: #pop}),
+              Some(ReactNavigation.getState(navigation)),
+              Some(#replace),
+            ),
           )
         }
       },

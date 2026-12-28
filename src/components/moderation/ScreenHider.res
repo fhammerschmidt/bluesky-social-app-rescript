@@ -18,10 +18,6 @@ type media = {isMobile: bool}
 @module("#/lib/hooks/useWebMediaQueries")
 external useWebMediaQueries: unit => media = "useWebMediaQueries"
 
-@module("#/lib/routes/navigation")
-external getHomeNavigationAction: (Navigation.state, [#navigate]) => Navigation.action =
-  "getHomeNavigationAction"
-
 let \"ScreenHider" = React.component((props: props) => {
   let {screenDescription, modui} = props
   let t = RescriptUi.useTheme()
@@ -159,7 +155,10 @@ let \"ScreenHider" = React.component((props: props) => {
             } else {
               Navigation.dispatch(
                 navigation,
-                getHomeNavigationAction(Navigation.getState(navigation), #navigate),
+                NavigationActions.getHomeNavigationAction(
+                  Some(Navigation.getState(navigation)),
+                  Some(#navigate),
+                ),
               )
             }}
         >

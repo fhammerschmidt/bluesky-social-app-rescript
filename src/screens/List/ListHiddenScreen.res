@@ -33,7 +33,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
   | Nullable.Value(account) => account.did == Graph.creatorDid(creator)
   | _ => false
   }
-  let goBack = ListHiddenScreenUi.useGoBack()
+  let goBack = UseGoBack.useGoBack(None)
   let queryClient = ReactQuery.useQueryClient()
   let isModList = Graph.listPurpose(list) == "app.bsky.graph.defs#modlist"
   let (isProcessing, setIsProcessing) = ReactState.useBoolState(false)

@@ -90,7 +90,7 @@ jest.mock('@react-navigation/native', () => ({
   useIsFocused: () => mockFocused,
   useNavigation: () => mockNav,
 }))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getHomeNavigationAction: (state: unknown, mode: string) => {
     mockTrace.push(['home', state, mode])
     return mockHomeAction

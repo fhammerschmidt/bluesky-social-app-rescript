@@ -1,11 +1,6 @@
 type params = {conversation: string, accept?: bool}
 type props = {route: ReactNavigation.route<params>}
 type target = [#navigate | #replace]
-type popParams = {animation: [#pop]}
-
-@module("#/lib/routes/navigation")
-external backAction: (popParams, ReactNavigation.state, target) => ReactNavigation.action =
-  "getMessagesNavigationAction"
 
 let goBack = (navigation, target) =>
   if ReactNavigation.canGoBack(navigation) {
@@ -13,7 +8,11 @@ let goBack = (navigation, target) =>
   } else {
     ReactNavigation.dispatch(
       navigation,
-      backAction({animation: #pop}, ReactNavigation.getState(navigation), target),
+      NavigationActions.getMessagesNavigationAction(
+        Some({animation: #pop}),
+        Some(ReactNavigation.getState(navigation)),
+        Some(target),
+      ),
     )
   }
 

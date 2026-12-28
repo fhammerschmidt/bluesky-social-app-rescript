@@ -175,7 +175,7 @@ jest.mock('#/state/queries/messages/lockConversation', () => ({
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
 }))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getMessagesNavigationAction: (...args: Parameters<typeof mockNavAction>) =>
     mockNavAction(...args),
 }))

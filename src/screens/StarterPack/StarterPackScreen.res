@@ -18,7 +18,10 @@ module InvalidStarterPack = {
       } else {
         ReactNavigation.dispatch(
           navigation,
-          ScreenUi.getHomeNavigationAction(ReactNavigation.getState(navigation), #replace),
+          NavigationActions.getHomeNavigationAction(
+            Some(ReactNavigation.getState(navigation)),
+            Some(#replace),
+          ),
         )
       }
     let {mutate: deleteStarterPack} = StarterPackQueries.useDeleteStarterPackMutation({

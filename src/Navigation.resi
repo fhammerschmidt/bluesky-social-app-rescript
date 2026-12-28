@@ -1,4 +1,4 @@
-type destination<'params> = {name: string, params: 'params}
+type destination<'params> = NavigationActionTypes.destination<'params>
 type primaryTab = [#Home | #Search | #Messages | #Notifications]
 let isNavigationReady: unit => bool
 let navigate: destination<'params> => promise<unit>

@@ -44,10 +44,6 @@ type pagerProps = {
 @module("#/view/com/pager/PagerWithHeader")
 external pager: React.component<pagerProps> = "PagerWithHeader"
 
-@module("#/lib/routes/navigation")
-external getHomeNavigationAction: (ReactNavigation.state, [#replace]) => ReactNavigation.action =
-  "getHomeNavigationAction"
-
 type logError = {safeMessage: JsPromise.reason}
 
 @module("#/logger") @scope("logger")

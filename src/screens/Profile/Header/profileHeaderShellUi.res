@@ -7,9 +7,6 @@ type haptics = {tap: unit => unit}
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
 // State and action objects are owned by the active app navigator.
-@module("#/lib/routes/navigation")
-external getHomeNavigationAction: (ReactNavigation.state, [#navigate]) => ReactNavigation.action =
-  "getHomeNavigationAction"
 
 type imageKind = [#image | #"circle-avi" | #"rect-avi"]
 type dimensions = {width: float, height: float}
