@@ -47,9 +47,10 @@ jest.mock('@lingui/react', () => ({
   }),
 }))
 jest.mock('#/alf', () => ({atoms: new Proxy({}, {get: () => ({})})}))
-jest.mock('#/components/atmosphere/AppThemeProvider', () => ({
-  AppThemeProvider: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/atmosphere/AppThemeProvider', () => {
+  const AppThemeProvider = ({children}: {children: React.ReactNode}) => children
+  return {AppThemeProvider, make: AppThemeProvider}
+})
 jest.mock('#/env', () => ({
   get IS_WEB() {
     return mockIsWeb
@@ -93,7 +94,7 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/components/dms/dialogs/ShareViaChatDialog', () => {
   const {Pressable} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     SendViaChatDialog: ({
       onSelectChat,
     }: {
@@ -107,6 +108,7 @@ jest.mock('#/components/dms/dialogs/ShareViaChatDialog', () => {
       />
     ),
   }
+  return {...mock, make: mock.SendViaChatDialog}
 })
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({navigate: mockNavigate}),
@@ -138,7 +140,7 @@ jest.mock('#/components/Button', () => {
 jest.mock('#/components/atmosphere/ActionButton', () => {
   const {Pressable} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
+  const mock = {
     Root: ({label, testID}: {label: string; testID?: string}) => (
       <Pressable
         testID={testID}
@@ -148,6 +150,12 @@ jest.mock('#/components/atmosphere/ActionButton', () => {
     ),
     Icon: () => null,
     Count: () => null,
+  }
+  return {
+    ...mock,
+    RootView$make: mock.Root,
+    IconView$make: mock.Icon,
+    CountView$make: mock.Count,
   }
 })
 jest.mock('#/components/icons/SvgIconArrowOutOfBox', () => ({

@@ -70,3 +70,5 @@ let \"SendViaChatDialog" = ({control, onSelectChat}: props) => {
 }
 
 let \"SendViaChatDialog" = React.component(\"SendViaChatDialog")
+
+let make = \"SendViaChatDialog"
