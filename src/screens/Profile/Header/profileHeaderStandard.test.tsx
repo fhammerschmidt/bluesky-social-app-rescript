@@ -250,13 +250,16 @@ jest.mock('#/components/KnownFollowers', () => {
       mockKnownShow(p),
   }
 })
-jest.mock('#/components/DebugFieldDisplay', () => ({
-  DebugFieldDisplay: (p: P) => {
-    'use no memo'
-    mockDebug(p)
-    return null
-  },
-}))
+jest.mock('#/components/DebugFieldDisplay', () => {
+  const mock = {
+    DebugFieldDisplay: (p: P) => {
+      'use no memo'
+      mockDebug(p)
+      return null
+    },
+  }
+  return {...mock, make: mock.DebugFieldDisplay}
+})
 
 const profile = {
   did: 'did:plc:owner',

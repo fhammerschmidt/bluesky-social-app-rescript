@@ -18,6 +18,7 @@ type props = {
   role?: [#heading | #paragraph | #link],
   @as("aria-level") ariaLevel?: int,
   testID?: string,
+  nativeID?: string,
   accessible?: bool,
   accessibilityLabel?: string,
   accessibilityHint?: string,

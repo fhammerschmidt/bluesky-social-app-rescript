@@ -149,7 +149,7 @@ let useProfileHeaderCore = (
                 : ReactElements.falseNode}
             </NativeView>
           : ReactElements.falseNode}
-        <ProfileHeaderActionsUi.DebugFieldDisplay subject=profile />
+        <DebugFieldDisplay subject={DebugFieldDisplay.profileSubject(profile)} />
       </NativeView>
       <DraftUi.Prompt.Basic
         control=unblockPromptControl

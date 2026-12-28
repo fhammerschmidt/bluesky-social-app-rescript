@@ -604,7 +604,7 @@ let \"ThreadItemAnchorInner" = React.component((
                 postNumbering=?{ReactElements.optionalNullProp(postNumbering)}
               />
             </NativeView>
-            <ThreadPostPresentation.DebugFieldDisplay subject=post />
+            <DebugFieldDisplay subject={DebugFieldDisplay.postSubject(post)} />
           </NativeView>
         </NativeView>,
       },

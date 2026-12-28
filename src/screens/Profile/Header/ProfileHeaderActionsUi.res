@@ -8,13 +8,6 @@ external useProfileBlockMutationQueue: Profile.view => (
 
 @module("#/env") external isIos: bool = "IS_IOS"
 
-module DebugFieldDisplay = {
-  type props = {subject: Profile.view}
-
-  @module("#/components/DebugFieldDisplay")
-  external make: React.component<props> = "DebugFieldDisplay"
-}
-
 module Description = {
   type props = {
     testID: string,

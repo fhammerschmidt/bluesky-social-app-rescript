@@ -142,7 +142,7 @@ module NativeHitSlop = {
   @module("react-native") external make: React.component<props> = "Pressable"
 }
 
-type pressedState = {pressed: bool}
+type pressedState = {pressed: bool, hovered?: bool, focused?: bool}
 
 module Pressed = {
   type props = {
