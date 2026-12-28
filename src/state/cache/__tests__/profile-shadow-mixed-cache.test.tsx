@@ -9,7 +9,7 @@ import {type app} from '#/lexicons'
 // the actual TanStack Query cache below.
 const empty = {findAllProfilesInQueryData: () => []}
 for (const path of [
-  '#/state/queries/explore-feed-previews',
+  '#/state/queries/ExploreFeedPreviews',
   '#/state/queries/findContactsQueries',
   '#/state/queries/messages/conversationQueries',
   '#/state/queries/messages/listConversations',
