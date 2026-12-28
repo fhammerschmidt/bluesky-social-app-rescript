@@ -764,3 +764,15 @@ type contextualScrollHandlers<'context> = {
 
 @module("react-native-worklets")
 external scheduleOnUI2: (('a, 'b) => unit, 'a, 'b) => unit = "scheduleOnUI"
+
+type timingEasingFinishedFn = (float, easingTimingConfig, option<bool> => unit) => float
+
+@module("react-native-reanimated")
+external withTimingEasingFinishedValue: timingEasingFinishedFn = "withTiming"
+
+module AriaHiddenView = {
+  type props = {@as("aria-hidden") ariaHidden: bool, style: NativeStyle.t, children: React.element}
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

@@ -679,3 +679,9 @@ type layoutBreakpoints = {rightNavVisible: bool, centerColumnOffset: bool}
 
 @module("#/alf/util/systemUI")
 external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUITheme"
+
+@module("#/alf") @scope("atoms") external gap0: Style.t = "gap_0"
+
+// Pure sizing helpers must not initialize the ALF UI barrel (and its native dependencies).
+@module("#/alf/tokens") @scope("space") external tokenSpaceSm: float = "sm"
+@module("#/alf/tokens") @scope("space") external tokenSpaceXs: float = "xs"

@@ -417,3 +417,23 @@ module HintHitSlopAction = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module NavigationRow = {
+  type props = {
+    testID?: string,
+    accessible: bool,
+    accessibilityRole: [#link | #button],
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
+    @as("aria-expanded") ariaExpanded?: bool,
+    accessibilityActions?: array<E.accessibilityActionInfo>,
+    onAccessibilityAction?: E.accessibilityActionEvent => unit,
+    onPress: E.gestureResponderEvent => unit,
+    onPointerEnter: unit => unit,
+    onPointerLeave: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
