@@ -113,7 +113,7 @@ module ScrollableInnerView = {
         onScrollEndDrag: scrollHandler,
         onMomentumScrollEnd: scrollHandler,
         keyboardShouldPersistTaps: #handled,
-        stickyHeaderIndices: AppEnv.isIos && header->Option.isSome ? Some([0]) : None,
+        stickyHeaderIndices: AppEnv.isIos && JsValue.isTruthy(child(header)) ? Some([0]) : None,
         children: React.array([child(header), child(children)]),
       },
     )

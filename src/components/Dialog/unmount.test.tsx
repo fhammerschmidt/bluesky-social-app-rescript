@@ -1,5 +1,5 @@
 import {createRef} from 'react'
-import {Keyboard, type ScrollView} from 'react-native'
+import {Keyboard, type ScrollView, View} from 'react-native'
 import {act, render} from '@testing-library/react-native'
 
 import {Context} from '#/components/Dialog/DialogContext'
@@ -149,4 +149,29 @@ it('keeps the mounted scroll anchor and ref across keyboard height updates', () 
   } finally {
     listener.mockRestore()
   }
+})
+
+it.each([undefined, null, false, 0, ''])(
+  'does not enable iOS sticky headers for an empty header (%s)',
+  header => {
+    const screen = render(
+      <ScrollableInner label="Dialog" testID="sticky-scroll" header={header}>
+        <View />
+      </ScrollableInner>,
+    )
+    expect(
+      screen.getByTestId('sticky-scroll').props.stickyHeaderIndices,
+    ).toBeUndefined()
+  },
+)
+
+it('keeps a rendered iOS dialog header sticky', () => {
+  const screen = render(
+    <ScrollableInner label="Dialog" testID="sticky-scroll" header={<View />}>
+      <View />
+    </ScrollableInner>,
+  )
+  expect(screen.getByTestId('sticky-scroll').props.stickyHeaderIndices).toEqual(
+    [0],
+  )
 })
