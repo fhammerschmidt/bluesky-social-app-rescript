@@ -59,12 +59,6 @@ type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 @module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogs: unit => dialogs = "useGlobalDialogsControlContext"
 
-type reportControl
-
-@module("#/components/moderation/ReportDialog")
-external useReportDialogControl: unit => reportControl = "useReportDialogControl"
-
-@send external openReport: reportControl => unit = "open"
 @module("#/lib/constants") external discoverDebugDids: dict<bool> = "DISCOVER_DEBUG_DIDS"
 @module("#/env") external isInternal: bool = "IS_INTERNAL"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
@@ -85,20 +79,6 @@ module Item = {
   }
 
   @module("#/components/Menu") external make: React.component<props<'result>> = "Item"
-}
-
-module ReportDialog = {
-  type reportResult = {reason: string}
-
-  type props = {
-    control: reportControl,
-    showSuccessToast: bool,
-    subject: PostView.t,
-    onAfterSubmit: reportResult => unit,
-  }
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
 }
 
 module InteractionSettingsDialog = {

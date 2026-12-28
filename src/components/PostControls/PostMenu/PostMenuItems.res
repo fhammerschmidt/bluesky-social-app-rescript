@@ -54,7 +54,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let navigation = ReactNavigation.useNavigation()
   let mutedWordsDialogControl = PostMenuUi.useGlobalDialogs().mutedWordsDialogControl
   let blockPromptControl = BadgeUi.useDialogControl()
-  let reportDialogControl = PostMenuUi.useReportDialogControl()
+  let reportDialogControl = ReportDialog.useReportDialogControl()
   let deletePromptControl = BadgeUi.useDialogControl()
   let hidePromptControl = BadgeUi.useDialogControl()
   let postInteractionSettingsDialogControl = BadgeUi.useDialogControl()
@@ -577,7 +577,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
               {item(
                 ~testID="postDropdownReportBtn",
                 ~label=Lingui.msgTag`Report post`,
-                ~onPress=() => PostMenuUi.openReport(reportDialogControl),
+                ~onPress=() => DialogTypes.openControl(reportDialogControl),
                 ~icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded",
                 (),
               )}
@@ -643,12 +643,12 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
       onConfirm=onHidePost
       confirmButtonCta={l(Lingui.msgTag`Hide`)}
     />
-    <PostMenuUi.ReportDialog
+    <ReportDialog
       control=reportDialogControl
       showSuccessToast=true
-      subject={JsObject.copyWithOverrides(post, {"$type": "app.bsky.feed.defs#postView"})}
+      subject={ReportSubject.postView(post)}
       onAfterSubmit={({reason}) => {
-        PostMenuUi.sendUnspecced(feedItem, FeedFeedback.Report({reason: reason}))->ignore
+        PostMenuUi.sendUnspecced(feedItem, FeedFeedback.Report({reason: ?reason}))->ignore
         metric("postMenu:reportPost")
       }}
     />

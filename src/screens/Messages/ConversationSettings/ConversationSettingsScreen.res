@@ -400,7 +400,10 @@ module SettingsHeader = {
       | Some(did) =>
         <>
           <ReportConversationDialog
-            control=reportControl convoId did onAfterSubmit={ConvoUi.openControl(deleteControl)}
+            control=reportControl
+            convoId
+            did
+            onAfterSubmit={_ => DialogTypes.openControl(deleteControl)}
           />
           <AfterReportConversationDialog
             control=deleteControl currentScreen=#conversation params={{convoId, did}}

@@ -175,7 +175,7 @@ let reportLinkPicker = React.component(({links, onSelect}: pickerProps) => {
 type props = {control: BadgeUi.dialogControl, links: array<ProfileLinkTypes.profileLink>}
 
 let make = React.component(({control, links}: props) => {
-  let reportControl = ProfileLinkDialogUi.useReportDialogControl()
+  let reportControl = ReportDialog.useReportDialogControl()
   let (selected, setSelected) = ProfileLinkDialogUi.useSelectedLink(Null.null)
   let reported = switch selected {
   | Null.Value(link) => Some(link)
@@ -191,7 +191,7 @@ let make = React.component(({control, links}: props) => {
           onSelect: link =>
             control->BadgeUi.closeThen(() => {
               setSelected(Null.make(link))
-              reportControl->BadgeUi.openDialog
+              DialogTypes.openControl(reportControl)
             }),
         },
       )}
@@ -200,9 +200,8 @@ let make = React.component(({control, links}: props) => {
     | Some(link) =>
       switch (link.uri, link.cid) {
       | (Some(uri), Some(cid)) if JsValue.isTruthy(uri) && JsValue.isTruthy(cid) =>
-        <ProfileLinkDialogUi.ReportDialog
-          control=reportControl
-          subject={{tag: #"app.bsky.actor.defs#profileLinkView", uri, cid, url: link.url}}
+        <ReportDialog
+          control=reportControl subject={ReportSubject.profileLinkView(~uri, ~cid, ~url=link.url)}
         />
       | _ => React.null
       }

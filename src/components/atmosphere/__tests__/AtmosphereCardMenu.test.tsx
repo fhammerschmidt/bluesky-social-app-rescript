@@ -123,6 +123,11 @@ jest.mock('#/components/moderation/ReportDialog', () => ({
   >('#/components/moderation/ReportDialog/ReportCopy').useGetCopyForSubject,
   useGlobalReportDialogControl: () => ({open: mockOpenReport}),
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useGlobalDialogsControlContext: () => ({
+    reportDialogControl: {open: mockOpenReport},
+  }),
+}))
 jest.mock('#/components/Button', () => {
   const {Pressable} =
     jest.requireActual<typeof import('react-native')>('react-native')
