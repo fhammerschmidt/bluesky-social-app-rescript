@@ -1,4 +1,3 @@
-module Types = ActivityRowTypes
 module Style = NativeStyle
 
 module Avatar = {
@@ -125,7 +124,7 @@ let make = (~row, ~position) => {
   let moderationOpts = ListQueryContext.useModerationOptsOption()
   let logProfilePress = AtmosphereMetricsContext.useLogProfilePress(#activityHeader)
   switch row {
-  | Types.Warning(_) => React.null
+  | ActivityRowTypes.Warning(_) => React.null
   | Card({actor, actors, collection, content, indexedAt}) =>
     let secondActor = actors->Array.get(1)
     let app = getActivityApp(collection, content)

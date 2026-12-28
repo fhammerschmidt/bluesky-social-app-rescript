@@ -1,4 +1,3 @@
-module Types = ActivityRowTypes
 type selection = {moderationOpts: ProfileModeration.options, applyProfileShadow: MapProfiles.mapper}
 type timeline = {...Rows.timelinePage, cursor: option<string>}
 type recommendation = {view: unknown, feedContext?: string}
@@ -16,7 +15,7 @@ type recommendationParams = {limit: int, langs?: array<string>}
 type publicationParams = {kind: [#publications], limit: int, langs?: array<string>}
 
 type selectedRecommendations = {
-  items: array<Types.recommendedItem>,
+  items: array<ActivityRowTypes.recommendedItem>,
   recIdStr: string,
   feedUri: string,
   feedDid: string,
