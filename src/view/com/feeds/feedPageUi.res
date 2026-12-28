@@ -16,16 +16,6 @@ external savedFeedConfig: rawProps => Nullable.t<RescriptAtproto.SavedFeed.t> = 
 
 @module("#/state/home-badge") external useSetHomeBadge: unit => bool => unit = "useSetHomeBadge"
 
-@module("#/lib/routes/helpers")
-external getRootNavigation: ReactNavigation.navigation => ReactNavigation.navigation =
-  "getRootNavigation"
-
-type tabState
-
-@module("#/lib/routes/helpers")
-external getTabState: (ReactNavigation.state, string) => tabState = "getTabState"
-
-@module("#/lib/routes/helpers") @scope("TabState") external insideAtRoot: tabState = "InsideAtRoot"
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
 type refreshReason = [#"soft-reset" | #"load-latest"]
@@ -45,7 +35,10 @@ let scrollToTop = (scrollElRef: ProfileSectionUi.listRef, headerOffset: float) =
   }
 
 let isAtHomeRoot = navigation =>
-  getTabState(navigation->getRootNavigation->ReactNavigation.getState, "Home") === insideAtRoot
+  NavigationRoutes.getTabState(
+    navigation->NavigationRoutes.getRootNavigation->ReactNavigation.getStateOptional,
+    "Home",
+  ) === NavigationRoutes.InsideAtRoot
 
 let feedType = feed => feed->String.split("|")->Array.getUnsafe(0)
 

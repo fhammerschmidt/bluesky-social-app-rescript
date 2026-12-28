@@ -4,3 +4,5 @@ type t
 @send external removeListener: (t, string, 'payload => 'result) => t = "removeListener"
 @send external emit: (t, string, 'payload) => bool = "emit"
 @send external emitEmpty: (t, string) => bool = "emit"
+
+@send external off: (t, string, unit => unit) => unit = "off"

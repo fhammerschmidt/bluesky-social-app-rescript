@@ -303,11 +303,6 @@
       "count": 1
     }
   },
-  "src/lib/routes/router.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/lib/useGetEmojis/getEmojis.ts": {
     "typescript/require-await": {
       "count": 1

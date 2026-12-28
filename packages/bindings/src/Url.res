@@ -33,3 +33,4 @@ type input = String(string) | Url(t)
 @new external emptyParams: unit => searchParams = "URLSearchParams"
 
 @val external encodeURIComponent: string => string = "encodeURIComponent"
+@send external entries: searchParams => Iterable.t<(string, string)> = "entries"

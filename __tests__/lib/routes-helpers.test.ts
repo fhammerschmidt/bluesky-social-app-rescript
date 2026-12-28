@@ -2,7 +2,7 @@ import {
   buildStateObject,
   getCurrentRoute,
   isStateAtTabRoot,
-} from '#/lib/routes/helpers'
+} from '#/lib/routes/NavigationRoutes'
 import {type State} from '#/lib/routes/types'
 
 describe('getCurrentRoute', () => {

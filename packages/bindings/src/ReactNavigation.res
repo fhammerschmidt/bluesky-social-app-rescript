@@ -72,3 +72,31 @@ external stackPush: (string, option<'params>) => action = "push"
 
 @module("@react-navigation/native") @scope("StackActions")
 external stackReplace: (string, option<'params>) => action = "replace"
+
+// Navigation can expose partially rehydrated stack states; the actual route
+// records are forwarded untouched to the caller.
+type stateRoute
+@get external stateRoutes: state => array<stateRoute> = "routes"
+@get @return(nullable) external stateRoutesOptional: state => option<array<stateRoute>> = "routes"
+@get @return(nullable) external stateIndex: state => option<int> = "index"
+@get external routeName: stateRoute => string = "name"
+@get @return(nullable) external routeState: stateRoute => option<state> = "state"
+@get @return(nullable) external routeParams: stateRoute => option<dict<unknown>> = "params"
+type defaultRoute = {name: string, params: option<dict<unknown>>}
+external routeFromDefault: defaultRoute => stateRoute = "%identity"
+
+type existingRoute = {name: string, params?: dict<string>}
+type flatState = {index: int, routes: array<existingRoute>}
+type nestedState = {index: int, routes: array<{name: string, state: flatState}>}
+// These are native React Navigation state object shapes, not wrappers.
+external stateFromFlat: flatState => state = "%identity"
+external stateFromNested: nestedState => state = "%identity"
+
+@module("@react-navigation/native")
+external useNavigationState: (option<state> => 'a) => 'a = "useNavigationState"
+
+type linkingActionOptions = {screens?: dict<{initialRouteName: string}>}
+
+@module("@react-navigation/native")
+external getActionFromState: (state, option<linkingActionOptions>) => option<action> =
+  "getActionFromState"

@@ -4,7 +4,7 @@ import {
   isCurrentProfileRoute,
   isStateAtTabRoot,
   TabState,
-} from '#/lib/routes/helpers'
+} from '#/lib/routes/NavigationRoutes'
 import {type State} from '#/lib/routes/types'
 
 function asState(value: unknown) {

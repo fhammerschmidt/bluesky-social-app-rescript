@@ -22,12 +22,12 @@ import {
 } from '#/lib/constants'
 import {type PressableScale} from '#/lib/custom-animations/PressableScale'
 import {useNavigationTabState} from '#/lib/hooks/useNavigationTabState'
-import {getTabState, TabState} from '#/lib/routes/helpers'
 import {
   getTabNavigationAction,
   getTabResetAction,
 } from '#/lib/routes/navigation'
-import {type SharedNavTab, TAB_TO_NAV_ITEM} from '#/lib/routes/tab-to-nav-item'
+import {getTabState, TabState} from '#/lib/routes/NavigationRoutes'
+import {type SharedNavTab, TAB_TO_NAV_ITEM} from '#/lib/routes/tabToNavItem'
 import {type RootNavigationProp} from '#/lib/routes/types'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {emitSoftReset} from '#/state/events'
