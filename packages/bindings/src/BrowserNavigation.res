@@ -269,3 +269,11 @@ type globalEvent =
 
 @val @scope("window") external globalEvent: globalEvent = "event"
 @val @scope("CSS") external escapeSelector: string => string = "escape"
+
+type scrollHistory
+@val external scrollHistory: scrollHistory = "history"
+@val @scope("Reflect") external historyHas: (scrollHistory, string) => bool = "has"
+@set external setScrollRestoration: (scrollHistory, [#manual]) => unit = "scrollRestoration"
+let hasScrollRestoration = () => historyHas(scrollHistory, "scrollRestoration")
+let setManualScrollRestoration = () => setScrollRestoration(scrollHistory, #manual)
+@val @scope("window") external scrollWindowXY: (float, float) => unit = "scrollTo"

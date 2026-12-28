@@ -296,23 +296,29 @@ let commonScreens = (stack, unreadCountLabel) => {
     {authScreen("Settings", settingsScreen, Lingui.msgTag`Settings`)}
     {authScreen("LanguageSettings", languageSettingsScreen, Lingui.msgTag`Language Settings`)}
     {dynamic("Profile", profileScreen, ({route}) => {
-      title: Headings.bskyTitle(`@${route.params.name}`, unreadCountLabel),
+      title: Headings.bskyTitle(`@${Registry.titleParams(route).name}`, unreadCountLabel),
     })}
     {dynamic("ProfileFollowers", profileFollowersScreen, ({route}) => {
-      title: title(Lingui.msgTag`People following @${Lingui.Text(route.params.name)}`),
+      title: title(
+        Lingui.msgTag`People following @${Lingui.Text(Registry.titleParams(route).name)}`,
+      ),
     })}
     {dynamic("ProfileFollows", profileFollowsScreen, ({route}) => {
-      title: title(Lingui.msgTag`People followed by @${Lingui.Text(route.params.name)}`),
+      title: title(
+        Lingui.msgTag`People followed by @${Lingui.Text(Registry.titleParams(route).name)}`,
+      ),
     })}
     {dynamic("ProfileKnownFollowers", profileKnownFollowersScreen, ({route}) => {
-      title: title(Lingui.msgTag`Followers of @${Lingui.Text(route.params.name)} that you know`),
+      title: title(
+        Lingui.msgTag`Followers of @${Lingui.Text(Registry.titleParams(route).name)} that you know`,
+      ),
     })}
     {authScreen("ProfileList", profileListScreen, Lingui.msgTag`List`)}
     {dynamic("ProfileSearch", profileSearchScreen, ({route}) => {
-      title: title(Lingui.msgTag`Search @${Lingui.Text(route.params.name)}'s posts`),
+      title: title(Lingui.msgTag`Search @${Lingui.Text(Registry.titleParams(route).name)}'s posts`),
     })}
     {dynamic("PostThread", postThreadScreen, ({route}) => {
-      title: title(Lingui.msgTag`Post by @${Lingui.Text(route.params.name)}`),
+      title: title(Lingui.msgTag`Post by @${Lingui.Text(Registry.titleParams(route).name)}`),
     })}
     {/* The full-screen share modal covers the iOS tab bar; Android hides it instead. */}
     {lazyScreen(
@@ -327,16 +333,16 @@ let commonScreens = (stack, unreadCountLabel) => {
       }),
     )}
     {dynamic("PostLikedBy", postLikedByScreen, ({route}) => {
-      title: title(Lingui.msgTag`Post by @${Lingui.Text(route.params.name)}`),
+      title: title(Lingui.msgTag`Post by @${Lingui.Text(Registry.titleParams(route).name)}`),
     })}
     {dynamic("PostRepostedBy", postRepostedByScreen, ({route}) => {
-      title: title(Lingui.msgTag`Post by @${Lingui.Text(route.params.name)}`),
+      title: title(Lingui.msgTag`Post by @${Lingui.Text(Registry.titleParams(route).name)}`),
     })}
     {dynamic("PostQuotes", postQuotesScreen, ({route}) => {
-      title: title(Lingui.msgTag`Post by @${Lingui.Text(route.params.name)}`),
+      title: title(Lingui.msgTag`Post by @${Lingui.Text(Registry.titleParams(route).name)}`),
     })}
     {dynamic("PostEditHistory", postEditHistoryScreen, ({route}) => {
-      title: title(Lingui.msgTag`Post by @${Lingui.Text(route.params.name)}`),
+      title: title(Lingui.msgTag`Post by @${Lingui.Text(Registry.titleParams(route).name)}`),
     })}
     {publicScreen("CustomFeed", customFeedScreen, Lingui.msgTag`Feed`)}
     {publicScreen("CustomFeedLikedBy", customFeedLikedByScreen, Lingui.msgTag`Liked by`)}
