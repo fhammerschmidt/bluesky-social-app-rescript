@@ -79,6 +79,7 @@
     "nanoid": "5.1.11",
     "react-native": "0.88.1",
     "react-native-device-attest": "0.1.6",
+    "react-native-drawer-layout": "5.0.0-alpha.19",
     "react-native-gesture-handler": "3.5.1",
     "react-native-keyboard-controller": "1.25.0",
     "react-native-mmkv": "3.3.3",

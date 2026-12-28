@@ -208,3 +208,17 @@ external addWindowResize: (@as("resize") _, unit => unit, passive) => unit = "ad
 external removeWindowResize: (@as("resize") _, unit => unit) => unit = "removeEventListener"
 
 @set external setOnStorage: (windowObject, unit => unit) => unit = "onstorage"
+
+type passiveScroll = {passive: bool}
+
+@val @scope("window")
+external addWindowScroll: (@as("scroll") _, unit => unit, passiveScroll) => unit =
+  "addEventListener"
+
+let addPassiveWindowScroll = handler => addWindowScroll(handler, {passive: true})
+
+@val @scope("window")
+external removeWindowScroll: (@as("scroll") _, unit => unit) => unit = "removeEventListener"
+
+type windowScroll = {top: float, behavior: [#instant]}
+@val @scope("window") external scrollWindowTo: windowScroll => unit = "scrollTo"

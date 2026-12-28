@@ -5,9 +5,6 @@ module Query = ReactQuery
 module Select = GroupedNotificationSelect
 module Policy = NotificationUnreadPolicy
 
-type pager = {selectedPage: float}
-@module("./PagerView") external usePager: unit => pager = "usePager"
-
 @module("#/lib/hooks/usePostViewTracking")
 external usePostViewTracking: [#Notifications] => RescriptAtproto.PostView.t => unknown =
   "usePostViewTracking"
@@ -270,7 +267,7 @@ let make = (
   let initialNumToRender = FeedRootUi.useInitialNumToRender()
   let trackPostView = usePostViewTracking(#Notifications)
   let isScreenFocused = ReactNavigation.useIsFocused()
-  let isActive = usePager().selectedPage === pageIndex
+  let isActive = Int.toFloat(NotificationPagerContext.usePager().selectedPage) === pageIndex
   let bottomBarOffset = FeedRootUi.useBottomBarOffset()
   let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
   let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)

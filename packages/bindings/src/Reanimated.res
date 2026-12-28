@@ -776,3 +776,17 @@ module AriaHiddenView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+type interpolateClampedFn = (float, array<float>, array<float>, [#clamp]) => float
+
+@module("react-native-reanimated")
+external interpolateClampedValue: interpolateClampedFn = "interpolate"
+
+@module("react-native-reanimated") @scope("ReduceMotion")
+external reduceMotionSystem: reduceMotion = "System"
+
+type motionTimingConfig = {duration: float, reduceMotion: reduceMotion}
+
+@module("react-native-reanimated")
+external withTimingMotionFinished: (float, motionTimingConfig, option<bool> => unit) => float =
+  "withTiming"
