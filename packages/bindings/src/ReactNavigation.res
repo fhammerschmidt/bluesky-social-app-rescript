@@ -28,6 +28,14 @@ type action
 @send external push: (navigation, string, 'params) => unit = "push"
 
 type state
+@get @return(nullable) external stateKey: state => option<string> = "key"
+
+@send
+external resetToTab: (navigation, {index: int, routes: array<{name: string}>}) => unit = "reset"
+
+@module("@react-navigation/native") @scope("StackActions")
+external stackPopToTop: unit => action = "popToTop"
+
 @send external getState: navigation => state = "getState"
 
 @send external navigate: (navigation, string) => unit = "navigate"

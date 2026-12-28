@@ -88,6 +88,8 @@ let dataSetFor = (dataSet, anchorNoUnderline) =>
   }
 
 type props = {
+  @as("aria-role") ariaRole?: string,
+  @as("aria-label") ariaLabel?: string,
   testID?: string,
   style?: Style.t,
   href?: string,

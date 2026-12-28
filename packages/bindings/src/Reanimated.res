@@ -56,6 +56,7 @@ type layoutWorklet = unit => layoutAnimation
 
 module View = {
   type props = {
+    role?: [#navigation],
     testID?: string,
     style?: NativeStyle.t,
     accessible?: bool,
