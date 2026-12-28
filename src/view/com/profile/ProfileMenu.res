@@ -501,7 +501,7 @@ let make = ({profile}: props) => {
     {reportableLinks->Array.length > 0
       ? <ReportLinkDialog control=reportLinkDialogControl links=reportableLinks />
       : ReactElements.falseNode}
-    <PostMenuUi.BlockDialog control=blockPromptControl profile onBlock=blockAccount />
+    <BlockDialog control=blockPromptControl profile onBlock=blockAccount />
     {AppEnv.isNative
       ? <ShareSheet
           control=shareSheetControl

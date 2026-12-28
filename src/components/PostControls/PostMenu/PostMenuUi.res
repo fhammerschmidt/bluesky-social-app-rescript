@@ -113,17 +113,6 @@ module InteractionSettingsDialog = {
   external make: React.component<props> = "PostInteractionSettingsDialog"
 }
 
-module BlockDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: ProfileModeration.view,
-    onBlock: unit => promise<unit>,
-  }
-
-  @module("#/components/moderation/BlockDialog")
-  external make: React.component<props> = "BlockDialog"
-}
-
 @send
 external sendUnspecced: (FeedFeedback.itemFeedback, FeedFeedback.unspeccedPayload) => unknown =
   "sendUnspecced"
