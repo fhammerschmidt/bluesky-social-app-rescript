@@ -549,3 +549,23 @@ module Scale = {
   external renderProps: (defaults, dict<unknown>, {children: React.element}) => renderProps =
     "assign"
 }
+
+// Native pressable rest props carry optional callbacks; retain the raw receiver.
+@get @return(nullable)
+external rawPressIn: dict<unknown> => option<E.gestureResponderEvent => unit> = "onPressIn"
+
+@get @return(nullable)
+external rawPressOut: dict<unknown> => option<E.gestureResponderEvent => unit> = "onPressOut"
+
+@send external invokePressIn: (dict<unknown>, E.gestureResponderEvent) => unit = "onPressIn"
+@send external invokePressOut: (dict<unknown>, E.gestureResponderEvent) => unit = "onPressOut"
+
+let invokePressInIfPresent = (props, event) =>
+  if Option.isSome(rawPressIn(props)) {
+    invokePressIn(props, event)
+  }
+
+let invokePressOutIfPresent = (props, event) =>
+  if Option.isSome(rawPressOut(props)) {
+    invokePressOut(props, event)
+  }

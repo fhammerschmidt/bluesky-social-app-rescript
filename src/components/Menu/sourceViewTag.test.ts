@@ -1,6 +1,6 @@
 import {findNodeHandle, type GestureResponderEvent} from 'react-native'
 
-import {getMenuSourceViewTag} from '#/components/Menu/sourceViewTag'
+import {getMenuSourceViewTag} from '#/components/Menu/MenuSourceViewTag'
 
 jest.mock('react-native', () => ({
   findNodeHandle: jest.fn(),

@@ -257,3 +257,15 @@ type nativeClick = {which: option<int>}
 external clickNativeEvent: NativeEvents.gestureResponderEvent => option<nativeClick> = "nativeEvent"
 
 @get @return(nullable) external clickAnchorTarget: Dom.element => option<string> = "target"
+
+@instanceOf("KeyboardEvent") type keyboardEventInstance
+
+@unboxed
+type globalEvent =
+  | Keyboard(keyboardEventInstance)
+  | Other(dict<unknown>)
+  | @as(undefined) NoEvent
+  | @as(null) NullEvent
+
+@val @scope("window") external globalEvent: globalEvent = "event"
+@val @scope("CSS") external escapeSelector: string => string = "escape"

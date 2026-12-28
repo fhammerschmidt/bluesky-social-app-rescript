@@ -11,6 +11,7 @@ type props = {
   title?: string,
   dataSet?: NativeView.dataSet,
   numberOfLines?: float,
+  ellipsizeMode?: [#middle | #head | #tail | #clip],
   allowFontScaling?: bool,
   maxFontSizeMultiplier?: float,
   minimumFontScale?: float,
