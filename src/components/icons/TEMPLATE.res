@@ -3,6 +3,7 @@ module Style = NativeStyle
 
 type iconProps = Svg.props
 type icon = React.component<iconProps>
+@get external glyph: icon => option<string> = "glyph"
 type commonProps = dict<unknown>
 type glyphOptions = {glyph: option<string>, layered: bool}
 

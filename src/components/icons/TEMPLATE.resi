@@ -1,5 +1,6 @@
 type iconProps = NativeSvg.props
 type icon = React.component<iconProps>
+@get external glyph: icon => option<string> = "glyph"
 
 type singlePath = {
   path: string,
