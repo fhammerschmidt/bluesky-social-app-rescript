@@ -7,14 +7,14 @@ import {findAllPostsInQueryData as findAllPostsInBookmarksQueryData} from '#/sta
 import {
   findAllPostsInQueryData as findAllPostsInExploreFeedPreviewsQueryData,
   findPostNumberingInQueryData as findPostNumberingInExploreFeedPreviewsQueryData,
-} from '#/state/queries/explore-feed-previews'
+} from '#/state/queries/ExploreFeedPreviews'
 import {
   findAllPostsInQueryData as findAllPostsInFeedQueryData,
   findPostNumberingInQueryData as findPostNumberingInFeedQueryData,
 } from '#/state/queries/LegacyPostFeedCache'
 import {findAllPostsInQueryData as findAllPostsInNotifsQueryData} from '#/state/queries/notifications/grouped'
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/QuoteQueryCache'
-import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
+import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/SearchPostsV2'
 import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
 import {
   createPostThreadOtherQueryKey,
@@ -37,7 +37,7 @@ jest.mock('#/state/cache/postShadow', () => ({
 jest.mock('#/state/queries/bookmarks/useBookmarksQuery', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/explore-feed-previews', () => ({
+jest.mock('#/state/queries/ExploreFeedPreviews', () => ({
   findAllPostsInQueryData: jest.fn(),
   findPostNumberingInQueryData: jest.fn(),
 }))
@@ -51,7 +51,7 @@ jest.mock('#/state/queries/LegacyPostFeedCache', () => ({
 jest.mock('#/state/queries/QuoteQueryCache', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/search-posts-v2', () => ({
+jest.mock('#/state/queries/SearchPostsV2', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
 

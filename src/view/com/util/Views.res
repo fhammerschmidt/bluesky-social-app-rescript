@@ -76,3 +76,7 @@ let \"CenteredView" = ReactState.forwardRefWithRefs(centeredView)
 module Centered = {
   let make = \"CenteredView"
 }
+
+module ScrollViewComponent = {
+  let make = \"ScrollView"
+}

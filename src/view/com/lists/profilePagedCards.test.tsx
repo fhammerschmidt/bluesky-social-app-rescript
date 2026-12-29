@@ -209,12 +209,14 @@ jest.mock('#/components/Lists', () => {
   }
   return {ListFooter: component, Footer$make: component}
 })
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (p: EmptyProps) => {
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (p: EmptyProps) => {
+    'use no memo'
     mockEmpty(p)
     return <MockText>{p.message}</MockText>
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/error/ErrorMessage', () => ({
   ErrorMessage: (p: Parameters<typeof mockError>[0]) => {
     mockError(p)

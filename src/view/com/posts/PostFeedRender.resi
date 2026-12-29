@@ -30,3 +30,13 @@ type footerProps = {
 }
 
 let renderFooter: footerProps => React.element
+
+@get external presentationRecord: FeedPostTypes.item => PostPresentationUi.postRecord = "record"
+
+@get
+external presentationParent: FeedPostTypes.item => Nullable.t<PostRepliedTo.profile> =
+  "parentAuthor"
+
+@get
+external presentationNumbering: FeedPostTypes.item => option<ThreadItemPostNumber.numbering> =
+  "postNumbering"

@@ -44,20 +44,6 @@ let profileHref = (account: SessionAccount.t) =>
 
 type otherAccount = {account: SessionAccount.t, profile: option<ProfileModeration.view>}
 
-type switcher = {
-  onPressSwitchAccount: (SessionAccount.t, SessionContextTypes.loginContext) => promise<unit>,
-  pendingDid: Nullable.t<string>,
-}
-
-@module("#/lib/hooks/useAccountSwitcher")
-external useAccountSwitcher: unit => switcher = "useAccountSwitcher"
-
-type mentionParams = {mention: option<string>, logContext: [#Fab]}
-type composer = {openComposer: mentionParams => unit}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
-
 type buttonLabel = {label: string}
 type buttonPresentation = {style: NativeStyle.t, children: React.element}
 

@@ -44,7 +44,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/queries/useOnboardingSuggestedStarterPacksQuery', () => ({
+jest.mock('#/state/queries/SuggestedStarterPacksQueries', () => ({
   useOnboardingSuggestedStarterPacksQuery: (props: {
     enabled: boolean
     overrideInterests: string[]

@@ -16,7 +16,7 @@ import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type DialogControlProps} from '#/components/Dialog'
 import {type PostAction} from '../state/composer'
 import {type EditImageDialogProps} from './EditImageDialog.shared'
@@ -146,7 +146,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/lib/hooks/useWebMediaQueries', () => ({
   useWebMediaQueries: () => ({isMobile: mockMobile}),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   cropImage: (image: ComposerImage) => mockCropImage(image),
   manipulateImage: (image: ComposerImage, trans: unknown) =>
     mockManipulate(image, trans),

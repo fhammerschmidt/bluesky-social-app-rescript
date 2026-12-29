@@ -47,3 +47,5 @@ type context = {
 
 // Native gesture events carry the optional dialog opening event fields.
 external eventOptions: NativeEvents.gestureResponderEvent => option<openOptions> = "%identity"
+
+@get external openFromGesture: control => NativeEvents.gestureResponderEvent => unit = "open"

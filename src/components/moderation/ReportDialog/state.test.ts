@@ -4,7 +4,7 @@ import {
   initialState,
   reducer,
   type ReportState,
-} from './state'
+} from './ReportState'
 
 const nciiOption = {
   title: 'Non-consensual intimate imagery',

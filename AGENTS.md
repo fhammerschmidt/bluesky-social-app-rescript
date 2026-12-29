@@ -527,6 +527,11 @@ Use file extensions for platform-specific implementations. The bundler resolves
 them automatically - just import the base path normally, never a conditional
 `require()`.
 
+For ReScript variant families, migrate every implementation together with a
+shared `.resi`; import the base module without a generated suffix. Preserve
+`.e2e.res` no-op implementations, selected only by the explicit `RN_SRC_EXT`
+E2E override.
+
 ```
 Component.tsx          # Shared/default
 Component.web.tsx      # Web-only

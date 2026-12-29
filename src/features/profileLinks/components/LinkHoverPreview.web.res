@@ -1,17 +1,9 @@
 module Style = NativeStyle
 type props = {url: string, children: React.element}
-type border = {color: option<string>, width: float}
-type tooltipStyle = {surface: string, border: border}
-
-@module("#/components/Tooltip/const")
-external getTooltipStyle: (RescriptUi.theme, [#default]) => tooltipStyle = "getTooltipStyle"
-
-@module("#/components/Tooltip/const") external arrowSize: float = "ARROW_SIZE"
-@module("#/components/Tooltip/const") external minEdgeSpace: float = "MIN_EDGE_SPACE"
 
 let make = React.component(({url, children}: props) => {
   let t = RescriptUi.useTheme()
-  let style = getTooltipStyle(t, #default)
+  let style = TooltipStyle.getTooltipStyle(t, #default)
   <RadixTooltip.Provider delayDuration=200.>
     <RadixTooltip.Root>
       <RadixTooltip.Trigger asChild=true>
@@ -21,7 +13,7 @@ let make = React.component(({url, children}: props) => {
         <RadixTooltip.Content
           side=#top
           sideOffset=4.
-          collisionPadding=minEdgeSpace
+          collisionPadding=TooltipStyle.minEdgeSpace
           style={RescriptUi.flattenToCSS([
             RescriptUi.roundedSm,
             RescriptUi.pxMd,
@@ -41,7 +33,9 @@ let make = React.component(({url, children}: props) => {
           ])}
         >
           <LinkDestination url />
-          <RadixTooltip.Arrow width=arrowSize height={arrowSize /. 2.} fill={style.surface} />
+          <RadixTooltip.Arrow
+            width=TooltipStyle.arrowSize height={TooltipStyle.arrowSize / 2.0} fill={style.surface}
+          />
         </RadixTooltip.Content>
       </RadixTooltip.Portal>
     </RadixTooltip.Root>

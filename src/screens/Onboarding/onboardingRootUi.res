@@ -11,11 +11,6 @@ external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 
 @get external importContactsDisable: PostUi.features => string = "ImportContactsOnboardingDisable"
 
-module Portal = {
-  type props = {children: React.element}
-  @module("#/components/Portal") external make: React.component<props> = "Portal"
-}
-
 module Transition = {
   type props = {direction: State.direction, style: Style.t, children: React.element}
 

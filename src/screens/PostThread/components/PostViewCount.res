@@ -130,7 +130,7 @@ let \"PostViewCount" = React.component(({post}: props) => {
                     },
                   )}
                 </RescriptUi.Text>
-                {showHint ? <PostViewCountUi.Dot inline=true /> : ReactElements.falseNode}
+                {showHint ? <Dot inline=true /> : ReactElements.falseNode}
               </>
             }}
           </PostViewCountUi.Button>
