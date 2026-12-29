@@ -133,7 +133,7 @@ jest.mock('#/lib/media/picker', () => ({
   openCamera: (options: unknown) => mockOpenCamera(options),
   openUnifiedPicker: (options: unknown) => mockOpenPicker(options),
 }))
-jest.mock('#/components/Dialog/sheet-wrapper', () => ({
+jest.mock('#/components/Dialog/DialogSheetWrapper', () => ({
   useSheetWrapper: () => mockSheet,
 }))
 jest.mock('#/components/Button', () => ({

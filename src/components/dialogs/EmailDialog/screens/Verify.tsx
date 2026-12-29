@@ -9,7 +9,7 @@ import {useSession} from '#/state/session'
 import {atoms as a, useTheme} from '#/alf'
 import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
-import {useDialogContext} from '#/components/Dialog/context'
+import {useDialogContext} from '#/components/Dialog/DialogContext'
 import {ResendEmailText} from '#/components/dialogs/EmailDialog/components/ResendEmailText'
 import {
   isValidCode,

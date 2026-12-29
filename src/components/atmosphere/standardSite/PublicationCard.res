@@ -154,7 +154,7 @@ module SubscribeButton = {
       UseAtmosphereLike.toSubscribableView(view),
       #subscribe,
       #card,
-      {subject: Some(AtmosphereWelcomeState.Subscribe({view: view}))},
+      {subject: Some(AtmosphereContent.Subscribe({view: view}))},
     )
     if !canLike {
       React.null

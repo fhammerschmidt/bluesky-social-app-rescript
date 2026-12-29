@@ -36,7 +36,7 @@ let usePublicationSubscribeMenuItem = publication => {
     view,
     #subscribe,
     #cardMenu,
-    {subject: publication->Option.map(view => AtmosphereWelcomeState.Subscribe({view: view}))},
+    {subject: publication->Option.map(view => AtmosphereContent.Subscribe({view: view}))},
   )
   let? Some(publication) = publication
   if !canLike {

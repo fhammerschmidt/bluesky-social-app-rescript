@@ -9,7 +9,7 @@ type control = {
 
 type controlsContext = {ageAssuranceRedirectDialogControl: control}
 
-@module("#/components/dialogs/Context")
+@module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogsControl: unit => controlsContext = "useGlobalDialogsControlContext"
 
 module Loader = {

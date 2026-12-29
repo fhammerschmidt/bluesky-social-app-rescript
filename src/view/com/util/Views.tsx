@@ -5,7 +5,7 @@ import Animated from 'react-native-reanimated'
 import {useIsWithinSplitView} from '#/screens/Messages/components/splitView/MessagesSplitViewContext'
 import {useBreakpoints, useTheme} from '#/alf'
 import {shouldCenterNativeTabletContent} from '#/alf/breakpoints.shared'
-import {useDialogContext} from '#/components/Dialog/context'
+import {useDialogContext} from '#/components/Dialog/DialogContext'
 import {CENTER_COLUMN_WIDTH} from '#/components/Layout/const'
 import {ScrollbarOffsetContext} from '#/components/Layout/context'
 

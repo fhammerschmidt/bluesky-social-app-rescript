@@ -56,7 +56,7 @@ external useOpenComposer: unit => composer = "useOpenComposer"
 
 type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 
-@module("#/components/dialogs/Context")
+@module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogs: unit => dialogs = "useGlobalDialogsControlContext"
 
 type reportControl

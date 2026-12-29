@@ -358,3 +358,5 @@ external useCallback14: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, '
 @module("react")
 external useEffect9: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i)) => unit =
   "useEffect"
+
+@set external setComponentDisplayName: (React.component<'props>, string) => unit = "displayName"

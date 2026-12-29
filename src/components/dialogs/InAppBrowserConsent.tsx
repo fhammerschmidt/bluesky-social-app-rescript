@@ -12,7 +12,7 @@ import * as Dialog from '#/components/Dialog'
 import {SquareArrowTopRight_Stroke2_Corner0_Rounded as External} from '#/components/icons/SvgIconSquareArrowTopRight'
 import {Text} from '#/components/Typography'
 import {IS_WEB} from '#/env'
-import {useGlobalDialogsControlContext} from './Context'
+import {useGlobalDialogsControlContext} from './GlobalDialogControls'
 
 export function InAppBrowserConsentDialog() {
   const {inAppBrowserConsentControl} = useGlobalDialogsControlContext()

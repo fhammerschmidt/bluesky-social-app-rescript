@@ -15,7 +15,7 @@ module SheetWrapper: {
   let wrap: (t, promise<'a>) => promise<'a>
 } = {
   type t
-  @module("#/components/Dialog/sheet-wrapper") external use: unit => t = "useSheetWrapper"
+  @module("#/components/Dialog/DialogSheetWrapper") external use: unit => t = "useSheetWrapper"
   external asFunction: t => promise<'a> => promise<'a> = "%identity"
   let wrap = (wrapper, promise) => asFunction(wrapper)(promise)
 }

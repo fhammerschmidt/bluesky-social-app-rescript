@@ -13,7 +13,7 @@ let useIsSelf = profile => {
   currentAccount->Option.map(account => account.did == Profile.did(profile))->Option.getOr(false)
 }
 
-type dialogControl
+type dialogControl = DialogTypes.control
 @module("#/components/Dialog") external useDialogControl: unit => dialogControl = "useDialogControl"
 @module("#/components/Dialog") external useDialogContext: unit => dialogControl = "useDialogContext"
 @send external openDialog: dialogControl => unit = "open"

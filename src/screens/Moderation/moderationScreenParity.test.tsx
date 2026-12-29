@@ -133,7 +133,7 @@ jest.mock('#/state/queries/moderationInboxQueries', () => ({
       mockBadge === undefined ? undefined : {unreadCounts: {total: mockBadge}},
   }),
 }))
-jest.mock('#/components/dialogs/Context', () => ({
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useGlobalDialogsControlContext: () => ({
     mutedWordsDialogControl: {open: mockOpen},
   }),

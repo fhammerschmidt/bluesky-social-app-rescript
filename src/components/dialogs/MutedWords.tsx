@@ -23,7 +23,7 @@ import {
 } from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'
+import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
 import {Divider} from '#/components/Divider'
 import * as Toggle from '#/components/forms/Toggle'
 import {useFormatDistance} from '#/components/hooks/dates'

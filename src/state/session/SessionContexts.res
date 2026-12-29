@@ -47,7 +47,7 @@ let useIsCurrentSessionClient = () => React.useContext(isCurrentSessionClientCon
 
 type dialogs = {signinDialogControl: BadgeUi.dialogControl}
 
-@module("#/components/dialogs/Context")
+@module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogsControlContext: unit => dialogs = "useGlobalDialogsControlContext"
 
 let useRequireAuth = () => {

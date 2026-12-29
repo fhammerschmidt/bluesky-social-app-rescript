@@ -58,7 +58,7 @@ import {
   useTheme,
 } from '#/alf'
 import {useThemeName} from '#/alf/util/useColorModeTheme'
-import {Context, useDialogContext} from '#/components/Dialog/context'
+import {Context, useDialogContext} from '#/components/Dialog/DialogContext'
 import {
   getDialogSourceViewTag,
   getNativeViewTag,
@@ -72,10 +72,13 @@ import {createInput} from '#/components/forms/TextField'
 import {useOnKeyboard} from '#/components/hooks/useOnKeyboard'
 import {IS_ANDROID, IS_IOS, IS_LIQUID_GLASS} from '#/env'
 
-export {useDialogContext, useDialogControl} from '#/components/Dialog/context'
-export * from '#/components/Dialog/shared'
+export {
+  useDialogContext,
+  useDialogControl,
+} from '#/components/Dialog/DialogContext'
+export * from '#/components/Dialog/DialogShared'
+export * from '#/components/Dialog/DialogUtils'
 export * from '#/components/Dialog/types'
-export * from '#/components/Dialog/utils'
 
 export const Input = createInput(TextInput)
 

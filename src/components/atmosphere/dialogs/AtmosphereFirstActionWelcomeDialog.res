@@ -1,5 +1,4 @@
 module Style = NativeStyle
-module Welcome = AtmosphereWelcomeState
 
 let getDomain = uri =>
   try {
@@ -111,7 +110,7 @@ let publicationDetails = (app, domain) =>
 let useWelcomeText = subject => {
   let {translate: l} = Lingui.useLingui()
   let (providerId, uri) = switch subject {
-  | Welcome.Recommend({view}) => (
+  | AtmosphereContent.Recommend({view}) => (
       AtmosphereContent.articleProviderId(view),
       AtmosphereContent.articleUri(view),
     )
@@ -128,7 +127,7 @@ let useWelcomeText = subject => {
     AtmosphereProviders.getAtmosphereProvider(providerId)->Option.map(provider => provider.name)
   let domain = getDomain(uri)
   switch subject {
-  | Welcome.Recommend(_) => {
+  | AtmosphereContent.Recommend(_) => {
       intro: l(
         Lingui.msgTag`You just recommended an article made outside of Bluesky. That’s because Bluesky is just one of hundreds of apps in a network known as the Atmosphere.`,
       ),
@@ -151,8 +150,11 @@ let useWelcomeText = subject => {
 
 // These selectors are called only in their corresponding subject branch;
 // preserve the original Lingui expression descriptions and placeholder IDs.
-@get external articleView: Welcome.subject => AtmosphereContent.articleView = "view"
-@get external publicationView: Welcome.subject => AtmosphereContent.publicationView = "view"
+@get external articleView: AtmosphereContent.actionSubject => AtmosphereContent.articleView = "view"
+
+@get
+external publicationView: AtmosphereContent.actionSubject => AtmosphereContent.publicationView =
+  "view"
 
 @inline(never)
 let articleLabel = (l, subject) =>
@@ -188,7 +190,7 @@ module Preview = {
     let theme = RescriptUi.useTheme()
     let bg = RescriptUi.backgroundColor(theme.atoms.bg)
     let preview = switch subject {
-    | Welcome.Recommend({view}) =>
+    | AtmosphereContent.Recommend({view}) =>
       Some((<Document view variant=#compact />, articleLabel(l, subject)))
     | Favorite({view}) =>
       if (
@@ -322,7 +324,7 @@ module Content = {
 
 module Dialog = {
   @react.component
-  let make = (~control, ~subject: option<Welcome.subject>) =>
+  let make = (~control, ~subject: option<AtmosphereContent.actionSubject>) =>
     <BadgeUi.DialogOuter control testID="atmosphereFirstActionWelcomeDialog">
       <BadgeUi.Handle />
       {switch subject {
@@ -334,14 +336,14 @@ module Dialog = {
 
 let make = Dialog.make
 let \"AtmosphereFirstActionWelcomeDialog" = make
-let useAtmosphereFirstActionWelcome = Welcome.useAtmosphereFirstActionWelcome
+let useAtmosphereFirstActionWelcome = AtmosphereWelcomeState.useAtmosphereFirstActionWelcome
 
 module Global = {
   @react.component
   let make = () => {
     let {
       atmosphereFirstActionWelcomeDialogControl: {control, value},
-    } = Welcome.useGlobalDialogsControlContext()
+    } = GlobalDialogControls.useGlobalDialogsControlContext()
     <Dialog control subject=value />
   }
 }

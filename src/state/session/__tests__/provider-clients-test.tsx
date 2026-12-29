@@ -24,7 +24,7 @@ jest.mock('#/state/persisted/PersistedStore', () => {
   }
 })
 jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => () => {}}))
-jest.mock('#/components/dialogs/Context', () => ({
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useGlobalDialogsControlContext: () => ({signinDialogControl: {open() {}}}),
 }))
 jest.mock('#/analytics', () => ({

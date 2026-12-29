@@ -11,7 +11,7 @@ import {Logotype} from '#/view/icons/Logotype'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {useGlobalDialogsControlContext} from '#/components/dialogs/Context'
+import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
 import {Text} from '#/components/Typography'
 import {IS_NATIVE} from '#/env'
 

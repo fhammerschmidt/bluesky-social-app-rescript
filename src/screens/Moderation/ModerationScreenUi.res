@@ -38,7 +38,7 @@ external usePreferencesSetAdultContentMutation: unit => adultMutation =
 
 type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 
-@module("#/components/dialogs/Context")
+@module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogsControlContext: unit => dialogs = "useGlobalDialogsControlContext"
 
 type flags = {adultContentDisabled: bool, isDeclaredUnderAdultAge: bool}

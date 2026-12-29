@@ -3,7 +3,7 @@ module Fixtures = AtmosphereFixtures
 module Story = AtmosphereStandardSiteStorybook
 let likeUri = "at://did:plc:storybook/storybook/storybook"
 
-let recommend = providerId => AtmosphereWelcomeState.Recommend({
+let recommend = providerId => AtmosphereContent.Recommend({
   view: Story.articleView({
     ...Story.document,
     likeCount: 1.0,
@@ -13,7 +13,7 @@ let recommend = providerId => AtmosphereWelcomeState.Recommend({
   }),
 })
 
-let subscribe = providerId => AtmosphereWelcomeState.Subscribe({
+let subscribe = providerId => AtmosphereContent.Subscribe({
   view: Story.publicationView({
     ...Story.publication,
     subscriptionCount: 32.0,
@@ -27,7 +27,7 @@ let subjects = [
   ("Article, own website", recommend(None)),
   (
     "Gallery",
-    AtmosphereWelcomeState.Favorite({
+    AtmosphereContent.Favorite({
       view: Fixtures.galleryView({...Fixtures.base, likeCount: 8.0, viewer: {like: likeUri}}),
     }),
   ),
@@ -40,7 +40,7 @@ module WelcomeButton = {
   let make = (~title, ~subject) => {
     let {
       atmosphereFirstActionWelcomeDialogControl: control,
-    } = AtmosphereWelcomeState.useGlobalDialogsControlContext()
+    } = GlobalDialogControls.useGlobalDialogsControlContext()
     <BadgeUi.SmallActionButton
       label=title color=#secondary size=#small onPress={() => control.open_(subject)}
     >
