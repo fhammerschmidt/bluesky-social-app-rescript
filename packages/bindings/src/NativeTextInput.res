@@ -259,6 +259,7 @@ module Field = {
   type composableOptions = {
     accessibilityHint?: string,
     accessibilityLabel?: string,
+    accessibilityLabelledBy?: string,
     accessibilityRole?: [#none | #text | #search | #button],
     accessibilityState?: NativeEvents.accessibilityState,
     accessible?: bool,

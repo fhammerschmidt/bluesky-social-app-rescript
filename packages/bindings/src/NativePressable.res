@@ -93,7 +93,7 @@ module StyledAction = {
   type props = {
     style: NativeStyle.t,
     onPress: unit => unit,
-    accessibilityRole: [#button],
+    accessibilityRole?: [#button],
     accessibilityLabel: string,
     accessibilityHint: string,
     children: React.element,

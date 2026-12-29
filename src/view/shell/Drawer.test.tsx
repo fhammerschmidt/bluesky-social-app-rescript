@@ -126,9 +126,10 @@ jest.mock('#/components/Divider', () => {
   const Component = () => null
   return {Divider: Component, make: Component}
 })
-jest.mock('#/components/OTAChannelNotice', () => ({
-  OTAChannelNotice: () => null,
-}))
+jest.mock('#/components/OTAChannelNotice', () => {
+  const Component = () => null
+  return {OTAChannelNotice: Component, make: Component}
+})
 jest.mock('#/components/ProfileBadges', () => {
   const Component = () => null
   return {ProfileBadges: Component, make: Component}
