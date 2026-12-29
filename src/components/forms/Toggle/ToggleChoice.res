@@ -322,3 +322,8 @@ let \"RadioWithLabel" = React.component(@directive("'use no memo'") (props: labe
     </NativeView>
   , (label, textStyle))
 })
+
+module LabelTextView = {
+  type props = labelProps
+  let make = \"LabelText"
+}
