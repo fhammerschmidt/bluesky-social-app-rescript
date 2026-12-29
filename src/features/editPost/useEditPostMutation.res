@@ -49,9 +49,6 @@ external postSchema: LexiconBindings.schema<PostRecord.postRecord> = "post"
 @module("#/lexicons") @scope(("app", "bsky", "feed", "post"))
 external postCollection: string = "$type"
 
-@module("#/lib/api")
-external resolveRT: (Client.t, SdkRichText.t) => promise<SdkRichText.t> = "resolveRT"
-
 @module("#/lib/xrpc-error")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"
@@ -113,7 +110,7 @@ let useEditPostMutation = () => {
       let text = ref(original.text)
       let facets = ref(recordFacets(original))
       if JsValue.isTruthy(richtext) {
-        let rt = await resolveRT(appviewClient, Nullable.getUnsafe(richtext))
+        let rt = await PostPublishMedia.resolveRT(appviewClient, Nullable.getUnsafe(richtext))
         text.contents = SdkRichText.text(rt)
         facets.contents =
           switch rawFacets(rt) {

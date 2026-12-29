@@ -69,3 +69,12 @@ external assimilate: ((clients, string) => promise<returned>) => (
   clients,
   string,
 ) => promise<resolvedLink> = "%identity"
+
+// Accessors used only after checking the result discriminant.
+@get external resultUri: resolvedLink => string = "uri"
+@get external resultTitle: resolvedLink => string = "title"
+@get external resultDescription: resolvedLink => string = "description"
+@get external resultThumb: resolvedLink => option<MediaImageTypes.composerImage> = "thumb"
+@get external resultAuthorDid: resolvedLink => option<string> = "authorDid"
+@get external resultAssociatedRefs: resolvedLink => option<unknown> = "associatedRefs"
+@get external resultView: resolvedLink => unknown = "view"
