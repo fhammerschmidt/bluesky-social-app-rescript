@@ -10,7 +10,7 @@ external theming: @as("#/view/screens/Storybook/ThemingStory") _ => promise<
 > = "import"
 
 @val
-external typography: @as("#/view/screens/Storybook/Typography") _ => promise<
+external typography: @as("#/view/screens/Storybook/StorybookTypography") _ => promise<
   {@as("Typography") component: React.component<emptyProps>},
 > = "import"
 
@@ -35,7 +35,7 @@ external icons: @as("#/view/screens/Storybook/Icons") _ => promise<
 > = "import"
 
 @val
-external breakpoints: @as("#/view/screens/Storybook/Breakpoints") _ => promise<
+external breakpoints: @as("#/view/screens/Storybook/StorybookBreakpoints") _ => promise<
   {@as("Breakpoints") component: React.component<emptyProps>},
 > = "import"
 
