@@ -456,3 +456,15 @@ module AssetBackground = {
 
   @module("expo-image") external make: React.component<props> = "ImageBackground"
 }
+
+module LabeledAsset = {
+  type props = {
+    source: asset,
+    style: NativeStyle.t,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

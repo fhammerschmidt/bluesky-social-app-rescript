@@ -279,3 +279,14 @@ module AnimatedStrokePath = {
 
   @module("react-native-svg") external source: React.component<props> = "Path"
 }
+
+// Native SVG paint may be a platform color value, not just a string.
+module PaintPath = {
+  type props = {d: string, fill: unknown}
+  @module("react-native-svg") external make: React.component<props> = "Path"
+}
+
+module StringStop = {
+  type props = {offset: string, stopColor: string, stopOpacity: string}
+  @module("react-native-svg") external make: React.component<props> = "Stop"
+}
