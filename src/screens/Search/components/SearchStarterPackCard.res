@@ -258,7 +258,9 @@ let \"StarterPackCard" = React.component((props: cardProps) => {
   }
 })
 
-let \"StarterPackCardSkeleton" = React.component(() => {
+type skeletonProps = {}
+
+let \"StarterPackCardSkeleton" = React.component((_: skeletonProps) => {
   let t = Ui.useTheme()
   let {gtPhone} = DraftUi.useBreakpoints()
   let profileCount = gtPhone ? 11. : 8.
@@ -293,3 +295,9 @@ let \"StarterPackCardSkeleton" = React.component(() => {
     </View>
   </View>
 })
+
+let make = \"StarterPackCard"
+
+module Skeleton = {
+  let make = \"StarterPackCardSkeleton"
+}

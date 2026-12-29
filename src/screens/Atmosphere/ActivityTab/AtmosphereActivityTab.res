@@ -25,13 +25,6 @@ module List = {
   @module("#/view/com/util/List") external make: React.component<props> = "List"
 }
 
-module LoadLatestBtn = {
-  type props = {onPress: unit => unit, label: string, showIndicator: bool}
-
-  @module("#/view/com/util/load-latest/LoadLatestBtn")
-  external make: React.component<props> = "LoadLatestBtn"
-}
-
 let getRecommendedMetricContext = ({Types.content: content, ?feedContext}, eyebrow, position) =>
   AtmosphereContentMetric.getContentMetric(
     content,

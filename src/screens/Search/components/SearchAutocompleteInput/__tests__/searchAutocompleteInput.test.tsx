@@ -97,18 +97,20 @@ jest.mock('@bsky.app/sift', () => ({
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({navigate: mockNavigate}),
 }))
-jest.mock('#/components/Autocomplete/useTopicAutocomplete', () => ({
+jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
   useSearchAutocomplete: (query: string) => {
     mockUseSearch(query)
     return mockItems
   },
 }))
-jest.mock('#/components/Autocomplete', () => ({
-  Autocomplete: (props: Drop) => {
+jest.mock('#/components/Autocomplete', () => {
+  const Autocomplete = (props: Drop) => {
+    'use no memo'
     mockDropdown(props)
     return <MockText>autocomplete results</MockText>
-  },
-}))
+  }
+  return {Autocomplete, make: Autocomplete}
+})
 jest.mock('#/components/forms/SearchInput', () => ({
   SearchInput: (props: InputProps) => {
     mockInput(props)

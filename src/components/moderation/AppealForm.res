@@ -18,7 +18,7 @@ type params = {action: action, subject: subject, reason: string}
 @module("#/lexicons") @scope(("tools", "ozone", "inbox"))
 external appealMethod: Client.method<params, unknown> = "appealActionedSubject"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, Client.method<params, unknown>) => option<[#AlreadyAppealed]> =
   "matchXrpcError"
 

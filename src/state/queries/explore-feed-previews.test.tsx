@@ -10,7 +10,7 @@ import {useModerationOpts} from '#/state/preferences/ModerationOptions'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useAppviewClient} from '#/state/session'
 import {type app} from '#/lexicons'
-import {useFeedPreviews} from './explore-feed-previews'
+import {useFeedPreviews} from './ExploreFeedPreviews'
 
 const mockFetchFeed = jest.fn()
 
@@ -18,11 +18,10 @@ jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (message: unknown) => String(message)}),
 }))
 
-jest.mock('#/lib/api/feed/CustomFeedApi', () => ({
-  CustomFeedAPI: jest.fn().mockImplementation(() => ({
-    fetch: mockFetchFeed,
-  })),
-}))
+jest.mock('#/lib/api/feed/CustomFeedApi', () => {
+  const make = jest.fn().mockImplementation(() => ({fetch: mockFetchFeed}))
+  return {CustomFeedAPI: make, make}
+})
 
 jest.mock('#/lib/api/feed/feedRequestHeaders', () => ({
   aggregateUserInterests: jest.fn(),
@@ -32,6 +31,12 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: jest.fn(),
 }))
 
+jest.mock('#/state/queries/preferences/PreferenceQueries', () =>
+  jest.requireMock('#/state/queries/preferences'),
+)
+jest.mock('#/state/session/SessionContexts', () =>
+  jest.requireMock('#/state/session'),
+)
 jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: jest.fn(),
 }))

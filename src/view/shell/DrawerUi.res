@@ -80,13 +80,6 @@ type feedbackParams = {email: option<string>, handle: option<string>}
 @module("#/alf") @scope(("atoms", "pt_xl")) external paddingTopXl: float = "paddingTop"
 @module("#/alf") @scope(("atoms", "gap_sm")) external gapSmValue: float = "gap"
 
-module OtaNotice = {
-  type props = {style: Style.t}
-
-  @module("#/components/OTAChannelNotice")
-  external make: React.component<props> = "OTAChannelNotice"
-}
-
 let icon = (icon: TEMPLATE.icon, theme: RescriptUi.theme) =>
   React.jsx(
     icon,

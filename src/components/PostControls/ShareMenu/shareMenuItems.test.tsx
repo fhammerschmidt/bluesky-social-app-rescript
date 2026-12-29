@@ -92,7 +92,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDev, () => {}],
 }))
 jest.mock('#/ageAssurance', () => ({
@@ -156,12 +156,13 @@ jest.mock('#/components/Menu', () => {
     Divider: () => null,
   }
 })
-jest.mock('#/components/dialogs/Embed', () => ({
-  EmbedDialog: (p: Record<string, unknown>) => {
+jest.mock('#/components/dialogs/Embed', () => {
+  const component = (p: Record<string, unknown>) => {
     mockEmbedProps = p
     return null
-  },
-}))
+  }
+  return {EmbedDialog: component, make: component}
+})
 jest.mock('#/components/dms/dialogs/ShareViaChatDialog', () => ({
   SendViaChatDialog: (p: Record<string, unknown>) => {
     mockChatProps = p

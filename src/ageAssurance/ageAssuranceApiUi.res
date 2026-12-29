@@ -27,6 +27,6 @@ external appeal: Client.method<Age.appealParams, unknown> = "appealActionedSubje
 type errorMetric = {code: string}
 @send external metricError: (PostUi.analytics, string, errorMetric) => unknown = "metric"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"

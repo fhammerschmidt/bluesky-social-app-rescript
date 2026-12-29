@@ -7,10 +7,6 @@ let \"DEFAULT_ALLOWED_DOMAINS" = [
   "beehiiv.com",
 ]
 
-type configException = {did: string, allow: array<string>}
-type workerConfig = {allow: array<string>, exceptions: array<configException>}
-type appConfig = {liveNow: workerConfig}
-@module("#/state/appConfig") external useAppConfig: unit => appConfig = "useAppConfig"
 @get external liveNowBetaDisable: PostUi.features => string = "LiveNowBetaDisable"
 
 type config = {
@@ -22,7 +18,7 @@ type config = {
 
 let useLiveNowConfig = () => {
   let ax = PostUi.useAnalytics()
-  let {liveNow} = useAppConfig()
+  let {liveNow} = AppConfig.useAppConfig()
   let {?currentAccount} = BadgeUi.useSession()
   React.useMemo3(() => {
     let features = ax->PostUi.features

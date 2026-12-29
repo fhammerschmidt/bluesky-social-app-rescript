@@ -34,9 +34,10 @@ jest.unmock('multiformats/cid')
 jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: jest.fn(),
 }))
-jest.mock('#/components/HoverTooltip', () => ({
-  HoverTooltip: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/HoverTooltip', () => {
+  const HoverTooltip = ({children}: {children: React.ReactNode}) => children
+  return {HoverTooltip, make: HoverTooltip}
+})
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
@@ -64,7 +65,7 @@ jest.mock('#/lib/hooks/useOpenComposer', () => ({
 }))
 let mockDevMode = false
 const mockSetString = jest.fn()
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDevMode],
 }))
 jest.mock('expo-clipboard', () => ({
@@ -119,9 +120,14 @@ jest.mock('#/components/moderation/ReportDialog', () => ({
   >('#/components/moderation/ReportDialog/utils/parseReportSubject')
     .getAssociatedReportSubjects,
   useGetCopyForSubject: jest.requireActual<
-    typeof import('#/components/moderation/ReportDialog/copy')
-  >('#/components/moderation/ReportDialog/copy').useGetCopyForSubject,
+    typeof import('#/components/moderation/ReportDialog/ReportCopy')
+  >('#/components/moderation/ReportDialog/ReportCopy').useGetCopyForSubject,
   useGlobalReportDialogControl: () => ({open: mockOpenReport}),
+}))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useGlobalDialogsControlContext: () => ({
+    reportDialogControl: {open: mockOpenReport},
+  }),
 }))
 jest.mock('#/components/Button', () => {
   const {Pressable} =

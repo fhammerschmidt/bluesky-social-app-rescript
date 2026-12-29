@@ -73,7 +73,10 @@ jest.mock('react-native', () => {
     )
     return React.createElement(actual.View, props)
   })
-  return Object.create(actual, {View: {value: View, enumerable: true}})
+  return Object.create(actual, {
+    View: {value: View, enumerable: true},
+    Platform: {get: () => actual.Platform, enumerable: true},
+  })
 })
 jest.mock('#/env', () => ({
   get IS_WEB() {
@@ -411,3 +414,8 @@ test('native focused inline results, then empty recent history; fixed params sup
   expect(shell.queryByTestId('history')).toBeNull()
   expect(shell.queryByTestId('results')).toBeNull()
 })
+
+// The canonical query module exposes the same original mock.
+jest.mock('#/components/Autocomplete/AutocompleteQuery', () =>
+  jest.requireMock('#/components/Autocomplete'),
+)
