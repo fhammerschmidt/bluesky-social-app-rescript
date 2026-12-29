@@ -68,7 +68,7 @@ external profileListScreen: Registry.screenComponent = "ProfileListScreen"
 @module("#/screens/Profile/ProfileSearch")
 external profileSearchScreen: Registry.screenComponent = "ProfileSearchScreen"
 
-@module("#/view/screens/PostThread")
+@module("#/view/screens/PostThreadScreen")
 external postThreadScreen: Registry.screenComponent = "PostThreadScreen"
 
 @module("#/features/postImage")
