@@ -377,6 +377,9 @@ module Inner = {
     )
     let (removedConvoIds, dispatch) = ReactState.useLazyDataDispatchState(() => Set.make())
     let profileDid = Profile.did(profile)
+    // The original production compiler caches these shared row props, and the
+    // FlatList renderItem depends on their identity. A plain record is recreated
+    // on unrelated updates even when its callbacks are stable.
     let row = React.useMemo3((): row => {
       profileDid,
       ?currentConvoId,
