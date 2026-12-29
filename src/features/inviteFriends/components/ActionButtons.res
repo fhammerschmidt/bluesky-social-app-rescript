@@ -42,3 +42,5 @@ let \"ActionButtons" = React.component(({onShare, onDownload, onScan}: props) =>
     </InviteLinkUi.StackedButton>
   </NativeView>
 })
+
+let make = \"ActionButtons"

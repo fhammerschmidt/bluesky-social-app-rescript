@@ -17,7 +17,7 @@ jest.mock('#/state/session', () => ({
   usePdsClient: () => mockPds,
   useAppviewClient: () => mockAppview,
 }))
-jest.mock('#/lib/api', () => ({resolveRT: jest.fn()}))
+jest.mock('#/lib/api/PostPublishMedia', () => ({resolveRT: jest.fn()}))
 jest.mock('#/state/cache/postShadow', () => ({updatePostShadow: jest.fn()}))
 
 const post = {

@@ -39,7 +39,7 @@ module Empty = {
     let confirmDialogControl = BadgeUi.useDialogControl()
     let followersDialogControl = BadgeUi.useDialogControl()
     let errorDialogControl = BadgeUi.useDialogControl()
-    let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+    let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
     let (isGenerating, setIsGenerating) = ReactState.useBoolState(false)
     let {mutate: generateStarterPack} = GenerateStarterPack.useGenerateStarterPackMutation({
       onSuccess: ({uri}) => {
@@ -74,7 +74,7 @@ module Empty = {
     )
     let wrappedOpenConfirmDialog = requireEmailVerification(
       openConfirmDialog,
-      {
+      ~config={
         instructions: [
           React.jsxKeyed(
             Lingui.transComponent,
@@ -91,7 +91,7 @@ module Empty = {
     )
     let wrappedNavToWizard = requireEmailVerification(
       navToWizard,
-      {
+      ~config={
         instructions: [
           React.jsxKeyed(
             Lingui.transComponent,
@@ -222,7 +222,7 @@ type props = {
   isMe: bool,
   emptyStateMessage?: Nullable.t<string>,
   emptyStateButton?: ProfileSectionUi.emptyStateButton,
-  emptyStateIcon?: EmptyStateUi.icon,
+  emptyStateIcon?: EmptyState.icon,
 }
 
 let keyExtractor = RescriptAtproto.StarterPackView.uri
@@ -271,8 +271,8 @@ let \"ProfileStarterPacks" = React.component((
       <NativeView
         style={Style.Array([RescriptUi.pxLg, RescriptUi.alignCenter, RescriptUi.justifyCenter])}
       >
-        <ProfileStarterPacksUi.EmptyState
-          icon=emptyStateIcon
+        <EmptyState
+          icon=?{emptyStateIcon->Option.map(Null.make)}
           iconSize=#"3xl"
           message={switch emptyStateMessage {
           | Nullable.Value(message) => message
@@ -281,7 +281,7 @@ let \"ProfileStarterPacks" = React.component((
               Lingui.msgTag`Starter Packs let you share your favorite feeds and people with your friends.`,
             )
           }}
-          button=emptyStateButton
+          button=?emptyStateButton
         />
       </NativeView>
     } else {
@@ -307,7 +307,7 @@ let \"ProfileStarterPacks" = React.component((
   React.useEffect3(() => {
     if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }

@@ -19,12 +19,6 @@ let useEdit = EditJoinLink.useEditJoinLink
 let useDisable = DisableJoinLink.useDisableJoinLink
 let useEnable = EnableJoinLink.useEnableJoinLink
 
-type composerParams = {text: string, logContext: string}
-type composer = {openComposer: composerParams => unit}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
-
 type dateOptions = {dateStyle: string, timeStyle: string}
 
 @module("#/lib/strings/time")

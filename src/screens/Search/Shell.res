@@ -63,7 +63,10 @@ let \"SearchScreenShell" = React.component((props: props) => {
     setSearchText(text)
   })
   // On web the anchored dropdown owns its own query.
-  let {items: autocompleteItems, isFetching: isAutocompleteFetching} = U.useAutocomplete({
+  let {
+    items: autocompleteItems,
+    isFetching: isAutocompleteFetching,
+  } = AutocompleteQuery.useAutocomplete({
     kind: #profile,
     query: AppEnv.isNative ? searchText : "",
   })

@@ -34,17 +34,6 @@ module ScrollableInner = {
   @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
 }
 
-module ErrorScreen = {
-  type props = {
-    title: string,
-    message: string,
-    details: string,
-    onPressTryAgain: unit => promise<unknown>,
-  }
-
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 module Button = {
   type props = {
     label: string,

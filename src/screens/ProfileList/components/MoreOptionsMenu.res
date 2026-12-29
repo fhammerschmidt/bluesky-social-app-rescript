@@ -10,7 +10,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   let {currentAccount} = StarterPackCardUi.useSession()
   let editListDialogControl = BadgeUi.useDialogControl()
   let deleteListPromptControl = BadgeUi.useDialogControl()
-  let reportDialogControl = ProfileLinkDialogUi.useReportDialogControl()
+  let reportDialogControl = ReportDialog.useReportDialogControl()
   let optOutDialogControl = BadgeUi.useDialogControl()
   let shareSheetControl = BadgeUi.useDialogControl()
   let navigation = ReactNavigation.useNavigation()
@@ -236,7 +236,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
               <ConvoUi.Group>
                 <ConvoUi.Item
                   label={l(Lingui.msgTag`Report list`)}
-                  onPress={reportDialogControl->ConvoUi.openControl}
+                  onPress={() => DialogTypes.openControl(reportDialogControl)}
                 >
                   <ConvoUi.ItemText>{Lingui.trans(Lingui.msgTag`Report list`)}</ConvoUi.ItemText>
                   <ProfileListMenuUi.MenuItemIcon
@@ -355,13 +355,8 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
           </ConversationSettingsUi.PromptActions>
         </ConversationSettingsUi.PromptOuter>
       : React.null}
-    <ProfileListMenuUi.ReportDialog
-      control=reportDialogControl
-      showSuccessToast=true
-      subject={dict{
-        ...Bindings.JsObject.omitOwnEnumerable(list, []),
-        "$type": JsValue.toUnknown("app.bsky.graph.defs#listView"),
-      }}
+    <ReportDialog
+      control=reportDialogControl showSuccessToast=true subject={ReportSubject.listView(list)}
     />
     {AppEnv.isNative
       ? <ShareSheet

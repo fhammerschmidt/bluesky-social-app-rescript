@@ -1,5 +1,4 @@
 module Style = NativeStyle
-module Lingui = Bindings.Lingui
 
 let cancelButton = (l, onPressCancel) =>
   <ProfileEditFormUi.Button
@@ -18,7 +17,7 @@ let cancelButton = (l, onPressCancel) =>
 
 let saveButton = (
   l,
-  t: RescriptUi.theme,
+  theme: RescriptUi.theme,
   dirty,
   onPressSave,
   isSaving,
@@ -38,7 +37,7 @@ let saveButton = (
     <ProfileEditFormUi.ButtonText
       style={Style.Array([
         RescriptUi.textMd,
-        dirty ? Style.False : Style.Object(t.atoms->RescriptUi.textContrastLow),
+        dirty ? Style.False : Style.Object(theme.atoms->RescriptUi.textContrastLow),
       ])}
     >
       {Lingui.trans(Lingui.msgTag`Save`)}
@@ -48,7 +47,7 @@ let saveButton = (
 
 type props = {
   l: Lingui.descriptor => string,
-  t: RescriptUi.theme,
+  theme: RescriptUi.theme,
   isDraggingLinks: bool,
   cancelButton: unit => React.element,
   saveButton: unit => React.element,
@@ -98,13 +97,13 @@ let bioWarning = \"MAX_DESCRIPTION" =>
 
 let render = (p: props) => {
   let l = p.l
-  let t = p.t
+  let theme = p.theme
   let pronouns = p.pronouns
   let warningStyle = Style.Array([
     RescriptUi.textSm,
     RescriptUi.mtXs,
     RescriptUi.fontSemiBold,
-    Style.Object(dict{"color": JsValue.toUnknown(t.palette->RescriptUi.negative400)}),
+    Style.Object(dict{"color": JsValue.toUnknown(theme.palette->RescriptUi.negative400)}),
   ])
   <ProfileEditFormUi.ScrollableInner
     label={l(Lingui.msgTag`Edit profile`)}
@@ -128,7 +127,7 @@ let render = (p: props) => {
               "height": JsValue.toUnknown(84),
               "borderWidth": JsValue.toUnknown(2),
               "borderRadius": JsValue.toUnknown(42),
-              "borderColor": JsValue.toUnknown(t.atoms.bg->RescriptUi.backgroundColor),
+              "borderColor": JsValue.toUnknown(theme.atoms.bg->RescriptUi.backgroundColor),
             },
           ),
         ])}
@@ -229,7 +228,7 @@ let render = (p: props) => {
                 : dict{
                     "borderStyle": JsValue.toUnknown("dashed"),
                     "borderWidth": JsValue.toUnknown(PillSize.pillDashedBorder),
-                    "borderColor": JsValue.toUnknown(t.palette->RescriptUi.contrast600),
+                    "borderColor": JsValue.toUnknown(theme.palette->RescriptUi.contrast600),
                     "paddingVertical": JsValue.toUnknown(
                       PillSize.pillVertical - PillSize.pillDashedBorder,
                     ),
@@ -243,7 +242,7 @@ let render = (p: props) => {
             {pronouns != ""
               ? <>
                   <ProfileEditFormUi.ButtonText
-                    emoji=true numberOfLines=1. style={Style.Object(t.atoms.text)}
+                    emoji=true numberOfLines=1. style={Style.Object(theme.atoms.text)}
                   >
                     {React.string(pronouns)}
                   </ProfileEditFormUi.ButtonText>
@@ -254,7 +253,7 @@ let render = (p: props) => {
                       "style": JsValue.toUnknown(
                         Style.Array([
                           Style.Object(dict{"marginLeft": JsValue.toUnknown(-2)}),
-                          Style.Object(t.atoms->RescriptUi.textContrastLow),
+                          Style.Object(theme.atoms->RescriptUi.textContrastLow),
                         ]),
                       ),
                     },

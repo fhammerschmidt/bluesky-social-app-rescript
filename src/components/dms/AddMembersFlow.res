@@ -32,11 +32,11 @@ let \"AddMembersFlow" = ({convo, title, onAddMembers}: props) => {
     {groupChatDids: [], groupChatProfiles: [], searchText: ""},
   )
   let {groupChatDids, groupChatProfiles, searchText} = state
-  let {data: autocompleteResults, isError, isFetching: isAutocompleteFetching} = U.useAutocomplete(
-    searchText,
-    true,
-    12.,
-  )
+  let {
+    data: autocompleteResults,
+    isError,
+    isFetching: isAutocompleteFetching,
+  } = ActorAutocomplete.useActorAutocompleteQuery(searchText, Some(true), Some(12.))
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data: follows} = U.useFollows(currentDid)
   let {data: memberListData, isPending: isMemberListPending} = U.useMembers({

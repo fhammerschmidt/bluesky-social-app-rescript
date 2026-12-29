@@ -38,3 +38,11 @@ external captureRef: (React.ref<Nullable.t<NativeView.node>>, pngOptions) => pro
 
 @val @scope("Reflect")
 external callCapture: (unit => promise<string>, instance, array<unit>) => promise<string> = "apply"
+
+type dataUriOptions = {result: [#"data-uri"]}
+
+@module("react-native-view-shot")
+external captureDataUri: (
+  React.ref<Nullable.t<NativeView.node>>,
+  dataUriOptions,
+) => promise<string> = "captureRef"

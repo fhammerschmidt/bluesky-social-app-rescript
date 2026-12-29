@@ -8,7 +8,7 @@ import {
 import {describe, expect, it} from '@jest/globals'
 
 import {app, com} from '#/lexicons'
-import {matchXrpcError} from '../xrpc-error'
+import {matchXrpcError} from '../xrpcErrorPolicy'
 
 const createAccount = com.atproto.server.createAccount
 const getTrends = app.bsky.unspecced.getTrends

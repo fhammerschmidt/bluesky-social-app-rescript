@@ -93,12 +93,15 @@ jest.mock('#/components/Prompt', () => ({
     return null
   },
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  ReportDialog: (props: ReportProps) => {
-    mockReport(props)
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    ReportDialog: (props: ReportProps) => {
+      mockReport(props)
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/components/dms/AfterReportDialog', () => ({
   AfterReportDialog: (props: AfterProps) => {
     mockAfter(props)

@@ -13,7 +13,7 @@ import {messages as en} from '#/locale/locales/en/messages'
 import {type DialogControlProps} from '#/components/Dialog'
 import {DraftItem} from './DraftItem'
 import {DraftsButton} from './DraftsButton'
-import {type DraftPostDisplay, type DraftSummary} from './state/schema'
+import {type DraftPostDisplay, type DraftSummary} from './DraftTypes'
 
 let mockWeb = false
 const mockEvents: string[] = []
@@ -205,10 +205,10 @@ jest.mock('#/lib/deviceName', () => ({
   FALLBACK_IOS: 'iOS',
   FALLBACK_WEB: 'Web',
 }))
-jest.mock('./state/storage', () => ({
+jest.mock('./state/DraftMediaStorage', () => ({
   loadMediaFromLocal: (p: string) => mockLoad(p),
 }))
-jest.mock('./state/logger', () => ({
+jest.mock('./state/DraftLogger', () => ({
   logger: {debug: (text: string, fields: unknown) => mockDebug(text, fields)},
 }))
 jest.mock('expo-video-thumbnails', () => ({
