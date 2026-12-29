@@ -137,3 +137,6 @@ external omitBabelRestDict: (dict<'a>, array<string>) => dict<'a> = "default"
 @val @scope("Object") external ownEnumerableKeys: 'a => array<string> = "keys"
 @get external constructorOf: unknown => unknown = "constructor"
 @val external objectConstructor: unknown = "Object"
+
+@val @scope("Object") external getPrototypeOf: 'a => Null.t<unknown> = "getPrototypeOf"
+@val @scope("Object") external objectPrototype: unknown = "prototype"

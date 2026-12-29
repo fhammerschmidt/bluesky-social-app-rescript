@@ -70,10 +70,7 @@ external putRecord: Client.method<putParams, unknown> = "putRecord"
 external matchError: (unknown, Client.method<putParams, unknown>) => option<[#InvalidSwap]> =
   "matchXrpcError"
 
-type uploadResult = {blob: Blob.t}
-
-@module("#/lib/api")
-external upload: (Client.t, string, string) => promise<uploadResult> = "uploadBlob"
+type uploadResult = Client.uploadBody
 
 @module("#/lib/api/resolve")
 external imageToThumb: string => promise<option<MediaImageTypes.composerImage>> = "imageToThumb"

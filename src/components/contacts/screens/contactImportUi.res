@@ -7,12 +7,6 @@ type importResult = {
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external importContacts: RescriptAtproto.Client.method<importInput, importResult> = "importContacts"
 
-type uploadResult = {blob: Nullable.t<RescriptAtproto.BlobRef.t>}
-
-@module("#/lib/api")
-external uploadBlob: (RescriptAtproto.Client.t, string, string) => promise<uploadResult> =
-  "uploadBlob"
-
 type debugError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logDebug: (string, debugError) => unit = "debug"
 
@@ -29,4 +23,3 @@ external permissionDenied: unit => permissionDenied = "PermissionDeniedError"
 external isPermissionDenied: JsPromise.reason => bool = "isPermissionDenied"
 
 // Used only after a truthy blob check, retaining the native raw property read.
-@get external requiredBlob: uploadResult => RescriptAtproto.BlobRef.t = "blob"

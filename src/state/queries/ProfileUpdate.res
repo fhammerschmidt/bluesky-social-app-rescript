@@ -14,10 +14,7 @@ type params = {
   checkCommitted?: checkCommitted,
 }
 
-type uploadResult = {blob: RescriptAtproto.BlobRef.t}
-
-@module("#/lib/api")
-external uploadBlob: (Client.t, string, string) => promise<uploadResult> = "uploadBlob"
+type uploadResult = Client.uploadBody
 
 @module("#/lib/async/until")
 external until: (
@@ -40,7 +37,7 @@ let textOrAbsent = text =>
 
 let uploadMedia = (client, media: Nullable.t<MediaImageTypes.imageMeta>) =>
   switch media {
-  | Nullable.Value(media) => Some(uploadBlob(client, media.path, media.mime))
+  | Nullable.Value(media) => Some(UploadBlob.uploadBlob(client, Uri(media.path), Some(media.mime)))
   | _ => None
   }
 

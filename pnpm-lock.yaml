@@ -949,6 +949,9 @@ importers:
       '@floating-ui/react-dom':
         specifier: 2.1.8
         version: 2.1.8(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@ipld/dag-cbor':
+        specifier: 9.2.7
+        version: 9.2.7
       '@lingui/core':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(supports-color@8.1.1))
@@ -1123,6 +1126,9 @@ importers:
       idb-keyval:
         specifier: 6.2.2
         version: 6.2.2
+      js-sha256:
+        specifier: 0.9.0
+        version: 0.9.0
       jwt-decode:
         specifier: 4.0.0
         version: 4.0.0
@@ -1141,6 +1147,9 @@ importers:
       lodash.throttle:
         specifier: 4.1.1
         version: 4.1.1
+      multiformats:
+        specifier: 13.4.2
+        version: 13.4.2
       nanoid:
         specifier: 5.1.11
         version: 5.1.11

@@ -1,4 +1,6 @@
+@instanceOf("Blob")
 type blob
+
 @get external blobType: blob => string = "type"
 type transferItem
 type transferItems
