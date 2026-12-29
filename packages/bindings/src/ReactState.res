@@ -366,3 +366,7 @@ external useLazyMapState: (unit => Map.t<'key, 'value>) => (
   Map.t<'key, 'value>,
   Map.t<'key, 'value> => unit,
 ) = "useState"
+
+@module("react")
+external useImperativeHandleRef2: (ReactRef.t<'value>, unit => 'value, ('a, 'b)) => unit =
+  "useImperativeHandle"

@@ -1,9 +1,17 @@
 let useResizeObserver: (WebListRowsTypes.domRef, option<(float, float) => unit>) => unit
-let \"Visibility": React.component<WebListRowsTypes.visibilityProps>
-let \"EdgeVisibility": React.component<WebListRowsTypes.edgeProps>
-let \"Row": React.component<WebListRowsTypes.rowProps>
-let \"FindablePlaceholder": React.component<WebListRowsTypes.placeholderProps>
 
-module VisibilityView: {
+module Visibility: {
   let make: React.component<WebListRowsTypes.visibilityProps>
+}
+
+module EdgeVisibility: {
+  let make: React.component<WebListRowsTypes.edgeProps>
+}
+
+module Row: {
+  let make: React.component<WebListRowsTypes.rowProps>
+}
+
+module FindablePlaceholder: {
+  let make: React.component<WebListRowsTypes.placeholderProps>
 }

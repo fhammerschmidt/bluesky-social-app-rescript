@@ -249,7 +249,7 @@ let useListVirtualizer = (
           let expectedTop = anchor.top - (viewport.scrollPos - anchor.scrollPos)
           let delta = Geometry.verticalRect(node).top - expectedTop
           if Math.abs(delta) >= 1.0 {
-            let options = {Geometry.top: delta, behavior: #instant}
+            let options: Geometry.scrollOptions = {top: delta, behavior: #instant}
             switch getRoot(scrollRootRef) {
             | Some(root) => Geometry.scrollBy(root, options)
             | None => Geometry.windowScrollBy(options)

@@ -30,3 +30,29 @@ external addWindowResize: (@as("resize") _, unit => unit) => unit = "addEventLis
 external removeWindowResize: (@as("resize") _, unit => unit) => unit = "removeEventListener"
 
 @send external setAttribute: (Dom.element, string, string) => unit = "setAttribute"
+
+@get external documentElement: Dom.document => Dom.element = "documentElement"
+@get external scrollWidth: Dom.element => float = "scrollWidth"
+@get external scrollHeight: Dom.element => float = "scrollHeight"
+@get external clientWidth: Dom.element => float = "clientWidth"
+@get external clientHeight: Dom.element => float = "clientHeight"
+@get external scrollLeft: Dom.element => float = "scrollLeft"
+@val @scope("window") external innerWidth: float = "innerWidth"
+@val @scope("window") external windowScrollX: float = "scrollX"
+@val @scope("window") external windowScrollY: float = "scrollY"
+type absoluteScrollOptions = {left?: float, top: float, behavior?: [#instant | #auto | #smooth]}
+@send external scrollTo: (Dom.element, absoluteScrollOptions) => unit = "scrollTo"
+@val @scope("window") external windowScrollTo: absoluteScrollOptions => unit = "scrollTo"
+type scrollIntoViewOptions = {block: [#center], behavior: [#smooth | #instant]}
+@send external scrollIntoView: (Dom.element, scrollIntoViewOptions) => unit = "scrollIntoView"
+
+@val @scope("window")
+external addWindowScrollListener: (@as("scroll") _, unit => unit) => unit = "addEventListener"
+
+@send
+external addScrollListener: (Dom.element, @as("scroll") _, unit => unit) => unit =
+  "addEventListener"
+
+@send
+external removeScrollListener: (Dom.element, @as("scroll") _, unit => unit) => unit =
+  "removeEventListener"

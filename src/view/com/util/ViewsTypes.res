@@ -12,7 +12,16 @@ type centeredProps = {
 @unboxed type dataValue = Text(string) | Number(float) | Boolean(bool)
 type dataSet = dict<dataValue>
 type row
-type flatHandle
+type offsetOptions = {animated?: Null.t<bool>, offset: float}
+type endOptions = {animated?: Null.t<bool>}
+type indexOptions = {animated?: Null.t<bool>, index: int, viewOffset?: float, viewPosition?: float}
+
+type flatHandle = {
+  scrollToTop?: unit => unit,
+  scrollToOffset: offsetOptions => unit,
+  scrollToEnd: option<endOptions> => unit,
+  scrollToIndex: indexOptions => unit,
+}
 
 type flatProps = {
   contentContainerStyle?: Style.t,
@@ -20,7 +29,7 @@ type flatProps = {
   contentOffset?: NativeEvents.contentOffset,
   desktopFixedHeight?: desktopHeight,
   dataSet?: dataSet,
-  data?: array<row>,
+  data?: Null.t<array<row>>,
   children?: React.element,
   ref?: ReactRef.t<flatHandle>,
 }

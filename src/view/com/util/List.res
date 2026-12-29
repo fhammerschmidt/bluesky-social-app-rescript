@@ -1,4 +1,4 @@
-open NativeListTypes
+open AppList
 module Style = NativeStyle
 
 module OffsetProvider = {
@@ -6,9 +6,6 @@ module OffsetProvider = {
 }
 
 @module("#/components/Layout/const") external centerWidth: float = "CENTER_COLUMN_WIDTH"
-
-@module("#/lib/hooks/useNonReactiveCallback")
-external useNonReactiveCallback: (bool => unit) => bool => unit = "useNonReactiveCallback"
 
 @get external atomColor: RescriptUi.colorAtom => string = "color"
 
@@ -60,7 +57,7 @@ let useViewability = onItemSeen => React.useMemo1(() =>
     }
   , [onItemSeen])
 
-let impl = (props: props, ref: ReactRef.t<handle>) => {
+let impl = (props: props<row>, ref: ReactRef.t<handle>) => {
   let {
     ?onScrolledDownChange,
     ?refreshing,
@@ -109,7 +106,7 @@ let impl = (props: props, ref: ReactRef.t<handle>) => {
   let offsetContext = React.useMemo0((): LayoutContext.offset => {isWithinOffsetView: true})
   let dedupe = UseDedupe.useDedupe(Some(400.0))
   let scrollsToTopProps = useScrollsToTopProps()
-  let handleScrolledDownChange = useNonReactiveCallback(didScrollDown =>
+  let handleScrolledDownChange = useBoolCallback(didScrollDown =>
     switch onScrolledDownChange {
     | Some(callback) => callback(didScrollDown)
     | None => ()
