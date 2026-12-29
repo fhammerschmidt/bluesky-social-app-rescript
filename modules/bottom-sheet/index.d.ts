@@ -1,17 +1,17 @@
 import {BottomSheet} from './src/BottomSheet'
-import {
-  type BottomSheetPopoverMode,
-  type BottomSheetPresentationSizeChangeEvent,
-  BottomSheetSnapPoint,
-  type BottomSheetState,
-  type BottomSheetViewProps,
-} from './src/BottomSheet.types'
 import {BottomSheetNativeComponent} from './src/BottomSheetNativeComponent'
 import {
   BottomSheetOutlet,
   BottomSheetPortalProvider,
   BottomSheetProvider,
 } from './src/BottomSheetPortal'
+import {
+  type BottomSheetPopoverMode,
+  type BottomSheetPresentationSizeChangeEvent,
+  BottomSheetSnapPoint,
+  type BottomSheetState,
+  type BottomSheetViewProps,
+} from './src/BottomSheetTypes'
 
 export {
   BottomSheet,
