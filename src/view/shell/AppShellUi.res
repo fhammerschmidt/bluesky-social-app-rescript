@@ -32,16 +32,6 @@ external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElem
 @module("#/alf/util/systemUI")
 external setSystemUITheme: ([#theme], Ui.theme) => unit = "setSystemUITheme"
 
-type welcomeModalControl = {isOpen: bool, @as("open") open_: unit => unit, close: unit => unit}
-
-@module("#/components/hooks/useWelcomeModal")
-external useWelcomeModal: unit => welcomeModalControl = "useWelcomeModal"
-
-module WelcomeModal = {
-  type props = {control: welcomeModalControl}
-  @module("#/components/WelcomeModal") external make: React.component<props> = "WelcomeModal"
-}
-
 // A taken-down/deactivated account excludes the normal shell and redirect.
 type phase = Unavailable | NoAccess | Ready
 

@@ -297,3 +297,16 @@ module AnchorSpan = {
   type props = {ref?: NativeView.anchorRef, style?: NativeStyle.t, children: React.element}
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+module FormSheetModal = {
+  type props = {
+    visible: bool,
+    animationType?: [#slide],
+    presentationStyle: [#formSheet],
+    supportedOrientations: array<SheetModal.orientation>,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}

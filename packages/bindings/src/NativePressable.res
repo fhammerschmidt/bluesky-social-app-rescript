@@ -5,7 +5,7 @@ type props = {
   accessibilityLabel?: string,
   accessibilityHint?: string,
   hitSlop?: E.hitSlop,
-  style: NativeStyle.t,
+  style?: NativeStyle.t,
   onPress: unit => unit,
   onPointerEnter?: unit => unit,
   onPointerMove?: unit => unit,
