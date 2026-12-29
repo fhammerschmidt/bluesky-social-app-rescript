@@ -57,6 +57,9 @@ module StyleSheet = {
   @module("react-native") @scope("StyleSheet")
   external absoluteFill: NativeStyle.t = "absoluteFill"
 
+  @module("react-native") @scope("StyleSheet") @return(nullable)
+  external flatten: NativeStyle.t => option<dict<unknown>> = "flatten"
+
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
 }

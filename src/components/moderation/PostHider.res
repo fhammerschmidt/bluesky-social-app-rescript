@@ -18,7 +18,7 @@ type props = {
 @get external rawStyle: props => Style.t = "style"
 @get external rawHiderStyle: props => Style.t = "hiderStyle"
 @get external rawChildren: props => React.element = "children"
-@module("#/view/com/util/Link") external rawLink: React.component<dict<unknown>> = "Link"
+@module("#/view/com/util/LegacyLink") external rawLink: React.component<dict<unknown>> = "Link"
 @module("#/lib/styles") external addStyle: (Style.t, Style.t) => Style.t = "addStyle"
 
 let styles = NativeApi.StyleSheet.create({

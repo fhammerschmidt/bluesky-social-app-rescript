@@ -73,7 +73,7 @@ jest.mock('#/components/Button', () => ({
   Button: mockComponent('button'),
   ButtonText: mockComponent('buttonText'),
 }))
-jest.mock('#/view/com/util/Link', () => ({Link: mockComponent('link')}))
+jest.mock('#/view/com/util/LegacyLink', () => ({Link: mockComponent('link')}))
 jest.mock('#/view/com/util/Views', () => {
   const centeredView = mockComponent('centered')
   return {CenteredView: centeredView, Centered$make: centeredView}

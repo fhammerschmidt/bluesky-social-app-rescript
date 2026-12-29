@@ -157,7 +157,7 @@ jest.doMock(
 )
 const mockNode = {measureLayout: jest.fn()}
 let mockMeasured: unknown
-jest.doMock('#/view/com/util/Link', () => {
+jest.doMock('#/view/com/util/LegacyLink', () => {
   const React = jest.requireActual<typeof import('react')>('react')
   const RN = jest.requireActual<typeof import('react-native')>('react-native')
   const {useGalleryBleed} = jest.requireActual<{

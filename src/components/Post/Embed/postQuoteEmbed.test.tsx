@@ -49,7 +49,7 @@ jest.mock('#/lib/routes/links', () => ({
 jest.mock('#/state/queries/profile', () =>
   jest.requireActual('#/state/queries/unstableProfileCache'),
 )
-jest.mock('#/view/com/util/Link', () => ({Link: mockComponent('link')}))
+jest.mock('#/view/com/util/LegacyLink', () => ({Link: mockComponent('link')}))
 jest.mock('#/view/com/util/PostMeta', () => {
   const PostMeta = mockComponent('meta')
   return {PostMeta, make: PostMeta}

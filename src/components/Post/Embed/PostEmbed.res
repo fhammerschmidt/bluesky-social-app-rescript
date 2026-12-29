@@ -175,7 +175,7 @@ module QuoteLink = {
     children: React.element,
   }
 
-  @module("#/view/com/util/Link") external make: React.component<props> = "Link"
+  @module("#/view/com/util/LegacyLink") external make: React.component<props> = "Link"
 }
 
 let rec \"Embed" = (props: embedProps) => {

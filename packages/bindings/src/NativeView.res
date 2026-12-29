@@ -722,3 +722,8 @@ module WebListSurface = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module Linked = {
+  type props = {style: option<NativeStyle.t>, href: option<string>, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}

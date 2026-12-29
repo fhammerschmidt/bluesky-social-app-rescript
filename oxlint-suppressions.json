@@ -493,11 +493,6 @@
       "count": 1
     }
   },
-  "src/view/com/util/Link.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/view/com/util/MainScrollProvider.tsx": {
     "typescript/no-explicit-any": {
       "count": 2
