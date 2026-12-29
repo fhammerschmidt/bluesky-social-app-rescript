@@ -1,4 +1,4 @@
-import '#/logger/sentry/setup'
+import '#/logger/sentry/SentrySetup'
 
 import {Fragment, useEffect, useState} from 'react'
 import {GestureHandlerRootView} from 'react-native-gesture-handler'
@@ -20,7 +20,7 @@ import {ThemeProvider} from '#/lib/ThemeContext'
 import {Provider as TranslateOnDeviceProvider} from '#/lib/translation'
 import {make as I18nProvider} from '#/locale/i18nProvider'
 import {logger} from '#/logger'
-import {Sentry} from '#/logger/sentry/lib'
+import {Sentry} from '#/logger/sentry/SentryRuntime'
 import {identifyDevice} from '#/logger/sentry/SentryUser'
 import {Provider as A11yProvider} from '#/state/a11y'
 import {

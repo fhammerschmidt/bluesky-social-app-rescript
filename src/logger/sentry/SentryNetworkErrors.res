@@ -24,13 +24,9 @@ let isExpectedSentryNetworkError = value => {
   }
 }
 
-type exceptionValue = {@as("type") kind: Nullable.t<string>, value: Nullable.t<string>}
-type event = {@as("exception") errors: Nullable.t<{values: Nullable.t<array<exceptionValue>>}>}
-type hint = {originalException?: unknown}
-
 // Message events skip filtering: the only producers are the already-filtered
 // logger and user reports, which must never be dropped.
-let dropExpectedNetworkErrors = (event: event, hint: hint) =>
+let dropExpectedNetworkErrors = (event: SentryScope.errorEvent, hint: SentryScope.hint) =>
   switch event.errors
   ->Nullable.toOption
   ->Option.flatMap(errors => errors.values->Nullable.toOption) {

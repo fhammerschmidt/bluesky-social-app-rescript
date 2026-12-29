@@ -32,22 +32,27 @@ module DialogInner = {
     let {mutate: onSubmit, isPending} = ReactQuery.useSuccessErrorMutation({
       mutationFn: betaFeatureKey => {
         let enabled =
-          BetaFeaturesUi.getSentryClient()
-          ->Option.flatMap(client =>
-            BetaFeaturesUi.sentryOptions(client).enabled->Nullable.toOption
-          )
+          SentryRuntime.\"Sentry".getClient()
+          ->Option.flatMap(client => SentryScope.getOptions(client)->SentryScope.enabledOption)
           ->Option.getOr(false)
         if !enabled {
           JsError.throwWithMessage("Sentry is disabled; feedback was not sent")
         }
-        BetaFeaturesUi.captureFeedback(
-          {name: currentAccount->Option.map(BetaFeaturesUi.handle), message: String.trim(feedback)},
-          {
-            captureContext: {
-              tags: {betaFeature: betaFeatureKey},
-              contexts: {betaFeatures: {keys: betaFeatures->Array.map(feature => feature.key)}},
-            },
-          },
+        SentryRuntime.\"Sentry".captureFeedback(
+          (
+            {
+              name: currentAccount->Option.map(BetaFeaturesUi.handle),
+              message: String.trim(feedback),
+            }: BetaFeaturesUi.feedback
+          ),
+          (
+            {
+              captureContext: {
+                tags: {betaFeature: betaFeatureKey},
+                contexts: {betaFeatures: {keys: betaFeatures->Array.map(feature => feature.key)}},
+              },
+            }: BetaFeaturesUi.feedbackOptions
+          ),
         )->ignore
         Promise.resolve()
       },

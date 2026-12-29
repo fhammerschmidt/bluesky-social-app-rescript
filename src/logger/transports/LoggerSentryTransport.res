@@ -1,11 +1,4 @@
-@module("#/logger/sentry/lib") @scope("Sentry")
-external addBreadcrumb: SentryScope.breadcrumb => unit = "addBreadcrumb"
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external captureException: (JsError.t, SentryScope.captureContext) => unit = "captureException"
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external captureMessage: (string, SentryScope.captureContext) => unit = "captureMessage"
+let sentry = SentryRuntime.\"Sentry"
 
 @get external breadcrumbType: LoggerTypes.metadata => Nullable.t<string> = "type"
 @get external tags: LoggerTypes.metadata => Nullable.t<dict<unknown>> = "tags"
@@ -33,7 +26,7 @@ let queueMessage = (message, context) => {
         sendTimeout := None
         while Array.length(queuedMessages) > 0 {
           switch queuedMessages->Array.shift {
-          | Some((message, context)) => captureMessage(message, context)
+          | Some((message, context)) => sentry.captureMessage(message, context)->ignore
           | None => ()
           }
         }
@@ -75,14 +68,14 @@ let sentryTransport: LoggerTypes.transport = (level, context, message, metadata,
       | #warn => #warning
       | #error => #error
       }
-      addBreadcrumb({
+      sentry.addBreadcrumb({
         category,
         message,
         data: meta,
         kind: kind->Nullable.toOption->Option.filter(JsValue.isTruthy)->Option.getOr("default"),
         level: severity,
         timestamp: timestamp / 1000.,
-      })
+      })->ignore
 
       // Keep expected-error breadcrumbs; only sending the event is filtered.
       if level === #error && !isExpectedNetworkFailure(LoggerTypes.Text(message), metadata) {
@@ -90,7 +83,7 @@ let sentryTransport: LoggerTypes.transport = (level, context, message, metadata,
       }
     | Error(error) =>
       if !isExpectedNetworkFailure(LoggerTypes.Error(error), metadata) {
-        captureException(error, capture)
+        sentry.captureException(JsValue.toUnknown(error), capture)->ignore
       }
     }
   }

@@ -20,7 +20,7 @@ jest.mock('#/logger', () => ({
     debug: (...a: unknown[]) => mockDebug(...a),
   },
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {startInactiveSpan: jest.fn(), withActiveSpan: jest.fn()},
 }))
 jest.mock('#/lib/media/manip', () => ({downloadAndResize: jest.fn()}))

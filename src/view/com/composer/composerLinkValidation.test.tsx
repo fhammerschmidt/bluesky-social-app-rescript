@@ -23,7 +23,7 @@ const mockToast = jest.fn()
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockToast(...args),
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {startInactiveSpan: jest.fn(), withActiveSpan: jest.fn()},
 }))
 jest.mock('#/lib/media/manip', () => ({downloadAndResize: jest.fn()}))
