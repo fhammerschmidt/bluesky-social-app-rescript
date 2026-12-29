@@ -37,11 +37,6 @@ external matchPath: string => (string, option<params>) = "matchPath"
 @module("#/lib/hooks/useNavigationDeduped")
 external useNavigationDeduped: unit => Navigation.navigation = "useNavigationDeduped"
 
-type openOptions = {preferNativeApp?: bool}
-type openLink = (string, option<bool>, option<bool>) => unit
-@module("#/lib/hooks/useOpenLink") external useOpenLink: openOptions => openLink = "useOpenLink"
-// The unmodified internal-link fallback sends only a URL, rather than explicit overrides.
-@send external openOne: (openLink, @as(json`undefined`) _, string) => unit = "call"
 @module("#/lib/constants") external downloadUrl: string = "BSKY_DOWNLOAD_URL"
 
 let resolvePath = path => UrlHelpers.convertBskyAppUrlIfNeeded(SanitizeUrl.sanitizeUrl(path))
@@ -140,7 +135,7 @@ let useLink = (
   let action = action->Option.getOr(#push)
   let isExternal = UrlHelpers.isExternalUrl(href)
   let {linkWarningDialogControl} = GlobalDialogControls.useGlobalDialogsControlContext()
-  let openLink = useOpenLink({preferNativeApp: ?preferNativeApp})
+  let openLink = UseOpenLink.useOpenLink(Some({preferNativeApp: ?preferNativeApp}))
   let groupChatJoinIntent = UseIntentHandler.useGroupChatJoinIntent()
   let onPress = ReactState.useCallback12(event => {
     if !stopped(outerOnPress, event) {
@@ -165,7 +160,7 @@ let useLink = (
           if UrlHelpers.isBskyDownloadUrl(href) {
             Sharing.shareUrl(downloadUrl)->ignore
           } else if newTab || String.startsWith(href, "http") || String.startsWith(href, "mailto") {
-            openOne(openLink, href)
+            UseOpenLink.openOne(openLink, href)
           } else {
             let (screen, params) = matchPath(href)
             let parent = if AppEnv.isNative && screen !== "NotFound" {
