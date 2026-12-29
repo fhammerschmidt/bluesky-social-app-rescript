@@ -93,11 +93,6 @@
       "count": 1
     }
   },
-  "src/components/AppLanguageDropdown.tsx": {
-    "typescript/no-unsafe-enum-comparison": {
-      "count": 1
-    }
-  },
   "src/components/Composer/index.tsx": {
     "typescript/no-explicit-any": {
       "count": 2

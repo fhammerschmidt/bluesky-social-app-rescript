@@ -81,19 +81,6 @@ module Portal = {
   external make: React.component<props> = "BottomSheetPortalProvider"
 }
 
-module SuggestedLanguage = {
-  type props = {
-    text: string,
-    replyToLanguages: array<string>,
-    currentLanguages: array<string>,
-    onAcceptSuggestedLanguage: Null.t<string> => unit,
-    onNudge: unit => unit,
-  }
-
-  @module("./select-language/SuggestedLanguage")
-  external make: React.component<props> = "SuggestedLanguage"
-}
-
 module Pills = {
   let make = ComposerAttachments.\"ComposerPills"
 }
