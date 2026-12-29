@@ -16,3 +16,14 @@ let optionalProp = style =>
   | Undefined => None
   | _ => Some(style)
   }
+
+// Native style objects accept this closed padding record without copying it.
+type padding = {
+  paddingTop?: float,
+  paddingBottom?: float,
+  paddingLeft?: float,
+  paddingRight?: float,
+}
+
+external padding: padding => t = "%identity"
+@get @return(nullable) external colorValue: dict<unknown> => option<unknown> = "color"
