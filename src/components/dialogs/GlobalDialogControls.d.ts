@@ -1,7 +1,7 @@
 import {type AgeAssuranceRedirectDialogState} from '#/components/ageAssurance/AgeAssuranceRedirectDialog'
 import {type AtmosphereFirstActionSubject} from '#/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog'
 import {type DialogControlProps} from '#/components/Dialog/types'
-import {type Screen} from '#/components/dialogs/EmailDialog/types'
+import {type Screen} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 import {
   type ReportDialogProps,
   type ReportSubject,

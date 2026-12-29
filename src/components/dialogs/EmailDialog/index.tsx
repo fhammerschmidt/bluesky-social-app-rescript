@@ -4,16 +4,19 @@ import {useLingui} from '@lingui/react/macro'
 import {web} from '#/alf'
 import * as Dialog from '#/components/Dialog'
 import {useAccountEmailState} from '#/components/dialogs/EmailDialog/data/useAccountEmailState'
+import {
+  type Screen,
+  ScreenID,
+} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 import {Manage2FA} from '#/components/dialogs/EmailDialog/screens/Manage2FA'
 import {Update} from '#/components/dialogs/EmailDialog/screens/Update'
 import {VerificationReminder} from '#/components/dialogs/EmailDialog/screens/VerificationReminder'
 import {Verify} from '#/components/dialogs/EmailDialog/screens/Verify'
-import {type Screen, ScreenID} from '#/components/dialogs/EmailDialog/types'
 import {type StatefulControl} from '#/components/dialogs/GlobalDialogControls'
 import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
 
-export type {Screen} from '#/components/dialogs/EmailDialog/types'
-export {ScreenID as EmailDialogScreenID} from '#/components/dialogs/EmailDialog/types'
+export type {Screen} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
+export {ScreenID as EmailDialogScreenID} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 
 export function useEmailDialogControl() {
   return useGlobalDialogsControlContext().emailDialogControl

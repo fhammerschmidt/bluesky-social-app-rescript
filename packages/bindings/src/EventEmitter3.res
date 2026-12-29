@@ -9,3 +9,5 @@ type t
 
 @send external on: (t, string, 'payload => unit) => t = "on"
 @send external offPayload: (t, string, 'payload => unit) => t = "off"
+
+@send external onceEmpty: (t, string, unit => unit) => t = "once"

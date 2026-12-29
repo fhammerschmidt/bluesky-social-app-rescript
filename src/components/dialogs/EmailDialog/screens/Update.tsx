@@ -21,7 +21,7 @@ import {useUpdateEmail} from '#/components/dialogs/EmailDialog/data/useUpdateEma
 import {
   type ScreenID,
   type ScreenProps,
-} from '#/components/dialogs/EmailDialog/types'
+} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 import {Divider} from '#/components/Divider'
 import * as TextField from '#/components/forms/TextField'
 import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
