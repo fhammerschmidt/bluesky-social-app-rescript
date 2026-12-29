@@ -9,9 +9,9 @@ import {
   ScreenID,
 } from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 import {Manage2FA} from '#/components/dialogs/EmailDialog/screens/Manage2FA'
-import {Update} from '#/components/dialogs/EmailDialog/screens/Update'
+import {Update} from '#/components/dialogs/EmailDialog/screens/UpdateEmailScreen'
 import {VerificationReminder} from '#/components/dialogs/EmailDialog/screens/VerificationReminder'
-import {Verify} from '#/components/dialogs/EmailDialog/screens/Verify'
+import {Verify} from '#/components/dialogs/EmailDialog/screens/VerifyEmailScreen'
 import {type StatefulControl} from '#/components/dialogs/GlobalDialogControls'
 import {useGlobalDialogsControlContext} from '#/components/dialogs/GlobalDialogControls'
 
