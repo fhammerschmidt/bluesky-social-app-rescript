@@ -90,7 +90,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
     }
     None
   }, (analytics, anchor, feedFeedback.feedDescriptor))
-  let trackThreadItemView = PostThreadUi.usePostViewTracking(#PostThreadItem)
+  let trackThreadItemView = UsePostViewTracking.usePostViewTracking(#PostThreadItem, None)
   let openComposer = ThreadPostPresentation.composerValue(ThreadPostPresentation.useOpenComposer())
   let optimisticOnPostReply = PostThreadUi.useNonReactiveCallback((
     payload: option<ThreadPostPresentation.successData>,
@@ -309,7 +309,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
               onStartReachedThreshold=1.0
               onItemSeen={item => {
                 if item.ThreadPaging.kind == "threadPost" && ThreadPaging.depth(item) != 0.0 {
-                  trackThreadItemView(ThreadRows.asPost(item).value.post)->ignore
+                  trackThreadItemView(ThreadRows.asPost(item).value.post, None)->ignore
                 }
               }}
               maintainVisibleContentPosition={{minIndexForVisible: 0.0}}

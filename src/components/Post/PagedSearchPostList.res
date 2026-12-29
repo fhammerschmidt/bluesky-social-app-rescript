@@ -1,10 +1,5 @@
 module Post = RescriptAtproto.PostView
 
-type source = [#Topic | #Hashtag]
-
-@module("#/lib/hooks/usePostViewTracking")
-external usePostViewTracking: source => AppList.itemSeen<Post.t> = "usePostViewTracking"
-
 type state = {
   posts: array<Post.t>,
   refreshing: bool,
@@ -22,7 +17,7 @@ let usePagedSearchPostList = (
 ): state => {
   let initialNumToRender = ProfileListUi.useInitialNumToRender()
   let (refreshing, setRefreshing) = ReactState.useBoolState(false)
-  let trackPostView = usePostViewTracking(source)
+  let trackPostView = UsePostViewTracking.usePostViewTracking(source, None)
   let {data, isFetchingNextPage, error, refetch, fetchNextPage, hasNextPage} = results
   let posts = React.useMemo1(() =>
     data

@@ -48,3 +48,19 @@ type button<'onPress> = {
   tabIndex?: int,
   @as("PressableComponent") pressableComponent?: NativeControls.pressableComponent,
 }
+
+type props<'onPress> = {
+  testID?: string,
+  icon?: Null.t<icon>,
+  iconSize?: [#xs | #sm | #md | #lg | #xl | #"2xl" | #"3xl" | #"4xl"],
+  iconColor?: string,
+  message: string,
+  style?: NativeStyle.t,
+  textStyle?: NativeStyle.t,
+  button?: button<'onPress>,
+}
+
+module View = {
+  @module("#/view/com/util/EmptyState")
+  external make: React.component<props<'onPress>> = "EmptyState"
+}
