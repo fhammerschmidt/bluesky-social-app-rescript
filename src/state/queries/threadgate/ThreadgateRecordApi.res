@@ -128,7 +128,7 @@ external invalidInteractionSettingsError: unit => JsError.t = "InvalidInteractio
 
 let validateThreadgateRecordOrThrow = record =>
   switch LexiconBindings.safeParse(PostPresentationUi.threadgateSchema, record) {
-  | LexiconBindings.Valid({value}) =>
+  | RescriptAtproto.LexiconSchema.Valid({value}) =>
     let hidden = ThreadgatePolicy.recordHiddenReplies(value)
     switch Nullable.fromOption(hidden) {
     | Nullable.Value(hidden) if JsArray.rawLength(hidden) > \"MAX_HIDDEN_REPLIES" =>

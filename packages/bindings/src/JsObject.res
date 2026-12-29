@@ -72,6 +72,9 @@ let omitOwnEnumerable = (source, excluded) => {
 
 @val @scope("Reflect") external hasProperty: ('a, string) => bool = "has"
 
+@unboxed type propertyKey = | ...key | Index(float)
+@val @scope("Reflect") external hasPropertyKey: ('a, propertyKey) => bool = "has"
+
 // Like Reflect.deleteProperty, returns false when a descriptor prevents deletion.
 @val @scope("Reflect") external deleteProperty: ('a, string) => bool = "deleteProperty"
 
