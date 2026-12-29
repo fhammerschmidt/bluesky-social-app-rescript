@@ -1,5 +1,5 @@
 import {type id as PolicyUpdate202508} from '#/components/PolicyUpdateOverlay/updates/202508/PolicyUpdate202508Config'
-import {type SessionRecord} from '#/analytics/identifiers/session'
+import {type SessionRecord} from '#/analytics/identifiers/AnalyticsSession'
 import {type Gif} from '#/features/gifPicker/types'
 import {type InviteThemeKey} from '#/features/inviteFriends/themes'
 import {type Geolocation} from '#/geolocation/types'

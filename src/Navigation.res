@@ -96,11 +96,6 @@ external verificationReminder: SettingsAccountUi.emailScreenId = "VerificationRe
 
 @val @scope("global") external bundleStartTime: float = "__BUNDLE_START_TIME__"
 
-type navigationMetadata = {previousScreen: option<string>, currentScreen: option<string>}
-
-@module("#/analytics/metadata")
-external setNavigationMetadata: navigationMetadata => unit = "setNavigationMetadata"
-
 @send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 @get external aaTest: PostUi.features => string = "AATest"
 @module("#/lib/once") external useCallOnce: (unit => unit) => unit => unit = "useCallOnce"
@@ -214,7 +209,7 @@ let make = ({?children, ?restricted}: props) => {
 
   let onNavigationReady = useCallOnce(() => {
     let currentScreen = getCurrentRouteName()
-    setNavigationMetadata({previousScreen: currentScreen, currentScreen})
+    Metadata.setNavigationMetadata(Some({previousScreen: ?currentScreen, ?currentScreen}))
     previousScreen.current = currentScreen
     switch Payload.takeStoredModerationPush(currentAccount->Option.map(account => account.did)) {
     | Some(payload) =>
@@ -265,7 +260,9 @@ let make = ({?children, ?restricted}: props) => {
     theme
     onStateChange={() => {
       let currentScreen = getCurrentRouteName()
-      setNavigationMetadata({previousScreen: previousScreen.current, currentScreen})
+      Metadata.setNavigationMetadata(
+        Some({previousScreen: ?previousScreen.current, ?currentScreen}),
+      )
       metric(ax, "router:navigate", {"from": previousScreen.current})
       previousScreen.current = currentScreen
     }}

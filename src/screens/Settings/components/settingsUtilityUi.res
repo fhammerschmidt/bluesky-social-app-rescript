@@ -65,7 +65,7 @@ module DeletePrompt = {
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/lib/constants") external statusPageUrl: string = "STATUS_PAGE_URL"
-@module("#/analytics/identifiers") external getDeviceId: unit => Nullable.t<string> = "getDeviceId"
+let getDeviceId = Identifiers.getDeviceId
 
 @module("#/storage/hooks/demo-mode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"

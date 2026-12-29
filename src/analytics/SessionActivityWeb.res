@@ -1,5 +1,4 @@
 type source = [BrowserNavigation.activityEventType | #mount | #return]
-type sessionRecord = {id: string, lastEventAt?: float}
 type activityRecord = {id: string, lastEventAt: float}
 
 type activityLog = {
@@ -7,9 +6,6 @@ type activityLog = {
   action: [#created | #rotated | #retained],
   elapsedMs: option<float>,
 }
-
-@module("#/analytics/identifiers/session")
-external readSessionRecord: unit => option<sessionRecord> = "readSessionRecord"
 
 @module("#/storage") @scope("device")
 external setRecord: (array<string>, activityRecord) => unit = "set"
@@ -20,7 +16,7 @@ let activityInterval = 5000.0
 
 // Check expiry before recording activity; publish a fresh record, not a mutation of the cached validation result.
 let recordSessionActivity = (source: source) => {
-  let current = readSessionRecord()
+  let current = AnalyticsSession.readSessionRecord()
   let now = Date.now()
   let elapsedMs =
     current->Option.flatMap(record => record.lastEventAt)->Option.map(last => now - last)
