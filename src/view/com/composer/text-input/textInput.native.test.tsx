@@ -50,7 +50,7 @@ jest.mock('#/alf', () => ({
   ),
   useAlf: () => ({theme: mockTheme, fonts: mockFonts}),
 }))
-jest.mock('#/alf/typography', () => ({
+jest.mock('#/alf/typographyStyles', () => ({
   normalizeTextStyles: () => mockNormalizedStyle(),
 }))
 jest.mock('#/lib/ThemeContext', () => ({

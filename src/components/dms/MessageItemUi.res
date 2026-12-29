@@ -68,7 +68,7 @@ let blockedByList = profile =>
   | _ => false
   }
 
-@module("#/alf/typography") external isOnlyEmoji: string => bool = "isOnlyEmoji"
+@module("#/alf/typographyStyles") external isOnlyEmoji: string => bool = "isOnlyEmoji"
 type animationBuilder = Reanimated.builder
 @module("#/alf") external nativeAnimation: animationBuilder => option<animationBuilder> = "native"
 

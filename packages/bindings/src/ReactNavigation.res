@@ -14,7 +14,7 @@ type navigation
 @send external goBack: navigation => unit = "goBack"
 
 @send
-external navigateWithPop: (navigation, string, option<unknown>, {"pop": bool}) => unit = "navigate"
+external navigateWithPop: (navigation, string, option<'params>, {"pop": bool}) => unit = "navigate"
 
 @module("@react-navigation/native")
 external usePreventRemove: (bool, unit => unit) => unit = "usePreventRemove"
@@ -62,3 +62,13 @@ type route<'params> = {params: 'params}
 external useRoute: unit => route<'params> = "useRoute"
 
 @send external pushRoute: (navigation, string) => unit = "push"
+
+@send @return(nullable) external getParent: navigation => option<navigation> = "getParent"
+@send @return(nullable) external getStateOptional: navigation => option<state> = "getState"
+@get external routeNames: state => option<array<string>> = "routeNames"
+
+@module("@react-navigation/native") @scope("StackActions")
+external stackPush: (string, option<'params>) => action = "push"
+
+@module("@react-navigation/native") @scope("StackActions")
+external stackReplace: (string, option<'params>) => action = "replace"

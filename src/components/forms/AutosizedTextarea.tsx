@@ -7,7 +7,7 @@ import {
 
 import {mergeRefs} from '#/lib/ReactRefInterop'
 import {atoms as a, extractPadding, useAlf, web} from '#/alf'
-import {normalizeTextStyles} from '#/alf/typography'
+import {normalizeTextStyles} from '#/alf/typographyStyles'
 import {IS_ANDROID, IS_IOS, IS_NATIVE, IS_WEB} from '#/env'
 
 export type AutosizedTextareaProps = Omit<TextInputProps, 'multiline'> & {

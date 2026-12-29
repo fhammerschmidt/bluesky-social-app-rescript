@@ -24,7 +24,7 @@ import {
 
 import {atoms as a, useAlf, useTheme} from '#/alf'
 import {useMaterialTheme} from '#/alf/material'
-import {normalizeTextStyles} from '#/alf/typography'
+import {normalizeTextStyles} from '#/alf/typographyStyles'
 import {type NanoGlyphName} from '#/components/icons/glyphMaps'
 import {Check_Stroke3_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
 import {

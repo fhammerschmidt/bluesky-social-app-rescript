@@ -4,7 +4,7 @@ module E = NativeEvents
 type node
 
 // React Native Web dataSet values are forwarded directly to native views.
-@unboxed type dataValue = Text(string) | Number(float) | Boolean(bool)
+@unboxed type dataValue = Text(string) | Number(float) | Boolean(bool) | @as(undefined) Undefined
 type dataSet = dict<dataValue>
 type anchorRef = Null.t<node> => unit
 

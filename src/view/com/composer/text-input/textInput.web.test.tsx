@@ -63,7 +63,7 @@ jest.mock('#/alf', () => ({
   atoms: {text_lg: {}, leading_snug: {}, font_semi_bold: {}},
   useAlf: () => ({theme: mockTheme, fonts: mockFonts}),
 }))
-jest.mock('#/alf/typography', () => ({
+jest.mock('#/alf/typographyStyles', () => ({
   normalizeTextStyles: () => mockNormalizedStyle(),
 }))
 jest.mock('#/lib/hooks/useColorSchemeStyle', () => ({

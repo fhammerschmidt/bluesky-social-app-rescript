@@ -14,7 +14,7 @@ export type CustomTextProps = TextProps & {
   dataSet?: Record<string, string | number>
   selectable?: boolean
   /**
-   * @deprecated No-op, see `emoji` in `#/alf/typography`.
+   * @deprecated No-op, see `emoji` in `#/alf/typographyStyles`.
    */
   emoji?: boolean
 }

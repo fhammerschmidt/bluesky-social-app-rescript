@@ -55,7 +55,7 @@ type theme = {colorScheme: [#light | #dark]}
 @module("#/lib/ThemeContext") external useTheme: unit => theme = "useTheme"
 type normalizeOptions = {fontScale: float, fontFamily: family, flags: dict<unknown>}
 
-@module("#/alf/typography")
+@module("#/alf/typographyStyles")
 external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "normalizeTextStyles"
 
 @unboxed

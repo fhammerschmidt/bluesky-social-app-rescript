@@ -24,7 +24,7 @@ import {
   type ViewStyleProp,
   web,
 } from '#/alf'
-import {normalizeTextStyles} from '#/alf/typography'
+import {normalizeTextStyles} from '#/alf/typographyStyles'
 import {
   Autocomplete as AutocompleteBase,
   AutocompleteItemEmoji,
