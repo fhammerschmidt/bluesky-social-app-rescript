@@ -3,3 +3,10 @@ type dimensions = {height: float, width: float}
 @module("react-native") external useWindowDimensions: unit => dimensions = "useWindowDimensions"
 
 type rect = {x: float, y: float, width: float, height: float}
+
+type subscription
+
+@module("react-native") @scope("Dimensions")
+external addEventListener: (string, unit => unit) => subscription = "addEventListener"
+
+@send external remove: subscription => unit = "remove"

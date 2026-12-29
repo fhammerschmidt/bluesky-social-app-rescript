@@ -95,7 +95,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
       )
     }
 
-  <Lists.CenteredView
+  <Views.Centered
     style={Style.Array([
       RescriptUi.flex1,
       RescriptUi.alignCenter,
@@ -246,7 +246,7 @@ let \"ListHiddenScreen" = React.component(({list, preferences}: props) => {
         </ProfileListSectionUi.ButtonText>
       </ListHiddenScreenUi.Button>
     </NativeView>
-  </Lists.CenteredView>
+  </Views.Centered>
 })
 
 let make = \"ListHiddenScreen"

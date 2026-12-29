@@ -1,0 +1,60 @@
+module Style = NativeStyle
+
+type centeredProps = {
+  style?: Style.t,
+  sideBorders?: bool,
+  topBorder?: bool,
+  children?: React.element,
+  ref?: ReactRef.t<NativeView.node>,
+}
+
+@unboxed type desktopHeight = Fixed(bool) | Offset(float)
+@unboxed type dataValue = Text(string) | Number(float) | Boolean(bool)
+type dataSet = dict<dataValue>
+type row
+type flatHandle
+
+type flatProps = {
+  contentContainerStyle?: Style.t,
+  style?: Style.t,
+  contentOffset?: NativeEvents.contentOffset,
+  desktopFixedHeight?: desktopHeight,
+  dataSet?: dataSet,
+  data?: array<row>,
+  children?: React.element,
+  ref?: ReactRef.t<flatHandle>,
+}
+
+type scrollProps = {
+  contentContainerStyle?: Style.t,
+  style?: Style.t,
+  children?: React.element,
+  ref?: ReactRef.t<NativeView.scrollView>,
+}
+
+type viewDefaults = {ref: ReactRef.t<NativeView.node>, style: Style.t}
+
+type flatDefaults = {
+  ref: ReactRef.t<flatHandle>,
+  contentContainerStyle: Style.t,
+  style: Style.t,
+  contentOffset: option<NativeEvents.contentOffset>,
+}
+
+type scrollDefaults = {contentContainerStyle: Style.t, ref: ReactRef.t<NativeView.scrollView>}
+
+@module("react-native") external view: React.component<viewDefaults> = "View"
+
+@module("react-native-reanimated") @scope("default")
+external flatList: React.component<flatProps> = "FlatList"
+
+@module("react-native-reanimated") @scope("default")
+external scrollView: React.component<scrollProps> = "ScrollView"
+
+@module("react-native-reanimated") @scope("default")
+external flatRender: React.component<flatDefaults> = "FlatList"
+
+@module("react-native-reanimated") @scope("default")
+external scrollRender: React.component<scrollDefaults> = "ScrollView"
+
+let style = value => value->Option.getOr(Style.Undefined)
