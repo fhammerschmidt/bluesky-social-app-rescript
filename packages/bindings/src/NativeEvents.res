@@ -77,3 +77,7 @@ let preventGestureDefaultIfPresent = event =>
   if Option.isSome(preventGestureDefaultMethod(event)) {
     preventGestureDefault(event)
   }
+
+@get external gestureTarget: gestureResponderEvent => unknown = "target"
+@get external gestureCurrentTarget: gestureResponderEvent => unknown = "currentTarget"
+let directTarget = event => gestureTarget(event) === gestureCurrentTarget(event)

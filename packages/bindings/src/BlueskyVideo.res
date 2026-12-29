@@ -50,3 +50,6 @@ type updateVideoFn = unit => promise<unit>
 
 @module("@bsky.app/video")
 external updateActiveVideoViewAsync: updateVideoFn = "updateActiveVideoViewAsync"
+
+@module("@bsky.app/expo-bluesky-swiss-army/src/VisibilityView")
+external updateActiveViewAsync: unit => promise<unit> = "updateActiveViewAsync"
