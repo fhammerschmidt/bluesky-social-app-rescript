@@ -82,7 +82,7 @@ let navigateModeration = payload => navigate(Payload.moderationDestination(paylo
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
 
 @module("#/state/shell/reminders")

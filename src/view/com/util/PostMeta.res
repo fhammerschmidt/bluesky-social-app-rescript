@@ -28,7 +28,7 @@ external unstableCacheProfileView: (queryClient, Profile.view) => unit = "unstab
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, string) => string = "niceDate"
-@module("#/lib/strings/constants") external nonBreakingSpace: string = "NON_BREAKING_SPACE"
+let nonBreakingSpace = StringConstants.nonBreakingSpace
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
 type actorStatus = {isActive: bool}
 

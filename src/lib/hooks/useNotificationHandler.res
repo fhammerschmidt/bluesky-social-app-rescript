@@ -30,7 +30,7 @@ let dismissOpenedPush = async (identifier, moderation) => {
   }
 }
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
 
 @send external metric: (PostUi.analytics, string, 'data) => unit = "metric"

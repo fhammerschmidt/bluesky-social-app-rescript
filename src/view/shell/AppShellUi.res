@@ -17,7 +17,7 @@ module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
 }
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElement"
 
 @module("#/alf/util/systemUI")

@@ -124,7 +124,7 @@ jest.mock('#/state/shell/loggedOutState', () => ({
     setShowLoggedOut: (b: boolean) => mockEvents.push(['loggedOut', b]),
   }),
 }))
-jest.mock('#/state/util', () => ({
+jest.mock('#/state/ActiveElements', () => ({
   useCloseAllActiveElements: () => () => mockEvents.push('closeAll'),
 }))
 jest.mock('#/state/ShellState', () => ({

@@ -33,7 +33,7 @@ type loggedOutControls = {setShowLoggedOut: bool => unit}
 @module("#/state/shell/loggedOutState")
 external useLoggedOutViewControls: unit => loggedOutControls = "useLoggedOutViewControls"
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
 
 type startAction = {@as("type") kind: [#start]}
