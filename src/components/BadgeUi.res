@@ -170,7 +170,7 @@ module SmallStyledButton = {
 // Small buttons with the existing optional shape/hit target and disabled props.
 module SmallActionButton = {
   type props<'result> = {
-    testID: string,
+    testID?: string,
     size: [#small],
     color: [#secondary | #primary],
     label: string,
