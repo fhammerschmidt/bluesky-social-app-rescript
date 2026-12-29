@@ -30,7 +30,6 @@ module Avatar = {
 }
 
 type textProps = dict<unknown>
-@get external textStyle: textProps => Style.t = "style"
 @module("#/components/Typography") external rawText: React.component<textProps> = "Text"
 
 type pressable = NativeControls.pressableComponent

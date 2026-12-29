@@ -63,3 +63,5 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 type logger
 @get external logger: analytics => logger = "logger"
 @send external loggerErrorRaw: (logger, string, dict<unknown>) => unknown = "error"
+
+@send external metricPayload: (analytics, string, 'payload) => unit = "metric"

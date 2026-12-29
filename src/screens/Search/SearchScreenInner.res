@@ -15,11 +15,6 @@ type props = {
   focusSearchInput: option<SearchQueryManager.tab> => unit,
 }
 
-module Explore = {
-  type props = {focusSearchInput: option<SearchQueryManager.tab> => unit, headerHeight: float}
-  @module("#/screens/Search/Explore") external make: React.component<props> = "Explore"
-}
-
 type session = {hasSession: bool}
 @module("#/state/session") external useSession: unit => session = "useSession"
 

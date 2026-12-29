@@ -1433,3 +1433,5 @@ type enabledFocusOptions<'key, 'result> = {
 @module("@tanstack/react-query")
 external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryResult<'result> =
   "useQuery"
+
+@get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
