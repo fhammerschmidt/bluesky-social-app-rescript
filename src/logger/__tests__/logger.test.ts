@@ -3,7 +3,7 @@ import * as Sentry from '@sentry/react-native'
 import {nanoid} from 'nanoid/non-secure'
 
 import {LogLevel} from '#/logger/LoggerTypes'
-import {sentryTransport} from '#/logger/transports/sentry'
+import {sentryTransport} from '#/logger/transports/LoggerSentryTransport'
 import {Logger} from '../../logger'
 
 jest.mock('@sentry/react-native', () => ({

@@ -20,23 +20,10 @@ type t = {
 
 @module("#/env") external env: string = "ENV"
 
-@module("#/logger/transports/console")
-external consoleTransport: (
-  LoggerTypes.level,
-  option<LoggerTypes.context>,
-  LoggerTypes.message,
-  LoggerTypes.metadata,
-  float,
-) => unit = "consoleTransport"
-
-@module("#/logger/transports/sentry")
-external sentryTransport: option<LoggerTypes.transport> = "sentryTransport"
-
 let defaultTransports = switch env {
-| "production" =>
-  [sentryTransport]->Array.filterMap(value => value->Option.filter(JsValue.isTruthy))
+| "production" => [LoggerSentryTransport.sentryTransport]->Array.filter(JsValue.isTruthy)
 | "test" => []
-| _ => [consoleTransport]
+| _ => [LoggerConsoleTransport.consoleTransport]
 }
 
 let make = (options: option<options>): t => {

@@ -43,3 +43,11 @@ type consoleErrorReporter = JsPromise.reason => unknown
 // Native SyntaxError's standard instance membership; no message/name coercion.
 @val @scope(("SyntaxError", "prototype"))
 external isSyntaxError: JsPromise.reason => bool = "isPrototypeOf"
+
+@val @scope("console")
+external consoleGroupCollapsed: (string, string, string) => unit = "groupCollapsed"
+
+@val @scope("console") external consoleGroupEnd: unit => unit = "groupEnd"
+@val @scope("console") external consoleLogStyled: (string, string, string) => unit = "log"
+@val @scope("console") external consoleLog: 'a => unit = "log"
+@val @scope("console") external consoleErrorValue: 'a => unit = "error"
