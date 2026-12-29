@@ -18,7 +18,7 @@ type method
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external unlockConvoMethod: method = "unlockConvo"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<[#ConvoLockedByModeration]> = "matchXrpcError"
 
 type errorDetails = {message: unknown}

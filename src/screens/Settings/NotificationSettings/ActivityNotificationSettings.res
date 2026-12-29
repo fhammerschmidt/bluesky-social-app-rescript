@@ -13,7 +13,7 @@ module ActivitySubscriptionCard = {
 
   let make = React.component(({profile: profileUnshadowed, moderationOpts}: props) => {
     let profile = ActivityNotificationUi.useProfileShadow(profileUnshadowed)
-    let control = BadgeUi.useDialogControl()
+    let control = Dialog.useDialogControl()
     let {translate: l} = Lingui.useLingui()
     let t = RescriptUi.useTheme()
     let preview = React.useMemo2(() => {
@@ -59,13 +59,13 @@ module ActivitySubscriptionCard = {
             size=#small
             color=#primary
             variant=#solid
-            onPress={ActivityNotificationUi.openCallback(control)}
+            onPress=control.open_
           >
             <BadgeUi.ButtonText>{Lingui.trans(Lingui.msg({message: "Edit"}))}</BadgeUi.ButtonText>
           </ActivityNotificationUi.EditButton>
         </VerificationUi.CardHeader>
       </VerificationUi.CardOuter>
-      <ActivityNotificationUi.SubscribeDialog control profile moderationOpts includeProfile=true />
+      <SubscribeProfileDialog control profile moderationOpts includeProfile=true />
     </NativeView>
   })
 }

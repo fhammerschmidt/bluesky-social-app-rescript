@@ -6,7 +6,7 @@ import {
 jest.mock('#/Navigation', () => ({}))
 jest.mock('#/analytics', () => ({}))
 jest.mock('#/lib/hooks/useAccountSwitcher', () => ({}))
-jest.mock('#/lib/notifications/util', () => ({logger: {}}))
+jest.mock('#/lib/notifications/NotificationLogger', () => ({logger: {}}))
 jest.mock('#/lib/routes/NavigationActions', () => ({}))
 jest.mock('#/state/events', () => ({}))
 jest.mock('#/state/messages/currentConvoId', () => ({}))

@@ -575,7 +575,7 @@ module Inner = {
     >
       <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.ptLg, RescriptUi.pxXl])}>
         {JsValue.isTruthy(serviceInfoError)
-          ? <ChangeHandleUi.ErrorScreen
+          ? <LegacyErrorScreen
               title={l(Lingui.msgTag`Oops!`)}
               message={l(Lingui.msgTag`There was an issue fetching your service info`)}
               details={SettingsUtilityUi.cleanError(serviceInfoError)}

@@ -58,17 +58,6 @@ external useOpenLink: unit => (string, bool) => unit = "useOpenLink"
 external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unit =
   "unstableCacheProfileView"
 
-type reportControl
-type reportParams = {subject: dict<unknown>}
-
-@module("#/components/moderation/ReportDialog")
-external useGlobalReportDialogControl: unit => reportControl = "useGlobalReportDialogControl"
-
-@send external openReport: (reportControl, reportParams) => unit = "open"
-
-// The original forwards the complete SDK-owned status, including additional
-// fields, and overrides $type in the new shallow object.
-external statusView: status => dict<unknown> = "%identity"
 type staticClick = {to: string, onPress: RescriptUi.gestureEvent => bool}
 
 @module("#/components/Link")

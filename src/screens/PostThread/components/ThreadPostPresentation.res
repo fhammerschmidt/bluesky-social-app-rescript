@@ -260,13 +260,6 @@ module Avatar = {
   external make: React.component<props> = "PreviewableUserAvatar"
 }
 
-module DebugFieldDisplay = {
-  type props = {subject: PostView.t}
-
-  @module("#/components/DebugFieldDisplay")
-  external make: React.component<props> = "DebugFieldDisplay"
-}
-
 let avatarKind = profile =>
   switch ProfileModeration.associated(profile) {
   | Some(associated) if JsValue.isTruthy(associated.labeler) => #labeler
@@ -423,6 +416,9 @@ let useContentNodes =
         />
       }
     , (layout, onPressReply, numbering, shadowView, record, richText, threadgateRecord))
-    let debug = React.useMemo1(() => <DebugFieldDisplay subject=post />, [post])
+    let debug = React.useMemo1(
+      () => <DebugFieldDisplay subject={DebugFieldDisplay.postSubject(post)} />,
+      [post],
+    )
     (alerts, text, translation, embed, controls, debug)
   }

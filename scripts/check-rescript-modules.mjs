@@ -13,7 +13,11 @@ const entry = path.join(temporary, 'entry.js')
 try {
   await writeFile(
     entry,
-    `import {isRTLText} from '#/lib/strings/textDirection'
+    `import '#/lib/notifications/notifications'
+import {ScrollForwarderView} from '@bsky.app/react-native-scroll-forwarder'
+import {make as ScrollForwarderMake} from '@bsky.app/react-native-scroll-forwarder/src/ScrollForwarderView'
+globalThis.scrollForwarderSmoke = [ScrollForwarderView, ScrollForwarderMake]
+import {isRTLText} from '#/lib/strings/textDirection'
 import {EmojiReactionPicker} from '#/components/dms/EmojiReactionPicker'
 import {ActionsWrapper} from '#/components/dms/ActionsWrapper'
 globalThis.emojiPicker = EmojiReactionPicker
@@ -140,6 +144,36 @@ globalThis.asyncSmoke = (async () => {
     const resolvedMenu = new Set()
     const resolvedSwipe = new Set()
     const resolved = new Set()
+    // Native notification registration must never be reached by E2E tests.
+    // Resolve the actual variant but do not evaluate either implementation in
+    // the Node VM, which has no native push or badge APIs.
+    const testExtensions = process.env.RN_SRC_EXT?.split(',') ?? []
+    const isE2e = testExtensions.some(extension =>
+      ['e2e.ts', 'e2e.tsx', 'e2e.res.js'].includes(extension),
+    )
+    assert.equal(config.resolver.sourceExts.includes('e2e.res.js'), isE2e)
+    const expectedRegistration = path.join(
+      root,
+      'src/lib/notifications',
+      isE2e ? 'notifications.e2e.res.js' : 'notifications.res.js',
+    )
+    const resolvedRegistration = new Set()
+    const scrollForwarderDirectory = path.join(
+      root,
+      'modules/react-native-scroll-forwarder/src',
+    )
+    const expectedScrollForwarder = path.join(
+      scrollForwarderDirectory,
+      platform === 'web'
+        ? 'ScrollForwarderView.res.js'
+        : `ScrollForwarderView.${platform}.res.js`,
+    )
+    const expectedScrollForwarderIdl = path.join(
+      scrollForwarderDirectory,
+      'ScrollForwarderViewNativeComponent.ts',
+    )
+    const resolvedScrollForwarder = new Set()
+    const resolvedScrollForwarderIdl = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
       {
@@ -151,6 +185,31 @@ globalThis.asyncSmoke = (async () => {
           useWatchman: false,
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
+            if (
+              name === '@bsky.app/react-native-scroll-forwarder' ||
+              name ===
+                '@bsky.app/react-native-scroll-forwarder/src/ScrollForwarderView'
+            ) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedScrollForwarder.add(result.filePath)
+              return result
+            }
+            // Resolve the real Fabric Codegen input without evaluating the native view in Node.
+            if (
+              name === './ScrollForwarderViewNativeComponent' &&
+              context.originModulePath.startsWith(
+                scrollForwarderDirectory + path.sep,
+              )
+            ) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedScrollForwarderIdl.add(result.filePath)
+              return {type: 'empty'}
+            }
+            if (name.endsWith('/lib/notifications/notifications')) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedRegistration.add(result.filePath)
+              return {type: 'empty'}
+            }
             if (
               name.endsWith('/EmojiReactionPicker') ||
               name.endsWith('/ActionsWrapper') ||
@@ -205,6 +264,34 @@ globalThis.asyncSmoke = (async () => {
       },
     )
     assert.deepEqual([...resolved].sort(), expectedFiles.slice().sort())
+    assert.deepEqual([...resolvedRegistration], [expectedRegistration])
+    assert.deepEqual([...resolvedScrollForwarder], [expectedScrollForwarder])
+    assert.deepEqual(
+      [...resolvedScrollForwarderIdl],
+      platform === 'web' ? [] : [expectedScrollForwarderIdl],
+    )
+    const scrollForwarderMap = JSON.parse(
+      await readFile(expectedScrollForwarder + '.map', 'utf8'),
+    )
+    assert.ok(
+      scrollForwarderMap.sources.some(source =>
+        source.endsWith(path.basename(expectedScrollForwarder, '.js')),
+      ),
+    )
+    const registrationMap = JSON.parse(
+      await readFile(expectedRegistration + '.map', 'utf8'),
+    )
+    assert.ok(
+      registrationMap.sources.some(source =>
+        source.endsWith(path.basename(expectedRegistration, '.js')),
+      ),
+    )
+    if (isE2e) {
+      assert.doesNotMatch(
+        await readFile(expectedRegistration, 'utf8'),
+        /expo-notifications|expo-background-notification-handler/,
+      )
+    }
     const context = {
       console,
       setTimeout,
@@ -216,6 +303,11 @@ globalThis.asyncSmoke = (async () => {
     }
     runInNewContext(bundle.code, context)
     assert.equal(typeof context.emojiPicker, 'function')
+    assert.equal(typeof context.scrollForwarderSmoke[0], 'function')
+    assert.equal(
+      context.scrollForwarderSmoke[0],
+      context.scrollForwarderSmoke[1],
+    )
     assert.equal(typeof context.actionsWrapper, 'function')
     assert.deepEqual(
       Array.from(context.textDirectionSmoke),

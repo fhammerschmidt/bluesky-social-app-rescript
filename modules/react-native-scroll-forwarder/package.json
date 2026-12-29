@@ -2,7 +2,8 @@
   "name": "@bsky.app/react-native-scroll-forwarder",
   "version": "0.0.0",
   "description": "Scroll forwarder module for Bluesky profile headers",
-  "main": "src/index",
+  "main": "src/ScrollForwarderView",
+  "types": "src/ScrollForwarderView.d.ts",
   "codegenConfig": {
     "name": "ScrollForwarderViewSpec",
     "type": "all",

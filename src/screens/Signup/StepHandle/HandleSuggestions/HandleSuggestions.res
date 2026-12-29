@@ -86,7 +86,7 @@ let make = ({suggestions, onSelect, sift}: props) => {
   // The original React Compiler output memoizes keyed SDK copies independently
   // of theme and Sift positioning changes. Retain the same FlatList data identity.
   let data = React.useMemo1(() => suggestions->Array.map(withKey), [suggestions])
-  <OnboardingRootUi.Portal>
+  <Portal>
     <Sift.Dropdown
       sift
       data
@@ -106,7 +106,7 @@ let make = ({suggestions, onSelect, sift}: props) => {
       ])}
       render={props => <SuggestionRow {...props} />}
     />
-  </OnboardingRootUi.Portal>
+  </Portal>
 }
 
 let \"HandleSuggestions" = make
