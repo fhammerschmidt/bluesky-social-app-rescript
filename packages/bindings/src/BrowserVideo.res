@@ -87,3 +87,15 @@ type mediaSource
 // A zero-argument application handler may be passed directly to React DOM;
 // preserve the original function reference and its native event argument.
 external mediaHandler: (unit => unit) => ReactEvent.Media.t => unit = "%identity"
+
+@val external videoEncoder: unknown = "VideoEncoder"
+@val external videoDecoder: unknown = "VideoDecoder"
+let hasWebCodecs = () => typeof(videoEncoder) != #undefined && typeof(videoDecoder) != #undefined
+
+@val @scope("document") external createElement: [#video] => element = "createElement"
+@set external setPreload: (element, [#metadata]) => unit = "preload"
+@set external setSrc: (element, string) => unit = "src"
+@get external videoWidth: element => float = "videoWidth"
+@get external videoHeight: element => float = "videoHeight"
+@set external setOnLoadedMetadata: (element, unit => unit) => unit = "onloadedmetadata"
+@set external setOnError: (element, unit => unit) => unit = "onerror"

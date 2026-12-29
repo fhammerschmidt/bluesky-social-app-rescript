@@ -45,7 +45,7 @@ let \"InternationalPhoneCodeSelect" = React.component(({value, onChange}: props)
   let items = React.useMemo2(() => {
     let items = Country.entries()->Array.map(
       ((value, {code, unicodeFlag, svgFlag})) => {
-        let name = PhoneCountryUi.regionName(value :> string, locale)
+        let name = LocaleHelpers.regionName(value :> string, locale)
         {PhoneCountryUi.value, name, code, label: name ++ " " ++ code, unicodeFlag, svgFlag}
       },
     )

@@ -221,25 +221,23 @@ let parseConvoView = (view: Dm.convo, ownDid) =>
     }
   }
 
-type reportSubject = {
-  view?: [#convo],
-  convoId: string,
-  did?: string,
-  message?: Dm.message,
-}
+type reportSubject = ReportSubject.source
 
 /** A group report targets its owner; a direct report prefers its last non-self message. */
 let getConvoReportSubject = (convo: convoWithDetails, ownDid) =>
   if convo.kind == #group {
     switch convo.primaryMember {
     | Some(member) if JsValue.isTruthy(member) =>
-      Null.make({convoId: convo.view.id, did: member->Profile.did})
+      Null.make(ReportSubject.convo(~convoId=convo.view.id, ~did=member->Profile.did))
     | _ => Null.null
     }
   } else {
     switch Lex.asType(Dm.messageView, convo.view.lastMessage) {
     | Nullable.Value(message) if GetMessageInfo.senderDid(message.sender) !== ownDid =>
-      Null.make({view: #convo, convoId: convo.view.id, message})
-    | _ => Null.make({convoId: convo.view.id, did: convo->requiredPrimary->Profile.did})
+      Null.make(ReportSubject.convoMessage(~view=#convo, ~convoId=convo.view.id, ~message))
+    | _ =>
+      Null.make(
+        ReportSubject.convo(~convoId=convo.view.id, ~did=convo->requiredPrimary->Profile.did),
+      )
     }
   }

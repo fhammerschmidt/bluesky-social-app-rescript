@@ -176,7 +176,7 @@ let \"InviteFriendsAnnouncement" = React.component((_props: SettingsScreenUi.emp
     {activeNux === Some(NuxDialogUi.inviteNux)
       ? <Announcement inviteFriendsControl />
       : ReactElements.falseNode}
-    <NuxDialogUi.InviteFriendsDialog control=inviteFriendsControl />
+    <InviteFriendsDialog control=inviteFriendsControl />
   </>
 })
 

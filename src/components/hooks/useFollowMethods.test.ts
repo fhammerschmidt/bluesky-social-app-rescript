@@ -8,20 +8,23 @@ import {useFollowMethods} from './useFollowMethods'
 const mockQueueFollow = jest.fn(() => Promise.resolve())
 const mockLoggerError = jest.fn()
 
-jest.mock('#/state/queries/profile', () => ({
+jest.mock('#/state/queries/ProfileMutations', () => ({
   useProfileFollowMutationQueue: () => [
     () => mockQueueFollow(),
     () => Promise.resolve(),
   ],
 }))
-jest.mock('#/state/session', () => ({
+jest.mock('#/state/session/SessionContexts', () => ({
   useRequireAuth: () => (fn: () => void) => fn(),
 }))
 jest.mock('@lingui/react', () => ({useLingui: () => ({_: () => ''})}))
 jest.mock('#/logger', () => ({
   logger: {error: (...args: unknown[]) => mockLoggerError(...args)},
 }))
-jest.mock('#/components/Toast', () => ({show: () => {}}))
+jest.mock('#/components/Toast', () => {
+  const show = () => {}
+  return {show, showText: show}
+})
 
 const profile = {
   did: 'did:plc:author',

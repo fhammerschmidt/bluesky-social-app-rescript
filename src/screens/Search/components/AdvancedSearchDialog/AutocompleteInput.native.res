@@ -74,7 +74,7 @@ let \"AutocompleteInput" = React.component((props: props) => {
   let {translate: l} = Lingui.useLingui()
   let (focused, setFocused) = ReactState.useBoolState(false)
   let lastToken = Shared.lastTokenOf(props.value)
-  let {items} = Auto.useAutocomplete({kind: #profile, query: lastToken})
+  let {items} = AutocompleteQuery.useAutocomplete({kind: #profile, query: lastToken})
   let showDropdown = focused && lastToken->String.length > 0 && items->Array.length > 0
   let selectItem = item =>
     switch Shared.appendSelection(props.value, lastToken, item) {

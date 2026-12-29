@@ -48,7 +48,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
   let theme = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
   let palette = Palette.useSupportPalette()
-  let uploadLinkIcon = ProfileLinkFormUi.useUploadLinkIcon()
+  let uploadLinkIcon = ProfileLinksState.useUploadLinkIcon()
   let supportedSitesControl = BadgeUi.useDialogControl()
   let current = link->Nullable.toOption
   let isEditing = current->Option.isSome
@@ -149,7 +149,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
             )
             let blocked = if needsCheck || needsIcon || isNewDestination {
               setReachability(#checking)
-              let (meta, uploaded, safelinkAction) = await JsPromise.all3OptionalNullable((
+              let (meta, uploaded, safelinkAction) = await JsPromise.all3OptionalOption((
                 needsCheck ? Some(ProfileLinkFormUi.getLinkMeta(url, 8000.)) : None,
                 needsIcon ? Some(uploadLinkIcon(url)) : None,
                 isNewDestination ? Some(Safelink.checkSafelink(url)) : None,
@@ -171,7 +171,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
                 true
               } else {
                 switch uploaded {
-                | Nullable.Value(uploaded) if JsValue.isTruthy(uploaded) =>
+                | Some(uploaded) if JsValue.isTruthy(uploaded) =>
                   icon := Some(uploaded.icon)
                   iconUrl := Some(uploaded.previewUrl)
                 | _ => ()

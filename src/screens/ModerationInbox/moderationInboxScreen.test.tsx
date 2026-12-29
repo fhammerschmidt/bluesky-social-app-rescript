@@ -171,16 +171,17 @@ jest.mock('#/view/com/util/List', () => ({
     )
   },
 }))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (p: {message: string}) =>
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (p: {message: string}) =>
     jest
       .requireActual<typeof import('react')>('react')
       .createElement(
         jest.requireActual<typeof import('react-native')>('react-native').Text,
         null,
         p.message,
-      ),
-}))
+      )
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/Loader', () => ({
   Loader:
     jest.requireActual<typeof import('react-native')>('react-native').View,

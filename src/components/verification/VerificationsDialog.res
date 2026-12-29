@@ -10,18 +10,6 @@ type query = {data: Nullable.t<Profile.view>, error: Nullable.t<unknown>}
 @module("#/state/queries/profile")
 external useProfileQuery: queryOptions => query = "useProfileQuery"
 
-module VerificationRemovePrompt = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: Profile.view,
-    verifications: array<V.verification>,
-    onConfirm: unit => unit,
-  }
-
-  @module("#/components/verification/VerificationRemovePrompt")
-  external make: React.component<props> = "VerificationRemovePrompt"
-}
-
 type cardProps = {
   verification: V.verification,
   subject: Profile.view,
@@ -107,7 +95,7 @@ let \"VerifierCard" = React.component((props: cardProps) => {
     <VerificationRemovePrompt
       control=verificationRemovePromptControl
       profile={props.subject}
-      verifications={[verification]}
+      verifications={[verification] :> array<ProfileModeration.verificationEntry>}
       onConfirm={() => props.outerDialogControl->BadgeUi.close}
     />
   </View>

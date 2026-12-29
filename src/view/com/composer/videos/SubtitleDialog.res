@@ -204,7 +204,7 @@ module Inner = {
                     language={subtitle.lang}
                     file={subtitle.file}
                     setCaptions
-                    otherLanguages={U.languages->Array.filter(lang =>
+                    otherLanguages={Languages.languages->Array.filter(lang =>
                       U.langCode(lang) == subtitle.lang ||
                         !(captions->Array.some(s => s.lang == U.langCode(lang)))
                     )}

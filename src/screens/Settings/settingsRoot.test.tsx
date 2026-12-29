@@ -168,13 +168,16 @@ jest.mock('#/storage', () => ({
   useStorage: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockOverride),
 }))
-jest.mock('#/storage/hooks/activity-subscriptions-nudged', () => ({
+jest.mock('#/storage/hooks/activitySubscriptionsNudged', () => ({
   useActivitySubscriptionsNudged: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockNudged),
 }))
-jest.mock('#/components/PolicyUpdateOverlay/updates/202508/config', () => ({
-  ID: 'fixture-policy',
-}))
+jest.mock(
+  '#/components/PolicyUpdateOverlay/updates/202508/PolicyUpdate202508Config',
+  () => ({
+    id: 'fixture-policy',
+  }),
+)
 jest.mock('@bsky/sdk', () => ({removeNuxs: 'removeNuxs'}))
 jest.mock('@bsky/sdk/moderation', () => ({
   moderateProfile: () => ({ui: () => ({})}),
@@ -275,9 +278,10 @@ jest.mock('#/components/Prompt', () => {
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => mockControl(),
 }))
-jest.mock('#/components/dialogs/SwitchAccount', () => ({
-  SwitchAccountDialog: () => null,
-}))
+jest.mock('#/components/dialogs/SwitchAccount', () => {
+  const SwitchAccountDialog = () => null
+  return {SwitchAccountDialog, make: SwitchAccountDialog}
+})
 jest.mock('#/screens/Settings/components/GrowthbookDialog', () => ({
   GrowthbookDialog: () => null,
 }))

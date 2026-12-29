@@ -26,7 +26,7 @@ type props = {
 
 @react.componentWithProps
 let make = ({visible, count, authors, onPress}: props) => {
-  let mode = HomePagerUi.useHomeHeaderMode()
+  let mode = MainScrollProvider.useHomeHeaderMode()
   let {headerHeight} = ShellLayout.useShellLayout()
   let {top: pinnedHeight} = NativeSafeArea.useInsets()
   let follow = Reanimated.useAnimatedStyle(@directive("'worklet'") () => {

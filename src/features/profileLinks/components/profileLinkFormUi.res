@@ -3,14 +3,9 @@ module Style = NativeStyle
 type metaTitle = {title?: string}
 type metaView = {@as("external") external_: Nullable.t<metaTitle>}
 type linkMeta = {error?: string, title?: string, view: Nullable.t<metaView>}
-type uploadedIcon = {icon: RescriptAtproto.BlobRef.t, previewUrl: string}
 
 @module("#/lib/link-meta/linkMeta")
 external getLinkMeta: (string, float) => promise<linkMeta> = "getLinkMeta"
-
-@module("#/features/profileLinks/state")
-external useUploadLinkIcon: unit => string => promise<Nullable.t<uploadedIcon>> =
-  "useUploadLinkIcon"
 
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 

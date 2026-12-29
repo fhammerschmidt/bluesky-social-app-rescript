@@ -1,20 +1,3 @@
-// The ALF context is an open application-owned record. Spread its raw JS
-// objects without rebuilding or discarding parent state or unrecognized keys.
-type fields = dict<unknown>
-@module("#/alf") external useAlf: unit => fields = "useAlf"
-@module("#/alf") external context: React.Context.t<fields> = "Context"
-@get external themes: fields => fields = "themes"
-@get external themeName: fields => string = "themeName"
-@get_index external selectedTheme: (fields, string) => unknown = ""
-@get external lightPalette: fields => fields = "lightPalette"
-@get external darkPalette: fields => fields = "darkPalette"
-@get external dimPalette: fields => fields = "dimPalette"
-@get external light: fields => fields = "light"
-@get external dark: fields => fields = "dark"
-@get external dim: fields => fields = "dim"
-@get external atoms: fields => fields = "atoms"
-@get external palette: fields => fields = "palette"
-
 type props = {view: StandardSiteEmbedView.t, children: React.element}
 
 let themedColors = (view: StandardSiteEmbedView.t) =>
@@ -32,43 +15,50 @@ let themedColors = (view: StandardSiteEmbedView.t) =>
   | _ => None
   }
 
-let \"StandardSiteThemeProvider" = React.component(({view, children}: props) => {
-  let alf = useAlf()
+type themeUpdate = {atoms: AlfSdk.themeAtoms, palette: AlfSdk.palette}
+type contextUpdate = {themes: AlfThemes.themes, theme: AlfSdk.theme}
+
+@react.componentWithProps
+let make = ({view, children}: props) => {
+  let alf = Alf.useAlf()
   switch themedColors(view) {
   | None => children
   | Some((accent, accentForeground)) =>
-    let atomsOverride = dict{
-      "text_inverted": JsValue.toUnknown(dict{"color": JsValue.toUnknown(accentForeground)}),
+    let textInverted = dict{"color": JsValue.toUnknown(accentForeground)}
+    let darkAccent = ColorGeneration.darken(accent, 5.0)
+    let lightAccent = ColorGeneration.lighten(accent, 5.0)
+    let paletteWithOverrides = (palette: AlfSdk.palette) => {
+      ...palette,
+      contrast_975: darkAccent,
+      contrast_900: accent,
+      contrast_600: lightAccent,
+      contrast_300: accentForeground,
     }
-    let paletteOverride = dict{
-      "contrast_975": JsValue.toUnknown(ColorGeneration.darken(accent, 5.0)),
-      "contrast_900": JsValue.toUnknown(accent),
-      "contrast_600": JsValue.toUnknown(ColorGeneration.lighten(accent, 5.0)),
-      "contrast_300": JsValue.toUnknown(accentForeground),
+    let themeWithOverrides = (theme: AlfSdk.theme) =>
+      ObjectSpread.copyUpdate(theme, (): themeUpdate => {
+        atoms: {...theme.atoms, text_inverted: textInverted},
+        palette: paletteWithOverrides(theme.palette),
+      })
+    let oldThemes = alf.themes
+    // The pinned compiler reconstructs small records on update, dropping
+    // extension fields. Preserve the actual open context contract.
+    let themes = ObjectSpread.copyUpdate(oldThemes, (): AlfThemes.themes => {
+      lightPalette: paletteWithOverrides(oldThemes.lightPalette),
+      darkPalette: paletteWithOverrides(oldThemes.darkPalette),
+      dimPalette: paletteWithOverrides(oldThemes.dimPalette),
+      light: themeWithOverrides(oldThemes.light),
+      dark: themeWithOverrides(oldThemes.dark),
+      dim: themeWithOverrides(oldThemes.dim),
+    })
+    let value = ObjectSpread.copyUpdate(alf, (): contextUpdate => {
+      themes,
+      theme: Alf.themeForName(themes, alf.themeName),
+    })
+    module Provider = {
+      let make = React.Context.provider(Alf.\"Context")
     }
-    let oldThemes = themes(alf)
-    let themeWithOverrides = theme =>
-      dict{
-        ...theme,
-        "atoms": JsValue.toUnknown(dict{...atoms(theme), ...atomsOverride}),
-        "palette": JsValue.toUnknown(dict{...palette(theme), ...paletteOverride}),
-      }
-    let updatedThemes = dict{
-      ...oldThemes,
-      "lightPalette": JsValue.toUnknown(dict{...lightPalette(oldThemes), ...paletteOverride}),
-      "darkPalette": JsValue.toUnknown(dict{...darkPalette(oldThemes), ...paletteOverride}),
-      "dimPalette": JsValue.toUnknown(dict{...dimPalette(oldThemes), ...paletteOverride}),
-      "light": JsValue.toUnknown(themeWithOverrides(light(oldThemes))),
-      "dark": JsValue.toUnknown(themeWithOverrides(dark(oldThemes))),
-      "dim": JsValue.toUnknown(themeWithOverrides(dim(oldThemes))),
-    }
-    let value = dict{
-      ...alf,
-      "themes": JsValue.toUnknown(updatedThemes),
-      "theme": selectedTheme(updatedThemes, themeName(alf)),
-    }
-    React.jsx(React.Context.provider(context), {value, children})
+    <Provider value>{children}</Provider>
   }
-})
+}
 
-let make = \"StandardSiteThemeProvider"
+let \"StandardSiteThemeProvider" = make

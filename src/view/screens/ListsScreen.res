@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 let make = () => {
   let l = Lingui.useLingui().translate
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let createListDialogControl = BadgeUi.useDialogControl()
   let onPressNewList = React.useCallback1(
     () => createListDialogControl->BadgeUi.openDialog,
@@ -12,7 +12,7 @@ let make = () => {
   )
   let wrappedOnPressNewList = requireEmailVerification(
     onPressNewList,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,
