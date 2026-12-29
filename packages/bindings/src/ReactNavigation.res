@@ -189,3 +189,15 @@ module Container = {
 
   @module("@react-navigation/native") external make: React.component<props> = "NavigationContainer"
 }
+
+@module("@react-navigation/native") @scope("CommonActions")
+external commonNavigateName: string => action = "navigate"
+
+@module("@react-navigation/native") @scope("CommonActions")
+external commonNavigateDestination: 'destination => action = "navigate"
+
+@module("@react-navigation/native") @scope("CommonActions")
+external commonReset: 'state => action = "reset"
+
+@module("@react-navigation/native") @scope("StackActions")
+external stackReplaceName: string => action = "replace"

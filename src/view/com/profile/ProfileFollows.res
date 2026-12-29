@@ -26,7 +26,7 @@ let make = React.component(({name}: props) => {
     if ProfileFollowListUi.isWeb {
       navigation->Navigation.navigateWithParams("Search", dict{})
     } else {
-      navigation->Navigation.dispatch(ProfileFollowListUi.getTabNavigationAction("Search"))
+      navigation->Navigation.dispatch(NavigationActions.getTabNavigationAction(#Search, None))
       navigation->Navigation.popToTop
     }
   , [navigation])

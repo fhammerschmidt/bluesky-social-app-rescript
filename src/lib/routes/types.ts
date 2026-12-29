@@ -12,7 +12,7 @@ export type {
   NavigationProp,
   RootNavigationProp,
   RootNavigatorParams,
-} from '#/lib/routes/navigation'
+} from '#/lib/routes/NavigationActions'
 
 /**
  * The advanced-search filter params are owned by searchParams.ts (the param

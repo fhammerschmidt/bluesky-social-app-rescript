@@ -50,7 +50,10 @@ let \"ProfileHeaderShell" = React.component((
       navigation->Navigation.goBack
     } else {
       navigation->Navigation.dispatch(
-        ProfileHeaderShellUi.getHomeNavigationAction(navigation->Navigation.getState, #navigate),
+        NavigationActions.getHomeNavigationAction(
+          Some(navigation->Navigation.getState),
+          Some(#navigate),
+        ),
       )
     }
   , [navigation])

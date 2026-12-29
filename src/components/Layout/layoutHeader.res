@@ -172,9 +172,9 @@ module BackButtonView = {
         } else {
           ReactNavigation.dispatch(
             navigation,
-            ProfileHeaderShellUi.getHomeNavigationAction(
-              ReactNavigation.getState(navigation),
-              #navigate,
+            NavigationActions.getHomeNavigationAction(
+              Some(ReactNavigation.getState(navigation)),
+              Some(#navigate),
             ),
           )
         }

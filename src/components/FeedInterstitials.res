@@ -109,9 +109,6 @@ module ButtonText = {
   @module("#/components/Button") external make: React.component<props> = "ButtonText"
 }
 
-@module("#/lib/routes/navigation")
-external getTabNavigationAction: string => ReactNavigation.action = "getTabNavigationAction"
-
 let arrowRight = SvgIconArrow.\"ArrowRight_Stroke2_Corner0_Rounded"
 let hashtag = SvgIconHashtag.\"Hashtag_Stroke2_Corner0_Rounded"
 let closeIcon = SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"
@@ -902,7 +899,10 @@ let \"SuggestedFeeds" = (_: emptyProps) => {
               <Button
                 label={translate(Lingui.msgTag`Browse more feeds on the Explore page`)}
                 onPress={() =>
-                  ReactNavigation.dispatch(navigation, getTabNavigationAction("Search"))}
+                  ReactNavigation.dispatch(
+                    navigation,
+                    NavigationActions.getTabNavigationAction(#Search, None),
+                  )}
                 style={Style.Array([RescriptUi.flexCol])}
               >
                 <CardOuter>

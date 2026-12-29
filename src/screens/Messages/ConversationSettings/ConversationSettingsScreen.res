@@ -84,10 +84,10 @@ let lockPhase = status =>
 let navigateBackToMessages = navigation =>
   ReactNavigation.dispatch(
     navigation,
-    ConversationScreenUi.backAction(
-      {animation: #pop},
-      ReactNavigation.getState(navigation),
-      #replace,
+    NavigationActions.getMessagesNavigationAction(
+      Some({animation: #pop}),
+      Some(ReactNavigation.getState(navigation)),
+      Some(#replace),
     ),
   )
 

@@ -15,7 +15,7 @@ import {
   parseModerationPush,
 } from '#/lib/notifications/moderationPush'
 import {logger as notyLogger} from '#/lib/notifications/util'
-import {getMessagesNavigationAction} from '#/lib/routes/navigation'
+import {getMessagesNavigationAction} from '#/lib/routes/NavigationActions'
 import {type NavigationProp} from '#/lib/routes/types'
 import {emitPushNotificationOpened} from '#/state/events'
 import {useCurrentConvoId} from '#/state/messages/currentConvoId'

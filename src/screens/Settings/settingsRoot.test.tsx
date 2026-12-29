@@ -142,7 +142,7 @@ jest.mock('#/state/persisted/PersistedStore', () => ({
     return Promise.resolve()
   },
 }))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getHomeNavigationAction: (state: unknown, mode: string) => ({state, mode}),
 }))
 jest.mock('@react-navigation/native', () => ({useNavigation: () => mockNav}))

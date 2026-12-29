@@ -18,17 +18,12 @@ type query = {data: Nullable.t<Profile.view>, isPending: bool, isError: bool}
 @module("#/state/queries/profile")
 external useProfileQuery: queryOptions => query = "useProfileQuery"
 
-type navigation
-type state
-type action
-type actionParams = {animation: [#pop]}
+type navigation = ReactNavigation.navigation
+type state = ReactNavigation.state
+type action = ReactNavigation.action
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external getState: navigation => state = "getState"
 @send external dispatch: (navigation, action) => unit = "dispatch"
-
-@module("#/lib/routes/navigation")
-external navigationAction: (actionParams, state, [#replace]) => action =
-  "getMessagesNavigationAction"
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"

@@ -31,7 +31,11 @@ let \"DoneStep" = (props: doneProps) => {
       onMutate: () => {
         if props.currentScreen == #conversation {
           navigation->Report.dispatch(
-            Report.navigationAction({animation: #pop}, navigation->Report.getState, #replace),
+            NavigationActions.getMessagesNavigationAction(
+              Some({animation: #pop}),
+              Some(ReactNavigation.getState(navigation)),
+              Some(#replace),
+            ),
           )
         }
       },

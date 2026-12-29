@@ -191,7 +191,7 @@ jest.mock('#/components/dialogs/lists/CreateListFromStarterPackDialog', () => {
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
 }))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getHomeNavigationAction: (state: unknown, method: string) => {
     mockTrace.push(['home', state, method])
     return mockHome

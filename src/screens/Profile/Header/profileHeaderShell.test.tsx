@@ -100,7 +100,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/components/Dialog', () => ({useDialogControl: () => mockControl}))
-jest.mock('#/lib/routes/navigation', () => ({
+jest.mock('#/lib/routes/NavigationActions', () => ({
   getHomeNavigationAction: (s: unknown, m: unknown) => mockHome(s, m),
 }))
 jest.mock('@react-navigation/native', () => ({
