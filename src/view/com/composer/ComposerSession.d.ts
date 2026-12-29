@@ -2,8 +2,8 @@ import {type ImagePickerAsset} from 'expo-image-picker'
 
 import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
-import {type RestoredVideo} from './drafts/state/api'
-import {type DraftSummary} from './drafts/state/schema'
+import {type DraftSummary} from './drafts/DraftTypes'
+import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {type ComposerAction, type PostDraft} from './state/composer'
 
 export function useLoadDraft(

@@ -1,8 +1,11 @@
 import uuid from 'react-native-uuid'
 
 import {onAppStateChange} from '#/lib/appState'
-import {getSessionId, readSessionRecord} from '#/analytics/identifiers/session'
-import {recordSessionActivity} from '#/analytics/useSessionActivity/index.web'
+import {
+  getSessionId,
+  readSessionRecord,
+} from '#/analytics/identifiers/AnalyticsSession'
+import {recordSessionActivity} from '#/analytics/SessionActivityWeb'
 import {device} from '#/storage'
 
 let mockRaw: string | undefined
@@ -20,8 +23,8 @@ jest.mock('#/storage', () => ({
     }),
   },
 }))
-jest.mock('#/analytics/identifiers/sessionStorage', () =>
-  jest.requireActual('#/analytics/identifiers/sessionStorage/index.web'),
+jest.mock('#/analytics/identifiers/AnalyticsSessionStorage', () =>
+  jest.requireActual('#/analytics/identifiers/AnalyticsSessionStorageWeb'),
 )
 
 const NOW = new Date('2026-09-22T12:00:00Z').getTime()

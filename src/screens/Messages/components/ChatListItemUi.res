@@ -4,16 +4,7 @@ module Profile = ProfileModeration
 module Lex = LexiconBindings
 module JsValue = Bindings.JsValue
 
-type portalProps = {children: React.element}
-
-type portalGroup = {
-  @as("Provider") provider: React.component<portalProps>,
-  @as("Outlet") outlet: React.component<dict<unknown>>,
-  @as("Portal") portal: React.component<portalProps>,
-}
-
-@module("#/components/Portal") external createPortalGroup: unit => portalGroup = "createPortalGroup"
-let portal = createPortalGroup()
+let portal = Portal.createPortalGroup()
 
 type props = {convo: DmLexicon.convo, showMenu?: bool, selected?: bool, children?: React.element}
 
@@ -86,9 +77,6 @@ type longPressEvent = {currentTarget: unknown}
 @send external openLongPressMenu: (ConvoUi.menuControl, longPressEvent) => unit = "open"
 @send external preventDefault: Ui.gestureEvent => unit = "preventDefault"
 
-@module("#/lib/notifications/notifications")
-external decrementBadgeCount: float => promise<unknown> = "decrementBadgeCount"
-
 type haptics
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external longPress: haptics => unit = "longPress"
@@ -105,15 +93,6 @@ type breakpoints = {gtMobile: bool}
 @module("#/alf") @scope("atoms") external mr2xs: Style.t = "mr_2xs"
 
 module FocusView = NativeView.Interactive
-
-module GestureAction = {
-  type action = {threshold: float, color: string, icon: TEMPLATE.icon, action: unit => unit}
-  type actions = {leftFirst: action, leftSecond?: action}
-  type props = {actions: actions, children: React.element}
-
-  @module("#/lib/custom-animations/GestureActionView")
-  external make: React.component<props> = "GestureActionView"
-}
 
 module PreviewableUserAvatar = {
   type props = {profile: Profile.view, size: float, moderation: Profile.ui}

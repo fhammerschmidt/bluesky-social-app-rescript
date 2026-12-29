@@ -79,6 +79,7 @@ module IconImage = {
 
 module AssetWithCodec = {
   type props = {
+    contentFit?: [#cover | #contain],
     source: asset,
     accessibilityIgnoresInvertColors: bool,
     style: NativeStyle.t,
@@ -120,6 +121,9 @@ module Uri = {
     source: source,
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
+    onLoadEnd?: unit => unit,
     contentFit?: [#cover],
     cachePolicy?: [#none | #memory | #disk | #"memory-disk"],
   }
@@ -423,4 +427,32 @@ module OptionalThumbnail = {
   }
 
   @module("expo-image") external make: React.component<props> = "Image"
+}
+
+module CapturePreview = {
+  type errorEvent = {error: string}
+
+  type props = {
+    onDisplay: unit => unit,
+    onError: errorEvent => unit,
+    source: string,
+    style: NativeStyle.t,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
+    cachePolicy: [#none],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
+
+module AssetBackground = {
+  type props = {
+    source: asset,
+    style: NativeStyle.t,
+    contentFit: [#cover | #contain],
+    children: React.element,
+  }
+
+  @module("expo-image") external make: React.component<props> = "ImageBackground"
 }

@@ -395,7 +395,7 @@ module JoinRequestsInner = {
     | State.ErrorState({error}) =>
       <>
         <Header />
-        <Screen.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Something went wrong`)}
           message={translate(Lingui.msgTag`We couldn’t load this conversation’s join requests`)}
           onRetry={() => error.retry()}
@@ -421,7 +421,7 @@ module JoinRequestsInner = {
         </>
       | Some(convo) if convo.kind === #group => <JoinRequestsList convo />
       | Some(_) =>
-        <Screen.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Wrong kind of conversation`)}
           message={translate(Lingui.msgTag`This screen is only available for group conversations.`)}
           onGoBack={() => Screen.goBack(navigation, #replace)}

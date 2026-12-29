@@ -131,14 +131,18 @@ jest.mock('#/components/Toast', () => ({
 jest.mock('#/logger', () => ({
   logger: {error: (m: string, d: unknown) => mockLog(m, d)},
 }))
-jest.mock('#/view/com/profile/ProfileMenu', () => ({ProfileMenu: () => null}))
-jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => ({
-  SubscribeProfileButton: (p: P) => {
+jest.mock('#/view/com/profile/ProfileMenu', () => {
+  const ProfileMenu = () => null
+  return {ProfileMenu, make: ProfileMenu}
+})
+jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => {
+  const SubscribeProfileButton = (p: P) => {
     'use no memo'
     mockSubscribe(p)
     return null
-  },
-}))
+  }
+  return {SubscribeProfileButton, make: SubscribeProfileButton}
+})
 jest.mock('#/components/dms/MessageProfileButton', () => {
   const component = (p: P) => {
     'use no memo'
@@ -208,15 +212,19 @@ jest.mock('#/components/RichText', () => ({
     return <MockText>description</MockText>
   },
 }))
-jest.mock('../components/GermButton', () => ({
-  GermButton: (p: P) => {
+jest.mock('../components/GermButton', () => {
+  const GermButton = (p: P) => {
     'use no memo'
     mockGermButton(p)
     return <MockText>germ</MockText>
-  },
-  isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
-    mockGermShown(g, p, d),
-}))
+  }
+  return {
+    GermButton,
+    make: GermButton,
+    isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
+      mockGermShown(g, p, d),
+  }
+})
 jest.mock('#/features/profileLinks/components/ProfileLinks', () => {
   const component = (p: P) => {
     'use no memo'
@@ -243,13 +251,16 @@ jest.mock('#/components/KnownFollowers', () => {
       mockKnownShow(p),
   }
 })
-jest.mock('#/components/DebugFieldDisplay', () => ({
-  DebugFieldDisplay: (p: P) => {
-    'use no memo'
-    mockDebug(p)
-    return null
-  },
-}))
+jest.mock('#/components/DebugFieldDisplay', () => {
+  const mock = {
+    DebugFieldDisplay: (p: P) => {
+      'use no memo'
+      mockDebug(p)
+      return null
+    },
+  }
+  return {...mock, make: mock.DebugFieldDisplay}
+})
 
 const profile = {
   did: 'did:plc:owner',

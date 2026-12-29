@@ -211,7 +211,7 @@ let \"Provider" = React.component((props: props) => {
             ) {
               l(
                 Lingui.msgTag`${Lingui.Text(
-                  TranslationUi.codeToLanguageName(
+                  LocaleHelpers.codeToLanguageName(
                     Nullable.getUnsafe(expectedSourceLanguage),
                     langPrefs.appLanguage,
                   ),

@@ -78,8 +78,16 @@ let config = getSentryExpoConfig(import.meta.dirname, {
     const config = getDefaultConfig(projectRoot, options)
 
     if (typeof process.env.RN_SRC_EXT === 'string') {
-      // inject `.e2e.ts` and `.e2e.tsx` into the sourceExts when running tests)
-      config.resolver.sourceExts.unshift(...process.env.RN_SRC_EXT.split(','))
+      // Keep the ReScript E2E variants alongside the existing TS-only test overrides.
+      const testExtensions = process.env.RN_SRC_EXT.split(',')
+      if (
+        (testExtensions.includes('e2e.ts') ||
+          testExtensions.includes('e2e.tsx')) &&
+        !testExtensions.includes('e2e.res.js')
+      ) {
+        testExtensions.push('e2e.res.js')
+      }
+      config.resolver.sourceExts.unshift(...testExtensions)
     }
 
     config.resolver.assetExts = [...config.resolver.assetExts, 'woff2']

@@ -213,7 +213,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
-jest.mock('#/state/queries/actor-autocomplete', () => ({
+jest.mock('#/state/queries/ActorAutocomplete', () => ({
   useActorAutocompleteQuery: (
     text: string,
     maintain: boolean,
@@ -301,10 +301,11 @@ jest.mock('#/components/Button', () => ({
     mockCreateElement(MockText, null, children),
 }))
 jest.mock('#/components/Typography', () => ({Text: MockText}))
-jest.mock('#/components/Error', () => ({
-  Error: ({message}: {message: string}) =>
-    mockCreateElement(MockText, null, message),
-}))
+jest.mock('#/components/Error', () => {
+  const mockComponentAlias = ({message}: {message: string}) =>
+    mockCreateElement(MockText, null, message)
+  return {Error: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/ProfileCardMain', () => ({
   Header: ({children}: PropsWithChildren) => children,
   Avatar: () => null,

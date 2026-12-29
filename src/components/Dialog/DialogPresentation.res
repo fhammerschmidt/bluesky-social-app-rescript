@@ -37,9 +37,6 @@ external useSnapPointState: DialogTypes.nativeSnapPoint => (
   DialogTypes.nativeSnapPoint => unit,
 ) = "useState"
 
-@module("#/alf/util/useColorModeTheme")
-external useThemeName: unit => [#light | #dark | #dim] = "useThemeName"
-
 @module("#/alf") external useTheme: [#light | #dark | #dim] => RescriptUi.theme = "useTheme"
 
 module SafeAreaProvider = {
@@ -57,7 +54,7 @@ module OuterView = {
   let make = (
     {control, ?children, ?onOpen, ?onClose, ?preventDismiss, ?nativeOptions, ?testID}: outerProps,
   ) => {
-    let theme = useTheme(useThemeName())
+    let theme = useTheme(UseColorModeTheme.useThemeName())
     let ref = React.useRef(Nullable.null)
     let closeCallbacks = React.useRef([])
     let {

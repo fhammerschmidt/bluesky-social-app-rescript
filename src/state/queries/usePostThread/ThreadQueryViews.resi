@@ -44,7 +44,7 @@ type postInput = {
 
 type skeletonInput = {key: string, item: skeletonKind}
 type placeholder = {@as("$type") tag: string, uri: string, depth: float, value: postValue}
-type numbering = {opThreadPostIndex: float, opThreadPostCount: float}
+type numbering = FeedSlice.numbering
 
 let threadPostNoUnauthenticated: apiItem => row
 let threadPostNotFound: apiItem => row

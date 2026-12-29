@@ -19,7 +19,7 @@ const mockPress = jest.fn<void, [string]>()
 jest.mock('#/state/preferences/LanguagePreferences', () => ({
   useLanguagePrefs: () => ({appLanguage: mockAppLanguage}),
 }))
-jest.mock('#/state/queries/search-posts-v2', () => ({
+jest.mock('#/state/queries/SearchPostsV2', () => ({
   useSearchPostsV2Query: (params: Record<string, unknown>) => mockQuery(params),
 }))
 jest.mock('#/components/Admonition', () => ({
