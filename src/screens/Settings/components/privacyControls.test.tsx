@@ -70,7 +70,7 @@ jest.mock('#/state/queries/profile', () => ({
   },
   useProfileUpdateMutation: () => mockProfileMutation,
 }))
-jest.mock('#/state/queries/content-visibility', () => ({
+jest.mock('#/state/queries/ContentVisibility', () => ({
   useContentVisibilityQuery: () => ({
     data: mockVisibility,
     isPending: mockQueryPending,
