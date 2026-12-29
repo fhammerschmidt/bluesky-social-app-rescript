@@ -141,7 +141,7 @@ jest.mock('@bsky.app/expo-emoji-picker', () => ({
     return <MockView testID="nativeEmojiPicker">{props.children}</MockView>
   },
 }))
-jest.mock('#/components/ContextMenu/context', () => ({
+jest.mock('#/components/ContextMenu/ContextMenuContext', () => ({
   useContextMenuContext: () => ({
     measurement: mockMeasurement,
     close: mockClose,

@@ -6,6 +6,7 @@ import {type TriggerProps as MenuTriggerProps} from '#/components/Menu/types'
 import {Text} from '#/components/Typography'
 import {type AuxiliaryViewProps, type TriggerProps} from './types'
 
+export {Provider} from './ContextMenuProvider'
 export {
   ContainerItem,
   type MenuControlProps as ContextMenuControlProps,
@@ -20,10 +21,6 @@ export {
   useMenuContext as useContextMenuContext,
   useMenuControl as useContextMenuControl,
 } from '#/components/Menu'
-
-export function Provider({children}: {children: React.ReactNode}) {
-  return children
-}
 
 // native only
 export function AuxiliaryView({}: AuxiliaryViewProps) {
