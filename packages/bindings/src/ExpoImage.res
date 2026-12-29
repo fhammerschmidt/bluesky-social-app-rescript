@@ -426,3 +426,20 @@ module OptionalThumbnail = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module CapturePreview = {
+  type errorEvent = {error: string}
+
+  type props = {
+    onDisplay: unit => unit,
+    onError: errorEvent => unit,
+    source: string,
+    style: NativeStyle.t,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
+    cachePolicy: [#none],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}

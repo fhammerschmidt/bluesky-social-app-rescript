@@ -160,3 +160,42 @@ type nativeGestureBlock = {shouldCancelWhenOutside: bool, block: option<panGestu
 
 @module("react-native-gesture-handler")
 external useBlockedNativeGesture: nativeGestureBlock => nativeGesture = "useNativeGesture"
+
+// Context menu uses an ordered exclusive tap/tap/pan group, then optionally
+// races that group with the native swipe-to-reply pan.
+type contextTapConfig = {
+  numberOfTaps: float,
+  cancelsTouchesInView?: bool,
+  hitSlop?: NativeEvents.hitSlop,
+  runOnJS: bool,
+  onDeactivate: option<unit => unit>,
+}
+
+@module("react-native-gesture-handler")
+external useContextTap: contextTapConfig => tapGesture = "useTapGesture"
+
+type contextPanEvent = {absoluteX: float, absoluteY: float}
+
+type contextPanConfig = {
+  activateAfterLongPress: float,
+  cancelsTouchesInView: bool,
+  averageTouches: bool,
+  onActivate: contextPanEvent => unit,
+  onUpdate: contextPanEvent => unit,
+  onDeactivate: unit => unit,
+}
+
+@module("react-native-gesture-handler")
+external useContextPan: contextPanConfig => panGesture = "usePanGesture"
+
+@module("react-native-gesture-handler")
+external useExclusiveTapsPan: (tapGesture, tapGesture, panGesture) => composedGesture =
+  "useExclusiveGestures"
+
+// Both opaque native gesture objects implement RNGH's composable gesture ABI.
+type composableGesture
+external asComposablePan: panGesture => composableGesture = "%identity"
+external asComposableGroup: composedGesture => composableGesture = "%identity"
+
+@variadic @module("react-native-gesture-handler")
+external useCompetingGroup: array<composableGesture> => composedGesture = "useCompetingGestures"

@@ -580,7 +580,7 @@ module NullableRefChildren = {
 }
 
 module NullableRefStyle = {
-  type props = {ref: React.ref<Nullable.t<node>>, style: NativeStyle.t}
+  type props = {ref: React.ref<Nullable.t<node>>, style: NativeStyle.t, children?: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
 

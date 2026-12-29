@@ -192,6 +192,10 @@ jest.mock('#/components/dms/SwipeToReply', () => ({
     return <MockView>{props.children(mockPan)}</MockView>
   },
 }))
+jest.mock('#/components/ContextMenu/ContextMenuTrigger', () => {
+  const {Trigger} = jest.requireMock('#/components/ContextMenu')
+  return {make: Trigger, Trigger}
+})
 jest.mock('#/components/ContextMenu', () => ({
   Root: MockView,
   AuxiliaryView: (

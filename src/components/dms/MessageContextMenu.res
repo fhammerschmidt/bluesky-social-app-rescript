@@ -40,17 +40,6 @@ module Auxiliary = {
   @module("#/components/ContextMenu") external make: React.component<props> = "AuxiliaryView"
 }
 
-module Trigger = {
-  type props = {
-    label: string,
-    contentLabel: string,
-    swipeGesture: option<Actions.panGesture>,
-    children: DmEmojiUi.triggerChild => React.element,
-  }
-
-  @module("#/components/ContextMenu") external make: React.component<props> = "Trigger"
-}
-
 module Outer = {
   type props = {
     align: [#left | #right],
@@ -163,7 +152,7 @@ let \"MessageContextMenu" = (props: props) => {
           {React.jsx(EmojiReactionPicker.\"EmojiReactionPicker", {message, onEmojiSelect})}
         </Auxiliary>
       : React.null}
-    <Trigger
+    <ContextMenuTrigger
       label={l(Lingui.msg({message: "Message options"}))}
       contentLabel={l(
         Lingui.msgTag`Message from @${Lingui.Text(
@@ -172,10 +161,10 @@ let \"MessageContextMenu" = (props: props) => {
           ->Option.getOr("unknown"),
         )}: ${Lingui.Text(message.text)}`,
       )}
-      swipeGesture={props.swipeGesture}
+      swipeGesture=?props.swipeGesture
     >
       {props.children}
-    </Trigger>
+    </ContextMenuTrigger>
     <Outer
       align={isFromSelf ? #right : #left}
       label={l(

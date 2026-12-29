@@ -6,11 +6,9 @@ import {
   useEffect,
   useId,
   useMemo,
-  useRef,
   useState,
 } from 'react'
 import {
-  Keyboard,
   type LayoutChangeEvent,
   type LayoutRectangle,
   Pressable,
@@ -19,20 +17,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import {
-  GestureDetector,
-  type PanGestureActiveEvent,
-  useCompetingGestures,
-  useExclusiveGestures,
-  usePanGesture,
-  useTapGesture,
-} from 'react-native-gesture-handler'
-import {KeyboardEvents} from 'react-native-keyboard-controller'
 import Animated, {
   clamp,
   interpolate,
-  type SharedValue,
-  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated'
@@ -40,18 +27,10 @@ import {
   useSafeAreaFrame,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context'
-import {captureRef} from 'react-native-view-shot'
-import {scheduleOnRN} from 'react-native-worklets'
-import {Image, type ImageErrorEventData} from 'expo-image'
-import {msg} from '@lingui/core/macro'
-import {useLingui} from '@lingui/react'
-import {useIsFocused} from '@react-navigation/native'
 import flattenReactChildren from 'react-keyed-flatten-children'
 
-import {HITSLOP_10} from '#/lib/constants'
 import {useHaptics} from '#/lib/haptics/Haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
-import {logger} from '#/logger'
 import {atoms as a, flatten, platform, tokens, useTheme} from '#/alf'
 import {
   Context,
@@ -63,8 +42,6 @@ import {
 import {
   type AuxiliaryViewProps,
   type ItemProps,
-  type Measurement,
-  type TriggerProps,
 } from '#/components/ContextMenu/types'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
 import {Text} from '#/components/Typography'
@@ -81,303 +58,11 @@ export {
 } from './ContextMenuItems'
 export {Provider} from './ContextMenuProvider'
 export {Root} from './ContextMenuRoot'
+export {Trigger} from './ContextMenuTrigger'
 export {
   type DialogControlProps as ContextMenuControlProps,
   useDialogControl as useContextMenuControl,
 } from '#/components/Dialog'
-
-const HOVER_ACTIVATION_DISTANCE = 10
-
-export function Trigger({
-  children,
-  label,
-  contentLabel,
-  style,
-  onTap,
-  swipeGesture,
-}: TriggerProps) {
-  const context = useContextMenuContext()
-  const haptics = useHaptics()
-  const ref = useRef<React.ComponentRef<typeof View>>(null)
-  const isFocused = useIsFocused()
-  const [image, setImage] = useState<string | null>(null)
-  const [pendingMeasurement, setPendingMeasurement] = useState<{
-    measurement: Measurement
-    mode: 'full' | 'auxiliary-only'
-  } | null>(null)
-
-  const open = useNonReactiveCallback(
-    async (mode: 'full' | 'auxiliary-only') => {
-      haptics.longPress()
-      const [measurement, capture] = await Promise.all([
-        measureView(ref.current),
-        captureRef(ref, {result: 'data-uri'}).catch(err => {
-          logger.error(err instanceof Error ? err : String(err), {
-            message: 'Failed to capture image of context menu trigger',
-          })
-          // will cause the image to fail to load, but it will get handled gracefully
-          return '<failed capture>'
-        }),
-      ])
-      Keyboard.dismiss()
-      setImage(capture)
-      if (measurement) {
-        setPendingMeasurement({measurement, mode})
-      }
-    },
-  )
-
-  // after keyboard hides, the position might change - set a return location
-  useEffect(() => {
-    if (context.isOpen && context.measurement) {
-      const hide = KeyboardEvents.addListener('keyboardDidHide', () => {
-        measureView(ref.current)
-          .then(newMeasurement => {
-            if (!newMeasurement || !context.measurement) return
-            if (
-              newMeasurement.x !== context.measurement.x ||
-              newMeasurement.y !== context.measurement.y
-            ) {
-              context.returnLocationSV.set({
-                x: newMeasurement.x,
-                y: newMeasurement.y,
-              })
-            }
-          })
-          .catch(() => {})
-      })
-
-      return () => {
-        hide.remove()
-      }
-    }
-  }, [context])
-
-  const tapGesture = useTapGesture({
-    numberOfTaps: 1,
-    cancelsTouchesInView: false,
-    runOnJS: true,
-    onDeactivate: onTap ? () => void onTap() : undefined,
-  })
-
-  const doubleTapGesture = useTapGesture({
-    numberOfTaps: 2,
-    hitSlop: HITSLOP_10,
-    runOnJS: true,
-    onDeactivate: () => void open('auxiliary-only'),
-  })
-
-  const {
-    hoverablesSV,
-    setHoveredMenuItem,
-    onTouchUpMenuItem,
-    translationSV,
-    animationSV,
-  } = context
-  const hoveredItemSV = useSharedValue<string | null>(null)
-  // cleared once the finger has moved far enough to start hovering items
-  const activationPointSV = useSharedValue<{x: number; y: number} | null>(null)
-
-  useAnimatedReaction(
-    () => hoveredItemSV.get(),
-    (hovered, prev) => {
-      if (hovered !== prev) {
-        scheduleOnRN(setHoveredMenuItem, hovered)
-      }
-    },
-  )
-
-  const pressAndHoldGesture = usePanGesture({
-    activateAfterLongPress: 500,
-    cancelsTouchesInView: false,
-    averageTouches: true,
-    onActivate: evt => {
-      'worklet'
-      hoveredItemSV.set(null)
-      activationPointSV.set({x: evt.absoluteX, y: evt.absoluteY})
-      scheduleOnRN(open, 'full')
-    },
-    onUpdate: evt => {
-      'worklet'
-      /*
-       * The menu can open underneath the finger, so ignore small movements -
-       * otherwise lifting the finger selects whatever is under it.
-       */
-      const activationPoint = activationPointSV.get()
-      if (activationPoint) {
-        const distance = Math.hypot(
-          evt.absoluteX - activationPoint.x,
-          evt.absoluteY - activationPoint.y,
-        )
-        if (distance < HOVER_ACTIVATION_DISTANCE) return
-        activationPointSV.set(null)
-      }
-      const item = getHoveredHoverable(evt, hoverablesSV, translationSV)
-      hoveredItemSV.set(item)
-    },
-    onDeactivate: () => {
-      'worklet'
-      // don't recalculate hovered item - if they haven't moved their finger from
-      // the initial press, it's jarring to then select the item underneath
-      // as the menu may have slid into place beneath their finger
-      const item = hoveredItemSV.get()
-      if (item) {
-        scheduleOnRN(onTouchUpMenuItem, item)
-      }
-    },
-  })
-
-  // Order matters here: doubleTapGesture must come before tapGesture.
-  const tapAndHoldGestures = useExclusiveGestures(
-    doubleTapGesture,
-    tapGesture,
-    pressAndHoldGesture,
-  )
-
-  // An optional swipe gesture (e.g. swipe-to-reply) races against the tap/hold
-  // group: whichever activates first wins and cancels the rest, so they're
-  // mutually exclusive. Competing (not Exclusive) avoids a held-but-not-yet-moved
-  // swipe Pan blocking the long-press from firing.
-  const composedGestures = useCompetingGestures(
-    ...(swipeGesture
-      ? [swipeGesture, tapAndHoldGestures]
-      : [tapAndHoldGestures]),
-  )
-
-  const measurement = context.measurement || pendingMeasurement?.measurement
-
-  return (
-    <>
-      <GestureDetector gesture={composedGestures}>
-        <View ref={ref} style={[{opacity: context.isOpen ? 0 : 1}, style]}>
-          {children({
-            IS_NATIVE: true,
-            control: {
-              isOpen: context.isOpen,
-              open: mode => void open(mode),
-            },
-            state: {
-              pressed: false,
-              hovered: false,
-              focused: false,
-            },
-            props: {
-              ref: null,
-              onPress: null,
-              onFocus: null,
-              onBlur: null,
-              onPressIn: null,
-              onPressOut: null,
-              accessibilityHint: null,
-              accessibilityLabel: label,
-              accessibilityRole: null,
-            },
-          })}
-        </View>
-      </GestureDetector>
-      {isFocused && image && measurement && (
-        <Portal>
-          <TriggerClone
-            label={contentLabel}
-            translation={translationSV}
-            animation={animationSV}
-            image={image}
-            measurement={measurement}
-            returnLocation={context.returnLocationSV}
-            onDisplay={() => {
-              if (pendingMeasurement) {
-                context.open(
-                  pendingMeasurement.measurement,
-                  pendingMeasurement.mode,
-                )
-                setPendingMeasurement(null)
-              }
-            }}
-          />
-        </Portal>
-      )}
-    </>
-  )
-}
-
-/**
- * an image of the underlying trigger with a grow animation
- */
-function TriggerClone({
-  translation,
-  animation,
-  image,
-  measurement,
-  returnLocation,
-  onDisplay,
-  label,
-}: {
-  translation: SharedValue<number>
-  animation: SharedValue<number>
-  image: string
-  measurement: Measurement
-  returnLocation: SharedValue<{x: number; y: number} | null>
-  onDisplay: () => void
-  label: string
-}) {
-  const {_} = useLingui()
-
-  const animatedStyles = useAnimatedStyle(() => {
-    const anim = animation.get()
-    const ret = returnLocation.get()
-    const returnOffsetX = ret
-      ? interpolate(anim, [0, 1], [ret.x - measurement.x, 0])
-      : 0
-    const returnOffsetY = ret
-      ? interpolate(anim, [0, 1], [ret.y - measurement.y, 0])
-      : 0
-
-    return {
-      transform: [
-        {translateX: returnOffsetX},
-        {translateY: translation.get() * anim + returnOffsetY},
-      ],
-    }
-  })
-
-  const handleError = useCallback(
-    (evt: ImageErrorEventData) => {
-      logger.error('Context menu image load error', {message: evt.error})
-      onDisplay()
-    },
-    [onDisplay],
-  )
-
-  return (
-    <Animated.View
-      style={[
-        a.absolute,
-        {
-          top: measurement.y,
-          left: measurement.x,
-          width: measurement.width,
-          height: measurement.height,
-        },
-        a.z_10,
-        a.pointer_events_none,
-        animatedStyles,
-      ]}>
-      <Image
-        onDisplay={onDisplay}
-        onError={handleError}
-        source={image}
-        style={{
-          width: measurement.width,
-          height: measurement.height,
-        }}
-        accessibilityLabel={label}
-        accessibilityHint={_(msg`The subject of the context menu`)}
-        accessibilityIgnoresInvertColors={false}
-        cachePolicy="none"
-      />
-    </Animated.View>
-  )
-}
 
 export function AuxiliaryView({
   children,
@@ -746,45 +431,4 @@ export function Item({
       </ItemContext.Provider>
     </Pressable>
   )
-}
-
-function measureView(view: React.ComponentRef<typeof View> | null) {
-  if (!view) return Promise.resolve(null)
-  return new Promise<Measurement>(resolve => {
-    view.measureInWindow((x, y, width, height) =>
-      resolve({x, y, width, height}),
-    )
-  })
-}
-
-function getHoveredHoverable(
-  evt: PanGestureActiveEvent,
-  hoverables: SharedValue<Record<string, {id: string; rect: Measurement}>>,
-  translation: SharedValue<number>,
-) {
-  'worklet'
-
-  const x = evt.absoluteX
-  const y = evt.absoluteY
-  const yOffset = translation.get()
-
-  const rects = Object.values(hoverables.get())
-
-  for (const {id, rect} of rects) {
-    const isWithinLeftBound = x >= rect.x
-    const isWithinRightBound = x <= rect.x + rect.width
-    const isWithinTopBound = y >= rect.y + yOffset
-    const isWithinBottomBound = y <= rect.y + rect.height + yOffset
-
-    if (
-      isWithinLeftBound &&
-      isWithinRightBound &&
-      isWithinTopBound &&
-      isWithinBottomBound
-    ) {
-      return id
-    }
-  }
-
-  return null
 }

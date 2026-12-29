@@ -2,9 +2,8 @@ import {type StyleProp, type ViewStyle} from 'react-native'
 
 import {atoms as a, useTheme} from '#/alf'
 import * as Menu from '#/components/Menu'
-import {type TriggerProps as MenuTriggerProps} from '#/components/Menu/types'
 import {Text} from '#/components/Typography'
-import {type AuxiliaryViewProps, type TriggerProps} from './types'
+import {type AuxiliaryViewProps} from './types'
 
 export {Provider} from './ContextMenuProvider'
 export {
@@ -27,22 +26,7 @@ export function AuxiliaryView({}: AuxiliaryViewProps) {
   return null
 }
 
-/*
- * On web the context menu is just a Menu; contentLabel, onTap, style, and
- * swipeGesture only apply to the native press-and-hold presentation.
- */
-export function Trigger({children, label, hint, role}: TriggerProps) {
-  return (
-    <Menu.Trigger label={label} hint={hint} role={role}>
-      {/*
-       * Menu supplies the same web-arm child props shape as ContextMenu's
-       * TriggerChildProps; only the native arms of the two unions differ,
-       * and those never occur here.
-       */}
-      {children as unknown as MenuTriggerProps['children']}
-    </Menu.Trigger>
-  )
-}
+export {Trigger} from './ContextMenuTrigger'
 
 export function Outer({
   children,

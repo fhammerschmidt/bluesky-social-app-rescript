@@ -67,3 +67,11 @@ type scrollHostProps
 
 @module("react-native-keyboard-controller")
 external rawChatScrollView: React.component<dict<unknown>> = "KeyboardChatScrollView"
+
+type hideSubscription
+
+@module("react-native-keyboard-controller") @scope("KeyboardEvents")
+external addDidHideListener: (@as("keyboardDidHide") _, unit => unit) => hideSubscription =
+  "addListener"
+
+@send external removeHideListener: hideSubscription => unit = "remove"
