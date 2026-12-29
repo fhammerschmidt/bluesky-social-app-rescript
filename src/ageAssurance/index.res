@@ -7,48 +7,8 @@ let refetchAgeAssuranceServerState = Data.refetchServerState
 let usePatchAgeAssuranceOtherRequiredData = Data.usePatchOtherRequiredData
 let usePatchAgeAssuranceServerState = Data.usePatchServerState
 
-type context = {
-  @as("Access") accessValues: Types.accessValues,
-  @as("Status") statusValues: Types.statusValues,
-  state: Types.state,
-  flags: Types.flags,
-}
-
-let ageAssuranceStateContext = React.createContext({
-  accessValues: Types.\"AgeAssuranceAccess",
-  statusValues: Types.\"AgeAssuranceStatus",
-  state: {
-    lastInitiatedAt: ?None,
-    status: Types.\"AgeAssuranceStatus".unknown,
-    access: Types.\"AgeAssuranceAccess".full,
-  },
-  flags: {
-    isAgeRestricted: false,
-    adultContentDisabled: false,
-    chatDisabled: false,
-    groupChatDisabled: false,
-    hasDeclaredAge: false,
-    isDeclaredUnderAdultAge: false,
-    isOverRegionMinAccessAge: false,
-    isOverAppMinAccessAge: false,
-    allowsDeviceVerification: false,
-    hasSharedDeviceSignals: false,
-  },
-})
-
-// The public hook is the preferred entry point over the lower-level server data.
-let useAgeAssurance = () => React.useContext(ageAssuranceStateContext)
-
-module StateProvider = {
-  let make = React.Context.provider(ageAssuranceStateContext)
-}
-
-type pushTokenInput = {isAgeRestricted: bool}
-
-@module("#/lib/notifications/notifications")
-external useGetAndRegisterPushToken: unit => pushTokenInput => promise<
-  option<ExpoNotifications.devicePushToken>,
-> = "useGetAndRegisterPushToken"
+type context = AgeAssuranceContext.context
+let useAgeAssurance = AgeAssuranceContext.useAgeAssurance
 
 module InnerProvider = {
   @react.component
@@ -56,7 +16,7 @@ module InnerProvider = {
     let state = AgeAssuranceState.useAgeAssuranceState()
     let {metadata, deviceSignals} = Data.useAgeAssuranceServerDataContext()
     let regionConfig = AgeAssuranceUtil.useAgeAssuranceRegionConfigWithFallback()
-    let getAndRegisterPushToken = useGetAndRegisterPushToken()
+    let getAndRegisterPushToken = Notifications.useGetAndRegisterPushToken()
     let handleAccessUpdate = React.useCallback4(state => {
       let flags = AgeAssuranceUtil.computeAgeAssuranceFlags({
         state,
@@ -65,12 +25,12 @@ module InnerProvider = {
         ?deviceSignals,
       })
       if flags.isAgeRestricted {
-        getAndRegisterPushToken({isAgeRestricted: true})->ignore
+        getAndRegisterPushToken(Some({isAgeRestricted: true}))->ignore
       }
     }, (getAndRegisterPushToken, regionConfig, metadata, deviceSignals))
     AgeAssuranceState.useOnAgeAssuranceAccessUpdate(handleAccessUpdate)
     let value = React.useMemo4(() => {
-      let result = {
+      let result: context = {
         accessValues: Types.\"AgeAssuranceAccess",
         statusValues: Types.\"AgeAssuranceStatus",
         state,
@@ -84,7 +44,7 @@ module InnerProvider = {
       AgeAssuranceLogger.debug(logger, "useAgeAssurance", result)->ignore
       result
     }, (state, metadata, regionConfig, deviceSignals))
-    <StateProvider value>{children}</StateProvider>
+    <AgeAssuranceContext.StateProvider value>{children}</AgeAssuranceContext.StateProvider>
   }
 }
 

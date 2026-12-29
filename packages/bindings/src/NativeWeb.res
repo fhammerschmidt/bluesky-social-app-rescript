@@ -39,3 +39,5 @@ type dateOnlyInputProps<'target> = {
 @module("react-native-web")
 external createDateOnlyInput: (@as("input") _, dateOnlyInputProps<'target>) => React.element =
   "unstable_createElement"
+
+@send external preventFocusDefault: focusEvent => unit = "preventDefault"

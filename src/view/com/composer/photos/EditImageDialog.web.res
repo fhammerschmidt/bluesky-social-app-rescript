@@ -8,7 +8,7 @@ module Lingui = Bindings.Lingui
 @module("react-image-crop/dist/ReactCrop.css") external stylesheet: unknown = "default"
 let _ = stylesheet
 
-type image = ImageAltTextDialog.image
+type image = MediaImageTypes.composerImage
 
 type props = {
   control: BadgeUi.dialogControl,
@@ -18,17 +18,10 @@ type props = {
   circularCrop?: bool,
 }
 
-type source = {id: string, path: string, width: float, height: float}
-type cropArea = {originX: float, originY: float, width: float, height: float}
-type transform = {crop: option<cropArea>}
+type source = MediaImageTypes.imageSource
+type transform = MediaImageTypes.transformation
 type percentCrop = {@as("unit") unit_: [#"%"], x: float, y: float, width: float, height: float}
 type save = {save: unit => promise<unit>}
-@get external source: image => source = "source"
-@get external manips: image => Nullable.t<transform> = "manips"
-
-@module("#/state/gallery")
-external manipulateImage: (image, transform) => promise<image> = "manipulateImage"
-
 @module("react") external useBoolState: bool => (bool, bool => unit) = "useState"
 
 @module("react")
@@ -116,8 +109,8 @@ module Crop = {
   @module("react-image-crop") external make: React.component<props> = "default"
 }
 
-let initialCrop = (source: source, manips: Nullable.t<transform>) =>
-  switch manips->Nullable.toOption->Option.flatMap(m => m.crop) {
+let initialCrop = (source: source, manips: option<transform>) =>
+  switch manips->Option.flatMap(m => m.crop) {
   | Some(area) if V.isTruthy(area) =>
     Some({
       unit_: #"%",
@@ -131,14 +124,14 @@ let initialCrop = (source: source, manips: Nullable.t<transform>) =>
 
 module EditInner = {
   @react.component
-  let make = (~image, ~onChange, ~saveRef, ~circularCrop=false, ~aspectRatio=?) => {
+  let make = (~image: image, ~onChange, ~saveRef, ~circularCrop=false, ~aspectRatio=?) => {
     let t = Ui.useTheme()
     let (dragging, setDragging) = useBoolState(false)
     let control = useDialogContext()
-    let source = image->source
-    let (crop, setCrop) = useCropState(initialCrop(source, image->manips))
+    let source = image.source
+    let (crop, setCrop) = useCropState(initialCrop(source, image.manips))
     let onPressSubmit = React.useCallback5(async () => {
-      let cropArea = switch crop {
+      let cropArea: option<ExpoImageManipulator.cropArea> = switch crop {
       | Some(crop) if (V.isTruthy(crop.width) ? crop.width : crop.height) != 0. =>
         Some({
           originX: crop.x *. source.width /. 100.,
@@ -148,7 +141,7 @@ module EditInner = {
         })
       | _ => None
       }
-      let result = await manipulateImage(image, {crop: cropArea})
+      let result = await ComposerImageState.manipulateImage(image, {crop: ?cropArea})
       control->BadgeUi.closeThen(() => onChange(result))
     }, (crop, image, source, control, onChange))
     useSaveHandle(saveRef, () => {save: onPressSubmit}, [onPressSubmit])
@@ -236,7 +229,7 @@ module Inner = {
     >
       {switch image {
       | Some(image) if V.isTruthy(image) =>
-        <EditInner key={(image->source).id} image onChange saveRef ?circularCrop ?aspectRatio />
+        <EditInner key={image.source.id} image onChange saveRef ?circularCrop ?aspectRatio />
       | _ => React.null
       }}
     </DialogInner>

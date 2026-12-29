@@ -107,6 +107,20 @@ module Prompt = {
     @module("#/components/Prompt") external make: React.component<props> = "Cancel"
   }
 
+  module BasicAsync = {
+    type props = {
+      control: BadgeUi.dialogControl,
+      title: string,
+      description?: string,
+      onConfirm: unit => promise<unit>,
+      confirmButtonCta?: string,
+      confirmButtonColor?: [#negative],
+      showCancel?: bool,
+    }
+
+    @module("#/components/Prompt") external make: React.component<props> = "Basic"
+  }
+
   module Basic = {
     type props = {
       control: BadgeUi.dialogControl,
@@ -163,27 +177,6 @@ module FlatList = {
   }
 
   @module("#/components/Dialog") external make: React.component<props> = "InnerFlatList"
-}
-
-module EmptyState = {
-  type button = {
-    testID: string,
-    label: string,
-    text: string,
-    onPress: unit => unit,
-    color: [#primary],
-    size: [#small],
-  }
-
-  type props = {
-    testID?: string,
-    icon: TEMPLATE.icon,
-    message: string,
-    button?: button,
-    style: Style.t,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
 }
 
 module Loader = {
@@ -306,10 +299,6 @@ module Media = {
     @module("#/components/MediaPreview") external make: React.component<props> = "VideoItem"
   }
 }
-
-@module("#/lib/deviceName") external fallbackIos: string = "FALLBACK_IOS"
-@module("#/lib/deviceName") external fallbackAndroid: string = "FALLBACK_ANDROID"
-@module("#/lib/deviceName") external fallbackWeb: string = "FALLBACK_WEB"
 
 @val @scope("String")
 external optionalStringMacroTemplate: taggedTemplate<option<string>, string> = "raw"

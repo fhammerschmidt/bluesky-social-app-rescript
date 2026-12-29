@@ -18,11 +18,6 @@ let useMenuControl = (): DialogTypes.control => {
   }, (id, isOpen, setIsOpen))
 }
 
-module Portal = {
-  type props = {children: React.element}
-  @module("#/components/Portal") external make: React.component<props> = "Portal"
-}
-
 module RootView = {
   @react.componentWithProps
   let make = ({?children, ?control}: rootProps) => {
@@ -140,7 +135,7 @@ module TriggerView = {
 
 module OuterView = {
   @react.componentWithProps
-  let make = (props: outerProps) => {
+  let make = ({?children, ?style, ?onCloseAutoFocus}: outerProps) => {
     let theme = Ui.useTheme()
     let {reduceMotionEnabled} = Ui.useA11y()
     let contentRef = React.useRef(Nullable.null)
@@ -171,7 +166,7 @@ module OuterView = {
         collisionPadding={{left: 5., right: 5., bottom: 5.}}
         loop=true
         ariaLabel="Test"
-        onCloseAutoFocus=?{props.onCloseAutoFocus}
+        onCloseAutoFocus=?{onCloseAutoFocus}
         onPointerDownOutside
         className="dropdown-menu-transform-origin dropdown-menu-constrain-size"
       >
@@ -187,10 +182,10 @@ module OuterView = {
             Style.Object(theme.atoms.border_contrast_low),
             Ui.overflowAuto,
             !reduceMotionEnabled ? Ui.zoomFadeIn : Style.False,
-            styleOrUndefined(props.style),
+            styleOrUndefined(style),
           ])}
         >
-          {MenuTypes.children(props.children)}
+          {MenuTypes.children(children)}
         </NativeView>
       </RadixDropdownMenu.Content>
     </RadixDropdownMenu.Portal>
@@ -282,7 +277,7 @@ module ItemView = {
 
 module ItemTextView = {
   @react.componentWithProps
-  let make = (props: itemTextProps) => {
+  let make = ({?children, ?style}: itemTextProps) => {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
     <Typography
@@ -292,13 +287,13 @@ module ItemTextView = {
             Ui.flex1,
             Ui.fontSemiBold,
             Style.Object(theme.atoms.text_contrast_high),
-            styleOrUndefined(props.style),
+            styleOrUndefined(style),
           ],
           textColor(theme, context),
         ),
       )}
     >
-      {MenuTypes.children(props.children)}
+      {MenuTypes.children(children)}
     </Typography>
   }
 }
@@ -339,7 +334,7 @@ module ContainerItemView = {
 
 module LabelTextView = {
   @react.componentWithProps
-  let make = (props: labelProps) => {
+  let make = ({children, ?style}: labelProps) => {
     let theme = Ui.useTheme()
     <Typography
       style={Style.Array([
@@ -348,10 +343,10 @@ module LabelTextView = {
         Style.Object(Ui.textContrastLow(theme.atoms)),
         Ui.leadingSnug,
         Style.Object(dict{"paddingHorizontal": JsValue.toUnknown(10.)}),
-        styleOrUndefined(props.style),
+        styleOrUndefined(style),
       ])}
     >
-      {props.children}
+      {children}
     </Typography>
   }
 }

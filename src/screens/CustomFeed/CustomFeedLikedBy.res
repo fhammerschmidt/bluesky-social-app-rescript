@@ -19,7 +19,7 @@ let \"CustomFeedLikedByScreen" = React.component(({route}: props) => {
       </LayoutHeaderUi.Content>
       <LayoutHeaderUi.Slot />
     </LayoutHeaderUi.Outer>
-    <CustomFeedUi.PostLikedBy uri />
+    <PostLikedByList uri />
   </LayoutHeaderUi.Screen>
 })
 

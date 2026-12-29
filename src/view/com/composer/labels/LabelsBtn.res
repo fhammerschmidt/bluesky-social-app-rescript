@@ -3,12 +3,14 @@ module Ui = RescriptUi
 module View = NativeView
 module V = JsValue
 module Style = NativeStyle
-type label = Moderation.selfLabel
-type props = {labels: array<label>, lockedLabels?: array<label>, onChange: array<label> => unit}
+type props = {labels: array<string>, lockedLabels?: array<string>, onChange: array<string> => unit}
+
+let inCategory = (category: array<Moderation.selfLabel>, label) =>
+  category->Array.some(known => (known :> string) === label)
 
 let updateLabels = (labels, category, newLabels) => {
   let newLabel = newLabels[newLabels->Array.length - 1]
-  let filtered = labels->Array.filter(label => !(category->Array.includes(label)))
+  let filtered = labels->Array.filter(label => !inCategory(category, label))
   let filtered = filtered->Array.filter(V.isTruthy)
   let next = switch newLabel {
   | Some(label) if V.isTruthy(label) => [...filtered, label]
@@ -20,9 +22,9 @@ let updateLabels = (labels, category, newLabels) => {
 module ToggleGroup = {
   type props = {
     label: string,
-    values: array<label>,
+    values: array<string>,
     disabled: bool,
-    onChange: array<label> => unit,
+    onChange: array<string> => unit,
     children: React.element,
   }
 
@@ -31,7 +33,7 @@ module ToggleGroup = {
 
 module ToggleItem = {
   type selected = {selected: bool}
-  type props = {name: label, label: string, hitSlop: float, children: selected => React.element}
+  type props = {name: string, label: string, hitSlop: float, children: selected => React.element}
   @module("#/components/forms/Toggle") external make: React.component<props> = "Item"
 }
 
@@ -63,9 +65,9 @@ module Inner = {
     let control = U.useDialogContext()
     let t = Ui.useTheme()
     let adultLocked =
-      lockedLabels->Array.some(label => Moderation.\"ADULT_CONTENT_LABELS"->Array.includes(label))
+      lockedLabels->Array.some(label => inCategory(Moderation.\"ADULT_CONTENT_LABELS", label))
     let otherLocked =
-      lockedLabels->Array.some(label => Moderation.\"OTHER_SELF_LABELS"->Array.includes(label))
+      lockedLabels->Array.some(label => inCategory(Moderation.\"OTHER_SELF_LABELS", label))
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msg({message: "Add a content warning"}))}
       style={Style.Array([Ui.web(Style.Object(dict{"maxWidth": V.toUnknown(400.)})), U.wFull])}
@@ -104,34 +106,34 @@ module Inner = {
           >
             <Panel.Group>
               {item(
-                #sexual,
+                "sexual",
                 l(Lingui.msg({message: "Suggestive"})),
                 Lingui.trans(Lingui.msg({message: "Suggestive"})),
                 Some(#trailing),
               )}
               {item(
-                #nudity,
+                "nudity",
                 l(Lingui.msg({message: "Nudity"})),
                 Lingui.trans(Lingui.msg({message: "Nudity"})),
                 Some(#both),
               )}
               {item(
-                #porn,
+                "porn",
                 l(Lingui.msg({message: "Porn"})),
                 Lingui.trans(Lingui.msg({message: "Adult"})),
                 Some(#leading),
               )}
             </Panel.Group>
           </ToggleGroup>
-          {labels->Array.includes(#sexual)
+          {labels->Array.includes("sexual")
             ? <LabelDescriptionText>
                 {Lingui.trans(Lingui.msg({message: "Pictures meant for adults."}))}
               </LabelDescriptionText>
-            : labels->Array.includes(#nudity)
+            : labels->Array.includes("nudity")
             ? <LabelDescriptionText>
               {Lingui.trans(Lingui.msg({message: "Artistic or non-erotic nudity."}))}
             </LabelDescriptionText>
-            : labels->Array.includes(#porn)
+            : labels->Array.includes("porn")
             ? <LabelDescriptionText>
               {Lingui.trans(Lingui.msg({message: "Sexual activity or erotic nudity."}))}
             </LabelDescriptionText>
@@ -148,13 +150,13 @@ module Inner = {
             onChange={values => updateOtherLabels(values)}
           >
             {item(
-              #"graphic-media",
+              "graphic-media",
               l(Lingui.msg({message: "Graphic Media"})),
               Lingui.trans(Lingui.msg({message: "Graphic Media"})),
               None,
             )}
           </ToggleGroup>
-          {labels->Array.includes(#"graphic-media")
+          {labels->Array.includes("graphic-media")
             ? <LabelDescriptionText>
                 {Lingui.trans(
                   Lingui.msg({

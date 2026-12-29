@@ -128,7 +128,7 @@ let mentionList = React.forwardRef(\"MentionListImpl")
 type autocompleteApi = U.autocompleteApi
 
 let createSuggestion = ({autocomplete, autocompleteRef}: U.createOptions): U.suggestionOptions => {
-  items: async ({query}: U.query) => {
+  items: async ({query}: ActorAutocomplete.input) => {
     let suggestions = await autocomplete({query: query})
     suggestions->Array.slice(~start=0, ~end=8)
   },

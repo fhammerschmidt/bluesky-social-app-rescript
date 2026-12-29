@@ -5,7 +5,7 @@ import {
   recordFeatureFlagEvaluation,
 } from '#/logger/sentry/featureFlags'
 
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     featureFlagsIntegration: jest.fn(() => ({
       addFeatureFlag: jest.fn(),

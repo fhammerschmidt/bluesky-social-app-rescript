@@ -122,7 +122,7 @@ jest.mock('#/state/a11y', () => ({
 jest.mock('#/state/queries/actorSearchQueries', () => ({
   useActorSearch: (query: object) => mockSearch(query),
 }))
-jest.mock('#/state/queries/actor-autocomplete', () => ({
+jest.mock('#/state/queries/ActorAutocomplete', () => ({
   useActorAutocompleteQuery: (...args: Parameters<typeof mockAutocomplete>) =>
     mockAutocomplete(...args),
 }))

@@ -1,6 +1,6 @@
 # Web analytics session activity
 
-The observer, throttle, and activity recorder live together in `index.web.ts`.
+The observer, throttle, and activity recorder live together in `../SessionActivityWeb.res`.
 
 `App.web.tsx` mounts `useSessionActivity()` once, above account remounts and
 nested analytics contexts. Native does not mount the hook; its default

@@ -61,18 +61,6 @@ module AppealInput = {
   @module("#/components/Dialog") external make: React.component<props> = "Input"
 }
 
-module LanguageSelect = {
-  type props = {
-    label: string,
-    value?: string,
-    onChange: string => unit,
-    items: array<AgeAssuranceDialogConstants.language>,
-    disabledBlueskySupportedLanguageSanitization: bool,
-  }
-
-  @module("#/components/LanguageSelect") external make: React.component<props> = "LanguageSelect"
-}
-
 module SimpleLinkSlot = {
   type props = {label: string, to: string, style?: Style.t}
   @module("#/components/Link") external make: React.component<props> = "SimpleInlineLinkText"

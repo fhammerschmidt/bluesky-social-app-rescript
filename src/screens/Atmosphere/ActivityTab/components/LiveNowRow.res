@@ -242,7 +242,7 @@ module ItemInner = {
         </TitleLink>
         {switch (author, handle) {
         | (Some(author), Some(handle)) if handle !== "" =>
-          <PostUi.ProfileHoverCard did={ProfileModeration.did(author)}>
+          <ProfileHoverCardUi did={ProfileModeration.did(author)}>
             <LiveLink
               testID="activityFeedLiveNowAuthor"
               to={PostUi.makeProfileLink(author, [])}
@@ -288,7 +288,7 @@ module ItemInner = {
                 {React.string(handle)}
               </RescriptUi.Text>
             </LiveLink>
-          </PostUi.ProfileHoverCard>
+          </ProfileHoverCardUi>
         | _ => ReactElements.undefined
         }}
       </NativeView>

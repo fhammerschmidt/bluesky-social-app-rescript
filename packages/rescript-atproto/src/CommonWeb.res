@@ -12,3 +12,7 @@ external didDocumentFromJson: JSON.t => didDocument = "%identity"
 
 @module("@atproto/common-web") @return(nullable)
 external getPdsEndpoint: didDocument => option<string> = "getPdsEndpoint"
+
+type tid
+@module("@atproto/common-web") @scope("TID") external nextTid: option<tid> => tid = "next"
+@send external tidString: tid => string = "toString"

@@ -35,9 +35,13 @@ jest.mock('#/alf', () => ({
   }),
 }))
 jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
-jest.mock('#/components/Portal', () => ({
-  Portal: ({children}: {children: React.ReactNode}) => <>{children}</>,
-}))
+jest.mock('#/components/Portal', () => {
+  const Component = ({children}: {children: React.ReactNode}) => {
+    'use no memo'
+    return <>{children}</>
+  }
+  return {Portal: Component, make: Component}
+})
 jest.mock('react-remove-scroll-bar', () => ({RemoveScrollBar: () => null}))
 jest.mock('@radix-ui/react-focus-guards', () => ({useFocusGuards: () => {}}))
 jest.mock('@radix-ui/react-focus-scope', () => ({

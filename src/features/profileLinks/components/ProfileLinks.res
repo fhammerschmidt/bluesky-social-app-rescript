@@ -189,7 +189,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   let ax = PostUi.useAnalytics()
   let {tap: playTapHaptic, longPress: playLongPressHaptic} = ProfileLinkDialogUi.useHaptics()
   let previewControl = BadgeUi.useDialogControl()
-  let reportControl = ProfileLinkDialogUi.useReportDialogControl()
+  let reportControl = ReportDialog.useReportDialogControl()
   let (activeLink, setActiveLink) = ProfileLinkDialogUi.useSelectedLink(Null.null)
   let (expanded, setExpanded) = ReactState.useBoolState(false)
   let {onPress: followActiveLink} = ProfileLinkDialogUi.useLink({
@@ -280,12 +280,7 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   | Null.Value(link) =>
     switch (link.uri, link.cid) {
     | (Some(uri), Some(cid)) if JsValue.isTruthy(uri) && JsValue.isTruthy(cid) =>
-      Some({
-        ProfileLinkDialogUi.ReportDialog.tag: #"app.bsky.actor.defs#profileLinkView",
-        uri,
-        cid,
-        url: link.url,
-      })
+      Some(ReportSubject.profileLinkView(~uri, ~cid, ~url=link.url))
     | _ => None
     }
   | Null => None
@@ -303,13 +298,13 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
         },
         onReport: ?(
           !isOwnProfile && reportSubject->Option.isSome
-            ? Some(() => reportControl->BadgeUi.openDialog)
+            ? Some(() => DialogTypes.openControl(reportControl))
             : None
         ),
       },
     )}
     {switch reportSubject {
-    | Some(subject) => <ProfileLinkDialogUi.ReportDialog control=reportControl subject />
+    | Some(subject) => <ReportDialog control=reportControl subject />
     | None => React.null
     }}
   </>
@@ -327,7 +322,7 @@ let make = React.component(({profile, hidden, ?germButton}: props) => {
     ->Nullable.fromOption
     ->Nullable.toOption
     ->Option.mapOr(false, account => account.did == did)
-  let viewLinks = ProfileLinkDialogUi.useProfileViewLinks(profile)
+  let viewLinks = ProfileLinksState.useProfileViewLinks(profile)
   let links = hidden ? [] : viewLinks
   let supportLinkCount =
     links

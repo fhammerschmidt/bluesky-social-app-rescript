@@ -244,7 +244,7 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockOpts,
 }))
-jest.mock('#/state/queries/actor-autocomplete', () => ({
+jest.mock('#/state/queries/ActorAutocomplete', () => ({
   useActorAutocompleteQuery: (
     text: string,
     maintain: boolean,

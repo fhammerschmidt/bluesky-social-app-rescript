@@ -58,7 +58,7 @@ jest.mock('#/state/queries/moderationInboxQueries', () => ({
     return error === 'NotFound'
   },
 }))
-jest.mock('#/lib/xrpc-error', () => ({
+jest.mock('#/lib/xrpcErrorPolicy', () => ({
   matchXrpcError: (error: unknown) => {
     mockEvents.push(['match', error])
     return error === 'NotFound' ? 'NotFound' : undefined

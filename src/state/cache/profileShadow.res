@@ -15,6 +15,10 @@ type patch = {
 @obj external blockingPatch: (~blockingUri: Nullable.t<string>) => patch = ""
 @obj external mutedPatch: (~muted: Nullable.t<bool>) => patch = ""
 
+@obj
+external verificationPatch: (~verification: Nullable.t<ProfileModeration.verification>) => patch =
+  ""
+
 type feedItem = {post: RescriptAtproto.PostView.t}
 type feedSlice = {items: array<feedItem>}
 type feedPage = {slices: array<feedSlice>}
@@ -336,7 +340,7 @@ external feedsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModerat
 external postThreadV2Profiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/explore-feed-previews")
+@module("#/state/queries/ExploreFeedPreviews")
 external exploreFeedPreviewsProfiles: (
   ReactQuery.client,
   string,

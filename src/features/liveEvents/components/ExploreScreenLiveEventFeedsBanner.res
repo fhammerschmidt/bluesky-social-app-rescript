@@ -20,3 +20,5 @@ let \"ExploreScreenLiveEventFeedsBanner" = React.component((
   )
   ->React.array
 })
+
+let make = \"ExploreScreenLiveEventFeedsBanner"

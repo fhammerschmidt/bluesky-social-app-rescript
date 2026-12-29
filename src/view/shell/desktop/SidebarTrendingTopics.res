@@ -195,7 +195,7 @@ module Inner = {
 
 @react.componentWithProps
 let \"SidebarTrendingTopics" = (_: emptyProps) => {
-  let {enabled} = TrendingPresentation.useTrendingConfig()
+  let {enabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 }

@@ -1,7 +1,7 @@
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/lib/appState") external useAppState: unit => string = "useAppState"
-@module("#/components/icons/common") @scope("sizes") external xlIconSize: float = "xl"
+let xlIconSize = Common.sizes->Dict.getUnsafe("xl")
 
 module InlineMenu = {
   module Root = {
