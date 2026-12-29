@@ -219,7 +219,7 @@ jest.mock('#/state/queries/preferences', () => ({
 jest.mock('#/state/queries/threadgate', () =>
   jest.requireActual('#/state/queries/threadgate/ThreadgatePolicy'),
 )
-jest.mock('#/state/queries/post-interaction-settings', () => ({
+jest.mock('#/state/queries/PostInteractionSettingsMutation', () => ({
   usePostInteractionSettingsMutation: (
     props: Parameters<typeof mockMutation>[0],
   ) => {

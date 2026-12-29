@@ -115,11 +115,6 @@ external mentionLink: React.component<mentionLinkProps> = "InlineLinkText"
 
 @module("#/components/Link") external webLink: React.component<webLinkProps> = "InlineLinkText"
 
-module RichTextTag = {
-  type props = {display: string, tag: string, textStyle: Style.t, authorHandle: Nullable.t<string>}
-  @module("#/components/RichTextTag") external make: React.component<props> = "RichTextTag"
-}
-
 @module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
 external tagSchema: LexiconBindings.schema<SdkRichText.tag> = "tag"
 
@@ -280,7 +275,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
                 display={SdkRichText.segmentText(segment)}
                 tag={tag.tag}
                 textStyle=interactiveStyles
-                authorHandle
+                authorHandle=?{authorHandle->Nullable.toOption}
               />
             | _ => React.string(SdkRichText.segmentText(segment))
             }

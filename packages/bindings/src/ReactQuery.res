@@ -1437,3 +1437,18 @@ external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryRe
 @get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
 
 @send external resetAllQueries: client => promise<unit> = "resetQueries"
+
+// Native TanStack Query waits for invalidation after a successful mutation;
+// optional observer callbacks retain their original undefined representation.
+type asyncSuccessOptionalCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => promise<unit>,
+  onError: option<JsPromise.reason => unit>,
+  onSettled: option<unit => unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessOptionalCallbacksMutation: asyncSuccessOptionalCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

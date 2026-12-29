@@ -310,3 +310,8 @@ module FormSheetModal = {
 
   @module("react-native") external make: React.component<props> = "Modal"
 }
+
+module MenuAnchorText = {
+  type props = {ref: ReactRef.t<NativeView.node>, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
