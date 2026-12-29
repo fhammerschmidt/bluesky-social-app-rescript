@@ -3,25 +3,10 @@ module Style = NativeStyle
 
 // These are application-owned entry points, not duplicate third-party bindings.
 type emptyProps = {}
-type childrenProps = {children: React.element}
 
 module ErrorBoundary = {
   type props = {style?: Style.t, children: React.element}
   @module("#/view/com/util/ErrorBoundary") external make: React.component<props> = "ErrorBoundary"
-}
-
-module RoutesContainer = {
-  @module("#/Navigation") external make: React.component<childrenProps> = "RoutesContainer"
-}
-
-type navigatorProps = {layout: childrenProps => React.element}
-
-module TabsNavigator = {
-  @module("#/Navigation") external make: React.component<navigatorProps> = "TabsNavigator"
-}
-
-module FlatNavigator = {
-  @module("#/Navigation") external make: React.component<navigatorProps> = "FlatNavigator"
 }
 
 module MutedWords = {

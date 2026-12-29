@@ -138,3 +138,54 @@ external removeUnsafeActionListener: (
   @as("__unsafe_action__") _,
   unit => unit,
 ) => unit = "removeListener"
+
+// The native container owns the ref and calls its bound methods asynchronously.
+type containerRef
+
+@module("@react-navigation/native")
+external createContainerRef: unit => containerRef = "createNavigationContainerRef"
+
+@send external isReady: containerRef => bool = "isReady"
+@send @return(nullable) external getRootState: containerRef => option<state> = "getRootState"
+
+@send @return(nullable)
+external getCurrentRoute: containerRef => option<stateRoute> = "getCurrentRoute"
+
+@send external dispatchContainer: (containerRef, action) => unit = "dispatch"
+@send external containerCanGoBack: containerRef => bool = "canGoBack"
+
+@send
+external addContainerStateListener: (containerRef, @as("state") _, unit => unit) => unit => unit =
+  "addListener"
+
+@send
+external removeContainerStateListener: (containerRef, @as("state") _, unit => unit) => unit =
+  "removeListener"
+
+@module("@react-navigation/native") @scope("CommonActions")
+external commonNavigate: (string, 'params) => action = "navigate"
+
+type theme
+@module("@react-navigation/native") external defaultTheme: theme = "DefaultTheme"
+@module("@react-navigation/native") external darkTheme: theme = "DarkTheme"
+
+type linking = {
+  "prefixes": array<string>,
+  "getPathFromState": option<state> => string,
+  "getStateFromPath": string => option<state>,
+  "getActionFromState": (state, option<linkingActionOptions>) => option<action>,
+}
+
+module Container = {
+  type props = {
+    @as("ref") containerRef: containerRef,
+    linking: option<linking>,
+    theme: theme,
+    onStateChange: unit => unit,
+    onReady: unit => unit,
+    navigationInChildEnabled: bool,
+    children: option<React.element>,
+  }
+
+  @module("@react-navigation/native") external make: React.component<props> = "NavigationContainer"
+}
