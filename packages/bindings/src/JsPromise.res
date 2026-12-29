@@ -107,3 +107,9 @@ external allSettledOptional: array<option<promise<'a>>> => promise<array<settlem
 
 // A native rejection callback may return an arbitrary value or thenable.
 @send external catchUnknown: (promise<'a>, reason => unknown) => promise<unknown> = "catch"
+
+// A native Promise constructor can reject with arbitrary JS values. Unlike
+// Promise.make's exn boundary, this preserves the original raw reason.
+@new external makeRaw: (('a => unit, reason => unit) => unit) => promise<'a> = "Promise"
+@new external emptyError: unit => JsError.t = "Error"
+@set external setErrorName: (JsError.t, string) => unit = "name"
