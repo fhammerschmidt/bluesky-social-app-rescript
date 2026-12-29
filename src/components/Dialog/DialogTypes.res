@@ -44,3 +44,6 @@ type context = {
   isHeightConstrained: bool,
   setContentScrollViewTag: option<float> => unit,
 }
+
+// Native gesture events carry the optional dialog opening event fields.
+external eventOptions: NativeEvents.gestureResponderEvent => option<openOptions> = "%identity"

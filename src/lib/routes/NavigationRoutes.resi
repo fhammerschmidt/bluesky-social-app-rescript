@@ -36,3 +36,6 @@ type tabFlags = {
   isAtMyProfile: bool,
   isAtMessages: bool,
 }
+
+type profileParams = {name: string}
+@get external profileParams: ReactNavigation.stateRoute => profileParams = "params"

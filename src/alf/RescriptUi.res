@@ -715,3 +715,12 @@ external transitionTimingDefault: Style.t = "transition_timing_default"
 
 @module("#/alf") @scope("atoms") external overflowAuto: Style.t = "overflow_auto"
 @module("#/alf") @scope("atoms") external myXs: Style.t = "my_xs"
+
+@module("#/alf") @scope("atoms") external transitionDelay50ms: Style.t = "transition_delay_50ms"
+@module("#/alf") @scope("atoms") external outlineInset1: Style.t = "outline_inset_1"
+@module("#/alf") @scope("atoms") external mlLg: Style.t = "ml_lg"
+@module("#/alf") @scope("atoms") external flexGrow0: Style.t = "flex_grow_0"
+@module("#/alf") @scope("atoms") external overflowXHidden: Style.t = "overflow_x_hidden"
+
+@module("#/alf") @scope(("atoms", "scrollbar_offset"))
+external scrollbarOffsetTransforms: array<dict<unknown>> = "transform"
