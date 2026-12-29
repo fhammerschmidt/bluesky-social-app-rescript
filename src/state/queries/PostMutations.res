@@ -77,7 +77,7 @@ let usePostLikeMutation = (feedDescriptor, logContext, post) => {
       )
       client->Client.call(
         PostActions.like,
-        {uri, cid, via: via->Option.map(({uri, cid}: via): via => {uri, cid})},
+        {uri, cid, via: ?(via->Option.map(({uri, cid}: via): via => {uri, cid}))},
       )
     },
   })
@@ -95,7 +95,7 @@ let usePostRepostMutation = (feedDescriptor, logContext, post) => {
       )
       client->Client.call(
         PostActions.repost,
-        {uri, cid, via: via->Option.map(({uri, cid}: via): via => {uri, cid})},
+        {uri, cid, via: ?(via->Option.map(({uri, cid}: via): via => {uri, cid}))},
       )
     },
   })
