@@ -1,7 +1,10 @@
+import {createRef} from 'react'
+import {Keyboard, type ScrollView} from 'react-native'
 import {act, render} from '@testing-library/react-native'
 
-import {Outer} from '#/components/Dialog'
+import {Context} from '#/components/Dialog/DialogContext'
 import {type DialogControlProps} from '#/components/Dialog/types'
+import {Outer, ScrollableInner} from '../Dialog'
 
 const mockSetDialogIsOpen = jest.fn()
 const mockSetFullyExpandedCount = jest.fn<void, [(count: number) => number]>()
@@ -94,4 +97,56 @@ describe('Dialog.Outer unmount', () => {
 
     expect(mockSetDialogIsOpen).not.toHaveBeenCalled()
   })
+})
+
+it('keeps the mounted scroll anchor and ref across keyboard height updates', () => {
+  const listener = jest.spyOn(Keyboard, 'addListener')
+  const setContentScrollViewTag = jest.fn()
+  const ref = createRef<React.ComponentRef<typeof ScrollView>>()
+  const utils = render(
+    <Context.Provider
+      value={{
+        close: () => {},
+        isNativeDialog: true,
+        presentationBottomOffset: 0,
+        isNativePopover: false,
+        nativeSnapPoint: 1,
+        disableDrag: false,
+        preventDismiss: false,
+        setDisableDrag: () => {},
+        isWithinDialog: true,
+        isHeightConstrained: true,
+        setContentScrollViewTag,
+      }}>
+      <ScrollableInner ref={ref} label="Dialog">
+        {null}
+      </ScrollableInner>
+    </Context.Provider>,
+  )
+  try {
+    expect(ref.current).not.toBeNull()
+    expect(setContentScrollViewTag).toHaveBeenCalledTimes(1)
+    const show = listener.mock.calls.find(
+      ([name]) => name === 'keyboardDidShow',
+    )?.[1]
+    if (!show) throw new Error('Keyboard subscription missing')
+    act(() => {
+      show({
+        duration: 0,
+        easing: 'keyboard',
+        endCoordinates: {
+          height: 120,
+          width: 320,
+          screenX: 0,
+          screenY: 100,
+        },
+      })
+    })
+    expect(setContentScrollViewTag).toHaveBeenCalledTimes(1)
+    utils.unmount()
+    expect(ref.current).toBeNull()
+    expect(setContentScrollViewTag).toHaveBeenLastCalledWith(undefined)
+  } finally {
+    listener.mockRestore()
+  }
 })

@@ -666,3 +666,25 @@ module CallbackLayout = {
 
 // Native host event targets can be raw objects. The caller validates the result.
 @module("react-native") external findNodeHandleRaw: unknown => unknown = "findNodeHandle"
+
+module DetailedStyledLayout = {
+  type props = {onLayout?: E.layoutEvent => unit, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module DialogSurface = {
+  type props = {
+    role: [#dialog],
+    @as("aria-role") ariaRole: [#dialog],
+    @as("aria-label") ariaLabel: option<string>,
+    @as("aria-labelledby") ariaLabelledBy: option<string>,
+    @as("aria-describedby") ariaDescribedBy: option<string>,
+    onClick: E.propagationEvent => unit,
+    onStartShouldSetResponder: E.gestureResponderEvent => bool,
+    onTouchEnd: E.propagationEvent => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
