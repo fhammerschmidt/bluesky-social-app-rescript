@@ -39,7 +39,7 @@ module Empty = {
     let confirmDialogControl = BadgeUi.useDialogControl()
     let followersDialogControl = BadgeUi.useDialogControl()
     let errorDialogControl = BadgeUi.useDialogControl()
-    let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+    let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
     let (isGenerating, setIsGenerating) = ReactState.useBoolState(false)
     let {mutate: generateStarterPack} = GenerateStarterPack.useGenerateStarterPackMutation({
       onSuccess: ({uri}) => {
@@ -74,7 +74,7 @@ module Empty = {
     )
     let wrappedOpenConfirmDialog = requireEmailVerification(
       openConfirmDialog,
-      {
+      ~config={
         instructions: [
           React.jsxKeyed(
             Lingui.transComponent,
@@ -91,7 +91,7 @@ module Empty = {
     )
     let wrappedNavToWizard = requireEmailVerification(
       navToWizard,
-      {
+      ~config={
         instructions: [
           React.jsxKeyed(
             Lingui.transComponent,

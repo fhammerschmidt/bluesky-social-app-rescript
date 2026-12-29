@@ -54,7 +54,7 @@ let make = (
   let {hasSession, currentAccount} = SessionContexts.useSession()
   let {openComposer} = useGuardedOpenComposer()
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let did = ProfileModeration.did(profile)
   let handle = ProfileModeration.handle(profile)
   let associated = ProfileModeration.associated(profile)
@@ -148,7 +148,7 @@ let make = (
   )
   let wrappedNavToWizard = requireEmailVerification(
     navToWizard,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

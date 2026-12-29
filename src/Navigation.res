@@ -91,9 +91,6 @@ external shouldRequestEmailConfirmation: SessionAccount.t => bool = "shouldReque
 @module("#/state/shell/reminders")
 external snoozeEmailConfirmationPrompt: unit => unit = "snoozeEmailConfirmationPrompt"
 
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external verificationReminder: SettingsAccountUi.emailScreenId = "VerificationReminder"
-
 @val @scope("global") external bundleStartTime: float = "__BUNDLE_START_TIME__"
 
 @send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
@@ -116,7 +113,7 @@ let make = ({?children, ?restricted}: props) => {
   let {onPressSwitchAccount} = LeftNavUi.useAccountSwitcher()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
   let previousScreen = React.useRef(None)
-  let emailDialogControl = SettingsAccountUi.useEmailDialogControl()
+  let emailDialogControl = EmailDialog.useEmailDialogControl()
   let closeAllActiveElements = useCloseAllActiveElements()
   let linkingUrl = ExpoLinking.useLinkingUrl()
   UseLogAppQrOpen.useLogAppQrOpen(linkingUrl)
@@ -224,7 +221,7 @@ let make = ({?children, ?restricted}: props) => {
     metric(ax, "router:navigate", dict{})
     switch currentAccount {
     | Some(account) if shouldRequestEmailConfirmation(account) =>
-      SettingsAccountUi.openEmail(emailDialogControl, {id: verificationReminder})
+      emailDialogControl.open_(EmailDialogTypes.VerificationReminder({}))
       snoozeEmailConfirmationPrompt()
     | _ => ()
     }

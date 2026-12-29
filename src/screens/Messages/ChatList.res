@@ -114,7 +114,7 @@ module HeaderView = {
   let make = ({newChatControl, chatStatus}: props) => {
     let {translate} = Lingui.useLingui()
     let {gtMobile} = Ui.useBreakpoints()
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let {isWithinSplitView} = ConvoHeaderUi.useSplitView()
     let action = isWithinSplitView ? #navigate : #push
     let requestCount =
@@ -129,7 +129,7 @@ module HeaderView = {
     )
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
 
     let settings = mobile =>
@@ -213,10 +213,10 @@ module ChatListView = {
       () => BadgeUi.openDialog(newChatControl),
       [newChatControl],
     )
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
     let initialNumToRender = Screen.useInitialNumToRender({minItemHeight: 80.0})
     let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
@@ -435,10 +435,10 @@ module ScreenInner = {
       setStartNewChatInGroupChat(false)
       BadgeUi.openDialog(newChatControl)
     }, [newChatControl])
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
     let openGroupChatControl = React.useCallback1(() => {
       setStartNewChatInGroupChat(true)
@@ -446,7 +446,7 @@ module ScreenInner = {
     }, [newChatControl])
     let wrappedOpenGroupChatControl = requireEmail(
       openGroupChatControl,
-      Screen.verificationInstructions("new-group-chat"),
+      ~config=Screen.verificationInstructions("new-group-chat"),
     )
     let openGroupChat = MessageComposerUi.useNonReactiveCallback(wrappedOpenGroupChatControl)
     React.useEffect3(() => {

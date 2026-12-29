@@ -171,7 +171,7 @@ let \"AcceptChatButton" = (raw: Request.rawProps) => {
   let queryClient = ReactQuery.useQueryClient()
   let navigation = AfterReportUi.useNavigation()
   let {needsEmailVerification} = EmailVerification.useEmail()
-  let emailDialogControl = Request.useEmailControl()
+  let emailDialogControl = EmailDialog.useEmailDialogControl()
   let {mutate: acceptConvo, isPending} = AcceptConversation.useAcceptConversation(
     convo.id,
     {
@@ -197,19 +197,20 @@ let \"AcceptChatButton" = (raw: Request.rawProps) => {
   )
   let onPressAccept = React.useCallback3(() => {
     if needsEmailVerification {
-      emailDialogControl->Request.openEmail({
-        id: Request.verify,
-        instructions: [
-          React.jsxKeyed(
-            Lingui.transComponent,
-            Lingui.msg({
-              message: "Before you can accept this chat request, you must first verify your email.",
-            }),
-            ~key="request-btn",
-            (),
-          ),
-        ],
-      })
+      emailDialogControl.open_(
+        EmailDialogTypes.Verify({
+          instructions: [
+            React.jsxKeyed(
+              Lingui.transComponent,
+              Lingui.msg({
+                message: "Before you can accept this chat request, you must first verify your email.",
+              }),
+              ~key="request-btn",
+              (),
+            ),
+          ],
+        }),
+      )
     } else {
       acceptConvo()
     }

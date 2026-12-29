@@ -15,7 +15,7 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let chatStatus = GetChatStatus.useChatActorStatusQuery()->ReactQuery.fullData
   let chatDisabled = chatStatus->Option.map(status => status.chatDisabled)->Option.getOr(false)
   let features = ax->PostUi.features
@@ -43,7 +43,7 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   let onPress = React.useCallback1(() => control->BadgeUi.openDialog, [control])
   let wrappedOnPress = requireEmailVerification(
     onPress,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Bindings.Lingui.transComponent,
