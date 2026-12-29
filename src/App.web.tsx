@@ -7,7 +7,7 @@ import {SafeAreaProvider} from 'react-native-safe-area-context'
 import {BackgroundNotificationPreferencesProvider} from '@bsky.app/expo-background-notification-handler/src/BackgroundNotificationHandlerProvider'
 import {useLingui} from '@lingui/react/macro'
 
-import {Provider as HotkeysProvider} from '#/lib/hotkeys'
+import {Provider as HotkeysProvider} from '#/lib/Hotkeys'
 import {QueryProvider} from '#/lib/reactQueryProvider'
 import {ThemeProvider} from '#/lib/ThemeContext'
 import {Provider as TranslateOnDeviceProvider} from '#/lib/translation'
@@ -72,7 +72,7 @@ import {
   setupDeviceId,
 } from '#/analytics'
 import {getDeviceId} from '#/analytics/identifiers'
-import {useSessionActivity} from '#/analytics/useSessionActivity'
+import {useSessionActivity} from '#/analytics/SessionActivity'
 import {
   prefetchLiveEvents,
   Provider as LiveEventsProvider,

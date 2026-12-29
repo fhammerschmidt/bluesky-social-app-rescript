@@ -8,11 +8,11 @@ import {Text} from '@tiptap/extension-text'
 import {JSDOM} from 'jsdom'
 
 import {getSessionId, readSessionRecord} from '#/analytics/identifiers/session'
-import {useSessionActivity as useNativeSessionActivity} from '#/analytics/useSessionActivity/index'
+import {useSessionActivity as useNativeSessionActivity} from '#/analytics/SessionActivity'
 import {
   observeSessionActivity,
   useSessionActivity,
-} from '#/analytics/useSessionActivity/index.web'
+} from '#/analytics/SessionActivityWeb'
 import {device} from '#/storage'
 
 let mockRaw: string | undefined

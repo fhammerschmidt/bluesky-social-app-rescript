@@ -20,7 +20,7 @@ import {
 } from '#/analytics/metadata'
 import {type Metrics, metrics} from '#/analytics/metrics'
 import {MetricsClient} from '#/analytics/metrics/client'
-import {recordSessionActivity} from '#/analytics/useSessionActivity/index.web'
+import {recordSessionActivity} from '#/analytics/SessionActivityWeb'
 import {useMeta} from '#/analytics/utils'
 import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
 import {account, device} from '#/storage'
