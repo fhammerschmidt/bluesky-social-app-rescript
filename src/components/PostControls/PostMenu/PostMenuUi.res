@@ -42,29 +42,14 @@ external useMute: ProfileModeration.view => (PostMenuActions.queue, PostMenuActi
 @get external pinned: PostView.viewer => Nullable.t<bool> = "pinned"
 @get external muted: ProfileModeration.viewer => Nullable.t<bool> = "muted"
 
-@module("#/locale/helpers")
-external getPostLanguageTags: PostView.t => array<string> = "getPostLanguageTags"
-
 @module("#/lib/hooks/useOpenLink")
 external useOpenLink: unit => string => promise<unknown> = "useOpenLink"
-
-type composerParams = {editPost: PostView.t}
-type composer = {openComposer: composerParams => unknown}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
 
 type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 
 @module("#/components/dialogs/GlobalDialogControls")
 external useGlobalDialogs: unit => dialogs = "useGlobalDialogsControlContext"
 
-type reportControl
-
-@module("#/components/moderation/ReportDialog")
-external useReportDialogControl: unit => reportControl = "useReportDialogControl"
-
-@send external openReport: reportControl => unit = "open"
 @module("#/lib/constants") external discoverDebugDids: dict<bool> = "DISCOVER_DEBUG_DIDS"
 @module("#/env") external isInternal: bool = "IS_INTERNAL"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
@@ -87,20 +72,6 @@ module Item = {
   @module("#/components/Menu") external make: React.component<props<'result>> = "Item"
 }
 
-module ReportDialog = {
-  type reportResult = {reason: string}
-
-  type props = {
-    control: reportControl,
-    showSuccessToast: bool,
-    subject: PostView.t,
-    onAfterSubmit: reportResult => unit,
-  }
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}
-
 module InteractionSettingsDialog = {
   type props = {
     control: BadgeUi.dialogControl,
@@ -111,17 +82,6 @@ module InteractionSettingsDialog = {
 
   @module("#/components/dialogs/PostInteractionSettingsDialog")
   external make: React.component<props> = "PostInteractionSettingsDialog"
-}
-
-module BlockDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: ProfileModeration.view,
-    onBlock: unit => promise<unit>,
-  }
-
-  @module("#/components/moderation/BlockDialog")
-  external make: React.component<props> = "BlockDialog"
 }
 
 @send

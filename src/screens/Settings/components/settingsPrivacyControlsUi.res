@@ -23,9 +23,6 @@ type profileMutation = {mutate: profileUpdate => unit, isPending: bool}
 @module("#/state/queries/profile")
 external useProfileUpdateMutation: unit => profileMutation = "useProfileUpdateMutation"
 
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external manage2FA: SettingsAccountUi.emailScreenId = "Manage2FA"
-
 module DisableEmail2FADialog = {
   @module("#/screens/Settings/components/DisableEmail2FADialog")
   external make: React.component<SettingsAccountUi.controlProps> = "DisableEmail2FADialog"

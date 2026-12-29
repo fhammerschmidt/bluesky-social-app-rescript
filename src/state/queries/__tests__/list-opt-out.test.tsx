@@ -8,7 +8,7 @@ import {type app} from '#/lexicons'
 import {RQKEY, useReferenceListOptOutMutation} from '../listQueries'
 
 jest.mock('#/lib/async/until', () => ({until: jest.fn()}))
-jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
+jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('../feedQueries', () => ({FEED_INFO_RQKEY_ROOT: 'feed-info'}))
 jest.mock('../myListsQueries', () => ({invalidate: jest.fn()}))
 jest.mock('../profileListsQueries', () => ({RQKEY: jest.fn()}))

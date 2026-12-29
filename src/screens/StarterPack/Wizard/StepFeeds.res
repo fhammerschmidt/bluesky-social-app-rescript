@@ -18,7 +18,7 @@ let \"StepFeeds" = React.component(({moderationOpts}: props) => {
   let (state, dispatch) = StarterPackWizardState.useWizardState()
   let (query, setQuery) = ReactState.useStringState("")
   let throttledQuery = UseThrottledValue.useThrottledValue(query, 500.)
-  let {screenReaderEnabled} = PollEditorUi.useA11y()
+  let {screenReaderEnabled} = A11y.useA11y()
   let savedResult = FeedQueries.useSavedFeeds()
   let isFetchedSavedFeeds = ReactQuery.isFetchedAfterMount(savedResult)
   let savedFeeds = ReactQuery.fullData(savedResult)->Option.map(data =>

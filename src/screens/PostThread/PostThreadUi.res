@@ -11,13 +11,6 @@ type nativeOffset = {animated: bool, offset: float}
 external feedItemFromPostSource: PostSource.postSource => FeedFeedback.feedItem =
   "feedItemFromPostSource"
 
-@module("#/lib/hooks/useSetPostTitle")
-external useSetPostTitle: Nullable.t<ProfileModeration.view> => unit = "useSetPostTitle"
-
-@module("#/lib/hooks/usePostViewTracking")
-external usePostViewTracking: [#PostThreadItem] => RescriptAtproto.PostView.t => unknown =
-  "usePostViewTracking"
-
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 

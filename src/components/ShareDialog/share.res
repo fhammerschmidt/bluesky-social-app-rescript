@@ -28,14 +28,14 @@ type options = {paste: Nullable.t<bool>}
 let needsPaste = id =>
   ShareCatalogUi.isIos &&
   switch ShareCatalogUi.getPlatform(id).ios {
-  | Nullable.Value(ios) => JsValue.isTruthy(ios.copyAndOpen)
+  | Some(ios) => ios.copyAndOpen->Option.getOr(false)
   | _ => false
   }
 
 let hasPasteFallback = id =>
   ShareCatalogUi.isIos &&
   switch ShareCatalogUi.getPlatform(id).ios {
-  | Nullable.Value(ios) => JsValue.isTruthy(ios.pasteFallback)
+  | Some(ios) => ios.pasteFallback->Option.getOr(false)
   | _ => false
   }
 
@@ -59,10 +59,10 @@ let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => 
   let paste =
     options === Nullable.undefined ? Nullable.make(false) : paste(Nullable.getUnsafe(options))
   let platform = ShareCatalogUi.getPlatform(id)
-  if ShareCatalogUi.isIos && JsValue.isTruthy(platform.ios) {
-    let ios = Nullable.getUnsafe(platform.ios)
-    if JsValue.isTruthy(ios.copyAndOpen) || JsValue.isTruthy(paste) {
-      let appUrl = `${Nullable.getUnsafe(ios.scheme)}://`
+  if ShareCatalogUi.isIos && Option.isSome(platform.ios) {
+    let ios = Option.getUnsafe(platform.ios)
+    if ios.copyAndOpen->Option.getOr(false) || JsValue.isTruthy(paste) {
+      let appUrl = `${Option.getUnsafe(ios.scheme)}://`
       if (
         !(
           await step(
@@ -82,7 +82,7 @@ let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => 
       let _ = await step(#openUrl, () => NativeApi.Linking.openURL(appUrl), Nullable.make(appUrl))
       {copiedLink: true}
     } else {
-      let shareUrl = ios.getShareUrl(content)
+      let shareUrl = Option.getUnsafe(ios.getShareUrl)(content)
       let _ = await step(
         #openUrl,
         () => NativeApi.Linking.openURL(shareUrl),
@@ -90,12 +90,12 @@ let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => 
       )
       {copiedLink: false}
     }
-  } else if ShareCatalogUi.isAndroid && JsValue.isTruthy(platform.android) {
-    let android = Nullable.getUnsafe(platform.android)
-    if JsValue.isTruthy(android.directShare) {
+  } else if ShareCatalogUi.isAndroid && Option.isSome(platform.android) {
+    let android = Option.getUnsafe(platform.android)
+    if android.directShare->Option.getOr(false) {
       let packages = await step(
         #checkInstalled,
-        () => NativeShare.Bluesky.getInstalledPackages(Nullable.getUnsafe(android.packages)),
+        () => NativeShare.Bluesky.getInstalledPackages(Option.getUnsafe(android.packages)),
         Nullable.undefined,
       )
       let pkg = JsArray.BabelHead.readNullable(
@@ -111,7 +111,7 @@ let openSharePlatform = async (id, content: ShareCatalogUi.content, options) => 
       )
       {copiedLink: false}
     } else {
-      let shareUrl = android.getShareUrl(content)
+      let shareUrl = Option.getUnsafe(android.getShareUrl)(content)
       let _ = await step(
         #openUrl,
         () => NativeApi.Linking.openURL(shareUrl),

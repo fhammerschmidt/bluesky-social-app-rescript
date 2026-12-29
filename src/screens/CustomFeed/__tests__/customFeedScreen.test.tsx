@@ -215,41 +215,47 @@ jest.mock('#/view/com/util/EmptyState', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: {message: string}) =>
+    R.createElement(Text, null, p.message)
   return {
-    EmptyState: (p: {message: string}) =>
-      R.createElement(Text, null, p.message),
+    EmptyState: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
-jest.mock('#/view/com/util/error/ErrorScreen', () => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: Record<string, unknown>) => {
+    'use no memo'
+    mockErrorProps = p
+    return R.createElement(Text, null, String(p.message))
+  }
   return {
-    ErrorScreen: (p: Record<string, unknown>) => {
-      mockErrorProps = p
-      return R.createElement(Text, null, String(p.message))
-    },
+    ErrorScreen: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (p: Record<string, unknown>) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (p: Record<string, unknown>) => {
     mockLoadProps = p
     return null
-  },
-}))
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: (p: Record<string, unknown>) => {
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = (p: Record<string, unknown>) => {
     mockFabProps = p
     return null
-  },
-}))
-jest.mock('#/view/com/post-thread/PostLikedBy', () => {
+  }
+  return {FAB: mockComponent, make: mockComponent}
+})
+jest.mock('#/view/com/post-thread/PostLikedByList', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
-    PostLikedBy: ({uri}: {uri: string}) => R.createElement(Text, null, uri),
-  }
+  const PostLikedBy = ({uri}: {uri: string}) => R.createElement(Text, null, uri)
+  return {PostLikedBy, make: PostLikedBy}
 })
 function normalize(v: unknown): unknown {
   if (typeof v === 'function') return '[function]'

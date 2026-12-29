@@ -39,29 +39,6 @@ module ToggleGroup = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Group"
 }
 
-module Tooltip = {
-  type outerProps = {
-    position: [#top],
-    visible: bool,
-    onVisibleChange: bool => unit,
-    children: React.element,
-  }
-
-  module Outer = {
-    @module("#/components/Tooltip") external make: React.component<outerProps> = "Outer"
-  }
-
-  module Target = {
-    type props = {children: React.element}
-    @module("#/components/Tooltip") external make: React.component<props> = "Target"
-  }
-
-  module BubbleText = {
-    type props = {label: string, children: React.element}
-    @module("#/components/Tooltip") external make: React.component<props> = "BubbleText"
-  }
-}
-
 type props = {}
 
 let \"StepInterests" = React.component((_props: props) => {
@@ -165,8 +142,10 @@ let \"StepInterests" = React.component((_props: props) => {
     <OnboardingContactsUi.Controls>
       <NativeView style={Style.Array([RescriptUi.relative])}>
         {missingRequiredInterest
-          ? <Tooltip.Outer position=#top visible=tooltipVisible onVisibleChange=setTooltipVisible>
-              <Tooltip.Target>
+          ? <Tooltip.OuterView
+              position=#top visible=tooltipVisible onVisibleChange=setTooltipVisible
+            >
+              <Tooltip.TargetView>
                 <NativePressable.RoleAction
                   accessibilityRole=#button
                   accessibilityLabel={l(Lingui.msgTag`Choose an interest`)}
@@ -181,11 +160,11 @@ let \"StepInterests" = React.component((_props: props) => {
                     {continueButton}
                   </NativeView>
                 </NativePressable.RoleAction>
-              </Tooltip.Target>
-              <Tooltip.BubbleText label={l(Lingui.msgTag`Choose at least one interest.`)}>
+              </Tooltip.TargetView>
+              <Tooltip.BubbleTextView label={l(Lingui.msgTag`Choose at least one interest.`)}>
                 {Lingui.trans(Lingui.msg({message: "Choose at least one interest."}))}
-              </Tooltip.BubbleText>
-            </Tooltip.Outer>
+              </Tooltip.BubbleTextView>
+            </Tooltip.OuterView>
           : continueButton}
       </NativeView>
     </OnboardingContactsUi.Controls>

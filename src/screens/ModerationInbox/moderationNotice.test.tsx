@@ -96,7 +96,7 @@ jest.mock('#/state/queries/moderationInboxQueries', () => ({
   appealErrorCode: (error: unknown) =>
     typeof error === 'string' ? error : undefined,
 }))
-jest.mock('#/lib/xrpc-error', () => ({
+jest.mock('#/lib/xrpcErrorPolicy', () => ({
   matchXrpcError: (error: unknown) =>
     typeof error === 'string' ? error : undefined,
 }))

@@ -14,3 +14,5 @@ type props = {
 }
 
 let make: React.component<props>
+
+external saveCallback: (unit => promise<unit>) => unit => unit = "%identity"

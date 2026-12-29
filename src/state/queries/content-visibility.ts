@@ -1,7 +1,7 @@
 import {t} from '@lingui/core/macro'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
-import {isRecordNotFoundError} from '#/lib/xrpc-error'
+import {isRecordNotFoundError} from '#/lib/xrpcErrorPolicy'
 import {createQueryKey} from '#/state/queries/util'
 import {usePdsClient, useSession} from '#/state/session'
 import * as Toast from '#/components/Toast'

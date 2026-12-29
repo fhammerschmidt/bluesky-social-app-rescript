@@ -3,12 +3,6 @@ module Style = NativeStyle
 @module("#/state/preferences/PreferenceProviders")
 external useLanguagePrefs: unit => LanguagePickerUi.prefs = "useLanguagePrefs"
 
-@module("#/locale/helpers")
-external isPostInLanguage: (RescriptAtproto.PostView.t, array<string>) => bool = "isPostInLanguage"
-
-@module("#/locale/helpers")
-external getPostLanguageTags: RescriptAtproto.PostView.t => array<string> = "getPostLanguageTags"
-
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 module Loader = {

@@ -2,3 +2,8 @@
 
 @module("@atproto/syntax")
 external normalizeDatetimeAlways: string => string = "normalizeDatetimeAlways"
+
+type languageTag = {language?: string}
+
+@module("@atproto/syntax") @return(nullable)
+external parseLanguageString: string => option<languageTag> = "parseLanguageString"

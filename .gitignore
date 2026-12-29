@@ -150,5 +150,6 @@ docs/superpowers/
 # ReScript generated artifacts
 /lib/rescript/
 /packages/*/lib/rescript/
+/modules/*/lib/rescript/
 *.res.js
 *.res.js.map

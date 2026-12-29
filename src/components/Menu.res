@@ -197,7 +197,7 @@ module ItemView = {
 
 module ItemTextView = {
   @react.componentWithProps
-  let make = (props: itemTextProps) => {
+  let make = ({?children, ?style}: itemTextProps) => {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
     <Typography
@@ -210,13 +210,13 @@ module ItemTextView = {
             Ui.textMd,
             Ui.fontSemiBold,
             Style.Object(theme.atoms.text_contrast_high),
-            styleOrUndefined(props.style),
+            styleOrUndefined(style),
           ],
           textColor(theme, context),
         ),
       )}
     >
-      {MenuTypes.children(props.children)}
+      {MenuTypes.children(children)}
     </Typography>
   }
 }
@@ -240,7 +240,7 @@ module ItemRadioView = RadioView
 
 module ContainerItemView = {
   @react.componentWithProps
-  let make = (props: containerItemProps) => {
+  let make = ({children, ?style}: containerItemProps) => {
     let theme = Ui.useTheme()
     <NativeView
       style={Style.Array([
@@ -254,27 +254,27 @@ module ContainerItemView = {
         Style.Object(theme.atoms.bg_contrast_25),
         Style.Object(theme.atoms.border_contrast_low),
         Style.Object(dict{"paddingVertical": JsValue.toUnknown(10.)}),
-        styleOrUndefined(props.style),
+        styleOrUndefined(style),
       ])}
     >
-      {props.children}
+      {children}
     </NativeView>
   }
 }
 
 module LabelTextView = {
   @react.componentWithProps
-  let make = (props: labelProps) => {
+  let make = ({children, ?style}: labelProps) => {
     let theme = Ui.useTheme()
     <Typography
       style={Style.Array([
         Ui.fontSemiBold,
         Style.Object(theme.atoms.text_contrast_medium),
         Style.Object(dict{"marginBottom": JsValue.toUnknown(-8.)}),
-        styleOrUndefined(props.style),
+        styleOrUndefined(style),
       ])}
     >
-      {props.children}
+      {children}
     </Typography>
   }
 }
@@ -283,7 +283,7 @@ type cloneProps = {style: Style.t}
 
 module GroupView = {
   @react.componentWithProps
-  let make = (props: groupProps) => {
+  let make = ({?children, ?style}: groupProps) => {
     let theme = Ui.useTheme()
     <NativeView
       style={Style.Array([
@@ -292,10 +292,10 @@ module GroupView = {
         Ui.overflowHidden,
         Ui.border,
         Style.Object(theme.atoms.border_contrast_low),
-        styleOrUndefined(props.style),
+        styleOrUndefined(style),
       ])}
     >
-      {ReactElements.flattenChildren(props.children)
+      {ReactElements.flattenChildren(children)
       ->Array.mapWithIndex((child, index) => {
         if (
           React.isValidElement(child) &&

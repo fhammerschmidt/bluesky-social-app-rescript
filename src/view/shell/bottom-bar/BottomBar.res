@@ -216,7 +216,7 @@ let make = (~navigation: Navigation.navigation) => {
   let live = LiveNowState.useActorStatus(profile)->LiveStatusTypes.isActive
   let isLabeler = Bar.isLabeler(profile)
   <>
-    <SettingsRootUi.SwitchAccountDialog control=accountControl />
+    <SwitchAccount control=accountControl />
     <MessagesTabMenu control=messagesControl />
     <Reanimated.View
       style={Style.Array([

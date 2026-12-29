@@ -14,16 +14,7 @@ type params = {
   checkCommitted?: checkCommitted,
 }
 
-type verificationInput = {profile: ProfileModeration.view}
-
-@module("#/state/queries/verification/useUpdateProfileVerificationCache")
-external useUpdateProfileVerificationCache: unit => verificationInput => promise<unit> =
-  "useUpdateProfileVerificationCache"
-
-type uploadResult = {blob: RescriptAtproto.BlobRef.t}
-
-@module("#/lib/api")
-external uploadBlob: (Client.t, string, string) => promise<uploadResult> = "uploadBlob"
+type uploadResult = Client.uploadBody
 
 @module("#/lib/async/until")
 external until: (
@@ -46,7 +37,7 @@ let textOrAbsent = text =>
 
 let uploadMedia = (client, media: Nullable.t<MediaImageTypes.imageMeta>) =>
   switch media {
-  | Nullable.Value(media) => Some(uploadBlob(client, media.path, media.mime))
+  | Nullable.Value(media) => Some(UploadBlob.uploadBlob(client, Uri(media.path), Some(media.mime)))
   | _ => None
   }
 
@@ -132,7 +123,7 @@ let useProfileUpdateMutation = () => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let updateProfileVerificationCache = useUpdateProfileVerificationCache()
+  let updateProfileVerificationCache = UseUpdateProfileVerificationCache.useUpdateProfileVerificationCache()
   ReactQuery.useAsyncSuccessMutation({
     ReactQuery.mutationFn: async (
       {profile, updates, newUserAvatar, newUserBanner, ?checkCommitted}: params,

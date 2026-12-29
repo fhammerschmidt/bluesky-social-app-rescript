@@ -82,14 +82,14 @@ module RequestList = {
         | Loading => <ChatListSkeleton />
         | LoadFailed => Screen.emptyError(~theme, ~translate, ~error, ~refetch)
         | Empty =>
-          <Screen.EmptyState
+          <EmptyState
             message={translate(
               Lingui.msg({
                 message: "Inbox zero!",
                 comment: "Title message shown in chat requests inbox when it's empty",
               }),
             )}
-            icon={EmptyStateUi.componentIcon(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
+            icon={EmptyState.componentProp(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
             iconSize=#"4xl"
             textStyle={Style.Object(theme.atoms.text)}
             iconColor={theme.atoms.text->RescriptUi.color}

@@ -15,13 +15,10 @@ external useLanguagePrefs: unit => LanguagePickerUi.prefs = "useLanguagePrefs"
 @module("#/state/preferences/PreferenceProviders")
 external useLanguagePrefsApi: unit => api = "useLanguagePrefsApi"
 
-@module("#/locale/helpers")
-external sanitizeAppLanguageSetting: string => string = "sanitizeAppLanguageSetting"
-
 let dedupedLanguages =
-  LanguagePickerUi.languages->Array.filterWithIndex((lang, i) =>
+  Languages.languages->Array.filterWithIndex((lang, i) =>
     JsValue.isTruthy(lang.code2) &&
-    LanguagePickerUi.languages->Array.findIndex(l => l.code2 == lang.code2) == i
+    Languages.languages->Array.findIndex(l => l.code2 == lang.code2) == i
   )
 
 let renderLanguageItem = ({label, value}: Select.item) =>
@@ -51,7 +48,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
   }, (langPrefs, setLangPrefs))
   let onChangeAppLanguage = React.useCallback2(value => {
     if JsValue.isTruthy(value) && langPrefs.appLanguage != value {
-      setLangPrefs.setAppLanguage(sanitizeAppLanguageSetting(value))
+      setLangPrefs.setAppLanguage(LocaleHelpers.sanitizeAppLanguageSetting(value) :> string)
     }
   }, (langPrefs, setLangPrefs))
   let (recentLanguages, setRecentLanguages) = React.useState(() => langPrefs.contentLanguages)
@@ -64,7 +61,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
     ]
     ->Set.fromArray
     ->Set.toArray
-    ->Array.filterMap(lang => LanguagePickerUi.languages->Array.find(l => l.code2 == lang))
+    ->Array.filterMap(lang => Languages.languages->Array.find(l => l.code2 == lang))
   , (recentLanguages, contentLanguages, langPrefs.primaryLanguage))
   <SettingsScreenUi.Screen testID="PreferencesLanguagesScreen">
     <SettingsScreenUi.HeaderOuter>
@@ -89,7 +86,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
               )}
             </RescriptUi.Text>
             <Select.Root
-              value={sanitizeAppLanguageSetting(langPrefs.appLanguage)}
+              value={LocaleHelpers.sanitizeAppLanguageSetting(langPrefs.appLanguage) :> string}
               onValueChange=onChangeAppLanguage
             >
               <Select.Trigger label={l(Lingui.msgTag`Select app language`)}>
@@ -99,9 +96,9 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
               <Select.Content
                 label={l(Lingui.msgTag`App language`)}
                 renderItem={item => renderLanguageItem(item)}
-                items={LanguagePickerUi.appLanguages->Array.map(lang => {
+                items={Languages.appLanguages->Array.map(lang => {
                   Select.label: lang.name,
-                  value: lang.code2,
+                  value: (lang.code2 :> string),
                 })}
               />
             </Select.Root>
@@ -130,7 +127,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                 renderItem={item => renderLanguageItem(item)}
                 items={dedupedLanguages
                 ->Array.map(lang => {
-                  Select.label: LanguagePickerUi.languageName(lang, langPrefs.appLanguage),
+                  Select.label: LocaleHelpers.languageName(lang, langPrefs.appLanguage),
                   value: lang.code2,
                 })
                 ->JsArray.sort((a, b) =>
@@ -174,7 +171,7 @@ let \"LanguageSettingsScreen" = React.component((_props: props) => {
                 <Panel.Group>
                   {React.array(
                     possibleLanguages->Array.mapWithIndex((language, index) => {
-                      let name = LanguagePickerUi.languageName(language, langPrefs.appLanguage)
+                      let name = LocaleHelpers.languageName(language, langPrefs.appLanguage)
                       <Toggle.GroupItem key=language.code2 name=language.code2 label=name>
                         {({selected}) =>
                           <Panel active=selected adjacent={index == 0 ? #trailing : #both}>

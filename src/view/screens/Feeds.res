@@ -12,7 +12,7 @@ type props = {}
 let \"FeedsScreen" = React.component((_: props) => {
   let pal = ProfileSubpageHeaderUi.usePalette("default")
   let theme = RescriptUi.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {isMobile} = ProfileSubpageHeaderUi.useWebMediaQueries()
   let (query, setQuery) = ReactState.useStringState("")
   let (isPTR, setIsPTR) = ReactState.useBoolState(false)
@@ -275,9 +275,9 @@ let \"FeedsScreen" = React.component((_: props) => {
       sideBorders=false
     />
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress=onPressCompose
+          onPress={_ => onPressCompose()}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -285,7 +285,7 @@ let \"FeedsScreen" = React.component((_: props) => {
               "fill": JsValue.toUnknown(theme.palette->RescriptUi.white),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={translate(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />

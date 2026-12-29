@@ -1,4 +1,4 @@
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type PostAction} from './state/composer'
 
 export function useAddImagesWithCap(

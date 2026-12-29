@@ -6,7 +6,6 @@ type logContext = [#FeedItem | #PostThreadItem | #Post | #ImmersiveVideo]
 type via = PostActions.reference
 type toggle<'state> = (unit => promise<'state>, unit => promise<'state>)
 
-@module("#/analytics/metrics") external toClout: Nullable.t<float> => option<float> = "toClout"
 @module("#/state/userActionHistory") external recordLike: array<string> => unit = "like"
 @module("#/state/userActionHistory") external recordUnlike: array<string> => unit = "unlike"
 
@@ -40,7 +39,7 @@ type reactionMetric = {
 let postClout = post =>
   switch (Post.likeCount(post), Post.repostCount(post), Post.replyCount(post)) {
   | (Nullable.Value(likes), Value(reposts), Value(replies)) =>
-    toClout(Nullable.make(likes + reposts + replies))
+    AnalyticsMetrics.toClout(Nullable.make(likes + reposts + replies))
   | _ => None
   }
 
@@ -69,7 +68,9 @@ let usePostLikeMutation = (feedDescriptor, logContext, post) => {
             JsValue.isTruthy(Profile.followedBy(viewer))
           ),
           doesLikerFollowPoster: viewer->Option.map(viewer => JsValue.isTruthy(viewer.following)),
-          likerClout: toClout(ownProfile->Option.mapOr(Nullable.Undefined, Profile.followersCount)),
+          likerClout: AnalyticsMetrics.toClout(
+            ownProfile->Option.mapOr(Nullable.Undefined, Profile.followersCount),
+          ),
           postClout: postClout(post),
           feedDescriptor,
         },

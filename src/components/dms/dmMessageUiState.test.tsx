@@ -119,12 +119,15 @@ jest.mock('#/components/Button', () => ({
     )
   },
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  ReportDialog: (props: unknown) => {
-    mockReport.push(props)
-    return <MockView testID="reportDialog" />
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    ReportDialog: (props: unknown) => {
+      mockReport.push(props)
+      return <MockView testID="reportDialog" />
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 
 const alice: chat.bsky.actor.defs.ProfileViewBasic = {
   did: 'did:plc:alice',
