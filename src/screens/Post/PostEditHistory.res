@@ -305,9 +305,7 @@ let make = ({route}: props) => {
     )->RescriptAtproto.AtUri.uriStringToString
   let {data, error, isLoading, refetch} = PostVersionsQuery.usePostVersionsQuery(Some(uri))
   let versions = data->Nullable.toOption->Option.mapOr([], data => data.PostVersionsQuery.versions)
-  PostThreadUi.useSetPostTitle(
-    versions->Array.get(0)->Option.map(PostModeration.author)->Nullable.fromOption,
-  )
+  UseSetPostTitle.useSetPostTitle(versions->Array.get(0)->Option.map(PostModeration.author))
   useViewMetric(versions)
   let notFound = PostVersionsQuery.isNotFound(JsValue.toUnknown(error))
   <Layout.ScreenView testID="postEditHistoryScreen">

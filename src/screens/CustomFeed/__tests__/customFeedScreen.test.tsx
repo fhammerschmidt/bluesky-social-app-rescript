@@ -243,13 +243,12 @@ jest.mock('#/view/com/util/fab/FAB', () => ({
     return null
   },
 }))
-jest.mock('#/view/com/post-thread/PostLikedBy', () => {
+jest.mock('#/view/com/post-thread/PostLikedByList', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {
-    PostLikedBy: ({uri}: {uri: string}) => R.createElement(Text, null, uri),
-  }
+  const PostLikedBy = ({uri}: {uri: string}) => R.createElement(Text, null, uri)
+  return {PostLikedBy, make: PostLikedBy}
 })
 function normalize(v: unknown): unknown {
   if (typeof v === 'function') return '[function]'

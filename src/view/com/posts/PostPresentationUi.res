@@ -13,7 +13,7 @@ type postRecord = {
 }
 
 type threadgateRecord
-type threadgateView = {record: unknown}
+type threadgateView = {record: unknown, lists?: array<RescriptAtproto.Graph.listView>}
 @get external threadgate: RescriptAtproto.PostView.t => Nullable.t<threadgateView> = "threadgate"
 @get external threadgatePresent: RescriptAtproto.PostView.t => threadgateView = "threadgate"
 
