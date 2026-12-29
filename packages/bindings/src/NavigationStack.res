@@ -93,30 +93,73 @@ type navigator
 external createFactory: React.component<navigatorProps> => option<staticConfig> => navigator =
   "createNavigatorFactory"
 
+type focusEvent = {target?: string}
+type screenListeners = {focus: focusEvent => unit}
+type tabBarProps
+@get external tabBarState: tabBarProps => ReactNavigation.state = "state"
+@get external tabBarNavigation: tabBarProps => ReactNavigation.navigation = "navigation"
+type layoutProps = {children: React.element}
+type layoutCallback = layoutProps => React.element
+
+type navigatorOptions = {
+  headerShown: bool,
+  fullScreenGestureEnabled?: bool,
+  contentStyle?: NativeStyle.t,
+  lazy?: bool,
+}
+
+type navigatorComponentProps = {
+  initialRouteName?: string,
+  backBehavior?: [#initialRoute],
+  screenOptions?: navigatorOptions,
+  tabBar?: tabBarProps => React.element,
+  layout?: layoutCallback,
+  screenListeners?: screenListeners,
+  children: React.element,
+}
+
+@get external navigator: navigator => React.component<navigatorComponentProps> = "Navigator"
+
+@module("@react-navigation/bottom-tabs")
+external createBottomTabNavigator: unit => navigator = "createBottomTabNavigator"
+
 module Registry = {
   type screenComponent
+  external component: React.component<'a> => screenComponent = "%identity"
   type screenLayout
 
   type staticOptions = {
-    title: string,
+    title?: string,
     requireAuth?: bool,
     gestureEnabled?: bool,
     presentation?: [#fullScreenModal],
     animation?: [#slide_from_bottom],
+    headerShown?: bool,
+    headerTransparent?: bool,
+    headerTitle?: string,
+    headerBackVisible?: bool,
+    scrollEdgeEffects?: {top: [#soft]},
+    animationTypeForReplace?: [#push | #pop],
   }
 
-  type titleRoute = {params: {name: string}}
-  type optionInput = {route: titleRoute}
+  type optionRoute
+  type titleParams = {name: string}
+  type animationParams = {animation?: [#push | #pop]}
+  @get external titleParams: optionRoute => titleParams = "params"
+  @get @return(nullable) external animationParams: optionRoute => option<animationParams> = "params"
+  type optionInput = {route: optionRoute}
   @unboxed type screenOptions = Static(staticOptions) | Dynamic(optionInput => staticOptions)
 
-  type screenProps = {
+  type screenProps<'params> = {
     name: string,
     component?: screenComponent,
     getComponent?: unit => screenComponent,
-    options: screenOptions,
+    options?: screenOptions,
+    initialParams?: 'params,
+    layout?: screenLayout,
   }
 
   type groupProps = {screenLayout: screenLayout, children: React.element}
-  @get external screen: navigator => React.component<screenProps> = "Screen"
+  @get external screen: navigator => React.component<screenProps<'params>> = "Screen"
   @get external group: navigator => React.component<groupProps> = "Group"
 }

@@ -277,11 +277,6 @@
       "count": 2
     }
   },
-  "src/lib/hooks/useWebScrollRestoration.ts": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/lib/notifications/notifications.ts": {
     "typescript/no-floating-promises": {
       "count": 4

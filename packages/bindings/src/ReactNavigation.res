@@ -124,3 +124,17 @@ external removeStateListenerCallback: (navigation, @as("state") _, unit => unit)
   "removeListener"
 
 @send external setTitle: (navigation, {title: string}) => unit = "setOptions"
+
+@send
+external addUnsafeActionListener: (
+  navigation,
+  @as("__unsafe_action__") _,
+  unit => unit,
+) => unit => unit = "addListener"
+
+@send
+external removeUnsafeActionListener: (
+  navigation,
+  @as("__unsafe_action__") _,
+  unit => unit,
+) => unit = "removeListener"
