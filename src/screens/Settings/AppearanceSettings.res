@@ -3,24 +3,11 @@ module Lingui = Bindings.Lingui
 
 type colorMode = [#light | #system | #dark]
 type darkTheme = [#dim | #dark]
-type fontFamily = [#system | #theme]
-
-type fontScale = StorageKeys.fontScale
-
 type prefs = {colorMode: colorMode, darkTheme: Nullable.t<darkTheme>}
 type setters = {setColorMode: colorMode => unit, setDarkTheme: darkTheme => unit}
 
-type fonts = {
-  family: fontFamily,
-  scale: fontScale,
-  setFontFamily: fontFamily => unit,
-  setFontScale: fontScale => unit,
-}
-
-type alf = {fonts: fonts}
 @module("#/state/ShellState") external useThemePrefs: unit => prefs = "useThemePrefs"
 @module("#/state/ShellState") external useSetThemePrefs: unit => setters = "useSetThemePrefs"
-@module("#/alf") external useAlf: unit => alf = "useAlf"
 
 type item<'value> = {label: string, name: 'value}
 
@@ -81,7 +68,7 @@ type props = {key?: string}
 
 let \"AppearanceSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
-  let {fonts} = useAlf()
+  let {fonts} = Alf.useAlf()
   let {colorMode, darkTheme} = useThemePrefs()
   let {setColorMode, setDarkTheme} = useSetThemePrefs()
   let onChangeAppearance = React.useCallback1(value => setColorMode(value), [setColorMode])

@@ -9,11 +9,6 @@ external useOpenComposer: unit => composer = "useOpenComposer"
 
 type chatParams = {conversation: string, text: string}
 
-module Tooltip = {
-  type props = {label: string, color: [#subtle], children: React.element}
-  @module("#/components/HoverTooltip") external make: React.component<props> = "HoverTooltip"
-}
-
 let feedback = (send, event) =>
   send->Option.forEach(cb => AtmosphereFeedback.sendEvent(cb, None, event))
 
@@ -119,7 +114,7 @@ let make = (~item) => {
   <PostMenuAnchor.Root control>
     <Menu.Trigger label=triggerLabel>
       {({props}) =>
-        <Tooltip label color=#subtle>
+        <HoverTooltip label color=#subtle>
           {trigger(
             props,
             triggerLabel,
@@ -129,7 +124,7 @@ let make = (~item) => {
               icon={SvgIconArrowShareRight.\"ArrowShareRight_Stroke2_Corner2_Rounded"}
             />,
           )}
-        </Tooltip>}
+        </HoverTooltip>}
     </Menu.Trigger>
     <AppThemeProvider>
       <Menu.Outer>{items}</Menu.Outer>

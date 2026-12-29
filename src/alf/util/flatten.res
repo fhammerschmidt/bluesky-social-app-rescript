@@ -1,7 +1,7 @@
 let flatten = style =>
   NativeApi.StyleSheet.flatten(style)->Nullable.fromOption->Nullable.toOption->Option.getOr(dict{})
 
-let flattenToCSS = flatten
+let flattenToCSS = style => NativeApi.StyleSheet.flattenCss(style)->Option.getOr({})
 
 type padding = {paddingTop: float, paddingBottom: float, paddingLeft: float, paddingRight: float}
 @get_index @return(nullable) external read: (dict<unknown>, string) => option<unknown> = ""

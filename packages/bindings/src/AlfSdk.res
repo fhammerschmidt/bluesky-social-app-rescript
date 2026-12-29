@@ -165,3 +165,13 @@ type styleSelector = NativeStyle.t => NativeStyle.t
 @module("@bsky.app/alf") external nativeStyle: styleSelector = "native"
 type platformStyleSelector = platformSelection<NativeStyle.t> => NativeStyle.t
 @module("@bsky.app/alf") external platformStyle: platformStyleSelector = "platform"
+
+type alphaFunction = (string, float) => string
+@unboxed type leadingValue = Pixels(float) | Unitless(string)
+type leadingInput = {fontSize?: float, lineHeight?: float}
+type leadingResult = {lineHeight: leadingValue}
+type leadingFunction = leadingInput => leadingResult
+type flattenFunction = NativeStyle.t => option<dict<unknown>>
+@module("@bsky.app/alf") @scope("utils") external alpha: alphaFunction = "alpha"
+@module("@bsky.app/alf") @scope("utils") external leading: leadingFunction = "leading"
+@module("@bsky.app/alf") @scope("utils") external flatten: flattenFunction = "flatten"
