@@ -61,7 +61,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: mockMetric})}))
 jest.mock('#/lib/link-meta/linkMeta', () => ({
   getLinkMeta: (url: string, timeout: number) => mockMeta(url, timeout),
 }))
-jest.mock('#/features/profileLinks/state', () => ({
+jest.mock('#/features/profileLinks/profileLinksState', () => ({
   useUploadLinkIcon: () => mockIcon,
 }))
 jest.mock('./safelink', () => ({checkSafelink: (url: string) => mockSafe(url)}))

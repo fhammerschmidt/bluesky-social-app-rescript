@@ -165,7 +165,7 @@ let skeleton = input => {
 }
 
 type placeholder = {@as("$type") tag: string, uri: string, depth: float, value: postValue}
-type numbering = {opThreadPostIndex: float, opThreadPostCount: float}
+type numbering = FeedSlice.numbering
 
 let postViewToThreadPlaceholder = (post, postNumbering: Nullable.t<numbering>) => {
   let uri = RescriptAtproto.PostView.uri(post)

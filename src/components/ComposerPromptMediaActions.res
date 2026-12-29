@@ -2,7 +2,7 @@ module Style = NativeStyle
 module Asset = ExpoImagePicker
 module Keyboard = NativeApi.Keyboard
 
-type imageUri = {uri: string, width: float, height: float, altText?: string}
+type imageUri = ShellComposerState.imageUri
 type mediaOptions = {imageUris?: array<imageUri>, openGallery?: bool}
 type shortcut = [#camera | #gallery]
 type props = {onOpenComposer: mediaOptions => unit, onShortcutPress?: shortcut => unit}
@@ -57,8 +57,8 @@ let galleryImages = result => {
       }
     )
     ->JsArray.slice(0., SelectMediaButtonUi.maxGalleryImages)
-    ->Array.map(asset => {
-      uri: Asset.uri(asset),
+    ->Array.map((asset): imageUri => {
+      MediaImageTypes.uri: Asset.uri(asset),
       width: Asset.width(asset),
       height: Asset.height(asset),
     })
@@ -156,7 +156,9 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
             switch image {
             | Some(image) if JsValue.isTruthy(image) =>
               onOpenComposer({
-                imageUris: [{uri: image.path, width: image.width, height: image.height}],
+                imageUris: [
+                  {MediaImageTypes.uri: image.path, width: image.width, height: image.height},
+                ],
               })
             | _ => ()
             },

@@ -120,28 +120,11 @@ type postFinder = (ReactQuery.client, string) => Iterable.t<RescriptAtproto.Post
 @module("#/state/queries/notifications/grouped")
 external notificationPosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/LegacyPostFeedCache")
-external feedPosts: postFinder = "findAllPostsInQueryData"
-
 @module("#/state/queries/QuoteQueryCache")
 external quotedPosts: postFinder = "findAllPostsInQueryData"
 
-@module("#/state/queries/search-posts-v2")
-external searchPosts: postFinder = "findAllPostsInQueryData"
-
 @module("#/state/queries/bookmarks/useBookmarksQuery")
 external bookmarkedPosts: postFinder = "findAllPostsInQueryData"
-
-@module("#/state/queries/explore-feed-previews")
-external explorePosts: postFinder = "findAllPostsInQueryData"
-
-@module("#/state/queries/LegacyPostFeedCache")
-external feedNumbering: (ReactQuery.client, string) => Nullable.t<ThreadQueryViews.numbering> =
-  "findPostNumberingInQueryData"
-
-@module("#/state/queries/explore-feed-previews")
-external exploreNumbering: (ReactQuery.client, string) => Nullable.t<ThreadQueryViews.numbering> =
-  "findPostNumberingInQueryData"
 
 let getThreadPlaceholderCandidates = (queryClient, uri, postNumbering) =>
   NativeControl.generate(() =>
@@ -151,11 +134,20 @@ let getThreadPlaceholderCandidates = (queryClient, uri, postNumbering) =>
           () => findAllPostsInQueryData(queryClient, uri)->IterableIterator.asIterable,
           // Prefer notification cache metrics to stale feed copies.
           () => notificationPosts(queryClient, uri),
-          () => feedPosts(queryClient, uri),
+          () =>
+            LegacyPostFeedCache.findAllPostsInQueryData(
+              queryClient,
+              uri,
+            )->IterableIterator.asIterable,
           () => quotedPosts(queryClient, uri),
-          () => searchPosts(queryClient, uri),
+          () =>
+            SearchPostsV2.findAllPostsInQueryData(queryClient, uri)->IterableIterator.asIterable,
           () => bookmarkedPosts(queryClient, uri),
-          () => explorePosts(queryClient, uri),
+          () =>
+            ExploreFeedPreviews.findAllPostsInQueryData(
+              queryClient,
+              uri,
+            )->IterableIterator.asIterable,
         ]->Array.asIterable,
       factory =>
         NativeControl.flatMapGenerator(factory, post =>
@@ -165,9 +157,10 @@ let getThreadPlaceholderCandidates = (queryClient, uri, postNumbering) =>
   )
 
 let getThreadPlaceholder = (queryClient, uri) => {
-  let numbering = feedNumbering(queryClient, uri)
+  let numbering =
+    LegacyPostFeedCache.findPostNumberingInQueryData(queryClient, uri)->Nullable.fromOption
   let postNumbering = Nullable.isNullable(numbering)
-    ? exploreNumbering(queryClient, uri)
+    ? ExploreFeedPreviews.findPostNumberingInQueryData(queryClient, uri)->Nullable.fromOption
     : numbering
   let partial = ref(Nullable.undefined)
   for item of IterableIterator.asIterable(

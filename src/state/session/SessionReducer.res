@@ -1,39 +1,30 @@
-@module("#/lib/notifications/notifications")
-external unregisterPushToken: array<SessionUtil.temporaryClient> => promise<unit> =
-  "unregisterPushToken"
-
-type pushLog = {did: string}
-type pushFailure = {did: string, error: JsPromise.reason}
-type pushFailureAll = {error: JsPromise.reason}
-
-@module("#/lib/notifications/util") @scope("logger")
-external pushDebug: (string, pushLog) => unit = "debug"
-
-@module("#/lib/notifications/util") @scope("logger")
-external pushDebugNoContext: string => unit = "debug"
-
-@module("#/lib/notifications/util") @scope("logger")
-external pushErrorAll: (string, pushFailureAll) => unit = "error"
-
-@module("#/lib/notifications/util") @scope("logger")
-external pushError: (string, pushFailure) => unit = "error"
-
 @val @scope("JSON")
 external serializeAccount: option<SessionAccount.t> => option<string> = "stringify"
 
 let revokePush = (accounts, did: option<string>) =>
   SessionUtil.createTemporaryClientsAndResume(accounts)
-  ->JsPromise.thenMap(clients => unregisterPushToken(clients))
+  ->JsPromise.thenMap(clients => Notifications.unregisterPushToken(clients))
   ->JsPromise.thenDo(_ =>
     switch did {
-    | Some(did) => pushDebug("Push token unregistered", {did: did})
-    | None => pushDebugNoContext("Push token unregistered")
+    | Some(did) =>
+      NotificationLogger.debug(NotificationLogger.logger, "Push token unregistered", {"did": did})
+    | None => NotificationLogger.debugMessage(NotificationLogger.logger, "Push token unregistered")
     }
   )
   ->JsPromise.catchRaw(error =>
     switch did {
-    | Some(did) => pushError("Failed to unregister push token", {did, error})
-    | None => pushErrorAll("Failed to unregister push token", {error: error})
+    | Some(did) =>
+      NotificationLogger.error(
+        NotificationLogger.logger,
+        "Failed to unregister push token",
+        {"did": did, "error": error},
+      )
+    | None =>
+      NotificationLogger.error(
+        NotificationLogger.logger,
+        "Failed to unregister push token",
+        {"error": error},
+      )
     }
   )
   ->ignore

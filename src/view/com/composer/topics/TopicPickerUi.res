@@ -143,7 +143,4 @@ module Pressable = {
 
 @module("#/alf") @scope("atoms") external textLg: Style.t = "text_lg"
 
-@module("#/state/queries/search-topics")
-external useSearchQuery: (string, bool) => RecentTopics.query = "useSearchTopicsQuery"
-
 @module("react") external useStringState: string => (string, string => unit) = "useState"

@@ -128,8 +128,8 @@ jest.mock('#/components/Dialog', () => ({
   },
   Handle: () => null,
 }))
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: ({
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = ({
     testID,
     onPress,
     accessibilityLabel,
@@ -137,8 +137,9 @@ jest.mock('#/view/com/util/fab/FAB', () => ({
     testID: string
     onPress: () => void
     accessibilityLabel: string
-  }) => mockCreateElement(MockPressable, {testID, onPress, accessibilityLabel}),
-}))
+  }) => mockCreateElement(MockPressable, {testID, onPress, accessibilityLabel})
+  return {FAB: mockComponent, make: mockComponent}
+})
 jest.mock('#/components/dms/InitiateChatFlow', () => ({
   InitiateChatFlow: (props: Parameters<typeof mockFlow>[0]) => {
     mockFlow(props)

@@ -1,21 +1,7 @@
-type topic = {value: string, postCount: float, postCountWindow: float}
 type storage
 @module("#/storage") external account: storage = "account"
 @send external read: (storage, (string, string)) => Nullable.t<array<string>> = "get"
 @send external write: (storage, (string, string), array<string>) => unit = "set"
-
-type query = {
-  data: Nullable.t<array<topic>>,
-  isFetching: bool,
-  isError: bool,
-  isPending: bool,
-  refetch: unit => promise<unknown>,
-}
-
-type queryOptions = {limit: float, staleTime: float}
-
-@module("#/state/queries/search-topics")
-external useRecentQuery: (string, bool, queryOptions) => query = "useSearchTopicsQuery"
 
 let maxRecentTopics = 3
 
@@ -27,7 +13,11 @@ let getRecentTopics = did =>
   ->Array.slice(~start=0, ~end=maxRecentTopics)
 
 let useRecentTopic = value => {
-  let {data, isFetching, isError} = useRecentQuery(value, true, {limit: 100., staleTime: 0.})
+  let {data, isFetching, isError} = SearchTopics.useSearchTopicsQuery(
+    value,
+    true,
+    Some({limit: 100., staleTime: 0.}),
+  )
   if isFetching || isError {
     None
   } else {

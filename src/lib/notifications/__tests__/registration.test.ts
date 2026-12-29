@@ -27,6 +27,12 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
   usePdsClient: () => mockClient,
 }))
+jest.mock('#/state/session/SessionContexts', () =>
+  jest.requireMock('#/state/session'),
+)
+jest.mock('#/ageAssurance/AgeAssuranceContext', () =>
+  jest.requireMock('#/ageAssurance'),
+)
 jest.mock('#/ageAssurance', () => ({
   // A new object every render, like the real context value when data loads
   useAgeAssurance: () => ({

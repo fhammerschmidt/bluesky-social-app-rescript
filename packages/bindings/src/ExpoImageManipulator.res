@@ -19,3 +19,9 @@ external jpeg: [#jpeg | #png | #webp] = "JPEG"
 
 @get external renderedHeight: imageRef => float = "height"
 @get external renderedWidth: imageRef => float = "width"
+
+type cropArea = {originX: float, originY: float, width: float, height: float}
+@send external crop: (context, cropArea) => context = "crop"
+
+@module("expo-image-manipulator") @scope("SaveFormat")
+external png: [#jpeg | #png | #webp] = "PNG"

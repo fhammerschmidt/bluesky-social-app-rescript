@@ -11,7 +11,7 @@ type props = {
   isPlaceholderProfile?: bool,
 }
 
-type buttonsProps = {profile: Profile.view}
+type buttonsProps = ProfileHeaderLabelerButtons.props
 
 let stringOr = (value, fallback) =>
   switch value {

@@ -1,8 +1,5 @@
 module Style = NativeStyle
 
-type config = {enabled: bool}
-@module("#/state/service-config") external useTrendingConfig: unit => config = "useTrendingConfig"
-
 @get external topicsFeature: PostUi.features => unknown = "TrendingExploreTopicsCountValue"
 @send external getValue: (PostUi.features, unknown, float) => float = "getValue"
 

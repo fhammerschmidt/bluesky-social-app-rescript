@@ -5,18 +5,32 @@ module Lex = LexiconBindings
 @module("#/lib/api/resolve") @instanceOf("EmbeddingDisabledError")
 type embeddingDisabledError = private JsError.t
 
-@unboxed
-type quoteError =
-  | EmbeddingDisabled(embeddingDisabledError)
-  | OtherObject(dict<unknown>)
-  | OtherString(string)
-  | OtherNumber(float)
-  | OtherBoolean(bool)
-  | OtherBigInt(bigint)
-  | OtherSymbol(Symbol.t)
-  | OtherFunction(unit => unknown)
+module ErrorClasses = {
+  @@warning("-37")
 
-type resolved
+  @unboxed
+  type reason =
+    | EmbeddingDisabled(embeddingDisabledError)
+    | Error(JsError.t)
+    | Object(dict<unknown>)
+    | String(string)
+    | Number(float)
+    | Boolean(bool)
+    | BigInt(bigint)
+    | Symbol(Symbol.t)
+    | Function(unit => unknown)
+    | @as(null) Null
+    | @as(undefined) Undefined
+
+  let isEmbeddingDisabled = (reason: JsPromise.reason) =>
+    switch (reason :> reason) {
+    | EmbeddingDisabled(_) => true
+    | _ => false
+    }
+}
+
+let isEmbeddingDisabled = ErrorClasses.isEmbeddingDisabled
+type resolved = ResolveLink.resolvedLink
 @get external type_: resolved => string = "type"
 @get external kind: resolved => option<string> = "kind"
 @get external rawView: resolved => unknown = "view"
@@ -50,12 +64,13 @@ let useQuoteValidation = (
       let problem = switch uncheckedQuoteError {
       | Nullable.Value(error) if V.isTruthy(error) =>
         Some(
-          switch error {
-          | EmbeddingDisabled(_) => {
+          if isEmbeddingDisabled(error) {
+            {
               message: l(Lingui.msg({message: "This post's author has disabled quote posts."})),
               kind: #warning,
             }
-          | _ => {
+          } else {
+            {
               message: l(Lingui.msg({message: "Couldn’t load the post to quote"})),
               kind: #error,
             }
@@ -101,9 +116,9 @@ let useQuoteValidation = (
   }, (uncheckedQuoteUri, uncheckedQuote, uncheckedQuoteError, thread, l))
 }
 
-type queryResult = {data: Nullable.t<resolved>}
+type queryResult = ReactQuery.observedQueryResult<resolved>
 
-let hasUnavailableChatInvite = queries =>
+let hasUnavailableChatInvite = (queries: array<queryResult>) =>
   queries->Array.some(query =>
     switch query.data {
     | Nullable.Value(data) if type_(data) == "chat-invite" =>
@@ -115,7 +130,7 @@ let hasUnavailableChatInvite = queries =>
 type method
 @module("#/lexicons") @scope(("app", "bsky", "draft")) external createDraft: method = "createDraft"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<[#DraftLimitReached]> = "matchXrpcError"
 
 let useDraftSaveError = () => {
@@ -202,7 +217,7 @@ let validatePublishPolls = (posts: array<T.post>, composerDispatch, setPollQuest
     }
   }
 
-let forEachShareableInvite = (queries, callback) =>
+let forEachShareableInvite = (queries: array<queryResult>, callback) =>
   queries->Array.forEach(query =>
     switch query.data {
     | Nullable.Value(data) if type_(data) == "chat-invite" =>
