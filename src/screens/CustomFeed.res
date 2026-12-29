@@ -78,9 +78,9 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
         />
       : ReactElements.falseNode}
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress={() => openComposer({logContext: #Fab})}
+          onPress={_ => openComposer({logContext: #Fab})}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -88,7 +88,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
               "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={l(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />

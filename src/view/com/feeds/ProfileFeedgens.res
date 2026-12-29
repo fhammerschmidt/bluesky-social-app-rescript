@@ -156,7 +156,7 @@ let \"ProfileFeedgens" = React.component((
   React.useEffect3(() => {
     if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }

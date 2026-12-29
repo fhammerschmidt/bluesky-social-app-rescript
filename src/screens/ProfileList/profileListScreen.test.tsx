@@ -268,13 +268,14 @@ jest.mock('#/components/dialogs/lists/ListAddRemoveUsersDialog', () => {
 jest.mock('#/components/icons/SvgIconEditBig', () => ({
   EditBig_Stroke2_Corner2_Rounded: () => <MockText>edit</MockText>,
 }))
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: ({onPress}: {onPress: () => void}) => (
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = ({onPress}: {onPress: () => void}) => (
     <MockPressable testID="fab" onPress={onPress}>
       <MockText>fab</MockText>
     </MockPressable>
-  ),
-}))
+  )
+  return {FAB: mockComponent, make: mockComponent}
+})
 
 const props = {
   route: {params: {name: 'owner.test', rkey: 'list'}},

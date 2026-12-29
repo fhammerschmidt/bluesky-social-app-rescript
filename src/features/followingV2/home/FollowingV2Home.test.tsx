@@ -191,10 +191,14 @@ jest.mock('#/screens/Home/NoFeedsPinned', () => {
   const component = () => null
   return {NoFeedsPinned: component, make: component}
 })
-jest.mock('#/view/com/util/MainScrollProvider', () => ({
-  useHomeHeaderMode: () => mockHeader,
-  HomeHeaderModeProvider: ({children}: PropsWithChildren) => children,
-}))
+jest.mock('#/view/com/util/MainScrollProvider', () => {
+  const mockComponent = ({children}: PropsWithChildren) => children
+  return {
+    useHomeHeaderMode: () => mockHeader,
+    HomeHeaderModeProvider: mockComponent,
+    HeaderModeProvider$make: mockComponent,
+  }
+})
 jest.mock('#/lib/hooks/useSetTitle', () => ({
   useSetTitle: (value: unknown) => mockTrace.push(['title', value]),
 }))

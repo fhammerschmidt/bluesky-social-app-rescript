@@ -46,13 +46,6 @@ let postTestID = testID =>
   | _ => Nullable.undefined
   }
 
-module MainScrollProvider = {
-  type props = {children: React.element}
-
-  @module("#/view/com/util/MainScrollProvider")
-  external make: React.component<props> = "MainScrollProvider"
-}
-
 module PostFeed = {
   type props = {
     testID: Nullable.t<string>,

@@ -243,12 +243,13 @@ jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
   }
   return {LoadLatestBtn: Component, make: Component}
 })
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: (p: Record<string, unknown>) => {
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = (p: Record<string, unknown>) => {
     mockFabProps = p
     return null
-  },
-}))
+  }
+  return {FAB: mockComponent, make: mockComponent}
+})
 jest.mock('#/view/com/post-thread/PostLikedByList', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =

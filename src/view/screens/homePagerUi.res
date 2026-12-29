@@ -21,9 +21,6 @@ external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiv
 @module("#/storage/hooks/demoMode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 
-@module("#/view/com/util/MainScrollProvider")
-external useHomeHeaderMode: unit => Reanimated.sharedValue<float> = "useHomeHeaderMode"
-
 @module("#/lib/constants") external prodDefaultFeed: string => string = "PROD_DEFAULT_FEED"
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 

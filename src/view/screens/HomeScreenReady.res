@@ -80,7 +80,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   }, [selectedIndex])
 
   let {hasSession} = BadgeUi.useSession()
-  let headerMode = HomePagerUi.useHomeHeaderMode()
+  let headerMode = MainScrollProvider.useHomeHeaderMode()
   let withSpring = Animated.withSpringAnimatableValue
   let springDefaults = Animated.springDefaults
   let showHeader = React.useMemo1(() =>

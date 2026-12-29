@@ -306,14 +306,14 @@ module Feed = {
         <TopicPostList key={sort :> string} results hideTopic=true />
       </NativeView>
       {currentAccount->Option.isSome
-        ? <ProfileListScreenUi.Fab
+        ? <FAB
             testID="topicComposeFAB"
-            onPress={() => onCompose(None)}
+            onPress={_ => onCompose(None)}
             icon={React.jsx(
               SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
               dict{"size": JsValue.toUnknown("lg"), "fill": JsValue.toUnknown(theme.palette.white)},
             )}
-            accessibilityRole=#button
+            accessibilityRole="button"
             accessibilityLabel=composeLabel
             accessibilityHint=""
           />

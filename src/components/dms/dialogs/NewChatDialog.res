@@ -58,14 +58,14 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   )
   <>
     {!chatDisabled
-      ? <U.Fab
+      ? <FAB
           testID="newChatFAB"
-          onPress=wrappedOnPress
+          onPress={_ => wrappedOnPress()}
           icon={React.jsx(
             SvgIconMessage.\"MessagePlus_Stroke2_Corner0_Rounded",
             dict{"size": JsValue.toUnknown("lg"), "fill": JsValue.toUnknown(t.palette->U.white)},
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={l(Lingui.msg({message: "New chat"}))}
           accessibilityHint=""
         />
