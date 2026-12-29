@@ -58,6 +58,7 @@ module Text = {
 
 type hitSlop = NativeEvents.hitSlop
 @module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
+@module("#/lib/constants") external hitSlop10Input: NativeEvents.hitSlopInput = "HITSLOP_10"
 type interaction = {hovered: bool, focused: bool, pressed: bool}
 
 module RenderLink = {

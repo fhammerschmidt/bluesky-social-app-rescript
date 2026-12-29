@@ -22,8 +22,6 @@ Index.prefetchAgeAssuranceConfig()
 LiveEventContext.prefetchLiveEvents()->ignore
 AppConfig.prefetchAppConfig()->ignore
 
-module AgeAssuranceProvider = Index
-
 module InnerApp = {
   @react.component
   let make = () => {
@@ -50,7 +48,7 @@ module InnerApp = {
                 <BetaUserStorageSync />
                 <PolicyUpdateContext>
                   <LiveEventContext>
-                    <AgeAssuranceProvider>
+                    <Index>
                       <ShellComposerState>
                         <MessageProviders>
                           <LabelDefinitions>
@@ -90,7 +88,7 @@ module InnerApp = {
                           </LabelDefinitions>
                         </MessageProviders>
                       </ShellComposerState>
-                    </AgeAssuranceProvider>
+                    </Index>
                   </LiveEventContext>
                 </PolicyUpdateContext>
               </ReactQueryProvider>
