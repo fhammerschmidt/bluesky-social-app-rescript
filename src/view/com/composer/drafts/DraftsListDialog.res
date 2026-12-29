@@ -4,10 +4,6 @@ module D = DraftTypes
 module Style = NativeStyle
 module V = JsValue
 module View = U.View
-@module("./state/queries") external useDraftsQuery: unit => D.query = "useDraftsQuery"
-
-@module("./state/queries")
-external useDeleteDraftMutation: unit => D.deleteMutation = "useDeleteDraftMutation"
 
 module RefreshError = {
   @react.component
@@ -57,8 +53,9 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useDraftsQuery()
-  let {mutate: deleteDraft} = useDeleteDraftMutation()
+  } = DraftQueries.useDraftsQuery()
+  let data = data->Nullable.toOption
+  let {mutate: deleteDraft} = DraftQueries.useDeleteDraftMutation()
   let listBackgroundColor = U.select(
     t->U.themeName,
     {light: t.palette.contrast_50, dark: t.palette->U.contrast0, dim: "#000000"},

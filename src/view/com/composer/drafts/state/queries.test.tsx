@@ -5,8 +5,8 @@ import {useAppviewClient, useChatClient} from '#/state/session'
 import {type ComposerState} from '#/view/com/composer/state/composer'
 import {app} from '#/lexicons'
 import {logger} from './DraftLogger'
+import {useSaveDraftMutation} from './DraftQueries'
 import {composerStateToDraft} from './DraftSerialize'
-import {useSaveDraftMutation} from './queries'
 
 jest.unmock('multiformats/cid')
 jest.mock('#/lib/async/timeout', () => ({

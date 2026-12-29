@@ -140,7 +140,7 @@ let \"DraftItem" = ({draft, onSelect, onDelete}: props) => {
     draft.meta.isOriginatingDevice && draft.meta.hasMissingMedia->Option.getOr(false)
   let hasMetadata = draft.meta.replyCount > 0. || mediaExistsOnOtherDevice || draft.meta.hasQuotes
   let isUnknownDevice = React.useMemo1(() => {
-    let raw = draft.draft->D.deviceName
+    let raw = draft.draft.deviceName
     raw === Some(DeviceName.\"FALLBACK_IOS") ||
     raw === Some(DeviceName.\"FALLBACK_ANDROID") ||
     raw === Some(DeviceName.\"FALLBACK_WEB")
@@ -207,7 +207,7 @@ let \"DraftItem" = ({draft, onSelect, onDelete}: props) => {
                         ? l(Lingui.msg({message: "Media stored on another device"}))
                         : l(
                             Lingui.msg({
-                              message: U.optionalStringMacroTemplate`Media stored on ${draft.draft->D.deviceName}`,
+                              message: U.optionalStringMacroTemplate`Media stored on ${draft.draft.deviceName}`,
                               comment: `Example: "Media stored on John's iPhone"`,
                             }),
                           )}

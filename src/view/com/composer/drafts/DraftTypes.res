@@ -10,7 +10,6 @@ type post = {
 }
 
 type rawDraft = RescriptAtproto.DraftWire.t
-@get external deviceName: rawDraft => option<string> = "deviceName"
 
 type meta = {
   isOriginatingDevice: bool,
@@ -32,22 +31,5 @@ type summary = {
   meta: meta,
 }
 
-type page = {drafts: array<summary>}
-type queryData = {pages: array<page>}
-
-type query = {
-  data: option<queryData>,
-  isLoading: bool,
-  isError: bool,
-  isFetching: bool,
-  isRefetching: bool,
-  isRefetchError: bool,
-  isFetchingNextPage: bool,
-  isFetchNextPageError: bool,
-  hasNextPage: bool,
-  fetchNextPage: unit => promise<unknown>,
-  refetch: unit => promise<unknown>,
-}
-
+type page = {cursor: option<string>, drafts: array<summary>}
 type deleteInput = {draftId: string, draft: rawDraft}
-type deleteMutation = {mutate: deleteInput => unit}

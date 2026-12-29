@@ -42,11 +42,11 @@ import * as Publication from './ComposerPublication'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
 import * as VideoPreparation from './ComposerVideoPreparation'
-import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {
   useCleanupPublishedDraftMutation,
   useSaveDraftMutation,
-} from './drafts/state/queries'
+} from './drafts/state/DraftQueries'
+import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {
   composerReducer,
   createComposerState,

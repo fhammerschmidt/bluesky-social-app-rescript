@@ -198,6 +198,9 @@ type infiniteQueryResult<'page> = {
   isError: bool,
   error: Nullable.t<unknown>,
   refetch: unit => promise<unknown>,
+  isRefetching: bool,
+  isRefetchError: bool,
+  isFetchNextPageError: bool,
 }
 
 @get @return(nullable)

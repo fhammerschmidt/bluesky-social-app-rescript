@@ -5,15 +5,15 @@ import {act, renderHook} from '@testing-library/react-native'
 import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
 import * as Session from './ComposerSession'
+import {type DraftSummary} from './drafts/DraftTypes'
 import {type RestoredVideo} from './drafts/state/DraftRestore'
-import {type DraftSummary} from './drafts/state/schema'
 import {type ComposerAction, type PostDraft} from './state/composer'
 
 const mockLoad = jest.fn()
 const mockRefs = jest.fn()
 const mockPosts = jest.fn()
 const mockDebug = jest.fn()
-jest.mock('./drafts/state/queries', () => ({
+jest.mock('./drafts/state/DraftLoadMedia', () => ({
   loadDraftMedia: (draft: unknown) => mockLoad(draft),
 }))
 jest.mock('./drafts/state/DraftDisplay', () => ({

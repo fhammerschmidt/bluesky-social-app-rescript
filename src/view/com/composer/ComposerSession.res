@@ -11,11 +11,6 @@ type loaded = {draftId: string, loadedMediaCount: int, originalLocalRefCount: in
 
 type restoredVideo = DraftRestore.restoredVideo
 
-type loadedMedia = {loadedMedia: Map.t<string, string>}
-
-@module("./drafts/state/queries")
-external loadDraftMedia: Draft.rawDraft => promise<loadedMedia> = "loadDraftMedia"
-
 type analytics = ComposerClose.analytics
 
 type draftLoadMetric = {
@@ -33,7 +28,7 @@ external draftLoadMetric: (analytics, @as("draft:load") _, draftLoadMetric) => u
 let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt) =>
   React.useCallback3(async (summary: Draft.summary) => {
     logger->logLoading("loading draft for editing", {draftId: summary.id})
-    let {loadedMedia} = await loadDraftMedia(summary.draft)
+    let {loadedMedia} = await DraftLoadMedia.loadDraftMedia(summary.draft)
     let originalLocalRefs = DraftDisplay.extractLocalRefs(summary.draft)
     logger->logLoaded(
       "draft loaded",

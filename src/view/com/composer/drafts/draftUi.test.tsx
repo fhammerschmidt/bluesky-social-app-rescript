@@ -13,7 +13,7 @@ import {messages as en} from '#/locale/locales/en/messages'
 import {type DialogControlProps} from '#/components/Dialog'
 import {DraftItem} from './DraftItem'
 import {DraftsButton} from './DraftsButton'
-import {type DraftPostDisplay, type DraftSummary} from './state/schema'
+import {type DraftPostDisplay, type DraftSummary} from './DraftTypes'
 
 let mockWeb = false
 const mockEvents: string[] = []
