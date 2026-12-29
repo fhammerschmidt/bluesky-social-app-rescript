@@ -1,18 +1,3 @@
-type media = {uri: string, width: float, height: float}
-
-type composerParams = {
-  text: option<string>,
-  imageUris?: array<media>,
-  videoUri?: media,
-  quoteUri: option<RescriptAtproto.AtUri.uriString>,
-  logContext: [#Deeplink],
-}
-
-type composer = {openComposer: composerParams => unit}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
-
 type metricData = {to: string, referrer: string, hostname: string}
 
 @send

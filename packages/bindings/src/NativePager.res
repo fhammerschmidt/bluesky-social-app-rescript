@@ -33,7 +33,7 @@ type animatedProps = {
   testID?: string,
   style: NativeStyle.t,
   initialPage: int,
-  scrollEnabled: bool,
+  scrollEnabled?: bool,
   onLayout: option<NativeEvents.sizeEvent => unit>,
   onPageScroll: eventHandler,
   children: React.element,
@@ -41,3 +41,13 @@ type animatedProps = {
 
 @module("react-native-pager-view")
 external animatedSource: React.component<animatedProps> = "default"
+
+// Native worklet dependency analysis receives the complete handlers object.
+type eventHandlers = {
+  onPageScroll: event => unit,
+  onPageScrollStateChanged: event => unit,
+  onPageSelected: event => unit,
+}
+
+type handlerState = {doDependenciesDiffer: bool}
+@module("react-native-reanimated") external useHandler: eventHandlers => handlerState = "useHandler"

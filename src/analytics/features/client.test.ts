@@ -4,15 +4,16 @@ import {
   setPolyfills,
 } from '@growthbook/growthbook'
 
-import {createGrowthBook, refreshGrowthBook} from '#/analytics/features/client'
+import {
+  createGrowthBook,
+  refreshGrowthBook,
+} from '#/analytics/features/GrowthBookClient'
 
 const mockLogInfo = jest.fn()
-jest.mock('#/logger', () => ({
-  Logger: {
-    Context: {Growthbook: 'growthbook'},
-    create: () => ({info: (...args: unknown[]) => mockLogInfo(...args)}),
-  },
-}))
+jest.mock('#/logger', () => {
+  const create = () => ({info: (...args: unknown[]) => mockLogInfo(...args)})
+  return {create, Logger: {Context: {Growthbook: 'growthbook'}, create}}
+})
 
 const options = {apiHost: 'https://events.test/gb', clientKey: 'sdk-test'}
 const fallback: FeatureApiResponse = {

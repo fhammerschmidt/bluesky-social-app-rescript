@@ -57,7 +57,7 @@ let \"StepProfile" = React.component((_props: props) => {
   let t = RescriptUi.useTheme()
   let {gtMobile} = RescriptUi.useBreakpoints()
   let {requestPhotoAccessIfNeeded} = UsePermissions.usePhotoLibraryPermission()
-  let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
+  let requestNotificationsPermission = Notifications.useRequestNotificationsPermission()
   let creatorControl = BadgeUi.useDialogControl()
   let (error, setError) = ReactState.useStringState("")
   let {state, dispatch} = State.useOnboardingInternalState()

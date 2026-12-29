@@ -28,9 +28,6 @@ type seenParams = {seenAt: string}
 @module("#/lexicons") @scope(("app", "bsky", "notification"))
 external updateSeen: RescriptAtproto.Client.method<seenParams, unit> = "updateSeen"
 
-@module("#/lib/notifications/notifications")
-external resetBadgeCount: unit => promise<unit> = "resetBadgeCount"
-
 let stateContext = React.createContext("")
 ReactState.setContextDisplayName(stateContext, "NotificationsUnreadStateContext")
 let lastCheckContext = React.createContext(Nullable.undefined)
@@ -195,7 +192,7 @@ let make =
         setNumUnread("")
         setLastCheck(Modify(check => Query.markUnreadCheckSeen(check, Date.getTime(seenAt))))
         broadcast->postMessage({event: ""})
-        resetBadgeCount()->ignore
+        Notifications.resetBadgeCount()->ignore
       },
     }, [client])
 

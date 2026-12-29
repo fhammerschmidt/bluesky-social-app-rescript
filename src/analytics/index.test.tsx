@@ -2,6 +2,19 @@ import {act, render} from '@testing-library/react-native'
 
 import {onAppStateChange} from '#/lib/appState'
 import {getEntries} from '#/logger/logDump'
+import {type Metrics, metrics} from '#/analytics/AnalyticsMetrics'
+import {useMeta} from '#/analytics/AnalyticsUtils'
+import {features, setAttributes} from '#/analytics/features'
+import {getDeviceId, getSessionId} from '#/analytics/identifiers'
+import {
+  type MergeableMetadata,
+  type Metadata,
+  type MetricMetadata,
+} from '#/analytics/metadata'
+import {MetricsClient} from '#/analytics/metrics/MetricsClient'
+import {recordSessionActivity} from '#/analytics/SessionActivityWeb'
+import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
+import {account, device} from '#/storage'
 import {
   type AnalyticsBaseContextType,
   AnalyticsContext,
@@ -10,34 +23,25 @@ import {
   type Features,
   useAnalytics,
   useAnalyticsBase,
-} from '#/analytics'
-import {features, setAttributes} from '#/analytics/features'
-import {getDeviceId, getSessionId} from '#/analytics/identifiers'
-import {
-  type MergeableMetadata,
-  type Metadata,
-  type MetricMetadata,
-} from '#/analytics/metadata'
-import {type Metrics, metrics} from '#/analytics/metrics'
-import {MetricsClient} from '#/analytics/metrics/client'
-import {recordSessionActivity} from '#/analytics/useSessionActivity/index.web'
-import {useMeta} from '#/analytics/utils'
-import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
-import {account, device} from '#/storage'
+} from '../analytics'
 
 jest.mock('#/lib/appState', () => ({
   onAppStateChange: jest.fn(() => ({remove: jest.fn()})),
 }))
 jest.mock('#/env', () => ({ENV: 'test', IS_NATIVE: true}))
-jest.mock('#/logger/transports/sentry', () => ({sentryTransport: jest.fn()}))
-jest.mock('#/logger/transports/console', () => ({consoleTransport: jest.fn()}))
+jest.mock('#/logger/transports/LoggerSentryTransport', () => ({
+  sentryTransport: jest.fn(),
+}))
+jest.mock('#/logger/transports/LoggerConsoleTransport', () => ({
+  consoleTransport: jest.fn(),
+}))
 jest.mock('#/logger/sentry/featureFlags', () => ({
   recordFeatureFlagEvaluation: jest.fn(),
 }))
-jest.mock('#/analytics/features/bootstrap', () => ({
+jest.mock('#/analytics/features/FeatureBootstrap', () => ({
   readFeatureBootstrap: () => ({features: {}}),
 }))
-jest.mock('#/analytics/features/client', () => {
+jest.mock('#/analytics/features/GrowthBookClient', () => {
   const {GrowthBook} = jest.requireActual<
     typeof import('@growthbook/growthbook')
   >('@growthbook/growthbook')
@@ -46,8 +50,8 @@ jest.mock('#/analytics/features/client', () => {
     refreshGrowthBook: () => Promise.resolve(),
   }
 })
-jest.mock('#/analytics/metrics', () => ({metrics: {track: jest.fn()}}))
-jest.mock('#/analytics/identifiers/device', () => ({
+jest.mock('#/analytics/AnalyticsMetrics', () => ({metrics: {track: jest.fn()}}))
+jest.mock('#/analytics/identifiers/AnalyticsDevice', () => ({
   getDeviceId: jest.fn(),
   getAndMigrateDeviceId: () => Promise.resolve('device-a'),
 }))

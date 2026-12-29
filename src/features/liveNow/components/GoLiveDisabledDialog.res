@@ -1,7 +1,7 @@
 module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-type props = {control: BadgeUi.dialogControl, status: LiveDialogUi.appealStatus}
+type props = {control: BadgeUi.dialogControl, status: LiveStatusTypes.status}
 
 let dialogInner = (props: props) => {
   let {translate: l} = Lingui.useLingui()
@@ -12,11 +12,11 @@ let dialogInner = (props: props) => {
       if !JsValue.isTruthy(client->LiveDialogUi.clientDid) {
         JsError.throwWithMessage("Not logged in")
       }
-      let uri = switch props.status.uri {
+      let uri = switch LiveStatusTypes.uri(props.status) {
       | Nullable.Value(uri) if uri !== "" => uri
       | _ => JsError.throwWithMessage("Status is missing uri or cid")
       }
-      let cid = switch props.status.cid {
+      let cid = switch LiveStatusTypes.cid(props.status) {
       | Nullable.Value(cid) if cid !== "" => cid
       | _ => JsError.throwWithMessage("Status is missing uri or cid")
       }

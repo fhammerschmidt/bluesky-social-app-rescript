@@ -2,23 +2,27 @@ import {StyleSheet, View} from 'react-native'
 import {render} from '@testing-library/react-native'
 
 import {space} from '#/alf/tokens'
-import {Outer} from './index'
+import {Outer} from '../Toast'
 
 jest.mock('sonner-native', () => ({
   toast: {custom: jest.fn()},
   Toaster: () => null,
 }))
 jest.mock('#/alf', () => ({
+  tokens: {
+    space:
+      jest.requireActual<typeof import('#/alf/tokens')>('#/alf/tokens').space,
+  },
   atoms: {
     px_xl: {paddingHorizontal: 20},
     w_full: {width: '100%'},
   },
 }))
-jest.mock('#/components/Toast/Toast', () => ({
-  Outer: ({children}: {children: React.ReactNode}) => children,
-  Icon: () => null,
-  Text: () => null,
-  ToastConfigProvider: () => null,
+jest.mock('#/components/ToastPresentation', () => ({
+  OuterView$make: ({children}: {children: React.ReactNode}) => children,
+  IconView$make: () => null,
+  TextView$make: () => null,
+  ConfigView$make: () => null,
 }))
 
 it('caps and centers the native toast wrapper while retaining its phone gutters', () => {

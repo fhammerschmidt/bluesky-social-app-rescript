@@ -1,7 +1,7 @@
 import {RichText} from '@bsky/sdk/richtext'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
-import {type ComposerImage, type InitialImage} from '#/state/gallery'
+import {type ComposerImage, type InitialImage} from '#/state/ComposerImageState'
 import {createPostgateRecord} from '#/state/queries/postgate/PostgatePolicy'
 import {
   composerReducer,
@@ -14,7 +14,7 @@ let mockId = 0
 jest.mock('nanoid/non-secure', () => ({
   nanoid: () => 'composer-test-' + ++mockId,
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createInitialImages: (uris: InitialImage[] = []) =>
     uris.map(({uri, width, height, altText = ''}) => ({
       alt: altText,

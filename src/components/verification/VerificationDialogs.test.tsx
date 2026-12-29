@@ -242,8 +242,8 @@ jest.mock('#/components/ProfileCardMain', () => ({
     </MockPressable>
   ),
 }))
-jest.mock('#/components/verification/VerificationRemovePrompt', () => ({
-  VerificationRemovePrompt: ({
+jest.mock('#/components/verification/VerificationRemovePrompt', () => {
+  const VerificationRemovePrompt = ({
     control,
     profile,
     verifications,
@@ -254,12 +254,14 @@ jest.mock('#/components/verification/VerificationRemovePrompt', () => ({
     verifications: Verification[]
     onConfirm: () => void
   }) => {
+    'use no memo'
     mockPromptProps.push({control: control.id, profile, verifications})
     return (
       <MockPressable testID={`confirm:${control.id}`} onPress={onConfirm} />
     )
-  },
-}))
+  }
+  return {VerificationRemovePrompt, make: VerificationRemovePrompt}
+})
 const local = setupI18n({locale: 'en', messages: {en: {}}})
 const wrap = (element: React.ReactElement) => (
   <I18nProvider i18n={local}>{element}</I18nProvider>

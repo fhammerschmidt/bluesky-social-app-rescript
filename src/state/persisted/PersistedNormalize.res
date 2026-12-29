@@ -1,6 +1,5 @@
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logError: (string, safeLog) => unit = "error"
-@module("#/lib/functions") external dedupArray: array<string> => array<string> = "dedupArray"
 
 let normalizeLanguageTagToTwoLetterCode = tag =>
   Bcp47.parse(tag).language->Null.toOption->Option.getOr(tag)
@@ -66,12 +65,12 @@ let normalizeData = data => {
       setPrimaryLanguage(lang, normalizeLanguageTagToTwoLetterCode(lang.primaryLanguage))
       setContentLanguages(
         lang,
-        lang.contentLanguages->Array.map(normalizeLanguageTagToTwoLetterCode)->dedupArray,
+        lang.contentLanguages->Array.map(normalizeLanguageTagToTwoLetterCode)->Functions.dedupArray,
       )
       setPostLanguage(lang, normalizePostLanguage(lang.postLanguage))
       setPostLanguageHistory(
         lang,
-        lang.postLanguageHistory->Array.map(normalizePostLanguage)->dedupArray,
+        lang.postLanguageHistory->Array.map(normalizePostLanguage)->Functions.dedupArray,
       )
       setLanguagePrefs(next, lang)
     },

@@ -1,7 +1,7 @@
 module Style = NativeStyle
 type props = {topic: string, trending?: bool}
 
-@get external postCount: RecentTopics.topic => option<float> = "postCount"
+@get external postCount: SearchTopics.topic => option<float> = "postCount"
 @get external rawTrending: props => Nullable.t<bool> = "trending"
 
 let \"PostTopicCard" = React.component((props: props) => {

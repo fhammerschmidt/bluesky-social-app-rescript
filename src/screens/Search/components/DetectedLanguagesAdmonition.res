@@ -12,30 +12,19 @@ type props = {
   onPressLanguage: string => unit,
 }
 
-type query = {
-  query: string,
-  filters: SearchParams.filters,
-  sort: option<[#top | #latest]>,
-  enabled: bool,
-}
-
-type page = {detectedQueryLanguages: Nullable.t<array<string>>}
-type pages = {pages: array<Nullable.t<page>>}
-type searchResult = {data: Nullable.t<pages>}
-
-@module("#/state/queries/search-posts-v2")
-external useSearchPostsV2Query: query => searchResult = "useSearchPostsV2Query"
-
 module Admonition = {
   type props = {@as("type") kind: [#tip], children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
 }
 
-let getCodes = data => {
+let getCodes = (data: Nullable.t<ReactQuery.infiniteData<SearchPostsV2.page>>) => {
   let? Some(data) = data->Nullable.toOption
   let? Some(first) = data.pages[0]
-  let? Some(first) = first->Nullable.toOption
-  first.detectedQueryLanguages->Nullable.toOption
+  if JsValue.isTruthy(first) {
+    first.SearchPostsV2.detectedQueryLanguages
+  } else {
+    None
+  }
 }
 
 module Prompt = {
@@ -103,10 +92,10 @@ let \"DetectedLanguagesAdmonition" = React.component((props: props) => {
     () => Helpers.augmentSearchQuery(V.isTruthy(query) ? query : ""),
     [query],
   )
-  let {data} = useSearchPostsV2Query({query: augmentedQuery, filters, sort, enabled})
+  let {data} = SearchPostsV2.useSearchPostsV2Query({query: augmentedQuery, filters, ?sort, enabled})
   let languages = React.useMemo2(() => {
     let codes = data->getCodes->Option.getOr([])
-    codes->Array.map(code => {code, name: L.codeToLanguageName(code, appLanguage)})
+    codes->Array.map(code => {code, name: LocaleHelpers.codeToLanguageName(code, appLanguage)})
   }, (data, appLanguage))
   let lang = SearchParams.readFilter(filters, #lang)->Nullable.toOption
   if (

@@ -79,7 +79,7 @@ let \"GifPresentationControls" = React.component((props: props) => {
         </RescriptUi.Text>
       </NativeView>
       {switch props.altText {
-      | Some(altText) if JsValue.isTruthy(altText) => <VideoEmbedUi.AltBadge text=altText />
+      | Some(altText) if JsValue.isTruthy(altText) => <AltBadgeWithDialog text=altText />
       | Some(altText) => React.string(altText)
       | None => ReactElements.undefined
       }}

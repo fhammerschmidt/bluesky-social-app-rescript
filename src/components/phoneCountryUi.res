@@ -1,7 +1,6 @@
 module Country = InternationalTelephoneCodes
 module Style = NativeStyle
 
-@module("#/locale/helpers") external regionName: (string, string) => string = "regionName"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/alf") @scope("atoms") external rounded2xs: Style.t = "rounded_2xs"
 @module("#/alf") @scope("atoms") external textRight: Style.t = "text_right"

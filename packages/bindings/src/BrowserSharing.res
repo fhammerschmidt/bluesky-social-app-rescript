@@ -45,3 +45,7 @@ module Rejection = {
 }
 
 let isAbortError = Rejection.isAbortError
+
+@val @scope("globalThis") external navigatorIfPresent: option<navigator> = "navigator"
+@get external sendBeaconValue: navigator => unknown = "sendBeacon"
+@send external sendBeacon: (navigator, string, BrowserMedia.blob) => bool = "sendBeacon"
