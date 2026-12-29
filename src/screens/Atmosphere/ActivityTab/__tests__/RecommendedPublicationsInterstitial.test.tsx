@@ -20,32 +20,57 @@ jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: jest.fn(),
 }))
 jest.mock('#/state/session', () => ({useSession: () => ({hasSession: true})}))
-jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
-  AtmosphereContentItem: ({children}: {children: React.ReactNode}) => children,
-  useLogContentPress: () => mockLogPress,
-  useAtmosphereIsActive: () => true,
-}))
+jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {
+    AtmosphereContentItem: Mock,
+    ContentItem$make: Mock,
+    useLogContentPress: () => mockLogPress,
+    useAtmosphereIsActive: () => true,
+  }
+})
 jest.mock('#/alf', () => ({
   atoms: {},
   useTheme: () => ({atoms: {}}),
 }))
-jest.mock('#/screens/Atmosphere/ActivityTab/components/Interstitial', () => ({
-  InterstitialFrame: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/screens/Atmosphere/ActivityTab/components/Interstitial', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {InterstitialFrame: Mock, Frame$make: Mock}
+})
 jest.mock('#/components/icons/SvgIconNewspaper', () => ({
   Newspaper_Stroke2_Corner2_Rounded: () => null,
 }))
 jest.mock('#/components/Skeleton', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {Block: View, Col: View, Text: View, Row: View, Circle: View}
+  return {
+    Block: View,
+    Col: View,
+    Text: View,
+    Row: View,
+    Circle: View,
+    Box$make: View,
+    Column$make: View,
+    TextLine$make: View,
+    RowView$make: View,
+    Round$make: View,
+  }
 })
-jest.mock('#/components/Gallery/GenericGallery', () => ({
-  Root: ({children}: {children: React.ReactNode}) => children,
-  Item: ({children}: {children: (focusProps: object) => React.ReactNode}) =>
-    children({}),
-  useItemCursorStyle: () => undefined,
-}))
+jest.mock('#/components/Gallery/GenericGallery', () => {
+  const Root = ({children}: {children: React.ReactNode}) => children
+  const Item = ({
+    children,
+  }: {
+    children: (focusProps: object) => React.ReactNode
+  }) => children({})
+  return {
+    Root,
+    Item,
+    RootView$make: Root,
+    ItemView$make: Item,
+    useItemCursorStyle: () => undefined,
+  }
+})
 jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => {
   const {Pressable} =
     jest.requireActual<typeof import('react-native')>('react-native')

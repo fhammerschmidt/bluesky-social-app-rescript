@@ -7,20 +7,6 @@ module AppListCard = {
   external make: React.component<props> = "AppListCard"
 }
 
-module FeaturedApps = {
-  type props = {apps: array<app>}
-
-  @module("#/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial")
-  external make: React.component<props> = "FeaturedApps"
-}
-
-module FeaturedAppsSkeleton = {
-  type props = {}
-
-  @module("#/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial")
-  external make: React.component<props> = "FeaturedAppsSkeleton"
-}
-
 module Content = {
   type props = {
     ref: React.ref<Nullable.t<Reanimated.scrollView>>,

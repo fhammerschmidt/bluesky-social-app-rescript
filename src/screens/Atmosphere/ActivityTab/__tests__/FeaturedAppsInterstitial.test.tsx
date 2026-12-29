@@ -69,27 +69,50 @@ jest.mock('#/components/atmosphere/apps/AppDialog', () => ({
 jest.mock('#/components/Gallery/GenericGallery', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const Bleed = ({children}: {children: React.ReactNode}) => children
+  const root = ({
+    children,
+    testID,
+  }: {
+    children: React.ReactNode
+    testID?: string
+  }) =>
+    jest
+      .requireActual<typeof import('react')>('react')
+      .createElement(View, {testID}, children)
+  const Item = ({
+    children,
+  }: {
+    children: (focus: typeof mockGalleryFocus) => React.ReactNode
+  }) => children(mockGalleryFocus)
   return {
-    Bleed: ({children}: {children: React.ReactNode}) => children,
-    Root: ({
-      children,
-      testID,
-    }: {
-      children: React.ReactNode
-      testID?: string
-    }) => <View testID={testID}>{children}</View>,
-    Item: ({
-      children,
-    }: {
-      children: (focus: typeof mockGalleryFocus) => React.ReactNode
-    }) => children(mockGalleryFocus),
+    Bleed,
+    Root: root,
+    Item,
+    RootView$make: root,
+    ItemView$make: Item,
     useItemCursorStyle: () => undefined,
   }
+})
+jest.mock('#/components/Gallery/Bleed', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {Bleed: Mock, make: Mock}
 })
 jest.mock('#/components/Skeleton', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {Block: View, Col: View, Text: View, Row: View, Circle: View}
+  return {
+    Block: View,
+    Col: View,
+    Text: View,
+    Row: View,
+    Circle: View,
+    Box$make: View,
+    Column$make: View,
+    TextLine$make: View,
+    RowView$make: View,
+    Round$make: View,
+  }
 })
 jest.mock('#/components/icons/SvgIconArrow', () => ({
   ArrowRight_Stroke2_Corner0_Rounded: () => null,
