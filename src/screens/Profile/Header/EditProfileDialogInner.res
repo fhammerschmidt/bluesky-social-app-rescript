@@ -1,5 +1,3 @@
-module Lingui = Bindings.Lingui
-
 type props = {
   profile: ProfileModeration.view,
   onUpdate: option<unit => unit>,
@@ -13,11 +11,12 @@ let initialString = value =>
   | _ => ""
   }
 
-let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props) => {
+@react.componentWithProps
+let make = ({profile, onUpdate, setDirty, onPressCancel}: props) => {
   let {translate: l, i18n} = Lingui.useLingui()
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
-  let control = AfterReportUi.useDialogContext()
+  let control = Dialog.useDialogContext()
   // The dialog contents mount per open.
   Once.useCallOnce(Some(() => PostUi.metric(ax, "profile:edit:open", dict{})))(None)
   let verification = VerificationState.useSimpleVerificationState({
@@ -27,7 +26,7 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     mutateAsync: updateProfileMutation,
     error: updateProfileError,
     isError: isUpdateProfileError,
-  } = ProfileEditStateUi.useProfileUpdateMutation()
+  } = ProfileUpdate.useProfileUpdateMutation()
   // Lock the whole transaction, even before React re-renders the disabled button.
   let (isSaving, setIsSaving) = ReactState.useBoolState(false)
   let isSavingRef = React.useRef(false)
@@ -47,13 +46,13 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
   )
   let (newUserBanner, setNewUserBanner) = SelectDialogImage.useImageState()
   let (newUserAvatar, setNewUserAvatar) = SelectDialogImage.useImageState()
-  let linksEnabled = ProfileEditStateUi.useCanEditProfileLinks()
-  let {data: storedLinks} = ProfileEditStateUi.useOwnProfileLinksQuery(
+  let linksEnabled = ProfileLinksState.useCanEditProfileLinks()
+  let {data: storedLinks} = ProfileLinksState.useOwnProfileLinksQuery(
     profile->ProfileModeration.did,
-    {"enabled": linksEnabled},
+    Some({enabled: linksEnabled}),
   )
-  let writeProfileLinks = ProfileEditStateUi.useWriteProfileLinks()
-  let setOwnProfileLinksCache = ProfileEditStateUi.useSetOwnProfileLinksCache()
+  let writeProfileLinks = ProfileLinksState.useWriteProfileLinks()
+  let setOwnProfileLinksCache = ProfileLinksState.useSetOwnProfileLinksCache()
   let (editedLinks, setEditedLinks) = ReactState.useEmptyArrayState()
   let links = switch editedLinks {
   | Some(links) => Nullable.make(links)
@@ -81,7 +80,7 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     userAvatar !== profile->ProfileModeration.avatar ||
     userBanner !== profile->ProfileModeration.banner
   let linksDirty = switch (editedLinks, storedLinks) {
-  | (Some(edited), Nullable.Value(stored)) => !ProfileEditStateUi.sameProfileLinks(edited, stored)
+  | (Some(edited), Nullable.Value(stored)) => !Record.sameProfileLinks(edited, stored)
   | _ => false
   }
   let dirty = profileDirty || linksDirty
@@ -100,7 +99,7 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     (setNewUserBanner, setUserBanner, setImageError),
   )
   let onPressSave = React.useCallback(() =>
-    ProfileEditStateUi.saveProfile({
+    ProfileEditTransaction.saveProfile({
       isSavingRef,
       setIsSaving,
       setImageError,
@@ -160,18 +159,18 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     () =>
       ProfileEditForm.saveButton(
         l,
-        t,
+        theme,
         dirty,
         onPressSave,
         isSaving,
         displayNameTooLong,
         descriptionTooLong,
       ),
-    (l, t, dirty, onPressSave, isSaving, displayNameTooLong, descriptionTooLong),
+    (l, theme, dirty, onPressSave, isSaving, displayNameTooLong, descriptionTooLong),
   )
   ProfileEditForm.render({
     l,
-    t,
+    theme,
     isDraggingLinks,
     cancelButton,
     saveButton,
@@ -201,11 +200,11 @@ let make = React.component(({profile, onUpdate, setDirty, onPressCancel}: props)
     onDragStateChange: dragging => {
       setIsDraggingLinks(dragging)
       if dragging {
-        sheetDragWasDisabled.current = control->ProfileEditStateUi.disableDrag
-        control->ProfileEditStateUi.setDisableDrag(true)
+        sheetDragWasDisabled.current = control.disableDrag
+        control.setDisableDrag(ReactState.BoolUpdate.Set(true))
       } else {
-        control->ProfileEditStateUi.setDisableDrag(sheetDragWasDisabled.current)
+        control.setDisableDrag(ReactState.BoolUpdate.Set(sheetDragWasDisabled.current))
       }
     },
   })
-})
+}

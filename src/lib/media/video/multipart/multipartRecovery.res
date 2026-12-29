@@ -30,12 +30,12 @@ let retryStatus = Types.createRetryLoop(({Types.jobId: jobId, token, signal}: Ty
 let getUploadStatusWithRetry = (jobId, token, signal) => retryStatus({jobId, token, signal})
 
 let abortUploadWithRetry = (jobId, token) => {
-  let maxAttempts = Int.toFloat(Constants.\"MULTIPART_ABORT_ATTEMPTS")
+  let maxAttempts = Int.toFloat(MultipartConstants.\"MULTIPART_ABORT_ATTEMPTS")
   Types.retryWithCleanup(maxAttempts, attempt => {
     let controller = Abort.make()
     let timer = Timer.setTimeout(
       () => Abort.abort(controller),
-      Int.toFloat(Constants.\"MULTIPART_ABORT_TIMEOUT_MS"),
+      Int.toFloat(MultipartConstants.\"MULTIPART_ABORT_TIMEOUT_MS"),
     )
     {
       run: () => MultipartApi.abortUpload(jobId, token, Nullable.make(Abort.signal(controller))),

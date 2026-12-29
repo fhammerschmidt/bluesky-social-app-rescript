@@ -4,11 +4,6 @@ module Profile = ProfileModeration
 module State = AddMembersFlowState
 module Lingui = Bindings.Lingui
 
-type autocomplete = {data: Nullable.t<array<Profile.view>>, isError: bool, isFetching: bool}
-
-@module("#/state/queries/actor-autocomplete")
-external useAutocomplete: (string, bool, float) => autocomplete = "useActorAutocompleteQuery"
-
 type followsResult = {data: Nullable.t<State.follows>}
 
 @module("#/state/queries/ProfileFollowsQueries")
@@ -84,7 +79,7 @@ module ToggleGroup = {
   @module("#/components/forms/Toggle") external make: React.component<props> = "Group"
 }
 
-type listMethods
+type listMethods = ViewsTypes.listMethods
 type scrollToOffset = {offset: float, animated: bool}
 @send external scrollToOffset: (listMethods, scrollToOffset) => unit = "scrollToOffset"
 type scrollIndex = {index: int, viewPosition: float, animated: bool}

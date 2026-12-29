@@ -25,3 +25,5 @@ let usePagerHeaderContext = () => {
     Null.null
   }
 }
+
+let make = \"PagerHeaderProvider"

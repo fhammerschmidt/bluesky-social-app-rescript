@@ -195,7 +195,10 @@ jest.mock('#/components/Link', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (m: string, o?: unknown) => mockToast(m, o),
 }))
-jest.mock('#/view/com/profile/ProfileMenu', () => ({ProfileMenu: () => null}))
+jest.mock('#/view/com/profile/ProfileMenu', () => {
+  const ProfileMenu = () => null
+  return {ProfileMenu, make: ProfileMenu}
+})
 jest.mock('#/components/dms/MessageProfileButton', () => {
   const component = (p: P) => {
     'use no memo'
@@ -259,15 +262,19 @@ jest.mock('#/components/RichText', () => ({
     return <MockText>description</MockText>
   },
 }))
-jest.mock('../components/GermButton', () => ({
-  GermButton: (p: P) => {
+jest.mock('../components/GermButton', () => {
+  const GermButton = (p: P) => {
     'use no memo'
     mockGermButton(p)
     return <MockText>germ</MockText>
-  },
-  isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
-    mockGermShown(g, p, d),
-}))
+  }
+  return {
+    GermButton,
+    make: GermButton,
+    isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
+      mockGermShown(g, p, d),
+  }
+})
 jest.mock('#/features/profileLinks/components/ProfileLinks', () => {
   const component = (p: P) => {
     'use no memo'

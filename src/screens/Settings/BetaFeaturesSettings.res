@@ -4,7 +4,7 @@ module Header = LayoutHeaderUi
 
 @react.component
 let make = () => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
   let {translate: l, i18n} = Lingui.useLingui()
   let isBetaUser = BetaPreferences.useIsBetaUser()
@@ -26,7 +26,7 @@ let make = () => {
     ->ignore
     Some(() => cancelled.contents = true)
   }, [i18n])
-  let feedbackFeatureKeys = betaFeatures->Array.map(feature => feature.BetaFeaturesUi.key)
+  let feedbackFeatureKeys = betaFeatures->Array.map(feature => feature.Features.key)
   let onChange = next =>
     NativeControl.createAwaitGuard(
       () => {
@@ -105,7 +105,7 @@ let make = () => {
                 style={Style.Array([
                   RescriptUi.textSm,
                   RescriptUi.leadingSnug,
-                  Style.Object(t.atoms.text_contrast_medium),
+                  Style.Object(theme.atoms.text_contrast_medium),
                 ])}
               >
                 {Lingui.trans(
@@ -155,7 +155,7 @@ let make = () => {
                 SvgIconBeaker.\"Beaker_Stroke2_Corner2_Rounded",
                 dict{
                   "size": JsValue.toUnknown("4xl"),
-                  "fill": JsValue.toUnknown(RescriptUi.contrast100(t.palette)),
+                  "fill": JsValue.toUnknown(RescriptUi.contrast100(theme.palette)),
                   "style": JsValue.toUnknown([RescriptUi.mbMd]),
                 },
               )}
@@ -169,7 +169,10 @@ let make = () => {
                 {Lingui.trans(Lingui.msgTag`No beta features at the moment.`)}
               </RescriptUi.Text>
               <RescriptUi.Text
-                style={Style.Array([RescriptUi.textSm, Style.Object(t.atoms.text_contrast_high)])}
+                style={Style.Array([
+                  RescriptUi.textSm,
+                  Style.Object(theme.atoms.text_contrast_high),
+                ])}
                 emoji=false
               >
                 {Lingui.trans(Lingui.msgTag`Check back later!`)}
@@ -189,7 +192,7 @@ let make = () => {
                       RescriptUi.pMd,
                       RescriptUi.roundedMd,
                       RescriptUi.border,
-                      Style.Object(t.atoms.border_contrast_low),
+                      Style.Object(theme.atoms.border_contrast_low),
                     ])}
                   >
                     <RescriptUi.Text
@@ -197,7 +200,7 @@ let make = () => {
                         RescriptUi.textMd,
                         RescriptUi.fontMedium,
                         RescriptUi.pb2xs,
-                        Style.Object(t.atoms.text_contrast_high),
+                        Style.Object(theme.atoms.text_contrast_high),
                       ])}
                     >
                       {React.string(feature.name)}
@@ -206,7 +209,7 @@ let make = () => {
                       style={Style.Array([
                         RescriptUi.textSm,
                         RescriptUi.leadingSnug,
-                        Style.Object(t.atoms.text_contrast_high),
+                        Style.Object(theme.atoms.text_contrast_high),
                       ])}
                     >
                       {feature.description

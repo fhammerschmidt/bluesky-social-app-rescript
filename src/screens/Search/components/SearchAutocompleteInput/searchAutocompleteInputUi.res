@@ -1,8 +1,6 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
 module NativeInput = NativeTextInput
-module Sift = Bindings.Sift
-module Item = AutocompleteItemTypes
 
 type inputRef = ReactRef.t<NativeInput.target>
 
@@ -29,21 +27,6 @@ external onBlur: props => option<NativeEvents.focusEvent => unit> = "onBlur"
 
 @module("#/components/forms/SearchInput")
 external searchInput: React.component<props> = "SearchInput"
-
-@module("#/components/Autocomplete/useTopicAutocomplete")
-external useSearchAutocomplete: string => array<Item.t> = "useSearchAutocomplete"
-
-module Dropdown = {
-  type props = {
-    sift: Sift.t,
-    data: array<Item.t>,
-    onSelect: Item.t => unit,
-    onDismiss: unit => unit,
-    fullWidth?: bool,
-  }
-
-  @module("#/components/Autocomplete") external make: React.component<props> = "Autocomplete"
-}
 
 type navigation
 type topic = {value: string}

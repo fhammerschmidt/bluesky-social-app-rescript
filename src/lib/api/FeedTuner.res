@@ -145,7 +145,7 @@ let preferredLangOnly = (languages): tunerFn =>
     } else {
       let candidates =
         slices->Array.filter(slice =>
-          slice.items->Array.some(item => TranslatedUi.isPostInLanguage(item.post, languages))
+          slice.items->Array.some(item => LocaleHelpers.isPostInLanguage(item.post, languages))
         )
       candidates->Array.length === 0 ? slices : candidates
     }

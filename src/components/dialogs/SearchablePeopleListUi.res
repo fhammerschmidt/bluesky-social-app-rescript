@@ -51,9 +51,4 @@ module InnerFlatList = {
   @module("#/components/Dialog") external make: React.component<props> = "InnerFlatList"
 }
 
-module Error = {
-  type props = {message: string}
-  @module("#/components/Error") external make: React.component<props> = "Error"
-}
-
 module LayoutView = NativeView.StyledLayout

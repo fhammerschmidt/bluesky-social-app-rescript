@@ -17,7 +17,7 @@ module AuthorView = {
     let name = NotificationText.useDisplayName(profile)
     let href = PostUi.makeProfileLink(profile, [])
     let label = translate(Lingui.msgTag`Go to ${Lingui.Text(name)}’s profile`)
-    <PostUi.ProfileHoverCard did={ProfileModeration.did(profile)}>
+    <ProfileHoverCardUi did={ProfileModeration.did(profile)}>
       <NativeView
         style={Style.Array([
           RescriptUi.flexRow,
@@ -71,7 +71,7 @@ module AuthorView = {
           )}
         </RescriptUi.WebOnlyInlineLinkText>
       </NativeView>
-    </PostUi.ProfileHoverCard>
+    </ProfileHoverCardUi>
   }
 }
 

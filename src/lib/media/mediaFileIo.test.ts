@@ -3,7 +3,7 @@ import {
   type ImageResult,
 } from 'expo-image-manipulator'
 
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {getImageCacheDirectory, moveIfNecessary} from './image/cache'
 import {compressImage} from './image/compress'
 import {renderImage} from './imageManipulator'

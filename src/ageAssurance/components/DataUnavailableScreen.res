@@ -3,7 +3,7 @@ let make = () => {
   let {translate} = Lingui.useLingui()
   let {logoutCurrentAccount} = AgeAssuranceScreenUi.useSessionApi()
   let {isFetching, refetch} = AgeAssuranceScreenUi.useOtherRequiredDataQuery()
-  <AgeAssuranceScreenUi.LoadError
+  <Error
     icon=SvgIconEmoji.\"EmojiSad_Stroke2_Corner0_Rounded"
     title={translate(Lingui.msgTag`Unable to load your account`)}
     message={translate(

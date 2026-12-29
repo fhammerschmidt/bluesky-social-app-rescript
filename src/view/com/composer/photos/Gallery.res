@@ -4,11 +4,7 @@ module Style = NativeStyle
 module Ui = RescriptUi
 module A = AltTextUi
 
-type image = ImageAltTextDialog.image
-type imageSource = {id: string, path: string}
-@get external source: image => imageSource = "source"
-@get external transformed: image => Nullable.t<imageSource> = "transformed"
-@get external alt: image => string = "alt"
+type image = MediaImageTypes.composerImage
 
 type action = ComposerDraftTypes.postAction
 
@@ -25,7 +21,6 @@ type mobile = {isMobile: bool}
 external useWebMediaQueries: unit => mobile = "useWebMediaQueries"
 
 @module("#/env") external isIos: bool = "IS_IOS"
-@module("#/state/gallery") external cropImage: image => promise<image> = "cropImage"
 @send external thenSync: (promise<image>, image => unit) => promise<unit> = "then"
 @get external white: Ui.palette => string = "white"
 @module("#/lib/styles") @scope("colors") external whiteColor: string = "white"
@@ -169,7 +164,7 @@ module Item = {
     let onImageEdit = () => {
       ax->PostUi.metric("composer:image:edit", dict{"platform": V.toUnknown(NativeApi.Platform.os)})
       if AppEnv.isNative {
-        cropImage(image)->thenSync(next => onChange(next))->ignore
+        ComposerImageState.cropImage(image)->thenSync(next => onChange(next))->ignore
       } else {
         editControl->BadgeUi.openDialog
       }
@@ -187,7 +182,7 @@ module Item = {
         onPress=onAltTextEdit
         style={Style.Array([styles.altTextControl, altTextControlStyle])}
       >
-        {image->alt->String.length != 0
+        {image.alt->String.length != 0
           ? smallIcon(SvgIconCheck.\"Check_Stroke2_Corner0_Rounded", 10., t.palette->white)
           : smallIcon(SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded", 10., t.palette->white)}
         <AccessibleText style={styles.altTextControlLabel} accessible=false>
@@ -227,12 +222,7 @@ module Item = {
         testID="selectedPhotoImage"
         style={Style.Array([styles.image, imageStyle])}
         source={{
-          uri: (
-            switch image->transformed {
-            | Nullable.Value(source) => source
-            | _ => image->source
-            }
-          ).path,
+          uri: MediaImageTypes.displayGeometry(image).path,
         }}
         accessible=true
         accessibilityIgnoresInvertColors=true
@@ -294,7 +284,7 @@ module Inner = {
             {images
             ->Array.map(image =>
               <Item
-                key={(image->source).id}
+                key={image.source.id}
                 image
                 altTextControlStyle
                 imageControlsStyle
@@ -305,7 +295,7 @@ module Inner = {
             )
             ->React.array}
           </GalleryView>
-          {images->Array.some(image => !V.isTruthy(image->alt))
+          {images->Array.some(image => !V.isTruthy(image.alt))
             ? <A.Admonition kind=#info style={Style.Array([mtSm])}>
                 {Lingui.trans(
                   Lingui.msg({

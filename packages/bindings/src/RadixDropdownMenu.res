@@ -25,13 +25,13 @@ module Portal = {
 
 module Content = {
   type props = {
-    ref: ReactRef.t<Dom.element>,
+    ref?: ReactRef.t<Dom.element>,
     sideOffset: float,
     collisionPadding: {left: float, right: float, bottom: float},
-    loop: bool,
-    @as("aria-label") ariaLabel: string,
+    loop?: bool,
+    @as("aria-label") ariaLabel?: string,
     onCloseAutoFocus?: NativeWeb.focusEvent => unit,
-    onPointerDownOutside: outsideEvent => unit,
+    onPointerDownOutside?: outsideEvent => unit,
     className: string,
     children: React.element,
   }

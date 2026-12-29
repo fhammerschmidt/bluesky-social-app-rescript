@@ -166,3 +166,11 @@ let \"SuggestedProfileCard" = React.component((props: cardProps) => {
 })
 
 let \"SuggestedProfileCard" = React.memo(\"SuggestedProfileCard")
+
+module Tabs = {
+  let make = \"SuggestedAccountsTabBar"
+}
+
+module ProfileCard = {
+  let make = \"SuggestedProfileCard"
+}

@@ -174,9 +174,7 @@ let useHeaderStandardButtonsCore = (
           {hasSession && (!minimalEnabled || following(profile))
             ? <>
                 {subscriptionsAllowed
-                  ? <ProfileHeaderActionsUi.SubscribeProfileButton
-                      profile moderationOpts disableHint=minimal
-                    />
+                  ? <SubscribeProfileButton profile moderationOpts disableHint=?minimal />
                   : ReactElements.falseNode}
                 <MessageProfileButton profile />
               </>
@@ -210,7 +208,7 @@ let useHeaderStandardButtonsCore = (
         React.null
       }
     }}
-    <ProfileHeaderActionsUi.ProfileMenu profile />
+    <ProfileMenu profile />
     <DraftUi.Prompt.Basic
       control=unblockPromptControl
       title={l(Lingui.msgTag`Unblock Account?`)}

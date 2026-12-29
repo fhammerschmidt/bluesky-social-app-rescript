@@ -1,6 +1,6 @@
 import {composerReducer, createComposerState, type PostAction} from './composer'
 
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createInitialImages: jest.fn(),
 }))
 jest.mock('#/logger', () => ({

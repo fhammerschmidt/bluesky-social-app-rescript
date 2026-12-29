@@ -81,7 +81,7 @@ let linksFromProfileView = views => {
   links
 }
 
-type recordRef = {uri: string, cid: string}
+type recordRef = {...BskyProfile.strongRef}
 type linkValue = {url: string, title?: string, icon?: Blob.t}
 type linkRecord = {uri: string, cid: string, value: linkValue}
 

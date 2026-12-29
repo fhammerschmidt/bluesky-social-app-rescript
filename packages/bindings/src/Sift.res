@@ -1,6 +1,6 @@
 type t
 type placement = [#top | #"top-start" | #"top-end" | #bottom | #"bottom-start" | #"bottom-end"]
-type options = {offset: float, placement: placement, dynamicWidth?: bool}
+type options = {offset: float, placement?: placement, dynamicWidth?: bool}
 @module("@bsky.app/sift") external useSift: options => t = "useSift"
 @get external targetProps: t => dict<unknown> = "targetProps"
 
@@ -52,7 +52,9 @@ module Item = {
     role: string,
     @as("aria-selected") ariaSelected: bool,
     onPress: unit => unit,
-    @as("aria-label") ariaLabel: string,
+    @as("aria-label") ariaLabel?: string,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     style: interaction => NativeStyle.t,
     children: React.element,
   }

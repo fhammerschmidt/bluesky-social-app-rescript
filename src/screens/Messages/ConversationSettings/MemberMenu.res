@@ -33,18 +33,6 @@ module RemovePrompt = {
   let make = Prompts.\"RemoveMemberPrompt"
 }
 
-module BlockDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: ProfileModeration.view,
-    onBlock: unit => promise<unit>,
-    currentConvoId: string,
-  }
-
-  @module("#/components/moderation/BlockDialog")
-  external make: React.component<props> = "BlockDialog"
-}
-
 let memberLabel = (l, role) =>
   role == #owner ? l(Lingui.msg({message: "Admin"})) : l(Lingui.msg({message: "Invited"}))
 
@@ -59,7 +47,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
   let theme = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let blockMemberPrompt = DmReactionUi.usePromptControl()
   let removeMemberPrompt = DmReactionUi.usePromptControl()
   let (menuDidOpen, setMenuDidOpen) = React.useState(() => false)
@@ -112,7 +100,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
     }
   let handleMessageMember = requireEmailVerification(
     messageMember,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

@@ -126,34 +126,44 @@ jest.mock('#/components/Typography', () => ({
 jest.mock('#/components/icons/nano', () => ({
   withNanoGlyph: (Icon: unknown) => Icon,
 }))
-jest.mock('#/components/Tooltip', () => ({
-  Outer: ({
-    children,
-    visible,
-    onVisibleChange,
-  }: {
-    children: React.ReactNode
-    visible: boolean
-    onVisibleChange: (value: boolean) => void
-  }) => {
-    mockSetters.push(onVisibleChange)
-    return <MockView testID={`tooltip:${String(visible)}`}>{children}</MockView>
-  },
-  Target: ({children}: {children: React.ReactNode}) => (
-    <MockView>{children}</MockView>
-  ),
-  BubbleText: ({
-    children,
-    label,
-  }: {
-    children: React.ReactNode
-    label: string
-  }) => (
-    <MockText accessibilityLabel={label} accessibilityHint="">
-      {children}
-    </MockText>
-  ),
-}))
+jest.mock('#/components/Tooltip', () => {
+  const mock = {
+    Outer: ({
+      children,
+      visible,
+      onVisibleChange,
+    }: {
+      children: React.ReactNode
+      visible: boolean
+      onVisibleChange: (value: boolean) => void
+    }) => {
+      mockSetters.push(onVisibleChange)
+      return (
+        <MockView testID={`tooltip:${String(visible)}`}>{children}</MockView>
+      )
+    },
+    Target: ({children}: {children: React.ReactNode}) => (
+      <MockView>{children}</MockView>
+    ),
+    BubbleText: ({
+      children,
+      label,
+    }: {
+      children: React.ReactNode
+      label: string
+    }) => (
+      <MockText accessibilityLabel={label} accessibilityHint="">
+        {children}
+      </MockText>
+    ),
+  }
+  return {
+    ...mock,
+    OuterView$make: mock.Outer,
+    TargetView$make: mock.Target,
+    BubbleTextView$make: mock.BubbleText,
+  }
+})
 jest.mock('#/components/Pressable', () => ({
   Pressable: ({
     children,
