@@ -22,14 +22,6 @@ module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
 }
 
-module PortalOutlet = {
-  @module("#/components/Portal") external make: React.component<emptyProps> = "Outlet"
-}
-
-module PolicyPortal = {
-  @module("#/components/PolicyUpdateOverlay") external make: React.component<emptyProps> = "Outlet"
-}
-
 module TakenDown = {
   @module("#/screens/TakendownNavigator")
   external make: React.component<emptyProps> = "TakendownNavigator"
@@ -43,11 +35,6 @@ module PassiveAnalytics = {
   @module("#/analytics/PassiveAnalytics")
   external make: React.component<emptyProps> = "PassiveAnalytics"
 }
-
-type policyContext = {state: {completed: bool}}
-
-@module("#/components/PolicyUpdateOverlay")
-external usePolicyUpdateContext: unit => policyContext = "usePolicyUpdateContext"
 
 @module("#/state/util")
 external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElement"

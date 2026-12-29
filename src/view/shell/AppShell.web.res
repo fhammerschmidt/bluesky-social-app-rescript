@@ -94,7 +94,7 @@ module Inner = {
   let make = () => {
     let navigator = ReactNavigation.useNavigation()
     let closeAll = SettingsRootUi.useCloseAllActiveElements()
-    let {state: policy} = AppShellUi.usePolicyUpdateContext()
+    let {state: policy} = PolicyUpdateContext.usePolicyUpdateContext()
     let welcome = AppShellUi.useWelcomeModal()
     UseIntentHandler.useIntentHandler()
     React.useEffect2(
@@ -119,8 +119,8 @@ module Inner = {
       <ReportDialog.GlobalView />
       <AtmosphereFirstActionWelcomeDialog.Global />
       {welcome.isOpen ? <AppShellUi.WelcomeModal control=welcome /> : ReactElements.falseNode}
-      {policy.completed ? <AppShellUi.PortalOutlet /> : ReactElements.falseNode}
-      <AppShellUi.PolicyPortal />
+      {policy.completed ? <Portal.OutletView /> : ReactElements.falseNode}
+      <PolicyUpdatePortal.OutletView />
     </>
   }
 }

@@ -3,14 +3,14 @@ import {View} from 'react-native'
 
 import {atoms as a} from '#/alf'
 import {FullWindowOverlay} from '#/components/FullWindowOverlay'
-import {usePolicyUpdateContext} from '#/components/PolicyUpdateOverlay/context'
-import {Portal} from '#/components/PolicyUpdateOverlay/Portal'
+import {usePolicyUpdateContext} from '#/components/PolicyUpdateOverlay/PolicyUpdateContext'
+import {Portal} from '#/components/PolicyUpdateOverlay/PolicyUpdatePortal'
 import {Content} from '#/components/PolicyUpdateOverlay/updates/202508'
 import {IS_IOS} from '#/env'
 
-export {Provider} from '#/components/PolicyUpdateOverlay/context'
-export {usePolicyUpdateContext} from '#/components/PolicyUpdateOverlay/context'
-export {Outlet} from '#/components/PolicyUpdateOverlay/Portal'
+export {Provider} from '#/components/PolicyUpdateOverlay/PolicyUpdateContext'
+export {usePolicyUpdateContext} from '#/components/PolicyUpdateOverlay/PolicyUpdateContext'
+export {Outlet} from '#/components/PolicyUpdateOverlay/PolicyUpdatePortal'
 
 export function PolicyUpdateOverlay() {
   const {state, setIsReadyToShowOverlay} = usePolicyUpdateContext()

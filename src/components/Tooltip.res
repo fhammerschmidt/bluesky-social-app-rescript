@@ -2,7 +2,7 @@ module Ui = RescriptUi
 module Style = NativeStyle
 module Types = TooltipTypes
 
-let portalGroup = PortalUi.createGroup()
+let portalGroup = Portal.createPortalGroup()
 
 let providerContext: React.Context.t<
   Null.t<React.ref<Null.t<NativeView.node>>>,
@@ -457,7 +457,7 @@ module ContentView = {
       if isWithinProvider {
         React.jsx(portalGroup.portal, {children: bubble})
       } else {
-        <PortalUi.Portal>{bubble}</PortalUi.Portal>
+        <Portal>{bubble}</Portal>
       }
     }
   }

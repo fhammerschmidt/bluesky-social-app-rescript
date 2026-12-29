@@ -68,7 +68,7 @@ module Inner = {
   @react.component
   let make = () => {
     let insets = NativeSafeArea.useInsets()
-    let {state: policy} = AppShellUi.usePolicyUpdateContext()
+    let {state: policy} = PolicyUpdateContext.usePolicyUpdateContext()
     let closeAny = AppShellUi.useCloseAnyActiveElement()
     Notifications.useNotificationsRegistration()
     UseNotificationHandler.useNotificationsHandler()
@@ -123,11 +123,11 @@ module Inner = {
       <AtmosphereFirstActionWelcomeDialog.Global />
       {policy.completed
         ? <>
-            <AppShellUi.PortalOutlet />
+            <Portal.OutletView />
             <AgeAssuranceScreenUi.BottomSheetOutlet />
           </>
         : ReactElements.falseNode}
-      <AppShellUi.PolicyPortal />
+      <PolicyUpdatePortal.OutletView />
     </>
   }
 }

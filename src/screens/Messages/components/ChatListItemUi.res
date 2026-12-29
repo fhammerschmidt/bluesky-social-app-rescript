@@ -4,16 +4,7 @@ module Profile = ProfileModeration
 module Lex = LexiconBindings
 module JsValue = Bindings.JsValue
 
-type portalProps = {children: React.element}
-
-type portalGroup = {
-  @as("Provider") provider: React.component<portalProps>,
-  @as("Outlet") outlet: React.component<dict<unknown>>,
-  @as("Portal") portal: React.component<portalProps>,
-}
-
-@module("#/components/Portal") external createPortalGroup: unit => portalGroup = "createPortalGroup"
-let portal = createPortalGroup()
+let portal = Portal.createPortalGroup()
 
 type props = {convo: DmLexicon.convo, showMenu?: bool, selected?: bool, children?: React.element}
 
