@@ -32,7 +32,7 @@ type post = {
   richtext: RichText.t,
   topic?: topic,
   shortenedGraphemeLength: int,
-  labels: array<Moderation.selfLabel>,
+  labels: array<string>,
   embed: embed,
   poll?: PollState.pollDraft,
 }
@@ -73,7 +73,7 @@ type initialOptions = {
 type postAction =
   | @as("update_richtext") UpdateRichtext({richtext: RichText.t})
   | @as("update_topic") UpdateTopic({topic: option<topic>})
-  | @as("update_labels") UpdateLabels({labels: array<Moderation.selfLabel>})
+  | @as("update_labels") UpdateLabels({labels: array<string>})
   | @as("embed_add_images") EmbedAddImages({images: array<image>})
   | @as("embed_update_image") EmbedUpdateImage({image: image})
   | @as("embed_remove_image") EmbedRemoveImage({image: image})

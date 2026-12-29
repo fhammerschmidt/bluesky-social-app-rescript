@@ -93,7 +93,7 @@ let postDraftToServerPost = async (clients, post: Composer.post, localRefPaths) 
       ...draftPost,
       labels: {
         tag: "com.atproto.label.defs#selfLabels",
-        values: post.labels->Array.map((label): Wire.label => {value: (label :> string)}),
+        values: post.labels->Array.map((label): Wire.label => {value: label}),
       },
     }
   } else {

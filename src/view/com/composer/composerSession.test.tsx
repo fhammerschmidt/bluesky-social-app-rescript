@@ -5,7 +5,7 @@ import {act, renderHook} from '@testing-library/react-native'
 import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
 import * as Session from './ComposerSession'
-import {type RestoredVideo} from './drafts/state/api'
+import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {type DraftSummary} from './drafts/state/schema'
 import {type ComposerAction, type PostDraft} from './state/composer'
 
@@ -19,7 +19,7 @@ jest.mock('./drafts/state/queries', () => ({
 jest.mock('./drafts/state/DraftDisplay', () => ({
   extractLocalRefs: (draft: unknown) => mockRefs(draft),
 }))
-jest.mock('./drafts/state/api', () => ({
+jest.mock('./drafts/state/DraftRestore', () => ({
   draftToComposerPosts: (draft: unknown, media: unknown) =>
     mockPosts(draft, media),
 }))
