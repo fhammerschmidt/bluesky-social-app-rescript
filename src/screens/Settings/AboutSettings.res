@@ -23,7 +23,7 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
   let {translate: l, i18n} = Lingui.useLingui()
   let (devModeEnabled, setDevModeEnabled) = SettingsUtilityUi.useDevMode()
   let (demoModeEnabled, setDemoModeEnabled) = SettingsUtilityUi.useDemoMode()
-  let sendErrorReportControl = DraftUi.usePromptControl()
+  let sendErrorReportControl = Prompt.usePromptControl()
   let {
     mutate: onClearImageCache,
     isPending: isClearingImageCache,
@@ -84,7 +84,7 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
           Lingui.trans(Lingui.msg({message: "System log"})),
         )}
         <SettingsList.PressableItemComponent
-          onPress={() => sendErrorReportControl->BadgeUi.openDialog}
+          onPress={() => sendErrorReportControl->DialogTypes.openControl}
           label={l(Lingui.msgTag`Send error report`)}
         >
           <SettingsList.ItemIconComponent icon=SvgIconBubble.\"Bubbles_Stroke2_Corner2_Rounded" />
@@ -169,6 +169,6 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
           : React.null}
       </SettingsList.ContainerComponent>
     </SettingsScreenUi.Content>
-    <SettingsUtilityUi.SendErrorReportDialog control=sendErrorReportControl />
+    <SendErrorReportDialog control=sendErrorReportControl />
   </SettingsScreenUi.Screen>
 })

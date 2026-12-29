@@ -159,6 +159,7 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external shadowSm: Style.t = "shadow_sm"
 @module("#/alf") @scope("atoms") external textCenter: Style.t = "text_center"
 @module("#/alf") @scope("atoms") external pbXl: Style.t = "pb_xl"
+@module("#/alf") @scope("atoms") external hFullVh: NativeStyle.t = "h_full_vh"
 @module("#/alf") @scope("atoms") external wFull: Style.t = "w_full"
 @module("#/alf") @scope("atoms") external gapSm: Style.t = "gap_sm"
 @module("#/alf") @scope("atoms") external justifyEnd: Style.t = "justify_end"
@@ -443,6 +444,7 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @module("#/alf") @scope(("atoms", "border")) external borderWidth: float = "borderWidth"
 
 @module("#/alf") @scope("atoms") external mrMd: Style.t = "mr_md"
+@module("#/alf") @scope("atoms") external mb5xl: NativeStyle.t = "mb_5xl"
 @module("#/alf") @scope("atoms") external mt5xl: Style.t = "mt_5xl"
 
 @module("#/alf") @scope("atoms") external mt4xl: Style.t = "mt_4xl"

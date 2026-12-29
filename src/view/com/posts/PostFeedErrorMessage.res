@@ -67,11 +67,6 @@ type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 type profileRoute = {name: string}
 
-module HiddenPosts = {
-  type props = {icon: TEMPLATE.icon, iconSize: [#"2xl"], message: string, style: Style.t}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module LegacyButton = {
   type props<'result> = {
     @as("type") kind: [#inverted | #"default-light"],
@@ -292,8 +287,8 @@ let \"PostFeedErrorMessage" = React.component((props: props) => {
   | Some(knownError) if knownError != #Unknown && String.startsWith(feedDesc, "feedgen") =>
     <FeedgenErrorMessage feedDesc knownError rawError=error savedFeedConfig />
   | Some(#Block) =>
-    <HiddenPosts
-      icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded"
+    <EmptyState
+      icon={EmptyState.componentProp(SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded")}
       iconSize=#"2xl"
       message={translate(Lingui.msgTag`Posts hidden`)}
       style={Style.Object(dict{"paddingVertical": JsValue.toUnknown(40.)})}

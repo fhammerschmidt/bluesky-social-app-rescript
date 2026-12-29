@@ -42,11 +42,6 @@ module Content = {
   @module("#/components/Layout") external make: React.component<props> = "Content"
 }
 
-module ErrorScreen = {
-  type props = {showHeader: bool, title: string, message: string, onPressTryAgain: unit => unit}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 module PostFeed = {
   type props = {
     enabled: bool,

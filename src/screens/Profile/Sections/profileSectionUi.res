@@ -45,21 +45,16 @@ let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter
   }, (isFocused, scrollElRef, setScrollViewTag))
 
 // Keep the full app-owned empty-state button/icon and post-feed ref objects intact.
-type emptyStateButton = EmptyStateUi.button<RescriptUi.gestureEvent => unit>
+type emptyStateButton = EmptyState.button<RescriptUi.gestureEvent => unit>
 type postFeedHandle = {refreshFeed: unit => promise<unit>}
 type postFeedRef = ReactRef.t<postFeedHandle>
 
 type emptyStateProps = {
   style: Style.t,
-  icon: EmptyStateUi.icon,
+  icon: EmptyState.icon,
   iconSize: [#"3xl"],
   message: string,
   button: option<emptyStateButton>,
-}
-
-module EmptyState = {
-  @module("#/view/com/util/EmptyState")
-  external make: React.component<emptyStateProps> = "EmptyState"
 }
 
 type postFeedProps = {

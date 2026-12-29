@@ -141,9 +141,12 @@ jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
   }
   return {LoadLatestBtn: Component, make: Component}
 })
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: ({message}: {message: string}) => <MockText>{message}</MockText>,
-}))
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = ({message}: {message: string}) => (
+    <MockText>{message}</MockText>
+  )
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/Button', () => ({
   Button: ({
     children,

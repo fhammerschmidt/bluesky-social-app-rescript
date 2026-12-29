@@ -21,11 +21,6 @@ type zoom = {enabled: bool}
 @module("#/lib/hooks/useViewportZoomLock")
 external useViewportZoomLock: zoom => unit = "useViewportZoomLock"
 
-module ErrorView = {
-  type props = {title: string, message: string, onRetry?: unit => unit, onGoBack?: unit => unit}
-  @module("#/components/Error") external make: React.component<props> = "Error"
-}
-
 type conversationParams = {conversation: string}
 
 @module("#/lib/hooks/useBottomBarOffset")

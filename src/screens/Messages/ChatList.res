@@ -307,9 +307,9 @@ module ChatListView = {
         | Loading => <ChatListSkeleton />
         | LoadFailed => Screen.emptyError(~theme, ~translate, ~error, ~refetch)
         | Empty if isWithinSplitView =>
-          <Screen.EmptyState
+          <EmptyState
             message={translate(Lingui.msgTag`Inbox empty`)}
-            icon={EmptyStateUi.componentIcon(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
+            icon={EmptyState.componentProp(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
             iconSize=#"4xl"
             textStyle={Style.Object(theme.atoms.text)}
             iconColor={theme.atoms.text->Ui.color}
@@ -322,9 +322,9 @@ module ChatListView = {
             )}
           />
         | Empty =>
-          <Screen.EmptyState
+          <EmptyState
             message={translate(Lingui.msgTag`Say hi to someone`)}
-            icon={EmptyStateUi.componentIcon(
+            icon={EmptyState.componentProp(
               SvgIconBubble.\"BubbleSmile_Stroke2_Corner2_Rounded_Large",
             )}
             iconSize=#"4xl"
@@ -479,9 +479,9 @@ module ScreenInner = {
       />
     if isWithinSplitView {
       <>
-        <Screen.EmptyState
+        <EmptyState
           message={translate(Lingui.msgTag`Say hi to someone`)}
-          icon={EmptyStateUi.componentIcon(
+          icon={EmptyState.componentProp(
             SvgIconBubble.\"BubbleSmile_Stroke2_Corner2_Rounded_Large",
           )}
           iconSize=#"4xl"

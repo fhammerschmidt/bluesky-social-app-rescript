@@ -5,7 +5,7 @@ import {useLingui} from '@lingui/react'
 
 import {logger} from '#/logger'
 import {type Metadata} from '#/logger/LoggerTypes'
-import {ErrorScreen} from './error/ErrorScreen'
+import {ErrorScreen} from './error/LegacyErrorScreen'
 import {CenteredView} from './Views'
 
 interface Props {

@@ -190,7 +190,7 @@ let make = (
     if isMe {
       let label = translate(message)
       Some({
-        EmptyStateUi.label,
+        EmptyState.label,
         text: label,
         onPress: _ => openComposer({logContext: #ProfileFeed}),
         size: #small,
@@ -246,7 +246,7 @@ let make = (
           ignoreFilterFor=did
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No replies yet`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconMessage.\"Message_Stroke1_Corner0_Rounded_Filled",
           )}
         />
@@ -261,7 +261,7 @@ let make = (
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No media yet`)}
           emptyStateButton=?{composeButton(Lingui.msgTag`Post a photo`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(SvgIconImage.\"Image_Stroke1_Corner0_Rounded")}
+          emptyStateIcon={EmptyState.componentIcon(SvgIconImage.\"Image_Stroke1_Corner0_Rounded")}
         />
       | Videos =>
         <Feed
@@ -274,7 +274,7 @@ let make = (
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No video posts yet`)}
           emptyStateButton=?{composeButton(Lingui.msgTag`Post a video`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconVideoClip.\"VideoClip_Stroke1_Corner0_Rounded",
           )}
         />
@@ -288,9 +288,7 @@ let make = (
           ignoreFilterFor=did
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No likes yet`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
-            SvgIconHeart2.\"Heart2_Stroke1_Corner0_Rounded",
-          )}
+          emptyStateIcon={EmptyState.componentIcon(SvgIconHeart2.\"Heart2_Stroke1_Corner0_Rounded")}
         />
       | Feeds =>
         <ProfileFeedgens
@@ -319,14 +317,14 @@ let make = (
           )}
           emptyStateButton=?{isMe
             ? Some({
-                EmptyStateUi.label: translate(Lingui.msgTag`Create a Starter Pack`),
+                EmptyState.label: translate(Lingui.msgTag`Create a Starter Pack`),
                 text: translate(Lingui.msgTag`Create a Starter Pack`),
                 onPress: _ => wrappedNavToWizard(),
                 color: #primary,
                 size: #small,
               })
             : None}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconCircleAndSquare.\"Circle_And_Square_Stroke1_Corner0_Rounded_Filled",
           )}
         />

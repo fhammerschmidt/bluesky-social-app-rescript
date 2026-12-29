@@ -58,8 +58,8 @@ let \"AboutSection" = React.component((
   , (isOwner, l, onPressAddUser, gtMobile))
   let renderEmptyState = React.useCallback3(() =>
     <NativeView style={Style.Array([RescriptUi.gapXl, RescriptUi.alignCenter])}>
-      <ProfileListSectionUi.EmptyState
-        icon=SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded"
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded")}
         message={l(Lingui.msgTag`This list is empty.`)}
       />
       {isOwner
