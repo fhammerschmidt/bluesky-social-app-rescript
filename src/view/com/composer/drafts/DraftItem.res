@@ -141,7 +141,9 @@ let \"DraftItem" = ({draft, onSelect, onDelete}: props) => {
   let hasMetadata = draft.meta.replyCount > 0. || mediaExistsOnOtherDevice || draft.meta.hasQuotes
   let isUnknownDevice = React.useMemo1(() => {
     let raw = draft.draft->D.deviceName
-    raw === Some(U.fallbackIos) || raw === Some(U.fallbackAndroid) || raw === Some(U.fallbackWeb)
+    raw === Some(DeviceName.\"FALLBACK_IOS") ||
+    raw === Some(DeviceName.\"FALLBACK_ANDROID") ||
+    raw === Some(DeviceName.\"FALLBACK_WEB")
   }, [draft])
   let handleDelete = React.useCallback2(() => onDelete(draft), (onDelete, draft))
   <>

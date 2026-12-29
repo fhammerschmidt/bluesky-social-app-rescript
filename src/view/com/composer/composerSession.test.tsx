@@ -16,8 +16,10 @@ const mockDebug = jest.fn()
 jest.mock('./drafts/state/queries', () => ({
   loadDraftMedia: (draft: unknown) => mockLoad(draft),
 }))
-jest.mock('./drafts/state/api', () => ({
+jest.mock('./drafts/state/DraftDisplay', () => ({
   extractLocalRefs: (draft: unknown) => mockRefs(draft),
+}))
+jest.mock('./drafts/state/api', () => ({
   draftToComposerPosts: (draft: unknown, media: unknown) =>
     mockPosts(draft, media),
 }))

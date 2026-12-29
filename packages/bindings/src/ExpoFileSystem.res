@@ -81,3 +81,4 @@ external pickDirectory: unit => promise<directory> = "pickDirectoryAsync"
 @send external writeDefault: (file, string) => unknown = "write"
 
 @get external itemName: directoryItem => string = "name"
+@send external browserText: browserFile => promise<string> = "text"

@@ -26,9 +26,6 @@ type restoredPosts = {posts: array<T.post>, restoredVideos: Map.t<int, restoredV
 external loadDraftMedia: Draft.rawDraft => promise<loadedMedia> = "loadDraftMedia"
 
 @module("./drafts/state/api")
-external extractLocalRefs: Draft.rawDraft => Set.t<string> = "extractLocalRefs"
-
-@module("./drafts/state/api")
 external draftToComposerPosts: (Draft.rawDraft, Map.t<string, string>) => promise<restoredPosts> =
   "draftToComposerPosts"
 
@@ -53,7 +50,7 @@ let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt)
   React.useCallback3(async (summary: Draft.summary) => {
     logger->logLoading("loading draft for editing", {draftId: summary.id})
     let {loadedMedia} = await loadDraftMedia(summary.draft)
-    let originalLocalRefs = extractLocalRefs(summary.draft)
+    let originalLocalRefs = DraftDisplay.extractLocalRefs(summary.draft)
     logger->logLoaded(
       "draft loaded",
       {

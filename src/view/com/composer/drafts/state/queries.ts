@@ -14,9 +14,10 @@ import {useAnalytics} from '#/analytics'
 import {getDeviceId} from '#/analytics/identifiers'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
-import {composerStateToDraft, draftViewToSummary} from './api'
+import {draftViewToSummary} from './DraftDisplay'
 import {logger} from './DraftLogger'
 import * as storage from './DraftMediaStorage'
+import {composerStateToDraft} from './DraftSerialize'
 
 const DRAFTS_QUERY_KEY = ['drafts']
 

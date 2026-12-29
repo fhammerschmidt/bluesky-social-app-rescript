@@ -4,8 +4,8 @@ import {act, renderHook, waitFor} from '@testing-library/react-native'
 import {useAppviewClient, useChatClient} from '#/state/session'
 import {type ComposerState} from '#/view/com/composer/state/composer'
 import {app} from '#/lexicons'
-import {composerStateToDraft} from './api'
 import {logger} from './DraftLogger'
+import {composerStateToDraft} from './DraftSerialize'
 import {useSaveDraftMutation} from './queries'
 
 jest.unmock('multiformats/cid')
@@ -18,7 +18,7 @@ jest.mock('#/state/session', () => ({
 }))
 jest.mock('#/analytics', () => ({useAnalytics: jest.fn()}))
 jest.mock('#/analytics/identifiers', () => ({getDeviceId: () => 'device'}))
-jest.mock('./api', () => ({composerStateToDraft: jest.fn()}))
+jest.mock('./DraftSerialize', () => ({composerStateToDraft: jest.fn()}))
 jest.mock('./DraftMediaStorage', () => ({}))
 jest.mock('./DraftLogger', () => ({
   logger: {debug: jest.fn(), error: jest.fn(), warn: jest.fn()},
