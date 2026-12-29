@@ -327,3 +327,11 @@ module LabelTextView = {
   type props = labelProps
   let make = \"LabelText"
 }
+
+module CheckboxView = {
+  let make = \"Checkbox"
+}
+
+module RadioView = {
+  let make = \"Radio"
+}
