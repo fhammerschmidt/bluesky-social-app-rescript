@@ -360,3 +360,9 @@ external useEffect9: (unit => option<unit => unit>, ('a, 'b, 'c, 'd, 'e, 'f, 'g,
   "useEffect"
 
 @set external setComponentDisplayName: (React.component<'props>, string) => unit = "displayName"
+
+@module("react")
+external useLazyMapState: (unit => Map.t<'key, 'value>) => (
+  Map.t<'key, 'value>,
+  Map.t<'key, 'value> => unit,
+) = "useState"

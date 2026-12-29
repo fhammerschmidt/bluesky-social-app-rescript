@@ -32,3 +32,14 @@ type horizontalRect = {left: float, width: float}
 
 // Native pointer capture uses the original event target, including method receiver.
 @get external directTarget: ReactEvent.Pointer.t => element = "target"
+
+type resizeBox = {blockSize: float, inlineSize: float}
+type resizeEntry = {target: Dom.element}
+
+@get @return(nullable)
+external borderBoxSize: resizeEntry => option<array<resizeBox>> = "borderBoxSize"
+
+@new
+external resizeObserverEntries: (array<resizeEntry> => unit) => resizeObserver = "ResizeObserver"
+
+@send external unobserve: (resizeObserver, Dom.element) => unit = "unobserve"
