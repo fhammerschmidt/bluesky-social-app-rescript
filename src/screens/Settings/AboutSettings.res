@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 let clearImageCache = async () => {
   let freeSpaceBefore = ExpoFileSystem.availableDiskSpace
   // Reclaim full-resolution picker/manipulator and compressed-upload leftovers.
-  SettingsUtilityUi.purgeTemporaryImageFiles()
+  ComposerImageState.purgeTemporaryImageFiles()
   SettingsUtilityUi.purgeCompressedVideos()
   (await ExpoImage.clearDiskCache())->ignore
   let freeSpaceAfter = ExpoFileSystem.availableDiskSpace

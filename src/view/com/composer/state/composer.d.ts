@@ -3,7 +3,7 @@ import {type UriString} from '@atproto/lex'
 import {type RichText} from '@bsky/sdk/richtext'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type ThreadgateAllowUISetting} from '#/state/queries/threadgate'
 import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type Gif} from '#/features/gifPicker/types'

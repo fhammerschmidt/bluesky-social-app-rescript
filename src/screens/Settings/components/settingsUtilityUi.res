@@ -62,9 +62,6 @@ external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 
 @module("#/storage/hooks/devMode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
 
-@module("#/state/gallery")
-external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"
-
 @module("#/lib/media/video/videoCleanup")
 external purgeCompressedVideos: unit => unit = "purgeCompressedVideos"
 

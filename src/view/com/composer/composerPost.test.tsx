@@ -7,7 +7,7 @@ import {act, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type PollEditor as PollEditorComponent} from '#/features/polls/PollEditor'
 import {createPollDraft} from '#/features/polls/pollState'
 import {type ComposerEmbeds as ComposerEmbedsComponent} from './ComposerAttachments'
@@ -83,7 +83,7 @@ jest.mock('#/state/queries/profile', () => ({
 jest.mock('#/state/queries/threadgate', () => ({
   createThreadgateRecord: jest.fn(),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   pasteImage: (uri: string) => mockPaste(uri),
 }))
 jest.mock('./videos/ComposerVideoMetadata', () => ({

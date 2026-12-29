@@ -24,7 +24,7 @@ jest.mock('#/alf', () => ({useTheme: jest.fn()}))
 jest.mock('#/lib/appState', () => ({useAppState: jest.fn()}))
 jest.mock('react-native-reanimated', () => ({scrollTo: jest.fn()}))
 jest.mock('react-native-worklets', () => ({}))
-jest.mock('#/state/gallery', () => ({}))
+jest.mock('#/state/ComposerImageState', () => ({}))
 jest.mock('#/logger', () => ({logger: {warn: jest.fn(), error: jest.fn()}}))
 jest.mock('#/state/queries/threadgate', () => ({
   createThreadgateRecord: jest.fn(),

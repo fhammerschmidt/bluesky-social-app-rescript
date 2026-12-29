@@ -1,5 +1,5 @@
 import {cleanError} from '#/lib/strings/errors'
-import {type ImageMeta} from '#/state/gallery'
+import {type ImageMeta} from '#/state/ComposerImageState'
 
 // Keep native catches so arbitrary JS thrown values reach the original error
 // handler unwrapped. Both image setters retain their distinct nullish guards.

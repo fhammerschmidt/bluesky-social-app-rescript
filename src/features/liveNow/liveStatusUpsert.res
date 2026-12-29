@@ -38,7 +38,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
       UploadBlob.uploadBlob(
         pdsClient,
         Uri(MediaImageTypes.source(image).path),
-        Some(MediaImageTypes.source(image).mime),
+        MediaImageTypes.source(image).mime->Nullable.toOption,
       ),
     error => logError("Failed to upload thumbnail for live status", error),
     (account, thumb) => {

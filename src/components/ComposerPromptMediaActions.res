@@ -58,7 +58,7 @@ let galleryImages = result => {
     )
     ->JsArray.slice(0., SelectMediaButtonUi.maxGalleryImages)
     ->Array.map((asset): imageUri => {
-      ComposerDraftTypes.uri: Asset.uri(asset),
+      MediaImageTypes.uri: Asset.uri(asset),
       width: Asset.width(asset),
       height: Asset.height(asset),
     })
@@ -157,7 +157,7 @@ let \"ComposerPromptMediaActions" = React.component((props: props) => {
             | Some(image) if JsValue.isTruthy(image) =>
               onOpenComposer({
                 imageUris: [
-                  {ComposerDraftTypes.uri: image.path, width: image.width, height: image.height},
+                  {MediaImageTypes.uri: image.path, width: image.width, height: image.height},
                 ],
               })
             | _ => ()

@@ -33,7 +33,7 @@ let startThumbnailUpload = (context, thumb) =>
   | Some(image) if JsValue.isTruthy(image) =>
     state(context, () => Lingui.t`Uploading link thumbnail...`)
     let {path, mime} = MediaImageTypes.source(image)
-    Some(UploadBlob.uploadBlob(context.pdsClient, Uri(path), Some(mime)))
+    Some(UploadBlob.uploadBlob(context.pdsClient, Uri(path), mime->Nullable.toOption))
   | _ => None
   }
 

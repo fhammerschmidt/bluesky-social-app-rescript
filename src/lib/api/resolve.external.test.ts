@@ -1,7 +1,7 @@
 import {afterEach, beforeEach, expect, jest, test} from '@jest/globals'
 
 import {type LinkResolvers, resolveLink} from '#/lib/api/resolve'
-import {type ComposerImage, type ImageMeta} from '#/state/gallery'
+import {type ComposerImage, type ImageMeta} from '#/state/ComposerImageState'
 
 const mockPreviewSpan = {setAttribute: jest.fn(), end: jest.fn()}
 const mockMetadataSpan = {setAttribute: jest.fn(), end: jest.fn()}
@@ -32,7 +32,7 @@ jest.mock('#/logger/sentry/SentryRuntime', () => ({
 jest.mock('#/lib/media/manip', () => ({
   downloadAndResize: (...args: unknown[]) => mockDownloadAndResize(...args),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: (...args: unknown[]) => mockCreateComposerImage(...args),
 }))
 

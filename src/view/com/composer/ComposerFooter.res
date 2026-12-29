@@ -40,11 +40,6 @@ type breakpoints = {gtPhone: bool}
 @get external pollsEnable: PostUi.features => string = "PollsEnable"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
-type imageMeta = {path: string, width: float, height: float, mime: Nullable.t<string>}
-
-@module("#/state/gallery")
-external createComposerImage: imageMeta => promise<T.image> = "createComposerImage"
-
 type logger
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, {"safeMessage": string}) => unit = "error"
@@ -175,7 +170,7 @@ let \"ComposerFooter" = (
           let selectedImages = []
           let _ = await assets
           ->Array.map(async image => {
-            let composerImage = await createComposerImage({
+            let composerImage = await ComposerImageState.createComposerImage({
               path: image->Picker.uri,
               width: image->Picker.width,
               height: image->Picker.height,

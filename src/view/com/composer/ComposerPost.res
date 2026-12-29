@@ -51,7 +51,6 @@ type atoms = {
 @get @return(nullable) external currentTopic: T.post => option<T.topic> = "topic"
 
 @module("#/lib/media/video/videoUtil") external mimeToExt: string => string = "mimeToExt"
-@module("#/state/gallery") external pasteImage: string => promise<T.image> = "pasteImage"
 
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
@@ -180,7 +179,7 @@ let \"ComposerPost" = (
         }
       }
     } else {
-      let res = await pasteImage(uri)
+      let res = await ComposerImageState.pasteImage(uri)
       onImageAdd([res])->ignore
     }
   }, (post.id, onSelectVideo, onImageAdd, l))

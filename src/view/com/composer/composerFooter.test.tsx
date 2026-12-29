@@ -8,7 +8,7 @@ import {act, renderAsync, renderHook} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {ComposerFooter} from './ComposerFooter'
 import {useAddImagesWithCap} from './ComposerMediaActions'
 import {type SelectMediaButtonProps} from './SelectMediaButton'
@@ -70,7 +70,7 @@ jest.mock('#/logger', () => ({
 jest.mock('#/state/queries/threadgate', () => ({
   createThreadgateRecord: jest.fn(),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: (...args: unknown[]) => mockCreateImage(...args),
 }))
 jest.mock('react-native-reanimated', () => ({

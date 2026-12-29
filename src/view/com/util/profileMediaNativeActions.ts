@@ -4,7 +4,10 @@ import {openCropper, openPicker} from '#/lib/media/picker'
 import {type PickerImage} from '#/lib/media/pickerShared'
 import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
-import {type ComposerImage, createComposerImage} from '#/state/gallery'
+import {
+  type ComposerImage,
+  createComposerImage,
+} from '#/state/ComposerImageState'
 import {type DialogControlProps} from '#/components/Dialog'
 import {type useSheetWrapper} from '#/components/Dialog/DialogSheetWrapper'
 import {IS_NATIVE} from '#/env'
