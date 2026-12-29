@@ -222,6 +222,8 @@ type verticalScrollPosition = {y: float, animated: bool}
 
 module DialogRole = {
   type props = {
+    accessible?: bool,
+    style?: NativeStyle.t,
     role: [#dialog],
     @as("aria-role") ariaRole: [#dialog],
     @as("aria-label") ariaLabel: string,
@@ -784,3 +786,8 @@ external measureOptionalPage: (
   node,
   (float, float, float, float, option<float>, option<float>) => unit,
 ) => unit = "measure"
+
+module ModalFocus = {
+  type props = {accessibilityViewIsModal: bool, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}

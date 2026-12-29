@@ -391,15 +391,11 @@ module DevOptions = {
           </SettingsRootUi.Button>
           <SettingsRootUi.Button
             onPress={() => {
-              SettingsRootUi.deviceSet(
-                InviteFriendsUi.device,
-                [SettingsRootUi.policyUpdateId],
-                false,
-              )
+              SettingsRootUi.deviceSet(InviteFriendsUi.device, [PolicyUpdate202508Config.id], false)
               RescriptAtproto.Client.call(
                 pdsClient,
                 BskyPreferences.removeNuxs,
-                [SettingsRootUi.policyUpdateId],
+                [PolicyUpdate202508Config.id],
               )->ignore
               SettingsRootUi.showInfo("Done", {kind: #info})
             }}

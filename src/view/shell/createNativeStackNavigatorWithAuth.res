@@ -15,11 +15,6 @@ module Onboarding = {
   external make: React.component<SettingsScreenUi.emptyProps> = "Onboarding"
 }
 
-module PolicyUpdateOverlay = {
-  @module("#/components/PolicyUpdateOverlay")
-  external make: React.component<SettingsScreenUi.emptyProps> = "PolicyUpdateOverlay"
-}
-
 type readiness = RequiresLogin | SignupQueued | LoggedOutOverlay | Onboarding | Ready
 
 let readiness = (

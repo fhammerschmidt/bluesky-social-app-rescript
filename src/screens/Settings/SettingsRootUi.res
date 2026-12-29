@@ -68,9 +68,6 @@ external useActivitySubscriptionsNudged: unit => (bool, bool => unit) =
 
 @send external deviceSet: (InviteFriendsUi.storage, array<string>, bool) => unit = "set"
 
-@module("#/components/PolicyUpdateOverlay/updates/202508/config")
-external policyUpdateId: string = "ID"
-
 type infoToast = {@as("type") kind: [#info]}
 @module("#/components/Toast") external showInfo: (string, infoToast) => unit = "show"
 @module("#/alf") @scope(("tokens", "space")) external spaceLg: float = "lg"

@@ -738,3 +738,5 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 
 @get external shadowXs: themeAtoms => colorAtom = "shadow_xs"
 @module("#/alf") @scope(("atoms", "rounded_2xs")) external rounded2xsRadius: float = "borderRadius"
+
+@get external themeShadowLg: themeAtoms => Style.t = "shadow_lg"
