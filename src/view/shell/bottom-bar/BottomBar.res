@@ -85,29 +85,29 @@ module MessagesTabMenu = {
     )
     let markChats = markChats.mutate
     let markRequests = markRequests.mutate
-    <ConvoUi.Root control>
-      <SettingsRootUi.MenuOuter showCancel=true>
-        <ConvoUi.Group>
-          <ConvoUi.Item
-            label={translate(Lingui.msgTag`Mark all chats as read`)} onPress={() => markChats()}
+    <Menu.RootView control>
+      <Menu.OuterView showCancel=true>
+        <Menu.GroupView>
+          <Menu.ItemView
+            label={translate(Lingui.msgTag`Mark all chats as read`)} onPress={_ => markChats()}
           >
-            <ConvoUi.ItemIcon icon={SvgIconCircleCheck.\"CircleCheck_Stroke2_Corner0_Rounded"} />
-            <ConvoUi.ItemText>
+            <Menu.ItemIconView icon={SvgIconCircleCheck.\"CircleCheck_Stroke2_Corner0_Rounded"} />
+            <Menu.ItemTextView>
               {Lingui.trans(Lingui.msgTag`Mark all chats as read`)}
-            </ConvoUi.ItemText>
-          </ConvoUi.Item>
-          <ConvoUi.Item
+            </Menu.ItemTextView>
+          </Menu.ItemView>
+          <Menu.ItemView
             label={translate(Lingui.msgTag`Mark all requests as read`)}
-            onPress={() => markRequests()}
+            onPress={_ => markRequests()}
           >
-            <ConvoUi.ItemIcon icon={SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded"} />
-            <ConvoUi.ItemText>
+            <Menu.ItemIconView icon={SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded"} />
+            <Menu.ItemTextView>
               {Lingui.trans(Lingui.msgTag`Mark all requests as read`)}
-            </ConvoUi.ItemText>
-          </ConvoUi.Item>
-        </ConvoUi.Group>
-      </SettingsRootUi.MenuOuter>
-    </ConvoUi.Root>
+            </Menu.ItemTextView>
+          </Menu.ItemView>
+        </Menu.GroupView>
+      </Menu.OuterView>
+    </Menu.RootView>
   }
 }
 
@@ -166,7 +166,7 @@ let make = (~navigation: Navigation.navigation) => {
   let closeAll = SettingsRootUi.useCloseAllActiveElements()
   let dedupe = UseDedupe.useDedupe(None)
   let accountControl = Dialog.useDialogControl()
-  let messagesControl = ChatListItemUi.useMenuControl()
+  let messagesControl = Menu.useMenuControl()
   let haptics = Haptics.useHaptics()
   let hideBorder = UseHideBottomBarBorder.useHideBottomBarBorder()
   let width = 28.
@@ -209,7 +209,7 @@ let make = (~navigation: Navigation.navigation) => {
   let onLongPressMessages = React.useCallback3((_: NativeEvents.gestureResponderEvent) => {
     if !chatDisabled {
       haptics.longPress()
-      Bar.openMenu(messagesControl)
+      DialogTypes.openControl(messagesControl)
     }
   }, (chatDisabled, messagesControl, haptics))
   let (demoMode, _) = SettingsUtilityUi.useDemoMode()

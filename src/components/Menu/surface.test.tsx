@@ -1,8 +1,8 @@
 import {render} from '@testing-library/react-native'
 
 import * as Dialog from '#/components/Dialog'
-import * as Menu from '#/components/Menu'
 import * as env from '#/env'
+import * as Menu from '../Menu'
 
 jest.mock('#/env', () => ({
   __esModule: true,
@@ -26,11 +26,38 @@ jest.mock('#/components/Dialog', () => {
     useDialogControl: () => ({open: jest.fn(), close: jest.fn()}),
   }
 })
+jest.mock('#/components/Dialog/DialogPresentation', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {Outer: dialog.Outer, OuterView$make: dialog.Outer}
+})
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {
+    Handle: dialog.Handle,
+    HandleView$make: dialog.Handle,
+    ScrollableInner: dialog.ScrollableInner,
+    ScrollableInnerView$make: dialog.ScrollableInner,
+  }
+})
+jest.mock('#/components/Dialog/DialogContext', () => ({
+  useDialogControl: jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  ).useDialogControl,
+}))
+
 jest.mock('#/components/Button', () => ({
   Button: () => null,
   ButtonText: () => null,
+  Text$make: () => null,
 }))
-jest.mock('#/components/Typography', () => ({Text: () => null}))
+jest.mock('#/components/Typography', () => {
+  const Text = () => null
+  return {Text, make: Text}
+})
 jest.mock('#/alf', () => ({atoms: {}}))
 jest.mock('@lingui/react/macro', () => ({
   useLingui: () => ({t: () => 'Menu'}),

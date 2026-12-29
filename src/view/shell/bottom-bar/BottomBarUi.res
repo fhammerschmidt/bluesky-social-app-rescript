@@ -65,7 +65,6 @@ type navItem = [#home | #search | #chat | #notifications | #profile]
 type navMetric = {item: navItem, surface: [#bottomBar]}
 @send external navClick: (PostUi.analytics, @as("nav:click") _, navMetric) => unit = "metric"
 
-@send external openMenu: ConvoUi.menuControl => unit = "open"
 @module("#/lib/demo") external demoAvatar: string = "BOTTOM_BAR_AVI"
 
 let badgeBackground = (theme: RescriptUi.theme) => Style.Object(

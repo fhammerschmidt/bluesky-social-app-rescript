@@ -69,6 +69,21 @@ jest.mock('#/components/Dialog', () => ({
   Handle: () => null,
   ScrollableInner: (props: Record<string, unknown>) => props.children,
 }))
+jest.mock('#/components/Dialog/DialogPresentation', () => ({
+  OuterView$make: jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  ).Outer,
+}))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {
+    HandleView$make: dialog.Handle,
+    ScrollableInnerView$make: dialog.ScrollableInner,
+  }
+})
+
 jest.mock('#/components/PostControls/PostControlButton', () => {
   const Button = (props: Record<string, unknown>) => {
     mockPost.push(props)
@@ -81,16 +96,21 @@ jest.mock('#/components/PostControls/PostControlButton', () => {
     PostControlButtonText: (props: Record<string, unknown>) => props.children,
   }
 })
-jest.mock('#/components/Button', () => ({
-  Button: (props: Record<string, unknown>) => {
-    mockActions.push(props)
-    return props.children
-  },
-  ButtonText: (props: Record<string, unknown>) => props.children,
-}))
-jest.mock('#/components/Typography', () => ({
-  Text: (props: Record<string, unknown>) => props.children,
-}))
+jest.mock('#/components/Button', () => {
+  const ButtonText = (props: Record<string, unknown>) => props.children
+  return {
+    Button: (props: Record<string, unknown>) => {
+      mockActions.push(props)
+      return props.children
+    },
+    ButtonText,
+    Text$make: ButtonText,
+  }
+})
+jest.mock('#/components/Typography', () => {
+  const Text = (props: Record<string, unknown>) => props.children
+  return {Text, make: Text}
+})
 jest.mock('#/components/icons/SvgIconRepost', () => ({
   Repost_Stroke2_Corner3_Rounded: () => null,
   Repost_Stroke2_Corner2_Rounded: () => null,
