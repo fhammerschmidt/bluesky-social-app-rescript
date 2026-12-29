@@ -79,11 +79,6 @@
       "count": 2
     }
   },
-  "src/components/dialogs/SwitchAccount.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/lib/async/retry.ts": {
     "typescript/no-explicit-any": {
       "count": 2
@@ -105,14 +100,6 @@
       "count": 25
     }
   },
-  "src/lib/hooks/useAccountSwitcher.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/lib/hooks/useNonReactiveCallback.ts": {
     "typescript/no-explicit-any": {
       "count": 1
@@ -123,14 +110,6 @@
   },
   "src/lib/routes/links.ts": {
     "typescript/no-redundant-type-constituents": {
-      "count": 1
-    }
-  },
-  "src/screens/Deactivated.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-floating-promises": {
       "count": 1
     }
   },

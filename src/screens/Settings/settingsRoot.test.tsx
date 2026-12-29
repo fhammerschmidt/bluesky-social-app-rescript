@@ -278,9 +278,10 @@ jest.mock('#/components/Prompt', () => {
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => mockControl(),
 }))
-jest.mock('#/components/dialogs/SwitchAccount', () => ({
-  SwitchAccountDialog: () => null,
-}))
+jest.mock('#/components/dialogs/SwitchAccount', () => {
+  const SwitchAccountDialog = () => null
+  return {SwitchAccountDialog, make: SwitchAccountDialog}
+})
 jest.mock('#/screens/Settings/components/GrowthbookDialog', () => ({
   GrowthbookDialog: () => null,
 }))

@@ -44,14 +44,6 @@ let profileHref = (account: SessionAccount.t) =>
 
 type otherAccount = {account: SessionAccount.t, profile: option<ProfileModeration.view>}
 
-type switcher = {
-  onPressSwitchAccount: (SessionAccount.t, SessionContextTypes.loginContext) => promise<unit>,
-  pendingDid: Nullable.t<string>,
-}
-
-@module("#/lib/hooks/useAccountSwitcher")
-external useAccountSwitcher: unit => switcher = "useAccountSwitcher"
-
 type buttonLabel = {label: string}
 type buttonPresentation = {style: NativeStyle.t, children: React.element}
 

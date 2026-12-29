@@ -33,7 +33,8 @@ external awareScrollView: React.component<dict<unknown>> = "KeyboardAwareScrollV
 module AwareScrollView = {
   type props = {
     style: NativeStyle.t,
-    keyboardShouldPersistTaps: [#handled],
+    keyboardShouldPersistTaps?: [#handled],
+    centerContent?: bool,
     children: React.element,
   }
 
