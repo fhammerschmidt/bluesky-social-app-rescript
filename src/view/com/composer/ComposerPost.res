@@ -23,7 +23,7 @@ type props = {
   canRemovePost: bool,
   canRemoveQuote: bool,
   onClearVideo: string => unit,
-  onSelectVideo: (string, Picker.asset) => unknown,
+  onSelectVideo: (string, Picker.asset) => promise<unit>,
   onError: string => unit,
   onPublish: SdkRichText.t => unit,
   pollQuestionErrorKey?: float,
@@ -51,10 +51,6 @@ type atoms = {
 @get @return(nullable) external currentTopic: T.post => option<T.topic> = "topic"
 
 @module("#/lib/media/video/videoUtil") external mimeToExt: string => string = "mimeToExt"
-@module("#/state/gallery") external pasteImage: string => promise<T.image> = "pasteImage"
-
-@module("./videos/metadata")
-external getVideoMetadata: ExpoFileSystem.browserFile => promise<Picker.asset> = "getVideoMetadata"
 
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
@@ -177,13 +173,13 @@ let \"ComposerPost" = (
           ->BrowserMedia.thenFile(blob =>
             BrowserMedia.fileFromBlobs([blob], name, {mime: mimeType})
           )
-          onSelectVideo(post.id, await getVideoMetadata(file))->ignore
+          onSelectVideo(post.id, await ComposerVideoMetadata.fromFile(file))->ignore
         } else {
           toast(l(Lingui.msgTag`Unsupported video type: ${Lingui.Text(mimeType)}`), {kind: #error})
         }
       }
     } else {
-      let res = await pasteImage(uri)
+      let res = await ComposerImageState.pasteImage(uri)
       onImageAdd([res])->ignore
     }
   }, (post.id, onSelectVideo, onImageAdd, l))

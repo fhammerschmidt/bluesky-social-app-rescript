@@ -45,18 +45,28 @@ jest.mock('#/alf', () => ({
     sr_only: {position: 'absolute', width: 1, height: 1},
   },
 }))
-jest.mock('#/components/AltBadgeWithDialog', () => ({
-  AltBadgeWithDialog: ({text, position}: {text: string; position: string}) => {
-    const {createElement} = jest.requireActual<typeof import('react')>('react')
-    const {Text: T} =
-      jest.requireActual<typeof import('react-native')>('react-native')
-    return createElement(
-      T,
-      {testID: 'alt-badge', accessibilityHint: position},
+jest.mock('#/components/AltBadgeWithDialog', () => {
+  const mock = {
+    AltBadgeWithDialog: ({
       text,
-    )
-  },
-}))
+      position,
+    }: {
+      text: string
+      position: string
+    }) => {
+      const {createElement} =
+        jest.requireActual<typeof import('react')>('react')
+      const {Text: T} =
+        jest.requireActual<typeof import('react-native')>('react-native')
+      return createElement(
+        T,
+        {testID: 'alt-badge', accessibilityHint: position},
+        text,
+      )
+    },
+  }
+  return {...mock, make: mock.AltBadgeWithDialog}
+})
 jest.mock('#/components/hooks/useFullscreen', () => ({
   useFullscreen: () => [mockFullscreen],
 }))

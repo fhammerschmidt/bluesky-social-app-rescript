@@ -18,7 +18,8 @@ let imageToThumb = async imageUri =>
       },
     )
     switch img {
-    | Nullable.Value(img) if Value.isTruthy(img) => await Api.createComposerImage(img)
+    | Nullable.Value(img) if Value.isTruthy(img) =>
+      Some(await ComposerImageState.createComposerImage(img))
     | _ => None
     }
   } catch {

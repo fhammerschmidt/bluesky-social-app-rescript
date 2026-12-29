@@ -107,7 +107,7 @@ external updateSeen: Client.method<seenInput, seenData> = "updateSeen"
 @module("#/lib/strings/errors")
 external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"
 
@@ -420,7 +420,7 @@ let useUpdateModerationInboxSeenMutation = options => {
   })
 }
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchUnknownError: (unknown, Client.method<'params, 'result>) => option<string> =
   "matchXrpcError"
 

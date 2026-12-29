@@ -131,7 +131,7 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
     </SettingsScreenUi.HeaderOuter>
     <SettingsScreenUi.Content>
       {JsValue.isTruthy(error)
-        ? <SettingsUtilityUi.ErrorScreen
+        ? <LegacyErrorScreen
             title={l(Lingui.msgTag`Oops!`)}
             message={l(Lingui.msgTag`There was an issue fetching your app passwords`)}
             details={SettingsUtilityUi.cleanError(error)}
@@ -183,8 +183,8 @@ let \"AppPasswordsScreen" = React.component((_props: props) => {
                   ->React.array}
                 </NativeView>
               | Nullable.Value(_) =>
-                <SettingsUtilityUi.EmptyState
-                  icon=SvgIconGrowth.\"Growth_Stroke2_Corner0_Rounded"
+                <EmptyState
+                  icon={EmptyState.componentProp(SvgIconGrowth.\"Growth_Stroke2_Corner0_Rounded")}
                   message={l(Lingui.msgTag`No app passwords yet`)}
                 />
               | _ =>

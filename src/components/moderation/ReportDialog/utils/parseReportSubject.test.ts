@@ -1,7 +1,7 @@
 import {describe, expect, it, jest} from '@jest/globals'
 
 import {type app, type com} from '#/lexicons'
-import {BSKY_LABELER_ONLY_SUBJECT_TYPES} from '../const'
+import {BSKY_LABELER_ONLY_SUBJECT_TYPES} from '../ReportConstants'
 import {type ReportSubject} from '../types'
 import {
   getAssociatedReportSubjects,

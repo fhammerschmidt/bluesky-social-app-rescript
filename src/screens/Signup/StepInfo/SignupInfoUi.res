@@ -1,8 +1,3 @@
-// Typed app boundary until the signup state and forms are fully migrated.
-@module("#/components/PolicyUpdateOverlay/usePreemptivelyCompleteActivePolicyUpdate")
-external usePreemptivelyCompleteActivePolicyUpdate: unit => unit => unit =
-  "usePreemptivelyCompleteActivePolicyUpdate"
-
 @module("#/logger") @scope("logger")
 external logDateError: (string, {"hasDate": bool}) => unit = "error"
 

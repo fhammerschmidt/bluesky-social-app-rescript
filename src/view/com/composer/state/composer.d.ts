@@ -3,8 +3,7 @@ import {type UriString} from '@atproto/lex'
 import {type RichText} from '@bsky/sdk/richtext'
 
 import {type VideoTelemetry} from '#/lib/media/video/videoTelemetry'
-import {type SelfLabel} from '#/lib/moderation'
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type ThreadgateAllowUISetting} from '#/state/queries/threadgate'
 import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type Gif} from '#/features/gifPicker/types'
@@ -58,7 +57,7 @@ export type PostDraft = {
   id: string
   richtext: RichText
   topic?: app.bsky.feed.post.Main['topic']
-  labels: SelfLabel[]
+  labels: string[]
   embed: EmbedDraft
   /**
    * A poll can sit alongside media or a link card, but not a quote or a feed,
@@ -72,7 +71,7 @@ export type PostDraft = {
 export type PostAction =
   | {type: 'update_richtext'; richtext: RichText}
   | {type: 'update_topic'; topic: PostDraft['topic']}
-  | {type: 'update_labels'; labels: SelfLabel[]}
+  | {type: 'update_labels'; labels: string[]}
   | {type: 'embed_add_images'; images: ComposerImage[]}
   | {type: 'embed_update_image'; image: ComposerImage}
   | {type: 'embed_remove_image'; image: ComposerImage}

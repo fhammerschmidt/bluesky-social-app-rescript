@@ -141,7 +141,7 @@ jest.mock('#/lib/strings/errors', () => ({
   cleanError: (err: unknown) => String(err),
   isNetworkError: (err: unknown) => err === 'network',
 }))
-jest.mock('#/lib/xrpc-error', () => ({
+jest.mock('#/lib/xrpcErrorPolicy', () => ({
   matchXrpcError: (reason: unknown, method: unknown) => {
     mockEvents.push([
       'match',
@@ -152,7 +152,7 @@ jest.mock('#/lib/xrpc-error', () => ({
     return typeof reason === 'string' ? reason : undefined
   },
 }))
-jest.mock('#/lib/api', () => ({
+jest.mock('#/lib/api/UploadBlob', () => ({
   uploadBlob: (client: unknown, uri: string, mime: string) => {
     mockEvents.push(['blob', client === mockPds, uri, mime])
     return mockBlobFailure

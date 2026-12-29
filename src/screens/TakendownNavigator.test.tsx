@@ -15,15 +15,17 @@ jest.mock('#/lib/hooks/useNotificationHandler', () => ({
 jest.mock('#/lib/notifications/notifications', () => ({
   useNotificationsRegistration: () => {},
 }))
-jest.mock('#/components/dialogs/InAppBrowserConsent', () => ({
-  InAppBrowserConsentDialog: () => null,
-}))
+jest.mock('#/components/dialogs/InAppBrowserConsent', () => {
+  const InAppBrowserConsentDialog = () => null
+  return {InAppBrowserConsentDialog, make: InAppBrowserConsentDialog}
+})
 jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutView: () => ({showLoggedOut: mockShowLoggedOut}),
   useLoggedOutViewControls: () => ({setShowLoggedOut: jest.fn()}),
 }))
-jest.mock('#/view/com/auth/LoggedOut', () => ({
-  LoggedOut: () => {
+jest.mock('#/view/com/auth/LoggedOut', () => {
+  const LoggedOut = () => {
+    'use no memo'
     const {Button, Text} =
       jest.requireActual<typeof import('react-native')>('react-native')
     const {useState} = jest.requireActual<typeof import('react')>('react')
@@ -45,8 +47,9 @@ jest.mock('#/view/com/auth/LoggedOut', () => ({
         )}
       </>
     )
-  },
-}))
+  }
+  return {LoggedOut, make: LoggedOut}
+})
 jest.mock('@bsky.app/bottom-sheet', () => ({
   BottomSheetOutlet: () => {
     const {View} =
@@ -54,16 +57,19 @@ jest.mock('@bsky.app/bottom-sheet', () => ({
     return <View testID="bottom-sheet-outlet" />
   },
 }))
-jest.mock('#/Navigation', () => ({
-  RoutesContainer: ({children}: {children: React.ReactNode}) => {
+jest.mock('#/Navigation', () => {
+  const RoutesContainer = ({children}: {children: React.ReactNode}) => {
+    'use no memo'
     const {NavigationContainer} = jest.requireActual<
       typeof import('@react-navigation/native')
     >('@react-navigation/native')
     return <NavigationContainer>{children}</NavigationContainer>
-  },
-}))
-jest.mock('#/screens/Takendown', () => ({
-  Takendown: () => {
+  }
+  return {RoutesContainer, make: RoutesContainer}
+})
+jest.mock('#/screens/Takendown', () => {
+  const Takendown = () => {
+    'use no memo'
     const {Button} =
       jest.requireActual<typeof import('react-native')>('react-native')
     const {useNavigation} = jest.requireActual<
@@ -86,8 +92,9 @@ jest.mock('#/screens/Takendown', () => ({
         }
       />
     )
-  },
-}))
+  }
+  return {Takendown, make: Takendown}
+})
 jest.mock('#/screens/ModerationInbox/ModerationInboxScreen', () => ({
   ModerationInboxScreen: () => {
     const {Button, Text} =

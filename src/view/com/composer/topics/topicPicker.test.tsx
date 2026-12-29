@@ -106,7 +106,7 @@ jest.mock('#/storage', () => ({
     set: (key: [string, string], v: string[]) => mockWrite(key, v),
   },
 }))
-jest.mock('#/state/queries/search-topics', () => ({
+jest.mock('#/state/queries/SearchTopics', () => ({
   useSearchTopicsQuery: (q: string, enabled: boolean, opts?: QueryOptions) => {
     mockQuery(q, enabled, opts)
     const result = mockUseContext(mockQueries)[q]

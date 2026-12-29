@@ -510,7 +510,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
             <SelectMediaButton
               disabled=true allowedAssetTypes=None selectedAssetsCount=0.0 onSelectAssets={_ => ()}
             />
-            <ComposerFooter.Camera disabled=true onAdd={_ => ()} />
+            <OpenCameraBtn disabled=true onAdd={_ => ()} />
             <SelectGifBtn disabled=true onSelectGif={_ => ()} />
           </NativeView>
           <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>

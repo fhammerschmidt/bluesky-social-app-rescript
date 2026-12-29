@@ -2,7 +2,6 @@ module U = OnboardingRootUi
 module Ui = RescriptUi
 module Style = NativeStyle
 module View = NativeView
-module Portal = U.Portal
 module Transition = U.Transition
 
 module ControlsProvider = {

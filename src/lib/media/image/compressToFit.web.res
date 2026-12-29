@@ -19,7 +19,7 @@ let createCanvas = (width, height) => {
   (canvas, context)
 }
 
-let decodeWithImage = async (blob, source: MediaImageTypes.imageMeta) => {
+let decodeWithImage = async (blob, source: MediaImageTypes.imageGeometry) => {
   let url = B.createObjectURL(blob)
   try {
     let image = B.makeImage()
@@ -48,7 +48,7 @@ let decodeWithImage = async (blob, source: MediaImageTypes.imageMeta) => {
 @unboxed type decodeReturn = Immediate(B.bitmap) | Pending(pendingBitmap)
 external normalizeDecode: promise<decodeReturn> => promise<B.bitmap> = "%identity"
 
-let decodeRaw = async (source: MediaImageTypes.imageMeta) => {
+let decodeRaw = async (source: MediaImageTypes.imageGeometry) => {
   let blob = await (await Fetch.fetchUrl(source.path))->Fetch.blob
   if blob->Blob.blobType == "image/svg+xml" {
     Pending(decodeWithImage(blob, source))
@@ -117,7 +117,7 @@ let findEncoding = async (canvas, maxBytes) => {
 }
 
 let compressToFit = async (
-  source: MediaImageTypes.imageMeta,
+  source: MediaImageTypes.imageGeometry,
   options: MediaImageTypes.compressionOptions,
 ): MediaImageTypes.pickerImage => {
   let maxDimension = options->MediaImageTypes.maxDimension

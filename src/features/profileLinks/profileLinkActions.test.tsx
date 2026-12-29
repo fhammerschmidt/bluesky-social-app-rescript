@@ -154,15 +154,18 @@ jest.mock('#/components/Dialog', () => ({
     </MockView>
   ),
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  useReportDialogControl: () => mockReportControl,
-  ReportDialog: (props: Record<string, unknown>) => {
-    'use no memo'
-    mockReportDialog(props)
-    return <MockView testID="actual-report-dialog" />
-  },
-}))
-jest.mock('#/features/profileLinks/state', () => ({
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    useReportDialogControl: () => mockReportControl,
+    ReportDialog: (props: Record<string, unknown>) => {
+      'use no memo'
+      mockReportDialog(props)
+      return <MockView testID="actual-report-dialog" />
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
+jest.mock('#/features/profileLinks/profileLinksState', () => ({
   useProfileViewLinks: () => mockLinks,
 }))
 jest.mock('expo-clipboard', () => ({

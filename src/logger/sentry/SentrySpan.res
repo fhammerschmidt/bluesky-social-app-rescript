@@ -1,14 +1,13 @@
-type t
-type options<'attributes> = {name: string, op: string, attributes?: 'attributes}
+type t = SentryScope.span
+type options<'attributes> = SentryScope.spanOptions<'attributes>
 
-@module("#/logger/sentry/lib") @scope("Sentry")
-external inactive: options<'attributes> => t = "startInactiveSpan"
+let inactive = options => SentryRuntime.\"Sentry".startInactiveSpan(options)
 
-@module("#/logger/sentry/lib") @scope("Sentry") @return(nullable)
-external withActive: (t, unit => 'a) => option<'a> = "withActiveSpan"
+let withActive = (span, callback) =>
+  Nullable.make(SentryRuntime.\"Sentry".withActiveSpan(span, callback))->Nullable.toOption
 
-@send external end: t => unit = "end"
-@send external setAttribute: (t, string, 'value) => unit = "setAttribute"
+let end = SentryScope.endSpan
+let setAttribute = SentryScope.setSpanAttribute
 
-@module("#/logger/sentry/lib") @scope("Sentry") @return(nullable)
-external inactiveOptional: options<'attributes> => option<t> = "startInactiveSpan"
+let inactiveOptional = options =>
+  Nullable.make(SentryRuntime.\"Sentry".startInactiveSpan(options))->Nullable.toOption

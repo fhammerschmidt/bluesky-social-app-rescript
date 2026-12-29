@@ -28,6 +28,7 @@ type props = {
 @send external focus: target => unit = "focus"
 
 @send external blur: target => unit = "blur"
+@send external clear: target => unit = "clear"
 @module("react-native") external raw: React.component<dict<unknown>> = "TextInput"
 type selection = {start: int, end: int}
 type selectionNativeEvent = {selection: Nullable.t<selection>}
@@ -254,10 +255,12 @@ module Field = {
 
   type editingEvent = {nativeEvent: {text: string, eventCount: float, target: float}}
   type contentSizeEvent = {nativeEvent: {contentSize: {width: float, height: float}}}
+  @send external preventEditingDefault: editingEvent => unit = "preventDefault"
 
-  type options = {
+  type composableOptions = {
     accessibilityHint?: string,
     accessibilityLabel?: string,
+    accessibilityLabelledBy?: string,
     accessibilityRole?: [#none | #text | #search | #button],
     accessibilityState?: NativeEvents.accessibilityState,
     accessible?: bool,
@@ -282,12 +285,9 @@ module Field = {
     keyboardType?: keyboardType,
     maxFontSizeMultiplier?: float,
     maxLength?: float,
-    multiline?: bool,
     nativeID?: string,
     numberOfLines?: float,
     onBlur?: NativeEvents.focusEvent => unit,
-    onChange?: editingEvent => unit,
-    onChangeText?: string => unit,
     onContentSizeChange?: contentSizeEvent => unit,
     onEndEditing?: editingEvent => unit,
     onFocus?: NativeEvents.focusEvent => unit,
@@ -295,24 +295,32 @@ module Field = {
     onLayout?: NativeEvents.layoutEvent => unit,
     onPress?: NativeEvents.gestureResponderEvent => unit,
     onScroll?: NativeEvents.scrollEvent => unit,
-    onSelectionChange?: selectionEvent => unit,
-    onSubmitEditing?: editingEvent => unit,
     passwordRules?: string,
     placeholderTextColor?: string,
     readOnly?: bool,
     returnKeyType?: returnKeyType,
     scrollEnabled?: bool,
     selectTextOnFocus?: bool,
-    selection?: selection,
     selectionColor?: string,
     showSoftInputOnFocus?: bool,
     spellCheck?: bool,
-    style?: NativeStyle.t,
     submitBehavior?: submitBehavior,
     testID?: string,
     textContentType?: textContentType,
+  }
+
+  type baseOptions = {
+    ...composableOptions,
+    onChange?: editingEvent => unit,
+    onChangeText?: string => unit,
+    onSelectionChange?: selectionEvent => unit,
+    onSubmitEditing?: editingEvent => unit,
+    selection?: selection,
+    style?: NativeStyle.t,
     value?: string,
   }
+
+  type options = {...baseOptions, multiline?: bool}
 
   type props = {
     ...options,
@@ -323,4 +331,25 @@ module Field = {
   }
 
   @module("react-native") external make: React.component<props> = "TextInput"
+}
+
+// RN Web TextInput supplies an actual textarea host. Used only on web.
+module Web = {
+  type style
+
+  type keyEvent = {
+    key: string,
+    keyCode: int,
+    shiftKey: bool,
+    metaKey: bool,
+    nativeEvent: BrowserNavigation.keyboardEvent,
+  }
+
+  type scrollTarget
+  @get external scrollTarget: NativeEvents.scrollEvent => scrollTarget = "target"
+  @get external scrollTop: scrollTarget => float = "scrollTop"
+  @get external scrollHeight: target => float = "scrollHeight"
+  @get external style: target => style = "style"
+  @set external setHeight: (style, string) => unit = "height"
+  @set external setOverflowY: (style, [#auto | #hidden]) => unit = "overflowY"
 }

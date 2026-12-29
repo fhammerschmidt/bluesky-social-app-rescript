@@ -4,11 +4,7 @@ module Style = NativeStyle
 module View = NativeView
 module V = JsValue
 module Lingui = Bindings.Lingui
-type image = dict<unknown>
-type imageSource = {path: string, width: float, height: float}
-@get external alt: image => string = "alt"
-@get external getSource: image => imageSource = "source"
-@get external transformed: image => Nullable.t<imageSource> = "transformed"
+type image = MediaImageTypes.composerImage
 
 type props = {
   control: BadgeUi.dialogControl,
@@ -19,14 +15,11 @@ type props = {
 
 module Inner = {
   @react.component
-  let make = (~onChangeText, ~control, ~image) => {
-    let (altText, setAltText) = U.useStringState(image->alt)
+  let make = (~onChangeText, ~control, ~image: image) => {
+    let (altText, setAltText) = U.useStringState(image.alt)
     let {translate: l, i18n} = Lingui.useLingui()
     let t = Ui.useTheme()
-    let source = switch image->transformed {
-    | Nullable.Value(source) => source
-    | _ => image->getSource
-    }
+    let source = MediaImageTypes.displayGeometry(image)
     let imageStyle = Style.Object(
       dict{
         "width": V.toUnknown("100%"),
@@ -58,12 +51,7 @@ module Inner = {
           <U.Image
             style=imageStyle
             source={{
-              uri: (
-                switch image->transformed {
-                | Nullable.Value(source) => source
-                | _ => image->getSource
-                }
-              ).path,
+              uri: source.path,
             }}
             contentFit=#contain
             accessible=true
@@ -104,7 +92,7 @@ module Inner = {
             altText,
             children: <U.SaveButton
               label={l(Lingui.msg({message: "Save"}))}
-              disabled={altText === image->alt}
+              disabled={altText === image.alt}
               size=#large
               color=#primary
               variant=#solid
@@ -130,7 +118,7 @@ let \"ImageAltTextDialog" = ({control, image, onChange, ?sourceViewTag}: props) 
     onClose={() =>
       switch editedAltText.current {
       | Null.Value(text) =>
-        onChange(dict{...image, "alt": V.toUnknown(U.enforceLen(text, U.\"MAX_ALT_TEXT", true))})
+        onChange({...image, alt: U.enforceLen(text, U.\"MAX_ALT_TEXT", true)})
         editedAltText.current = Null.null
       | Null.Null => ()
       }}
