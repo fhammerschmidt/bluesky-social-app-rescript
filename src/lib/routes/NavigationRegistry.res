@@ -98,7 +98,7 @@ external profileLabelerLikedByScreen: Registry.screenComponent = "ProfileLabeler
 @module("#/view/screens/Storybook/StorybookScreen")
 external storybookScreen: Registry.screenComponent = "StorybookScreen"
 
-@module("#/view/screens/DebugMod")
+@module("#/view/screens/DebugMod/DebugModScreen")
 external debugModScreen: Registry.screenComponent = "DebugModScreen"
 
 @module("#/features/inviteFriends/InviteScannerScreen")
