@@ -120,3 +120,5 @@ let useMergeThreadgateHiddenReplies = () => {
     (uris, recentlyUnhiddenUris),
   )
 }
+
+let make = \"Provider"
