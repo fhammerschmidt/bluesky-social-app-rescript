@@ -290,3 +290,8 @@ module StringStop = {
   type props = {offset: string, stopColor: string, stopOpacity: string}
   @module("react-native-svg") external make: React.component<props> = "Stop"
 }
+
+module FilledPaintPath = {
+  type props = {fill: unknown, fillRule: [#evenodd], clipRule: [#evenodd], d: string}
+  @module("react-native-svg") external make: React.component<props> = "Path"
+}

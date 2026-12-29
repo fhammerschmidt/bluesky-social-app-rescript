@@ -26,7 +26,7 @@ module BirthdateButton = {
 
 module Logo = {
   type props = {width: float, textFill: string}
-  @module("#/components/icons/Logo") external make: React.component<props> = "Full"
+  @module("#/components/icons/SvgLogoFull") external make: React.component<props> = "Full"
 }
 
 type emptyProps = {}
