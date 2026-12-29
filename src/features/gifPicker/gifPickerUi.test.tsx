@@ -231,12 +231,14 @@ jest.mock('#/view/com/util/ErrorBoundary', () => ({
     return boundaryError ? renderError(boundaryError) : children
   },
 }))
-jest.mock('#/view/com/util/error/ErrorScreen', () => ({
-  ErrorScreen: (props: Parameters<typeof mockErrorScreen>[0]) => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
+  const mockComponentAlias = (props: Parameters<typeof mockErrorScreen>[0]) => {
+    'use no memo'
     mockErrorScreen(props)
     return mockCreateElement(MockText, null, props.title)
-  },
-}))
+  }
+  return {ErrorScreen: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/forms/TextField', () => ({
   Root: ({children}: PropsWithChildren) => children,
   Icon: () => null,
@@ -284,8 +286,8 @@ jest.mock('#/components/Loader', () => ({
   Loader: ({size}: {size: string}) =>
     mockCreateElement(MockText, null, `loading ${size}`),
 }))
-jest.mock('#/components/Error', () => ({
-  Error: ({
+jest.mock('#/components/Error', () => {
+  const mockComponentAlias = ({
     title,
     message,
     onRetry,
@@ -309,12 +311,14 @@ jest.mock('#/components/Error', () => ({
         accessibilityLabel: 'go back',
         onPress: onGoBack,
       }),
-    ),
-}))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: ({message}: {message: string}) =>
-    mockCreateElement(MockText, null, message),
-}))
+    )
+  return {Error: mockComponentAlias, make: mockComponentAlias}
+})
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = ({message}: {message: string}) =>
+    mockCreateElement(MockText, null, message)
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/Views', () => {
   const centeredView = ({children}: PropsWithChildren) => children
   return {CenteredView: centeredView, Centered$make: centeredView}

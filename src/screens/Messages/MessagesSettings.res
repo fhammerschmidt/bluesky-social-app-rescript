@@ -458,9 +458,7 @@ module Inner = {
                       RescriptUi.gapSm,
                     ])}
                     onPress={() =>
-                      MessagesSettingsUi.openNotificationChannelSettings(
-                        MessagesSettingsUi.chatChannelId,
-                      )->ignore}
+                      Channels.openNotificationChannelSettings(Channels.\"CHAT_CHANNEL_ID")->ignore}
                   >
                     {React.jsx(
                       SvgIconBell.\"Bell_Stroke2_Corner0_Rounded",

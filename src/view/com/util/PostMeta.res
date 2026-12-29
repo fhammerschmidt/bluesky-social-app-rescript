@@ -130,7 +130,7 @@ let \"PostMeta" = React.component((opts: props) => {
   let authorPress = linkDisabled ? None : Some(onBeforePressAuthor)
   let byline =
     <View style=bylineStyle>
-      <PostUi.ProfileHoverCard did={Profile.did(author)}>
+      <ProfileHoverCardUi did={Profile.did(author)}>
         <View style=bylineStyle>
           {React.jsx(
             maybeLinkText,
@@ -176,7 +176,7 @@ let \"PostMeta" = React.component((opts: props) => {
             },
           )}
         </View>
-      </PostUi.ProfileHoverCard>
+      </ProfileHoverCardUi>
       <TimeElapsed timestamp={opts.timestamp}>
         {({timeElapsed}: TimeElapsed.elapsed) =>
           React.jsx(

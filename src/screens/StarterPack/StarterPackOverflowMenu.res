@@ -16,7 +16,7 @@ let make = (
   let ax = PostUi.useAnalytics()
   let {gtMobile} = Ui.useBreakpoints()
   let {currentAccount} = StarterPackCardUi.useSession()
-  let reportDialogControl = ProfileLinkDialogUi.useReportDialogControl()
+  let reportDialogControl = ReportDialog.useReportDialogControl()
   let deleteDialogControl = BadgeUi.useDialogControl()
   let convertToListDialogControl = BadgeUi.useDialogControl()
   let optOutDialogControl = BadgeUi.useDialogControl()
@@ -175,7 +175,7 @@ let make = (
               </ConvoUi.Group>
               <ConvoUi.Item
                 label={l(Lingui.msgTag`Report Starter Pack`)}
-                onPress={() => BadgeUi.openDialog(reportDialogControl)}
+                onPress={() => DialogTypes.openControl(reportDialogControl)}
               >
                 <ConvoUi.ItemText>
                   {Lingui.trans(Lingui.msgTag`Report Starter Pack`)}
@@ -204,13 +204,10 @@ let make = (
     </ProfileListMenuUi.MenuRoot>
     {switch Pack.list(starterPack) {
     | Nullable.Value(_) =>
-      <ProfileListMenuUi.ReportDialog
+      <ReportDialog
         control=reportDialogControl
         showSuccessToast=true
-        subject={dict{
-          ...Bindings.JsObject.omitOwnEnumerable(starterPack, []),
-          "$type": JsValue.toUnknown("app.bsky.graph.defs#starterPackView"),
-        }}
+        subject={ReportSubject.starterPackView(starterPack)}
       />
     | Null => React.null
     | Undefined => ReactElements.undefined

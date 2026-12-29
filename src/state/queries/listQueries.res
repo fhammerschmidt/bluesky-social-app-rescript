@@ -176,11 +176,6 @@ let useReferenceListOptOutMutation = (props: optOutProps) => {
 
 type imageMeta = {path: string, mime: string}
 type blobRef = RescriptAtproto.BlobRef.t
-type uploadResult = {blob: blobRef}
-
-@module("#/lib/api")
-external uploadBlob: (RescriptAtproto.Client.t, string, string) => promise<uploadResult> =
-  "uploadBlob"
 
 type listRecord = {
   purpose: string,
@@ -243,7 +238,7 @@ let useListCreateMutation = () => {
       }
       switch params.avatar {
       | Nullable.Value(avatar) =>
-        let {blob} = await uploadBlob(pdsClient, avatar.path, avatar.mime)
+        let {blob} = await UploadBlob.uploadBlob(pdsClient, Uri(avatar.path), Some(avatar.mime))
         record.avatar = Nullable.make(blob)
       | _ => ()
       }
@@ -300,7 +295,7 @@ let useListMetadataMutation = () => {
       record.descriptionFacets = params.descriptionFacets
       switch params.avatar {
       | Nullable.Value(avatar) =>
-        let {blob} = await uploadBlob(pdsClient, avatar.path, avatar.mime)
+        let {blob} = await UploadBlob.uploadBlob(pdsClient, Uri(avatar.path), Some(avatar.mime))
         record.avatar = Nullable.make(blob)
       | Null => record.avatar = Nullable.undefined
       | Undefined => ()

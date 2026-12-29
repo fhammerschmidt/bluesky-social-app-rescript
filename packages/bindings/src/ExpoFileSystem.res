@@ -79,3 +79,6 @@ external pickDirectory: unit => promise<directory> = "pickDirectoryAsync"
 @send external createEmptyDirectory: directory => unit = "create"
 @send external createEmptyFile: file => unit = "create"
 @send external writeDefault: (file, string) => unknown = "write"
+
+@get external itemName: directoryItem => string = "name"
+@send external browserText: browserFile => promise<string> = "text"

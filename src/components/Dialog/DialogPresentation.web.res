@@ -19,11 +19,6 @@ module BackdropView = {
   }
 }
 
-module Portal = {
-  type props = {children: React.element}
-  @module("#/components/Portal") external make: React.component<props> = "Portal"
-}
-
 module OuterView = {
   @react.componentWithProps
   let make = (

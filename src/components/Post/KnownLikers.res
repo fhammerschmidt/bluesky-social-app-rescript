@@ -71,7 +71,7 @@ let \"KnownLikers" = React.component((props: props) => {
       Style.Object(t.atoms.text_contrast_medium),
     ])
     let nameLink = (name: name) =>
-      <PostUi.ProfileHoverCard key={name.did} did={name.did} inline=true>
+      <ProfileHoverCardUi key={name.did} did={name.did} inline=true>
         <Ui.InlineLinkText
           to={name.href}
           label={l(Lingui.msgTag`Go to ${Lingui.Text(name.displayName)}'s profile`)}
@@ -81,7 +81,7 @@ let \"KnownLikers" = React.component((props: props) => {
         >
           {React.string(name.displayName)}
         </Ui.InlineLinkText>
-      </PostUi.ProfileHoverCard>
+      </ProfileHoverCardUi>
     <PostUi.Link
       to=likesHref
       label=rowLabel

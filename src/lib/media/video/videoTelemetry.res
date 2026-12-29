@@ -182,9 +182,6 @@ type abandonedPayload = {
 
 // Keep the app's native/web Sentry wrapper so the real resolver still selects
 // the existing curated platform SDK. Parent span is inactive.
-type span
-type spanOptions<'a> = {name: string, op: string, attributes: 'a}
-
 type parentAttributes = {
   uploadId: string,
   engine: string,
@@ -196,15 +193,6 @@ type parentAttributes = {
 }
 
 type childAttributes = {uploadId: string, engine: string}
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external inactiveSpan: spanOptions<'a> => span = "startInactiveSpan"
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external withActiveSpan: (span, unit => span) => span = "withActiveSpan"
-
-@send external endSpan: span => unit = "end"
-@send external setOutcome: (span, string, outcome) => unit = "setAttribute"
 
 let compressEngine =
   NativeApi.Platform.os === "web"
@@ -224,7 +212,7 @@ let createVideoTelemetry = (options: options): telemetry => {
   let uploadBytes = ref(Nullable.undefined)
   let txnEnded = ref(false)
   let abortBound = ref(true)
-  let txn = inactiveSpan({
+  let txn = SentrySpan.inactive({
     name: "video.upload",
     op: "video.upload",
     attributes: (
@@ -244,7 +232,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     if JsValue.isTruthy(phaseSpan.contents) {
       switch phaseSpan.contents {
       | Nullable.Value(span) =>
-        span->endSpan
+        span->SentryScope.endSpan
         phaseSpan := Nullable.undefined
       | _ => ()
       }
@@ -255,8 +243,8 @@ let createVideoTelemetry = (options: options): telemetry => {
     phase := Some(next)
     phaseStartedAt := Date.now()
     phaseSpan := Nullable.make(
-      withActiveSpan(txn, () =>
-        inactiveSpan({
+      SentryRuntime.\"Sentry".withActiveSpan(txn, () =>
+        SentrySpan.inactive({
           name: spanName,
           op: spanName,
           attributes: ({uploadId, engine}: childAttributes),
@@ -264,12 +252,12 @@ let createVideoTelemetry = (options: options): telemetry => {
       ),
     )
   }
-  let endTxn = outcome => {
+  let endTxn = (outcome: outcome) => {
     if !txnEnded.contents {
       txnEnded := true
       endPhaseSpan()
-      txn->setOutcome("outcome", outcome)
-      txn->endSpan
+      txn->SentryScope.setSpanAttribute("outcome", outcome)
+      txn->SentryScope.endSpan
     }
   }
   let onAbort = () => {

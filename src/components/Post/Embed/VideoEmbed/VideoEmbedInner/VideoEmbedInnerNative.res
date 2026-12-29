@@ -271,7 +271,7 @@ let \"VideoEmbedInnerNative" = React.component((props: props) => {
           />
           {switch alt {
           | Some(alt) if JsValue.isTruthy(alt) =>
-            <VideoEmbedUi.AltBadge text=alt position=#"top-right" />
+            <AltBadgeWithDialog text=alt position=#"top-right" />
           | Some(alt) => React.string(alt)
           | None => ReactElements.undefined
           }}
