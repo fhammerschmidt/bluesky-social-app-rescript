@@ -74,8 +74,8 @@ jest.mock('#/alf', () => ({
     jest.requireActual<typeof import('react-native')>('react-native').StyleSheet
       .flatten,
   useTheme: () =>
-    jest.requireActual<typeof import('#/alf/themes')>('#/alf/themes').themes
-      .light,
+    jest.requireActual<typeof import('#/alf/alfThemes')>('#/alf/alfThemes')
+      .themes.light,
   useBreakpoints: () => ({gtPhone: false, gtMobile: false, gtTablet: false}),
   select: (name: string, values: Record<string, unknown>) => values[name],
   web: () => undefined,

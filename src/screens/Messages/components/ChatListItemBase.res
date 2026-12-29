@@ -11,10 +11,10 @@ let styleIf = (enabled, style) => enabled ? style : Style.False
 let s = React.string
 let icon = (component, props) => React.jsx(component, props)
 
-let timestampTextStyle = t => Style.Array([
+let timestampTextStyle = (theme: Ui.theme) => Style.Array([
   Ui.textSm,
   obj(dict{"lineHeight": JsValue.toUnknown(21.)}),
-  color(t.Ui.atoms.text_contrast_medium),
+  color(theme.atoms.text_contrast_medium),
   Ui.web(obj(dict{"whiteSpace": JsValue.toUnknown("preserve nowrap")})),
 ])
 

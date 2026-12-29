@@ -123,7 +123,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   web: (style: unknown) => (mockWeb ? style : undefined),
 }))
-jest.mock('#/alf/themes', () => ({
+jest.mock('#/alf/alfThemes', () => ({
   themes: {lightPalette: {primary_800: 'sparkle', contrast_200: 'editHandle'}},
 }))
 jest.mock('#/components/Dialog', () => ({
