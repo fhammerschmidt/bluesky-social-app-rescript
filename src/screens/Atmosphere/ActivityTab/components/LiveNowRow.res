@@ -35,17 +35,6 @@ module TitleLink = {
   @module("#/components/Link") external make: React.component<props> = "InlineLinkText"
 }
 
-module UserAvatar = {
-  type props = {
-    @as("type") kind: [#user],
-    size: float,
-    avatar: Nullable.t<string>,
-    moderation: option<ProfileModeration.ui>,
-  }
-
-  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
-}
-
 module LiveBadge = {
   @react.component
   let make = (~thumbnailWidth, ~single) => {
@@ -262,7 +251,7 @@ module ItemInner = {
               style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapXs])}
             >
               <NativeView style=RescriptUi.flexShrink0>
-                <UserAvatar
+                <AtmosphereCardUi.Avatar
                   kind=#user
                   size=18.0
                   avatar={ProfileModeration.avatar(author)}

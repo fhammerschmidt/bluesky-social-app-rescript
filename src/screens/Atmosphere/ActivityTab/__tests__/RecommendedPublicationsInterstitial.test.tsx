@@ -77,29 +77,29 @@ jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => {
   const {useAtmosphereFeedback} = jest.requireActual<
     typeof import('#/components/atmosphere/AtmosphereFeedback')
   >('#/components/atmosphere/AtmosphereFeedback')
-  return {
-    PublicationCard: ({onPressCallback}: {onPressCallback: () => void}) => {
-      const feedback = useAtmosphereFeedback()
-      return (
-        <>
-          <Pressable
-            testID="openPublication"
-            accessibilityRole="link"
-            accessibilityLabel="Open publication"
-            accessibilityHint=""
-            onPress={onPressCallback}
-          />
-          <Pressable
-            testID="lessLikeThis"
-            accessibilityRole="button"
-            accessibilityLabel="Show less like this"
-            accessibilityHint=""
-            onPress={() => feedback?.('app.bsky.feed.defs#requestLess')}
-          />
-        </>
-      )
-    },
+  const Mock = ({onPressCallback}: {onPressCallback: () => void}) => {
+    'use no memo'
+    const feedback = useAtmosphereFeedback()
+    return (
+      <>
+        <Pressable
+          testID="openPublication"
+          accessibilityRole="link"
+          accessibilityLabel="Open publication"
+          accessibilityHint=""
+          onPress={onPressCallback}
+        />
+        <Pressable
+          testID="lessLikeThis"
+          accessibilityRole="button"
+          accessibilityLabel="Show less like this"
+          accessibilityHint=""
+          onPress={() => feedback?.('app.bsky.feed.defs#requestLess')}
+        />
+      </>
+    )
   }
+  return {PublicationCard: Mock, make: Mock}
 })
 
 const destination = {

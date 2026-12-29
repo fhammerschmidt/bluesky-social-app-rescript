@@ -16,17 +16,6 @@ module Link = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-module Avatar = {
-  type props = {
-    @as("type") kind: [#user],
-    size: float,
-    avatar: Nullable.t<string>,
-    moderation: option<ProfileModeration.ui>,
-  }
-
-  @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
-}
-
 module Author = {
   @react.component
   let make = (~profile) => {
@@ -36,7 +25,7 @@ module Author = {
     let handle = Handles.sanitizeHandle(ProfileModeration.handle(profile), Some("@"), None)
     let name = AtmosphereContent.getProfileName(profile, moderationOpts)
     <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter, RescriptUi.gapSm])}>
-      <Avatar
+      <AtmosphereCardUi.Avatar
         kind=#user
         size=24.0
         avatar={ProfileModeration.avatar(profile)}
@@ -242,7 +231,7 @@ let make = (
       ->Array.filter(x => x !== "")
       ->Array.join(", ")
     let background = RescriptUi.contrast0(theme.palette)
-    <RescriptUi.DarkTheme theme=#dark>
+    <RescriptUi.ThemeProvider theme=#dark>
       <NativeView
         testID="photoCard"
         onPointerEnter=?{hoverProps->Option.map(p => p.onPointerEnter)}
@@ -365,7 +354,7 @@ let make = (
           </NativeView>
         </ActionButton.RowView>
       </NativeView>
-    </RescriptUi.DarkTheme>
+    </RescriptUi.ThemeProvider>
   | _ => React.null
   }
 }

@@ -63,7 +63,11 @@ jest.mock('#/components/Typography', () => {
 jest.mock('#/components/AvatarStack', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {AvatarStack: () => <View testID="avatarStack" />}
+  const Mock = () => {
+    'use no memo'
+    return <View testID="avatarStack" />
+  }
+  return {AvatarStack: Mock, make: Mock}
 })
 jest.mock('#/components/Button', () => ({
   Button: () => null,
@@ -76,17 +80,19 @@ jest.mock(
     AtmosphereFirstActionWelcomeDialog: () => null,
   }),
 )
-jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  PublicationIcon: () => null,
-}))
+jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => {
+  const Mock = () => null
+  return {PublicationIcon: Mock, make: Mock}
+})
 jest.mock('expo-image', () => ({Image: () => null}))
 jest.mock('#/components/Menu', () => ({}))
-jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => ({
-  AtmosphereCardMenu: (props: {author?: object}) => {
+jest.mock('#/components/atmosphere/AtmosphereCardMenu', () => {
+  const Mock = (props: {author?: object}) => {
     mockMenu(props)
     return null
-  },
-}))
+  }
+  return {AtmosphereCardMenu: Mock, make: Mock}
+})
 
 i18n.loadAndActivate({locale: 'en', messages: {}})
 const render = (ui: React.ReactElement) =>

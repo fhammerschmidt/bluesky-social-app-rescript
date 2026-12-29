@@ -524,8 +524,8 @@ module SelectableText = {
 @module("#/alf") @scope("atoms") external srOnlyCss: JsxDOMStyle.t = "sr_only"
 @module("#/alf") external flattenCss: array<Style.t> => JsxDOMStyle.t = "flatten"
 
-module DarkTheme = {
-  type props = {theme: [#dark], children: React.element}
+module ThemeProvider = {
+  type props = {theme: [#light | #dark | #dim], children: React.element}
   @module("#/alf") external make: React.component<props> = "ThemeProvider"
 }
 

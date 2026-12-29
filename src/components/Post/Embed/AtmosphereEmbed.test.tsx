@@ -59,28 +59,25 @@ jest.mock('#/components/atmosphere/standardSite/Document', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')
-  return {
-    Document: (props: object) =>
-      createElement(View, {...props, testID: 'document'}),
-  }
+  const Mock = (props: object) =>
+    createElement(View, {...props, testID: 'document'})
+  return {Document: Mock, make: Mock}
 })
 jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')
-  return {
-    PublicationCard: (props: object) =>
-      createElement(View, {...props, testID: 'publicationCard'}),
-  }
+  const Mock = (props: object) =>
+    createElement(View, {...props, testID: 'publicationCard'})
+  return {PublicationCard: Mock, make: Mock}
 })
 jest.mock('#/components/atmosphere/PhotoCard', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   const {createElement} = jest.requireActual<typeof import('react')>('react')
-  return {
-    PhotoCard: (props: object) =>
-      createElement(View, {...props, testID: 'photoCard'}),
-  }
+  const Mock = (props: object) =>
+    createElement(View, {...props, testID: 'photoCard'})
+  return {PhotoCard: Mock, make: Mock}
 })
 jest.mock('./ExternalEmbed/PostExternalEmbed', () => {
   const {View} =

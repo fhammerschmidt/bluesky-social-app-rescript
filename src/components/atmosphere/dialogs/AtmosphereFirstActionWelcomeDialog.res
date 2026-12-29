@@ -1,20 +1,6 @@
 module Style = NativeStyle
 module Welcome = AtmosphereWelcomeState
 
-module DocumentPreview = {
-  type props = {view: AtmosphereContent.articleView, variant: [#compact]}
-
-  @module("#/components/atmosphere/standardSite/Document")
-  external make: React.component<props> = "Document"
-}
-
-module PublicationPreview = {
-  type props = {view: AtmosphereContent.publicationView}
-
-  @module("#/components/atmosphere/standardSite/PublicationCard")
-  external make: React.component<props> = "PublicationCard"
-}
-
 let getDomain = uri =>
   try {
     let host = Url.make(uri)->Url.host
@@ -203,7 +189,7 @@ module Preview = {
     let bg = RescriptUi.backgroundColor(theme.atoms.bg)
     let preview = switch subject {
     | Welcome.Recommend({view}) =>
-      Some((<DocumentPreview view variant=#compact />, articleLabel(l, subject)))
+      Some((<Document view variant=#compact />, articleLabel(l, subject)))
     | Favorite({view}) =>
       if (
         Array.length(AtmosphereContent.getGalleryImages(view)) === 0 ||
@@ -213,7 +199,7 @@ module Preview = {
       } else {
         Some((<PhotoCard view />, galleryLabel(l, view)))
       }
-    | Subscribe({view}) => Some((<PublicationPreview view />, publicationLabel(l, subject)))
+    | Subscribe({view}) => Some((<PublicationCard view />, publicationLabel(l, subject)))
     }
     switch preview {
     | None => React.null
