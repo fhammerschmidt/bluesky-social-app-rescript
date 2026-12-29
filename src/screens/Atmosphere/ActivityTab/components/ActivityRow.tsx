@@ -6,18 +6,18 @@ import {ActivityContentHider} from '#/screens/Atmosphere/ActivityTab/components/
 import {ActivityGroupList} from '#/screens/Atmosphere/ActivityTab/components/ActivityGroupList'
 import {ActivityHeader} from '#/screens/Atmosphere/ActivityTab/components/ActivityHeader'
 import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
+import {getActivityCardMetric} from '#/screens/Atmosphere/ActivityTab/data/AtmosphereActivityMetrics'
 import {
   type ActivityGroupLayout,
   getActivityGroupLayout,
 } from '#/screens/Atmosphere/ActivityTab/data/groupLayout'
-import {getActivityCardMetric} from '#/screens/Atmosphere/ActivityTab/data/metrics'
 import {
   type ActivityCardRow,
   type ActivityRow as ActivityRowModel,
 } from '#/screens/Atmosphere/ActivityTab/data/rows'
 import {atoms as a, useTheme} from '#/alf'
 import {Admonition} from '#/components/Admonition'
-import {AtmosphereContentItem} from '#/components/atmosphere/metrics/context'
+import {AtmosphereContentItem} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {site} from '#/lexicons'
 
 export function ActivityRow({

@@ -7,7 +7,7 @@ import {
   type AtmosphereApp,
   useAtmosphereAppsQuery,
 } from '#/screens/Atmosphere/AppsTab/useAtmosphereAppsQuery'
-import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/context'
+import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 
 const mockMetric = jest.fn()
 jest.mock('#/analytics', () => ({

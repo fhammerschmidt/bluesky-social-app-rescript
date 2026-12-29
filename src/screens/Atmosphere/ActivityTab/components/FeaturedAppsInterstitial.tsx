@@ -19,7 +19,7 @@ import {
   AppFeaturedCard,
 } from '#/components/atmosphere/apps/AppFeaturedCard'
 import {getAppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
-import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/context'
+import {useAtmosphereMetricContext} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {type AtmosphereInterstitial} from '#/components/atmosphere/metrics/types'
 import * as Gallery from '#/components/Gallery/GenericGallery'
 import {Window_Stroke2_Corner2_Rounded as AppsIcon} from '#/components/icons/SvgIconWindow'

@@ -13,7 +13,7 @@ let mockApps: AtmosphereApp[] = []
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
-jest.mock('#/components/atmosphere/metrics/context', () => ({
+jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
   useAtmosphereMetricContext: () => ({tab: 'combined', surface: 'tab'}),
 }))
 jest.mock('#/screens/Atmosphere/AppsTab/useAtmosphereAppsQuery', () => ({

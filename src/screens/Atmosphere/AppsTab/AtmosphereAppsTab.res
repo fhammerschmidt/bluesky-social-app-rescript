@@ -26,9 +26,9 @@ let make = (~ref=?) => {
   let (selectedKey, setSelectedKey) = ReactState.useStringState("all")
   let (isRefreshing, setIsRefreshing) = ReactState.useBoolState(false)
   let analytics = PostUi.useAnalytics()
-  let metricContext = AtmosphereAppsUi.useAtmosphereMetricContext()
+  let metricContext = AtmosphereMetricsContext.useAtmosphereMetricContext()
   let dragProgress = Reanimated.useSharedValue(0.0)
-  let metrics = AtmosphereAppsUi.useLoadMetrics({
+  let metrics = UseLoadMetrics.useLoadMetrics({
     hasData: Option.isSome(data),
     isError,
     itemCount: data->Option.mapOr(0, Array.length),

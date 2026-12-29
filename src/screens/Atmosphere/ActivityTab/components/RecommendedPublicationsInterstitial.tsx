@@ -8,12 +8,12 @@ import {atoms as a, useTheme} from '#/alf'
 import {
   AtmosphereFeedbackProvider,
   useAtmosphereFeedback,
-} from '#/components/atmosphere/feedFeedback'
-import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
+} from '#/components/atmosphere/AtmosphereFeedback'
+import {getContentMetricContextProps} from '#/components/atmosphere/metrics/AtmosphereContentMetric'
 import {
   AtmosphereContentItem,
   useLogContentPress,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {PublicationCard} from '#/components/atmosphere/standardSite/PublicationCard'
 import * as Gallery from '#/components/Gallery/GenericGallery'
 import {Newspaper_Stroke2_Corner2_Rounded as PublicationIcon} from '#/components/icons/SvgIconNewspaper'

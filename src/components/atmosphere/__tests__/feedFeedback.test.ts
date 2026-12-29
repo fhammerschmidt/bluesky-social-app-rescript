@@ -5,7 +5,7 @@ import {
   publication,
 } from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
 import {type AtmosphereContent} from '#/components/atmosphere/atmosphereContent'
-import {getAtmosphereFeedbackUri} from '#/components/atmosphere/feedFeedback'
+import {getAtmosphereFeedbackUri} from '#/components/atmosphere/AtmosphereFeedback'
 
 jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: jest.fn(),

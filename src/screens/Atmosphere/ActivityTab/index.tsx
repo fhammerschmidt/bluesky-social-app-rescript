@@ -19,7 +19,7 @@ import {RecommendedEyebrow} from '#/screens/Atmosphere/ActivityTab/components/Re
 import {RecommendedPublicationsInterstitial} from '#/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial'
 import {SectionHeader} from '#/screens/Atmosphere/ActivityTab/components/SectionHeader'
 import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
-import {getActivityImpressions} from '#/screens/Atmosphere/ActivityTab/data/metrics'
+import {getActivityImpressions} from '#/screens/Atmosphere/ActivityTab/data/AtmosphereActivityMetrics'
 import {
   type ActivityFeedRow,
   type RecommendedItem,
@@ -34,13 +34,13 @@ import {atoms as a, useTheme} from '#/alf'
 import {
   type AtmosphereFeedback,
   AtmosphereFeedbackProvider,
-} from '#/components/atmosphere/feedFeedback'
-import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
+} from '#/components/atmosphere/AtmosphereFeedback'
+import {getContentMetricContextProps} from '#/components/atmosphere/metrics/AtmosphereContentMetric'
 import {
   AtmosphereContentItem,
   useLogContentImpression,
   useLogInterstitialSeen,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {ListFooter} from '#/components/Lists'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'

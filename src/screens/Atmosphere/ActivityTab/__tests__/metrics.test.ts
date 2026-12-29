@@ -8,7 +8,7 @@ import {
   page,
   recordUri,
 } from '#/screens/Atmosphere/ActivityTab/__tests__/fixtures'
-import {getActivityImpressions} from '#/screens/Atmosphere/ActivityTab/data/metrics'
+import {getActivityImpressions} from '#/screens/Atmosphere/ActivityTab/data/AtmosphereActivityMetrics'
 import {
   type ActivityCardRow,
   toActivityRows,

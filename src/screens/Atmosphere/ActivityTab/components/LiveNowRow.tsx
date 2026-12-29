@@ -21,14 +21,14 @@ import {type Livestream} from '#/screens/Atmosphere/ActivityTab/data/useActivity
 import {atoms as a, useTheme} from '#/alf'
 import {AppName} from '#/components/atmosphere/AppName'
 import {getAssociatedProfile} from '#/components/atmosphere/atmosphereContent'
-import {getContentMetricContextProps} from '#/components/atmosphere/metrics/content'
+import {getContentMetricContextProps} from '#/components/atmosphere/metrics/AtmosphereContentMetric'
 import {
   AtmosphereContentItem,
   useAtmosphereIsActive,
   useAtmosphereMetricContext,
   useLogContentPress,
   useLogProfilePress,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {getAtmosphereProvider} from '#/components/atmosphere/providers'
 import * as Gallery from '#/components/Gallery/GenericGallery'
 import {InlineLinkText, Link} from '#/components/Link'

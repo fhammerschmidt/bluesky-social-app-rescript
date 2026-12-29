@@ -9,7 +9,7 @@ import {
 import {act, render, waitFor} from '@testing-library/react-native'
 
 import {AtmosphereActivityListScreen} from '#/screens/Atmosphere/ActivityList'
-import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/context'
+import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 
 const mockMetric = jest.fn()
 const mockQueryFn = jest.fn<Promise<number[]>, [number, AbortSignal]>()

@@ -16,7 +16,7 @@ jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: true}),
 }))
-jest.mock('#/components/atmosphere/metrics/context', () => ({
+jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
   useAtmosphereIsActive: () => true,
 }))
 

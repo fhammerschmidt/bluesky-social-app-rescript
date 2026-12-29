@@ -28,3 +28,30 @@ external makeRecord: (string, string, string) => t = "make"
 @get external rkeySafe: t => string = "rkeySafe"
 
 @get external href: t => string = "href"
+
+type parsedParts = {
+  authority: string,
+  collection?: string,
+  rkey?: string,
+  query?: string,
+  hash?: string,
+}
+
+@tag("success")
+type parseResult =
+  | @as(true) Parsed({value: parsedParts})
+  | @as(false) Invalid({message: string})
+
+type parsed = {uri: Identifiers.uriString, parts: parsedParts}
+
+@module("@atproto/syntax")
+external parseAtUriString: string => parseResult = "parseAtUriString"
+
+// The native parser establishes the AT URI brand without normalizing its text.
+external validatedUriString: string => Identifiers.uriString = "%identity"
+
+let parse = input =>
+  switch parseAtUriString(input) {
+  | Parsed({value: parts}) => Some({uri: validatedUriString(input), parts})
+  | Invalid(_) => None
+  }

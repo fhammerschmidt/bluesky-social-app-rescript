@@ -11,7 +11,7 @@ import {
   AtmosphereMetricsRestore,
   useAtmosphereMetricContext,
   useAtmosphereMetricsSnapshot,
-} from '#/components/atmosphere/metrics/context'
+} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {SquareArrowTopRight_Stroke2_Corner0_Rounded as ArrowIcon} from '#/components/icons/SvgIconSquare'

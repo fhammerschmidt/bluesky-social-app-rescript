@@ -19,7 +19,7 @@ import {
   type TimelineEntry,
   toActivityRows,
 } from '#/screens/Atmosphere/ActivityTab/data/rows'
-import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/context'
+import {AtmosphereMetricsScope} from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
 import {Document} from '#/components/atmosphere/standardSite/Document'
 import {PublicationCard} from '#/components/atmosphere/standardSite/PublicationCard'

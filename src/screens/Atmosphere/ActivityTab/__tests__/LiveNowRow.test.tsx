@@ -35,7 +35,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
-jest.mock('#/components/atmosphere/metrics/context', () => ({
+jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
   AtmosphereContentItem: ({children}: {children: React.ReactNode}) => children,
   useAtmosphereIsActive: () => true,
   useAtmosphereMetricContext: () => ({surface: 'tab', tab: 'combined'}),
