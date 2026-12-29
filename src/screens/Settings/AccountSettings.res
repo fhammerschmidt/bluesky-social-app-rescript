@@ -10,7 +10,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
   let {data: profile} = SettingsAccountUi.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
   })
-  let emailDialogControl = EmailDialog.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let birthdayControl = BadgeUi.useDialogControl()
   let changeHandleControl = BadgeUi.useDialogControl()
   let changePasswordControl = BadgeUi.useDialogControl()

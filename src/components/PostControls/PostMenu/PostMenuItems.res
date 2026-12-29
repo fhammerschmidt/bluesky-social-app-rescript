@@ -100,7 +100,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let isAuthor = Some(ProfileModeration.did(postAuthor)) === accountDid()
   let editPostState = UseEditPostState.useEditPostState(post)
   let editPostLabel = EditPostMenuItem.useEditPostMenuItemLabel(editPostState)
-  let openComposer = PostMenuUi.useOpenComposer().openComposer
+  let openComposer = UseOpenComposer.useOpenComposer().openComposer
   let isRootPostAuthor =
     Some(RescriptAtproto.AtUri.make(rootUri)->RescriptAtproto.AtUri.host) === accountDid()
   let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({

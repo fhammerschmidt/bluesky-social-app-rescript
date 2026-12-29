@@ -1,5 +1,4 @@
-let useEmailDialogControl = () =>
-  GlobalDialogControls.useGlobalDialogsControlContext().emailDialogControl
+let useEmailDialogControl = GlobalDialogControls.useEmailDialogControl
 
 let \"EmailDialogScreenID" = EmailDialogTypes.\"ScreenID"
 

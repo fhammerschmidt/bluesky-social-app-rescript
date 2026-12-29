@@ -38,10 +38,6 @@ let styles = NativeApi.StyleSheet.create({
 
 // The root shell action is intentionally unguarded. Profile composition must
 // use the same require-email-verification wrapper as the original screen.
-type composerControl = {openComposer: ShellComposerState.options => unit}
-
-@module("#/lib/hooks/useOpenComposer")
-external useGuardedOpenComposer: unit => composerControl = "useOpenComposer"
 
 @react.componentWithProps
 let make = (
@@ -52,7 +48,7 @@ let make = (
   let {height: windowHeight} = NativeDimensions.useWindowDimensions()
   let profile = ProfileShadow.useProfileShadow(profileUnshadowed)
   let {hasSession, currentAccount} = SessionContexts.useSession()
-  let {openComposer} = useGuardedOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let navigation = ReactNavigation.useNavigation()
   let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let did = ProfileModeration.did(profile)

@@ -13,7 +13,7 @@ type innerProps = {
 let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerProps) => {
   let {translate: l} = Lingui.useLingui()
   let {hasSession} = StarterPackHeaderUi.useSession()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let isScreenFocused = ReactNavigation.useIsFocused()
   let t = RescriptUi.useTheme()
   ProfileListScreenUi.useSetTitle(FeedSourceInfo.displayName(feedInfo))

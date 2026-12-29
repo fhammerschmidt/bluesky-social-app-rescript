@@ -171,7 +171,7 @@ let \"AcceptChatButton" = (raw: Request.rawProps) => {
   let queryClient = ReactQuery.useQueryClient()
   let navigation = AfterReportUi.useNavigation()
   let {needsEmailVerification} = EmailVerification.useEmail()
-  let emailDialogControl = EmailDialog.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let {mutate: acceptConvo, isPending} = AcceptConversation.useAcceptConversation(
     convo.id,
     {

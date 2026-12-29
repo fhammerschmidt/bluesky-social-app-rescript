@@ -38,6 +38,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   EmailDialogScreenID: {Verify: 'Verify'},
   useEmailDialogControl: () => ({open: mockEmailOpen}),
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => ({open: mockEmailOpen}),
+}))
 jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (x: unknown) => x,
 }))

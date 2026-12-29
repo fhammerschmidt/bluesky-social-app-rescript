@@ -4,7 +4,7 @@ let \"Email2FAToggle" = React.component((_props: SettingsScreenUi.emptyProps) =>
   let {translate: l} = Lingui.useLingui()
   let {currentAccount} = SettingsAccountUi.useSession()
   let disableDialogControl = BadgeUi.useDialogControl()
-  let emailDialogControl = EmailDialog.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let onToggle = React.useCallback1(
     (_event: RescriptUi.gestureEvent) => emailDialogControl.open_(EmailDialogTypes.Manage2FA({})),
     [emailDialogControl],

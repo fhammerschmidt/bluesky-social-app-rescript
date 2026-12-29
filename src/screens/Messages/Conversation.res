@@ -20,7 +20,7 @@ module InnerReady = {
       setHeaderHeight(event.nativeEvent["layout"].height)
     let {params}: ReactNavigation.route<ConversationScreenUi.params> = ReactNavigation.useRoute()
     let {needsEmailVerification} = EmailVerification.useEmail()
-    let emailDialogControl = EmailDialog.useEmailDialogControl()
+    let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
 
     let unreadRequestCount = switch convo {
     | Null.Value(convo) if convo.kind === #group =>

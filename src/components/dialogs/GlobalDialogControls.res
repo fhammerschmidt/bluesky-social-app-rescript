@@ -33,6 +33,8 @@ let useGlobalDialogsControlContext = () =>
     JsExn.throw(JsError.make("useGlobalDialogsControlContext must be used within a Provider"))
   }
 
+let useEmailDialogControl = () => useGlobalDialogsControlContext().emailDialogControl
+
 let useStatefulDialogControl = (initialValue: option<'a>): statefulControl<'a> => {
   let (value, setValue) = ReactState.useOptionalDataState(initialValue)
   let control = DialogContext.useDialogControl()
