@@ -291,7 +291,7 @@ module Inner = {
 }
 
 let \"ExploreTrendingTopics" = React.component(() => {
-  let {enabled} = TrendingPresentation.useTrendingConfig()
+  let {enabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
 })

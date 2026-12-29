@@ -21,7 +21,7 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({params: mockParams}),
   useNavigation: () => ({setParams: mockSetParams}),
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmailVerification}),
 }))
 jest.mock('#/state/messages/MessageDrafts', () => ({

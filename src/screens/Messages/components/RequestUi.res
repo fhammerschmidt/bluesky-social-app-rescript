@@ -30,8 +30,6 @@ type navigateParams = {conversation: string, accept: bool}
 external navigate: (AfterReportUi.navigation, [#MessagesConversation], navigateParams) => unit =
   "navigate"
 
-type email = {needsEmailVerification: bool}
-@module("#/state/email-verification") external useEmail: unit => email = "useEmail"
 type emailControl
 
 @module("#/components/dialogs/EmailDialog")

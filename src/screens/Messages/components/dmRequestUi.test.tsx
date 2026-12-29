@@ -183,7 +183,7 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmail}),
 }))
 jest.mock('#/components/dialogs/EmailDialog', () => ({

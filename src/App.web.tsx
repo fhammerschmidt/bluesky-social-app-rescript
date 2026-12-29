@@ -8,7 +8,7 @@ import {BackgroundNotificationPreferencesProvider} from '@bsky.app/expo-backgrou
 import {useLingui} from '@lingui/react/macro'
 
 import {Provider as HotkeysProvider} from '#/lib/hotkeys'
-import {QueryProvider} from '#/lib/react-query'
+import {QueryProvider} from '#/lib/reactQueryProvider'
 import {ThemeProvider} from '#/lib/ThemeContext'
 import {Provider as TranslateOnDeviceProvider} from '#/lib/translation'
 import {make as I18nProvider} from '#/locale/i18nProvider'
@@ -22,7 +22,7 @@ import {
 } from '#/state/appConfig'
 import {Provider as MutedThreadsProvider} from '#/state/cache/ThreadMutes'
 import {Provider as DialogStateProvider} from '#/state/dialogs'
-import {Provider as EmailVerificationProvider} from '#/state/email-verification'
+import {Provider as EmailVerificationProvider} from '#/state/emailVerification'
 import {listenSessionDropped} from '#/state/events'
 import {Provider as HomeBadgeProvider} from '#/state/homeBadge'
 import {MessagesProvider} from '#/state/messages/MessageProviders'
@@ -32,7 +32,7 @@ import {Provider as LabelDefsProvider} from '#/state/preferences/LabelDefinition
 import {Provider as ModerationOptsProvider} from '#/state/preferences/ModerationOptions'
 import {Provider as PrefsStateProvider} from '#/state/preferences/PreferenceProviders'
 import {Provider as UnreadNotifsProvider} from '#/state/queries/notifications/unread'
-import {Provider as ServiceConfigProvider} from '#/state/service-config'
+import {Provider as ServiceConfigProvider} from '#/state/serviceConfigProvider'
 import {
   Provider as SessionProvider,
   type SessionAccount,

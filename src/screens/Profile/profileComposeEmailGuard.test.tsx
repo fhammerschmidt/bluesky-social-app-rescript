@@ -28,7 +28,7 @@ jest.mock('#/state/session/SessionContexts', () => mockSession)
 jest.mock('#/state/shell/ShellComposerState', () => ({
   useOpenComposer: () => ({openComposer: mockCompose}),
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmailVerification}),
 }))
 jest.mock('#/state/util', () => ({
