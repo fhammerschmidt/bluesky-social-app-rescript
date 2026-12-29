@@ -6,15 +6,15 @@ module Portal = U.Portal
 module Transition = U.Transition
 
 module ControlsProvider = {
-  let make = Layout.\"OnboardingControls".provider
+  let make = OnboardingLayout.\"OnboardingControls".provider
 }
 
 module HeaderProvider = {
-  let make = Layout.\"OnboardingHeaderSlot".provider
+  let make = OnboardingLayout.\"OnboardingHeaderSlot".provider
 }
 
 module OnboardingLayout = {
-  let make = Layout.\"Layout"
+  let make = OnboardingLayout.\"Layout"
 }
 
 type props = {key?: string}

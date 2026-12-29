@@ -17,7 +17,7 @@ module BackButton = {
     @module("#/components/Button") external make: React.component<props> = "Button"
   }
 
-  @module("#/components/Layout/const")
+  @module("#/components/Layout/layoutConstants")
   external alignmentOffset: float = "BUTTON_VISUAL_ALIGNMENT_OFFSET"
 
   @react.component

@@ -84,7 +84,7 @@ jest.mock('#/components/Layout', () => {
     jest.requireActual<typeof import('react-native')>('react-native')
   return {Header: {Outer: View, BackButton: View, Content: View, Slot: View}}
 })
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   OnboardingPosition: () => null,
 }))
 jest.mock('#/components/Button', () => {

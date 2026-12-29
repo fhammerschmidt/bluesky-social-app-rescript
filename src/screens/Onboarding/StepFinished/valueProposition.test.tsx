@@ -31,7 +31,7 @@ jest.mock('#/analytics', () => ({
     metric: (...args: unknown[]) => mockEvents.push(['metric', ...args]),
   }),
 }))
-jest.mock('#/screens/Onboarding/Layout', () => {
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')
   return {

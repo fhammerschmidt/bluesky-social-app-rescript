@@ -157,7 +157,7 @@ jest.mock('#/components/Layout', () => {
     },
   }
 })
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   OnboardingPosition: () => null,
 }))
 jest.mock('../components/OTPInput', () => {

@@ -193,7 +193,7 @@ jest.mock('#/components/Link', () => ({
   InlineLinkText:
     jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   OnboardingPosition: () => null,
 }))
 const locales = [

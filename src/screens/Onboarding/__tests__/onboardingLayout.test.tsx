@@ -18,7 +18,7 @@ import {
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import * as L from '../Layout'
+import * as L from '../OnboardingLayout'
 import * as State from '../state'
 
 let mockMobile = false

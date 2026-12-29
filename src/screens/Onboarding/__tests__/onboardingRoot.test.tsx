@@ -78,7 +78,7 @@ jest.mock('#/components/ScreenTransition', () => ({
     return <>{props.children}</>
   },
 }))
-jest.mock('#/screens/Onboarding/Layout', () => ({
+jest.mock('#/screens/Onboarding/OnboardingLayout', () => ({
   Layout: ({children}: PropsWithChildren) => (
     <MockView testID="layout">{children}</MockView>
   ),
