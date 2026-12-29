@@ -92,7 +92,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDev, () => {}],
 }))
 jest.mock('#/ageAssurance', () => ({

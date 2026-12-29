@@ -9,7 +9,7 @@ import {useDialogControl} from '#/components/Dialog'
 import {BellPlus_Stroke2_Corner0_Rounded as BellPlusIcon} from '#/components/icons/SvgIconBellPlus'
 import {BellRinging_Filled_Corner0_Rounded as BellRingingIcon} from '#/components/icons/SvgIconBellRinging'
 import * as Tooltip from '#/components/Tooltip'
-import {useActivitySubscriptionsNudged} from '#/storage/hooks/activity-subscriptions-nudged'
+import {useActivitySubscriptionsNudged} from '#/storage/hooks/activitySubscriptionsNudged'
 import type * as bsky from '#/types/bsky'
 import {SubscribeProfileDialog} from './SubscribeProfileDialog'
 

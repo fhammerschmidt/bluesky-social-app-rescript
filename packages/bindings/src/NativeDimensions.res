@@ -16,3 +16,10 @@ type windowChange = {window: dimensions}
 @module("react-native") @scope("Dimensions")
 external addWindowChangeListener: (@as("change") _, windowChange => unit) => subscription =
   "addEventListener"
+
+@get external fontScale: dimensions => float = "fontScale"
+type fontScaleChange = {@as("window") windowDimensions?: dimensions}
+
+@module("react-native") @scope("Dimensions")
+external addFontScaleListener: (@as("change") _, fontScaleChange => unit) => subscription =
+  "addEventListener"

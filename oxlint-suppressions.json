@@ -266,14 +266,6 @@
       "count": 1
     }
   },
-  "src/storage/index.ts": {
-    "typescript/no-explicit-any": {
-      "count": 8
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/view/com/composer/drafts/state/queries.ts": {
     "typescript/no-explicit-any": {
       "count": 2
