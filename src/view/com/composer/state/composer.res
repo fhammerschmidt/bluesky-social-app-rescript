@@ -31,11 +31,7 @@ external closeMedia: dict<unknown> => T.media = "%identity"
 external openPoll: PollState.pollDraft => dict<unknown> = "%identity"
 external closePoll: dict<unknown> => PollState.pollDraft = "%identity"
 
-@get external imageSource: T.image => T.imageSource = "source"
 @get @return(nullable) external poll: post => option<PollState.pollDraft> = "poll"
-
-@module("#/state/gallery")
-external createInitialImages: array<T.initialImage> => array<T.image> = "createInitialImages"
 
 type threadgateRecord = {
   @as("$type") kind: string,
@@ -105,7 +101,7 @@ let makeThreadgate = allow =>
 let createComposerState = (opts: initialOptions) => {
   let media = switch opts.initImageUris {
   | Nullable.Value(images) if images->Array.length > 0 =>
-    Nullable.make(imagesToMediaVariant(createInitialImages(images)))
+    Nullable.make(imagesToMediaVariant(ComposerImageState.createInitialImages(Some(images))))
   | _ => Nullable.undefined
   }
   let quote = ref(Nullable.undefined)
@@ -291,7 +287,7 @@ let postReducer = (state: post, action: postAction): post => {
               ...openMedia(media),
               "images": V.toUnknown(
                 images->Array.map(current =>
-                  if (current->imageSource).id == (image->imageSource).id {
+                  if current.source.id == image.source.id {
                     image
                   } else {
                     current
@@ -309,8 +305,7 @@ let postReducer = (state: post, action: postAction): post => {
       switch state.embed.media {
       | Nullable.Value(T.Images({images}) | Gallery({images})) =>
         let nextLabels = ref(state.labels)
-        let remainingImages =
-          images->Array.filter(current => (current->imageSource).id != (image->imageSource).id)
+        let remainingImages = images->Array.filter(current => current.source.id != image.source.id)
         let nextMedia = if remainingImages->Array.length == 0 {
           if !V.isTruthy(state.embed.link) {
             nextLabels.contents = []

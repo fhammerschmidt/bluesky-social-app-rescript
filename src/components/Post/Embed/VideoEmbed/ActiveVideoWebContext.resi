@@ -9,3 +9,5 @@ type active = {
 }
 
 let useActiveVideoWeb: unit => active
+
+let make: React.component<providerProps>

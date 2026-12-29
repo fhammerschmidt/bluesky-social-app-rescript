@@ -76,7 +76,9 @@ jest.mock('#/lib/media/mediaUtil', () => ({
   ...jest.requireActual('#/lib/media/mediaUtil'),
   blobToDataUri: (blob: Blob) => mockBlob(blob),
 }))
-jest.mock('./videos/metadata', () => ({hasWebCodecs: () => mockHasCodecs()}))
+jest.mock('./videos/ComposerVideoMetadata', () => ({
+  hasWebCodecs: () => mockHasCodecs(),
+}))
 jest.mock('expo-file-system', () => ({
   File: class {
     private readonly uri: string

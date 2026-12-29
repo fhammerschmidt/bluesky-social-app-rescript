@@ -35,10 +35,6 @@ type atoms = {
 @get external borderContrastHigh: Ui.themeAtoms => Style.t = "border_contrast_high"
 type iosOnly = {ios: Style.t}
 @module("#/alf") external platformIos: iosOnly => Style.t = "platform"
-type queryResult = {data: Nullable.t<array<Profile.view>>, isFetching: bool}
-
-@module("#/state/queries/actor-autocomplete")
-external useActorAutocomplete: (string, bool) => queryResult = "useActorAutocompleteQuery"
 
 let labeler = profile =>
   switch profile->Profile.associated {
@@ -86,8 +82,7 @@ module ProfileName = {
 // Keep the full TipTap suggestion record and raw editor/ref identities. Only
 // the properties actually read by the port are bound here.
 type suggestion = dict<unknown>
-type query = {query: string}
-type autocomplete = query => promise<array<Profile.view>>
+type autocomplete = ActorAutocomplete.input => promise<array<Profile.view>>
 type autocompleteApi = {maybeClose: unit => bool}
 
 @unboxed

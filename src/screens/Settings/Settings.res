@@ -99,9 +99,9 @@ module AddAccountRow = {
 module AccountRow = {
   type props = {
     profile: option<Profile.view>,
-    account: BadgeUi.account,
-    pendingDid: Nullable.t<string>,
-    onPressSwitchAccount: (BadgeUi.account, [#Settings]) => unit,
+    account: SessionAccount.t,
+    pendingDid: Null.t<string>,
+    onPressSwitchAccount: (SessionAccount.t, [#Settings]) => unit,
   }
 
   let make = React.component(({profile, account, pendingDid, onPressSwitchAccount}: props) => {
@@ -136,9 +136,9 @@ module AccountRow = {
         <SettingsList.ItemTextComponent
           numberOfLines=1. style={Style.Array([SettingsRootUi.pr2xl, RescriptUi.leadingSnug])}
         >
-          {React.string(Handles.sanitizeHandle(SettingsRootUi.handle(account), Some("@"), None))}
+          {React.string(Handles.sanitizeHandle(account.handle, Some("@"), None))}
         </SettingsList.ItemTextComponent>
-        {pendingDid == Nullable.make(account.did)
+        {pendingDid == Null.make(account.did)
           ? <SettingsList.ItemIconComponent icon=AccountDataDialogsUi.loaderIcon />
           : ReactElements.falseNode}
       </SettingsList.PressableItemComponent>
@@ -189,7 +189,7 @@ module AccountRow = {
         title={l(Lingui.msgTag`Remove from quick access?`)}
         description={l(
           Lingui.msgTag`This will remove @${Lingui.Text(
-            SettingsRootUi.handle(account),
+            account.handle,
           )} from the quick access list.`,
         )}
         onConfirm={() => {
@@ -391,15 +391,11 @@ module DevOptions = {
           </SettingsRootUi.Button>
           <SettingsRootUi.Button
             onPress={() => {
-              SettingsRootUi.deviceSet(
-                InviteFriendsUi.device,
-                [SettingsRootUi.policyUpdateId],
-                false,
-              )
+              SettingsRootUi.deviceSet(InviteFriendsUi.device, [PolicyUpdate202508Config.id], false)
               RescriptAtproto.Client.call(
                 pdsClient,
                 BskyPreferences.removeNuxs,
-                [SettingsRootUi.policyUpdateId],
+                [PolicyUpdate202508Config.id],
               )->ignore
               SettingsRootUi.showInfo("Done", {kind: #info})
             }}
@@ -438,9 +434,9 @@ let \"SettingsScreen" = React.component((_props: props) => {
   let {data: otherProfiles} = SettingsRootUi.useProfilesQuery({
     handles: accounts
     ->Array.filter(acc => Some(acc.did) != currentDid)
-    ->Array.map(SettingsRootUi.handle),
+    ->Array.map(account => account.handle),
   })
-  let {pendingDid, onPressSwitchAccount} = SettingsRootUi.useAccountSwitcher()
+  let {pendingDid, onPressSwitchAccount} = UseAccountSwitcher.useAccountSwitcher()
   let (showAccounts, setShowAccounts) = ReactState.BoolUpdate.useState(false)
   let (showDevOptions, setShowDevOptions) = ReactState.BoolUpdate.useState(false)
   let findContactsEnabled = SettingsRootUi.useContactsEnabled()
@@ -523,7 +519,10 @@ let \"SettingsScreen" = React.component((_props: props) => {
                         )}
                         pendingDid
                         onPressSwitchAccount={(account, logContext) =>
-                          onPressSwitchAccount(account, logContext)->ignore}
+                          onPressSwitchAccount(
+                            account,
+                            logContext :> SessionContextTypes.loginContext,
+                          )->ignore}
                       />
                     )
                     ->React.array}
@@ -702,7 +701,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
       cancelButtonCta={l(Lingui.msgTag`Cancel`)}
       confirmButtonColor=#negative
     />
-    <SettingsRootUi.SwitchAccountDialog control=switchAccountControl />
+    <SwitchAccount control=switchAccountControl />
   </SettingsScreenUi.Screen>
 })
 

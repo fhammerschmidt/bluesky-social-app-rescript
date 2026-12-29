@@ -11,7 +11,7 @@ type props = {
   isPlaceholderProfile?: bool,
 }
 
-type buttonsProps = {profile: Profile.view}
+type buttonsProps = ProfileHeaderLabelerButtons.props
 
 let stringOr = (value, fallback) =>
   switch value {
@@ -44,11 +44,8 @@ let useProfileLabelerCore = (
     () => Profile.moderate(profile, moderationOpts),
     (profile, moderationOpts),
   )
-  let {mutateAsync: likeMod, isPending: isLikePending} = ProfileHeaderLabelerUi.useLikeMutation()
-  let {
-    mutateAsync: unlikeMod,
-    isPending: isUnlikePending,
-  } = ProfileHeaderLabelerUi.useUnlikeMutation()
+  let {mutateAsync: likeMod, isPending: isLikePending} = Like.useLikeMutation()
+  let {mutateAsync: unlikeMod, isPending: isUnlikePending} = Like.useUnlikeMutation()
   let initialLikeUri = switch labeler->Profile.labelerViewer {
   | Some(viewer) => stringOr(viewer->Profile.labelerLike, "")
   | None => ""

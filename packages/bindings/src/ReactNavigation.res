@@ -201,3 +201,7 @@ external commonReset: 'state => action = "reset"
 
 @module("@react-navigation/native") @scope("StackActions")
 external stackReplaceName: string => action = "replace"
+
+@send external dispatchWithState: (navigation, state => action) => unit = "dispatch"
+type routeRecord<'params> = {name: string, params: 'params}
+external routeFromRecord: routeRecord<'params> => stateRoute = "%identity"

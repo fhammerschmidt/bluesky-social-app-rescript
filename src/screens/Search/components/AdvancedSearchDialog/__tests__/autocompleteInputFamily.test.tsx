@@ -89,20 +89,25 @@ jest.mock('@bsky.app/sift', () => ({
     return mockSift
   },
 }))
-jest.mock('#/components/Autocomplete', () => ({
-  useAutocomplete: (query: unknown) => {
-    mockUseAutocomplete(query)
-    return {items: mockItems}
-  },
-  Autocomplete: (props: AutocompleteProps) => {
+jest.mock('#/components/Autocomplete', () => {
+  const Autocomplete = (props: AutocompleteProps) => {
+    'use no memo'
     mockAutocomplete(props)
     return <MockText>floating autocomplete</MockText>
-  },
-  AutocompleteItemProfile: (props: Record<string, unknown>) => {
-    mockProfile(props)
-    return null
-  },
-}))
+  }
+  return {
+    useAutocomplete: (query: unknown) => {
+      mockUseAutocomplete(query)
+      return {items: mockItems}
+    },
+    Autocomplete,
+    make: Autocomplete,
+    AutocompleteItemProfile: (props: Record<string, unknown>) => {
+      mockProfile(props)
+      return null
+    },
+  }
+})
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
@@ -280,3 +285,8 @@ describe('advanced search autocomplete platform family', () => {
     expect(onChangeText).toHaveBeenLastCalledWith('')
   })
 })
+
+// The canonical query module exposes the same original mock.
+jest.mock('#/components/Autocomplete/AutocompleteQuery', () =>
+  jest.requireMock('#/components/Autocomplete'),
+)

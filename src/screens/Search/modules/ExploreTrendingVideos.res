@@ -108,7 +108,10 @@ module VideoCards = {
   }
 }
 
-let \"ExploreTrendingVideos" = React.component(() => {
+type emptyProps = {}
+
+@react.componentWithProps
+let make = (_: emptyProps) => {
   let gutters = RescriptUi.useBaseGutters((0., #base))
   let {data, isLoading, error} = U.usePostFeedQuery(feedDesc, feedParams)
   let queryClient = Query.useQueryClient()
@@ -170,4 +173,6 @@ let \"ExploreTrendingVideos" = React.component(() => {
       </SearchHistoryUi.BlockDrawerGesture>
     </View>
   }
-})
+}
+
+let \"ExploreTrendingVideos" = make

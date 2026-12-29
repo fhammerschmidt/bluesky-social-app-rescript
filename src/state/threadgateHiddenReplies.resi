@@ -10,3 +10,5 @@ let useThreadgateHiddenReplyUrisAPI: unit => api
 @send external removeHiddenReplyUri: (api, string) => unknown = "removeHiddenReplyUri"
 let useMergedThreadgateHiddenReplies: mergeProps => Set.t<string>
 let useMergeThreadgateHiddenReplies: unit => Nullable.t<ThreadgatePolicy.record> => Set.t<string>
+
+let make: React.component<props>

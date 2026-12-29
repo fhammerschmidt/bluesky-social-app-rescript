@@ -46,7 +46,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({invalidateQueries: jest.fn()}),
 }))
-jest.mock('#/env', () => ({IS_ANDROID: false, IS_IOS: false}))
+jest.mock('#/env', () => ({__esModule: true, IS_ANDROID: false, IS_IOS: false}))
 jest.mock('#/Navigation', () => ({
   isNavigationReady: () => true,
   navigate: (...args: unknown[]) => mockNavigate(...args),
@@ -58,7 +58,8 @@ jest.mock('#/lib/hooks/useAccountSwitcher', () => ({
     pendingDid: mockPendingDid,
   }),
 }))
-jest.mock('#/lib/notifications/util', () => ({
+jest.mock('#/lib/notifications/NotificationLogger', () => ({
+  useNotificationsChild: () => mockAnalytics.logger.useChild(),
   logger: {error: (...args: unknown[]) => mockLogger.error(...args)},
 }))
 jest.mock('#/lib/routes/NavigationActions', () => ({}))
@@ -75,7 +76,9 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({setShowLoggedOut: mockSetShowLoggedOut}),
 }))
-jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => mockClose}))
+jest.mock('#/state/ActiveElements', () => ({
+  useCloseAllActiveElements: () => mockClose,
+}))
 jest.mock('#/routes', () => ({}))
 
 const payload = {

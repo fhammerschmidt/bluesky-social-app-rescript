@@ -13,7 +13,7 @@ module ItemProvider = {
   let make = React.Context.provider(itemContext)
 }
 
-let portal = PortalUi.createGroup()
+let portal = Portal.createPortalGroup()
 
 module PortalProvider = {
   let make = portal.provider

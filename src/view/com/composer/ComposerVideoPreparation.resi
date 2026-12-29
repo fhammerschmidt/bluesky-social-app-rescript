@@ -1,4 +1,4 @@
-type metricSource = {metric: 'a. (VideoTelemetry.event, 'a) => unit}
+type metricSource = Analytics.baseContext
 let needsProbe: ExpoImagePicker.asset => bool
 
 let mergeProbe: (ExpoImagePicker.asset, ExpoImagePicker.asset) => ExpoImagePicker.asset
@@ -7,7 +7,7 @@ let startSelected: (
   ExpoImagePicker.asset,
   string,
   metricSource,
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
   RescriptAtproto.Client.t,
   string,
   Lingui.i18n,
@@ -18,7 +18,7 @@ let startRestored: (
   string,
   ComposerSession.restoredVideo,
   metricSource,
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
   RescriptAtproto.Client.t,
   string,
   Lingui.i18n,

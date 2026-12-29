@@ -9,12 +9,6 @@ external usePreferencesQuery: unit => preferencesQuery = "usePreferencesQuery"
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 @module("#/lib/hooks/useSetTitle") external useSetTitle: string => unit = "useSetTitle"
 
-type composerParams = {logContext: [#Fab]}
-type composer = {openComposer: composerParams => unit}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
-
 @module("#/alf") @scope("atoms") external utilScreenOuter: Style.t = "util_screen_outer"
 @module("#/alf") @scope("atoms") external mxAuto: Style.t = "mx_auto"
 @module("#/env") external isWeb: bool = "IS_WEB"
@@ -61,16 +55,3 @@ type pagerProps = {
 
 @module("#/view/com/pager/PagerWithHeader")
 external pager: React.component<pagerProps> = "PagerWithHeader"
-
-module Fab = {
-  type props = {
-    testID: string,
-    onPress: unit => unit,
-    icon: React.element,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-  }
-
-  @module("#/view/com/util/fab/FAB") external make: React.component<props> = "FAB"
-}

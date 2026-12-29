@@ -41,7 +41,7 @@ module HeaderFade = {
 let make = (~children, ~titleHeight, ~onTitleLayout, ~onHeightChange, ~loadingLatestPages) => {
   let theme = Ui.useTheme()
   let {translate} = Lingui.useLingui()
-  let headerMode = HomePagerUi.useHomeHeaderMode()
+  let headerMode = MainScrollProvider.useHomeHeaderMode()
   let {selectedPage} = NotificationPagerContext.usePager()
   let {gtMobile} = Ui.useBreakpoints()
   let insets = NativeSafeArea.useInsets()

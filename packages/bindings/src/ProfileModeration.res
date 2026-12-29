@@ -15,6 +15,9 @@ external moderateNotification: (RescriptAtproto.Notification.t<view>, options) =
 @get external handle: view => string = "handle"
 @get @return(nullable) external displayName: view => option<string> = "displayName"
 type associated = {labeler: Nullable.t<bool>}
+@get external associatedFeedgens: associated => Nullable.t<float> = "feedgens"
+@get external associatedStarterPacks: associated => Nullable.t<float> = "starterPacks"
+@get external associatedLists: associated => Nullable.t<float> = "lists"
 @get @return(nullable) external associated: view => option<associated> = "associated"
 
 type viewer = {following: Nullable.t<string>}
@@ -51,12 +54,15 @@ external joinedViaStarterPack: view => Nullable.t<RescriptAtproto.StarterPackVie
 @get external noOverride: ui => bool = "noOverride"
 
 type germ
+@get external germShowButtonTo: germ => string = "showButtonTo"
+@get external germMessageMeUrl: germ => string = "messageMeUrl"
 @get external germ: associated => Nullable.t<germ> = "germ"
 
 type knownFollowers
 @get external knownFollowers: viewer => Nullable.t<knownFollowers> = "knownFollowers"
 type blockingList
 @get external blockingByList: viewer => Nullable.t<blockingList> = "blockingByList"
+@get external mutedByList: viewer => Nullable.t<blockingList> = "mutedByList"
 
 type subscription
 
@@ -67,6 +73,8 @@ external associatedActivitySubscription: associated => Nullable.t<subscription> 
 @get external allowSubscriptions: subscription => Nullable.t<string> = "allowSubscriptions"
 
 type labeler
+@get external labelerUri: labeler => string = "uri"
+@get external labelerCid: labeler => string = "cid"
 type labelerViewer
 @get @return(nullable) external labelerViewer: labeler => option<labelerViewer> = "viewer"
 @get @return(nullable) external labelerLike: labelerViewer => option<string> = "like"
@@ -137,6 +145,9 @@ type verification = {
 
 @get external verification: view => Nullable.t<verification> = "verification"
 
+@get
+external verificationEntries: verification => Nullable.t<array<verificationEntry>> = "verifications"
+
 type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
 @get external rawAssociated: view => Nullable.t<associated> = "associated"
 @get external associatedChat: associated => Nullable.t<chatPreferences> = "chat"
@@ -147,3 +158,12 @@ type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"
 
 @get external causes: decision => array<filterCause> = "causes"
 @set external setCauses: (decision, array<filterCause>) => unit = "causes"
+
+@get external labelerReasonTypes: labeler => Nullable.t<array<string>> = "reasonTypes"
+
+@get external labelerSubjectTypes: labeler => option<array<string>> = "subjectTypes"
+@get external labelerSubjectCollections: labeler => option<array<string>> = "subjectCollections"
+@get external inform: ui => bool = "inform"
+
+@get @return(nullable)
+external pinnedPost: view => option<BskyProfile.strongRef> = "pinnedPost"

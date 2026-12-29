@@ -115,18 +115,6 @@ external mentionLink: React.component<mentionLinkProps> = "InlineLinkText"
 
 @module("#/components/Link") external webLink: React.component<webLinkProps> = "InlineLinkText"
 
-module ProfileHoverCard = {
-  type props = {did: string, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
-module RichTextTag = {
-  type props = {display: string, tag: string, textStyle: Style.t, authorHandle: Nullable.t<string>}
-  @module("#/components/RichTextTag") external make: React.component<props> = "RichTextTag"
-}
-
 @module("#/lexicons") @scope(("app", "bsky", "richtext", "facet"))
 external tagSchema: LexiconBindings.schema<SdkRichText.tag> = "tag"
 
@@ -236,7 +224,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
           (JsValue.isTruthy(disableMentionFacetValidation) ||
           LexiconBindings.matches(LexiconBindings.mention, mention)) &&
           !JsValue.isTruthy(disableLinks) =>
-          <ProfileHoverCard key={Int.toString(key.contents)} did={mention.did}>
+          <ProfileHoverCardUi key={Int.toString(key.contents)} did={mention.did}>
             {React.jsx(
               mentionLink,
               {
@@ -249,7 +237,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
                 children: React.string(SdkRichText.segmentText(segment)),
               },
             )}
-          </ProfileHoverCard>
+          </ProfileHoverCardUi>
         | _ =>
           switch link {
           | Nullable.Value(link)
@@ -287,7 +275,7 @@ let \"RichText" = React.component(@directive("'use no memo'") (props: props) => 
                 display={SdkRichText.segmentText(segment)}
                 tag={tag.tag}
                 textStyle=interactiveStyles
-                authorHandle
+                authorHandle=?{authorHandle->Nullable.toOption}
               />
             | _ => React.string(SdkRichText.segmentText(segment))
             }

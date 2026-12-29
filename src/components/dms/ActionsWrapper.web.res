@@ -1,9 +1,7 @@
-module Lingui = Bindings.Lingui
 module Actions = DmMessageActionUi
 let \"EMOJI_REACTION_LIMIT" = Actions.emojiReactionLimit
 module Ui = RescriptUi
 module Style = NativeStyle
-module JsValue = Bindings.JsValue
 module View = NativeView
 
 type props = Actions.wrapperProps
@@ -15,41 +13,64 @@ module WebView = NativeView.Interactive
 @module("#/alf") @scope("atoms") external mlXs: Style.t = "ml_xs"
 @module("#/alf") @scope("atoms") external alignStart: Style.t = "align_start"
 
-let iconTrigger = (trigger: DmEmojiUi.triggerChild, showActions, theme: Ui.theme, icon) =>
+let renderIconTrigger = (hostProps, isOpen, highlighted, showActions, theme: Ui.theme, icon) => {
+  let showMenuTrigger = showActions || isOpen ? 1.0 : 0.0
+  React.jsx(
+    NativePressable.raw,
+    dict{
+      ...hostProps,
+      "style": JsValue.toUnknown(
+        Style.Array([
+          Style.Object(dict{"opacity": JsValue.toUnknown(showMenuTrigger)}),
+          DmEmojiUi.pXs,
+          Ui.roundedFull,
+          highlighted ? Style.Object(theme.atoms.bg_contrast_25) : Style.False,
+        ]),
+      ),
+      "children": JsValue.toUnknown(
+        React.jsx(
+          icon,
+          dict{
+            "size": JsValue.toUnknown("md"),
+            "style": JsValue.toUnknown(theme.atoms.text_contrast_medium),
+          },
+        ),
+      ),
+    },
+  )
+}
+
+let iconTrigger = (trigger: DmEmojiUi.triggerChild, showActions, theme, icon) =>
   if trigger.isNative {
     React.null
   } else {
-    let showMenuTrigger = showActions || trigger.control->Actions.isOpen ? 1.0 : 0.0
-    React.jsx(
-      NativePressable.raw,
-      dict{
-        ...trigger.props,
-        "style": JsValue.toUnknown(
-          Style.Array([
-            Style.Object(dict{"opacity": JsValue.toUnknown(showMenuTrigger)}),
-            DmEmojiUi.pXs,
-            Ui.roundedFull,
-            trigger.state.hovered || trigger.state.pressed
-              ? Style.Object(theme.atoms.bg_contrast_25)
-              : Style.False,
-          ]),
-        ),
-        "children": JsValue.toUnknown(
-          React.jsx(
-            icon,
-            dict{
-              "size": JsValue.toUnknown("md"),
-              "style": JsValue.toUnknown(theme.atoms.text_contrast_medium),
-            },
-          ),
-        ),
-      },
+    renderIconTrigger(
+      trigger.props,
+      trigger.control->Actions.isOpen,
+      trigger.state.hovered || trigger.state.pressed,
+      showActions,
+      theme,
+      icon,
+    )
+  }
+
+let contextIconTrigger = (trigger: ContextMenuTypes.triggerChild, showActions, theme, icon) =>
+  switch trigger {
+  | ContextMenuTypes.Native(_) => React.null
+  | Web({control, state, props}) =>
+    renderIconTrigger(
+      JsObject.omitBabelRest(props, []),
+      control.isOpen->Option.getOr(false),
+      state.hovered || state.pressed,
+      showActions,
+      theme,
+      icon,
     )
   }
 
 let \"ActionsWrapper" = (props: props) => {
   let viewRef = React.useRef(Null.null)
-  let t = Ui.useTheme()
+  let theme = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let convo = Actions.useConvoActive()
   let {currentAccount} = DmEmojiUi.useSession()
@@ -129,7 +150,7 @@ let \"ActionsWrapper" = (props: props) => {
                 iconTrigger(
                   trigger,
                   showActions,
-                  t,
+                  theme,
                   SvgIconEmoji.\"EmojiSmile_Stroke2_Corner0_Rounded",
                 ),
             },
@@ -142,10 +163,10 @@ let \"ActionsWrapper" = (props: props) => {
           senderProfile: props.senderProfile,
           moderationOpts: props.moderationOpts,
           children: trigger =>
-            iconTrigger(
+            contextIconTrigger(
               trigger,
               showActions,
-              t,
+              theme,
               SvgIconDotGrid.\"DotGrid3x1_Stroke2_Corner0_Rounded",
             ),
         },

@@ -400,7 +400,10 @@ module SettingsHeader = {
       | Some(did) =>
         <>
           <ReportConversationDialog
-            control=reportControl convoId did onAfterSubmit={ConvoUi.openControl(deleteControl)}
+            control=reportControl
+            convoId
+            did
+            onAfterSubmit={_ => DialogTypes.openControl(deleteControl)}
           />
           <AfterReportConversationDialog
             control=deleteControl currentScreen=#conversation params={{convoId, did}}
@@ -597,7 +600,7 @@ module SettingsInner = {
     }
     switch state {
     | Failed =>
-      <ConversationScreenUi.ErrorView
+      <Error
         title={translate(Lingui.msgTag`Something went wrong`)}
         message={translate(Lingui.msgTag`We couldn’t load this conversation’s settings`)}
         onRetry={() => ReactQuery.fullRefetchObserved(query)()->ignore}
@@ -609,7 +612,7 @@ module SettingsInner = {
         <ConversationScreenUi.Loader size=#xl />
       </NativeView>
     | WrongKind =>
-      <ConversationScreenUi.ErrorView
+      <Error
         title={translate(Lingui.msgTag`Wrong kind of conversation`)}
         message={translate(Lingui.msgTag`This screen is only available for group conversations.`)}
         onGoBack={() => ConversationScreenUi.goBack(navigation, #replace)}
