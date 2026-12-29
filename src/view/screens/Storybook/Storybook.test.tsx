@@ -53,9 +53,10 @@ jest.mock('#/components/Loader', () => {
   const Component = () => null
   return {Loader: Component, make: Component}
 })
-jest.mock('#/view/screens/Storybook/ThemeMenu', () => ({
-  ThemeMenu: () => null,
-}))
+jest.mock('#/view/screens/Storybook/ThemeMenu', () => {
+  const Component = () => null
+  return {ThemeMenu: Component, make: Component}
+})
 jest.mock('#/view/screens/Storybook/Buttons', () => {
   const {View} = jest.requireActual('react-native')
   mockLoadedStories.push('buttons')

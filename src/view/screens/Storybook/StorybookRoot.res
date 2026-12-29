@@ -1,11 +1,6 @@
 module Style = NativeStyle
 module Ui = RescriptUi
 
-module ThemeMenu = {
-  type props = {}
-  @module("#/view/screens/Storybook/ThemeMenu") external make: React.component<props> = "ThemeMenu"
-}
-
 module Loading = {
   @react.component
   let make = () =>
