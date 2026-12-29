@@ -6,7 +6,7 @@ import {fireEvent, renderAsync} from '@testing-library/react-native'
 
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ComposerOptsPostRef} from '#/state/shell/composer'
+import {type ComposerOptsPostRef} from '#/state/shell/ShellComposerState'
 import {ComposerReplyTo} from './ComposerReplyTo'
 
 type Data = Record<PropertyKey, unknown>

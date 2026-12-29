@@ -40,11 +40,11 @@ import {
   useSessionApi,
 } from '#/state/session'
 import {readLastActiveAccount} from '#/state/session/SessionUtil'
-import {Provider as ComposerProvider} from '#/state/shell/composer'
 import {Provider as LandingProvider} from '#/state/shell/landing'
 import {Provider as LoggedOutViewProvider} from '#/state/shell/loggedOutState'
 import {Provider as ProgressGuideProvider} from '#/state/shell/progressGuide'
 import {Provider as SelectedFeedProvider} from '#/state/shell/selectedFeed'
+import {Provider as ComposerProvider} from '#/state/shell/ShellComposerState'
 import {Provider as OnboardingProvider} from '#/state/shell/shellOnboarding'
 import {Provider as ShellStateProvider} from '#/state/ShellState'
 import {Provider as HiddenRepliesProvider} from '#/state/threadgateHiddenReplies'

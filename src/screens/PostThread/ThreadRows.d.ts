@@ -4,7 +4,7 @@ import {
   type ThreadItem,
   type usePostThread,
 } from '#/state/queries/usePostThread'
-import {type OnPostSuccessData} from '#/state/shell/composer'
+import {type OnPostSuccessData} from '#/state/shell/ShellComposerState'
 import {type feedItemFromPostSource} from '#/features/feedFeedback/postSource'
 
 export function renderItem(

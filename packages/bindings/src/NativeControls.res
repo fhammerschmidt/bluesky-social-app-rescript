@@ -246,3 +246,21 @@ module ListRefreshControl = {
   @module("react-native")
   external make: React.component<props> = "RefreshControl"
 }
+
+module SheetModal = {
+  type orientation = [#portrait | #"portrait-upside-down" | #"landscape-left" | #"landscape-right"]
+
+  type props = {
+    @as("aria-modal") ariaModal: bool,
+    accessibilityViewIsModal: bool,
+    visible: bool,
+    presentationStyle: [#formSheet | #pageSheet],
+    supportedOrientations: array<orientation>,
+    animationType: [#slide],
+    onRequestClose: unit => unit,
+    backdropColor: string,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}

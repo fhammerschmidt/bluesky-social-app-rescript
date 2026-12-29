@@ -817,3 +817,20 @@ external cancelAnimation: sharedValue<'a> => unit = "cancelAnimation"
 @module("react-native-reanimated")
 external useAnimatedScrollHandlerWithContext: contextualScrollHandlers<'context> => scrollHandler =
   "useAnimatedScrollHandler"
+
+@module("react-native-reanimated") external slideInDown: builderSource = "SlideInDown"
+@module("react-native-reanimated") external slideOutDown: builderSource = "SlideOutDown"
+
+module ModalSlideView = {
+  type props = {
+    entering: builder,
+    exiting: builder,
+    style: NativeStyle.t,
+    @as("aria-modal") ariaModal: bool,
+    accessibilityViewIsModal: bool,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

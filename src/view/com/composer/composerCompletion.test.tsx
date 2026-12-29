@@ -12,7 +12,10 @@ import {fireEvent, render} from '@testing-library/react-native'
 import {type NavigationProp} from '#/lib/routes/types'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
-import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
+import {
+  type ComposerOpts,
+  type OnPostSuccessData,
+} from '#/state/shell/ShellComposerState'
 import {app} from '#/lexicons'
 import * as Completion from './ComposerCompletion'
 import {type PostDraft} from './state/composer'

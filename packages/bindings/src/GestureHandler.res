@@ -155,3 +155,8 @@ module RootView = {
   @module("react-native-gesture-handler")
   external make: React.component<props> = "GestureHandlerRootView"
 }
+
+type nativeGestureBlock = {shouldCancelWhenOutside: bool, block: option<panGesture>}
+
+@module("react-native-gesture-handler")
+external useBlockedNativeGesture: nativeGestureBlock => nativeGesture = "useNativeGesture"

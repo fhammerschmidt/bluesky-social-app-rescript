@@ -2,7 +2,10 @@ import {type Client} from '@atproto/lex'
 import {type I18n} from '@lingui/core'
 
 import {type NavigationProp} from '#/lib/routes/types'
-import {type ComposerOpts, type OnPostSuccessData} from '#/state/shell/composer'
+import {
+  type ComposerOpts,
+  type OnPostSuccessData,
+} from '#/state/shell/ShellComposerState'
 import {type PostDraft} from './state/composer'
 
 export function waitForPublishedThread(

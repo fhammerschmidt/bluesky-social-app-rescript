@@ -6,7 +6,7 @@ import {fireEvent, render} from '@testing-library/react-native'
 import {ComposePost} from '#/view/com/composer/Composer'
 import * as env from '#/env'
 import {EditPostComposer} from '#/features/editPost/EditPostComposer'
-import {Composer} from './Composer.ios'
+import {Composer} from './ShellComposer'
 
 const mockCancel = jest.fn()
 let mockComposerState: object | undefined = {}
@@ -16,16 +16,17 @@ jest.mock('#/env', () => ({
   IS_IPAD: true,
   IS_LIQUID_GLASS: true,
 }))
-jest.mock('#/state/shell/composer', () => ({
+jest.mock('#/state/shell/ShellComposerState', () => ({
   useComposerState: () => mockComposerState,
 }))
 jest.mock('#/view/com/composer/Composer', () => ({
   ComposePost: () => null,
   useComposerCancelRef: () => ({current: {onPressCancel: mockCancel}}),
 }))
-jest.mock('#/features/editPost/EditPostComposer', () => ({
-  EditPostComposer: () => null,
-}))
+jest.mock('#/features/editPost/EditPostComposer', () => {
+  const edit = () => null
+  return {EditPostComposer: edit, make: edit}
+})
 jest.mock('#/alf', () => {
   const {createContext} = jest.requireActual<typeof import('react')>('react')
   return {

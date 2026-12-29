@@ -1,6 +1,6 @@
 import {type ImagePickerAsset} from 'expo-image-picker'
 
-import {type ComposerOpts} from '#/state/shell/composer'
+import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import {type AnalyticsContextType} from '#/analytics'
 import {type RestoredVideo} from './drafts/state/api'
 import {type DraftSummary} from './drafts/state/schema'

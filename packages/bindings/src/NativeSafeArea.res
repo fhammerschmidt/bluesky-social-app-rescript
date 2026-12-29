@@ -10,3 +10,10 @@ module Edged = {
 
 type frame = {x: float, y: float, width: float, height: float}
 @module("react-native-safe-area-context") external useFrame: unit => frame = "useSafeAreaFrame"
+
+module Provider = {
+  type props = {children: React.element}
+
+  @module("react-native-safe-area-context")
+  external make: React.component<props> = "SafeAreaProvider"
+}

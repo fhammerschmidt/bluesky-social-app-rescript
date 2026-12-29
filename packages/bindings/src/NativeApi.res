@@ -164,3 +164,5 @@ module AppState = {
 
 @module("react-native") @scope("PixelRatio")
 external roundToNearestPixel: float => float = "roundToNearestPixel"
+
+@val external cancelIdleCallback: float => unit = "cancelIdleCallback"

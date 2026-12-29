@@ -1,5 +1,5 @@
 import {type ThreadItem} from '#/state/queries/usePostThread/types'
-import {type OnPostSuccessData} from '#/state/shell/composer'
+import {type OnPostSuccessData} from '#/state/shell/ShellComposerState'
 import {type app} from '#/lexicons'
 
 export function ThreadItemAnchor(props: {

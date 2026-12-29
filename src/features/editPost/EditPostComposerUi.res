@@ -25,7 +25,7 @@ external useProfileQuery: profileQueryInput => profileQueryResult = "useProfileQ
 
 type composerControls = {closeComposer: unit => unit}
 
-@module("#/state/shell/composer")
+@module("#/state/shell/ShellComposerState")
 external useComposerControls: unit => composerControls = "useComposerControls"
 
 type dialogControls = {closeAllDialogs: unit => bool}

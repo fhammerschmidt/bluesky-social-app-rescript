@@ -1,6 +1,6 @@
 import {type JSX} from 'react'
 
-import {type ComposerOpts} from '#/state/shell/composer'
+import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 export type ComposerPromptMediaOptions = Pick<
   ComposerOpts,
   'imageUris' | 'openGallery'
