@@ -10,9 +10,6 @@ external usePreferencesQuery: unit => query = "usePreferencesQuery"
 type queryKey = array<unknown>
 @module("#/state/queries/preferences") external preferencesKey: queryKey = "preferencesQueryKey"
 
-@module("#/state/queries/useSuggestedStarterPacksQuery")
-external starterPacksKey: unit => queryKey = "createSuggestedStarterPacksQueryKey"
-
 @module("#/state/queries/trending/useGetSuggestedFeedsQuery")
 external feedsKey: unit => queryKey = "createGetSuggestedFeedsQueryKey"
 

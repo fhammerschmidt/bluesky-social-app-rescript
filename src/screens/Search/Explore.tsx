@@ -6,7 +6,6 @@ import {useQueryClient} from '@tanstack/react-query'
 import * as bcp47Match from 'bcp-47-match'
 
 import {popularInterests, useInterestsDisplayNames} from '#/lib/interests'
-import {cleanError} from '#/lib/strings/errors'
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {useLanguagePrefs} from '#/state/preferences/LanguagePreferences'
 import {useModerationOpts} from '#/state/preferences/ModerationOptions'
@@ -19,6 +18,10 @@ import {useGetPopularFeedsQuery} from '#/state/queries/feedQueries'
 import {Nux, useNux} from '#/state/queries/nuxs/nuxQueries'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {
+  createSuggestedStarterPacksQueryKey,
+  useSuggestedStarterPacksQuery,
+} from '#/state/queries/SuggestedStarterPacksQueries'
+import {
   createGetSuggestedFeedsQueryKey,
   useGetSuggestedFeedsQuery,
 } from '#/state/queries/trending/useGetSuggestedFeedsQuery'
@@ -27,10 +30,6 @@ import {
   useGetSuggestedUsersForExploreQuery,
 } from '#/state/queries/trending/useGetSuggestedUsersForExploreQuery'
 import {createGetTrendsQueryKey} from '#/state/queries/trending/useGetTrendsQuery'
-import {
-  createSuggestedStarterPacksQueryKey,
-  useSuggestedStarterPacksQuery,
-} from '#/state/queries/useSuggestedStarterPacksQuery'
 import {
   isThreadChildAt,
   isThreadParentAt,
@@ -57,9 +56,6 @@ import {
 } from '#/components/icons/common'
 import {ChevronBottom_Stroke2_Corner0_Rounded as ChevronDownIcon} from '#/components/icons/SvgIconChevron'
 import {CircleInfo_Stroke2_Corner0_Rounded as CircleInfo} from '#/components/icons/SvgIconCircleInfo'
-import {ListSparkle_Stroke2_Corner0_Rounded as ListSparkle} from '#/components/icons/SvgIconListSparkle'
-import {StarterPackMultiPathLarge as StarterPackIcon} from '#/components/icons/SvgIconStarterPack'
-import {UserCircle_Stroke2_Corner0_Rounded as Person} from '#/components/icons/SvgIconUserCircle'
 import {boostInterests} from '#/components/InterestTabs'
 import {Loader} from '#/components/Loader'
 import * as ProfileCard from '#/components/ProfileCardMain'
@@ -69,6 +65,7 @@ import {type Metrics, useAnalytics} from '#/analytics'
 import {ExploreScreenLiveEventFeedsBanner} from '#/features/liveEvents/components/ExploreScreenLiveEventFeedsBanner'
 import {type app} from '#/lexicons'
 import * as ModuleHeader from './components/ModuleHeader'
+import * as ExploreSections from './ExploreSections'
 import {
   SuggestedAccountsTabBar,
   SuggestedProfileCard,
@@ -113,7 +110,7 @@ function LoadMore({item}: {item: ExploreScreenItems & {type: 'loadMore'}}) {
   )
 }
 
-type ExploreScreenItems =
+export type ExploreScreenItems =
   | {
       type: 'topBorder'
       key: string
@@ -357,91 +354,21 @@ export function Explore({
     fetchNextPageFeedPreviews,
   ])
 
-  const topBorder = useMemo(
-    () =>
-      ({
-        type: 'topBorder',
-        key: 'top-border',
-      }) as const,
-    [],
-  )
+  const topBorder = useMemo(() => ExploreSections.topBorder(), [])
   const trendingTopicsModule = useMemo(
-    () =>
-      ({
-        type: 'trendingTopics',
-        key: 'trending-topics',
-      }) as const,
+    () => ExploreSections.trendingTopics(),
     [],
   )
   const suggestedFollowsModule = useMemo(() => {
-    const i: ExploreScreenItems[] = []
-    i.push({
-      type: 'tabbedHeader',
-      key: 'suggested-accounts-header',
-      title: l`Suggested accounts`,
-      icon: Person,
-      iconSize: 'md',
-      searchButton: {
-        label: l`Search for more accounts`,
-        metricsTag: 'suggestedAccounts',
-        tab: 'user',
-      },
-      hideDefaultTab: !useFullExperience,
+    return ExploreSections.suggestedFollows({
+      translate: l,
+      moderationAvailable: !!moderationOpts,
+      suggestedUsers,
+      loading: suggestedUsersIsLoading || suggestedUsersIsRefetching,
+      error: suggestedUsersError,
+      selectedInterest,
+      useFullExperience,
     })
-
-    if (suggestedUsersIsLoading || suggestedUsersIsRefetching) {
-      i.push({type: 'profilePlaceholder', key: 'profilePlaceholder'})
-    } else if (suggestedUsersError) {
-      i.push({
-        type: 'error',
-        key: 'suggestedUsersError',
-        message: l`Failed to load suggested follows`,
-        error: cleanError(suggestedUsersError),
-      })
-    } else {
-      if (suggestedUsers !== undefined) {
-        if (suggestedUsers.actors.length > 0 && moderationOpts) {
-          // Currently the responses contain duplicate items.
-          // Needs to be fixed on backend, but let's dedupe to be safe.
-          let seen = new Set()
-          const profileItems: ExploreScreenItems[] = []
-          for (const actor of suggestedUsers.actors) {
-            // checking for following still necessary if search data is used
-            if (!seen.has(actor.did) && !actor.viewer?.following) {
-              seen.add(actor.did)
-              profileItems.push({
-                type: 'profile',
-                key: actor.did,
-                profile: actor,
-                recId: suggestedUsers.recId,
-              })
-            }
-          }
-
-          if (profileItems.length === 0) {
-            i.push({
-              type: 'profileEmpty',
-              key: 'profileEmpty',
-            })
-          } else {
-            if (selectedInterest === null && useFullExperience) {
-              // First "For You" tab, only show 5 to keep screen short
-              i.push(...profileItems.slice(0, 5))
-            } else {
-              i.push(...profileItems)
-            }
-          }
-        } else {
-          i.push({
-            type: 'profileEmpty',
-            key: 'profileEmpty',
-          })
-        }
-      } else {
-        i.push({type: 'profilePlaceholder', key: 'profilePlaceholder'})
-      }
-    }
-    return i
   }, [
     l,
     moderationOpts,
@@ -453,195 +380,20 @@ export function Explore({
     useFullExperience,
   ])
   const suggestedFeedsModule = useMemo(() => {
-    const i: ExploreScreenItems[] = []
-    i.push({
-      type: 'header',
-      key: 'suggested-feeds-header',
-      title: l`Discover feeds`,
-      icon: ListSparkle,
-      iconSize: 'md',
-      searchButton: {
-        label: l`Search for more feeds`,
-        metricsTag: 'suggestedFeeds',
-        tab: 'feed',
-      },
+    return ExploreSections.suggestedFeeds({
+      translate: l,
+      useFullExperience,
+      suggestedFeeds,
+      feeds,
+      preferencesAvailable: !!preferences,
+      suggestedFeedsError,
+      preferencesError,
+      feedsError,
+      hasNextFeedsPage,
+      hasPressedLoadMoreFeeds,
+      isLoadingMoreFeeds,
+      onLoadMoreFeeds,
     })
-
-    if (useFullExperience) {
-      if (suggestedFeeds && preferences) {
-        let seen = new Set()
-        const feedItems: ExploreScreenItems[] = []
-        for (const {feed, position} of suggestedFeeds.feeds) {
-          if (!seen.has(feed.uri)) {
-            seen.add(feed.uri)
-            feedItems.push({
-              type: 'feed',
-              key: feed.uri,
-              feed,
-              recommendation: {
-                recId: suggestedFeeds.recId,
-                position,
-              },
-            })
-          }
-        }
-
-        // feeds errors can occur during pagination, so feeds is truthy
-        if (suggestedFeedsError) {
-          i.push({
-            type: 'error',
-            key: 'suggestedFeedsError',
-            message: l`Failed to load suggested feeds`,
-            error: cleanError(suggestedFeedsError),
-          })
-        } else if (preferencesError) {
-          i.push({
-            type: 'error',
-            key: 'preferencesError',
-            message: l`Failed to load feeds preferences`,
-            error: cleanError(preferencesError),
-          })
-        } else {
-          if (feedItems.length === 0) {
-            i.pop()
-          } else {
-            // This query doesn't follow the limit very well, so the first press of the
-            // load more button just unslices the array back to ~10 items
-            if (!hasPressedLoadMoreFeeds) {
-              i.push(...feedItems.slice(0, 6))
-            } else {
-              i.push(...feedItems)
-            }
-          }
-          if (!hasPressedLoadMoreFeeds) {
-            i.push({
-              type: 'loadMore',
-              key: 'loadMoreFeeds',
-              message: l`Load more suggested feeds`,
-              isLoadingMore: isLoadingMoreFeeds,
-              onLoadMore: onLoadMoreFeeds,
-            })
-          }
-        }
-      } else {
-        if (feedsError) {
-          i.push({
-            type: 'error',
-            key: 'feedsError',
-            message: l`Failed to load feeds`,
-            error: cleanError(feedsError),
-          })
-        } else if (suggestedFeedsError) {
-          i.push({
-            type: 'error',
-            key: 'suggestedFeedsError',
-            message: l`Failed to load suggested feeds`,
-            error: cleanError(suggestedFeedsError),
-          })
-        } else if (preferencesError) {
-          i.push({
-            type: 'error',
-            key: 'preferencesError',
-            message: l`Failed to load feeds preferences`,
-            error: cleanError(preferencesError),
-          })
-        } else {
-          i.push({type: 'feedPlaceholder', key: 'feedPlaceholder'})
-        }
-      }
-    } else {
-      if (feeds && preferences) {
-        // Currently the responses contain duplicate items.
-        // Needs to be fixed on backend, but let's dedupe to be safe.
-        let seen = new Set()
-        const feedItems: ExploreScreenItems[] = []
-        for (const page of feeds.pages) {
-          for (const feed of page.feeds) {
-            if (!seen.has(feed.uri)) {
-              seen.add(feed.uri)
-              feedItems.push({
-                type: 'feed',
-                key: feed.uri,
-                feed,
-              })
-            }
-          }
-        }
-
-        // feeds errors can occur during pagination, so feeds is truthy
-        if (feedsError) {
-          i.push({
-            type: 'error',
-            key: 'feedsError',
-            message: l`Failed to load feeds`,
-            error: cleanError(feedsError),
-          })
-        } else if (suggestedFeedsError) {
-          i.push({
-            type: 'error',
-            key: 'suggestedFeedsError',
-            message: l`Failed to load suggested feeds`,
-            error: cleanError(suggestedFeedsError),
-          })
-        } else if (preferencesError) {
-          i.push({
-            type: 'error',
-            key: 'preferencesError',
-            message: l`Failed to load feeds preferences`,
-            error: cleanError(preferencesError),
-          })
-        } else {
-          if (feedItems.length === 0) {
-            if (!hasNextFeedsPage) {
-              i.pop()
-            }
-          } else {
-            // This query doesn't follow the limit very well, so the first press of the
-            // load more button just unslices the array back to ~10 items
-            if (!hasPressedLoadMoreFeeds) {
-              i.push(...feedItems.slice(0, 3))
-            } else {
-              i.push(...feedItems)
-            }
-          }
-          if (hasNextFeedsPage) {
-            i.push({
-              type: 'loadMore',
-              key: 'loadMoreFeeds',
-              message: l`Load more suggested feeds`,
-              isLoadingMore: isLoadingMoreFeeds,
-              onLoadMore: onLoadMoreFeeds,
-            })
-          }
-        }
-      } else {
-        if (feedsError) {
-          i.push({
-            type: 'error',
-            key: 'feedsError',
-            message: l`Failed to load feeds`,
-            error: cleanError(feedsError),
-          })
-        } else if (suggestedFeedsError) {
-          i.push({
-            type: 'error',
-            key: 'feedsError',
-            message: l`Failed to load suggested feeds`,
-            error: cleanError(suggestedFeedsError),
-          })
-        } else if (preferencesError) {
-          i.push({
-            type: 'error',
-            key: 'preferencesError',
-            message: l`Failed to load feeds preferences`,
-            error: cleanError(preferencesError),
-          })
-        } else {
-          i.push({type: 'feedPlaceholder', key: 'feedPlaceholder'})
-        }
-      }
-    }
-    return i
   }, [
     l,
     ax,
@@ -659,39 +411,12 @@ export function Explore({
   ])
 
   const suggestedStarterPacksModule = useMemo(() => {
-    const i: ExploreScreenItems[] = []
-    i.push({
-      type: 'header',
-      key: 'suggested-starterPacks-header',
-      title: l`Starter Packs`,
-      icon: StarterPackIcon,
-      iconSize: 'md',
+    return ExploreSections.suggestedPacks({
+      translate: l,
+      suggestedPacks: suggestedSPs,
+      loading: isLoadingSuggestedSPs || isRefetchingSuggestedSPs,
+      error: suggestedSPsError,
     })
-
-    if (isLoadingSuggestedSPs || isRefetchingSuggestedSPs) {
-      Array.from({length: 3}).forEach((__, index) =>
-        i.push({
-          type: 'starterPackSkeleton',
-          key: `starterPackSkeleton-${index}`,
-        }),
-      )
-    } else if (suggestedSPsError || !suggestedSPs) {
-      // just get rid of the section
-      i.pop()
-    } else {
-      suggestedSPs.starterPacks.map((s, position) => {
-        i.push({
-          type: 'starterPack',
-          key: s.uri,
-          view: s,
-          recommendation: {
-            recId: suggestedSPs.recId,
-            position,
-          },
-        })
-      })
-    }
-    return i
   }, [
     suggestedSPs,
     l,
@@ -700,48 +425,27 @@ export function Explore({
     isRefetchingSuggestedSPs,
   ])
   const feedPreviewsModule = useMemo(() => {
-    const i: ExploreScreenItems[] = []
-    i.push(...feedPreviewSlices)
-    if (isFetchingNextPageFeedPreviews) {
-      i.push({
-        type: 'preview:loading',
-        key: 'preview-loading-more',
-      })
-    }
-    return i
+    return ExploreSections.feedPreviews(
+      feedPreviewSlices,
+      isFetchingNextPageFeedPreviews,
+    )
   }, [feedPreviewSlices, isFetchingNextPageFeedPreviews])
 
   const interestsNuxModule = useMemo<ExploreScreenItems[]>(() => {
-    if (!showInterestsNux) return []
-    return [
-      {
-        type: 'interests-card',
-        key: 'interests-card',
-      },
-    ]
+    return ExploreSections.interestsNux(showInterestsNux)
   }, [showInterestsNux])
 
   const items = useMemo<ExploreScreenItems[]>(() => {
-    const i: ExploreScreenItems[] = []
-
-    // Dynamic module ordering
-
-    i.push(topBorder)
-    i.push(...interestsNuxModule)
-
-    i.push({type: 'liveEventFeedsBanner', key: 'liveEventFeedsBanner'})
-
-    if (useFullExperience) {
-      i.push(trendingTopicsModule)
-      i.push(...suggestedFeedsModule)
-      i.push(...suggestedFollowsModule)
-      i.push(...suggestedStarterPacksModule)
-      i.push(...feedPreviewsModule)
-    } else {
-      i.push(...suggestedFollowsModule)
-    }
-
-    return i
+    return ExploreSections.items({
+      topBorder,
+      interestsNux: interestsNuxModule,
+      trendingTopics: trendingTopicsModule,
+      suggestedFollows: suggestedFollowsModule,
+      suggestedFeeds: suggestedFeedsModule,
+      suggestedPacks: suggestedStarterPacksModule,
+      feedPreviews: feedPreviewsModule,
+      useFullExperience,
+    })
   }, [
     topBorder,
     suggestedFollowsModule,
@@ -1083,14 +787,7 @@ export function Explore({
   )
 
   const stickyHeaderIndices = useMemo(
-    () =>
-      items.reduce(
-        (acc, curr) =>
-          ['topBorder', 'preview:header'].includes(curr.type)
-            ? acc.concat(items.indexOf(curr))
-            : acc,
-        [] as number[],
-      ),
+    () => ExploreSections.stickyHeaderIndices(items),
     [items],
   )
 

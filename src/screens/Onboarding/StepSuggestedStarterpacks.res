@@ -9,20 +9,6 @@ module Profile = ProfileModeration
 module Loader = AddMembersFlowUi.Loader
 module ButtonText = BadgeUi.ButtonText
 
-type packs = {starterPacks: array<Pack.t<Profile.view>>, recId: option<string>}
-type queryOptions = {enabled: bool, overrideInterests: array<string>}
-
-type query = {
-  data: Nullable.t<packs>,
-  isLoading: bool,
-  isError: bool,
-  isRefetching: bool,
-  refetch: unit => promise<unknown>,
-}
-
-@module("#/state/queries/useOnboardingSuggestedStarterPacksQuery")
-external useQuery: queryOptions => query = "useOnboardingSuggestedStarterPacksQuery"
-
 type breakpoints = {gtMobile: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
 @module("#/alf") @scope("atoms") external pxXl: Style.t = "px_xl"
@@ -58,10 +44,12 @@ let make = React.component((_props: props) => {
   let {gtMobile} = useBreakpoints()
   let moderationOpts = PostUi.useModerationOpts()
   let {state, dispatch} = State.useOnboardingInternalState()
-  let {data, isLoading, isError, isRefetching, refetch} = useQuery({
+  let query = SuggestedStarterPacksQueries.useOnboardingSuggestedStarterPacksQuery({
     enabled: true,
     overrideInterests: state.interestsStepResults.selectedInterests,
   })
+  let {data, isLoading, isError, refetch} = query
+  let isRefetching = ReactQuery.isRefetchingObserved(query)
   <View style={Style.Array([alignStart, Ui.gapSm])} testID="onboardingInterests">
     <U.Position />
     <Title>
