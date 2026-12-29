@@ -812,3 +812,7 @@ module StyledText = {
 
 @module("react-native-reanimated")
 external cancelAnimation: sharedValue<'a> => unit = "cancelAnimation"
+
+@module("react-native-reanimated")
+external useAnimatedScrollHandlerWithContext: contextualScrollHandlers<'context> => scrollHandler =
+  "useAnimatedScrollHandler"

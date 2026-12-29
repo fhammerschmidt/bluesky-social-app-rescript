@@ -9,16 +9,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type FlatListProps,
-  type ListRenderItemInfo,
-  StyleSheet,
-  View,
-  type ViewProps,
-} from 'react-native'
+import {type FlatListProps, StyleSheet, View} from 'react-native'
 import {type ReanimatedScrollEvent} from 'react-native-reanimated/lib/typescript/hook/commonTypes'
 
-import {batchedUpdates} from '#/lib/batchedUpdates'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {useScrollHandlers} from '#/lib/ScrollContext'
 import {addStyle} from '#/lib/styles'
@@ -27,6 +20,13 @@ import {useTheme, web} from '#/alf'
 import * as Layout from '#/components/Layout'
 import {useAnalytics} from '#/analytics'
 import {useListVirtualizer} from './useListVirtualizer.web'
+import {
+  EdgeVisibility,
+  FindablePlaceholder,
+  Row,
+  useResizeObserver,
+  Visibility,
+} from './WebListRows.web'
 
 export type ListMethods = {
   scrollToTop: () => void
@@ -66,11 +66,6 @@ export type ListProps<ItemT = any> = Omit<
   sideBorders?: boolean
 }
 export type ListRef = React.RefObject<ListMethods | null>
-
-const ON_ITEM_SEEN_WAIT_DURATION = 0.5e3 // when we consider post to be "seen"
-const ON_ITEM_SEEN_INTERSECTION_OPTS = {
-  rootMargin: '0px 0px -200px 0px',
-}
 
 const PAGE_STARTED_AT = Date.now()
 const LARGE_LIST_MILESTONES = [100, 250, 500, 1000] as const
@@ -681,262 +676,6 @@ function useWebListTelemetry({
   }, [ax, containerRef, enabled, isLargeList, rowNodesRef])
 }
 
-function EdgeVisibility({
-  root,
-  topMargin,
-  bottomMargin,
-  containerRef,
-  onVisibleChange,
-}: {
-  root?: React.RefObject<HTMLDivElement | null> | null
-  topMargin?: string
-  bottomMargin?: string
-  containerRef: React.RefObject<Element | null>
-  onVisibleChange: (isVisible: boolean) => void
-}) {
-  const [containerHeight, setContainerHeight] = useState(0)
-  useResizeObserver(containerRef, (w, h) => {
-    setContainerHeight(h)
-  })
-  return (
-    <Visibility
-      key={containerHeight}
-      root={root}
-      topMargin={topMargin}
-      bottomMargin={bottomMargin}
-      onVisibleChange={onVisibleChange}
-    />
-  )
-}
-
-function useResizeObserver(
-  ref: React.RefObject<Element | null>,
-  onResize: undefined | ((w: number, h: number) => void),
-) {
-  const handleResize = useNonReactiveCallback(onResize ?? (() => {}))
-  const isActive = !!onResize
-  useEffect(() => {
-    if (!isActive) {
-      return
-    }
-    const resizeObserver = new ResizeObserver(entries => {
-      batchedUpdates(() => {
-        for (let entry of entries) {
-          const rect = entry.contentRect
-          handleResize(rect.width, rect.height)
-        }
-      })
-    })
-    const node = ref.current!
-    resizeObserver.observe(node)
-    return () => {
-      resizeObserver.unobserve(node)
-    }
-  }, [handleResize, isActive, ref])
-}
-
-let Row = function RowImpl<ItemT>({
-  rowKey,
-  item,
-  index,
-  renderItem,
-  extraData: _unused,
-  onItemSeen,
-  registerRowNode,
-  observeRow,
-}: {
-  rowKey: string
-  item: ItemT
-  index: number
-  renderItem:
-    null | undefined | ((info: ListRenderItemInfo<ItemT>) => React.ReactNode)
-  extraData: unknown
-  onItemSeen: ListProps<ItemT>['onItemSeen']
-  registerRowNode: (index: number, node: HTMLElement | null) => void
-  observeRow: ((key: string, node: HTMLElement | null) => void) | undefined
-}): React.ReactNode {
-  const rowRef = useRef(null)
-  const intersectionTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  )
-
-  const handleIntersection = useNonReactiveCallback(
-    (entries: IntersectionObserverEntry[]) => {
-      batchedUpdates(() => {
-        if (!onItemSeen) {
-          return
-        }
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            if (!intersectionTimeout.current) {
-              intersectionTimeout.current = setTimeout(() => {
-                intersectionTimeout.current = undefined
-                onItemSeen(item, index)
-              }, ON_ITEM_SEEN_WAIT_DURATION)
-            }
-          } else {
-            if (intersectionTimeout.current) {
-              clearTimeout(intersectionTimeout.current)
-              intersectionTimeout.current = undefined
-            }
-          }
-        })
-      })
-    },
-  )
-
-  useEffect(() => {
-    if (!onItemSeen) {
-      return
-    }
-    const observer = new IntersectionObserver(
-      handleIntersection,
-      ON_ITEM_SEEN_INTERSECTION_OPTS,
-    )
-    const row: Element | null = rowRef.current
-    if (row) {
-      observer.observe(row)
-    }
-    return () => {
-      // Rows can unmount while the seen timer is pending, e.g. when virtualized.
-      if (intersectionTimeout.current) {
-        clearTimeout(intersectionTimeout.current)
-        intersectionTimeout.current = undefined
-      }
-      if (row) {
-        observer.unobserve(row)
-      }
-    }
-  }, [handleIntersection, onItemSeen])
-
-  // Register this row's DOM node so the list can scroll to it by index.
-  useEffect(() => {
-    const node: HTMLElement | null = rowRef.current
-    registerRowNode(index, node)
-    return () => {
-      registerRowNode(index, null)
-    }
-  }, [index, registerRowNode])
-
-  // Let the virtualizer track this row's height.
-  useEffect(() => {
-    if (!observeRow) return
-    const node: HTMLElement | null = rowRef.current
-    observeRow(rowKey, node)
-    return () => {
-      observeRow(rowKey, null)
-    }
-  }, [rowKey, observeRow])
-
-  if (!renderItem) {
-    return null
-  }
-
-  return (
-    <View
-      ref={rowRef}
-      // @ts-expect-error web only, for the tooltip rule in style.css
-      dataSet={{listRow: ''}}>
-      {renderItem({
-        item,
-        index,
-        separators: null as unknown as ListRenderItemInfo<ItemT>['separators'],
-      })}
-    </View>
-  )
-}
-Row = memo(Row) as <ItemT>(props: {
-  rowKey: string
-  item: ItemT
-  index: number
-  renderItem:
-    null | undefined | ((info: ListRenderItemInfo<ItemT>) => React.ReactNode)
-  extraData: unknown
-  onItemSeen: ListProps<ItemT>['onItemSeen']
-  registerRowNode: (index: number, node: HTMLElement | null) => void
-  observeRow: ((key: string, node: HTMLElement | null) => void) | undefined
-}) => React.ReactNode
-
-/**
- * Stands in for a row outside the virtualized window. `hidden="until-found"`
- * keeps it at the row's height without rendering its text, while still letting
- * find-in-page match it. On a match the browser reveals it and scrolls to it,
- * and the window then mounts the real row in its place, so the text stays
- * transparent in the meantime.
- */
-let FindablePlaceholder = function FindablePlaceholderImpl({
-  height,
-  text,
-}: {
-  height: number
-  text: string
-}): React.ReactNode {
-  return (
-    <div
-      ref={setHiddenUntilFound}
-      style={{height, overflow: 'hidden', color: 'transparent'}}>
-      {text}
-    </div>
-  )
-}
-FindablePlaceholder = memo(FindablePlaceholder)
-
-// React's types only allow a boolean `hidden`.
-function setHiddenUntilFound(node: HTMLDivElement | null) {
-  node?.setAttribute('hidden', 'until-found')
-}
-
-let Visibility = function VisibilityImpl({
-  root,
-  topMargin = '0px',
-  bottomMargin = '0px',
-  onVisibleChange,
-  style,
-}: {
-  root?: React.RefObject<HTMLDivElement | null> | null
-  topMargin?: string
-  bottomMargin?: string
-  onVisibleChange: (isVisible: boolean) => void
-  style?: ViewProps['style']
-}): React.ReactNode {
-  const tailRef = useRef(null)
-  const isIntersecting = useRef(false)
-
-  const handleIntersection = useNonReactiveCallback(
-    (entries: IntersectionObserverEntry[]) => {
-      batchedUpdates(() => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting !== isIntersecting.current) {
-            isIntersecting.current = entry.isIntersecting
-            onVisibleChange(entry.isIntersecting)
-          }
-        })
-      })
-    },
-  )
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(handleIntersection, {
-      root: root?.current ?? null,
-      rootMargin: `${topMargin} 0px ${bottomMargin} 0px`,
-    })
-    const tail: Element | null = tailRef.current
-    if (tail) {
-      observer.observe(tail)
-    }
-    return () => {
-      if (tail) {
-        observer.unobserve(tail)
-      }
-    }
-  }, [bottomMargin, handleIntersection, topMargin, root])
-
-  return (
-    <View ref={tailRef} style={addStyle(styles.visibilityDetector, style)} />
-  )
-}
-Visibility = memo(Visibility)
-
 export const List = memo(forwardRef(ListImpl)) as <ItemT>(
   props: ListProps<ItemT> & {ref?: React.Ref<ListMethods>},
 ) => React.ReactElement
@@ -961,9 +700,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     // Bottom is dynamic.
-  },
-  visibilityDetector: {
-    pointerEvents: 'none',
-    zIndex: -1,
   },
 })

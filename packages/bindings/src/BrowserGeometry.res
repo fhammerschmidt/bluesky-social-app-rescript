@@ -28,3 +28,5 @@ external addWindowResize: (@as("resize") _, unit => unit) => unit = "addEventLis
 
 @val @scope("window")
 external removeWindowResize: (@as("resize") _, unit => unit) => unit = "removeEventListener"
+
+@send external setAttribute: (Dom.element, string, string) => unit = "setAttribute"

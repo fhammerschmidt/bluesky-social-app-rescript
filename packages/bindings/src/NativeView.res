@@ -688,3 +688,18 @@ module DialogSurface = {
 
   @module("react-native") external make: React.component<props> = "View"
 }
+
+module WebListRow = {
+  type props = {
+    ref: React.ref<Nullable.t<Dom.element>>,
+    dataSet: {listRow: string},
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+module WebRefView = {
+  type props = {ref: React.ref<Nullable.t<Dom.element>>, style: NativeStyle.t}
+  @module("react-native") external make: React.component<props> = "View"
+}
