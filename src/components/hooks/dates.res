@@ -1,7 +1,5 @@
-@module("#/locale/i18nProvider") external useDateLocale: unit => DateFns.locale = "useDateLocale"
-
 let useFormatDistance = () => {
-  let locale = useDateLocale()
+  let locale = I18nProvider.useDateLocale()
   React.useCallback1(
     (date, baseDate, options) =>
       DateFns.formatDistance(

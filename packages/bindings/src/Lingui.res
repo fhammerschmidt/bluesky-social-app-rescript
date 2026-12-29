@@ -127,3 +127,15 @@ type zeroPluralOptions = {@as("=0") zero: string, one: string, other: string}
 
 @module("@lingui/core/macro")
 external pluralWithZero: (float, zeroPluralOptions) => string = "plural"
+
+// Compiled catalog data is opaque to the application.
+type messages
+type activation = {locale: string, messages: messages}
+@send external loadAndActivate: (i18n, activation) => unit = "loadAndActivate"
+@send external load: (i18n, string, messages) => unit = "load"
+@send external activate: (i18n, string) => unit = "activate"
+
+module Provider = {
+  type props = {i18n: i18n, children: React.element}
+  @module("@lingui/react") external make: React.component<props> = "I18nProvider"
+}
