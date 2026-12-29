@@ -34,10 +34,10 @@ jest.mock('#/logger/transports/console', () => ({consoleTransport: jest.fn()}))
 jest.mock('#/logger/sentry/featureFlags', () => ({
   recordFeatureFlagEvaluation: jest.fn(),
 }))
-jest.mock('#/analytics/features/bootstrap', () => ({
+jest.mock('#/analytics/features/FeatureBootstrap', () => ({
   readFeatureBootstrap: () => ({features: {}}),
 }))
-jest.mock('#/analytics/features/client', () => {
+jest.mock('#/analytics/features/GrowthBookClient', () => {
   const {GrowthBook} = jest.requireActual<
     typeof import('@growthbook/growthbook')
   >('@growthbook/growthbook')

@@ -4,7 +4,10 @@ import {
   setPolyfills,
 } from '@growthbook/growthbook'
 
-import {createGrowthBook, refreshGrowthBook} from '#/analytics/features/client'
+import {
+  createGrowthBook,
+  refreshGrowthBook,
+} from '#/analytics/features/GrowthBookClient'
 
 const mockLogInfo = jest.fn()
 jest.mock('#/logger', () => ({
