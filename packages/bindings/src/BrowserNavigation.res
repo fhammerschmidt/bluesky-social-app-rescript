@@ -343,3 +343,6 @@ external removeWindowKeyboardCapture: (
   keyboardEvent => unit,
   @as(json`true`) _,
 ) => unit = "removeEventListener"
+
+@val @scope("window") external alert: string => unit = "alert"
+@val @scope("window") external confirm: string => bool = "confirm"

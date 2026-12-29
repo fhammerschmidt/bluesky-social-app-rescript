@@ -33,7 +33,7 @@ let \"PROD_DEFAULT_FEED": string => string
 let \"STAGING_DEFAULT_FEED": string => string
 let \"PROD_FEEDS": array<string>
 let \"STAGING_FEEDS": array<string>
-type imageSize = {maxDimension: int, maxSize: int}
+type imageSize = MediaImageTypes.compressionOptions
 let \"IMAGE_SIZE_CONFIG_POSTS": imageSize
 let \"IMAGE_SIZE_CONFIG_2K_1MB": imageSize
 let \"STAGING_LINK_META_PROXY": string

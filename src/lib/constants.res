@@ -103,9 +103,9 @@ let \"STAGING_FEEDS" = [
   "feedgen|" ++ \"STAGING_DEFAULT_FEED"("thevids"),
 ]
 
-type imageSize = {maxDimension: int, maxSize: int}
-let \"IMAGE_SIZE_CONFIG_POSTS": imageSize = {maxDimension: 4000, maxSize: 2000000}
-let \"IMAGE_SIZE_CONFIG_2K_1MB": imageSize = {maxDimension: 2000, maxSize: 1000000}
+type imageSize = MediaImageTypes.compressionOptions
+let \"IMAGE_SIZE_CONFIG_POSTS": imageSize = {maxDimension: 4000., maxSize: 2000000.}
+let \"IMAGE_SIZE_CONFIG_2K_1MB": imageSize = {maxDimension: 2000., maxSize: 1000000.}
 let \"STAGING_LINK_META_PROXY" = "https://cardyb.staging.bsky.dev/v1/extract?url="
 let \"PROD_LINK_META_PROXY" = "https://cardyb.bsky.app/v1/extract?url="
 
