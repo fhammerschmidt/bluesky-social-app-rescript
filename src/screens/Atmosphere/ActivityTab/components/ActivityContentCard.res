@@ -27,17 +27,6 @@ module PublicationCard = {
   external make: React.component<props> = "PublicationCard"
 }
 
-module PhotoCard = {
-  type props = {
-    variant: variant,
-    view: AtmosphereContent.galleryView,
-    onPressCallback: unit => unit,
-  }
-
-  @module("#/components/atmosphere/PhotoCard")
-  external make: React.component<props> = "PhotoCard"
-}
-
 @react.component
 let make = (~content, ~variant=#default, ~recommenders=?, ~enableAuthorBylineFallback=false) => {
   let logPress = AtmosphereMetricsContext.useLogContentPress()

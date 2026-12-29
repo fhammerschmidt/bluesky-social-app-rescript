@@ -33,6 +33,9 @@ jest.mock(
     useAtmosphereFirstActionWelcome: () => ({onCreate: mockWelcome}),
   }),
 )
+jest.mock('#/components/atmosphere/dialogs/AtmosphereWelcomeState', () => ({
+  useAtmosphereFirstActionWelcome: () => ({onCreate: mockWelcome}),
+}))
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockToast(...args),
 }))

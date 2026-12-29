@@ -94,6 +94,7 @@
     "react-native-view-shot": "6.4.0",
     "react-native-web": "0.21.4",
     "react-native-worklets": "0.14.1",
+    "react-responsive": "10.0.1",
     "rescript-atproto": "workspace:*",
     "tippy.js": "6.3.7",
     "tlds": "1.261.0",

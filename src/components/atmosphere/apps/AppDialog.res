@@ -1,16 +1,6 @@
 module Style = NativeStyle
 type profileRoute = {name: string}
 
-module Handle = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}
-
-module Close = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Close"
-}
-
 module Link = {
   type props = {
     testID: string,
@@ -57,7 +47,7 @@ module Inner = {
     <NativeView style={Style.Array([RescriptUi.gapLg])}>
       <NativeView style=RescriptUi.relative>
         <AppBanner source=?app.banner />
-        <Close />
+        <BadgeUi.Close />
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.px2xs, RescriptUi.gapLg])}>
         <AppCardParts.Identity app size=#lg />
@@ -161,8 +151,8 @@ let make = (~control, ~app: UseAtmosphereAppsQuery.app, ~metric) => {
   let {translate} = Lingui.useLingui()
   let snapshot = AtmosphereMetricsContext.useAtmosphereMetricsSnapshot()
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
-    <Handle />
-    <LiveViewerUi.ScrollableInner
+    <BadgeUi.Handle />
+    <BadgeUi.DialogScrollableInner
       label={translate(Lingui.msgTag`${Lingui.Text(app.title)} details`)}
       style={Style.Array([
         RescriptUi.overflowHidden,
@@ -177,7 +167,7 @@ let make = (~control, ~app: UseAtmosphereAppsQuery.app, ~metric) => {
       <AtmosphereMetricsContext.Restore snapshot surface=#appDialog>
         <Inner app metric />
       </AtmosphereMetricsContext.Restore>
-    </LiveViewerUi.ScrollableInner>
+    </BadgeUi.DialogScrollableInner>
   </BadgeUi.DialogOuter>
 }
 

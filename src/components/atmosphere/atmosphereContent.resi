@@ -38,3 +38,23 @@ let getProfileName: (ProfileModeration.view, option<ProfileModeration.options>) 
 let getProfileBanner: ProfileModeration.view => option<string>
 let getGalleryImages: galleryView => array<galleryImage>
 let getGalleryImage: galleryView => option<galleryImage>
+
+@get external articleUri: articleView => string = "uri"
+@get external articleTitle: articleView => string = "title"
+@get @return(nullable) external articleProviderId: articleView => option<string> = "providerId"
+@get external publicationUri: publicationView => string = "uri"
+
+@get @return(nullable)
+external publicationProviderId: publicationView => option<string> = "providerId"
+
+@get external galleryUri: galleryView => string = "uri"
+@get external galleryTitle: galleryView => string = "title"
+@get external galleryDescription: galleryView => string = "description"
+@get @return(nullable) external galleryPhotoCount: galleryView => option<float> = "photoCount"
+@get @return(nullable) external galleryProviderId: galleryView => option<string> = "providerId"
+
+@get
+external galleryRefs: galleryView => Nullable.t<array<PublicationUtils.strongRef>> =
+  "associatedRefs"
+
+@get external galleryImageThumbnail: galleryImage => string = "thumbnail"

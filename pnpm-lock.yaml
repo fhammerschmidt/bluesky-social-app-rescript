@@ -1159,6 +1159,9 @@ importers:
       react-native-worklets:
         specifier: 0.14.1
         version: 0.14.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(patch_hash=2ac63b330357709ccad77adf7334d494c3a4c5769fc00ce1b33917b22efc01cf)(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
+      react-responsive:
+        specifier: 10.0.1
+        version: 10.0.1(react@19.3.0)
       rescript-atproto:
         specifier: workspace:*
         version: link:../rescript-atproto

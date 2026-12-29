@@ -705,3 +705,5 @@ external setSystemUITheme: ([#theme | #lightbox], theme) => unit = "setSystemUIT
 
 @module("#/alf") @scope("atoms")
 external transitionTimingDefault: Style.t = "transition_timing_default"
+
+@module("#/alf") external useNamedTheme: [#light | #dark | #dim] => theme = "useTheme"
