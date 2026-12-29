@@ -1,10 +1,7 @@
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external tap: haptics => unknown = "tap"
 @send external longPress: haptics => unknown = "longPress"
-
-@module("#/lib/hooks/useHideBottomBarBorder")
-external useHideBottomBarBorderForScreen: unit => unit = "useHideBottomBarBorderForScreen"
 
 @module("#/alf") external iosCallback: (unit => unit) => Nullable.t<unit => unit> = "ios"
 

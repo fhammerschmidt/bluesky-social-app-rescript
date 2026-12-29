@@ -105,7 +105,7 @@ jest.mock('#/view/com/util/MainScrollProvider', () => ({
   useHomeHeaderTransform: () => mockHeaderTransform,
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('@react-navigation/native', () => ({useNavigation: () => mockNav}))
 jest.mock('#/state/events', () => ({
   emitSoftReset: () => mockTrace.push(['reset']),

@@ -45,7 +45,7 @@ type session = {hasSession: bool, currentAccount?: BadgeUi.account}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
 type haptics = {tap: unit => unit, confirm: unit => unit}
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
 @module("#/state/session")
 external useRequireAuth: unit => (unit => promise<unit>) => unit = "useRequireAuth"

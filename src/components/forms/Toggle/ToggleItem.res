@@ -61,7 +61,7 @@ external groupSetFieldValue: ToggleGroup.context => ToggleGroup.fieldChange => u
 @get external interactionEnter: UseInteractionState.interaction => unit => unit = "onIn"
 @get external interactionExit: UseInteractionState.interaction => unit => unit = "onOut"
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external toggleHaptic: (haptics, bool) => unknown = "toggle"
 
 let excluded = [

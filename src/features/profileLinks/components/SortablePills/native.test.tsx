@@ -43,7 +43,7 @@ jest.mock('#/alf', () => ({
   web: () => undefined,
 }))
 jest.mock('#/env', () => ({IS_IOS: true}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('react-native-worklets', () => ({
   scheduleOnRN: (fn: (...args: never[]) => void, ...args: never[]) => {
     mockTrace.push(['schedule', args])

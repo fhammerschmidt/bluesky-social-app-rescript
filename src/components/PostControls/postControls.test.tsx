@@ -96,7 +96,7 @@ jest.mock('#/alf', () => ({
   useBreakpoints: () => ({gtPhone: mockPhone}),
 }))
 jest.mock('#/env', () => ({IS_WEB: true}))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({confirm: () => mockTrace.push(['confirm'])}),
 }))
 jest.mock('#/components/Menu', () => ({

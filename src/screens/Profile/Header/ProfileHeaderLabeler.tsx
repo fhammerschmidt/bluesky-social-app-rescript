@@ -4,7 +4,7 @@ import {type RichText as RichTextAPI} from '@bsky/sdk/richtext'
 import {msg} from '@lingui/core/macro'
 import {type useLingui} from '@lingui/react'
 
-import {type useHaptics} from '#/lib/haptics'
+import {type useHaptics} from '#/lib/haptics/Haptics'
 import {type Shadow} from '#/state/cache/types'
 import {type useLabelerSubscriptionMutation} from '#/state/queries/labeler'
 import {

@@ -54,7 +54,7 @@ jest.mock('#/env', () => ({
     return mockIos
   },
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/components/icons/SvgIconDotGrid', () => ({
   DotGrid2x3_Stroke2_Corner0_Rounded: () => null,
 }))

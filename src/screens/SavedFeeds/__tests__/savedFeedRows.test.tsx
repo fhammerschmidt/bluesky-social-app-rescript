@@ -43,7 +43,7 @@ jest.mock('#/env', () => ({
     return mockIos
   },
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('react-native', () => {
   const RN = jest.requireActual<typeof import('react-native')>('react-native')
   return Object.defineProperties(

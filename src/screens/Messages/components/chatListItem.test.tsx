@@ -170,7 +170,7 @@ jest.mock('#/lib/custom-animations/GestureActionView', () => ({
     return children
   },
 }))
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({longPress: () => mockEvents.push(['haptic'])}),
 }))
 jest.mock('#/lib/notifications/notifications', () => ({

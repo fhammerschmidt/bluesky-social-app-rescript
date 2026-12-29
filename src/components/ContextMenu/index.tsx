@@ -54,7 +54,7 @@ import {useIsFocused} from '@react-navigation/native'
 import flattenReactChildren from 'react-keyed-flatten-children'
 
 import {HITSLOP_10} from '#/lib/constants'
-import {useHaptics} from '#/lib/haptics'
+import {useHaptics} from '#/lib/haptics/Haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
 import {logger} from '#/logger'
 import {atoms as a, flatten, platform, tokens, useTheme} from '#/alf'

@@ -1,6 +1,6 @@
 import {type ReactElement} from 'react'
 
-import {type useHaptics} from '#/lib/haptics'
+import {type useHaptics} from '#/lib/haptics/Haptics'
 import {type useLabelerSubscriptionMutation} from '#/state/queries/labeler'
 import {type useDialogControl} from '#/components/Dialog'
 import {type useAnalytics} from '#/analytics'

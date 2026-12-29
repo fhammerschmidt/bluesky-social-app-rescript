@@ -98,7 +98,7 @@ jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockSelf ? mockSelfAccount : null}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/components/Dialog', () => ({useDialogControl: () => mockControl}))
 jest.mock('#/lib/routes/navigation', () => ({
   getHomeNavigationAction: (s: unknown, m: unknown) => mockHome(s, m),

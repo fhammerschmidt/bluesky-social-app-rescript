@@ -5,7 +5,7 @@ module View = NativeView
 type props = {onPress: option<unit => unit>}
 type haptics = {tap: unit => unit}
 type scaleTransform = {scale: float}
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 let animatedPressable = Animated.createAnimatedPressable(Animated.pressable)

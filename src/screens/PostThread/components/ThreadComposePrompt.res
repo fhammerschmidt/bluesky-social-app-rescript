@@ -39,7 +39,7 @@ let \"ThreadComposePrompt" = React.component((props: props) => {
     onIn: onPressIn,
     onOut: onPressOut,
   } = UseInteractionState.useInteractionState()
-  ThreadComposeUi.useHideBottomBarBorderForScreen()
+  UseHideBottomBarBorder.useHideBottomBarBorderForScreen()
   // Keep the gradient and avatar leaves stable during hover and press state updates.
   let gradient = React.useMemo3(
     () =>

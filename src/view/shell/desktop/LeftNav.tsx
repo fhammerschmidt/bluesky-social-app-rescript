@@ -30,7 +30,7 @@ import {
 import {sanitizeDisplayName} from '#/lib/strings/displayNames'
 import {isInvalidHandle, sanitizeHandle} from '#/lib/strings/handles'
 import {emitSoftReset} from '#/state/events'
-import {useHomeBadge} from '#/state/home-badge'
+import {useHomeBadge} from '#/state/homeBadge'
 import {useFetchHandle} from '#/state/queries/handleQueries'
 import {useUnreadMessageCount} from '#/state/queries/messages/listConversations'
 import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderationInboxQueries'

@@ -7,7 +7,7 @@ import {
   type IOSHaptic,
   resolveAndroidHaptic,
   useHaptics,
-} from '#/lib/haptics'
+} from '#/lib/haptics/Haptics'
 import {atoms as a, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {Text} from '#/components/Typography'

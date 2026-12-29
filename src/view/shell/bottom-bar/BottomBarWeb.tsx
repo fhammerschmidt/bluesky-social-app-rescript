@@ -11,7 +11,7 @@ import {useMinimalShellFooterTransform} from '#/lib/hooks/useMinimalShellTransfo
 import {makeProfileLink} from '#/lib/routes/links'
 import {getCurrentRoute, isTab} from '#/lib/routes/NavigationRoutes'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
-import {useHomeBadge} from '#/state/home-badge'
+import {useHomeBadge} from '#/state/homeBadge'
 import {useUnreadMessageCount} from '#/state/queries/messages/listConversations'
 import {useUnreadNotifications} from '#/state/queries/notifications/unread'
 import {useProfileQuery} from '#/state/queries/profile'

@@ -167,7 +167,7 @@ jest.mock('#/lib/hooks/useOpenComposer', () => ({
 jest.mock('#/components/hooks/useHeaderOffset', () => ({
   useHeaderOffset: () => mockHeaderOffset,
 }))
-jest.mock('#/state/home-badge', () => ({
+jest.mock('#/state/homeBadge', () => ({
   useSetHomeBadge: () => mockSetHomeBadge,
 }))
 jest.mock('#/state/events', () => ({

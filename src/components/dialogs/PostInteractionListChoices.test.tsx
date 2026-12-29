@@ -8,7 +8,7 @@ import {messages} from '#/locale/locales/en/messages'
 import {make as ListChoices} from './PostInteractionListChoices'
 
 jest.mock('#/alf', () => ({atoms: {}}))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => ({})}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => ({})}))
 jest.mock('#/components/forms/Toggle/Panel', () => ({
   make: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Text$make: ({children}: PropsWithChildren) => <MockText>{children}</MockText>,

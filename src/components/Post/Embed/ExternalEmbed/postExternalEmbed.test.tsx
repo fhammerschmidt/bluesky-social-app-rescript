@@ -41,7 +41,7 @@ jest.mock('#/state/preferences/PreferenceProviders', () => {
 const {PrefsProvider} = jest.requireMock<{
   PrefsProvider: ComponentType<{value: Prefs; children: ReactNode}>
 }>('#/state/preferences/PreferenceProviders')
-jest.mock('#/lib/haptics', () => ({
+jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({
     tap: () => mockOrder.push('tap'),
     longPress: () => mockOrder.push('longPress'),

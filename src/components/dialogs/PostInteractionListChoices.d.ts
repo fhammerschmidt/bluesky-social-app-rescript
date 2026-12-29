@@ -1,7 +1,7 @@
 import {type ReactElement} from 'react'
 import {type useLingui} from '@lingui/react'
 
-import {type useHaptics} from '#/lib/haptics'
+import {type useHaptics} from '#/lib/haptics/Haptics'
 import {type app} from '#/lexicons'
 
 export function make(props: {

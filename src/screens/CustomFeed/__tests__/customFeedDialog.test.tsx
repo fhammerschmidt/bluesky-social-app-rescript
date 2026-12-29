@@ -103,7 +103,7 @@ jest.mock('#/analytics', () => ({useAnalytics: () => mockAnalytics}))
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockHasSession}),
 }))
-jest.mock('#/lib/haptics', () => ({useHaptics: () => mockHaptics}))
+jest.mock('#/lib/haptics/Haptics', () => ({useHaptics: () => mockHaptics}))
 jest.mock('#/lib/constants', () => ({TRENDING_HANDLE: 'trending.example'}))
 jest.mock('#/components/Dialog', () => ({useDialogContext: () => mockControl}))
 jest.mock('#/state/queries/like', () => ({

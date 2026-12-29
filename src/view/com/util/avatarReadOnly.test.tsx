@@ -121,7 +121,7 @@ jest.mock('#/lib/media/mediaUtil', () => ({
   convertCdnPreset: (uri: string, preset: string) => mockConvert(uri, preset),
 }))
 jest.mock('#/lib/constants', () => ({}))
-jest.mock('#/lib/haptics', () => ({}))
+jest.mock('#/lib/haptics/Haptics', () => ({}))
 jest.mock('#/lib/hooks/usePermissions', () => ({}))
 jest.mock('#/lib/media/manip', () => ({}))
 jest.mock('#/lib/media/picker', () => ({}))

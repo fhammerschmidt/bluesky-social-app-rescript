@@ -33,7 +33,7 @@ external rawOnChangeSettings: props => array<ThreadgateTypes.setting> => unit =
 @get external rawPersist: props => option<bool> = "persist"
 @get external rawChangePersist: props => Nullable.t<bool => unknown> = "onChangePersist"
 
-@module("#/lib/haptics")
+@module("#/lib/haptics/Haptics")
 external useHaptics: unit => PostInteractionListChoices.haptics = "useHaptics"
 
 @get

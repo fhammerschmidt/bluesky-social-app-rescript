@@ -90,7 +90,7 @@ type longPressEvent = {currentTarget: unknown}
 external decrementBadgeCount: float => promise<unknown> = "decrementBadgeCount"
 
 type haptics
-@module("#/lib/haptics") external useHaptics: unit => haptics = "useHaptics"
+@module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external longPress: haptics => unit = "longPress"
 type breakpoints = {gtMobile: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
