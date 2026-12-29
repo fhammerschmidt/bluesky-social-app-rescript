@@ -72,7 +72,7 @@ module StringCircle = {
 }
 
 module StringRect = {
-  type props = {x?: string, y?: string, width: string, height: string, rx: string, fill: string}
+  type props = {x?: string, y?: string, width: string, height: string, rx?: string, fill: string}
   @module("react-native-svg") external make: React.component<props> = "Rect"
 }
 

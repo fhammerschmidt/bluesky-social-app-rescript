@@ -1,11 +1,5 @@
 module Style = NativeStyle
 
-@module("#/components/atmosphere/apps/AppFeaturedCard")
-external cardWidth: float = "APP_FEATURED_CARD_WIDTH"
-
-@module("#/components/atmosphere/apps/AppFeaturedCard")
-external cardMinHeight: float = "APP_FEATURED_CARD_MIN_HEIGHT"
-
 type featuredMetric = {
   ...AtmosphereAppMetric.metric,
   interstitial: option<AtmosphereMetricTypes.interstitial>,
@@ -40,17 +34,6 @@ let getFeaturedAppMetric = (
   addFeaturedFields(metric, {interstitial, hasSocialProof})
 }
 
-module AppFeaturedCard = {
-  type props = {
-    app: UseAtmosphereAppsQuery.app,
-    metric: featuredMetric,
-    focusProps: GenericGallery.itemFocusProps,
-  }
-
-  @module("#/components/atmosphere/apps/AppFeaturedCard")
-  external make: React.component<props> = "AppFeaturedCard"
-}
-
 let viewMoreCardWidth = 240.0
 let previewLogoSize = 48.0
 let previewLogoCount = 6
@@ -63,7 +46,10 @@ module AppCardSkeleton = {
         RescriptUi.flexShrink0,
         RescriptUi.roundedLg,
         Style.Object(
-          dict{"width": JsValue.toUnknown(cardWidth), "height": JsValue.toUnknown(cardMinHeight)},
+          dict{
+            "width": JsValue.toUnknown(AppFeaturedCard.width),
+            "height": JsValue.toUnknown(AppFeaturedCard.minHeight),
+          },
         ),
       ])}
     />
@@ -224,10 +210,10 @@ module Cards = {
                   <NativeView
                     style={Style.Array([
                       RescriptUi.flexGrow,
-                      Style.Object(dict{"width": JsValue.toUnknown(cardWidth)}),
+                      Style.Object(dict{"width": JsValue.toUnknown(AppFeaturedCard.width)}),
                     ])}
                   >
-                    <AppFeaturedCard app metric focusProps />
+                    <AppFeaturedCard app metric={metric :> AtmosphereAppMetric.metric} focusProps />
                   </NativeView>
                 </NativeView>
               )}

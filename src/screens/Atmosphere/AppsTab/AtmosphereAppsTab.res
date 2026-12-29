@@ -157,7 +157,7 @@ let make = (~ref=?) => {
             {if Array.length(apps) > 0 {
               React.array(
                 Array.mapWithIndex(SortApps.sortByKnownFollowers(apps), (app, position) =>
-                  <AtmosphereAppsUi.AppListCard
+                  <AppListCard
                     key=app.id
                     app
                     metric={AtmosphereAppMetric.getAppMetric({

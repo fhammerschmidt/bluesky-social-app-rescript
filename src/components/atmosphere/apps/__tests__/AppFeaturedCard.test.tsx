@@ -22,20 +22,29 @@ jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => ({open: mockOpenDialog}),
 }))
-jest.mock('../AppDialog', () => ({AppDialog: () => null}))
+jest.mock('../AppDialog', () => {
+  const AppDialog = () => null
+  return {AppDialog, make: AppDialog}
+})
 jest.mock('expo-linear-gradient', () => ({LinearGradient: () => null}))
 jest.mock('react-native-reanimated', () => ({useReducedMotion: () => true}))
-jest.mock('#/components/MediaInsetBorder', () => ({
-  MediaInsetBorder: () => null,
-}))
-jest.mock('#/components/atmosphere/AppThemeProvider', () => ({
-  AppThemeProvider: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/MediaInsetBorder', () => {
+  const MediaInsetBorder = () => null
+  return {MediaInsetBorder, make: MediaInsetBorder}
+})
+jest.mock('#/components/atmosphere/AppThemeProvider', () => {
+  const AppThemeProvider = ({children}: {children: React.ReactNode}) => children
+  return {AppThemeProvider, make: AppThemeProvider}
+})
 jest.mock('expo-image', () => ({Image: () => null}))
-jest.mock('../AppBanner', () => ({AppBanner: () => null}))
-jest.mock('#/components/AvatarStack', () => ({
-  AvatarStack: jest.fn(() => null),
-}))
+jest.mock('../AppBanner', () => {
+  const AppBanner = () => null
+  return {AppBanner, make: AppBanner}
+})
+jest.mock('#/components/AvatarStack', () => {
+  const AvatarStack = jest.fn(() => null)
+  return {AvatarStack, make: AvatarStack}
+})
 jest.mock('#/components/Typography', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')

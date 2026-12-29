@@ -70,7 +70,7 @@ module AppListSection = {
       <NativeView>
         {React.array(
           Array.mapWithIndex(apps, (app, position) =>
-            <AtmosphereAppsUi.AppListCard
+            <AppListCard
               key=app.id
               app
               rank=?{ranked ? Some(position + 1) : None}
