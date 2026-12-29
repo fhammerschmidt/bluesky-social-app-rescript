@@ -1,6 +1,6 @@
 import {View} from 'react-native'
 
-import {HEADER_AVATAR_SIZE} from '#/screens/Atmosphere/ActivityTab/const'
+import {HEADER_AVATAR_SIZE} from '#/screens/Atmosphere/ActivityTab/AtmosphereActivityConstants'
 import {atoms as a, useTheme} from '#/alf'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {Text} from '#/components/Typography'

@@ -1,7 +1,7 @@
 import {View} from 'react-native'
 
+import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/AtmosphereActivityConstants'
 import {Eyebrow} from '#/screens/Atmosphere/ActivityTab/components/Eyebrow'
-import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
 import * as Gallery from '#/components/Gallery/GenericGallery'

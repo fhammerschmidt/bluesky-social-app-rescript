@@ -11,9 +11,9 @@ import {
   getAssociatedProfile,
   getGalleryImages,
 } from '#/components/atmosphere/atmosphereContent'
+import {getAtmosphereProvider} from '#/components/atmosphere/AtmosphereProviders'
 import {BlogPostButton} from '#/components/atmosphere/dialogs/BlogPostButton'
 import {PhotoCard} from '#/components/atmosphere/PhotoCard'
-import {getAtmosphereProvider} from '#/components/atmosphere/providers'
 import {Document} from '#/components/atmosphere/standardSite/Document'
 import {PublicationCard} from '#/components/atmosphere/standardSite/PublicationCard'
 import {Button, ButtonText} from '#/components/Button'

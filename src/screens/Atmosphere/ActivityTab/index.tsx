@@ -9,6 +9,7 @@ import {truncateAndInvalidate} from '#/state/queries/util'
 import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import {List, type ListMethods} from '#/view/com/util/List'
 import {LoadLatestBtn} from '#/view/com/util/load-latest/LoadLatestBtn'
+import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/AtmosphereActivityConstants'
 import {ActivityContentCard} from '#/screens/Atmosphere/ActivityTab/components/ActivityContentCard'
 import {ActivityContentHider} from '#/screens/Atmosphere/ActivityTab/components/ActivityContentHider'
 import {ActivityRow} from '#/screens/Atmosphere/ActivityTab/components/ActivityRow'
@@ -18,7 +19,6 @@ import {LiveNowRow} from '#/screens/Atmosphere/ActivityTab/components/LiveNowRow
 import {RecommendedEyebrow} from '#/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow'
 import {RecommendedPublicationsInterstitial} from '#/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial'
 import {SectionHeader} from '#/screens/Atmosphere/ActivityTab/components/SectionHeader'
-import {HEADER_GAP} from '#/screens/Atmosphere/ActivityTab/const'
 import {getActivityImpressions} from '#/screens/Atmosphere/ActivityTab/data/AtmosphereActivityMetrics'
 import {
   type ActivityFeedRow,

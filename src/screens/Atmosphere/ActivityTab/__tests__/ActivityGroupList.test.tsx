@@ -34,9 +34,10 @@ jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
 // Masks blurred cards; the "more" row leaves them out instead.
 jest.mock(
   '#/screens/Atmosphere/ActivityTab/components/ActivityContentHider',
-  () => ({
-    ActivityContentHider: ({children}: {children: React.ReactNode}) => children,
-  }),
+  () => {
+    const Mock = ({children}: {children: React.ReactNode}) => children
+    return {ActivityContentHider: Mock, make: Mock}
+  },
 )
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
@@ -93,19 +94,25 @@ jest.mock('#/components/atmosphere/standardSite/PublicationCard', () => ({
   PublicationCard: jest.fn(() => null),
 }))
 jest.mock('expo-image', () => ({Image: jest.fn(() => null)}))
-jest.mock('#/components/MediaInsetBorder', () => ({
-  MediaInsetBorder: () => null,
-}))
+jest.mock('#/components/MediaInsetBorder', () => {
+  const Mock = () => null
+  return {MediaInsetBorder: Mock, make: Mock}
+})
 jest.mock('#/components/atmosphere/PhotoCard', () => ({
   PhotoCard: jest.fn(() => null),
 }))
-jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => ({
-  PublicationIcon: jest.fn(() => null),
-}))
-jest.mock('#/components/atmosphere/CardBackgroundTint', () => ({
-  CardBackgroundTint: () => null,
-  useCardBackgroundColor: () => undefined,
-}))
+jest.mock('#/components/atmosphere/standardSite/PublicationIcon', () => {
+  const Mock = jest.fn(() => null)
+  return {PublicationIcon: Mock, make: Mock}
+})
+jest.mock('#/components/atmosphere/CardBackgroundTint', () => {
+  const Mock = () => null
+  return {
+    CardBackgroundTint: Mock,
+    make: Mock,
+    useCardBackgroundColor: () => undefined,
+  }
+})
 jest.mock('#/components/icons/SvgIconChevron', () => ({
   ChevronRight_Stroke2_Corner0_Rounded: () => null,
 }))

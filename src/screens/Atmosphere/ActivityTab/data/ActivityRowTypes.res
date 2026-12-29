@@ -9,11 +9,8 @@ type collection = [
 type grouping = [#single | #actorGroup | #subjectGroup]
 type reason = [#"unsupported-entry" | #"unexpected-content" | #"missing-actor"]
 
-type related = {
-  collection: [#"site.standard.graph.recommend"],
-  actors: array<ProfileModeration.view>,
-  actorCount: int,
-}
+type recommenders = {actors: array<ProfileModeration.view>, actorCount: int}
+type related = {...recommenders, collection: [#"site.standard.graph.recommend"]}
 
 type groupItem = {uri: string, content: AtmosphereContent.content, moderation: ProfileModeration.ui}
 

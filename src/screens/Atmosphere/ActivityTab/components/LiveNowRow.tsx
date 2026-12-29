@@ -21,6 +21,7 @@ import {type Livestream} from '#/screens/Atmosphere/ActivityTab/data/useActivity
 import {atoms as a, useTheme} from '#/alf'
 import {AppName} from '#/components/atmosphere/AppName'
 import {getAssociatedProfile} from '#/components/atmosphere/atmosphereContent'
+import {getAtmosphereProvider} from '#/components/atmosphere/AtmosphereProviders'
 import {getContentMetricContextProps} from '#/components/atmosphere/metrics/AtmosphereContentMetric'
 import {
   AtmosphereContentItem,
@@ -29,7 +30,6 @@ import {
   useLogContentPress,
   useLogProfilePress,
 } from '#/components/atmosphere/metrics/AtmosphereMetricsContext'
-import {getAtmosphereProvider} from '#/components/atmosphere/providers'
 import * as Gallery from '#/components/Gallery/GenericGallery'
 import {InlineLinkText, Link} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'

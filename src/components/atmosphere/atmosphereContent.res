@@ -2,7 +2,7 @@ module Profile = ProfileModeration
 module Lex = LexiconBindings
 
 type articleView = PublicationUtils.articleView
-type publicationView
+type publicationView = PublicationUtils.publication
 type galleryView = {items: array<unknown>, associatedProfiles: Nullable.t<array<Profile.view>>}
 type galleryImage = Lex.externalGalleryImage
 type livestreamView

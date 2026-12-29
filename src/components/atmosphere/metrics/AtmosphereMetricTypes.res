@@ -105,3 +105,18 @@ external withContext: (@as(json`{}`) _, context, item) => contentContext = "assi
 
 @val @scope("Object")
 external withAction: (@as(json`{}`) _, contentContext, action) => contentAction = "assign"
+
+type groupViewAll = {
+  ...context,
+  subjectCount: int,
+  position: int,
+  activityCollection: string,
+  source: [#sentence | #moreRow],
+}
+
+@send
+external viewAllMetric: (
+  PostUi.analytics,
+  @as("atmosphere:activity:group:viewAll") _,
+  groupViewAll,
+) => unit = "metric"
