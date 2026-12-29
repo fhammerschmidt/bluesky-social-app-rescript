@@ -1,6 +1,6 @@
 {
   "name": "bsky.app",
-  "dependencies": ["rescript-atproto", "bindings", "@rescript/react", "widgets", "@bsky.app/react-native-scroll-forwarder"],
+  "dependencies": ["rescript-atproto", "bindings", "@rescript/react", "widgets", "@bsky.app/react-native-scroll-forwarder", "@bsky.app/expo-bluesky-image-compressor", "@bsky.app/expo-background-notification-handler"],
   "jsx": {"version": 4},
   "experimental-features": {"LetUnwrap": true},
   "compiler-flags": ["-open", "Bindings"],

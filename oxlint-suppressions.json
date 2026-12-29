@@ -20,16 +20,6 @@
       "count": 2
     }
   },
-  "modules/expo-background-notification-handler/src/BackgroundNotificationHandlerProvider.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
-  "modules/expo-background-notification-handler/src/ExpoBackgroundNotificationHandlerModule.web.ts": {
-    "typescript/require-await": {
-      "count": 4
-    }
-  },
   "modules/expo-bluesky-swiss-army/src/PlatformInfo/index.native.ts": {
     "typescript/no-unsafe-call": {
       "count": 3
