@@ -21,13 +21,6 @@ type features
 @send external enabled: (features, string) => bool = "enabled"
 @send external metric: (analytics, string, dict<unknown>) => unit = "metric"
 
-module ProfileHoverCard = {
-  type props = {did: string, inline?: bool, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module Link = {
   type props = {
     to: string,

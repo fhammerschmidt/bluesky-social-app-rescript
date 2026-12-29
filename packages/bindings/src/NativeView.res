@@ -791,3 +791,17 @@ module ModalFocus = {
   type props = {accessibilityViewIsModal: bool, children: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
+
+// On web, the View reference is the actual DOM element, not a native handle.
+module WebPointer = {
+  type props = {
+    ref?: ReactRef.callback<Dom.element>,
+    onPointerMove?: unit => unit,
+    onPointerLeave?: unit => unit,
+    onMouseUp?: unit => unit,
+    style?: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}

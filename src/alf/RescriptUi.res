@@ -19,6 +19,7 @@ type theme = AlfSdk.theme
 @module("#/alf") @scope("atoms") external pbXs: Style.t = "pb_xs"
 @module("#/alf") @scope("atoms") external fontSemiBold: Style.t = "font_semi_bold"
 @module("#/alf") @scope("atoms") external leadingTight: Style.t = "leading_tight"
+@module("#/alf") @scope("atoms") external inlineStyle: Style.t = "inline"
 @module("#/alf") @scope("atoms") external flexShrink: Style.t = "flex_shrink"
 @module("#/alf") @scope("atoms") external flexRow: Style.t = "flex_row"
 @module("#/alf") @scope("atoms") external alignCenter: Style.t = "align_center"

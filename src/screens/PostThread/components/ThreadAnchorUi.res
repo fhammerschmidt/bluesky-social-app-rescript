@@ -31,13 +31,6 @@ type metricData = {
 
 @send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
 
-module ProfileHoverCard = {
-  type props = {did: string, style: NativeStyle.t, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module StatLink = {
   type props = {to: string, label: string, children: React.element}
   @module("#/components/Link") external make: React.component<props> = "Link"

@@ -74,17 +74,6 @@
       "count": 1
     }
   },
-  "src/components/ProfileHoverCard/index.web.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-floating-promises": {
-      "count": 3
-    },
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/components/RichTextTag.tsx": {
     "typescript/no-floating-promises": {
       "count": 2
@@ -96,19 +85,6 @@
     }
   },
   "src/components/dialogs/SwitchAccount.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 1
-    }
-  },
-  "src/components/hooks/useFollowMethods.ts": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 2
-    }
-  },
-  "src/components/hooks/useRichText.ts": {
     "typescript/no-floating-promises": {
       "count": 1
     }

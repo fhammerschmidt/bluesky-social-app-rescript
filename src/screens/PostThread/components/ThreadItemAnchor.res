@@ -366,12 +366,10 @@ let \"ThreadItemAnchorInner" = React.component((
             </NativeView.Collapsable>
             <PostUi.Link to=authorHref label=authorName onPress=onOpenAuthor style=RescriptUi.flex1>
               <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.alignStart])}>
-                <ThreadAnchorUi.ProfileHoverCard
-                  did={ProfileModeration.did(author)} style=RescriptUi.wFull
-                >
+                <ProfileHoverCardUi did={ProfileModeration.did(author)} style=RescriptUi.wFull>
                   {authorNameRow}
                   {authorHandleText}
-                </ThreadAnchorUi.ProfileHoverCard>
+                </ProfileHoverCardUi>
               </NativeView>
             </PostUi.Link>
             <NativeView.Collapsable collapsable=false style={Style.Array([RescriptUi.selfCenter])}>

@@ -323,3 +323,6 @@ external removeActivityListener: (
   activityEvent => unit,
   bool,
 ) => unit = "removeEventListener"
+
+@val @scope("window")
+external addWindowScrollDefault: (@as("scroll") _, unit => unit) => unit = "addEventListener"
