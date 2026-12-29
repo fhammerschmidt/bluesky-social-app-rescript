@@ -75,6 +75,7 @@ jest.mock('#/alf', () => ({
 jest.mock('#/components/Button', () => {
   const {Pressable, Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const Icon = () => null
   return {
     Button: ({
       children,
@@ -102,35 +103,75 @@ jest.mock('#/components/Button', () => {
           : children}
       </Pressable>
     ),
-    ButtonIcon: () => null,
+    ButtonIcon: Icon,
     ButtonText: Text,
+    Icon$make: Icon,
+    Text$make: Text,
   }
 })
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
+  make: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/Link', () => ({
+  InlineText$make:
+    jest.requireActual<typeof import('react-native')>('react-native').Text,
   InlineLinkText:
     jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => ({open: jest.fn()}),
 }))
-jest.mock('#/components/Divider', () => ({Divider: () => null}))
+jest.mock('#/components/Divider', () => {
+  const Component = () => null
+  return {Divider: Component, make: Component}
+})
 jest.mock('#/components/OTAChannelNotice', () => ({
   OTAChannelNotice: () => null,
 }))
-jest.mock('#/components/ProfileBadges', () => ({ProfileBadges: () => null}))
-jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))
+jest.mock('#/components/ProfileBadges', () => {
+  const Component = () => null
+  return {ProfileBadges: Component, make: Component}
+})
+jest.mock('#/view/com/util/UserAvatar', () => {
+  const Component = () => null
+  return {UserAvatar: Component, make: Component}
+})
 jest.mock('#/view/icons/useLogoVariant', () => ({
   useLogoVariant: () => 'default',
 }))
-jest.mock('#/view/shell/NavSignupCard', () => ({NavSignupCard: () => null}))
+jest.mock('#/view/shell/NavSignupCard', () => {
+  const Component = () => null
+  return {NavSignupCard: Component, make: Component}
+})
 jest.mock('#/features/inviteFriends', () => ({
   InviteFriendsDialog: () => null,
 }))
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: false}),
+}))
+
+jest.mock('#/state/session/SessionContexts', () =>
+  jest.requireMock('#/state/session'),
+)
+
+jest.mock('#/state/shell/drawerOpen', () =>
+  jest.requireMock('#/state/ShellState'),
+)
+
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock('#/state/queries/profile'),
+)
+
+jest.mock('#/features/liveNow/liveNowState', () =>
+  jest.requireMock('#/features/liveNow'),
+)
+
+jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => ({
+  ...jest.requireMock('#/features/inviteFriends'),
+  make: jest.requireMock<typeof import('#/features/inviteFriends')>(
+    '#/features/inviteFriends',
+  ).InviteFriendsDialog,
 }))
 
 i18n.loadAndActivate({locale: 'en', messages: {}})
