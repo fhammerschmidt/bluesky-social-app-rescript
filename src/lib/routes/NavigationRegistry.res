@@ -39,7 +39,7 @@ external moderationMutedAccounts: Registry.screenComponent = "ModerationMutedAcc
 @module("#/view/screens/ModerationAccounts")
 external moderationBlockedAccounts: Registry.screenComponent = "ModerationBlockedAccounts"
 
-@module("#/screens/ModerationInteractionSettings")
+@module("#/screens/ModerationInteractionSettings/ModerationInteractionSettingsScreen")
 external moderationInteractionSettings: Registry.screenComponent = "Screen"
 
 @module("#/screens/Moderation/VerificationSettings")
@@ -95,13 +95,13 @@ external customFeedLikedByScreen: Registry.screenComponent = "CustomFeedLikedByS
 @module("#/screens/Profile/ProfileLabelerLikedBy")
 external profileLabelerLikedByScreen: Registry.screenComponent = "ProfileLabelerLikedByScreen"
 
-@module("#/view/screens/Storybook")
+@module("#/view/screens/Storybook/StorybookScreen")
 external storybookScreen: Registry.screenComponent = "StorybookScreen"
 
-@module("#/view/screens/DebugMod")
+@module("#/view/screens/DebugMod/DebugModScreen")
 external debugModScreen: Registry.screenComponent = "DebugModScreen"
 
-@module("#/features/inviteFriends")
+@module("#/features/inviteFriends/InviteScannerScreen")
 external inviteScannerScreen: Registry.screenComponent = "InviteScannerScreen"
 
 @module("#/screens/E2E/SharedPreferencesTesterScreen")

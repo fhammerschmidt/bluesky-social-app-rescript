@@ -47,8 +47,6 @@ external profileUnfollowMetric: (
   unfollowMetric,
 ) => unit = "metric"
 
-@module("#/analytics/metrics") external toClout: Nullable.t<float> => option<float> = "toClout"
-
 @module("#/state/userActionHistory") external recordFollow: array<string> => unit = "follow"
 @module("#/state/userActionHistory") external recordUnfollow: array<string> => unit = "unfollow"
 
@@ -87,10 +85,10 @@ let useProfileFollowMutation = (logContext, profile, position, contextProfileDid
           ->Nullable.toOption
           ->Option.map(viewer => JsValue.isTruthy(Profile.followedBy(viewer))),
           followeeClout: JsObject.hasProperty(profile, "followersCount")
-            ? toClout(Profile.followersCount(profile))
+            ? AnalyticsMetrics.toClout(Profile.followersCount(profile))
             : None,
           followeeDid: did,
-          followerClout: toClout(
+          followerClout: AnalyticsMetrics.toClout(
             ownProfile->Option.mapOr(Nullable.Undefined, Profile.followersCount),
           ),
           position,

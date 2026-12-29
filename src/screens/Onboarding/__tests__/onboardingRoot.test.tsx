@@ -69,9 +69,13 @@ jest.mock('#/components/contacts/countryAllowlist', () => ({
 jest.mock('#/components/contacts/contactsFlowState', () => ({
   useFindContactsFlowState: () => [mockFlowState, mockFlowDispatch],
 }))
-jest.mock('#/components/Portal', () => ({
-  Portal: ({children}: PropsWithChildren) => <>{children}</>,
-}))
+jest.mock('#/components/Portal', () => {
+  const Component = ({children}: PropsWithChildren) => {
+    'use no memo'
+    return <>{children}</>
+  }
+  return {Portal: Component, make: Component}
+})
 jest.mock('#/components/ScreenTransition', () => ({
   ScreenTransition: (props: PropsWithChildren<{direction: string}>) => {
     mockTransition(props)

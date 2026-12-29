@@ -40,7 +40,7 @@ let getAppTileIndex = (tile, platformIds) => {
     0
   } else {
     let order = id =>
-      ShareCatalogUi.platforms->Array.findIndex(platform => platform.ShareCatalogUi.id == id)
+      ShareCatalogUi.platforms->Array.findIndex(platform => platform.Catalog.id == id)
     let index = platformIds->Array.findIndex(id => order(id) >= order(Nullable.getUnsafe(before)))
     index == -1 ? platformIds->Array.length : index
   }

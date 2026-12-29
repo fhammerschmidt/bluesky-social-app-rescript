@@ -203,3 +203,48 @@ module Image = {
 
   @module("react-native-svg") external make: React.component<props> = "Image"
 }
+
+module StyledRoot = {
+  type props = {
+    fill: string,
+    viewBox: string,
+    style: NativeStyle.t,
+    ref?: ReactRef.t<instance>,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+// Outline icons share the SVG package's string-or-number geometry and
+// optional native styles without translating the original path data.
+module OutlineRoot = {
+  type props = {
+    viewBox: string,
+    fill: string,
+    stroke: string,
+    strokeWidth: float,
+    strokeLinecap?: string,
+    width: option<length>,
+    height: option<length>,
+    style: option<NativeStyle.t>,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "default"
+}
+
+module OutlineRect = {
+  type props = {x: string, y: string, width: string, height: string, strokeLinejoin: string}
+  @module("react-native-svg") external make: React.component<props> = "Rect"
+}
+
+module OutlineEllipse = {
+  type props = {cx: string, cy: string, rx: string, ry: string}
+  @module("react-native-svg") external make: React.component<props> = "Ellipse"
+}
+
+module OutlineLine = {
+  type props = {x1: string, y1: string, x2: string, y2: string, strokeLinecap: string}
+  @module("react-native-svg") external make: React.component<props> = "Line"
+}

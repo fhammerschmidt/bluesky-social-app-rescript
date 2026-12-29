@@ -10,6 +10,7 @@ type centeredProps = {
 
 @unboxed type desktopHeight = Fixed(bool) | Offset(float)
 type row
+type listMethods
 type offsetOptions = {animated?: Null.t<bool>, offset: float}
 type endOptions = {animated?: Null.t<bool>}
 type indexOptions = {animated?: Null.t<bool>, index: int, viewOffset?: float, viewPosition?: float}
@@ -33,6 +34,8 @@ type flatProps = {
 }
 
 type scrollProps = {
+  testID?: string,
+  keyboardShouldPersistTaps?: [#always | #handled | #never],
   contentContainerStyle?: Style.t,
   style?: Style.t,
   children?: React.element,

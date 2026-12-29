@@ -3,6 +3,7 @@ module Style = NativeStyle
 
 type iconProps = Svg.props
 type icon = React.component<iconProps>
+@get external glyph: icon => option<string> = "glyph"
 type commonProps = dict<unknown>
 type glyphOptions = {glyph: option<string>, layered: bool}
 
@@ -22,6 +23,16 @@ external withNanoGlyph: (icon, glyphOptions) => icon = "withNanoGlyph"
 @set external setSvgPaths: (icon, array<string>) => unit = "svgPaths"
 @set external setSvgViewBox: (icon, string) => unit = "svgViewBox"
 @set external setSvgStrokeWidth: (icon, float) => unit = "svgStrokeWidth"
+
+type dimensions = {width: float, height: float}
+
+let useIconDimensions = props => {
+  let common = useCommonSVGProps(props, None)
+  {width: width(common), height: height(common)}
+}
+
+@get external iconStyle: iconProps => Style.t = "style"
+let withIconStyle = (props, style) => ObjectSpread.copyUpdate(props, () => {"style": style})
 
 type singlePath = {
   path: string,

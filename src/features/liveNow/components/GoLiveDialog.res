@@ -189,3 +189,5 @@ let \"GoLiveDialog" = React.component(({control, profile}: props) =>
     <Inner profile />
   </BadgeUi.DialogOuter>
 )
+
+let make = \"GoLiveDialog"

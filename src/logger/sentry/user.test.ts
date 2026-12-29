@@ -1,7 +1,7 @@
-import {Sentry} from '#/logger/sentry/lib'
-import {identifyDevice} from '#/logger/sentry/user'
+import {Sentry} from '#/logger/sentry/SentryRuntime'
+import {identifyDevice} from '#/logger/sentry/SentryUser'
 
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     setUser: jest.fn(),
   },

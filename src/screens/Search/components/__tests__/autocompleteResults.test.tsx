@@ -92,24 +92,26 @@ jest.mock('#/lib/routes/links', () => ({
   makeProfileLink: (p: {did: string}) => '/profile/' + p.did,
   makeTopicLink: (value: string) => '/topic/' + value,
 }))
-jest.mock('#/components/Autocomplete/useTopicAutocomplete', () => ({
+jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
   useTopicAutocomplete: (query: string) => {
     mockTopicsHook(query)
     return mockTopics
   },
 }))
-jest.mock('#/components/Autocomplete/AutocompleteItemTopic', () => ({
-  TopicSuggestion: ({
+jest.mock('#/components/Autocomplete/AutocompleteItemTopic', () => {
+  const TopicSuggestion = ({
     topic,
     children,
   }: {
     topic: typeof mockTopic
     children: (label: string, content: React.ReactNode) => React.ReactNode
   }) => {
+    'use no memo'
     mockTopicSuggestion(topic)
     return children('Topic: ' + topic.value, <MockText>{topic.value}</MockText>)
-  },
-}))
+  }
+  return {TopicSuggestion, Suggestion$make: TopicSuggestion}
+})
 jest.mock('#/components/Layout', () => ({
   Content: ({children}: PropsWithChildren) => children,
 }))

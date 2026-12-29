@@ -72,11 +72,9 @@ let \"InitiateChatFlow" = (
     },
   )
   let {chatState, screenTitle, groupChatDids, groupChatProfiles, groupName, searchText} = state
-  let {data: results, isError, isFetching, isPlaceholderData} = U.useAutocomplete(
-    searchText,
-    true,
-    12.,
-  )
+  let autocomplete = ActorAutocomplete.useActorAutocompleteQuery(searchText, Some(true), Some(12.))
+  let {data: results, isError, isFetching} = autocomplete
+  let isPlaceholderData = ReactQuery.observedPlaceholder(autocomplete)
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data: follows} = U.useFollows(currentDid)
   let {groups: matchingGroups, isLoading: isLoadingGroups} = UseGroupChatSearch.useGroupChatSearch({

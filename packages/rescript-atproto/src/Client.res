@@ -19,6 +19,10 @@ external callWithService: (
 type recordSchema<'record>
 type deleteRecordParams = {repo: string, rkey: string}
 @send external delete: (t, recordSchema<'a>, deleteRecordParams) => promise<unknown> = "delete"
+type defaultDeleteParams = {rkey: string}
+
+@send
+external deleteDefault: (t, recordSchema<'a>, defaultDeleteParams) => promise<unknown> = "delete"
 
 type createRecordParams = {repo: string}
 type writeRef = {uri: AtUri.uriString, cid: Identifiers.cidString}
@@ -29,6 +33,15 @@ type writeRef = {uri: AtUri.uriString, cid: Identifiers.cidString}
 @send external createDefault: (t, recordSchema<'a>, 'a) => promise<writeRef> = "create"
 type readResult<'a> = {value: 'a}
 @send external get: (t, recordSchema<'a>, deleteRecordParams) => promise<readResult<'a>> = "get"
+
+@send
+external getByRepo: (t, recordSchema<'a>, createRecordParams) => promise<readResult<'a>> = "get"
+
+type fullReadResult<'a> = {value: 'a, uri: AtUri.uriString, cid: Identifiers.cidString}
+
+@send
+external getRecord: (t, recordSchema<'a>, deleteRecordParams) => promise<fullReadResult<'a>> = "get"
+
 type listParams = {repo: string, cursor: option<string>, limit: int}
 type listedRecord<'a> = {uri: AtUri.uriString, value: 'a}
 type listResult<'a> = {cursor: option<string>, records: array<listedRecord<'a>>}
@@ -128,3 +141,18 @@ external callWithSignalAndHeaders: (
   'params,
   signalHeadersOptions<'signal>,
 ) => promise<'response> = "call"
+
+type responseOptions = {service: string, validateResponse: bool, strictResponseProcessing: bool}
+
+@send
+external callWithResponseOptions: (
+  t,
+  method<'params, 'response>,
+  'params,
+  responseOptions,
+) => promise<'response> = "call"
+
+type uploadEncoding = {encoding: option<string>}
+type uploadBody = {blob: BlobRef.t}
+type uploadResponse = {body: uploadBody}
+@send external uploadBlob: (t, 'input, uploadEncoding) => promise<uploadResponse> = "uploadBlob"

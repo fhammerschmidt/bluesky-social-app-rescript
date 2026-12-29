@@ -132,10 +132,3 @@ external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMet
 
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"
-
-module ReportDialog = {
-  type props = {control: BadgeUi.dialogControl, showSuccessToast: bool, subject: dict<unknown>}
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}

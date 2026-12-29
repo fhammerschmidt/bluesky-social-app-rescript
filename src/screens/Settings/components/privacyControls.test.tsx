@@ -98,6 +98,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   useEmailDialogControl: () => mockEmail,
   EmailDialogScreenID: {Manage2FA: 'Manage2FA'},
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => mockEmail,
+}))
 jest.mock('#/screens/Settings/components/DisableEmail2FADialog', () => ({
   DisableEmail2FADialog: ({control}: {control: unknown}) => {
     mockDialogMounted(control)

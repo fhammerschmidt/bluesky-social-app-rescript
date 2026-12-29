@@ -50,7 +50,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   let selectedIndex = foundIndex < 0 ? 0 : foundIndex
   let maybeSelectedFeed = homeFeed(allFeeds, selectedIndex)
   let selectedFeedInfo = pinnedFeedInfos->JsArray.getNullable(selectedIndex)
-  let requestNotificationsPermission = HomePagerUi.useRequestNotificationsPermission()
+  let requestNotificationsPermission = Notifications.useRequestNotificationsPermission()
   let title = switch selectedFeedInfo {
   | Nullable.Value(info) =>
     Nullable.make(FeedNames.getLocalizedFeedName(info :> FeedNames.feedNameSource, i18n))
@@ -80,7 +80,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   }, [selectedIndex])
 
   let {hasSession} = BadgeUi.useSession()
-  let headerMode = HomePagerUi.useHomeHeaderMode()
+  let headerMode = MainScrollProvider.useHomeHeaderMode()
   let withSpring = Animated.withSpringAnimatableValue
   let springDefaults = Animated.springDefaults
   let showHeader = React.useMemo1(() =>
@@ -160,8 +160,8 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     )
   }, (onPressSelected, pinnedFeedInfos, demoMode))
 
-  let renderFollowingEmptyState = React.useCallback0(() => <HomePagerUi.FollowingEmpty />)
-  let renderCustomFeedEmptyState = React.useCallback0(() => <HomePagerUi.CustomEmpty />)
+  let renderFollowingEmptyState = React.useCallback0(() => <FollowingEmptyState />)
+  let renderCustomFeedEmptyState = React.useCallback0(() => <CustomFeedEmptyState />)
   let feedParams = useHomeFeedParams(preferences)
   let mode = demoMode ? Demo : hasSession ? SignedIn : SignedOut
   switch mode {
@@ -214,7 +214,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
               feed
               feedParams
               renderEmptyState={renderFollowingEmptyState}
-              renderEndOfFeed={HomePagerUi.followingEnd}
+              renderEndOfFeed={FollowingEndOfFeed.render}
               feedInfo={Nullable.make(feedInfo)}
             />
           } else {

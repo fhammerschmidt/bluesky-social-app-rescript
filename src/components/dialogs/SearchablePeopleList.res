@@ -31,11 +31,9 @@ let \"SearchablePeopleList" = (
   let {currentAccount} = DmInfoPanelUi.useSession()
   let inputRef = React.useRef(Nullable.null)
   let (searchText, setSearchText) = U.useStringState("")
-  let {data: results, isError, isFetching, isPlaceholderData} = B.useAutocomplete(
-    searchText,
-    true,
-    12.,
-  )
+  let autocomplete = ActorAutocomplete.useActorAutocompleteQuery(searchText, Some(true), Some(12.))
+  let {data: results, isError, isFetching} = autocomplete
+  let isPlaceholderData = ReactQuery.observedPlaceholder(autocomplete)
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data: follows} = B.useFollows(currentDid)
   let {data: convos} = U.useConvos({
@@ -115,8 +113,7 @@ let \"SearchablePeopleList" = (
     | S.Placeholder({key}) => <C.Skeleton key />
     | S.Empty({key, message}) =>
       React.jsxKeyed(EmptyMemberList.\"EmptyMemberList", {message: message}, ~key, ())
-    | S.Error({key}) =>
-      <U.Error key message={l(Lingui.msg({message: "Failed to load profiles"}))} />
+    | S.Error({key}) => <Error key message={l(Lingui.msg({message: "Failed to load profiles"}))} />
     }
   , (moderationOpts, onSelectChat, renderProfileCard, l))
   React.useLayoutEffect0(() => {
