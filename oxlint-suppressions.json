@@ -157,11 +157,6 @@
       "count": 1
     }
   },
-  "src/view/com/composer/photos/OpenCameraBtn.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/view/com/util/ErrorBoundary.tsx": {
     "typescript/no-explicit-any": {
       "count": 2
