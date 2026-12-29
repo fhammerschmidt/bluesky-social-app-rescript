@@ -1,9 +1,6 @@
 type icon = React.component<NativeSvg.props>
 type glyphOptions = {glyph: option<string>, layered: bool}
 
-@module("#/components/icons/common")
-external sizes: dict<float> = "sizes"
-
 let iconSets = dict{
   "ui": NativeNanoIcons.createIconSet(GlyphMaps.glyphMaps->Dict.getUnsafe("ui")),
   "brands": NativeNanoIcons.createIconSet(GlyphMaps.glyphMaps->Dict.getUnsafe("brands")),
@@ -94,7 +91,7 @@ let withNanoGlyph = (svgIcon, {glyph, layered}) => {
     // The SVG contract is deliberately open: props a glyph can't represent
     // are forwarded unchanged to the original SVG, along with its native ref.
     let \"NanoIcon" = (props, ref) => {
-      let theme = RescriptUi.useTheme()
+      let theme = Common.useTheme()
       let fontMissing = useIsFontMissing(fontFamily)
       let fill = fill(props)
       let size = size(props)
@@ -109,11 +106,11 @@ let withNanoGlyph = (svgIcon, {glyph, layered}) => {
       )
       let resolvedSize = JsValue.toNumberValue(
         if JsValue.isTruthy(size) {
-          sizes->Dict.getUnsafe(Option.getUnsafe(size))->JsValue.toUnknown
+          Common.sizes->Dict.getUnsafe(Option.getUnsafe(size))->JsValue.toUnknown
         } else if JsValue.isTruthy(width) {
           width
         } else {
-          sizes->Dict.getUnsafe("md")->JsValue.toUnknown
+          Common.sizes->Dict.getUnsafe("md")->JsValue.toUnknown
         },
       )
       if JsValue.isTruthy(gradient) || fontMissing {

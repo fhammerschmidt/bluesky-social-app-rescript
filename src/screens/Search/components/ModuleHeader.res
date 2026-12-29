@@ -73,7 +73,7 @@ type iconProps = {icon: TEMPLATE.icon, size?: U.size}
 let \"Icon" = React.component((props: iconProps) => {
   let {icon, ?size} = props
   let t = Ui.useTheme()
-  let iconSize = U.iconSize(U.sizes, size->Option.getOr(#lg))
+  let iconSize = Common.sizes->Dict.getUnsafe(size->Option.getOr(#lg) :> string)
   <View
     style={Style.Array([
       Ui.z20,

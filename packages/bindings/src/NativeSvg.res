@@ -131,6 +131,7 @@ module LinearGradient = {
     x2: string,
     y2: string,
     gradientUnits?: [#userSpaceOnUse | #objectBoundingBox],
+    gradientTransform?: string,
     children: React.element,
   }
 
@@ -247,4 +248,34 @@ module OutlineEllipse = {
 module OutlineLine = {
   type props = {x1: string, y1: string, x2: string, y2: string, strokeLinecap: string}
   @module("react-native-svg") external make: React.component<props> = "Line"
+}
+
+// Animated stroke props accepted by the native SVG component factories.
+type dashOffset = {strokeDashoffset: float}
+
+module AnimatedStrokeCircle = {
+  type props = {
+    animatedProps: dashOffset,
+    cx: string,
+    cy: string,
+    r: string,
+    fill: string,
+    stroke: unknown,
+    strokeWidth: float,
+    strokeDasharray: float,
+  }
+
+  @module("react-native-svg") external source: React.component<props> = "Circle"
+}
+
+module AnimatedStrokePath = {
+  type props = {
+    animatedProps: dashOffset,
+    stroke: unknown,
+    d: string,
+    strokeWidth: float,
+    strokeDasharray: float,
+  }
+
+  @module("react-native-svg") external source: React.component<props> = "Path"
 }
