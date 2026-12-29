@@ -3,9 +3,7 @@ import {useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
-import * as apilib from '#/lib/api/index'
 import {type NavigationProp} from '#/lib/routes/types'
-import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
 import {
   useLanguagePrefs,
@@ -21,20 +19,16 @@ import {
   useSession,
 } from '#/state/session'
 import {useComposerControls} from '#/state/shell/ShellComposerState'
-import {
-  type ComposerOpts,
-  type OnPostSuccessData,
-} from '#/state/shell/ShellComposerState'
+import {type ComposerOpts} from '#/state/shell/ShellComposerState'
 import * as Prompt from '#/components/Prompt'
 import {useAnalytics} from '#/analytics'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import * as Close from './ComposerClose'
-import * as Completion from './ComposerCompletion'
 import {ComposerFrame} from './ComposerFrame'
 import {useComposerLanguage} from './ComposerLanguage'
 import {type CancelRef, useComposerScrollNavigation} from './ComposerLifecycle'
 import * as LinkValidation from './ComposerLinkValidation'
-import * as Publication from './ComposerPublication'
+import * as PublishActions from './ComposerPublishActions'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
 import {useRestoreVideo, useSelectVideo} from './ComposerVideoActions'
@@ -49,7 +43,6 @@ import {
 } from './state/composer'
 import {NO_VIDEO, type NoVideoState, type VideoState} from './state/video'
 import {type TextInputRef} from './text-input/TextInput.types'
-import {rememberPublishedTopics} from './topics/recentTopics'
 
 export {type CancelRef, useComposerCancelRef} from './ComposerLifecycle'
 
@@ -216,66 +209,48 @@ export const ComposePost = ({
     setError,
   )
 
-  const handleSaveDraft = useCallback(async () => {
-    setError('')
-    if (!validateDraftTextOrError()) {
-      return
-    }
-    const isNewDraft = !composerState.draftId
-    try {
-      const result = await saveDraft({
+  const handleSaveDraft = useCallback(
+    () =>
+      PublishActions.saveAndClose({
         composerState,
-        existingDraftId: composerState.draftId,
-      })
-      composerDispatch({type: 'mark_saved', draftId: result.draftId})
-
-      LinkValidation.reportDraftSaved(
-        ax,
-        composerState.thread.posts,
-        isNewDraft,
-      )
-
-      onClose()
-    } catch (e) {
-      logger.error('Failed to save draft', {error: e})
-      setError(getDraftSaveError(e))
-    }
-  }, [
-    saveDraft,
-    composerState,
-    composerDispatch,
-    onClose,
-    ax,
-    validateDraftTextOrError,
-    getDraftSaveError,
-  ])
+        saveDraft,
+        dispatch: composerDispatch,
+        setError,
+        validateDraftTextOrError,
+        getDraftSaveError,
+        analytics: ax,
+        onClose,
+      }),
+    [
+      saveDraft,
+      composerState,
+      composerDispatch,
+      onClose,
+      ax,
+      validateDraftTextOrError,
+      getDraftSaveError,
+    ],
+  )
 
   // Save without closing - for use by DraftsButton
-  const saveCurrentDraft = useCallback(async (): Promise<{
-    success: boolean
-  }> => {
-    setError('')
-    if (!validateDraftTextOrError()) {
-      return {success: false}
-    }
-    try {
-      const result = await saveDraft({
+  const saveCurrentDraft = useCallback(
+    () =>
+      PublishActions.saveCurrentDraft({
         composerState,
-        existingDraftId: composerState.draftId,
-      })
-      composerDispatch({type: 'mark_saved', draftId: result.draftId})
-      return {success: true}
-    } catch (e) {
-      setError(getDraftSaveError(e))
-      return {success: false}
-    }
-  }, [
-    saveDraft,
-    composerState,
-    composerDispatch,
-    validateDraftTextOrError,
-    getDraftSaveError,
-  ])
+        saveDraft,
+        dispatch: composerDispatch,
+        setError,
+        validateDraftTextOrError,
+        getDraftSaveError,
+      }),
+    [
+      saveDraft,
+      composerState,
+      composerDispatch,
+      validateDraftTextOrError,
+      getDraftSaveError,
+    ],
+  )
 
   const handleDiscard = Close.useDiscard(thread.posts, ax, onClose)
   const isComposerEmpty = Close.useIsComposerEmpty(thread.posts)
@@ -326,157 +301,72 @@ export const ComposePost = ({
     [thread],
   )
 
-  const onPressPublish = useCallback(async () => {
-    if (isPublishing || isSavingDraft) {
-      return
-    }
-
-    if (!canPost) {
-      return
-    }
-    const {type: emptyType, filteredThread} = getFilteredThread()
-
-    if (
-      !LinkValidation.validatePublishPolls(
-        filteredThread.posts,
-        composerDispatch,
-        setPollQuestionErrorKey,
-      )
-    )
-      return
-
-    if (emptyType === 'non-trailing' && !skipEmptyConfirmedRef.current) {
-      emptyPostsPromptControl.open()
-      return
-    }
-
-    if (Publication.hasPendingVideo(filteredThread.posts)) {
-      setPublishOnUpload(true)
-      return
-    }
-
-    skipEmptyConfirmedRef.current = false
-    setError('')
-    setIsPublishing(true)
-
-    let postUri: string | undefined
-    let postSuccessData: OnPostSuccessData
-    try {
-      logger.info(`composer: posting...`)
-      postUri = (
-        await apilib.post(queryClient, {
-          thread: filteredThread,
-          includeTopics: topicsEnabled,
-          replyTo: replyTo?.uri,
-          onStateChange: setPublishingStage,
-          langs: currentLanguages,
-          appviewClient: client,
-          chatClient,
-          pdsClient,
-        })
-      ).uris[0]
-
-      if (topicsEnabled) {
-        const values = Publication.publishedTopicValues(filteredThread.posts)
-        try {
-          rememberPublishedTopics(pdsClient.assertDid, values.reverse())
-        } catch (e) {
-          logger.error('Failed to save recent post topics', {safeMessage: e})
-        }
-      }
-
-      Publication.reportPublishedVideos(filteredThread.posts)
-
-      /*
-       * Wait for app view to have received the post(s). If this fails, it's
-       * ok, because the post _was_ actually published above.
-       */
-      try {
-        if (postUri) {
-          logger.info(`composer: waiting for app view`)
-
-          const posts = await Completion.waitForPublishedThread(
-            client,
-            postUri,
-            filteredThread.posts.length,
-          )
-          postSuccessData = {
-            replyToUri: replyTo?.uri,
-            posts,
-          }
-        }
-      } catch (waitErr) {
-        logger.info(`composer: waiting for app view failed`, {
-          safeMessage: waitErr,
-        })
-      }
-    } catch (e) {
-      setError(Publication.publishErrorMessage(e, filteredThread.posts, i18n))
-      setIsPublishing(false)
-      return
-    } finally {
-      Publication.reportPublishMetrics(
-        ax,
-        postUri,
-        filteredThread.posts,
-        replyTo,
+  const onPressPublish = useCallback(
+    () =>
+      PublishActions.publish({
+        analytics: ax,
+        client,
+        chatClient,
+        pdsClient,
+        queryClient,
+        topicsEnabled,
+        canPost,
+        isPublishing,
+        isSavingDraft,
         currentLanguages,
+        onClose,
+        onPost,
+        onPostSuccess,
+        initQuote,
+        replyTo,
+        languagePrefs: setLangPrefs,
+        navigation,
+        currentAccount,
+        composerState,
+        cleanupPublishedDraft,
+        loadedDraftCreatedAt,
+        emptyPostsPromptControl,
+        getFilteredThread,
         linkQueries,
-      )
-    }
-    Publication.finishPublishing(
+        dispatch: composerDispatch,
+        setPollQuestionErrorKey,
+        skipEmptyConfirmedRef,
+        setPublishOnUpload,
+        setError,
+        setIsPublishing,
+        setPublishingStage,
+        i18n,
+      }),
+    [
+      l,
       ax,
-      postUri,
-      replyTo,
-      composerState,
-      loadedDraftCreatedAt,
-      cleanupPublishedDraft,
-      setLangPrefs,
-      currentLanguages,
-    )
-    Completion.complete(
       client,
-      initQuote,
-      replyTo,
-      postUri,
-      postSuccessData,
+      chatClient,
+      pdsClient,
+      topicsEnabled,
+      canPost,
+      isPublishing,
+      isSavingDraft,
+      currentLanguages,
+      onClose,
       onPost,
       onPostSuccess,
-      onClose,
-      filteredThread.posts,
-      currentAccount,
+      initQuote,
+      replyTo,
+      setLangPrefs,
+      queryClient,
       navigation,
-      i18n,
-    )
-  }, [
-    l,
-    ax,
-    client,
-    chatClient,
-    pdsClient,
-    topicsEnabled,
-    canPost,
-    isPublishing,
-    isSavingDraft,
-    currentLanguages,
-    onClose,
-    onPost,
-    onPostSuccess,
-    initQuote,
-    replyTo,
-    setLangPrefs,
-    queryClient,
-    navigation,
-    currentAccount?.handle,
-    composerState.draftId,
-    composerState.originalLocalRefs,
-    composerState.isDirty,
-    cleanupPublishedDraft,
-    loadedDraftCreatedAt,
-    emptyPostsPromptControl,
-    getFilteredThread,
-    linkQueries,
-  ])
+      currentAccount?.handle,
+      composerState.draftId,
+      composerState.originalLocalRefs,
+      composerState.isDirty,
+      cleanupPublishedDraft,
+      loadedDraftCreatedAt,
+      emptyPostsPromptControl,
+      getFilteredThread,
+      linkQueries,
+    ],
+  )
 
   const handleConfirmSkipEmpty = Session.confirmSkipEmpty(
     skipEmptyConfirmedRef,

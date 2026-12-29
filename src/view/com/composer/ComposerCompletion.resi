@@ -14,7 +14,7 @@ let complete: (
   option<successData>,
   Nullable.t<option<string> => unknown>,
   Nullable.t<option<successData> => unknown>,
-  unit => unknown,
+  unit => unit,
   array<ComposerDraftTypes.post>,
   Nullable.t<account>,
   navigation,
