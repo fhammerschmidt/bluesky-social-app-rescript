@@ -165,7 +165,7 @@ jest.mock('#/components/ContextMenu', () => {
   }
   return {...components, ItemView$make: components.Item}
 })
-jest.mock('#/components/EmojiPicker', () => ({
+jest.mock('#/components/EmojiPicker/EmojiPicker', () => ({
   Root: (
     props: PropsWithChildren<{
       onEmojiSelect: (emoji: {native: string}) => void
