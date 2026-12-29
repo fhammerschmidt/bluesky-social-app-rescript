@@ -5,10 +5,6 @@ module Query = ReactQuery
 module Select = GroupedNotificationSelect
 module Policy = NotificationUnreadPolicy
 
-@module("#/lib/hooks/usePostViewTracking")
-external usePostViewTracking: [#Notifications] => RescriptAtproto.PostView.t => unknown =
-  "usePostViewTracking"
-
 @get external metricCallback: PostUi.analytics => RefreshPillMetrics.metric = "metric"
 type logDetails = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
@@ -265,7 +261,7 @@ let make = (
   let {translate} = Lingui.useLingui()
   let analytics = PostUi.useAnalytics()
   let initialNumToRender = FeedRootUi.useInitialNumToRender()
-  let trackPostView = usePostViewTracking(#Notifications)
+  let trackPostView = UsePostViewTracking.usePostViewTracking(#Notifications, None)
   let isScreenFocused = ReactNavigation.useIsFocused()
   let isActive = Int.toFloat(NotificationPagerContext.usePager().selectedPage) === pageIndex
   let bottomBarOffset = FeedRootUi.useBottomBarOffset()
@@ -388,12 +384,12 @@ let make = (
   let onItemSeen = React.useCallback1(row =>
     switch row {
     | Rows.Notification({notification: Reply({post}) | Mention({post}) | Quote({post})}) =>
-      trackPostView(post)->ignore
+      trackPostView(post, None)->ignore
     | _ => ()
     }
   , [trackPostView])
   <>
-    <FeedPageUi.MainScrollProvider>
+    <MainScrollProvider>
       <List
         ref=listRef
         testID={"notificationsList-" ++ (feed :> string)}
@@ -459,7 +455,7 @@ let make = (
         sideBorders=false
         removeClippedSubviews=true
       />
-    </FeedPageUi.MainScrollProvider>
+    </MainScrollProvider>
     <RefreshPill
       visible=showRefreshPill
       isScrolledDown

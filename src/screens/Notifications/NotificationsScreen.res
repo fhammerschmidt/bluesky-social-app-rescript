@@ -70,7 +70,7 @@ module NotificationsScreenInner = {
     let {translate} = Lingui.useLingui()
     let analytics = PostUi.useAnalytics()
     let navigation = ReactNavigation.useNavigation()
-    let headerMode = HomePagerUi.useHomeHeaderMode()
+    let headerMode = MainScrollProvider.useHomeHeaderMode()
     let initialHeaderOffset = FeedDefaultsUi.useHeaderOffset()
     let (headerOffset, setHeaderOffset) = ReactState.useFloatState(initialHeaderOffset)
     // Only the title height hides on scroll, not the shell’s shared full height.
@@ -306,19 +306,19 @@ module NotificationsScreenInner = {
 let make = () => {
   let {translate} = Lingui.useLingui()
   let theme = Ui.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   <LayoutHeaderUi.Screen testID="notificationsScreen" noInsetTop=AppEnv.isNative>
-    <HomeScreenUi.HeaderModeProvider>
+    <MainScrollProvider.HeaderModeProvider>
       <NotificationsScreenInner />
-    </HomeScreenUi.HeaderModeProvider>
-    <ProfileListScreenUi.Fab
+    </MainScrollProvider.HeaderModeProvider>
+    <FAB
       testID="composeFAB"
-      onPress={() => openComposer({logContext: #Fab})}
+      onPress={_ => openComposer({logContext: #Fab})}
       icon={React.jsx(
         SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
         dict{"size": JsValue.toUnknown("lg"), "fill": JsValue.toUnknown(Ui.white(theme.palette))},
       )}
-      accessibilityRole=#button
+      accessibilityRole="button"
       accessibilityLabel={translate(Lingui.msg({message: "New post", context: "action"}))}
       accessibilityHint=""
     />

@@ -3,8 +3,6 @@ module Feed = RescriptAtproto.FeedView
 module Ui = RescriptUi
 
 type size = [#"2xs" | #xs | #sm | #md | #lg | #xl | #"2xl" | #"3xl" | #"4xl"]
-@module("#/components/icons/common") external sizes: dict<float> = "sizes"
-@get_index external iconSize: (dict<float>, size) => float = ""
 
 @module("#/lib/routes/links")
 external makeCustomFeedLink: (string, string) => string = "makeCustomFeedLink"
@@ -30,7 +28,6 @@ module Avatar = {
 }
 
 type textProps = dict<unknown>
-@get external textStyle: textProps => Style.t = "style"
 @module("#/components/Typography") external rawText: React.component<textProps> = "Text"
 
 type pressable = NativeControls.pressableComponent

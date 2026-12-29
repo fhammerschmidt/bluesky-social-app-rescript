@@ -16,7 +16,7 @@ external requestEmailUpdate: Client.method<unit, unknown> = "requestEmailUpdate"
 @module("#/lexicons") @scope(("com", "atproto", "server"))
 external updateEmail: Client.method<updateInput, unit> = "updateEmail"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (JsPromise.reason, Client.method<'params, 'result>) => option<string> =
   "matchXrpcError"
 

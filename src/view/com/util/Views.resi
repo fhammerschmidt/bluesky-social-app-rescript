@@ -5,3 +5,7 @@ let \"CenteredView": React.component<ViewsTypes.centeredProps>
 module Centered: {
   let make: React.component<ViewsTypes.centeredProps>
 }
+
+module ScrollViewComponent: {
+  let make: React.component<ViewsTypes.scrollProps>
+}

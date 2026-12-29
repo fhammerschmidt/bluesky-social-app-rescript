@@ -6,13 +6,13 @@ import {
 jest.mock('#/Navigation', () => ({}))
 jest.mock('#/analytics', () => ({}))
 jest.mock('#/lib/hooks/useAccountSwitcher', () => ({}))
-jest.mock('#/lib/notifications/util', () => ({logger: {}}))
+jest.mock('#/lib/notifications/NotificationLogger', () => ({logger: {}}))
 jest.mock('#/lib/routes/NavigationActions', () => ({}))
 jest.mock('#/state/events', () => ({}))
 jest.mock('#/state/messages/currentConvoId', () => ({}))
 jest.mock('#/state/session', () => ({}))
 jest.mock('#/state/shell/loggedOutState', () => ({}))
-jest.mock('#/state/util', () => ({}))
+jest.mock('#/state/ActiveElements', () => ({}))
 jest.mock('#/routes', () => ({}))
 
 it('keeps a push until its recipient account is ready, then consumes it once', () => {

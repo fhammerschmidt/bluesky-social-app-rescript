@@ -34,7 +34,7 @@ jest.mock('#/lib/link-meta/linkMeta', () => ({
 }))
 jest.mock('#/components/Dialog', () => ({useDialogContext: () => undefined}))
 jest.mock('#/components/Toast', () => ({show: jest.fn()}))
-jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
+jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('#/lib/api/resolve', () => ({imageToThumb: jest.fn()}))
 
 const now = new Date('2026-03-08T06:30:00Z').getTime()
