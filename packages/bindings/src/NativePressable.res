@@ -610,3 +610,14 @@ type optionalPress = option<E.gestureResponderEvent> => unit
 @val @scope("Reflect")
 external invokeWithoutEvent: (optionalPress, @as(json`undefined`) _, @as(json`[]`) _) => unit =
   "apply"
+
+module TestAction = {
+  type props<'result> = {
+    testID: string,
+    onPress: unit => 'result,
+    accessibilityRole: [#button],
+    style: NativeStyle.t,
+  }
+
+  @module("react-native") external make: React.component<props<'result>> = "Pressable"
+}
