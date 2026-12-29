@@ -326,8 +326,8 @@ module GestureButton = {
 module RoleAction = {
   type props = {
     accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     onPress: unit => unit,
     children: React.element,
   }
