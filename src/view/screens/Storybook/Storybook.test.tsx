@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react-native'
 
-import Storybook from '#/view/screens/Storybook/Storybook'
+import Storybook from '#/view/screens/Storybook/StorybookRoot'
 import {router} from '#/routes'
 
 const mockLoadedStories: string[] = []
@@ -19,6 +19,7 @@ jest.mock('#/components/Layout', () => {
   const {View, Text} = jest.requireActual('react-native')
   return {
     Content: View,
+    ContentView$make: View,
     Header: {
       Outer: View,
       Content: View,
@@ -28,15 +29,30 @@ jest.mock('#/components/Layout', () => {
     },
   }
 })
+jest.mock('#/components/Layout/layoutHeader', () => {
+  const {Header} = jest.requireMock<typeof import('#/components/Layout')>(
+    '#/components/Layout',
+  )
+  return {
+    OuterView$make: Header.Outer,
+    ContentView$make: Header.Content,
+    BackButtonView$make: Header.BackButton,
+    TitleTextView$make: Header.TitleText,
+    SlotView$make: Header.Slot,
+  }
+})
 jest.mock('#/components/Typography', () => {
   const {Text} = jest.requireActual('react-native')
-  return {H2: Text, Text}
+  return {H2: Text, Text, TextView$make: Text}
 })
 jest.mock('#/components/Link', () => {
   const {View} = jest.requireActual('react-native')
-  return {InlineLinkText: View}
+  return {InlineLinkText: View, InlineText$make: View}
 })
-jest.mock('#/components/Loader', () => ({Loader: () => null}))
+jest.mock('#/components/Loader', () => {
+  const Component = () => null
+  return {Loader: Component, make: Component}
+})
 jest.mock('#/view/screens/Storybook/ThemeMenu', () => ({
   ThemeMenu: () => null,
 }))
