@@ -400,3 +400,37 @@ external useImperativeHandleRef4: (
   unit => 'value,
   ('a, 'b, 'c, 'd),
 ) => unit = "useImperativeHandle"
+
+@module("react")
+external useCallback27: (
+  'fn,
+  (
+    'a,
+    'b,
+    'c,
+    'd,
+    'e,
+    'f,
+    'g,
+    'h,
+    'i,
+    'j,
+    'k,
+    'l,
+    'm,
+    'n,
+    'o,
+    'p,
+    'q,
+    'r,
+    's,
+    't,
+    'u,
+    'v,
+    'w,
+    'x,
+    'y,
+    'z,
+    'aa,
+  ),
+) => 'fn = "useCallback"

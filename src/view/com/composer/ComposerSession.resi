@@ -3,16 +3,16 @@ type restoredVideo = DraftRestore.restoredVideo
 type analytics = ComposerClose.analytics
 
 let useLoadDraft: (
-  ComposerDraftTypes.action => unknown,
-  (string, restoredVideo) => unknown,
+  ComposerDraftTypes.action => unit,
+  (string, restoredVideo) => promise<unit>,
   analytics,
-  string => unknown,
+  Null.t<string> => unit,
 ) => DraftTypes.summary => promise<unit>
 
 let useInitVideo: (
-  Nullable.t<ExpoImagePicker.asset>,
+  Nullable.t<ComposerDraftTypes.initialVideo>,
   string,
-  (string, ExpoImagePicker.asset) => unknown,
+  (string, ExpoImagePicker.asset) => promise<unit>,
 ) => unit
 
 type logContext = [#Fab | #PostReply | #QuotePost | #ProfileFeed | #Deeplink | #Hashtag | #Other]
@@ -20,17 +20,17 @@ type logContext = [#Fab | #PostReply | #QuotePost | #ProfileFeed | #Deeplink | #
 let useComposerOpen: (
   analytics,
   Nullable.t<logContext>,
-  option<unknown>,
-  option<unknown>,
+  option<ComposerDraftTypes.postRef>,
+  option<RescriptAtproto.PostView.t>,
   option<string>,
 ) => unit
 
-let confirmSkipEmpty: (React.ref<bool>, unit => unknown) => unit => unit
-let usePostPublish: (unit => unknown) => unit => unit
+let confirmSkipEmpty: (React.ref<bool>, unit => promise<unit>) => unit => unit
+let usePostPublish: (unit => promise<unit>) => SdkRichText.t => unit
 
 let usePublishOnUpload: (
   array<ComposerDraftTypes.post>,
-  unit => unknown,
+  unit => promise<unit>,
   bool,
-  bool => unknown,
+  bool => unit,
 ) => unit

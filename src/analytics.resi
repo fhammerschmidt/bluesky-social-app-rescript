@@ -4,10 +4,14 @@ type baseContext = {
   metric: 'payload 'metadata. (string, 'payload, option<'metadata>) => unit,
 }
 
+@send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
+
 type featureAccess = {
   enabled: string => bool,
   getValue: 'a. (string, 'a) => 'a,
 }
+
+@get external topicsEnable: featureAccess => string = "TopicsEnable"
 
 type analyticsContext = {...baseContext, features: featureAccess}
 

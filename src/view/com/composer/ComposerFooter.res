@@ -14,7 +14,7 @@ type props = {
   canAddPoll: bool,
   showAddButton: bool,
   onError: string => unit,
-  onSelectVideo: (string, Picker.asset) => unknown,
+  onSelectVideo: (string, Picker.asset) => promise<unit>,
   onAddPost: unit => unit,
   currentLanguages: array<string>,
   onSelectLanguage: string => unit,

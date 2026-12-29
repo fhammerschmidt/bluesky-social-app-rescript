@@ -1,17 +1,9 @@
 module Post = RescriptAtproto.PostView
 
-type postRef = {
-  uri: string,
-  cid: string,
-  text: string,
-  langs?: array<string>,
-  author: ProfileModeration.view,
-  embed?: LexiconBindings.viewEmbed,
-  moderation?: ProfileModeration.decision,
-}
+type postRef = ComposerDraftTypes.postRef
 
-type imageUri = {uri: string, width: float, height: float, altText?: string}
-type videoUri = {uri: string, width: float, height: float}
+type imageUri = ComposerDraftTypes.initialImage
+type videoUri = ComposerDraftTypes.initialVideo
 
 type options = {
   replyTo?: postRef,

@@ -9,21 +9,21 @@ let reportPublishMetrics: (
   ComposerClose.analytics,
   option<string>,
   array<ComposerDraftTypes.post>,
-  option<unknown>,
+  option<ComposerDraftTypes.postRef>,
   array<string>,
   array<ComposerLinkValidation.queryResult>,
 ) => unit
 
-type cleanup = {draftId: string, originalLocalRefs: Set.t<string>}
-type languagePrefs
+type cleanup = DraftQueries.cleanupInput
+type languagePrefs = LanguagePreferences.api
 
 let finishPublishing: (
   ComposerClose.analytics,
   option<string>,
-  option<unknown>,
+  option<ComposerDraftTypes.postRef>,
   ComposerDraftTypes.state,
   Nullable.t<string>,
-  cleanup => unknown,
+  cleanup => unit,
   languagePrefs,
   array<string>,
 ) => unit

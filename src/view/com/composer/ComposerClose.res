@@ -25,12 +25,12 @@ let useClose = (closeComposer, queryClient) => React.useCallback2(() => {
     if isAndroid {
       Keyboard.dismiss()
     }
-    closeComposer()
+    closeComposer()->ignore
     clearThumbnailCache(queryClient)
     DraftMediaStorage.revokeAllMediaUrls()
   }, (closeComposer, queryClient))
 
-type analytics
+type analytics = Analytics.baseContext
 type discardMetric = {logContext: [#ComposerClose], hadContent: bool, textLength: int}
 @send external discardMetric: (analytics, @as("draft:discard") _, discardMetric) => unit = "metric"
 
@@ -68,14 +68,14 @@ let useClearComposer = (composerDispatch, initInteractionSettings) =>
     (composerDispatch, initInteractionSettings),
   )
 
-type viewStyles = {paddingTop: float, paddingBottom: float}
-
-let useViewStyles = (): viewStyles => {
+let useViewStyles = () => {
   let insets = NativeSafeArea.useInsets()
-  React.useMemo2(() => {
-    paddingTop: isAndroid || isIPad ? insets.top : 0.,
-    paddingBottom: insets.bottom,
-  }, (insets.top, insets.bottom))
+  React.useMemo2(() =>
+    NativeStyle.padding({
+      paddingTop: isAndroid || isIPad ? insets.top : 0.,
+      paddingBottom: insets.bottom,
+    })
+  , (insets.top, insets.bottom))
 }
 
 let useCancel = (

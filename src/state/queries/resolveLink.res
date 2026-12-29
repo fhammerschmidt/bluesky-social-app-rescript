@@ -26,6 +26,14 @@ let resolveLinkQueryOptions = (clients, url) =>
     queryFn: () => resolveLink(clients, url),
   })
 
+let enabledLinkQueryOptions = (clients, url, enabled): Query.enabledStaleQueryOptions<
+  array<string>,
+  resolvedLink,
+> => {
+  let {staleTime, queryKey, queryFn} = resolveLinkQueryOptions(clients, url)
+  {staleTime, queryKey, queryFn, enabled}
+}
+
 let useResolveLinkQuery = url => {
   let appviewClient = ListQueryContext.useAppviewClient()
   let chatClient = useChatClient()

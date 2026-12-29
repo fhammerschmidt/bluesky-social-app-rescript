@@ -331,6 +331,14 @@ external useEnabledStaleQuery: enabledStaleQueryOptions<'key, 'result> => observ
   'result,
 > = "useQuery"
 
+type multiQueryOptions<'key, 'result> = {queries: array<enabledStaleQueryOptions<'key, 'result>>}
+
+@module("@tanstack/react-query")
+external useQueries: multiQueryOptions<'key, 'result> => array<observedQueryResult<'result>> =
+  "useQueries"
+
+@get external observedReason: observedQueryResult<'result> => Nullable.t<JsPromise.reason> = "error"
+
 type optimisticMutationOptions<'variables, 'result, 'context> = {
   mutationFn: 'variables => promise<'result>,
   onMutate: 'variables => promise<'context>,
