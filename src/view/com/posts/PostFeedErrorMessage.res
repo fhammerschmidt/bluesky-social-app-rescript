@@ -73,7 +73,8 @@ module LegacyButton = {
     onPress: unit => 'result,
   }
 
-  @module("#/view/com/util/forms/Button") external make: React.component<props<'result>> = "Button"
+  @module("#/view/com/util/forms/LegacyFormButton")
+  external make: React.component<props<'result>> = "Button"
 }
 
 let safeParseFeedgenUri = uri =>

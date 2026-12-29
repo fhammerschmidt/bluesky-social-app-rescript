@@ -84,17 +84,6 @@
       "count": 1
     }
   },
-  "src/lib/functions.ts": {
-    "typescript/no-explicit-any": {
-      "count": 6
-    },
-    "typescript/no-unsafe-call": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 25
-    }
-  },
   "src/lib/hooks/useNonReactiveCallback.ts": {
     "typescript/no-explicit-any": {
       "count": 1

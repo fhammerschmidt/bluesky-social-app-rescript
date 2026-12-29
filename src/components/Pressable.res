@@ -22,3 +22,25 @@ let make = (props: props) => {
 }
 
 let \"Pressable" = make
+
+// Same open native-prop wrapper and function identity, with the original
+// legacy form's native render-child and gesture/async callback contract.
+type legacyFormProps = {
+  style: NativePressable.styleInput,
+  onPress: NativeEvents.gestureResponderEvent => promise<unit>,
+  disabled: bool,
+  testID: option<string>,
+  accessibilityRole: [#button],
+  accessibilityLabel: option<string>,
+  accessibilityHint: option<string>,
+  accessibilityLabelledBy: option<string>,
+  onAccessibilityEscape: option<unit => unit>,
+  children: unit => React.element,
+}
+
+module LegacyForm = {
+  external withLegacyFormProps: React.component<props> => React.component<legacyFormProps> =
+    "%identity"
+
+  let make = withLegacyFormProps(make)
+}

@@ -328,3 +328,8 @@ module OrientedPreview = {
 
   @module("react-native") external make: React.component<props> = "Modal"
 }
+
+module NumericSpinner = {
+  type props = {size: float, color: string}
+  @module("react-native") external make: React.component<props> = "ActivityIndicator"
+}
