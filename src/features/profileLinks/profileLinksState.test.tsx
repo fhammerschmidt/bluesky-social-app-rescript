@@ -44,7 +44,7 @@ jest.mock('#/ageAssurance', () => ({
 }))
 jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('#/lib/media/mediaUtil', () => ({blobToDataUri: jest.fn()}))
-jest.mock('#/lib/xrpc-error', () => ({
+jest.mock('#/lib/xrpcErrorPolicy', () => ({
   isRecordNotFoundError: (e: unknown) => e === mockMissing,
 }))
 jest.mock('#/lib/strings/errors', () => ({

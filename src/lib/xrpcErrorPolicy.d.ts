@@ -1,33 +1,21 @@
 import {
-  getMain,
   type InferMethodError,
-  LexError,
   type Main,
   type Procedure,
   type Query,
-  XrpcError,
-  XrpcResponseError,
+  type XrpcError,
 } from '@atproto/lex'
-
-import {com} from '#/lexicons'
-
 /**
  * True for an XRPC error from a lex `Client` (`XrpcError` is the abstract base
  * of `XrpcResponseError`/`XrpcInvalidResponseError`/`XrpcInternalError`).
  */
-export function isXrpcError(e: unknown): e is XrpcError {
-  return e instanceof XrpcError
-}
-
+export declare function isXrpcError(e: unknown): e is XrpcError
 /**
  * HTTP status, or undefined when `e` is not an XRPC error carrying a response.
  * Only `XrpcResponseError` (a genuine server response) has a status; the
  * internal/fetch lex errors do not.
  */
-export function getErrorStatus(e: unknown): number | undefined {
-  return e instanceof XrpcResponseError ? e.status : undefined
-}
-
+export declare function getErrorStatus(e: unknown): number | undefined
 /**
  * The lexicon error code (`err.error`), or undefined when `e` carries none.
  * Gated on `LexError` (the base of every `XrpcError`) rather than `XrpcError`,
@@ -37,22 +25,7 @@ export function getErrorStatus(e: unknown): number | undefined {
  * constrains the compared name to that method's declared errors. Use this only
  * where the source method is genuinely ambiguous.
  */
-export function getErrorName(e: unknown): string | undefined {
-  return e instanceof LexError ? e.error : undefined
-}
-
-/**
- * Same nsid means `e` was thrown for this method schema, so `e` can be
- * treated as an `XrpcResponseError<M>` - which is what lets the SDK's
- * `matchesSchemaErrors()` narrow `e.error` to M's declared errors.
- */
-function isThrownFor<M extends Procedure | Query>(
-  e: XrpcResponseError,
-  schema: M,
-): e is XrpcResponseError<M> {
-  return e.method.nsid === schema.nsid
-}
-
+export declare function getErrorName(e: unknown): string | undefined
 /**
  * The lexicon error code carried by `e`, narrowed to the errors DECLARED by
  * `method`, or `undefined` when `e` is not such an error.
@@ -78,20 +51,10 @@ function isThrownFor<M extends Procedure | Query>(
  * generated method namespace (`com.atproto.server.createAccount`) or its
  * `.main` schema - via lex's `Main<M>`.
  */
-export function matchXrpcError<M extends Procedure | Query>(
+export declare function matchXrpcError<M extends Procedure | Query>(
   e: unknown,
   method: Main<M>,
-): InferMethodError<M> | undefined {
-  if (!(e instanceof XrpcResponseError)) {
-    return undefined
-  }
-  const schema = getMain(method)
-  if (isThrownFor(e, schema) && e.matchesSchemaErrors()) {
-    return e.error
-  }
-  return undefined
-}
-
+): InferMethodError<M> | undefined
 /**
  * Whether `e` is a `com.atproto.repo.getRecord` failure meaning the record is
  * absent, so the caller can treat the read as "no record" instead of an error.
@@ -103,9 +66,4 @@ export function matchXrpcError<M extends Procedure | Query>(
  * unnamed error whose message carries the text. Dropping it would silently
  * turn a previously-handled absence into a thrown error.
  */
-export function isRecordNotFoundError(e: unknown): boolean {
-  if (matchXrpcError(e, com.atproto.repo.getRecord) === 'RecordNotFound') {
-    return true
-  }
-  return e instanceof Error && e.message.includes('Could not locate record:')
-}
+export declare function isRecordNotFoundError(e: unknown): boolean
