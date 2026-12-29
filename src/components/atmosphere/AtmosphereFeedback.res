@@ -1,4 +1,6 @@
 type feedback = (string, option<FeedFeedback.unspeccedPayload>) => unit
+// Invoke the existing optional-payload callback with one argument, not an explicit undefined payload.
+@send external sendEvent: (feedback, option<unit>, string) => unit = "call"
 let context = React.createContext((None: option<feedback>))
 ReactState.setContextDisplayName(context, "AtmosphereFeedbackContext")
 
