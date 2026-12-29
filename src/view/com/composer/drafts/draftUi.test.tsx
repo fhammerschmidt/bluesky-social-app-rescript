@@ -205,10 +205,10 @@ jest.mock('#/lib/deviceName', () => ({
   FALLBACK_IOS: 'iOS',
   FALLBACK_WEB: 'Web',
 }))
-jest.mock('./state/storage', () => ({
+jest.mock('./state/DraftMediaStorage', () => ({
   loadMediaFromLocal: (p: string) => mockLoad(p),
 }))
-jest.mock('./state/logger', () => ({
+jest.mock('./state/DraftLogger', () => ({
   logger: {debug: (text: string, fields: unknown) => mockDebug(text, fields)},
 }))
 jest.mock('expo-video-thumbnails', () => ({

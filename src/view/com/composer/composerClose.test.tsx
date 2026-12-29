@@ -43,7 +43,7 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('./videos/VideoTranscodeBackdrop', () => ({
   clearThumbnailCache: (client: unknown) => mockClearThumbnailCache(client),
 }))
-jest.mock('./drafts/state/storage', () => ({
+jest.mock('./drafts/state/DraftMediaStorage', () => ({
   revokeAllMediaUrls: () => mockRevoke(),
 }))
 const post = (
