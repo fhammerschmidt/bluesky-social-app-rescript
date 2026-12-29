@@ -255,7 +255,7 @@ module Field = {
   type editingEvent = {nativeEvent: {text: string, eventCount: float, target: float}}
   type contentSizeEvent = {nativeEvent: {contentSize: {width: float, height: float}}}
 
-  type options = {
+  type baseOptions = {
     accessibilityHint?: string,
     accessibilityLabel?: string,
     accessibilityRole?: [#none | #text | #search | #button],
@@ -282,7 +282,6 @@ module Field = {
     keyboardType?: keyboardType,
     maxFontSizeMultiplier?: float,
     maxLength?: float,
-    multiline?: bool,
     nativeID?: string,
     numberOfLines?: float,
     onBlur?: NativeEvents.focusEvent => unit,
@@ -314,6 +313,8 @@ module Field = {
     value?: string,
   }
 
+  type options = {...baseOptions, multiline?: bool}
+
   type props = {
     ...options,
     ref?: ReactRef.t<target>,
@@ -323,4 +324,13 @@ module Field = {
   }
 
   @module("react-native") external make: React.component<props> = "TextInput"
+}
+
+// RN Web TextInput supplies an actual textarea host. Used only on web.
+module Web = {
+  type style
+  @get external scrollHeight: target => float = "scrollHeight"
+  @get external style: target => style = "style"
+  @set external setHeight: (style, string) => unit = "height"
+  @set external setOverflowY: (style, [#auto | #hidden]) => unit = "overflowY"
 }
