@@ -15,6 +15,12 @@ type hookResult = {i18n: i18n, @as("_") translate: descriptor => string}
 
 @module("@lingui/core/macro") external defineMessage: message => descriptor = "defineMessage"
 type pluralOptions = {one: string, other: string}
+
+@unboxed type pluralInput = NumericCount(float) | StringCount(string)
+
+@module("@lingui/core/macro")
+external pluralCount: (pluralInput, pluralOptions) => string = "plural"
+
 @module("@lingui/core/macro") external plural: (float, pluralOptions) => descriptor = "plural"
 @module("@lingui/core/macro") external pluralText: (float, pluralOptions) => string = "plural"
 @send external date: (i18n, Date.t) => string = "date"

@@ -12,6 +12,7 @@ type anchorRef = Null.t<node> => unit
 external findNodeHandle: node => option<float> = "findNodeHandle"
 
 type props = {
+  @as("aria-label") ariaLabel?: string,
   ref?: Nullable.t<node> => unit,
   role?: [#group],
   onPointerEnter?: E.pointerEvent => unit,
