@@ -621,3 +621,22 @@ module TestAction = {
 
   @module("react-native") external make: React.component<props<'result>> = "Pressable"
 }
+
+// A focus-managed Pressable with a static style and gallery-provided ref.
+module FocusableTarget = {
+  type props = {
+    ref: ReactRef.callback<unknown>,
+    tabIndex: option<int>,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    testID: string,
+    onPress: unit => unit,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
