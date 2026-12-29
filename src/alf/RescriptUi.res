@@ -724,3 +724,7 @@ external transitionTimingDefault: Style.t = "transition_timing_default"
 
 @module("#/alf") @scope(("atoms", "scrollbar_offset"))
 external scrollbarOffsetTransforms: array<dict<unknown>> = "transform"
+
+type sidebarGutters = ([#base], float, [#base], [#wide])
+@module("#/alf") external useSidebarGutters: sidebarGutters => Style.t = "useGutters"
+@get external paddingLeft: Style.t => float = "paddingLeft"

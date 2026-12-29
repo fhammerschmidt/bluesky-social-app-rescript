@@ -111,3 +111,20 @@ let \"SearchInput" = React.component((props: props) => {
       : React.null}
   </View>
 })
+
+// The Sift hook returns a closed combobox target contract. This direct typed
+// view forwards those native fields without another component or dictionary.
+module SiftAnchor = {
+  type props = {
+    ...Sift.inputTarget,
+    hotkey: bool,
+    value: string,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    onChangeText: string => unit,
+    onClearText: unit => unit,
+    onSubmitEditing: unit => unit,
+  }
+
+  @module("#/components/forms/SearchInput") external make: React.component<props> = "SearchInput"
+}

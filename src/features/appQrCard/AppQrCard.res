@@ -301,3 +301,5 @@ let \"AppQrCard" = React.component((
     }
   }
 })
+
+let make = \"AppQrCard"

@@ -569,3 +569,18 @@ let invokePressOutIfPresent = (props, event) =>
   if Option.isSome(rawPressOut(props)) {
     invokePressOut(props, event)
   }
+
+module HoverLink = {
+  type props = {
+    accessibilityRole: [#link],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    onPress: unit => unit,
+    onHoverIn: unit => unit,
+    onHoverOut: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

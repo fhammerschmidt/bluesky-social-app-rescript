@@ -39,7 +39,7 @@ module Dropdown = {
     data: array<Item.t>,
     onSelect: Item.t => unit,
     onDismiss: unit => unit,
-    fullWidth: bool,
+    fullWidth?: bool,
   }
 
   @module("#/components/Autocomplete") external make: React.component<props> = "Autocomplete"
