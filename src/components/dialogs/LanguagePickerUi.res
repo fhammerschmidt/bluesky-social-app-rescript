@@ -3,7 +3,7 @@ module Style = NativeStyle
 module V = JsValue
 module Lingui = Bindings.Lingui
 
-type language = {code3: string, code2: string, name: string}
+type language = Languages.language
 
 type prefs = {
   primaryLanguage: string,
@@ -18,15 +18,6 @@ external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 @module("#/state/preferences/LanguagePreferences")
 external fromPostLanguages: array<string> => string = "fromPostLanguages"
 
-@module("#/locale/helpers") external languageName: (language, string) => string = "languageName"
-
-@module("#/locale/helpers")
-external codeToLanguageName: (string, string) => string = "codeToLanguageName"
-
-type appLanguage = {code2: string, name: string}
-@module("#/locale/languages") external appLanguages: array<appLanguage> = "APP_LANGUAGES"
-@module("#/locale/languages") external languages: array<language> = "LANGUAGES"
-@module("#/locale/languages") external mapCode2: dict<language> = "LANGUAGES_MAP_CODE2"
 @module("#/env") external isWeb: bool = "IS_WEB"
 @module("#/alf") @scope("atoms") external pt2xl: Style.t = "pt_2xl"
 @module("#/alf") @scope("atoms") external justifyBetween: Style.t = "justify_between"

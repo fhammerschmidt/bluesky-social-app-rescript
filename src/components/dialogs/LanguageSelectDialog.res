@@ -63,7 +63,7 @@ let \"DialogInner" = (
   let (footerHeight, setFooterHeight) = U.useFloatState(0.)
   let allowedLanguages = React.useMemo0(() => {
     let unique = dict{}
-    U.languages->Array.forEach(lang => {
+    Languages.languages->Array.forEach(lang => {
       if V.isTruthy(lang.code2) {
         unique->Dict.set(lang.code2, lang)
       }
@@ -89,7 +89,8 @@ let \"DialogInner" = (
       })
     )
   let displayedLanguages = React.useMemo5(() => {
-    let mapCode2List = code2List => code2List->Array.filterMap(code2 => U.mapCode2->Dict.get(code2))
+    let mapCode2List = code2List =>
+      code2List->Array.filterMap(code2 => Languages.mapCode2->Dict.get(code2))
     let recentLanguagesCode2 =
       [...checkedLanguagesCode2, ...langPrefs.postLanguageHistory]
       ->Set.fromArray
@@ -98,7 +99,7 @@ let \"DialogInner" = (
     let recentLanguages = mapCode2List(recentLanguagesCode2)
     let searchLower = search->String.toLowerCase
     let matchesSearch = (lang: U.language) =>
-      U.languageName(lang, langPrefs.appLanguage)
+      LocaleHelpers.languageName(lang, langPrefs.appLanguage)
       ->String.toLowerCase
       ->String.includes(searchLower) || lang.name->String.toLowerCase->String.includes(searchLower)
     let isChecked = (lang: U.language) => checkedLanguagesCode2->Array.includes(lang.code2)
@@ -245,7 +246,7 @@ let \"DialogInner" = (
             {React.string(label)}
           </U.Text>
         | Item({lang}) =>
-          let name = U.languageName(lang, langPrefs.appLanguage)
+          let name = LocaleHelpers.languageName(lang, langPrefs.appLanguage)
           let isLastItem = index == numItems - 1
           <U.ToggleItem
             key=lang.code2
