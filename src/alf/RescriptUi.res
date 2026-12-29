@@ -740,3 +740,6 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 @module("#/alf") @scope(("atoms", "rounded_2xs")) external rounded2xsRadius: float = "borderRadius"
 
 @get external themeShadowLg: themeAtoms => Style.t = "shadow_lg"
+
+@get @return(nullable)
+external flattenedMarginLeft: dict<unknown> => option<float> = "marginLeft"

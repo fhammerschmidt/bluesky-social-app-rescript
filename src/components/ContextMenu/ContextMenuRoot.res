@@ -1,4 +1,4 @@
-type props = {children: React.element}
+type props = MenuTypes.rootProps
 type hoverable = {id: string, rect: ContextMenuContext.measurement, onTouchUp: unit => unit}
 type missing = {id: string}
 @module("#/logger") @scope("logger") external warn: (string, missing) => unit = "warn"
@@ -16,7 +16,7 @@ let springOut: Reanimated.springConfig = {
 }
 
 @react.componentWithProps
-let make = ({children}: props) => {
+let make = ({?children}: props) => {
   let haptics = Haptics.useHaptics()
   let (mode, setMode) = ReactState.useDataDispatchState((#full: ContextMenuContext.mode))
   let setMode = ReactState.dispatchValue(setMode)
@@ -139,7 +139,9 @@ let make = ({children}: props) => {
     }
   , [context])
 
-  <ContextMenuContext.Provider value={Null.make(context)}>{children}</ContextMenuContext.Provider>
+  <ContextMenuContext.Provider value={Null.make(context)}>
+    {MenuTypes.children(children)}
+  </ContextMenuContext.Provider>
 }
 
 let \"Root" = make

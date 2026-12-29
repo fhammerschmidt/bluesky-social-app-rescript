@@ -8,22 +8,8 @@ type layout = NativeEvents.size
 type spaces = {xs: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"
-type position = {x: float, y: float, height: float, width: float}
 
 module LayoutView = NativeView.LayoutWithStyle
-
-module Item = {
-  type props = {
-    position: position,
-    label: string,
-    onPress: unit => unit,
-    unstyled: bool,
-    disabled: bool,
-    children: bool => React.element,
-  }
-
-  @module("#/components/ContextMenu") external make: React.component<props> = "Item"
-}
 
 let number = n => JsValue.toUnknown(n)
 let size40 = () => Style.Object(dict{"height": number(40.0), "width": number(40.0)})
@@ -46,7 +32,7 @@ let \"EmojiReactionPicker" = (props: props) => {
   let {align, xOffset} = ContextMenuContext.useContextMenuMenuContext()
   let (layout, setLayout) = useLayoutState({width: 0.0, height: 0.0})
   let {width: screenWidth} = NativeDimensions.useWindowDimensions()
-  let position = React.useMemo5(() => {
+  let position = React.useMemo5((): NativeDimensions.rect => {
     x: align == #left
       ? measured(measurement, m => m.x) +. xOffset
       : measured(measurement, m => m.x) +. measured(measurement, m => m.width) -. layout.width,
@@ -77,43 +63,41 @@ let \"EmojiReactionPicker" = (props: props) => {
     {DmEmojiUi.emojis
     ->Array.map(emoji => {
       let alreadyReacted = Util.hasAlreadyReacted(message, did, emoji)
-      React.jsxKeyed(
-        Item.make,
-        {
-          position,
-          label: l(Lingui.msgTag`React with ${Lingui.Text(emoji)}`),
-          onPress: () => props.onEmojiSelect(emoji),
-          unstyled: true,
-          disabled: limitReacted ? !alreadyReacted : false,
-          children: hovered =>
-            <View
-              style={Style.Array([
-                Ui.roundedFull,
-                hovered
-                  ? background(
-                      alreadyReacted
-                        ? theme.palette->DmEmojiUi.negative100
-                        : theme.palette.primary_500,
-                    )
-                  : alreadyReacted
-                  ? background(theme.palette->DmEmojiUi.primary200)
-                  : Style.Object(bgColor),
-                size40(),
-                Ui.justifyCenter,
-                Ui.alignCenter,
-              ])}
+      <ContextMenu.ItemView
+        key=emoji
+        position
+        label={l(Lingui.msgTag`React with ${Lingui.Text(emoji)}`)}
+        onPress={_ => props.onEmojiSelect(emoji)}
+        unstyled=true
+        disabled={limitReacted ? !alreadyReacted : false}
+      >
+        {ReactElements.RenderChild.renderer(hovered =>
+          <View
+            style={Style.Array([
+              Ui.roundedFull,
+              hovered
+                ? background(
+                    alreadyReacted
+                      ? theme.palette->DmEmojiUi.negative100
+                      : theme.palette.primary_500,
+                  )
+                : alreadyReacted
+                ? background(theme.palette->DmEmojiUi.primary200)
+                : Style.Object(bgColor),
+              size40(),
+              Ui.justifyCenter,
+              Ui.alignCenter,
+            ])}
+          >
+            <Ui.Text
+              style={Style.Array([Ui.textCenter, Style.Object(dict{"fontSize": number(30.0)})])}
+              emoji=true
             >
-              <Ui.Text
-                style={Style.Array([Ui.textCenter, Style.Object(dict{"fontSize": number(30.0)})])}
-                emoji=true
-              >
-                {React.string(emoji)}
-              </Ui.Text>
-            </View>,
-        },
-        ~key=emoji,
-        (),
-      )
+              {React.string(emoji)}
+            </Ui.Text>
+          </View>
+        )}
+      </ContextMenu.ItemView>
     })
     ->React.array}
     {React.jsx(

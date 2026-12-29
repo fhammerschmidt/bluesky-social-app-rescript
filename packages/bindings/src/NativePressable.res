@@ -602,3 +602,11 @@ module FocusGuard = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+// A hover selection invokes the same native press callback without an event.
+// Reflect.apply preserves the original zero-argument call, not f(undefined).
+type optionalPress = option<E.gestureResponderEvent> => unit
+
+@val @scope("Reflect")
+external invokeWithoutEvent: (optionalPress, @as(json`undefined`) _, @as(json`[]`) _) => unit =
+  "apply"
