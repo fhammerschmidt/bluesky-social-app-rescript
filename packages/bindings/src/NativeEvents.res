@@ -6,6 +6,13 @@ type layoutNativeEvent = {layout: layout}
 type layoutEvent = {nativeEvent: layoutNativeEvent}
 type focusNativeEvent = {relatedTarget: Nullable.t<unknown>}
 type focusEvent = {nativeEvent: focusNativeEvent}
+
+// RN Pressable uses MouseEvent and TargetedEvent, distinct from PointerEvent and focus-relatedTarget events.
+type mouseEvent = {
+  nativeEvent: {clientX: float, clientY: float, pageX: float, pageY: float, timestamp: float},
+}
+
+type targetedEvent = {nativeEvent: {target: float}}
 type keyEvent = {nativeEvent: {"key": string}}
 type hitSlop = {top: float, bottom: float, left: float, right: float}
 // Pressable also accepts shorthand numeric and partial inset hit slop.

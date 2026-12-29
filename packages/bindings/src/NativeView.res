@@ -2,6 +2,10 @@
 // where required/optional props or property evaluation order differ.
 module E = NativeEvents
 type node
+
+// React Native Web dataSet values are forwarded directly to native views.
+@unboxed type dataValue = Text(string) | Number(float) | Boolean(bool)
+type dataSet = dict<dataValue>
 type anchorRef = Null.t<node> => unit
 
 @module("react-native") @return(nullable)

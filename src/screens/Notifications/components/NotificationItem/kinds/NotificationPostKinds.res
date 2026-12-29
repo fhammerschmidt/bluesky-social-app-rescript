@@ -1,5 +1,4 @@
 module Style = NativeStyle
-module Types = GroupedNotificationTypes
 
 type mode = Reply | Quote | Mention
 
@@ -19,7 +18,14 @@ let icon = mode =>
 
 module PostRow = {
   @react.component
-  let make = (~mode, ~post, ~parent: option<Types.parentPost>, ~isRead, ~id, ~indexedAt) => {
+  let make = (
+    ~mode,
+    ~post,
+    ~parent: option<GroupedNotificationTypes.parentPost>,
+    ~isRead,
+    ~id,
+    ~indexedAt,
+  ) => {
     switch PostShadow.usePostShadow(post) {
     | Tombstone(_) => React.null
     | Post(_) =>
