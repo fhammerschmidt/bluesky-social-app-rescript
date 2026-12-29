@@ -377,8 +377,6 @@ let computeAgeAssuranceFlags = (input: flagsInput): Types.flags => {
   }
 }
 
-@module("#/locale/helpers") external regionName: (string, string) => string = "regionName"
-
 let usRegionCodeToRegionName =
   GeolocationUtil.usRegionNameToRegionCode
   ->JsObject.entries
@@ -392,7 +390,7 @@ let createGeolocationString = (geolocation, appLang) => {
     None
   } else {
     let countryCode = Nullable.getUnsafe(countryCode)
-    let country = regionName(countryCode, appLang)
+    let country = LocaleHelpers.regionName(countryCode, appLang)
     if country === countryCode {
       None
     } else if JsValue.isTruthy(regionCode) && countryCode === "US" {

@@ -79,9 +79,6 @@ module FeedLink = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-@module("#/view/com/util/MainScrollProvider")
-external useHomeHeaderTransform: unit => NativeStyle.t = "useHomeHeaderTransform"
-
 @module("#/components/Layout") external centerColumnWidth: float = "CENTER_COLUMN_WIDTH"
 
 @module("#/components/Layout")

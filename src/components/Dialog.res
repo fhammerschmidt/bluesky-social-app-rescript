@@ -24,3 +24,7 @@ let \"Close" = DialogContent.\"Close"
 let \"Input" = DialogContent.\"Input"
 let \"Header" = DialogShared.\"Header"
 let \"HeaderText" = DialogShared.\"HeaderText"
+
+module InputView = {
+  let make = DialogContent.\"Input"
+}

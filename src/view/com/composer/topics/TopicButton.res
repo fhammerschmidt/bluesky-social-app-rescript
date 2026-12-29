@@ -105,7 +105,7 @@ module RecentTopicRow = {
   @react.component
   let make = (~value, ~formatPostCount, ~onSelect) => {
     let topic = T.useRecentTopic(value)
-    let displayValue = topic->Option.mapOr(value, topic => topic.T.value)
+    let displayValue = topic->Option.mapOr(value, topic => topic.SearchTopics.value)
     <TopicRow
       value=displayValue
       detail=?{topic->Option.map(formatPostCount)}
@@ -126,7 +126,11 @@ module TopicPicker = {
     let debounced = U.useDebouncedValue(q, 250.)
     let validLength = q == "" || U.matches({value: q})
     let waiting = q != "" && q != debounced
-    let {data, isPending, isError, refetch} = U.useSearchQuery(q, validLength && !waiting)
+    let {data, isPending, isError, refetch} = SearchTopics.useSearchTopicsQuery(
+      q,
+      validLength && !waiting,
+      None,
+    )
     let topics = validLength && !waiting ? data->Nullable.toOption->Option.getOr([]) : []
     let recentKeys = recentTopics->Array.map(Topics.topicKey)->Set.fromArray
     let visibleTopics =
@@ -140,7 +144,7 @@ module TopicPicker = {
       V.isTruthy(data) &&
       !(topics->Array.some(topic => Topics.topicKey(topic.value) == Topics.topicKey(q)))
     let searchLabel = l(Lingui.msg({message: "Search topics"}))
-    let formatPostCount = ({postCount, postCountWindow}: T.topic) => {
+    let formatPostCount = ({postCount, postCountWindow}: SearchTopics.topic) => {
       let recent = postCountWindow > 0.
       let count = recent ? postCountWindow : postCount
       let formatted = Format.formatCount(i18n, count)

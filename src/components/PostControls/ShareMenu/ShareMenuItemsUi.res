@@ -49,16 +49,3 @@ module LabelText = {
   type props = {style: NativeStyle.t, children: React.element}
   @module("#/components/Menu") external make: React.component<props> = "LabelText"
 }
-
-module EmbedDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    postCid: string,
-    postUri: string,
-    record: PostPresentationUi.postRecord,
-    postAuthor: ProfileModeration.view,
-    timestamp: string,
-  }
-
-  @module("#/components/dialogs/Embed") external make: React.component<props> = "EmbedDialog"
-}

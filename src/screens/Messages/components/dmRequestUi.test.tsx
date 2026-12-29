@@ -183,11 +183,14 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModeration,
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmail}),
 }))
 jest.mock('#/components/dialogs/EmailDialog', () => ({
   EmailDialogScreenID: {Verify: 'Verify'},
+  useEmailDialogControl: () => ({open: mockEmailOpen}),
+}))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useEmailDialogControl: () => ({open: mockEmailOpen}),
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
@@ -263,12 +266,15 @@ jest.mock('#/components/Menu', () => ({
   ItemIcon: () => null,
   ItemText: MockText,
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  ReportDialog: (props: {subject: unknown; onAfterSubmit: () => void}) => {
-    mockReport(props)
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    ReportDialog: (props: {subject: unknown; onAfterSubmit: () => void}) => {
+      mockReport(props)
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/components/dms/AfterReportDialog', () => ({
   AfterReportDialog: (props: unknown) => {
     mockAfter(props)

@@ -104,7 +104,7 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({params: {conversation: 'c'}}),
   useNavigation: () => mockNav,
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockLocked}),
 }))
 jest.mock('#/state/messages/MessageDrafts', () => ({
@@ -128,7 +128,7 @@ jest.mock('#/alf', () => ({
   utils: {alpha: () => '#000'},
 }))
 jest.mock('#/components/GlassView', () => ({GlassView: MockView}))
-jest.mock('#/components/EmojiPicker', () => ({
+jest.mock('#/components/EmojiPicker/EmojiPicker', () => ({
   Root: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Trigger: () => null,
   Picker: () => null,
@@ -168,41 +168,44 @@ jest.mock('react-native-reanimated', () => ({
   interpolate: () => 0,
   useAnimatedStyle: (f: () => unknown) => f(),
 }))
-jest.mock('#/components/Composer', () => {
+jest.mock('#/components/Composer/ComposerEditor', () => {
   const {useImperativeHandle, useRef, useState} =
     jest.requireActual<typeof import('react')>('react')
+  const Composer = (props: ComposerProps) => {
+    'use no memo'
+    mockComposer(props)
+    const [value, setValue] = useState(props.defaultValue)
+    useImperativeHandle(props.internalApiRef, () => ({
+      clear: () => {
+        mockClear()
+        setValue('')
+        props.onChange('')
+      },
+      insert: (text: string) => {
+        setValue(text)
+        props.onChange(text)
+      },
+      setAutocompleteAnchor: () => {},
+      input: {focus: mockFocus, blur: mockBlur, element: 'input'},
+    }))
+    return (
+      <MockTextInput
+        testID="input"
+        accessibilityLabel="input"
+        accessibilityHint=""
+        value={value}
+        editable={props.editable}
+        onChangeText={next => {
+          setValue(next)
+          props.onChange(next)
+        }}
+      />
+    )
+  }
   return {
     useComposerInternalApiRef: () => useRef(null),
-    Composer: (props: ComposerProps) => {
-      mockComposer(props)
-      const [value, setValue] = useState(props.defaultValue)
-      useImperativeHandle(props.internalApiRef, () => ({
-        clear: () => {
-          mockClear()
-          setValue('')
-          props.onChange('')
-        },
-        insert: (text: string) => {
-          setValue(text)
-          props.onChange(text)
-        },
-        setAutocompleteAnchor: () => {},
-        input: {focus: mockFocus, blur: mockBlur, element: 'input'},
-      }))
-      return (
-        <MockTextInput
-          testID="input"
-          accessibilityLabel="input"
-          accessibilityHint=""
-          value={value}
-          editable={props.editable}
-          onChangeText={next => {
-            setValue(next)
-            props.onChange(next)
-          }}
-        />
-      )
-    },
+    Composer,
+    make: Composer,
   }
 })
 const local = setupI18n({locale: 'en', messages: {en, de}})

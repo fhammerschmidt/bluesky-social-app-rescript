@@ -30,32 +30,11 @@ module PickerButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-@module("#/features/profileLinks/state")
-external useProfileViewLinks: ProfileModeration.view => array<ProfileLinkTypes.profileLink> =
-  "useProfileViewLinks"
-
-@module("#/components/moderation/ReportDialog")
-external useReportDialogControl: unit => BadgeUi.dialogControl = "useReportDialogControl"
-
 @module("react")
 external useSelectedLink: Null.t<ProfileLinkTypes.profileLink> => (
   Null.t<ProfileLinkTypes.profileLink>,
   Null.t<ProfileLinkTypes.profileLink> => unit,
 ) = "useState"
-
-module ReportDialog = {
-  type subject = {
-    @as("$type") tag: [#"app.bsky.actor.defs#profileLinkView"],
-    uri: string,
-    cid: string,
-    url: string,
-  }
-
-  type props = {control: BadgeUi.dialogControl, subject: subject}
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}
 
 module LabelText = {
   type props = {children: React.element}

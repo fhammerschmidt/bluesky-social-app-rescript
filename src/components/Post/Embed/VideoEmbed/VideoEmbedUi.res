@@ -41,16 +41,6 @@ module ButtonText = {
   @module("#/components/Button") external make: React.component<props> = "ButtonText"
 }
 
-module AltBadge = {
-  type props = {
-    text: string,
-    position?: [#"top-left" | #"top-right" | #"bottom-left" | #"bottom-right"],
-  }
-
-  @module("#/components/AltBadgeWithDialog")
-  external make: React.component<props> = "AltBadgeWithDialog"
-}
-
 module HoverButton = {
   type props = {
     accessibilityRole: [#button],

@@ -1,4 +1,4 @@
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import {type DialogOuterProps} from '#/components/Dialog'
 
 type Props = {

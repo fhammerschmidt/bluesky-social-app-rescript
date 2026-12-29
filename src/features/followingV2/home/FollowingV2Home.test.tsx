@@ -158,7 +158,7 @@ jest.mock('#/components/Layout', () => ({
   Center: ({children}: PropsWithChildren) =>
     mockCreateElement(MockView, {testID: 'loading'}, children),
 }))
-jest.mock('#/storage/hooks/demo-mode', () => ({
+jest.mock('#/storage/hooks/demoMode', () => ({
   useDemoMode: () => [mockDemo, jest.fn()],
 }))
 jest.mock('#/view/com/pager/Pager', () => ({
@@ -176,12 +176,14 @@ jest.mock('#/view/com/home/HomeHeader', () => {
 jest.mock('#/features/followingV2/home/FollowingV2FeedPage', () => ({
   FeedPage: () => null,
 }))
-jest.mock('#/view/com/posts/FollowingEmptyState', () => ({
-  FollowingEmptyState: () => null,
-}))
-jest.mock('#/view/com/posts/CustomFeedEmptyState', () => ({
-  CustomFeedEmptyState: () => null,
-}))
+jest.mock('#/view/com/posts/FollowingEmptyState', () => {
+  const Component = () => null
+  return {FollowingEmptyState: Component, make: Component}
+})
+jest.mock('#/view/com/posts/CustomFeedEmptyState', () => {
+  const Component = () => null
+  return {CustomFeedEmptyState: Component, make: Component}
+})
 jest.mock('#/view/com/posts/FollowingEndOfFeed', () => ({
   FollowingEndOfFeed: () => null,
 }))
@@ -189,10 +191,14 @@ jest.mock('#/screens/Home/NoFeedsPinned', () => {
   const component = () => null
   return {NoFeedsPinned: component, make: component}
 })
-jest.mock('#/view/com/util/MainScrollProvider', () => ({
-  useHomeHeaderMode: () => mockHeader,
-  HomeHeaderModeProvider: ({children}: PropsWithChildren) => children,
-}))
+jest.mock('#/view/com/util/MainScrollProvider', () => {
+  const mockComponent = ({children}: PropsWithChildren) => children
+  return {
+    useHomeHeaderMode: () => mockHeader,
+    HomeHeaderModeProvider: mockComponent,
+    HeaderModeProvider$make: mockComponent,
+  }
+})
 jest.mock('#/lib/hooks/useSetTitle', () => ({
   useSetTitle: (value: unknown) => mockTrace.push(['title', value]),
 }))

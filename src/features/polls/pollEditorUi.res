@@ -1,7 +1,5 @@
 module Style = NativeStyle
 
-type a11y = {screenReaderEnabled: bool}
-@module("#/state/a11y") external useA11y: unit => a11y = "useA11y"
 type dateOptions = {dateStyle: [#medium], timeStyle: [#short]}
 
 @module("#/lib/strings/time")

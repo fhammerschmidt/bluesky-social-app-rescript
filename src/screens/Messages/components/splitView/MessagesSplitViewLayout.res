@@ -20,11 +20,6 @@ external scrollbarOffset: string = "SCROLLBAR_OFFSET"
 
 @module("#/alf") @scope("atoms") external borderX: Style.t = "border_x"
 
-module LockScroll = {
-  type props = {}
-  @module("#/components/LockScroll") external make: React.component<props> = "LockScroll"
-}
-
 let transformStyle = (translateX: float, scrollbarOffset: string) => Style.Object(
   dict{
     "transform": JsValue.toUnknown([

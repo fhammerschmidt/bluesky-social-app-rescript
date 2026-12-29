@@ -173,3 +173,7 @@ let scrollViewImpl = (props: scrollProps, ref: ReactRef.t<NativeView.scrollView>
 }
 
 let \"ScrollView" = ReactState.forwardRefWithRefs(scrollViewImpl)
+
+module ScrollViewComponent = {
+  let make = \"ScrollView"
+}

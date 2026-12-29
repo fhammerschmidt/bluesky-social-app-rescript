@@ -221,9 +221,6 @@ external deviceLanguageCodes: array<string> = "deviceLanguageCodes"
 
 @module("#/locale/deviceLocales") external deviceLocales: array<deviceLocale> = "deviceLocales"
 
-@module("#/locale/helpers")
-external findSupportedAppLanguage: array<option<string>> => string = "findSupportedAppLanguage"
-
 let primaryLanguage = switch deviceLanguageCodes->Array.get(0) {
 | Some(code) if code !== "" => code
 | _ => "en"
@@ -241,10 +238,12 @@ let defaults: t = {
     postLanguageHistory: deviceLanguageCodes
     ->Array.concat(["en", "ja", "pt", "de"])
     ->Array.slice(~start=0, ~end=6),
-    appLanguage: findSupportedAppLanguage([
-      deviceLocales->Array.get(0)->Option.flatMap(locale => locale.languageTag),
-      deviceLanguageCodes->Array.get(0),
-    ]),
+    appLanguage: (
+      LocaleHelpers.findSupportedAppLanguage([
+        deviceLocales->Array.get(0)->Option.flatMap(locale => locale.languageTag),
+        deviceLanguageCodes->Array.get(0),
+      ]) :> string
+    ),
   },
   requireAltTextEnabled: false,
   largeAltBadgeEnabled: Some(false),

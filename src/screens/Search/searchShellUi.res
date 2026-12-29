@@ -18,12 +18,6 @@ external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiv
 @module("#/state/events")
 external listenSoftReset: (unit => unit) => unit => unit = "listenSoftReset"
 
-type autocompleteOptions = {@as("type") kind: [#profile], query: string}
-type autocomplete = {items: array<AutocompleteItemTypes.t>, isFetching: bool}
-
-@module("#/components/Autocomplete")
-external useAutocomplete: autocompleteOptions => autocomplete = "useAutocomplete"
-
 type toastOptions = {@as("type") kind: [#success | #error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
 

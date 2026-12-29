@@ -82,19 +82,6 @@ module ListFooter = {
   @module("#/components/Lists") external make: React.component<props> = "ListFooter"
 }
 
-module EmptyState = {
-  type props = {
-    icon: TEMPLATE.icon,
-    iconSize: [#"4xl"],
-    iconColor: string,
-    message: string,
-    textStyle: Style.t,
-    style: Style.t,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 type logError = {error: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 @get external actionId: InboxModerationTypes.action => Nullable.t<float> = "id"

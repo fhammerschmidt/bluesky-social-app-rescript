@@ -10,13 +10,7 @@ type props = {
   isPlaceholderProfile?: bool,
 }
 
-type buttonsProps = {
-  profile: Profile.view,
-  moderation: Profile.decision,
-  moderationOpts: Profile.options,
-  onFollow: unit => unit,
-  onUnfollow: unit => unit,
-}
+type buttonsProps = ProfileHeaderStandardButtons.props
 
 let isBlocked = profile =>
   switch profile->Profile.viewer {
@@ -155,7 +149,7 @@ let useProfileHeaderCore = (
                 : ReactElements.falseNode}
             </NativeView>
           : ReactElements.falseNode}
-        <ProfileHeaderActionsUi.DebugFieldDisplay subject=profile />
+        <DebugFieldDisplay subject={DebugFieldDisplay.profileSubject(profile)} />
       </NativeView>
       <DraftUi.Prompt.Basic
         control=unblockPromptControl

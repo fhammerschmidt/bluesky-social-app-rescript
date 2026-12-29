@@ -86,3 +86,6 @@ let paletteColor = (palette: palette, name: paletteColorName) =>
   | #inverted => palette.inverted
   | #error => palette.error
   }
+
+// Legacy palettes historically expose additional string-valued color entries.
+@get external isLowContrast: paletteColor => option<string> = "isLowContrast"

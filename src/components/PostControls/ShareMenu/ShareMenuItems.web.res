@@ -194,9 +194,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
       }}
     </ConvoUi.Outer>
     {if canEmbed {
-      <ShareMenuItemsUi.EmbedDialog
-        control=embedPostControl postCid postUri record postAuthor timestamp
-      />
+      <Embed control=embedPostControl postCid postUri record postAuthor timestamp />
     } else {
       ReactElements.falseNode
     }}
