@@ -1282,3 +1282,19 @@ external pagedIsFetchingNextPage: pagedInfiniteQueryResult<'data> => bool = "isF
 @get
 external pagedRefetch: pagedInfiniteQueryResult<'data> => unit => promise<pagedFetchResult<'data>> =
   "refetch"
+
+type signalContext = {signal: Abort.signal}
+
+type selectedRetrySignalOptions<'key, 'response, 'data> = {
+  queryKey: 'key,
+  retry: int,
+  queryFn: signalContext => promise<'response>,
+  select: 'response => 'data,
+}
+
+@module("@tanstack/react-query")
+external useSelectedRetrySignalQuery: selectedRetrySignalOptions<
+  'key,
+  'response,
+  'data,
+> => fullQueryResult<'data> = "useQuery"

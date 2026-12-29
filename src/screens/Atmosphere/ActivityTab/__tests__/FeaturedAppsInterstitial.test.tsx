@@ -29,7 +29,7 @@ jest.mock('#/screens/Atmosphere/AppsTab/useAtmosphereAppsQuery', () => ({
     isPending: false,
   }),
 }))
-jest.mock('#/components/atmosphere/apps/utils', () => ({
+jest.mock('#/components/atmosphere/apps/AtmosphereAppMetric', () => ({
   getAppMetric: ({position}: {position: number}) => ({
     position,
     hasSocialProof: false,

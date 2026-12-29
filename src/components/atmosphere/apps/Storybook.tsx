@@ -8,7 +8,7 @@ import {
   AppFeaturedCard,
 } from '#/components/atmosphere/apps/AppFeaturedCard'
 import {AppListCard} from '#/components/atmosphere/apps/AppListCard'
-import {getAppMetric} from '#/components/atmosphere/apps/utils'
+import {getAppMetric} from '#/components/atmosphere/apps/AtmosphereAppMetric'
 import {asUri, kawaii, welcome} from '#/components/atmosphere/fixtures'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'

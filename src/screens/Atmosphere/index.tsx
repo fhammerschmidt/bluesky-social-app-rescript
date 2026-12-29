@@ -23,7 +23,7 @@ import * as Layout from '#/components/Layout'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {ActivityTab} from './ActivityTab'
-import {AtmosphereAppsTab} from './AppsTab'
+import {AtmosphereAppsTab} from './AppsTab/AtmosphereAppsTab'
 import {useTabMetrics} from './metrics/useTabMetrics'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'Atmosphere'>

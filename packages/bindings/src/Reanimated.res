@@ -804,3 +804,5 @@ module StyledText = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "Text"
 }
+
+@send external scrollToY: (scrollView, {y: float, animated: bool}) => unit = "scrollTo"

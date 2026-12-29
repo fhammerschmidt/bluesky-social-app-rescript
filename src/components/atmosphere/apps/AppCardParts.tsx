@@ -7,7 +7,7 @@ import {AvatarStack} from '#/components/AvatarStack'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
-import {useAtmosphereAppCategories} from './categories'
+import {useAtmosphereAppCategories} from './AtmosphereAppCategories'
 
 export function AppIdentity({
   app,
