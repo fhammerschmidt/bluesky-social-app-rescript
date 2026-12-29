@@ -147,7 +147,7 @@ let make = () => {
         <RedirectOverlay />
       </>
     }}
-    <AppShellUi.PassiveAnalytics />
+    <PassiveAnalytics />
   </NativeView>
 }
 

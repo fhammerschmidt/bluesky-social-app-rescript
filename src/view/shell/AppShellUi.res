@@ -31,11 +31,6 @@ module Deactivated = {
   @module("#/screens/Deactivated") external make: React.component<emptyProps> = "Deactivated"
 }
 
-module PassiveAnalytics = {
-  @module("#/analytics/PassiveAnalytics")
-  external make: React.component<emptyProps> = "PassiveAnalytics"
-}
-
 @module("#/state/util")
 external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElement"
 
