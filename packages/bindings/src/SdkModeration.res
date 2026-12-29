@@ -84,6 +84,9 @@ type prefsLabeler = SdkModerationTypes.prefsLabeler
 type fullPrefs = SdkModerationTypes.fullPrefs
 
 @module("@bsky/sdk/moderation")
+external defaultLabelSettings: dict<labelPreference> = "DEFAULT_LABEL_SETTINGS"
+
+@module("@bsky/sdk/moderation")
 external interpretLabelValueDefinitions: Profile.labeler => array<
   SdkModerationTypes.interpretedLabelDefinition,
 > = "interpretLabelValueDefinitions"
