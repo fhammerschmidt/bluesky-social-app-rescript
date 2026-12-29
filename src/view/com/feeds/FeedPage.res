@@ -99,7 +99,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
     {(isScrolledDown || hasNew) &&
     !Eligibility.isFollowingV2Eligible(ax) &&
     !(Eligibility.isFollowingV2HomeDotEnabled(ax) && !gtMobile)
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onPressLoadLatest
           label={translate(Lingui.msgTag`Load new posts`)}
           showIndicator=hasNew

@@ -103,7 +103,7 @@ let \"ProfileFeedSection" = React.component((
       ref={postFeedRef->Option.getOr(ReactRef.Undefined)}
     />
     {isScrolledDown || hasNew
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Load new posts`)} showIndicator=hasNew
         />
       : React.null}

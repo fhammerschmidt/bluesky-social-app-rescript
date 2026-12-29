@@ -220,12 +220,13 @@ jest.mock('#/features/followingV2/home/FollowingV2PostFeed', () => ({
     return mockV2Post
   },
 }))
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (props: Record<string, unknown>) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (props: Record<string, unknown>) => {
     mockLatest = props
     return mockCreateElement(MockView, {testID: 'latest'})
-  },
-}))
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
 jest.mock('#/view/com/util/fab/FAB', () => ({
   FAB: (props: Record<string, unknown>) => {
     mockFab = props

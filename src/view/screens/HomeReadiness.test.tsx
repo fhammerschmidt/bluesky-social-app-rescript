@@ -91,12 +91,14 @@ jest.mock('#/view/com/home/HomeHeader', () => {
   return {HomeHeader: component, make: component}
 })
 jest.mock('#/view/com/pager/Pager', () => ({Pager: jest.fn()}))
-jest.mock('#/view/com/posts/CustomFeedEmptyState', () => ({
-  CustomFeedEmptyState: jest.fn(),
-}))
-jest.mock('#/view/com/posts/FollowingEmptyState', () => ({
-  FollowingEmptyState: jest.fn(),
-}))
+jest.mock('#/view/com/posts/CustomFeedEmptyState', () => {
+  const Component = jest.fn()
+  return {CustomFeedEmptyState: Component, make: Component}
+})
+jest.mock('#/view/com/posts/FollowingEmptyState', () => {
+  const Component = jest.fn()
+  return {FollowingEmptyState: Component, make: Component}
+})
 jest.mock('#/view/com/posts/FollowingEndOfFeed', () => ({
   FollowingEndOfFeed: jest.fn(),
 }))

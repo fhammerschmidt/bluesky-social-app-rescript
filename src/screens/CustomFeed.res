@@ -73,7 +73,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
       />
     </CustomFeedUi.FeedbackProvider>
     {isScrolledDown || hasNew
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Load new posts`)} showIndicator=hasNew
         />
       : ReactElements.falseNode}

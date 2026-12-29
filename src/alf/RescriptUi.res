@@ -222,6 +222,7 @@ external nativeHitSlop: NativeEvents.hitSlop => option<NativeEvents.hitSlop> = "
 @module("#/alf") @scope("atoms") external mt2xl: Style.t = "mt_2xl"
 @module("#/alf") external android: Style.t => Style.t = "android"
 @module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
+@module("#/lib/constants") external hitSlop20Input: NativeEvents.hitSlopInput = "HITSLOP_20"
 
 @get external bgContrast50: themeAtoms => colorAtom = "bg_contrast_50"
 @get external bgContrast700: themeAtoms => colorAtom = "bg_contrast_700"
