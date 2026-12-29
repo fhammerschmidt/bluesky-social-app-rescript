@@ -29,7 +29,7 @@ external retry: (int, JsPromise.reason => bool, unit => promise<'a>) => promise<
 @module("#/lib/async/retry")
 external networkRetry: (int, unit => promise<'a>) => promise<'a> = "networkRetry"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external isRecordNotFoundError: JsPromise.reason => bool = "isRecordNotFoundError"
 
 let getThreadgateRecord = NativeControl.createPreparedAwaitRecovery(

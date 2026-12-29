@@ -33,12 +33,3 @@ module ButtonIcon = {
   type props = {icon: TEMPLATE.icon, size?: [#lg], position?: [#right]}
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
-
-module FeedReportSubject: {
-  let make: RescriptAtproto.FeedView.t => dict<unknown>
-} = {
-  external fields: RescriptAtproto.FeedView.t => dict<unknown> = "%identity"
-
-  let make = view =>
-    dict{...fields(view), "$type": JsValue.toUnknown("app.bsky.feed.defs#generatorView")}
-}

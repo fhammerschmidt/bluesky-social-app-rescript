@@ -1,7 +1,7 @@
 # push-notification
 
 Sends sample APNS payloads to a booted iOS simulator via `xcrun simctl push`.
-Useful for exercising `useNotificationsHandler` (`src/lib/hooks/useNotificationHandler.ts`)
+Useful for exercising `useNotificationsHandler` (`src/lib/hooks/useNotificationHandler.res`)
 without a real APNS round-trip — foreground display behavior, tap responses,
 and notification-driven navigation.
 
@@ -91,7 +91,7 @@ navigation path, not the data fetch.
 1. Copy an existing `.apns` file in `payloads/` whose shape matches.
 2. Set `aps.mutable-content: 1` and a real `aps.alert.{title,body}`.
 3. Match the payload shape to `NotificationPayload` in
-   `src/lib/hooks/useNotificationHandler.ts` for the `reason` you're testing.
+   `src/lib/hooks/useNotificationHandler.res` for the `reason` you're testing.
 4. Use `__RECIPIENT_DID__` as the placeholder for the recipient — `send.sh`
    substitutes it at send time. Use it anywhere a DID needs to belong to the
    logged-in user (typically `recipientDid`, and post `subject` for likes/replies).

@@ -24,7 +24,7 @@ type lightPalette = {
   primary_900: string,
 }
 
-@module("#/alf/themes") external lightPalette: lightPalette = "lightPalette"
+@module("#/alf/alfThemes") external lightPalette: lightPalette = "lightPalette"
 
 @get external appQrCardEnable: PostUi.features => string = "WebAppQrCardEnable"
 

@@ -27,11 +27,11 @@ jest.mock('react-native-uuid', () => ({
   default: {v4: mockUuidV4},
 }))
 jest.mock('#/env', () => ({IS_NATIVE: mockIsNative}))
-jest.mock('#/analytics/identifiers/sessionStorage', () =>
-  jest.requireActual<typeof import('./sessionStorage')>(
+jest.mock('#/analytics/identifiers/AnalyticsSessionStorage', () =>
+  jest.requireActual<typeof import('./AnalyticsSessionStorage')>(
     mockIsNative
-      ? '#/analytics/identifiers/sessionStorage/index.ts'
-      : '#/analytics/identifiers/sessionStorage/index.web.ts',
+      ? '#/analytics/identifiers/AnalyticsSessionStorage.res.js'
+      : '#/analytics/identifiers/AnalyticsSessionStorageWeb',
   ),
 )
 jest.mock('#/storage', () => ({
@@ -72,12 +72,12 @@ function emitAppState(state: string) {
   mockAppStateListeners.forEach(listener => listener(state))
 }
 
-function loadSession(): typeof import('./session') {
-  let session: typeof import('./session') | undefined
+function loadSession(): typeof import('./AnalyticsSession') {
+  let session: typeof import('./AnalyticsSession') | undefined
   jest.isolateModules(() => {
     const {z} = require('zod') as typeof import('zod')
     sessionValidation = jest.spyOn(z.ZodType.prototype, 'safeParse')
-    session = require('./session')
+    session = require('./AnalyticsSession')
   })
   return session!
 }

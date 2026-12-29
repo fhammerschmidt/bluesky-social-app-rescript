@@ -218,3 +218,5 @@ let \"ThemedQrCard" = React.component((
     </NativeView>
   </LazyViewShot>
 })
+
+let make = \"ThemedQrCard"

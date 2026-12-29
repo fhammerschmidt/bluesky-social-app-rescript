@@ -13,7 +13,7 @@ type postRecord = {
 }
 
 type threadgateRecord
-type threadgateView = {record: unknown}
+type threadgateView = {record: unknown, lists?: array<RescriptAtproto.Graph.listView>}
 @get external threadgate: RescriptAtproto.PostView.t => Nullable.t<threadgateView> = "threadgate"
 @get external threadgatePresent: RescriptAtproto.PostView.t => threadgateView = "threadgate"
 
@@ -282,3 +282,5 @@ type replyAuthorProps = {parentAuthor: string}
 external replyAuthor: React.component<replyAuthorProps> = "PostRepliedTo"
 
 @set external setThreadgateRecord: (threadgateView, threadgateRecord) => unit = "record"
+
+@get external recordEmbed: postRecord => Nullable.t<unknown> = "embed"

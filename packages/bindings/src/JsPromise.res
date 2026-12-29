@@ -31,9 +31,9 @@ let errorMessage = reason =>
 // Native Promise.all consumes undefined slots without manufacturing resolved
 // promises; the middle promise may itself resolve to a nullish value.
 @val @scope("Promise")
-external all3OptionalNullable: (
-  (option<promise<'a>>, option<promise<Nullable.t<'b>>>, option<promise<'c>>)
-) => promise<(Nullable.t<'a>, Nullable.t<'b>, Nullable.t<'c>)> = "all"
+external all3OptionalOption: (
+  (option<promise<'a>>, option<promise<option<'b>>>, option<promise<'c>>)
+) => promise<(Nullable.t<'a>, option<'b>, Nullable.t<'c>)> = "all"
 
 @val @scope("Promise") external allSettled: array<promise<'a>> => promise<unknown> = "allSettled"
 
@@ -115,3 +115,7 @@ external allSettledOptional: array<option<promise<'a>>> => promise<array<settlem
 @set external setErrorName: (JsError.t, string) => unit = "name"
 
 @send external thenMapWithRejection: (promise<'a>, 'a => 'b, reason => 'b) => promise<'b> = "then"
+
+@val @scope("Promise")
+external all4: ((promise<'a>, promise<'b>, promise<'c>, promise<'d>)) => promise<('a, 'b, 'c, 'd)> =
+  "all"

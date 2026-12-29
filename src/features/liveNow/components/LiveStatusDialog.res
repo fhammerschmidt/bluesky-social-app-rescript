@@ -81,7 +81,7 @@ let \"LiveStatus" = React.component((
   let queryClient = ReactQuery.useQueryClient()
   let openLink = LiveViewerUi.useOpenLink()
   let moderationOpts = PostUi.useModerationOpts()
-  let reportDialogControl = LiveViewerUi.useGlobalReportDialogControl()
+  let reportDialogControl = GlobalDialogControls.useGlobalDialogsControlContext().reportDialogControl
   let dialogContext = LiveViewerUi.useDialogContext()
   let moderation = React.useMemo2(() =>
     moderationOpts
@@ -277,12 +277,7 @@ let \"LiveStatus" = React.component((
         {if JsValue.isTruthy(status) {
           let click = LiveViewerUi.createStaticClick(() => {
             let openReport = () =>
-              reportDialogControl->LiveViewerUi.openReport({
-                subject: dict{
-                  ...LiveViewerUi.statusView(status),
-                  "$type": JsValue.toUnknown("app.bsky.actor.defs#statusView"),
-                },
-              })
+              reportDialogControl.open_({subject: ReportSubject.statusView(status)})
             if dialogContext.isWithinDialog {
               dialogContext.close(openReport)
             } else {

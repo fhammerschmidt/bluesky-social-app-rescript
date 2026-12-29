@@ -142,30 +142,42 @@ jest.mock('#/view/com/util/LoadingPlaceholder', () => {
   }
   return {LoadingPlaceholder: C, make: C}
 })
-jest.mock('./ProfileHeaderStandard', () => ({
-  ProfileHeaderStandard: (p: Record<string, unknown>) => {
+jest.mock('./ProfileHeaderStandard', () => {
+  const ProfileHeaderStandard = (p: Record<string, unknown>) => {
     'use no memo'
     mockStandard(p)
     return <MockText>STANDARD</MockText>
-  },
-  HeaderStandardButtons: (p: Record<string, unknown>) => {
+  }
+  const HeaderStandardButtons = (p: Record<string, unknown>) => {
     'use no memo'
     mockStandardButtons(p)
     return <MockText>STANDARD-BUTTONS</MockText>
-  },
-}))
-jest.mock('./ProfileHeaderLabeler', () => ({
-  ProfileHeaderLabeler: (p: Record<string, unknown>) => {
+  }
+  return {
+    ProfileHeaderStandard,
+    make: ProfileHeaderStandard,
+    HeaderStandardButtons,
+    Buttons$make: HeaderStandardButtons,
+  }
+})
+jest.mock('./ProfileHeaderLabeler', () => {
+  const ProfileHeaderLabeler = (p: Record<string, unknown>) => {
     'use no memo'
     mockLabeler(p)
     return <MockText>LABELER</MockText>
-  },
-  HeaderLabelerButtons: (p: Record<string, unknown>) => {
+  }
+  const HeaderLabelerButtons = (p: Record<string, unknown>) => {
     'use no memo'
     mockLabelerButtons(p)
     return <MockText>LABELER-BUTTONS</MockText>
-  },
-}))
+  }
+  return {
+    ProfileHeaderLabeler,
+    make: ProfileHeaderLabeler,
+    HeaderLabelerButtons,
+    Buttons$make: HeaderLabelerButtons,
+  }
+})
 
 const profile = {did: 'did:plc:owner', handle: 'owner.test'} as Props['profile']
 const labeler = {

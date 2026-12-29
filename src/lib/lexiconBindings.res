@@ -188,3 +188,35 @@ external feedPostRecord: schema<RescriptAtproto.PostRecord.t<unknown>> = "post"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "video"))
 external typedVideoView: schema<RescriptAtproto.VideoView.t> = "view"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileView: schema<ProfileModeration.view> = "profileView"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileViewDetailed: schema<ProfileModeration.view> = "profileViewDetailed"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external statusView: schema<SdkModeration.statusView> = "statusView"
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external listView: schema<RescriptAtproto.Graph.listView> = "listView"
+
+type profileLinkRef = {uri: string, cid: string}
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileLinkView: schema<profileLinkRef> = "profileLinkView"
+
+@module("#/lexicons") @scope(("com", "atproto", "repo", "strongRef"))
+external strongRef: schema<SdkModeration.strongRef> = "main"
+
+type externalViewWithRefs = {associatedRefs: Nullable.t<array<SdkModeration.strongRef>>}
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external articleExternalView: schema<externalViewWithRefs> = "viewArticle"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external galleryExternalView: schema<externalViewWithRefs> = "viewGallery"
+
+// The same SDK post schema validates the real RichText facet representation.
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecordWithFacets: schema<RescriptAtproto.PostRecord.t<SdkRichText.facet>> = "post"

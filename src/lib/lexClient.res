@@ -1,11 +1,5 @@
 module Factory = RescriptAtproto.Client.Factory
 
-@module("#/analytics/identifiers") @return(nullable)
-external getDeviceId: unit => option<string> = "getDeviceId"
-
-@module("#/analytics/identifiers") @return(nullable)
-external getSessionId: unit => option<string> = "getSessionId"
-
 type agent = Factory.agentInput<Fetch.init, Fetch.response>
 
 type options = {
@@ -65,15 +59,14 @@ let withDeviceSessionHeaders = (input: agent): agent => {
     did: None,
     fetchHandler: (path, init) => {
       let headers = Fetch.headers(Fetch.initHeaders(init))
-      let deviceId = getDeviceId()
-      let sessionId = getSessionId()
+      let deviceId = Identifiers.getDeviceId()->Nullable.toOption
+      let sessionId = Identifiers.getSessionId()
       switch deviceId {
       | Some(id) if id !== "" => Fetch.setHeader(headers, "x-atproto-device-id", id)
       | _ => ()
       }
-      switch sessionId {
-      | Some(id) if id !== "" => Fetch.setHeader(headers, "x-atproto-session-id", id)
-      | _ => ()
+      if sessionId !== "" {
+        Fetch.setHeader(headers, "x-atproto-session-id", sessionId)
       }
       Factory.fetchHandler(agent, path, ForeignCopies.initWithHeaders(init, headers))
     },
