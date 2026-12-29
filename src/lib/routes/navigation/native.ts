@@ -9,7 +9,7 @@ import {
 } from '@react-navigation/native'
 import {type NativeStackNavigationProp} from '@react-navigation/native-stack'
 
-import {type SidebarTab} from '#/lib/routes/tab-to-nav-item'
+import {type SidebarTab} from '#/lib/routes/tabToNavItem'
 import {
   type BottomTabNavigatorParams,
   type CommonNavigationDestination,

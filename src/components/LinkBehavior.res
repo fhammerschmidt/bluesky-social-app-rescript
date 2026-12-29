@@ -24,16 +24,6 @@ type navigationProps = {
 type baseProps = {...navigationProps, disableMismatchWarning?: bool}
 type options = {...baseProps, displayText: string, overridePresentation?: bool}
 
-type routeMatcher
-
-@module("#/routes") @scope("router") @return(nullable)
-external matchName: string => option<routeMatcher> = "matchName"
-
-@send external buildHref: (routeMatcher, option<params>) => option<string> = "build"
-
-@module("#/routes") @scope("router")
-external matchPath: string => (string, option<params>) = "matchPath"
-
 @module("#/lib/hooks/useNavigationDeduped")
 external useNavigationDeduped: unit => Navigation.navigation = "useNavigationDeduped"
 
@@ -47,7 +37,7 @@ let resolveHref = (to: destination) =>
   | Route({?screen, ?params, ?href}) =>
     switch screen {
     | Some(screen) if screen !== "" =>
-      matchName(screen)->Option.flatMap(route => buildHref(route, params))
+      Routes.router.matchName(screen)->Option.map(route => route.build(params))
     | _ => href->Option.flatMap(path => path === "" ? None : Some(resolvePath(path)))
     }
   }
@@ -162,7 +152,8 @@ let useLink = (
           } else if newTab || String.startsWith(href, "http") || String.startsWith(href, "mailto") {
             UseOpenLink.openOne(openLink, href)
           } else {
-            let (screen, params) = matchPath(href)
+            let (screen, params) = Routes.router.matchPath(href)
+            let params = Some(params)
             let parent = if AppEnv.isNative && screen !== "NotFound" {
               let names =
                 navigation->Navigation.getStateOptional->Option.flatMap(Navigation.routeNames)

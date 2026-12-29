@@ -55,10 +55,7 @@ let abortError = reason => {
 
 type account = {did: string, handle: string}
 type routeParams = {name: string, rkey: string}
-type route = {name: string, params: routeParams}
-
-@module("#/lib/routes/helpers")
-external getCurrentRoute: ReactNavigation.state => route = "getCurrentRoute"
+@get external postThreadParams: ReactNavigation.stateRoute => routeParams = "params"
 
 type deleteInput = {uri: string}
 
@@ -77,9 +74,9 @@ let makeDelete = (
     ->JsPromise.thenWithRejection(
       _ => {
         toast(translate(Lingui.msg({message: "Post deleted", context: "toast"})))
-        let route = getCurrentRoute(ReactNavigation.getState(navigation))
-        if route.name == "PostThread" {
-          let params = route.params
+        let route = NavigationRoutes.getCurrentRoute(ReactNavigation.getStateOptional(navigation))
+        if ReactNavigation.routeName(route) == "PostThread" {
+          let params = postThreadParams(route)
           switch currentAccount {
           | Nullable.Value(account)
             if isAuthor && (params.name == account.handle || params.name == account.did) =>

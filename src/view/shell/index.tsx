@@ -14,7 +14,7 @@ import {useNotificationsHandler} from '#/lib/hooks/useNotificationHandler'
 import {useOTAUpdateRecovery} from '#/lib/hooks/useOTAUpdates'
 import {useNotificationChannels} from '#/lib/notifications/channels'
 import {useNotificationsRegistration} from '#/lib/notifications/notifications'
-import {isStateAtTabRoot} from '#/lib/routes/helpers'
+import {isStateAtTabRoot} from '#/lib/routes/NavigationRoutes'
 import {useDialogFullyExpandedCountContext} from '#/state/dialogs'
 import {useSession} from '#/state/session'
 import {

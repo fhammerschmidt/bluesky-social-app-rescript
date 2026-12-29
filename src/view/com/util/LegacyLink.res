@@ -1,15 +1,7 @@
 module Style = NativeStyle
-module Events = NativeEvents
 module Navigation = ReactNavigation
 
 type action = LinkBehavior.action
-type tabState = | @as(0) InsideAtRoot | @as(1) Inside | @as(2) Outside
-
-@module("#/lib/routes/helpers")
-external tabState: (option<Navigation.state>, string) => tabState = "getTabState"
-
-@module("#/state/events") external emitSoftReset: unit => unit = "emitSoftReset"
-
 let exemptPaths = ["/robots.txt", "/security.txt", "/.well-known/"]
 
 // The legacy component intentionally preserves its current tab and native
@@ -23,7 +15,7 @@ let onPressInner = (~navigation, ~href, ~action, ~openLink, ~joinIntent, ~event)
     isMiddleClick || (isWeb && LinkBehavior.isClickEventWithMetaKey(event->Option.getUnsafe))
   let shouldHandle = switch event {
   | None => true
-  | Some(event) if !isWeb => !Events.defaultPrevented(event)
+  | Some(event) if !isWeb => !NativeEvents.defaultPrevented(event)
   | Some(event) =>
     let targetsAllowed = switch BrowserNavigation.clickCurrentTarget(event) {
     | Nullable.Value(element) =>
@@ -33,8 +25,8 @@ let onPressInner = (~navigation, ~href, ~action, ~openLink, ~joinIntent, ~event)
       }
     | _ => true
     }
-    if !Events.defaultPrevented(event) && (isLeftClick || isMiddleClick) && targetsAllowed {
-      Events.preventGestureDefault(event)
+    if !NativeEvents.defaultPrevented(event) && (isLeftClick || isMiddleClick) && targetsAllowed {
+      NativeEvents.preventGestureDefault(event)
       true
     } else {
       false
@@ -53,13 +45,14 @@ let onPressInner = (~navigation, ~href, ~action, ~openLink, ~joinIntent, ~event)
       ) {
         UseOpenLink.openOne(openLink, href)
       } else {
-        let (screen, params) = LinkBehavior.matchPath(href)
+        let (screen, params) = Routes.router.matchPath(href)
+        let params = Some(params)
         switch action->Option.getOr(#push) {
         | #push => Navigation.dispatch(navigation, Navigation.stackPush(screen, params))
         | #replace => Navigation.dispatch(navigation, Navigation.stackReplace(screen, params))
         | #navigate =>
-          switch tabState(Navigation.getStateOptional(navigation), screen) {
-          | InsideAtRoot => emitSoftReset()
+          switch NavigationRoutes.getTabState(Navigation.getStateOptional(navigation), screen) {
+          | NavigationRoutes.InsideAtRoot => Events.emitSoftReset()
           | _ => Navigation.navigateWithPop(navigation, screen, params, {"pop": true})
           }
         }
@@ -110,13 +103,13 @@ type props = {
   onPointerLeave?: unit => unit,
   onBeforePress?: unit => unit,
   accessible?: bool,
-  accessibilityActions?: array<Events.accessibilityActionInfo>,
-  onAccessibilityAction?: Events.accessibilityActionEvent => unit,
+  accessibilityActions?: array<NativeEvents.accessibilityActionInfo>,
+  onAccessibilityAction?: NativeEvents.accessibilityActionEvent => unit,
   accessibilityLabel?: string,
   accessibilityHint?: string,
   disabled?: bool,
-  onPress?: Events.gestureResponderEvent => unit,
-  onLongPress?: Events.gestureResponderEvent => unit,
+  onPress?: NativeEvents.gestureResponderEvent => unit,
+  onLongPress?: NativeEvents.gestureResponderEvent => unit,
   ref?: ReactRef.t<NativeView.node>,
 }
 
@@ -187,7 +180,7 @@ module LegacyView = {
     }, (navigation, navigationAction, href, openLink, onBeforePress, joinIntent))
     let actions = Array.concat(
       accessibilityActions->Option.getOr([]),
-      [{Events.name: "activate", label: ?title}],
+      [{NativeEvents.name: "activate", label: ?title}],
     )
     let dataSet = dataSetFor(dataSet, anchorNoUnderline)
     let children = switch children {
@@ -196,7 +189,7 @@ module LegacyView = {
       <Text>{React.string(title->Option.filter(value => value !== "")->Option.getOr("link"))}</Text>
     }
     if noFeedback->Option.getOr(false) {
-      let handle = (event: Events.accessibilityActionEvent) =>
+      let handle = (event: NativeEvents.accessibilityActionEvent) =>
         if event.nativeEvent["actionName"] === "activate" {
           onPress(None)
         } else {
@@ -281,7 +274,7 @@ type textOverrides = {
   dataSet: option<NativeView.dataSet>,
   title: option<string>,
   hrefAttrs: attrs,
-  onPress: option<Events.gestureResponderEvent> => unit,
+  onPress: option<NativeEvents.gestureResponderEvent> => unit,
   accessibilityRole: [#link],
   href: string,
 }
@@ -343,7 +336,7 @@ module InlineView = {
     let press = ReactState.useCallback10(event => {
       let displayText = labelText(text)
       if !disableMismatchWarningFlag && UrlHelpers.linkRequiresWarning(href, displayText) {
-        event->Option.forEach(Events.preventGestureDefaultIfPresent)
+        event->Option.forEach(NativeEvents.preventGestureDefaultIfPresent)
         linkWarningDialogControl.open_({href, displayText})
       }
       let modified = AppEnv.isWeb && href !== "#" && event->Option.mapOr(false, isModifiedEvent)
@@ -351,7 +344,7 @@ module InlineView = {
         onBeforePress->Option.forEach(callback => callback())
         switch onPress {
         | Some(callback) =>
-          event->Option.forEach(Events.preventGestureDefaultIfPresent)
+          event->Option.forEach(NativeEvents.preventGestureDefaultIfPresent)
           callback()
         | None =>
           onPressInner(

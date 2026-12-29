@@ -35,7 +35,6 @@ import {
 import {useWebScrollRestoration} from '#/lib/hooks/useWebScrollRestoration'
 import {moderationPushDestination} from '#/lib/notifications/moderationPush'
 import {useCallOnce} from '#/lib/once'
-import {getCurrentRoute, getTabState, TabState} from '#/lib/routes/helpers'
 import {getNavigationActionFromPath, LINKING} from '#/lib/routes/linking'
 import {
   getCommonNavigationAction,
@@ -43,7 +42,12 @@ import {
   getTabNavigationAction,
   getTabResetAction,
 } from '#/lib/routes/navigation'
-import {type SidebarTab} from '#/lib/routes/tab-to-nav-item'
+import {
+  getCurrentRoute,
+  getTabState,
+  TabState,
+} from '#/lib/routes/NavigationRoutes'
+import {type SidebarTab} from '#/lib/routes/tabToNavItem'
 import {
   type BottomTabNavigatorParams,
   type CommonNavigationDestination,

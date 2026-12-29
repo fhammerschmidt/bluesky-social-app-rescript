@@ -47,9 +47,6 @@ let isFeedSourceFeedInfo = feed => kind(feed) == #feed
 type queryProps = {uri: string}
 let feedSourceInfoQueryKey = ({uri}: queryProps) => ["getFeedSourceInfo", uri]
 
-@module("#/routes") @scope("router")
-external matchPath: string => (string, dict<string>) = "matchPath"
-
 let routeForUri = uri => {
   let parsed = RescriptAtproto.AtUri.make(uri)
   let collection =
@@ -57,7 +54,7 @@ let routeForUri = uri => {
   let href = `/profile/${RescriptAtproto.AtUri.hostname(
       parsed,
     )}/${collection}/${RescriptAtproto.AtUri.rkey(parsed)}`
-  let (name, params) = matchPath(href)
+  let (name, params) = Routes.router.matchPath(href)
   {href, name, params}
 }
 

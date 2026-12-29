@@ -14,15 +14,15 @@ import {useNavigation, useNavigationState} from '@react-navigation/native'
 import {UNREAD_NOTIFICATION_CAP} from '#/lib/constants'
 import {useAccountSwitcher} from '#/lib/hooks/useAccountSwitcher'
 import {useOpenComposer} from '#/lib/hooks/useOpenComposer'
+import {makeProfileLink} from '#/lib/routes/links'
 import {
   getCurrentRoute,
   getTabState,
   isCurrentProfileRoute,
   isTab,
   TabState,
-} from '#/lib/routes/helpers'
-import {makeProfileLink} from '#/lib/routes/links'
-import {type SidebarTab} from '#/lib/routes/tab-to-nav-item'
+} from '#/lib/routes/NavigationRoutes'
+import {type SidebarTab} from '#/lib/routes/tabToNavItem'
 import {
   type CommonNavigatorParams,
   type NavigationProp,

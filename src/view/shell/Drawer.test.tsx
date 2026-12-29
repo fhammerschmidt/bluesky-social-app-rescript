@@ -4,7 +4,7 @@ import type * as ReactNavigation from '@react-navigation/native'
 import {fireEvent, render, renderHook} from '@testing-library/react-native'
 
 import {useNavigationTabState} from '#/lib/hooks/useNavigationTabState'
-import {buildStateObject} from '#/lib/routes/helpers'
+import {buildStateObject} from '#/lib/routes/NavigationRoutes'
 import {type State} from '#/lib/routes/types'
 import {DrawerContent} from './Drawer'
 

@@ -125,3 +125,9 @@ external defineGetter: ('target, string, getterDescriptor<'a>) => 'target = "def
 @val @scope("Object") external isSame: ('a, 'a) => bool = "is"
 
 @val @scope("Object") external hasOwn: ('a, string) => bool = "hasOwn"
+
+@val @scope("Object")
+external fromIterableEntries: Iterable.t<(string, 'a)> => dict<'a> = "fromEntries"
+
+@module("@babel/runtime/helpers/objectWithoutProperties")
+external omitBabelRestDict: (dict<'a>, array<string>) => dict<'a> = "default"
