@@ -15,16 +15,10 @@ jest.mock('#/lib/appState', () => ({
   }),
 }))
 
-jest.mock('#/logger', () => ({
-  Logger: {
-    create: () => ({
-      info: jest.fn(),
-      debug: jest.fn(),
-      error: jest.fn(),
-    }),
-    Context: {Metric: 'metric'},
-  },
-}))
+jest.mock('#/logger', () => {
+  const create = () => ({info: jest.fn(), debug: jest.fn(), error: jest.fn()})
+  return {create, Logger: {create, Context: {Metric: 'metric'}}}
+})
 
 jest.mock('#/env', () => ({
   METRICS_API_HOST: 'https://test.metrics.api',

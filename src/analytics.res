@@ -68,7 +68,7 @@ let defaultMetric = (event, payload, metadata) => {
   AnalyticsMetrics.metrics.track(event, payload, Some(snapshot))
 }
 
-let defaultLogger = AnalyticsLogging.createLogger(AnalyticsLogging.defaultContext, dict{})
+let defaultLogger = AnalyticsLogging.createLogger(#logger, dict{})
 
 let context = {
   logger: defaultLogger,
@@ -159,7 +159,7 @@ module ProviderView = {
       let base = {...parentContext.metadata.base, deviceId: id, ?isBetaUser}
       let combinedMetadata = {...combined, base, geolocation}
       let logger = AnalyticsLogging.createLogger(
-        AnalyticsLogging.defaultContext,
+        #logger,
         Metadata.getMetadataForLogger(combinedMetadata),
       )
       let metric = (event, payload, extraMetadata) =>
