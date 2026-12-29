@@ -108,3 +108,6 @@ type anchorStyle
 @send external removeAnchor: (Dom.element, downloadAnchor) => downloadAnchor = "removeChild"
 
 @new external blobFromString: (array<string>, fileOptions) => blob = "Blob"
+
+// A File is natively a Blob; this safe foreign upcast preserves its identity.
+external blobOfFile: ExpoFileSystem.browserFile => blob = "%identity"

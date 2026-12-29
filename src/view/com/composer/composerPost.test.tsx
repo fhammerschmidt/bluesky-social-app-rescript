@@ -86,8 +86,8 @@ jest.mock('#/state/queries/threadgate', () => ({
 jest.mock('#/state/gallery', () => ({
   pasteImage: (uri: string) => mockPaste(uri),
 }))
-jest.mock('./videos/metadata', () => ({
-  getVideoMetadata: (file: File) => mockMetadata(file),
+jest.mock('./videos/ComposerVideoMetadata', () => ({
+  fromFile: (file: File) => mockMetadata(file),
 }))
 jest.mock('#/components/Toast', () => ({
   show: (text: string, opts: {type: string}) => mockToast(text, opts),
