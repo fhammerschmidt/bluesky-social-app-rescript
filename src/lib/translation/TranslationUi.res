@@ -7,9 +7,6 @@ type prefs = {appLanguage: string}
 @module("#/state/preferences/PreferenceProviders")
 external useLanguagePrefs: unit => prefs = "useLanguagePrefs"
 
-@module("#/locale/helpers")
-external codeToLanguageName: (string, string) => string = "codeToLanguageName"
-
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/env") external isTranslationSupported: bool = "IS_TRANSLATION_SUPPORTED"
 type logger

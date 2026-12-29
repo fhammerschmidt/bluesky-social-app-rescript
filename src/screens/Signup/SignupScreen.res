@@ -226,7 +226,7 @@ let make = (~onPressBack) => {
                       RescriptUi.alignCenter,
                     ])}
                   >
-                    <SignupRootUi.AppLanguageDropdown />
+                    <AppLanguageDropdown />
                     <NativeView
                       style={gtMobile
                         ? Style.Array([

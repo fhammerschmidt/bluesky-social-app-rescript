@@ -3,7 +3,7 @@ import {Modal} from 'react-native'
 import {SafeAreaProvider} from 'react-native-safe-area-context'
 import {fireEvent, render} from '@testing-library/react-native'
 
-import {ComposePost} from '#/view/com/composer/Composer'
+import {ComposePost} from '#/view/com/composer/ComposePost'
 import * as env from '#/env'
 import {EditPostComposer} from '#/features/editPost/EditPostComposer'
 import {Composer} from './ShellComposer'
@@ -19,8 +19,11 @@ jest.mock('#/env', () => ({
 jest.mock('#/state/shell/ShellComposerState', () => ({
   useComposerState: () => mockComposerState,
 }))
-jest.mock('#/view/com/composer/Composer', () => ({
-  ComposePost: () => null,
+jest.mock('#/view/com/composer/ComposePost', () => {
+  const compose = () => null
+  return {ComposePost: compose, make: compose}
+})
+jest.mock('#/view/com/composer/ComposerLifecycle', () => ({
   useComposerCancelRef: () => ({current: {onPressCancel: mockCancel}}),
 }))
 jest.mock('#/features/editPost/EditPostComposer', () => {
@@ -35,9 +38,12 @@ jest.mock('#/alf', () => {
     useTheme: () => ({atoms: {bg: {backgroundColor: 'white'}}}),
   }
 })
-jest.mock('#/components/Tooltip', () => ({
-  SheetCompatProvider: ({children}: React.PropsWithChildren) => children,
-}))
+jest.mock('#/components/Tooltip', () => {
+  const mock = {
+    SheetCompatProvider: ({children}: React.PropsWithChildren) => children,
+  }
+  return {...mock, SheetCompatProviderView$make: mock.SheetCompatProvider}
+})
 
 afterEach(() => {
   jest.restoreAllMocks()

@@ -18,3 +18,14 @@ module Static = {
   type props = {intensity: float, tint: [#dark], style: NativeStyle.t}
   @module("expo-blur") external make: React.component<props> = "BlurView"
 }
+
+module AnimatedContent = {
+  type props = {
+    animatedProps: intensity,
+    style: NativeStyle.t,
+    tint: [#systemMaterialDark],
+    children: React.element,
+  }
+
+  @module("expo-blur") external make: React.component<props> = "BlurView"
+}

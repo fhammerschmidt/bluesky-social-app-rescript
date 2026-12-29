@@ -1,7 +1,7 @@
 import {expect, test} from '@jest/globals'
 
 import {add, type ConsoleTransportEntry, getEntries} from '#/logger/logDump'
-import {LogContext, LogLevel} from '#/logger/types'
+import {LogContext, LogLevel} from '#/logger/LoggerTypes'
 
 test('works', () => {
   const items: ConsoleTransportEntry[] = [

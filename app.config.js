@@ -1,6 +1,6 @@
 // @ts-check
 const pkg = require('./package.json')
-const {getNativeQueries} = require('./src/components/ShareDialog/catalog.ts')
+const NATIVE_SHARE_QUERIES = require('./src/components/ShareDialog/native-queries.json')
 
 /**
  * @param {import('@expo/config-types').ExpoConfig} _config
@@ -51,7 +51,11 @@ module.exports = function (_config) {
    * Apps the share sheet can detect, generated from the share platform
    * catalog. Changing these needs a native build.
    */
-  const SHARE_PLATFORM_QUERIES = getNativeQueries()
+  const SHARE_PLATFORM_QUERIES = {
+    iosSchemes: [...NATIVE_SHARE_QUERIES.iosSchemes],
+    androidPackages: [...NATIVE_SHARE_QUERIES.androidPackages],
+    androidSchemes: [...NATIVE_SHARE_QUERIES.androidSchemes],
+  }
 
   const IOS_ICON_FILE =
     PLATFORM === 'web' // web build doesn't like .icon files

@@ -18,3 +18,8 @@ let animateHost = (host, keyframes, options) =>
     }
   | _ => ()
   }
+
+type animation
+@send external animateRequired: (Dom.element, array<keyframe>, options) => animation = "animate"
+@set external setOnFinish: (animation, unit => unit) => unit = "onfinish"
+@send external cancel: animation => unit = "cancel"

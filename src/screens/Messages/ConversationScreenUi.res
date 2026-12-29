@@ -21,11 +21,6 @@ type zoom = {enabled: bool}
 @module("#/lib/hooks/useViewportZoomLock")
 external useViewportZoomLock: zoom => unit = "useViewportZoomLock"
 
-module ErrorView = {
-  type props = {title: string, message: string, onRetry?: unit => unit, onGoBack?: unit => unit}
-  @module("#/components/Error") external make: React.component<props> = "Error"
-}
-
 type conversationParams = {conversation: string}
 
 @module("#/lib/hooks/useBottomBarOffset")
@@ -89,5 +84,5 @@ external approve: method = "approveJoinRequest"
 @module("#/lexicons") @scope(("chat", "bsky", "group"))
 external reject: method = "rejectJoinRequest"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (JsPromise.reason, method) => option<joinError> = "matchXrpcError"

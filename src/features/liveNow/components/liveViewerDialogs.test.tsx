@@ -125,6 +125,9 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('#/components/moderation/ReportDialog', () => ({
   useGlobalReportDialogControl: () => mockReport,
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useGlobalDialogsControlContext: () => ({reportDialogControl: mockReport}),
+}))
 jest.mock('#/components/Dialog', () => ({
   Outer: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Handle: ({difference}: {difference?: boolean}) => {

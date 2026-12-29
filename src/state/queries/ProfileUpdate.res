@@ -9,21 +9,12 @@ type checkCommitted = (Nullable.t<ProfileModeration.view>, JsPromise.reason) => 
 type params = {
   profile: ProfileModeration.view,
   updates: updates,
-  newUserAvatar: Nullable.t<MediaImageTypes.imageMeta>,
-  newUserBanner: Nullable.t<MediaImageTypes.imageMeta>,
+  newUserAvatar?: Null.t<MediaImageTypes.imageMeta>,
+  newUserBanner?: Null.t<MediaImageTypes.imageMeta>,
   checkCommitted?: checkCommitted,
 }
 
-type verificationInput = {profile: ProfileModeration.view}
-
-@module("#/state/queries/verification/useUpdateProfileVerificationCache")
-external useUpdateProfileVerificationCache: unit => verificationInput => promise<unit> =
-  "useUpdateProfileVerificationCache"
-
-type uploadResult = {blob: RescriptAtproto.BlobRef.t}
-
-@module("#/lib/api")
-external uploadBlob: (Client.t, string, string) => promise<uploadResult> = "uploadBlob"
+type uploadResult = Client.uploadBody
 
 @module("#/lib/async/until")
 external until: (
@@ -46,7 +37,7 @@ let textOrAbsent = text =>
 
 let uploadMedia = (client, media: Nullable.t<MediaImageTypes.imageMeta>) =>
   switch media {
-  | Nullable.Value(media) => Some(uploadBlob(client, media.path, media.mime))
+  | Nullable.Value(media) => Some(UploadBlob.uploadBlob(client, Uri(media.path), Some(media.mime)))
   | _ => None
   }
 
@@ -128,15 +119,25 @@ let whenAppViewReady = async (client, actor, committed) => {
   )
 }
 
+// Undefined means no media change; explicit null removes the existing image.
+let nullableMedia = media =>
+  switch media {
+  | None => Nullable.undefined
+  | Some(Null.Null) => Nullable.null
+  | Some(Value(media)) => Nullable.make(media)
+  }
+
 let useProfileUpdateMutation = () => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let updateProfileVerificationCache = useUpdateProfileVerificationCache()
+  let updateProfileVerificationCache = UseUpdateProfileVerificationCache.useUpdateProfileVerificationCache()
   ReactQuery.useAsyncSuccessMutation({
     ReactQuery.mutationFn: async (
-      {profile, updates, newUserAvatar, newUserBanner, ?checkCommitted}: params,
+      {profile, updates, ?newUserAvatar, ?newUserBanner, ?checkCommitted}: params,
     ) => {
+      let newUserAvatar = nullableMedia(newUserAvatar)
+      let newUserBanner = nullableMedia(newUserBanner)
       let avatarUpload = uploadMedia(pdsClient, newUserAvatar)
       let bannerUpload = uploadMedia(pdsClient, newUserBanner)
 

@@ -67,12 +67,20 @@ jest.mock('#/state/queries/preferences', () => ({
 jest.mock('#/lib/moderation/useGlobalLabelStrings', () => ({
   useGlobalLabelStrings: () => mockStrings,
 }))
-jest.mock('#/components/forms/ToggleButton', () => ({
-  Group: mockComponent('group'),
-  Button: mockComponent('toggle'),
-  ButtonText:
-    jest.requireActual<typeof import('react-native')>('react-native').Text,
-}))
+jest.mock('#/components/forms/ToggleButton', () => {
+  const Group = mockComponent('group')
+  const Button = mockComponent('toggle')
+  const ButtonText =
+    jest.requireActual<typeof import('react-native')>('react-native').Text
+  return {
+    Group,
+    Button,
+    ButtonText,
+    GroupView$make: Group,
+    ButtonView$make: Button,
+    TextView$make: ButtonText,
+  }
+})
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))

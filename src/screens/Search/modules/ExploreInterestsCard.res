@@ -51,7 +51,10 @@ let getTags = data => {
   interests.tags->Nullable.toOption
 }
 
-let \"ExploreInterestsCard" = React.component(() => {
+type emptyProps = {}
+
+@react.componentWithProps
+let make = (_: emptyProps) => {
   let t = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
   let {data: preferences} = usePreferencesQuery()
@@ -175,4 +178,6 @@ let \"ExploreInterestsCard" = React.component(() => {
       </View>
     </>
   }
-})
+}
+
+let \"ExploreInterestsCard" = make
