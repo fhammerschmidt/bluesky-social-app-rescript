@@ -101,7 +101,7 @@ external storybookScreen: Registry.screenComponent = "StorybookScreen"
 @module("#/view/screens/DebugMod")
 external debugModScreen: Registry.screenComponent = "DebugModScreen"
 
-@module("#/features/inviteFriends")
+@module("#/features/inviteFriends/InviteScannerScreen")
 external inviteScannerScreen: Registry.screenComponent = "InviteScannerScreen"
 
 @module("#/screens/E2E/SharedPreferencesTesterScreen")

@@ -1,6 +1,6 @@
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {InviteFriendsDialog} from '#/features/inviteFriends'
+import {InviteFriendsDialog} from '#/features/inviteFriends/InviteFriendsDialog'
 
 export default function InviteFriendsStory() {
   const control = Dialog.useDialogControl()

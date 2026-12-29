@@ -206,7 +206,6 @@ jest.mock('#/components/contacts/components/HeroImage', () => {
   const Component = () => null
   return {ContactsHeroImage: Component, make: Component}
 })
-jest.mock('#/features/inviteFriends', () => ({InviteFriendsDialog: () => null}))
 jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
   const Component = () => null
   return {InviteFriendsDialog: Component, make: Component}

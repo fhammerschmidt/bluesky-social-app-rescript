@@ -149,12 +149,13 @@ jest.mock('#/components/Dialog', () => ({
   ),
   Close: () => null,
 }))
-jest.mock('#/features/inviteFriends', () => ({
-  InviteFriendsDialog: (props: {control: {id: number}}) => {
+jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
+  const mockComponent = (props: {control: {id: number}}) => {
     mockInvite(props)
     return null
-  },
-}))
+  }
+  return {InviteFriendsDialog: mockComponent, make: mockComponent}
+})
 jest.mock('expo-image', () => ({
   Image: (props: unknown) => {
     mockImage(props)

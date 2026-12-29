@@ -69,11 +69,6 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module InviteFriendsDialog = {
-  type props = {control: BadgeUi.dialogControl}
-  @module("#/features/inviteFriends") external make: React.component<props> = "InviteFriendsDialog"
-}
-
 type route = {name: [#FindContactsFlow], params: option<unknown>}
 @module("#/Navigation") external navigate: route => unit = "navigate"
 

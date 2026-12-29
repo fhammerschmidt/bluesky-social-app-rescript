@@ -7,3 +7,5 @@ type props = {
 }
 
 let \"ThemedQrCard": React.component<props>
+
+let make: React.component<props>
