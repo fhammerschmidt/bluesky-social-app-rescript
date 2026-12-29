@@ -13,6 +13,7 @@ type featureAccess = {
 
 type context = {...baseContext, features?: featureAccess}
 @get external topicsEnable: featureAccess => string = "TopicsEnable"
+@get external isBskyTeam: featureAccess => string = "IsBskyTeam"
 
 type analyticsContext = {...baseContext, features: featureAccess}
 
