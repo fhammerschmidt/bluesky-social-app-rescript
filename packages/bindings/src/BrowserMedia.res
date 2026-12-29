@@ -106,3 +106,5 @@ type anchorStyle
 @set external setAnchorDisplay: (anchorStyle, string) => unit = "display"
 @send external appendAnchor: (Dom.element, downloadAnchor) => downloadAnchor = "appendChild"
 @send external removeAnchor: (Dom.element, downloadAnchor) => downloadAnchor = "removeChild"
+
+@new external blobFromString: (array<string>, fileOptions) => blob = "Blob"
