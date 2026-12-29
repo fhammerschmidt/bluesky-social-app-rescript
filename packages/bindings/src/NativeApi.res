@@ -166,3 +166,30 @@ module AppState = {
 external roundToNearestPixel: float => float = "roundToNearestPixel"
 
 @val external cancelIdleCallback: float => unit = "cancelIdleCallback"
+
+@module("react-native")
+external useColorScheme: unit => Nullable.t<[#light | #dark]> = "useColorScheme"
+
+module Accessibility = {
+  @module("react-native") @scope("AccessibilityInfo")
+  external isReduceMotionEnabled: unit => promise<bool> = "isReduceMotionEnabled"
+
+  type subscription
+
+  @module("react-native") @scope("AccessibilityInfo")
+  external addReduceMotionChangedListener: (
+    @as("reduceMotionChanged") _,
+    bool => unit,
+  ) => subscription = "addEventListener"
+
+  @module("react-native") @scope("AccessibilityInfo")
+  external addScreenReaderChangedListener: (
+    @as("screenReaderChanged") _,
+    bool => unit,
+  ) => subscription = "addEventListener"
+
+  @module("react-native") @scope("AccessibilityInfo")
+  external isScreenReaderEnabled: unit => promise<bool> = "isScreenReaderEnabled"
+
+  @send external remove: subscription => unit = "remove"
+}
