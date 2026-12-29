@@ -21,7 +21,7 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({params: mockParams}),
   useNavigation: () => ({setParams: mockSetParams}),
 }))
-jest.mock('#/state/email-verification', () => ({
+jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmailVerification}),
 }))
 jest.mock('#/state/messages/MessageDrafts', () => ({
@@ -94,55 +94,58 @@ jest.mock('react-native-reanimated', () => ({
  * reads `defaultValue` once, only changes through the imperative API, and
  * reports every change back through `onChange`.
  */
-jest.mock('#/components/Composer', () => {
+jest.mock('#/components/Composer/ComposerEditor', () => {
   const {useEffect, useImperativeHandle, useRef, useState} =
     jest.requireActual<typeof import('react')>('react')
   const {TextInput} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const Composer = ({
+    internalApiRef,
+    defaultValue,
+    editable,
+    onChange,
+  }: {
+    internalApiRef: React.Ref<unknown>
+    defaultValue: string
+    editable: boolean
+    onChange: (text: string) => void
+  }) => {
+    'use no memo'
+    const [value, setValue] = useState(defaultValue)
+    const isFirstRender = useRef(true)
+    useImperativeHandle(internalApiRef, () => ({
+      clear: () => {
+        mockClear()
+        setValue('')
+      },
+      insert: (text: string) => {
+        mockInsert(text)
+        setValue(current => current + text)
+      },
+      setAutocompleteAnchor: () => {},
+    }))
+    useEffect(() => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false
+        return
+      }
+      onChange(value)
+    }, [value, onChange])
+    return (
+      <TextInput
+        testID="input"
+        accessibilityLabel="input"
+        accessibilityHint=""
+        value={value}
+        editable={editable}
+        onChangeText={setValue}
+      />
+    )
+  }
   return {
     useComposerInternalApiRef: () => useRef(null),
-    Composer: ({
-      internalApiRef,
-      defaultValue,
-      editable,
-      onChange,
-    }: {
-      internalApiRef: React.Ref<unknown>
-      defaultValue: string
-      editable: boolean
-      onChange: (text: string) => void
-    }) => {
-      const [value, setValue] = useState(defaultValue)
-      const isFirstRender = useRef(true)
-      useImperativeHandle(internalApiRef, () => ({
-        clear: () => {
-          mockClear()
-          setValue('')
-        },
-        insert: (text: string) => {
-          mockInsert(text)
-          setValue(current => current + text)
-        },
-        setAutocompleteAnchor: () => {},
-      }))
-      useEffect(() => {
-        if (isFirstRender.current) {
-          isFirstRender.current = false
-          return
-        }
-        onChange(value)
-      }, [value, onChange])
-      return (
-        <TextInput
-          testID="input"
-          accessibilityLabel="input"
-          accessibilityHint=""
-          value={value}
-          editable={editable}
-          onChangeText={setValue}
-        />
-      )
-    },
+    Composer,
+    make: Composer,
   }
 })
 

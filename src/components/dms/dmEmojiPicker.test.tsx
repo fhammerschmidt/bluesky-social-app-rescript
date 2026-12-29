@@ -141,27 +141,30 @@ jest.mock('@bsky.app/expo-emoji-picker', () => ({
     return <MockView testID="nativeEmojiPicker">{props.children}</MockView>
   },
 }))
-jest.mock('#/components/ContextMenu/context', () => ({
+jest.mock('#/components/ContextMenu/ContextMenuContext', () => ({
   useContextMenuContext: () => ({
     measurement: mockMeasurement,
     close: mockClose,
   }),
   useContextMenuMenuContext: () => ({align: mockAlign, xOffset: 8}),
 }))
-jest.mock('#/components/ContextMenu', () => ({
-  Item: (props: nativeItem) => {
-    mockItem(props)
-    return (
-      <MockPressable
-        accessibilityLabel={props.label}
-        accessibilityHint=""
-        disabled={props.disabled}
-        onPress={props.onPress}>
-        {props.children(mockHover)}
-      </MockPressable>
-    )
-  },
-}))
+jest.mock('#/components/ContextMenu', () => {
+  const components = {
+    Item: (props: nativeItem) => {
+      mockItem(props)
+      return (
+        <MockPressable
+          accessibilityLabel={props.label}
+          accessibilityHint=""
+          disabled={props.disabled}
+          onPress={props.onPress}>
+          {props.children(mockHover)}
+        </MockPressable>
+      )
+    },
+  }
+  return {...components, ItemView$make: components.Item}
+})
 jest.mock('#/components/EmojiPicker', () => ({
   Root: (
     props: PropsWithChildren<{

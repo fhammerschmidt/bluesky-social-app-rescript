@@ -1,4 +1,4 @@
-type imageUri = {uri: string, width: float, height: float, altText?: string}
+type imageUri = ShellComposerState.imageUri
 type mediaOptions = {imageUris?: array<imageUri>, openGallery?: bool}
 type shortcut = [#camera | #gallery]
 type props = {onOpenComposer: mediaOptions => unit, onShortcutPress?: shortcut => unit}

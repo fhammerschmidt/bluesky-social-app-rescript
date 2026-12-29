@@ -27,12 +27,6 @@ type backgroundContext = {
 external useBackgroundNotificationPreferences: unit => backgroundContext =
   "useBackgroundNotificationPreferences"
 
-@module("#/lib/notifications/channels") external chatChannelId: string = "CHAT_CHANNEL_ID"
-
-@module("#/lib/notifications/channels")
-external openNotificationChannelSettings: string => promise<unit> =
-  "openNotificationChannelSettings"
-
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
 

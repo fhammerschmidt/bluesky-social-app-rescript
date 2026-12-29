@@ -5,19 +5,9 @@ module Stack = NavigationStack
 module Nav = ReactNavigation
 module Ui = RescriptUi
 
-module SignupQueued = {
-  @module("#/screens/SignupQueued")
-  external make: React.component<SettingsScreenUi.emptyProps> = "SignupQueued"
-}
-
 module Onboarding = {
   @module("#/screens/Onboarding")
   external make: React.component<SettingsScreenUi.emptyProps> = "Onboarding"
-}
-
-module PolicyUpdateOverlay = {
-  @module("#/components/PolicyUpdateOverlay")
-  external make: React.component<SettingsScreenUi.emptyProps> = "PolicyUpdateOverlay"
 }
 
 type readiness = RequiresLogin | SignupQueued | LoggedOutOverlay | Onboarding | Ready

@@ -13,10 +13,3 @@ module LinearGradientBackground = {
   @module("#/components/LinearGradientBackground")
   external make: React.component<props> = "LinearGradientBackground"
 }
-
-module AppLanguageDropdown = {
-  type props = {}
-
-  @module("#/components/AppLanguageDropdown")
-  external make: React.component<props> = "AppLanguageDropdown"
-}

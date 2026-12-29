@@ -2,7 +2,7 @@ type props = {
   control: BadgeUi.dialogControl,
   convoId: string,
   did: string,
-  onAfterSubmit?: unit => unit,
+  onAfterSubmit?: GlobalDialogControls.submitted => unit,
 }
 
 let \"ReportConversationDialog": React.component<props>

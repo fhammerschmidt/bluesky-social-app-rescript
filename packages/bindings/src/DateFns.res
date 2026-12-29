@@ -6,3 +6,12 @@
 @module("date-fns") external subYears: (Date.t, int) => Date.t = "subYears"
 
 @module("date-fns") external isToday: Date.t => bool = "isToday"
+
+type locale
+type formatDistanceOptions = {addSuffix?: bool, includeSeconds?: bool, locale?: locale}
+
+@module("date-fns")
+external formatDistance: (Date.t, Date.t, formatDistanceOptions) => string = "formatDistance"
+
+// Match the existing date-fns/format direct subpath for numeric timestamps.
+@module("date-fns/format") external formatTimestamp: (float, string) => string = "format"

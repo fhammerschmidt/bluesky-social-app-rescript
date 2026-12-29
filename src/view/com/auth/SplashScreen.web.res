@@ -40,7 +40,7 @@ module Footer = {
         )}
       </SplashUi.FooterLink>
       <NativeView style=RescriptUi.flex1 />
-      <SignupRootUi.AppLanguageDropdown />
+      <AppLanguageDropdown />
     </NativeView>
   }
 }

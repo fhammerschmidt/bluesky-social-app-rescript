@@ -27,9 +27,6 @@ type postQuery = {data: Nullable.t<RescriptAtproto.PostView.t>, isError: bool}
 @module("#/state/queries/post")
 external usePostQuery: RescriptAtproto.AtUri.uriString => postQuery = "usePostQuery"
 
-@module("#/alf/util/useColorModeTheme")
-external useThemeName: unit => [#light | #dark | #dim] = "useThemeName"
-
 type subject = {uri: string, authorDid: string, mode: mode}
 type successMetric = {uri: string, authorDid: string, mode: mode, sky: sky}
 

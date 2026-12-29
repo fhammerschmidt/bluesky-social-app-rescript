@@ -72,7 +72,7 @@ let \"LanguageBtn" = React.component((raw: dict<unknown>) => {
           >
             {React.string(
               currentLanguages
-              ->Array.map(lang => U.codeToLanguageName(lang, langPrefs.appLanguage))
+              ->Array.map(lang => LocaleHelpers.codeToLanguageName(lang, langPrefs.appLanguage))
               ->Array.join(", "),
             )}
           </U.Text>
@@ -182,7 +182,7 @@ let \"PostLanguageSelect" = (
               let langCodes = historyItem->String.split(",")
               let langName =
                 langCodes
-                ->Array.map(code => U.codeToLanguageName(code, langPrefs.appLanguage))
+                ->Array.map(code => LocaleHelpers.codeToLanguageName(code, langPrefs.appLanguage))
                 ->Array.join(" + ")
               <U.Menu.Item
                 key=historyItem

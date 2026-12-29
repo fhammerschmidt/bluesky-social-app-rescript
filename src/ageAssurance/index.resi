@@ -1,9 +1,4 @@
-type context = {
-  @as("Access") accessValues: AgeAssuranceTypes.accessValues,
-  @as("Status") statusValues: AgeAssuranceTypes.statusValues,
-  state: AgeAssuranceTypes.state,
-  flags: AgeAssuranceTypes.flags,
-}
+type context = AgeAssuranceContext.context
 
 let logger: AgeAssuranceLogger.t
 let prefetchAgeAssuranceConfig: unit => unit

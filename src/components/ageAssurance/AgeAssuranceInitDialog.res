@@ -283,7 +283,7 @@ module Inner = {
                 <TextFieldUi.LabelText>
                   {Lingui.trans(Lingui.msgTag`Your preferred language`)}
                 </TextFieldUi.LabelText>
-                <AgeAssuranceDialogUi.LanguageSelect
+                <LanguageSelect
                   label={translate(Lingui.msgTag`Preferred language`)}
                   value=?language
                   onChange={value => {

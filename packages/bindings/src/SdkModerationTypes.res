@@ -1,6 +1,14 @@
 // The SDK's moderation configuration is a plain record, not a class.
 // Opaque SDK-owned leaf values are carried through without reconstruction.
-type mutedWord
+type mutedWord = {
+  @as("$type") kind?: string,
+  id?: string,
+  value: string,
+  targets: array<string>,
+  expiresAt?: string,
+  actorTarget?: string,
+}
+
 type interpretedLabelDefinition
 type labelPreference = [#ignore | #warn | #hide]
 type prefsLabeler = {did: string, labels: dict<labelPreference>}
@@ -18,3 +26,5 @@ type options = {
   prefs: fullPrefs,
   labelDefs?: dict<array<interpretedLabelDefinition>>,
 }
+
+@get @return(nullable) external mutedWords: fullPrefs => option<array<mutedWord>> = "mutedWords"

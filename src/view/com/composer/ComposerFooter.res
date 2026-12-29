@@ -14,7 +14,7 @@ type props = {
   canAddPoll: bool,
   showAddButton: bool,
   onError: string => unit,
-  onSelectVideo: (string, Picker.asset) => unknown,
+  onSelectVideo: (string, Picker.asset) => promise<unit>,
   onAddPost: unit => unit,
   currentLanguages: array<string>,
   onSelectLanguage: string => unit,
@@ -40,24 +40,12 @@ type breakpoints = {gtPhone: bool}
 @get external pollsEnable: PostUi.features => string = "PollsEnable"
 @module("#/env") external isWeb: bool = "IS_WEB"
 
-type imageMeta = {path: string, width: float, height: float, mime: Nullable.t<string>}
-
-@module("#/state/gallery")
-external createComposerImage: imageMeta => promise<T.image> = "createComposerImage"
-
 type logger
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, {"safeMessage": string}) => unit = "error"
 
 type toastOptions = {@as("type") kind: [#warning]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
-
-module Camera = {
-  type props = {disabled: bool, onAdd: array<T.image> => unit}
-
-  @module("#/view/com/composer/photos/OpenCameraBtn")
-  external make: React.component<props> = "OpenCameraBtn"
-}
 
 module GifButton = {
   let make = SelectGifBtn.\"SelectGifBtn"
@@ -175,7 +163,7 @@ let \"ComposerFooter" = (
           let selectedImages = []
           let _ = await assets
           ->Array.map(async image => {
-            let composerImage = await createComposerImage({
+            let composerImage = await ComposerImageState.createComposerImage({
               path: image->Picker.uri,
               width: image->Picker.width,
               height: image->Picker.height,
@@ -226,7 +214,7 @@ let \"ComposerFooter" = (
               onSelectAssets
               autoOpen=?openGallery
             />
-            <Camera disabled={isImages ? isMaxImages : V.isTruthy(media)} onAdd=onImageAdd />
+            <OpenCameraBtn disabled={isImages ? isMaxImages : V.isTruthy(media)} onAdd=onImageAdd />
             <GifButton onSelectGif disabled={V.isTruthy(media)} />
             {if isPollsEnabled && canAddPoll {
               <PollButton

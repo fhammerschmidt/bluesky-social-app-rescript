@@ -23,11 +23,13 @@ const mockToast = jest.fn()
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockToast(...args),
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {startInactiveSpan: jest.fn(), withActiveSpan: jest.fn()},
 }))
 jest.mock('#/lib/media/manip', () => ({downloadAndResize: jest.fn()}))
-jest.mock('#/state/gallery', () => ({createComposerImage: jest.fn()}))
+jest.mock('#/state/ComposerImageState', () => ({
+  createComposerImage: jest.fn(),
+}))
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 function wrapper({children}: PropsWithChildren) {
   return <I18nProvider i18n={i18n}>{children}</I18nProvider>

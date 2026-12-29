@@ -1,6 +1,6 @@
 import {renderHook} from '@testing-library/react-native'
 
-import {useCopyForSubject} from './copy'
+import {useCopyForSubject} from './ReportCopy'
 
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),

@@ -19,8 +19,8 @@ module InnerReady = {
     let onHeaderLayout = (event: NativeEvents.sizeEvent) =>
       setHeaderHeight(event.nativeEvent["layout"].height)
     let {params}: ReactNavigation.route<ConversationScreenUi.params> = ReactNavigation.useRoute()
-    let {needsEmailVerification} = RequestUi.useEmail()
-    let emailDialogControl = RequestUi.useEmailControl()
+    let {needsEmailVerification} = EmailVerification.useEmail()
+    let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
 
     let unreadRequestCount = switch convo {
     | Null.Value(convo) if convo.kind === #group =>
@@ -37,10 +37,8 @@ module InnerReady = {
       if needsEmailVerification {
         // Defer this until after the navigator's state listener closes dialogs.
         Timer.setTimeoutDefault(() =>
-          RequestUi.openEmail(
-            emailDialogControl,
-            {
-              id: RequestUi.verify,
+          emailDialogControl.open_(
+            EmailDialogTypes.Verify({
               instructions: [
                 React.jsxKeyed(
                   Lingui.transComponent,
@@ -50,7 +48,7 @@ module InnerReady = {
                 ),
               ],
               onCloseWithoutVerifying: () => ConversationScreenUi.goBack(navigation, #navigate),
-            },
+            }),
           )
         )->ignore
       }
@@ -180,7 +178,7 @@ module Inner = {
         >
           <MessagesListHeader convo />
         </LayoutHeaderUi.Center>
-        <ConversationScreenUi.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Something went wrong`)}
           message={translate(Lingui.msgTag`We couldn't load this conversation`)}
           onRetry={() => error.retry()}

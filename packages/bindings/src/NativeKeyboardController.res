@@ -33,7 +33,8 @@ external awareScrollView: React.component<dict<unknown>> = "KeyboardAwareScrollV
 module AwareScrollView = {
   type props = {
     style: NativeStyle.t,
-    keyboardShouldPersistTaps: [#handled],
+    keyboardShouldPersistTaps?: [#handled],
+    centerContent?: bool,
     children: React.element,
   }
 
@@ -67,3 +68,18 @@ type scrollHostProps
 
 @module("react-native-keyboard-controller")
 external rawChatScrollView: React.component<dict<unknown>> = "KeyboardChatScrollView"
+
+type hideSubscription
+
+@module("react-native-keyboard-controller") @scope("KeyboardEvents")
+external addDidHideListener: (@as("keyboardDidHide") _, unit => unit) => hideSubscription =
+  "addListener"
+
+@send external removeHideListener: hideSubscription => unit = "remove"
+
+module Provider = {
+  type props = {children: React.element, preload?: bool}
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardProvider"
+}
