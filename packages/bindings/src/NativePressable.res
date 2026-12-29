@@ -451,3 +451,16 @@ module NavigationLink = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module PointerPress = {
+  type props<'result> = {
+    accessibilityHint: option<string>,
+    accessibilityLabel: string,
+    style: NativeStyle.t,
+    onPointerDown: NativeEvents.pointerEvent => unit,
+    onPress: NativeEvents.gestureResponderEvent => 'result,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props<'result>> = "Pressable"
+}

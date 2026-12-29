@@ -1,18 +1,8 @@
-import {
-  forwardRef,
-  useCallback,
-  useContext,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import {forwardRef, useContext} from 'react'
 import {
   FlatList,
   type FlatListProps,
-  type GestureResponderEvent,
   type LayoutChangeEvent,
-  Pressable,
   type ScrollView,
   type StyleProp,
   View,
@@ -23,22 +13,14 @@ import {useLingui} from '@lingui/react'
 import * as DismissableLayer from '@radix-ui/react-dismissable-layer'
 import * as FocusGuards from '@radix-ui/react-focus-guards'
 import * as FocusScope from '@radix-ui/react-focus-scope'
-import {RemoveScrollBar} from 'react-remove-scroll-bar'
 
-import {logger} from '#/logger'
 import {useA11y} from '#/state/a11y'
-import {useDialogStateControlContext} from '#/state/dialogs'
 import {type ListMethods} from '#/view/com/util/List'
 import {atoms as a, flatten, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
 import {Context} from '#/components/Dialog/DialogContext'
-import {
-  type DialogControlProps,
-  type DialogInnerProps,
-  type DialogOuterProps,
-} from '#/components/Dialog/types'
+import {type DialogInnerProps} from '#/components/Dialog/types'
 import {TimesLarge_Stroke2_Corner0_Rounded as X} from '#/components/icons/SvgIconTimes'
-import {Portal} from '#/components/Portal'
 
 export {
   useDialogContext,
@@ -55,150 +37,7 @@ export const WEB_DIALOG_HEIGHT = '80vh'
 const stopPropagation = (e: any) => e.stopPropagation()
 const preventDefault = (e: any) => e.preventDefault()
 
-export function Outer({
-  children,
-  control,
-  onOpen,
-  onClose,
-  preventDismiss = false,
-  webOptions,
-}: React.PropsWithChildren<DialogOuterProps>) {
-  const {_} = useLingui()
-  const {gtMobile} = useBreakpoints()
-  const [isOpen, setIsOpen] = useState(false)
-  const {setDialogIsOpen} = useDialogStateControlContext()
-
-  const open = useCallback(() => {
-    onOpen?.()
-    setDialogIsOpen(control.id, true)
-    setIsOpen(true)
-  }, [setIsOpen, setDialogIsOpen, control.id, onOpen])
-
-  const close = useCallback<DialogControlProps['close']>(
-    cb => {
-      setDialogIsOpen(control.id, false)
-      setIsOpen(false)
-
-      try {
-        /*
-         * Nested rather than `&&`: React Compiler cannot lower a logical
-         * expression in a test position inside a `try`.
-         */
-        if (cb) {
-          if (typeof cb === 'function') {
-            // This timeout ensures that the callback runs at the same time as it would on native. I.e.
-            // console.log('Step 1') -> close(() => console.log('Step 3')) -> console.log('Step 2')
-            // This should always output 'Step 1', 'Step 2', 'Step 3', but without the timeout it would output
-            // 'Step 1', 'Step 3', 'Step 2'.
-            setTimeout(cb)
-          }
-        }
-      } catch (e: any) {
-        logger.error(`Dialog closeCallback failed`, {
-          message: e.message,
-        })
-      }
-
-      onClose?.()
-    },
-    [control.id, onClose, setDialogIsOpen],
-  )
-
-  /*
-   * When a press starts inside the dialog and ends on the backdrop, such as
-   * a drag to select text in a field, the browser fires the click on their
-   * common ancestor, which is outside the dialog. Only a press that started
-   * where it ended counts as a background press.
-   */
-  const pressStartTarget = useRef<unknown>(null)
-
-  const handleBackgroundPress = useCallback(
-    async (e: GestureResponderEvent) => {
-      const startTarget = pressStartTarget.current
-      pressStartTarget.current = null
-      if (startTarget && startTarget !== e.target) return
-      if (preventDismiss) return
-      webOptions?.onBackgroundPress ? webOptions.onBackgroundPress(e) : close()
-    },
-    [webOptions, close, preventDismiss],
-  )
-
-  useImperativeHandle(
-    control.ref,
-    () => ({
-      open,
-      close,
-    }),
-    [close, open],
-  )
-
-  const context = useMemo(
-    () => ({
-      close,
-      isNativeDialog: false,
-      presentationBottomOffset: 0,
-      isNativePopover: false,
-      nativeSnapPoint: 0,
-      disableDrag: false,
-      preventDismiss,
-      setDisableDrag: () => {},
-      isWithinDialog: true,
-      isHeightConstrained: false,
-      setContentScrollViewTag: () => {},
-    }),
-    [close, preventDismiss],
-  )
-
-  return (
-    <>
-      {isOpen && (
-        <Portal>
-          <Context.Provider value={context}>
-            <RemoveScrollBar />
-            <Pressable
-              accessibilityHint={undefined}
-              accessibilityLabel={_(msg`Close active dialog`)}
-              // The Pressable creates the stacking context for the overlay.
-              style={a.z_10}
-              onPointerDown={e => {
-                pressStartTarget.current = e.target
-              }}
-              onPress={handleBackgroundPress}>
-              <View
-                style={[
-                  web(a.fixed),
-                  a.inset_0,
-                  a.px_xl,
-                  webOptions?.alignCenter ? a.justify_center : undefined,
-                  a.align_center,
-                  {
-                    overflowY: 'auto',
-                    paddingVertical: gtMobile ? '10vh' : a.pt_xl.paddingTop,
-                  },
-                ]}>
-                <Backdrop />
-                {/**
-                 * This is needed to prevent centered dialogs from overflowing
-                 * above the screen, and provides a "natural" centering so that
-                 * stacked dialogs appear relatively aligned.
-                 */}
-                <View
-                  style={[
-                    a.w_full,
-                    a.z_20,
-                    a.align_center,
-                    web({minHeight: '60vh', position: 'static'}),
-                  ]}>
-                  {children}
-                </View>
-              </View>
-            </Pressable>
-          </Context.Provider>
-        </Portal>
-      )}
-    </>
-  )
-}
+export {Backdrop, Outer} from '#/components/Dialog/DialogPresentation'
 
 /**
  * @deprecated use `Dialog.ScrollableInner` instead
@@ -391,21 +230,4 @@ export function Close() {
  */
 export function Handle(_props: {difference?: boolean; fill?: string}) {
   return null
-}
-
-export function Backdrop() {
-  const t = useTheme()
-  const {reduceMotionEnabled} = useA11y()
-  return (
-    <View style={{opacity: 0.8}}>
-      <View
-        style={[
-          a.fixed,
-          a.inset_0,
-          {backgroundColor: t.palette.black},
-          !reduceMotionEnabled && a.fade_in,
-        ]}
-      />
-    </View>
-  )
 }

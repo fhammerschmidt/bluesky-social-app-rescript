@@ -11,7 +11,7 @@ type MockSheetProps = {
 }
 let mockSheetProps: MockSheetProps = {}
 
-jest.mock('#/state/dialogs', () => ({
+jest.mock('#/state/dialogs/DialogStateContext', () => ({
   useDialogStateControlContext: () => ({
     setDialogIsOpen: mockSetDialogIsOpen,
     setFullyExpandedCount: mockSetFullyExpandedCount,
