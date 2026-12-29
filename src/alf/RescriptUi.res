@@ -743,3 +743,8 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 
 @get @return(nullable)
 external flattenedMarginLeft: dict<unknown> => option<float> = "marginLeft"
+
+@get external primary975: palette => string = "primary_975"
+@get external negative900: palette => string = "negative_900"
+@get external negative975: palette => string = "negative_975"
+@get external fontScaleName: fonts => string = "scale"

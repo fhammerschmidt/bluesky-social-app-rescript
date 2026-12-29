@@ -23,7 +23,7 @@ module InnerApp = {
     // The original React Compiler cached this account subtree, then the
     // splash and theme wrappers independently. Keep those stable boundaries
     // when compiling lowered JSX; account changes still remount the keyed tree.
-    let toastOutlet = React.useMemo0(() => <AppRootLifecycle.ToastOutlet />)
+    let toastOutlet = React.useMemo0(() => <Toast.Outlet />)
     let accountContent = React.useMemo2(() =>
       <VideoVolumeContext>
         <ActiveVideoWebContext>
