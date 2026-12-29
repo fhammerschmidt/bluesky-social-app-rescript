@@ -4,7 +4,8 @@ module Thumbnail = {
   type props = {
     source: source,
     style: NativeStyle.t,
-    accessibilityIgnoresInvertColors: bool,
+    accessibilityIgnoresInvertColors?: bool,
+    accessible?: bool,
     useAppleWebpCodec?: bool,
     blurRadius?: float,
     contentFit?: [#cover | #contain],

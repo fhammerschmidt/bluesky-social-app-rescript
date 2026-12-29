@@ -89,3 +89,6 @@ let hasImage = (content, opts) =>
     }
   | Livestream(_) => false
   }
+
+@get external livestreamTitle: AtmosphereContent.livestreamView => string = "title"
+@get external livestreamImage: AtmosphereContent.livestreamView => option<string> = "image"

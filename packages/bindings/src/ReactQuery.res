@@ -2,6 +2,8 @@ type client
 @module("@tanstack/react-query") external useQueryClient: unit => client = "useQueryClient"
 
 type queryKey
+// A homogeneous root-prefix array is a valid native TanStack query key.
+external prefixKey: array<string> => queryKey = "%identity"
 type queryCache
 type query
 type findOptions = {queryKey: queryKey}

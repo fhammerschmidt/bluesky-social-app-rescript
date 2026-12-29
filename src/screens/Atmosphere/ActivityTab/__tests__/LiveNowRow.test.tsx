@@ -35,27 +35,33 @@ jest.mock('#/alf', () => ({
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
-jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => ({
-  AtmosphereContentItem: ({children}: {children: React.ReactNode}) => children,
-  useAtmosphereIsActive: () => true,
-  useAtmosphereMetricContext: () => ({surface: 'tab', tab: 'combined'}),
-  useLogContentPress: () => mockContentPress,
-  useLogProfilePress: () => mockProfilePress,
-}))
+jest.mock('#/components/atmosphere/metrics/AtmosphereMetricsContext', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {
+    AtmosphereContentItem: Mock,
+    ContentItem$make: Mock,
+    useAtmosphereIsActive: () => true,
+    useAtmosphereMetricContext: () => ({surface: 'tab', tab: 'combined'}),
+    useLogContentPress: () => mockContentPress,
+    useLogProfilePress: () => mockProfilePress,
+  }
+})
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => undefined,
 }))
 jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))
-jest.mock('#/components/MediaInsetBorder', () => ({
-  MediaInsetBorder: () => null,
-}))
+jest.mock('#/components/MediaInsetBorder', () => {
+  const Mock = () => null
+  return {MediaInsetBorder: Mock, make: Mock}
+})
 jest.mock('#/components/ProfileHoverCard', () => ({
   ProfileHoverCard: ({children}: {children: React.ReactNode}) => children,
 }))
 jest.mock('expo-image', () => ({Image: () => null}))
-jest.mock('#/components/atmosphere/AppName', () => ({
-  AppName: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/atmosphere/AppName', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {AppName: Mock, make: Mock}
+})
 jest.mock('#/components/Typography', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
@@ -71,13 +77,23 @@ jest.mock('#/components/Link', () => {
     InlineLinkText: Text,
   }
 })
-jest.mock('#/components/Gallery/GenericGallery', () => ({
-  Bleed: ({children}: {children: React.ReactNode}) => children,
-  Root: ({children}: {children: React.ReactNode}) => children,
-  Item: ({children}: {children: (props: object) => React.ReactNode}) =>
-    children({}),
-  useItemCursorStyle: () => undefined,
-}))
+jest.mock('#/components/Gallery/GenericGallery', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  const Item = ({children}: {children: (props: object) => React.ReactNode}) =>
+    children({})
+  return {
+    Bleed: Mock,
+    Root: Mock,
+    Item,
+    RootView$make: Mock,
+    ItemView$make: Item,
+    useItemCursorStyle: () => undefined,
+  }
+})
+jest.mock('#/components/Gallery/Bleed', () => {
+  const Mock = ({children}: {children: React.ReactNode}) => children
+  return {Bleed: Mock, make: Mock}
+})
 
 const stream: Livestream = {
   type: 'livestream',

@@ -27,3 +27,8 @@ let getContentMetricContextProps = (
 
 let getContentMetric = (content, rest) =>
   getContentMetricContextProps(Identity.kind(content), Identity.view(content), rest)
+
+let recommendationSource = context =>
+  context
+  ->Option.flatMap(context => String.split(context, ":")->Array.get(0))
+  ->Option.filter(source => source !== "")

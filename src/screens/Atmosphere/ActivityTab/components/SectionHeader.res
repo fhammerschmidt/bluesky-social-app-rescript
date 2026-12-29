@@ -50,5 +50,3 @@ let make = (~title, ~subtitle=?, ~description=?, ~divider, ~testID=?) => {
     }}
   </NativeView>
 }
-
-let \"SectionHeader" = make

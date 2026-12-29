@@ -23,14 +23,13 @@ module Link = {
 
 @get external articleTitle: AtmosphereContent.articleView => string = "title"
 @get external galleryTitle: AtmosphereContent.galleryView => string = "title"
-@get external livestreamTitle: AtmosphereContent.livestreamView => string = "title"
 
 let contentTitle = content =>
   switch content {
   | AtmosphereContent.Article({view}) => articleTitle(view)
   | Publication({view}) => view.title
   | Gallery({view}) => galleryTitle(view)
-  | Livestream({view}) => livestreamTitle(view)
+  | Livestream({view}) => ActivityContentFields.livestreamTitle(view)
   }
 
 @inline(never)

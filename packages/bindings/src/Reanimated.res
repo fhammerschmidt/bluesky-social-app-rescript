@@ -56,6 +56,7 @@ type layoutWorklet = unit => layoutAnimation
 
 module View = {
   type props = {
+    testID?: string,
     style?: NativeStyle.t,
     accessible?: bool,
     onLayout?: NativeEvents.layoutEvent => unit,
@@ -806,3 +807,8 @@ module StyledText = {
 }
 
 @send external scrollToY: (scrollView, {y: float, animated: bool}) => unit = "scrollTo"
+
+@module("react-native-reanimated") external withRepeat: (float, int, bool) => float = "withRepeat"
+
+@module("react-native-reanimated")
+external cancelAnimation: sharedValue<'a> => unit = "cancelAnimation"
