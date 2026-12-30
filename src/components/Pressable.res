@@ -15,10 +15,9 @@ type props = {
 let make = (props: props) => {
   let {?children, ?style} = props
   let rest = JsObject.omitBabelRest(props, ["children", "style"])
-  React.jsx(
-    NativePressable.raw,
-    ObjectSpread.copyUpdate(rest, () => {"style": style, "children": children}),
-  )
+  <NativePressable.Raw
+    {...ObjectSpread.copyUpdate(rest, () => {"style": style, "children": children})}
+  />
 }
 
 let \"Pressable" = make

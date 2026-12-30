@@ -89,6 +89,10 @@ module Accessible = {
 
 @module("react-native") external raw: React.component<dict<unknown>> = "Pressable"
 
+module Raw = {
+  @module("react-native") external make: React.component<dict<unknown>> = "Pressable"
+}
+
 module StyledAction = {
   type props = {
     style: NativeStyle.t,
