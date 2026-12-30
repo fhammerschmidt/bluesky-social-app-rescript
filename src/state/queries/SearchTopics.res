@@ -9,8 +9,6 @@ type options = {limit?: float, staleTime?: float, keepPreviousResults?: bool}
 @module("#/lexicons") @scope(("app", "bsky", "feed"))
 external searchTopics: Client.method<params, result> = "searchTopics"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
-
 let useSearchTopicsQuery = (q, enabled, options: option<options>) => {
   let client = SessionContexts.useAppviewClient()
   let {?limit, ?staleTime, ?keepPreviousResults} = options->Option.getOr({})
@@ -21,7 +19,7 @@ let useSearchTopicsQuery = (q, enabled, options: option<options>) => {
       None,
     ),
     previousSignalEnabled: enabled,
-    previousSignalStaleTime: staleTime->Option.getOr(oneMinute),
+    previousSignalStaleTime: staleTime->Option.getOr(QueryTiming.oneMinute),
     previousSignalRun: async ({signal}) => {
       let response = await client->Client.callWithSignal(
         searchTopics,

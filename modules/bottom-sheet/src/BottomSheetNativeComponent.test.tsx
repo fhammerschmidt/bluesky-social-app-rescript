@@ -8,12 +8,12 @@ import {
 } from 'react-native'
 import {act, render} from '@testing-library/react-native'
 
+import {BottomSheetNativeComponent} from './BottomSheetNativeComponent'
+import {BottomSheetOutlet, BottomSheetProvider} from './BottomSheetPortal'
 import {
   type BottomSheetPresentationSizeChangeEvent,
   type BottomSheetViewProps,
-} from './BottomSheet.types'
-import {BottomSheetNativeComponent} from './BottomSheetNativeComponent'
-import {BottomSheetOutlet, BottomSheetProvider} from './BottomSheetPortal'
+} from './BottomSheetTypes'
 
 type NativeViewProps = Pick<
   BottomSheetViewProps,

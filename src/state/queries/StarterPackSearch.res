@@ -15,8 +15,6 @@ let \"RQKEY" = (query, limit) => (\"RQKEY_ROOT", query, limit)
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external search: Client.method<params, page> = "searchStarterPacksV2"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-
 let select = (data: ReactQuery.infiniteData<page>) => {
   let uris = Set.make()
   ObjectSpread.copyUpdate(data, () => {
@@ -45,7 +43,7 @@ let useStarterPackSearch = ({query, ?enabled, ?maintainData, ?limit}: options) =
   let client = SessionContexts.useAppviewClient()
   let limit = limit->Option.getOr(25.)
   ReactQuery.useInfiniteQuery({
-    staleTime: fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
     queryKey: \"RQKEY"(query, Some(limit)),
     queryFn: async ({pageParam}) =>
       await client->Client.call(search, {q: query, limit, cursor: pageParam}),

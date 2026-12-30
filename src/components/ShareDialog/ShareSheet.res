@@ -404,7 +404,7 @@ let \"ShareSheetOuter" = React.component((props: props) => {
     nativeMetric(
       analytics,
       #"share:press:nativeShare",
-      {uri, authorDid, subjectType, entryPoint: #ShareMenu, os: NativeApi.Platform.os},
+      {uri, authorDid, subjectType, entryPoint: #ShareMenu, os: (NativeApi.Platform.os :> string)},
     )->ignore
     Sharing.shareUrl(subject.url)
     ->JsPromise.thenDo(result =>

@@ -69,8 +69,8 @@ let saveProfile = (args: saveArgs) =>
           await args.updateProfileMutation({
             profile: args.profile,
             updates: ProfileUpdate.Values(updates),
-            newUserAvatar: args.newUserAvatar,
-            newUserBanner: args.newUserBanner,
+            newUserAvatar: ?ReactElements.optionalNullProp(args.newUserAvatar),
+            newUserBanner: ?ReactElements.optionalNullProp(args.newUserBanner),
           })
           let suggestions =
             PronounsDialog.\"PRONOUN_SUGGESTIONS"->Array.map(s => Lingui.translate(args.i18n, s))

@@ -147,7 +147,10 @@ jest.mock('#/state/queries/resolveLink', () => ({
 jest.mock('#/state/queries/postgate/PostgateEmbeds', () => ({
   createEmbedViewRecordFromPost: (post: unknown) => mockCreateRecord(post),
 }))
-jest.mock('#/lib/icons', () => ({InfoCircleIcon: mockComponent('info-icon')}))
+jest.mock('#/lib/LegacyIcons', () => {
+  const Component = mockComponent('info-icon')
+  return {InfoCircleIcon: Component, InfoCircle$make: Component}
+})
 jest.mock('#/view/com/util/text/Text', () => ({
   Text: mockComponent('legacy-text'),
 }))

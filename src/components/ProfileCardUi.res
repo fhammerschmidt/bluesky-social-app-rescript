@@ -77,9 +77,6 @@ module Handle = {
   let make = ProfileCardMain.\"Handle"
 }
 
-@module("#/state/queries/useCurrentAccountProfile")
-external useCurrentAccountProfile: unit => option<Profile.view> = "useCurrentAccountProfile"
-
 module FollowButton = {
   type props = ProfileCardMain.followProps
   let make = ProfileCardMain.\"FollowButton"

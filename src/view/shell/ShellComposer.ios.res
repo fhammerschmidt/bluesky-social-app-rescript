@@ -16,7 +16,7 @@ module ComposerSafeArea = {
 let make = () => {
   let theme = Ui.useTheme()
   let state = ShellComposerState.useComposerState()
-  let ref = ShellComposerUi.useComposerCancelRef()
+  let ref = ComposerLifecycle.useComposerCancelRef()
   let (width, setWidth) = React.useState(() => None)
   let open_ = Option.isSome(state)
   // The native modal retains its edit screen during the close animation.
@@ -55,17 +55,17 @@ let make = () => {
             {switch editPost {
             | Some(post) => <EditPostComposer post cancelRef=Some(ref) />
             | None =>
-              <ShellComposerUi.ComposePost
+              <ComposePost
                 cancelRef=ref
-                replyTo={state->Option.flatMap(state => state.replyTo)}
-                onPost={state->Option.flatMap(state => state.onPost)}
-                onPostSuccess={state->Option.flatMap(state => state.onPostSuccess)}
-                quote={state->Option.flatMap(state => state.quote)}
-                quoteUri={state->Option.flatMap(state => state.quoteUri)}
-                mention={state->Option.flatMap(state => state.mention)}
-                text={state->Option.flatMap(state => state.text)}
-                topic={state->Option.flatMap(state => state.topic)}
-                imageUris={state->Option.flatMap(state => state.imageUris)}
+                replyTo=?{state->Option.flatMap(state => state.replyTo)}
+                onPost=?{state->Option.flatMap(state => state.onPost)}
+                onPostSuccess=?{state->Option.flatMap(state => state.onPostSuccess)}
+                quote=?{state->Option.flatMap(state => state.quote)}
+                quoteUri=?{state->Option.flatMap(state => state.quoteUri)}
+                mention=?{state->Option.flatMap(state => state.mention)}
+                text=?{state->Option.flatMap(state => state.text)}
+                topic=?{state->Option.flatMap(state => state.topic)}
+                imageUris=?{state->Option.flatMap(state => state.imageUris)}
                 videoUri=?{state->Option.flatMap(state => state.videoUri)}
               />
             }}

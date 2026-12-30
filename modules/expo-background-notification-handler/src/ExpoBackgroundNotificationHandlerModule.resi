@@ -1,0 +1,2 @@
+let backgroundNotificationHandler: NotificationHandlerTypes.handler
+let \"BackgroundNotificationHandler": NotificationHandlerTypes.handler

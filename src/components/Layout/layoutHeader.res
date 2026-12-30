@@ -207,9 +207,6 @@ module BackButtonView = {
   }
 }
 
-type navClick = {item: [#menu], surface: [#topBar]}
-@send external navClick: (PostUi.analytics, [#"nav:click"], navClick) => unit = "metric"
-
 module MenuButtonView = {
   @react.component
   let make = () => {
@@ -218,7 +215,7 @@ module MenuButtonView = {
     let setDrawerOpen = DrawerOpen.useSetDrawerOpen()
     let {gtMobile} = Ui.useBreakpoints()
     let onPress = React.useCallback2(() => {
-      navClick(analytics, #"nav:click", {item: #menu, surface: #topBar})
+      PostUi.metricEvent(analytics, MetricEvent.navClick, {item: #menu, surface: #topBar})
       NativeApi.Keyboard.dismiss()
       setDrawerOpen(true)
     }, (setDrawerOpen, analytics))

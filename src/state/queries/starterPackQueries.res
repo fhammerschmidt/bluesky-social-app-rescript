@@ -12,8 +12,6 @@ let rqkey = ({uri, did, rkey}: keyArgs) =>
   | _ => (rqkeyRoot, did, rkey)
   }
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-
 let useStarterPackQuery = ({uri, did, rkey}: keyArgs) => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useEnabledStaleQuery({
@@ -39,7 +37,7 @@ let useStarterPackQuery = ({uri, did, rkey}: keyArgs) => {
       result.starterPack
     },
     enabled: JsValue.isTruthy(uri) || (JsValue.isTruthy(did) && JsValue.isTruthy(rkey)),
-    staleTime: fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
   })
 }
 

@@ -240,6 +240,7 @@ module Async = {
     ...variants,
     label: string,
     onPress: unit => promise<unit>,
+    accessibilityHint?: string,
     disabled?: bool,
     style?: Style.t,
     testID?: string,

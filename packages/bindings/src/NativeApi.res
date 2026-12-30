@@ -26,7 +26,8 @@ module Keyboard = {
 }
 
 module Platform = {
-  @module("react-native") @scope("Platform") external os: string = "OS"
+  type os = [#ios | #android | #macos | #windows | #web | #native]
+  @module("react-native") @scope("Platform") external os: os = "OS"
   type choices<'a> = {ios: 'a, android: 'a, @as("default") defaultValue: 'a}
   @module("react-native") @scope("Platform") external select: choices<'a> => 'a = "select"
 }
@@ -59,6 +60,9 @@ module StyleSheet = {
 
   @module("react-native") @scope("StyleSheet") @return(nullable)
   external flatten: NativeStyle.t => option<dict<unknown>> = "flatten"
+
+  @module("react-native") @scope("StyleSheet") @return(nullable)
+  external flattenCss: NativeStyle.t => option<JsxDOMStyle.t> = "flatten"
 
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
@@ -172,6 +176,9 @@ external useColorScheme: unit => Nullable.t<[#light | #dark]> = "useColorScheme"
 
 module Accessibility = {
   @module("react-native") @scope("AccessibilityInfo")
+  external setAccessibilityFocus: float => unit = "setAccessibilityFocus"
+
+  @module("react-native") @scope("AccessibilityInfo")
   external isReduceMotionEnabled: unit => promise<bool> = "isReduceMotionEnabled"
 
   type subscription
@@ -193,3 +200,6 @@ module Accessibility = {
 
   @send external remove: subscription => unit = "remove"
 }
+
+// Match React Native's Fabric detection on the native global.
+@val @scope("global") external nativeFabricUIManager: Nullable.t<unknown> = "nativeFabricUIManager"

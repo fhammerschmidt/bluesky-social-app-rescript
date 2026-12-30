@@ -18,7 +18,7 @@ let useRecommendedPublicationsQuery = () => {
     ),
     enabled: JsValue.isTruthy(moderationOpts),
     retry: 1,
-    staleTime: Context.fifteenSeconds,
+    staleTime: QueryTiming.fifteenSeconds,
     queryFn: ({signal}) => {
       let params: Context.publicationParams = if Array.length(contentLanguages) > 0 {
         {kind: #publications, limit: 5, langs: contentLanguages}

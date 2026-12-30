@@ -11,7 +11,7 @@ type detectionConfig = {
 
 let minTextLength = AppEnv.isWeb ? 20 : 10
 let noiseFloor = 0.1
-let isSupportedNative = NativeApi.Platform.os === "ios" || NativeApi.Platform.os === "android"
+let isSupportedNative = NativeApi.Platform.os === #ios || NativeApi.Platform.os === #android
 
 // MLKit is better at native language recognition; device locales are an
 // independent prior. Keep the high web threshold for the lande detector.
@@ -177,7 +177,7 @@ module GuessedLanguage = {
     let langPrefs = LanguagePreferences.useLanguagePrefs()
     let suggestedLanguageName = LocaleHelpers.codeToLanguageName(language, langPrefs.appLanguage)
     let data = () => {
-      os: NativeApi.Platform.os,
+      os: (NativeApi.Platform.os :> string),
       suggestedLanguage: language,
       currentTargetLanguages: metadata.currentTargetLanguages,
       textLength: String.length(sanitizeTextForDetection(metadata.rawText)),
@@ -309,7 +309,7 @@ let make = (
             ax->metric(
               #"composer:language:nudgeUser",
               {
-                os: NativeApi.Platform.os,
+                os: (NativeApi.Platform.os :> string),
                 suggestedLanguage: language,
                 currentTargetLanguages: current,
                 textLength: String.length(text),

@@ -167,9 +167,10 @@ type props = {replyTo: U.replyTo}
 let \"ComposerReplyTo" = ({replyTo}: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
-  let embed = replyTo.embed
+  let embed = replyTo.embed->Nullable.fromOption
+  let moderation = replyTo.moderation->Nullable.fromOption
   let author = replyTo.author
-  let pronouns = if U.isBlurred(replyTo.moderation, "profileView") {
+  let pronouns = if U.isBlurred(moderation, "profileView") {
     None
   } else {
     author->U.pronouns->Nullable.toOption->Option.map(String.trim)
@@ -210,7 +211,7 @@ let \"ComposerReplyTo" = ({replyTo}: props) => {
     <U.Avatar
       size=42.
       profile=author
-      moderation={U.moderationUi(replyTo.moderation, "avatar")}
+      moderation={U.moderationUi(moderation, "avatar")}
       kind={switch author->U.associated {
       | Nullable.Value(associated) if V.isTruthy(associated.labeler) => #labeler
       | _ => #user
@@ -265,9 +266,7 @@ let \"ComposerReplyTo" = ({replyTo}: props) => {
             {React.string(replyTo.text)}
           </U.BodyText>
         </View>
-        {U.isBlurred(replyTo.moderation, "contentMedia")
-          ? React.null
-          : <Images images totalNumber />}
+        {U.isBlurred(moderation, "contentMedia") ? React.null : <Images images totalNumber />}
       </View>
       {switch parsedQuote {
       | Some(quote) if showFull && quote->U.kind == "post" =>

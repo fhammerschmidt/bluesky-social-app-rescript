@@ -73,7 +73,10 @@ jest.mock('react-native', () => {
     )
     return React.createElement(actual.View, props)
   })
-  return Object.create(actual, {View: {value: View, enumerable: true}})
+  return Object.create(actual, {
+    View: {value: View, enumerable: true},
+    Platform: {get: () => actual.Platform, enumerable: true},
+  })
 })
 jest.mock('#/env', () => ({
   get IS_WEB() {
