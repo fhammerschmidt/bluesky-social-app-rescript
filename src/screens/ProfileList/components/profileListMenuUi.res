@@ -22,15 +22,6 @@ external savedFeeds: ProfileListScreenUi.preferences => option<array<RescriptAtp
 type haptics = {confirm: unit => unit}
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
-type moderationMetric = {listType: [#mute | #block]}
-
-@send
-external metric: (
-  PostUi.analytics,
-  [#"moderation:subscribedToList" | #"moderation:unsubscribedFromList"],
-  moderationMetric,
-) => unit = "metric"
-
 @module("#/components/Toast") external showToast: string => unit = "show"
 type errorToast = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showErrorToast: (string, errorToast) => unit = "show"

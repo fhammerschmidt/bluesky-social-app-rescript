@@ -1093,3 +1093,217 @@ let videoUploadPublished: event<VideoMetricPayloads.videoUploadPublished> = "vid
 
 @inline
 let videoUploadAbandoned: event<VideoMetricPayloads.videoUploadAbandoned> = "video:upload:abandoned"
+
+@inline let testAllAlways: event<AppMetricPayloads.empty> = "test:all:always"
+@inline let testAllSometimes: event<AppMetricPayloads.empty> = "test:all:sometimes"
+
+@inline
+let testAllBoostedByGate1: event<
+  MiscMetricPayloads.testAllBoostedByGate1,
+> = "test:all:boosted_by_gate1"
+
+@inline
+let testAllBoostedByGate2: event<
+  MiscMetricPayloads.testAllBoostedByGate2,
+> = "test:all:boosted_by_gate2"
+
+@inline
+let testAllBoostedByBoth: event<
+  MiscMetricPayloads.testAllBoostedByBoth,
+> = "test:all:boosted_by_both"
+
+@inline let testGate1Always: event<AppMetricPayloads.empty> = "test:gate1:always"
+@inline let testGate1Sometimes: event<AppMetricPayloads.empty> = "test:gate1:sometimes"
+@inline let testGate2Always: event<AppMetricPayloads.empty> = "test:gate2:always"
+@inline let testGate2Sometimes: event<AppMetricPayloads.empty> = "test:gate2:sometimes"
+
+@inline
+let moderationSubscribedToLabeler: event<AppMetricPayloads.empty> = "moderation:subscribedToLabeler"
+
+@inline
+let moderationUnsubscribedFromLabeler: event<
+  AppMetricPayloads.empty,
+> = "moderation:unsubscribedFromLabeler"
+
+@inline
+let moderationChangeLabelPreference: event<
+  ModerationMetricPayloads.moderationChangeLabelPreference,
+> = "moderation:changeLabelPreference"
+
+@inline
+let moderationSubscribedToList: event<
+  ModerationMetricPayloads.moderationSubscribedToList,
+> = "moderation:subscribedToList"
+
+@inline
+let moderationUnsubscribedFromList: event<
+  ModerationMetricPayloads.moderationSubscribedToList,
+> = "moderation:unsubscribedFromList"
+
+@inline
+let moderationInboxView: event<
+  ModerationMetricPayloads.moderationInboxView,
+> = "moderation:inbox:view"
+
+@inline
+let moderationInboxFilter: event<
+  ModerationMetricPayloads.moderationInboxFilter,
+> = "moderation:inbox:filter"
+
+@inline
+let moderationInboxMarkAllAsRead: event<
+  ModerationMetricPayloads.moderationInboxView,
+> = "moderation:inbox:markAllAsRead"
+
+@inline
+let moderationInboxViewAccountStatus: event<
+  ModerationMetricPayloads.moderationInboxViewAccountStatus,
+> = "moderation:inbox:viewAccountStatus"
+
+@inline
+let moderationInboxViewReport: event<AppMetricPayloads.empty> = "moderation:inbox:viewReport"
+
+@inline
+let moderationInboxViewNotice: event<AppMetricPayloads.empty> = "moderation:inbox:viewNotice"
+
+@inline
+let moderationInboxStartAppeal: event<
+  ModerationMetricPayloads.moderationInboxStartAppeal,
+> = "moderation:inbox:startAppeal"
+
+@inline
+let moderationInboxSubmitAppeal: event<
+  ModerationMetricPayloads.moderationInboxStartAppeal,
+> = "moderation:inbox:submitAppeal"
+
+@inline let botLabelToggle: event<ModerationMetricPayloads.botLabelToggle> = "bot:label:toggle"
+@inline let botBadgeClick: event<AppMetricPayloads.empty> = "bot:badge:click"
+
+@inline
+let contentVisibilityAlgorithmicRecommendationsChange: event<
+  ModerationMetricPayloads.contentVisibilityAlgorithmicRecommendationsChange,
+> = "contentVisibility:algorithmicRecommendations:change"
+
+@inline
+let activitySubscriptionEnable: event<
+  PreferenceMetricPayloads.activitySubscriptionEnable,
+> = "activitySubscription:enable"
+
+@inline
+let activitySubscriptionDisable: event<AppMetricPayloads.empty> = "activitySubscription:disable"
+
+@inline
+let activityPreferenceChangeChannels: event<
+  PreferenceMetricPayloads.activityPreferenceChangeChannels,
+> = "activityPreference:changeChannels"
+
+@inline
+let activityPreferenceChangeFilter: event<
+  PreferenceMetricPayloads.activityPreferenceChangeFilter,
+> = "activityPreference:changeFilter"
+
+@inline let blockedGeoOverlayShown: event<AppMetricPayloads.empty> = "blockedGeoOverlay:shown"
+@inline let atmosphereInfoPress: event<AppMetricPayloads.empty> = "atmosphere:info:press"
+
+@inline
+let atmosphereFeedbackOpen: event<AtmosphereMetricTypes.feedbackOpen> = "atmosphere:feedback:open"
+
+@inline
+let atmosphereTabDisplayed: event<AtmosphereMetricTypes.tabDisplayed> = "atmosphere:tab:displayed"
+
+@inline
+let atmosphereTabDuration: event<AtmosphereMetricTypes.tabDuration> = "atmosphere:tab:duration"
+
+@inline let atmosphereContentLoaded: event<AtmosphereMetricTypes.load> = "atmosphere:content:loaded"
+
+@inline
+let atmosphereContentRefresh: event<AtmosphereMetricTypes.context> = "atmosphere:content:refresh"
+
+@inline
+let atmosphereContentImpression: event<
+  AtmosphereMetricTypes.contentContext,
+> = "atmosphere:content:impression"
+
+@inline
+let atmosphereContentPress: event<AtmosphereMetricTypes.contentContext> = "atmosphere:content:press"
+
+@inline
+let atmosphereContentAction: event<
+  AtmosphereMetricTypes.contentAction,
+> = "atmosphere:content:action"
+
+@inline
+let atmosphereListPageLoaded: event<AtmosphereMetricTypes.pageLoaded> = "atmosphere:list:pageLoaded"
+
+@inline let atmosphereMenuOpened: event<AtmosphereMetricTypes.menuOpened> = "atmosphere:menu:opened"
+
+@inline
+let atmosphereMenuAction: event<AtmosphereMetricTypes.menuActionPayload> = "atmosphere:menu:action"
+
+@inline
+let atmosphereProfilePress: event<AtmosphereMetricTypes.profilePress> = "atmosphere:profile:press"
+
+@inline
+let atmosphereActivityGroupViewAll: event<
+  AtmosphereMetricTypes.groupViewAll,
+> = "atmosphere:activity:group:viewAll"
+
+@inline
+let atmosphereInterstitialSeen: event<
+  AtmosphereMetricTypes.interstitialSeen,
+> = "atmosphere:interstitial:seen"
+
+@inline
+let atmosphereInterstitialLiveNowSeen: event<
+  AtmosphereMetricTypes.liveNowSeenContext,
+> = "atmosphere:interstitial:liveNow:seen"
+
+@inline
+let atmosphereInterstitialFeaturedAppsSeeMore: event<
+  AtmosphereMetricTypes.context,
+> = "atmosphere:interstitial:featuredApps:seeMore"
+
+@inline
+let atmosphereAppCardDetailsOpened: event<
+  AtmosphereMetricTypes.appContext,
+> = "atmosphere:appCard:detailsOpened"
+
+@inline
+let atmosphereAppDialogWebsitePressed: event<
+  AtmosphereMetricTypes.appContext,
+> = "atmosphere:appDialog:websitePressed"
+
+@inline
+let atmosphereAppDialogProfilePressed: event<
+  AtmosphereMetricTypes.appContext,
+> = "atmosphere:appDialog:profilePressed"
+
+@inline
+let atmosphereAppsTabCategorySelected: event<
+  AtmosphereMetricTypes.categorySelected,
+> = "atmosphere:appsTab:categorySelected"
+
+@inline let geoDebug: event<AppMetricPayloads.empty> = "geo:debug"
+@inline let appQrCardSeen: event<PreferenceMetricPayloads.appQrCardSeen> = "appQrCard:seen"
+@inline let appQrCardDismiss: event<PreferenceMetricPayloads.appQrCardSeen> = "appQrCard:dismiss"
+@inline let appQrCardOpen: event<PreferenceMetricPayloads.appQrCardSeen> = "appQrCard:open"
+
+@inline
+let appQrCardStoreRedirect: event<
+  PreferenceMetricPayloads.appQrCardStoreRedirect,
+> = "appQrCard:storeRedirect"
+
+@inline let appQrCardInstall: event<PreferenceMetricPayloads.appQrCardSeen> = "appQrCard:install"
+
+@inline
+let betaFeaturesToggle: event<PreferenceMetricPayloads.betaFeaturesToggle> = "betaFeatures:toggle"
+
+@inline
+let betaFeaturesFeedbackOpen: event<
+  PreferenceMetricPayloads.betaFeaturesFeedbackOpen,
+> = "betaFeatures:feedback:open"
+
+@inline
+let betaFeaturesFeedbackSubmit: event<
+  PreferenceMetricPayloads.betaFeaturesFeedbackSubmit,
+> = "betaFeatures:feedback:submit"

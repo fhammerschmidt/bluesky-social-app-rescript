@@ -31,15 +31,6 @@ type labelInput = {
   labelerDid?: string,
 }
 
-type visibilityMetric = {preference: SdkModerationTypes.labelPreference}
-
-@send
-external metricVisibility: (
-  PostUi.analytics,
-  @as("moderation:changeLabelPreference") _,
-  visibilityMetric,
-) => unit = "metric"
-
 let labelUpdate = ({label, visibility, ?labelerDid}: labelInput): Prefs.contentLabel => {
   key: label,
   value: visibility,
@@ -54,7 +45,10 @@ let usePreferencesSetContentLabelMutation = () => {
     mutationFn: async input => {
       let update = labelUpdate(input)
       await client->Client.call(Prefs.setContentLabelPref, update)
-      analytics->metricVisibility({preference: update.value})
+      analytics->PostUi.metricEvent(
+        MetricEvent.moderationChangeLabelPreference,
+        {preference: (update.value :> string)},
+      )
       await invalidate(queryClient)
     },
   })

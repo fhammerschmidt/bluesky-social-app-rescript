@@ -140,7 +140,7 @@ let make = () => {
     JsValue.isTruthy(geolocation.deviceGeolocation->Option.flatMap(device => device.countryCode)) &&
     AppEnv.isNative
   let onShown = React.useEffectEvent(() => {
-    PostUi.metricRaw(analytics, "blockedGeoOverlay:shown", dict{})->ignore
+    PostUi.metricEvent(analytics, MetricEvent.blockedGeoOverlayShown, {})->ignore
     let accountCreatedAt = switch metadata->Option.flatMap(metadata => metadata.accountCreatedAt) {
     | Some(value) if value !== "" => value
     | _ => "unknown"

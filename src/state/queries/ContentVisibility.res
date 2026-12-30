@@ -8,7 +8,6 @@ type record = {
 type fields = {hideFromAlgorithmicRecommendations: bool}
 type queryInput = {did: string}
 type snapshot = {previous: Nullable.t<record>}
-type visibilityMetric = {hide: bool}
 
 @module("#/lexicons") @scope(("app", "bsky", "actor"))
 external schema: Client.recordSchema<record> = "contentVisibilityDeclaration"
@@ -80,9 +79,9 @@ let useContentVisibilityMutation = () => {
       Toast.show(React.string(Lingui.t`Failed to update content visibility`), None)
     },
     onSuccess: (_record, hide) =>
-      Analytics.metricWithoutMetadata(
+      Analytics.metricEventWithoutMetadata(
         analytics :> Analytics.baseContext,
-        "contentVisibility:algorithmicRecommendations:change",
+        MetricEvent.contentVisibilityAlgorithmicRecommendationsChange,
         {hide: hide},
       ),
     onSettled: _ => ReactQuery.invalidateQueries(queryClient, {queryKey: queryKey})->ignore,
