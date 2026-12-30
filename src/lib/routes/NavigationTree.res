@@ -11,7 +11,10 @@ let messagesTab = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorW
 let secondaryTab = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorWithAuth(None)
 let flat = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorWithAuth(None)
 let tab = Stack.createBottomTabNavigator()
-@module("#/features/followingV2/home") external homeScreen: Registry.screenComponent = "HomeScreen"
+
+@module("#/features/followingV2/home/FollowingHomeRoute")
+external homeScreen: Registry.screenComponent = "HomeScreen"
+
 @module("#/screens/Search") external searchScreen: Registry.screenComponent = "SearchScreen"
 
 @module("#/screens/Notifications/NotificationsScreen")
@@ -270,7 +273,7 @@ module MessagesTab = {
 module TabsNavigatorView = {
   @react.component
   let make = (~layout) => {
-    let tabBar = React.useCallback0(props => React.jsx(NativeTabBar.make, props))
+    let tabBar = React.useCallback0(props => <NativeTabBar {...props} />)
     let screen = (name, component) =>
       React.jsx(Registry.screen(tab), {name, getComponent: () => Registry.component(component)})
     React.jsxs(

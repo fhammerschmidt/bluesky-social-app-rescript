@@ -272,10 +272,9 @@ let \"PostInner" = React.component((props: innerProps) => {
   React.jsx(
     ImageGallery.\"GalleryBleed",
     {
-      children: React.jsx(
-        PostHoverLink.make,
-        {kind: Standalone, style: outerStyles, href, onBeforePress, children: [replyLine, layout]},
-      ),
+      children: <PostHoverLink
+        kind=Standalone style=outerStyles href onBeforePress children={[replyLine, layout]}
+      />,
     },
   )
 })

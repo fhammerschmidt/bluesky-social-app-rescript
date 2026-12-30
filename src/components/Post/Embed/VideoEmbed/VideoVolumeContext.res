@@ -39,3 +39,5 @@ let useVideoMuteState = () =>
   | Null.Value(value) => (value.muted, value.setMuted)
   | Null => JsError.throwWithMessage("useVideoMuteState must be used within a VideoVolumeProvider")
   }
+
+let make = \"Provider"

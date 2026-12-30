@@ -40,7 +40,7 @@ type queue = PostActionUtils.queue
 external usePostLikeMutationQueue: (
   PostView.t,
   Nullable.t<FeedFeedback.via>,
-  Nullable.t<string>,
+  option<string>,
   logContext,
 ) => (queue, queue) = "usePostLikeMutationQueue"
 
@@ -59,20 +59,6 @@ type progressGuide = {captureAction: [#like] => unit}
 
 @module("#/state/shell/progressGuide")
 external useProgressGuideControls: unit => progressGuide = "useProgressGuideControls"
-
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: logContext,
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send
-external postMetric: (
-  PostUi.analytics,
-  [#"post:clickQuotePost" | #"post:clickReply"],
-  metricData,
-) => unknown = "metric"
 
 let useSecondaryControlSpacingStyles = (variant, big, gtPhone) => React.useMemo3(() => {
     let gap = variant !== Nullable.make(#compact) ? RescriptUi.gapValue(RescriptUi.gapXs) : 0.0
@@ -242,18 +228,18 @@ let \"PostControls" = React.component((props: props) => {
     queueUnlike,
   )
   let onRepost = useRepostAction(post, blocked, translate, feedItem, queueRepost, queueUnrepost)
-  let metricData = () => {
+  let metricData = (): PostMetricPayloads.postWithPosition => {
     uri: PostView.uri(post),
     authorDid: ProfileModeration.did(PostModeration.author(post)),
     logContext,
-    feedDescriptor,
+    ?feedDescriptor,
   }
   let onQuote = () => {
     if blocked {
       PostActionUtils.warn(translate)
     } else {
       feedItem.send(Nullable.make("app.bsky.feed.defs#interactionQuote"))
-      postMetric(analytics, #"post:clickQuotePost", metricData())->ignore
+      PostUi.metricEvent(analytics, MetricEvent.postClickQuotePost, metricData())->ignore
       openComposer({quote: post, onPost: onPostReply, logContext: #QuotePost})->ignore
     }
   }
@@ -297,7 +283,11 @@ let \"PostControls" = React.component((props: props) => {
               : Some(
                   () =>
                     requireAuth(() => {
-                      postMetric(analytics, #"post:clickReply", metricData())->ignore
+                      PostUi.metricEvent(
+                        analytics,
+                        MetricEvent.postClickReply,
+                        metricData(),
+                      )->ignore
                       onPressReply()
                       JsValue.toUnknown()
                     }),
@@ -394,19 +384,16 @@ let \"PostControls" = React.component((props: props) => {
                   ?big
                   hasBeenToggled=hasLikeIconBeenToggled
                 />,
-                React.jsx(
-                  CountWheel.make,
-                  {
-                    count: defaultCount(PostView.likeCount(post)),
-                    isToggled: JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
-                    hasBeenToggled: hasLikeIconBeenToggled,
-                    renderCount: ({count}) =>
-                      React.jsx(
-                        PostControlButton.\"PostControlButtonText",
-                        {testID: "likeCount", children: React.string(formatPostStatCount(count))},
-                      ),
-                  },
-                ),
+                <CountWheel
+                  count={defaultCount(PostView.likeCount(post))}
+                  isToggled={JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like))}
+                  hasBeenToggled=hasLikeIconBeenToggled
+                  renderCount={({count}) =>
+                    React.jsx(
+                      PostControlButton.\"PostControlButtonText",
+                      {testID: "likeCount", children: React.string(formatPostStatCount(count))},
+                    )}
+                />,
               ]),
             ),
           ),

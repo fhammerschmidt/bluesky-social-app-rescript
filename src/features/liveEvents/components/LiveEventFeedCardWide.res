@@ -17,7 +17,8 @@ let make = React.component(({feed, metricContext}: LiveEventCardUi.cardProps) =>
     to=url
     label={l(Lingui.msgTag`Live event happening now: ${Lingui.Text(feed.title)}`)}
     style={Style.Array([RescriptUi.wFull])}
-    onPress={() => LiveEventCardUi.metric(ax, "liveEvents:feedBanner:click", feed, metricContext)}
+    onPress={() =>
+      LiveEventCardUi.metric(ax, MetricEvent.liveEventsFeedBannerClick, feed, metricContext)}
   >
     {({hovered, pressed}) =>
       <NativeView style={Style.Array([roundedStyles, RescriptUi.shadowMdAtom, RescriptUi.wFull])}>

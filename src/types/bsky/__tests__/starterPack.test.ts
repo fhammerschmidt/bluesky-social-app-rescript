@@ -7,7 +7,7 @@ import {
   isBasicView,
   isTrustedView,
   isView,
-} from '#/types/bsky/starterPack'
+} from '#/types/bsky/StarterPackSchema'
 
 const now = () => new Date().toISOString()
 

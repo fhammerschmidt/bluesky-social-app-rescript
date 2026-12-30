@@ -14,12 +14,11 @@ external createPassword: Client.method<Passwords.create, Passwords.created> = "c
 external revokePassword: Client.method<Passwords.revoke, unit> = "revokeAppPassword"
 
 @module("#/state/session") external usePdsClient: unit => Client.t = "usePdsClient"
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
 
 let useAppPasswordsQuery = () => {
   let client = usePdsClient()
   Q.useStaleQuery({
-    staleTime: fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
     queryKey: \"RQKEY"(),
     queryFn: async () => {
       let data = await Client.callWithoutParams(client, listPasswords)

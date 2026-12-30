@@ -121,7 +121,7 @@ let \"ProfileHeaderReady" = (props: readyProps) => {
             >
               {React.string(displayName)}
             </Ui.Text>
-            {React.jsx(ProfileBadges.make, {profile, size: #md, style: Style.Array([Ui.plXs])})}
+            {<ProfileBadges profile size=#md style={Style.Array([Ui.plXs])} />}
             {React.jsx(\"MuteStatus", {muted: convo.view->ConvoUi.muted})}
           </View>
           {switch handle {
@@ -255,7 +255,7 @@ let \"MessagesListHeader" = (props: props) => {
               />
             </View>
           </View>
-          {React.jsx(Header.Slot.make, {})}
+          {<Header.Slot />}
         </>
       }}
     </View>

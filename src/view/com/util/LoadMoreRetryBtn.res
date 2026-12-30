@@ -8,7 +8,7 @@ module LegacyButton = {
     children: React.element,
   }
 
-  @module("#/view/com/util/forms/Button") external make: React.component<props> = "Button"
+  @module("#/view/com/util/forms/LegacyFormButton") external make: React.component<props> = "Button"
 }
 
 let styles = NativeApi.StyleSheet.create({

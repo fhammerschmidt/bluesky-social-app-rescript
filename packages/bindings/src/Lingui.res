@@ -139,3 +139,33 @@ module Provider = {
   type props = {i18n: i18n, children: React.element}
   @module("@lingui/react") external make: React.component<props> = "I18nProvider"
 }
+
+type formatStyle = [#short | #medium | #long | #full]
+type formatField = [#numeric | #"2-digit"]
+
+// Native Intl.DateTimeFormatOptions. Unknown future fields survive the
+// shallow native copy at the actual formatting boundary.
+type intlDateOptions = {
+  dateStyle?: formatStyle,
+  timeStyle?: formatStyle,
+  hour?: formatField,
+  minute?: formatField,
+  second?: formatField,
+  year?: formatField,
+  day?: formatField,
+  month?: [#numeric | #"2-digit" | #long | #short | #narrow],
+  weekday?: [#long | #short | #narrow],
+  era?: [#long | #short | #narrow],
+  hour12?: bool,
+  hourCycle?: [#h11 | #h12 | #h23 | #h24],
+  timeZone?: string,
+  timeZoneName?: [#short | #long | #shortOffset | #longOffset | #shortGeneric | #longGeneric],
+  calendar?: string,
+  numberingSystem?: string,
+  localeMatcher?: [#lookup | #"best fit"],
+  formatMatcher?: [#basic | #"best fit"],
+  dayPeriod?: [#narrow | #short | #long],
+  fractionalSecondDigits?: int,
+}
+
+@send external dateWithIntlOptions: (i18n, JsDate.timeInput, intlDateOptions) => string = "date"

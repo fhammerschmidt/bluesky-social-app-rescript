@@ -15,56 +15,6 @@ type controlledProps = ShareSheetUi.controlledProps
 @get external bgContrast50: RescriptUi.themeAtoms => Style.t = "bg_contrast_50"
 @get external textContrastLow: RescriptUi.themeAtoms => RescriptUi.colorAtom = "text_contrast_low"
 
-type subjectKind = [#post | #profile | #feed | #list]
-
-type nativeMetricData = {
-  uri: string,
-  authorDid: string,
-  subjectType: subjectKind,
-  entryPoint: [#ShareMenu],
-  os: string,
-}
-
-type resultMetricData = {
-  uri: string,
-  authorDid: string,
-  subjectType: subjectKind,
-  entryPoint: [#ShareMenu],
-}
-
-type copyMetricData = {uri: string, subjectType: subjectKind}
-type dmMetricData = {uri: string, authorDid: string, subjectType: subjectKind}
-type recentMetricData = {uri: string, authorDid: string, subjectType: subjectKind, position: float}
-
-@send
-external nativeMetric: (
-  PostUi.analytics,
-  [#"share:press:nativeShare"],
-  nativeMetricData,
-) => unknown = "metric"
-
-@send
-external resultMetric: (
-  PostUi.analytics,
-  [#"share:nativeShare:result"],
-  resultMetricData,
-) => unknown = "metric"
-
-@send
-external copyMetric: (PostUi.analytics, [#"share:press:copyLink"], copyMetricData) => unknown =
-  "metric"
-
-@send
-external dmMetric: (
-  PostUi.analytics,
-  [#"share:press:dmSelected" | #"share:press:openDmSearch"],
-  dmMetricData,
-) => unknown = "metric"
-
-@send
-external recentMetric: (PostUi.analytics, [#"share:press:recentDm"], recentMetricData) => unknown =
-  "metric"
-
 type navigation
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 type embedParams = {conversation: string, embed: string, embedSource: [#recentChat | #chatSearch]}
@@ -212,9 +162,8 @@ module InstalledAppsShareRow = {
       | Some(message) if JsValue.isTruthy(message) => <PasteHint message overChats />
       | _ => ReactElements.FalsyChild.make(JsValue.toUnknown(pasteHint))
       }}
-      {React.jsx(
-        ShareRow.make,
-        rowProps(
+      {<ShareRow
+        {...rowProps(
           {
             platformIds: showApps && JsValue.isTruthy(installed)
               ? Nullable.getUnsafe(installed)
@@ -225,8 +174,8 @@ module InstalledAppsShareRow = {
             },
           },
           rest,
-        ),
-      )}
+        )}
+      />}
     </>
   })
 }
@@ -401,19 +350,22 @@ let \"ShareSheetOuter" = React.component((props: props) => {
   let subjectType = subject.kind
   let showChats = hasSession && ageAssurance.state.access == ageAssurance.access["Full"]
   let onNativeShare = () => {
-    nativeMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:nativeShare",
+      MetricEvent.sharePressNativeShare,
       {uri, authorDid, subjectType, entryPoint: #ShareMenu, os: NativeApi.Platform.os},
     )->ignore
     Sharing.shareUrl(subject.url)
     ->JsPromise.thenDo(result =>
       switch result {
       | Some(result) if JsValue.isTruthy(result) =>
-        resultMetric(
+        PostUi.metricEvent(
           analytics,
-          #"share:nativeShare:result",
-          JsObject.assignOne({uri, authorDid, subjectType, entryPoint: #ShareMenu}, result),
+          MetricEvent.shareNativeShareResult,
+          ShareMetricPayloads.nativeResult(
+            {uri, authorDid, subjectType, entryPoint: #ShareMenu},
+            result,
+          ),
         )->ignore
       | _ => ()
       }
@@ -422,7 +374,7 @@ let \"ShareSheetOuter" = React.component((props: props) => {
     onShare()->ignore
   }
   let onCopyLink = async () => {
-    copyMetric(analytics, #"share:press:copyLink", {uri, subjectType})->ignore
+    PostUi.metricEvent(analytics, MetricEvent.sharePressCopyLink, {uri, subjectType})->ignore
     let _ = await (
       ShareCatalogUi.isIos
         ? ExpoClipboard.setUrlAsync(subject.url)
@@ -450,22 +402,30 @@ let \"ShareSheetOuter" = React.component((props: props) => {
     }
   }
   let onSelectRecentChat = (conversation, position) => {
-    recentMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:recentDm",
+      MetricEvent.sharePressRecentDm,
       {uri, authorDid, subjectType, position},
     )->ignore
     openChat(conversation, #recentChat)
   }
   let onSelectSearchedChat = conversation => {
-    dmMetric(analytics, #"share:press:dmSelected", {uri, authorDid, subjectType})->ignore
+    PostUi.metricEvent(
+      analytics,
+      MetricEvent.sharePressDmSelected,
+      {uri, authorDid, subjectType},
+    )->ignore
     if JsValue.isTruthy(currentAccount) {
       ShareSheetChatGrid.rememberHasChats(Nullable.getUnsafe(currentAccount).did, true)
     }
     openChat(conversation, #chatSearch)
   }
   let onOpenDmSearch = () => {
-    dmMetric(analytics, #"share:press:openDmSearch", {uri, authorDid, subjectType})->ignore
+    PostUi.metricEvent(
+      analytics,
+      MetricEvent.sharePressOpenDmSearch,
+      {uri, authorDid, subjectType},
+    )->ignore
     BadgeUi.openDialog(sendViaChatControl)
   }
   let allActions: array<ShareSheetUi.action> = [
@@ -510,7 +470,7 @@ module Outer = {
 let \"ShareSheet" = React.component(@directive("'use memo'") (props: controlledProps) => {
   let control = props.control
   let rest = restSheetProps(props, sheetExcluded)
-  <MenuRoot control>{React.jsx(Outer.make, JsObject.copy(rest))}</MenuRoot>
+  <MenuRoot control>{<Outer {...JsObject.copy(rest)} />}</MenuRoot>
 })
 
 let make = \"ShareSheet"

@@ -95,12 +95,9 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
         queryClient
         ->ReactQuery.invalidateQueries({queryKey: ["list-members", listUri]})
         ->ignore
-        ax->PostUi.metric(
-          "starterPack:convertToList",
-          dict{
-            "starterPack": JsValue.toUnknown(starterPack->Pack.uri),
-            "memberCount": JsValue.toUnknown(listItems->Array.length),
-          },
+        ax->PostUi.metricEvent(
+          MetricEvent.starterPackConvertToList,
+          {starterPack: starterPack->Pack.uri, memberCount: Int.toFloat(listItems->Array.length)},
         )
       },
       errorMessage: () => l(Lingui.msgTag`List created, but failed to add some members`),

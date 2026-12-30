@@ -1,6 +1,6 @@
 module Style = NativeStyle
 module Q = ModerationInboxQueries
-type routeParams = {status?: string, tab: Nullable.t<string>}
+type routeParams = {status?: string, tab: Nullable.t<[#reports | #account]>}
 type route = {params: Nullable.t<routeParams>}
 type tabParams = {tab: string}
 @module("@react-navigation/native") external useRoute: unit => route = "useRoute"
@@ -80,19 +80,6 @@ module ListFooter = {
   }
 
   @module("#/components/Lists") external make: React.component<props> = "ListFooter"
-}
-
-module EmptyState = {
-  type props = {
-    icon: TEMPLATE.icon,
-    iconSize: [#"4xl"],
-    iconColor: string,
-    message: string,
-    textStyle: Style.t,
-    style: Style.t,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
 }
 
 type logError = {error: JsPromise.reason}

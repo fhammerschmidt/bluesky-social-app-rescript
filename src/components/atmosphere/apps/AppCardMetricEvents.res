@@ -1,22 +1,16 @@
-type payload = {...AtmosphereMetricTypes.context, ...AtmosphereAppMetric.metric}
-
 @val @scope("Object")
 external merge: (
   dict<unknown>,
   AtmosphereMetricTypes.context,
   AtmosphereAppMetric.metric,
-) => payload = "assign"
+) => AtmosphereMetricTypes.appContext = "assign"
 
-@send
-external send: (
-  PostUi.analytics,
-  [
-    | #"atmosphere:appCard:detailsOpened"
-    | #"atmosphere:appDialog:websitePressed"
-    | #"atmosphere:appDialog:profilePressed"
-  ],
-  payload,
-) => unit = "metric"
-
-let log = (analytics, context, metric, event) =>
-  context->Option.forEach(context => send(analytics, event, merge(dict{}, context, metric)))
+let log = (
+  analytics,
+  context,
+  metric,
+  event: MetricEvent.event<AtmosphereMetricTypes.appContext>,
+) =>
+  context->Option.forEach(context =>
+    PostUi.metricEvent(analytics, event, merge(dict{}, context, metric))
+  )

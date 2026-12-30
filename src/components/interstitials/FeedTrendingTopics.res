@@ -272,19 +272,17 @@ module Inner = {
                     feedSliceIndex
                     recId=?data.recId
                     onPress={() =>
-                      PostUi.metric(
+                      PostUi.metricEvent(
                         analytics,
-                        "trendingTopic:click",
-                        dict{
-                          "context": JsValue.toUnknown("interstitial"),
-                          "feedUri": JsValue.toUnknown(
-                            TrendingTopics.getTrendingTopicFeedUri(
-                              trend :> TrendingTopics.linkOnly,
-                            ),
+                        MetricEvent.trendingTopicClick,
+                        {
+                          context: #interstitial,
+                          feedUri: ?TrendingTopics.getTrendingTopicFeedUri(
+                            trend :> TrendingTopics.linkOnly,
                           ),
-                          "rank": JsValue.toUnknown(rank),
-                          "feedSliceIndex": JsValue.toUnknown(feedSliceIndex),
-                          "recId": JsValue.toUnknown(data.recId),
+                          rank,
+                          feedSliceIndex,
+                          recId: ?data.recId,
                         },
                       )}
                   />
@@ -298,11 +296,7 @@ module Inner = {
         <TrendingPresentation.Prompt
           control=trendingPrompt
           onConfirm={() => {
-            PostUi.metric(
-              analytics,
-              "trendingTopics:hide",
-              dict{"context": JsValue.toUnknown("interstitial")},
-            )
+            PostUi.metricEvent(analytics, MetricEvent.trendingTopicsHide, {context: #interstitial})
             setTrendingDisabled(true)
           }}
         />

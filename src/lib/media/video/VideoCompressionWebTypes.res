@@ -75,7 +75,6 @@ external createWebCompressor: (
   Nullable.t<Types.compressionOptions>,
 ) => promise<Types.compressedVideo> = "createWebCompressor"
 
-@module("#/view/com/composer/videos/metadata") external hasWebCodecs: unit => bool = "hasWebCodecs"
 @module("#/lib/constants") external maxSize: float = "VIDEO_MAX_SIZE"
 
 type logger

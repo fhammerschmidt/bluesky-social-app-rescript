@@ -1,52 +1,13 @@
-// The catalog is also loaded directly by app.config.js before application compilation.
-type id = [
-  | #messages
-  | #whatsapp
-  | #discord
-  | #telegram
-  | #signal
-  | #germ
-  | #email
-  | #gmail
-  | #facebook
-  | #messenger
-  | #line
-  | #snapchat
-  | #reddit
-  | #x
-  | #threads
-]
-
-type content = {url: string, title: string}
-type associatedField = [#germ]
+type id = Catalog.id
+type content = Catalog.content
+type associatedField = Catalog.associatedField
 type associated
+type iosConfig = Catalog.iosConfig
+type androidConfig = Catalog.androidConfig
+type platform = Catalog.platform
 
-type iosConfig = {
-  scheme: Nullable.t<string>,
-  associated: Nullable.t<associatedField>,
-  copyAndOpen: Nullable.t<bool>,
-  pasteFallback: Nullable.t<bool>,
-  getShareUrl: content => string,
-}
-
-type androidConfig = {
-  scheme: Nullable.t<string>,
-  packages: Nullable.t<array<string>>,
-  directShare: Nullable.t<bool>,
-  getShareUrl: content => string,
-}
-
-type platform = {
-  id: id,
-  label: string,
-  ios: Nullable.t<iosConfig>,
-  android: Nullable.t<androidConfig>,
-}
-
-@module("#/components/ShareDialog/catalog") external platforms: array<platform> = "SHARE_PLATFORMS"
-
-@module("#/components/ShareDialog/catalog")
-external getPlatform: id => platform = "getSharePlatform"
+let platforms = Catalog.\"SHARE_PLATFORMS"
+let getPlatform = Catalog.getSharePlatform
 
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"

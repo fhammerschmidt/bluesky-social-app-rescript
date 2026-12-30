@@ -75,24 +75,6 @@ let errorKind = reason =>
   | _ => #Unknown
   }
 
-type sessionMetric = {
-  uri: string,
-  textChanged: bool,
-  langsChanged: bool,
-  altTextChanged: bool,
-  labelsAdded: bool,
-  timeRemainingMs: float,
-  durationMs: float,
-  reason?: [#PostChanged | #NotConfirmed | #Unknown],
-}
-
-@send
-external metric: (
-  PostUi.analytics,
-  [#"post:edit:cancel" | #"post:edit:timeUp" | #"post:edit:save" | #"post:edit:error"],
-  sessionMetric,
-) => unknown = "metric"
-
 type saveCallbacks = {onSuccess: unit => unit, onError: JsPromise.reason => unit}
 
 @get

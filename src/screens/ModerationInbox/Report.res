@@ -136,7 +136,7 @@ let \"ModerationInboxReportDetailsScreen" = React.component(({route}: props) => 
     }, (canMarkSeen, markSeen)))
   ReactNavigation.useFocusEffect(React.useCallback4(() => {
       if JsValue.isTruthy(moderationService) && Option.isSome(id) && !notFound {
-        PostUi.metric(ax, "moderation:inbox:viewReport", dict{})
+        PostUi.metricEvent(ax, MetricEvent.moderationInboxViewReport, {})
       }
     }, (ax, moderationService, id, notFound)))
   if !JsValue.isTruthy(moderationService) || Option.isNone(id) || notFound {
