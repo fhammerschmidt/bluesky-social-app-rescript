@@ -30,16 +30,4 @@ module SelectTrigger = {
   @module("#/components/Select") external make: React.component<props> = "Trigger"
 }
 
-type overrideMetric = {
-  os: string,
-  possibleSourceLanguages: Nullable.t<array<string>>,
-  expectedSourceLanguage: string,
-  expectedTargetLanguage: string,
-  resultSourceLanguage: string,
-}
-
-@send
-external overrideMetric: (PostUi.analytics, [#"translate:override"], overrideMetric) => unknown =
-  "metric"
-
 @get external recordText: PostPresentationUi.postRecord => string = "text"

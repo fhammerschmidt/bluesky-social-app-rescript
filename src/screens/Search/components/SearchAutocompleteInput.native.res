@@ -1,15 +1,18 @@
-module U = SearchAutocompleteInputUi
-
-type props = U.props
+type props = SearchAutocompleteInputUi.props
 
 // Native renders inline results elsewhere. Omit only the web-owned props.
-let \"SearchAutocompleteInput" = React.component((props: props) => {
-  // Native destructuring still reads the excluded properties once.
+@react.componentWithProps
+let make = (props: props) => {
+  // Existing direct-call compatibility observes excluded field reads, before
+  // forwarding the complete open native input properties.
   props->JsObject.getOwnValue(JsObject.String("fixedParams"))->ignore
   props->JsObject.getOwnValue(JsObject.String("onSelectProfile"))->ignore
   props->JsObject.getOwnValue(JsObject.String("onSelectSearch"))->ignore
-  React.jsx(
-    U.searchInput,
-    JsObject.omitOwnEnumerable(props, ["fixedParams", "onSelectProfile", "onSelectSearch"]),
-  )
-})
+  <SearchInput
+    {...SearchAutocompleteInputUi.forwardedSearchProps(
+      JsObject.omitOwnEnumerable(props, ["fixedParams", "onSelectProfile", "onSelectSearch"]),
+    )}
+  />
+}
+
+let \"SearchAutocompleteInput" = make

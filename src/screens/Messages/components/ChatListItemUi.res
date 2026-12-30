@@ -94,15 +94,6 @@ type breakpoints = {gtMobile: bool}
 
 module FocusView = NativeView.Interactive
 
-module GestureAction = {
-  type action = {threshold: float, color: string, icon: TEMPLATE.icon, action: unit => unit}
-  type actions = {leftFirst: action, leftSecond?: action}
-  type props = {actions: actions, children: React.element}
-
-  @module("#/lib/custom-animations/GestureActionView")
-  external make: React.component<props> = "GestureActionView"
-}
-
 module PreviewableUserAvatar = {
   type props = {profile: Profile.view, size: float, moderation: Profile.ui}
 

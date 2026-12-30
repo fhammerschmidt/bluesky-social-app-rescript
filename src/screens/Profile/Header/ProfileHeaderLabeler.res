@@ -67,14 +67,14 @@ let toggleLabelerSubscription: ProfileHeaderLabelerUi.toggleSubscription = (
 ) => {
   let subscribe = !isSubscribed
   let subscribeMetric = subscribe
-    ? "moderation:subscribedToLabeler"
-    : "moderation:unsubscribedFromLabeler"
+    ? MetricEvent.moderationSubscribedToLabeler
+    : MetricEvent.moderationUnsubscribedFromLabeler
   NativeControl.createPreparedAwaitRecovery(
     _ => haptics.confirm(),
     _ => None,
     (_, _) => (),
     _ => toggleSubscription({did: ProfileModeration.did(profile), subscribe}),
-    (_, _) => PostUi.metric(ax, subscribeMetric, dict{}),
+    (_, _) => PostUi.metricEvent(ax, subscribeMetric, {}),
     (_, e) => {
       reset()
       let message = JsPromise.errorMessageProperty(e)

@@ -33,13 +33,11 @@ let select = (data: ReactQuery.infiniteData<page>) => {
   )
 }
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-
 let useActorSearch = ({query, ?enabled, ?maintainData, ?limit}: options) => {
   let client = ListQueryContext.useAppviewClient()
   let limit = limit->Option.getOr(25.0)
   ReactQuery.useInfiniteQuery({
-    staleTime: fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
     queryKey: \"RQKEY"(query, Some(limit)),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(searchActors, {q: query, limit, cursor: pageParam}),

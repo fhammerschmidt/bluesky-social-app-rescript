@@ -61,16 +61,16 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
   let web = ProfileFollowListUi.isWeb
 
   let shareMetric = qrShareType =>
-    ax->PostUi.metric(
-      "starterPack:share",
-      dict{
-        "starterPack": JsValue.toUnknown(RescriptAtproto.StarterPackView.uri(starterPack)),
-        "shareType": JsValue.toUnknown("qrcode"),
-        "qrShareType": JsValue.toUnknown(qrShareType),
+    ax->PostUi.metricEvent(
+      MetricEvent.starterPackShare,
+      {
+        starterPack: RescriptAtproto.StarterPackView.uri(starterPack),
+        shareType: #qrcode,
+        qrShareType,
       },
     )
   let finishSave = () => {
-    shareMetric("save")
+    shareMetric(#save)
     setIsSaveProcessing(false)
     ListAddRemoveUsersDialog.toast(
       web
@@ -133,7 +133,7 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
           BrowserMedia.writeClipboard([item])->ignore
         },
       )
-      shareMetric("copy")
+      shareMetric(#copy)
       ListAddRemoveUsersDialog.toast(l(Lingui.msgTag`QR code copied to your clipboard!`))
       setIsCopyProcessing(false)
       BadgeUi.close(control)
@@ -145,14 +145,14 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
         control,
         () => {
           ExpoSharing.shareAsync(uri, {mimeType: "image/png", uti: "image/png"})
-          ->JsPromise.thenDo(_ => shareMetric("share"))
+          ->JsPromise.thenDo(_ => shareMetric(#share))
           ->ignore
         },
       )
     })
   }
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
-    <ListAddRemoveUsersDialog.DialogHandle />
+    <Dialog.HandleView />
     <ShareUi.ScrollableInner label={l(Lingui.msgTag`Create a QR code for a Starter Pack`)}>
       <NativeView style={Style.Array([Ui.flex1, Ui.alignCenter, Ui.gap5xl])}>
         <React.Suspense fallback={<Loading />}>

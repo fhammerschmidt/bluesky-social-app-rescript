@@ -103,18 +103,21 @@ jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
     return mockItems
   },
 }))
-jest.mock('#/components/Autocomplete', () => ({
-  Autocomplete: (props: Drop) => {
+jest.mock('#/components/Autocomplete', () => {
+  const Autocomplete = (props: Drop) => {
+    'use no memo'
     mockDropdown(props)
     return <MockText>autocomplete results</MockText>
-  },
-}))
-jest.mock('#/components/forms/SearchInput', () => ({
-  SearchInput: (props: InputProps) => {
+  }
+  return {Autocomplete, make: Autocomplete}
+})
+jest.mock('#/components/forms/SearchInput', () => {
+  const SearchInput = (props: InputProps) => {
     mockInput(props)
     return null
-  },
-}))
+  }
+  return {SearchInput, make: SearchInput}
+})
 
 function lastInput() {
   return mockInput.mock.lastCall![0]

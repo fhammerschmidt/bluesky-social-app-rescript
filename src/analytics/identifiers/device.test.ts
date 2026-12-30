@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import {device} from '#/storage'
-import {getAndMigrateDeviceId, getDeviceId} from './device'
+import {getAndMigrateDeviceId, getDeviceId} from './AnalyticsDevice'
 
 jest.mock('#/storage', () => ({
   device: {

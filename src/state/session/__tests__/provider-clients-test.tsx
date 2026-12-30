@@ -7,7 +7,7 @@ import {act, render} from '@testing-library/react-native'
 import {type SessionAccount} from '../types'
 
 /*
- * The provider pulls the whole app shell in through `#/state/util` and the
+ * The provider pulls the whole app shell in through `#/state/ActiveElements` and the
  * account factories. These mocks cut the tree back to the session lifecycle
  * itself, mirroring provider-abort-test.tsx.
  */
@@ -23,7 +23,9 @@ jest.mock('#/state/persisted/PersistedStore', () => {
     onUpdate: () => () => {},
   }
 })
-jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => () => {}}))
+jest.mock('#/state/ActiveElements', () => ({
+  useCloseAllActiveElements: () => () => {},
+}))
 jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useGlobalDialogsControlContext: () => ({signinDialogControl: {open() {}}}),
 }))

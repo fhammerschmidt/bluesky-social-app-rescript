@@ -70,11 +70,11 @@ let useHistory = (ax, did): historyState => {
   )
 
   let clearAllHistory = React.useCallback5(() => {
-    ax->PostUi.metric(
-      "search:recent:clearAll",
-      dict{
-        "termCount": V.toUnknown(termHistory->Array.length),
-        "profileCount": V.toUnknown(accountHistory->Array.length),
+    ax->PostUi.metricEvent(
+      MetricEvent.searchRecentClearAll,
+      {
+        termCount: Int.toFloat(termHistory->Array.length),
+        profileCount: Int.toFloat(accountHistory->Array.length),
       },
     )
     setTermHistory([])

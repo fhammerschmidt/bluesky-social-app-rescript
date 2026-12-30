@@ -17,7 +17,7 @@ type props = {
   style?: Style.t,
 }
 
-@module("#/storage/hooks/threadgate-nudged")
+@module("#/storage/hooks/threadgateNudged")
 external useThreadgateNudged: unit => (bool, bool => unit) = "useThreadgateNudged"
 
 @module("react") external useBoolState: bool => (bool, bool => unit) = "useState"
@@ -51,14 +51,6 @@ external recordToSettings: threadgateRecord => Nullable.t<array<allowSetting>> =
 @module("#/state/queries/threadgate")
 external settingsToRecord: array<allowSetting> => option<rules> =
   "threadgateAllowUISettingToAllowRecordValue"
-
-@module("fast-deep-equal") external deepEqual: (unknown, unknown) => bool = "default"
-type mutationInput = {threadgateAllowRules: option<rules>, postgateEmbeddingRules: rules}
-type mutationOptions = {onError: unknown => unit, onSettled: unit => unit}
-type mutation = {mutate: mutationInput => unit, isPending: bool}
-
-@module("#/state/queries/post-interaction-settings")
-external useMutation: mutationOptions => mutation = "usePostInteractionSettingsMutation"
 
 @module("#/lib/strings/errors") external isNetworkError: unknown => bool = "isNetworkError"
 type logger
@@ -117,7 +109,7 @@ let \"ThreadgateBtn" = (
   let {data: preferences} = usePreferencesQuery()
   let (persist, setPersist) = useBoolState(false)
   let onPress = () => {
-    ax->PostUi.metric("composer:threadgate:open", dict{"nudged": V.toUnknown(tooltipWasShown)})
+    ax->PostUi.metricEvent(MetricEvent.composerThreadgateOpen, {nudged: tooltipWasShown})
     if AppEnv.isNative && NativeApi.Keyboard.isVisible() {
       NativeApi.Keyboard.dismiss()
     }
@@ -150,24 +142,29 @@ let \"ThreadgateBtn" = (
   )
   let isDirty = React.useMemo4(() => {
     let everybody: array<allowSetting> = [ThreadgateTypes.Everybody({})]
-    !deepEqual(
-      V.toUnknown(threadgateAllowUISettings),
-      V.toUnknown(prefThreadgate->Nullable.toOption->Option.getOr(everybody)),
+    !DeepEqual.equal(
+      threadgateAllowUISettings,
+      prefThreadgate->Nullable.toOption->Option.getOr(everybody),
     ) ||
-    !deepEqual(
-      V.toUnknown(postgate->embeddingRules),
-      V.toUnknown(
-        prefPostgate
-        ->Nullable.toOption
-        ->Option.flatMap(p => p->embeddingRules->Nullable.toOption)
-        ->Option.getOr([]),
-      ),
+    !DeepEqual.equal(
+      postgate->embeddingRules,
+      prefPostgate
+      ->Nullable.toOption
+      ->Option.flatMap(p => p->embeddingRules->Nullable.toOption)
+      ->Option.getOr([])
+      ->Nullable.make,
     )
   }, (prefThreadgate, prefPostgate, threadgateAllowUISettings, postgate))
-  let {mutate: persistChanges, isPending: isSaving} = useMutation({
+  let {
+    mutate: persistChanges,
+    isPending: isSaving,
+  } = PostInteractionSettingsMutation.usePostInteractionSettingsMutation({
     onError: err => {
-      if !isNetworkError(err) {
-        logger->logError("Failed to persist threadgate settings", {"safeMessage": err})
+      if !isNetworkError(JsValue.toUnknown(err)) {
+        logger->logError(
+          "Failed to persist threadgate settings",
+          {"safeMessage": JsValue.toUnknown(err)},
+        )
       }
     },
     onSettled: () => control->BadgeUi.closeThen(() => setPersist(false)),

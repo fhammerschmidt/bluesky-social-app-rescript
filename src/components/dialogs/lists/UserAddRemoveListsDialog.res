@@ -328,7 +328,7 @@ let make = (~control, ~profile: option<Profile.view>, ~onAdd=?, ~onRemove=?) =>
   <ListAddRemoveUsersDialog.Outer
     control testID="userAddRemoveListsDialog" nativeOptions={{fullHeight: true}}
   >
-    <ListAddRemoveUsersDialog.DialogHandle />
+    <Dialog.HandleView />
     <ListsContent profile onAdd onRemove />
   </ListAddRemoveUsersDialog.Outer>
 

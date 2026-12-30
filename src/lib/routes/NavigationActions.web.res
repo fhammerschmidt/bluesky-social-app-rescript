@@ -37,5 +37,5 @@ let getMessagesNavigationAction = (
   }
 }
 
-let getCommonNavigationAction = (destination: NavigationActionTypes.destination<'params>, _state) =>
+let getCommonNavigationAction = (destination: CommonRoute.t, _state) =>
   Navigation.commonNavigateDestination(destination)

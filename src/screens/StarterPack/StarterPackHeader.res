@@ -120,13 +120,13 @@ let make = (
         })
         ProfileListMenuUi.showToast(l(Lingui.msgTag`All accounts have been followed!`))
         captureAction(#follow, Array.length(dids))
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "starterPack:followAll",
-          dict{
-            "logContext": JsValue.toUnknown("StarterPackProfilesList"),
-            "starterPack": JsValue.toUnknown(Pack.uri(starterPack)),
-            "count": JsValue.toUnknown(Array.length(dids)),
+          MetricEvent.starterPackFollowAll,
+          {
+            logContext: #StarterPackProfilesList,
+            starterPack: Pack.uri(starterPack),
+            count: Int.toFloat(Array.length(dids)),
           },
         )
       },

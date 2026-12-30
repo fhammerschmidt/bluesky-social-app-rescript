@@ -6,7 +6,7 @@ type cardLogContext = [#ProfileCard | #StarterPackProfilesList]
 
 type followLogContext = ProfileMutations.followLogContext
 
-@module("#/lib/strings/constants") external nonBreakingSpace: string = "NON_BREAKING_SPACE"
+let nonBreakingSpace = StringConstants.nonBreakingSpace
 
 let fallbackName = profile =>
   switch ProfileModeration.displayName(profile) {
@@ -704,7 +704,7 @@ module FollowButtonView = {
       } else {
         JsObject.copy(props)
       }
-      React.jsx(FollowButtonInnerView.make, copied)
+      <FollowButtonInnerView {...copied} />
     } else {
       React.null
     }

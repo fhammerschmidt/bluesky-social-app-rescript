@@ -124,7 +124,7 @@ jest.mock('#/state/shell/loggedOutState', () => ({
     setShowLoggedOut: (b: boolean) => mockEvents.push(['loggedOut', b]),
   }),
 }))
-jest.mock('#/state/util', () => ({
+jest.mock('#/state/ActiveElements', () => ({
   useCloseAllActiveElements: () => () => mockEvents.push('closeAll'),
 }))
 jest.mock('#/state/ShellState', () => ({
@@ -168,7 +168,7 @@ jest.mock('#/storage', () => ({
   useStorage: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockOverride),
 }))
-jest.mock('#/storage/hooks/activity-subscriptions-nudged', () => ({
+jest.mock('#/storage/hooks/activitySubscriptionsNudged', () => ({
   useActivitySubscriptionsNudged: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockNudged),
 }))
@@ -278,9 +278,10 @@ jest.mock('#/components/Prompt', () => {
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => mockControl(),
 }))
-jest.mock('#/components/dialogs/SwitchAccount', () => ({
-  SwitchAccountDialog: () => null,
-}))
+jest.mock('#/components/dialogs/SwitchAccount', () => {
+  const SwitchAccountDialog = () => null
+  return {SwitchAccountDialog, make: SwitchAccountDialog}
+})
 jest.mock('#/screens/Settings/components/GrowthbookDialog', () => ({
   GrowthbookDialog: () => null,
 }))

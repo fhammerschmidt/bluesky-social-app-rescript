@@ -199,14 +199,14 @@ let make = ({control, currentOverride, isEmail, onSelectManual, onSelectAutomati
       setPreviousCustomAddress(address)
     | None => onSelectAutomatic()
     }
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "signin:hostingProviderPressed",
-      dict{"hostingProviderDidChange": JsValue.toUnknown(nextOverride !== currentOverride)},
+      MetricEvent.signinHostingProviderPressed,
+      {hostingProviderDidChange: nextOverride !== currentOverride},
     )
   }, (analytics, onSelectManual, onSelectAutomatic, currentOverride))
   <ServerInputUi.Outer control onClose nativeOptions={{preventExpansion: true}}>
-    <DateFieldUi.DialogHandle />
+    <Dialog.HandleView />
     <DialogInner
       formRef={ReactRef.Object(formRef)}
       fixedOption

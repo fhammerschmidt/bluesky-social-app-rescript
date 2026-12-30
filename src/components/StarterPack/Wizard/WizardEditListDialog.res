@@ -111,7 +111,7 @@ let \"WizardEditListDialog" = React.component((
       state.profiles->Array.filter(p => Profile.did(p) !== Profile.did(profile)),
     )
   <ListAddRemoveUsersDialog.Outer control testID="newChatDialog" nativeOptions={{fullHeight: true}}>
-    <ListAddRemoveUsersDialog.DialogHandle />
+    <Dialog.HandleView />
     {switch state.currentStep {
     | #Feeds =>
       renderList(

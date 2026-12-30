@@ -82,7 +82,7 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
         `Failed to fetch service description for ${serviceUrl}`,
         {error: JsValue.toString(serviceError)},
       )
-      PostUi.metric(analytics, "signin:hostingProviderFailedResolution", dict{})
+      PostUi.metricEvent(analytics, MetricEvent.signinHostingProviderFailedResolution, {})
     } else {
       setError("")
     }
@@ -91,27 +91,25 @@ let make = ({onPressBack, onPressCreateAccount}: props) => {
 
   let onPressForgotPassword = () => {
     gotoForm(#forgotPassword)
-    PostUi.metric(analytics, "signin:forgotPasswordPressed", dict{})
+    PostUi.metricEvent(analytics, MetricEvent.signinForgotPasswordPressed, {})
   }
   let handlePressBack = () => {
     onPressBack()
     setScreenTransitionDirection(#Backward)
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "signin:backPressed",
-      dict{
-        "failedAttemptsCount": JsValue.toUnknown(failedAttemptCountRef.current),
-      },
+      MetricEvent.signinBackPressed,
+      {failedAttemptsCount: Int.toFloat(failedAttemptCountRef.current)},
     )
   }
   let onAttemptSuccess = () =>
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "signin:success",
-      dict{
-        "isUsingCustomProvider": JsValue.toUnknown(serviceUrl != LoginFormUi.defaultService),
-        "timeTakenSeconds": JsValue.toUnknown(Math.round((Date.now() - startTime) / 1000.)),
-        "failedAttemptsCount": JsValue.toUnknown(failedAttemptCountRef.current),
+      MetricEvent.signinSuccess,
+      {
+        isUsingCustomProvider: serviceUrl != LoginFormUi.defaultService,
+        timeTakenSeconds: Math.round((Date.now() - startTime) / 1000.),
+        failedAttemptsCount: Int.toFloat(failedAttemptCountRef.current),
       },
     )
   let onAttemptFailed = () => failedAttemptCountRef.current = failedAttemptCountRef.current + 1

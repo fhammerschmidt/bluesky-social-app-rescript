@@ -105,11 +105,6 @@ module BannerLink = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-type initDialogMetric = {hasInitiatedPreviously: bool}
-
-@send
-external metricInitDialogOpen: (PostUi.analytics, string, initDialogMetric) => unknown = "metric"
-
 module Warning = {
   type props = {@as("type") kind: [#warning], children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"

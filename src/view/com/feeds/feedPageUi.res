@@ -16,12 +16,6 @@ external savedFeedConfig: rawProps => Nullable.t<RescriptAtproto.SavedFeed.t> = 
 
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
-type refreshReason = [#"soft-reset" | #"load-latest"]
-type refreshMetric = {feedType: string, feedUrl: string, reason: refreshReason}
-
-@send
-external refreshMetric: (PostUi.analytics, @as("feed:refresh") _, refreshMetric) => unit = "metric"
-
 type scrollOptions = {animated: bool, offset: float}
 
 let scrollToTop = (scrollElRef: ProfileSectionUi.listRef, headerOffset: float) =>
@@ -46,13 +40,6 @@ let postTestID = testID =>
   | _ => Nullable.undefined
   }
 
-module MainScrollProvider = {
-  type props = {children: React.element}
-
-  @module("#/view/com/util/MainScrollProvider")
-  external make: React.component<props> = "MainScrollProvider"
-}
-
 module PostFeed = {
   type props = {
     testID: Nullable.t<string>,
@@ -73,8 +60,3 @@ module PostFeed = {
 
   @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
-
-// The original composer press callback discards any JavaScript return value.
-@get
-external openComposerValue: ProfileListScreenUi.composer => ProfileListScreenUi.composerParams => unknown =
-  "openComposer"

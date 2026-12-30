@@ -23,41 +23,46 @@ module DialogInner = {
     let (feedback, setFeedback) = ReactState.useStringState("")
     let (selectedKey, setSelectedKey) = ReactState.useStringState("")
     let selectedFeatureKey = if betaFeatures->Array.length == 1 {
-      betaFeatures->Array.get(0)->Option.map(feature => feature.BetaFeaturesUi.key)
+      betaFeatures->Array.get(0)->Option.map(feature => feature.Features.key)
     } else {
       betaFeatures
-      ->Array.find(feature => feature.BetaFeaturesUi.key == selectedKey)
+      ->Array.find(feature => feature.Features.key == selectedKey)
       ->Option.map(feature => feature.key)
     }
     let {mutate: onSubmit, isPending} = ReactQuery.useSuccessErrorMutation({
       mutationFn: betaFeatureKey => {
         let enabled =
-          BetaFeaturesUi.getSentryClient()
-          ->Option.flatMap(client =>
-            BetaFeaturesUi.sentryOptions(client).enabled->Nullable.toOption
-          )
+          SentryRuntime.\"Sentry".getClient()
+          ->Option.flatMap(client => SentryScope.getOptions(client)->SentryScope.enabledOption)
           ->Option.getOr(false)
         if !enabled {
           JsError.throwWithMessage("Sentry is disabled; feedback was not sent")
         }
-        BetaFeaturesUi.captureFeedback(
-          {name: currentAccount->Option.map(BetaFeaturesUi.handle), message: String.trim(feedback)},
-          {
-            captureContext: {
-              tags: {betaFeature: betaFeatureKey},
-              contexts: {betaFeatures: {keys: betaFeatures->Array.map(feature => feature.key)}},
-            },
-          },
+        SentryRuntime.\"Sentry".captureFeedback(
+          (
+            {
+              name: currentAccount->Option.map(BetaFeaturesUi.handle),
+              message: String.trim(feedback),
+            }: BetaFeaturesUi.feedback
+          ),
+          (
+            {
+              captureContext: {
+                tags: {betaFeature: betaFeatureKey},
+                contexts: {betaFeatures: {keys: betaFeatures->Array.map(feature => feature.key)}},
+              },
+            }: BetaFeaturesUi.feedbackOptions
+          ),
         )->ignore
         Promise.resolve()
       },
       onSuccess: (_data, betaFeatureKey) => {
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "betaFeatures:feedback:submit",
-          dict{
-            "betaFeatureKeys": JsValue.toUnknown([betaFeatureKey]),
-            "feedbackLength": JsValue.toUnknown(String.length(String.trim(feedback))),
+          MetricEvent.betaFeaturesFeedbackSubmit,
+          {
+            betaFeatureKeys: [betaFeatureKey],
+            feedbackLength: Int.toFloat(String.length(String.trim(feedback))),
           },
         )
         BadgeUi.closeThen(control, () => {

@@ -159,7 +159,7 @@ module DialogInner = {
 @react.componentWithProps
 let make = ({control, host, identifier, passwordLength, onConfirm}: props) =>
   <ServerInputUi.Outer control nativeOptions={{preventExpansion: true}}>
-    <DateFieldUi.DialogHandle />
+    <Dialog.HandleView />
     <DialogInner host identifier passwordLength onConfirm />
   </ServerInputUi.Outer>
 

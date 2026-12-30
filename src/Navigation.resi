@@ -1,7 +1,6 @@
-type destination<'params> = NavigationActionTypes.destination<'params>
 type primaryTab = [#Home | #Search | #Messages | #Notifications]
 let isNavigationReady: unit => bool
-let navigate: destination<'params> => promise<unit>
+let navigate: CommonRoute.t => promise<unit>
 let navigateToPath: string => promise<unit>
 let reset: unit => promise<unit>
 let resetToTab: primaryTab => unit

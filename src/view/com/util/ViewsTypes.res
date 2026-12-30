@@ -34,6 +34,8 @@ type flatProps = {
 }
 
 type scrollProps = {
+  testID?: string,
+  keyboardShouldPersistTaps?: [#always | #handled | #never],
   contentContainerStyle?: Style.t,
   style?: Style.t,
   children?: React.element,

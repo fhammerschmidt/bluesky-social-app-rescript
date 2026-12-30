@@ -80,7 +80,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   }, [selectedIndex])
 
   let {hasSession} = BadgeUi.useSession()
-  let headerMode = HomePagerUi.useHomeHeaderMode()
+  let headerMode = MainScrollProvider.useHomeHeaderMode()
   let withSpring = Animated.withSpringAnimatableValue
   let springDefaults = Animated.springDefaults
   let showHeader = React.useMemo1(() =>
@@ -102,12 +102,15 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     HomePagerUi.useNonReactiveCallback(() => {
       switch Nullable.toOption(maybeSelectedFeed) {
       | Some(feed) if JsValue.isTruthy(feed) =>
-        ax->HomePagerUi.displayMetric({
-          index: selectedIndex,
-          feedType: feedType(feed),
-          feedUrl: feed,
-          reason: #focus,
-        })
+        ax->PostUi.metricEvent(
+          MetricEvent.homeFeedDisplayed,
+          {
+            index: Int.toFloat(selectedIndex),
+            feedType: feedType(feed),
+            feedUrl: feed,
+            reason: "focus",
+          },
+        )
       | _ => ()
       }
     }),
@@ -123,7 +126,10 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     setPressedIndex(None)
     switch Nullable.toOption(maybeFeed) {
     | Some(feed) if JsValue.isTruthy(feed) =>
-      ax->HomePagerUi.displayMetric({index, feedType: feedType(feed), feedUrl: feed})
+      ax->PostUi.metricEvent(
+        MetricEvent.homeFeedDisplayed,
+        {index: Int.toFloat(index), feedType: feedType(feed), feedUrl: feed},
+      )
     | _ => ()
     }
   }, (ax, setSelectedFeed, showHeader, allFeeds))
@@ -160,8 +166,8 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     )
   }, (onPressSelected, pinnedFeedInfos, demoMode))
 
-  let renderFollowingEmptyState = React.useCallback0(() => <HomePagerUi.FollowingEmpty />)
-  let renderCustomFeedEmptyState = React.useCallback0(() => <HomePagerUi.CustomEmpty />)
+  let renderFollowingEmptyState = React.useCallback0(() => <FollowingEmptyState />)
+  let renderCustomFeedEmptyState = React.useCallback0(() => <CustomFeedEmptyState />)
   let feedParams = useHomeFeedParams(preferences)
   let mode = demoMode ? Demo : hasSession ? SignedIn : SignedOut
   switch mode {
@@ -214,7 +220,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
               feed
               feedParams
               renderEmptyState={renderFollowingEmptyState}
-              renderEndOfFeed={HomePagerUi.followingEnd}
+              renderEndOfFeed={FollowingEndOfFeed.render}
               feedInfo={Nullable.make(feedInfo)}
             />
           } else {

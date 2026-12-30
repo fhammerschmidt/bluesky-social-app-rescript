@@ -89,16 +89,22 @@ let \"SubscribeButton" = React.component((props: props) => {
         ? l(Lingui.msgTag`View ${Lingui.Text(publicationTitle)}`)
         : l(Lingui.msgTag`View publication`)
     }
-    let metric = (subscribe, other) =>
-      PostUi.metric(
+    let metric = (
+      subscribe: MetricEvent.event<EmbedMetricPayloads.embedStandardSiteView>,
+      other: MetricEvent.event<EmbedMetricPayloads.embedStandardSiteView>,
+    ) =>
+      PostUi.metricEvent(
         ax,
         Option.isSome(highlightedPublisher) ? subscribe : other,
-        dict{"url": JsValue.toUnknown(publicationUrl(view))},
+        {url: publicationUrl(view)},
       )
     let onPress = () => {
       haptics.tap()
       onEmbedInteractionCallback->Option.forEach(callback => callback())
-      metric("embed:standardSite:subscribe:press", "embed:standardSite:publicationCta:press")
+      metric(
+        MetricEvent.embedStandardSiteSubscribePress,
+        MetricEvent.embedStandardSitePublicationCtaPress,
+      )
     }
     let onLongPress = AppEnv.isNative
       ? Some(
@@ -110,8 +116,8 @@ let \"SubscribeButton" = React.component((props: props) => {
                 haptics.longPress()
                 Sharing.shareUrl(uri)->ignore
                 metric(
-                  "embed:standardSite:subscribe:longPress",
-                  "embed:standardSite:publicationCta:longPress",
+                  MetricEvent.embedStandardSiteSubscribeLongPress,
+                  MetricEvent.embedStandardSitePublicationCtaLongPress,
                 )
               | _ => ()
               }

@@ -50,10 +50,10 @@ let \"KnownError": knownErrorConstants = {
 @get external errorValue: props => JsPromise.reason = "error"
 @get external savedFeedValue: props => Nullable.t<SavedFeed.t> = "savedFeedConfig"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorName: JsPromise.reason => option<string> = "getErrorName"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorStatus: JsPromise.reason => option<float> = "getErrorStatus"
 
 @module("#/lib/strings/errors")
@@ -62,15 +62,8 @@ external cleanError: JsPromise.reason => string = "cleanError"
 @send external rawToString: JsPromise.reason => string = "toString"
 @get external rawMessage: JsPromise.reason => JsPromise.reason = "message"
 @get external rawMessageText: JsPromise.reason => string = "message"
-@module("#/view/com/util/Toast") external toast: (string, [#"exclamation-circle"]) => unit = "show"
 type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
-type profileRoute = {name: string}
-
-module HiddenPosts = {
-  type props = {icon: TEMPLATE.icon, iconSize: [#"2xl"], message: string, style: Style.t}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
 
 module LegacyButton = {
   type props<'result> = {
@@ -79,7 +72,8 @@ module LegacyButton = {
     onPress: unit => 'result,
   }
 
-  @module("#/view/com/util/forms/Button") external make: React.component<props<'result>> = "Button"
+  @module("#/view/com/util/forms/LegacyFormButton")
+  external make: React.component<props<'result>> = "Button"
 }
 
 let safeParseFeedgenUri = uri =>
@@ -172,7 +166,7 @@ module FeedgenErrorMessage = {
     let mutation = ProfileListMenuUi.useRemoveFeedMutation()
     let removeFeed = ProfileListMenuUi.mutationAsync(mutation)
     let onViewProfile = React.useCallback2(
-      () => Navigation.navigateWithParams(navigation, "Profile", {name: ownerDid})->ignore,
+      () => CommonRoute.navigate(navigation, Profile({params: {name: ownerDid}}))->ignore,
       (navigation, ownerDid),
     )
     let onPressRemoveFeed = React.useCallback1(
@@ -188,11 +182,11 @@ module FeedgenErrorMessage = {
               start: () => removeFeed(config),
               onSuccess: () => (),
               onFailure: reason => {
-                toast(
+                LegacyToast.show(
                   translate(
                     Lingui.msgTag`There was an issue removing this feed. Please check your internet connection and try again.`,
                   ),
-                  #"exclamation-circle",
+                  Some(#"exclamation-circle"),
                 )
                 logError("Failed to remove feed", {message: reason})
               },
@@ -292,8 +286,8 @@ let \"PostFeedErrorMessage" = React.component((props: props) => {
   | Some(knownError) if knownError != #Unknown && String.startsWith(feedDesc, "feedgen") =>
     <FeedgenErrorMessage feedDesc knownError rawError=error savedFeedConfig />
   | Some(#Block) =>
-    <HiddenPosts
-      icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded"
+    <EmptyState
+      icon={EmptyState.componentProp(SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded")}
       iconSize=#"2xl"
       message={translate(Lingui.msgTag`Posts hidden`)}
       style={Style.Object(dict{"paddingVertical": JsValue.toUnknown(40.)})}
