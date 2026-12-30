@@ -323,10 +323,7 @@ let make = (
     if index === -1 {
       false
     } else {
-      ax->PostUi.metric(
-        "chat:message:reply:tap",
-        dict{"convoId": JsValue.toUnknown(convoState.convo.view.id)},
-      )
+      ax->PostUi.metricEvent(MetricEvent.chatMessageReplyTap, {convoId: convoState.convo.view.id})
       switch flatListRef.current {
       | Nullable.Value(list) =>
         AddMembersFlowUi.scrollToIndex(list, {index, viewPosition: 0.3, animated: true})

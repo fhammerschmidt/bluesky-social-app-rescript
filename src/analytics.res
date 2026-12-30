@@ -6,6 +6,10 @@ type baseContext = {
 
 @send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
 
+@send
+external metricEventWithoutMetadata: (baseContext, MetricEvent.event<'payload>, 'payload) => unit =
+  "metric"
+
 // Typed event keys preserve the original native metric call. Legacy raw
 // callers are migrated by event family.
 @send

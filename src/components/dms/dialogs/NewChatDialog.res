@@ -24,7 +24,7 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
     ~l,
     ~ax,
     ~selectChat=onNewChat,
-    ~logContext="NewChatDialog",
+    ~logContext=#NewChatDialog,
     ~directErrorLog="Failed to create chat",
     ~groupErrorLog="Failed to create groupchat",
   )

@@ -24,10 +24,7 @@ let \"MessagesListGroupInfoPanel" = (props: props) => {
     Some(convoId),
     {
       onSuccess: _ => {
-        ax->PostUi.metric(
-          "groupchat:owner:inviteMember",
-          dict{"convoId": JsValue.toUnknown(convoId)},
-        )
+        ax->PostUi.metricEvent(MetricEvent.groupchatOwnerInviteMember, {convoId: convoId})
         addMembersControl->BadgeUi.close
       },
       onError: reason => {

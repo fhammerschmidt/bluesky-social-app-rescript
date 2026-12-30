@@ -289,3 +289,162 @@ let onboardingContactsContactsShared: event<
 let onboardingContactsNextPressed: event<
   OnboardingMetricPayloads.contactsNextPressed,
 > = "onboarding:contacts:nextPressed"
+
+@inline let chatCreate: event<ChatMetricPayloads.chatCreate> = "chat:create"
+@inline let chatOpen: event<ChatMetricPayloads.chatOpen> = "chat:open"
+
+@inline
+let chatMessageReplySend: event<ChatMetricPayloads.chatMessageReplySend> = "chat:message:reply:send"
+
+@inline let chatMessageReplyTap: event<ChatMetricPayloads.conversation> = "chat:message:reply:tap"
+@inline let groupchatCreate: event<ChatMetricPayloads.groupchatCreate> = "groupchat:create"
+
+@inline
+let groupchatLandingPageView: event<
+  ChatMetricPayloads.groupchatLandingPageView,
+> = "groupchat:landingPage:view"
+
+@inline
+let groupchatInviteLinkRedeem: event<AppMetricPayloads.empty> = "groupchat:inviteLink:redeem"
+
+@inline
+let groupchatMessageSend: event<ChatMetricPayloads.ownedConversation> = "groupchat:message:send"
+
+@inline let groupchatMute: event<ChatMetricPayloads.conversation> = "groupchat:mute"
+@inline let groupchatUnmute: event<ChatMetricPayloads.conversation> = "groupchat:unmute"
+@inline let groupchatLeave: event<ChatMetricPayloads.ownedConversation> = "groupchat:leave"
+
+@inline
+let groupchatSettingsView: event<ChatMetricPayloads.ownedConversation> = "groupchat:settings:view"
+
+@inline
+let groupchatInviteLinkShareButtonPress: event<
+  ChatMetricPayloads.groupchatInviteLinkShareButtonPress,
+> = "groupchat:inviteLink:shareButton:press"
+
+@inline
+let groupchatInviteLinkShared: event<
+  ChatMetricPayloads.groupchatInviteLinkShared,
+> = "groupchat:inviteLink:shared"
+
+@inline
+let groupchatOwnerEditName: event<ChatMetricPayloads.conversation> = "groupchat:owner:editName"
+
+@inline let groupchatOwnerLock: event<ChatMetricPayloads.conversation> = "groupchat:owner:lock"
+@inline let groupchatOwnerUnlock: event<ChatMetricPayloads.conversation> = "groupchat:owner:unlock"
+
+@inline
+let groupchatOwnerKickMember: event<ChatMetricPayloads.conversation> = "groupchat:owner:kickMember"
+
+@inline
+let groupchatOwnerInviteMember: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteMember"
+
+@inline
+let groupchatOwnerJoinRequestAccept: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:joinRequest:accept"
+
+@inline
+let groupchatOwnerJoinRequestReject: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:joinRequest:reject"
+
+@inline
+let groupchatOwnerInviteLinkCreate: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteLink:create"
+
+@inline
+let groupchatOwnerInviteLinkDisable: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteLink:disable"
+
+@inline
+let groupchatJoinMemberLimitReached: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:join:memberLimitReached"
+
+@inline let contactsNuxCtaPressed: event<AppMetricPayloads.empty> = "contacts:nux:ctaPressed"
+@inline let contactsNuxBannerPressed: event<AppMetricPayloads.empty> = "contacts:nux:bannerPressed"
+
+@inline
+let contactsNuxBannerDismissed: event<AppMetricPayloads.empty> = "contacts:nux:bannerDismissed"
+
+@inline
+let contactsPhonePhoneEntered: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:phone:phoneEntered"
+
+@inline
+let contactsPhonePhoneVerified: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:phone:phoneVerified"
+
+@inline
+let contactsPermissionRequest: event<
+  ContactMetricPayloads.permissionRequest,
+> = "contacts:permission:request"
+
+@inline
+let contactsImportSuccess: event<ContactMetricPayloads.importSuccess> = "contacts:import:success"
+
+@inline
+let contactsImportFailure: event<ContactMetricPayloads.importFailure> = "contacts:import:failure"
+
+@inline
+let contactsMatchesFollow: event<ContactMetricPayloads.entryPointMetric> = "contacts:matches:follow"
+
+@inline
+let contactsMatchesFollowAll: event<
+  ContactMetricPayloads.matchesFollowAll,
+> = "contacts:matches:followAll"
+
+@inline
+let contactsMatchesDismiss: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:matches:dismiss"
+
+@inline
+let contactsMatchesInvite: event<ContactMetricPayloads.entryPointMetric> = "contacts:matches:invite"
+
+@inline
+let contactsSettingsPresented: event<
+  ContactMetricPayloads.settingsPresented,
+> = "contacts:settings:presented"
+
+@inline let contactsSettingsFollow: event<AppMetricPayloads.empty> = "contacts:settings:follow"
+
+@inline
+let contactsSettingsFollowAll: event<
+  ContactMetricPayloads.settingsFollowAll,
+> = "contacts:settings:followAll"
+
+@inline let contactsSettingsDismiss: event<AppMetricPayloads.empty> = "contacts:settings:dismiss"
+
+@inline
+let contactsSettingsResync: event<ContactMetricPayloads.settingsResync> = "contacts:settings:resync"
+
+@inline
+let contactsSettingsRemoveData: event<AppMetricPayloads.empty> = "contacts:settings:removeData"
+
+@inline let inviteNuxPresented: event<AppMetricPayloads.empty> = "invite:nux:presented"
+@inline let inviteNuxTryItPressed: event<AppMetricPayloads.empty> = "invite:nux:tryItPressed"
+@inline let inviteDialogOpen: event<InviteMetricPayloads.dialogOpen> = "invite:dialog:open"
+@inline let inviteActionCopy: event<AppMetricPayloads.empty> = "invite:action:copy"
+@inline let inviteActionShare: event<AppMetricPayloads.empty> = "invite:action:share"
+@inline let inviteActionDownload: event<AppMetricPayloads.empty> = "invite:action:download"
+@inline let inviteActionScan: event<AppMetricPayloads.empty> = "invite:action:scan"
+@inline let inviteThemeChange: event<InviteMetricPayloads.themeChange> = "invite:theme:change"
+
+@inline
+let inviteScannerScanned: event<InviteMetricPayloads.scannerScanned> = "invite:scanner:scanned"
+
+@inline let inviteFollowersPromoSeen: event<AppMetricPayloads.empty> = "invite:followersPromo:seen"
+
+@inline
+let inviteFollowersPromoPress: event<AppMetricPayloads.empty> = "invite:followersPromo:press"
+
+@inline
+let inviteFollowersPromoDismiss: event<AppMetricPayloads.empty> = "invite:followersPromo:dismiss"

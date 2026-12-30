@@ -52,17 +52,15 @@ let \"InviteLinkDialog" = (props: props) => {
     setPrevKey(joinLinkRuleKey)
   }
   let {openComposer} = UseOpenComposer.useOpenComposer()
-  let metric = name => ax->PostUi.metric(name, dict{"convoId": JsValue.toUnknown(convoId)})
+  let metric = (name: MetricEvent.event<ChatMetricPayloads.conversation>) =>
+    ax->PostUi.metricEvent(name, {convoId: convoId})
   let shareMetric = method =>
-    ax->PostUi.metric(
-      "groupchat:inviteLink:shareButton:press",
-      dict{"convoId": JsValue.toUnknown(convoId), "method": JsValue.toUnknown(method)},
-    )
+    ax->PostUi.metricEvent(MetricEvent.groupchatInviteLinkShareButtonPress, {convoId, method})
   let {mutate: createJoinLink, isPending: isCreating} = U.useCreate(
     Some(convoId),
     {
       onSuccess: _ => {
-        metric("groupchat:owner:inviteLink:create")
+        metric(MetricEvent.groupchatOwnerInviteLinkCreate)
         setStep(Manage)
       },
       onError: _ =>
@@ -86,7 +84,7 @@ let \"InviteLinkDialog" = (props: props) => {
   let {mutate: disableJoinLink, isPending: isDisabling} = U.useDisable(
     Some(convoId),
     {
-      onSuccess: _ => metric("groupchat:owner:inviteLink:disable"),
+      onSuccess: _ => metric(MetricEvent.groupchatOwnerInviteLinkDisable),
       onError: _ =>
         DmMessageActionUi.toastWithOptions(
           l(Lingui.msg({message: "Failed to disable invite link"})),
@@ -290,7 +288,7 @@ let \"InviteLinkDialog" = (props: props) => {
               "disabled": JsValue.toUnknown(linkDisabled || !JsValue.isTruthy(code)),
               "label": JsValue.toUnknown(l(Lingui.msg({message: "Invite link"}))),
               "value": JsValue.toUnknown(joinLinkURI),
-              "onPress": JsValue.toUnknown(() => shareMetric("copy")),
+              "onPress": JsValue.toUnknown(() => shareMetric(#copy)),
               "children": JsValue.toUnknown(
                 <Ui.Text
                   numberOfLines=1.
@@ -368,7 +366,7 @@ let \"InviteLinkDialog" = (props: props) => {
                 color=#primary_subtle
                 style={Style.Array([Ui.flex1, Ui.roundedFull])}
                 onPress={() => {
-                  shareMetric("post")
+                  shareMetric(#post)
                   control->BadgeUi.closeThen(() =>
                     openComposer({text: joinLinkURI, logContext: #Other})
                   )
@@ -383,7 +381,7 @@ let \"InviteLinkDialog" = (props: props) => {
                 color=#primary_subtle
                 style={Style.Array([Ui.flex1, Ui.roundedFull])}
                 onPress={() => {
-                  shareMetric("native")
+                  shareMetric(#native)
                   Sharing.shareUrl(joinLinkURI)->ignore
                 }}
               >

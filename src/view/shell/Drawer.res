@@ -668,7 +668,11 @@ module Content = {
               onPressShare=?{AppEnv.isNative
                 ? Some(
                     () => {
-                      DrawerUi.inviteOpen(analytics, {logContext: #Drawer})
+                      PostUi.metricEvent(
+                        analytics,
+                        MetricEvent.inviteDialogOpen,
+                        {logContext: #Drawer},
+                      )
                       setDrawerOpen(false)
                       DialogTypes.openControl(inviteFriendsControl)
                     },

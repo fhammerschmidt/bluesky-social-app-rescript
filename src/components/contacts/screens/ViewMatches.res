@@ -156,7 +156,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
 
   let cumulativeFollowCount = React.useRef(0.)
   let onFollow = React.useCallback2(() => {
-    ax->PostUi.metric("contacts:matches:follow", dict{"entryPoint": JsValue.toUnknown(context)})
+    ax->PostUi.metricEvent(MetricEvent.contactsMatchesFollow, {entryPoint: context})
     cumulativeFollowCount.current = cumulativeFollowCount.current + 1.
   }, (ax, context))
 
@@ -183,12 +183,9 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
       followableDids
     },
     onMutate: () =>
-      ax->PostUi.metric(
-        "contacts:matches:followAll",
-        dict{
-          "followCount": JsValue.toUnknown(Array.length(followableDids)),
-          "entryPoint": JsValue.toUnknown(context),
-        },
+      ax->PostUi.metricEvent(
+        MetricEvent.contactsMatchesFollowAll,
+        {followCount: Int.toFloat(Array.length(followableDids)), entryPoint: context},
       ),
     onSuccess: _ => {
       setDidFollowAll(_ => true)
@@ -220,7 +217,7 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
       )
     },
     onMutate: did => {
-      ax->PostUi.metric("contacts:matches:dismiss", dict{"entryPoint": JsValue.toUnknown(context)})
+      ax->PostUi.metricEvent(MetricEvent.contactsMatchesDismiss, {entryPoint: context})
       dispatch(ContactsFlowState.Dismiss({payload: {did: did}}))
     },
     onSuccess: (_, did) => FindContactsQueries.optimisticRemoveMatch(queryClient, did),

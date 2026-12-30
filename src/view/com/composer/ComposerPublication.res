@@ -129,7 +129,6 @@ type postCreateMetric = {
 }
 
 type threadCreateMetric = {postCount: int, isReply: bool}
-type inviteMetric = {convoId: string, method: [#post]}
 
 @send
 external postCreateMetric: (
@@ -143,13 +142,6 @@ external threadCreateMetric: (
   ComposerClose.analytics,
   @as("thread:create") _,
   threadCreateMetric,
-) => unit = "metric"
-
-@send
-external inviteMetric: (
-  ComposerClose.analytics,
-  @as("groupchat:inviteLink:shared") _,
-  inviteMetric,
 ) => unit = "metric"
 
 let reportPublishMetrics = (
@@ -183,7 +175,10 @@ let reportPublishMetrics = (
   }
   if V.isTruthy(postUri) {
     queries->ComposerLinkValidation.forEachShareableInvite(convoId => {
-      ax->inviteMetric({convoId, method: #post})
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.groupchatInviteLinkShared,
+        {convoId, method: #post},
+      )
     })
   }
 }

@@ -105,11 +105,6 @@ let positiveCount = (profile, getter) => {
 }
 
 let cap = i18n => Lingui.number(i18n, unreadCap - 1.)
-type inviteMetric = {logContext: [#Drawer]}
-
-@send
-external inviteOpen: (PostUi.analytics, @as("invite:dialog:open") _, inviteMetric) => unit =
-  "metric"
 
 // The original React Compiler retains the formatted number until i18n identity or count changes.
 @inline(never)

@@ -158,7 +158,7 @@ let make = (props: U.baseProps) => {
       menuControl->U.openMenu(e)
       U.False
     } else {
-      ax->PostUi.metric("chat:open", dict{"logContext": JsValue.toUnknown("ChatsList")})
+      ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ChatsList})
       U.Undefined
     }
   }, (ax, isDeletedAccount, menuControl, queryClient, convo))
