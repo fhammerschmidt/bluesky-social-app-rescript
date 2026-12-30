@@ -65,16 +65,13 @@ let useSeen = (ax, items, resolvedDid, sort, sortEnabled) => {
       seen.current->Set.add(did)
       let position = items->Array.findIndex(profile => profile->Profile.did === did) + 1
       if position != 0 {
-        let props = dict{
-          "profileDid": JsValue.toUnknown(did),
-          "position": JsValue.toUnknown(position),
+        let sort = sortEnabled ? Some(sort) : None
+        let position = Int.toFloat(position)
+        let props: FeedMetricPayloads.profileCardSeen = switch resolvedDid {
+        | Some(contextProfileDid) => {profileDid: did, position, contextProfileDid, ?sort}
+        | None => {profileDid: did, position, ?sort}
         }
-        // Original spread omits the context property only when undefined.
-        resolvedDid->Option.forEach(did =>
-          props->Dict.set("contextProfileDid", JsValue.toUnknown(did))
-        )
-        props->Dict.set("sort", JsValue.toUnknown(sortEnabled ? Some(sort) : None))
-        ax->PostUi.metric("profileCard:seen", props)
+        ax->PostUi.metricEvent(MetricEvent.profileCardSeen, props)
       }
     }
   }, (ax, items, resolvedDid, sort, sortEnabled))

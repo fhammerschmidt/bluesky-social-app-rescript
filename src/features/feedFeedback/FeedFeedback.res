@@ -77,18 +77,16 @@ let stateContext: React.Context.t<state> = React.createContext({
 
 ReactState.setContextDisplayName(stateContext, "FeedFeedbackContext")
 
-type analytics
+type analytics = PostUi.analytics
 type loggerParent
 type loggerContext
 type logger
-type metricData = {count: float, feed: string}
 @module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
 @get external logger: analytics => loggerParent = "logger"
 @get external loggerContext: loggerParent => loggerContext = "Context"
 @get external feedbackContext: loggerContext => string = "FeedFeedback"
 @send external useChild: (loggerParent, string) => logger = "useChild"
 @send external debug: (logger, string) => unknown = "debug"
-@send external metric: (analytics, string, metricData) => unknown = "metric"
 
 @module("#/state/session")
 external useFirstPartyProxyClient: unit => Client.t = "useFirstPartyProxyClient"
@@ -157,15 +155,19 @@ let useFeedFeedbackCore = (props: coreProps): core => {
 
   let flushStats = useNonReactiveCallback((stats: Queue.stats, feed) => {
     if stats.clickthroughCount > 0.0 {
-      analytics->metric("feed:clickthrough", {count: stats.clickthroughCount, feed})->ignore
+      analytics
+      ->PostUi.metricEvent(MetricEvent.feedClickthrough, {count: stats.clickthroughCount, feed})
+      ->ignore
       stats.clickthroughCount = 0.0
     }
     if stats.engagedCount > 0.0 {
-      analytics->metric("feed:engaged", {count: stats.engagedCount, feed})->ignore
+      analytics
+      ->PostUi.metricEvent(MetricEvent.feedEngaged, {count: stats.engagedCount, feed})
+      ->ignore
       stats.engagedCount = 0.0
     }
     if stats.seenCount > 0.0 {
-      analytics->metric("feed:seen", {count: stats.seenCount, feed})->ignore
+      analytics->PostUi.metricEvent(MetricEvent.feedSeen, {count: stats.seenCount, feed})->ignore
       stats.seenCount = 0.0
     }
   })

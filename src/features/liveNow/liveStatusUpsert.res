@@ -107,9 +107,9 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
     mutationFn,
     onError: Some(error => logError("Failed to upsert live status", error)),
     onSuccess: ({Types.record: record, image}, _) => {
-      ax->PostUi.metric(
-        Value.isTruthy(createdAt) ? "live:edit" : "live:create",
-        dict{"duration": Value.toUnknown(record.durationMinutes)},
+      ax->PostUi.metricEvent(
+        Value.isTruthy(createdAt) ? MetricEvent.liveEdit : MetricEvent.liveCreate,
+        {duration: record.durationMinutes},
       )
       DmMessageActionUi.toast(l(Lingui.msgTag`You are now live!`))
       control.close(() =>

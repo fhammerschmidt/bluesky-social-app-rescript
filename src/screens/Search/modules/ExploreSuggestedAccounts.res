@@ -82,7 +82,7 @@ let \"SuggestedAccountsTabBar" = React.component((props: tabProps) => {
     | _ => hideDefaultTab ? sorted->Array.getUnsafe(0) : "all"
     }}
     onSelectTab={tab => {
-      ax->PostUi.metric("explore:suggestedAccounts:tabPressed", dict{"tab": V.toUnknown(tab)})
+      ax->PostUi.metricEvent(MetricEvent.exploreSuggestedAccountsTabPressed, {tab: tab})
       onSelectInterest(tab === "all" ? Null.null : Null.make(tab))
     }}
     interestsDisplayNames={hideDefaultTab

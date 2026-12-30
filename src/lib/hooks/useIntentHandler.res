@@ -142,16 +142,19 @@ let useIntentHandler = () => {
       let parsed = ParseLinkingUrl.parseLinkingUrl(url)
       switch TrendingWidgetLinks.parseWidgetTopicClick(parsed) {
       | Some(click) =>
-        analytics->UseIntentUi.topicClick({
-          context: #widget,
-          feedUri: TrendingTopics.getTrendingTopicFeedUri({link: click.path}),
-          rank: click.rank,
-          recId: click.recId,
-        })
+        analytics->PostUi.metricEvent(
+          MetricEvent.trendingTopicClick,
+          {
+            context: #widget,
+            feedUri: ?TrendingTopics.getTrendingTopicFeedUri({link: click.path}),
+            rank: click.rank,
+            recId: ?click.recId,
+          },
+        )
       | None => ()
       }
       switch TrendingWidgetLinks.parseWidgetExploreClick(parsed) {
-      | Some(click) => analytics->UseIntentUi.exploreClick(click)
+      | Some(click) => analytics->PostUi.metricEvent(MetricEvent.trendingWidgetExploreClick, click)
       | None => ()
       }
       let pathname = Url.pathname(parsed)

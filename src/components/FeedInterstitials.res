@@ -792,7 +792,8 @@ let \"SuggestedFeeds" = (_: emptyProps) => {
           <FeedLink
             key={FeedView.uri(feed)}
             view=feed
-            onPress={() => PostUi.metric(analytics, "feed:interstitial:feedCard:press", dict{})}
+            onPress={() =>
+              PostUi.metricEvent(analytics, MetricEvent.feedInterstitialFeedCardPress, {})}
           >
             {({hovered, pressed}) =>
               <CardOuter

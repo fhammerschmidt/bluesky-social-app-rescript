@@ -234,7 +234,7 @@ let make = ({guide, ?showArrow}: props) => {
       label={translate(Lingui.msgTag`Find people to follow`)}
       onPress={() => {
         control->BadgeUi.openDialog
-        analytics->PostUi.metric("progressGuide:followDialog:open", dict{})
+        analytics->PostUi.metricEvent(MetricEvent.progressGuideFollowDialogOpen, {})
       }}
       size={gtPhone ? #small : #large}
       color=#primary

@@ -17,7 +17,12 @@ let make = (_: props) => {
   let hasLoggedDiscoverEmptyError = React.useRef(false)
   let logDiscoverEmptyError = React.useEffectEvent(did => {
     hasLoggedDiscoverEmptyError.current = true
-    analytics.metric("feed:discover:emptyError", {"userDid": did}, None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.feedDiscoverEmptyError,
+      {userDid: did},
+      None,
+    )
   })
   let did = currentAccount->Option.map(account => account.did)
   React.useEffect2(() => {

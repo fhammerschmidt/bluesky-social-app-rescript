@@ -24,12 +24,6 @@ external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 @module("#/lib/constants") external prodDefaultFeed: string => string = "PROD_DEFAULT_FEED"
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
-type displayMetric = {index: int, feedType: string, feedUrl: string, reason?: [#focus]}
-
-@send
-external displayMetric: (PostUi.analytics, @as("home:feedDisplayed") _, displayMetric) => unit =
-  "metric"
-
 type pagerMethods
 @send external setPage: (pagerMethods, int) => unit = "setPage"
 type scrollState = [#idle | #dragging | #settling]

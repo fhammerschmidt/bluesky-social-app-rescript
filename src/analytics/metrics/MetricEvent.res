@@ -735,3 +735,175 @@ let postPhotoEmbedLightboxSwipe: event<
 > = "post:photoEmbed:lightboxSwipe"
 
 @inline let postLikedByClick: event<AppMetricPayloads.empty> = "post:likedBy:click"
+
+@inline let webListSize: event<WebListMetricPayloads.webListSize> = "web:list:size"
+@inline let webListLongTasks: event<WebListMetricPayloads.webListLongTasks> = "web:list:longTasks"
+@inline let homeFeedDisplayed: event<FeedMetricPayloads.homeFeedDisplayed> = "home:feedDisplayed"
+@inline let feedEndReached: event<FeedMetricPayloads.feedEndReached> = "feed:endReached"
+@inline let feedRefresh: event<FeedMetricPayloads.feedRefresh> = "feed:refresh"
+@inline let feedSave: event<FeedMetricPayloads.plainChange> = "feed:save"
+@inline let feedSaveFromExplore: event<FeedMetricPayloads.exploreChange> = "feed:save"
+@inline let feedUnsave: event<FeedMetricPayloads.plainChange> = "feed:unsave"
+@inline let feedUnsaveFromExplore: event<FeedMetricPayloads.exploreChange> = "feed:unsave"
+@inline let feedPin: event<FeedMetricPayloads.plainChange> = "feed:pin"
+@inline let feedPinFromExplore: event<FeedMetricPayloads.exploreChange> = "feed:pin"
+@inline let feedUnpin: event<FeedMetricPayloads.plainChange> = "feed:unpin"
+@inline let feedUnpinFromExplore: event<FeedMetricPayloads.exploreChange> = "feed:unpin"
+@inline let feedLike: event<FeedMetricPayloads.plainChange> = "feed:like"
+@inline let feedUnlike: event<FeedMetricPayloads.plainChange> = "feed:unlike"
+@inline let feedShare: event<FeedMetricPayloads.plainChange> = "feed:share"
+
+@inline
+let feedSuggestionSeen: event<FeedMetricPayloads.feedSuggestionSeen> = "feed:suggestion:seen"
+
+@inline
+let feedSuggestionPress: event<FeedMetricPayloads.feedSuggestionSeen> = "feed:suggestion:press"
+
+@inline let feedClickthrough: event<FeedMetricPayloads.feedClickthrough> = "feed:clickthrough"
+@inline let feedEngaged: event<FeedMetricPayloads.feedClickthrough> = "feed:engaged"
+@inline let feedSeen: event<FeedMetricPayloads.feedClickthrough> = "feed:seen"
+
+@inline
+let feedDiscoverEmptyError: event<
+  FeedMetricPayloads.feedDiscoverEmptyError,
+> = "feed:discover:emptyError"
+
+@inline let composerPromptPress: event<AppMetricPayloads.empty> = "composerPrompt:press"
+
+@inline
+let composerPromptCameraPress: event<AppMetricPayloads.empty> = "composerPrompt:camera:press"
+
+@inline
+let composerPromptGalleryPress: event<AppMetricPayloads.empty> = "composerPrompt:gallery:press"
+
+@inline let bookmarksView: event<AppMetricPayloads.empty> = "bookmarks:view"
+@inline let bookmarksPostClicked: event<AppMetricPayloads.empty> = "bookmarks:post-clicked"
+@inline let profileCardSeen: event<FeedMetricPayloads.profileCardSeen> = "profileCard:seen"
+@inline let linkClicked: event<FeedMetricPayloads.linkClicked> = "link:clicked"
+
+@inline
+let feedInterstitialFeedCardPress: event<
+  AppMetricPayloads.empty,
+> = "feed:interstitial:feedCard:press"
+
+@inline
+let desktopFeedsFeedClick: event<
+  FeedMetricPayloads.desktopFeedsFeedClick,
+> = "desktopFeeds:feed:click"
+
+@inline let postViewCountsShow: event<FeedMetricPayloads.postViewCountsShow> = "postViewCounts:show"
+@inline let postViewCountsHide: event<FeedMetricPayloads.postViewCountsShow> = "postViewCounts:hide"
+
+@inline
+let trendingTopicsShow: event<DiscoveryMetricPayloads.trendingTopicsShow> = "trendingTopics:show"
+
+@inline
+let trendingTopicsHide: event<DiscoveryMetricPayloads.trendingTopicsHide> = "trendingTopics:hide"
+
+@inline
+let trendingTopicSeen: event<DiscoveryMetricPayloads.trendingTopicSeen> = "trendingTopic:seen"
+
+@inline
+let trendingTopicClick: event<DiscoveryMetricPayloads.trendingTopicClick> = "trendingTopic:click"
+
+@inline let trendingWidgetInstalled: event<AppMetricPayloads.empty> = "trendingWidget:installed"
+@inline let trendingWidgetUninstalled: event<AppMetricPayloads.empty> = "trendingWidget:uninstalled"
+
+@inline
+let trendingWidgetExploreClick: event<
+  DiscoveryMetricPayloads.trendingWidgetExploreClick,
+> = "trendingWidget:explore:click"
+
+@inline
+let trendingVideosShow: event<DiscoveryMetricPayloads.trendingTopicsShow> = "trendingVideos:show"
+
+@inline
+let trendingVideosHide: event<DiscoveryMetricPayloads.trendingVideosHide> = "trendingVideos:hide"
+
+@inline let videoCardClick: event<DiscoveryMetricPayloads.videoCardClick> = "videoCard:click"
+
+@inline
+let exploreModuleSeen: event<DiscoveryMetricPayloads.exploreModuleSeen> = "explore:module:seen"
+
+@inline
+let exploreModuleSearchButtonPress: event<
+  DiscoveryMetricPayloads.exploreModuleSearchButtonPress,
+> = "explore:module:searchButtonPress"
+
+@inline
+let exploreSuggestedAccountsTabPressed: event<
+  DiscoveryMetricPayloads.exploreSuggestedAccountsTabPressed,
+> = "explore:suggestedAccounts:tabPressed"
+
+@inline let searchQuery: event<SearchMetricPayloads.searchQuery> = "search:query"
+
+@inline
+let searchResultsLoaded: event<SearchMetricPayloads.searchResultsLoaded> = "search:results:loaded"
+
+@inline let searchResultPress: event<SearchMetricPayloads.searchResultPress> = "search:result:press"
+@inline let searchRecentPress: event<SearchMetricPayloads.searchRecentPress> = "search:recent:press"
+
+@inline
+let searchRecentClearAll: event<
+  SearchMetricPayloads.searchRecentClearAll,
+> = "search:recent:clearAll"
+
+@inline
+let searchAutocompletePress: event<
+  SearchMetricPayloads.searchRecentPress,
+> = "search:autocomplete:press"
+
+@inline
+let searchAdvancedPress: event<SearchMetricPayloads.searchAdvancedPress> = "search:advanced:press"
+
+@inline
+let searchShareLinkPress: event<SearchMetricPayloads.searchAdvancedPress> = "search:shareLink:press"
+
+@inline
+let searchAddFilterPress: event<SearchMetricPayloads.searchAdvancedPress> = "search:addFilter:press"
+
+@inline let progressGuideHide: event<AppMetricPayloads.empty> = "progressGuide:hide"
+
+@inline
+let progressGuideFollowDialogOpen: event<
+  AppMetricPayloads.empty,
+> = "progressGuide:followDialog:open"
+
+@inline let liveCreate: event<LiveMetricPayloads.liveCreate> = "live:create"
+@inline let liveEdit: event<LiveMetricPayloads.liveCreate> = "live:edit"
+@inline let liveRemove: event<AppMetricPayloads.empty> = "live:remove"
+@inline let liveCardOpen: event<LiveMetricPayloads.liveCardOpen> = "live:card:open"
+@inline let liveCardWatch: event<LiveMetricPayloads.liveCardWatch> = "live:card:watch"
+@inline let liveCardOpenProfile: event<LiveMetricPayloads.liveCardWatch> = "live:card:openProfile"
+@inline let liveViewProfile: event<LiveMetricPayloads.liveCardWatch> = "live:view:profile"
+@inline let liveViewPost: event<LiveMetricPayloads.liveViewPost> = "live:view:post"
+
+@inline
+let liveEventsFeedBannerSeen: event<
+  LiveMetricPayloads.liveEventsFeedBannerSeen,
+> = "liveEvents:feedBanner:seen"
+
+@inline
+let liveEventsFeedBannerClick: event<
+  LiveMetricPayloads.liveEventsFeedBannerSeen,
+> = "liveEvents:feedBanner:click"
+
+@inline
+let liveEventsFeedBannerHide: event<
+  LiveMetricPayloads.liveEventsFeedBannerSeen,
+> = "liveEvents:feedBanner:hide"
+
+@inline
+let liveEventsFeedBannerUnhide: event<
+  LiveMetricPayloads.liveEventsFeedBannerSeen,
+> = "liveEvents:feedBanner:unhide"
+
+@inline
+let liveEventsHideAllFeedBanners: event<
+  LiveMetricPayloads.liveEventsHideAllFeedBanners,
+> = "liveEvents:hideAllFeedBanners"
+
+@inline
+let liveEventsUnhideAllFeedBanners: event<
+  LiveMetricPayloads.liveEventsHideAllFeedBanners,
+> = "liveEvents:unhideAllFeedBanners"

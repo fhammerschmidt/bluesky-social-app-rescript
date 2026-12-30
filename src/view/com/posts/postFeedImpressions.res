@@ -18,7 +18,6 @@ type context = {
 }
 
 type standardSiteView = {url: string}
-type liveView = {subject: string, feed: string}
 
 @send
 external standardSiteMetric: (
@@ -26,8 +25,6 @@ external standardSiteMetric: (
   [#"embed:standardSite:view"],
   standardSiteView,
 ) => unknown = "metric"
-
-@send external liveMetric: (PostUi.analytics, [#"live:view:post"], liveView) => unknown = "metric"
 
 // The original TS narrows the embed once, then reads the same SDK object
 // through its named fields. These read-only projections preserve those reads.
@@ -148,7 +145,10 @@ let track = (context, row: PostFeedRows.row) => {
       if !Set.has(context.seenActorWithStatusRef.current, actorDid(actor)) {
         context.seenActorWithStatusRef.current->Set.add(actorDid(actor))
         context.ax
-        ->liveMetric(#"live:view:post", {subject: actorDid(actor), feed: context.feed})
+        ->PostUi.metricEvent(
+          MetricEvent.liveViewPost,
+          {subject: actorDid(actor), feed: context.feed},
+        )
         ->ignore
       }
     }

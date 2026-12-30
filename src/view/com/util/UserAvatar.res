@@ -214,13 +214,10 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   }, (profile, queryClient, onBeforePress))
   let onOpenLiveStatus = () => {
     haptics.tap()
-    PostUi.metric(
+    PostUi.metricEvent(
       ax,
-      "live:card:open",
-      dict{
-        "subject": JsValue.toUnknown(profile->ProfileModeration.did),
-        "from": JsValue.toUnknown("post"),
-      },
+      MetricEvent.liveCardOpen,
+      {subject: profile->ProfileModeration.did, from: #post},
     )
     liveControl->BadgeUi.openDialog
   }

@@ -142,7 +142,7 @@ let \"SearchButton" = React.component((props: searchButtonProps) => {
     shape=#round
     pressableComponent={U.nativePressable(U.pressableScale)}
     onPress={Nullable.make(() => {
-      ax->PostUi.metric("explore:module:searchButtonPress", dict{"module": V.toUnknown(metricsTag)})
+      ax->PostUi.metricEvent(MetricEvent.exploreModuleSearchButtonPress, {\"module": metricsTag})
       onPress->Nullable.toOption->Option.forEach(invoke => invoke())
     })}
     style={Style.Array([Style.Object(dict{"right": V.toUnknown(-4)})])}
