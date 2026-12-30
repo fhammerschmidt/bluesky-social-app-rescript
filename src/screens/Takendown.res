@@ -6,8 +6,6 @@ type panel = OverviewPanel | AppealPanel
 type screen = Overview | Editing | Submitted
 let columnWidth = 400
 
-type inboxParams = {tab: [#account]}
-
 @react.componentWithProps
 let make = (_: props) => {
   let {translate} = Lingui.useLingui()
@@ -234,10 +232,9 @@ let make = (_: props) => {
                 size=#large
                 label={translate(Lingui.msgTag`View your moderation inbox`)}
                 onPress={_ =>
-                  Navigation.navigate({
-                    name: "ModerationInbox",
-                    params: ({tab: #account}: inboxParams),
-                  })->ignore}
+                  Navigation.navigate(
+                    CommonRoute.ModerationInbox({params: {tab: #account}}),
+                  )->ignore}
               >
                 <Button.Text>
                   {Lingui.trans(Lingui.msg({message: "View your moderation inbox"}))}

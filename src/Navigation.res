@@ -8,7 +8,6 @@ let getCurrentRouteName = () =>
 
 let isNavigationReady = () => ReactNavigation.isReady(navigationRef)
 
-type destination<'params> = NavigationActionTypes.destination<'params>
 type primaryTab = [#Home | #Search | #Messages | #Notifications]
 
 let waitForState = resolve => {
@@ -34,11 +33,14 @@ let dispatchNavigationAction = action =>
   }
 
 // These helpers may also be used from outside RoutesContainer.
-let navigate = (destination: destination<'params>) => {
+let navigate = (destination: CommonRoute.t) => {
   let state = isNavigationReady() ? ReactNavigation.getRootState(navigationRef) : None
   let names = state->Option.flatMap(ReactNavigation.routeNames)
-  if names->Option.mapOr(false, names => names->Array.includes(destination.name)) {
-    dispatchNavigationAction(ReactNavigation.commonNavigate(destination.name, destination.params))
+  let name = CommonRoute.Runtime.name(destination)
+  if names->Option.mapOr(false, names => names->Array.includes(name)) {
+    dispatchNavigationAction(
+      ReactNavigation.commonNavigate(name, CommonRoute.Runtime.params(destination)),
+    )
   } else {
     dispatchNavigationAction(NavigationActions.getCommonNavigationAction(destination, state))
   }
@@ -211,7 +213,7 @@ let make = ({?children, ?restricted}: props) => {
     | Some(payload) =>
       ReactQuery.invalidateQueries(
         queryClient,
-        {queryKey: ("moderation-inbox", {"did": payload.recipientDid})},
+        {queryKey: ("moderation-inbox", {"did": ModerationPush.recipientDid(payload)})},
       )->ignore
       navigateModeration(payload)
     | None => ()

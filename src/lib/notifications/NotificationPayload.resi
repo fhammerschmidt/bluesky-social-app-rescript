@@ -15,6 +15,4 @@ let storePayloadForAccountSwitch: option<payload> => unit
 let takeStoredModerationPush: option<string> => option<ModerationPush.payload>
 let takeForAccount: (option<string>, unit => bool) => option<payload>
 
-let moderationDestination: ModerationPush.payload => NavigationActionTypes.destination<
-  ModerationPush.params,
->
+let moderationDestination: ModerationPush.payload => CommonRoute.t

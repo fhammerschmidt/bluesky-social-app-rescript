@@ -113,7 +113,7 @@ let useNotificationsHandler = () => {
       switch Payload.classify(payload) {
       | Moderation(parsed) =>
         if forCurrentAccount(payload) {
-          invalidateModeration(parsed.recipientDid)
+          invalidateModeration(ModerationPush.recipientDid(parsed))
           Navigation.navigate(Payload.moderationDestination(parsed))->ignore
         } else {
           prepareAccountSwitch(payload)

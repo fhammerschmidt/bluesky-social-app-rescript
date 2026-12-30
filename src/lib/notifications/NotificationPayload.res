@@ -18,10 +18,7 @@ let isModerationNotificationPayload = payload => reason(payload) === "moderation
 external moderationPayload: payload => ModerationPush.payload = "%identity"
 external fromModeration: ModerationPush.payload => payload = "%identity"
 
-let moderationDestination = payload => {
-  let {name, params} = ModerationPush.moderationPushDestination(payload)
-  ({name: (name :> string), params}: NavigationActionTypes.destination<ModerationPush.params>)
-}
+let moderationDestination = ModerationPush.moderationPushDestination
 
 type classification = Moderation(ModerationPush.payload) | Chat(payload) | Ordinary(payload)
 
