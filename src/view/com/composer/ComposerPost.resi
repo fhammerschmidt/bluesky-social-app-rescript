@@ -14,7 +14,7 @@ type props = {
   canRemovePost: bool,
   canRemoveQuote: bool,
   onClearVideo: string => unit,
-  onSelectVideo: (string, ExpoImagePicker.asset) => unknown,
+  onSelectVideo: (string, ExpoImagePicker.asset) => promise<unit>,
   onError: string => unit,
   onPublish: SdkRichText.t => unit,
   pollQuestionErrorKey?: float,

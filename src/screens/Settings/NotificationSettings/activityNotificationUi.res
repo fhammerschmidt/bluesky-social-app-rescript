@@ -59,7 +59,7 @@ module EditButton = {
     size: [#small],
     color: [#primary],
     variant: [#solid],
-    onPress: unit => unit,
+    onPress: option<DialogTypes.openOptions> => unit,
     children: React.element,
   }
 
@@ -67,18 +67,6 @@ module EditButton = {
 }
 
 @get external openCallback: BadgeUi.dialogControl => unit => unit = "open"
-
-module SubscribeDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: Profile.view,
-    moderationOpts: Profile.options,
-    includeProfile: bool,
-  }
-
-  @module("#/components/activity-notifications/SubscribeProfileDialog")
-  external make: React.component<props> = "SubscribeProfileDialog"
-}
 
 module PrivacyLink = {
   type props = {label: string, to: SettingsList.linkTarget, style: Style.t, children: React.element}

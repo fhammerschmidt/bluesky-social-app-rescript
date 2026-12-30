@@ -172,7 +172,7 @@ jest.mock('#/state/preferences/TrendingPreferences', () => ({
     setTrendingVideoDisabled: mockSetTrendingVideos,
   }),
 }))
-jest.mock('#/state/service-config', () => ({
+jest.mock('#/state/serviceConfigProvider', () => ({
   useTrendingConfig: () => ({enabled: mockTrendingEnabled}),
 }))
 jest.mock('#/components/Toast', () => ({

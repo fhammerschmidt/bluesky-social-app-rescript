@@ -299,15 +299,11 @@ external notificationPosts: (ReactQuery.client, string) => Iterable.t<PostView.t
 external threadPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
-@module("#/state/queries/search-posts-v2")
-external searchPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
-  "findAllPostsInQueryData"
-
 @module("#/state/queries/QuoteQueryCache")
 external quotePosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
-@module("#/state/queries/explore-feed-previews")
+@module("#/state/queries/ExploreFeedPreviews")
 external previewPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
@@ -333,7 +329,7 @@ let updatePostShadow = (queryClient, uri, value) => {
   for post of threadPosts(queryClient, uri) {
     update(post)
   }
-  for post of searchPosts(queryClient, uri) {
+  for post of SearchPostsV2.findAllPostsInQueryData(queryClient, uri)->IterableIterator.asIterable {
     update(post)
   }
   for post of quotePosts(queryClient, uri) {

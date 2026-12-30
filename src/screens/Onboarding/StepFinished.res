@@ -74,7 +74,7 @@ let saveProfile = async (pdsClient, ax, profileStepResults: State.profileResults
   let imageMime = profileStepResults.imageMime
   let blobPromise = switch (imageUri, imageMime) {
   | (Some(uri), Some(mime)) if JsValue.isTruthy(uri) && JsValue.isTruthy(mime) =>
-    Some(ContactImportUi.uploadBlob(pdsClient, uri, mime))
+    Some(UploadBlob.uploadBlob(pdsClient, Uri(uri), Some(mime)))
   | _ => None
   }
   let _ = await Client.call(pdsClient, BskyProfile.upsertProfile, async existing => {
@@ -86,7 +86,7 @@ let saveProfile = async (pdsClient, ax, profileStepResults: State.profileResults
     | Some(pending) =>
       let res = await pending
       if JsValue.isTruthy(res.blob) {
-        BskyProfile.setAvatar(next, ContactImportUi.requiredBlob(res))
+        BskyProfile.setAvatar(next, res.blob)
       }
     | None => ()
     }
@@ -125,7 +125,7 @@ let \"StepFinished" = React.component((_props: props) => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
+  let requestNotificationsPermission = Notifications.useRequestNotificationsPermission()
   let activeStarterPack = StarterPackLandingUi.useActiveStarterPack()
   let setActiveStarterPack = StarterPackLandingUi.useSetActiveStarterPack()
   let setHasCheckedForStarterPack = UsedStarterPacks.useSetHasCheckedForStarterPack()

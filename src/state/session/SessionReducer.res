@@ -1,13 +1,9 @@
-@module("#/lib/notifications/notifications")
-external unregisterPushToken: array<SessionUtil.temporaryClient> => promise<unit> =
-  "unregisterPushToken"
-
 @val @scope("JSON")
 external serializeAccount: option<SessionAccount.t> => option<string> = "stringify"
 
 let revokePush = (accounts, did: option<string>) =>
   SessionUtil.createTemporaryClientsAndResume(accounts)
-  ->JsPromise.thenMap(clients => unregisterPushToken(clients))
+  ->JsPromise.thenMap(clients => Notifications.unregisterPushToken(clients))
   ->JsPromise.thenDo(_ =>
     switch did {
     | Some(did) =>

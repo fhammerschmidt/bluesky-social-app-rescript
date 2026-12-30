@@ -172,14 +172,17 @@ jest.mock('#/components/Dialog', () => ({
     return value
   },
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  useReportDialogControl: () => mockReportControl,
-  ReportDialog: (props: ReportProps) => {
-    'use no memo'
-    mockReport(props)
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    useReportDialogControl: () => mockReportControl,
+    ReportDialog: (props: ReportProps) => {
+      'use no memo'
+      mockReport(props)
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/components/dialogs/lists/CreateListFromStarterPackDialog', () => {
   const Dialog = (props: {control: object; starterPack: object}) => {
     'use no memo'

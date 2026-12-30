@@ -296,9 +296,6 @@ let getBirthdateStringFromAge = age => {
   )->Date.toISOString
 }
 
-@module("#/state/queries/preferences/const")
-external defaultLabels: dict<SdkModeration.labelPreference> = "DEFAULT_LOGGED_OUT_LABEL_PREFERENCES"
-
 external moderationPrefsFromCopy: dict<unknown> => SdkModeration.fullPrefs = "%identity"
 
 let makeAgeRestrictedModerationPrefs = (prefs: SdkModeration.fullPrefs) =>
@@ -314,7 +311,7 @@ let makeAgeRestrictedModerationPrefs = (prefs: SdkModeration.fullPrefs) =>
       copy,
       JsObject.String("labels"),
       {
-        value: JsValue.toUnknown(defaultLabels),
+        value: JsValue.toUnknown(PreferenceDefaults.loggedOutLabels),
         enumerable: true,
         configurable: true,
         writable: true,
@@ -326,7 +323,7 @@ let makeAgeRestrictedModerationPrefs = (prefs: SdkModeration.fullPrefs) =>
       prefs,
       dict{
         "adultContentEnabled": JsValue.toUnknown(false),
-        "labels": JsValue.toUnknown(defaultLabels),
+        "labels": JsValue.toUnknown(PreferenceDefaults.loggedOutLabels),
       },
     )
   }
@@ -377,8 +374,6 @@ let computeAgeAssuranceFlags = (input: flagsInput): Types.flags => {
   }
 }
 
-@module("#/locale/helpers") external regionName: (string, string) => string = "regionName"
-
 let usRegionCodeToRegionName =
   GeolocationUtil.usRegionNameToRegionCode
   ->JsObject.entries
@@ -392,7 +387,7 @@ let createGeolocationString = (geolocation, appLang) => {
     None
   } else {
     let countryCode = Nullable.getUnsafe(countryCode)
-    let country = regionName(countryCode, appLang)
+    let country = LocaleHelpers.regionName(countryCode, appLang)
     if country === countryCode {
       None
     } else if JsValue.isTruthy(regionCode) && countryCode === "US" {

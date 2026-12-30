@@ -33,7 +33,7 @@ const mockTheme = {
     text_contrast_medium: {color: 'gray'},
   },
 }
-jest.mock('#/state/queries/actor-autocomplete', () => ({
+jest.mock('#/state/queries/ActorAutocomplete', () => ({
   useActorAutocompleteQuery: (prefix: string, maintain: boolean) =>
     mockQuery(prefix, maintain),
 }))

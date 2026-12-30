@@ -68,11 +68,11 @@ module Inner = {
   @react.component
   let make = () => {
     let insets = NativeSafeArea.useInsets()
-    let {state: policy} = AppShellUi.usePolicyUpdateContext()
+    let {state: policy} = PolicyUpdateContext.usePolicyUpdateContext()
     let closeAny = AppShellUi.useCloseAnyActiveElement()
-    AppShellUi.useNotificationsRegistration()
+    Notifications.useNotificationsRegistration()
     UseNotificationHandler.useNotificationsHandler()
-    AppShellUi.useNotificationChannels()
+    Channels.useNotificationChannels()
     React.useEffect1(() =>
       if AppEnv.isAndroid {
         let listener = NativeApi.BackHandler.addHardwareBackListener(closeAny)
@@ -111,23 +111,23 @@ module Inner = {
         </AppShellUi.ErrorBoundary>
       </NativeView>
       <ShellComposer />
-      <AppShellUi.MutedWords />
+      <MutedWordsDialog />
       <AppShellUi.Signin />
-      <AppShellUi.Email />
+      <EmailDialog />
       <AgeAssuranceRedirectDialog />
       <InAppBrowserConsent />
       <LinkWarning />
       <Lightbox />
       <AppShellUi.Nux />
-      <AppShellUi.Report />
+      <ReportDialog.GlobalView />
       <AtmosphereFirstActionWelcomeDialog.Global />
       {policy.completed
         ? <>
-            <AppShellUi.PortalOutlet />
+            <Portal.OutletView />
             <AgeAssuranceScreenUi.BottomSheetOutlet />
           </>
         : ReactElements.falseNode}
-      <AppShellUi.PolicyPortal />
+      <PolicyUpdatePortal.OutletView />
     </>
   }
 }
@@ -157,8 +157,8 @@ let make = () => {
     />
     <NativeSystemUi.NavigationBar hidden=false style={dark ? #light : #dark} />
     {switch AppShellUi.accountStatus(currentAccount) {
-    | Some("takendown") => <AppShellUi.TakenDown />
-    | Some("deactivated") => <AppShellUi.Deactivated />
+    | Some("takendown") => <TakendownNavigator />
+    | Some("deactivated") => <Deactivated />
     | _ =>
       <>
         {switch AppShellUi.phase(state) {
@@ -172,7 +172,7 @@ let make = () => {
         <RedirectOverlay />
       </>
     }}
-    <AppShellUi.PassiveAnalytics />
+    <PassiveAnalytics />
   </NativeView>
 }
 

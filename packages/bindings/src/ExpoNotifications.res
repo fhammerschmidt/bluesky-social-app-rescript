@@ -1,5 +1,6 @@
 // Preserve the native permission response object when storing it in React Query.
-type permissions = {granted: bool, canAskAgain: bool}
+type permissionStatus = [#granted | #denied | #undetermined]
+type permissions = {granted: bool, canAskAgain: bool, status?: permissionStatus}
 
 type iosOptions = {
   allowAlert: bool,
@@ -64,3 +65,51 @@ external dismissNotification: string => promise<unit> = "dismissNotificationAsyn
 @module("expo-notifications")
 external getPresentedNotifications: unit => promise<array<notification>> =
   "getPresentedNotificationsAsync"
+
+@get external tokenData: devicePushToken => string = "data"
+
+@module("expo-notifications")
+external getDevicePushToken: unit => promise<option<devicePushToken>> = "getDevicePushTokenAsync"
+
+@module("expo-notifications")
+external addPushTokenListener: (devicePushToken => unit) => subscription = "addPushTokenListener"
+
+@module("expo-notifications") external getBadgeCount: unit => promise<float> = "getBadgeCountAsync"
+@module("expo-notifications") external setBadgeCount: float => promise<bool> = "setBadgeCountAsync"
+
+type importance
+type visibility
+type channel
+type channelGroup
+
+@module("expo-notifications") @scope("AndroidImportance")
+external highImportance: importance = "HIGH"
+
+@module("expo-notifications") @scope("AndroidNotificationVisibility")
+external privateVisibility: visibility = "PRIVATE"
+
+type channelConfig = {
+  name: string,
+  groupId?: string,
+  importance: importance,
+  sound?: string,
+  enableVibrate?: bool,
+  lockscreenVisibility?: visibility,
+  showBadge?: bool,
+}
+
+type groupConfig = {name: string}
+
+@module("expo-notifications")
+external setChannelGroup: (string, groupConfig) => promise<Null.t<channelGroup>> =
+  "setNotificationChannelGroupAsync"
+
+@module("expo-notifications")
+external setChannel: (string, channelConfig) => promise<Null.t<channel>> =
+  "setNotificationChannelAsync"
+
+@module("expo-notifications")
+external deleteChannel: string => promise<unit> = "deleteNotificationChannelAsync"
+
+@module("expo-notifications")
+external deleteChannelGroup: string => promise<unit> = "deleteNotificationChannelGroupAsync"

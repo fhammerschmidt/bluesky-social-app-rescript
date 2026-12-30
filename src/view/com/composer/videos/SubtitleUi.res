@@ -14,9 +14,8 @@ type dialogProps = {
   setCaptions: (array<track> => array<track>) => unit,
 }
 
-type language = {code2: string, code3: string, name: string}
-@module("#/locale/languages") external languages: array<language> = "LANGUAGES"
-let langCode = lang => V.isTruthy(lang.code2) ? lang.code2 : lang.code3
+type language = Languages.language
+let langCode = (lang: language) => V.isTruthy(lang.code2) ? lang.code2 : lang.code3
 
 @module("#/components/Dialog")
 external useDialogContext: unit => BadgeUi.dialogControl = "useDialogContext"

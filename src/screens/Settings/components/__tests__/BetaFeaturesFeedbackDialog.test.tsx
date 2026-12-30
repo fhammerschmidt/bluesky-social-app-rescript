@@ -8,7 +8,7 @@ jest.mock('@tanstack/react-query', () => ({
   useMutation: () => ({mutate: jest.fn(), isPending: false}),
 }))
 jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
-jest.mock('#/logger/sentry/lib', () => ({Sentry: {}}))
+jest.mock('#/logger/sentry/SentryRuntime', () => ({Sentry: {}}))
 jest.mock('#/state/session', () => ({useSession: () => ({})}))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: jest.fn()})}))
 jest.mock('#/env', () => ({IS_WEB: false, IS_NATIVE: true}))
