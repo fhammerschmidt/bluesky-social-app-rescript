@@ -100,6 +100,7 @@ type easingTimingConfig = {duration: float, easing: easing}
 @module("react-native-reanimated") @scope("Easing") external out: easing => easing = "out"
 @module("react-native-reanimated") @scope("Easing") external inward: easing => easing = "in"
 @module("react-native-reanimated") @scope("Easing") external quad: easing = "quad"
+@module("react-native-reanimated") @scope("Easing") external linear: easing = "linear"
 @module("react-native-reanimated") @scope("Easing") external inOut: easing => easing = "inOut"
 
 @module("react-native-reanimated")
@@ -812,6 +813,7 @@ module StyledText = {
 @send external scrollToY: (scrollView, {y: float, animated: bool}) => unit = "scrollTo"
 
 @module("react-native-reanimated") external withRepeat: (float, int, bool) => float = "withRepeat"
+@module("react-native-reanimated") external withRepeatValue: (float, int) => float = "withRepeat"
 
 @module("react-native-reanimated")
 external cancelAnimation: sharedValue<'a> => unit = "cancelAnimation"

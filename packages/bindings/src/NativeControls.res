@@ -275,3 +275,14 @@ module OutsideTouchable = {
 
   @module("react-native") external make: React.component<props> = "TouchableWithoutFeedback"
 }
+
+module GestureTouchable = {
+  type props<'result> = {
+    onPress: NativeEvents.gestureResponderEvent => 'result,
+    accessibilityRole: [#button],
+    children: React.element,
+  }
+
+  @module("react-native")
+  external make: React.component<props<'result>> = "TouchableWithoutFeedback"
+}
