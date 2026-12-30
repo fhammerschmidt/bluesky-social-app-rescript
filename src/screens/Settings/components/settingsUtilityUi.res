@@ -15,16 +15,6 @@ external formatDateTime: (Lingui.i18n, string, dateOptions) => string = "formatD
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 
-module ErrorScreen = {
-  type props = {title: string, message: string, details: string}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
-module EmptyState = {
-  type props = {icon: TEMPLATE.icon, message: string}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Button = {
   type props = {
     label: string,
@@ -65,25 +55,15 @@ module DeletePrompt = {
 @module("#/env") external isIos: bool = "IS_IOS"
 @module("#/env") external isAndroid: bool = "IS_ANDROID"
 @module("#/lib/constants") external statusPageUrl: string = "STATUS_PAGE_URL"
-@module("#/analytics/identifiers") external getDeviceId: unit => Nullable.t<string> = "getDeviceId"
+let getDeviceId = Identifiers.getDeviceId
 
-@module("#/storage/hooks/demo-mode")
+@module("#/storage/hooks/demoMode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 
-@module("#/storage/hooks/dev-mode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
-
-@module("#/state/gallery")
-external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"
+@module("#/storage/hooks/devMode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
 
 @module("#/lib/media/video/videoCleanup")
 external purgeCompressedVideos: unit => unit = "purgeCompressedVideos"
-
-module SendErrorReportDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/SendErrorReportDialog")
-  external make: React.component<props> = "SendErrorReportDialog"
-}
 
 module OTAInfo = {
   @module("#/screens/Settings/components/OTAInfo")

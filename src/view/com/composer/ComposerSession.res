@@ -9,31 +9,7 @@ type loaded = {draftId: string, loadedMediaCount: int, originalLocalRefCount: in
 @send external logLoading: (logger, string, loading) => unit = "debug"
 @send external logLoaded: (logger, string, loaded) => unit = "debug"
 
-type restoredCaption = {lang: string, content: string}
-
-type restoredVideo = {
-  uri: string,
-  altText: string,
-  mimeType: string,
-  localRefPath: string,
-  captions: array<restoredCaption>,
-}
-
-type loadedMedia = {loadedMedia: Map.t<string, string>}
-type restoredPosts = {posts: array<T.post>, restoredVideos: Map.t<int, restoredVideo>}
-
-@module("./drafts/state/queries")
-external loadDraftMedia: Draft.rawDraft => promise<loadedMedia> = "loadDraftMedia"
-
-@module("./drafts/state/api")
-external extractLocalRefs: Draft.rawDraft => Set.t<string> = "extractLocalRefs"
-
-@module("./drafts/state/api")
-external draftToComposerPosts: (Draft.rawDraft, Map.t<string, string>) => promise<restoredPosts> =
-  "draftToComposerPosts"
-
-@get external threadgateAllow: Draft.rawDraft => option<T.rules> = "threadgateAllow"
-@get external postgateEmbeddingRules: Draft.rawDraft => option<T.rules> = "postgateEmbeddingRules"
+type restoredVideo = DraftRestore.restoredVideo
 
 type analytics = ComposerClose.analytics
 
@@ -52,8 +28,8 @@ external draftLoadMetric: (analytics, @as("draft:load") _, draftLoadMetric) => u
 let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt) =>
   React.useCallback3(async (summary: Draft.summary) => {
     logger->logLoading("loading draft for editing", {draftId: summary.id})
-    let {loadedMedia} = await loadDraftMedia(summary.draft)
-    let originalLocalRefs = extractLocalRefs(summary.draft)
+    let {loadedMedia} = await DraftLoadMedia.loadDraftMedia(summary.draft)
+    let originalLocalRefs = DraftDisplay.extractLocalRefs(summary.draft)
     logger->logLoaded(
       "draft loaded",
       {
@@ -62,18 +38,21 @@ let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt)
         originalLocalRefCount: originalLocalRefs->Set.size,
       },
     )
-    let {posts, restoredVideos} = await draftToComposerPosts(summary.draft, loadedMedia)
+    let {posts, restoredVideos} = await DraftRestore.draftToComposerPosts(
+      summary.draft,
+      loadedMedia,
+    )
     composerDispatch(
       T.RestoreFromDraft({
         draftId: summary.id,
         posts,
-        threadgateAllow: threadgateAllow(summary.draft),
-        postgateEmbeddingRules: postgateEmbeddingRules(summary.draft),
+        threadgateAllow: summary.draft.threadgateAllow,
+        postgateEmbeddingRules: summary.draft.postgateEmbeddingRules,
         loadedMedia,
         originalLocalRefs,
       }),
     )->ignore
-    setLoadedDraftCreatedAt(summary.createdAt)->ignore
+    setLoadedDraftCreatedAt(Null.make(summary.createdAt))->ignore
     let draftPosts = summary.posts
     let draftAgeMs = Date.now() -. summary.createdAt->Date.fromString->Date.getTime
     ax->draftLoadMetric({
@@ -95,14 +74,18 @@ let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt)
   }, (composerDispatch, restoreVideo, ax))
 
 @module("#/lib/hooks/useNonReactiveCallback")
-external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiveCallback"
+external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
 @module("#/lib/once") external useCallOnce: (unit => unit) => unit => unit = "useCallOnce"
+
+// Shell video input is the URI/width/height subset of the native picker asset.
+external assetFromUri: ComposerDraftTypes.initialVideo => ExpoImagePicker.asset = "%identity"
 
 let useInitVideo = (initVideoUri, activePostId, selectVideo) => {
   let onInitVideo = useNonReactiveCallback(() => {
     switch initVideoUri {
-    | Nullable.Value(asset) if V.isTruthy(asset) => selectVideo(activePostId, asset)->ignore
+    | Nullable.Value(asset) if V.isTruthy(asset) =>
+      selectVideo(activePostId, assetFromUri(asset))->ignore
     | _ => ()
     }
   })
@@ -135,7 +118,7 @@ let confirmSkipEmpty = (skipEmptyConfirmedRef: React.ref<bool>, onPressPublish) 
     onPressPublish()->ignore
   }
 
-let usePostPublish = onPressPublish => useNonReactiveCallback(() => onPressPublish()->ignore)
+let usePostPublish = onPressPublish => useNonReactiveCallback(_ => onPressPublish()->ignore)
 
 let usePublishOnUpload = (
   posts: array<T.post>,

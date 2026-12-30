@@ -8,11 +8,6 @@ type phase = Empty | Failed(Nullable.t<unknown>) | Accounts(array<ProfileModerat
 type logPayload = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logPayload) => unit = "error"
 
-module ErrorScreen = {
-  type props = {title: string, message: string, onPressTryAgain: unit => promise<unknown>}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 module List = {
   type props = {
     data: array<ProfileModeration.view>,
@@ -243,7 +238,7 @@ let useAccountScreen = (
         <Info kind style={Style.Array([RescriptUi.borderB])} />
         {switch phase {
         | Failed(error) =>
-          <ErrorScreen title="Oops!" message={cleanError(error)} onPressTryAgain=refetch />
+          <LegacyErrorScreen title="Oops!" message={cleanError(error)} onPressTryAgain=refetch />
         | _ => <EmptyState kind />
         }}
       </LayoutHeaderUi.Center>

@@ -42,3 +42,9 @@ let fetchNextNonEmptyPage = async (fetchNextPage: unit => promise<fetchResult<'p
     }
   }
 }
+
+// TanStack reports the concrete page shape in the resolved pagination result.
+@get
+external quotesNextPage: ReactQuery.infiniteQueryResult<QuoteQueryCache.page> => unit => promise<
+  fetchResult<RescriptAtproto.PostView.t>,
+> = "fetchNextPage"

@@ -44,7 +44,11 @@ type appState = {
   hidePostViewCounts?: bool,
 }
 
-type postInteractionSettings
+type postInteractionSettings = {
+  threadgateAllowRules: option<array<dict<unknown>>>,
+  postgateEmbeddingRules: Nullable.t<array<dict<unknown>>>,
+}
+
 type verificationPrefs = {hideBadges: bool}
 
 type preferences = {
@@ -169,3 +173,14 @@ external addLabeler: RescriptAtproto.Client.method<string, unit> = "addLabeler"
 
 @module("@bsky/sdk")
 external removeLabeler: RescriptAtproto.Client.method<string, unit> = "removeLabeler"
+
+type postInteractionSettingsUpdate = {
+  threadgateAllowRules: option<array<dict<unknown>>>,
+  postgateEmbeddingRules: array<dict<unknown>>,
+}
+
+@module("@bsky/sdk")
+external setPostInteractionSettings: RescriptAtproto.Client.method<
+  postInteractionSettingsUpdate,
+  unit,
+> = "setPostInteractionSettings"

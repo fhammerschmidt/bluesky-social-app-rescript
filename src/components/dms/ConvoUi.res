@@ -80,17 +80,6 @@ module ButtonIcon = {
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 
-module ReportDialog = {
-  type props = {
-    subject: Util.reportSubject,
-    control: BadgeUi.dialogControl,
-    onAfterSubmit: unit => unit,
-  }
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}
-
 @module("#/components/Button") external rawButton: React.component<dict<unknown>> = "Button"
 @send external pressTrigger: dict<unknown> => unit = "onPress"
 @get external triggerLabel: dict<unknown> => unknown = "accessibilityLabel"

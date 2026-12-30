@@ -117,3 +117,5 @@ let \"ThemePicker" = React.component(({value, onChange}: props) => {
     </Menu.Outer>
   </Menu.Root>
 })
+
+let make = \"ThemePicker"

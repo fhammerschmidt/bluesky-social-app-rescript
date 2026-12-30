@@ -7,8 +7,8 @@ import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {renderHook} from '@testing-library/react-native'
 
 import {app} from '#/lexicons'
+import * as state from './profileLinksState'
 import {type ProfileLink} from './profileLinkTypes'
-import * as state from './state'
 
 const mockPut = jest.fn((_schema: unknown, _record: unknown, _opts: unknown) =>
   Promise.resolve<unknown>(undefined),
@@ -42,9 +42,9 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
 jest.mock('#/ageAssurance', () => ({
   useAgeAssurance: () => ({flags: {isAgeRestricted: mockRestricted}}),
 }))
-jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
+jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('#/lib/media/mediaUtil', () => ({blobToDataUri: jest.fn()}))
-jest.mock('#/lib/xrpc-error', () => ({
+jest.mock('#/lib/xrpcErrorPolicy', () => ({
   isRecordNotFoundError: (e: unknown) => e === mockMissing,
 }))
 jest.mock('#/lib/strings/errors', () => ({
@@ -55,7 +55,7 @@ jest.mock('#/logger', () => ({
     error: (message: string, details: unknown) => mockError(message, details),
   },
 }))
-jest.mock('#/state/queries', () => ({STALE: {MINUTES: {ONE: 60000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({oneMinute: 60000}))
 const DID = 'did:plc:kat'
 const labeler = 'did:plc:labeler'
 const uri = (key: string) => `at://${DID}/app.bsky.actor.link/${key}`

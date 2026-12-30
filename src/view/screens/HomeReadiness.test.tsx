@@ -75,15 +75,19 @@ jest.mock('#/components/Layout', () => ({
     )
   },
 }))
-jest.mock('#/view/com/util/MainScrollProvider', () => ({
-  HomeHeaderModeProvider: (props: {
+jest.mock('#/view/com/util/MainScrollProvider', () => {
+  const mockComponent = (props: {
     children: ReactElement<Record<string, unknown>>
   }) => {
     mockReadyElement = props.children
     return mockCreateElement(MockView, {testID: 'ready-provider'})
-  },
-  useHomeHeaderMode: jest.fn(),
-}))
+  }
+  return {
+    HomeHeaderModeProvider: mockComponent,
+    HeaderModeProvider$make: mockComponent,
+    useHomeHeaderMode: jest.fn(),
+  }
+})
 // These are direct imports of the not-yet-mounted ready component.
 jest.mock('#/view/com/feeds/FeedPage', () => ({FeedPage: jest.fn()}))
 jest.mock('#/view/com/home/HomeHeader', () => {
@@ -91,12 +95,14 @@ jest.mock('#/view/com/home/HomeHeader', () => {
   return {HomeHeader: component, make: component}
 })
 jest.mock('#/view/com/pager/Pager', () => ({Pager: jest.fn()}))
-jest.mock('#/view/com/posts/CustomFeedEmptyState', () => ({
-  CustomFeedEmptyState: jest.fn(),
-}))
-jest.mock('#/view/com/posts/FollowingEmptyState', () => ({
-  FollowingEmptyState: jest.fn(),
-}))
+jest.mock('#/view/com/posts/CustomFeedEmptyState', () => {
+  const Component = jest.fn()
+  return {CustomFeedEmptyState: Component, make: Component}
+})
+jest.mock('#/view/com/posts/FollowingEmptyState', () => {
+  const Component = jest.fn()
+  return {FollowingEmptyState: Component, make: Component}
+})
 jest.mock('#/view/com/posts/FollowingEndOfFeed', () => ({
   FollowingEndOfFeed: jest.fn(),
 }))
@@ -115,7 +121,7 @@ jest.mock('#/state/shell/selectedFeed', () => ({
 }))
 jest.mock('#/state/events', () => ({emitSoftReset: jest.fn()}))
 jest.mock('#/analytics', () => ({useAnalytics: jest.fn()}))
-jest.mock('#/storage/hooks/demo-mode', () => ({useDemoMode: jest.fn()}))
+jest.mock('#/storage/hooks/demoMode', () => ({useDemoMode: jest.fn()}))
 jest.mock('#/lib/constants', () => ({
   DISCOVER_FEED_URI: 'discover',
   PROD_DEFAULT_FEED: () => 'hot',

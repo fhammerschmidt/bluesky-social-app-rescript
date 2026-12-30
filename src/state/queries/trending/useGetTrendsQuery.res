@@ -57,7 +57,7 @@ let useGetTrendsQuery = (props: option<props>) => {
   ReactQuery.useSelectedStaleQuery({
     enabled: JsValue.isTruthy(preferences),
     refetchOnWindowFocus: props.refetchOnWindowFocus,
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createGetTrendsQueryKey(Some(fetchLimit)),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() =>

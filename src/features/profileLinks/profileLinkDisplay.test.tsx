@@ -58,9 +58,9 @@ jest.mock('#/alf', () => ({
 jest.mock('@bsky.app/alf', () => ({
   utils: {alpha: (color: string, amount: number) => `${color}:${amount}`},
 }))
-jest.mock('#/components/Tooltip/const', () => ({
-  ARROW_SIZE: 12,
-  MIN_EDGE_SPACE: 16,
+jest.mock('#/components/Tooltip/TooltipStyle', () => ({
+  arrowSize: 12,
+  minEdgeSpace: 16,
   getTooltipStyle: (_theme: unknown, _variant: string) => ({
     surface: '#fff',
     border: {color: undefined, width: 0},

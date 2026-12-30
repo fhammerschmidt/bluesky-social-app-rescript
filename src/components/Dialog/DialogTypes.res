@@ -5,7 +5,7 @@ type nativeSnapPoint =
   | @as(1) Partial
   | @as(2) Full
 
-@module("@bsky.app/bottom-sheet/src/BottomSheet.types") @scope("BottomSheetSnapPoint")
+@module("@bsky.app/bottom-sheet/src/BottomSheetTypes") @scope("BottomSheetSnapPoint")
 external hiddenSnapPoint: nativeSnapPoint = "Hidden"
 
 type sourceEvent = {target?: unknown}
@@ -47,3 +47,5 @@ type context = {
 
 // Native gesture events carry the optional dialog opening event fields.
 external eventOptions: NativeEvents.gestureResponderEvent => option<openOptions> = "%identity"
+
+@get external openFromGesture: control => NativeEvents.gestureResponderEvent => unit = "open"

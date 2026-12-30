@@ -10,7 +10,6 @@ type context = {
 
 type props = {children: React.element}
 type reportTarget = {message: DmLexicon.message, senderProfile: option<Profile.view>}
-type subject = {view: [#message], convoId: string, message: DmLexicon.message}
 type item = {@as("type") kind: string, message: DmLexicon.message}
 @get external items: Util.convoState => array<item> = "items"
 @get external messageSender: DmLexicon.message => DmLexicon.sender = "sender"
@@ -19,18 +18,6 @@ type queryClient
 
 @module("#/state/queries/unstableProfileCache")
 external cacheProfile: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
-
-module ReportDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    subject: option<subject>,
-    onAfterSubmit: unit => unit,
-    onClose: unit => unit,
-  }
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}
 
 module DeletePrompt = {
   type props = {
@@ -134,7 +121,13 @@ let \"MessageOverlays" = (props: props) => {
   , (convo->items, reactionsTarget))
   let reportSubject = switch reportTarget {
   | Null.Value(target) =>
-    Some({view: #message, convoId: (convo->Actions.activeDetails).view.id, message: target.message})
+    Some(
+      ReportSubject.convoMessage(
+        ~view=#message,
+        ~convoId=(convo->Actions.activeDetails).view.id,
+        ~message=target.message,
+      ),
+    )
   | Null.Null => None
   }
   React.jsxs(
@@ -145,8 +138,8 @@ let \"MessageOverlays" = (props: props) => {
         props.children,
         <ReportDialog
           control=reportControl
-          subject=reportSubject
-          onAfterSubmit=onAfterReportSubmit
+          subject=?reportSubject
+          onAfterSubmit={_ => onAfterReportSubmit()}
           onClose={() => setReportTarget(Null.null)}
         />,
         switch afterReportTarget {

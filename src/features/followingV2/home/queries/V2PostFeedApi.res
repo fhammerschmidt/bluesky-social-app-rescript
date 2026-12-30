@@ -4,9 +4,6 @@ type prefs = PreferenceQueries.response
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => ReactQuery.fullQueryResult<prefs> = "usePreferencesQuery"
 
-@module("#/state/queries/preferences/const")
-external loggedOutPreferences: prefs = "DEFAULT_LOGGED_OUT_PREFERENCES"
-
 external interestsView: prefs => FeedRequestHeaders.preferences = "%identity"
 
 let aggregateUserInterests = prefs =>
@@ -66,7 +63,7 @@ let usePostFeedFetcher = feedDesc => {
         response.feed,
         switch preferences {
         | Some(p) if JsValue.isTruthy(p.moderationPrefs) => p.moderationPrefs
-        | _ => loggedOutPreferences.moderationPrefs
+        | _ => PreferenceDefaults.loggedOut.moderationPrefs
         },
       )
     }

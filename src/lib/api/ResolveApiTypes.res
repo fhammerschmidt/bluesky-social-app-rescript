@@ -60,6 +60,7 @@ type previewExternalLink = {
 // The full SDK objects keep their native fields. This is a safe record
 // projection for the common discriminant, not a reconstruction of a view.
 type resolvedLink = {@as("type") tag: [#record | #"chat-invite" | #"external"]}
+@get external resolvedRecord: resolvedLink => strongRef = "record"
 
 @unboxed
 type returned = Immediate(resolvedLink) | Awaited(JsPromise.nativePromise<externalLink>)
@@ -68,3 +69,12 @@ external assimilate: ((clients, string) => promise<returned>) => (
   clients,
   string,
 ) => promise<resolvedLink> = "%identity"
+
+// Accessors used only after checking the result discriminant.
+@get external resultUri: resolvedLink => string = "uri"
+@get external resultTitle: resolvedLink => string = "title"
+@get external resultDescription: resolvedLink => string = "description"
+@get external resultThumb: resolvedLink => option<MediaImageTypes.composerImage> = "thumb"
+@get external resultAuthorDid: resolvedLink => option<string> = "authorDid"
+@get external resultAssociatedRefs: resolvedLink => option<unknown> = "associatedRefs"
+@get external resultView: resolvedLink => unknown = "view"

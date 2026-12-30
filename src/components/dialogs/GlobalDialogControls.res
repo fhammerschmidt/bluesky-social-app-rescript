@@ -7,8 +7,8 @@ type statefulControl<'a> = {
 
 type linkWarning = {href: string, displayText: string, share?: bool}
 // The dialog provider stores these SDK/domain values without inspecting them.
-type emailScreen
-type reportSubject
+type emailScreen = EmailDialogTypes.screen
+type reportSubject = ReportSubject.source
 type submitted = {reason: option<string>}
 type report = {subject: reportSubject, onAfterSubmit?: submitted => unit}
 
@@ -32,6 +32,8 @@ let useGlobalDialogsControlContext = () =>
   | None =>
     JsExn.throw(JsError.make("useGlobalDialogsControlContext must be used within a Provider"))
   }
+
+let useEmailDialogControl = () => useGlobalDialogsControlContext().emailDialogControl
 
 let useStatefulDialogControl = (initialValue: option<'a>): statefulControl<'a> => {
   let (value, setValue) = ReactState.useOptionalDataState(initialValue)

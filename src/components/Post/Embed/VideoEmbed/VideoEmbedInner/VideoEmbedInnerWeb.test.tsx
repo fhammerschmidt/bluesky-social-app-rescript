@@ -11,9 +11,12 @@ jest.mock('./VideoEmbedInnerWeb', () =>
 jest.mock('./loadHls', () => ({loadHls: jest.fn()}))
 jest.mock('./bandwidthEstimate', () => ({get: jest.fn(), set: jest.fn()}))
 jest.mock('#/alf', () => ({atoms: {}}))
-jest.mock('#/components/AltBadgeWithDialog', () => ({
-  AltBadgeWithDialog: () => null,
-}))
+jest.mock('#/components/AltBadgeWithDialog', () => {
+  const mock = {
+    AltBadgeWithDialog: () => null,
+  }
+  return {...mock, make: mock.AltBadgeWithDialog}
+})
 jest.mock('#/components/hooks/useFullscreen', () => ({
   useFullscreen: () => [false],
 }))

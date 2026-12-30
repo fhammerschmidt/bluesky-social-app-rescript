@@ -12,6 +12,7 @@ external toUnknown: 'a => unknown = "%identity"
 @val external toNumberValue: unknown => float = "Number"
 
 @val @scope("console") external consoleError: (string, 'a) => unit = "error"
+@val @scope("console") external consoleErrorMessage: string => unit = "error"
 
 @val @scope("console") external consoleError3: (string, string, 'a) => unit = "error"
 
@@ -35,3 +36,20 @@ external applyOne: ('arg => 'result, 'receiver, array<'arg>) => 'result = "apply
 // Capture the original console function as a first-class raw rejection callback.
 type consoleErrorReporter = JsPromise.reason => unknown
 @val @scope("console") external consoleErrorReporter: consoleErrorReporter = "error"
+
+@val @scope("console") external consoleDebug: (string, 'a) => unit = "debug"
+@val @scope("console") external consoleInfo: string => unit = "info"
+
+// Native SyntaxError's standard instance membership; no message/name coercion.
+@val @scope(("SyntaxError", "prototype"))
+external isSyntaxError: JsPromise.reason => bool = "isPrototypeOf"
+
+@val @scope("console")
+external consoleGroupCollapsed: (string, string, string) => unit = "groupCollapsed"
+
+@val @scope("console") external consoleGroupEnd: unit => unit = "groupEnd"
+@val @scope("console") external consoleLogStyled: (string, string, string) => unit = "log"
+@val @scope("console") external consoleLog: 'a => unit = "log"
+@val @scope("console") external consoleErrorValue: 'a => unit = "error"
+
+@val @scope("console") external consoleLog2: ('a, 'b) => unit = "log"

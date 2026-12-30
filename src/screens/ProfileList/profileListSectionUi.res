@@ -21,11 +21,6 @@ module ButtonText = {
   @module("#/components/Button") external make: React.component<props> = "ButtonText"
 }
 
-module EmptyState = {
-  type props = {icon: TEMPLATE.icon, iconSize?: [#"2xl"], message: string}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module PostFeed = {
   type props = {
     testID: string,

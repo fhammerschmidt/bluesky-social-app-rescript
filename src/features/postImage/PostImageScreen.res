@@ -26,7 +26,7 @@ let \"PostImage" = React.component((props: Ui.imageProps) => {
   let controlsInset = Math.max(insets.bottom, 16.0)
   let gutter = 24.0
   let canShare = UseCanSharePostImage.useCanSharePostImage(post)
-  let themeName = Ui.useThemeName()
+  let themeName = UseColorModeTheme.useThemeName()
   let (sky, setSky) = ReactState.useVariantState(themeName === #light ? #day : #night)
   let (busy, setBusy) = ReactState.useNullVariantState(Null.null)
   // Block an immediate second tap before the state update is committed.

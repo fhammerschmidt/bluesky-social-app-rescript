@@ -57,7 +57,7 @@ module Content = {
           Style.Object(dict{"height": JsValue.toUnknown(32.)}),
         ])}
       >
-        <SignupRootUi.AppLanguageDropdown />
+        <AppLanguageDropdown />
       </NativeView>
     </NativeView>
   }

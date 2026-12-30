@@ -1,7 +1,6 @@
 type props = {postUri: string, rootPostUri: string}
 @get external postUri: props => string = "postUri"
 @get external rootPostUri: props => string = "rootPostUri"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
 type getPostInput = {uri: string}
 
 @module("#/state/queries/post")
@@ -37,7 +36,7 @@ let usePrefetchPostInteractionSettings =
                   Postgate.getPostgateRecord({pdsClient, postUri})->JsPromise.thenMap(
                     nullWhenAbsent,
                   ),
-                ~staleTime=thirtySeconds,
+                ~staleTime=QueryTiming.thirtySeconds,
               ),
             ),
             ReactQuery.prefetchQuery(
@@ -48,7 +47,7 @@ let usePrefetchPostInteractionSettings =
                   let post = await getPost({uri: rootPostUri})
                   PostPresentationUi.threadgate(post)->nullWhenAbsent
                 },
-                ~staleTime=thirtySeconds,
+                ~staleTime=QueryTiming.thirtySeconds,
               ),
             ),
           ]),

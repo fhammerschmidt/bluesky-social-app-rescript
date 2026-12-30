@@ -18,11 +18,6 @@ let useMenuControl = (): DialogTypes.control => {
   }, (id, isOpen, setIsOpen))
 }
 
-module Portal = {
-  type props = {children: React.element}
-  @module("#/components/Portal") external make: React.component<props> = "Portal"
-}
-
 module RootView = {
   @react.componentWithProps
   let make = ({?children, ?control}: rootProps) => {
