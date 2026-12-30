@@ -64,3 +64,5 @@ type horizontalRect = {left: float, right: float, width: float}
 
 @send
 external scrollHorizontal: (Dom.element, {left: float, behavior: [#smooth]}) => unit = "scroll"
+
+@set external setLang: (Dom.element, string) => unit = "lang"

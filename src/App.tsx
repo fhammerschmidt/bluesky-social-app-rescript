@@ -18,7 +18,7 @@ import {Provider as HideBottomBarBorderProvider} from '#/lib/hooks/useHideBottom
 import {QueryProvider} from '#/lib/react-query'
 import {ThemeProvider} from '#/lib/ThemeContext'
 import {Provider as TranslateOnDeviceProvider} from '#/lib/translation'
-import I18nProvider from '#/locale/i18nProvider'
+import {make as I18nProvider} from '#/locale/i18nProvider'
 import {logger} from '#/logger'
 import {Sentry} from '#/logger/sentry/lib'
 import {identifyDevice} from '#/logger/sentry/user'
