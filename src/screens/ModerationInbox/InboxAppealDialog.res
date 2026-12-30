@@ -58,12 +58,10 @@ let \"InboxAppealDialog" = React.component(({control, data, appealedAction}: pro
           reason: String.trim(details),
           action: ?AccountActions.appealReference(data, appealedAction),
         })
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "moderation:inbox:submitAppeal",
-          dict{
-            "type": JsValue.toUnknown(appealedAction->Option.map(action => action.kind)),
-          },
+          MetricEvent.moderationInboxSubmitAppeal,
+          {type_: ?(appealedAction->Option.map(action => action.kind))},
         )
         BadgeUi.closeThen(control, () => {
           invalidateInbox(Some(updatedSubject))->ignore

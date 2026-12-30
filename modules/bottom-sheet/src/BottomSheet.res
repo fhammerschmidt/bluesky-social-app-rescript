@@ -1,0 +1,1 @@
+let \"BottomSheet" = BottomSheetNativeComponent.\"BottomSheetNativeComponent"

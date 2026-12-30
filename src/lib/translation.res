@@ -113,14 +113,14 @@ let \"Provider" = React.component((props: props) => {
       | Nullable.Value(_) => JsValue.isTruthy(forceGoogleTranslateOverride)
       | _ => JsValue.isTruthy(forceGoogleTranslate)
       }
-      TranslationUi.requestMetric(
+      PostUi.metricEvent(
         analytics,
-        #translate,
+        MetricEvent.translate,
         {
           os: NativeApi.Platform.os,
           possibleSourceLanguages,
           expectedTargetLanguage,
-          textLength: String.length(text),
+          textLength: Int.toFloat(String.length(text)),
           googleTranslate: shouldForceGoogleTranslate,
         },
       )->ignore
@@ -139,21 +139,18 @@ let \"Provider" = React.component((props: props) => {
               expectedSourceLanguage,
             ),
           onSuccess: result => {
-            TranslationUi.resultMetric(
+            PostUi.metricEvent(
               analytics,
-              #"translate:result",
+              MetricEvent.translateResult,
               {
                 success: true,
                 os: NativeApi.Platform.os,
                 possibleSourceLanguages,
-                expectedSourceLanguage: switch expectedSourceLanguage {
-                | Nullable.Value(_) => expectedSourceLanguage
-                | _ => Nullable.null
-                },
+                expectedSourceLanguage: Null.fromOption(Nullable.toOption(expectedSourceLanguage)),
                 expectedTargetLanguage,
                 resultSourceLanguage: result.sourceLanguage,
-                resultTargetLanguage: Nullable.make(result.targetLanguage),
-                textLength: String.length(text),
+                resultTargetLanguage: Null.make(result.targetLanguage),
+                textLength: Int.toFloat(String.length(text)),
               },
             )->ignore
             TranslationUi.configureLayout()
@@ -165,7 +162,7 @@ let \"Provider" = React.component((props: props) => {
                     key,
                     Context.Success({
                       translatedText: result.translatedText,
-                      sourceLanguage: result.sourceLanguage,
+                      sourceLanguage: Null.asNullable(result.sourceLanguage),
                       targetLanguage: result.targetLanguage,
                       postLanguages: possibleSourceLanguages,
                     }),
@@ -179,21 +176,18 @@ let \"Provider" = React.component((props: props) => {
               "Failed to translate text on device",
               {"safeMessage": error},
             )->ignore
-            TranslationUi.resultMetric(
+            PostUi.metricEvent(
               analytics,
-              #"translate:result",
+              MetricEvent.translateResult,
               {
                 success: false,
                 os: NativeApi.Platform.os,
                 possibleSourceLanguages,
-                expectedSourceLanguage: switch expectedSourceLanguage {
-                | Nullable.Value(_) => expectedSourceLanguage
-                | _ => Nullable.null
-                },
+                expectedSourceLanguage: Null.fromOption(Nullable.toOption(expectedSourceLanguage)),
                 expectedTargetLanguage,
-                resultSourceLanguage: Nullable.null,
-                resultTargetLanguage: Nullable.null,
-                textLength: String.length(text),
+                resultSourceLanguage: Null.null,
+                resultTargetLanguage: Null.null,
+                textLength: Int.toFloat(String.length(text)),
               },
             )->ignore
             let errorMessage = l(Lingui.msgTag`Device failed to translate :(`)

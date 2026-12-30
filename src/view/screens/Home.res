@@ -55,13 +55,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
           JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
           props
           ->HomeScreenUi.navigation
-          ->ReactNavigation.navigateWithParams(
-            "StarterPack",
-            {
-              "rkey": HomeScreenUi.rkey(params),
-              "name": HomeScreenUi.packName(params),
-            },
-          )
+          ->CommonRoute.navigate(StarterPack({params: {rkey: params.rkey, name: params.name}}))
         | _ => ()
         }
       }
@@ -78,7 +72,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   switch readiness(preferences, pinnedFeedInfos, isLoading) {
   | Ready(preferences, pinnedFeedInfos) =>
     <LayoutHeaderUi.Screen testID="HomeScreen" noInsetTop={AppEnv.isNative}>
-      <HomeScreenUi.HeaderModeProvider>
+      <MainScrollProvider.HeaderModeProvider>
         {React.jsx(
           HomeScreenReady.make,
           dict{
@@ -87,7 +81,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
             "pinnedFeedInfos": JsValue.toUnknown(pinnedFeedInfos),
           },
         )}
-      </HomeScreenUi.HeaderModeProvider>
+      </MainScrollProvider.HeaderModeProvider>
     </LayoutHeaderUi.Screen>
   | Waiting =>
     <LayoutHeaderUi.Screen>

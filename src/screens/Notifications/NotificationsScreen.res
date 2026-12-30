@@ -70,7 +70,7 @@ module NotificationsScreenInner = {
     let {translate} = Lingui.useLingui()
     let analytics = PostUi.useAnalytics()
     let navigation = ReactNavigation.useNavigation()
-    let headerMode = HomePagerUi.useHomeHeaderMode()
+    let headerMode = MainScrollProvider.useHomeHeaderMode()
     let initialHeaderOffset = FeedDefaultsUi.useHeaderOffset()
     let (headerOffset, setHeaderOffset) = ReactState.useFloatState(initialHeaderOffset)
     // Only the title height hides on scroll, not the shell’s shared full height.
@@ -151,10 +151,10 @@ module NotificationsScreenInner = {
         | None => scrolledDownFeeds.current->Set.has(feed)
         }
         if !scrolledDown {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "notifications:refresh",
-            dict{"tab": JsValue.toUnknown(feed), "reason": JsValue.toUnknown(reason)},
+            MetricEvent.notificationsRefresh,
+            {tab: feed, reason: (reason :> NotificationMetricPayloads.refreshReason)},
           )
           refreshTab(feed, reach)->ignore
         } else {
@@ -188,14 +188,10 @@ module NotificationsScreenInner = {
       React.useCallback1(() => () => showHeader(), [showHeader]),
     )
     let logTabDisplayed = (page, reason) =>
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
-        "notifications:tabDisplayed",
-        dict{
-          "tab": JsValue.toUnknown((tabs[page]->Option.getOrThrow).feed),
-          "index": JsValue.toUnknown(page),
-          "reason": JsValue.toUnknown(reason),
-        },
+        MetricEvent.notificationsTabDisplayed,
+        {tab: (tabs[page]->Option.getOrThrow).feed, index: Int.toFloat(page), reason},
       )
     ReactNavigation.useFocusEffect(
       FeedRootUi.useNonReactiveCallback(() =>
@@ -306,19 +302,19 @@ module NotificationsScreenInner = {
 let make = () => {
   let {translate} = Lingui.useLingui()
   let theme = Ui.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   <LayoutHeaderUi.Screen testID="notificationsScreen" noInsetTop=AppEnv.isNative>
-    <HomeScreenUi.HeaderModeProvider>
+    <MainScrollProvider.HeaderModeProvider>
       <NotificationsScreenInner />
-    </HomeScreenUi.HeaderModeProvider>
-    <ProfileListScreenUi.Fab
+    </MainScrollProvider.HeaderModeProvider>
+    <FAB
       testID="composeFAB"
-      onPress={() => openComposer({logContext: #Fab})}
+      onPress={_ => openComposer({logContext: #Fab})}
       icon={React.jsx(
         SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
         dict{"size": JsValue.toUnknown("lg"), "fill": JsValue.toUnknown(Ui.white(theme.palette))},
       )}
-      accessibilityRole=#button
+      accessibilityRole="button"
       accessibilityLabel={translate(Lingui.msg({message: "New post", context: "action"}))}
       accessibilityHint=""
     />

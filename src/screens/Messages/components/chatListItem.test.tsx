@@ -161,15 +161,16 @@ jest.mock('#/state/cache/profileShadow', () => ({
 jest.mock('./splitView/MessagesSplitViewContext', () => ({
   useIsWithinSplitView: () => ({isWithinLeftPanel: mockLeft}),
 }))
-jest.mock('#/lib/custom-animations/GestureActionView', () => ({
-  GestureActionView: ({
+jest.mock('#/lib/custom-animations/GestureActionView', () => {
+  const component = ({
     children,
     actions,
   }: PropsWithChildren<{actions: Parameters<typeof mockGesture>[0]}>) => {
     mockGesture(actions)
     return children
-  },
-}))
+  }
+  return {GestureActionView: component, make: component}
+})
 jest.mock('#/lib/haptics/Haptics', () => ({
   useHaptics: () => ({longPress: () => mockEvents.push(['haptic'])}),
 }))

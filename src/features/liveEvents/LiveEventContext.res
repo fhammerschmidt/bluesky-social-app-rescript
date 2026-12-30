@@ -175,3 +175,5 @@ let useActiveLiveEventFeedUris = () => {
   })
   ->Set.fromArray
 }
+
+let make = \"Provider"

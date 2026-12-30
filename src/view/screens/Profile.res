@@ -7,18 +7,6 @@ type params = {name: string, tab?: string, hideBackButton?: bool}
 type route = {params: params}
 type props = {route: route}
 
-module ErrorScreen = {
-  type props = {
-    testID: string,
-    title: string,
-    message: string,
-    onPressTryAgain: unit => unit,
-    showHeader: bool,
-  }
-
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 type phase =
   | Loading
   | Failed({title: string, error: unknown})
@@ -54,7 +42,7 @@ module Inner = {
     React.useEffect2(() => {
       if JsValue.isTruthy(resolveError) && name === Some("lulaoficial.bsky.social") {
         Console.log("Applying redirect to lula.com.br")
-        Navigation.navigate({name: "Profile", params: {name: "lula.com.br"}})->ignore
+        Navigation.navigate(CommonRoute.Profile({params: {name: "lula.com.br"}}))->ignore
       }
       None
     }, (name, resolveError))
@@ -96,7 +84,7 @@ module Inner = {
       </Layout.ContentView>
     | Failed({title, error}) =>
       <NativeSafeArea style={Style.Array([Ui.flex1])}>
-        <ErrorScreen
+        <LegacyErrorScreen
           testID="profileErrorScreen"
           title
           message={cleanError(error)}
@@ -120,7 +108,7 @@ module Inner = {
       />
     | Unavailable =>
       <NativeSafeArea style={Style.Array([Ui.flex1])}>
-        <ErrorScreen
+        <LegacyErrorScreen
           testID="profileErrorScreen"
           title="Oops!"
           message="Something went wrong and we're not sure what."

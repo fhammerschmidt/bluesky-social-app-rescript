@@ -7,17 +7,19 @@ let \"FollowersPromoBanner" = React.component(({onPress, onDismiss}: props) => {
   let {translate: l} = Lingui.useLingui()
   let t = RescriptUi.useTheme()
   let ax = PostUi.useAnalytics()
-  let onSeen = React.useEffectEvent(() => PostUi.metric(ax, "invite:followersPromo:seen", dict{}))
+  let onSeen = React.useEffectEvent(() =>
+    PostUi.metricEvent(ax, MetricEvent.inviteFollowersPromoSeen, {})
+  )
   React.useEffect0(() => {
     onSeen()
     None
   })
   let handlePress = () => {
-    PostUi.metric(ax, "invite:followersPromo:press", dict{})
+    PostUi.metricEvent(ax, MetricEvent.inviteFollowersPromoPress, {})
     onPress()
   }
   let handleDismiss = () => {
-    PostUi.metric(ax, "invite:followersPromo:dismiss", dict{})
+    PostUi.metricEvent(ax, MetricEvent.inviteFollowersPromoDismiss, {})
     onDismiss()
   }
   <NativeView style={Style.Array([RescriptUi.pxLg, RescriptUi.ptMd])}>

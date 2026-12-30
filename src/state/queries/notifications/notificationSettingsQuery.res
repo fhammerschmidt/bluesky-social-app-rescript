@@ -62,7 +62,7 @@ let isChatPreferenceName = name => name === #chat || name === #chatRequest
 let omit = (source, excluded) =>
   (
     AppEnv.isNative
-      ? JsObject.omitBabelRest(source, excluded)
+      ? JsObject.restProps(source, excluded)
       : JsObject.omitOwnEnumerable(source, excluded)
   )->settingsFromFields
 

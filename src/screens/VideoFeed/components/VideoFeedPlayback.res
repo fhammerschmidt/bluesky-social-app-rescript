@@ -62,8 +62,9 @@ let usePlaybackTelemetry = (
         ->Option.getOr("unknown")
       telemetryRef.current->Option.forEach(telemetry => telemetry.error(JsValue.toUnknown(message)))
       if active {
-        VideoEmbedShared.failureMetric(
+        PostUi.metricEvent(
           analytics,
+          MetricEvent.videoPlaybackFailed,
           {
             surface: #immersiveFeed,
             presentation,
@@ -101,16 +102,17 @@ module Item = {
         binding: videoWatchBinding,
         mode: {muted: ExpoVideo.muted(player), fullscreen: false, autoplay: true},
         onSegment: (segment, binding, mode) => {
-          VideoEmbedShared.durationMetric(
+          PostUi.metricEvent(
             analytics,
+            MetricEvent.videoPlaybackDuration,
             {
               playbackSessionId: segment.playbackSessionId,
               segmentIndex: segment.segmentIndex,
               durationMs: segment.durationMs,
               endReason: segment.endReason,
               loop: segment.loop,
-              postUri: Some(Post.uri(post)),
-              postAuthorDid: Some(Post.authorDid(post)),
+              postUri: Post.uri(post),
+              postAuthorDid: Post.authorDid(post),
               context: #immersiveFeed,
               presentation: presentation(embed),
             },
@@ -163,11 +165,12 @@ module Item = {
         VideoAnalytics.hasPlaybackStarted(event.currentTime)
       ) {
         playbackStartTracked.current = true
-        VideoEmbedShared.startMetric(
+        PostUi.metricEvent(
           analytics,
+          MetricEvent.videoPlaybackStart,
           {
-            postUri: Some(Post.uri(post)),
-            postAuthorDid: Some(Post.authorDid(post)),
+            postUri: Post.uri(post),
+            postAuthorDid: Post.authorDid(post),
             context: #immersiveFeed,
             presentation: presentation(embed),
             autoplay: true,

@@ -25,8 +25,99 @@ type saveArgs = {
   messages: unit => messages,
 }
 
-@module("./listEditorNativeActions")
-external saveList: saveArgs => promise<unit> = "saveList"
+let logSaveError = reason =>
+  Logger.logger.error(
+    LoggerTypes.Text("Failed to create/edit list"),
+    Some(dict{"message": JsValue.toUnknown(JsValue.toString(reason))}),
+  )
+
+let saveList = (
+  {
+    list,
+    activePurpose,
+    displayName,
+    descriptionRt,
+    newListAvatar,
+    appviewClient,
+    createListMutation,
+    updateListMutation,
+    control,
+    onSave,
+    setImageError,
+    setDisplayNameTooShort,
+    messages,
+  }: saveArgs,
+) => {
+  // The original native transaction evaluates translated messages before its
+  // catch and keeps its RichText instance across detectFacets.
+  let translated = ref(None)
+  let detected = ref(None)
+  NativeControl.createConditionalAwaitChainGuard(
+    () => {
+      setImageError("")
+      setDisplayNameTooShort(false)
+      translated := Some(messages())
+      if displayName === "" {
+        NativeControl.tryCatchSync(() => setDisplayNameTooShort(true), logSaveError)
+        false
+      } else {
+        true
+      }
+    },
+    () => {
+      let richText = SdkRichText.makeTextWithOptions(
+        {text: descriptionRt->SdkRichText.text->String.trimEnd},
+        {cleanNewlines: true},
+      )
+      detected := Some(richText)
+      richText->SdkRichText.detectFacets(appviewClient)
+    },
+    (_, _) => {
+      let richText =
+        detected.contents
+        ->Option.getOrThrow
+        ->RichTextManip.shortenLinks
+        ->RichTextManip.stripInvalidMentions
+      let {updatedMessage, createdMessage} = translated.contents->Option.getOrThrow
+      let avatar = (newListAvatar :> Nullable.t<ListQueries.imageMeta>)
+      switch list {
+      | Some(list) =>
+        Some({
+          pending: updateListMutation({
+            uri: list->RescriptAtproto.Graph.listUri,
+            name: displayName,
+            description: richText->SdkRichText.text,
+            descriptionFacets: richText->SdkRichText.facets,
+            avatar,
+          }),
+          finish: _ => {
+            ProfileListMenuUi.showToast(updatedMessage)
+            control->BadgeUi.closeThen(() =>
+              onSave->Option.forEach(callback => callback(list->RescriptAtproto.Graph.listUri))
+            )
+          },
+        })
+      | None =>
+        Some({
+          pending: createListMutation({
+            purpose: activePurpose,
+            name: displayName,
+            description: richText->SdkRichText.text,
+            descriptionFacets: richText->SdkRichText.facets,
+            avatar,
+          }),
+          finish: result => {
+            let uri = RescriptAtproto.AtUri.uriStringToString(result.RescriptAtproto.Client.uri)
+            ProfileListMenuUi.showToast(createdMessage)
+            control->BadgeUi.closeThen(() => onSave->Option.forEach(callback => callback(uri)))
+          },
+        })
+      }
+    },
+    () => (),
+    logSaveError,
+  )()
+}
 
 module Outer = {
   type nativeOptions = {preventDismiss: bool, fullHeight: bool}

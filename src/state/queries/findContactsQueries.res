@@ -16,14 +16,12 @@ external getSyncStatus: Client.method<dict<unknown>, status> = "getSyncStatus"
 @module("#/lexicons") @scope(("app", "bsky", "contact"))
 external getMatches: Client.method<getMatchesInput, matchesPage> = "getMatches"
 
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
-
 let useContactsSyncStatusQuery = () => {
   let client = ListQueryContext.useAppviewClient()
   Query.useStaleQuery({
     queryKey: findContactsStatusQueryKey,
     queryFn: async () => await Client.call(client, getSyncStatus, dict{}),
-    staleTime: thirtySeconds,
+    staleTime: QueryTiming.thirtySeconds,
   })
 }
 
@@ -34,7 +32,7 @@ let useContactsMatchesQuery = () => {
     queryFn: async ({pageParam}) => await Client.call(client, getMatches, {cursor: pageParam}),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
   })
 }
 

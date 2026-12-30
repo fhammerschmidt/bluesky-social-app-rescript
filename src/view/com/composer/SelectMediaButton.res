@@ -137,7 +137,7 @@ let processAssets = async (assets, options) => {
         }
         if (
           MediaUi.isWeb &&
-          !MediaUi.hasWebCodecs() &&
+          !ComposerVideoMetadata.hasWebCodecs() &&
           JsValue.isTruthy(asset->ExpoImagePicker.fileSize) &&
           asset->ExpoImagePicker.fileSize->Nullable.toOption->Option.getOr(0.) >
             MediaUi.videoMaxSize

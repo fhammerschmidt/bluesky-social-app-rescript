@@ -105,9 +105,9 @@ let \"PostImage" = React.component((props: Ui.imageProps) => {
         mode,
       }
       let failure = reason =>
-        Ui.failed(
+        PostUi.metricEvent(
           analytics,
-          #"share:postImage:failed",
+          MetricEvent.sharePostImageFailed,
           {
             uri: subject.uri,
             authorDid: subject.authorDid,
@@ -121,9 +121,11 @@ let \"PostImage" = React.component((props: Ui.imageProps) => {
         onSuccess: outcome =>
           switch outcome {
           | #done =>
-            Ui.succeeded(
+            PostUi.metricEvent(
               analytics,
-              request.action === #share ? #"share:postImage:share" : #"share:postImage:save",
+              request.action === #share
+                ? MetricEvent.sharePostImageShare
+                : MetricEvent.sharePostImageSave,
               {uri: subject.uri, authorDid: subject.authorDid, mode: subject.mode, sky},
             )->ignore
           | #notInstalled => failure(#notInstalled)

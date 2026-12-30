@@ -198,6 +198,9 @@ type infiniteQueryResult<'page> = {
   isError: bool,
   error: Nullable.t<unknown>,
   refetch: unit => promise<unknown>,
+  isRefetching: bool,
+  isRefetchError: bool,
+  isFetchNextPageError: bool,
 }
 
 @get @return(nullable)
@@ -327,6 +330,14 @@ type observedQueryResult<'result> = {
 external useEnabledStaleQuery: enabledStaleQueryOptions<'key, 'result> => observedQueryResult<
   'result,
 > = "useQuery"
+
+type multiQueryOptions<'key, 'result> = {queries: array<enabledStaleQueryOptions<'key, 'result>>}
+
+@module("@tanstack/react-query")
+external useQueries: multiQueryOptions<'key, 'result> => array<observedQueryResult<'result>> =
+  "useQueries"
+
+@get external observedReason: observedQueryResult<'result> => Nullable.t<JsPromise.reason> = "error"
 
 type optimisticMutationOptions<'variables, 'result, 'context> = {
   mutationFn: 'variables => promise<'result>,
@@ -1411,3 +1422,33 @@ module Focus = {
   @module("@tanstack/react-query") @scope("focusManager")
   external setEventListener: ((unit => unit) => option<unit => unit>) => unit = "setEventListener"
 }
+
+type enabledFocusOptions<'key, 'result> = {
+  enabled: bool,
+  refetchOnWindowFocus: bool,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
+
+@get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
+
+@send external resetAllQueries: client => promise<unit> = "resetQueries"
+
+// Native TanStack Query waits for invalidation after a successful mutation;
+// optional observer callbacks retain their original undefined representation.
+type asyncSuccessOptionalCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => promise<unit>,
+  onError: option<JsPromise.reason => unit>,
+  onSettled: option<unit => unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessOptionalCallbacksMutation: asyncSuccessOptionalCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

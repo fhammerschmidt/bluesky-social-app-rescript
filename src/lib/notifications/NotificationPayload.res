@@ -7,6 +7,7 @@ type payload
 external fromNative: unknown => payload = "%identity"
 @get external rawReason: unknown => unknown = "reason"
 @get external reason: payload => string = "reason"
+@get external metricReason: payload => NotificationMetricPayloads.reason = "reason"
 @get external recipientDid: payload => string = "recipientDid"
 @get external convoId: payload => string = "convoId"
 @get external uri: payload => string = "uri"
@@ -17,10 +18,7 @@ let isModerationNotificationPayload = payload => reason(payload) === "moderation
 external moderationPayload: payload => ModerationPush.payload = "%identity"
 external fromModeration: ModerationPush.payload => payload = "%identity"
 
-let moderationDestination = payload => {
-  let {name, params} = ModerationPush.moderationPushDestination(payload)
-  ({name: (name :> string), params}: NavigationActionTypes.destination<ModerationPush.params>)
-}
+let moderationDestination = ModerationPush.moderationPushDestination
 
 type classification = Moderation(ModerationPush.payload) | Chat(payload) | Ordinary(payload)
 

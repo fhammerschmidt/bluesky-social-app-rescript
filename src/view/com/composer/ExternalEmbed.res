@@ -286,9 +286,7 @@ let externalCard = (data, uri) => {
         "thumb": V.toUnknown(thumb),
       },
     }
-    V.isTruthy(atProvider)
-      ? React.jsx(AtCard.make, props)
-      : React.jsx(StandardSiteEmbed.make, props)
+    V.isTruthy(atProvider) ? <AtCard {...props} /> : <StandardSiteEmbed {...props} />
   } else {
     <PostEmbed link={externalLink(data, uri)} hideAlt=true />
   }

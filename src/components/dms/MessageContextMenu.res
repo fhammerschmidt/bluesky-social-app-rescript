@@ -24,60 +24,6 @@ type timeOptions = {timeStyle: [#short]}
 @module("#/lib/strings/time")
 external formatDateTime: (Lingui.i18n, Date.t, timeOptions) => string = "formatDateTime"
 
-type webEvent
-type documentElement
-@val @scope("document") external activeElement: Nullable.t<documentElement> = "activeElement"
-@val @scope("document") external documentBody: Nullable.t<documentElement> = "body"
-@send external preventDefault: webEvent => unit = "preventDefault"
-
-module Root = {
-  type props = {children: React.element}
-  @module("#/components/ContextMenu") external make: React.component<props> = "Root"
-}
-
-module Auxiliary = {
-  type props = {align: [#left | #right], style: Style.t, children: React.element}
-  @module("#/components/ContextMenu") external make: React.component<props> = "AuxiliaryView"
-}
-
-module Trigger = {
-  type props = {
-    label: string,
-    contentLabel: string,
-    swipeGesture: option<Actions.panGesture>,
-    children: DmEmojiUi.triggerChild => React.element,
-  }
-
-  @module("#/components/ContextMenu") external make: React.component<props> = "Trigger"
-}
-
-module Outer = {
-  type props = {
-    align: [#left | #right],
-    label: string,
-    style: Style.t,
-    onCloseAutoFocus: webEvent => unit,
-    children: React.element,
-  }
-
-  @module("#/components/ContextMenu") external make: React.component<props> = "Outer"
-}
-
-module Item = {
-  type props = {testID: string, label: string, onPress: unit => unit, children: React.element}
-  @module("#/components/ContextMenu") external make: React.component<props> = "Item"
-}
-
-module ItemIcon = {
-  type props = {icon: TEMPLATE.icon, position: [#left]}
-  @module("#/components/ContextMenu") external make: React.component<props> = "ItemIcon"
-}
-
-module ItemText = {
-  type props = {children: React.element}
-  @module("#/components/ContextMenu") external make: React.component<props> = "ItemText"
-}
-
 let \"MessageContextMenu" = (props: props) => {
   let {translate: l, i18n} = Lingui.useLingui()
   let ax = PostUi.useAnalytics()
@@ -90,17 +36,20 @@ let \"MessageContextMenu" = (props: props) => {
   let message = props.message
   let senderProfile = props.senderProfile
   let did = Actions.accountDid(currentAccount)
-  let onReply = React.useCallback2(() => setReply(message), (setReply, message))
+  let onReply = React.useCallback2(_ => setReply(message), (setReply, message))
   let onCloseAutoFocus = React.useCallback0(event =>
-    if JsValue.isTruthy(activeElement) && activeElement !== documentBody {
-      event->preventDefault
+    if (
+      JsValue.isTruthy(BrowserNavigation.activeElement) &&
+      BrowserNavigation.activeElement !== Nullable.make(BrowserMedia.documentBody)
+    ) {
+      event->NativeWeb.preventFocusDefault
     }
   )
   let isFromSelf = message.sender->Nullable.toOption->Option.map(sender => sender.did) === did
   let features = ax->PostUi.features
   let isGroupChatEnabled = !(features->PostUi.enabled(features->groupChatsDisable))
   let reactionsAvailable = Actions.useReactionsAvailable(convo, props.moderationOpts)
-  let onCopyMessage = React.useCallback3(() => {
+  let onCopyMessage = React.useCallback3(_ => {
     let str = RichTextHelpers.richTextToString(
       SdkRichText.make({text: message.text, facets: message->facets}),
       true,
@@ -108,16 +57,16 @@ let \"MessageContextMenu" = (props: props) => {
     setStringAsync(str)->ignore
     Actions.toastWithOptions(l(Lingui.msg({message: "Copied to clipboard"})), {kind: #success})
   }, (l, message.text, message->facets))
-  let onPressTranslateMessage = React.useCallback4(() => {
+  let onPressTranslateMessage = React.useCallback4(_ => {
     translate(message.text, langPrefs.primaryLanguage)->ignore
-    ax->PostUi.metric(
-      "translate",
-      dict{
-        "os": JsValue.toUnknown(NativeApi.Platform.os),
-        "possibleSourceLanguages": JsValue.toUnknown([]),
-        "expectedTargetLanguage": JsValue.toUnknown(langPrefs.primaryLanguage),
-        "textLength": JsValue.toUnknown(message.text->String.length),
-        "googleTranslate": JsValue.toUnknown(true),
+    ax->PostUi.metricEvent(
+      MetricEvent.translate,
+      {
+        os: NativeApi.Platform.os,
+        possibleSourceLanguages: Some([]),
+        expectedTargetLanguage: langPrefs.primaryLanguage,
+        textLength: Int.toFloat(message.text->String.length),
+        googleTranslate: true,
       },
     )
   }, (ax, langPrefs.primaryLanguage, message.text, translate))
@@ -154,16 +103,16 @@ let \"MessageContextMenu" = (props: props) => {
       ->ignore
     }
   }, (l, convo, message, did))
-  <Root>
+  <ContextMenu.RootView>
     {AppEnv.isNative && reactionsAvailable
-      ? <Auxiliary
+      ? <ContextMenu.Auxiliary
           align={isFromSelf ? #right : #left}
           style={Style.Array([isFromSelf && isGroupChatEnabled ? Style.Null : Ui.mlSm])}
         >
           {React.jsx(EmojiReactionPicker.\"EmojiReactionPicker", {message, onEmojiSelect})}
-        </Auxiliary>
+        </ContextMenu.Auxiliary>
       : React.null}
-    <Trigger
+    <ContextMenu.TriggerView
       label={l(Lingui.msg({message: "Message options"}))}
       contentLabel={l(
         Lingui.msgTag`Message from @${Lingui.Text(
@@ -172,11 +121,11 @@ let \"MessageContextMenu" = (props: props) => {
           ->Option.getOr("unknown"),
         )}: ${Lingui.Text(message.text)}`,
       )}
-      swipeGesture={props.swipeGesture}
+      swipeGesture=?props.swipeGesture
     >
       {props.children}
-    </Trigger>
-    <Outer
+    </ContextMenu.TriggerView>
+    <ContextMenu.OuterView
       align={isFromSelf ? #right : #left}
       label={l(
         Lingui.msgTag`Sent at ${Lingui.Text(
@@ -186,57 +135,93 @@ let \"MessageContextMenu" = (props: props) => {
       style={Style.Array([isFromSelf && isGroupChatEnabled ? Style.Null : Ui.mlSm])}
       onCloseAutoFocus
     >
-      <Item
+      <ContextMenu.ItemView
         testID="messageDropdownReplyBtn" label={l(Lingui.msg({message: "Reply"}))} onPress=onReply
       >
-        <ItemIcon
-          icon={SvgIconArrowCornerDownRight.\"ArrowCornerDownRight_Stroke2_Corner2_Rounded"}
-          position=#left
-        />
-        <ItemText>{React.string(l(Lingui.msg({message: "Reply"})))}</ItemText>
-      </Item>
+        {ReactElements.RenderChild.node(
+          <>
+            <ContextMenu.ItemIconView
+              icon={SvgIconArrowCornerDownRight.\"ArrowCornerDownRight_Stroke2_Corner2_Rounded"}
+              position=#left
+            />
+            <ContextMenu.ItemTextView>
+              {React.string(l(Lingui.msg({message: "Reply"})))}
+            </ContextMenu.ItemTextView>
+          </>,
+        )}
+      </ContextMenu.ItemView>
       {message.text->String.length > 0
         ? <>
-            <Item
+            <ContextMenu.ItemView
               testID="messageDropdownTranslateBtn"
               label={l(Lingui.msg({message: "Translate"}))}
               onPress=onPressTranslateMessage
             >
-              <ItemIcon icon={SvgIconLanguage.\"Language_Stroke2_Corner2_Rounded"} position=#left />
-              <ItemText>{React.string(l(Lingui.msg({message: "Translate"})))}</ItemText>
-            </Item>
-            <Item
+              {ReactElements.RenderChild.node(
+                <>
+                  <ContextMenu.ItemIconView
+                    icon={SvgIconLanguage.\"Language_Stroke2_Corner2_Rounded"} position=#left
+                  />
+                  <ContextMenu.ItemTextView>
+                    {React.string(l(Lingui.msg({message: "Translate"})))}
+                  </ContextMenu.ItemTextView>
+                </>,
+              )}
+            </ContextMenu.ItemView>
+            <ContextMenu.ItemView
               testID="messageDropdownCopyBtn"
               label={l(Lingui.msg({message: "Copy message text"}))}
               onPress=onCopyMessage
             >
-              <ItemIcon
-                icon={SvgIconClipboard.\"Clipboard_Stroke2_Corner2_Rounded"} position=#left
-              />
-              <ItemText>{React.string(l(Lingui.msg({message: "Copy message text"})))}</ItemText>
-            </Item>
+              {ReactElements.RenderChild.node(
+                <>
+                  <ContextMenu.ItemIconView
+                    icon={SvgIconClipboard.\"Clipboard_Stroke2_Corner2_Rounded"} position=#left
+                  />
+                  <ContextMenu.ItemTextView>
+                    {React.string(l(Lingui.msg({message: "Copy message text"})))}
+                  </ContextMenu.ItemTextView>
+                </>,
+              )}
+            </ContextMenu.ItemView>
           </>
         : React.null}
-      <Item
+      <ContextMenu.ItemView
         testID="messageDropdownDeleteBtn"
         label={l(Lingui.msg({message: "Delete message for me"}))}
-        onPress={() => openDeleteMessage(message)}
+        onPress={_ => openDeleteMessage(message)}
       >
-        <ItemIcon icon={SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"} position=#left />
-        <ItemText>{React.string(l(Lingui.msg({message: "Delete for me"})))}</ItemText>
-      </Item>
+        {ReactElements.RenderChild.node(
+          <>
+            <ContextMenu.ItemIconView
+              icon={SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"} position=#left
+            />
+            <ContextMenu.ItemTextView>
+              {React.string(l(Lingui.msg({message: "Delete for me"})))}
+            </ContextMenu.ItemTextView>
+          </>,
+        )}
+      </ContextMenu.ItemView>
       {!isFromSelf
-        ? <Item
+        ? <ContextMenu.ItemView
             testID="messageDropdownReportBtn"
             label={l(Lingui.msg({message: "Report message"}))}
-            onPress={() => openReportMessage(message, senderProfile)}
+            onPress={_ => openReportMessage(message, senderProfile)}
           >
-            <ItemIcon icon={SvgIconFlag.\"Flag_Stroke2_Corner0_Rounded"} position=#left />
-            <ItemText>{React.string(l(Lingui.msg({message: "Report"})))}</ItemText>
-          </Item>
+            {ReactElements.RenderChild.node(
+              <>
+                <ContextMenu.ItemIconView
+                  icon={SvgIconFlag.\"Flag_Stroke2_Corner0_Rounded"} position=#left
+                />
+                <ContextMenu.ItemTextView>
+                  {React.string(l(Lingui.msg({message: "Report"})))}
+                </ContextMenu.ItemTextView>
+              </>,
+            )}
+          </ContextMenu.ItemView>
         : React.null}
-    </Outer>
-  </Root>
+    </ContextMenu.OuterView>
+  </ContextMenu.RootView>
 }
 
 let \"MessageContextMenu" = React.memo(React.component(\"MessageContextMenu"))

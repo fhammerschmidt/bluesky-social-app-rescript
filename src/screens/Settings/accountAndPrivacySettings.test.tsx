@@ -145,6 +145,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   useEmailDialogControl: () => mockEmail,
   EmailDialogScreenID: {Verify: 'Verify', Update: 'Update'},
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => mockEmail,
+}))
 jest.mock('#/components/dialogs/BirthDateSettings', () => ({
   BirthDateSettingsDialog: ({control}: {control: DialogControl}) => {
     mockMounted('birthday', control)
