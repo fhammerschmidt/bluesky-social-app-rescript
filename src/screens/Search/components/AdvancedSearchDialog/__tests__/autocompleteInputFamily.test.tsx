@@ -280,3 +280,8 @@ describe('advanced search autocomplete platform family', () => {
     expect(onChangeText).toHaveBeenLastCalledWith('')
   })
 })
+
+// The canonical query module exposes the same original mock.
+jest.mock('#/components/Autocomplete/AutocompleteQuery', () =>
+  jest.requireMock('#/components/Autocomplete'),
+)

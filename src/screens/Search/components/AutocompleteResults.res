@@ -58,7 +58,7 @@ let \"AutocompleteResults" = React.component((props: props) => {
   let {translate: l} = Lingui.useLingui()
   let t = Ui.useTheme()
   let moderationOpts = AdvancedSearchAutocompleteUi.useModerationOpts()
-  let topics = U.useTopics(searchText)
+  let topics = TopicAutocomplete.useTopicAutocomplete(searchText)
   let profilesLoading = (isFetching && items->Array.length === 0) || moderationOpts->Option.isNone
   <>
     {profilesLoading && topics->Array.length === 0
@@ -92,7 +92,7 @@ let \"AutocompleteResults" = React.component((props: props) => {
                 <View style={Style.Array([Ui.flexRow, U.flexWrap, Ui.gapSm])}>
                   {topics
                   ->Array.map(topic =>
-                    <U.TopicSuggestion key={topic.U.key} topic>
+                    <U.TopicSuggestion key={topic.TopicAutocomplete.key} topic>
                       {(label, content) =>
                         <U.TopicLink
                           to={U.makeTopicLink(topic.value)}

@@ -31,11 +31,9 @@ let \"SearchablePeopleList" = (
   let {currentAccount} = DmInfoPanelUi.useSession()
   let inputRef = React.useRef(Nullable.null)
   let (searchText, setSearchText) = U.useStringState("")
-  let {data: results, isError, isFetching, isPlaceholderData} = B.useAutocomplete(
-    searchText,
-    true,
-    12.,
-  )
+  let autocomplete = ActorAutocomplete.useActorAutocompleteQuery(searchText, Some(true), Some(12.))
+  let {data: results, isError, isFetching} = autocomplete
+  let isPlaceholderData = ReactQuery.observedPlaceholder(autocomplete)
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let {data: follows} = B.useFollows(currentDid)
   let {data: convos} = U.useConvos({

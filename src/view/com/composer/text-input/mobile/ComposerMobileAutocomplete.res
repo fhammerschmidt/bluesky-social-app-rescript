@@ -73,7 +73,7 @@ type props = {prefix: string, onSelect: string => unit}
 
 let \"Autocomplete" = ({prefix, onSelect}: props) => {
   let t = Ui.useTheme()
-  let {data, isFetching} = U.useActorAutocomplete(prefix, true)
+  let {data, isFetching} = ActorAutocomplete.useActorAutocompleteQuery(prefix, Some(true), None)
   if prefix == "" {
     React.null
   } else {

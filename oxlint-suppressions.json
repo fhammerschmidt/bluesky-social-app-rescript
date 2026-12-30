@@ -290,11 +290,6 @@
       "count": 1
     }
   },
-  "src/lib/useGetEmojis/getEmojis.ts": {
-    "typescript/require-await": {
-      "count": 1
-    }
-  },
   "src/logger/types.ts": {
     "typescript/no-redundant-type-constituents": {
       "count": 1

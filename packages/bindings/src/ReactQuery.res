@@ -1348,3 +1348,22 @@ type previousSignalOptions<'key, 'result> = {
 external usePreviousSignalQuery: previousSignalOptions<'key, 'result> => observedQueryResult<
   'result,
 > = "useQuery"
+
+// Native selected query with previous-data retention and raw observer state.
+type selectedPreviousOptions<'key, 'result> = {
+  @as("staleTime") selectedPreviousStaleTime: float,
+  @as("queryKey") selectedPreviousKey: 'key,
+  @as("queryFn") selectedPreviousRun: unit => promise<'result>,
+  @as("select") selectedPreviousSelect: 'result => 'result,
+  @as("placeholderData") selectedPreviousPlaceholder?: option<'result> => option<'result>,
+}
+
+@module("@tanstack/react-query")
+external useSelectedPreviousStaleQuery: selectedPreviousOptions<
+  'key,
+  'result,
+> => observedQueryResult<'result> = "useQuery"
+
+@get external observedSuccess: observedQueryResult<'result> => bool = "isSuccess"
+
+@get external observedPlaceholder: observedQueryResult<'result> => bool = "isPlaceholderData"

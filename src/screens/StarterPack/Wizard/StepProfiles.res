@@ -32,11 +32,10 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
     topPages
     ->Nullable.toOption
     ->Option.map(data => data.pages->Array.flatMap(page => page.actors)->Array.filter(notLabeler))
-  let {data: resultsUnfiltered, isFetching: isFetchingResults} = InitiateChatFlowUi.useAutocomplete(
-    query,
-    true,
-    12.,
-  )
+  let {
+    data: resultsUnfiltered,
+    isFetching: isFetchingResults,
+  } = ActorAutocomplete.useActorAutocompleteQuery(query, Some(true), Some(12.))
   let results =
     resultsUnfiltered->Nullable.toOption->Option.map(profiles => profiles->Array.filter(notLabeler))
   let isLoading = isLoadingTopPages || isFetchingResults

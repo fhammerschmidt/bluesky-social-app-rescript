@@ -69,7 +69,7 @@ jest.mock('#/alf/typographyStyles', () => ({
 jest.mock('#/lib/hooks/useColorSchemeStyle', () => ({
   useColorSchemeStyle: (light: string) => light,
 }))
-jest.mock('#/state/queries/actor-autocomplete', () => ({
+jest.mock('#/state/queries/ActorAutocomplete', () => ({
   useActorAutocompleteFn: () => mockAutocomplete,
 }))
 jest.mock('./web/ComposerWebAutocomplete', () => ({

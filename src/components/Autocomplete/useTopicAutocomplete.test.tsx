@@ -4,7 +4,7 @@ import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 import {renderHook, waitFor} from '@testing-library/react-native'
 
 import {useAppviewClient} from '#/state/session'
-import {useTopicAutocomplete} from './useTopicAutocomplete'
+import {useTopicAutocomplete} from './TopicAutocomplete'
 
 jest.mock('#/analytics', () => ({
   Features: {TopicsEnable: 'topics:enable'},
@@ -14,7 +14,7 @@ jest.mock('#/state/session', () => ({useAppviewClient: jest.fn()}))
 jest.mock('#/state/session/SessionContexts', () =>
   jest.requireMock('#/state/session'),
 )
-jest.mock('./useAutocomplete', () => ({useAutocomplete: jest.fn()}))
+jest.mock('./AutocompleteQuery', () => ({useAutocomplete: jest.fn()}))
 
 it('keeps suggestions through debounce and loading, then shows the new results', async () => {
   const artsResponse = Promise.withResolvers<Response>()

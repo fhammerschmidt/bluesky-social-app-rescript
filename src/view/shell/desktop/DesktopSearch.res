@@ -3,7 +3,7 @@ module Navigation = ReactNavigation
 module Results = {
   @react.component
   let make = (~query, ~sift, ~onSelect, ~onDismiss) =>
-    switch SearchAutocompleteInputUi.useSearchAutocomplete(query) {
+    switch TopicAutocomplete.useSearchAutocomplete(query) {
     | items if JsValue.isTruthy(items) && Array.length(items) > 0 =>
       <SearchAutocompleteInputUi.Dropdown sift data=items onSelect onDismiss />
     | _ => React.null
