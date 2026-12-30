@@ -203,3 +203,15 @@ module Image = {
 
   @module("react-native-svg") external make: React.component<props> = "Image"
 }
+
+module StyledRoot = {
+  type props = {
+    fill: string,
+    viewBox: string,
+    style: NativeStyle.t,
+    ref?: ReactRef.t<instance>,
+    children: React.element,
+  }
+
+  @module("react-native-svg") external make: React.component<props> = "default"
+}

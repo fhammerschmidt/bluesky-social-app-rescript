@@ -492,8 +492,8 @@ type nativeWebNumber = {native: float, web: float}
 @get external padding: Style.t => float = "padding"
 @module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusMd: float = "md"
 
-type accessibility = {screenReaderEnabled: bool, reduceMotionEnabled: bool}
-@module("#/state/a11y") external useA11y: unit => accessibility = "useA11y"
+type accessibility = A11y.state
+let useA11y = A11y.useA11y
 @get external contrast300: palette => string = "contrast_300"
 @module("#/alf") @scope("atoms") external pxXs: Style.t = "px_xs"
 @module("#/alf") @scope("atoms") external selfStretch: Style.t = "self_stretch"

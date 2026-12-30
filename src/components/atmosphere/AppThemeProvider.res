@@ -2,7 +2,6 @@ type name = [#light | #dark | #dim]
 type themes = {light: RescriptUi.theme, dark: RescriptUi.theme, dim: RescriptUi.theme}
 type alf = {...RescriptUi.alf, themeName: name, themes: themes}
 @module("#/alf") external useAlf: unit => alf = "useAlf"
-@module("#/alf/util/useColorModeTheme") external useThemeName: unit => name = "useThemeName"
 @module("#/alf") external context: React.Context.t<alf> = "Context"
 
 module Provider = {
@@ -14,7 +13,7 @@ type themeUpdate = {themeName: name, theme: RescriptUi.theme}
 @react.component
 let make = (~children) => {
   let alf = useAlf()
-  let themeName = useThemeName()
+  let themeName = UseColorModeTheme.useThemeName()
   if alf.themeName === themeName {
     children
   } else {

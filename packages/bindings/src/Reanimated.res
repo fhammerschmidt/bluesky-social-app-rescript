@@ -356,7 +356,13 @@ module RefView = {
   external make: React.component<props> = "View"
 }
 
-type easingValues = {cubic: easing, out: easing => easing}
+type easingValues = {
+  cubic: easing,
+  out: easing => easing,
+  @as("in") inward: easing => easing,
+  inOut: easing => easing,
+}
+
 @module("react-native-reanimated") external easingValues: easingValues = "Easing"
 type timingEasingFn = (float, easingTimingConfig) => float
 @module("react-native-reanimated") external withTimingEasingValue: timingEasingFn = "withTiming"
@@ -874,3 +880,10 @@ module AlertView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+// The native animation callback is optional; a single first-class typed
+// function preserves one captured withTiming reference in nested worklets.
+type timingEasingCallbackFn = (float, easingTimingConfig, ~callback: unit => unit=?) => float
+
+@module("react-native-reanimated")
+external withTimingEasingCallbackValue: timingEasingCallbackFn = "withTiming"
