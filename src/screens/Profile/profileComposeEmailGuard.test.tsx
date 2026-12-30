@@ -38,6 +38,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   EmailDialogScreenID: {Verify: 'Verify'},
   useEmailDialogControl: () => ({open: mockEmailOpen}),
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => ({open: mockEmailOpen}),
+}))
 jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (x: unknown) => x,
 }))
@@ -115,11 +118,16 @@ jest.mock(
   '@bsky.app/react-native-scroll-forwarder/src/ScrollForwarderView',
   () => ({ScrollForwarderView: () => null}),
 )
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: ({testID, onPress}: {testID: string; onPress: () => void}) => (
-    <MockPressable testID={testID} onPress={onPress} />
-  ),
-}))
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = ({
+    testID,
+    onPress,
+  }: {
+    testID: string
+    onPress: () => void
+  }) => <MockPressable testID={testID} onPress={onPress} />
+  return {FAB: mockComponent, make: mockComponent}
+})
 // Actual profile planner, guarded composer hook and email verification hook.
 // Leaf visuals are mocked so the test cannot open a real dialog or composer.
 const {make: ProfileScreenLoaded} = jest.requireActual<{

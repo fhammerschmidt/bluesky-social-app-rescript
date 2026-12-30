@@ -95,16 +95,18 @@ jest.mock('#/components/Prompt', () => ({
 jest.mock('#/components/icons/SvgIconWarning', () => ({
   Warning_Stroke2_Corner0_Rounded: () => null,
 }))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (props: Record<string, unknown>) => {
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (props: Record<string, unknown>) => {
+    'use no memo'
     mockEmpty(props)
     return mockCreateElement(
       MockText,
       {testID: 'empty'},
       props.message as string,
     )
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/error/ErrorMessage', () => ({
   ErrorMessage: (props: {message: string; onPressTryAgain: () => void}) => {
     mockError(props)
@@ -121,7 +123,7 @@ jest.mock('#/view/com/util/text/Text', () => ({
   Text: ({style, children}: {style: object; children: ReactNode}) =>
     mockCreateElement(MockText, {style}, children),
 }))
-jest.mock('#/view/com/util/Toast', () => ({
+jest.mock('#/view/com/util/LegacyToast', () => ({
   show: (message: string, icon: string) =>
     mockTrace.push(['toast', message, icon]),
 }))

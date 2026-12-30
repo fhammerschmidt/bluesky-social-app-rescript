@@ -291,3 +291,40 @@ module AccessibleText = {
   type props = {accessible: bool, style: NativeStyle.t, children: React.element}
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+// React Native Web Text supplies a DOM host that can anchor Sift.
+module AnchorSpan = {
+  type props = {ref?: NativeView.anchorRef, style?: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
+
+module FormSheetModal = {
+  type props = {
+    visible: bool,
+    animationType?: [#slide],
+    presentationStyle: [#formSheet],
+    supportedOrientations: array<SheetModal.orientation>,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}
+
+module MenuAnchorText = {
+  type props = {ref: ReactRef.t<NativeView.node>, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
+
+// Native Modal preview with the app's original orientation/fade options.
+module OrientedPreview = {
+  type props = {
+    visible: bool,
+    animationType: [#fade],
+    supportedOrientations: array<DismissibleModal.orientation>,
+    onRequestClose: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}

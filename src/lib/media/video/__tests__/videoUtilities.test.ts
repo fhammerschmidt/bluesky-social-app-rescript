@@ -80,7 +80,7 @@ jest.mock('#/logger', () => ({
 jest.mock('#/lib/lexClient', () => ({
   createLexClient: (options: unknown) => mockLexClient(options),
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {startInactiveSpan: (options: unknown) => mockStartSpan(options)},
 }))
 

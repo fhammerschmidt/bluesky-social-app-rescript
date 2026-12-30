@@ -92,7 +92,7 @@ let \"AutocompleteResults" = React.component((props: props) => {
                 <View style={Style.Array([Ui.flexRow, U.flexWrap, Ui.gapSm])}>
                   {topics
                   ->Array.map(topic =>
-                    <U.TopicSuggestion key={topic.TopicAutocomplete.key} topic>
+                    <AutocompleteItemTopic.Suggestion key={topic.TopicAutocomplete.key} topic>
                       {(label, content) =>
                         <U.TopicLink
                           to={U.makeTopicLink(topic.value)}
@@ -112,7 +112,7 @@ let \"AutocompleteResults" = React.component((props: props) => {
                         >
                           {content}
                         </U.TopicLink>}
-                    </U.TopicSuggestion>
+                    </AutocompleteItemTopic.Suggestion>
                   )
                   ->React.array}
                 </View>

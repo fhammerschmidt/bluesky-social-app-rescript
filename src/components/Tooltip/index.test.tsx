@@ -46,10 +46,14 @@ jest.mock('#/components/hooks/useOnGesture', () => ({useOnGesture: jest.fn()}))
 jest.mock('#/lib/hooks/useIsKeyboardVisible', () => ({
   useIsKeyboardVisible: () => false,
 }))
-jest.mock('#/state/global-gesture-events', () => ({
-  GlobalGestureEventsProvider: ({children}: {children: React.ReactNode}) =>
+jest.mock('#/state/GlobalGestureEvents', () => {
+  const GlobalGestureEventsProvider = ({
     children,
-}))
+  }: {
+    children: React.ReactNode
+  }) => children
+  return {GlobalGestureEventsProvider, make: GlobalGestureEventsProvider}
+})
 
 function Fixture({
   visible,

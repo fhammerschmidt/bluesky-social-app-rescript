@@ -218,11 +218,13 @@ jest.mock('#/view/com/posts/LegacyPostFeed', () => {
 jest.mock('#/view/com/util/EmptyState', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = ({message}: {message: string}) => {
+    'use no memo'
+    return <Text>{message}</Text>
+  }
   return {
-    EmptyState: ({message}: {message: string}) => {
-      'use no memo'
-      return <Text>{message}</Text>
-    },
+    EmptyState: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
 jest.mock('#/components/Lists', () => {

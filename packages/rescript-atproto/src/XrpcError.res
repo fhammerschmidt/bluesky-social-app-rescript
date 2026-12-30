@@ -26,3 +26,20 @@ type reason =
 external fromRaw: unknown => reason = "%identity"
 
 @get external code: responseError => string = "error"
+
+// The SDK compares method schemas by NSID and checks declared response codes.
+type methodSchema = {nsid: string}
+@get external methodSchema: responseError => methodSchema = "method"
+
+@module("@atproto/lex")
+external getMain: Client.method<'request, 'result> => methodSchema = "getMain"
+
+@send external matchesSchemaErrors: responseError => bool = "matchesSchemaErrors"
+
+let matchMethodError = (reason, method) =>
+  switch fromRaw(reason) {
+  | Response(error)
+    if methodSchema(error).nsid === getMain(method).nsid && matchesSchemaErrors(error) =>
+    Some(code(error))
+  | _ => None
+  }

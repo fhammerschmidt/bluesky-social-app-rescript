@@ -131,3 +131,12 @@ external fromIterableEntries: Iterable.t<(string, 'a)> => dict<'a> = "fromEntrie
 
 @module("@babel/runtime/helpers/objectWithoutProperties")
 external omitBabelRestDict: (dict<'a>, array<string>) => dict<'a> = "default"
+
+// Native object/error introspection for unstructured logging payloads.
+@val @scope(("Error", "prototype")) external isError: unknown => bool = "isPrototypeOf"
+@val @scope("Object") external ownEnumerableKeys: 'a => array<string> = "keys"
+@get external constructorOf: unknown => unknown = "constructor"
+@val external objectConstructor: unknown = "Object"
+
+@val @scope("Object") external getPrototypeOf: 'a => Null.t<unknown> = "getPrototypeOf"
+@val @scope("Object") external objectPrototype: unknown = "prototype"

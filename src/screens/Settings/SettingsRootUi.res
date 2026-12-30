@@ -1,18 +1,9 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
-type session = {accounts: array<BadgeUi.account>, currentAccount: Nullable.t<BadgeUi.account>}
+type session = {accounts: array<SessionAccount.t>, currentAccount: Nullable.t<SessionAccount.t>}
 @module("#/state/session") external useSession: unit => session = "useSession"
-@get external handle: BadgeUi.account => string = "handle"
-type sessionApi = {logoutEveryAccount: [#Settings] => unit, removeAccount: BadgeUi.account => unit}
+type sessionApi = {logoutEveryAccount: [#Settings] => unit, removeAccount: SessionAccount.t => unit}
 @module("#/state/session") external useSessionApi: unit => sessionApi = "useSessionApi"
-
-type switcher = {
-  pendingDid: Nullable.t<string>,
-  onPressSwitchAccount: (BadgeUi.account, [#Settings]) => promise<unit>,
-}
-
-@module("#/lib/hooks/useAccountSwitcher")
-external useAccountSwitcher: unit => switcher = "useAccountSwitcher"
 
 type profileQuery = {data: Nullable.t<Profile.view>}
 type profileProps = {did: option<string>}
@@ -62,7 +53,7 @@ type ota = {
 @module("#/lib/hooks/useOTAUpdates")
 external useApplyPullRequestOTAUpdate: unit => ota = "useApplyPullRequestOTAUpdate"
 
-@module("#/storage/hooks/activity-subscriptions-nudged")
+@module("#/storage/hooks/activitySubscriptionsNudged")
 external useActivitySubscriptionsNudged: unit => (bool, bool => unit) =
   "useActivitySubscriptionsNudged"
 
@@ -94,13 +85,6 @@ module Avatar = {
   }
 
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
-}
-
-module SwitchAccountDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/dialogs/SwitchAccount")
-  external make: React.component<props> = "SwitchAccountDialog"
 }
 
 module PromptBasic = {

@@ -216,3 +216,7 @@ external articleExternalView: schema<externalViewWithRefs> = "viewArticle"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external galleryExternalView: schema<externalViewWithRefs> = "viewGallery"
+
+// The same SDK post schema validates the real RichText facet representation.
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecordWithFacets: schema<RescriptAtproto.PostRecord.t<SdkRichText.facet>> = "post"

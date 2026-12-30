@@ -60,6 +60,9 @@ module StyleSheet = {
   @module("react-native") @scope("StyleSheet") @return(nullable)
   external flatten: NativeStyle.t => option<dict<unknown>> = "flatten"
 
+  @module("react-native") @scope("StyleSheet") @return(nullable)
+  external flattenCss: NativeStyle.t => option<JsxDOMStyle.t> = "flatten"
+
   // RN StyleSheet.create returns the same named style-record shape.
   @module("react-native") @scope("StyleSheet") external create: 'styles => 'styles = "create"
 }
@@ -196,3 +199,6 @@ module Accessibility = {
 
   @send external remove: subscription => unit = "remove"
 }
+
+// Match React Native's Fabric detection on the native global.
+@val @scope("global") external nativeFabricUIManager: Nullable.t<unknown> = "nativeFabricUIManager"

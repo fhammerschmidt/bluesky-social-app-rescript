@@ -115,17 +115,17 @@ module EditableImageItem = {
       </NativeControls.TouchableOpacity>
       <ImageAltTextDialog
         control
-        image={dict{
-          "alt": JsValue.toUnknown(alt),
-          "source": JsValue.toUnknown({
-            "id": image.thumb,
-            "path": image.thumb,
-            "width": image.width,
-            "height": image.height,
-            "mime": "image/jpeg",
-          }),
+        image={{
+          alt,
+          source: {
+            id: image.thumb,
+            path: image.thumb,
+            width: image.width,
+            height: image.height,
+            mime: Nullable.make("image/jpeg"),
+          },
         }}
-        onChange={next => onChangeAlt(ImageAltTextDialog.alt(next))}
+        onChange={next => onChangeAlt(next.alt)}
       />
     </NativeView.Styled>
   })

@@ -79,7 +79,7 @@ let useNotificationsHandler = () => {
   let queryClient = ReactQuery.useQueryClient()
   let logger = Log.useNotificationsChild(ax)
   let {currentAccount, accounts} = SessionAccount.useSession()
-  let {onPressSwitchAccount, pendingDid} = LeftNavUi.useAccountSwitcher()
+  let {onPressSwitchAccount, pendingDid} = UseAccountSwitcher.useAccountSwitcher()
   let navigation = ReactNavigation.useNavigation()
   let {currentConvoId} = CurrentConvoId.useCurrentConvoId()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
@@ -94,7 +94,7 @@ let useNotificationsHandler = () => {
         {queryKey: ("moderation-inbox", {"did": did})},
       )->ignore
     let prepareAccountSwitch = payload => {
-      let pending = pendingDid->Nullable.toOption
+      let pending = pendingDid->Null.toOption
 
       // A switch in progress cannot be redirected to another account. Preserve
       // its destination until the switch finishes.

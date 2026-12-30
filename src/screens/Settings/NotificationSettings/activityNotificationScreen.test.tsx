@@ -304,8 +304,8 @@ jest.mock('#/components/ProfileCardMain', () => ({
     <MockText>{profile.handle}</MockText>
   ),
 }))
-jest.mock('#/components/activity-notifications/SubscribeProfileDialog', () => ({
-  SubscribeProfileDialog: (props: {
+jest.mock('#/components/activity-notifications/SubscribeProfileDialog', () => {
+  const SubscribeProfileDialog = (props: {
     profile: Profile
     moderationOpts: unknown
     control: DialogControl
@@ -313,8 +313,9 @@ jest.mock('#/components/activity-notifications/SubscribeProfileDialog', () => ({
   }) => {
     mockSubscribe(props)
     return null
-  },
-}))
+  }
+  return {SubscribeProfileDialog, make: SubscribeProfileDialog}
+})
 const i18n = setupI18n({locale: 'en', messages: {en, de}})
 const Wrapper = ({children}: PropsWithChildren) => (
   <mockEpochContext.Provider value={epoch}>

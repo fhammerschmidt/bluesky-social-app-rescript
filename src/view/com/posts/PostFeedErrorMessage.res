@@ -62,15 +62,9 @@ external cleanError: JsPromise.reason => string = "cleanError"
 @send external rawToString: JsPromise.reason => string = "toString"
 @get external rawMessage: JsPromise.reason => JsPromise.reason = "message"
 @get external rawMessageText: JsPromise.reason => string = "message"
-@module("#/view/com/util/Toast") external toast: (string, [#"exclamation-circle"]) => unit = "show"
 type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 type profileRoute = {name: string}
-
-module HiddenPosts = {
-  type props = {icon: TEMPLATE.icon, iconSize: [#"2xl"], message: string, style: Style.t}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
 
 module LegacyButton = {
   type props<'result> = {
@@ -188,11 +182,11 @@ module FeedgenErrorMessage = {
               start: () => removeFeed(config),
               onSuccess: () => (),
               onFailure: reason => {
-                toast(
+                LegacyToast.show(
                   translate(
                     Lingui.msgTag`There was an issue removing this feed. Please check your internet connection and try again.`,
                   ),
-                  #"exclamation-circle",
+                  Some(#"exclamation-circle"),
                 )
                 logError("Failed to remove feed", {message: reason})
               },
@@ -292,8 +286,8 @@ let \"PostFeedErrorMessage" = React.component((props: props) => {
   | Some(knownError) if knownError != #Unknown && String.startsWith(feedDesc, "feedgen") =>
     <FeedgenErrorMessage feedDesc knownError rawError=error savedFeedConfig />
   | Some(#Block) =>
-    <HiddenPosts
-      icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded"
+    <EmptyState
+      icon={EmptyState.componentProp(SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded")}
       iconSize=#"2xl"
       message={translate(Lingui.msgTag`Posts hidden`)}
       style={Style.Object(dict{"paddingVertical": JsValue.toUnknown(40.)})}

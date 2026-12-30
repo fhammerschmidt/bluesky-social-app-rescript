@@ -43,9 +43,9 @@ let uploadParts = async (options: Types.options) => {
   let setProgress = options.setProgress
   let signal = options.signal
   let concurrency =
-    options.concurrency->Option.getOr(Int.toFloat(Constants.\"MULTIPART_CONCURRENCY"))
+    options.concurrency->Option.getOr(Int.toFloat(MultipartConstants.\"MULTIPART_CONCURRENCY"))
   let maxAttempts =
-    options.maxAttempts->Option.getOr(Int.toFloat(Constants.\"MULTIPART_MAX_ATTEMPTS"))
+    options.maxAttempts->Option.getOr(Int.toFloat(MultipartConstants.\"MULTIPART_MAX_ATTEMPTS"))
   let reportPartProgress = AggregateProgress.createProgressAggregator(totalBytes, setProgress)
   let results = JsArray.newSparse(Array.length(parts))
   let workerController = Abort.make()

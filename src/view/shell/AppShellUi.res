@@ -13,27 +13,8 @@ module Signin = {
   @module("#/components/dialogs/Signin") external make: React.component<emptyProps> = "SigninDialog"
 }
 
-module Email = {
-  @module("#/components/dialogs/EmailDialog")
-  external make: React.component<emptyProps> = "EmailDialog"
-}
-
 module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
-}
-
-module TakenDown = {
-  @module("#/screens/TakendownNavigator")
-  external make: React.component<emptyProps> = "TakendownNavigator"
-}
-
-module Deactivated = {
-  @module("#/screens/Deactivated") external make: React.component<emptyProps> = "Deactivated"
-}
-
-module PassiveAnalytics = {
-  @module("#/analytics/PassiveAnalytics")
-  external make: React.component<emptyProps> = "PassiveAnalytics"
 }
 
 @module("#/state/util")
@@ -41,16 +22,6 @@ external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElem
 
 @module("#/alf/util/systemUI")
 external setSystemUITheme: ([#theme], Ui.theme) => unit = "setSystemUITheme"
-
-type welcomeModalControl = {isOpen: bool, @as("open") open_: unit => unit, close: unit => unit}
-
-@module("#/components/hooks/useWelcomeModal")
-external useWelcomeModal: unit => welcomeModalControl = "useWelcomeModal"
-
-module WelcomeModal = {
-  type props = {control: welcomeModalControl}
-  @module("#/components/WelcomeModal") external make: React.component<props> = "WelcomeModal"
-}
 
 // A taken-down/deactivated account excludes the normal shell and redirect.
 type phase = Unavailable | NoAccess | Ready

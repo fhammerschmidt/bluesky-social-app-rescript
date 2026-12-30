@@ -887,3 +887,12 @@ type timingEasingCallbackFn = (float, easingTimingConfig, ~callback: unit => uni
 
 @module("react-native-reanimated")
 external withTimingEasingCallbackValue: timingEasingCallbackFn = "withTiming"
+
+@module("react-native-reanimated")
+external withSpringFinished: (float, springConfig, option<bool> => unit) => float = "withSpring"
+
+// The observed values here already include null, which is also the native
+// initial previous-value sentinel.
+@module("react-native-reanimated")
+external useNullableReaction: (unit => Null.t<'a>, (Null.t<'a>, Null.t<'a>) => unit) => unit =
+  "useAnimatedReaction"
