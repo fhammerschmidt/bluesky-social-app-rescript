@@ -208,13 +208,13 @@ let \"Inner" = React.component((props: V.props) => {
         </BadgeUi.ButtonText>
       </V.Link>
     </View>
-    {React.jsx(V.DialogClose.make, dict{})}
+    <Dialog.CloseView />
   </BadgeUi.DialogScrollableInner>
 })
 
 let \"VerificationsDialog" = React.component((props: V.props) =>
   <BadgeUi.DialogOuter control={props.control} nativeOptions={{preventExpansion: true}}>
-    {React.jsx(V.DialogHandle.make, dict{})}
+    <Dialog.HandleView />
     {React.jsx(\"Inner", props)}
   </BadgeUi.DialogOuter>
 )

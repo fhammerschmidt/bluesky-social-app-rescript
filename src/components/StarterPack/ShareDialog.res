@@ -117,7 +117,7 @@ let \"ShareDialogInner" = React.component((
 
 let \"ShareDialog" = React.component((props: props) =>
   <BadgeUi.DialogOuter control={props.control} nativeOptions={{preventExpansion: true}}>
-    <ListAddRemoveUsersDialog.DialogHandle />
+    <Dialog.HandleView />
     {React.jsx(\"ShareDialogInner", props)}
   </BadgeUi.DialogOuter>
 )

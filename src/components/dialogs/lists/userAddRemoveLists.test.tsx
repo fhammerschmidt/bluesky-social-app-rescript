@@ -160,6 +160,12 @@ jest.mock('#/lib/strings/errors', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockToast(...args),
 }))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   useDialogContext: () => mockControl,
   Outer: (p: {children: ReactNode}) => {

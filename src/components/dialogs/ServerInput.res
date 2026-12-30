@@ -217,7 +217,7 @@ let make = ({control, onSelect}: props) => {
     )
   }, (analytics, onSelect, fixedOption))
   <ServerInputUi.Outer control onClose nativeOptions={{preventExpansion: true}}>
-    <DateFieldUi.DialogHandle />
+    <Dialog.HandleView />
     <DialogInner
       formRef={ReactRef.Object(formRef)}
       fixedOption

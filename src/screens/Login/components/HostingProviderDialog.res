@@ -206,7 +206,7 @@ let make = ({control, currentOverride, isEmail, onSelectManual, onSelectAutomati
     )
   }, (analytics, onSelectManual, onSelectAutomatic, currentOverride))
   <ServerInputUi.Outer control onClose nativeOptions={{preventExpansion: true}}>
-    <DateFieldUi.DialogHandle />
+    <Dialog.HandleView />
     <DialogInner
       formRef={ReactRef.Object(formRef)}
       fixedOption

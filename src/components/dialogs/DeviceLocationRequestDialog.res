@@ -13,16 +13,6 @@ type props = {control: BadgeUi.dialogControl, onLocationAcquired?: locationAcqui
 @module("#/logger") @scope("logger")
 external logError: (string, {"safeMessage": string}) => unit = "error"
 
-module DialogHandle = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}
-
-module DialogClose = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Close"
-}
-
 module RequestButton = {
   type props<'result> = {
     label: string,
@@ -160,13 +150,13 @@ module Inner = {
 let make = ({control, ?onLocationAcquired}: props) => {
   let {translate} = Lingui.useLingui()
   <AgeAssuranceDialogUi.Outer control>
-    <DialogHandle />
+    <Dialog.HandleView />
     <BadgeUi.DialogScrollableInner
       label={translate(Lingui.msgTag`Update your location`)}
       style={Style.Array([RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(380)}))])}
     >
       <Inner ?onLocationAcquired />
-      <DialogClose />
+      <Dialog.CloseView />
     </BadgeUi.DialogScrollableInner>
   </AgeAssuranceDialogUi.Outer>
 }

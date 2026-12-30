@@ -152,7 +152,7 @@ let \"QrCodeDialog" = React.component(({starterPack, ?link, control}: props) => 
     })
   }
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
-    <ListAddRemoveUsersDialog.DialogHandle />
+    <Dialog.HandleView />
     <ShareUi.ScrollableInner label={l(Lingui.msgTag`Create a QR code for a Starter Pack`)}>
       <NativeView style={Style.Array([Ui.flex1, Ui.alignCenter, Ui.gap5xl])}>
         <React.Suspense fallback={<Loading />}>

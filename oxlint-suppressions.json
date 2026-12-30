@@ -14,11 +14,6 @@
       "count": 5
     }
   },
-  "src/components/Menu/types.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/lib/async/retry.ts": {
     "typescript/no-explicit-any": {
       "count": 2

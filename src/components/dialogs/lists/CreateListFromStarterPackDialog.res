@@ -115,7 +115,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     <CreateListFromStarterPackUi.Outer
       control testID="createListFromStarterPackDialog" nativeOptions={{preventExpansion: true}}
     >
-      <ListAddRemoveUsersDialog.DialogHandle />
+      <Dialog.HandleView />
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Create list from Starter Pack`)} style={webWidth()}
       >
@@ -186,7 +186,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     <CreateListFromStarterPackUi.Outer
       control=loadingDialogControl nativeOptions={{preventDismiss: true}}
     >
-      <ListAddRemoveUsersDialog.DialogHandle />
+      <Dialog.HandleView />
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Adding members to list...`)} style={webWidth()}
       >

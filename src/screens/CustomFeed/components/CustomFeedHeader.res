@@ -426,7 +426,7 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
       </Header.Outer>
     </CustomFeedHeaderUi.Center>
     <BadgeUi.DialogOuter control=infoControl nativeOptions={{preventExpansion: true}}>
-      <CustomFeedHeaderUi.DialogHandle />
+      <Dialog.HandleView />
       <BadgeUi.DialogScrollableInner
         label={l(Lingui.msgTag`Feed menu`)}
         style={Style.Array([

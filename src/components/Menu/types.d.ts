@@ -33,7 +33,7 @@ export type OuterProps = React.PropsWithChildren<
 >
 
 export type RadixPassThroughTriggerProps = {
-  ref: React.RefObject<any>
+  ref: React.RefObject<React.ComponentRef<typeof View> | null>
   id: string
   type: 'button'
   disabled: boolean
