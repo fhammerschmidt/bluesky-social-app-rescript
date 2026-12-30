@@ -1,27 +1,18 @@
-type section = [#reports | #subjects | #accountStatus]
+@unboxed type version = | @as("1") V1
 
-type payload = {
+type common = {
   reason: [#"moderation-inbox"],
-  version: string,
+  version: version,
   recipientDid: string,
   serviceDid: string,
-  section: section,
-  reportId?: string,
-  subject?: string,
 }
 
-type params = {
-  moderationService?: string,
-  id?: string,
-  subject?: string,
-  tab?: [#account],
-  status?: [#"open"],
-}
-
-type destination = {
-  name: [#ModerationInboxReportDetails | #ModerationInboxNoticeDetails | #ModerationInbox],
-  params: params,
-}
+@tag("section")
+type payload =
+  | @as("reports") Reports({...common, reportId: string})
+  | @as("subjects") Subjects({...common, subject: string})
+  | @as("accountStatus") AccountStatus({...common})
 
 let parseModerationPush: unknown => Null.t<payload>
-let moderationPushDestination: payload => destination
+let recipientDid: payload => string
+let moderationPushDestination: payload => CommonRoute.t

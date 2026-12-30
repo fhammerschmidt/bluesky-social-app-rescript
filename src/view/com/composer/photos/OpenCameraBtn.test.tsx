@@ -7,7 +7,7 @@ import {useCameraPermission} from '#/lib/hooks/usePermissions'
 import {Asset, usePermissions} from '#/lib/media/mediaLibrary'
 import {openCamera} from '#/lib/media/picker'
 import {logger} from '#/logger'
-import {createComposerImage} from '#/state/gallery'
+import {createComposerImage} from '#/state/ComposerImageState'
 import * as env from '#/env'
 import {OpenCameraBtn} from './OpenCameraBtn'
 
@@ -28,7 +28,9 @@ jest.mock('#/lib/media/mediaLibrary', () => ({
 }))
 jest.mock('#/lib/media/picker', () => ({openCamera: jest.fn()}))
 jest.mock('#/logger', () => ({logger: {warn: jest.fn()}}))
-jest.mock('#/state/gallery', () => ({createComposerImage: jest.fn()}))
+jest.mock('#/state/ComposerImageState', () => ({
+  createComposerImage: jest.fn(),
+}))
 jest.mock('#/alf', () => ({
   atoms: {p_sm: {}},
   useTheme: () => ({atoms: {text_contrast_low: {}}}),

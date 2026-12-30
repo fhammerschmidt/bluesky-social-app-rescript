@@ -1,4 +1,4 @@
-type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress-error-fallback"]
+type skipReason = VideoMetricPayloads.skipReason
 
 type errorValue = JsPromise.reason
 
@@ -21,24 +21,7 @@ type metadata = {
 type skipped = {size: float, mimeType: string, skipReason: skipReason}
 type completed = {size: float, mimeType: string}
 
-type event = [
-  | #"video:upload:picked"
-  | #"video:upload:compressStarted"
-  | #"video:upload:probed"
-  | #"video:upload:compressSkipped"
-  | #"video:upload:compressCompleted"
-  | #"video:upload:compressFailed"
-  | #"video:upload:uploadStarted"
-  | #"video:upload:uploadCompleted"
-  | #"video:upload:uploadFailed"
-  | #"video:upload:processingStarted"
-  | #"video:upload:processingCompleted"
-  | #"video:upload:processingFailed"
-  | #"video:upload:published"
-  | #"video:upload:abandoned"
-]
-
-type options = {asset: asset, signal: Abort.signal, metric: 'a. (event, 'a) => unit}
+type options = {asset: asset, signal: Abort.signal, metric: 'a. (MetricEvent.event<'a>, 'a) => unit}
 
 type telemetry = {
   uploadId: string,

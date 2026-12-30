@@ -9,7 +9,9 @@ type broadcastData = {event: string}
 type message = {data: broadcastData}
 type listener = message => unit
 
-@module("#/lib/broadcast") @new external createBroadcast: string => broadcast = "default"
+@module("#/lib/broadcast/BroadcastChannel") @new
+external createBroadcast: string => broadcast = "default"
+
 @send external postMessage: (broadcast, broadcastData) => unit = "postMessage"
 @send external addListener: (broadcast, @as("message") _, listener) => unit = "addEventListener"
 

@@ -20,7 +20,7 @@ let make = ({error, serviceUrl, setError, onPressBack, onPasswordSet}: props) =>
     switch Password.checkAndFormatResetCode(resetCode) {
     | Invalid =>
       setError(l(Lingui.msgTag`You have entered an invalid code. It should look like XXXXX-XXXXX.`))
-      PostUi.metric(analytics, "signin:passwordResetFailure", dict{})
+      PostUi.metricEvent(analytics, MetricEvent.signinPasswordResetFailure, {})
       None
     | Valid(_) if password === "" =>
       setError(l(Lingui.msgTag`Please enter a password.`))
@@ -39,11 +39,11 @@ let make = ({error, serviceUrl, setError, onPressBack, onPasswordSet}: props) =>
               ),
             onSuccess: () => {
               onPasswordSet()
-              PostUi.metric(analytics, "signin:passwordResetSuccess", dict{})
+              PostUi.metricEvent(analytics, MetricEvent.signinPasswordResetSuccess, {})
             },
             onFailure: reason => {
               LoginResetUi.warn("Failed to set new password", {"error": reason})
-              PostUi.metric(analytics, "signin:passwordResetFailure", dict{})
+              PostUi.metricEvent(analytics, MetricEvent.signinPasswordResetFailure, {})
               setPhase(#idle)
               setError(
                 NetworkError.isNetworkError(JsValue.toUnknown(reason))

@@ -6,7 +6,7 @@ import {type Schema} from '#/state/persisted/PersistedSchema'
 import {type SessionAccount} from '../types'
 
 /*
- * The provider pulls the whole app shell in through `#/state/util` and the
+ * The provider pulls the whole app shell in through `#/state/ActiveElements` and the
  * account factories. These mocks cut the tree back to the session lifecycle
  * itself, which is all these tests drive. They mirror provider-abort-test.tsx,
  * plus a stateful `#/state/persisted` (this suite drives cross-tab updates and
@@ -45,7 +45,9 @@ jest.mock('#/state/persisted/PersistedStore', () => {
     },
   }
 })
-jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => () => {}}))
+jest.mock('#/state/ActiveElements', () => ({
+  useCloseAllActiveElements: () => () => {},
+}))
 jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
   useGlobalDialogsControlContext: () => ({signinDialogControl: {open() {}}}),
 }))

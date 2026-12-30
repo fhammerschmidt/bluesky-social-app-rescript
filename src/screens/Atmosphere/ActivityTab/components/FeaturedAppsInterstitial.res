@@ -256,7 +256,11 @@ let make = (~onPressSeeMore=?) => {
   let onPressSeeMoreWithMetric = onPressSeeMore->Option.map(onPress =>
     () => {
       metricContext->Option.forEach(context =>
-        AtmosphereMetricTypes.featuredSeeMoreMetric(analytics, context)
+        PostUi.metricEvent(
+          analytics,
+          MetricEvent.atmosphereInterstitialFeaturedAppsSeeMore,
+          context,
+        )
       )
       onPress()
     }

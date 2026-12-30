@@ -20,14 +20,6 @@ type breakpoints = {gtMobile: bool}
 @module("#/lib/constants") @scope(("urls", "website", "blog"))
 external learnMoreUrl: string = "initialVerificationAnnouncement"
 
-module DialogHandle = {
-  @module("#/components/Dialog") external make: React.component<dict<unknown>> = "Handle"
-}
-
-module DialogClose = {
-  @module("#/components/Dialog") external make: React.component<dict<unknown>> = "Close"
-}
-
 let scrollStyle = gtMobile => Style.Array([
   Ui.wFull,
   gtMobile

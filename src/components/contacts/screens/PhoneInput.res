@@ -113,11 +113,7 @@ let \"PhoneInput" = React.component(({state, dispatch, context, onSkip}: props) 
     },
     onSuccess: (_, {phoneCountryCode, phoneNumber}) => {
       dispatch(ContactsFlowState.Submit({payload: {phoneCountryCode, phoneNumber}}))
-      PostUi.metric(
-        ax,
-        "contacts:phone:phoneEntered",
-        dict{"entryPoint": JsValue.toUnknown(context)},
-      )
+      PostUi.metricEvent(ax, MetricEvent.contactsPhonePhoneEntered, {entryPoint: context})
     },
     onMutate: () => {
       NativeApi.Keyboard.dismiss()

@@ -28,7 +28,7 @@ import {ThreadgateBtn} from './threadgate/ThreadgateBtn'
 let mockNative = false
 let mockInitialNudged = false
 const mockEvents: string[] = []
-const mockLabelChange = jest.fn((_labels: SelfLabel[]) => {})
+const mockLabelChange = jest.fn((_labels: string[]) => {})
 const mockPostgateChange = jest.fn(
   (_postgate: app.bsky.feed.postgate.Main) => {},
 )
@@ -50,12 +50,12 @@ const mockControl: DialogControlProps = {
 const mockGroup = jest.fn(
   (_props: {
     label: string
-    values: SelfLabel[]
+    values: string[]
     disabled: boolean
-    onChange: (values: SelfLabel[]) => void
+    onChange: (values: string[]) => void
   }) => {},
 )
-const mockToggleValues = createContext<SelfLabel[]>([])
+const mockToggleValues = createContext<string[]>([])
 const mockPanel = jest.fn((_props: {active: boolean; adjacent?: string}) => {})
 const mockTooltip = jest.fn(
   (_props: {
@@ -196,7 +196,7 @@ jest.mock('#/components/Tooltip', () => {
     BubbleTextView$make: mock.BubbleText,
   }
 })
-jest.mock('#/storage/hooks/threadgate-nudged', () => ({
+jest.mock('#/storage/hooks/threadgateNudged', () => ({
   useThreadgateNudged: () => {
     const [nudged, set] = mockUseState(mockInitialNudged)
     return [
@@ -219,7 +219,7 @@ jest.mock('#/state/queries/preferences', () => ({
 jest.mock('#/state/queries/threadgate', () =>
   jest.requireActual('#/state/queries/threadgate/ThreadgatePolicy'),
 )
-jest.mock('#/state/queries/post-interaction-settings', () => ({
+jest.mock('#/state/queries/PostInteractionSettingsMutation', () => ({
   usePostInteractionSettingsMutation: (
     props: Parameters<typeof mockMutation>[0],
   ) => {
@@ -284,6 +284,22 @@ function tooltip() {
   if (!v) throw new Error('test tooltip')
   return v
 }
+
+it('retains labels restored from future SDK label values when selecting a known warning', async () => {
+  const labels = ['future-custom-label', 'sexual']
+  await renderAsync(
+    wrap(<LabelsBtn labels={labels} onChange={mockLabelChange} />),
+  )
+  const {adult} = groups()
+  expect(adult.values).toBe(labels)
+  act(() => adult.onChange(['nudity']))
+  expect(mockLabelChange).toHaveBeenLastCalledWith([
+    'future-custom-label',
+    'nudity',
+  ])
+  act(() => adult.onChange([]))
+  expect(mockLabelChange).toHaveBeenLastCalledWith(['future-custom-label'])
+})
 
 it('keeps content label replacement, last-choice/dedup order, descriptions, and original lock behavior', async () => {
   const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => {

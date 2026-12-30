@@ -77,8 +77,8 @@ let whenAppViewReady = async (client, uri, fn) => {
 }
 
 type successData = {replyToUri: option<string>, posts: array<threadItem>}
-type quote = {uri: string, quoteCount: Nullable.t<float>}
-type account = {handle: Nullable.t<string>}
+type quote = RescriptAtproto.PostView.t
+type account = SessionAccount.t
 
 let quoteCountChanged = (a: Nullable.t<float>, b: Nullable.t<float>) =>
   switch (a, b) {
@@ -98,11 +98,16 @@ let notifyPost = (postUri, postSuccessData, onPost, onPostSuccess) => {
   }
 }
 
-type navigation
-type routeParams = {name: string, rkey: string}
-@send external navigate: (navigation, @as("PostThread") _, routeParams) => unit = "navigate"
+type navigation = ReactNavigation.navigation
 
-let showConfirmation = (postCount, replyTo, postUri, currentAccount, navigation, i18n) =>
+let showConfirmation = (
+  postCount,
+  replyTo,
+  postUri,
+  currentAccount: Nullable.t<account>,
+  navigation,
+  i18n,
+) =>
   RescriptUi.Toast.show(
     <RescriptUi.Toast.Outer>
       <RescriptUi.Toast.Icon />
@@ -127,14 +132,14 @@ let showConfirmation = (postCount, replyTo, postUri, currentAccount, navigation,
             let rkey = atUri->RescriptAtproto.AtUri.rkey
             let name = switch currentAccount {
             | Nullable.Value(account) =>
-              switch account.handle {
-              | Nullable.Value(handle)
-                if V.isTruthy(handle) && !Handles.isInvalidHandle(handle) => handle
-              | _ => did
+              if V.isTruthy(account.handle) && !Handles.isInvalidHandle(account.handle) {
+                account.handle
+              } else {
+                did
               }
             | _ => did
             }
-            navigation->navigate({name, rkey})
+            navigation->CommonRoute.navigate(PostThread({params: {name, rkey}}))
           }}
         >
           {Lingui.trans(
@@ -166,13 +171,17 @@ let complete = (
 ) => {
   switch initQuote {
   | Nullable.Value(quote) if V.isTruthy(quote) =>
-    whenAppViewReady(client, quote.uri, (res, _err) =>
+    whenAppViewReady(client, RescriptAtproto.PostView.uri(quote), (res, _err) =>
       switch res {
       | Nullable.Value(res) =>
         switch res.thread->Array.get(0) {
         | Some(item) =>
           switch Lex.asType(threadItemPost, item.value) {
-          | Nullable.Value(post) if quoteCountChanged(post.post.quoteCount, quote.quoteCount) =>
+          | Nullable.Value(post)
+            if quoteCountChanged(
+              post.post.quoteCount,
+              RescriptAtproto.PostView.quoteCount(quote),
+            ) =>
             notifyPost(postUri, postSuccessData, onPost, onPostSuccess)
             true
           | _ => false

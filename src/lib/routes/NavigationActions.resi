@@ -13,6 +13,6 @@ let getMessagesNavigationAction: (
 ) => ReactNavigation.action
 
 let getCommonNavigationAction: (
-  NavigationActionTypes.destination<'params>,
+  CommonRoute.t,
   option<ReactNavigation.state>,
 ) => ReactNavigation.action

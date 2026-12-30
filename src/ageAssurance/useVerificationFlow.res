@@ -33,9 +33,9 @@ let useAgeAssuranceVerificationFlow = ({initDialogControl}: input): result => {
 
   let openInitDialog = React.useCallback3(() => {
     BadgeUi.openDialog(initDialogControl)
-    AgeAssuranceUi.metricInitDialogOpen(
+    PostUi.metricEvent(
       analytics,
-      "ageAssurance:initDialogOpen",
+      MetricEvent.ageAssuranceInitDialogOpen,
       {hasInitiatedPreviously: hasInitiated},
     )->ignore
   }, (initDialogControl, analytics, hasInitiated))

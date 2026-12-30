@@ -111,6 +111,17 @@ jest.mock('#/lib/hooks/useOpenLink', () => ({useOpenLink: () => mockOpenLink}))
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => (mockModeration ? mockModOpts : undefined),
 }))
+jest.mock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
 jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (client: unknown, profile: unknown) =>
     mockCache(client, profile),

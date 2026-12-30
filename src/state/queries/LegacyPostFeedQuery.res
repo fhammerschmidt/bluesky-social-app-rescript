@@ -9,10 +9,6 @@ external usePreferencesQuery: unit => ReactQuery.fullQueryResult<PreferenceQueri
   "usePreferencesQuery"
 
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
-
-@module("#/state/queries/preferences/const")
-external loggedOutPreferences: PreferenceQueries.response = "DEFAULT_LOGGED_OUT_PREFERENCES"
 
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 type debugFetch = {feedDesc: string, cursor: option<string>}
@@ -71,7 +67,7 @@ let usePostFeedQuery = (feedDesc, params: option<Types.params>, opts: option<opt
 
   let query = ReactQuery.SelectedInfinite.useSelectedInfiniteQuery({
     enabled,
-    staleTime: staleInfinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: LegacyPostFeedCache.key(feedDesc, params),
     queryFn: async ({pageParam}) => {
       debugFetch(
@@ -98,7 +94,7 @@ let usePostFeedQuery = (feedDesc, params: option<Types.params>, opts: option<opt
           response.feed,
           switch preferences {
           | Some(p) if JsValue.isTruthy(p.moderationPrefs) => p.moderationPrefs
-          | _ => loggedOutPreferences.moderationPrefs
+          | _ => PreferenceDefaults.loggedOut.moderationPrefs
           },
         )
       }

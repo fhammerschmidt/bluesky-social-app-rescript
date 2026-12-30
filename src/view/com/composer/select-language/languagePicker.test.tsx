@@ -223,12 +223,14 @@ jest.mock('#/view/com/util/ErrorBoundary', () => ({
     return p.children
   },
 }))
-jest.mock('#/view/com/util/error/ErrorScreen', () => ({
-  ErrorScreen: (p: Parameters<typeof mockErrorScreen>[0]) => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
+  const mockComponentAlias = (p: Parameters<typeof mockErrorScreen>[0]) => {
+    'use no memo'
     mockErrorScreen(p)
     return mockCreateElement(MockText, null, p.details)
-  },
-}))
+  }
+  return {ErrorScreen: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/forms/SearchInput', () => ({
   SearchInput: (p: Parameters<typeof mockInput>[0]) => {
     mockInput(p)

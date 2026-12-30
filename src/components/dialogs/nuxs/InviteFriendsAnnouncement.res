@@ -15,20 +15,16 @@ module Announcement = {
     let nuxDialogs = NuxDialogUi.useNuxDialogContext()
     let control = BadgeUi.useDialogControl()
     NuxDialogUi.useAutoOpen(control)
-    Once.useCallOnce(Some(() => PostUi.metric(ax, "invite:nux:presented", dict{})))(None)
+    Once.useCallOnce(Some(() => PostUi.metricEvent(ax, MetricEvent.inviteNuxPresented, {})))(None)
     let onClose = React.useCallback1(() => nuxDialogs.dismissActiveNux(), [nuxDialogs])
     let onPressTryIt = React.useCallback3(() => {
-      PostUi.metric(ax, "invite:nux:tryItPressed", dict{})
+      PostUi.metricEvent(ax, MetricEvent.inviteNuxTryItPressed, {})
       BadgeUi.closeThen(
         control,
         () => {
           NativeView.requestAnimationFrame(
             () => {
-              PostUi.metric(
-                ax,
-                "invite:dialog:open",
-                dict{"logContext": JsValue.toUnknown("NuxAnnouncement")},
-              )
+              PostUi.metricEvent(ax, MetricEvent.inviteDialogOpen, {logContext: #NuxAnnouncement})
               BadgeUi.openDialog(inviteFriendsControl)
             },
           )->ignore
@@ -176,7 +172,7 @@ let \"InviteFriendsAnnouncement" = React.component((_props: SettingsScreenUi.emp
     {activeNux === Some(NuxDialogUi.inviteNux)
       ? <Announcement inviteFriendsControl />
       : ReactElements.falseNode}
-    <NuxDialogUi.InviteFriendsDialog control=inviteFriendsControl />
+    <InviteFriendsDialog control=inviteFriendsControl />
   </>
 })
 

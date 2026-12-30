@@ -3,7 +3,6 @@ let \"RQKEY" = ProfileRelationCache.followsKey
 let findAllProfilesInQueryData = ProfileRelationCache.findFollows
 
 type options = {limit?: float, sort?: ProfileRelationCache.sort}
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getFollows: Client.method<
@@ -21,7 +20,7 @@ let useProfileFollowsQuery = (did: option<string>, options: option<options>) => 
   | _ => 30.0
   }
   ReactQuery.useInfiniteQuery({
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryKey: \"RQKEY"(actor, sort),
     queryFn: async ({pageParam}) =>
       await client->Client.call(

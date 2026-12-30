@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 let make = () => {
   let l = Lingui.useLingui().translate
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let createListDialogControl = BadgeUi.useDialogControl()
   let onPressNewList = React.useCallback1(
     () => createListDialogControl->BadgeUi.openDialog,
@@ -12,7 +12,7 @@ let make = () => {
   )
   let wrappedOnPressNewList = requireEmailVerification(
     onPressNewList,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,
@@ -26,12 +26,13 @@ let make = () => {
   let onCreateList = React.useCallback1(uri =>
     try {
       let urip = RescriptAtproto.AtUri.make(uri)
-      navigation->ReactNavigation.navigateWithParams(
-        "ProfileList",
-        {
-          ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,
-          rkey: urip->RescriptAtproto.AtUri.rkey,
-        },
+      navigation->CommonRoute.navigate(
+        ProfileList({
+          params: {
+            name: urip->RescriptAtproto.AtUri.hostname,
+            rkey: urip->RescriptAtproto.AtUri.rkey,
+          },
+        }),
       )
     } catch {
     | _ => ()

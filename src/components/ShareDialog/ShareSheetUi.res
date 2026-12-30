@@ -46,7 +46,7 @@ type props = {
   actions?: array<action>,
   appTiles?: array<appTile>,
   onShare?: unit => unknown,
-  onBeforeSendToChat?: unit => unknown,
+  onBeforeSendToChat?: unit => unit,
   children?: React.element,
 }
 
@@ -56,6 +56,6 @@ type controlledProps = {
   actions?: array<action>,
   appTiles?: array<appTile>,
   onShare?: unit => unknown,
-  onBeforeSendToChat?: unit => unknown,
+  onBeforeSendToChat?: unit => unit,
   children?: React.element,
 }

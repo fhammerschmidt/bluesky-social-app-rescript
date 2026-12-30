@@ -113,8 +113,7 @@ let \"SearchablePeopleList" = (
     | S.Placeholder({key}) => <C.Skeleton key />
     | S.Empty({key, message}) =>
       React.jsxKeyed(EmptyMemberList.\"EmptyMemberList", {message: message}, ~key, ())
-    | S.Error({key}) =>
-      <U.Error key message={l(Lingui.msg({message: "Failed to load profiles"}))} />
+    | S.Error({key}) => <Error key message={l(Lingui.msg({message: "Failed to load profiles"}))} />
     }
   , (moderationOpts, onSelectChat, renderProfileCard, l))
   React.useLayoutEffect0(() => {

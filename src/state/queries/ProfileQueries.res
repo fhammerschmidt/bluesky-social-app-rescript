@@ -10,10 +10,6 @@ external getProfile: Client.method<actorInput, ProfileModeration.view> = "getPro
 @module("#/lexicons") @scope(("app", "bsky", "actor"))
 external getProfiles: Client.method<actorsInput, profiles> = "getProfiles"
 
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external fifteenSeconds: float = "FIFTEEN"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-
 let precacheProfile = UnstableProfileCache.unstableCacheProfileView
 let \"RQKEY" = ProfileQueryCache.\"RQKEY"
 let profilesQueryKeyRoot = ProfileQueryCache.profilesQueryKeyRoot
@@ -23,7 +19,7 @@ type profileOptions = {did: option<string>, staleTime?: float}
 
 let useProfileQuery = ({did, ?staleTime}: profileOptions) => {
   // The stale time prevents a pre-existing observer UI render loop.
-  let staleTime = staleTime->Option.getOr(fifteenSeconds)
+  let staleTime = staleTime->Option.getOr(QueryTiming.fifteenSeconds)
   let client = ListQueryContext.useAppviewClient()
   let {getUnstableProfile} = UnstableProfileCache.useUnstableProfileViewCache()
   ReactQuery.useFocusPlaceholderQuery({
@@ -47,7 +43,7 @@ let useProfilesQuery = ({handles, ?maintainData}: profilesOptions) => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.usePreviousPlaceholderQuery({
     ReactQuery.previousPlaceholderEnabled: handles->Array.length > 0,
-    previousPlaceholderStaleTime: fiveMinutes,
+    previousPlaceholderStaleTime: QueryTiming.fiveMinutes,
     previousPlaceholderKey: profilesQueryKey(handles),
     previousPlaceholderRun: async () => await client->Client.call(getProfiles, {actors: handles}),
     previousPlaceholder: maintainData === Some(true) ? Some(ReactQuery.keepLatestData) : None,
@@ -59,7 +55,7 @@ let usePrefetchProfileQuery = () => {
   let queryClient = ReactQuery.useQueryClient()
   React.useCallback2(async did => {
     await queryClient->ReactQuery.prefetchQuery({
-      ReactQuery.staleTime: thirtySeconds,
+      ReactQuery.staleTime: QueryTiming.thirtySeconds,
       queryKey: \"RQKEY"(did),
       queryFn: async () => await client->Client.call(getProfile, {actor: did}),
     })

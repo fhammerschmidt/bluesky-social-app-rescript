@@ -31,15 +31,6 @@ type labelInput = {
   labelerDid?: string,
 }
 
-type visibilityMetric = {preference: SdkModerationTypes.labelPreference}
-
-@send
-external metricVisibility: (
-  PostUi.analytics,
-  @as("moderation:changeLabelPreference") _,
-  visibilityMetric,
-) => unit = "metric"
-
 let labelUpdate = ({label, visibility, ?labelerDid}: labelInput): Prefs.contentLabel => {
   key: label,
   value: visibility,
@@ -54,7 +45,10 @@ let usePreferencesSetContentLabelMutation = () => {
     mutationFn: async input => {
       let update = labelUpdate(input)
       await client->Client.call(Prefs.setContentLabelPref, update)
-      analytics->metricVisibility({preference: update.value})
+      analytics->PostUi.metricEvent(
+        MetricEvent.moderationChangeLabelPreference,
+        {preference: (update.value :> string)},
+      )
       await invalidate(queryClient)
     },
   })
@@ -168,12 +162,12 @@ let useSetVerificationPrefsMutation = () => {
   ReactQuery.useMutationWithVariables({
     mutationFn: async prefs => {
       await client->Client.call(Prefs.setVerificationPrefs, prefs)
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
         prefs.hideBadges
-          ? "verification:settings:hideBadges"
-          : "verification:settings:unHideBadges",
-        dict{},
+          ? MetricEvent.verificationSettingsHideBadges
+          : MetricEvent.verificationSettingsUnHideBadges,
+        {},
       )
       await invalidate(queryClient)
     },

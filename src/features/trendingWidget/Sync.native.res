@@ -47,9 +47,11 @@ let make =
                   wasInstalled(["trendingWidgetInstalled"])->Nullable.toOption->Option.getOr(false)
                 if isInstalled !== previouslyInstalled {
                   setInstalled(["trendingWidgetInstalled"], isInstalled)
-                  analytics->PostUi.metric(
-                    isInstalled ? "trendingWidget:installed" : "trendingWidget:uninstalled",
-                    dict{},
+                  analytics->PostUi.metricEvent(
+                    isInstalled
+                      ? MetricEvent.trendingWidgetInstalled
+                      : MetricEvent.trendingWidgetUninstalled,
+                    {},
                   )
                 }
               }

@@ -48,9 +48,6 @@ external asDmMessage: ConvoStateTypes.message => DmLexicon.message = "%identity"
 external useMaybeProfileShadow: option<Profile.view> => option<Profile.view> =
   "useMaybeProfileShadow"
 
-@module("#/state/queries/unstableProfileCache")
-external cacheProfile: (ConvoUi.queryClient, Profile.view) => unit = "unstableCacheProfileView"
-
 type associated = {labeler: bool}
 @get external associated: Profile.view => Nullable.t<associated> = "associated"
 type viewer = {blocking: Nullable.t<string>, blockingByList: Nullable.t<unknown>}

@@ -80,6 +80,6 @@ let useListJoinRequestsQuery = (props: props) => {
       ),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
   })
 }

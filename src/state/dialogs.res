@@ -6,8 +6,6 @@ let useDialogFullyExpandedCountContext = DialogStateContext.useDialogFullyExpand
 @module("@bsky.app/bottom-sheet") @scope("BottomSheetNativeComponent")
 external dismissAll: unit => promise<unit> = "dismissAll"
 
-type scopes = {disableScope: string => unit, enableScope: string => unit}
-@module("#/lib/hotkeys") external useHotkeysContext: unit => scopes = "useHotkeysContext"
 // A registered open dialog's ref is required to be attached, just as in the
 // native control ABI; preserve an actual receiver call if it isn't.
 @send external closeActiveRef: Nullable.t<DialogTypes.controlRef> => unit = "close"
@@ -27,7 +25,7 @@ module ExpandedProvider = {
 @react.component
 let make = (~children) => {
   let (fullyExpandedCount, setFullyExpandedCount) = ReactState.IntUpdate.useState(0)
-  let {disableScope, enableScope} = useHotkeysContext()
+  let {disableScope, enableScope} = Hotkeys.useHotkeysContext()
   let activeDialogs: DialogStateContext.activeDialogs = React.useRef(Map.make())
   let openDialogs: DialogStateContext.openDialogs = React.useRef(Set.make())
   let closeAllDialogs = React.useCallback0(() => {

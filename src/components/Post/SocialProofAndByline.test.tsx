@@ -103,6 +103,17 @@ jest.mock('#/state/cache/profileShadow', () => ({
     mockShadow ?? profile,
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockClient}))
+jest.mock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
 jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (...args: unknown[]) => {
     mockCalls.push(args)

@@ -62,11 +62,12 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
     onIn: onInteract,
     onOut: onInteractOut,
   } = UseInteractionState.useInteractionState()
-  let metric = (kind, url) => PostUi.metric(ax, kind, dict{"url": JsValue.toUnknown(url)})
+  let metric = (kind: MetricEvent.event<EmbedMetricPayloads.embedStandardSiteView>, url) =>
+    PostUi.metricEvent(ax, kind, {url: url})
   let onPress = () => {
     haptics.tap()
     onEmbedInteractionCallback->Option.forEach(f => f())
-    metric("embed:standardSite:article:press", view.uri)
+    metric(MetricEvent.embedStandardSiteArticlePress, view.uri)
   }
   let onLongPress = AppEnv.isNative
     ? Some(
@@ -74,7 +75,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
           if JsValue.isTruthy(view.uri) {
             haptics.longPress()
             Sharing.shareUrl(view.uri)->ignore
-            metric("embed:standardSite:article:longPress", view.uri)
+            metric(MetricEvent.embedStandardSiteArticleLongPress, view.uri)
           }
         },
       )
@@ -82,7 +83,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
   let onPressPublication = () => {
     haptics.tap()
     onEmbedInteractionCallback->Option.forEach(f => f())
-    metric("embed:standardSite:publication:press", publicationUrl(view))
+    metric(MetricEvent.embedStandardSitePublicationPress, publicationUrl(view))
   }
   let onLongPressPublication = AppEnv.isNative
     ? Some(
@@ -91,7 +92,7 @@ let \"StandardSiteEmbed" = React.component((props: props) => {
           if JsValue.isTruthy(uri) {
             haptics.longPress()
             Sharing.shareUrl(uri)->ignore
-            metric("embed:standardSite:publication:longPress", uri)
+            metric(MetricEvent.embedStandardSitePublicationLongPress, uri)
           }
         },
       )

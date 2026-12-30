@@ -21,10 +21,7 @@ let \"AddMembersLink" = ({convo, ?disabled}: props) => {
     Some(convoId),
     {
       onSuccess: data => {
-        ax->PostUi.metric(
-          "groupchat:owner:inviteMember",
-          dict{"convoId": JsValue.toUnknown(convoId)},
-        )
+        ax->PostUi.metricEvent(MetricEvent.groupchatOwnerInviteMember, {convoId: convoId})
         addMembersControl->BadgeUi.closeThen(() => {
           let members = data.addedMembers->Nullable.toOption->Option.getOr([])
           let names = switch members->Array.length {

@@ -20,8 +20,9 @@ let useTabMetrics = (tabs: array<Types.tab>): result => {
   let stopShowing = endReason =>
     switch shownAt.current {
     | Some(start) =>
-      Types.durationMetric(
+      PostUi.metricEvent(
         analytics,
+        MetricEvent.atmosphereTabDuration,
         {tab: tabs[page.current]->Option.getOrThrow, durationMs: Date.now() - start, endReason},
       )
       shownAt.current = None
@@ -29,7 +30,7 @@ let useTabMetrics = (tabs: array<Types.tab>): result => {
     | None => ()
     }
   let logDisplayed = (payload, index) => {
-    Types.displayedMetric(analytics, payload)
+    PostUi.metricEvent(analytics, MetricEvent.atmosphereTabDisplayed, payload)
     setView(prev => {...prev, page: index})
   }
   ReactNavigation.useFocusEffectCleanup(
