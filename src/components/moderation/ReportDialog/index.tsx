@@ -41,7 +41,6 @@ import {useAnalytics} from '#/analytics'
 import {IS_NATIVE} from '#/env'
 import {type app} from '#/lexicons'
 import {useSubmitReportMutation} from './action'
-import {useCopyForSubject} from './copy'
 import {
   BSKY_LABELER_ONLY_REPORT_REASONS,
   BSKY_LABELER_ONLY_SUBJECT_TYPES,
@@ -49,6 +48,7 @@ import {
   NEW_TO_OLD_REASONS_MAP,
   SUPPORT_PAGE,
 } from './ReportConstants'
+import {useCopyForSubject} from './ReportCopy'
 import {useReportDialogMetadataContext} from './ReportDialogMetadataContext'
 import {classifyReportError} from './ReportErrors'
 import {
@@ -66,7 +66,7 @@ import {
   useReportOptions,
 } from './utils/useReportOptions'
 
-export {useCopyForSubject, useGetCopyForSubject} from './copy'
+export {useCopyForSubject, useGetCopyForSubject} from './ReportCopy'
 export {type ReportSubject} from './types'
 export {
   getAssociatedReportSubjects,
