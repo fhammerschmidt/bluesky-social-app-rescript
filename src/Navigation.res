@@ -82,7 +82,7 @@ let navigateModeration = payload => navigate(Payload.moderationDestination(paylo
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
 
 @module("#/state/shell/reminders")
@@ -91,15 +91,7 @@ external shouldRequestEmailConfirmation: SessionAccount.t => bool = "shouldReque
 @module("#/state/shell/reminders")
 external snoozeEmailConfirmationPrompt: unit => unit = "snoozeEmailConfirmationPrompt"
 
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external verificationReminder: SettingsAccountUi.emailScreenId = "VerificationReminder"
-
 @val @scope("global") external bundleStartTime: float = "__BUNDLE_START_TIME__"
-
-type navigationMetadata = {previousScreen: option<string>, currentScreen: option<string>}
-
-@module("#/analytics/metadata")
-external setNavigationMetadata: navigationMetadata => unit = "setNavigationMetadata"
 
 @send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 @get external aaTest: PostUi.features => string = "AATest"
@@ -118,10 +110,10 @@ let make = ({?children, ?restricted}: props) => {
     ReactNavigation.darkTheme,
   )
   let {currentAccount, accounts} = SessionContexts.useSession()
-  let {onPressSwitchAccount} = LeftNavUi.useAccountSwitcher()
+  let {onPressSwitchAccount} = UseAccountSwitcher.useAccountSwitcher()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
   let previousScreen = React.useRef(None)
-  let emailDialogControl = SettingsAccountUi.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let closeAllActiveElements = useCloseAllActiveElements()
   let linkingUrl = ExpoLinking.useLinkingUrl()
   UseLogAppQrOpen.useLogAppQrOpen(linkingUrl)
@@ -214,7 +206,7 @@ let make = ({?children, ?restricted}: props) => {
 
   let onNavigationReady = useCallOnce(() => {
     let currentScreen = getCurrentRouteName()
-    setNavigationMetadata({previousScreen: currentScreen, currentScreen})
+    Metadata.setNavigationMetadata(Some({previousScreen: ?currentScreen, ?currentScreen}))
     previousScreen.current = currentScreen
     switch Payload.takeStoredModerationPush(currentAccount->Option.map(account => account.did)) {
     | Some(payload) =>
@@ -226,26 +218,30 @@ let make = ({?children, ?restricted}: props) => {
     | None => ()
     }
     handlePushNotificationEntry()
-    metric(ax, "router:navigate", dict{})
+    PostUi.metricEvent(ax, MetricEvent.routerNavigate, {from: ?None})
     switch currentAccount {
     | Some(account) if shouldRequestEmailConfirmation(account) =>
-      SettingsAccountUi.openEmail(emailDialogControl, {id: verificationReminder})
+      emailDialogControl.open_(EmailDialogTypes.VerificationReminder({}))
       snoozeEmailConfirmationPrompt()
     | _ => ()
     }
-    metric(ax, "init", {"initMs": Math.round(Timer.performanceNow() - bundleStartTime)})
+    PostUi.metricEvent(
+      ax,
+      MetricEvent.initialized,
+      {initMs: Math.round(Timer.performanceNow() - bundleStartTime)},
+    )
     if AppEnv.isWeb {
       ExpoReferrer.getReferrerInfo()
       ->JsPromise.thenMap(referrerInfo => {
         switch referrerInfo {
         | Value(info) if info.hostname !== "bsky.app" =>
-          metric(
+          PostUi.metricEvent(
             ax,
-            "deepLink:referrerReceived",
+            MetricEvent.deepLinkReferrerReceived,
             {
-              "to": BrowserLocation.href(BrowserLocation.location),
-              "referrer": info.referrer,
-              "hostname": info.hostname,
+              to: BrowserLocation.href(BrowserLocation.location),
+              referrer: info.referrer,
+              hostname: info.hostname,
             },
           )
         | _ => ()
@@ -265,8 +261,10 @@ let make = ({?children, ?restricted}: props) => {
     theme
     onStateChange={() => {
       let currentScreen = getCurrentRouteName()
-      setNavigationMetadata({previousScreen: previousScreen.current, currentScreen})
-      metric(ax, "router:navigate", {"from": previousScreen.current})
+      Metadata.setNavigationMetadata(
+        Some({previousScreen: ?previousScreen.current, ?currentScreen}),
+      )
+      PostUi.metricEvent(ax, MetricEvent.routerNavigate, {from: ?previousScreen.current})
       previousScreen.current = currentScreen
     }}
     onReady=onNavigationReady

@@ -4,7 +4,6 @@ module AtUri = RescriptAtproto.AtUri
 let rqkeyRoot = "resolved-did"
 let \"RQKEY" = didOrHandle => [rqkeyRoot, didOrHandle]
 
-@module("#/state/queries") @scope(("STALE", "HOURS")) external oneHour: float = "ONE"
 type resolveHandleParams = {handle: string}
 type resolvedDid = {did: string}
 
@@ -21,7 +20,7 @@ let resolvedDidQueryOptions = (client, getUnstableProfile, didOrHandle): Query.i
   string,
 > =>
   Query.defineQueryOptions({
-    Query.staleTime: oneHour,
+    Query.staleTime: QueryTiming.oneHour,
     queryKey: \"RQKEY"(didOrHandle->Option.getOr("")),
     queryFn: async () => {
       switch didOrHandle {

@@ -111,7 +111,8 @@ external buttonProps: (
 
 @get external borderRadius: dict<unknown> => option<float> = "borderRadius"
 
-let link = React.component((props: props) => {
+@react.componentWithProps
+let link = (props: props) => {
   let {
     children,
     to,
@@ -180,7 +181,7 @@ let link = React.component((props: props) => {
   } else {
     button
   }
-})
+}
 
 let \"Link" = link
 @module("#/components/Link") external make: React.component<nodeProps> = "Link"
@@ -485,3 +486,20 @@ module WebOnlyText = {
 }
 
 let \"WebOnlyInlineLinkText" = WebOnlyText.make
+
+type tagTriggerOverrides = {
+  onPress: Events.linkPress,
+  onLongPress: Events.linkPress,
+  accessibilityHint: string,
+  label: string,
+  style: Style.t,
+  emoji: bool,
+  children: React.element,
+}
+
+@val @scope("Object")
+external withTagTriggerProps: (
+  {to: destination},
+  'triggerHostProps,
+  tagTriggerOverrides,
+) => inlineProps = "assign"

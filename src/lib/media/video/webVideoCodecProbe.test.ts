@@ -119,8 +119,8 @@ const mockInit = jest.fn<
 >()
 const mockLoad = jest.fn<Promise<unknown>, []>()
 const mockWebCodecs = jest.fn<boolean, []>()
-jest.mock('./mediabunny', () => ({loadMediaBunny: () => mockLoad()}))
-jest.mock('#/view/com/composer/videos/metadata', () => ({
+jest.mock('./MediaBunnyLoader', () => ({loadMediaBunny: () => mockLoad()}))
+jest.mock('#/view/com/composer/videos/ComposerVideoMetadata', () => ({
   hasWebCodecs: () => mockWebCodecs(),
 }))
 

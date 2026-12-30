@@ -106,7 +106,7 @@ let make = (
   </NativeView>
 }
 
-@module("#/components/icons/common") @scope("sizes") external iconSize: float = "xl"
+let iconSize = Common.sizes->Dict.getUnsafe("xl")
 
 let iconSlot = Style.Array([
   RescriptUi.alignEnd,

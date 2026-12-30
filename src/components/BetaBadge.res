@@ -41,27 +41,6 @@ let \"BetaBadge" = React.component((props: props) => {
   }
 })
 
-module TooltipOuter = {
-  type props = {
-    color: [#primary],
-    visible: bool,
-    onVisibleChange: BadgeUi.boolUpdate => unit,
-    children: React.element,
-  }
-
-  @module("#/components/Tooltip") external make: React.component<props> = "Outer"
-}
-
-module TooltipTarget = {
-  type props = {children: React.element}
-  @module("#/components/Tooltip") external make: React.component<props> = "Target"
-}
-
-module TooltipBubbleText = {
-  type props = {label: string, children: React.element}
-  @module("#/components/Tooltip") external make: React.component<props> = "BubbleText"
-}
-
 module BadgePressable = {
   type pressState = {hovered?: bool}
 
@@ -82,12 +61,13 @@ let \"BetaBadgeButton" = React.component((props: buttonProps) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let visible = useIsBetaBadgeVisible(props.profile)
-  let (tooltipVisible, setTooltipVisible) = BadgeUi.useBoolState(false)
+  let (tooltipVisible, dispatchTooltip) = ReactState.useDataDispatchState(false)
+  let setTooltipVisible = ReactState.dispatchValue(dispatchTooltip)
   if !visible {
     React.null
   } else {
-    <TooltipOuter color=#primary visible=tooltipVisible onVisibleChange=setTooltipVisible>
-      <TooltipTarget>
+    <Tooltip.OuterView color=#primary visible=tooltipVisible onVisibleChange=setTooltipVisible>
+      <Tooltip.TargetView>
         <BadgePressable
           accessibilityRole=#button
           accessibilityLabel={l(Lingui.msg({message: "Beta features enabled"}))}
@@ -106,14 +86,14 @@ let \"BetaBadgeButton" = React.component((props: buttonProps) => {
               },
             ),
           ])}
-          onPress={() => setTooltipVisible(BadgeUi.Update(value => !value))}
+          onPress={() => ReactState.dispatchUpdate(dispatchTooltip)(value => !value)}
         >
           {beaker(props.width, t.palette.primary_500)}
         </BadgePressable>
-      </TooltipTarget>
-      <TooltipBubbleText label={l(Lingui.msg({message: "Beta features enabled"}))}>
+      </Tooltip.TargetView>
+      <Tooltip.BubbleTextView label={l(Lingui.msg({message: "Beta features enabled"}))}>
         {Lingui.trans(Lingui.msg({message: "Beta features enabled"}))}
-      </TooltipBubbleText>
-    </TooltipOuter>
+      </Tooltip.BubbleTextView>
+    </Tooltip.OuterView>
   }
 })

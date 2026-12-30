@@ -198,6 +198,9 @@ type infiniteQueryResult<'page> = {
   isError: bool,
   error: Nullable.t<unknown>,
   refetch: unit => promise<unknown>,
+  isRefetching: bool,
+  isRefetchError: bool,
+  isFetchNextPageError: bool,
 }
 
 @get @return(nullable)
@@ -327,6 +330,14 @@ type observedQueryResult<'result> = {
 external useEnabledStaleQuery: enabledStaleQueryOptions<'key, 'result> => observedQueryResult<
   'result,
 > = "useQuery"
+
+type multiQueryOptions<'key, 'result> = {queries: array<enabledStaleQueryOptions<'key, 'result>>}
+
+@module("@tanstack/react-query")
+external useQueries: multiQueryOptions<'key, 'result> => array<observedQueryResult<'result>> =
+  "useQueries"
+
+@get external observedReason: observedQueryResult<'result> => Nullable.t<JsPromise.reason> = "error"
 
 type optimisticMutationOptions<'variables, 'result, 'context> = {
   mutationFn: 'variables => promise<'result>,
@@ -1369,3 +1380,75 @@ external useSelectedPreviousStaleQuery: selectedPreviousOptions<
 @get external observedSuccess: observedQueryResult<'result> => bool = "isSuccess"
 
 @get external observedPlaceholder: observedQueryResult<'result> => bool = "isPlaceholderData"
+
+@send external mount: client => unit = "mount"
+@send external unmount: client => unit = "unmount"
+
+type pollingState = {status: [#pending | #error | #success]}
+type pollingQuery = {state: pollingState}
+
+type dedicatedPollingOptions<'data> = {
+  staleTime: float,
+  queryKey: array<string>,
+  refetchInterval: pollingQuery => float,
+  queryFn: unit => promise<'data>,
+}
+
+@module("@tanstack/react-query")
+external useDedicatedPollingQuery: (
+  dedicatedPollingOptions<'data>,
+  client,
+) => fullQueryResult<'data> = "useQuery"
+
+type applicationQueryDefaults = {refetchOnWindowFocus: bool, structuralSharing: bool, retry: bool}
+type applicationDefaultOptions = {queries: applicationQueryDefaults}
+type applicationClientOptions = {defaultOptions: applicationDefaultOptions}
+
+@module("@tanstack/react-query") @new
+external makeApplicationClient: applicationClientOptions => client = "QueryClient"
+
+module Online = {
+  @module("@tanstack/react-query") @scope("onlineManager")
+  external setOnline: bool => unit = "setOnline"
+
+  @module("@tanstack/react-query") @scope("onlineManager")
+  external isOnline: unit => bool = "isOnline"
+}
+
+module Focus = {
+  @module("@tanstack/react-query") @scope("focusManager")
+  external setFocused: bool => unit = "setFocused"
+
+  @module("@tanstack/react-query") @scope("focusManager")
+  external setEventListener: ((unit => unit) => option<unit => unit>) => unit = "setEventListener"
+}
+
+type enabledFocusOptions<'key, 'result> = {
+  enabled: bool,
+  refetchOnWindowFocus: bool,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
+
+@get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
+
+@send external resetAllQueries: client => promise<unit> = "resetQueries"
+
+// Native TanStack Query waits for invalidation after a successful mutation;
+// optional observer callbacks retain their original undefined representation.
+type asyncSuccessOptionalCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => promise<unit>,
+  onError: option<JsPromise.reason => unit>,
+  onSettled: option<unit => unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessOptionalCallbacksMutation: asyncSuccessOptionalCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

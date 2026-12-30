@@ -21,13 +21,6 @@ type features
 @send external enabled: (features, string) => bool = "enabled"
 @send external metric: (analytics, string, dict<unknown>) => unit = "metric"
 
-module ProfileHoverCard = {
-  type props = {did: string, inline?: bool, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module Link = {
   type props = {
     to: string,
@@ -70,3 +63,7 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 type logger
 @get external logger: analytics => logger = "logger"
 @send external loggerErrorRaw: (logger, string, dict<unknown>) => unknown = "error"
+
+@send external metricPayload: (analytics, string, 'payload) => unit = "metric"
+
+@send external metricEvent: (analytics, MetricEvent.event<'payload>, 'payload) => unit = "metric"

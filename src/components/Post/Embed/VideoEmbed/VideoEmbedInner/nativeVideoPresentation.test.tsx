@@ -72,15 +72,19 @@ jest.mock('#/components/MediaInsetBorder', () => {
   const component = () => null
   return {MediaInsetBorder: component, make: component}
 })
-jest.mock('#/components/AltBadgeWithDialog', () => ({
-  AltBadgeWithDialog: (props: {text: string; position?: string}) => {
-    mockLabelProps.push(props)
-    const {createElement} = jest.requireActual<typeof import('react')>('react')
-    const {Text: T} =
-      jest.requireActual<typeof import('react-native')>('react-native')
-    return createElement(T, {testID: 'alt-badge'}, props.text)
-  },
-}))
+jest.mock('#/components/AltBadgeWithDialog', () => {
+  const mock = {
+    AltBadgeWithDialog: (props: {text: string; position?: string}) => {
+      mockLabelProps.push(props)
+      const {createElement} =
+        jest.requireActual<typeof import('react')>('react')
+      const {Text: T} =
+        jest.requireActual<typeof import('react-native')>('react-native')
+      return createElement(T, {testID: 'alt-badge'}, props.text)
+    },
+  }
+  return {...mock, make: mock.AltBadgeWithDialog}
+})
 jest.mock('#/components/Button', () => ({
   Button: ({
     label,

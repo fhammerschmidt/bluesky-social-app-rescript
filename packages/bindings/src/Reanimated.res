@@ -100,6 +100,7 @@ type easingTimingConfig = {duration: float, easing: easing}
 @module("react-native-reanimated") @scope("Easing") external out: easing => easing = "out"
 @module("react-native-reanimated") @scope("Easing") external inward: easing => easing = "in"
 @module("react-native-reanimated") @scope("Easing") external quad: easing = "quad"
+@module("react-native-reanimated") @scope("Easing") external linear: easing = "linear"
 @module("react-native-reanimated") @scope("Easing") external inOut: easing => easing = "inOut"
 
 @module("react-native-reanimated")
@@ -343,6 +344,10 @@ external scheduleOnRNBool: (bool => unit, bool) => unit = "scheduleOnRN"
 external createAnimatedComponent: React.component<'a> => React.component<'a> =
   "createAnimatedComponent"
 
+@module("react-native-reanimated") @scope("default")
+external createAnimatedComponentDefault: React.component<'a> => React.component<'a> =
+  "createAnimatedComponent"
+
 module RefView = {
   type props = {
     ref: option<animatedRef>,
@@ -355,7 +360,13 @@ module RefView = {
   external make: React.component<props> = "View"
 }
 
-type easingValues = {cubic: easing, out: easing => easing}
+type easingValues = {
+  cubic: easing,
+  out: easing => easing,
+  @as("in") inward: easing => easing,
+  inOut: easing => easing,
+}
+
 @module("react-native-reanimated") external easingValues: easingValues = "Easing"
 type timingEasingFn = (float, easingTimingConfig) => float
 @module("react-native-reanimated") external withTimingEasingValue: timingEasingFn = "withTiming"
@@ -812,6 +823,7 @@ module StyledText = {
 @send external scrollToY: (scrollView, {y: float, animated: bool}) => unit = "scrollTo"
 
 @module("react-native-reanimated") external withRepeat: (float, int, bool) => float = "withRepeat"
+@module("react-native-reanimated") external withRepeatValue: (float, int) => float = "withRepeat"
 
 @module("react-native-reanimated")
 external cancelAnimation: sharedValue<'a> => unit = "cancelAnimation"
@@ -854,3 +866,37 @@ module TabScroll = {
 
   @module("react-native") external make: React.component<props> = "ScrollView"
 }
+
+module AlertView = {
+  type props = {
+    accessible: bool,
+    role: [#alert],
+    accessibilityHint: string,
+    accessibilityLabel: string,
+    onAccessibilityEscape: unit => unit,
+    importantForAccessibility: [#yes | #"no-hide-descendants"],
+    accessibilityViewIsModal: bool,
+    accessibilityElementsHidden: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}
+
+// The native animation callback is optional; a single first-class typed
+// function preserves one captured withTiming reference in nested worklets.
+type timingEasingCallbackFn = (float, easingTimingConfig, ~callback: unit => unit=?) => float
+
+@module("react-native-reanimated")
+external withTimingEasingCallbackValue: timingEasingCallbackFn = "withTiming"
+
+@module("react-native-reanimated")
+external withSpringFinished: (float, springConfig, option<bool> => unit) => float = "withSpring"
+
+// The observed values here already include null, which is also the native
+// initial previous-value sentinel.
+@module("react-native-reanimated")
+external useNullableReaction: (unit => Null.t<'a>, (Null.t<'a>, Null.t<'a>) => unit) => unit =
+  "useAnimatedReaction"

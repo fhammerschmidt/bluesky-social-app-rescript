@@ -3,7 +3,7 @@ module Profile = ProfileModeration
 
 // The media shortcut forwards original open option records, including enumerable symbols.
 @get
-external openComposerSpread: ProfileListScreenUi.composer => dict<unknown> => unknown =
+external openComposerSpread: ShellComposerState.openControls => dict<unknown> => unknown =
   "openComposer"
 
 type props = {}
@@ -12,9 +12,9 @@ let \"ComposerPrompt" = React.component((_props: props) => {
   let theme = RescriptUi.useTheme()
   let analytics = PostUi.useAnalytics()
   let {translate} = Lingui.useLingui()
-  let composer = ProfileListScreenUi.useOpenComposer()
+  let composer = UseOpenComposer.useOpenComposer()
   let openComposer = openComposerSpread(composer)
-  let profile = ProfileCardUi.useCurrentAccountProfile()
+  let profile = UseCurrentAccountProfile.useCurrentAccountProfile()
   let (hover, setHover) = ReactState.useBoolState(false)
   let onPress = React.useCallback2(() => {
     PostUi.metric(analytics, "composerPrompt:press", dict{})

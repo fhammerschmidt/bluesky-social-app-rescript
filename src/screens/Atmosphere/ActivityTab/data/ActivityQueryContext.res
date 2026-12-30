@@ -27,9 +27,6 @@ type publicationKeyArgs = {did: Nullable.t<string>, acceptLanguage: string, user
 @module("#/state/cache/profileShadow")
 external useApplyProfileShadow: unit => MapProfiles.mapper = "useApplyProfileShadow"
 
-@module("#/state/queries") @scope(("STALE", "SECONDS"))
-external fifteenSeconds: float = "FIFTEEN"
-
 @module("#/lexicons") @scope(("app", "bsky", "unspecced"))
 external getTimeline: RescriptAtproto.Client.method<timelineParams, timeline> =
   "getAtmosphereTimelineV2"

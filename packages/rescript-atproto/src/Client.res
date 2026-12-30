@@ -141,3 +141,18 @@ external callWithSignalAndHeaders: (
   'params,
   signalHeadersOptions<'signal>,
 ) => promise<'response> = "call"
+
+type responseOptions = {service: string, validateResponse: bool, strictResponseProcessing: bool}
+
+@send
+external callWithResponseOptions: (
+  t,
+  method<'params, 'response>,
+  'params,
+  responseOptions,
+) => promise<'response> = "call"
+
+type uploadEncoding = {encoding: option<string>}
+type uploadBody = {blob: BlobRef.t}
+type uploadResponse = {body: uploadBody}
+@send external uploadBlob: (t, 'input, uploadEncoding) => promise<uploadResponse> = "uploadBlob"
