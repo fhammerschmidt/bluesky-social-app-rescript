@@ -1,6 +1,6 @@
 // Preserve the native permission response object when storing it in React Query.
 type permissionStatus = [#granted | #denied | #undetermined]
-type permissions = {granted: bool, canAskAgain: bool, status?: permissionStatus}
+type permissions = {granted: bool, canAskAgain: bool, status: permissionStatus}
 
 type iosOptions = {
   allowAlert: bool,

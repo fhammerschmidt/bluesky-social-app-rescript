@@ -7,7 +7,7 @@ type menuProps = {
   message: DmLexicon.message,
   senderProfile: option<Profile.view>,
   moderationOpts: Nullable.t<Profile.options>,
-  children: DmEmojiUi.triggerChild => React.element,
+  children: ContextMenuTypes.triggerChild => React.element,
   swipeGesture?: panGesture,
 }
 
@@ -63,5 +63,4 @@ let useReactionsAvailable = (convo, moderationOpts) => {
   Util.canReact({convoState: convo, primaryMember, moderationOpts})
 }
 
-@send external openNativeMenu: (BadgeUi.dialogControl, [#full]) => unit = "open"
 @get external isOpen: BadgeUi.dialogControl => bool = "isOpen"

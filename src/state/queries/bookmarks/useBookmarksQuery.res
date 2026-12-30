@@ -148,3 +148,16 @@ let findAllPostsInQueryData = (queryClient, uri) =>
       },
     )
   })
+
+@get external itemAsUnavailable: bookmark => PostView.unavailable = "item"
+
+type bookmarkItem = Post(PostView.t) | Unavailable(PostView.unavailable)
+
+let classifyBookmark = bookmark =>
+  if LexiconBindings.isType(LexiconBindings.notFoundPost, bookmark.item) {
+    Some(Unavailable(itemAsUnavailable(bookmark)))
+  } else if LexiconBindings.isType(postViewSchema, bookmark.item) {
+    Some(Post(itemAsPost(bookmark)))
+  } else {
+    None
+  }

@@ -34,7 +34,7 @@ let isBlueskyOwnedFeed = feedUri => {
 
 // Only use the stored service/IP-based location. Never read device GPS data.
 let createBskyAppviewHeaders = () => {
-  let headers = dict{"x-atproto-bsky-platform": NativeApi.Platform.os}
+  let headers = dict{"x-atproto-bsky-platform": (NativeApi.Platform.os :> string)}
   switch GeolocationStorage.get(["geolocationServiceResponse"]) {
   | Some(location) if JsValue.isTruthy(location) =>
     switch location.GeolocationTypes.countryCode {

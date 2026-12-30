@@ -26,3 +26,5 @@ type options = {
   prefs: fullPrefs,
   labelDefs?: dict<array<interpretedLabelDefinition>>,
 }
+
+@get @return(nullable) external mutedWords: fullPrefs => option<array<mutedWord>> = "mutedWords"

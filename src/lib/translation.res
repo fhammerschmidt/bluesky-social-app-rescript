@@ -117,7 +117,7 @@ let \"Provider" = React.component((props: props) => {
         analytics,
         #translate,
         {
-          os: NativeApi.Platform.os,
+          os: (NativeApi.Platform.os :> string),
           possibleSourceLanguages,
           expectedTargetLanguage,
           textLength: String.length(text),
@@ -144,7 +144,7 @@ let \"Provider" = React.component((props: props) => {
               #"translate:result",
               {
                 success: true,
-                os: NativeApi.Platform.os,
+                os: (NativeApi.Platform.os :> string),
                 possibleSourceLanguages,
                 expectedSourceLanguage: switch expectedSourceLanguage {
                 | Nullable.Value(_) => expectedSourceLanguage
@@ -184,7 +184,7 @@ let \"Provider" = React.component((props: props) => {
               #"translate:result",
               {
                 success: false,
-                os: NativeApi.Platform.os,
+                os: (NativeApi.Platform.os :> string),
                 possibleSourceLanguages,
                 expectedSourceLanguage: switch expectedSourceLanguage {
                 | Nullable.Value(_) => expectedSourceLanguage

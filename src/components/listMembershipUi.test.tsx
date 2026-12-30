@@ -206,18 +206,22 @@ jest.mock('#/components/Loader', () => ({
   Loader: ({size}: {size: string}) =>
     mockCreateElement(MockText, null, `loading ${size}`),
 }))
-jest.mock('#/components/Error', () => ({
-  Error: (props: Parameters<typeof mockError>[0]) => {
+jest.mock('#/components/Error', () => {
+  const mockComponentAlias = (props: Parameters<typeof mockError>[0]) => {
+    'use no memo'
     mockError(props)
     return mockCreateElement(MockText, null, props.title || props.message)
-  },
-}))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (props: Parameters<typeof mockEmptyState>[0]) => {
+  }
+  return {Error: mockComponentAlias, make: mockComponentAlias}
+})
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (props: Parameters<typeof mockEmptyState>[0]) => {
+    'use no memo'
     mockEmptyState(props)
     return mockCreateElement(MockText, null, props.message)
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/Views', () => {
   const centeredView = (props: Parameters<typeof mockCentered>[0]) => {
     mockCentered(props)

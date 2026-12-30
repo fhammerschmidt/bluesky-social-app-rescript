@@ -3,7 +3,10 @@ let storageKey = "BSKY_STORAGE"
 let updateEvent = "BSKY_UPDATE"
 type event = {data: unknown}
 type channel
-@module("#/lib/broadcast") @new external createChannel: string => channel = "default"
+
+@module("#/lib/broadcast/BroadcastChannel") @new
+external createChannel: string => channel = "default"
+
 @set external setMessageHandler: (channel, event => promise<unit>) => unit = "onmessage"
 @send external postMessage: (channel, 'data) => unit = "postMessage"
 @get external eventValue: unknown => JsPromise.reason = "event"

@@ -100,7 +100,7 @@ let \"JoinRequest" = (props: props) => {
   let {gtMobile, gtTablet} = Landing.useBreakpoints()
   let moderationOpts = GroupChatJoinUi.useModerationOpts()
   React.useEffect1(() => {
-    ax->PostUi.metric("groupchat:landingPage:view", dict{"hasSession": JsValue.toUnknown(false)})
+    ax->PostUi.metricEvent(MetricEvent.groupchatLandingPageView, {hasSession: false})
     None
   }, [ax])
   let contextJoinRequest = Landing.useActiveGroupChatJoinRequest()

@@ -210,10 +210,10 @@ let make = ({control, onSelect}: props) => {
         },
       )
     )
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "signin:hostingProviderPressed",
-      dict{"hostingProviderDidChange": JsValue.toUnknown(fixedOption === Custom)},
+      MetricEvent.signinHostingProviderPressed,
+      {hostingProviderDidChange: fixedOption === Custom},
     )
   }, (analytics, onSelect, fixedOption))
   <ServerInputUi.Outer control onClose nativeOptions={{preventExpansion: true}}>

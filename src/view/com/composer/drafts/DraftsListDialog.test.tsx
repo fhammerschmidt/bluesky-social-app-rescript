@@ -5,8 +5,8 @@ import {act, fireEvent, render, screen} from '@testing-library/react-native'
 
 import {type DialogControlProps} from '#/components/Dialog'
 import {DraftsListDialog} from './DraftsListDialog'
-import {useDraftsQuery} from './state/queries'
-import {type DraftSummary} from './state/schema'
+import {type DraftSummary} from './DraftTypes'
+import {useDraftsQuery} from './state/DraftQueries'
 
 const mockMetric = jest.fn((_name: string, _data: unknown) => {})
 const mockDelete = jest.fn(
@@ -22,7 +22,7 @@ jest.mock('#/analytics', () => ({
     metric: (name: string, data: unknown) => mockMetric(name, data),
   }),
 }))
-jest.mock('./state/queries', () => ({
+jest.mock('./state/DraftQueries', () => ({
   useDraftsQuery: jest.fn(),
   useDeleteDraftMutation: () => ({
     mutate: (input: Parameters<typeof mockDelete>[0]) => mockDelete(input),
@@ -74,8 +74,8 @@ jest.mock('#/alf', () => ({
     jest.requireActual<typeof import('react-native')>('react-native').StyleSheet
       .flatten,
   useTheme: () =>
-    jest.requireActual<typeof import('#/alf/themes')>('#/alf/themes').themes
-      .light,
+    jest.requireActual<typeof import('#/alf/alfThemes')>('#/alf/alfThemes')
+      .themes.light,
   useBreakpoints: () => ({gtPhone: false, gtMobile: false, gtTablet: false}),
   select: (name: string, values: Record<string, unknown>) => values[name],
   web: () => undefined,

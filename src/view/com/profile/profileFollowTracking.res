@@ -5,14 +5,14 @@ type pageTracking = {did: option<string>, mutable page: int}
 
 let paginationMetric = kind =>
   switch kind {
-  | Followers => "profile:followers:paginate"
-  | Following => "profile:following:paginate"
+  | Followers => MetricEvent.profileFollowersPaginate
+  | Following => MetricEvent.profileFollowingPaginate
   }
 
 let viewMetric = kind =>
   switch kind {
-  | Followers => "profile:followers:view"
-  | Following => "profile:following:view"
+  | Followers => MetricEvent.profileFollowersView
+  | Following => MetricEvent.profileFollowingView
   }
 
 let usePagination = (kind, ax, pageLength, resolvedDid, itemCount, sort, sortEnabled) => {
@@ -24,13 +24,13 @@ let usePagination = (kind, ax, pageLength, resolvedDid, itemCount, sort, sortEna
     } else {
       switch resolvedDid {
       | Some(did) if JsValue.isTruthy(did) && count >= 3 && count > tracking.current.page =>
-        ax->PostUi.metric(
+        ax->PostUi.metricEvent(
           paginationMetric(kind),
-          dict{
-            "contextProfileDid": JsValue.toUnknown(did),
-            "itemCount": JsValue.toUnknown(itemCount),
-            "page": JsValue.toUnknown(count),
-            "sort": JsValue.toUnknown(sortEnabled ? Some(sort) : None),
+          {
+            contextProfileDid: did,
+            itemCount: Int.toFloat(itemCount),
+            page: Int.toFloat(count),
+            sort: ?(sortEnabled ? Some(sort) : None),
           },
         )
       | _ => ()
@@ -44,13 +44,9 @@ let usePagination = (kind, ax, pageLength, resolvedDid, itemCount, sort, sortEna
 let useView = (kind, ax, resolvedDid, isMe, sort, sortEnabled) => React.useEffect5(() => {
     switch resolvedDid {
     | Some(did) if JsValue.isTruthy(did) =>
-      ax->PostUi.metric(
+      ax->PostUi.metricEvent(
         viewMetric(kind),
-        dict{
-          "contextProfileDid": JsValue.toUnknown(did),
-          "isOwnProfile": JsValue.toUnknown(isMe),
-          "sort": JsValue.toUnknown(sortEnabled ? Some(sort) : None),
-        },
+        {contextProfileDid: did, isOwnProfile: isMe, sort: ?(sortEnabled ? Some(sort) : None)},
       )
     | _ => ()
     }

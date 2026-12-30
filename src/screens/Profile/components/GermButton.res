@@ -155,7 +155,7 @@ module Self = {
         previousRecord
       },
       onSuccess: (previousRecord, _) => {
-        PostUi.metric(ax, "profile:associated:germ:self-disconnect", dict{})
+        PostUi.metricEvent(ax, MetricEvent.profileAssociatedGermSelfDisconnect, {})
         let undo = () =>
           switch previousRecord {
           | Null.Null => ()
@@ -167,7 +167,7 @@ module Self = {
               )
               await ReactQuery.refetchQueries(queryClient, {queryKey: key})
               Toast.showDefault(React.string(translate(Lingui.msgTag`Germ DM reconnected`)))
-              PostUi.metric(ax, "profile:associated:germ:self-reconnect", dict{})
+              PostUi.metricEvent(ax, MetricEvent.profileAssociatedGermSelfReconnect, {})
             }
             reconnect()
             ->JsPromise.catchRaw(e => {
@@ -216,7 +216,7 @@ module Self = {
       <Button
         label={translate(Lingui.msgTag`Learn more about your Germ DM link`)}
         onPress={_ => {
-          PostUi.metric(ax, "profile:associated:germ:click-self-info", dict{})
+          PostUi.metricEvent(ax, MetricEvent.profileAssociatedGermClickSelfInfo, {})
           BadgeUi.openDialog(control)
         }}
         size=#small
@@ -307,7 +307,7 @@ let make = ({germ, profile}: props) => {
         <Link
           to={Link.Path(url)}
           onPress={event => {
-            PostUi.metric(ax, "profile:associated:germ:click-to-chat", dict{})
+            PostUi.metricEvent(ax, MetricEvent.profileAssociatedGermClickToChat, {})
             if isCustomGermDomain(url) {
               NativeEvents.preventGestureDefault(event)
               BadgeUi.openDialog(linkWarningControl)

@@ -125,7 +125,7 @@ module TabBar = {
       | _ => hide ? interests->Array.getUnsafe(0) : "all"
       }}
       onSelectTab={tab => {
-        ax->PostUi.metric("onboarding:suggestedAccounts:tabPressed", dict{"tab": V.toUnknown(tab)})
+        ax->PostUi.metricEvent(MetricEvent.onboardingSuggestedAccountsTabPressed, {tab: tab})
         onSelectInterest(tab == "all" ? Null.null : Null.make(tab))
       }}
       interestsDisplayNames={hide
@@ -149,7 +149,7 @@ module SuggestedProfileCard = {
     position: int,
     category: Null.t<string>,
     onSeen: (string, int) => unit,
-    recSource: option<string>,
+    recSource: option<[#Search]>,
     recId: option<string>,
   }
 
@@ -218,16 +218,16 @@ module SuggestedProfileCard = {
             withIcon=false
             logContext=#OnboardingSuggestedAccounts
             onFollow={() =>
-              ax->PostUi.metric(
-                "suggestedUser:follow",
-                dict{
-                  "logContext": V.toUnknown("Onboarding"),
-                  "location": V.toUnknown("Card"),
-                  "recSource": V.toUnknown(recSource),
-                  "recId": V.toUnknown(recId),
-                  "position": V.toUnknown(position),
-                  "suggestedDid": V.toUnknown(Profile.did(profile)),
-                  "category": V.toUnknown(category),
+              ax->PostUi.metricEvent(
+                MetricEvent.suggestedUserFollow,
+                {
+                  logContext: #Onboarding,
+                  location: #Card,
+                  ?recSource,
+                  ?recId,
+                  position: Int.toFloat(position),
+                  suggestedDid: Profile.did(profile),
+                  category,
                 },
               )}
           />
@@ -282,7 +282,7 @@ let make = React.component((_props: props) => {
   let isError = V.isTruthy(error)
   let isEmpty =
     !isLoading && suggestedUsers->Option.mapOr(false, users => users.actors->Array.length == 0)
-  let recSource = useFullExperience ? None : Some("Search")
+  let recSource = useFullExperience ? None : Some(#Search)
   let recId = suggestedUsers->Option.flatMap(users => users.recId)
   let followableDids = suggestedUsers->Option.mapOr([], users =>
     users.actors
@@ -303,24 +303,24 @@ let make = React.component((_props: props) => {
   )
   let {mutate: followAll, isPending: isFollowingAll} = Query.useActionMutation({
     onMutate: () => {
-      ax->PostUi.metric(
-        "onboarding:suggestedAccounts:followAllPressed",
-        dict{
-          "tab": V.toUnknown(selectedInterest->Null.toOption->Option.getOr("all")),
-          "numAccounts": V.toUnknown(followableDids->Array.length),
+      ax->PostUi.metricEvent(
+        MetricEvent.onboardingSuggestedAccountsFollowAllPressed,
+        {
+          tab: selectedInterest->Null.toOption->Option.getOr("all"),
+          numAccounts: Int.toFloat(followableDids->Array.length),
         },
       )
       followableDids->Array.forEachWithIndex((did, i) =>
-        ax->PostUi.metric(
-          "suggestedUser:follow",
-          dict{
-            "logContext": V.toUnknown("Onboarding"),
-            "location": V.toUnknown("FollowAll"),
-            "recSource": V.toUnknown(recSource),
-            "recId": V.toUnknown(recId),
-            "position": V.toUnknown(i),
-            "suggestedDid": V.toUnknown(did),
-            "category": V.toUnknown(selectedInterest),
+        ax->PostUi.metricEvent(
+          MetricEvent.suggestedUserFollow,
+          {
+            logContext: #Onboarding,
+            location: #FollowAll,
+            ?recSource,
+            ?recId,
+            position: Int.toFloat(i),
+            suggestedDid: did,
+            category: selectedInterest,
           },
         )
       )
@@ -355,15 +355,15 @@ let make = React.component((_props: props) => {
   let onProfileSeen = React.useCallback4((did, position) => {
     if !(seenProfilesRef.current->Set.has(did)) {
       seenProfilesRef.current->Set.add(did)
-      ax->PostUi.metric(
-        "suggestedUser:seen",
-        dict{
-          "logContext": V.toUnknown("Onboarding"),
-          "recSource": V.toUnknown(recSource),
-          "recId": V.toUnknown(recId),
-          "position": V.toUnknown(position),
-          "suggestedDid": V.toUnknown(did),
-          "category": V.toUnknown(selectedInterest),
+      ax->PostUi.metricEvent(
+        MetricEvent.suggestedUserSeen,
+        {
+          logContext: #Onboarding,
+          ?recSource,
+          ?recId,
+          position: Int.toFloat(position),
+          suggestedDid: did,
+          category: selectedInterest,
         },
       )
     }

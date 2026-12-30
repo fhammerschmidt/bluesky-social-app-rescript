@@ -33,11 +33,8 @@ let \"DialogInner" = React.component((
   let haptics = ProfileHeaderActionsUi.useHaptics()
   let control = AfterReportUi.useDialogContext()
   let reportDialogControl = ReportDialog.useReportDialogControl()
-  let {mutateAsync: likeFeed, isPending: isLikePending} = ProfileHeaderLabelerUi.useLikeMutation()
-  let {
-    mutateAsync: unlikeFeed,
-    isPending: isUnlikePending,
-  } = ProfileHeaderLabelerUi.useUnlikeMutation()
+  let {mutateAsync: likeFeed, isPending: isLikePending} = Like.useLikeMutation()
+  let {mutateAsync: unlikeFeed, isPending: isUnlikePending} = Like.useUnlikeMutation()
   let isLiked = JsValue.isTruthy(likeUri)
   let uri = FeedSourceInfo.uri(info)
   let feedRkey = React.useMemo1(

@@ -5,7 +5,7 @@ import {type ErrorEvent} from '@sentry/react-native'
 import {
   dropExpectedNetworkErrors,
   isExpectedSentryNetworkError,
-} from '#/logger/sentry/network-errors'
+} from '#/logger/sentry/SentryNetworkErrors'
 import {com} from '#/lexicons'
 
 const method = getMain(com.atproto.server.describeServer)

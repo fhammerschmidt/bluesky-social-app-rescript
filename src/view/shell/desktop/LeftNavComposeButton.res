@@ -5,7 +5,7 @@ module Style = NativeStyle
 let make = (~minimal) => {
   let {currentAccount} = SessionContexts.useSession()
   let navigation = Navigation.useNavigation()
-  let {openComposer} = LeftNavUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {translate} = Lingui.useLingui()
   let (isFetchingHandle, setIsFetchingHandle) = ReactState.useBoolState(false)
   let fetchHandle = HandleQueries.useFetchHandle()
@@ -39,7 +39,7 @@ let make = (~minimal) => {
     }
   }
   let onPressCompose = async () =>
-    openComposer({mention: await getProfileHandle(), logContext: #Fab})
+    openComposer({mention: ?await getProfileHandle(), logContext: #Fab})
   let {container, button} = ComposeButtonLayout.getComposeButtonLayout({
     minimal,
     isNative: AppEnv.isNative,

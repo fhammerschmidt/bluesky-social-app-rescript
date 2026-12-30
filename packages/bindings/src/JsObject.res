@@ -72,6 +72,9 @@ let omitOwnEnumerable = (source, excluded) => {
 
 @val @scope("Reflect") external hasProperty: ('a, string) => bool = "has"
 
+@unboxed type propertyKey = | ...key | Index(float)
+@val @scope("Reflect") external hasPropertyKey: ('a, propertyKey) => bool = "has"
+
 // Like Reflect.deleteProperty, returns false when a descriptor prevents deletion.
 @val @scope("Reflect") external deleteProperty: ('a, string) => bool = "deleteProperty"
 
@@ -96,7 +99,7 @@ external construct: (constructor<'input, 'result>, array<'input>) => 'result = "
 // The app's production Babel destructuring transform uses this exact runtime
 // helper; retained here for boundaries forwarding open JavaScript props.
 @module("@babel/runtime/helpers/objectWithoutProperties")
-external omitBabelRest: ('a, array<string>) => dict<unknown> = "default"
+external restProps: ('a, array<string>) => dict<unknown> = "default"
 
 // Native spread lowering when an already typed source is copied and overridden.
 @val @scope("Object")
@@ -130,4 +133,42 @@ external defineGetter: ('target, string, getterDescriptor<'a>) => 'target = "def
 external fromIterableEntries: Iterable.t<(string, 'a)> => dict<'a> = "fromEntries"
 
 @module("@babel/runtime/helpers/objectWithoutProperties")
-external omitBabelRestDict: (dict<'a>, array<string>) => dict<'a> = "default"
+external restPropsDict: (dict<'a>, array<string>) => dict<'a> = "default"
+
+// Native object/error introspection for unstructured logging payloads.
+@val @scope(("Error", "prototype")) external isError: unknown => bool = "isPrototypeOf"
+@val @scope("Object") external ownEnumerableKeys: 'a => array<string> = "keys"
+@get external constructorOf: unknown => unknown = "constructor"
+@val external objectConstructor: unknown = "Object"
+
+@val @scope("Object") external getPrototypeOf: 'a => Null.t<unknown> = "getPrototypeOf"
+@val @scope("Object") external objectPrototype: unknown = "prototype"
+
+// Native unstructured object access used by structural sharing. The assignment
+// intentionally retains JS property setter/prototype semantics.
+@set_index external setRaw: (unknown, string, unknown) => unit = ""
+
+@val @scope(("Object", "prototype", "toString"))
+external objectTag: unknown => string = "call"
+
+@send external rawHasOwnProperty: (unknown, string) => bool = "hasOwnProperty"
+@get external rawArrayLength: unknown => int = "length"
+
+// Native Date instance discrimination for unstructured external values.
+@instanceOf("Date")
+type dateInstance = private Date.t
+
+@unboxed
+type dateValue =
+  | DateValue(dateInstance)
+  | Object(dict<unknown>)
+  | String(string)
+  | Number(float)
+  | Boolean(bool)
+  | BigInt(bigint)
+  | Symbol(Symbol.t)
+  | Function(unit => unknown)
+  | @as(null) Null
+  | @as(undefined) Undefined
+
+external dateValue: unknown => dateValue = "%identity"

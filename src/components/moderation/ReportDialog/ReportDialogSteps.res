@@ -24,29 +24,24 @@ module VideoTimestampToggle = {
         comment: "Checkbox shown when reporting a video. The value is the current playback position, formatted as minutes:seconds.",
       }),
     )
-    React.jsxs(
-      ToggleItem.make,
-      {
-        testID: "report:includeVideoTimestamp",
-        name: "includeVideoTimestamp",
-        kind: #checkbox,
-        label,
-        value: selected,
-        onChange,
-        children: ReactElements.RenderChild.node(
-          React.array([
-            React.jsx(ToggleChoice.\"Checkbox", {}),
-            React.jsx(
-              ToggleChoice.\"LabelText",
-              {
-                style: Style.Array([Ui.flex1, Ui.fontNormal, Ui.leadingSnug]),
-                children: React.string(label),
-              },
-            ),
-          ]),
-        ),
-      },
-    )
+    <ToggleItem
+      testID="report:includeVideoTimestamp"
+      name="includeVideoTimestamp"
+      kind=#checkbox
+      label
+      value=selected
+      onChange
+      children={ReactElements.RenderChild.node(
+        <>
+          <ToggleChoice.CheckboxView />
+          <ToggleChoice.LabelTextView
+            style={Style.Array([Ui.flex1, Ui.fontNormal, Ui.leadingSnug])}
+          >
+            {React.string(label)}
+          </ToggleChoice.LabelTextView>
+        </>,
+      )}
+    />
   }
 }
 

@@ -46,19 +46,11 @@ let \"InviteScannerScreen" = React.component((_props: SettingsScreenUi.emptyProp
         // Match bsky.app/profile/{handle} URLs (with or without https://).
         switch /^(?:https?:\/\/)?bsky\.app\/profile\/([^/?#]+)/i->RegExp.exec(url) {
         | None =>
-          PostUi.metric(
-            ax,
-            "invite:scanner:scanned",
-            dict{"result": JsValue.toUnknown("invalidQr")},
-          )
+          PostUi.metricEvent(ax, MetricEvent.inviteScannerScanned, {result: #invalidQr})
           setScannerEnabled(false)
           setShowError(true)
         | Some(result) =>
-          PostUi.metric(
-            ax,
-            "invite:scanner:scanned",
-            dict{"result": JsValue.toUnknown("profileFound")},
-          )
+          PostUi.metricEvent(ax, MetricEvent.inviteScannerScanned, {result: #profileFound})
           setScannerEnabled(false)
           switch result->RegExp.Result.matches {
           | [Some(handle)] =>

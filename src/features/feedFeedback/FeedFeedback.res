@@ -63,7 +63,7 @@ type state = {
   onItemSeen: PostFeedRows.feedRow => unit,
   sendInteraction: Queue.interaction => unit,
   sendVideoWatch?: VideoFeedFeedback.interaction => unit,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   feedSourceInfo: Nullable.t<FeedSourceInfo.t>,
 }
 
@@ -71,7 +71,7 @@ let stateContext: React.Context.t<state> = React.createContext({
   enabled: false,
   onItemSeen: _ => (),
   sendInteraction: _ => (),
-  feedDescriptor: Nullable.undefined,
+  feedDescriptor: None,
   feedSourceInfo: Nullable.undefined,
 })
 
@@ -274,7 +274,7 @@ let useFeedFeedbackCore = (props: coreProps): core => {
   {enabled, sendInteraction, sendVideoWatch}
 }
 
-@get external feedDescriptorRaw: FeedSourceInfo.t => Nullable.t<string> = "feedDescriptor"
+@get external feedDescriptorRaw: FeedSourceInfo.t => option<string> = "feedDescriptor"
 @get external acceptsRaw: FeedSourceInfo.t => Nullable.t<bool> = "acceptsInteractions"
 @get external feedViewRaw: FeedSourceInfo.t => Nullable.t<RescriptAtproto.FeedView.t> = "view"
 @get external feedUriRaw: FeedSourceInfo.t => Nullable.t<string> = "uri"
@@ -289,7 +289,7 @@ let getItemsForFeedback = PostFeedRows.getItemsForFeedback
 let optionalDescriptor = feed =>
   switch feed {
   | Nullable.Value(feed) => feedDescriptorRaw(feed)
-  | _ => Nullable.undefined
+  | _ => None
   }
 
 let useFeedFeedback = (feedSourceInfo, hasSession, viewContext): state => {
@@ -298,7 +298,7 @@ let useFeedFeedback = (feedSourceInfo, hasSession, viewContext): state => {
     Nullable.make(info)
   | _ => Nullable.undefined
   }
-  let isDiscover = isDiscoverFeed(optionalDescriptor(feed))
+  let isDiscover = isDiscoverFeed(Nullable.fromOption(optionalDescriptor(feed)))
   let acceptsInteractions =
     isDiscover ||
     switch feed {
@@ -391,13 +391,13 @@ let \"FeedItemProvider" = React.Context.provider(feedItemContext)
 
 type itemFeedback = {
   item: Nullable.t<feedItem>,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   send: Nullable.t<string> => unit,
   sendUnspecced: unspeccedPayload => unit,
 }
 
 @get external rawSendInteraction: state => Queue.interaction => unknown = "sendInteraction"
-@get external rawStateDescriptor: state => Nullable.t<string> = "feedDescriptor"
+@get external rawStateDescriptor: state => option<string> = "feedDescriptor"
 
 let useFeedItemFeedback = (): itemFeedback => {
   let context = useFeedFeedbackContext()

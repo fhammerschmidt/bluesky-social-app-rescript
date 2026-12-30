@@ -3,17 +3,14 @@ module Client = RescriptAtproto.Client
 
 type response = {actors: array<Profile.view>}
 type params = {q: string, limit: float}
-type loggedOut = {moderationPrefs: SdkModerationTypes.fullPrefs}
 
-@module("#/state/queries/preferences")
-external loggedOut: loggedOut = "DEFAULT_LOGGED_OUT_PREFERENCES"
-
-let defaultModerationOpts: Profile.options = {userDid: None, prefs: loggedOut.moderationPrefs}
+let defaultModerationOpts: Profile.options = {
+  userDid: None,
+  prefs: PreferenceDefaults.loggedOut.moderationPrefs,
+}
 
 @module("#/lexicons") @scope(("app", "bsky", "actor"))
 external search: Client.method<params, response> = "searchActorsTypeahead"
-
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 
 let actorsOf = data =>
   switch Nullable.make(data) {

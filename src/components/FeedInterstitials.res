@@ -192,7 +192,7 @@ module FeedsPlaceholder = {
 }
 
 type viewContext = [#profile | #profileHeader | #feed]
-type logContext = [#DiscoverInterstitial | #ProfileHeader | #ProfileInterstitial]
+type logContext = SuggestedUserMetricPayloads.dismissContext
 
 let logContextFor = context =>
   switch context {
@@ -227,15 +227,15 @@ module SuggestedFollowCard = {
           tabIndex=?focusProps.tabIndex
           onFocus=focusProps.onFocus
           onPress={_ =>
-            PostUi.metric(
+            PostUi.metricEvent(
               analytics,
-              "suggestedUser:press",
-              dict{
-                "logContext": JsValue.toUnknown(logContext),
-                "recId": JsValue.toUnknown(profile.recId),
-                "position": JsValue.toUnknown(position),
-                "suggestedDid": JsValue.toUnknown(Profile.did(profile.actor)),
-                "category": JsValue.toUnknown(Null.null),
+              MetricEvent.suggestedUserPress,
+              {
+                logContext: (logContext :> SuggestedUserMetricPayloads.pressContext),
+                recId: ?profile.recId,
+                position: Int.toFloat(position),
+                suggestedDid: Profile.did(profile.actor),
+                category: Null.null,
               },
             )}
           style={Style.Array([RescriptUi.flexGrow, cursorStyle])}
@@ -258,14 +258,14 @@ module SuggestedFollowCard = {
                     onPress={event => {
                       BadgeUi.preventDefault(event)
                       dismiss(Profile.did(profile.actor))
-                      PostUi.metric(
+                      PostUi.metricEvent(
                         analytics,
-                        "suggestedUser:dismiss",
-                        dict{
-                          "logContext": JsValue.toUnknown(logContext),
-                          "position": JsValue.toUnknown(position),
-                          "suggestedDid": JsValue.toUnknown(Profile.did(profile.actor)),
-                          "recId": JsValue.toUnknown(profile.recId),
+                        MetricEvent.suggestedUserDismiss,
+                        {
+                          logContext,
+                          position: Int.toFloat(position),
+                          suggestedDid: Profile.did(profile.actor),
+                          recId: ?profile.recId,
                         },
                       )
                     }}
@@ -328,16 +328,16 @@ module SuggestedFollowCard = {
                   withIcon=false
                   style={Style.Array([RescriptUi.roundedFull])}
                   onFollow={() =>
-                    PostUi.metric(
+                    PostUi.metricEvent(
                       analytics,
-                      "suggestedUser:follow",
-                      dict{
-                        "logContext": JsValue.toUnknown(logContext),
-                        "location": JsValue.toUnknown("Profile"),
-                        "recId": JsValue.toUnknown(profile.recId),
-                        "position": JsValue.toUnknown(position),
-                        "suggestedDid": JsValue.toUnknown(Profile.did(profile.actor)),
-                        "category": JsValue.toUnknown(Null.null),
+                      MetricEvent.suggestedUserFollow,
+                      {
+                        logContext: (logContext :> SuggestedUserMetricPayloads.followContext),
+                        location: #Profile,
+                        recId: ?profile.recId,
+                        position: Int.toFloat(position),
+                        suggestedDid: Profile.did(profile.actor),
+                        category: Null.null,
                       },
                     )}
                 />
@@ -444,15 +444,15 @@ module ProfileGridView = {
           let did = Profile.did(profile.actor)
           if !(seenProfiles.current->Set.has(did)) {
             seenProfiles.current->Set.add(did)
-            PostUi.metric(
+            PostUi.metricEvent(
               analytics,
-              "suggestedUser:seen",
-              dict{
-                "logContext": JsValue.toUnknown(logContext),
-                "recId": JsValue.toUnknown(profile.recId),
-                "position": JsValue.toUnknown(position),
-                "suggestedDid": JsValue.toUnknown(did),
-                "category": JsValue.toUnknown(Null.null),
+              MetricEvent.suggestedUserSeen,
+              {
+                logContext: (logContext :> SuggestedUserMetricPayloads.seenContext),
+                recId: ?profile.recId,
+                position: Int.toFloat(position),
+                suggestedDid: did,
+                category: Null.null,
               },
             )
           }
@@ -556,12 +556,12 @@ module ProfileGridView = {
                 label={translate(Lingui.msgTag`See more suggested profiles`)}
                 onPress={_ => {
                   BadgeUi.openDialog(followDialogControl)
-                  PostUi.metric(
+                  PostUi.metricEvent(
                     analytics,
-                    "suggestedUser:seeMore",
-                    dict{
-                      "logContext": JsValue.toUnknown(logContext),
-                      "recId": JsValue.toUnknown(recId),
+                    MetricEvent.suggestedUserSeeMore,
+                    {
+                      logContext: (logContext :> SuggestedUserMetricPayloads.seeMoreContext),
+                      ?recId,
                     },
                   )
                 }}
@@ -645,10 +645,14 @@ module ProfileGridView = {
                         focusProps
                         onPress={() => {
                           BadgeUi.openDialog(followDialogControl)
-                          PostUi.metric(
+                          PostUi.metricEvent(
                             analytics,
-                            "suggestedUser:seeMore",
-                            dict{"logContext": JsValue.toUnknown(logContext)},
+                            MetricEvent.suggestedUserSeeMore,
+                            {
+                              logContext: (
+                                logContext :> SuggestedUserMetricPayloads.seeMoreContext
+                              ),
+                            },
                           )
                         }}
                       />

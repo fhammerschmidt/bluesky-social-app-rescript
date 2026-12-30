@@ -21,17 +21,19 @@ let \"ActionsWrapper" = (props: props) => {
             moderationOpts: props.moderationOpts,
             swipeGesture,
             children: trigger =>
-              trigger.isNative
-                ? <AccessibleView
-                    accessible=true
-                    accessibilityActions={[
-                      {name: #activate, label: l(Lingui.msg({message: "Open message options"}))},
-                    ]}
-                    onAccessibilityAction={() => trigger.control->Actions.openNativeMenu(#full)}
-                  >
-                    {props.children}
-                  </AccessibleView>
-                : React.null,
+              switch trigger {
+              | ContextMenuTypes.Native({control}) =>
+                <AccessibleView
+                  accessible=true
+                  accessibilityActions={[
+                    {name: #activate, label: l(Lingui.msg({message: "Open message options"}))},
+                  ]}
+                  onAccessibilityAction={() => control.open_(#full)}
+                >
+                  {props.children}
+                </AccessibleView>
+              | Web(_) => React.null
+              },
           },
         ),
     },
