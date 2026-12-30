@@ -22,7 +22,7 @@ let make = () => {
     setActive(false)
   }
   let blur = () => inputRef.current->Nullable.toOption->Option.forEach(NativeTextInput.blur)
-  let onSubmit = () =>
+  let onSubmit = _ =>
     if query !== "" {
       clear()
       blur()
@@ -48,14 +48,14 @@ let make = () => {
   let {setAnchor} = Sift.refs(sift)
   let {ref, role, ariaControls, ariaExpanded, ariaAutocomplete} = Sift.inputTarget(sift)
   <NativeView.AnchorLayout collapsable=false ref=setAnchor>
-    <SearchInput.SiftAnchor
+    <SearchInput
       hotkey=true
       value=query
-      onFocus={() =>
+      onFocus={_ =>
         if query !== "" {
           setActive(true)
         }}
-      onBlur={() => setActive(false)}
+      onBlur={_ => setActive(false)}
       onChangeText={text => {
         setQuery(_ => text)
         if !active {

@@ -111,12 +111,13 @@ jest.mock('#/components/Autocomplete', () => {
   }
   return {Autocomplete, make: Autocomplete}
 })
-jest.mock('#/components/forms/SearchInput', () => ({
-  SearchInput: (props: InputProps) => {
+jest.mock('#/components/forms/SearchInput', () => {
+  const SearchInput = (props: InputProps) => {
     mockInput(props)
     return null
-  },
-}))
+  }
+  return {SearchInput, make: SearchInput}
+})
 
 function lastInput() {
   return mockInput.mock.lastCall![0]
