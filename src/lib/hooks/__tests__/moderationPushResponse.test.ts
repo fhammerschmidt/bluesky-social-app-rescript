@@ -76,7 +76,9 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/shell/loggedOutState', () => ({
   useLoggedOutViewControls: () => ({setShowLoggedOut: mockSetShowLoggedOut}),
 }))
-jest.mock('#/state/util', () => ({useCloseAllActiveElements: () => mockClose}))
+jest.mock('#/state/ActiveElements', () => ({
+  useCloseAllActiveElements: () => mockClose,
+}))
 jest.mock('#/routes', () => ({}))
 
 const payload = {

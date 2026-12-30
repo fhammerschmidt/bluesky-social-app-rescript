@@ -13,7 +13,6 @@ let \"RQKEY_PARTIAL" = [rqkeyRoot]
 // decrement must leave it alone until a real server response arrives.
 let \"UNREAD_ACCEPTED_CAP" = 100.0
 let \"UNREAD_REQUEST_CAP" = 100.0
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external fifteenSeconds: float = "FIFTEEN"
 
 let useUnreadCountsQuery = () => {
   let client = ListQueryContext.useChatClient()
@@ -23,7 +22,7 @@ let useUnreadCountsQuery = () => {
     queryKey: \"RQKEY"(includeGroupChats),
     queryFn: async () =>
       await Client.call(client, getUnreadCounts, {includeGroupChats: includeGroupChats}),
-    staleTime: fifteenSeconds,
+    staleTime: QueryTiming.fifteenSeconds,
     enabled: hasSession,
   })
 }

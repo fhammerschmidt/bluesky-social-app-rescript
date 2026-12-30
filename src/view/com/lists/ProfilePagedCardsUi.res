@@ -1,17 +1,5 @@
 module Style = NativeStyle
 
-module EmptyState = {
-  type props = {
-    style?: Style.t,
-    icon: TEMPLATE.icon,
-    message: string,
-    textStyle: Style.t,
-    button: option<Lists.emptyStateButton>,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Skeleton = {
   type props = {}
 

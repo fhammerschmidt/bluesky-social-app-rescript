@@ -80,7 +80,7 @@ module Inner = {
       if AppEnv.isNative {
         switch token {
         | Some(token) if token !== "" =>
-          Url.set(params, "platform", NativeApi.Platform.os)
+          Url.set(params, "platform", NativeApi.Platform.os :> string)
           Url.set(params, "token", token)
           if AppEnv.isAndroid {
             payload

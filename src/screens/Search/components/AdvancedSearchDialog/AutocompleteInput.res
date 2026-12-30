@@ -8,7 +8,7 @@ module Shared = AutocompleteInputShared
 
 type props = Field.textProps
 
-let renderItem = props => React.jsx(Auto.itemProfile, dict{...props})
+let renderItem = props => React.jsx(Autocomplete.\"AutocompleteItemProfile", props)
 
 // Web: shared floating autocomplete popover.
 let \"AutocompleteInput" = React.component((props: props) => {
@@ -76,7 +76,7 @@ let \"AutocompleteInput" = React.component((props: props) => {
         )
       : React.null}
     {showDropdown
-      ? <Auto.Autocomplete
+      ? <Autocomplete
           sift
           data=items
           render=renderItem

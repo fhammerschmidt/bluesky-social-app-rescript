@@ -94,8 +94,8 @@ module Inner = {
   let make = () => {
     let navigator = ReactNavigation.useNavigation()
     let closeAll = SettingsRootUi.useCloseAllActiveElements()
-    let {state: policy} = AppShellUi.usePolicyUpdateContext()
-    let welcome = AppShellUi.useWelcomeModal()
+    let {state: policy} = PolicyUpdateContext.usePolicyUpdateContext()
+    let welcome = UseWelcomeModal.useWelcomeModal()
     UseIntentHandler.useIntentHandler()
     React.useEffect2(
       () => Some(ReactNavigation.addStateListenerCallback(navigator, closeAll)),
@@ -109,18 +109,18 @@ module Inner = {
         <NavigationTree.FlatNavigatorView layout=drawerLayout />
       </AppShellUi.ErrorBoundary>
       <ShellComposer />
-      <AppShellUi.MutedWords />
+      <MutedWordsDialog />
       <AppShellUi.Signin />
-      <AppShellUi.Email />
+      <EmailDialog />
       <AgeAssuranceRedirectDialog />
       <LinkWarning />
       <Lightbox />
       <AppShellUi.Nux />
       <ReportDialog.GlobalView />
       <AtmosphereFirstActionWelcomeDialog.Global />
-      {welcome.isOpen ? <AppShellUi.WelcomeModal control=welcome /> : ReactElements.falseNode}
-      {policy.completed ? <AppShellUi.PortalOutlet /> : ReactElements.falseNode}
-      <AppShellUi.PolicyPortal />
+      {welcome.isOpen ? <WelcomeModal control=welcome /> : ReactElements.falseNode}
+      {policy.completed ? <Portal.OutletView /> : ReactElements.falseNode}
+      <PolicyUpdatePortal.OutletView />
     </>
   }
 }
@@ -132,8 +132,8 @@ let make = () => {
   let {currentAccount} = SessionContexts.useSession()
   <NativeView style={Style.Array([Ui.utilScreenOuter, Style.Object(theme.atoms.bg)])}>
     {switch AppShellUi.accountStatus(currentAccount) {
-    | Some("takendown") => <AppShellUi.TakenDown />
-    | Some("deactivated") => <AppShellUi.Deactivated />
+    | Some("takendown") => <TakendownNavigator />
+    | Some("deactivated") => <Deactivated />
     | _ =>
       <>
         {switch AppShellUi.phase(state) {
@@ -147,7 +147,7 @@ let make = () => {
         <RedirectOverlay />
       </>
     }}
-    <AppShellUi.PassiveAnalytics />
+    <PassiveAnalytics />
   </NativeView>
 }
 

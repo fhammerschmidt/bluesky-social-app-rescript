@@ -53,3 +53,6 @@ type headersInput =
 @new external headers: option<headersInput> => headers = "Headers"
 @send external setHeader: (headers, string, string) => unit = "set"
 type headersOverride = {headers: headers}
+
+type keepalivePostOptions = {method: [#POST], headers: dict<string>, body: string, keepalive: bool}
+@val external postKeepalive: (string, keepalivePostOptions) => promise<response> = "fetch"

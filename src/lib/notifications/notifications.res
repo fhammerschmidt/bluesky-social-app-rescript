@@ -54,7 +54,7 @@ let registerPushToken = NativeControl.createAwaitGuard(
   ({client, currentAccount, token, isAgeRestricted}: registration) => {
     let payload: registerInput = {
       serviceDid: appViewForService(accountService(currentAccount)),
-      platform: NativeApi.Platform.os,
+      platform: (NativeApi.Platform.os :> string),
       token: Expo.tokenData(token),
       appId,
       ageRestricted: isAgeRestricted,
@@ -264,7 +264,7 @@ let unregister = NativeControl.createAwaitGuard(
         let {client, service, handle} = client
         let payload: unregisterInput = {
           serviceDid: appViewForService(Some(service)),
-          platform: NativeApi.Platform.os,
+          platform: (NativeApi.Platform.os :> string),
           token: Expo.tokenData(token),
           appId,
         }

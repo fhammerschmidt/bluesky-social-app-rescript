@@ -30,7 +30,7 @@ type declaration = {
 @module("#/lexicons") @scope(("app", "bsky", "notification"))
 external declaration: Client.recordSchema<declaration> = "declaration"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external isRecordNotFoundError: JsPromise.reason => bool = "isRecordNotFoundError"
 
 @get external requiredAccountDid: Nullable.t<ListQueryContext.account> => string = "did"

@@ -31,13 +31,6 @@ module Avatar = {
 
 module NameAndHandle = AdvancedSearchAutocompleteUi.NameAndHandle
 
-module TopicSuggestion = {
-  type props = {topic: TopicAutocomplete.topic, children: (string, React.element) => React.element}
-
-  @module("#/components/Autocomplete/AutocompleteItemTopic")
-  external make: React.component<props> = "TopicSuggestion"
-}
-
 module TopicLink = {
   type props = {
     to: string,

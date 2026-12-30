@@ -1,4 +1,4 @@
 let compressToFit: (
-  MediaImageTypes.imageMeta,
+  MediaImageTypes.imageGeometry,
   MediaImageTypes.compressionOptions,
 ) => promise<MediaImageTypes.pickerImage>

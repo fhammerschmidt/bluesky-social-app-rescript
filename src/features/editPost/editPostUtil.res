@@ -256,35 +256,33 @@ let canAddSelfLabels = (record: postRecord) => {
   }
 }
 
-type selfLabel = [#sexual | #nudity | #porn | #"graphic-media"]
 let selfLabels = Moderation.\"SELF_LABELS"
-let selfLabelToString = (label: selfLabel) => (label :> string)
 
 let getSelfLabels = (record: postRecord) =>
   switch Lex.asMatch(Lex.selfLabels, record.labels) {
   | Nullable.Value(labels) =>
     labels.values
     ->Array.map(label => label.val)
-    ->Array.filterMap(val => selfLabels->Array.find(label => selfLabelToString(label) === val))
+    ->Array.filter(val => selfLabels->Array.some(label => (label :> string) === val))
   | _ => []
   }
 
 external labelSetOfSelfLabels: Lex.selfLabels => Lex.labelSet = "%identity"
 
-let withAddedSelfLabels = (record: postRecord, labels: array<selfLabel>) => {
+let withAddedSelfLabels = (record: postRecord, labels: array<string>) => {
   let existing = switch Lex.asMatch(Lex.selfLabels, record.labels) {
   | Nullable.Value(labels) => labels.values
   | _ => []
   }
   let vals = existing->Array.map(label => label.val)->Set.fromArray
-  let added = labels->Array.filter(val => !(vals->Set.has(val->selfLabelToString)))
+  let added = labels->Array.filter(val => !(vals->Set.has(val)))
   if added->Array.length == 0 {
     record.labels
   } else {
     Nullable.make(
       labelSetOfSelfLabels({
         tag: "com.atproto.label.defs#selfLabels",
-        values: existing->Array.concat(added->Array.map(val => {Lex.val: val->selfLabelToString})),
+        values: existing->Array.concat(added->Array.map(val => {Lex.val: val})),
       }),
     )
   }

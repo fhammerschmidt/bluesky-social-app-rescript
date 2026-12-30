@@ -47,7 +47,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
   let theme = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let blockMemberPrompt = DmReactionUi.usePromptControl()
   let removeMemberPrompt = DmReactionUi.usePromptControl()
   let (menuDidOpen, setMenuDidOpen) = React.useState(() => false)
@@ -100,7 +100,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
     }
   let handleMessageMember = requireEmailVerification(
     messageMember,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

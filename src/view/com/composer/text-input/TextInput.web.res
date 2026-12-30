@@ -27,11 +27,6 @@ type mentionOptions = {
 
 type emoji = {native: string}
 
-module Portal = {
-  type props = {children: React.element}
-  @module("#/components/Portal") external make: React.component<props> = "Portal"
-}
-
 let webStyles = NativeApi.StyleSheet.create({
   "container": Style.Object(
     dict{

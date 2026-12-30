@@ -70,7 +70,7 @@ jest.mock('#/state/queries/profile', () => ({
   },
   useProfileUpdateMutation: () => mockProfileMutation,
 }))
-jest.mock('#/state/queries/content-visibility', () => ({
+jest.mock('#/state/queries/ContentVisibility', () => ({
   useContentVisibilityQuery: () => ({
     data: mockVisibility,
     isPending: mockQueryPending,
@@ -97,6 +97,9 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/components/dialogs/EmailDialog', () => ({
   useEmailDialogControl: () => mockEmail,
   EmailDialogScreenID: {Manage2FA: 'Manage2FA'},
+}))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => mockEmail,
 }))
 jest.mock('#/screens/Settings/components/DisableEmail2FADialog', () => ({
   DisableEmail2FADialog: ({control}: {control: unknown}) => {

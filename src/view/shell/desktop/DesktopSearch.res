@@ -5,7 +5,7 @@ module Results = {
   let make = (~query, ~sift, ~onSelect, ~onDismiss) =>
     switch TopicAutocomplete.useSearchAutocomplete(query) {
     | items if JsValue.isTruthy(items) && Array.length(items) > 0 =>
-      <SearchAutocompleteInputUi.Dropdown sift data=items onSelect onDismiss />
+      <Autocomplete sift data=items onSelect onDismiss />
     | _ => React.null
     }
 }

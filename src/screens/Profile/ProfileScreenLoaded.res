@@ -36,6 +36,9 @@ let styles = NativeApi.StyleSheet.create({
   ),
 })
 
+// The root shell action is intentionally unguarded. Profile composition must
+// use the same require-email-verification wrapper as the original screen.
+
 @react.componentWithProps
 let make = (
   {profile: profileUnshadowed, moderationOpts, hideBackButton, isPlaceholderProfile, ?tab}: props,
@@ -45,9 +48,9 @@ let make = (
   let {height: windowHeight} = NativeDimensions.useWindowDimensions()
   let profile = ProfileShadow.useProfileShadow(profileUnshadowed)
   let {hasSession, currentAccount} = SessionContexts.useSession()
-  let {openComposer} = ShellComposerState.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let did = ProfileModeration.did(profile)
   let handle = ProfileModeration.handle(profile)
   let associated = ProfileModeration.associated(profile)
@@ -141,7 +144,7 @@ let make = (
   )
   let wrappedNavToWizard = requireEmailVerification(
     navToWizard,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,
@@ -187,7 +190,7 @@ let make = (
     if isMe {
       let label = translate(message)
       Some({
-        EmptyStateUi.label,
+        EmptyState.label,
         text: label,
         onPress: _ => openComposer({logContext: #ProfileFeed}),
         size: #small,
@@ -243,7 +246,7 @@ let make = (
           ignoreFilterFor=did
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No replies yet`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconMessage.\"Message_Stroke1_Corner0_Rounded_Filled",
           )}
         />
@@ -258,7 +261,7 @@ let make = (
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No media yet`)}
           emptyStateButton=?{composeButton(Lingui.msgTag`Post a photo`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(SvgIconImage.\"Image_Stroke1_Corner0_Rounded")}
+          emptyStateIcon={EmptyState.componentIcon(SvgIconImage.\"Image_Stroke1_Corner0_Rounded")}
         />
       | Videos =>
         <Feed
@@ -271,7 +274,7 @@ let make = (
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No video posts yet`)}
           emptyStateButton=?{composeButton(Lingui.msgTag`Post a video`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconVideoClip.\"VideoClip_Stroke1_Corner0_Rounded",
           )}
         />
@@ -285,9 +288,7 @@ let make = (
           ignoreFilterFor=did
           setScrollViewTag
           emptyStateMessage={translate(Lingui.msgTag`No likes yet`)}
-          emptyStateIcon={EmptyStateUi.componentIcon(
-            SvgIconHeart2.\"Heart2_Stroke1_Corner0_Rounded",
-          )}
+          emptyStateIcon={EmptyState.componentIcon(SvgIconHeart2.\"Heart2_Stroke1_Corner0_Rounded")}
         />
       | Feeds =>
         <ProfileFeedgens
@@ -316,14 +317,14 @@ let make = (
           )}
           emptyStateButton=?{isMe
             ? Some({
-                EmptyStateUi.label: translate(Lingui.msgTag`Create a Starter Pack`),
+                EmptyState.label: translate(Lingui.msgTag`Create a Starter Pack`),
                 text: translate(Lingui.msgTag`Create a Starter Pack`),
                 onPress: _ => wrappedNavToWizard(),
                 color: #primary,
                 size: #small,
               })
             : None}
-          emptyStateIcon={EmptyStateUi.componentIcon(
+          emptyStateIcon={EmptyState.componentIcon(
             SvgIconCircleAndSquare.\"Circle_And_Square_Stroke1_Corner0_Rounded_Filled",
           )}
         />
@@ -347,9 +348,9 @@ let make = (
       children={PagerWithHeader.Multiple(tabs->Array.map(tab => Null.make(renderTab(tab))))}
     />
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress=onPressCompose
+          onPress={_ => onPressCompose()}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -357,7 +358,7 @@ let make = (
               "fill": JsValue.toUnknown(Ui.white(theme.palette)),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={translate(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />

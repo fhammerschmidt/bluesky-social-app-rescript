@@ -79,12 +79,11 @@ jest.mock('#/lib/lexClient', () => ({
     return mockClient
   },
 }))
-jest.mock('#/state/queries', () => ({
-  STALE: {
-    INFINITY: Infinity,
-    MINUTES: {FIVE: 300000, ONE: 60000},
-    SECONDS: {THIRTY: 30000},
-  },
+jest.mock('#/state/queries/QueryTiming', () => ({
+  staleForever: Infinity,
+  fiveMinutes: 300000,
+  oneMinute: 60000,
+  thirtySeconds: 30000,
 }))
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({

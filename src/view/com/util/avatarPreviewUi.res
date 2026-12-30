@@ -22,13 +22,6 @@ external unstableCacheProfileView: (ReactQuery.client, Profile.view) => unknown 
 type profileLink = {did: string, handle: string}
 @module("#/lib/routes/links") external makeProfileLink: profileLink => string = "makeProfileLink"
 
-module ProfileHoverCard = {
-  type props = {did: string, disable: Nullable.t<bool>, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module Button = {
   type props = {
     label: string,
@@ -51,4 +44,18 @@ module Link = {
   }
 
   @module("#/components/Link") external make: React.component<props> = "Link"
+}
+
+// The memoized preview forwards open avatar props internally. Closed callers
+// can use this shared typed subset without reconstructing the foreign object.
+module Previewable = {
+  type props = {
+    size: float,
+    profile: ProfileModeration.view,
+    moderation?: ProfileModeration.ui,
+    @as("type") kind?: AvatarReadOnly.kind,
+  }
+
+  @module("#/view/com/util/UserAvatar")
+  external make: React.component<props> = "PreviewableUserAvatar"
 }

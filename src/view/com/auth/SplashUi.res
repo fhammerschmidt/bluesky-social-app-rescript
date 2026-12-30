@@ -7,7 +7,7 @@ type props = {
 module Style = NativeStyle
 
 module Logo = {
-  type props = {width: float, fill: string, style?: Style.t}
+  type props = {width: float, fill?: string, style?: Style.t, allowVariants?: bool}
   @module("#/view/icons/Logo") external make: React.component<props> = "Logo"
 }
 
