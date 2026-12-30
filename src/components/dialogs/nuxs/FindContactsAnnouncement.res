@@ -89,7 +89,7 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
           size=#large
           color=#primary
           onPress={() => {
-            PostUi.metric(ax, "contacts:nux:ctaPressed", dict{})
+            PostUi.metricEvent(ax, MetricEvent.contactsNuxCtaPressed, {})
             BadgeUi.closeThen(control, () =>
               NuxDialogUi.navigate({name: #FindContactsFlow, params: None})
             )

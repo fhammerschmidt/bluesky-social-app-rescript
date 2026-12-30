@@ -44,10 +44,7 @@ module OptedOutControls = {
                 color=#secondary
                 disabled=isPending
                 onPress={() => {
-                  ax->PostUi.metric(
-                    "starterPack:removeUser",
-                    dict{"context": JsValue.toUnknown("opt-out")},
-                  )
+                  ax->PostUi.metricEvent(MetricEvent.starterPackRemoveUser, {context: #"opt-out"})
                   removeMembership({
                     listUri,
                     actorDid: item->Graph.listItemSubject->Graph.subjectDid,

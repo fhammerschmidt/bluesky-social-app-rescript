@@ -6,7 +6,7 @@ import {type Dimensions} from '#/components/Lightbox/types'
 import {type app} from '#/lexicons'
 import {type EmbedType} from '#/types/bsky/post'
 import {ImageEmbed} from './ImageEmbed'
-import {PostEmbedViewContext} from './types'
+import {PostEmbedViewContext} from './PostEmbedTypes'
 
 let mockAndroid = false
 let mockExpanded = false

@@ -109,17 +109,19 @@ jest.mock('#/components/icons/SvgIconArrowRotate', () => ({
 jest.mock('#/components/icons/SvgIconMessage', () => ({
   Message_Stroke1_Corner0_Rounded_Filled: () => null,
 }))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (props: Record<string, unknown>) => {
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (props: Record<string, unknown>) => {
+    'use no memo'
     mockEmpty(props)
     return mockCreateElement(
       MockText,
       {testID: props.testID as string},
       props.message as string,
     )
-  },
-}))
-jest.mock('#/view/com/util/forms/Button', () => ({
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
+jest.mock('#/view/com/util/forms/LegacyFormButton', () => ({
   Button: (props: Record<string, unknown> & {children: ReactNode}) => {
     mockRetry(props)
     return mockCreateElement(MockView, {testID: 'retry-button'}, props.children)

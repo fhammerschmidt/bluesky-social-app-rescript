@@ -56,7 +56,7 @@ jest.mock('#/state/session', () => ({
   usePdsClient: () => mockPds,
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => mockAx}))
-jest.mock('#/lib/api', () => ({
+jest.mock('#/lib/api/UploadBlob', () => ({
   uploadBlob: (...args: [unknown, string, string]) => mockUpload(...args),
 }))
 jest.mock('#/lib/api/resolve', () => ({

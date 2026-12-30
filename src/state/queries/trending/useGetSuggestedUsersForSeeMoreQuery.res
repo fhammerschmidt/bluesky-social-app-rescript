@@ -14,7 +14,7 @@ let useGetSuggestedUsersForSeeMoreQuery = (props: option<props>) => {
   let {data: preferences} = RecommendationQueries.usePreferences()
   ReactQuery.useEnabledStaleQuery({
     enabled: props.enabled->Option.getOr(true),
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createGetSuggestedUsersForSeeMoreQueryKey({
       category: ?props.category,
       limit: ?props.limit,

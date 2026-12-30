@@ -33,11 +33,7 @@ let \"AccountStatus" = React.component((
   let hasActiveStrikes = hasActiveStrikes->Option.getOr(false)
   let enforcement = enforcement->Option.filter(JsValue.isTruthy)
   let onPress = () => {
-    PostUi.metric(
-      ax,
-      "moderation:inbox:viewAccountStatus",
-      dict{"status": JsValue.toUnknown(status)},
-    )
+    PostUi.metricEvent(ax, MetricEvent.moderationInboxViewAccountStatus, {status: status})
     BadgeUi.openDialog(control)
     markSeen.mutate({sections: ["accountStatus"]})
   }

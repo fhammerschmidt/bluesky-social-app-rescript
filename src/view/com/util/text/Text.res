@@ -67,7 +67,7 @@ let make = (props: props) => {
   let kind = kind->Option.getOr(#md)
   let theme = ThemeContext.useTheme()
   let {fonts} = RescriptUi.useAlf()
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["type", "children", "emoji", "lineHeight", "style", "title", "dataSet", "selectable"],
   )
@@ -97,10 +97,9 @@ let make = (props: props) => {
       NativeTextView.Legacy.textProps({uiTextView, selectable, style: normalized, dataSet}, rest),
     (normalized, rest, selectable, uiTextView, dataSet),
   )
-  React.jsx(
-    NativeTextView.Legacy.make,
-    NativeTextView.Legacy.renderProps(textProps, {children: children->Option.getUnsafe}),
-  )
+  <NativeTextView.Legacy
+    {...NativeTextView.Legacy.renderProps(textProps, {children: children->Option.getUnsafe})}
+  />
 }
 
 let \"Text" = make

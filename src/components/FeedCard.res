@@ -316,8 +316,52 @@ type toggleArgs = {
   failureMessage: unit => string,
 }
 
-@module("./feedCardNativeActions")
-external toggleFeedSave: (toggleArgs, RescriptUi.gestureEvent) => promise<unit> = "toggleFeedSave"
+type toggleLog = {message: string, pin: option<bool>}
+
+// Preserve the raw native error argument supplied by the existing logger API.
+@module("#/logger") @scope("logger")
+external logToggleError: (JsPromise.reason, toggleLog) => unit = "error"
+
+let toggleFeedSave = (
+  {
+    savedFeedConfig,
+    saveFeeds,
+    removeFeed,
+    uri,
+    kind,
+    pin,
+    onSavedFeedChange,
+    successMessage,
+    failureMessage,
+  }: toggleArgs,
+  event,
+) =>
+  NativeControl.createSelectedAwaitGuard(() => {
+    event->RescriptUi.preventDefault
+    event->RescriptUi.stopPropagation
+    let pinned = pin->Option.getOr(false)
+    Some({
+      start: () =>
+        switch savedFeedConfig {
+        | Some(config) => removeFeed(config)
+        | None => saveFeeds([{kind, value: uri, pinned}])
+        },
+      onSuccess: () => {
+        let action = switch (savedFeedConfig, pinned) {
+        | (Some(_), true) => #unpin
+        | (Some(_), false) => #unsave
+        | (None, true) => #pin
+        | (None, false) => #save
+        }
+        onSavedFeedChange->Option.forEach(callback => callback(action))
+        ProfileListMenuUi.showToast(successMessage())
+      },
+      onFailure: reason => {
+        logToggleError(reason, {message: "FeedCard: failed to update feeds", pin})
+        ProfileListMenuUi.showErrorToast(failureMessage(), {kind: #error})
+      },
+    })
+  })()
 
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 

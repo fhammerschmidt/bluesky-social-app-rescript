@@ -1,15 +1,8 @@
 module Style = NativeStyle
 
-type permutation = {
-  id: string,
-  name: string,
-  group: string,
-  post: RescriptAtproto.PostView.t,
-  postNumbering: Nullable.t<Const.numbering>,
-}
-
-@module("./storybookPermutations") external permutations: array<permutation> = "PERMUTATIONS"
-@module("./storybookPermutations") external groups: array<string> = "PERMUTATION_GROUPS"
+type permutation = StorybookPermutations.permutation
+let permutations = StorybookPermutations.permutations
+let groups = StorybookPermutations.groups
 @module("#/env") external isWeb: bool = "IS_WEB"
 
 let skies: array<Const.sky> = [#day, #night]
@@ -112,7 +105,7 @@ module Capturer = {
         <StoryImage
           ref={ReactRef.Object(storyRef)}
           post=props.job.permutation.post
-          postNumbering=props.job.permutation.postNumbering
+          postNumbering={Nullable.fromOption(props.job.permutation.postNumbering)}
           sky=props.job.sky
           onReady={() =>
             timer.current = Nullable.make(Timer.setTimeout(() => capture()->ignore, settleMs))}
@@ -265,7 +258,7 @@ let \"PostImageStorybook" = React.component((_props: props) => {
           let prefix: result = {
             id: doneJob.permutation.id,
             name: doneJob.permutation.name,
-            group: doneJob.permutation.group,
+            group: (doneJob.permutation.group :> string),
             sky: doneJob.sky,
             canShare: switch moderationOpts {
             | Nullable.Value(options) =>
@@ -295,10 +288,10 @@ let \"PostImageStorybook" = React.component((_props: props) => {
   } else {
     <NativeView style={Style.Array([RescriptUi.gap2xl])} testID="postImageStorybook">
       <NativeView style={Style.Array([RescriptUi.gapSm])}>
-        {React.jsx(RescriptUi.Heading2.make, heading2Props(~children=React.string("Post image")))}
+        {<RescriptUi.Heading2 {...heading2Props(~children=React.string("Post image"))} />}
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}>
           {React.string(
-            "Every case in storybookPermutations.ts, drawn on both skies and captured one at a time, the way the share screen does. Captures are saved with a manifest.json in:",
+            "Every case in storybookPermutations.res, drawn on both skies and captured one at a time, the way the share screen does. Captures are saved with a manifest.json in:",
           )}
         </RescriptUi.Text>
         <RescriptUi.Text
@@ -349,8 +342,8 @@ let \"PostImageStorybook" = React.component((_props: props) => {
       }}
       {groups
       ->JsArray.map(group =>
-        <NativeView key=group style={Style.Array([RescriptUi.gapLg])}>
-          <RescriptUi.Heading3>{React.string(group)}</RescriptUi.Heading3>
+        <NativeView key={group :> string} style={Style.Array([RescriptUi.gapLg])}>
+          <RescriptUi.Heading3>{React.string(group :> string)}</RescriptUi.Heading3>
           {permutations
           ->JsArray.filter(permutation => permutation.group === group)
           ->JsArray.map(

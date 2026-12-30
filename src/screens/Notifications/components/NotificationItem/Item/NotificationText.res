@@ -75,7 +75,7 @@ module NameLink = {
     let theme = RescriptUi.useTheme()
     let {translate} = Lingui.useLingui()
     let name = useDisplayName(profile)
-    <PostUi.ProfileHoverCard did={ProfileModeration.did(profile)} inline=true>
+    <ProfileHoverCardUi did={ProfileModeration.did(profile)} inline=true>
       <RescriptUi.InlineLinkText
         to={PostUi.makeProfileLink(profile, [])}
         label={translate(Lingui.msgTag`Go to ${Lingui.Text(name)}’s profile`)}
@@ -100,7 +100,7 @@ module NameLink = {
         {React.string(Bidi.forceLTR(name))}
         <ProfileBadges profile size=#sm inline=true />
       </RescriptUi.InlineLinkText>
-    </PostUi.ProfileHoverCard>
+    </ProfileHoverCardUi>
   }
 }
 

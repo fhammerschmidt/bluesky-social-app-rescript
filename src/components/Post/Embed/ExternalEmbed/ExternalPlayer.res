@@ -6,21 +6,6 @@ type props = {link: PostEmbedUi.link, params: EmbedPlayer.params, post?: Rescrip
 // The aspect is already a native style record, not an array or registered ID.
 external aspectStyle: EmbedPlayer.aspect => Style.t = "%identity"
 
-type activation = {
-  postUri: option<string>,
-  postAuthorDid: option<string>,
-  source: EmbedPlayer.source,
-  playerType: EmbedPlayer.playerType,
-  mediaType: [#video | #audio | #gif | #other],
-}
-
-@send
-external playerActivated: (
-  PostUi.analytics,
-  @as("externalEmbed:playerActivated") _,
-  activation,
-) => unit = "metric"
-
 module EventStopper = {
   type props = {style: Style.t, children: React.element}
   @module("#/view/com/util/EventStopper") external make: React.component<props> = "EventStopper"
@@ -108,13 +93,14 @@ let \"ExternalPlayer" = React.component((props: props) => {
   let (isLoading, setIsLoading) = ReactState.useBoolState(true)
   let activatePlayer = React.useCallback6(() => {
     if !isPlayerActive {
-      playerActivated(
+      PostUi.metricEvent(
         ax,
+        MetricEvent.externalEmbedPlayerActivated,
         {
-          postUri: post->Option.map(RescriptAtproto.PostView.uri),
-          postAuthorDid: post->Option.map(RescriptAtproto.PostView.authorDid),
-          source: params.source,
-          playerType: params.type_,
+          postUri: ?(post->Option.map(RescriptAtproto.PostView.uri)),
+          postAuthorDid: ?(post->Option.map(RescriptAtproto.PostView.authorDid)),
+          source: (params.source :> string),
+          playerType: (params.type_ :> string),
           mediaType: EmbedPlayer.getEmbedPlayerMediaType(params.type_),
         },
       )

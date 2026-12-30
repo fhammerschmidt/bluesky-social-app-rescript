@@ -168,10 +168,10 @@ module NoticeDetails = {
                   variant=#outline
                   color=#secondary
                   onPress={() => {
-                    PostUi.metric(
+                    PostUi.metricEvent(
                       ax,
-                      "moderation:inbox:startAppeal",
-                      dict{"type": JsValue.toUnknown(actionKind(appealedAction))},
+                      MetricEvent.moderationInboxStartAppeal,
+                      {type_: ?actionKind(appealedAction)},
                     )
                     BadgeUi.openDialog(appealDialogControl)
                   }}
@@ -248,7 +248,7 @@ let \"ModerationInboxNoticeDetailsScreen" = React.component(({route}: props) => 
       if (
         hasSession && JsValue.isTruthy(moderationService) && JsValue.isTruthy(subject) && !notFound
       ) {
-        PostUi.metric(ax, "moderation:inbox:viewNotice", dict{})
+        PostUi.metricEvent(ax, MetricEvent.moderationInboxViewNotice, {})
       }
     }, (ax, hasSession, moderationService, subject, notFound)))
   switch (moderationService, subject) {

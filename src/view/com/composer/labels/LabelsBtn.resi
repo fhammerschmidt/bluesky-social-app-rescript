@@ -1,7 +1,7 @@
 type props = {
-  labels: array<Moderation.selfLabel>,
-  lockedLabels?: array<Moderation.selfLabel>,
-  onChange: array<Moderation.selfLabel> => unit,
+  labels: array<string>,
+  lockedLabels?: array<string>,
+  onChange: array<string> => unit,
 }
 
 let \"LabelsBtn": React.component<props>

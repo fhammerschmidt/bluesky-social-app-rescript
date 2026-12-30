@@ -191,7 +191,7 @@ module SayHelloInner = {
   let make = (~profile: Profile.view) => {
     let {translate} = Lingui.useLingui()
     let navigation = ReactNavigation.useNavigation()
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let profile = ProfileShadow.useProfileShadow(profile)
     let {mutate: getConvoForMembers, isPending} = GetConvoForMembers.useGetConvoForMembers({
       onSuccess: ({convo}) =>
@@ -211,7 +211,7 @@ module SayHelloInner = {
     } else {
       let onPress = requireEmail(
         () => getConvoForMembers([Profile.did(profile)]),
-        {
+        ~config={
           instructions: [
             React.jsxKeyed(
               Lingui.transComponent,

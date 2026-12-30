@@ -48,9 +48,7 @@ type childProps = {children: React.element, style?: Style.t}
 let styleOrUndefined = style => style->Option.getOr(Style.Undefined)
 
 let rest = (props, excluded) =>
-  AppEnv.isWeb
-    ? JsObject.omitOwnEnumerable(props, excluded)
-    : JsObject.omitBabelRest(props, excluded)
+  AppEnv.isWeb ? JsObject.omitOwnEnumerable(props, excluded) : JsObject.restProps(props, excluded)
 
 module ContentView = {
   type props = childProps
@@ -69,10 +67,7 @@ module ContentView = {
       [style],
     )
     let base: NativeView.props = {style: contentStyle, children}
-    React.jsx(
-      NativeView.make,
-      ObjectSpread.copyUpdate(base, () => rest(props, ["children", "style"])),
-    )
+    <NativeView {...ObjectSpread.copyUpdate(base, () => rest(props, ["children", "style"]))} />
   }
 }
 
@@ -89,10 +84,9 @@ module TextView = {
     let forwarded: Typography.props = ObjectSpread.fromCopiedFields(
       rest(props, ["children", "style"]),
     )
-    React.jsx(
-      Typography.make,
-      ObjectSpread.copyUpdate(forwarded, (): Typography.props => {style: textStyle, children}),
-    )
+    <Typography
+      {...ObjectSpread.copyUpdate(forwarded, (): Typography.props => {style: textStyle, children})}
+    />
   }
 }
 
@@ -113,7 +107,7 @@ module ButtonView = {
   let make = (props: props) => {
     let {children, label} = props
     let base: Button.props = {size: #tiny, children, label}
-    React.jsx(Button.Render.make, ObjectSpread.copyUpdate(base, () => rest(props, ["children"])))
+    <Button.Render {...ObjectSpread.copyUpdate(base, () => rest(props, ["children"]))} />
   }
 }
 
