@@ -5,19 +5,6 @@ type session = {accounts: array<SessionAccount.t>, currentAccount: Nullable.t<Se
 type sessionApi = {logoutEveryAccount: [#Settings] => unit, removeAccount: SessionAccount.t => unit}
 @module("#/state/session") external useSessionApi: unit => sessionApi = "useSessionApi"
 
-type profileQuery = {data: Nullable.t<Profile.view>}
-type profileProps = {did: option<string>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileProps => profileQuery = "useProfileQuery"
-
-type profiles = {profiles: Nullable.t<array<Profile.view>>}
-type profilesQuery = {data: Nullable.t<profiles>}
-type profilesProps = {handles: array<string>}
-
-@module("#/state/queries/profile")
-external useProfilesQuery: profilesProps => profilesQuery = "useProfilesQuery"
-
 @module("#/components/contacts/countryAllowlist")
 external useContactsEnabled: unit => bool = "useIsFindContactsFeatureEnabledBasedOnGeolocation"
 

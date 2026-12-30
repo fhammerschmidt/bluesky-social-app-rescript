@@ -1,11 +1,5 @@
 module Style = NativeStyle
 
-type actorsParams = {actors: array<string>}
-
-@module("#/lexicons") @scope(("app", "bsky", "actor"))
-external getProfiles: RescriptAtproto.Client.method<actorsParams, AccountListUi.profilesResult> =
-  "getProfiles"
-
 type pressable
 
 @module("#/lib/custom-animations/PressableScale")

@@ -633,6 +633,8 @@ external useVariableLifecycleMutation: variableLifecycleOptions<
 // These getter projections preserve the original eager reads of TanStack tracked
 // query/mutation fields, and capture callback values rather than rebinding this.
 @get external fullDataObserved: fullQueryResult<'result> => Nullable.t<'result> = "data"
+// TanStack query data is undefined until available; do not normalize the raw option.
+@get external fullDataOption: fullQueryResult<'result> => option<'result> = "data"
 @get external fullPlaceholderObserved: fullQueryResult<'result> => bool = "isPlaceholderData"
 @get external fullErrorObserved: fullQueryResult<'result> => Nullable.t<unknown> = "error"
 @get external fullRefetchObserved: fullQueryResult<'result> => unit => promise<unknown> = "refetch"

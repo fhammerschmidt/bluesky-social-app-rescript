@@ -9,12 +9,6 @@ type preferencesResult = {data: Nullable.t<NuxDialogUi.preferences>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => preferencesResult = "usePreferencesQuery"
 
-type profileOptions = {did: option<string>, staleTime: float}
-type profileResult = {data: Nullable.t<NuxDialogUi.profile>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileOptions => profileResult = "useProfileQuery"
-
 type onboarding = {isActive: bool}
 @module("#/state/ShellState") external useOnboardingState: unit => onboarding = "useOnboardingState"
 @get external features: PostUi.analytics => NuxDialogUi.featureGates = "features"

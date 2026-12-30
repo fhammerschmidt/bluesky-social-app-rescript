@@ -430,12 +430,12 @@ let \"SettingsScreen" = React.component((_props: props) => {
   let switchAccountControl = BadgeUi.useDialogControl()
   let signOutPromptControl = DraftUi.usePromptControl()
   let currentDid = currentAccount->Nullable.toOption->Option.map(account => account.did)
-  let {data: profile} = SettingsRootUi.useProfileQuery({did: currentDid})
-  let {data: otherProfiles} = SettingsRootUi.useProfilesQuery({
+  let profile = ProfileQueries.useProfileQuery({did: currentDid})->ReactQuery.fullDataObserved
+  let otherProfiles = ProfileQueries.useProfilesQuery({
     handles: accounts
     ->Array.filter(acc => Some(acc.did) != currentDid)
     ->Array.map(account => account.handle),
-  })
+  })->ReactQuery.fullDataObserved
   let {pendingDid, onPressSwitchAccount} = UseAccountSwitcher.useAccountSwitcher()
   let (showAccounts, setShowAccounts) = ReactState.BoolUpdate.useState(false)
   let (showDevOptions, setShowDevOptions) = ReactState.BoolUpdate.useState(false)
@@ -513,7 +513,7 @@ let \"SettingsScreen" = React.component((_props: props) => {
                         account
                         profile={otherProfiles
                         ->Nullable.toOption
-                        ->Option.flatMap(d => d.profiles->Nullable.toOption)
+                        ->Option.flatMap(d => d.profiles->Nullable.make->Nullable.toOption)
                         ->Option.flatMap(
                           profiles => profiles->Array.find(p => Profile.did(p) == account.did),
                         )}

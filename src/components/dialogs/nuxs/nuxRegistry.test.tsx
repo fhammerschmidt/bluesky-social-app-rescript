@@ -88,6 +88,11 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/queries/preferences', () => ({
   usePreferencesQuery: () => ({data: mockPreferences}),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (params: unknown) => {
     mockProfileQuery(params)

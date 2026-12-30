@@ -37,7 +37,7 @@ let make = ({?onDismiss}: props) => {
           queryKey: ProfileQueryCache.profilesQueryKey(actors),
           staleTime: QueryTiming.fiveMinutes,
           queryFn: async () =>
-            await RescriptAtproto.Client.call(client, LoggedOutUi.getProfiles, {actors: actors}),
+            await RescriptAtproto.Client.call(client, ProfileQueries.getProfiles, {actors: actors}),
         },
       )->ignore
     }

@@ -114,6 +114,11 @@ jest.mock('#/state/queries/unstableProfileCache', () => {
     unstableCacheProfileView: original.unstableCacheProfileView,
   }
 })
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (...args: unknown[]) => {
     mockCalls.push(args)

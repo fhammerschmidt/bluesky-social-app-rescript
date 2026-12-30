@@ -128,18 +128,18 @@ module Inner = {
 let \"NuxDialogs" = React.component((_props: SettingsScreenUi.emptyProps) => {
   let {currentAccount} = NuxQueueUi.useSession()
   let {data: preferences} = NuxQueueUi.usePreferencesQuery()
-  let {data: profile} = NuxQueueUi.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
     staleTime: QueryTiming.staleForever,
-  })
+  })->ReactQuery.fullDataObserved
   let onboardingActive = NuxQueueUi.useOnboardingState().isActive
   if onboardingActive {
     React.null
   } else {
     switch (currentAccount, preferences, profile) {
     | (Nullable.Value(currentAccount), Nullable.Value(preferences), Nullable.Value(currentProfile))
-      if JsValue.isTruthy(currentProfile.createdAt) &&
-      currentProfile.createdAt !== Nullable.make("0001-01-01T00:00:00.000Z") =>
+      if JsValue.isTruthy(ProfileModeration.createdAt(currentProfile)) &&
+      ProfileModeration.createdAt(currentProfile) !== Nullable.make("0001-01-01T00:00:00.000Z") =>
       <Inner currentAccount currentProfile preferences />
     | _ => React.null
     }
