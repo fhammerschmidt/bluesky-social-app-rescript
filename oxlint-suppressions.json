@@ -37,11 +37,6 @@
       "count": 1
     }
   },
-  "src/lib/routes/links.ts": {
-    "typescript/no-redundant-type-constituents": {
-      "count": 1
-    }
-  },
   "src/state/cache/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1
