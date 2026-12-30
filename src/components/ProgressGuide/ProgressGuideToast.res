@@ -95,7 +95,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
     },
   ))
   if isOpen {
-    <OnboardingRootUi.Portal>
+    <Portal>
       <Reanimated.StyledView style={Style.Array([containerStyle, animatedStyle])}>
         <NativePressable.LabeledAction
           style={Style.Array([
@@ -144,7 +144,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
           </NativeView>
         </NativePressable.LabeledAction>
       </Reanimated.StyledView>
-    </OnboardingRootUi.Portal>
+    </Portal>
   } else {
     React.null
   }

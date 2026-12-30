@@ -157,14 +157,14 @@ let make = (~routeName, ~routeParams: option<AppQrUrls.params>=?) => {
             <AppLanguageDropdown />
           </NativeView>
         : ReactElements.falseNode}
-      <PortalUi.Portal>
+      <Portal>
         <AppQrCard
           routeName
           routeParams=?routeParams
           avoidTop={qrCardOverlaps ? height - Ui.paddingBottom(gutters) : 0.}
           aboveBottomBar=leftNavMinimal
         />
-      </PortalUi.Portal>
+      </Portal>
     </NativeView.DetailedStyledLayout>
   }
 }

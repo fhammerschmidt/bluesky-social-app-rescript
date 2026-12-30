@@ -35,10 +35,6 @@ module BottomSheetOutlet = {
   @module("@bsky.app/bottom-sheet") external make: React.component<emptyProps> = "BottomSheetOutlet"
 }
 
-module PortalOutlet = {
-  @module("#/components/Portal") external make: React.component<emptyProps> = "Outlet"
-}
-
 module LoadError = {
   type secondaryAction = {label: string, onPress: unit => unit}
 

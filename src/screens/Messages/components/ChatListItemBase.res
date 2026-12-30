@@ -383,7 +383,7 @@ let make = (props: U.baseProps) => {
                 </View>
               </View>}
           </U.Link>
-          {React.jsx(U.portal.outlet, dict{})}
+          {React.jsx(U.portal.outlet, {})}
           {switch primaryProfile {
           | Some(profile) if showMenu =>
             React.jsx(
