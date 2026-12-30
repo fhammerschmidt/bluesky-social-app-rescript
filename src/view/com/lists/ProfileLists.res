@@ -110,17 +110,17 @@ let \"ProfileLists" = React.component((
   let onPressRetryLoadMore = React.useCallback1(() => fetchNextPage()->ignore, [fetchNextPage])
   let renderItem = ReactState.useCallback8(({NativeControls.FlatList.item: item, index}) =>
     if item === empty {
-      <ProfilePagedCardsUi.EmptyState
-        icon=SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded"
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconBulletList.\"BulletList_Stroke1_Corner0_Rounded")}
         message={isSelf
           ? l(Lingui.msgTag`You haven't created any lists yet.`)
           : l(Lingui.msgTag`No lists`)}
         textStyle={Style.Array([Style.Object(t.atoms.text_contrast_medium), RescriptUi.fontMedium])}
-        button={isSelf
+        button=?{isSelf
           ? Some({
-              EmptyStateUi.label: l(Lingui.msgTag`Create a list`),
+              EmptyState.label: l(Lingui.msgTag`Create a list`),
               text: l(Lingui.msgTag`Create a list`),
-              onPress: () => navigation->ReactNavigation.navigate("Lists"),
+              onPress: () => navigation->CommonRoute.navigate(Lists({params: ()})),
               size: #small,
               color: #primary,
             })
@@ -155,7 +155,7 @@ let \"ProfileLists" = React.component((
   React.useEffect3(() => {
     if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }

@@ -82,16 +82,10 @@ let useTrendingTopicSeen = (
   let trackSeen = Once.useCallOnce(
     Some(
       () =>
-        PostUi.metric(
+        PostUi.metricEvent(
           analytics,
-          "trendingTopic:seen",
-          dict{
-            "context": JsValue.toUnknown(context),
-            "feedUri": JsValue.toUnknown(feedUri),
-            "rank": JsValue.toUnknown(rank),
-            "feedSliceIndex": JsValue.toUnknown(feedSliceIndex),
-            "recId": JsValue.toUnknown(recId),
-          },
+          MetricEvent.trendingTopicSeen,
+          {context, ?feedUri, rank, ?feedSliceIndex, ?recId},
         ),
     ),
   )

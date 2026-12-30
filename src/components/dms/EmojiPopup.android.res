@@ -40,16 +40,13 @@ let \"EmojiPopup" = (props: props) => {
   let l = Lingui.useLingui().translate
   let t = Ui.useTheme()
   <>
-    {React.jsx(
-      Pressable.make,
-      {
-        accessibilityLabel: l(Lingui.msg({message: "Open full emoji list"})),
-        accessibilityHint: "",
-        accessibilityRole: #button,
-        onPress: () => setModalVisible(Value(true)),
-        children: props.children,
-      },
-    )}
+    {<Pressable
+      accessibilityLabel={l(Lingui.msg({message: "Open full emoji list"}))}
+      accessibilityHint=""
+      accessibilityRole=#button
+      onPress={() => setModalVisible(Value(true))}
+      children={props.children}
+    />}
     <Modal
       animationType=#slide
       visible=modalVisible

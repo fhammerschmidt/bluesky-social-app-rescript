@@ -32,14 +32,30 @@ module ButtonIcon = {
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 
-// Retain the raw native error argument rather than normalizing it to exn.
-@module("./qrCodeNativeSave")
-external saveNativeQrCode: (
-  string,
-  unit => unit,
-  JsPromise.reason => unit,
-  unit => unit,
-) => promise<unit> = "saveNativeQrCode"
+// Permission failures reject directly. Only the asset save is caught, and
+// completion runs outside the raw catch just as in the native API flow.
+let saveNativeQrCode = async (
+  uri: string,
+  onDenied: unit => unit,
+  onError: JsPromise.reason => unit,
+  onSaved: unit => unit,
+) => {
+  let permission = await MediaLibrary.requestPermissionsAsync(Some(true), None)
+  if !permission.granted {
+    let _ = onDenied()
+  } else {
+    let saved = ref(false)
+    await NativeControl.createSelectedAwaitGuardAfter(_ => Some({
+      start: () => ExpoMediaLibrary.createAsset(MediaLibrary.\"Asset", `file://${uri}`),
+      onSuccess: () => saved := true,
+      onFailure: reason => onError(reason),
+      after: () =>
+        if saved.contents {
+          onSaved()
+        },
+    }))()
+  }
+}
 
 type nativeLogDetails = {error: JsPromise.reason}
 

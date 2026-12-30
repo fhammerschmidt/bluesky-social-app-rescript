@@ -12,7 +12,7 @@ type props = {}
 let \"FeedsScreen" = React.component((_: props) => {
   let pal = ProfileSubpageHeaderUi.usePalette("default")
   let theme = RescriptUi.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {isMobile} = ProfileSubpageHeaderUi.useWebMediaQueries()
   let (query, setQuery) = ReactState.useStringState("")
   let (isPTR, setIsPTR) = ReactState.useBoolState(false)
@@ -59,7 +59,7 @@ let \"FeedsScreen" = React.component((_: props) => {
     resetSearch()->ignore
   }, (refetchPopularFeeds, setQuery, resetSearch))
   let onSubmitQuery = React.useCallback2(
-    () => debouncedSearch(query)->ignore,
+    _ => debouncedSearch(query)->ignore,
     (query, debouncedSearch),
   )
   let onPullToRefresh = React.useCallback3(async () => {
@@ -176,18 +176,15 @@ let \"FeedsScreen" = React.component((_: props) => {
             },
           )}
         >
-          {React.jsx(
-            SearchInput.\"SearchInput",
-            dict{
-              "placeholder": JsValue.toUnknown(translate(Lingui.msgTag`Search feeds`)),
-              "value": JsValue.toUnknown(query),
-              "onChangeText": JsValue.toUnknown(onChangeQuery),
-              "onClearText": JsValue.toUnknown(onPressCancelSearch),
-              "onSubmitEditing": JsValue.toUnknown(onSubmitQuery),
-              "onFocus": JsValue.toUnknown(() => onChangeSearchFocus(true)),
-              "onBlur": JsValue.toUnknown(() => onChangeSearchFocus(false)),
-            },
-          )}
+          <SearchInput
+            placeholder={Null.make(translate(Lingui.msgTag`Search feeds`))}
+            value=query
+            onChangeText=onChangeQuery
+            onClearText=onPressCancelSearch
+            onSubmitEditing=onSubmitQuery
+            onFocus={_ => onChangeSearchFocus(true)}
+            onBlur={_ => onChangeSearchFocus(false)}
+          />
         </NativeView>
       </>
     | PopularFeedsLoading(_) => <FeedCardSkeleton.List />
@@ -275,9 +272,9 @@ let \"FeedsScreen" = React.component((_: props) => {
       sideBorders=false
     />
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress=onPressCompose
+          onPress={_ => onPressCompose()}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -285,7 +282,7 @@ let \"FeedsScreen" = React.component((_: props) => {
               "fill": JsValue.toUnknown(theme.palette->RescriptUi.white),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={translate(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />

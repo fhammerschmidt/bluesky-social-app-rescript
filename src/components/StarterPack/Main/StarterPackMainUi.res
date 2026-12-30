@@ -41,11 +41,6 @@ module PostFeed = {
   @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
 
-module EmptyState = {
-  type props = {icon: EmptyStateUi.icon, iconSize: [#"2xl"], message: string}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Admonition = {
   module Outer = {
     type props = {@as("type") kind: [#info], style: Style.t, children: React.element}

@@ -1,5 +1,5 @@
-type refreshOptions = {strategy: [#"prefer-fresh-gates"]}
-@module("#/analytics/features") external refresh: refreshOptions => promise<unit> = "refresh"
+type refreshOptions = Features.refreshOptions
+let refresh = Features.refresh
 type toastOptions = {@as("type") kind: [#success | #error]}
 @module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
 

@@ -1,5 +1,5 @@
-import {readRawSessionRecord as readNative} from '#/analytics/identifiers/sessionStorage'
-import {readRawSessionRecord as readWeb} from '#/analytics/identifiers/sessionStorage/index.web'
+import {readRawSessionRecord as readNative} from '#/analytics/identifiers/AnalyticsSessionStorage'
+import {readRawSessionRecord as readWeb} from '#/analytics/identifiers/AnalyticsSessionStorageWeb'
 import {device} from '#/storage'
 
 const record = {id: 'session-a', lastEventAt: 1_000}

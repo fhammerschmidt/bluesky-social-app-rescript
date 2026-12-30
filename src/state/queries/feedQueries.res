@@ -306,8 +306,6 @@ let createPinnedFeedInfosQueryKey = (kind, feedUris) =>
     Some({persistedVersion: 1.}),
   )
 
-@module("#/state/queries") @scope("GCTIME") external gcInfinity: float = "INFINITY"
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fifteenMinutes: float = "FIFTEEN"
 type feedGeneratorsParams = {feeds: array<string>}
 type feedGeneratorsResult = {feeds: array<RescriptAtproto.FeedView.t>}
 
@@ -331,8 +329,8 @@ let usePinnedFeedsInfos = () => {
       #pinned,
       pinnedItems->Array.map(RescriptAtproto.SavedFeed.value),
     ),
-    gcTime: gcInfinity,
-    staleTime: fifteenMinutes,
+    gcTime: QueryTiming.gcForever,
+    staleTime: QueryTiming.fifteenMinutes,
     enabled: !isLoadingPrefs,
     queryFn: async () => {
       if !hasSession {
@@ -408,8 +406,8 @@ let useSavedFeeds = () => {
       #saved,
       savedItems->Array.map(RescriptAtproto.SavedFeed.value),
     ),
-    gcTime: gcInfinity,
-    staleTime: FeedSourceInfo.infinity,
+    gcTime: QueryTiming.gcForever,
+    staleTime: QueryTiming.staleForever,
     enabled: !isLoadingPrefs,
     placeholderData: previousData =>
       previousData->Nullable.toOption->Option.getOr({count: savedItems->Array.length, feeds: []}),
@@ -471,7 +469,7 @@ let useSavedFeeds = () => {
 let useFeedInfo = (feedUri: option<string>) => {
   let client = useAppviewClient()
   ReactQuery.useStaleQuery({
-    staleTime: FeedSourceInfo.infinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: ("feedInfo", feedUri),
     queryFn: async () =>
       switch feedUri {

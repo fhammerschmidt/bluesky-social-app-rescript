@@ -47,7 +47,20 @@ type video = {size: float, mimeType: string}
 type start = {token: string, video: video, name: string, signal: Abort.signal}
 
 type status = Nullable.t<unknown>
-@get external state: status => string = "state"
+
+// The service contract has six known values. Preserve the raw representation
+// and an open fallback for newer or malformed responses, without boxing.
+@unboxed
+type uploadState =
+  | @as("created") Created
+  | @as("finishing") Finishing
+  | @as("completed") Completed
+  | @as("failed") Failed
+  | @as("aborted") Aborted
+  | @as("expired") Expired
+  | Unknown(string)
+
+@get external state: status => uploadState = "state"
 @get external completedJobIdNullable: status => Nullable.t<string> = "completedJobId"
 @get external jobStatusNullable: status => Nullable.t<RescriptAtproto.VideoJob.status> = "jobStatus"
 @get external completedJobId: status => string = "completedJobId"

@@ -44,10 +44,10 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
     | 2 => finishOnboarding()->ignore
     | 1 =>
       setSubStep(2)
-      ax->PostUi.metric("onboarding:valueProp:stepTwo:nextPressed", dict{})
+      PostUi.metricEvent(ax, MetricEvent.onboardingValuePropStepTwoNextPressed, {})
     | 0 =>
       setSubStep(1)
-      ax->PostUi.metric("onboarding:valueProp:stepOne:nextPressed", dict{})
+      PostUi.metricEvent(ax, MetricEvent.onboardingValuePropStepOneNextPressed, {})
     | _ => ()
     }
 
@@ -61,7 +61,7 @@ let make = React.component(({finishOnboarding, saving, state}: props) => {
             size=#small
             label={l(Lingui.msgTag`Skip introduction and start using your account`)}
             onPress={() => {
-              ax->PostUi.metric("onboarding:valueProp:skipPressed", dict{})
+              PostUi.metricEvent(ax, MetricEvent.onboardingValuePropSkipPressed, {})
               finishOnboarding()->ignore
             }}
             style={Style.Array([RescriptUi.bgTransparent])}

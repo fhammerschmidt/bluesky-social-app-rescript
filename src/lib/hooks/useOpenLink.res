@@ -4,8 +4,6 @@ type t = (string, option<bool>, option<bool>) => unit
 @send external openOne: (t, @as(json`undefined`) _, string) => unit = "call"
 @send external openWithOverride: (t, @as(json`undefined`) _, string, bool) => unit = "call"
 
-type linkMetric = {domain: string, url: string}
-@send external linkClicked: (PostUi.analytics, [#"link:clicked"], linkMetric) => unit = "metric"
 @val external dev: bool = "__DEV__"
 
 @module("#/logger") @scope("logger")
@@ -35,7 +33,11 @@ let useOpenLink = (options: option<options>): t => {
       url
     }
     if !UrlHelpers.isBskyAppUrl(url) {
-      linkClicked(analytics, #"link:clicked", {domain: UrlHelpers.toNiceDomain(url), url})
+      PostUi.metricEvent(
+        analytics,
+        MetricEvent.linkClicked,
+        {domain: UrlHelpers.toNiceDomain(url), url},
+      )
     }
     let openInBrowser = () => {
       let href = if !UrlHelpers.isBskyAppUrl(url) && shouldProxy->Option.getOr(false) {

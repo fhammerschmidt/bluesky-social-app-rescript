@@ -74,7 +74,7 @@ module PostContent = {
     post: PostView.t,
     postNumbering: Nullable.t<ThreadItemPostNumber.numbering>,
     additionalPostAlerts: array<UseModerationCauseDescription.cause>,
-    feedDescriptor: Nullable.t<string>,
+    feedDescriptor: option<string>,
   }
 
   @react.componentWithProps
@@ -267,15 +267,15 @@ module FeedItemInner = {
         feedContext,
         reqId,
       })->ignore
-    let metric = event =>
-      PostPresentationUi.metric(
+    let metric = (event: MetricEvent.event<PostMetricPayloads.postWithPosition>) =>
+      PostUi.metricEvent(
         analytics,
         event,
         {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),
           logContext: #FeedItem,
-          feedDescriptor,
+          ?feedDescriptor,
         },
       )->ignore
     let onPressReply = () => {
@@ -298,16 +298,16 @@ module FeedItemInner = {
     }
     let onOpenAuthor = () => {
       send("app.bsky.feed.defs#clickthroughAuthor")
-      metric("post:clickthroughAuthor")
+      metric(MetricEvent.postClickthroughAuthor)
     }
     let onOpenReposter = () => send("app.bsky.feed.defs#clickthroughReposter")
     let onOpenEmbed = () => {
       send("app.bsky.feed.defs#clickthroughEmbed")
-      metric("post:clickthroughEmbed")
+      metric(MetricEvent.postClickthroughEmbed)
     }
     let onBeforePress = () => {
       send("app.bsky.feed.defs#clickthroughItem")
-      metric("post:clickthroughItem")
+      metric(MetricEvent.postClickthroughItem)
       PostPresentationUi.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
       PostPresentationUi.stashPostSource({
         feedSourceInfo,
@@ -542,16 +542,13 @@ module FeedItemInner = {
     React.jsx(
       ImageGallery.\"GalleryBleed",
       {
-        children: React.jsx(
-          PostHoverLink.make,
-          {
-            kind: PostHoverLink.Feed({testID, feedContext}),
-            style: outerStyles,
-            href,
-            onBeforePress,
-            children: [reasonRow, layout],
-          },
-        ),
+        children: <PostHoverLink
+          kind={PostHoverLink.Feed({testID, feedContext})}
+          style=outerStyles
+          href
+          onBeforePress
+          children={[reasonRow, layout]}
+        />,
       },
     )
   }

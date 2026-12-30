@@ -21,3 +21,5 @@ let \"PostInteractionSettingsDialog": React.component<props>
 let \"PostInteractionSettingsDialogControlledInner": React.component<props>
 let \"PostInteractionSettingsForm": React.component<PostInteractionForm.props>
 let usePrefetchPostInteractionSettings: PostInteractionPrefetch.props => unit => promise<unit>
+
+let make: React.component<props>

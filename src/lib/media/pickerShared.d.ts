@@ -3,7 +3,7 @@ import {
   type ImagePickerResult,
 } from 'expo-image-picker'
 
-import {type ImageMeta} from '#/state/gallery'
+import {type ImageMeta} from '#/state/ComposerImageState'
 export type PickerImage = ImageMeta & {size: number}
 export function openPicker(opts?: ImagePickerOptions): Promise<PickerImage[]>
 export function openUnifiedPicker(options: {

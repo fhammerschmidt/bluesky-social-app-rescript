@@ -5,8 +5,8 @@ import {
   type CommonProps,
   type EmbedProps,
   type PostEmbedViewContext,
-} from './types'
-export {PostEmbedViewContext} from './types'
+} from './PostEmbedTypes'
+export {PostEmbedViewContext} from './PostEmbedTypes'
 export const Embed: ComponentType<EmbedProps>
 export const make: typeof Embed
 export const QuoteEmbed: ComponentType<

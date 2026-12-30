@@ -30,8 +30,9 @@ module ContentCount = {
         label={translate(Lingui.msgTag`View all activity`)}
         onPress={() =>
           metricContext->Option.forEach(context =>
-            AtmosphereMetricTypes.viewAllMetric(
+            PostUi.metricEvent(
               analytics,
+              MetricEvent.atmosphereActivityGroupViewAll,
               {
                 tab: ?context.tab,
                 surface: context.surface,

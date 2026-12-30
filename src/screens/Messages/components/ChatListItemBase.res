@@ -11,10 +11,10 @@ let styleIf = (enabled, style) => enabled ? style : Style.False
 let s = React.string
 let icon = (component, props) => React.jsx(component, props)
 
-let timestampTextStyle = t => Style.Array([
+let timestampTextStyle = (theme: Ui.theme) => Style.Array([
   Ui.textSm,
   obj(dict{"lineHeight": JsValue.toUnknown(21.)}),
-  color(t.Ui.atoms.text_contrast_medium),
+  color(theme.atoms.text_contrast_medium),
   Ui.web(obj(dict{"whiteSpace": JsValue.toUnknown("preserve nowrap")})),
 ])
 
@@ -158,7 +158,7 @@ let make = (props: U.baseProps) => {
       menuControl->U.openMenu(e)
       U.False
     } else {
-      ax->PostUi.metric("chat:open", dict{"logContext": JsValue.toUnknown("ChatsList")})
+      ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ChatsList})
       U.Undefined
     }
   }, (ax, isDeletedAccount, menuControl, queryClient, convo))
@@ -166,26 +166,26 @@ let make = (props: U.baseProps) => {
     haptics->U.longPress
     menuControl->U.openLongPressMenu({currentTarget: e.currentTarget})
   }, (haptics, menuControl))
-  let markReadAction: U.GestureAction.action = {
+  let markReadAction: GestureActionView.action = {
     threshold: 120.,
     color: t.palette.primary_500,
     icon: SvgIconEnveopeOpen.\"Envelope_Open_Stroke2_Corner0_Rounded",
     action: () => markAsRead({convoId: convo.view.id}),
   }
-  let deleteAction: U.GestureAction.action = {
+  let deleteAction: GestureActionView.action = {
     threshold: 225.,
     color: t.palette->InviteLinkUi.negative500,
     icon: SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded",
     action: () => leaveConvoControl->BadgeUi.openDialog,
   }
-  let actions: U.GestureAction.actions = hasUnread
+  let actions: GestureActionView.actions = hasUnread
     ? {leftFirst: markReadAction, leftSecond: deleteAction}
     : {leftFirst: deleteAction}
   let avatarSize = isWithinLeftPanel ? 48. : 52.
   React.jsx(
     U.portal.provider,
     {
-      children: <U.GestureAction actions>
+      children: <GestureActionView actions>
         <U.FocusView
           onMouseEnter
           onMouseLeave
@@ -419,7 +419,7 @@ let make = (props: U.baseProps) => {
             {control: leaveConvoControl, convoId: convo.view.id, currentScreen: #list},
           )}
         </U.FocusView>
-      </U.GestureAction>,
+      </GestureActionView>,
     },
   )
 }

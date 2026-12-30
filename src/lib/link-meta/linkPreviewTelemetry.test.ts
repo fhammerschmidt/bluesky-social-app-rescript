@@ -5,7 +5,7 @@ import {createLinkPreviewTelemetry} from '#/lib/link-meta/linkPreviewTelemetry'
 const mockPreviewSpan = {setAttribute: jest.fn(), end: jest.fn()}
 const mockMetadataSpan = {setAttribute: jest.fn(), end: jest.fn()}
 const mockThumbnailSpan = {setAttribute: jest.fn(), end: jest.fn()}
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: jest.fn(({name}: {name: string}) => {
       switch (name) {
@@ -25,8 +25,10 @@ jest.mock('#/logger/sentry/lib', () => ({
   },
 }))
 
-const {Sentry}: {Sentry: typeof import('#/logger/sentry/lib').Sentry} =
-  jest.requireMock('#/logger/sentry/lib')
+const {
+  Sentry,
+}: {Sentry: typeof import('#/logger/sentry/SentryRuntime').Sentry} =
+  jest.requireMock('#/logger/sentry/SentryRuntime')
 
 describe('createLinkPreviewTelemetry', () => {
   beforeEach(() => {

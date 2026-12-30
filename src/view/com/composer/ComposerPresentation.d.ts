@@ -1,7 +1,7 @@
 import {type StyleProp, type ViewStyle} from 'react-native'
 import {type AnimatedStyle} from 'react-native-reanimated'
 
-import {type DraftSummary} from './drafts/state/schema'
+import {type DraftSummary} from './drafts/DraftTypes'
 import {type NoVideoState, type VideoState} from './state/video'
 
 export function ComposerTopBar(props: {

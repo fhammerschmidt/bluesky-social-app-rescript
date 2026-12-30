@@ -46,7 +46,11 @@ let make = ({?style}: props) => {
                 completed: true,
                 data: None,
               })->ignore
-              PostUi.metricRaw(analytics, "ageAssurance:dismissSettingsNotice", dict{})->ignore
+              PostUi.metricEvent(
+                analytics,
+                MetricEvent.ageAssuranceDismissSettingsNotice,
+                {},
+              )->ignore
             }}
             style={Style.Array([
               RescriptUi.absolute,

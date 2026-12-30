@@ -1,6 +1,6 @@
 import {describe, expect, it} from '@jest/globals'
 
-import {parseSearchQuery} from '#/screens/Search/utils'
+import {parseSearchQuery} from '#/screens/Search/SearchUtils'
 
 describe(`parseSearchQuery`, () => {
   const tests = [

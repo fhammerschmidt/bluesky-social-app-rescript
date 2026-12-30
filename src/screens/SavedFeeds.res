@@ -150,7 +150,7 @@ let \"SavedFeedsShared" = React.component(({header, draftView, mode}: sharedProp
           if ReactNavigation.canGoBack(navigation) {
             ReactNavigation.goBack(navigation)
           } else {
-            ReactNavigation.navigate(navigation, "Feeds")
+            CommonRoute.navigate(navigation, Feeds({params: ()}))
           }
         },
         e => {

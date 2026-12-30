@@ -247,7 +247,7 @@ let useRemoveLiveStatusMutation = () => {
     },
     onError: e => ax->logger->logError("Failed to remove live status", {safeMessage: e}),
     onSuccess: () => {
-      ax->PostUi.metric("live:remove", dict{})
+      ax->PostUi.metricEvent(MetricEvent.liveRemove, {})
       DmMessageActionUi.toast(l(Lingui.msgTag`You are no longer live`))
       control.close(() =>
         switch currentAccount {
