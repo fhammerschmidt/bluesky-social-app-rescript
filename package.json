@@ -7,7 +7,7 @@
     "./src/logger/sentry/SentrySetup.native.res.js",
     "./src/logger/sentry/SentrySetup.web.res.js",
     "./src/platform/polyfills*",
-    "./src/platform/markBundleStartTime.ts",
+    "./src/platform/markBundleStartTime.res.js",
     "./index.ts",
     "./index.web.ts"
   ],

@@ -4,7 +4,7 @@
     "moduleSuffixes": [".web", ""],
     "paths": {
       "#/*": ["./src/*"],
-      "crypto": ["./src/platform/crypto.ts"],
+      "crypto": ["./src/platform/crypto.d.ts"],
       /*
        * Mirrors the root tsconfig mappings (paths does not merge across
        * extends): expo-file-system's and expo-image-manipulator's `exports`
