@@ -24,3 +24,5 @@ type reason =
   | @as(undefined) Undefined
 
 external fromRaw: unknown => reason = "%identity"
+
+@get external code: responseError => string = "error"

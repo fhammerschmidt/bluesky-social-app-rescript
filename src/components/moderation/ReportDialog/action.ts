@@ -11,8 +11,8 @@ import {
   useThirdPartyProxyClient,
 } from '#/state/session'
 import {com} from '#/lexicons'
-import {NEW_TO_OLD_REASONS_MAP, REPORT_MOD_TOOL_NAME} from './const'
-import {type ReportState} from './state'
+import {NEW_TO_OLD_REASONS_MAP, REPORT_MOD_TOOL_NAME} from './ReportConstants'
+import {type ReportState} from './ReportState'
 import {type ParsedReportSubject} from './types'
 
 type ReportInput = com.atproto.moderation.createReport.$InputBody
