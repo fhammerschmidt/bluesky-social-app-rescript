@@ -33,65 +33,24 @@ let mediaKey = (props: props) =>
     playlist: props.embed->RescriptAtproto.VideoView.playlist,
   })
 
-type durationAttrs = {
-  ...VideoAnalytics.segment,
-  postUri: option<string>,
-  postAuthorDid: option<string>,
-  context: VideoFeedFeedback.context,
-  presentation: PlaybackTelemetry.presentation,
-}
-
-type impressionAttrs = {
-  postUri: option<string>,
-  postAuthorDid: option<string>,
-  context: VideoFeedFeedback.context,
-  presentation: PlaybackTelemetry.presentation,
-}
-
-type startAttrs = {...impressionAttrs, autoplay: bool}
-
-type failureAttrs = {
-  surface: PlaybackTelemetry.surface,
-  presentation: PlaybackTelemetry.presentation,
-  errorClass: string,
-  errorMessage: string,
-  playlist: string,
-}
-
-@send
-external durationMetric: (
-  PostUi.analytics,
-  @as("video:playback:duration") _,
-  durationAttrs,
-) => unit = "metric"
-
-@send
-external impressionMetric: (PostUi.analytics, @as("video:impression") _, impressionAttrs) => unit =
-  "metric"
-
-@send
-external startMetric: (PostUi.analytics, @as("video:playback:start") _, startAttrs) => unit =
-  "metric"
-
-@send
-external failureMetric: (PostUi.analytics, @as("video:playback:failed") _, failureAttrs) => unit =
-  "metric"
-
 let impression = (ax, post, presentation) =>
-  impressionMetric(
+  PostUi.metricEvent(
     ax,
-    {postUri: uri(post), postAuthorDid: authorDid(post), context: #embed, presentation},
+    MetricEvent.videoImpression,
+    {postUri: ?uri(post), postAuthorDid: ?authorDid(post), context: #embed, presentation},
   )
 
 let playbackStart = (ax, post, presentation, autoplay) =>
-  startMetric(
+  PostUi.metricEvent(
     ax,
-    {postUri: uri(post), postAuthorDid: authorDid(post), context: #embed, presentation, autoplay},
+    MetricEvent.videoPlaybackStart,
+    {postUri: ?uri(post), postAuthorDid: ?authorDid(post), context: #embed, presentation, autoplay},
   )
 
 let failed = (ax, embed, errorClass, errorMessage) =>
-  failureMetric(
+  PostUi.metricEvent(
     ax,
+    MetricEvent.videoPlaybackFailed,
     {
       surface: #feed,
       presentation: presentation(embed),
@@ -114,16 +73,17 @@ let createTracker = (
     binding,
     mode: {muted: true, fullscreen: false, autoplay: true},
     onSegment: (segment, binding, mode) => {
-      durationMetric(
+      PostUi.metricEvent(
         ax,
+        MetricEvent.videoPlaybackDuration,
         {
           playbackSessionId: segment.playbackSessionId,
           segmentIndex: segment.segmentIndex,
           durationMs: segment.durationMs,
           endReason: segment.endReason,
           loop: segment.loop,
-          postUri: uri(post),
-          postAuthorDid: authorDid(post),
+          postUri: ?uri(post),
+          postAuthorDid: ?authorDid(post),
           context: #embed,
           presentation: segmentPresentation(),
         },

@@ -141,12 +141,13 @@ jest.mock('#/components/Dialog', () => ({
     return <MockView>{children}</MockView>
   },
 }))
-jest.mock('./InviteFriendsDialogInner', () => ({
-  InviteFriendsDialogInner: (props: unknown) => {
+jest.mock('./InviteFriendsDialogInner', () => {
+  const mockComponent = (props: unknown) => {
     mockInner(props)
     return null
-  },
-}))
+  }
+  return {InviteFriendsDialogInner: mockComponent, make: mockComponent}
+})
 function translated(children: React.ReactNode) {
   return (
     <I18nProvider i18n={setupI18n({locale: 'en', messages: {en}})}>

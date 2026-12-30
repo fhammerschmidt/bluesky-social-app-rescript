@@ -4,11 +4,6 @@ module A = AddMembersFlowUi
 type props = {details?: string}
 @module("#/components/Dialog") external dialogClose: React.component<dict<unknown>> = "Close"
 
-module ErrorScreen = {
-  type props = {title: string, message: string, details: option<string>}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 let \"GifPickerErrorBoundary" = ({?details}: props) => {
   let l = Lingui.useLingui().translate
   let control = A.useDialogContext()
@@ -22,7 +17,7 @@ let \"GifPickerErrorBoundary" = ({?details}: props) => {
     )}
   >
     {React.jsx(dialogClose, dict{})}
-    <ErrorScreen
+    <LegacyErrorScreen
       title={l(
         Lingui.msg({
           message: "Oh no!",
@@ -35,7 +30,7 @@ let \"GifPickerErrorBoundary" = ({?details}: props) => {
           comment: "Body of the error screen shown when the GIF picker crashes unexpectedly. Encourages the user to report the issue.",
         }),
       )}
-      details
+      ?details
     />
     <BadgeUi.DialogButton
       label={l(

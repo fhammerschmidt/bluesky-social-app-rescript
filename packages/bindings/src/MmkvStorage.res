@@ -5,3 +5,11 @@ type options = {id: string}
 @send external set: (t, string, string) => unit = "set"
 @send external delete: (t, string) => unit = "delete"
 @send external clearAll: t => unit = "clearAll"
+
+type subscription
+
+@send
+external addOnValueChangedListener: (t, string => unit) => subscription =
+  "addOnValueChangedListener"
+
+@send external removeListener: subscription => unit = "remove"

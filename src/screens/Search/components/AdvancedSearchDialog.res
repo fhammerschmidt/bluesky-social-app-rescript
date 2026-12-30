@@ -99,9 +99,9 @@ module DialogInner = {
     let addFilter = () =>
       if filters->Array.length < maxFilters {
         setFilters(prev => prev->Array.concat([Utils.makeFilter(#authors, None, None)]))
-        ax->PostUi.metric(
-          "search:addFilter:press",
-          dict{"filterCount": JsValue.toUnknown(filters->Array.length + 1)},
+        ax->PostUi.metricEvent(
+          MetricEvent.searchAddFilterPress,
+          {filterCount: Int.toFloat(filters->Array.length + 1)},
         )
         // Wait for the new row to render before scrolling the bottom into view.
         View.requestAnimationFrame(() =>
@@ -405,9 +405,9 @@ let \"AdvancedSearchDialog" = React.component((props: props) => {
         color={filtersActive ? #primary_subtle : #secondary}
         style={Ui.native(Style.Array([Ui.pySm, Ui.pxSm]))}
         onPress={() => {
-          ax->PostUi.metric(
-            "search:advanced:press",
-            dict{"filterCount": JsValue.toUnknown(SearchParams.countActiveFilters(filters))},
+          ax->PostUi.metricEvent(
+            MetricEvent.searchAdvancedPress,
+            {filterCount: Int.toFloat(SearchParams.countActiveFilters(filters))},
           )
           control->D.openDialog
         }}

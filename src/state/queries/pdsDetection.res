@@ -8,7 +8,6 @@ type resolvedHandle = {did: string}
 @module("#/lexicons") @scope(("com", "atproto", "identity"))
 external resolveHandle: Client.method<handleInput, resolvedHandle> = "resolveHandle"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
 @module("#/lib/constants") external defaultServiceUrl: string = "DEFAULT_SERVICE"
 type logger
 @module("#/logger") external logger: logger = "logger"
@@ -227,7 +226,7 @@ let useHostingProvider = ({identifier, ?defaultService}: props): hostingProvider
     enabled: plausible && normalized == debounced,
     queryKey: \"RQKEY"(debounced),
     queryFn: () => resolvePdsForIdentifier(debounced),
-    staleTime: fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
   })
 
   let state = switch override {
@@ -270,7 +269,7 @@ let useHostingProvider = ({identifier, ?defaultService}: props): hostingProvider
             {
               queryKey: \"RQKEY"(norm),
               queryFn: () => resolvePdsForIdentifier(norm),
-              staleTime: fiveMinutes,
+              staleTime: QueryTiming.fiveMinutes,
             },
           )
           switch resolved {

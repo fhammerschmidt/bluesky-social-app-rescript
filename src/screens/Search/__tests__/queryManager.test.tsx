@@ -64,7 +64,10 @@ jest.mock('#/components/Layout', () => ({
 jest.mock('#/components/Typography', () => ({
   Text: ({children}: PropsWithChildren) => <MockText>{children}</MockText>,
 }))
-jest.mock('#/lib/icons', () => ({MagnifyingGlassIcon: () => null}))
+jest.mock('#/lib/LegacyIcons', () => {
+  const Component = () => null
+  return {MagnifyingGlassIcon: Component, MagnifyingGlass$make: Component}
+})
 jest.mock('../SearchResults', () => {
   const SearchResults = (
     props: Record<string, unknown> & {onPageSelected: (index: number) => void},
@@ -83,12 +86,14 @@ jest.mock('../SearchResults', () => {
   }
   return {SearchResults, make: SearchResults}
 })
-jest.mock('../Explore', () => ({
-  Explore: (props: Record<string, unknown>) => {
+jest.mock('../Explore', () => {
+  const Explore = (props: Record<string, unknown>) => {
+    'use no memo'
     mockExplore(props)
     return <MockText>explore</MockText>
-  },
-}))
+  }
+  return {Explore, make: Explore}
+})
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
 beforeEach(() => {

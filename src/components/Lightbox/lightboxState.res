@@ -21,9 +21,6 @@ let isOpenContext: React.Context.t<Null.t<Reanimated.sharedValue<bool>>> = React
 
 ReactState.setContextDisplayName(isOpenContext, "LightboxIsOpenContext")
 
-type scopes = {disableScope: string => unit, enableScope: string => unit}
-@module("#/lib/hotkeys") external useHotkeysContext: unit => scopes = "useHotkeysContext"
-
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
@@ -41,7 +38,7 @@ type props = {children: React.element}
 let \"Provider" = React.component(({children}: props) => {
   let (activeLightbox, setActiveLightbox) = ReactState.NullUpdate.useState(Null.null)
   let isOpen = Reanimated.useSharedValue(false)
-  let {disableScope, enableScope} = useHotkeysContext()
+  let {disableScope, enableScope} = Hotkeys.useHotkeysContext()
   React.useEffect3(() => {
     if JsValue.isTruthy(activeLightbox) {
       disableScope("global")

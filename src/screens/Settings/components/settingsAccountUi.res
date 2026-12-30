@@ -24,20 +24,6 @@ type declarationQuery = {data: Nullable.t<declarationData>, isPending: bool, isE
 external useNotificationDeclarationQuery: unit => declarationQuery =
   "useNotificationDeclarationQuery"
 
-type emailScreenId
-type emailScreen = {id: emailScreenId}
-type emailControl
-@send external openEmail: (emailControl, emailScreen) => unit = "open"
-
-@module("#/components/dialogs/EmailDialog")
-external useEmailDialogControl: unit => emailControl = "useEmailDialogControl"
-
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external verifyEmail: emailScreenId = "Verify"
-
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external updateEmail: emailScreenId = "Update"
-
 type controlProps = {control: BadgeUi.dialogControl}
 type emptyProps = {key?: string}
 type childrenProps = {children: React.element}

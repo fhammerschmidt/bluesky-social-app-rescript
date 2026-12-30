@@ -11,26 +11,29 @@ type metricContext = {
   feedFeedback: FeedFeedback.state,
 }
 
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: BookmarkButton.logContext,
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
-
-let postMetric = (context, event) =>
-  metric(
+let postMetric = (context, event: MetricEvent.event<PostMetricPayloads.postReference>) =>
+  PostUi.metricEvent(
     context.analytics,
     event,
     {
       uri: context.postUri,
       authorDid: Profile.did(context.postAuthor),
       logContext: context.logContext,
-      feedDescriptor: context.feedFeedback.feedDescriptor,
+      feedDescriptor: ?context.feedFeedback.feedDescriptor,
     },
-  )->ignore
+  )
+
+let positionedMetric = (context, event: MetricEvent.event<PostMetricPayloads.postWithPosition>) =>
+  PostUi.metricEvent(
+    context.analytics,
+    event,
+    {
+      uri: context.postUri,
+      authorDid: Profile.did(context.postAuthor),
+      logContext: context.logContext,
+      feedDescriptor: ?context.feedFeedback.feedDescriptor,
+    },
+  )
 
 type logger
 @module("#/logger") external logger: logger = "logger"
@@ -108,13 +111,13 @@ let makeThreadMute = (
       () => {
         if isThreadMuted {
           unmuteThread()->ignore
-          postMetric(context, "post:unmute")
+          positionedMetric(context, MetricEvent.postUnmute)
           toast(
             translate(Lingui.msg({message: "You will now receive notifications for this thread"})),
           )
         } else {
           muteThread()->ignore
-          postMetric(context, "post:mute")
+          positionedMetric(context, MetricEvent.postMute)
           toast(
             translate(
               Lingui.msg({message: "You will no longer receive notifications for this thread"}),
@@ -224,7 +227,7 @@ let makeReplyToggle = (
         start: () => toggle({postUri: rootUri, replyUri: postUri, action}),
         onSuccess: () => {
           if isHide {
-            PostUi.metric(analytics, "thread:click:hideReplyForEveryone", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.threadClickHideReplyForEveryone, {})
           }
           toast(
             isHide
@@ -273,7 +276,7 @@ let makeBlock = (context, translate: translator, feedItem, queueBlock: queue) =>
       toast(translate(Lingui.msg({message: "Account blocked", context: "toast"})))
     },
     onFailure: error => accountFailure(translate, error, "Failed to block account"),
-    after: () => postMetric(context, "postMenu:blockAccount"),
+    after: () => postMetric(context, MetricEvent.postMenuBlockAccount),
   }))
 
 @get external muted: Profile.viewer => Nullable.t<bool> = "muted"
@@ -308,6 +311,10 @@ let makeMute = (context, translate: translator, feedItem, queueMute: queue, queu
           error,
           isMuted ? "Failed to unmute account" : "Failed to mute account",
         ),
-      after: () => postMetric(context, isMuted ? "postMenu:unmuteAccount" : "postMenu:muteAccount"),
+      after: () =>
+        postMetric(
+          context,
+          isMuted ? MetricEvent.postMenuUnmuteAccount : MetricEvent.postMenuMuteAccount,
+        ),
     })
   })

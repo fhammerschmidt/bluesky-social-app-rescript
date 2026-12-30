@@ -50,7 +50,6 @@ external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 external listenPostCreated: (unit => unit) => unit => unit = "listenPostCreated"
 
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external checkLatestAfter: float = "THIRTY"
 @get external trendingDiscoverFeature: PostUi.features => unknown = "TrendingDiscoverValues"
 
 @send

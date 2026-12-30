@@ -20,25 +20,18 @@ module ProviderContext = {
   let make = React.Context.provider(providerContext)
 }
 
-module GlobalGestureEventsProvider = {
-  type props = {style: Style.t, children: React.element}
-
-  @module("#/state/global-gesture-events")
-  external make: React.component<props> = "GlobalGestureEventsProvider"
-}
-
 module SheetCompatProviderView = {
   @react.componentWithProps
   let make = ({children}: Types.children) => {
     let containerRef = React.useRef(Null.null)
-    <GlobalGestureEventsProvider style={Style.Array([Ui.flex1])}>
+    <GlobalGestureEvents style={Style.Array([Ui.flex1])}>
       <PortalProvider>
         <NativeView.MeasuredRef ref=containerRef collapsable=false style={Style.Array([Ui.flex1])}>
           <ProviderContext value={Null.make(containerRef)}>{children}</ProviderContext>
         </NativeView.MeasuredRef>
         <PortalOutlet />
       </PortalProvider>
-    </GlobalGestureEventsProvider>
+    </GlobalGestureEvents>
   }
 }
 
@@ -245,11 +238,6 @@ let coordinates = (
     }
   }
 
-type gesture = {x: float, y: float}
-
-@module("#/components/hooks/useOnGesture")
-external useOnGesture: (gesture => unit) => unit = "useOnGesture"
-
 let opposite = (position: Types.position) =>
   switch position {
   | #top => "center bottom"
@@ -333,7 +321,7 @@ module Bubble = {
         requestClose()
       }
     }, (closing, requestClose))
-    useOnGesture(React.useCallback2(({x, y}) => {
+    UseOnGesture.useOnGesture(React.useCallback2(({x, y}: GestureHandler.panBeginEvent) => {
         let inside = x > coords.left && x < coords.right && y > coords.top && y < coords.bottom
         if !inside {
           requestCloseWrapped()

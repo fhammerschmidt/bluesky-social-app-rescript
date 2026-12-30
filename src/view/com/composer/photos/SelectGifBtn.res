@@ -30,7 +30,7 @@ let \"SelectGifBtn" = ({?onClose, onSelectGif, ?disabled}: props) => {
   let control = BadgeUi.useDialogControl()
   let t = Ui.useTheme()
   let onPressSelectGif = React.useCallback2(() => {
-    ax->PostUi.metric("composer:gif:open", dict{})
+    ax->PostUi.metricEvent(MetricEvent.composerGifOpen, {})
     NativeApi.Keyboard.dismiss()
     control->BadgeUi.openDialog
   }, (ax, control))

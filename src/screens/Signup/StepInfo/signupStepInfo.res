@@ -189,10 +189,10 @@ let make = ({onPressBack, isServerError, refetchServer, isLoadingStarterPack}: p
           | Ok() =>
             preemptivelyCompleteActivePolicyUpdate()
             dispatch(Next({}))
-            PostUi.metricRaw(
+            PostUi.metricEvent(
               analytics,
-              "signup:nextPressed",
-              dict{"activeStep": JsValue.toUnknown(state.activeStep)},
+              MetricEvent.signupNextPressed,
+              {activeStep: state.activeStep},
             )->ignore
           }
         }

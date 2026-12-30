@@ -22,36 +22,6 @@ external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord>
 @get external rawOnShare: props => unit => unknown = "onShare"
 @get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
 
-type shareMetricData = {
-  uri: string,
-  authorDid: string,
-  logContext: BookmarkButton.logContext,
-  feedDescriptor: Nullable.t<string>,
-  postContext: [#thread | #feed],
-}
-
-@send
-external shareMetric: (PostUi.analytics, [#"post:share"], shareMetricData) => unknown = "metric"
-
-type pressMetricData = {uri: string, authorDid: string, entryPoint: [#LongPress], os: string}
-
-@send
-external pressMetric: (PostUi.analytics, [#"share:press:nativeShare"], pressMetricData) => unknown =
-  "metric"
-
-type resultMetricPrefix = {uri: string, authorDid: string, entryPoint: [#LongPress]}
-type resultMetricData
-
-@val @scope("Object")
-external mergeResult: (resultMetricPrefix, Sharing.shareResult) => resultMetricData = "assign"
-
-@send
-external resultMetric: (
-  PostUi.analytics,
-  [#"share:nativeShare:result"],
-  resultMetricData,
-) => unknown = "metric"
-
 let \"ShareMenuButton" = React.component((props: props) => {
   let testID = props.testID
   let post = props.post
@@ -76,14 +46,14 @@ let \"ShareMenuButton" = React.component((props: props) => {
       menuControl,
       setHasBeenOpen,
       () => {
-        shareMetric(
+        PostUi.metricEvent(
           analytics,
-          #"post:share",
+          MetricEvent.postShare,
           {
             uri: PostView.uri(post),
             authorDid: ProfileModeration.did(PostModeration.author(post)),
             logContext,
-            feedDescriptor,
+            ?feedDescriptor,
             postContext: big->Option.getOr(false) ? #thread : #feed,
           },
         )->ignore
@@ -100,9 +70,9 @@ let \"ShareMenuButton" = React.component((props: props) => {
     ProfileModeration.did(PostModeration.author(post)),
   ))
   let onNativeLongPress = () => {
-    pressMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:nativeShare",
+      MetricEvent.sharePressNativeShare,
       {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(PostModeration.author(post)),
@@ -120,10 +90,10 @@ let \"ShareMenuButton" = React.component((props: props) => {
     ->JsPromise.thenDo(result => {
       switch result {
       | Some(result) if JsValue.isTruthy(result) =>
-        resultMetric(
+        PostUi.metricEvent(
           analytics,
-          #"share:nativeShare:result",
-          mergeResult(
+          MetricEvent.shareNativeShareResult,
+          ShareMetricPayloads.nativeResult(
             {
               uri: PostView.uri(post),
               authorDid: ProfileModeration.did(PostModeration.author(post)),
@@ -144,9 +114,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
     <ConvoUi.Trigger label>
       {trigger => {
         let triggerProps = trigger.props
-        React.jsx(
-          PostControlButton.make,
-          JsObject.assignTwo(
+        <PostControlButton
+          {...JsObject.assignTwo(
             PostMenuAnchor.buttonStart(
               ~testID="postShareBtn",
               ~big,
@@ -163,8 +132,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
                 ),
               ),
             ),
-          ),
-        )
+          )}
+        />
       }}
     </ConvoUi.Trigger>
   , (label, big, hitSlop, onNativeLongPress))

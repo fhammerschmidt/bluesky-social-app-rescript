@@ -30,10 +30,8 @@ let dismissOpenedPush = async (identifier, moderation) => {
   }
 }
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
-
-@send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 
 let navigateToChat = (navigation, payload) => {
   ReactNavigation.dispatchWithState(navigation, state => {
@@ -79,7 +77,7 @@ let useNotificationsHandler = () => {
   let queryClient = ReactQuery.useQueryClient()
   let logger = Log.useNotificationsChild(ax)
   let {currentAccount, accounts} = SessionAccount.useSession()
-  let {onPressSwitchAccount, pendingDid} = LeftNavUi.useAccountSwitcher()
+  let {onPressSwitchAccount, pendingDid} = UseAccountSwitcher.useAccountSwitcher()
   let navigation = ReactNavigation.useNavigation()
   let {currentConvoId} = CurrentConvoId.useCurrentConvoId()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
@@ -94,7 +92,7 @@ let useNotificationsHandler = () => {
         {queryKey: ("moderation-inbox", {"did": did})},
       )->ignore
     let prepareAccountSwitch = payload => {
-      let pending = pendingDid->Nullable.toOption
+      let pending = pendingDid->Null.toOption
 
       // A switch in progress cannot be redirected to another account. Preserve
       // its destination until the switch finishes.
@@ -223,10 +221,10 @@ let useNotificationsHandler = () => {
             )
           | Value(payload) =>
             Log.debug(logger, "User pressed a notification, opening notifications tab", dict{})
-            metric(
+            PostUi.metricEvent(
               ax,
-              "notifications:openApp",
-              {"reason": Payload.reason(payload), "causedBoot": false},
+              MetricEvent.notificationsOpenApp,
+              {reason: Payload.metricReason(payload), causedBoot: false},
             )
 
             // The Notifications screen chooses which notifications have been seen.

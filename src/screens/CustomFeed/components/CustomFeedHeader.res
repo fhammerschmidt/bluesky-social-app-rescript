@@ -112,8 +112,8 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
   | Unsaved => SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded"
   | SavedUnpinned(_) | SavedPinned(_) => SvgIconTrash.\"Trash_Stroke2_Corner0_Rounded"
   }
-  let metric = event =>
-    ax->PostUi.metric(event, dict{"feedUrl": JsValue.toUnknown(FeedSourceInfo.uri(info))})
+  let metric = (event: MetricEvent.event<FeedMetricPayloads.plainChange>) =>
+    ax->PostUi.metricEvent(event, {feedUrl: FeedSourceInfo.uri(info)})
   let onToggleSaved = NativeControl.createAwaitGuard(
     () => {
       haptics.confirm()
@@ -127,10 +127,10 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
       switch feedState {
       | SavedUnpinned(_) | SavedPinned(_) =>
         ProfileListMenuUi.showToast(l(Lingui.msgTag`Removed from your feeds`))
-        metric("feed:unsave")
+        metric(MetricEvent.feedUnsave)
       | Unsaved =>
         ProfileListMenuUi.showToast(l(Lingui.msgTag`Saved to your feeds`))
-        metric("feed:save")
+        metric(MetricEvent.feedSave)
       }
     },
     err => {
@@ -161,12 +161,12 @@ let \"CustomFeedHeader" = React.component(({info, isTrending}: props) => {
           ProfileListMenuUi.showToast(
             l(Lingui.msgTag`Pinned ${Lingui.Text(FeedSourceInfo.displayName(info))} to Home`),
           )
-          metric("feed:pin")
+          metric(MetricEvent.feedPin)
         } else {
           ProfileListMenuUi.showToast(
             l(Lingui.msgTag`Unpinned ${Lingui.Text(FeedSourceInfo.displayName(info))} from Home`),
           )
-          metric("feed:unpin")
+          metric(MetricEvent.feedUnpin)
         }
       },
       e => {

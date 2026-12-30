@@ -20,9 +20,6 @@ type keyArgs = {viewer: option<string>, uris: array<string>}
 external getRecordViews: RescriptAtproto.Client.method<request, response> =
   "getAtmosphereRecordViews"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES"))
-external oneMinute: float = "ONE"
-
 let root = "useActivityListQuery"
 let maxUrisPerRequest = 25
 
@@ -86,7 +83,7 @@ let useActivityListQuery = uris => {
       fetchActivityListPage(client, uris, context.ReactQuery.pageParam->Option.getOr(0)),
     initialPageParam: Some(0),
     getNextPageParam: page => page.cursor,
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     select: React.useCallback2((data: rawData): data => {
       pageParams: data.pageParams,
       pages: selectArgs->Option.mapOr([], args =>

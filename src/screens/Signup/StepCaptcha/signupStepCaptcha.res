@@ -80,7 +80,7 @@ module Inner = {
       if AppEnv.isNative {
         switch token {
         | Some(token) if token !== "" =>
-          Url.set(params, "platform", NativeApi.Platform.os)
+          Url.set(params, "platform", NativeApi.Platform.os :> string)
           Url.set(params, "token", token)
           if AppEnv.isAndroid {
             payload
@@ -94,51 +94,35 @@ module Inner = {
     }, (state.serviceUrl, state.handle, state.userDomain, stateParam, themeName, token, payload))
     let onSuccess = React.useCallback2(code => {
       setPhase(_ => Submitted)
-      PostUi.metric(analytics, "signup:captchaSuccess", dict{})
+      PostUi.metricEvent(analytics, MetricEvent.signupCaptchaSuccess, {})
       dispatch(Submit({task: {verificationCode: Some(code), mutableProcessed: false}}))
     }, (analytics, dispatch))
     let onError = React.useCallback3(error => {
       dispatch(SetError({value: l(Lingui.msgTag`Error receiving captcha response.`)}))
       let (reason, host, statusCode, safeMessage) = switch error {
       | CaptchaWebViewTypes.StateMismatch({host}) => (
-          "state-mismatch",
+          #"state-mismatch",
           host,
           None,
           JsValue.toUnknown("state-mismatch"),
         )
-      | WebviewError({host, cause}) => ("webview-error", host, None, cause)
-      | HttpError({host, statusCode, cause}) => ("http-error", host, Some(statusCode), cause)
+      | WebviewError({host, cause}) => (#"webview-error", host, None, cause)
+      | HttpError({host, statusCode, cause}) => (#"http-error", host, Some(statusCode), cause)
       }
-      PostUi.metric(
-        analytics,
-        "signup:captchaFailure",
-        dict{
-          "reason": JsValue.toUnknown(reason),
-          "host": JsValue.toUnknown(host),
-          "statusCode": JsValue.toUnknown(statusCode),
-        },
-      )
+      PostUi.metricEvent(analytics, MetricEvent.signupCaptchaFailure, {reason, host, ?statusCode})
       logErrorWithCause("Signup: captcha response error", {"safeMessage": safeMessage})
     }, (l, analytics, dispatch))
     let onSlow = React.useCallback1(
-      () => PostUi.metric(analytics, "signup:captchaSlow", dict{}),
+      () => PostUi.metricEvent(analytics, MetricEvent.signupCaptchaSlow, {}),
       [analytics],
     )
     let onBlockedLoad = React.useCallback1(
       (host, isTopFrame) =>
-        PostUi.metric(
-          analytics,
-          "signup:captchaBlockedLoad",
-          dict{"host": JsValue.toUnknown(host), "isTopFrame": JsValue.toUnknown(isTopFrame)},
-        ),
+        PostUi.metricEvent(analytics, MetricEvent.signupCaptchaBlockedLoad, {host, isTopFrame}),
       [analytics],
     )
     let onBackPress = React.useCallback2(() => {
-      PostUi.metric(
-        analytics,
-        "signup:captchaBackPress",
-        dict{"phase": JsValue.toUnknown("challenge")},
-      )
+      PostUi.metricEvent(analytics, MetricEvent.signupCaptchaBackPress, {phase: #challenge})
       dispatch(Prev({}))
     }, (analytics, dispatch))
     <>
@@ -190,7 +174,7 @@ module Native = {
         if !cancelled.contents {
           switch result {
           | Timeout =>
-            PostUi.metric(analytics, "signup:attestTimeout", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.signupAttestTimeout, {})
             setPhase(_ => Attested({}))
           | Attestation(value) => setPhase(_ => Attested(value))
           }
@@ -205,11 +189,7 @@ module Native = {
       )
     }, [analytics])
     let onBackPress = React.useCallback2(() => {
-      PostUi.metric(
-        analytics,
-        "signup:captchaBackPress",
-        dict{"phase": JsValue.toUnknown("attesting")},
-      )
+      PostUi.metricEvent(analytics, MetricEvent.signupCaptchaBackPress, {phase: #attesting})
       dispatch(Prev({}))
     }, (analytics, dispatch))
     switch phase {

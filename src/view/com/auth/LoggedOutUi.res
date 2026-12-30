@@ -9,8 +9,6 @@ external getProfiles: RescriptAtproto.Client.method<actorsParams, AccountListUi.
 @module("#/state/queries/profile")
 external profilesQueryKey: array<string> => (string, array<string>) = "profilesQueryKey"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-
 type pressable
 
 @module("#/lib/custom-animations/PressableScale")
