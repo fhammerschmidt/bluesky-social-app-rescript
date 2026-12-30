@@ -263,12 +263,15 @@ jest.mock('#/components/Menu', () => ({
   ItemIcon: () => null,
   ItemText: MockText,
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  ReportDialog: (props: {subject: unknown; onAfterSubmit: () => void}) => {
-    mockReport(props)
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    ReportDialog: (props: {subject: unknown; onAfterSubmit: () => void}) => {
+      mockReport(props)
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/components/dms/AfterReportDialog', () => ({
   AfterReportDialog: (props: unknown) => {
     mockAfter(props)

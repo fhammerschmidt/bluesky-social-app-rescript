@@ -335,10 +335,13 @@ jest.mock('#/components/dialogs/lists/CreateListFromStarterPackDialog', () => ({
   CreateListFromStarterPackDialog: () => null,
 }))
 jest.mock('#/components/Menu', () => ({}))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  ReportDialog: () => null,
-  useReportDialogControl: jest.fn(),
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    ReportDialog: () => null,
+    useReportDialogControl: jest.fn(),
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/components/Prompt', () => ({}))
 jest.mock('#/components/RichText', () => ({RichText: () => null}))
 jest.mock('#/env', () => ({IS_WEB: false}))

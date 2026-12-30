@@ -74,13 +74,16 @@ jest.mock('#/components/Link', () => ({
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (effect: () => () => void) => mockFocus(effect),
 }))
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  useReportDialogControl: () => mockReportControl,
-  ReportDialog: (props: Record<string, unknown>) => {
-    mockReport(props)
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    useReportDialogControl: () => mockReportControl,
+    ReportDialog: (props: Record<string, unknown>) => {
+      mockReport(props)
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 jest.mock('#/features/profileLinks/profileLinksState', () => ({
   useProfileViewLinks: () => mockLinks,
 }))

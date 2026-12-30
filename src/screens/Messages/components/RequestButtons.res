@@ -123,10 +123,10 @@ let \"RejectMenu" = (raw: Request.rawProps) => {
     </Request.Root>
     {switch reportSubject {
     | Null.Value(subject) =>
-      <Menu.ReportDialog
+      <ReportDialog
         subject
         control=reportControl
-        onAfterSubmit={() => {
+        onAfterSubmit={_ => {
           Menu.cacheProfile(queryClient, profile)
           blockOrDeleteControl->BadgeUi.openDialog
         }}

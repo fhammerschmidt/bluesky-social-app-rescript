@@ -32,7 +32,7 @@ let \"DialogInner" = React.component((
   let {hasSession} = StarterPackHeaderUi.useSession()
   let haptics = ProfileHeaderActionsUi.useHaptics()
   let control = AfterReportUi.useDialogContext()
-  let reportDialogControl = ProfileLinkDialogUi.useReportDialogControl()
+  let reportDialogControl = ReportDialog.useReportDialogControl()
   let {mutateAsync: likeFeed, isPending: isLikePending} = ProfileHeaderLabelerUi.useLikeMutation()
   let {
     mutateAsync: unlikeFeed,
@@ -96,7 +96,7 @@ let \"DialogInner" = React.component((
     }
   }, (ax, info, haptics, control, onOpenShareSheet))
   let onPressReport = React.useCallback1(
-    () => BadgeUi.openDialog(reportDialogControl),
+    () => DialogTypes.openControl(reportDialogControl),
     [reportDialogControl],
   )
   <NativeView style={Style.Array([RescriptUi.gapMd])}>
@@ -276,10 +276,10 @@ let \"DialogInner" = React.component((
             </NativeView>
             {switch CustomFeedDialogUi.view(info) {
             | Nullable.Value(view) if JsValue.isTruthy(view) =>
-              <ProfileListMenuUi.ReportDialog
+              <ReportDialog
                 control=reportDialogControl
                 showSuccessToast=true
-                subject={CustomFeedDialogUi.FeedReportSubject.make(view)}
+                subject={ReportSubject.generatorView(view)}
               />
             | view => ReactElements.FalsyChild.make(JsValue.toUnknown(view))
             }}
