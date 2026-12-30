@@ -11,9 +11,6 @@ let context = React.createContext({
 ReactState.setContextDisplayName(context, "PolicyUpdateOverlayContext")
 let usePolicyUpdateContext = () => React.useContext(context)
 
-@module("#/components/PolicyUpdateOverlay/config")
-external isEnabled: bool = "POLICY_UPDATE_IS_ENABLED"
-
 module ContextProvider = {
   let make = React.Context.provider(context)
 }
@@ -23,7 +20,7 @@ let make = ({?children}: Portal.childrenProps) => {
   let {hasSession} = SessionAccount.useSession()
   let (isReadyToShowOverlay, setIsReadyToShowOverlay) = ReactState.useBoolState(false)
   let state = UsePolicyUpdateState.usePolicyUpdateState({
-    enabled: isEnabled && isReadyToShowOverlay && hasSession && !AppEnv.isE2e,
+    enabled: PolicyUpdateConfig.isEnabled && isReadyToShowOverlay && hasSession && !AppEnv.isE2e,
   })
   let value = React.useMemo3(() => {
     state,

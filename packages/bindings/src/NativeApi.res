@@ -172,6 +172,9 @@ external useColorScheme: unit => Nullable.t<[#light | #dark]> = "useColorScheme"
 
 module Accessibility = {
   @module("react-native") @scope("AccessibilityInfo")
+  external setAccessibilityFocus: float => unit = "setAccessibilityFocus"
+
+  @module("react-native") @scope("AccessibilityInfo")
   external isReduceMotionEnabled: unit => promise<bool> = "isReduceMotionEnabled"
 
   type subscription

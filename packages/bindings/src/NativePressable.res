@@ -589,3 +589,16 @@ module FocusCapture = {
   type props = {accessible: bool}
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module FocusGuard = {
+  type props = {
+    accessible?: bool,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityActions: array<E.accessibilityActionInfo>,
+    onAccessibilityAction: E.accessibilityActionEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

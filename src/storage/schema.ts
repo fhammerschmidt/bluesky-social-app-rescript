@@ -1,4 +1,4 @@
-import {type ID as PolicyUpdate202508} from '#/components/PolicyUpdateOverlay/updates/202508/config'
+import {type id as PolicyUpdate202508} from '#/components/PolicyUpdateOverlay/updates/202508/PolicyUpdate202508Config'
 import {type SessionRecord} from '#/analytics/identifiers/session'
 import {type Gif} from '#/features/gifPicker/types'
 import {type InviteThemeKey} from '#/features/inviteFriends/themes'

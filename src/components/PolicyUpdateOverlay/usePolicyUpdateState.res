@@ -1,4 +1,5 @@
 type state = {completed: bool, complete: unit => unit}
+type loggedState = {completed: bool, nux: NuxQueries.single, completedForDevice: option<bool>}
 
 type flags = {
   nuxIsReady: bool,
@@ -22,22 +23,10 @@ type storage
 @module("#/storage")
 external useBoolStorage: (storage, array<string>) => (option<bool>, bool => unit) = "useStorage"
 
-@module("#/components/PolicyUpdateOverlay/config")
-external activeUpdateId: string = "ACTIVE_UPDATE_ID"
-
-@module("#/components/PolicyUpdateOverlay/logger") @scope("logger")
-external debug: string => unit = "debug"
-
-@module("#/components/PolicyUpdateOverlay/logger") @scope("logger")
-external debugState: (
-  string,
-  {completed: bool, nux: NuxQueries.single, completedForDevice: option<bool>},
-) => unit = "debug"
-
-let useCompletedForDevice = () => useBoolStorage(device, [activeUpdateId])
+let useCompletedForDevice = () => useBoolStorage(device, [PolicyUpdateConfig.activeUpdateId])
 
 let completeNux = (save: NuxUtil.appNux => unit) =>
-  save({id: activeUpdateId, completed: true, data: None})
+  save({id: PolicyUpdateConfig.activeUpdateId, completed: true, data: None})
 
 let computeCompletedState = (
   {nuxIsReady, nuxIsCompleted, nuxIsOptimisticallyCompleted, completedForDevice}: flags,
@@ -63,10 +52,10 @@ let syncCompletedState = (
     !nuxIsOptimisticallyCompleted &&
     completedForDevice->Option.getOr(false)
   ) {
-    debug("syncing device state to server state")
+    PolicyUpdateLogger.debug(PolicyUpdateLogger.logger, "syncing device state to server state")
     completeNux(save)
   } else if nuxIsReady && nuxIsCompleted && !(completedForDevice->Option.getOr(false)) {
-    debug("syncing server state to device state")
+    PolicyUpdateLogger.debug(PolicyUpdateLogger.logger, "syncing server state to device state")
     setCompletedForDevice(true)
   }
 }
@@ -74,7 +63,7 @@ let syncCompletedState = (
 type input = {enabled: bool}
 
 let usePolicyUpdateState = ({enabled}: input): state => {
-  let nux = NuxQueries.useNux(activeUpdateId)
+  let nux = NuxQueries.useNux(PolicyUpdateConfig.activeUpdateId)
   let {mutate: save, variables} = NuxQueries.useSaveNux()
   let deviceStorage = useCompletedForDevice()
   let (debugOverride, _) = useBoolStorage(device, ["policyUpdateDebugOverride"])
@@ -98,7 +87,11 @@ let usePolicyUpdateState = ({enabled}: input): state => {
         nuxIsOptimisticallyCompleted,
         completedForDevice,
       })
-      debugState("state", {completed, nux, completedForDevice})
+      PolicyUpdateLogger.debugWith(
+        PolicyUpdateLogger.logger,
+        "state",
+        {completed, nux, completedForDevice},
+      )
       if !debugOverride {
         syncCompletedState({
           nuxIsReady,
@@ -112,7 +105,7 @@ let usePolicyUpdateState = ({enabled}: input): state => {
       {
         completed,
         complete: () => {
-          debug("user completed")
+          PolicyUpdateLogger.debug(PolicyUpdateLogger.logger, "user completed")
           completeNux(save)
           setCompletedForDevice(true)
         },
@@ -124,7 +117,10 @@ let usePolicyUpdateState = ({enabled}: input): state => {
 let usePreemptivelyCompleteActivePolicyUpdate = () => {
   let (_, setCompletedForDevice) = useCompletedForDevice()
   React.useCallback1(() => {
-    debug("preemptively completing active policy update")
+    PolicyUpdateLogger.debug(
+      PolicyUpdateLogger.logger,
+      "preemptively completing active policy update",
+    )
     setCompletedForDevice(true)
   }, [setCompletedForDevice])
 }

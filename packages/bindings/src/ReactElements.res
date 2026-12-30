@@ -104,3 +104,6 @@ let optionalNullProp = value =>
   | Null => Some(Null.null)
   | Value(value) => Some(Null.make(value))
   }
+
+// Inspect an actual React element's open props at a foreign ref-cloning boundary.
+@get external props: React.element => dict<unknown> = "props"

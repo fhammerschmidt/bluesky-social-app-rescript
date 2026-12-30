@@ -286,3 +286,8 @@ module GestureTouchable = {
   @module("react-native")
   external make: React.component<props<'result>> = "TouchableWithoutFeedback"
 }
+
+module AccessibleText = {
+  type props = {accessible: bool, style: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}
