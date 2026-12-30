@@ -6,7 +6,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import {type BottomSheetViewProps} from '@bsky.app/bottom-sheet'
-import {type BottomSheetSnapPoint} from '@bsky.app/bottom-sheet/src/BottomSheet.types'
+import {type BottomSheetSnapPoint} from '@bsky.app/bottom-sheet/src/BottomSheetTypes'
 
 import {type ViewStyleProp} from '#/alf'
 

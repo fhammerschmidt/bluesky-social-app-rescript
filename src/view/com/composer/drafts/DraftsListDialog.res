@@ -4,10 +4,6 @@ module D = DraftTypes
 module Style = NativeStyle
 module V = JsValue
 module View = U.View
-@module("./state/queries") external useDraftsQuery: unit => D.query = "useDraftsQuery"
-
-@module("./state/queries")
-external useDeleteDraftMutation: unit => D.deleteMutation = "useDeleteDraftMutation"
 
 module RefreshError = {
   @react.component
@@ -57,8 +53,9 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = useDraftsQuery()
-  let {mutate: deleteDraft} = useDeleteDraftMutation()
+  } = DraftQueries.useDraftsQuery()
+  let data = data->Nullable.toOption
+  let {mutate: deleteDraft} = DraftQueries.useDeleteDraftMutation()
   let listBackgroundColor = U.select(
     t->U.themeName,
     {light: t.palette.contrast_50, dark: t.palette->U.contrast0, dim: "#000000"},
@@ -147,9 +144,9 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
         <U.Loader size=#lg />
       </View>
     } else if isError {
-      <U.EmptyState
+      <EmptyState
         testID="draftsLoadError"
-        icon=SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded"
+        icon={EmptyState.componentProp(SvgIconWarning.\"Warning_Stroke2_Corner0_Rounded")}
         message={l(Lingui.msg({message: "Could not load drafts. Please try again."}))}
         button={{
           testID: "draftsRetryButton",
@@ -162,8 +159,8 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
         style={Style.Array([Ui.justifyCenter, Style.Object(dict{"minHeight": V.toUnknown(500.)})])}
       />
     } else {
-      <U.EmptyState
-        icon=SvgIconPageX.\"PageX_Stroke2_Corner0_Rounded_Large"
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconPageX.\"PageX_Stroke2_Corner0_Rounded_Large")}
         message={l(Lingui.msg({message: "No drafts yet"}))}
         style={Style.Array([Ui.justifyCenter, Style.Object(dict{"minHeight": V.toUnknown(500.)})])}
       />

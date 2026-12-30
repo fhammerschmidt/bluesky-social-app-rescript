@@ -15,8 +15,8 @@ import {setupI18n} from '@lingui/core'
 import {I18nProvider} from '@lingui/react'
 import {act, fireEvent, renderAsync} from '@testing-library/react-native'
 
-import {codeToLanguageName, languageName} from '#/locale/helpers'
 import {type Language, LANGUAGES, LANGUAGES_MAP_CODE2} from '#/locale/languages'
+import {codeToLanguageName, languageName} from '#/locale/localeHelpers'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {type fromPostLanguages} from '#/state/preferences/LanguagePreferences'
@@ -223,12 +223,14 @@ jest.mock('#/view/com/util/ErrorBoundary', () => ({
     return p.children
   },
 }))
-jest.mock('#/view/com/util/error/ErrorScreen', () => ({
-  ErrorScreen: (p: Parameters<typeof mockErrorScreen>[0]) => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
+  const mockComponentAlias = (p: Parameters<typeof mockErrorScreen>[0]) => {
+    'use no memo'
     mockErrorScreen(p)
     return mockCreateElement(MockText, null, p.details)
-  },
-}))
+  }
+  return {ErrorScreen: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/forms/SearchInput', () => ({
   SearchInput: (p: Parameters<typeof mockInput>[0]) => {
     mockInput(p)

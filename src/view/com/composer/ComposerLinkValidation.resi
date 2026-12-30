@@ -1,35 +1,25 @@
 @module("#/lib/api/resolve") @instanceOf("EmbeddingDisabledError")
 type embeddingDisabledError = private JsError.t
 
-@unboxed
-type quoteError =
-  | EmbeddingDisabled(embeddingDisabledError)
-  | OtherObject(dict<unknown>)
-  | OtherString(string)
-  | OtherNumber(float)
-  | OtherBoolean(bool)
-  | OtherBigInt(bigint)
-  | OtherSymbol(Symbol.t)
-  | OtherFunction(unit => unknown)
-
-type resolved
+type resolved = ResolveLink.resolvedLink
+let isEmbeddingDisabled: JsPromise.reason => bool
 
 let useQuoteValidation: (
   option<string>,
   Nullable.t<resolved>,
-  Nullable.t<quoteError>,
+  Nullable.t<JsPromise.reason>,
   ComposerDraftTypes.thread,
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
 ) => unit
 
-type queryResult = {data: Nullable.t<resolved>}
+type queryResult = ReactQuery.observedQueryResult<resolved>
 let hasUnavailableChatInvite: array<queryResult> => bool
 let useDraftSaveError: unit => unknown => string
 let reportDraftSaved: (ComposerClose.analytics, array<ComposerDraftTypes.post>, bool) => unit
 
 let validatePublishPolls: (
   array<ComposerDraftTypes.post>,
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
   (float => float) => unit,
 ) => bool
 

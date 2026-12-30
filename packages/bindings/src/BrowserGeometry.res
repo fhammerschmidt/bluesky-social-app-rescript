@@ -64,3 +64,28 @@ type horizontalRect = {left: float, right: float, width: float}
 
 @send
 external scrollHorizontal: (Dom.element, {left: float, behavior: [#smooth]}) => unit = "scroll"
+
+@set external setLang: (Dom.element, string) => unit = "lang"
+
+@val @scope("document") @return(nullable)
+external getElementById: string => option<Dom.element> = "getElementById"
+
+@send external remove: Dom.element => unit = "remove"
+type mediaQuery = {matches: bool}
+@val @scope("window") external matchMedia: string => mediaQuery = "matchMedia"
+
+@val @scope("globalThis")
+external windowIfPresent: option<BrowserNavigation.windowObject> = "window"
+
+@get external windowDocument: BrowserNavigation.windowObject => Dom.document = "document"
+
+@get
+external windowLocalStorage: BrowserNavigation.windowObject => BrowserStorage.t = "localStorage"
+
+@send @return(nullable)
+external querySelector: (Dom.document, string) => option<Dom.element> = "querySelector"
+
+@get external className: Dom.element => string = "className"
+@set external setClassName: (Dom.element, string) => unit = "className"
+
+@val @scope("globalThis") external documentIfPresent: option<Dom.document> = "document"

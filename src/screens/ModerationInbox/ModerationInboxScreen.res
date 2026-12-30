@@ -47,8 +47,8 @@ module InboxEmptyState = {
 
   let \"InboxEmptyState" = React.component(({message}: props) => {
     let t = RescriptUi.useTheme()
-    <Ui.EmptyState
-      icon=SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large"
+    <EmptyState
+      icon={EmptyState.componentProp(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
       iconSize=#"4xl"
       iconColor={RescriptUi.color(t.atoms.text_contrast_medium)}
       message

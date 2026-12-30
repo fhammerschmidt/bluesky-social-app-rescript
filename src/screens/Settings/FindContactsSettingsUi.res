@@ -34,11 +34,6 @@ module Content = {
   @module("#/components/Layout") external make: React.component<props> = "Content"
 }
 
-module ErrorScreen = {
-  type props = {title: string, message: string, onPressTryAgain?: unit => promise<unknown>}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 module Button = {
   @unboxed type hitSlop = Pixels(float) | Insets(dict<unknown>)
 

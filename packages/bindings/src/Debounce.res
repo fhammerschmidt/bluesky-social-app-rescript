@@ -17,3 +17,6 @@ external effectWithOptions: ('input => unit, float, options) => callback<'input>
 
 @module("lodash.debounce")
 external noArgs: (unit => promise<'result>, int) => unit => option<promise<'result>> = "default"
+
+@send
+external cancelUnary: ('input => option<promise<'result>>) => unit = "cancel"

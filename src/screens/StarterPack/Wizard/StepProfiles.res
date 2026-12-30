@@ -22,7 +22,7 @@ let \"StepProfiles" = React.component(({moderationOpts, optedOutDids}: props) =>
   let t = Ui.useTheme()
   let (state, dispatch) = StarterPackWizardState.useWizardState()
   let (query, setQuery) = ReactState.useStringState("")
-  let {screenReaderEnabled} = PollEditorUi.useA11y()
+  let {screenReaderEnabled} = A11y.useA11y()
   let {
     data: topPages,
     fetchNextPage,

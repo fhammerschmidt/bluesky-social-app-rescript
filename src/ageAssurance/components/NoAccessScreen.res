@@ -412,7 +412,7 @@ let make = () => {
     />
     {/* Other shell dialogs are unmounted while the blocking overlay is visible. */}
     <AgeAssuranceScreenUi.BottomSheetOutlet />
-    <AgeAssuranceScreenUi.PortalOutlet />
+    <Portal.OutletView />
   </>
 }
 

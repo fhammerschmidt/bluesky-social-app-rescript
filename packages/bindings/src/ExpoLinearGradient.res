@@ -44,7 +44,19 @@ module TupleBackground = {
     start: point,
     end: point,
     colors: array<string>,
-    locations: array<float>,
+    locations?: array<float>,
+  }
+
+  @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"
+}
+
+module TupleContent = {
+  type props = {
+    colors: array<string>,
+    style: NativeStyle.t,
+    start: option<(float, float)>,
+    end: option<(float, float)>,
+    children: option<React.element>,
   }
 
   @module("expo-linear-gradient") external make: React.component<props> = "LinearGradient"

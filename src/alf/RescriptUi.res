@@ -2,30 +2,10 @@
 // and third-party bindings in the bindings workspace.
 module Style = NativeStyle
 
-type colorAtom = dict<unknown>
-
-type themeAtoms = {
-  text_contrast_medium: colorAtom,
-  text: colorAtom,
-  text_contrast_high: colorAtom,
-  text_link: colorAtom,
-  bg_contrast_25: colorAtom,
-  bg_contrast_100: colorAtom,
-  bg: colorAtom,
-  border_contrast_low: colorAtom,
-  border_contrast_medium: colorAtom,
-}
-
-type palette = {
-  primary_50: string,
-  primary_100: string,
-  primary_300: string,
-  primary_500: string,
-  primary_600: string,
-  contrast_50: string,
-}
-
-type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
+type colorAtom = AlfSdk.colorAtom
+type themeAtoms = AlfSdk.themeAtoms
+type palette = AlfSdk.palette
+type theme = AlfSdk.theme
 @module("#/alf") external useTheme: unit => theme = "useTheme"
 @get external color: colorAtom => string = "color"
 @get external backgroundColor: colorAtom => string = "backgroundColor"
@@ -39,6 +19,7 @@ type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
 @module("#/alf") @scope("atoms") external pbXs: Style.t = "pb_xs"
 @module("#/alf") @scope("atoms") external fontSemiBold: Style.t = "font_semi_bold"
 @module("#/alf") @scope("atoms") external leadingTight: Style.t = "leading_tight"
+@module("#/alf") @scope("atoms") external inlineStyle: Style.t = "inline"
 @module("#/alf") @scope("atoms") external flexShrink: Style.t = "flex_shrink"
 @module("#/alf") @scope("atoms") external flexRow: Style.t = "flex_row"
 @module("#/alf") @scope("atoms") external alignCenter: Style.t = "align_center"
@@ -78,6 +59,7 @@ module Text = {
 
 type hitSlop = NativeEvents.hitSlop
 @module("#/lib/constants") external hitSlop10: hitSlop = "HITSLOP_10"
+@module("#/lib/constants") external hitSlop10Input: NativeEvents.hitSlopInput = "HITSLOP_10"
 type interaction = {hovered: bool, focused: bool, pressed: bool}
 
 module RenderLink = {
@@ -177,6 +159,7 @@ module WebOnlyInlineLinkText = {
 @module("#/alf") @scope("atoms") external shadowSm: Style.t = "shadow_sm"
 @module("#/alf") @scope("atoms") external textCenter: Style.t = "text_center"
 @module("#/alf") @scope("atoms") external pbXl: Style.t = "pb_xl"
+@module("#/alf") @scope("atoms") external hFullVh: NativeStyle.t = "h_full_vh"
 @module("#/alf") @scope("atoms") external wFull: Style.t = "w_full"
 @module("#/alf") @scope("atoms") external gapSm: Style.t = "gap_sm"
 @module("#/alf") @scope("atoms") external justifyEnd: Style.t = "justify_end"
@@ -240,6 +223,7 @@ external nativeHitSlop: NativeEvents.hitSlop => option<NativeEvents.hitSlop> = "
 @module("#/alf") @scope("atoms") external mt2xl: Style.t = "mt_2xl"
 @module("#/alf") external android: Style.t => Style.t = "android"
 @module("#/lib/constants") external hitSlop20: hitSlop = "HITSLOP_20"
+@module("#/lib/constants") external hitSlop20Input: NativeEvents.hitSlopInput = "HITSLOP_20"
 
 @get external bgContrast50: themeAtoms => colorAtom = "bg_contrast_50"
 @get external bgContrast700: themeAtoms => colorAtom = "bg_contrast_700"
@@ -384,7 +368,7 @@ module Toast = {
     @module("#/components/Toast") external make: React.component<props<'result>> = "Action"
   }
 
-  type options = {@as("type") kind: [#success | #warning | #error | #info]}
+  type options = {@as("type") kind: [#success | #warning | #error | #info | #default]}
   @module("#/components/Toast") external show: (React.element, options) => unit = "show"
   @module("#/components/Toast") external showDefault: React.element => unit = "show"
   @module("#/components/Toast") external showRaw: (unknown, options) => unit = "show"
@@ -446,7 +430,7 @@ type platformNumber = {web: float, @as("default") default_: float}
 
 @module("#/alf") @scope("atoms") external flexGrow: Style.t = "flex_grow"
 
-type fontFamily
+type fontFamily = StorageKeys.fontFamily
 type fonts = {scaleMultiplier: float, family: fontFamily}
 type alf = {theme: theme, fonts: fonts, flags: dict<unknown>}
 @module("#/alf") external useAlf: unit => alf = "useAlf"
@@ -460,6 +444,7 @@ external normalizeTextStyles: (Style.t, normalizeOptions) => dict<unknown> = "no
 @module("#/alf") @scope(("atoms", "border")) external borderWidth: float = "borderWidth"
 
 @module("#/alf") @scope("atoms") external mrMd: Style.t = "mr_md"
+@module("#/alf") @scope("atoms") external mb5xl: NativeStyle.t = "mb_5xl"
 @module("#/alf") @scope("atoms") external mt5xl: Style.t = "mt_5xl"
 
 @module("#/alf") @scope("atoms") external mt4xl: Style.t = "mt_4xl"
@@ -492,8 +477,8 @@ type nativeWebNumber = {native: float, web: float}
 @get external padding: Style.t => float = "padding"
 @module("#/alf") @scope(("tokens", "borderRadius")) external borderRadiusMd: float = "md"
 
-type accessibility = {screenReaderEnabled: bool, reduceMotionEnabled: bool}
-@module("#/state/a11y") external useA11y: unit => accessibility = "useA11y"
+type accessibility = A11y.state
+let useA11y = A11y.useA11y
 @get external contrast300: palette => string = "contrast_300"
 @module("#/alf") @scope("atoms") external pxXs: Style.t = "px_xs"
 @module("#/alf") @scope("atoms") external selfStretch: Style.t = "self_stretch"
@@ -732,3 +717,29 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 @module("#/alf") @scope("atoms") external slideOutLeft: Style.t = "slide_out_left"
 
 @module("#/alf") @scope("atoms") external userSelectNone: Style.t = "user_select_none"
+
+@module("#/alf") @scope("atoms") external pr3xl: Style.t = "pr_3xl"
+@module("#/alf") external useCompactGutters: array<[#compact]> => Style.t = "useGutters"
+
+@get external shadowXs: themeAtoms => colorAtom = "shadow_xs"
+@module("#/alf") @scope(("atoms", "rounded_2xs")) external rounded2xsRadius: float = "borderRadius"
+
+@get external themeShadowLg: themeAtoms => Style.t = "shadow_lg"
+
+@get @return(nullable)
+external flattenedMarginLeft: dict<unknown> => option<float> = "marginLeft"
+
+@get external primary975: palette => string = "primary_975"
+@get external negative900: palette => string = "negative_900"
+@get external negative975: palette => string = "negative_975"
+@get external fontScaleName: fonts => string = "scale"
+
+@module("#/alf") @scope("atoms") external fadeOut: Style.t = "fade_out"
+
+@module("#/alf") @scope("atoms") external zoomIn: Style.t = "zoom_in"
+
+@module("#/alf") @scope("atoms") external p4xl: Style.t = "p_4xl"
+
+@module("#/alf") @scope("atoms") external my4xl: Style.t = "my_4xl"
+
+@module("#/alf") external useSingleBaseGutter: array<[#base]> => Style.t = "useGutters"

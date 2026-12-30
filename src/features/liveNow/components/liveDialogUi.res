@@ -217,7 +217,6 @@ let actionLayout = () =>
 
 let buttonSize = () => platformSize({native: #large, web: #small})
 
-type appealStatus = {uri: Nullable.t<string>, cid: Nullable.t<string>}
 type proxyClient = RescriptAtproto.Client.t
 
 @module("#/state/session")

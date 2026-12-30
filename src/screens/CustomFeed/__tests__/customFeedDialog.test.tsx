@@ -183,13 +183,16 @@ jest.mock('#/components/RichText', () => {
     },
   }
 })
-jest.mock('#/components/moderation/ReportDialog', () => ({
-  useReportDialogControl: () => mockReportControl,
-  ReportDialog: (props: Record<string, unknown>) => {
-    mockReport = props
-    return null
-  },
-}))
+jest.mock('#/components/moderation/ReportDialog', () => {
+  const mock = {
+    useReportDialogControl: () => mockReportControl,
+    ReportDialog: (props: Record<string, unknown>) => {
+      mockReport = props
+      return null
+    },
+  }
+  return {...mock, make: mock.ReportDialog}
+})
 function normalize(v: unknown): unknown {
   if (typeof v === 'function') return '[function]'
   if (isValidElement(v))

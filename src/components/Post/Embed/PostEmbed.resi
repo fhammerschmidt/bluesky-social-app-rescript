@@ -1,38 +1,11 @@
-type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
-
-type embedProps = {
-  embed?: unknown,
-  moderation?: ProfileModeration.decision,
-  onOpen?: unit => unit,
-  style?: NativeStyle.t,
-  viewContext?: viewContext,
-  isWithinQuote?: bool,
-  allowNestedQuotes?: bool,
-  post?: RescriptAtproto.PostView.t,
-  feedDescriptor?: string,
-}
-
-type quoteProps = {
-  embed: PostEmbedUi.quote,
-  moderation?: ProfileModeration.decision,
-  onOpen?: unit => unit,
-  style?: NativeStyle.t,
-  viewContext?: viewContext,
-  isWithinQuote?: bool,
-  allowNestedQuotes?: bool,
-  post?: RescriptAtproto.PostView.t,
-  feedDescriptor?: string,
-  linkDisabled?: bool,
-}
+type viewContext = PostEmbedTypes.viewContext
+type embedProps = PostEmbedTypes.embedProps
+type quoteProps = {embed: PostEmbedUi.quote, ...PostEmbedTypes.commonProps, linkDisabled?: bool}
 
 type detachedEmbed = {view: Post.postDetached}
 type detachedProps = {embed: detachedEmbed}
 
-type viewContexts = {
-  @as("ThreadHighlighted") highlighted: viewContext,
-  @as("Feed") feed: viewContext,
-  @as("ChatMessage") chatMessage: viewContext,
-}
+type viewContexts = PostEmbedTypes.viewContexts
 
 let \"Embed": React.component<embedProps>
 let make: React.component<embedProps>

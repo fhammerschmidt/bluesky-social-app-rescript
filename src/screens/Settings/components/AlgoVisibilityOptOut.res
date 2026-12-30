@@ -1,20 +1,15 @@
 module Style = NativeStyle
-module Lingui = Bindings.Lingui
 
 let \"AlgoVisibilityOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
-  let t = RescriptUi.useTheme()
+  let theme = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let {data, isPending: isQueryPending} = SettingsPrivacyControlsUi.useContentVisibilityQuery()
-  let updateContentVisibility = SettingsPrivacyControlsUi.useContentVisibilityMutation()
-  let isOptedOut = switch data {
-  | Nullable.Value(data) =>
-    switch data.hideFromAlgorithmicRecommendations {
-    | Nullable.Value(value) => value
-    | _ => false
-    }
+  let query = ContentVisibility.useContentVisibilityQuery()
+  let updateContentVisibility = ContentVisibility.useContentVisibilityMutation()
+  let isOptedOut = switch ReactQuery.fullDataObserved(query) {
+  | Nullable.Value(data) => JsValue.isTruthy(data.hideFromAlgorithmicRecommendations)
   | _ => false
   }
-  let canToggle = !isQueryPending && !updateContentVisibility.isPending
+  let canToggle = !ReactQuery.fullPendingObserved(query) && !updateContentVisibility.isPending
   <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.gapSm])}>
     <SettingsScreenUi.Toggle.Item
       name="algorithmic_visibility"
@@ -32,7 +27,7 @@ let \"AlgoVisibilityOptOut" = React.component((_props: SettingsScreenUi.emptyPro
       <SettingsScreenUi.Toggle.Platform />
     </SettingsScreenUi.Toggle.Item>
     <RescriptUi.Text
-      style={Style.Array([RescriptUi.leadingSnug, Style.Object(t.atoms.text_contrast_high)])}
+      style={Style.Array([RescriptUi.leadingSnug, Style.Object(theme.atoms.text_contrast_high)])}
     >
       {Lingui.trans(
         Lingui.msg({

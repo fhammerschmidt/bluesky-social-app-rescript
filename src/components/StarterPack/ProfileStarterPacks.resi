@@ -10,7 +10,7 @@ type props = {
   isMe: bool,
   emptyStateMessage?: Nullable.t<string>,
   emptyStateButton?: ProfileSectionUi.emptyStateButton,
-  emptyStateIcon?: EmptyStateUi.icon,
+  emptyStateIcon?: EmptyState.icon,
 }
 
 let \"ProfileStarterPacks": React.component<props>

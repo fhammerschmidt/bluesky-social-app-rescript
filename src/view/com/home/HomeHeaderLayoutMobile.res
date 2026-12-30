@@ -64,7 +64,7 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
   let ax = PostUi.useAnalytics()
   let {onLayout} = HomeHeaderUi.useShellHeaderLayout()
   let insets = NativeSafeArea.useInsets()
-  let headerTransform = HomeHeaderUi.useHomeHeaderTransform()
+  let headerTransform = MainScrollProvider.useHomeHeaderTransform()
   let {hasSession} = BadgeUi.useSession()
   let haptics = HomeHeaderUi.useHaptics()
   let navigate = ReactNavigation.useNavigation()->ReactNavigation.navigateFunction

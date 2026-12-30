@@ -233,10 +233,10 @@ let \"ConvoMenu" = (props: props) => {
     )}
     {switch reportSubject {
     | Null.Value(subject) =>
-      <Menu.ReportDialog
+      <ReportDialog
         subject
         control=reportControl
-        onAfterSubmit={() => {
+        onAfterSubmit={_ => {
           Menu.cacheProfile(queryClient, props.profile)
           afterReportControl->BadgeUi.openDialog
         }}
