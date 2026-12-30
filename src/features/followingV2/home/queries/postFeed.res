@@ -15,7 +15,6 @@ external usePreferencesQuery: unit => ReactQuery.fullQueryResult<PreferenceQueri
   "usePreferencesQuery"
 
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 type debugFetch = {feedDesc: string, cursor: option<string>}
 @module("#/logger") @scope("logger") external debugFetch: (string, debugFetch) => unit = "debug"
@@ -50,7 +49,7 @@ let usePostFeedQuery = (feedDesc, params: option<Types.params>, opts: option<opt
   let select = React.useCallback1(data => Select.select(lastRun, selectArgs, data), [selectArgs])
   let query = ReactQuery.SelectedInfinite.useSelectedInfiniteQuery({
     enabled,
-    staleTime: staleInfinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: Types.key(feedDesc, params),
     queryFn: ({pageParam}) => {
       debugFetch(

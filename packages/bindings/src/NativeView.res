@@ -14,7 +14,8 @@ external findNodeHandle: node => option<float> = "findNodeHandle"
 type props = {
   @as("aria-label") ariaLabel?: string,
   ref?: Nullable.t<node> => unit,
-  role?: [#group | #navigation | #main],
+  role?: [#group | #navigation | #main | #dialog],
+  @as("aria-modal") ariaModal?: bool,
   onPointerEnter?: E.pointerEvent => unit,
   onPointerLeave?: unit => unit,
   style?: NativeStyle.t,
@@ -580,7 +581,7 @@ module NullableRefChildren = {
 }
 
 module NullableRefStyle = {
-  type props = {ref: React.ref<Nullable.t<node>>, style: NativeStyle.t}
+  type props = {ref: React.ref<Nullable.t<node>>, style: NativeStyle.t, children?: React.element}
   @module("react-native") external make: React.component<props> = "View"
 }
 
@@ -789,5 +790,19 @@ external measureOptionalPage: (
 
 module ModalFocus = {
   type props = {accessibilityViewIsModal: bool, children: React.element}
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+// On web, the View reference is the actual DOM element, not a native handle.
+module WebPointer = {
+  type props = {
+    ref?: ReactRef.callback<Dom.element>,
+    onPointerMove?: unit => unit,
+    onPointerLeave?: unit => unit,
+    onMouseUp?: unit => unit,
+    style?: NativeStyle.t,
+    children: React.element,
+  }
+
   @module("react-native") external make: React.component<props> = "View"
 }

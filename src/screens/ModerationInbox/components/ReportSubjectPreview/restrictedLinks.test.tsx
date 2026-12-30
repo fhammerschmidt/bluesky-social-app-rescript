@@ -40,8 +40,9 @@ jest.mock('@bsky/sdk/moderation', () => ({
   moderatePost: () => ({ui: () => undefined}),
   moderateProfile: () => ({ui: () => undefined}),
 }))
-jest.mock('#/types/bsky', () => ({
+jest.mock('rescript-atproto/src/LexiconSchema.res.js', () => ({
   matches: (_type: unknown, value: unknown) => !!value,
+  asMatch: (_type: unknown, value: unknown) => value || undefined,
 }))
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: () => ({})}),

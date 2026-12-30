@@ -16,13 +16,13 @@ let media = part => {
       uri: fields->Array.getUnsafe(0),
       width: JsValue.toNumber(fields->Array.getUnsafe(1)),
       height: JsValue.toNumber(fields->Array.getUnsafe(2)),
-    }: UseIntentUi.media
+    }: ShellComposerState.imageUri
   )
 }
 
 let useComposeIntent = () => {
   let closeAllActiveElements = SettingsRootUi.useCloseAllActiveElements()
-  let {openComposer} = UseIntentUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {hasSession} = SessionAccount.useSession()
   React.useCallback3(({text, imageUrisStr, videoUri, ?atUri}: composeInput) => {
     if hasSession {
@@ -33,7 +33,12 @@ let useComposeIntent = () => {
       let text = text->Null.toOption
       switch videoUri {
       | Null.Value(videoUri) if videoUri !== "" =>
-        openComposer({text, videoUri: media(videoUri), quoteUri, logContext: #Deeplink})->ignore
+        openComposer({
+          ?text,
+          videoUri: (media(videoUri) :> ShellComposerState.videoUri),
+          quoteUri: ?(quoteUri->Option.map(RescriptAtproto.AtUri.uriStringToString)),
+          logContext: #Deeplink,
+        })
       | _ =>
         let imageUris =
           imageUrisStr
@@ -50,9 +55,9 @@ let useComposeIntent = () => {
           )
         Timer.setTimeout(() =>
           openComposer({
-            text,
+            ?text,
             imageUris: ?(AppEnv.isNative ? imageUris : None),
-            quoteUri,
+            quoteUri: ?(quoteUri->Option.map(RescriptAtproto.AtUri.uriStringToString)),
             logContext: #Deeplink,
           })->ignore
         , 500.0)->ignore
@@ -124,11 +129,14 @@ let useIntentHandler = () => {
       let referrerInfo = await ExpoReferrer.getReferrerInfo()
       switch referrerInfo {
       | Null.Value(info) if info.hostname !== "bsky.app" =>
-        analytics->UseIntentUi.referrerReceived({
-          to: url,
-          referrer: info.referrer,
-          hostname: info.hostname,
-        })
+        analytics->PostUi.metricEvent(
+          MetricEvent.deepLinkReferrerReceived,
+          {
+            to: url,
+            referrer: info.referrer,
+            hostname: info.hostname,
+          },
+        )
       | _ => ()
       }
       let parsed = ParseLinkingUrl.parseLinkingUrl(url)

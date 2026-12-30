@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-query'
 import {act, renderHook, waitFor} from '@testing-library/react-native'
 
-import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
+import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/PreferenceDefaults'
 import {type app} from '#/lexicons'
 import {type FeedPage} from './postFeed'
 import {RQKEY, useSavedFeedSamples} from './savedFeedSamples'

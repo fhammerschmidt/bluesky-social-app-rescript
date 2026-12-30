@@ -11,7 +11,10 @@ let messagesTab = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorW
 let secondaryTab = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorWithAuth(None)
 let flat = CreateNativeStackNavigatorWithAuth.createNativeStackNavigatorWithAuth(None)
 let tab = Stack.createBottomTabNavigator()
-@module("#/features/followingV2/home") external homeScreen: Registry.screenComponent = "HomeScreen"
+
+@module("#/features/followingV2/home/FollowingHomeRoute")
+external homeScreen: Registry.screenComponent = "HomeScreen"
+
 @module("#/screens/Search") external searchScreen: Registry.screenComponent = "SearchScreen"
 
 @module("#/screens/Notifications/NotificationsScreen")

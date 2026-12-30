@@ -10,7 +10,7 @@ let useActorAutocompleteQuery = (prefix, maintainData, limit) => {
   let client = SessionContexts.useAppviewClient()
   let prefix = Policy.normalizedPrefix(prefix)
   ReactQuery.useSelectedPreviousStaleQuery({
-    selectedPreviousStaleTime: Policy.oneMinute,
+    selectedPreviousStaleTime: QueryTiming.oneMinute,
     selectedPreviousKey: \"RQKEY"(prefix),
     selectedPreviousRun: async () => {
       if JsValue.isTruthy(prefix) {
@@ -57,7 +57,7 @@ let useActorAutocompleteFn = () => {
       switch NativeControl.tryCatchSync(
         () => Some(
           queryClient->ReactQuery.fetchStaleQuery({
-            staleTime: Policy.oneMinute,
+            staleTime: QueryTiming.oneMinute,
             queryKey: \"RQKEY"(query),
             queryFn: () => client->Client.call(Policy.search, {q: query, limit}),
           }),

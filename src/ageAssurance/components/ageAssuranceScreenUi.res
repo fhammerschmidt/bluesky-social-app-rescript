@@ -26,28 +26,13 @@ module BirthdateButton = {
 
 module Logo = {
   type props = {width: float, textFill: string}
-  @module("#/components/icons/Logo") external make: React.component<props> = "Full"
+  @module("#/components/icons/SvgLogoFull") external make: React.component<props> = "Full"
 }
 
 type emptyProps = {}
 
 module BottomSheetOutlet = {
   @module("@bsky.app/bottom-sheet") external make: React.component<emptyProps> = "BottomSheetOutlet"
-}
-
-module LoadError = {
-  type secondaryAction = {label: string, onPress: unit => unit}
-
-  type props = {
-    icon: TEMPLATE.icon,
-    title: string,
-    message: string,
-    onRetry: unit => unit,
-    isRetrying: bool,
-    secondaryAction: secondaryAction,
-  }
-
-  @module("#/components/Error") external make: React.component<props> = "Error"
 }
 
 type shownMetric = {

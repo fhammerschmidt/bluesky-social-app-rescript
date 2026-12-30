@@ -30,7 +30,7 @@ let make = ({current, total, title, ?subtitle, ?tabularNumsTitle}: props) => {
     ])}
   >
     {current === total
-      ? <ProgressGuideCheck playOnMount=true fill={theme.palette.primary_500} width=20. />
+      ? <AnimatedCheck playOnMount=true fill={theme.palette.primary_500} width=20. />
       : <NativeProgress.UnfilledCircle
           progress={current / total}
           color={theme.palette->RescriptUi.primary400}

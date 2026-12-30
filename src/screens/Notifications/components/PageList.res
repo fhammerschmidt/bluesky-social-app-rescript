@@ -5,11 +5,6 @@ module Query = ReactQuery
 module Select = GroupedNotificationSelect
 module Policy = NotificationUnreadPolicy
 
-@module("#/lib/hooks/usePostViewTracking")
-external usePostViewTracking: [#Notifications] => RescriptAtproto.PostView.t => unknown =
-  "usePostViewTracking"
-
-@get external metricCallback: PostUi.analytics => RefreshPillMetrics.metric = "metric"
 type logDetails = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 
@@ -265,7 +260,7 @@ let make = (
   let {translate} = Lingui.useLingui()
   let analytics = PostUi.useAnalytics()
   let initialNumToRender = FeedRootUi.useInitialNumToRender()
-  let trackPostView = usePostViewTracking(#Notifications)
+  let trackPostView = UsePostViewTracking.usePostViewTracking(#Notifications, None)
   let isScreenFocused = ReactNavigation.useIsFocused()
   let isActive = Int.toFloat(NotificationPagerContext.usePager().selectedPage) === pageIndex
   let bottomBarOffset = FeedRootUi.useBottomBarOffset()
@@ -304,11 +299,7 @@ let make = (
   }, (feed, top, onFirstLoad))
   let listRef: ProfileSectionUi.listRef = React.useRef(Nullable.null)
   let loadLatest = reason => {
-    PostUi.metric(
-      analytics,
-      "notifications:refresh",
-      dict{"tab": JsValue.toUnknown(feed), "reason": JsValue.toUnknown(reason)},
-    )
+    PostUi.metricEvent(analytics, MetricEvent.notificationsRefresh, {tab: feed, reason})
     switch listRef.current {
     | Nullable.Value(list) =>
       AddMembersFlowUi.scrollToOffset(list, {animated: AppEnv.isNative, offset: 0.0})
@@ -342,7 +333,7 @@ let make = (
     isFetchingTop,
   })
   let onPressRefreshPill = RefreshPillMetrics.useRefreshPillMetrics({
-    metric: metricCallback(analytics),
+    metric: analytics.metric,
     tab: feed,
     isInView,
     visible: showRefreshPill,
@@ -360,10 +351,10 @@ let make = (
     rows
   }
   let onRefresh = React.useCallback3(() => {
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "notifications:refresh",
-      dict{"tab": JsValue.toUnknown(feed), "reason": JsValue.toUnknown("pullToRefresh")},
+      MetricEvent.notificationsRefresh,
+      {tab: feed, reason: #pullToRefresh},
     )
     setIsPTRing(true)
     NativeControl.createAwaitGuard(
@@ -388,12 +379,12 @@ let make = (
   let onItemSeen = React.useCallback1(row =>
     switch row {
     | Rows.Notification({notification: Reply({post}) | Mention({post}) | Quote({post})}) =>
-      trackPostView(post)->ignore
+      trackPostView(post, None)->ignore
     | _ => ()
     }
   , [trackPostView])
   <>
-    <FeedPageUi.MainScrollProvider>
+    <MainScrollProvider>
       <List
         ref=listRef
         testID={"notificationsList-" ++ (feed :> string)}
@@ -459,7 +450,7 @@ let make = (
         sideBorders=false
         removeClippedSubviews=true
       />
-    </FeedPageUi.MainScrollProvider>
+    </MainScrollProvider>
     <RefreshPill
       visible=showRefreshPill
       isScrolledDown

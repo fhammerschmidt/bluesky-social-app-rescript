@@ -6,12 +6,6 @@ type haptics
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
-type quoteParams = {quote: PostView.t, logContext: [#QuotePost]}
-type composer = {openComposer: quoteParams => unknown}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
-
 type quoteMetricData = {
   uri: string,
   authorDid: string,
@@ -62,7 +56,7 @@ let \"PostMenuControlItems" = React.component((props: props) => {
   let analytics = PostUi.useAnalytics()
   let haptics = useHaptics()
   let requireAuth = SessionAuth.useRequireAuth()
-  let openComposer = useOpenComposer().openComposer
+  let openComposer = UseOpenComposer.useOpenComposer().openComposer
   let feedItem = FeedFeedback.useFeedItemFeedback()
   let feedDescriptor = feedItem.feedDescriptor
   let via = switch feedItem.item {
@@ -170,7 +164,7 @@ let \"PostMenuControlItems" = React.component((props: props) => {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),
           entryPoint: #PostMenu,
-          os: NativeApi.Platform.os,
+          os: (NativeApi.Platform.os :> string),
         },
       )->ignore
     }

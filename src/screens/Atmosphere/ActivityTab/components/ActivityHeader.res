@@ -89,7 +89,7 @@ module ActorName = {
       )
       ->Nullable.fromOption,
     )
-    <PostUi.ProfileHoverCard did={ProfileModeration.did(actor)} inline=true>
+    <ProfileHoverCardUi did={ProfileModeration.did(actor)} inline=true>
       <ActivitySentence.InlineLinkText
         to={PostUi.makeProfileLink(actor, [])}
         label=name
@@ -102,7 +102,7 @@ module ActorName = {
       >
         {React.string(name)}
       </ActivitySentence.InlineLinkText>
-    </PostUi.ProfileHoverCard>
+    </ProfileHoverCardUi>
   }
 }
 

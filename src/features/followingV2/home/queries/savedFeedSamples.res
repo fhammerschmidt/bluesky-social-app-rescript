@@ -105,8 +105,6 @@ let keySample = (slice: FeedPostSelection.t) =>
 external usePreferencesQuery: unit => ReactQuery.fullQueryResult<PreferenceQueries.response> =
   "usePreferencesQuery"
 
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
-
 type raw = {pages: array<samplesPage>, pageParams: array<pageParam>}
 
 let useSavedFeedSamples = ({enabled, pages}: props) => {
@@ -128,7 +126,7 @@ let useSavedFeedSamples = ({enabled, pages}: props) => {
   let isEnabled = enabled && isOn && generation !== None && moderationOpts !== None
   let query = ReactQuery.SelectedInfinite.useSelectedInfiniteQuery({
     enabled: isEnabled,
-    staleTime: staleInfinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: \"RQKEY"({feeds, generation}),
     queryFn: ({pageParam}) =>
       fetchSamples(client, feeds, userInterests, pageParam->Option.getUnsafe),

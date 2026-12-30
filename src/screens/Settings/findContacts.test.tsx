@@ -206,7 +206,6 @@ jest.mock('#/components/contacts/components/HeroImage', () => {
   const Component = () => null
   return {ContactsHeroImage: Component, make: Component}
 })
-jest.mock('#/features/inviteFriends', () => ({InviteFriendsDialog: () => null}))
 jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
   const Component = () => null
   return {InviteFriendsDialog: Component, make: Component}
@@ -261,21 +260,23 @@ jest.mock('#/components/ProfileCardMain', () => {
 jest.mock('#/components/Toast', () => ({
   show: (...args: unknown[]) => mockEvents.push(['toast', ...args]),
 }))
-jest.mock('#/view/com/util/error/ErrorScreen', () => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
   const R = jest.requireActual<typeof import('react')>('react'),
     {Text, Pressable} =
       jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: {
+    title: string
+    message: string
+    onPressTryAgain?: () => void
+  }) =>
+    R.createElement(
+      Pressable,
+      {testID: 'status-error', onPress: p.onPressTryAgain},
+      R.createElement(Text, null, p.title, p.message),
+    )
   return {
-    ErrorScreen: (p: {
-      title: string
-      message: string
-      onPressTryAgain?: () => void
-    }) =>
-      R.createElement(
-        Pressable,
-        {testID: 'status-error', onPress: p.onPressTryAgain},
-        R.createElement(Text, null, p.title, p.message),
-      ),
+    ErrorScreen: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
 jest.mock('#/view/com/util/List', () => {
