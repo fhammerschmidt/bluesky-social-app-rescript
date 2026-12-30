@@ -324,22 +324,6 @@
       "count": 1
     }
   },
-  "src/screens/Profile/Header/ProfileHeaderLabeler.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 3
-    }
-  },
-  "src/screens/Profile/components/GermButton.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/screens/SignupQueued.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

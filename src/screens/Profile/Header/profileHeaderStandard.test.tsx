@@ -208,15 +208,19 @@ jest.mock('#/components/RichText', () => ({
     return <MockText>description</MockText>
   },
 }))
-jest.mock('../components/GermButton', () => ({
-  GermButton: (p: P) => {
+jest.mock('../components/GermButton', () => {
+  const GermButton = (p: P) => {
     'use no memo'
     mockGermButton(p)
     return <MockText>germ</MockText>
-  },
-  isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
-    mockGermShown(g, p, d),
-}))
+  }
+  return {
+    GermButton,
+    make: GermButton,
+    isGermButtonShown: (g: unknown, p: unknown, d: unknown) =>
+      mockGermShown(g, p, d),
+  }
+})
 jest.mock('#/features/profileLinks/components/ProfileLinks', () => {
   const component = (p: P) => {
     'use no memo'

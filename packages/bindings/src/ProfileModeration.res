@@ -54,6 +54,8 @@ external joinedViaStarterPack: view => Nullable.t<RescriptAtproto.StarterPackVie
 @get external noOverride: ui => bool = "noOverride"
 
 type germ
+@get external germShowButtonTo: germ => string = "showButtonTo"
+@get external germMessageMeUrl: germ => string = "messageMeUrl"
 @get external germ: associated => Nullable.t<germ> = "germ"
 
 type knownFollowers
@@ -70,6 +72,8 @@ external associatedActivitySubscription: associated => Nullable.t<subscription> 
 @get external allowSubscriptions: subscription => Nullable.t<string> = "allowSubscriptions"
 
 type labeler
+@get external labelerUri: labeler => string = "uri"
+@get external labelerCid: labeler => string = "cid"
 type labelerViewer
 @get @return(nullable) external labelerViewer: labeler => option<labelerViewer> = "viewer"
 @get @return(nullable) external labelerLike: labelerViewer => option<string> = "like"

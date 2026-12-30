@@ -69,173 +69,186 @@ module Loading = {
 
 let \"ProfileHeaderLoading" = Loading.make
 
-type minimalProps = {
-  onLayout: NativeEvents.layoutEvent => unit,
-  profile: Profile.view,
-  labeler: Nullable.t<ProfileHeaderUi.labeler>,
-  hideBackButton: option<bool>,
-}
-
 let hasLabeler = profile =>
   profile
   ->Profile.associated
   ->Option.mapOr(false, associated => JsValue.isTruthy(associated.labeler))
 
-let minimalHeader = React.component((
-  {onLayout, profile: profileUnshadowed, labeler, hideBackButton}: minimalProps,
-) => {
-  let hideBackButton = hideBackButton->Option.getOr(false)
-  let theme = RescriptUi.useTheme()
-  let insets = NativeSafeArea.useInsets()
-  let ctx = PagerHeaderContext.usePagerHeaderContext()
-  let profile = ProfileCardUi.useProfileShadow(profileUnshadowed)
-  let moderationOpts = PostUi.useModerationOpts()
-  let moderation = React.useMemo2(() =>
-    switch moderationOpts {
-    | Nullable.Value(opts) if JsValue.isTruthy(opts) => Null.make(Profile.moderate(profile, opts))
-    | _ => Null.null
-    }
-  , (moderationOpts, profile))
-  let (visible, setVisible) = ReactState.useBoolState(false)
-  let (minimalHeaderHeight, setMinimalHeaderHeight) = ReactState.useFloatState(insets.top)
-  let isScreenFocused = ReactNavigation.useIsFocused()
-  let {scrollY, headerHeight} = switch ctx {
-  | Null.Value(ctx) => ctx
-  | Null => JsError.throwWithMessage("MinimalHeader cannot be used on web")
+module Minimal = {
+  type props = {
+    onLayout: NativeEvents.layoutEvent => unit,
+    profile: Profile.view,
+    labeler: Nullable.t<Profile.labeler>,
+    hideBackButton?: bool,
   }
 
-  // Derived transforms only notify the style on actual offset changes.
-  let opacity = Animated.useSharedValue(0.)
-  let translateY = Animated.useDerivedValue(@directive("'worklet'") () =>
-    Math.min(scrollY->Animated.get, headerHeight -. minimalHeaderHeight)
-  )
-  let animatedStyle = Animated.useAnimatedStyle(@directive("'worklet'") () =>
-    if !Animated.inWorklet || minimalHeaderHeight == 0. {
-      Style.Object(dict{"opacity": JsValue.toUnknown(0)})
-    } else {
-      Style.Object(
-        dict{
-          "opacity": JsValue.toUnknown(opacity->Animated.get),
-          "transform": JsValue.toUnknown([{"translateY": translateY->Animated.getDerived}]),
-        },
-      )
+  @react.componentWithProps
+  let make = ({onLayout, profile: profileUnshadowed, labeler, ?hideBackButton}: props) => {
+    let hideBackButton = hideBackButton->Option.getOr(false)
+    let theme = RescriptUi.useTheme()
+    let insets = NativeSafeArea.useInsets()
+    let ctx = PagerHeaderContext.usePagerHeaderContext()
+    let profile = ProfileCardUi.useProfileShadow(profileUnshadowed)
+    let moderationOpts = PostUi.useModerationOpts()
+    let moderation = React.useMemo2(() =>
+      switch moderationOpts {
+      | Nullable.Value(opts) if JsValue.isTruthy(opts) => Null.make(Profile.moderate(profile, opts))
+      | _ => Null.null
+      }
+    , (moderationOpts, profile))
+    let (visible, setVisible) = ReactState.useBoolState(false)
+    let (minimalHeaderHeight, setMinimalHeaderHeight) = ReactState.useFloatState(insets.top)
+    let isScreenFocused = ReactNavigation.useIsFocused()
+    let {scrollY, headerHeight} = switch ctx {
+    | Null.Value(ctx) => ctx
+    | Null => JsError.throwWithMessage("MinimalHeader cannot be used on web")
     }
-  )
-  let withTiming = Animated.withTimingValue
-  Animated.useReactionWithPrevious(
-    @directive("'worklet'") () => scrollY->Animated.get > 100.,
-    @directive("'worklet'") (value, prev) =>
-      if Null.Value(value) !== prev {
-        opacity->Animated.set(withTiming(value ? 1. : 0., {duration: 75.}))
-        Animated.scheduleOnRNBool(setVisible, value)
-      },
-  )
-  let {gtMobile} = RescriptUi.useBreakpoints()
-  ProfileHeaderUi.useSetLightStatusBar(
-    ProfileHeaderLayout.shouldUseProfileLightStatusBar({
-      gtMobile,
-      isScreenFocused,
-      isHeaderHidden: !visible,
-    }),
-  )
-  <Animated.AccessibleLayoutView
-    pointerEvents={visible ? #auto : #none}
-    ariaHidden={!visible}
-    accessibilityElementsHidden={!visible}
-    importantForAccessibility={visible ? #auto : #"no-hide-descendants"}
-    onLayout={evt => {
-      setMinimalHeaderHeight(evt.nativeEvent.layout.height)
-      onLayout(evt)
-    }}
-    style={Style.Array([
-      RescriptUi.absolute,
-      RescriptUi.z50,
-      Style.Object(theme.atoms.bg),
-      Style.Object(
-        dict{
-          "top": JsValue.toUnknown(0),
-          "left": JsValue.toUnknown(0),
-          "right": JsValue.toUnknown(0),
-          "paddingTop": JsValue.toUnknown(insets.top),
+
+    // Derived transforms only notify the style on actual offset changes.
+    let opacity = Animated.useSharedValue(0.)
+    let translateY = Animated.useDerivedValue(@directive("'worklet'") () =>
+      Math.min(scrollY->Animated.get, headerHeight -. minimalHeaderHeight)
+    )
+    let animatedStyle = Animated.useAnimatedStyle(@directive("'worklet'") () =>
+      if !Animated.inWorklet || minimalHeaderHeight == 0. {
+        Style.Object(dict{"opacity": JsValue.toUnknown(0)})
+      } else {
+        Style.Object(
+          dict{
+            "opacity": JsValue.toUnknown(opacity->Animated.get),
+            "transform": JsValue.toUnknown([{"translateY": translateY->Animated.getDerived}]),
+          },
+        )
+      }
+    )
+    let withTiming = Animated.withTimingValue
+    Animated.useReactionWithPrevious(
+      @directive("'worklet'") () => scrollY->Animated.get > 100.,
+      @directive("'worklet'") (value, prev) =>
+        if Null.Value(value) !== prev {
+          opacity->Animated.set(withTiming(value ? 1. : 0., {duration: 75.}))
+          Animated.scheduleOnRNBool(setVisible, value)
         },
-      ),
-      animatedStyle,
-    ])}
-  >
-    <LayoutHeaderUi.Outer noBottomBorder=true>
-      {hideBackButton ? <LayoutHeaderUi.MenuButton /> : <LayoutHeaderUi.BackButton />}
-      <LayoutHeaderUi.Content align=#left>
-        {switch moderationOpts {
-        | Nullable.Value(moderationOpts) if JsValue.isTruthy(moderationOpts) =>
-          <ProfileCardUi.Name
-            profile moderationOpts textStyle={Style.Array([RescriptUi.fontBold])}
-          />
-        | _ => <ProfileCardUi.NamePlaceholder />
-        }}
-        <LayoutHeaderUi.SubtitleText>
-          {React.string(Handles.sanitizeHandle(profile->Profile.handle, Some("@"), None))}
-        </LayoutHeaderUi.SubtitleText>
-      </LayoutHeaderUi.Content>
-      {!hasLabeler(profile)
-        ? switch (moderationOpts, moderation) {
-          | (Nullable.Value(moderationOpts), Null.Value(moderation))
-            if JsValue.isTruthy(moderationOpts) =>
-            <NativeView
-              style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
-            >
-              <ProfileHeaderUi.StandardButtons profile moderation moderationOpts minimal=true />
-            </NativeView>
-          | (Nullable.Undefined, _) => ReactElements.undefined
-          | _ => React.null
-          }
-        : switch labeler {
-          | Nullable.Value(labeler) if JsValue.isTruthy(labeler) =>
-            <NativeView
-              style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
-            >
-              <ProfileHeaderUi.LabelerButtons profile minimal=true />
-            </NativeView>
-          | Nullable.Undefined => ReactElements.undefined
-          | _ => React.null
+    )
+    let {gtMobile} = RescriptUi.useBreakpoints()
+    LightStatusBar.useSetLightStatusBar(
+      ProfileHeaderLayout.shouldUseProfileLightStatusBar({
+        gtMobile,
+        isScreenFocused,
+        isHeaderHidden: !visible,
+      }),
+    )
+    <Animated.AccessibleLayoutView
+      pointerEvents={visible ? #auto : #none}
+      ariaHidden={!visible}
+      accessibilityElementsHidden={!visible}
+      importantForAccessibility={visible ? #auto : #"no-hide-descendants"}
+      onLayout={evt => {
+        setMinimalHeaderHeight(evt.nativeEvent.layout.height)
+        onLayout(evt)
+      }}
+      style={Style.Array([
+        RescriptUi.absolute,
+        RescriptUi.z50,
+        Style.Object(theme.atoms.bg),
+        Style.Object(
+          dict{
+            "top": JsValue.toUnknown(0),
+            "left": JsValue.toUnknown(0),
+            "right": JsValue.toUnknown(0),
+            "paddingTop": JsValue.toUnknown(insets.top),
+          },
+        ),
+        animatedStyle,
+      ])}
+    >
+      <LayoutHeaderUi.Outer noBottomBorder=true>
+        {hideBackButton ? <LayoutHeaderUi.MenuButton /> : <LayoutHeaderUi.BackButton />}
+        <LayoutHeaderUi.Content align=#left>
+          {switch moderationOpts {
+          | Nullable.Value(moderationOpts) if JsValue.isTruthy(moderationOpts) =>
+            <ProfileCardUi.Name
+              profile moderationOpts textStyle={Style.Array([RescriptUi.fontBold])}
+            />
+          | _ => <ProfileCardUi.NamePlaceholder />
           }}
-    </LayoutHeaderUi.Outer>
-  </Animated.AccessibleLayoutView>
-})
+          <LayoutHeaderUi.SubtitleText>
+            {React.string(Handles.sanitizeHandle(profile->Profile.handle, Some("@"), None))}
+          </LayoutHeaderUi.SubtitleText>
+        </LayoutHeaderUi.Content>
+        {!hasLabeler(profile)
+          ? switch (moderationOpts, moderation) {
+            | (Nullable.Value(moderationOpts), Null.Value(moderation))
+              if JsValue.isTruthy(moderationOpts) =>
+              <NativeView
+                style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
+              >
+                <ProfileHeaderStandard.Buttons profile moderation moderationOpts minimal=true />
+              </NativeView>
+            | (Nullable.Undefined, _) => ReactElements.undefined
+            | _ => React.null
+            }
+          : switch labeler {
+            | Nullable.Value(labeler) if JsValue.isTruthy(labeler) =>
+              <NativeView
+                style={Style.Array([RescriptUi.flexRow, RescriptUi.justifyEnd, RescriptUi.gapXs])}
+              >
+                <ProfileHeaderLabeler.Buttons profile minimal=true />
+              </NativeView>
+            | Nullable.Undefined => ReactElements.undefined
+            | _ => React.null
+            }}
+      </LayoutHeaderUi.Outer>
+    </Animated.AccessibleLayoutView>
+  }
 
-let minimalHeader = React.memo(minimalHeader)
-minimalHeader->ReactElements.setComponentDisplayName("MinimalHeader")
+  let make = React.memo(make)
+  make->ReactElements.setComponentDisplayName("MinimalHeader")
+}
 
-let \"ProfileHeader" = React.component((props: ProfileHeaderUi.rootProps) => {
-  let setMinimumHeight = props.setMinimumHeight
+type props = {
+  profile: Profile.view,
+  labeler: Nullable.t<Profile.labeler>,
+  descriptionRT: Null.t<SdkRichText.t>,
+  moderationOpts: Profile.options,
+  hideBackButton?: bool,
+  isPlaceholderProfile?: bool,
+  setMinimumHeight: float => unit,
+}
+
+// The public typed profile header also forwards open JavaScript props. A
+// typed view of that rest object retains extra fields and symbol keys without
+// inventing a second public dict-shaped component contract.
+external standardProps: dict<unknown> => ProfileHeaderStandardCore.props = "%identity"
+external labelerProps: dict<unknown> => ProfileHeaderLabelerCore.props = "%identity"
+
+@react.componentWithProps
+let make = (props: props) => {
+  let {setMinimumHeight, profile, labeler, ?hideBackButton} = props
   let childProps = JsObject.omitOwnEnumerable(props, ["setMinimumHeight"])
-  let profile = childProps->ProfileHeaderUi.profile
-  let labeler = childProps->ProfileHeaderUi.labeler
   let content = if hasLabeler(profile) {
     if JsValue.isTruthy(labeler) {
-      let labelerProps = dict{...childProps}
-      labelerProps->Dict.set("labeler", JsValue.toUnknown(labeler))
-      React.jsx(ProfileHeaderUi.labelerHeader, labelerProps)
+      let forwarded = dict{...childProps}
+      forwarded->Dict.set("labeler", JsValue.toUnknown(labeler))
+      React.jsx(ProfileHeaderLabeler.make, forwarded->labelerProps)
     } else {
       <Loading />
     }
   } else {
-    React.jsx(ProfileHeaderUi.standard, childProps)
+    React.jsx(ProfileHeaderStandard.make, childProps->standardProps)
   }
   <>
     {AppEnv.isNative
-      ? React.jsx(
-          minimalHeader,
-          {
-            onLayout: evt => setMinimumHeight(evt.nativeEvent.layout.height),
-            profile,
-            labeler,
-            hideBackButton: childProps->ProfileHeaderUi.hideBackButton,
-          },
-        )
+      ? <Minimal
+          onLayout={evt => setMinimumHeight(evt.nativeEvent.layout.height)}
+          profile
+          labeler
+          ?hideBackButton
+        />
       : ReactElements.falseNode}
     {content}
   </>
-})
+}
 
-let \"ProfileHeader" = React.memo(\"ProfileHeader")
-let make = \"ProfileHeader"
+let make = React.memo(make)
+let \"ProfileHeader" = make
