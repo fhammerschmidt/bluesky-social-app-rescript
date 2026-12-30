@@ -1,3 +1,8 @@
+let postsInPost: (
+  RescriptAtproto.AtUri.t,
+  RescriptAtproto.PostView.t,
+) => Iterable.t<RescriptAtproto.PostView.t>
+
 let postsInItem: (
   RescriptAtproto.AtUri.t,
   FeedApiTypes.item,

@@ -14,7 +14,7 @@ import {
 } from '#/state/queries/LegacyPostFeedCache'
 import {findAllPostsInQueryData as findAllPostsInNotifsQueryData} from '#/state/queries/notifications/grouped'
 import {findAllPostsInQueryData as findAllPostsInQuoteQueryData} from '#/state/queries/QuoteQueryCache'
-import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/search-posts-v2'
+import {findAllPostsInQueryData as findAllPostsInSearchQueryData} from '#/state/queries/SearchPostsV2'
 import {PostThreadContextProvider} from '#/state/queries/usePostThread/context'
 import {
   createPostThreadOtherQueryKey,
@@ -51,7 +51,7 @@ jest.mock('#/state/queries/LegacyPostFeedCache', () => ({
 jest.mock('#/state/queries/QuoteQueryCache', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/search-posts-v2', () => ({
+jest.mock('#/state/queries/SearchPostsV2', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
 

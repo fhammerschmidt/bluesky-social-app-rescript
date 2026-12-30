@@ -2,7 +2,7 @@ import {useState} from 'react'
 
 import {useDebouncedValue} from '#/lib/hooks/useDebouncedValue'
 import {topicKey} from '#/lib/strings/topics'
-import {useSearchTopicsQuery} from '#/state/queries/search-topics'
+import {useSearchTopicsQuery} from '#/state/queries/SearchTopics'
 import {Features, useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 import {type AutocompleteItem, type AutocompleteTopic} from './types'

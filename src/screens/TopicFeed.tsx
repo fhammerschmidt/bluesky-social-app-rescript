@@ -14,7 +14,7 @@ import {useProfileQuery} from '#/state/queries/profile'
 import {
   searchPostsV2QueryKey,
   useSearchPostsV2Query,
-} from '#/state/queries/search-posts-v2'
+} from '#/state/queries/SearchPostsV2'
 import {useSession} from '#/state/session'
 import {useRecentTopic} from '#/view/com/composer/topics/recentTopics'
 import {POST_AVATAR_INSET} from '#/view/com/post/PostCard'

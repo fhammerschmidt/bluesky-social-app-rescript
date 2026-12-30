@@ -140,7 +140,7 @@ module TriggerView = {
 
 module OuterView = {
   @react.componentWithProps
-  let make = (props: outerProps) => {
+  let make = ({?children, ?style, ?onCloseAutoFocus}: outerProps) => {
     let theme = Ui.useTheme()
     let {reduceMotionEnabled} = Ui.useA11y()
     let contentRef = React.useRef(Nullable.null)
@@ -171,7 +171,7 @@ module OuterView = {
         collisionPadding={{left: 5., right: 5., bottom: 5.}}
         loop=true
         ariaLabel="Test"
-        onCloseAutoFocus=?{props.onCloseAutoFocus}
+        onCloseAutoFocus=?{onCloseAutoFocus}
         onPointerDownOutside
         className="dropdown-menu-transform-origin dropdown-menu-constrain-size"
       >
@@ -187,10 +187,10 @@ module OuterView = {
             Style.Object(theme.atoms.border_contrast_low),
             Ui.overflowAuto,
             !reduceMotionEnabled ? Ui.zoomFadeIn : Style.False,
-            styleOrUndefined(props.style),
+            styleOrUndefined(style),
           ])}
         >
-          {MenuTypes.children(props.children)}
+          {MenuTypes.children(children)}
         </NativeView>
       </RadixDropdownMenu.Content>
     </RadixDropdownMenu.Portal>
