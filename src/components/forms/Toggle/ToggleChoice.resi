@@ -27,3 +27,16 @@ let \"Checkbox": React.component<empty>
 let \"BaseRadio": React.component<flags>
 let \"Radio": React.component<empty>
 let \"RadioWithLabel": React.component<labeledProps>
+
+module LabelTextView: {
+  type props = labelProps
+  let make: React.component<props>
+}
+
+module CheckboxView: {
+  let make: React.component<empty>
+}
+
+module RadioView: {
+  let make: React.component<empty>
+}

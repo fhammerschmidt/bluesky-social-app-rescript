@@ -182,7 +182,11 @@ module Inner = {
                 let label = translate(Lingui.msgTag`Contact our moderation team`)
                 let {to, onPress} = RescriptUi.createStaticClick(() => {
                   BadgeUi.openDialog(appealControl)
-                  PostUi.metricRaw(analytics, "ageAssurance:appealDialogOpen", dict{})->ignore
+                  PostUi.metricEvent(
+                    analytics,
+                    MetricEvent.ageAssuranceAppealDialogOpen,
+                    {},
+                  )->ignore
                 })
                 Lingui.transWithComponents(
                   Lingui.msgTag`You are currently unable to access Bluesky's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error.`,

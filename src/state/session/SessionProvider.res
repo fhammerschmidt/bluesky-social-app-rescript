@@ -3,38 +3,16 @@ module Client = RescriptAtproto.Client
 module Log = SessionLogging
 module Bundle = SessionBundleTypes
 
-type analytics
 type sessionMetadata = {did: string, isBskyPds: bool}
 type metadata = {session: option<sessionMetadata>}
-type loginMetric = {logContext: SessionContextTypes.loginContext, withPassword: bool}
-type logoutMetric = {logContext: SessionContextTypes.logoutContext, scope: [#current | #every]}
 
-@module("#/analytics") external useAnalyticsBase: unit => analytics = "useAnalyticsBase"
+@module("#/analytics") external useAnalyticsBase: unit => PostUi.analytics = "useAnalyticsBase"
 
 @module("#/analytics") @scope("utils")
 external accountToSessionMetadata: option<SessionAccount.t> => option<sessionMetadata> =
   "accountToSessionMetadata"
 
 @module("#/analytics") @scope("utils") external useMeta: metadata => metadata = "useMeta"
-
-@send
-external metricBegin: (analytics, @as("account:create:begin") _, dict<unit>) => unit = "metric"
-
-@send
-external metricCreated: (
-  analytics,
-  @as("account:create:success") _,
-  SessionContextTypes.signupMetrics,
-  metadata,
-) => unit = "metric"
-
-@send
-external metricLoggedIn: (analytics, @as("account:loggedIn") _, loginMetric, metadata) => unit =
-  "metric"
-
-@send
-external metricLoggedOut: (analytics, @as("account:loggedOut") _, logoutMetric, metadata) => unit =
-  "metric"
 
 module AnalyticsContext = {
   type props = {metadata: metadata, children: React.element}
@@ -212,7 +190,7 @@ let make = ({?children}: props) => {
   let createAccount = React.useCallback4(async (params, metrics) => {
     Log.addSessionDebugLog(MethodStart({method: #createAccount}))
     let signal = cancelPendingTask()
-    analytics->metricBegin(dict{})
+    analytics->PostUi.metricEvent(MetricEvent.accountCreateBegin, {})
     let {bundle, account} = await CreateAccount.createSessionBundleAndCreateAccount(
       params,
       onSessionChange,
@@ -222,7 +200,11 @@ let make = ({?children}: props) => {
       SessionCore.disposeBundle(bundle)
     } else {
       store.dispatch(SwitchedToAccount({newBundle: bundle, newAccount: account}))
-      analytics->metricCreated(metrics, metadataForAccount(Some(account)))
+      analytics->PostUi.metricEventWithMetadata(
+        MetricEvent.accountCreateSuccess,
+        metrics,
+        metadataForAccount(Some(account)),
+      )
       Log.addSessionDebugLog(
         MethodEnd({method: #createAccount, account: ?Log.redactAccount(Some(account))}),
       )
@@ -238,7 +220,11 @@ let make = ({?children}: props) => {
       SessionCore.disposeBundle(bundle)
     } else {
       store.dispatch(SwitchedToAccount({newBundle: bundle, newAccount: account}))
-      analytics->metricLoggedIn({logContext, withPassword: true}, metadataForAccount(Some(account)))
+      analytics->PostUi.metricEventWithMetadata(
+        MetricEvent.accountLoggedIn,
+        {logContext, withPassword: true},
+        metadataForAccount(Some(account)),
+      )
       Log.addSessionDebugLog(
         MethodEnd({method: #login, account: ?Log.redactAccount(Some(account))}),
       )
@@ -250,7 +236,8 @@ let make = ({?children}: props) => {
     cancelPendingTask()->ignore
     let prevState = store.getState()
     store.dispatch(LoggedOutCurrentAccount({}))
-    analytics->metricLoggedOut(
+    analytics->PostUi.metricEventWithMetadata(
+      MetricEvent.accountLoggedOut,
       {logContext, scope: #current},
       metadataForAccount(currentAccount(prevState)),
     )
@@ -269,7 +256,8 @@ let make = ({?children}: props) => {
     cancelPendingTask()->ignore
     let prevState = store.getState()
     store.dispatch(LoggedOutEveryAccount({}))
-    analytics->metricLoggedOut(
+    analytics->PostUi.metricEventWithMetadata(
+      MetricEvent.accountLoggedOut,
       {logContext, scope: #every},
       metadataForAccount(currentAccount(prevState)),
     )

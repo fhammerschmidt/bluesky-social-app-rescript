@@ -77,12 +77,7 @@ let \"ContactItem" = React.component(({contact, context}: props) => {
           color=#secondary
           size=#small
           onPress={NativeControl.createAwaitChainGuard(
-            _ =>
-              PostUi.metric(
-                ax,
-                "contacts:matches:invite",
-                dict{"entryPoint": JsValue.toUnknown(context)},
-              ),
+            _ => PostUi.metricEvent(ax, MetricEvent.contactsMatchesInvite, {entryPoint: context}),
             _ =>
               ExpoSms.sendSMSAsync(
                 [phoneNumber],

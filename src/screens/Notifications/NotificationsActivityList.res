@@ -18,8 +18,8 @@ let make = ({route: {params: {posts}}}: props) => {
       feed={"posts|" ++ uris}
       disablePoll=true
       renderEmptyState={() =>
-        <ProfileListSectionUi.EmptyState
-          icon={SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded"}
+        <EmptyState
+          icon={EmptyState.componentProp(SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded")}
           iconSize=#"2xl"
           message={translate(Lingui.msgTag`No posts here`)}
         />}

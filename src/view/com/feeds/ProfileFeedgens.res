@@ -110,16 +110,16 @@ let \"ProfileFeedgens" = React.component((
   let onPressRetryLoadMore = React.useCallback1(() => fetchNextPage()->ignore, [fetchNextPage])
   let renderItem = ReactState.useCallback8(({NativeControls.FlatList.item: item, index}) =>
     if item === empty {
-      <ProfilePagedCardsUi.EmptyState
+      <EmptyState
         style={Style.Object(dict{"width": JsValue.toUnknown("100%")})}
-        icon=SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded"
+        icon={EmptyState.componentProp(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         message={isSelf
           ? l(Lingui.msgTag`You haven't made any custom feeds yet.`)
           : l(Lingui.msgTag`No custom feeds yet`)}
         textStyle={Style.Array([Style.Object(t.atoms.text_contrast_medium), RescriptUi.fontMedium])}
-        button={isSelf
+        button=?{isSelf
           ? Some({
-              EmptyStateUi.label: l(Lingui.msgTag`Browse custom feeds`),
+              EmptyState.label: l(Lingui.msgTag`Browse custom feeds`),
               text: l(Lingui.msgTag`Browse custom feeds`),
               onPress: () => navigation->ReactNavigation.navigate("Feeds"),
               size: #small,
@@ -156,7 +156,7 @@ let \"ProfileFeedgens" = React.component((
   React.useEffect3(() => {
     if AppEnv.isNative && enabled->Option.getOr(false) {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(ProfileSectionUi.findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }

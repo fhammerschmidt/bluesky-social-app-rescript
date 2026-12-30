@@ -10,9 +10,9 @@ type sourcePalette = {
   primary_500: string,
 }
 
-@module("#/alf/themes") external lightPalette: sourcePalette = "lightPalette"
-@module("#/alf/themes") external darkPalette: sourcePalette = "darkPalette"
-@module("#/alf/themes") external dimPalette: sourcePalette = "dimPalette"
+@module("#/alf/alfThemes") external lightPalette: sourcePalette = "lightPalette"
+@module("#/alf/alfThemes") external darkPalette: sourcePalette = "darkPalette"
+@module("#/alf/alfThemes") external dimPalette: sourcePalette = "dimPalette"
 @module("#/alf/tokens") @scope("fontWeight") external normal: string = "normal"
 @module("#/alf/tokens") @scope("fontWeight") external semiBold: string = "semiBold"
 @module("#/alf/tokens") @scope("fontWeight") external bold: string = "bold"
@@ -119,7 +119,7 @@ let defaultTheme: LegacyThemeTypes.theme = {
     "button": {fontWeight: semiBold, fontSize: 14.0, letterSpacing: RescriptUi.tracking},
     "mono": {
       fontSize: 14.0,
-      fontFamily: NativeApi.Platform.os === "android" ? "monospace" : "Courier New",
+      fontFamily: NativeApi.Platform.os === #android ? "monospace" : "Courier New",
     },
   },
 }

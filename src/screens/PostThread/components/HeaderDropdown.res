@@ -9,7 +9,7 @@ let renderTrigger = (analytics, translate, trigger: ThreadHeaderUi.InlineMenu.tr
   // native own-property spread.
   let rest = ThreadHeaderUi.isWeb
     ? JsObject.omitOwnEnumerable(triggerProps, ["onPress"])
-    : JsObject.omitBabelRest(triggerProps, ["onPress"])
+    : JsObject.restProps(triggerProps, ["onPress"])
   let prefix = dict{
     "label": JsValue.toUnknown(translate(Lingui.msgTag`Thread options`)),
     "size": JsValue.toUnknown("small"),

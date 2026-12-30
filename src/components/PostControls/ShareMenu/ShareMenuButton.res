@@ -107,7 +107,7 @@ let \"ShareMenuButton" = React.component((props: props) => {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(PostModeration.author(post)),
         entryPoint: #LongPress,
-        os: NativeApi.Platform.os,
+        os: (NativeApi.Platform.os :> string),
       },
     )->ignore
     let uri = RescriptAtproto.AtUri.make(PostView.uri(post))
@@ -144,9 +144,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
     <ConvoUi.Trigger label>
       {trigger => {
         let triggerProps = trigger.props
-        React.jsx(
-          PostControlButton.make,
-          JsObject.assignTwo(
+        <PostControlButton
+          {...JsObject.assignTwo(
             PostMenuAnchor.buttonStart(
               ~testID="postShareBtn",
               ~big,
@@ -163,8 +162,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
                 ),
               ),
             ),
-          ),
-        )
+          )}
+        />
       }}
     </ConvoUi.Trigger>
   , (label, big, hitSlop, onNativeLongPress))

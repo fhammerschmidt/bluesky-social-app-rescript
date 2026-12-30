@@ -10,8 +10,8 @@ let \"PostsListImpl" = ({listUri, headerHeight, scrollElRef}: props, ref) => {
   StarterPackMainUi.useScrollToTop(ref, scrollElRef, headerHeight)
   let renderPostsEmpty = React.useCallback1(
     () =>
-      <StarterPackMainUi.EmptyState
-        icon={EmptyStateUi.componentIcon(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         iconSize=#"2xl"
         message={l(Lingui.msgTag`This feed is empty.`)}
       />,

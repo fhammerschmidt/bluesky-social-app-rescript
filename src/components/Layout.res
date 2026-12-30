@@ -102,7 +102,7 @@ module ScreenView = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?style, ?noInsetTop, ?minimalShell, ?fullBleed} = props
-    let rest = JsObject.omitBabelRest(props, ["style", "noInsetTop", "minimalShell", "fullBleed"])
+    let rest = JsObject.restProps(props, ["style", "noInsetTop", "minimalShell", "fullBleed"])
     let {top} = NativeSafeArea.useInsets()
     let {isWithinSplitView} = MessagesSplitViewContext.useIsWithinSplitView()
     let {gtMobile} = Ui.useBreakpoints()
@@ -153,7 +153,7 @@ module CenterView = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?children, ?style, ?ignoreTabletLayoutOffset} = props
-    let rest = JsObject.omitBabelRest(props, ["children", "style", "ignoreTabletLayoutOffset"])
+    let rest = JsObject.restProps(props, ["children", "style", "ignoreTabletLayoutOffset"])
     let {isWithinOffsetView} = React.useContext(LayoutContext.scrollbarOffsetContext)
     let {gtMobile} = Ui.useBreakpoints()
     let {centerColumnOffset} = Ui.useLayoutBreakpoints()
@@ -226,7 +226,7 @@ module ContentView = {
       ?automaticallyAdjustsScrollIndicatorInsets,
       ?ref,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "children",

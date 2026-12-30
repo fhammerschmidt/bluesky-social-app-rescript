@@ -53,7 +53,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
         uri: postUri,
         authorDid: ProfileModeration.did(postAuthor),
         entryPoint: #ShareMenu,
-        os: NativeApi.Platform.os,
+        os: (NativeApi.Platform.os :> string),
       },
     )->ignore
     let url = UrlHelpers.toShareUrl(href)
@@ -194,9 +194,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
       }}
     </ConvoUi.Outer>
     {if canEmbed {
-      <ShareMenuItemsUi.EmbedDialog
-        control=embedPostControl postCid postUri record postAuthor timestamp
-      />
+      <Embed control=embedPostControl postCid postUri record postAuthor timestamp />
     } else {
       ReactElements.falseNode
     }}

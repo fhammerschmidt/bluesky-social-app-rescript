@@ -1,4 +1,4 @@
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 import type * as Dialog from '#/components/Dialog'
 
 export type EditImageDialogProps = {

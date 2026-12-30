@@ -123,7 +123,7 @@ let \"ExpandedPostDetails" = React.component((
             },
           )}
         >
-          <ExpandedPostDetailsUi.WhoCanReply post isThreadAuthor plain=true />
+          <WhoCanReply post isThreadAuthor plain=true />
         </NativeView.LayoutWithStyle>
       : React.null
   , (isRootPost, isThreadAuthor, post))
