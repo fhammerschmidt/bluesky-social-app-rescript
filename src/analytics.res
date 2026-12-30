@@ -1,17 +1,14 @@
 type baseContext = {
   metadata: Metadata.metadata,
   logger: AnalyticsLogging.t,
-  metric: 'payload 'metadata. (string, 'payload, option<'metadata>) => unit,
+  metric: 'payload 'metadata. (MetricEvent.event<'payload>, 'payload, option<'metadata>) => unit,
 }
-
-@send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
 
 @send
 external metricEventWithoutMetadata: (baseContext, MetricEvent.event<'payload>, 'payload) => unit =
   "metric"
 
-// Typed event keys preserve the original native metric call. Legacy raw
-// callers are migrated by event family.
+// Preserve the original native metric receiver and optional third argument.
 @send
 external metricEvent: (
   baseContext,
