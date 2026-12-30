@@ -12,6 +12,11 @@ jest.mock('#/analytics', () => ({
 }))
 jest.mock('#/state/session', () => ({usePdsClient: () => mockPdsClient}))
 jest.mock('#/state/queries/QueryTiming', () => ({thirtySeconds: 30000}))
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({useGetPost: () => mockGetPost}))
 jest.mock('#/state/queries/postgate', () => ({
   createPostgateQueryKey: (uri: string) => ['postgate-record', uri],

@@ -733,6 +733,10 @@ external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => ful
 
 @get external fullFetchingObserved: fullQueryResult<'result> => bool = "isFetching"
 @get external fullErrorFlagObserved: fullQueryResult<'result> => bool = "isError"
+@get external fullSuccessObserved: fullQueryResult<'result> => bool = "isSuccess"
+
+@get
+external fullStatusObserved: fullQueryResult<'result> => [#pending | #error | #success] = "status"
 
 @get
 external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =

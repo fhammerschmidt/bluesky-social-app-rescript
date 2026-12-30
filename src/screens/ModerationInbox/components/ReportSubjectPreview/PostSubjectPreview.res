@@ -13,9 +13,6 @@ type props = {
   allowReportRecordSnapshot?: bool,
 }
 
-type query = {data: Nullable.t<Post.t>, isPending: bool, isSuccess: bool}
-@module("#/state/queries/post") external usePostQuery: string => query = "usePostQuery"
-
 let liveRecord = post =>
   LexiconBindings.asMatchWithOptions(InboxRecordSchemas.post, Post.record(post), {strict: false})
 
@@ -61,15 +58,15 @@ let \"PostSubjectPreview" = React.component((
   let session = BadgeUi.useSession()
   let currentAccount = BadgeUi.currentAccount(session)
   let hasSession = session.hasSession
-  let postQuery = usePostQuery(AtUri.toString(uri)->AtUri.uriStringToString)
-  let cidMatch = switch postQuery.data {
+  let postQuery = PostQueries.usePostQuery(Some(AtUri.toString(uri)->AtUri.uriStringToString))
+  let cidMatch = switch ReactQuery.fullDataObserved(postQuery) {
   | Nullable.Value(post) if InboxModerationTypes.hasCid(report.subject) =>
     PostCidMatch.postCidMatch(post, InboxModerationTypes.cid(report.subject))
   | _ => None
   }
   let isEdited =
     Option.isNone(cidMatch) &&
-    switch postQuery.data {
+    switch ReactQuery.fullDataObserved(postQuery) {
     | Nullable.Value(post) if InboxModerationTypes.hasCid(report.subject) =>
       PostCidMatch.isEditedSinceReport(
         post,
@@ -78,7 +75,10 @@ let \"PostSubjectPreview" = React.component((
       )
     | _ => false
     }
-  let post = Option.isSome(cidMatch) || isEdited ? postQuery.data : Nullable.undefined
+  let post =
+    Option.isSome(cidMatch) || isEdited
+      ? ReactQuery.fullDataObserved(postQuery)
+      : Nullable.undefined
   let isOwnPost =
     hasSession && Some(AtUri.host(uri)) === currentAccount->Option.map(account => account.did)
   let record = recordFrom(post, report, cidMatch)
@@ -137,7 +137,7 @@ let \"PostSubjectPreview" = React.component((
     currentAccount->Option.flatMap(BadgeUi.accountStatus) !== Some("takendown") &&
     hasPost &&
     hasModeration &&
-    postQuery.isSuccess &&
+    ReactQuery.fullSuccessObserved(postQuery) &&
     switch enforcement {
     | Nullable.Value(enforcement) =>
       enforcement.state != "removed" && enforcement.state != "takendown"
@@ -157,7 +157,8 @@ let \"PostSubjectPreview" = React.component((
   } else {
     subjectLabel
   }
-  let isLoading = postQuery.isPending || (hasPost && !JsValue.isTruthy(moderationOpts))
+  let isLoading =
+    ReactQuery.fullPendingObserved(postQuery) || (hasPost && !JsValue.isTruthy(moderationOpts))
   let text = switch record {
   | Nullable.Value(record) if JsValue.isTruthy(record.text) =>
     <RescriptUi.Text emoji=true numberOfLines=2.0 style={Style.Array([RescriptUi.textMd])}>
@@ -171,11 +172,11 @@ let \"PostSubjectPreview" = React.component((
     !hasPost &&
     BskyRecordSnapshot.canShowBskyRecordSnapshot(uri, report)
   ) {
-    let liveLabels = switch postQuery.data {
+    let liveLabels = switch ReactQuery.fullDataObserved(postQuery) {
     | Nullable.Value(post) => Moderation.postLabels(post)
     | _ => Nullable.undefined
     }
-    let liveCid = switch postQuery.data {
+    let liveCid = switch ReactQuery.fullDataObserved(postQuery) {
     | Nullable.Value(post) if Post.uri(post) == AtUri.uriStringToString(AtUri.toString(uri)) =>
       Some(Post.cid(post))
     | _ => None

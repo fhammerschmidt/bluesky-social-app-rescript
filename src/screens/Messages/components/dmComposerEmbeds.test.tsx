@@ -121,6 +121,11 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => mockRoute,
   useNavigation: () => mockNavigation,
 }))
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({
   usePostQuery: () => mockUseContext(mockInputsContext).query,
 }))

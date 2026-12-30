@@ -501,9 +501,17 @@ let \"PostImageScreen" = React.component((props: props) => {
   let opThreadPostCount = Ui.opThreadPostCount(params)
   let mode = rawMode->Option.getOr(#image)
   let theme = RescriptUi.useTheme()
-  let query = Ui.usePostQuery(UrlHelpers.makeRecordUri(name, "app.bsky.feed.post", rkey))
-  let post = query.data
-  let isError = query.isError
+  let query = PostQueries.usePostQuery(
+    Some(
+      UrlHelpers.makeRecordUri(
+        name,
+        "app.bsky.feed.post",
+        rkey,
+      )->RescriptAtproto.AtUri.uriStringToString,
+    ),
+  )
+  let post = ReactQuery.fullDataObserved(query)
+  let isError = ReactQuery.fullErrorFlagObserved(query)
   <LayoutHeaderUi.Screen>
     {if JsValue.isTruthy(post) {
       React.jsx(

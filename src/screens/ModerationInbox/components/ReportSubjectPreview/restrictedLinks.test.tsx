@@ -26,6 +26,11 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => ({}),
 }))
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({
   usePostQuery: () => ({
     data: {cid: 'cid', record: mockRecord},

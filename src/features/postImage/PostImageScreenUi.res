@@ -22,11 +22,6 @@ type imageProps = {
   onBack: unit => unknown,
 }
 
-type postQuery = {data: Nullable.t<RescriptAtproto.PostView.t>, isError: bool}
-
-@module("#/state/queries/post")
-external usePostQuery: RescriptAtproto.AtUri.uriString => postQuery = "usePostQuery"
-
 type subject = {uri: string, authorDid: string, mode: mode}
 type errorPayload = {safeMessage: JsPromise.reason}
 

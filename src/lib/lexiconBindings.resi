@@ -12,6 +12,7 @@ let link: schema<facetLink>
 let mention: schema<facetMention>
 type recordEmbed
 type viewEmbed
+@get external postEmbedOption: RescriptAtproto.PostView.t => option<viewEmbed> = "embed"
 @get external viewThumbnail: viewEmbed => Nullable.t<string> = "thumbnail"
 type labelSet
 type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}

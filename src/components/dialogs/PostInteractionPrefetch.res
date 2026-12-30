@@ -1,11 +1,6 @@
 type props = {postUri: string, rootPostUri: string}
 @get external postUri: props => string = "postUri"
 @get external rootPostUri: props => string = "rootPostUri"
-type getPostInput = {uri: string}
-
-@module("#/state/queries/post")
-external useGetPost: unit => getPostInput => promise<RescriptAtproto.PostView.t> = "useGetPost"
-
 type logger
 @get external analyticsLogger: PostUi.analytics => logger = "logger"
 @send external logError: (logger, string, dict<unknown>) => unknown = "error"
@@ -23,7 +18,7 @@ let usePrefetchPostInteractionSettings =
     let analytics = PostUi.useAnalytics()
     let queryClient = ReactQuery.useQueryClient()
     let pdsClient = ListQueryContext.usePdsClient()
-    let getPost = useGetPost()
+    let getPost = PostQueries.useGetPost()
     React.useMemo6(() =>
       NativeControl.createAwaitGuard(
         () =>
