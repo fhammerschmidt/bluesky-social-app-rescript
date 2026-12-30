@@ -38,11 +38,6 @@ type reactionInput = {
 let canReact: reactionInput => bool
 let parseConvoView: (DmLexicon.convo, option<string>) => Null.t<convoWithDetails>
 
-type reportSubject = {
-  view?: [#convo],
-  convoId: string,
-  did?: string,
-  message?: DmLexicon.message,
-}
+type reportSubject = ReportSubject.source
 
 let getConvoReportSubject: (convoWithDetails, option<string>) => Null.t<reportSubject>

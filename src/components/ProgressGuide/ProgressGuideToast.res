@@ -19,7 +19,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
   let (isOpen, setIsOpen) = ReactState.useBoolState(false)
   let translateY = Reanimated.useSharedValue(0.)
   let opacity = Reanimated.useSharedValue(0.)
-  let animatedCheckRef = React.useRef((Nullable.null: Nullable.t<ProgressGuideCheck.handle>))
+  let animatedCheckRef = React.useRef((Nullable.null: Nullable.t<AnimatedCheck.handle>))
   let timeoutRef = React.useRef((None: option<Timer.timeoutId>))
   let winDim = NativeDimensions.useWindowDimensions()
   let close = React.useCallback2(() => {
@@ -45,7 +45,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
     setIsOpen(true)
     let playCheckmark = () => {
       switch Nullable.toOption(animatedCheckRef.current) {
-      | Some(check) => ProgressGuideCheck.play(check)
+      | Some(check) => AnimatedCheck.play(check)
       | None => ()
       }
     }
@@ -95,7 +95,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
     },
   ))
   if isOpen {
-    <OnboardingRootUi.Portal>
+    <Portal>
       <Reanimated.StyledView style={Style.Array([containerStyle, animatedStyle])}>
         <NativePressable.LabeledAction
           style={Style.Array([
@@ -122,9 +122,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
           accessibilityLabel={translate(Lingui.msgTag`Tap to dismiss`)}
           accessibilityHint=""
         >
-          <ProgressGuideCheck
-            fill={theme.palette.primary_500} ref={ReactRef.Object(animatedCheckRef)}
-          />
+          <AnimatedCheck fill={theme.palette.primary_500} ref={ReactRef.Object(animatedCheckRef)} />
           <NativeView>
             <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.fontSemiBold])}>
               {React.string(title)}
@@ -144,7 +142,7 @@ let \"ProgressGuideToast" = ReactState.forwardRefWithRefs((
           </NativeView>
         </NativePressable.LabeledAction>
       </Reanimated.StyledView>
-    </OnboardingRootUi.Portal>
+    </Portal>
   } else {
     React.null
   }

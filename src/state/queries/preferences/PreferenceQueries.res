@@ -9,29 +9,7 @@ let preferencesQueryKey = StructuredQueryKey.createQueryKey(
   Some({persistedVersion: 1.}),
 )
 
-type response = {
-  mutable birthDate: option<JsDate.value>,
-  declaredAge: Nullable.t<Prefs.declaredAge>,
-  liveEventPreferences: Prefs.liveEventPreferences,
-  savedFeeds: array<RescriptAtproto.SavedFeed.t>,
-  feedViewPrefs: Prefs.feedViewPreference,
-  threadViewPrefs: Prefs.threadViewPreference,
-  moderationPrefs: SdkModerationTypes.fullPrefs,
-  interests: Prefs.interestsPreference,
-  bskyAppState: Prefs.appState,
-  postInteractionSettings: Prefs.postInteractionSettings,
-  verificationPrefs: Prefs.verificationPrefs,
-  userAge: option<float>,
-}
-
-@module("#/state/queries/preferences/const")
-external defaultLoggedOut: response = "DEFAULT_LOGGED_OUT_PREFERENCES"
-
-@module("#/state/queries/preferences/const")
-external defaultFeedView: Prefs.feedViewPreference = "DEFAULT_HOME_FEED_PREFS"
-
-@module("#/state/queries/preferences/const")
-external defaultThreadView: Prefs.threadViewPreference = "DEFAULT_THREAD_VIEW_PREFS"
+type response = PreferenceDefaults.response
 
 @module("#/state/queries") @scope(("STALE", "SECONDS")) external fifteenSeconds: float = "FIFTEEN"
 @module("#/state/queries") @scope("GCTIME") external gcInfinity: float = "INFINITY"
@@ -58,21 +36,21 @@ external assembledResponse: Prefs.preferences => response = "%identity"
 let mergeFeedView = server =>
   if AppEnv.isWeb {
     let fields = dict{}
-    JsObject.copyOwnEnumerableTo(fields, defaultFeedView)
+    JsObject.copyOwnEnumerableTo(fields, PreferenceDefaults.homeFeed)
     JsObject.copyOwnEnumerableTo(fields, server)
     feedViewFromFields(fields)
   } else {
-    JsObject.copyWithOverrides(defaultFeedView, server)
+    JsObject.copyWithOverrides(PreferenceDefaults.homeFeed, server)
   }
 
 let mergeThreadView = server =>
   if AppEnv.isWeb {
     let fields = dict{}
-    JsObject.copyOwnEnumerableTo(fields, defaultThreadView)
+    JsObject.copyOwnEnumerableTo(fields, PreferenceDefaults.threadView)
     JsObject.copyOwnEnumerableTo(fields, server)
     threadViewFromFields(fields)
   } else {
-    JsObject.copyWithOverrides(defaultThreadView, server)
+    JsObject.copyWithOverrides(PreferenceDefaults.threadView, server)
   }
 
 type responseOverrides = {
@@ -141,7 +119,7 @@ let usePreferencesQuery = () => {
     persistedGcTime: gcInfinity,
     persistedQuery: async () => {
       if !JsValue.isTruthy(Client.did(client)) {
-        defaultLoggedOut
+        PreferenceDefaults.loggedOut
       } else {
         let server = await client->Client.callWithoutParams(Prefs.getPreferences)
         let labelers = server.moderationPrefs.labelers->Array.map(labeler => labeler.did)

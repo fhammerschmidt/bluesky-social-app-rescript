@@ -27,3 +27,6 @@ let useMaybePdsClient: unit => Null.t<RescriptAtproto.Client.t>
 // Return null when logged out; otherwise keep the live chat client.
 let useMaybeChatClient: unit => Null.t<RescriptAtproto.Client.t>
 let usePublicAppviewClient: unit => RescriptAtproto.Client.t
+
+@module("#/lib/constants")
+external isBlueskyModerationService: string => bool = "isBlueskyModerationService"

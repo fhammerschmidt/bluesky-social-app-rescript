@@ -31,7 +31,7 @@ type props = {
 @react.componentWithProps
 let make = ({visible, isScrolledDown, headerHeight, titleHeight, onPress}: props) => {
   let {translate} = Lingui.useLingui()
-  let mode = HomePagerUi.useHomeHeaderMode()
+  let mode = MainScrollProvider.useHomeHeaderMode()
   let {top: pinnedHeight} = NativeSafeArea.useInsets()
   let isWeb = readIsWeb()
   let follow = Reanimated.useAnimatedStyle(@directive("'worklet'") () => {

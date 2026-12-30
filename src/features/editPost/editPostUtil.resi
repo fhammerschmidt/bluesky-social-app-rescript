@@ -16,7 +16,6 @@ type postRecord = {
 
 type postView = {embed: Nullable.t<LexiconBindings.viewEmbed>}
 type editableImage = {alt: string, thumb: string, width: float, height: float}
-type selfLabel = [#sexual | #nudity | #porn | #"graphic-media"]
 let getEditTimeRemaining: (indexedPost, option<float>) => float
 let getEditTimeRemainingForPost: (RescriptAtproto.PostView.t, option<float>) => float
 let formatTimeRemaining: float => string
@@ -35,5 +34,5 @@ let withViewImageAltText: (
 ) => Nullable.t<LexiconBindings.viewEmbed>
 
 let canAddSelfLabels: postRecord => bool
-let getSelfLabels: postRecord => array<selfLabel>
-let withAddedSelfLabels: (postRecord, array<selfLabel>) => Nullable.t<LexiconBindings.labelSet>
+let getSelfLabels: postRecord => array<string>
+let withAddedSelfLabels: (postRecord, array<string>) => Nullable.t<LexiconBindings.labelSet>

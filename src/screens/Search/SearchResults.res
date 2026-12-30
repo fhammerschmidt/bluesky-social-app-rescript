@@ -12,30 +12,6 @@ type props = {
   headerHeight: float,
 }
 
-type tabBarInput = {
-  selectedPage: int,
-  onSelect?: int => unit,
-  tabBarAnchor?: Null.t<React.element>,
-  dragProgress: Reanimated.sharedValue<float>,
-  dragState: Reanimated.sharedValue<HomePagerUi.scrollState>,
-}
-
-module Pager = {
-  type props = {
-    initialPage: int,
-    onPageSelected: int => unit,
-    renderTabBar: tabBarInput => React.element,
-    children: React.element,
-  }
-
-  @module("#/view/com/pager/Pager") external make: React.component<props> = "Pager"
-}
-
-module TabBar = {
-  type props = {...tabBarInput, items: array<string>}
-  @module("#/view/com/pager/TabBar") external make: React.component<props> = "TabBar"
-}
-
 type section = {title: string, component: React.element}
 
 @react.componentWithProps
@@ -96,9 +72,7 @@ let make = (
     key=tabShape
     onPageSelected
     initialPage=selectedPage
-    renderTabBar={(
-      {selectedPage, ?onSelect, ?tabBarAnchor, dragProgress, dragState}: tabBarInput,
-    ) =>
+    renderTabBar={({selectedPage, ?onSelect, dragProgress, dragState}: Pager.tabBarInput) =>
       <Layout.CenterView
         style={Style.Array([
           Ui.z10,
@@ -111,7 +85,6 @@ let make = (
           items={sections->Array.map(section => section.title)}
           selectedPage
           ?onSelect
-          ?tabBarAnchor
           dragProgress
           dragState
         />

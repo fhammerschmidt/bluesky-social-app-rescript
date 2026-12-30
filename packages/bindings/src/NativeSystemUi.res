@@ -28,3 +28,6 @@ module Orientation = {
 
 @module("@bsky.app/expo-bluesky-swiss-army") @scope("PlatformInfo")
 external getIsReducedMotionEnabled: unit => bool = "getIsReducedMotionEnabled"
+
+@module("expo-system-ui")
+external setBackgroundColorAsync: string => promise<unit> = "setBackgroundColorAsync"

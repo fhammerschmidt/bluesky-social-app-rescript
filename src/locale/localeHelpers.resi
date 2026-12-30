@@ -1,0 +1,13 @@
+let code2ToCode3: string => string
+let code3ToCode2: string => string
+let code3ToCode2Strict: string => option<string>
+let getPostLanguageTags: RescriptAtproto.PostView.t => array<string>
+let languageName: (Languages.language, string) => string
+let codeToLanguageName: (string, string) => string
+let getPostLanguage: RescriptAtproto.PostView.t => option<string>
+let isPostInLanguage: (RescriptAtproto.PostView.t, array<string>) => bool
+let getTranslatorLink: (string, string, Nullable.t<string>) => string
+let sanitizeAppLanguageSetting: string => Languages.appLanguage
+let fixLegacyLanguageCode: Null.t<string> => Null.t<string>
+let findSupportedAppLanguage: array<option<string>> => Languages.appLanguage
+let regionName: (string, string) => string

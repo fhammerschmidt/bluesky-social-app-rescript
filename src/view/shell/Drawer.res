@@ -676,7 +676,7 @@ module Content = {
               <NavSignupCard />
             </NativeView>
           }}
-          <DrawerUi.OtaNotice style={Style.Array([Ui.mtLg])} />
+          <OTAChannelNotice style={Style.Array([Ui.mtLg])} />
           <Divider style={Style.Array([Ui.mtXl, Ui.mbSm])} />
         </NativeView>
         {if hasSession {

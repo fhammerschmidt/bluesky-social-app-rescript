@@ -5,14 +5,14 @@ const mockSpan = {
   end: jest.fn(),
 }
 
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: jest.fn(() => mockSpan),
   },
 }))
 
 const {Sentry}: {Sentry: {startInactiveSpan: jest.Mock}} = jest.requireMock(
-  '#/logger/sentry/lib',
+  '#/logger/sentry/SentryRuntime',
 )
 
 describe('createPlaybackTelemetry', () => {

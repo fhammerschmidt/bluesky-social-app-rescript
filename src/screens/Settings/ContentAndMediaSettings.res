@@ -28,7 +28,7 @@ external useSetAutoplayDisabled: unit => bool => unit = "useSetAutoplayDisabled"
 
 type trendingConfig = {enabled: bool}
 
-@module("#/state/service-config")
+@module("#/state/serviceConfigProvider")
 external useTrendingConfig: unit => trendingConfig = "useTrendingConfig"
 
 let linkRow = (to, label, icon, title) =>
@@ -81,7 +81,7 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
   let setAutoplayDisabledPref = useSetAutoplayDisabled()
   let inAppBrowserPref = InAppBrowser.useInAppBrowser()
   let setUseInAppBrowser = InAppBrowser.useSetInAppBrowser()
-  let {enabled: trendingEnabled} = useTrendingConfig()
+  let {enabled: trendingEnabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled, trendingVideoDisabled} = TrendingPreferences.useTrendingSettings()
   let {setTrendingDisabled, setTrendingVideoDisabled} = TrendingPreferences.useTrendingSettingsApi()
   <SettingsScreenUi.Screen>

@@ -298,6 +298,22 @@ jest.mock('#/features/profileLinks', () => ({
   sameProfileLinks: (a: unknown, b: unknown) => a === b,
 }))
 
+jest.mock('#/state/queries/ProfileUpdate', () =>
+  jest.requireMock('#/state/queries/profile'),
+)
+jest.mock('#/features/profileLinks/profileLinksState', () =>
+  jest.requireMock('#/features/profileLinks'),
+)
+jest.mock('#/features/profileLinks/record', () =>
+  jest.requireMock('#/features/profileLinks'),
+)
+jest.mock('#/features/profileLinks/metrics', () =>
+  jest.requireMock('#/features/profileLinks'),
+)
+jest.mock('#/components/Dialog/DialogContext', () =>
+  jest.requireMock('#/components/Dialog'),
+)
+
 const latest = (f: jest.Mock<void, [P]>) => f.mock.calls.at(-1)![0]
 const input = (id: string) =>
   mockInput.mock.calls.map(x => x[0]).findLast(x => x.testID === id)!
