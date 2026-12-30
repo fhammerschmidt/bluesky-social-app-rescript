@@ -27,7 +27,7 @@ for (const path of [
   '#/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery',
   '#/state/queries/actorSearchQueries',
   '#/state/queries/bookmarks/useBookmarksQuery',
-  '#/state/queries/explore-feed-previews',
+  '#/state/queries/ExploreFeedPreviews',
   '#/state/queries/findContactsQueries',
   '#/state/queries/listMembersQueries',
   '#/state/queries/messages/conversationQueries',

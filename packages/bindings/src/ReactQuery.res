@@ -1305,3 +1305,29 @@ external useSelectedRetrySignalQuery: selectedRetrySignalOptions<
 > => fullQueryResult<'data> = "useQuery"
 
 @send external removeQueries: (client, keyOptions<'key>) => unit = "removeQueries"
+
+// Native TanStack passes the prior page index as the third pagination argument.
+type indexedInfiniteOptions<'key, 'page> = {
+  enabled: bool,
+  staleTime: float,
+  queryKey: 'key,
+  queryFn: pageParam<int> => promise<'page>,
+  initialPageParam: int,
+  getNextPageParam: ('page, array<'page>, int) => option<int>,
+}
+
+@module("@tanstack/react-query")
+external useIndexedInfiniteQuery: indexedInfiniteOptions<'key, 'page> => infiniteQueryResult<
+  'page,
+> = "useInfiniteQuery"
+
+type cachedQueryOptions<'key, 'result> = {
+  queryKey: 'key,
+  staleTime: float,
+  gcTime: float,
+  queryFn: unit => promise<'result>,
+}
+
+@send
+external fetchCachedQuery: (client, cachedQueryOptions<'key, 'result>) => promise<'result> =
+  "fetchQuery"

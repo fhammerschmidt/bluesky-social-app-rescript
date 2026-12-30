@@ -307,7 +307,7 @@ external searchPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
 external quotePosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 
-@module("#/state/queries/explore-feed-previews")
+@module("#/state/queries/ExploreFeedPreviews")
 external previewPosts: (ReactQuery.client, string) => Iterable.t<PostView.t> =
   "findAllPostsInQueryData"
 

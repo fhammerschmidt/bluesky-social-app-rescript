@@ -14,7 +14,7 @@ import {RQKEY_ROOT as useActorSearchQueryKeyRoot} from '#/state/queries/actorSea
 import {
   type FeedPreviewItem,
   useFeedPreviews,
-} from '#/state/queries/explore-feed-previews'
+} from '#/state/queries/ExploreFeedPreviews'
 import {useGetPopularFeedsQuery} from '#/state/queries/feedQueries'
 import {Nux, useNux} from '#/state/queries/nuxs/nuxQueries'
 import {usePreferencesQuery} from '#/state/queries/preferences'

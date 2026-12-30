@@ -336,7 +336,7 @@ external feedsProfiles: (ReactQuery.client, string) => Iterable.t<ProfileModerat
 external postThreadV2Profiles: (ReactQuery.client, string) => Iterable.t<ProfileModeration.view> =
   "findAllProfilesInQueryData"
 
-@module("#/state/queries/explore-feed-previews")
+@module("#/state/queries/ExploreFeedPreviews")
 external exploreFeedPreviewsProfiles: (
   ReactQuery.client,
   string,

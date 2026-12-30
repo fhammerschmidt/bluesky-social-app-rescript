@@ -7,7 +7,7 @@ import {findAllPostsInQueryData as findAllPostsInBookmarksQueryData} from '#/sta
 import {
   findAllPostsInQueryData as findAllPostsInExploreFeedPreviewsQueryData,
   findPostNumberingInQueryData as findPostNumberingInExploreFeedPreviewsQueryData,
-} from '#/state/queries/explore-feed-previews'
+} from '#/state/queries/ExploreFeedPreviews'
 import {
   findAllPostsInQueryData as findAllPostsInFeedQueryData,
   findPostNumberingInQueryData as findPostNumberingInFeedQueryData,
@@ -37,7 +37,7 @@ jest.mock('#/state/cache/postShadow', () => ({
 jest.mock('#/state/queries/bookmarks/useBookmarksQuery', () => ({
   findAllPostsInQueryData: jest.fn(),
 }))
-jest.mock('#/state/queries/explore-feed-previews', () => ({
+jest.mock('#/state/queries/ExploreFeedPreviews', () => ({
   findAllPostsInQueryData: jest.fn(),
   findPostNumberingInQueryData: jest.fn(),
 }))
