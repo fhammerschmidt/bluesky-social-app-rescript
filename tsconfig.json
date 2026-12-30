@@ -8,7 +8,7 @@
     "types": ["node", "jest"],
     "paths": {
       "#/*": ["./src/*"],
-      "crypto": ["./src/platform/crypto.ts"],
+      "crypto": ["./src/platform/crypto.d.ts"],
       /*
        * expo-file-system (since 57) and expo-image-manipulator (since 58) ship
        * an `exports` map without `./build/*`, which blocks the deep type

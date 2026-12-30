@@ -1,7 +1,6 @@
 type record = PostgatePolicy.record
 type queryInput = {postUri: string}
 @get external queryPostUri: queryInput => string = "postUri"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
 
 let createPostgateQueryKey = postUri => ["postgate-record", postUri]
 
@@ -18,7 +17,7 @@ let usePostgateQuery =
     let pdsClient = ListQueryContext.usePdsClient()
     let queryKey = React.useMemo1(() => createPostgateQueryKey(postUri), [postUri])
     let options = React.useMemo3(() => {
-      ReactQuery.staleTime: thirtySeconds,
+      ReactQuery.staleTime: QueryTiming.thirtySeconds,
       queryKey,
       queryFn: async () =>
         await PostgateRecordApi.getPostgateRecord({pdsClient, postUri})->JsPromise.thenMap(

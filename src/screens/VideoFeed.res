@@ -19,16 +19,6 @@ module Footer = {
   let make = Lists.\"ListFooter"
 }
 
-type viewAttrs = {
-  uri: string,
-  authorDid: string,
-  isReply: bool,
-  logContext: [#ImmersiveVideo],
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send external viewMetric: (PostUi.analytics, @as("post:view") _, viewAttrs) => unit = "metric"
-
 let createPlayers = sources => {
   // Android typically cannot keep up with a 0.1-second interval.
   let interval = AppEnv.isAndroid ? 0.5 : 0.2
@@ -80,11 +70,12 @@ module VideoItem = {
       if active {
         if !hasTrackedVideoImpression.current {
           hasTrackedVideoImpression.current = true
-          VideoEmbedShared.impressionMetric(
+          PostUi.metricEvent(
             analytics,
+            MetricEvent.videoImpression,
             {
-              postUri: Some(uri),
-              postAuthorDid: Some(authorDid),
+              postUri: uri,
+              postAuthorDid: authorDid,
               context: #immersiveFeed,
               presentation: VideoEmbedShared.presentation(embed),
             },
@@ -98,14 +89,15 @@ module VideoItem = {
         })
         if !hasTrackedView.current {
           hasTrackedView.current = true
-          viewMetric(
+          PostUi.metricEvent(
             analytics,
+            MetricEvent.postView,
             {
               uri,
               authorDid,
               isReply: JsValue.isTruthy(PostPresentationUi.checkedRecord(post).reply),
               logContext: #ImmersiveVideo,
-              feedDescriptor,
+              ?feedDescriptor,
             },
           )
         }

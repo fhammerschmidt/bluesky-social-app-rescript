@@ -1,11 +1,4 @@
-type metric = {
-  appProfileDid: option<string>,
-  appUrl: option<string>,
-  appCategory: option<string>,
-  position: int,
-  hasSocialProof: bool,
-  selectedCategory: option<string>,
-}
+type metric = AtmosphereMetricTypes.appFields
 
 type input<'id, 'title> = {
   app: UseAtmosphereAppsQuery.card<'id, 'title>,
@@ -13,7 +6,7 @@ type input<'id, 'title> = {
   selectedCategory?: string,
 }
 
-let getAppMetric = ({app, position, ?selectedCategory}: input<'id, 'title>) => {
+let getAppMetric = ({app, position, ?selectedCategory}: input<'id, 'title>): metric => {
   let profile = app.profile->Nullable.toOption
   let knownFollowers =
     profile

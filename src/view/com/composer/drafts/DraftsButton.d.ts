@@ -1,5 +1,5 @@
 // Temporary TypeScript boundary until remaining callers move to ReScript.
-import {type DraftSummary} from './state/schema'
+import {type DraftSummary} from './DraftTypes'
 export function DraftsButton(props: {
   onSelectDraft: (draft: DraftSummary) => void
   onSaveDraft: () => Promise<{success: boolean}>

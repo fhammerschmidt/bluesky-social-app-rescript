@@ -80,8 +80,8 @@ let renderQrPiece = ({x, y, pieceSize: size, bitMatrix}: StyledQrCode.piece, col
 
 let contextType = (context: AppQrUrls.appQrContext) =>
   switch context {
-  | Post(_) => "post"
-  | Profile(_) => "profile"
+  | Post(_) => #post
+  | Profile(_) => #profile
   }
 
 module Card = {
@@ -113,7 +113,7 @@ module Card = {
     let cardTop = windowHeight -. \"APP_QR_CARD_MARGIN" -. bottomBarHeight -. cardHeight
     let fits = cardHeight > 0. && cardTop >= avoidTop +. contentGap
     let onSeen = React.useEffectEvent(() =>
-      PostUi.metric(ax, "appQrCard:seen", dict{"context": V.toUnknown(contextType(context))})
+      PostUi.metricEvent(ax, MetricEvent.appQrCardSeen, {context: contextType(context)})
     )
     React.useEffect2(() => {
       if fits {
@@ -288,11 +288,7 @@ let \"AppQrCard" = React.component((
             avoidTop={avoidTop->Option.getOr(0.)}
             aboveBottomBar={aboveBottomBar->Option.getOr(false)}
             onDismiss={() => {
-              PostUi.metric(
-                ax,
-                "appQrCard:dismiss",
-                dict{"context": V.toUnknown(contextType(context))},
-              )
+              PostUi.metricEvent(ax, MetricEvent.appQrCardDismiss, {context: contextType(context)})
               setDismissedAt(Date.now())
             }}
           />

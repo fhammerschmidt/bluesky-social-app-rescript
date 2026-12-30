@@ -130,7 +130,7 @@ let \"NuxDialogs" = React.component((_props: SettingsScreenUi.emptyProps) => {
   let {data: preferences} = NuxQueueUi.usePreferencesQuery()
   let {data: profile} = NuxQueueUi.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-    staleTime: NuxQueueUi.staleInfinity,
+    staleTime: QueryTiming.staleForever,
   })
   let onboardingActive = NuxQueueUi.useOnboardingState().isActive
   if onboardingActive {

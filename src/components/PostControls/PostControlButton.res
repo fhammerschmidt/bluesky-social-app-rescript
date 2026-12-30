@@ -90,7 +90,7 @@ let \"PostControlButton" = React.component((props: props) => {
   let {?big} = props
   let active = propActive(props)
   let activeColor = activeColor(props)
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["ref", "onPress", "onLongPress", "children", "big", "active", "activeColor"],
   )
@@ -178,7 +178,7 @@ let make = \"PostControlButton"
 let \"PostControlButtonIcon" = React.component((props: iconProps) => {
   let icon = props.icon
   let style = iconStyle(props)
-  let rest = JsObject.omitBabelRest(props, ["icon", "style"])
+  let rest = JsObject.restProps(props, ["icon", "style"])
   let ctx = React.useContext(context)
   let {?big} = ctx
   let color = contextColor(ctx)
@@ -194,7 +194,7 @@ let \"PostControlButtonIcon" = React.component((props: iconProps) => {
 
 let \"PostControlButtonText" = React.component((props: textProps) => {
   let style = textStyle(props)
-  let rest = JsObject.omitBabelRest(props, ["style"])
+  let rest = JsObject.restProps(props, ["style"])
   let ctx = React.useContext(context)
   let {?big} = ctx
   let active = rawActive(ctx)

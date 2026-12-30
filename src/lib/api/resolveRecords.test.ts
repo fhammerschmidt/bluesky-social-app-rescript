@@ -28,7 +28,7 @@ jest.mock('#/lib/link-meta/linkMetaShortLink', () => ({
 jest.mock('#/lib/media/manip', () => ({
   downloadAndResize: (...args: unknown[]) => mockDownload(...args),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: (...args: unknown[]) => mockCreate(...args),
 }))
 jest.mock('#/lib/link-meta/linkMeta', () => ({

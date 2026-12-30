@@ -20,7 +20,11 @@ let useLoadMetrics = ({hasData, isError, itemCount, ?pages}: input<'a>): result 
       } else {
         #empty
       }
-      Types.loadedMetric(analytics, {tab: ?context.tab, surface: context.surface, state, itemCount})
+      PostUi.metricEvent(
+        analytics,
+        MetricEvent.atmosphereContentLoaded,
+        {tab: ?context.tab, surface: context.surface, state, itemCount},
+      )
       logged.current = true
     | _ => ()
     }
@@ -39,8 +43,9 @@ let useLoadMetrics = ({hasData, isError, itemCount, ?pages}: input<'a>): result 
         let itemCount = Array.length(page)
         totalItemCount := totalItemCount.contents + itemCount
         if pageIndex >= previousPageCount {
-          Types.pageLoadedMetric(
+          PostUi.metricEvent(
             analytics,
+            MetricEvent.atmosphereListPageLoaded,
             {
               tab: ?context.tab,
               surface: context.surface,
@@ -54,5 +59,10 @@ let useLoadMetrics = ({hasData, isError, itemCount, ?pages}: input<'a>): result 
     | _ => ()
     }
   })
-  {logRefresh: () => context->Option.forEach(context => Types.refreshMetric(analytics, context))}
+  {
+    logRefresh: () =>
+      context->Option.forEach(context =>
+        PostUi.metricEvent(analytics, MetricEvent.atmosphereContentRefresh, context)
+      ),
+  }
 }

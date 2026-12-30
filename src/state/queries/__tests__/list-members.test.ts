@@ -3,8 +3,8 @@ import {type Client} from '@atproto/lex'
 import {type app} from '#/lexicons'
 import {getAllListMembers} from '../listMembersQueries'
 
-jest.mock('#/state/queries', () => ({
-  STALE: {MINUTES: {ONE: 60_000}},
+jest.mock('#/state/queries/QueryTiming', () => ({
+  oneMinute: 60_000,
 }))
 
 jest.mock('#/state/session', () => ({

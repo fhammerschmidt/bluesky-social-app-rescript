@@ -179,7 +179,7 @@ jest.mock('#/lib/media/picker', () => ({
 jest.mock('#/lib/media/manip', () => ({
   compressIfNeeded: (p: unknown, c: unknown) => mockCompress(p, c),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: (p: unknown) => mockCreateComposer(p),
   compressImage: (p: unknown, c: unknown) => mockCompressImage(p, c),
 }))

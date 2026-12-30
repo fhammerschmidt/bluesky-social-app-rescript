@@ -53,11 +53,7 @@ module Inner = {
       _context,
     ) => splitViewLeftScroll := event.contentOffset["y"])
     let onNewChat = conversation =>
-      ReactNavigation.navigateWithParams(
-        navigation,
-        "MessagesConversation",
-        {conversation: conversation},
-      )
+      CommonRoute.navigate(navigation, MessagesConversation({params: {conversation: conversation}}))
     let selectedChat = switch route.name {
     | "MessagesConversation" | "MessagesConversationSettings" =>
       route.params->Nullable.toOption->Option.flatMap(params => params.conversation)

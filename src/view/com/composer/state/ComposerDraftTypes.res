@@ -3,11 +3,22 @@ module Video = ComposerVideoState
 
 // Keep the full original image/SDK object shape; the reducer only reads the ID.
 type image = MediaImageTypes.composerImage
-type imageSource = {id: string}
-type topic = {value: string}
+type topic = RescriptAtproto.DraftWire.topic
+
+type postRef = {
+  uri: string,
+  cid: string,
+  text: string,
+  langs?: array<string>,
+  author: ProfileModeration.view,
+  embed?: LexiconBindings.viewEmbed,
+  moderation?: ProfileModeration.decision,
+}
+
 type link = {@as("type") kind: [#link], uri: string}
 type postgate = dict<unknown>
 type rules = array<dict<unknown>>
+@get external postgateEmbeddingRules: postgate => Nullable.t<rules> = "embeddingRules"
 
 type allowSetting = ThreadgateTypes.setting
 
@@ -31,7 +42,7 @@ type post = {
   richtext: RichText.t,
   topic?: topic,
   shortenedGraphemeLength: int,
-  labels: array<Moderation.selfLabel>,
+  labels: array<string>,
   embed: embed,
   poll?: PollState.pollDraft,
 }
@@ -52,12 +63,10 @@ type state = {
   thread: thread,
 }
 
-type initialImage = {uri: string, width: float, height: float, altText?: string}
+type initialVideo = {uri: string, width: float, height: float}
+type initialImage = MediaImageTypes.initialImage
 
-type interactionSettings = {
-  threadgateAllowRules: option<rules>,
-  postgateEmbeddingRules: Nullable.t<rules>,
-}
+type interactionSettings = BskyPreferences.postInteractionSettings
 
 type initialOptions = {
   initText: Nullable.t<string>,
@@ -72,7 +81,7 @@ type initialOptions = {
 type postAction =
   | @as("update_richtext") UpdateRichtext({richtext: RichText.t})
   | @as("update_topic") UpdateTopic({topic: option<topic>})
-  | @as("update_labels") UpdateLabels({labels: array<Moderation.selfLabel>})
+  | @as("update_labels") UpdateLabels({labels: array<string>})
   | @as("embed_add_images") EmbedAddImages({images: array<image>})
   | @as("embed_update_image") EmbedUpdateImage({image: image})
   | @as("embed_remove_image") EmbedRemoveImage({image: image})

@@ -87,13 +87,13 @@ let useHandleAvailabilityQuery = (
       queryFn: async () => {
         let handle = Handles.createFullHandle(name, serviceDomain)
         let res = await checkHandleAvailability(handle, serviceDid, {?email, ?birthDate})
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
           switch res {
-          | Available(_) => "signup:handleAvailable"
-          | Unavailable(_) => "signup:handleTaken"
+          | Available(_) => MetricEvent.signupHandleAvailable
+          | Unavailable(_) => MetricEvent.signupHandleTaken
           },
-          dict{"typeahead": JsValue.toUnknown(true)},
+          {typeahead: true},
         )
         res
       },

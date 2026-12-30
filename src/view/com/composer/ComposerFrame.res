@@ -24,7 +24,7 @@ type props = {
   onSelectLanguage: string => unit,
   dispatch: T.postAction => unit,
   composerDispatch: T.action => unit,
-  selectVideo: (string, Picker.asset) => unknown,
+  selectVideo: (string, Picker.asset) => promise<unit>,
   clearVideo: string => unit,
   setError: string => unit,
   isPublishing: bool,
@@ -44,8 +44,8 @@ type props = {
   scrollViewRef: React.ref<Nullable.t<Animated.scrollView>>,
   scrollTracker: ComposerLifecycle.scrollTracker,
   onPressCancel: unit => unit,
-  onPressPublish: unit => unknown,
-  handleSelectDraft: DraftTypes.summary => unknown,
+  onPressPublish: unit => promise<unit>,
+  handleSelectDraft: DraftTypes.summary => promise<unit>,
   saveCurrentDraft: unit => promise<DraftsButton.saveResult>,
   handleClearComposer: unit => unit,
   onComposerPostPublish: SdkRichText.t => unit,
@@ -54,7 +54,7 @@ type props = {
   discardPromptControl: BadgeUi.dialogControl,
   emptyPostsPromptControl: BadgeUi.dialogControl,
   handleDiscard: unit => unit,
-  handleSaveDraft: unit => unknown,
+  handleSaveDraft: unit => promise<unit>,
   handleConfirmSkipEmpty: unit => unit,
 }
 
@@ -403,3 +403,4 @@ let \"ComposerFrame" = (
 }
 
 let \"ComposerFrame" = React.component(\"ComposerFrame")
+let make = \"ComposerFrame"

@@ -54,13 +54,8 @@ external resolveShortLink: string => promise<string> = "resolveShortLink"
 @module("#/lib/constants") external imageSizeConfig: dict<unknown> = "IMAGE_SIZE_CONFIG_2K_1MB"
 
 @module("#/lib/media/manip")
-external downloadAndResize: dict<unknown> => promise<Nullable.t<MediaImageTypes.imageMeta>> =
+external downloadAndResize: dict<unknown> => promise<Nullable.t<MediaImageTypes.imageInput>> =
   "downloadAndResize"
-
-@module("#/state/gallery")
-external createComposerImage: MediaImageTypes.imageMeta => promise<
-  option<MediaImageTypes.composerImage>,
-> = "createComposerImage"
 
 type meta = {
   error: Nullable.t<string>,

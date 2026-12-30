@@ -76,7 +76,7 @@ let make = () => {
         to="/settings/account"
         onPress={() => {
           close()
-          PostUi.metricRaw(analytics, "ageAssurance:navigateToSettings", dict{})->ignore
+          PostUi.metricEvent(analytics, MetricEvent.ageAssuranceNavigateToSettings, {})->ignore
         }}
         style={Style.Array([
           RescriptUi.wFull,
@@ -131,7 +131,7 @@ let make = () => {
         size=#small
         onPress={() => {
           close()
-          PostUi.metricRaw(analytics, "ageAssurance:dismissFeedBanner", dict{})->ignore
+          PostUi.metricEvent(analytics, MetricEvent.ageAssuranceDismissFeedBanner, {})->ignore
         }}
         style={Style.Array([
           RescriptUi.absolute,

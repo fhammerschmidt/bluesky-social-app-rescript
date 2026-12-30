@@ -47,10 +47,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
     switch profile {
     | Nullable.Value(profile) =>
       let wasAdded = ref(false)
-      ax->PostUi.metric(
-        "bot:label:toggle",
-        dict{"state": JsValue.toUnknown(isBotLabeled ? "remove" : "add")},
-      )
+      ax->PostUi.metricEvent(MetricEvent.botLabelToggle, {state: isBotLabeled ? #remove : #add})
       updateProfile.mutate(
         {
           profile,

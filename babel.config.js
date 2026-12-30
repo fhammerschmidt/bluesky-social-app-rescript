@@ -101,7 +101,7 @@ module.exports = function (api) {
           alias: {
             // This needs to be mirrored in tsconfig.json
             '#': './src',
-            crypto: './src/platform/crypto.ts',
+            crypto: './src/platform/crypto.res.js',
           },
         },
       ],

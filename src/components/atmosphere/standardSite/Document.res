@@ -350,14 +350,13 @@ let make = (
       }}
     </AtmosphereCardUi.Link>
     <ActionButton.RowView style=padding>
-      {React.jsx(
-        LikeButton.make,
-        LikeButton.Recommend({
+      {<LikeButton
+        {...LikeButton.Recommend({
           view,
           testID: "documentRecommend",
           leadingProfiles: ?(recommenders->Option.map(r => r.actors)),
-        }),
-      )}
+        })}
+      />}
       <AtmosphereShareMenu item={{uri: uri}} />
       {if compact {
         <NativeView style={hasThumbnail ? Style.False : RescriptUi.mlAuto}>

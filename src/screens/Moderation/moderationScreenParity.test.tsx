@@ -7,7 +7,7 @@ import {act, render, screen} from '@testing-library/react-native'
 
 import {UNREAD_NOTIFICATION_CAP} from '#/lib/constants'
 import {messages as de} from '#/locale/locales/de/messages'
-import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
+import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/PreferenceDefaults'
 import {type app} from '#/lexicons'
 import * as actual from './ModerationScreen'
 

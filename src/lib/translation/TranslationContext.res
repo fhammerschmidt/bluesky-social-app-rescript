@@ -7,7 +7,7 @@ type state =
       translatedText: string,
       sourceLanguage: Nullable.t<string>,
       targetLanguage: string,
-      postLanguages: Nullable.t<array<string>>,
+      postLanguages: option<array<string>>,
     })
   | @as("error") Error({message: string})
 
@@ -15,7 +15,7 @@ type params = {
   text: string,
   expectedTargetLanguage: string,
   expectedSourceLanguage: Nullable.t<string>,
-  possibleSourceLanguages: Nullable.t<array<string>>,
+  possibleSourceLanguages: option<array<string>>,
   forceGoogleTranslate: Nullable.t<bool>,
 }
 
@@ -62,7 +62,7 @@ let stateForStore = (storedTranslations, key) =>
 @get external expectedSourceLanguage: params => Nullable.t<string> = "expectedSourceLanguage"
 
 @get
-external possibleSourceLanguages: params => Nullable.t<array<string>> = "possibleSourceLanguages"
+external possibleSourceLanguages: params => option<array<string>> = "possibleSourceLanguages"
 
 @get external forceGoogleTranslate: params => Nullable.t<bool> = "forceGoogleTranslate"
 @get external clearTranslation: translation => unit => unknown = "clearTranslation"
@@ -97,5 +97,5 @@ external sourceParams: (
   ~text: string,
   ~expectedTargetLanguage: string,
   ~expectedSourceLanguage: string,
-  ~possibleSourceLanguages: Nullable.t<array<string>>,
+  ~possibleSourceLanguages: option<array<string>>,
 ) => params = ""

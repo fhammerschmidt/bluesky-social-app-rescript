@@ -1,9 +1,13 @@
 import {Platform} from 'react-native'
 import {nativeBuildVersion} from 'expo-application'
 
-import {BUNDLE_IDENTIFIER, IS_TESTFLIGHT, RELEASE_VERSION} from '#/env/common'
+import {
+  BUNDLE_IDENTIFIER,
+  IS_TESTFLIGHT,
+  RELEASE_VERSION,
+} from '#/env/EnvCommon'
 
-export * from '#/env/common'
+export * from '#/env/EnvCommon'
 
 /**
  * The major version number of the current iOS device (e.g. `26` for iOS 26.x),

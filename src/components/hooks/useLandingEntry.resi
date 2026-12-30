@@ -1,0 +1,1 @@
+let useLandingEntry: unit => bool

@@ -17,7 +17,6 @@ type queryOptions = {did: string, staleTime: float}
 @module("#/state/queries/profile")
 external useProfileQuery: queryOptions => query = "useProfileQuery"
 
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
 @module("#/lib/routes/links") external makeProfileLink: profile => string = "makeProfileLink"
 @get_index external attribute: (profile, string) => unknown = ""
 @val external asString: unknown => string = "String"
@@ -31,7 +30,7 @@ let \"UserInfoText" = React.component((props: props) => {
   | Some(failed) if JsValue.isTruthy(failed) => failed
   | _ => "user"
   }
-  let {data, isError} = useProfileQuery({did: props.did, staleTime: staleInfinity})
+  let {data, isError} = useProfileQuery({did: props.did, staleTime: QueryTiming.staleForever})
   let style = props.style
   if isError {
     <Ui.Text style numberOfLines=1.0>{React.string(failed)}</Ui.Text>

@@ -198,9 +198,9 @@ let \"Inner" = React.component((props: V.props) => {
         color=#secondary
         style={Style.Array([Ui.justifyCenter])}
         onPress={() =>
-          ax->PostUi.metric(
-            "verification:learn-more",
-            dict{"location": JsValue.toUnknown("verificationsDialog")},
+          ax->PostUi.metricEvent(
+            MetricEvent.verificationLearnMore,
+            {location: #verificationsDialog},
           )}
       >
         <BadgeUi.ButtonText>

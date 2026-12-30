@@ -80,9 +80,9 @@ module Inner = {
               Lingui.msgTag`Please enter a valid, non-temporary email address. You may need to access this email in the future.`,
             ),
           )
-          AgeAssuranceApiUi.metricError(
+          PostUi.metricEvent(
             analytics,
-            "ageAssurance:initDialogError",
+            MetricEvent.ageAssuranceInitDialogError,
             {code: "InvalidEmail"},
           )->ignore
           text
@@ -99,16 +99,16 @@ module Inner = {
                 },
               )}
             </>
-          AgeAssuranceApiUi.metricError(
+          PostUi.metricEvent(
             analytics,
-            "ageAssurance:initDialogError",
+            MetricEvent.ageAssuranceInitDialogError,
             {code: "DidTooLong"},
           )->ignore
           message
         | _ =>
-          AgeAssuranceApiUi.metricError(
+          PostUi.metricEvent(
             analytics,
-            "ageAssurance:initDialogError",
+            MetricEvent.ageAssuranceInitDialogError,
             {code: "other"},
           )->ignore
           fallback
@@ -120,9 +120,9 @@ module Inner = {
         | (_, Some(raw)) if raw !== "" => React.string(raw)
         | _ => fallback
         }
-        AgeAssuranceApiUi.metricError(
+        PostUi.metricEvent(
           analytics,
-          "ageAssurance:initDialogError",
+          MetricEvent.ageAssuranceInitDialogError,
           {code: "other"},
         )->ignore
         message
@@ -134,7 +134,7 @@ module Inner = {
     // a thrown validation error still reaches the original raw-reason handler.
     let onSubmit = NativeControl.createSelectedAwaitGuard(() => {
       setLanguageError(false)
-      PostUi.metricRaw(analytics, "ageAssurance:initDialogSubmit", dict{})->ignore
+      PostUi.metricEvent(analytics, MetricEvent.ageAssuranceInitDialogSubmit, {})->ignore
       NativeControl.tryCatchSync(
         () =>
           switch runEmailValidation() {

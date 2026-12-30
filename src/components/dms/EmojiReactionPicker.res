@@ -3,37 +3,13 @@ module Style = NativeStyle
 module View = NativeView
 
 type props = DmEmojiUi.reactionProps
-type measurement = {x: Nullable.t<float>, y: Nullable.t<float>, width: Nullable.t<float>}
-type context = {measurement: Nullable.t<measurement>, close: unit => unit}
-type menuContext = {align: [#left | #right], xOffset: float}
-
-@module("#/components/ContextMenu/context")
-external useContextMenu: unit => context = "useContextMenuContext"
-
-@module("#/components/ContextMenu/context")
-external useMenuContext: unit => menuContext = "useContextMenuMenuContext"
-
 type layout = NativeEvents.size
 @module("react") external useLayoutState: layout => (layout, layout => unit) = "useState"
 type spaces = {xs: float}
 type tokens = {space: spaces}
 @module("#/alf") external tokens: tokens = "tokens"
-type position = {x: float, y: float, height: float, width: float}
 
 module LayoutView = NativeView.LayoutWithStyle
-
-module Item = {
-  type props = {
-    position: position,
-    label: string,
-    onPress: unit => unit,
-    unstyled: bool,
-    disabled: bool,
-    children: bool => React.element,
-  }
-
-  @module("#/components/ContextMenu") external make: React.component<props> = "Item"
-}
 
 let number = n => JsValue.toUnknown(n)
 let size40 = () => Style.Object(dict{"height": number(40.0), "width": number(40.0)})
@@ -41,22 +17,22 @@ let background = color => Style.Object(dict{"backgroundColor": JsValue.toUnknown
 
 let measured = (measurement, get) =>
   measurement
-  ->Nullable.toOption
-  ->Option.flatMap(value => get(value)->Nullable.toOption)
+  ->Null.toOption
+  ->Option.map(get)
   ->Option.getOr(0.0)
 
 let \"EmojiReactionPicker" = (props: props) => {
   let l = Lingui.useLingui().translate
   let {currentAccount} = DmEmojiUi.useSession()
-  let t = Ui.useTheme()
+  let theme = Ui.useTheme()
   let message = props.message
   let did = currentAccount->Nullable.toOption->Option.map(account => account.did)
   let isFromSelf = message.sender->Nullable.toOption->Option.map(sender => sender.did) === did
-  let {measurement, close} = useContextMenu()
-  let {align, xOffset} = useMenuContext()
+  let {measurement, close} = ContextMenuContext.useContextMenuContext()
+  let {align, xOffset} = ContextMenuContext.useContextMenuMenuContext()
   let (layout, setLayout) = useLayoutState({width: 0.0, height: 0.0})
   let {width: screenWidth} = NativeDimensions.useWindowDimensions()
-  let position = React.useMemo5(() => {
+  let position = React.useMemo5((): NativeDimensions.rect => {
     x: align == #left
       ? measured(measurement, m => m.x) +. xOffset
       : measured(measurement, m => m.x) +. measured(measurement, m => m.width) -. layout.width,
@@ -65,7 +41,7 @@ let \"EmojiReactionPicker" = (props: props) => {
     width: layout.width,
   }, (measurement, align, xOffset, screenWidth, layout))
   let limitReacted = Util.hasReachedReactionLimit(message, did)
-  let bgColor = t.scheme == #light ? t.atoms.bg : t.atoms.bg_contrast_25
+  let bgColor = theme.scheme == #light ? theme.atoms.bg : theme.atoms.bg_contrast_25
   <LayoutView
     onLayout={evt => setLayout(evt.nativeEvent["layout"])}
     style={Style.Array([
@@ -80,48 +56,48 @@ let \"EmojiReactionPicker" = (props: props) => {
       DmEmojiUi.mbXs,
       Ui.z20,
       Ui.border,
-      Style.Object(t.atoms.border_contrast_low),
+      Style.Object(theme.atoms.border_contrast_low),
       DmEmojiUi.shadowMd,
     ])}
   >
     {DmEmojiUi.emojis
     ->Array.map(emoji => {
       let alreadyReacted = Util.hasAlreadyReacted(message, did, emoji)
-      React.jsxKeyed(
-        Item.make,
-        {
-          position,
-          label: l(Lingui.msgTag`React with ${Lingui.Text(emoji)}`),
-          onPress: () => props.onEmojiSelect(emoji),
-          unstyled: true,
-          disabled: limitReacted ? !alreadyReacted : false,
-          children: hovered =>
-            <View
-              style={Style.Array([
-                Ui.roundedFull,
-                hovered
-                  ? background(
-                      alreadyReacted ? t.palette->DmEmojiUi.negative100 : t.palette.primary_500,
-                    )
-                  : alreadyReacted
-                  ? background(t.palette->DmEmojiUi.primary200)
-                  : Style.Object(bgColor),
-                size40(),
-                Ui.justifyCenter,
-                Ui.alignCenter,
-              ])}
+      <ContextMenu.ItemView
+        key=emoji
+        position
+        label={l(Lingui.msgTag`React with ${Lingui.Text(emoji)}`)}
+        onPress={_ => props.onEmojiSelect(emoji)}
+        unstyled=true
+        disabled={limitReacted ? !alreadyReacted : false}
+      >
+        {ReactElements.RenderChild.renderer(hovered =>
+          <View
+            style={Style.Array([
+              Ui.roundedFull,
+              hovered
+                ? background(
+                    alreadyReacted
+                      ? theme.palette->DmEmojiUi.negative100
+                      : theme.palette.primary_500,
+                  )
+                : alreadyReacted
+                ? background(theme.palette->DmEmojiUi.primary200)
+                : Style.Object(bgColor),
+              size40(),
+              Ui.justifyCenter,
+              Ui.alignCenter,
+            ])}
+          >
+            <Ui.Text
+              style={Style.Array([Ui.textCenter, Style.Object(dict{"fontSize": number(30.0)})])}
+              emoji=true
             >
-              <Ui.Text
-                style={Style.Array([Ui.textCenter, Style.Object(dict{"fontSize": number(30.0)})])}
-                emoji=true
-              >
-                {React.string(emoji)}
-              </Ui.Text>
-            </View>,
-        },
-        ~key=emoji,
-        (),
-      )
+              {React.string(emoji)}
+            </Ui.Text>
+          </View>
+        )}
+      </ContextMenu.ItemView>
     })
     ->React.array}
     {React.jsx(
@@ -134,7 +110,7 @@ let \"EmojiReactionPicker" = (props: props) => {
         children: <View
           style={Style.Array([
             Ui.roundedFull,
-            Style.Object(t.atoms->DmEmojiUi.bgContrast50),
+            Style.Object(theme.atoms->DmEmojiUi.bgContrast50),
             size40(),
             Ui.justifyCenter,
             Ui.alignCenter,
@@ -144,7 +120,7 @@ let \"EmojiReactionPicker" = (props: props) => {
             SvgIconPlus.\"PlusLarge_Stroke2_Corner0_Rounded",
             dict{
               "size": JsValue.toUnknown("md"),
-              "fill": JsValue.toUnknown(t.palette->DmEmojiUi.contrast1000),
+              "fill": JsValue.toUnknown(theme.palette->DmEmojiUi.contrast1000),
             },
           )}
         </View>,
