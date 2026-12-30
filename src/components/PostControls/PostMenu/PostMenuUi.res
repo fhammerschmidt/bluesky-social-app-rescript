@@ -42,9 +42,6 @@ external useMute: ProfileModeration.view => (PostMenuActions.queue, PostMenuActi
 @get external pinned: PostView.viewer => Nullable.t<bool> = "pinned"
 @get external muted: ProfileModeration.viewer => Nullable.t<bool> = "muted"
 
-@module("#/locale/helpers")
-external getPostLanguageTags: PostView.t => array<string> = "getPostLanguageTags"
-
 @module("#/lib/hooks/useOpenLink")
 external useOpenLink: unit => string => promise<unknown> = "useOpenLink"
 

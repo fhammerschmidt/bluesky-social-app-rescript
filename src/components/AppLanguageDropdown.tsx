@@ -3,8 +3,8 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {useQueryClient} from '@tanstack/react-query'
 
-import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
+import {sanitizeAppLanguageSetting} from '#/locale/localeHelpers'
 import {
   useLanguagePrefs,
   useLanguagePrefsApi,

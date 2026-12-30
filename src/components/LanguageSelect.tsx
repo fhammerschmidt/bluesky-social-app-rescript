@@ -1,8 +1,8 @@
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
-import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {APP_LANGUAGES} from '#/locale/languages'
+import {sanitizeAppLanguageSetting} from '#/locale/localeHelpers'
 import * as Select from '#/components/Select'
 
 const DEFAULT_ITEMS = APP_LANGUAGES.map(l => ({

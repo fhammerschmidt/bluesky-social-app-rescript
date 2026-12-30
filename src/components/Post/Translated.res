@@ -14,7 +14,7 @@ let xIconOffset = 16.0
 let useNeedsTranslation =
   @directive("'use no memo'") (hide, post, language) =>
     React.useMemo3(
-      () => !JsValue.isTruthy(hide) && !TranslatedUi.isPostInLanguage(post, [language]),
+      () => !JsValue.isTruthy(hide) && !LocaleHelpers.isPostInLanguage(post, [language]),
       (hide, post, language),
     )
 
@@ -228,12 +228,12 @@ module TranslationLanguageSelect = {
     let {translate: l} = Lingui.useLingui()
     let langPrefs = TranslatedUi.useLanguagePrefs()
     let items = React.useMemo2(() => {
-      let languages = LanguagePickerUi.languages
+      let languages = Languages.languages
       languages
       ->Array.filterWithIndex(
         (lang, index) =>
           !String.startsWith(langPrefs.primaryLanguage, lang.code2) &&
-          index == Array.findIndex(languages, other => other.LanguagePickerUi.code2 == lang.code2),
+          index == Array.findIndex(languages, other => other.Languages.code2 == lang.code2),
       )
       ->JsArray.sort(
         (a, b) =>
@@ -243,15 +243,15 @@ module TranslationLanguageSelect = {
             1.0
           } else {
             JsString.localeCompareWithLocale(
-              LanguagePickerUi.languageName(a, langPrefs.appLanguage),
-              LanguagePickerUi.languageName(b, langPrefs.appLanguage),
+              LocaleHelpers.languageName(a, langPrefs.appLanguage),
+              LocaleHelpers.languageName(b, langPrefs.appLanguage),
               langPrefs.appLanguage,
             )
           },
       )
       ->Array.map(
         lang => {
-          SettingsScreenUi.Select.label: LanguagePickerUi.languageName(lang, langPrefs.appLanguage),
+          SettingsScreenUi.Select.label: LocaleHelpers.languageName(lang, langPrefs.appLanguage),
           value: lang.code2,
         },
       )
@@ -345,7 +345,7 @@ module TranslationResult = {
     let {i18n, translate: l} = Lingui.useLingui()
     let langName = if JsValue.isTruthy(resultSourceLanguage) {
       Some(
-        LanguagePickerUi.codeToLanguageName(
+        LocaleHelpers.codeToLanguageName(
           Nullable.getUnsafe(resultSourceLanguage),
           Lingui.locale(i18n),
         ),
@@ -382,7 +382,7 @@ module TranslationResult = {
               <RescriptUi.Text style={textStyle(theme)}>
                 {React.string(" ")}
                 {React.string(
-                  LanguagePickerUi.codeToLanguageName(
+                  LocaleHelpers.codeToLanguageName(
                     langPrefs.primaryLanguage,
                     langPrefs.appLanguage,
                   ),
@@ -470,7 +470,7 @@ let \"TranslatedPost" = React.component((props: props) => {
     Context.basicParams(
       ~text,
       ~expectedTargetLanguage=langPrefs.primaryLanguage,
-      ~possibleSourceLanguages=TranslatedUi.getPostLanguageTags(post),
+      ~possibleSourceLanguages=LocaleHelpers.getPostLanguageTags(post),
     )
   }, (post, record, langPrefs))
   let needsTranslation = useNeedsTranslation(hideTranslateLink, post, langPrefs.primaryLanguage)

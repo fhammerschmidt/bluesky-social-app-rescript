@@ -170,7 +170,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
       TranslationContext.basicParams(
         ~text=record.text,
         ~expectedTargetLanguage=langPrefs.primaryLanguage,
-        ~possibleSourceLanguages=PostMenuUi.getPostLanguageTags(post),
+        ~possibleSourceLanguages=LocaleHelpers.getPostLanguageTags(post),
       ),
     )->ignore
   let onHidePost = () => {

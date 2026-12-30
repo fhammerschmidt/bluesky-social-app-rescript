@@ -2,7 +2,7 @@ import {useCallback} from 'react'
 import * as IntentLauncher from 'expo-intent-launcher'
 
 import {useOpenLink} from '#/lib/hooks/useOpenLink'
-import {getTranslatorLink} from '#/locale/helpers'
+import {getTranslatorLink} from '#/locale/localeHelpers'
 import {IS_ANDROID} from '#/env'
 
 /**
