@@ -3,8 +3,7 @@ let useLogAppQrOpen = (linkingUrl: Null.t<string>) => {
   let ax = PostUi.useAnalytics()
   let log = ReactState.useStringEffectEvent(url =>
     switch AppQrUrls.getAppQrOpenType(url) {
-    | Value(context) =>
-      PostUi.metric(ax, "appQrCard:open", dict{"context": JsValue.toUnknown(context)})
+    | Value(context) => PostUi.metricEvent(ax, MetricEvent.appQrCardOpen, {context: context})
     | Null => ()
     }
   )

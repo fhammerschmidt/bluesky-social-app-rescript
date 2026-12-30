@@ -108,13 +108,17 @@ jest.mock('./SystemMessageItem', () => ({
     <MockText>{item.key}</MockText>
   ),
 }))
-jest.mock('#/components/Post/Embed/PostEmbed', () => ({
-  PostEmbedViewContext: {ChatMessage: 'chat'},
-  Embed: (p: {embed: unknown}) => {
+jest.mock('#/components/Post/Embed/PostEmbed', () => {
+  const mockComponent = (p: {embed: unknown}) => {
     mockEmbed(p)
     return <MockView testID="embed" />
-  },
-}))
+  }
+  return {
+    PostEmbedViewContext: {ChatMessage: 'chat'},
+    Embed: mockComponent,
+    make: mockComponent,
+  }
+})
 jest.mock('#/components/dms/ChatInvite', () => ({
   Root: (p: PropsWithChildren<{initialPreview: unknown}>) => {
     mockRoot(p)

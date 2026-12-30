@@ -11,7 +11,7 @@ let useGetSuggestedUsersForDiscoverQuery = (props: option<props>) => {
   let client = ListQueryContext.useAppviewClient()
   let {data: preferences} = RecommendationQueries.usePreferences()
   ReactQuery.useStaleQuery({
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createGetSuggestedUsersForDiscoverQueryKey(props),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() =>

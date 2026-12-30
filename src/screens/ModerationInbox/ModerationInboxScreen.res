@@ -47,8 +47,8 @@ module InboxEmptyState = {
 
   let \"InboxEmptyState" = React.component(({message}: props) => {
     let t = RescriptUi.useTheme()
-    <Ui.EmptyState
-      icon=SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large"
+    <EmptyState
+      icon={EmptyState.componentProp(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
       iconSize=#"4xl"
       iconColor={RescriptUi.color(t.atoms.text_contrast_medium)}
       message
@@ -125,10 +125,10 @@ module YourReports = {
                   "label": JsValue.toUnknown(l(Lingui.msgTag`Mark all reports as read`)),
                   "style": JsValue.toUnknown([RescriptUi.textMd, Style.Object(t.atoms.text)]),
                   ...DmStatusUi.createStaticClick(() => {
-                    PostUi.metric(
+                    PostUi.metricEvent(
                       ax,
-                      "moderation:inbox:markAllAsRead",
-                      dict{"tab": JsValue.toUnknown("reports")},
+                      MetricEvent.moderationInboxMarkAllAsRead,
+                      {tab: #reports},
                     )
                     markSeen.mutate({sections: ["reports"]})
                     ()
@@ -255,10 +255,10 @@ module YourAccount = {
                       "label": JsValue.toUnknown(l(Lingui.msgTag`Mark all actions as read`)),
                       "style": JsValue.toUnknown([RescriptUi.textMd, Style.Object(t.atoms.text)]),
                       ...DmStatusUi.createStaticClick(() => {
-                        PostUi.metric(
+                        PostUi.metricEvent(
                           ax,
-                          "moderation:inbox:markAllAsRead",
-                          dict{"tab": JsValue.toUnknown("account")},
+                          MetricEvent.moderationInboxMarkAllAsRead,
+                          {tab: #account},
                         )
                         markSeen.mutate({sections: ["subjects", "accountStatus"]})
                         ()
@@ -344,13 +344,13 @@ let make = () => {
   let params = route.params->Nullable.toOption
   let showAccountStatus = params->Option.flatMap(p => p.status) === Some("open")
   let routeTab = showAccountStatus
-    ? "account"
-    : params->Option.flatMap(p => p.tab->Nullable.toOption)->Option.getOr("reports")
-  let initialPage = routeTab == "account" ? 1 : 0
+    ? #account
+    : params->Option.flatMap(p => p.tab->Nullable.toOption)->Option.getOr(#reports)
+  let initialPage = routeTab == #account ? 1 : 0
   let pagerRef = React.useRef(Null.null)
   let currentPage = React.useRef(initialPage)
   React.useEffect1(() => {
-    let page = routeTab == "account" ? 1 : 0
+    let page = routeTab == #account ? 1 : 0
     if currentPage.current != page {
       currentPage.current = page
       switch pagerRef.current {
@@ -372,7 +372,7 @@ let make = () => {
   let unreadCountQuery = Q.useModerationInboxUnreadCountQuery()
   ReactNavigation.useFocusEffect(
     React.useCallback2(
-      () => PostUi.metric(ax, "moderation:inbox:view", dict{"tab": JsValue.toUnknown(routeTab)}),
+      () => PostUi.metricEvent(ax, MetricEvent.moderationInboxView, {tab: routeTab}),
       (ax, routeTab),
     ),
   )

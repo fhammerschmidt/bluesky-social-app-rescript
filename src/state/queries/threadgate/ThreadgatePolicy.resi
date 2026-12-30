@@ -12,6 +12,8 @@ let threadgateViewToAllowUISetting: Nullable.t<PostPresentationUi.threadgateView
   ThreadgateTypes.setting,
 >
 
+let allowRulesToSettings: option<ThreadgateTypes.rules> => array<ThreadgateTypes.setting>
+
 let threadgateRecordToAllowUISetting: Nullable.t<record> => array<ThreadgateTypes.setting>
 
 let threadgateAllowUISettingToAllowRecordValue: array<ThreadgateTypes.setting> => option<

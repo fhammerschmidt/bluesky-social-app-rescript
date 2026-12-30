@@ -195,8 +195,9 @@ let make = (~row, ~position, ~uris, ~items: array<Types.groupItem>) => {
         onPress={() => {
           HomeHeaderUi.tap(haptics)->ignore
           metricContext->Option.forEach(context =>
-            AtmosphereMetricTypes.viewAllMetric(
+            PostUi.metricEvent(
               analytics,
+              MetricEvent.atmosphereActivityGroupViewAll,
               {
                 tab: ?context.tab,
                 surface: context.surface,

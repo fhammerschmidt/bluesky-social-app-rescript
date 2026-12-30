@@ -1,43 +1,29 @@
 // The existing search field forwards open native props after composing its own typed input fields.
 external forwardedInputProps: dict<unknown> => TextField.inputProps = "%identity"
 
-module U = SearchInputUi
 module Ui = RescriptUi
 module Style = NativeStyle
-module V = JsValue
-module O = JsObject
-module Ref = ReactRef
-module View = NativeView
-module Input = NativeTextInput
-module Lingui = Bindings.Lingui
 
-// SearchInput intentionally forwards the complete open TextField props.
-type props = U.props
+type props = SearchInputUi.props
 
-let \"SearchInput" = React.component((props: props) => {
-  let value = props->U.value
-  let label = props->U.label
-  let onClearText = props->U.onClearText
-  let hotkey = props->U.hotkey
-  let ref = props->U.inputRef
-  let rest = props->O.omitOwnEnumerable(["value", "label", "onClearText", "hotkey", "ref"])
-  let t = Ui.useTheme()
+@react.componentWithProps
+let make = ({?value, ?label, ?onClearText, ?hotkey, ref: ?inputRef} as props: props) => {
+  let ref = inputRef->Option.getOr(ReactRef.Undefined)
+  // Foreign native input extras, including enumerable symbols, still pass through.
+  let rest = props->JsObject.omitOwnEnumerable(["value", "label", "onClearText", "hotkey", "ref"])
+  let theme = Ui.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let showClear = switch value {
-  | Nullable.Value(value) => value->String.length > 0
-  | _ => false
-  }
+  let showClear = value->Option.mapOr(false, value => value->String.length > 0)
   let internalRef = React.useRef(Nullable.null)
 
   React.useEffect1(() =>
     if hotkey->Option.getOr(false) {
       Some(
-        U.listenFocusSearch(
-          () =>
-            switch internalRef.current {
-            | Nullable.Value(target) => target->Input.focus
-            | _ => ()
-            },
+        SearchInputUi.listenFocusSearch(() =>
+          switch internalRef.current {
+          | Nullable.Value(target) => target->NativeTextInput.focus
+          | _ => ()
+          }
         ),
       )
     } else {
@@ -45,57 +31,58 @@ let \"SearchInput" = React.component((props: props) => {
     }
   , [hotkey])
 
-  <View style={Style.Array([Ui.wFull, Ui.relative])}>
-    <U.Root>
-      <U.Icon icon={SvgIconMagnifyingGlass.\"MagnifyingGlass_Stroke2_Corner0_Rounded"} />
-      {React.jsx(
-        TextField.\"Input",
-        forwardedInputProps(
+  <NativeView style={Style.Array([Ui.wFull, Ui.relative])}>
+    <TextField.RootComponent>
+      <TextField.IconComponent
+        icon={SvgIconMagnifyingGlass.\"MagnifyingGlass_Stroke2_Corner0_Rounded"}
+      />
+      <TextField.InputView
+        {...forwardedInputProps(
           dict{
             // Defer mergeRefs until the actual callback, matching React Compiler's
             // original ref-handling boundary and cleanup return.
-            "inputRef": V.toUnknown(node =>
-              ReactRefInterop.mergeRefs([Ref.Object(internalRef), ref])(node)
+            "inputRef": JsValue.toUnknown(node =>
+              ReactRefInterop.mergeRefs([ReactRef.Object(internalRef), ref])(node)
             ),
-            "label": V.toUnknown(
+            "label": JsValue.toUnknown(
               switch label {
-              | Nullable.Value(label) if label !== "" => label
+              | Some(label) if label !== "" => label
               | _ => l(Lingui.msg({message: "Search"}))
               },
             ),
-            "value": V.toUnknown(value),
-            "placeholder": V.toUnknown(l(Lingui.msg({message: "Search"}))),
-            "returnKeyType": V.toUnknown("search"),
-            "keyboardAppearance": V.toUnknown(t.scheme),
-            "selectTextOnFocus": V.toUnknown(AppEnv.isNative),
-            "autoFocus": V.toUnknown(false),
-            "accessibilityRole": V.toUnknown("search"),
-            "autoCorrect": V.toUnknown(false),
-            "autoComplete": V.toUnknown("off"),
-            "autoCapitalize": V.toUnknown("none"),
-            "style": V.toUnknown(
+            "value": JsValue.toUnknown(value),
+            "placeholder": JsValue.toUnknown(l(Lingui.msg({message: "Search"}))),
+            "returnKeyType": JsValue.toUnknown("search"),
+            "keyboardAppearance": JsValue.toUnknown(theme.scheme),
+            "selectTextOnFocus": JsValue.toUnknown(AppEnv.isNative),
+            "autoFocus": JsValue.toUnknown(false),
+            "accessibilityRole": JsValue.toUnknown("search"),
+            "autoCorrect": JsValue.toUnknown(false),
+            "autoComplete": JsValue.toUnknown("off"),
+            "autoCapitalize": JsValue.toUnknown("none"),
+            "style": JsValue.toUnknown(
               Style.Array([
-                Style.Object(showClear ? dict{"paddingRight": V.toUnknown(24)} : dict{}),
+                Style.Object(showClear ? dict{"paddingRight": JsValue.toUnknown(24)} : dict{}),
               ]),
             ),
             ...rest,
           },
-        ),
-      )}
-    </U.Root>
+        )}
+      />
+    </TextField.RootComponent>
     {showClear
-      ? <View
+      ? <NativeView
           style={Style.Array([
             Ui.absolute,
             Ui.z20,
-            U.myAuto,
-            U.inset0,
+            SearchInputUi.myAuto,
+            SearchInputUi.inset0,
             Ui.justifyCenter,
             Ui.prSm,
-            Style.Object(dict{"left": V.toUnknown("auto")}),
+            Style.Object(dict{"left": JsValue.toUnknown("auto")}),
           ])}
         >
-          <U.ClearButton
+          <SearchInputUi.ClearButton
             testID="searchTextInputClearBtn"
             onPress=onClearText
             label={l(Lingui.msg({message: "Clear search query"}))}
@@ -105,26 +92,13 @@ let \"SearchInput" = React.component((props: props) => {
             variant=#ghost
             color=#secondary
           >
-            <U.ClearIcon icon={SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"} size=#xs />
-          </U.ClearButton>
-        </View>
+            <SearchInputUi.ClearIcon
+              icon={SvgIconTimes.\"TimesLarge_Stroke2_Corner0_Rounded"} size=#xs
+            />
+          </SearchInputUi.ClearButton>
+        </NativeView>
       : React.null}
-  </View>
-})
-
-// The Sift hook returns a closed combobox target contract. This direct typed
-// view forwards those native fields without another component or dictionary.
-module SiftAnchor = {
-  type props = {
-    ...Sift.inputTarget,
-    hotkey: bool,
-    value: string,
-    onFocus: unit => unit,
-    onBlur: unit => unit,
-    onChangeText: string => unit,
-    onClearText: unit => unit,
-    onSubmitEditing: unit => unit,
-  }
-
-  @module("#/components/forms/SearchInput") external make: React.component<props> = "SearchInput"
+  </NativeView>
 }
+
+let \"SearchInput" = make

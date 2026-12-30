@@ -6,6 +6,8 @@ type props = {
   onPressOut?: NativeEvents.gestureResponderEvent => unit,
   onPress?: NativeEvents.gestureResponderEvent => unit,
   onLongPress?: NativeEvents.gestureResponderEvent => unit,
+  onPointerEnter?: unit => unit,
+  onPointerLeave?: unit => unit,
   accessible?: bool,
   accessibilityRole?: string,
   accessibilityLabel?: string,

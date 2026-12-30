@@ -98,9 +98,9 @@ let useThreadPreferences = (options: option<options>) => {
     once(
       Some(
         () =>
-          PostUi.metricRaw(
+          PostUi.metricEvent(
             analytics,
-            "thread:preferences:load",
+            MetricEvent.threadPreferencesLoad,
             dict{
               "sort": JsValue.toUnknown(serverSort(prefs)),
               "view": JsValue.toUnknown(JsValue.isTruthy(serverTree(prefs)) ? #tree : #linear),
@@ -113,9 +113,9 @@ let useThreadPreferences = (options: option<options>) => {
   let userUpdatedPrefs = React.useRef(false)
   let mutation = useSetThreadViewPreferencesMutation({
     onSuccess: (_, prefs) =>
-      PostUi.metricRaw(
+      PostUi.metricEvent(
         analytics,
-        "thread:preferences:update",
+        MetricEvent.threadPreferencesUpdate,
         dict{
           "sort": JsValue.toUnknown(prefs.sort),
           "view": JsValue.toUnknown(prefs.treeViewEnabled ? #tree : #linear),

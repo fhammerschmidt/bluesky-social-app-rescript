@@ -62,19 +62,6 @@ let tabs: array<AtmosphereMetricTypes.tab> = [#combined, #apps]
 let appsTabIndex = 1
 
 type section = {title: string, component: React.element}
-type tabFeedback = {tab: option<AtmosphereMetricTypes.tab>}
-type featureFeedback = {betaFeatureKeys: array<string>}
-
-@send
-external feedbackOpen: (PostUi.analytics, @as("atmosphere:feedback:open") _, tabFeedback) => unit =
-  "metric"
-
-@send
-external betaFeedbackOpen: (
-  PostUi.analytics,
-  @as("betaFeatures:feedback:open") _,
-  featureFeedback,
-) => unit = "metric"
 
 module Inner = {
   @react.component
@@ -175,9 +162,14 @@ module Inner = {
                   hitSlop={{...RescriptUi.hitSlop10, right: 4.0}}
                   style=RescriptUi.bgTransparent
                   onPress={() => {
-                    feedbackOpen(analytics, {tab: tabs[tabMetrics.page]})
-                    betaFeedbackOpen(
+                    PostUi.metricEvent(
                       analytics,
+                      MetricEvent.atmosphereFeedbackOpen,
+                      {tab: tabs[tabMetrics.page]->Option.getOrThrow},
+                    )
+                    PostUi.metricEvent(
+                      analytics,
+                      MetricEvent.betaFeaturesFeedbackOpen,
                       {betaFeatureKeys: feedbackFeatures->Array.map(feature => feature.key)},
                     )
                     BadgeUi.openDialog(feedbackDialogControl)
@@ -201,7 +193,7 @@ module Inner = {
                   hitSlop={{...RescriptUi.hitSlop10, left: 4.0}}
                   style=RescriptUi.bgTransparent
                   onPress={() => {
-                    PostUi.metric(analytics, "atmosphere:info:press", dict{})
+                    PostUi.metricEvent(analytics, MetricEvent.atmosphereInfoPress, {})
                     BadgeUi.openDialog(aboutDialogControl)
                   }}
                 >

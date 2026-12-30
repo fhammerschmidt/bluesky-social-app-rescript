@@ -8,3 +8,5 @@ type props = {
 }
 
 let \"ThemedQrCard" = React.component((_props: props) => React.null)
+
+let make = \"ThemedQrCard"

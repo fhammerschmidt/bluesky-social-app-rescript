@@ -106,7 +106,7 @@ let make = React.component(({name}: props) => {
   <>
     {showFollowersPromo
       ? <FollowersPromoBanner
-          onPress={() => navigation->Navigation.navigate("FindContactsSettings")}
+          onPress={() => navigation->CommonRoute.navigate(FindContactsSettings({params: ()}))}
           onDismiss={() => setFollowersPromoDismissed(Some(true))}
         />
       : ReactElements.falseNode}
@@ -126,7 +126,9 @@ let make = React.component(({name}: props) => {
           onRetry=?{isError ? Some(refetch) : None}
           sideBorders={Nullable.make(false)}
           useEmptyState=true
-          emptyStateIcon={SvgIconPeopleRemove2.\"PeopleRemove2_Stroke1_Corner0_Rounded"}
+          emptyStateIcon={EmptyState.componentIcon(
+            SvgIconPeopleRemove2.\"PeopleRemove2_Stroke1_Corner0_Rounded",
+          )}
           emptyStateButton={{
             label: l(Lingui.msgTag`Go back`),
             text: l(Lingui.msgTag`Go back`),

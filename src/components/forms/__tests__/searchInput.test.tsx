@@ -25,17 +25,25 @@ jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: (_target, key) => ({mockAtom: String(key)})}),
   useTheme: () => ({scheme: 'dark'}),
 }))
-jest.mock('#/components/forms/TextField', () => ({
-  Root: ({children}: PropsWithChildren) => children,
-  Icon: (props: Record<string, unknown>) => {
-    mockIcon(props)
-    return null
-  },
-  Input: (props: Record<string, unknown>) => {
+jest.mock('#/components/forms/TextField', () => {
+  const Input = (props: Record<string, unknown>) => {
     mockInput(props)
     return null
-  },
-}))
+  }
+  const Root = ({children}: PropsWithChildren) => children
+  const Icon = (props: Record<string, unknown>) => {
+    mockIcon(props)
+    return null
+  }
+  return {
+    Root,
+    RootComponent$make: Root,
+    Icon,
+    IconComponent$make: Icon,
+    Input,
+    InputView$make: Input,
+  }
+})
 jest.mock('#/components/Button', () => ({
   Button: (
     props: PropsWithChildren<{

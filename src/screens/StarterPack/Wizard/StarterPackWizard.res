@@ -110,13 +110,13 @@ module Inner = {
         ->RescriptAtproto.AtUri.uriStringToString
         ->RescriptAtproto.AtUri.make
         ->RescriptAtproto.AtUri.rkey
-      ax->PostUi.metric(
-        "starterPack:create",
-        dict{
-          "setName": JsValue.toUnknown(stateName(state)->Option.isSome),
-          "setDescription": JsValue.toUnknown(stateDescription(state)->Option.isSome),
-          "profilesCount": JsValue.toUnknown(state.profiles->Array.length),
-          "feedsCount": JsValue.toUnknown(state.feeds->Array.length),
+      ax->PostUi.metricEvent(
+        MetricEvent.starterPackCreate,
+        {
+          setName: stateName(state)->Option.isSome,
+          setDescription: stateDescription(state)->Option.isSome,
+          profilesCount: Int.toFloat(state.profiles->Array.length),
+          feedsCount: Int.toFloat(state.feeds->Array.length),
         },
       )
       ExpoImage.prefetch([

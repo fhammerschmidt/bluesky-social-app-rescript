@@ -14,7 +14,7 @@ let sendPart = (jobId, token, args: Types.partArgs) => {
       reject(Api.abortError() :> JsError.t)
     } else {
       let xhr = Xhr.make()
-      Xhr.setTimeout(xhr, Int.toFloat(Constants.\"MULTIPART_PART_TIMEOUT_MS"))
+      Xhr.setTimeout(xhr, Int.toFloat(MultipartConstants.\"MULTIPART_PART_TIMEOUT_MS"))
       let abort = () => Xhr.abort(xhr)
       Abort.addEventListener(signal, "abort", abort, {once: true})
       let settled = ref(false)

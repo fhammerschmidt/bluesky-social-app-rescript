@@ -34,14 +34,14 @@ module DialogError = {
     let control = U.useDialogContext()
     <U.ScrollableInner style=Ui.gapMd label={l(Lingui.msg({message: "An error has occurred"}))}>
       {React.jsx(U.close, dict{})}
-      <U.ErrorScreen
+      <LegacyErrorScreen
         title={l(Lingui.msg({message: "Oh no!"}))}
         message={l(
           Lingui.msg({
             message: "There was an unexpected issue in the application. Please let us know if this happened to you!",
           }),
         )}
-        details
+        ?details
       />
       <U.Button
         label={l(Lingui.msg({message: "Close dialog"}))}

@@ -72,7 +72,7 @@ jest.mock('@atproto/syntax', () => ({
   ...jest.requireActual<object>('@atproto/syntax'),
   currentDatetimeString: () => '2026-01-01T00:00:00.000Z',
 }))
-jest.mock('#/state/queries/useSuggestedStarterPacksQuery', () => ({
+jest.mock('#/state/queries/SuggestedStarterPacksQueries', () => ({
   createSuggestedStarterPacksQueryKey: () => ['starter', undefined],
 }))
 jest.mock('#/state/queries/trending/useGetSuggestedFeedsQuery', () => ({

@@ -22,27 +22,18 @@ external savedFeeds: ProfileListScreenUi.preferences => option<array<RescriptAtp
 type haptics = {confirm: unit => unit}
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
-type moderationMetric = {listType: [#mute | #block]}
-
-@send
-external metric: (
-  PostUi.analytics,
-  [#"moderation:subscribedToList" | #"moderation:unsubscribedFromList"],
-  moderationMetric,
-) => unit = "metric"
-
 @module("#/components/Toast") external showToast: string => unit = "show"
 type errorToast = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showErrorToast: (string, errorToast) => unit = "show"
 type logError = {message: unknown}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"
 
-@module("./listSubscriptionNativeActions")
-external listModerationAction: (
-  unit => promise<'result>,
-  unit => unit,
-  unknown => unit,
-) => promise<unit> = "listModerationAction"
+let listModerationAction = (action, success, failure) =>
+  NativeControl.createSelectedAwaitGuard(() => Some({
+    start: () => action(),
+    onSuccess: () => success(),
+    onFailure: reason => failure(JsValue.toUnknown(reason)),
+  }))()
 
 type toggleArgs = {
   confirm: unit => unit,
@@ -56,8 +47,38 @@ type toggleArgs = {
   onError: unknown => unit,
 }
 
-@module("./listSubscriptionNativeActions")
-external togglePinnedList: toggleArgs => promise<unit> = "togglePinnedList"
+let togglePinnedList = (
+  {
+    confirm,
+    pinnedMessage,
+    config,
+    uri,
+    updateSavedFeeds,
+    addSavedFeeds,
+    showPinned,
+    onSaved,
+    onError,
+  }: toggleArgs,
+) =>
+  NativeControl.createSelectedAwaitGuard(() => {
+    confirm()
+    let message = pinnedMessage()
+    Some({
+      start: () =>
+        switch config {
+        | Some(config) =>
+          let pinned = !RescriptAtproto.SavedFeed.pinned(config)
+          updateSavedFeeds([RescriptAtproto.SavedFeed.withPinned(config, pinned)])
+        | None => addSavedFeeds([{kind: #list, value: uri, pinned: true}])
+        },
+      onSuccess: () =>
+        switch config {
+        | Some(_) => showPinned(message)
+        | None => onSaved()
+        },
+      onFailure: reason => onError(JsValue.toUnknown(reason)),
+    })
+  })()
 
 // The app's route and RichText APIs project the original SDK objects without
 // rebuilding or stripping fields.
@@ -124,11 +145,5 @@ external useRemoveFeedMutation: unit => mutation<RescriptAtproto.SavedFeed.t> =
   "useRemoveFeedMutation"
 
 type optOutAction = [#optOut | #undo]
-type optOutMetric = {starterPack: string, action: optOutAction}
-
-@send
-external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMetric) => unit =
-  "metric"
-
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"

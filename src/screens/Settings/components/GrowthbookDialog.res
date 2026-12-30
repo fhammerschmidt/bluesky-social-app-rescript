@@ -38,7 +38,7 @@ module FeatureRow = {
 
   let make = React.component(({name, featureKey, isRefreshing}: props) => {
     let t = RescriptUi.useTheme()
-    let {value} = FeatureBindings.evalFeature(FeatureBindings.features, featureKey)
+    let {value} = GrowthBook.evalFeature(Features.features, featureKey)
     <NativePressable
       accessibilityRole=#button
       accessibilityLabel="Copy feature flag key"
@@ -169,7 +169,7 @@ module Inner = {
         <RefreshButton isRefreshing setIsRefreshing />
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.gapMd])}>
-        {FeatureBindings.keys
+        {Features.\"Features"
         ->Dict.toArray
         ->Array.map(((name, featureKey)) =>
           <FeatureRow key=featureKey name featureKey isRefreshing />

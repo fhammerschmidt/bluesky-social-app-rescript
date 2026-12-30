@@ -13,3 +13,8 @@ let findAllPostsInQueryData: (
   ReactQuery.client,
   string,
 ) => IterableIterator.t<RescriptAtproto.PostView.t, unit, unit>
+
+type bookmarkItem =
+  Post(RescriptAtproto.PostView.t) | Unavailable(RescriptAtproto.PostView.unavailable)
+
+let classifyBookmark: bookmark => option<bookmarkItem>

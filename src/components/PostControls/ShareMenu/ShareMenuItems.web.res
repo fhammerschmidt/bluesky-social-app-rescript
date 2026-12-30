@@ -26,15 +26,15 @@ let \"ShareMenuItems" = React.component((props: props) => {
   }, (postUri, postAuthor))
   let hideInPWI = PostControlUtils.isPostLoggedInOnly(post)
   let onCopyLink = () => {
-    ShareMenuItemsUi.uriMetric(analytics, #"share:press:copyLink", {uri: postUri})->ignore
+    PostUi.metricEvent(analytics, MetricEvent.sharePressCopyLink, {uri: postUri})->ignore
     let url = UrlHelpers.toShareUrl(href)
     Sharing.shareUrl(url)->ignore
     onShareProp()->ignore
   }
   let onSelectChatToShareTo = conversation => {
-    ShareMenuItemsUi.authorMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:dmSelected",
+      MetricEvent.sharePressDmSelected,
       {uri: postUri, authorDid: ProfileModeration.did(postAuthor)},
     )->ignore
     ShareMenuItemsUi.navigateChat(
@@ -46,9 +46,9 @@ let \"ShareMenuItems" = React.component((props: props) => {
   let canEmbed = ShareMenuItemsUi.isWeb && gtMobile && !hideInPWI
   let canShareVia = ShareMenuItemsUi.isWeb && gtMobile && BrowserSharing.hasShareFunction()
   let onShareVia = () => {
-    ShareMenuItemsUi.pressMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:nativeShare",
+      MetricEvent.sharePressNativeShare,
       {
         uri: postUri,
         authorDid: ProfileModeration.did(postAuthor),
@@ -58,9 +58,9 @@ let \"ShareMenuItems" = React.component((props: props) => {
     )->ignore
     let url = UrlHelpers.toShareUrl(href)
     let logResult = status =>
-      ShareMenuItemsUi.resultMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:nativeShare:result",
+        MetricEvent.shareNativeShareResult,
         {
           uri: postUri,
           authorDid: ProfileModeration.did(postAuthor),
@@ -104,9 +104,9 @@ let \"ShareMenuItems" = React.component((props: props) => {
           testID="postDropdownSendViaDMBtn"
           label={translate(Lingui.msgTag`Send via chat`)}
           onPress={() => {
-            ShareMenuItemsUi.authorMetric(
+            PostUi.metricEvent(
               analytics,
-              #"share:press:openDmSearch",
+              MetricEvent.sharePressOpenDmSearch,
               {uri: postUri, authorDid: ProfileModeration.did(postAuthor)},
             )->ignore
             BadgeUi.openDialog(sendViaChatControl)
@@ -125,7 +125,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
           testID="postDropdownEmbedBtn"
           label={translate(Lingui.msgTag`Embed post`)}
           onPress={() => {
-            ShareMenuItemsUi.uriMetric(analytics, #"share:press:embed", {uri: postUri})->ignore
+            PostUi.metricEvent(analytics, MetricEvent.sharePressEmbed, {uri: postUri})->ignore
             BadgeUi.openDialog(embedPostControl)
           }}
         >
@@ -194,9 +194,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
       }}
     </ConvoUi.Outer>
     {if canEmbed {
-      <ShareMenuItemsUi.EmbedDialog
-        control=embedPostControl postCid postUri record postAuthor timestamp
-      />
+      <Embed control=embedPostControl postCid postUri record postAuthor timestamp />
     } else {
       ReactElements.falseNode
     }}

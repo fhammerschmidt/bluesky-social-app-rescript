@@ -31,11 +31,7 @@ let make = ({items, sourceContext}: props) => {
                 sourceContext
                 moderation=item.moderation
                 onInteract={() =>
-                  PostUi.metric(
-                    analytics,
-                    "videoCard:click",
-                    dict{"context": JsValue.toUnknown("feed")},
-                  )}
+                  PostUi.metricEvent(analytics, MetricEvent.videoCardClick, {context: #feed})}
               />
             </Grid.Col>
           )
