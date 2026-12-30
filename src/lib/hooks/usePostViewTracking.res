@@ -13,14 +13,6 @@ type source = [
   | #PostQuotes
 ]
 
-type metric = {
-  uri: string,
-  authorDid: string,
-  isReply: bool,
-  logContext: source,
-  quoteSort?: QuoteQueryCache.sort,
-}
-
 let usePostViewTracking = (logContext, quoteSort): AppList.itemSeen<Post.t> => {
   let analytics = Analytics.useAnalytics()
   let seen = React.useRef(Set.make())
@@ -28,14 +20,15 @@ let usePostViewTracking = (logContext, quoteSort): AppList.itemSeen<Post.t> => {
     let uri = Post.uri(post)
     if !(seen.current->Set.has(uri)) {
       seen.current->Set.add(uri)->ignore
-      let event: metric = {
+      let event: PostMetricPayloads.view = {
         uri,
         authorDid: Post.authorDid(post),
         isReply: Post.record(post)->RescriptAtproto.PostRecord.rawReply->JsValue.isTruthy,
         logContext,
       }
-      analytics.metric(
-        "post:view",
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.postView,
         switch quoteSort {
         | Some(quoteSort) => {...event, quoteSort}
         | None => event

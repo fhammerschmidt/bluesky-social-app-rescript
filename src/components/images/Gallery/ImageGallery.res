@@ -95,15 +95,15 @@ let \"Gallery" = React.component((props: props) => {
   let emitSwipeMetric = useNonReactiveCallback((fromIndex, toIndex) =>
     switch metricsPostContext {
     | Some(context) if JsValue.isTruthy(context) =>
-      ax->PostUi.metric(
-        "post:photoEmbed:carouselSwipe",
-        dict{
-          "fromImage": JsValue.toUnknown(Int.toFloat(fromIndex) + 1.),
-          "toImage": JsValue.toUnknown(Int.toFloat(toIndex) + 1.),
-          "totalImages": JsValue.toUnknown(images->Array.length),
-          "postUri": JsValue.toUnknown(context.postUri),
-          "postAuthorDid": JsValue.toUnknown(context.postAuthorDid),
-          "feedDescriptor": JsValue.toUnknown(context.feedDescriptor),
+      ax->PostUi.metricEvent(
+        MetricEvent.postPhotoEmbedCarouselSwipe,
+        {
+          fromImage: Int.toFloat(fromIndex) + 1.,
+          toImage: Int.toFloat(toIndex) + 1.,
+          totalImages: Int.toFloat(images->Array.length),
+          postUri: context.postUri,
+          postAuthorDid: context.postAuthorDid,
+          feedDescriptor: ?context.feedDescriptor,
         },
       )
     | _ => ()

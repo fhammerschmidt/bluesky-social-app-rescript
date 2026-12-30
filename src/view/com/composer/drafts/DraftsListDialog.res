@@ -70,7 +70,7 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
   React.useEffect4(() => {
     if isDataReady {
       onDraftListOpen(() =>
-        ax->PostUi.metric("draft:listOpen", dict{"draftCount": V.toUnknown(draftCount)})
+        ax->PostUi.metricEvent(MetricEvent.draftListOpen, {draftCount: Int.toFloat(draftCount)})
       )
     }
     None
@@ -81,10 +81,7 @@ let \"DraftsListDialog" = ({control, onSelectDraft}: props) => {
   }, (control, onSelectDraft))
   let handleDeleteDraft = React.useCallback2((summary: D.summary) => {
     let draftAgeMs = Date.now() -. Date.fromString(summary.createdAt)->Date.getTime
-    ax->PostUi.metric(
-      "draft:delete",
-      dict{"logContext": V.toUnknown("DraftsList"), "draftAgeMs": V.toUnknown(draftAgeMs)},
-    )
+    ax->PostUi.metricEvent(MetricEvent.draftDelete, {logContext: #DraftsList, draftAgeMs})
     deleteDraft({draftId: summary.id, draft: summary.draft})
   }, (deleteDraft, ax))
   let backButton = React.useCallback2(() =>

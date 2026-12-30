@@ -277,27 +277,27 @@ let \"ThreadItemAnchorInner" = React.component((
     feedItem.send(Nullable.make("app.bsky.feed.defs#interactionReply"))
   })
   let onOpenAuthor = () => {
-    ThreadAnchorUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "post:clickthroughAuthor",
+      MetricEvent.postClickthroughAuthor,
       {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(author),
         logContext: #PostThreadItem,
-        feedDescriptor: feedItem.feedDescriptor,
+        feedDescriptor: ?feedItem.feedDescriptor,
       },
     )->ignore
     feedItem.send(Nullable.make("app.bsky.feed.defs#clickthroughAuthor"))
   }
   let onOpenEmbed = () => {
-    ThreadAnchorUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "post:clickthroughEmbed",
+      MetricEvent.postClickthroughEmbed,
       {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(author),
         logContext: #PostThreadItem,
-        feedDescriptor: feedItem.feedDescriptor,
+        feedDescriptor: ?feedItem.feedDescriptor,
       },
     )->ignore
     feedItem.send(Nullable.make("app.bsky.feed.defs#clickthroughEmbed"))

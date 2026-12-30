@@ -449,3 +449,116 @@ let profileLinksEditorOpen: event<ProfileMetricPayloads.linksEditorOpen>
 
 @inline("profile:links:rejected")
 let profileLinksRejected: event<ProfileMetricPayloads.linksRejected>
+
+@inline("post:showMore") let postShowMore: event<PostMetricPayloads.postWithPosition>
+@inline("post:showLess") let postShowLess: event<PostMetricPayloads.postWithPosition>
+@inline("composer:gif:open") let composerGifOpen: event<AppMetricPayloads.empty>
+@inline("composer:gif:select") let composerGifSelect: event<AppMetricPayloads.empty>
+@inline("composer:image:edit") let composerImageEdit: event<ComposerMetricPayloads.imageEdit>
+
+@inline("composer:threadgate:open")
+let composerThreadgateOpen: event<ComposerMetricPayloads.threadgateOpen>
+
+@inline("composer:threadgate:save")
+let composerThreadgateSave: event<ComposerMetricPayloads.threadgateSave>
+
+@inline("composer:open") let composerOpen: event<ComposerMetricPayloads.opened>
+@inline("draft:save") let draftSave: event<DraftMetricPayloads.save>
+@inline("draft:load") let draftLoad: event<DraftMetricPayloads.load>
+@inline("draft:delete") let draftDelete: event<DraftMetricPayloads.delete>
+@inline("draft:listOpen") let draftListOpen: event<DraftMetricPayloads.listOpen>
+@inline("draft:post") let draftPost: event<DraftMetricPayloads.post>
+@inline("draft:discard") let draftDiscard: event<DraftMetricPayloads.discard>
+@inline("post:create") let postCreate: event<PostMetricPayloads.created>
+@inline("thread:create") let threadCreate: event<ThreadMetricPayloads.created>
+@inline("post:edit:open") let postEditOpen: event<PostMetricPayloads.editOpen>
+@inline("post:edit:save") let postEditSave: event<PostMetricPayloads.editSession>
+@inline("post:edit:error") let postEditError: event<PostMetricPayloads.editError>
+@inline("post:edit:cancel") let postEditCancel: event<PostMetricPayloads.editSession>
+@inline("post:edit:timeUp") let postEditTimeUp: event<PostMetricPayloads.editSession>
+@inline("post:editHistory:view") let postEditHistoryView: event<PostMetricPayloads.editHistoryView>
+@inline("post:like") let postLike: event<PostMetricPayloads.like>
+@inline("post:repost") let postRepost: event<PostMetricPayloads.postReference>
+@inline("post:unlike") let postUnlike: event<PostMetricPayloads.postReference>
+@inline("post:unrepost") let postUnrepost: event<PostMetricPayloads.postReference>
+@inline("post:mute") let postMute: event<PostMetricPayloads.postWithPosition>
+@inline("post:unmute") let postUnmute: event<PostMetricPayloads.postWithPosition>
+@inline("post:pin") let postPin: event<AppMetricPayloads.empty>
+@inline("post:unpin") let postUnpin: event<AppMetricPayloads.empty>
+@inline("post:bookmark") let postBookmark: event<PostMetricPayloads.bookmark>
+@inline("post:unbookmark") let postUnbookmark: event<PostMetricPayloads.bookmark>
+@inline("post:clickReply") let postClickReply: event<PostMetricPayloads.postWithPosition>
+@inline("post:clickQuotePost") let postClickQuotePost: event<PostMetricPayloads.postWithPosition>
+
+@inline("post:clickthroughAuthor")
+let postClickthroughAuthor: event<PostMetricPayloads.postWithPosition>
+
+@inline("post:clickthroughItem")
+let postClickthroughItem: event<PostMetricPayloads.postWithPosition>
+
+@inline("post:clickthroughEmbed")
+let postClickthroughEmbed: event<PostMetricPayloads.postWithPosition>
+
+@inline("post:quotes:view") let postQuotesView: event<PostMetricPayloads.quotesView>
+@inline("post:view") let postView: event<PostMetricPayloads.view>
+
+@inline("composer:language:suggestLanguage")
+let composerLanguageSuggestLanguage: event<ComposerMetricPayloads.languageSuggestion>
+
+@inline("composer:language:acceptSuggestion")
+let composerLanguageAcceptSuggestion: event<ComposerMetricPayloads.languageSuggestion>
+
+@inline("composer:language:declineSuggestion")
+let composerLanguageDeclineSuggestion: event<ComposerMetricPayloads.languageSuggestion>
+
+@inline("composer:language:replyNudgeAccept")
+let composerLanguageReplyNudgeAccept: event<ComposerMetricPayloads.replyNudge>
+
+@inline("composer:language:replyNudgeDecline")
+let composerLanguageReplyNudgeDecline: event<ComposerMetricPayloads.replyNudge>
+
+@inline("composer:language:nudgeUser")
+let composerLanguageNudgeUser: event<ComposerMetricPayloads.languageSuggestion>
+
+@inline("composer:language:langSelectorPressed")
+let composerLanguageLangSelectorPressed: event<ComposerMetricPayloads.languageLangSelectorPressed>
+
+@inline("postMenu:openMuteWordsDialog")
+let postMenuOpenMuteWordsDialog: event<PostMetricPayloads.postReference>
+
+@inline("postMenu:muteAccount") let postMenuMuteAccount: event<PostMetricPayloads.postReference>
+@inline("postMenu:unmuteAccount") let postMenuUnmuteAccount: event<PostMetricPayloads.postReference>
+@inline("postMenu:blockAccount") let postMenuBlockAccount: event<PostMetricPayloads.postReference>
+@inline("postMenu:reportPost") let postMenuReportPost: event<PostMetricPayloads.postReference>
+@inline("post:share") let postShare: event<PostMetricPayloads.share>
+
+@inline("thread:click:showOtherReplies")
+let threadClickShowOtherReplies: event<AppMetricPayloads.empty>
+
+@inline("thread:click:hideReplyForMe") let threadClickHideReplyForMe: event<AppMetricPayloads.empty>
+
+@inline("thread:click:hideReplyForEveryone")
+let threadClickHideReplyForEveryone: event<AppMetricPayloads.empty>
+
+@inline("thread:preferences:load") let threadPreferencesLoad: event<dict<unknown>>
+@inline("thread:preferences:update") let threadPreferencesUpdate: event<dict<unknown>>
+@inline("thread:click:headerMenuOpen") let threadClickHeaderMenuOpen: event<AppMetricPayloads.empty>
+
+@inline("thread:click:editOwnThreadgate")
+let threadClickEditOwnThreadgate: event<AppMetricPayloads.empty>
+
+@inline("thread:click:viewSomeoneElsesThreadgate")
+let threadClickViewSomeoneElsesThreadgate: event<AppMetricPayloads.empty>
+
+@inline("post:photoEmbed:impression")
+let postPhotoEmbedImpression: event<PostMetricPayloads.photoEmbedImpression>
+
+@inline("post:photoEmbed:open") let postPhotoEmbedOpen: event<PostMetricPayloads.photoEmbedOpen>
+
+@inline("post:photoEmbed:carouselSwipe")
+let postPhotoEmbedCarouselSwipe: event<PostMetricPayloads.photoEmbedCarouselSwipe>
+
+@inline("post:photoEmbed:lightboxSwipe")
+let postPhotoEmbedLightboxSwipe: event<PostMetricPayloads.photoEmbedLightboxSwipe>
+
+@inline("post:likedBy:click") let postLikedByClick: event<AppMetricPayloads.empty>

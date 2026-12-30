@@ -72,7 +72,7 @@ let sanitizeTextForDetection = text => {
   String.trim(sanitized.contents)
 }
 
-type analytics
+type analytics = PostUi.analytics
 type feature
 type flags
 type logger
@@ -83,25 +83,6 @@ type logger
 @get external logger: analytics => logger = "logger"
 type loggedError = {safeMessage: JsPromise.reason}
 @send external logError: (logger, string, loggedError) => unit = "error"
-
-type languageMetric = {
-  os: string,
-  suggestedLanguage: string,
-  currentTargetLanguages: array<string>,
-  textLength: int,
-}
-
-type languageEvent = [
-  | #"composer:language:suggestLanguage"
-  | #"composer:language:acceptSuggestion"
-  | #"composer:language:declineSuggestion"
-  | #"composer:language:nudgeUser"
-]
-
-@send external metric: (analytics, languageEvent, languageMetric) => unit = "metric"
-type replyMetric = {replyToLanguage: string, currentTargetLanguages: array<string>}
-type replyEvent = [#"composer:language:replyNudgeAccept" | #"composer:language:replyNudgeDecline"]
-@send external replyMetric: (analytics, replyEvent, replyMetric) => unit = "metric"
 
 module LanguageSuggestionButton = {
   type props = {
@@ -176,22 +157,22 @@ module GuessedLanguage = {
     let ax = useAnalytics()
     let langPrefs = LanguagePreferences.useLanguagePrefs()
     let suggestedLanguageName = LocaleHelpers.codeToLanguageName(language, langPrefs.appLanguage)
-    let data = () => {
-      os: (NativeApi.Platform.os :> string),
-      suggestedLanguage: language,
+    let data = (): ComposerMetricPayloads.languageSuggestion => {
+      os: NativeApi.Platform.os,
+      suggestedLanguage: Some(language),
       currentTargetLanguages: metadata.currentTargetLanguages,
-      textLength: String.length(sanitizeTextForDetection(metadata.rawText)),
+      textLength: Int.toFloat(String.length(sanitizeTextForDetection(metadata.rawText))),
     }
     let onAccept = () => {
-      ax->metric(#"composer:language:acceptSuggestion", data())
+      ax->PostUi.metricEvent(MetricEvent.composerLanguageAcceptSuggestion, data())
       onAcceptOuter(language)
     }
     let onDecline = () => {
-      ax->metric(#"composer:language:declineSuggestion", data())
+      ax->PostUi.metricEvent(MetricEvent.composerLanguageDeclineSuggestion, data())
       onDeclineOuter()
     }
     let logSuggestion = React.useEffectEvent(() =>
-      ax->metric(#"composer:language:suggestLanguage", data())
+      ax->PostUi.metricEvent(MetricEvent.composerLanguageSuggestLanguage, data())
     )
     React.useEffect1(() => {
       logSuggestion()
@@ -228,16 +209,16 @@ module ReplyLanguageNudge = {
     let ax = useAnalytics()
     let langPrefs = LanguagePreferences.useLanguagePrefs()
     let suggestedLanguageName = LocaleHelpers.codeToLanguageName(language, langPrefs.appLanguage)
-    let data = () => {
+    let data = (): ComposerMetricPayloads.replyNudge => {
       replyToLanguage: language,
       currentTargetLanguages: metadata.currentTargetLanguages,
     }
     let onAccept = () => {
-      ax->replyMetric(#"composer:language:replyNudgeAccept", data())
+      ax->PostUi.metricEvent(MetricEvent.composerLanguageReplyNudgeAccept, data())
       onAcceptOuter(language)
     }
     let onDecline = () => {
-      ax->replyMetric(#"composer:language:replyNudgeDecline", data())
+      ax->PostUi.metricEvent(MetricEvent.composerLanguageReplyNudgeDecline, data())
       onDeclineOuter()
     }
     <LanguageSuggestionButton
@@ -306,13 +287,13 @@ let make = (
           switch uncertain->Array.get(0) {
           | Some({language}) if eligible(language) =>
             handleOnNudge()
-            ax->metric(
-              #"composer:language:nudgeUser",
+            ax->PostUi.metricEvent(
+              MetricEvent.composerLanguageNudgeUser,
               {
-                os: (NativeApi.Platform.os :> string),
-                suggestedLanguage: language,
+                os: NativeApi.Platform.os,
+                suggestedLanguage: Some(language),
                 currentTargetLanguages: current,
-                textLength: String.length(text),
+                textLength: Int.toFloat(String.length(text)),
               },
             )
           | _ => ()

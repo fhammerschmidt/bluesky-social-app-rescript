@@ -109,7 +109,7 @@ let \"ThreadgateBtn" = (
   let {data: preferences} = usePreferencesQuery()
   let (persist, setPersist) = useBoolState(false)
   let onPress = () => {
-    ax->PostUi.metric("composer:threadgate:open", dict{"nudged": V.toUnknown(tooltipWasShown)})
+    ax->PostUi.metricEvent(MetricEvent.composerThreadgateOpen, {nudged: tooltipWasShown})
     if AppEnv.isNative && NativeApi.Keyboard.isVisible() {
       NativeApi.Keyboard.dismiss()
     }

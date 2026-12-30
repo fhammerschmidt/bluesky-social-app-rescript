@@ -2,13 +2,6 @@ let outerSpace = ThreadLayoutConstants.outerSpace
 let linearAviWidth = ThreadLayoutConstants.linearAviWidth
 let replyLineWidth = ThreadLayoutConstants.replyLineWidth
 
-@send
-external showOtherRepliesMetric: (
-  PostUi.analytics,
-  @as(json`"thread:click:showOtherReplies"`) _,
-  dict<unknown>,
-) => unknown = "metric"
-
 module OtherRepliesButton = {
   type props = {
     onPress: unit => unit,

@@ -18,7 +18,7 @@ let renderTrigger = (analytics, translate, trigger: ThreadHeaderUi.InlineMenu.tr
     "shape": JsValue.toUnknown("round"),
     "hitSlop": JsValue.toUnknown(RescriptUi.hitSlop10),
     "onPress": JsValue.toUnknown(() => {
-      PostUi.metric(analytics, "thread:click:headerMenuOpen", dict{})
+      PostUi.metricEvent(analytics, MetricEvent.threadClickHeaderMenuOpen, {})
       onPress()->ignore
     }),
   }

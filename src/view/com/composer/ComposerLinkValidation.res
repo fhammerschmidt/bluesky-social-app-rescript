@@ -144,51 +144,40 @@ let useDraftSaveError = () => {
   , [l])
 }
 
-type draftSaveMetric = {
-  isNewDraft: bool,
-  hasText: bool,
-  hasImages: bool,
-  hasVideo: bool,
-  hasGif: bool,
-  hasQuote: bool,
-  hasLink: bool,
-  postCount: int,
-  textLength: int,
-}
-
-@send
-external draftSaveMetric: (ComposerClose.analytics, @as("draft:save") _, draftSaveMetric) => unit =
-  "metric"
-
 let reportDraftSaved = (ax, posts: array<T.post>, isNewDraft) => {
-  ax->draftSaveMetric({
-    isNewDraft,
-    hasText: posts->Array.some(post =>
-      post.T.richtext->SdkRichText.text->String.trim->String.length > 0
-    ),
-    hasImages: posts->Array.some(post =>
-      switch post.embed.media {
-      | Nullable.Value(Images(_) | Gallery(_)) => true
-      | _ => false
-      }
-    ),
-    hasVideo: posts->Array.some(post =>
-      switch post.embed.media {
-      | Nullable.Value(Video(_)) => true
-      | _ => false
-      }
-    ),
-    hasGif: posts->Array.some(post =>
-      switch post.embed.media {
-      | Nullable.Value(Gif(_)) => true
-      | _ => false
-      }
-    ),
-    hasQuote: posts->Array.some(post => V.isTruthy(post.embed.quote)),
-    hasLink: posts->Array.some(post => V.isTruthy(post.embed.link)),
-    postCount: posts->Array.length,
-    textLength: (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
-  })
+  ax->Analytics.metricEventWithoutMetadata(
+    MetricEvent.draftSave,
+    {
+      isNewDraft,
+      hasText: posts->Array.some(post =>
+        post.T.richtext->SdkRichText.text->String.trim->String.length > 0
+      ),
+      hasImages: posts->Array.some(post =>
+        switch post.embed.media {
+        | Nullable.Value(Images(_) | Gallery(_)) => true
+        | _ => false
+        }
+      ),
+      hasVideo: posts->Array.some(post =>
+        switch post.embed.media {
+        | Nullable.Value(Video(_)) => true
+        | _ => false
+        }
+      ),
+      hasGif: posts->Array.some(post =>
+        switch post.embed.media {
+        | Nullable.Value(Gif(_)) => true
+        | _ => false
+        }
+      ),
+      hasQuote: posts->Array.some(post => V.isTruthy(post.embed.quote)),
+      hasLink: posts->Array.some(post => V.isTruthy(post.embed.link)),
+      postCount: Int.toFloat(posts->Array.length),
+      textLength: Int.toFloat(
+        (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
+      ),
+    },
+  )
 }
 
 let validatePublishPolls = (posts: array<T.post>, composerDispatch, setPollQuestionErrorKey) =>

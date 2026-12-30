@@ -106,9 +106,9 @@ let \"LanguageBtn" = React.component((raw: dict<unknown>) => {
         if props->U.onPress->Nullable.toOption->Option.isSome {
           props->U.callOnPress(e)
         }
-        ax->PostUi.metric(
-          "composer:language:langSelectorPressed",
-          dict{"wasNudged": V.toUnknown(nudgeAt > 0.)},
+        ax->PostUi.metricEvent(
+          MetricEvent.composerLanguageLangSelectorPressed,
+          {wasNudged: nudgeAt > 0.},
         )
       }),
       "children": V.toUnknown(renderChildren),

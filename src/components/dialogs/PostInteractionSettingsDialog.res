@@ -121,8 +121,6 @@ external rawPostgate: PostInteractionForm.props => Nullable.t<PostgatePolicy.rec
 
 @get external rawRules: PostgatePolicy.record => Nullable.t<PostgatePolicy.rules> = "embeddingRules"
 @get external ruleTag: PostgatePolicy.rule => string = "$type"
-type metricData = {hasChanged: bool, persist: bool, replyOptions: string, quotesEnabled: bool}
-@send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
 
 let getRules = rest =>
   switch rawPostgate(rest) {
@@ -167,9 +165,9 @@ let controlledDialog =
     let analytics = PostUi.useAnalytics()
     let closeCallback = React.useMemo5(() =>
       () => {
-        metric(
+        PostUi.metricEvent(
           analytics,
-          "composer:threadgate:save",
+          MetricEvent.composerThreadgateSave,
           {
             hasChanged: JsValue.isTruthy(rawDirty(rest)),
             persist: JsValue.isTruthy(rawPersist(rest)),

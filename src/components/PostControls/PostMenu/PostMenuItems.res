@@ -152,8 +152,9 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     unmuteThread,
   )
   let metric = event => PostMenuActions.postMetric(metricContext, event)
+  let positionedMetric = event => PostMenuActions.positionedMetric(metricContext, event)
   let onToggleWordsAndTagsMute = () => {
-    metric("postMenu:openMuteWordsDialog")
+    metric(MetricEvent.postMenuOpenMuteWordsDialog)
     BadgeUi.openDialog(mutedWordsDialogControl)
   }
   let onCopyPostText = () => {
@@ -174,7 +175,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let onHidePost = () => {
     hidePost({uri: postUri})->ignore
     PostMenuUi.sendUnspecced(feedItem, FeedFeedback.Hide({}))->ignore
-    PostUi.metric(analytics, "thread:click:hideReplyForMe", dict{})
+    PostUi.metricEvent(analytics, MetricEvent.threadClickHideReplyForMe, {})
   }
   let hideInPWI = switch ProfileModeration.labels(postAuthor) {
   | Nullable.Value(labels) =>
@@ -187,12 +188,12 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     )
   let onPressShowMore = () => {
     PostActionUtils.sendRaw(feedItem, Nullable.make("app.bsky.feed.defs#requestMore"))->ignore
-    metric("post:showMore")
+    positionedMetric(MetricEvent.postShowMore)
     feedbackToast()
   }
   let onPressShowLess = () => {
     PostActionUtils.sendRaw(feedItem, Nullable.make("app.bsky.feed.defs#requestLess"))->ignore
-    metric("post:showLess")
+    positionedMetric(MetricEvent.postShowLess)
     if JsValue.isTruthy(onShowLess) {
       let feedContext = switch feedItem.item {
       | Nullable.Value(item) => PostMenuUi.feedContext(item)
@@ -223,7 +224,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
     toggleReplyVisibility,
   )
   let onPressPin = () => {
-    PostUi.metric(analytics, isPinned ? "post:unpin" : "post:pin", dict{})
+    PostUi.metricEvent(analytics, isPinned ? MetricEvent.postUnpin : MetricEvent.postPin, {})
     pinPostMutate({postUri, postCid, action: isPinned ? #unpin : #pin})->ignore
   }
   let onBlockAuthor = PostMenuActions.makeBlock(metricContext, l, feedItem, queueBlock)
@@ -329,18 +330,16 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
               label=editPostLabel
               disabled={!isAvailable}
               onPress={() => {
-                PostUi.metric(
+                PostUi.metricEvent(
                   analytics,
-                  "post:edit:open",
-                  dict{
-                    "uri": JsValue.toUnknown(postUri),
-                    "logContext": JsValue.toUnknown(logContext),
-                    "timeRemainingMs": JsValue.toUnknown(
-                      switch state {
-                      | Available({timeRemaining}) => timeRemaining
-                      | _ => 0.0
-                      },
-                    ),
+                  MetricEvent.postEditOpen,
+                  {
+                    uri: postUri,
+                    logContext,
+                    timeRemainingMs: switch state {
+                    | Available({timeRemaining}) => timeRemaining
+                    | _ => 0.0
+                    },
                   },
                 )
                 openComposer({editPost: post})->ignore
@@ -647,7 +646,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
       subject={ReportSubject.postView(post)}
       onAfterSubmit={({reason}) => {
         PostMenuUi.sendUnspecced(feedItem, FeedFeedback.Report({reason: ?reason}))->ignore
-        metric("postMenu:reportPost")
+        metric(MetricEvent.postMenuReportPost)
       }}
     />
     <PostMenuUi.InteractionSettingsDialog

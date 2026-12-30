@@ -628,16 +628,16 @@ module ImageView = {
               prev => {
                 switch metricsContext {
                 | Some(context) if prev !== next =>
-                  ax->PostUi.metric(
-                    "post:photoEmbed:lightboxSwipe",
-                    dict{
-                      "layout": JsValue.toUnknown(context.layout),
-                      "fromImage": JsValue.toUnknown(Int.toFloat(prev) + 1.),
-                      "toImage": JsValue.toUnknown(Int.toFloat(next) + 1.),
-                      "totalImages": JsValue.toUnknown(images->Array.length),
-                      "postUri": JsValue.toUnknown(context.postUri),
-                      "postAuthorDid": JsValue.toUnknown(context.postAuthorDid),
-                      "feedDescriptor": JsValue.toUnknown(context.feedDescriptor),
+                  ax->PostUi.metricEvent(
+                    MetricEvent.postPhotoEmbedLightboxSwipe,
+                    {
+                      layout: context.layout,
+                      fromImage: Int.toFloat(prev) + 1.,
+                      toImage: Int.toFloat(next) + 1.,
+                      totalImages: Int.toFloat(images->Array.length),
+                      postUri: context.postUri,
+                      postAuthorDid: context.postAuthorDid,
+                      feedDescriptor: ?context.feedDescriptor,
                     },
                   )
                 | _ => ()
