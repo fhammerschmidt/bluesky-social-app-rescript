@@ -202,6 +202,8 @@ external useAnimatedScrollHandler: scrollHandlers => scrollHandler = "useAnimate
 
 // The compiler currently miscompiles first-class imported functions returning unit.
 // The native result is discarded, so unknown preserves the actual function reference.
+type scrollToNodeFn<'node> = (React.ref<Nullable.t<'node>>, float, float, bool) => unknown
+@module("react-native-reanimated") external scrollToNodeValue: scrollToNodeFn<'node> = "scrollTo"
 type scrollToFn = (React.ref<Nullable.t<scrollView>>, float, float, bool) => unknown
 @module("react-native-reanimated") external scrollToValue: scrollToFn = "scrollTo"
 

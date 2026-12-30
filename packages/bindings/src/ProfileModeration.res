@@ -15,6 +15,9 @@ external moderateNotification: (RescriptAtproto.Notification.t<view>, options) =
 @get external handle: view => string = "handle"
 @get @return(nullable) external displayName: view => option<string> = "displayName"
 type associated = {labeler: Nullable.t<bool>}
+@get external associatedFeedgens: associated => Nullable.t<float> = "feedgens"
+@get external associatedStarterPacks: associated => Nullable.t<float> = "starterPacks"
+@get external associatedLists: associated => Nullable.t<float> = "lists"
 @get @return(nullable) external associated: view => option<associated> = "associated"
 
 type viewer = {following: Nullable.t<string>}

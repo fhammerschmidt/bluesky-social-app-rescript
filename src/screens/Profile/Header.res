@@ -33,36 +33,41 @@ let styles = NativeApi.StyleSheet.create({
   br50: Style.Object(dict{"borderRadius": JsValue.toUnknown(50)}),
 })
 
-let \"ProfileHeaderLoading" = React.component((_: dict<unknown>) => {
-  let theme = RescriptUi.useTheme()
-  <NativeView style={Style.Object(theme.atoms.bg)}>
-    <LoadingPlaceholder
-      width={Text("100%")}
-      height={Number(150.)}
-      style={Style.Object(dict{"borderRadius": JsValue.toUnknown(0)})}
-    />
-    <NativeView
-      style={Style.Array([
-        Style.Object(theme.atoms.bg),
-        Style.Object(
-          dict{
-            "borderColor": JsValue.toUnknown(theme.atoms.bg->RescriptUi.backgroundColor),
-          },
-        ),
-        styles.avi,
-      ])}
-    >
-      <LoadingPlaceholder width={Number(90.)} height={Number(90.)} style=styles.br45 />
-    </NativeView>
-    <NativeView style=styles.content>
-      <NativeView style={Style.Array([styles.buttonsLine])}>
-        <LoadingPlaceholder width={Number(140.)} height={Number(34.)} style=styles.br50 />
+module Loading = {
+  @react.component
+  let make = () => {
+    let theme = RescriptUi.useTheme()
+    <NativeView style={Style.Object(theme.atoms.bg)}>
+      <LoadingPlaceholder
+        width={Text("100%")}
+        height={Number(150.)}
+        style={Style.Object(dict{"borderRadius": JsValue.toUnknown(0)})}
+      />
+      <NativeView
+        style={Style.Array([
+          Style.Object(theme.atoms.bg),
+          Style.Object(
+            dict{
+              "borderColor": JsValue.toUnknown(theme.atoms.bg->RescriptUi.backgroundColor),
+            },
+          ),
+          styles.avi,
+        ])}
+      >
+        <LoadingPlaceholder width={Number(90.)} height={Number(90.)} style=styles.br45 />
+      </NativeView>
+      <NativeView style=styles.content>
+        <NativeView style={Style.Array([styles.buttonsLine])}>
+          <LoadingPlaceholder width={Number(140.)} height={Number(34.)} style=styles.br50 />
+        </NativeView>
       </NativeView>
     </NativeView>
-  </NativeView>
-})
+  }
 
-let \"ProfileHeaderLoading" = React.memo(\"ProfileHeaderLoading")
+  let make = React.memo(make)
+}
+
+let \"ProfileHeaderLoading" = Loading.make
 
 type minimalProps = {
   onLayout: NativeEvents.layoutEvent => unit,
@@ -211,7 +216,7 @@ let \"ProfileHeader" = React.component((props: ProfileHeaderUi.rootProps) => {
       labelerProps->Dict.set("labeler", JsValue.toUnknown(labeler))
       React.jsx(ProfileHeaderUi.labelerHeader, labelerProps)
     } else {
-      React.jsx(\"ProfileHeaderLoading", dict{})
+      <Loading />
     }
   } else {
     React.jsx(ProfileHeaderUi.standard, childProps)
