@@ -24,13 +24,6 @@ let livePhase = status =>
     }
   }
 
-module StarterPackDialog = {
-  type props = {control: DialogTypes.control, targetDid: string}
-
-  @module("#/components/dialogs/StarterPackDialog")
-  external make: React.component<props> = "StarterPackDialog"
-}
-
 module ReportDialog = {
   type props = {control: PostMenuUi.reportControl, showSuccessToast: bool, subject: Profile.view}
 
