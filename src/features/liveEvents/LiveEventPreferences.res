@@ -114,15 +114,12 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
       | "hideFeed" | "unhideFeed" =>
         switch props.feed {
         | Some(feed) if JsValue.isTruthy(feed) =>
-          PostUi.metric(
+          PostUi.metricEvent(
             ax,
             Sdk.kind(action) == "hideFeed"
-              ? "liveEvents:feedBanner:hide"
-              : "liveEvents:feedBanner:unhide",
-            dict{
-              "feed": JsValue.toUnknown(feed.url),
-              "context": JsValue.toUnknown(props.metricContext),
-            },
+              ? MetricEvent.liveEventsFeedBannerHide
+              : MetricEvent.liveEventsFeedBannerUnhide,
+            {feed: feed.url, context: props.metricContext},
           )
         | _ =>
           ax
@@ -133,10 +130,12 @@ let useUpdateLiveEventPreferences = (props: updateOptions) => {
           )
         }
       | "toggleHideAllFeeds" =>
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          prefs.hideAllFeeds ? "liveEvents:hideAllFeedBanners" : "liveEvents:unhideAllFeedBanners",
-          dict{"context": JsValue.toUnknown(props.metricContext)},
+          prefs.hideAllFeeds
+            ? MetricEvent.liveEventsHideAllFeedBanners
+            : MetricEvent.liveEventsUnhideAllFeedBanners,
+          {context: props.metricContext},
         )
       | _ => ()
       }

@@ -15,7 +15,7 @@ type errorCode = [
 
 @module("#/lexicons") @scope(("chat", "bsky", "group")) external addMembers: method = "addMembers"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<errorCode> = "matchXrpcError"
 
 let getAddGroupMembersErrorMessage = error =>

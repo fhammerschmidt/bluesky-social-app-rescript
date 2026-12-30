@@ -315,7 +315,7 @@ let component = (props: props) => {
   React.useEffect4(() => {
     if enabled === Some(true) && disablePoll !== Some(true) {
       let timeSinceFirstLoad = Date.now() - lastFetchRef.current
-      if isEmpty || timeSinceFirstLoad > FeedRootUi.checkLatestAfter {
+      if isEmpty || timeSinceFirstLoad > QueryTiming.thirtySeconds {
         checkForNew()->ignore
       }
     }
@@ -422,14 +422,10 @@ let component = (props: props) => {
   let onRefresh = async () => {
     setIsPTRing(true)
     if enabled === Some(true) {
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
-        "feed:refresh",
-        dict{
-          "feedType": JsValue.toUnknown(feedType),
-          "feedUrl": JsValue.toUnknown(feed),
-          "reason": JsValue.toUnknown("pull-to-refresh"),
-        },
+        MetricEvent.feedRefresh,
+        {feedType, feedUrl: feed, reason: #"pull-to-refresh"},
       )
       await refreshToTop()
       onHasNew->Option.forEach(callback => callback(false))
@@ -440,14 +436,10 @@ let component = (props: props) => {
   let onEndReached = ReactState.useMemo8(() =>
     NativeControl.createSelectedAwaitGuard(() =>
       if !isFetching && hasNextPage && !isError {
-        PostUi.metric(
+        PostUi.metricEvent(
           analytics,
-          "feed:endReached",
-          dict{
-            "feedType": JsValue.toUnknown(feedType),
-            "feedUrl": JsValue.toUnknown(feed),
-            "itemCount": JsValue.toUnknown(feedItems->Array.length),
-          },
+          MetricEvent.feedEndReached,
+          {feedType, feedUrl: feed, itemCount: Int.toFloat(feedItems->Array.length)},
         )
         Some({
           start: () => fetchNextPage(),

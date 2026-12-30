@@ -124,12 +124,9 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
       | Null.Value(url) if JsValue.isTruthy(url) =>
         if validation.isShortener {
           setError(Some(#shortener))
-          ax->PostUi.metric(
-            "profile:links:rejected",
-            dict{
-              "reason": JsValue.toUnknown("shortener"),
-              "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(url)),
-            },
+          ax->PostUi.metricEvent(
+            MetricEvent.profileLinksRejected,
+            {reason: #shortener, domain: ProfileLinkProviders.getLinkHost(url)},
           )
         } else {
           let normalized = ProfileLinkProviders.normalizeProfileLinkUrl(url)
@@ -157,10 +154,7 @@ let linkFormInner = React.component(({link, existingUrls, onSave, onRemove}: inn
               if safelinkAction === Nullable.make(#block) {
                 setReachability(#unchecked)
                 setError(Some(#blocked))
-                ax->PostUi.metric(
-                  "profile:links:rejected",
-                  dict{"reason": JsValue.toUnknown("safelink")},
-                )
+                ax->PostUi.metricEvent(MetricEvent.profileLinksRejected, {reason: #safelink})
                 true
               } else if (
                 meta

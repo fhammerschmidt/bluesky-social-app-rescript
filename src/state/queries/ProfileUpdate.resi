@@ -6,8 +6,8 @@ type checkCommitted = (Nullable.t<ProfileModeration.view>, JsPromise.reason) => 
 type params = {
   profile: ProfileModeration.view,
   updates: updates,
-  newUserAvatar: Nullable.t<MediaImageTypes.imageMeta>,
-  newUserBanner: Nullable.t<MediaImageTypes.imageMeta>,
+  newUserAvatar?: Null.t<MediaImageTypes.imageMeta>,
+  newUserBanner?: Null.t<MediaImageTypes.imageMeta>,
   checkCommitted?: checkCommitted,
 }
 

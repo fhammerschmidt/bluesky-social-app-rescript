@@ -59,14 +59,7 @@ let \"FilterMenu" = React.component(({tab, filter, setFilter}: props) => {
             key={value :> string}
             label
             onPress={() => {
-              PostUi.metric(
-                ax,
-                "moderation:inbox:filter",
-                dict{
-                  "tab": JsValue.toUnknown(tab),
-                  "filter": JsValue.toUnknown(value),
-                },
-              )
+              PostUi.metricEvent(ax, MetricEvent.moderationInboxFilter, {tab, filter: value})
               setFilter(value)
             }}
           >

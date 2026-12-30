@@ -40,14 +40,15 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
         : dict{},
       "push": JsValue.toUnknown(change->Array.includes("push")),
     }
-    let metrics = dict{
-      "name": JsValue.toUnknown(name :> string),
-      "push": JsValue.toUnknown(NotificationPreferencesUi.push(newPreference)),
+    let push = NotificationPreferencesUi.push(newPreference)
+    let metrics: PreferenceMetricPayloads.activityPreferenceChangeChannels = if (
+      JsObject.hasProperty(newPreference, "list")
+    ) {
+      {name: (name :> string), push, list: NotificationPreferencesUi.list(newPreference)}
+    } else {
+      {name: (name :> string), push}
     }
-    if JsObject.hasProperty(newPreference, "list") {
-      metrics->Dict.set("list", JsValue.toUnknown(NotificationPreferencesUi.list(newPreference)))
-    }
-    ax->PostUi.metric("activityPreference:changeChannels", metrics)
+    ax->PostUi.metricEvent(MetricEvent.activityPreferenceChangeChannels, metrics)
     mutate(updateOthers(name, syncOthers, newPreference))
   }
   let onChangeFilter = values => {
@@ -57,12 +58,9 @@ let \"Inner" = React.component(({name, syncOthers, preference, allowDisableInApp
     | _ => JsError.throwWithMessage("Invalid filter")
     }
     let newPreference = dict{...preference, "include": JsValue.toUnknown(change)}
-    ax->PostUi.metric(
-      "activityPreference:changeFilter",
-      dict{
-        "name": JsValue.toUnknown(name :> string),
-        "value": JsValue.toUnknown(change),
-      },
+    ax->PostUi.metricEvent(
+      MetricEvent.activityPreferenceChangeFilter,
+      {name: (name :> string), value: change},
     )
     mutate(updateOthers(name, syncOthers, newPreference))
   }

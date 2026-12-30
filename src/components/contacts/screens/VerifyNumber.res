@@ -180,11 +180,7 @@ let \"VerifyNumber" = React.component(({state, dispatch, context, onSkip}: props
         () => dispatch(ContactsFlowState.VerifySuccess({payload: {token: token}})),
         1000.,
       )->ignore
-      PostUi.metric(
-        ax,
-        "contacts:phone:phoneVerified",
-        dict{"entryPoint": JsValue.toUnknown(context)},
-      )
+      PostUi.metricEvent(ax, MetricEvent.contactsPhonePhoneVerified, {entryPoint: context})
     },
     onMutate: () => setError(Null.null),
     onError: reason => {

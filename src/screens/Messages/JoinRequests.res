@@ -171,10 +171,10 @@ module JoinRequestsList = {
       Some(convoId),
       {
         onSuccess: _ => {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "groupchat:owner:joinRequest:accept",
-            dict{"convoId": JsValue.toUnknown(convoId)},
+            MetricEvent.groupchatOwnerJoinRequestAccept,
+            {convoId: convoId},
           )
           DmMessageActionUi.toast(translate(Lingui.msgTag`Request approved.`))
           if getRemainingRequestCount() < 1.0 {
@@ -195,10 +195,10 @@ module JoinRequestsList = {
       Some(convoId),
       {
         onSuccess: _ => {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "groupchat:owner:joinRequest:reject",
-            dict{"convoId": JsValue.toUnknown(convoId)},
+            MetricEvent.groupchatOwnerJoinRequestReject,
+            {convoId: convoId},
           )
           DmMessageActionUi.toast(translate(Lingui.msgTag`Request rejected.`))
           if getRemainingRequestCount() < 1.0 {
@@ -395,7 +395,7 @@ module JoinRequestsInner = {
     | State.ErrorState({error}) =>
       <>
         <Header />
-        <Screen.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Something went wrong`)}
           message={translate(Lingui.msgTag`We couldn’t load this conversation’s join requests`)}
           onRetry={() => error.retry()}
@@ -421,7 +421,7 @@ module JoinRequestsInner = {
         </>
       | Some(convo) if convo.kind === #group => <JoinRequestsList convo />
       | Some(_) =>
-        <Screen.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Wrong kind of conversation`)}
           message={translate(Lingui.msgTag`This screen is only available for group conversations.`)}
           onGoBack={() => Screen.goBack(navigation, #replace)}

@@ -23,12 +23,9 @@ let \"ShareDialogInner" = React.component((
   let onShareLink = () =>
     switch link {
     | Some(link) if JsValue.isTruthy(link) =>
-      ax->PostUi.metric(
-        "starterPack:share",
-        dict{
-          "starterPack": JsValue.toUnknown(RescriptAtproto.StarterPackView.uri(starterPack)),
-          "shareType": JsValue.toUnknown("link"),
-        },
+      ax->PostUi.metricEvent(
+        MetricEvent.starterPackShare,
+        {starterPack: RescriptAtproto.StarterPackView.uri(starterPack), shareType: #link},
       )
       BadgeUi.closeThen(control, () => Sharing.shareUrl(link)->ignore)
     | _ => ()

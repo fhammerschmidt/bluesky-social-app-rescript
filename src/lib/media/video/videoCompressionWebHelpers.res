@@ -1,8 +1,6 @@
 module Bunny = MediaBunny
 module Blob = BrowserMedia
 
-@module("./mediabunny") external loadMediaBunny: unit => promise<Bunny.module_> = "loadMediaBunny"
-
 type metrics = (Nullable.t<string>, float, float, float, bool, Bunny.packetStats, float)
 
 type probePlan = {
@@ -20,7 +18,7 @@ external createMediaProbe: (
   (Bunny.module_, Blob.blob) => probePlan,
 ) => Blob.blob => promise<VideoTelemetry.metadata> = "createMediaProbe"
 
-let probeWithMediaBunny = createMediaProbe(loadMediaBunny, (module_, blob) => {
+let probeWithMediaBunny = createMediaProbe(MediaBunnyLoader.loadMediaBunny, (module_, blob) => {
   let input = Bunny.createInput(module_, blob)
   {
     video: () => Bunny.primaryVideoTrack(input),
@@ -87,7 +85,7 @@ type audioCodecInfo = {codec: Bunny.audioEncodeCodec}
 type dimensions = {width: float, height: float}
 
 let findEncodableVideoCodec = async (width, height) => {
-  let module_ = await loadMediaBunny()
+  let module_ = await MediaBunnyLoader.loadMediaBunny()
   let canEncodeVideo = Bunny.videoEncoder(module_)
   let result = ref(Null.null)
   let index = ref(0)
@@ -107,7 +105,7 @@ let findEncodableVideoCodec = async (width, height) => {
 }
 
 let findEncodableAudioCodec = async (audioTrack, useWebM) => {
-  let module_ = await loadMediaBunny()
+  let module_ = await MediaBunnyLoader.loadMediaBunny()
   let canEncodeAudio = Bunny.audioEncoder(module_)
   switch audioTrack {
   | Nullable.Value(audioTrack) if JsValue.isTruthy(audioTrack) =>

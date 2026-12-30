@@ -1,4 +1,3 @@
-let loadMediaBunny: unit => promise<MediaBunny.module_>
 type videoCodecInfo = {codec: MediaBunny.videoCodec, useWebM: bool}
 type audioCodecInfo = {codec: MediaBunny.audioEncodeCodec}
 type dimensions = {width: float, height: float}

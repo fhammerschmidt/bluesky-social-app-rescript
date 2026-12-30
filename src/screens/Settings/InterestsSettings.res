@@ -98,7 +98,14 @@ module Inner = {
                 )->ignore
                 {
                   NativeControl.pending: Promise.all([
-                    Q.resetQueries(qc, {queryKey: Ui.starterPacksKey()}),
+                    Q.resetQueries(
+                      qc,
+                      {
+                        queryKey: SuggestedStarterPacksQueries.createSuggestedStarterPacksQueryKey(
+                          None,
+                        ),
+                      },
+                    ),
                     Q.resetQueries(qc, {queryKey: Ui.feedsKey()}),
                     Q.resetQueries(
                       qc,

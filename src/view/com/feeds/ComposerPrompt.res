@@ -3,7 +3,7 @@ module Profile = ProfileModeration
 
 // The media shortcut forwards original open option records, including enumerable symbols.
 @get
-external openComposerSpread: ProfileListScreenUi.composer => dict<unknown> => unknown =
+external openComposerSpread: ShellComposerState.openControls => dict<unknown> => unknown =
   "openComposer"
 
 type props = {}
@@ -12,12 +12,12 @@ let \"ComposerPrompt" = React.component((_props: props) => {
   let theme = RescriptUi.useTheme()
   let analytics = PostUi.useAnalytics()
   let {translate} = Lingui.useLingui()
-  let composer = ProfileListScreenUi.useOpenComposer()
+  let composer = UseOpenComposer.useOpenComposer()
   let openComposer = openComposerSpread(composer)
-  let profile = ProfileCardUi.useCurrentAccountProfile()
+  let profile = UseCurrentAccountProfile.useCurrentAccountProfile()
   let (hover, setHover) = ReactState.useBoolState(false)
   let onPress = React.useCallback2(() => {
-    PostUi.metric(analytics, "composerPrompt:press", dict{})
+    PostUi.metricEvent(analytics, MetricEvent.composerPromptPress, {})
     openComposer(dict{"logContext": JsValue.toUnknown("Fab")})->ignore
   }, (analytics, openComposer))
   // Match the original production React Compiler's child identity across hover-only updates.
@@ -29,10 +29,12 @@ let \"ComposerPrompt" = React.component((_props: props) => {
         openComposer(withContext)->ignore
       }}
       onShortcutPress={shortcut =>
-        PostUi.metric(
+        PostUi.metricEvent(
           analytics,
-          shortcut == #camera ? "composerPrompt:camera:press" : "composerPrompt:gallery:press",
-          dict{},
+          shortcut == #camera
+            ? MetricEvent.composerPromptCameraPress
+            : MetricEvent.composerPromptGalleryPress,
+          {},
         )}
     />
   , (openComposer, analytics))

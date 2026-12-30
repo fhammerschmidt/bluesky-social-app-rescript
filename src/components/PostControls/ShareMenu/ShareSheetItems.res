@@ -19,11 +19,6 @@ type imageParams = {
 }
 
 @send external navigateImage: (navigation, [#PostImage], imageParams) => unit = "navigate"
-type imageMetricData = {uri: string, authorDid: string, mode: mode}
-
-@send
-external imageMetric: (PostUi.analytics, [#"share:press:postImage"], imageMetricData) => unknown =
-  "metric"
 
 @module("#/state/queries/post")
 external precachePost: (ReactQuery.client, string, PostView.t) => unknown = "precachePost"
@@ -83,9 +78,9 @@ let \"ShareSheetItems" = React.component((props: props) => {
     | _ => Nullable.undefined
     }
   let openPostImage = mode => {
-    imageMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:postImage",
+      MetricEvent.sharePressPostImage,
       {uri: postUri, authorDid: ProfileModeration.did(postAuthor), mode},
     )->ignore
     onShare()->ignore

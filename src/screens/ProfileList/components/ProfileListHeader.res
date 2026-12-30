@@ -73,7 +73,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       () => muteList({uri, mute: false}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List unmuted", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:unsubscribedFromList", {listType: #mute})
+        ax->PostUi.metricEvent(MetricEvent.moderationUnsubscribedFromList, {listType: #mute})
       },
       failure,
     )
@@ -83,7 +83,7 @@ let \"Header" = React.component(({rkey, list, preferences}: props) => {
       () => blockList({uri, block: false}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List unblocked", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:unsubscribedFromList", {listType: #block})
+        ax->PostUi.metricEvent(MetricEvent.moderationUnsubscribedFromList, {listType: #block})
       },
       failure,
     )

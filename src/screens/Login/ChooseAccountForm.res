@@ -31,13 +31,10 @@ let make = ({onSelectAccount, onPressBack}: props) => {
                 resumeSession(account, true)
               },
               onSuccess: () => {
-                PostUi.metric(
+                PostUi.metricEvent(
                   analytics,
-                  "account:loggedIn",
-                  dict{
-                    "logContext": JsValue.toUnknown("ChooseAccountForm"),
-                    "withPassword": JsValue.toUnknown(false),
-                  },
+                  MetricEvent.accountLoggedIn,
+                  {logContext: #ChooseAccountForm, withPassword: false},
                 )
                 LoginRootUi.toast(l(Lingui.msgTag`Signed in as @${Lingui.Text(account.handle)}`))
               },

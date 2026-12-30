@@ -88,7 +88,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => ({call: mockAppCall}),
   usePdsClient: () => mockPds,
 }))
-jest.mock('#/lib/api', () => ({
+jest.mock('#/lib/api/UploadBlob', () => ({
   uploadBlob: (client: object, path: string, mime?: string) =>
     mockUpload(client, path, mime),
 }))

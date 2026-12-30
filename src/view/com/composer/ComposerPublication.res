@@ -37,8 +37,7 @@ let reportPublishedVideos = (posts: array<T.post>) =>
 type logger
 @module("#/logger") external logger: logger = "logger"
 
-@module("#/lib/api/index") @instanceOf("ReplyDeletedError")
-type replyDeletedError = private JsError.t
+type replyDeletedError = PostPublish.replyDeletedError
 
 type errorReason = JsPromise.reason
 
@@ -61,38 +60,9 @@ module ErrorClasses = {
     | @as(null) Null
     | @as(undefined) Undefined
 
-  @unboxed
-  type embeddingReason =
-    | EmbeddingDisabled(ComposerLinkValidation.embeddingDisabledError)
-    | Error(JsError.t)
-    | Object(dict<unknown>)
-    | String(string)
-    | Number(float)
-    | Boolean(bool)
-    | BigInt(bigint)
-    | Symbol(Symbol.t)
-    | Function(unit => unknown)
-    | @as(null) Null
-    | @as(undefined) Undefined
-
   let isReplyDeleted = (error: errorReason) =>
     switch (error :> deletedReason) {
     | ReplyDeleted(_) => true
-    | Error(_)
-    | Object(_)
-    | String(_)
-    | Number(_)
-    | Boolean(_)
-    | BigInt(_)
-    | Symbol(_)
-    | Function(_)
-    | Null
-    | Undefined => false
-    }
-
-  let isEmbeddingDisabled = (error: errorReason) =>
-    switch (error :> embeddingReason) {
-    | EmbeddingDisabled(_) => true
     | Error(_)
     | Object(_)
     | String(_)
@@ -138,7 +108,7 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
     i18n->Lingui.translate(
       Lingui.msg({message: "We're sorry! The post you are replying to has been deleted."}),
     )
-  } else if ErrorClasses.isEmbeddingDisabled(error) {
+  } else if ComposerLinkValidation.isEmbeddingDisabled(error) {
     i18n->Lingui.translate(Lingui.msg({message: "This post's author has disabled quote posts."}))
   } else {
     err
@@ -147,40 +117,6 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
 
 @module("#/state/preferences/LanguagePreferences")
 external fromPostLanguages: array<string> => string = "fromPostLanguages"
-
-type postCreateMetric = {
-  imageCount: int,
-  isReply: bool,
-  isPartOfThread: bool,
-  hasLink: bool,
-  hasQuote: bool,
-  langs: string,
-  logContext: [#Composer],
-}
-
-type threadCreateMetric = {postCount: int, isReply: bool}
-type inviteMetric = {convoId: string, method: [#post]}
-
-@send
-external postCreateMetric: (
-  ComposerClose.analytics,
-  @as("post:create") _,
-  postCreateMetric,
-) => unit = "metric"
-
-@send
-external threadCreateMetric: (
-  ComposerClose.analytics,
-  @as("thread:create") _,
-  threadCreateMetric,
-) => unit = "metric"
-
-@send
-external inviteMetric: (
-  ComposerClose.analytics,
-  @as("groupchat:inviteLink:shared") _,
-  inviteMetric,
-) => unit = "metric"
 
 let reportPublishMetrics = (
   ax,
@@ -192,45 +128,47 @@ let reportPublishMetrics = (
 ) => {
   if V.isTruthy(postUri) {
     posts->Array.forEachWithIndex((post, index) =>
-      ax->postCreateMetric({
-        imageCount: switch post.embed.media {
-        | Nullable.Value(media)
-          if T.mediaKind(media) == "images" || T.mediaKind(media) == "gallery" =>
-          T.mediaImages(media)->Array.length
-        | _ => 0
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.postCreate,
+        {
+          imageCount: Int.toFloat(
+            switch post.embed.media {
+            | Nullable.Value(media)
+              if T.mediaKind(media) == "images" || T.mediaKind(media) == "gallery" =>
+              T.mediaImages(media)->Array.length
+            | _ => 0
+            },
+          ),
+          isReply: index > 0 || V.isTruthy(replyTo),
+          isPartOfThread: posts->Array.length > 1,
+          hasLink: V.isTruthy(post.embed.link),
+          hasQuote: V.isTruthy(post.embed.quote),
+          langs: fromPostLanguages(currentLanguages),
+          logContext: #Composer,
         },
-        isReply: index > 0 || V.isTruthy(replyTo),
-        isPartOfThread: posts->Array.length > 1,
-        hasLink: V.isTruthy(post.embed.link),
-        hasQuote: V.isTruthy(post.embed.quote),
-        langs: fromPostLanguages(currentLanguages),
-        logContext: #Composer,
-      })
+      )
     )
   }
   if posts->Array.length > 1 {
-    ax->threadCreateMetric({postCount: posts->Array.length, isReply: V.isTruthy(replyTo)})
+    ax->Analytics.metricEventWithoutMetadata(
+      MetricEvent.threadCreate,
+      {postCount: Int.toFloat(posts->Array.length), isReply: V.isTruthy(replyTo)},
+    )
   }
   if V.isTruthy(postUri) {
     queries->ComposerLinkValidation.forEachShareableInvite(convoId => {
-      ax->inviteMetric({convoId, method: #post})
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.groupchatInviteLinkShared,
+        {convoId, method: #post},
+      )
     })
   }
 }
 
-type draftPostMetric = {draftAgeMs: float, wasEdited: bool}
-
-@send
-external draftPostMetric: (ComposerClose.analytics, @as("draft:post") _, draftPostMetric) => unit =
-  "metric"
-
 type cleanupLog = {draftId: string, mediaFileCount: int}
 @send external logCleanup: (logger, string, cleanupLog) => unit = "debug"
-type cleanup = {draftId: string, originalLocalRefs: Set.t<string>}
-type languagePrefs
-
-@send
-external savePostLanguageToHistory: (languagePrefs, string) => unit = "savePostLanguageToHistory"
+type cleanup = DraftQueries.cleanupInput
+type languagePrefs = LanguagePreferences.api
 
 @module("#/state/events") external emitPostCreated: unit => unit = "emitPostCreated"
 
@@ -240,8 +178,8 @@ let finishPublishing = (
   replyTo,
   state: T.state,
   loadedDraftCreatedAt,
-  cleanupPublishedDraft,
-  languagePrefs,
+  cleanupPublishedDraft: cleanup => unit,
+  languagePrefs: languagePrefs,
   currentLanguages,
 ) => {
   if V.isTruthy(postUri) && !V.isTruthy(replyTo) {
@@ -253,7 +191,10 @@ let finishPublishing = (
     switch loadedDraftCreatedAt {
     | Nullable.Value(createdAt) if V.isTruthy(createdAt) =>
       let draftAgeMs = Date.now() -. createdAt->Date.fromString->Date.getTime
-      ax->draftPostMetric({draftAgeMs, wasEdited: state.isDirty})
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.draftPost,
+        {draftAgeMs, wasEdited: state.isDirty},
+      )
     | _ => ()
     }
     logger->logCleanup(
@@ -266,5 +207,5 @@ let finishPublishing = (
     cleanupPublishedDraft({draftId, originalLocalRefs})->ignore
   | _ => ()
   }
-  languagePrefs->savePostLanguageToHistory(fromPostLanguages(currentLanguages))
+  languagePrefs.savePostLanguageToHistory(fromPostLanguages(currentLanguages))
 }

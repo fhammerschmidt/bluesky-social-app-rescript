@@ -102,7 +102,7 @@ let \"Item" = React.component(@directive("'use no memo'") (props: props<'result>
     let label = rawLabel(props)
     let highlightRow = rawHighlight(props)
     let rest = AppEnv.isNative
-      ? JsObject.omitBabelRest(props, excluded)
+      ? JsObject.restProps(props, excluded)
       : JsObject.omitOwnEnumerable(props, excluded)
     (children, name, value, disabled, onChange, isInvalid, style, kind, label, highlightRow, rest)
   }, [props])

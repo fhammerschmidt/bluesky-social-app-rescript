@@ -1,25 +1,4 @@
-type followLogContext = [
-  | #RecommendedFollowsItem
-  | #PostThreadItem
-  | #ProfileCard
-  | #ProfileHeader
-  | #ProfileHeaderSuggestedFollows
-  | #ProfileMenu
-  | #ProfileHoverCard
-  | #AvatarButton
-  | #StarterPackProfilesList
-  | #FeedInterstitial
-  | #PostOnboardingFindFollows
-  | #ImmersiveVideo
-  | #ExploreSuggestedAccounts
-  | #OnboardingSuggestedAccounts
-  | #FindContacts
-  | #GroupChat
-  | #NotificationExpandedProfileCard
-  | #NotificationFollowRow
-  | #NotificationFollowersTabRow
-  | #NotificationContactMatchRow
-]
+type followLogContext = ProfileMetricPayloads.followContext
 
 type toggle<'state> = (unit => promise<'state>, unit => promise<'state>)
 

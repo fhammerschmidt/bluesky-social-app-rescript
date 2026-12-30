@@ -32,7 +32,7 @@ let styles = createStyles({
 module Inner = {
   @react.component
   let make = (~state: ShellComposerState.options) => {
-    let ref = ShellComposerUi.useComposerCancelRef()
+    let ref = ComposerLifecycle.useComposerCancelRef()
     let theme = Ui.useTheme()
     let {gtMobile} = Breakpoints.useBreakpoints()
     let {reduceMotionEnabled} = Ui.useA11y()
@@ -77,17 +77,17 @@ module Inner = {
           {switch state.editPost {
           | Some(post) => <EditPostComposer post cancelRef=Some(ref) />
           | None =>
-            <ShellComposerUi.ComposePost
+            <ComposePost
               cancelRef=ref
-              replyTo=state.replyTo
-              quote=state.quote
-              quoteUri=state.quoteUri
-              onPost=state.onPost
-              onPostSuccess=state.onPostSuccess
-              mention=state.mention
-              text=state.text
-              topic=state.topic
-              imageUris=state.imageUris
+              replyTo=?state.replyTo
+              quote=?state.quote
+              quoteUri=?state.quoteUri
+              onPost=?state.onPost
+              onPostSuccess=?state.onPostSuccess
+              mention=?state.mention
+              text=?state.text
+              topic=?state.topic
+              imageUris=?state.imageUris
               openGallery=?state.openGallery
             />
           }}

@@ -2,7 +2,7 @@
 @module("#/env") external isIos: bool = "IS_IOS"
 let sameAsSourceLanguage = "Translation result is the same as the source text."
 let emptyResult = "Translation result is empty."
-type result = {translatedText: string, targetLanguage: string, sourceLanguage: Nullable.t<string>}
+type result = {translatedText: string, targetLanguage: string, sourceLanguage: Null.t<string>}
 
 // Android only supports two-character codes. On iOS keep the device's
 // regional language variant when it matches one of the requested base codes.
@@ -50,11 +50,11 @@ let attemptTranslation = async (input, targetLangCodeOriginal, sourceLangCodeOri
   }
   let targetLanguage = ExpoTranslateText.targetLanguage(result)
   let sourceLanguage = switch ExpoTranslateText.sourceLanguage(result) {
-  | Nullable.Value(_) as source => source
+  | Nullable.Value(source) => Null.make(source)
   | _ =>
     switch sourceLangCode {
-    | Nullable.Value(_) => sourceLangCode
-    | _ => TranslationLanguage.guessLanguage(input)->Null.asNullable
+    | Nullable.Value(source) => Null.make(source)
+    | _ => TranslationLanguage.guessLanguage(input)
     }
   }
   {translatedText, targetLanguage, sourceLanguage}

@@ -22,3 +22,8 @@ external addProgressListener: (uploadTarget, [#progress], progress => unit) => u
 @send external openRequest: (t, [#POST], string) => unit = "open"
 @send external setRequestHeader: (t, string, string) => unit = "setRequestHeader"
 @send external sendBytes: (t, Uint8Array.t) => unit = "send"
+
+@set external setResponseType: (t, [#blob]) => unit = "responseType"
+@get external responseBlob: t => BrowserMedia.blob = "response"
+@send external openAsyncGet: (t, [#GET], string, bool) => unit = "open"
+@send external sendNull: (t, Null.t<unit>) => unit = "send"

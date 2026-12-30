@@ -133,13 +133,13 @@ let \"PostFeedReason" = React.component((props: props) => {
           SvgIconRepost.\"Repost_Stroke2_Corner3_Rounded",
           theme.atoms.text_contrast_medium,
         )}
-        <PostUi.ProfileHoverCard did={Profile.did(by(repost))}>
+        <ProfileHoverCardUi did={Profile.did(by(repost))}>
           <RescriptUi.Text style={reasonTextStyle(theme)} numberOfLines=1.>
             {isOwner
               ? Lingui.trans(Lingui.msgTag`Reposted by you`)
               : Lingui.trans(Lingui.msgTag`Reposted by ${Lingui.Text(reposter)}`)}
           </RescriptUi.Text>
-        </PostUi.ProfileHoverCard>
+        </ProfileHoverCardUi>
       </RepostLink>
     | _ if Lex.isType(pinSchema, reason) =>
       <NativeView style={styles->Dict.getUnsafe("includeReason")}>

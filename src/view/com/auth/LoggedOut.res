@@ -35,7 +35,7 @@ let make = ({?onDismiss}: props) => {
         queryClient,
         {
           queryKey: LoggedOutUi.profilesQueryKey(actors),
-          staleTime: LoggedOutUi.fiveMinutes,
+          staleTime: QueryTiming.fiveMinutes,
           queryFn: async () =>
             await RescriptAtproto.Client.call(client, LoggedOutUi.getProfiles, {actors: actors}),
         },
@@ -110,11 +110,11 @@ let make = ({?onDismiss}: props) => {
         <SplashScreen
           onPressSignin={() => {
             setScreenState(LoggedOutScreenState.Login)
-            PostUi.metric(analytics, "splash:signInPressed", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.splashSignInPressed, {})
           }}
           onPressCreateAccount={() => {
             setScreenState(LoggedOutScreenState.CreateAccount)
-            PostUi.metric(analytics, "splash:createAccountPressed", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.splashCreateAccountPressed, {})
           }}
         />
       | Login =>
