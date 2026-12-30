@@ -259,7 +259,7 @@ module TranslationLanguageSelect = {
         analytics,
         #"translate:override",
         {
-          os: NativeApi.Platform.os,
+          os: (NativeApi.Platform.os :> string),
           possibleSourceLanguages: Context.possibleSourceLanguages(initialTranslationParams),
           expectedSourceLanguage: sourceLangCode,
           expectedTargetLanguage: Context.expectedTargetLanguage(initialTranslationParams),

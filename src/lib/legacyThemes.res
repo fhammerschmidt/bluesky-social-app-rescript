@@ -119,7 +119,7 @@ let defaultTheme: LegacyThemeTypes.theme = {
     "button": {fontWeight: semiBold, fontSize: 14.0, letterSpacing: RescriptUi.tracking},
     "mono": {
       fontSize: 14.0,
-      fontFamily: NativeApi.Platform.os === "android" ? "monospace" : "Courier New",
+      fontFamily: NativeApi.Platform.os === #android ? "monospace" : "Courier New",
     },
   },
 }

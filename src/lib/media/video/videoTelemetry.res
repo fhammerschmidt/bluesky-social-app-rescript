@@ -195,7 +195,7 @@ type parentAttributes = {
 type childAttributes = {uploadId: string, engine: string}
 
 let compressEngine =
-  NativeApi.Platform.os === "web"
+  NativeApi.Platform.os === #web
     ? "web:mediabunny@1.66.5"
     : "native:@bsky.app/video-compressor@0.3.3"
 

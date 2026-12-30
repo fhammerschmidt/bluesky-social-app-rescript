@@ -6,7 +6,7 @@
 external envDevAppview: option<string> = "EXPO_PUBLIC_DEV_ENV_APPVIEW_URL"
 
 let \"LOCAL_DEV_SERVICE" =
-  NativeApi.Platform.os === "android" ? "http://10.0.2.2:2583" : "http://localhost:2583"
+  NativeApi.Platform.os === #android ? "http://10.0.2.2:2583" : "http://localhost:2583"
 
 let \"STAGING_SERVICE" = "https://staging.bsky.dev"
 let \"BSKY_SERVICE" = "https://bsky.social"

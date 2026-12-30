@@ -78,8 +78,8 @@ module Inner = {
       ?cornerRadius,
       ?fullHeight,
     } = sheetProps
-    let isIos = Bindings.NativeApi.Platform.os === "ios"
-    let isAndroid = Bindings.NativeApi.Platform.os === "android"
+    let isIos = Bindings.NativeApi.Platform.os === #ios
+    let isAndroid = Bindings.NativeApi.Platform.os === #android
     let presentationHeight = if isIos {
       presentationSize->Option.map(size => size.height)
     } else {

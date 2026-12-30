@@ -53,7 +53,7 @@ let \"ShareMenuItems" = React.component((props: props) => {
         uri: postUri,
         authorDid: ProfileModeration.did(postAuthor),
         entryPoint: #ShareMenu,
-        os: NativeApi.Platform.os,
+        os: (NativeApi.Platform.os :> string),
       },
     )->ignore
     let url = UrlHelpers.toShareUrl(href)

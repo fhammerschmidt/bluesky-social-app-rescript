@@ -164,7 +164,7 @@ let \"PostMenuControlItems" = React.component((props: props) => {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),
           entryPoint: #PostMenu,
-          os: NativeApi.Platform.os,
+          os: (NativeApi.Platform.os :> string),
         },
       )->ignore
     }

@@ -9,7 +9,7 @@ type document = {referrer: string}
 let getGooglePlayReferrerInfoAsync = () => JsExn.throw(unsupported())
 
 let getReferrerInfoSync = (): option<SwissArmyTypes.referrer> => {
-  if Bindings.NativeApi.Platform.os !== "web" || document->Type.typeof === #undefined {
+  if Bindings.NativeApi.Platform.os !== #web || document->Type.typeof === #undefined {
     None
   } else {
     switch document {

@@ -13,11 +13,11 @@ let nativeModule = requireNativeModule("ExpoPlatformInfo")
 let getIsReducedMotionEnabled = () => nativeModule->reducedMotion
 
 let setAudioActive = active =>
-  if Bindings.NativeApi.Platform.os == "ios" {
+  if Bindings.NativeApi.Platform.os === #ios {
     nativeModule->audioActive(active)->ignore
   }
 
 let setAudioCategory = category =>
-  if Bindings.NativeApi.Platform.os == "ios" {
+  if Bindings.NativeApi.Platform.os === #ios {
     nativeModule->audioCategory(category)->ignore
   }

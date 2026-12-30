@@ -17,8 +17,6 @@ type context = {...baseContext, features?: featureAccess}
 
 type analyticsContext = {...baseContext, features: featureAccess}
 
-@module("react-native") @scope("Platform") external platform: string = "OS"
-
 type subscription = {remove: unit => unit}
 
 @module("#/storage") @scope("account")
@@ -75,7 +73,7 @@ let context = {
   metadata: {
     base: {
       deviceId: deviceId(),
-      platform,
+      platform: (NativeApi.Platform.os :> string),
       appVersion: AppEnv.appVersion,
       bundleIdentifier: AppEnv.bundleIdentifier,
       bundleDate: AppEnv.bundleDate,

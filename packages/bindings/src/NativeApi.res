@@ -26,7 +26,8 @@ module Keyboard = {
 }
 
 module Platform = {
-  @module("react-native") @scope("Platform") external os: string = "OS"
+  type os = [#ios | #android | #macos | #windows | #web | #native]
+  @module("react-native") @scope("Platform") external os: os = "OS"
   type choices<'a> = {ios: 'a, android: 'a, @as("default") defaultValue: 'a}
   @module("react-native") @scope("Platform") external select: choices<'a> => 'a = "select"
 }
