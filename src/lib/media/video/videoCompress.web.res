@@ -14,7 +14,11 @@ let mimeType = blob => {
   JsValue.isTruthy(value) ? value : "video/mp4"
 }
 
-let doCompression = Web.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUri, opts) => {
+let doCompression = Web.createWebEncoder(MediaBunnyLoader.loadMediaBunny, (
+  blob,
+  originalUri,
+  opts,
+) => {
   let onProgress = opts.onProgress
   let signal = opts.signal
   module_ => {
@@ -185,7 +189,10 @@ let compressVideo = Web.createWebCompressor((asset, options) => {
   }
   Web.logger->Web.debugStart(
     "compress: starting",
-    {uri: Picker.uri(asset)->String.slice(~start=0, ~end=50), hasWebCodecs: Web.hasWebCodecs()},
+    {
+      uri: Picker.uri(asset)->String.slice(~start=0, ~end=50),
+      hasWebCodecs: ComposerVideoMetadata.hasWebCodecs(),
+    },
   )
   {
     // Prefer original File over re-fetching its possibly revoked blob URL.
@@ -194,7 +201,7 @@ let compressVideo = Web.createWebCompressor((asset, options) => {
     readBlob: response => Fetch.blob(response),
     loaded: blob => {
       let isGif = Blob.blobType(blob) === "image/gif"
-      let hasCodecs = Web.hasWebCodecs()
+      let hasCodecs = ComposerVideoMetadata.hasWebCodecs()
       {
         shouldProbe: () => JsValue.isTruthy(onProbe) && !isGif && hasCodecs,
         probe: () => Helpers.probeWithMediaBunny(blob),

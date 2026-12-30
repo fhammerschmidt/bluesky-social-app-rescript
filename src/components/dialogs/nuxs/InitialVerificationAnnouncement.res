@@ -142,10 +142,10 @@ let \"InitialVerificationAnnouncement" = React.component((_props: SettingsScreen
             color=#primary
             style={Style.Array([RescriptUi.justifyCenter, RescriptUi.wFull])}
             onPress={() =>
-              PostUi.metric(
+              PostUi.metricEvent(
                 ax,
-                "verification:learn-more",
-                dict{"location": JsValue.toUnknown("initialAnnouncementeNux")},
+                MetricEvent.verificationLearnMore,
+                {location: #initialAnnouncementeNux},
               )}
           >
             <BadgeUi.ButtonText>

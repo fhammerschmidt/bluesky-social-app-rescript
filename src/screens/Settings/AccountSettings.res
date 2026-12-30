@@ -10,7 +10,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
   let {data: profile} = SettingsAccountUi.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
   })
-  let emailDialogControl = SettingsAccountUi.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let birthdayControl = BadgeUi.useDialogControl()
   let changeHandleControl = BadgeUi.useDialogControl()
   let changePasswordControl = BadgeUi.useDialogControl()
@@ -62,8 +62,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
         | Nullable.Value(account) if !JsValue.isTruthy(account.emailConfirmed) =>
           <SettingsList.PressableItemComponent
             label={l(Lingui.msgTag`Verify your email`)}
-            onPress={() =>
-              emailDialogControl->SettingsAccountUi.openEmail({id: SettingsAccountUi.verifyEmail})}
+            onPress={() => emailDialogControl.open_(EmailDialogTypes.Verify({}))}
             style={Style.Array([
               SettingsAccountUi.myXs,
               SettingsAccountUi.mxLg,
@@ -95,8 +94,7 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
         }}
         <SettingsList.PressableItemComponent
           label={l(Lingui.msgTag`Update email`)}
-          onPress={() =>
-            emailDialogControl->SettingsAccountUi.openEmail({id: SettingsAccountUi.updateEmail})}
+          onPress={() => emailDialogControl.open_(EmailDialogTypes.Update({}))}
         >
           <SettingsList.ItemIconComponent
             icon=SvgIconPencil.\"PencilLine_Stroke2_Corner2_Rounded"

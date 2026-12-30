@@ -32,6 +32,9 @@ type videoState = {
   video: Nullable.t<videoView>,
 }
 
+external fromVideo: ComposerVideoState.state => videoState = "%identity"
+external fromIdle: ComposerVideoState.idleState => videoState = "%identity"
+
 type errorProps = {
   error: string,
   videoState: videoState,

@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react-native'
 
-import {HomeScreen} from '.'
+import {HomeScreen} from './FollowingHomeRoute'
 
 const mockEnabled = jest.fn()
 let mockIsNative = true
@@ -26,13 +26,15 @@ jest.mock('#/analytics', () => ({
 jest.mock('#/view/screens/Home', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {HomeScreen: () => <Text>legacy home</Text>}
+  const mockHome = () => <Text>legacy home</Text>
+  return {HomeScreen: mockHome, make: mockHome}
 })
 
 jest.mock('./FollowingV2Home', () => {
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
-  return {HomeScreen: () => <Text>following v2 home</Text>}
+  const mockHome = () => <Text>following v2 home</Text>
+  return {HomeScreen: mockHome, make: mockHome}
 })
 
 const props = {} as React.ComponentProps<typeof HomeScreen>

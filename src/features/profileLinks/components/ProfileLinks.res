@@ -202,29 +202,25 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   })
   ReactNavigation.useFocusEffectCleanup(React.useCallback0(() => () => setExpanded(false)))
   let logClick = (link: ProfileLinkTypes.profileLink) =>
-    ax->PostUi.metric(
-      "profile:links:click",
-      dict{
-        "profileDid": JsValue.toUnknown(profile->ProfileModeration.did),
-        "linkUri": JsValue.toUnknown(link.uri),
-        "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-        "supportProvider": JsValue.toUnknown(
-          ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
-        ),
-        "isOwnProfile": JsValue.toUnknown(isOwnProfile),
+    ax->PostUi.metricEvent(
+      MetricEvent.profileLinksClick,
+      {
+        profileDid: profile->ProfileModeration.did,
+        linkUri: link.uri,
+        domain: ProfileLinkProviders.getLinkHost(link.url),
+        supportProvider: ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
+        isOwnProfile,
       },
     )
   let showPreview = (link: ProfileLinkTypes.profileLink) => {
-    ax->PostUi.metric(
-      "profile:links:preview",
-      dict{
-        "profileDid": JsValue.toUnknown(profile->ProfileModeration.did),
-        "linkUri": JsValue.toUnknown(link.uri),
-        "domain": JsValue.toUnknown(ProfileLinkProviders.getLinkHost(link.url)),
-        "supportProvider": JsValue.toUnknown(
-          ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
-        ),
-        "isOwnProfile": JsValue.toUnknown(isOwnProfile),
+    ax->PostUi.metricEvent(
+      MetricEvent.profileLinksPreview,
+      {
+        profileDid: profile->ProfileModeration.did,
+        linkUri: link.uri,
+        domain: ProfileLinkProviders.getLinkHost(link.url),
+        supportProvider: ProfileLinkProviders.getSupportProvider(link.url)->Option.map(p => p.name),
+        isOwnProfile,
       },
     )
     setActiveLink(Null.make(link))
@@ -287,22 +283,17 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   }
   <>
     {React.jsx(cappedPillRow, {items, expanded, onExpand: () => setExpanded(true)})}
-    {React.jsx(
-      LinkPreviewSheet.make,
-      {
-        control: previewControl,
-        link: activeLink,
-        onOpen: (link, event) => {
-          logClick(link)
-          followActiveLink(event)
-        },
-        onReport: ?(
-          !isOwnProfile && reportSubject->Option.isSome
-            ? Some(() => DialogTypes.openControl(reportControl))
-            : None
-        ),
-      },
-    )}
+    {<LinkPreviewSheet
+      control=previewControl
+      link=activeLink
+      onOpen={(link, event) => {
+        logClick(link)
+        followActiveLink(event)
+      }}
+      onReport=?{!isOwnProfile && reportSubject->Option.isSome
+        ? Some(() => DialogTypes.openControl(reportControl))
+        : None}
+    />}
     {switch reportSubject {
     | Some(subject) => <ReportDialog control=reportControl subject />
     | None => React.null
@@ -332,14 +323,14 @@ let make = React.component(({profile, hidden, ?germButton}: props) => {
   let linkUrisKey = linkUris->Array.join(",")
   React.useEffect4(() => {
     if links->Array.length > 0 {
-      ax->PostUi.metric(
-        "profile:links:impression",
-        dict{
-          "profileDid": JsValue.toUnknown(did),
-          "linkCount": JsValue.toUnknown(links->Array.length),
-          "supportLinkCount": JsValue.toUnknown(supportLinkCount),
-          "linkUris": JsValue.toUnknown(linkUris),
-          "isOwnProfile": JsValue.toUnknown(isOwnProfile),
+      ax->PostUi.metricEvent(
+        MetricEvent.profileLinksImpression,
+        {
+          profileDid: did,
+          linkCount: Int.toFloat(links->Array.length),
+          supportLinkCount: Int.toFloat(supportLinkCount),
+          linkUris,
+          isOwnProfile,
         },
       )
     }

@@ -27,7 +27,7 @@ let make = (
     error: deleteError,
   } = StarterPackQueries.useDeleteStarterPackMutation({
     onSuccess: () => {
-      PostUi.metric(ax, "starterPack:delete", dict{})
+      PostUi.metricEvent(ax, MetricEvent.starterPackDelete, {})
       BadgeUi.closeThen(deleteDialogControl, () => {
         if ReactNavigation.canGoBack(navigation) {
           ReactNavigation.popToTop(navigation)
@@ -63,7 +63,11 @@ let make = (
   } = StarterPackQueries.useReferenceListOptOutMutation({
     starterPack,
     onSuccess: Nullable.make(action => {
-      ProfileListMenuUi.optOutMetric(ax, {starterPack: Pack.uri(starterPack), action})
+      PostUi.metricEvent(
+        ax,
+        MetricEvent.starterPackOptOut,
+        {starterPack: Pack.uri(starterPack), action},
+      )
       ProfileListMenuUi.showToast(
         action == #optOut
           ? l(Lingui.msgTag`Opted out of Starter Pack`)
@@ -82,7 +86,7 @@ let make = (
     switch Pack.list(starterPack) {
     | Nullable.Value(list) =>
       deleteStarterPack({rkey: routeParams.rkey, listUri: list.uri})
-      PostUi.metric(ax, "starterPack:delete", dict{})
+      PostUi.metricEvent(ax, MetricEvent.starterPackDelete, {})
     | _ => MenuUi.logMessage("Unable to delete starterpack because list is missing")
     }
   let hasList = JsValue.isTruthy(Pack.list(starterPack))

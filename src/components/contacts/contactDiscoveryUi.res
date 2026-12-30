@@ -99,8 +99,3 @@ module ScrollableInner = {
 
 @module("#/state/ShellState")
 external useEnableMinimalShellMode: unit => unit = "useEnableMinimalShellMode"
-
-module ErrorScreen = {
-  type props = {title: string, message: string, showHeader: bool}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}

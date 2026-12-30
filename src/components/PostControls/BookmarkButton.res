@@ -15,21 +15,6 @@ type bookmarkProps = {post: PostView.t, logContext: logContext, entryPoint: entr
 type saved = [#saved]
 type result = {isBookmarked: bool, toggleBookmark: unit => promise<option<saved>>}
 
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: logContext,
-  entryPoint: entryPoint,
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send
-external bookmarkMetric: (
-  PostUi.analytics,
-  [#"post:bookmark" | #"post:unbookmark"],
-  metricData,
-) => unknown = "metric"
-
 @obj
 external buttonProps: (
   ~testID: string,
@@ -77,17 +62,17 @@ let usePostBookmark = (props: bookmarkProps) => {
     }
     RescriptUi.Toast.showRaw(message, {kind: #error})
   }
-  let metricData = () => {
+  let metricData = (): PostMetricPayloads.bookmark => {
     uri: PostView.uri(post),
     authorDid: ProfileModeration.did(PostModeration.author(post)),
     logContext,
     entryPoint,
-    feedDescriptor,
+    ?feedDescriptor,
   }
   let save = NativeControl.createAwaitResultGuard(
     () => bookmark(Create({post: post})),
     () => {
-      bookmarkMetric(analytics, #"post:bookmark", metricData())->ignore
+      PostUi.metricEvent(analytics, MetricEvent.postBookmark, metricData())->ignore
       sendUnspecced(FeedFeedback.Save({}))
       true
     },
@@ -99,7 +84,7 @@ let usePostBookmark = (props: bookmarkProps) => {
   let remove = NativeControl.createAwaitGuard(
     () => bookmark(Delete({uri: PostView.uri(post)})),
     () => {
-      bookmarkMetric(analytics, #"post:unbookmark", metricData())->ignore
+      PostUi.metricEvent(analytics, MetricEvent.postUnbookmark, metricData())->ignore
       sendUnspecced(FeedFeedback.Unsave({}))
       RescriptUi.Toast.showDefault(
         <RescriptUi.Toast.Outer>
@@ -139,9 +124,8 @@ let make = ({post, ?big, logContext, ?hitSlop}: props) => {
     logContext,
     entryPoint: #BookmarkButton,
   })
-  React.jsx(
-    PostControlButton.make,
-    buttonProps(
+  <PostControlButton
+    {...buttonProps(
       ~testID="postBookmarkBtn",
       ~big,
       ~active=isBookmarked,
@@ -161,8 +145,8 @@ let make = ({post, ?big, logContext, ?hitSlop}: props) => {
           },
         ),
       ),
-    ),
-  )
+    )}
+  />
 }
 
 let make = React.memo(make)

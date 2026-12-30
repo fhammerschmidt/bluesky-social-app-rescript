@@ -58,8 +58,8 @@ module TriggerView = {
   @react.componentWithProps
   let make = (props: Types.triggerProps) =>
     switch Context.useInlineMenuContext() {
-    | Sheet => React.jsx(Menu.TriggerView.make, props)
-    | Native(_) => React.jsx(NativeTrigger.make, props)
+    | Sheet => <Menu.TriggerView {...props} />
+    | Native(_) => <NativeTrigger {...props} />
     }
 }
 

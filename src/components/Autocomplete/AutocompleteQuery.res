@@ -19,7 +19,7 @@ let useAutocomplete = ({kind, query: q, ?limit, ?showSearchFallback}: input) => 
   // The original queryFn normalizes the render-local query captured by its selector.
   let queryText = ref(q)
   let query = ReactQuery.useSelectedPreviousStaleQuery({
-    selectedPreviousStaleTime: ActorAutocompletePolicy.oneMinute,
+    selectedPreviousStaleTime: QueryTiming.oneMinute,
     selectedPreviousKey: ("autocomplete", ({kind, query: queryText.contents}: queryKey)),
     selectedPreviousRun: adopt(async () => {
       let limit = JsValue.isTruthy(limit) ? limit->Option.getUnsafe : 8.

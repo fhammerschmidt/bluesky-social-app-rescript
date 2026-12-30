@@ -7,12 +7,14 @@ let \"StepFindContacts" = React.component((props: props) => {
   let {flowState, flowDispatch} = props
   let {dispatch} = State.useOnboardingInternalState()
   let ax = PostUi.useAnalytics()
-  Once.useCallOnce(Some(() => PostUi.metric(ax, "onboarding:contacts:begin", dict{})))(None)
+  Once.useCallOnce(Some(() => PostUi.metricEvent(ax, MetricEvent.onboardingContactsBegin, {})))(
+    None,
+  )
   let (transitionDirection, setTransitionDirection) = ReactState.useVariantState(#Forward)
   let isFinalStep = ContactsFlowState.step(flowState) === "4: view matches"
   let onSkip = React.useCallback3(() => {
     if !isFinalStep {
-      PostUi.metric(ax, "onboarding:contacts:skipPressed", dict{})
+      PostUi.metricEvent(ax, MetricEvent.onboardingContactsSkipPressed, {})
     }
     dispatch(State.Next({}))
   }, (dispatch, isFinalStep, ax))

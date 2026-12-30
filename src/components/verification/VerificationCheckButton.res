@@ -41,7 +41,7 @@ let \"Badge" = React.component((props: badgeProps) => {
       hitSlop={props.hitSlop}
       onPress={evt => {
         evt->BadgeUi.preventDefault
-        ax->PostUi.metric("verification:badge:click", dict{})
+        ax->PostUi.metricEvent(MetricEvent.verificationBadgeClick, {})
         if state.profile.role == #verifier {
           verifierDialogControl->BadgeUi.openDialog
         } else {

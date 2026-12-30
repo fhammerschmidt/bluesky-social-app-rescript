@@ -175,12 +175,14 @@ jest.mock('#/components/FeedCardSkeleton', () => {
   }
   return {FeedCardSkeleton: Skeleton, make: Skeleton}
 })
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (p: P) => {
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (p: P) => {
+    'use no memo'
     mockEmptyState(p)
     return <MockText>{String(p.message)}</MockText>
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/components/Button', () => ({
   Button: (p: ButtonProps & P) => {
     mockButton(p)

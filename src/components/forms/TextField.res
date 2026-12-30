@@ -321,6 +321,11 @@ let createInput = (component: React.component<NativeTextInput.Field.props>) => {
 
 let \"Input" = createInput(NativeTextInput.Field.make)
 
+module InputView = {
+  type props = inputProps
+  let make = \"Input"
+}
+
 module LabelComponent = {
   type props = labelProps
 

@@ -36,5 +36,5 @@ export function canAddSelfLabels(record: app.bsky.feed.post.Main): boolean
 export function getSelfLabels(record: app.bsky.feed.post.Main): SelfLabel[]
 export function withAddedSelfLabels(
   record: app.bsky.feed.post.Main,
-  labels: SelfLabel[],
+  labels: string[],
 ): app.bsky.feed.post.Main['labels']

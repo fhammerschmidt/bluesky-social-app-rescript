@@ -2,6 +2,6 @@
   "name": "@bsky.app/expo-bluesky-image-compressor",
   "version": "0.0.0",
   "private": true,
-  "main": "index.ts",
-  "types": "index.ts"
+  "main": "src/ImageCompressor",
+  "types": "src/ImageCompressor.d.ts"
 }

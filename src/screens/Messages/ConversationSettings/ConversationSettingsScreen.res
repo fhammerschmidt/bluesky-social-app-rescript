@@ -117,13 +117,7 @@ module SettingsHeader = {
     let logViewOnce = Once.useCallOnce(None)
     React.useEffect4(() => {
       logViewOnce(
-        Some(
-          () =>
-            ax->PostUi.metric(
-              "groupchat:settings:view",
-              dict{"convoId": JsValue.toUnknown(convoId), "isOwner": JsValue.toUnknown(isOwner)},
-            ),
-        ),
+        Some(() => ax->PostUi.metricEvent(MetricEvent.groupchatSettingsView, {convoId, isOwner})),
       )
       None
     }, (ax, convoId, isOwner, logViewOnce))
@@ -132,7 +126,7 @@ module SettingsHeader = {
       Some(convoId),
       {
         onSuccess: _ => {
-          ax->PostUi.metric("groupchat:owner:editName", dict{"convoId": JsValue.toUnknown(convoId)})
+          ax->PostUi.metricEvent(MetricEvent.groupchatOwnerEditName, {convoId: convoId})
           successToast(
             translate(Lingui.msg({message: "Group chat name updated", context: "toast"})),
           )
@@ -149,10 +143,10 @@ module SettingsHeader = {
       {
         onSuccess: data =>
           if ConvoProvider.muted(data.convo) {
-            ax->PostUi.metric("groupchat:mute", dict{"convoId": JsValue.toUnknown(convoId)})
+            ax->PostUi.metricEvent(MetricEvent.groupchatMute, {convoId: convoId})
             successToast(translate(Lingui.msg({message: "Group chat muted", context: "toast"})))
           } else {
-            ax->PostUi.metric("groupchat:unmute", dict{"convoId": JsValue.toUnknown(convoId)})
+            ax->PostUi.metricEvent(MetricEvent.groupchatUnmute, {convoId: convoId})
             successToast(translate(Lingui.msg({message: "Group chat unmuted", context: "toast"})))
           },
         onError: error => {
@@ -165,10 +159,7 @@ module SettingsHeader = {
       Some(convoId),
       {
         onSuccess: _ => {
-          ax->PostUi.metric(
-            "groupchat:leave",
-            dict{"convoId": JsValue.toUnknown(convoId), "isOwner": JsValue.toUnknown(isOwner)},
-          )
+          ax->PostUi.metricEvent(MetricEvent.groupchatLeave, {convoId, isOwner})
           navigateBackToMessages(navigation)
         },
         onError: error => {
@@ -190,13 +181,10 @@ module SettingsHeader = {
           switch LexiconBindings.asType(LockConversation.groupSchema, data.convo.kind) {
           | Nullable.Value(group) if silent !== Some(true) =>
             if group.lockStatus === "locked" {
-              ax->PostUi.metric("groupchat:owner:lock", dict{"convoId": JsValue.toUnknown(convoId)})
+              ax->PostUi.metricEvent(MetricEvent.groupchatOwnerLock, {convoId: convoId})
               successToast(translate(Lingui.msg({message: "Group chat locked", context: "toast"})))
             } else {
-              ax->PostUi.metric(
-                "groupchat:owner:unlock",
-                dict{"convoId": JsValue.toUnknown(convoId)},
-              )
+              ax->PostUi.metricEvent(MetricEvent.groupchatOwnerUnlock, {convoId: convoId})
               successToast(
                 translate(Lingui.msg({message: "Group chat unlocked", context: "toast"})),
               )
@@ -600,7 +588,7 @@ module SettingsInner = {
     }
     switch state {
     | Failed =>
-      <ConversationScreenUi.ErrorView
+      <Error
         title={translate(Lingui.msgTag`Something went wrong`)}
         message={translate(Lingui.msgTag`We couldn’t load this conversation’s settings`)}
         onRetry={() => ReactQuery.fullRefetchObserved(query)()->ignore}
@@ -612,7 +600,7 @@ module SettingsInner = {
         <ConversationScreenUi.Loader size=#xl />
       </NativeView>
     | WrongKind =>
-      <ConversationScreenUi.ErrorView
+      <Error
         title={translate(Lingui.msgTag`Wrong kind of conversation`)}
         message={translate(Lingui.msgTag`This screen is only available for group conversations.`)}
         onGoBack={() => ConversationScreenUi.goBack(navigation, #replace)}

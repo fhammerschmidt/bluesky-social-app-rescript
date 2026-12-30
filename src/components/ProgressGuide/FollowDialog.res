@@ -147,19 +147,15 @@ module DialogInner = {
               | _ => false
               }
             )
-            analytics->PostUi.metric(
-              "suggestedUser:seen",
-              dict{
-                "logContext": JsValue.toUnknown(
-                  isGuide ? "ProgressGuide" : "SeeMoreSuggestedUsers",
-                ),
-                "recSource": JsValue.toUnknown(recSource),
-                "recId": JsValue.toUnknown(recIdForLogging),
-                "position": JsValue.toUnknown(position !== -1 ? position : 0),
-                "suggestedDid": JsValue.toUnknown(did),
-                "category": JsValue.toUnknown(
-                  selectedInterest === forYouTab ? Null.null : Null.Value(selectedInterest),
-                ),
+            analytics->PostUi.metricEvent(
+              MetricEvent.suggestedUserSeen,
+              {
+                logContext: isGuide ? #ProgressGuide : #SeeMoreSuggestedUsers,
+                ?recSource,
+                recId: ?recIdForLogging,
+                position: Int.toFloat(position !== -1 ? position : 0),
+                suggestedDid: did,
+                category: selectedInterest === forYouTab ? Null.null : Null.Value(selectedInterest),
               },
             )
           }
@@ -238,7 +234,7 @@ let make = ({guide, ?showArrow}: props) => {
       label={translate(Lingui.msgTag`Find people to follow`)}
       onPress={() => {
         control->BadgeUi.openDialog
-        analytics->PostUi.metric("progressGuide:followDialog:open", dict{})
+        analytics->PostUi.metricEvent(MetricEvent.progressGuideFollowDialogOpen, {})
       }}
       size={gtPhone ? #small : #large}
       color=#primary

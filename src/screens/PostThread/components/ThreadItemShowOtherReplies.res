@@ -10,7 +10,7 @@ let \"ThreadItemShowOtherReplies" = React.component(({onPress}: props) => {
   <ThreadNavigationUi.OtherRepliesButton
     onPress={() => {
       onPress()
-      ThreadNavigationUi.showOtherRepliesMetric(analytics, dict{})->ignore
+      PostUi.metricEvent(analytics, MetricEvent.threadClickShowOtherReplies, {})->ignore
     }}
     label
   >
