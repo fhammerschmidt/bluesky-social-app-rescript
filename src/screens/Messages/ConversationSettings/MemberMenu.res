@@ -33,18 +33,6 @@ module RemovePrompt = {
   let make = Prompts.\"RemoveMemberPrompt"
 }
 
-module BlockDialog = {
-  type props = {
-    control: BadgeUi.dialogControl,
-    profile: ProfileModeration.view,
-    onBlock: unit => promise<unit>,
-    currentConvoId: string,
-  }
-
-  @module("#/components/moderation/BlockDialog")
-  external make: React.component<props> = "BlockDialog"
-}
-
 let memberLabel = (l, role) =>
   role == #owner ? l(Lingui.msg({message: "Admin"})) : l(Lingui.msg({message: "Invited"}))
 

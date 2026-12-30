@@ -676,7 +676,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
       onConfirm={() => onToggleReplyVisibility()->ignore}
       confirmButtonCta={l(Lingui.msgTag`Yes, hide`)}
     />
-    <PostMenuUi.BlockDialog control=blockPromptControl profile=postAuthor onBlock=onBlockAuthor />
+    <BlockDialog control=blockPromptControl profile=postAuthor onBlock=onBlockAuthor />
   </>
 })
 
