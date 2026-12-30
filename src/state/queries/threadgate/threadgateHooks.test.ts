@@ -13,7 +13,7 @@ const mockHidden = {
 jest.mock('#/state/session', () => ({
   usePdsClient: () => ({call: mockCall, assertDid: 'did:plc:a'}),
 }))
-jest.mock('#/state/queries', () => ({STALE: {MINUTES: {ONE: 60000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({oneMinute: 60000}))
 jest.mock('#/state/queries/post', () => ({useGetPost: () => jest.fn()}))
 jest.mock('#/state/queries/usePostThread/queryCache', () => ({
   useUpdatePostThreadThreadgateQueryCache: () => jest.fn(),

@@ -55,7 +55,7 @@ jest.mock('#/logger', () => ({
     error: (message: string, details: unknown) => mockError(message, details),
   },
 }))
-jest.mock('#/state/queries', () => ({STALE: {MINUTES: {ONE: 60000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({oneMinute: 60000}))
 const DID = 'did:plc:kat'
 const labeler = 'did:plc:labeler'
 const uri = (key: string) => `at://${DID}/app.bsky.actor.link/${key}`

@@ -12,8 +12,6 @@ let defaultModerationOpts: Profile.options = {
 @module("#/lexicons") @scope(("app", "bsky", "actor"))
 external search: Client.method<params, response> = "searchActorsTypeahead"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
-
 let actorsOf = data =>
   switch Nullable.make(data) {
   | Nullable.Value(data) => Nullable.make(data.actors)->Nullable.toOption->Option.getOr([])

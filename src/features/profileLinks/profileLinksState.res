@@ -214,7 +214,7 @@ let useOwnProfileLinksQuery = (did, options: option<queryOptions>) => {
   ReactQuery.useEnabledStaleQuery({
     queryKey: ownProfileLinksQueryKey(did),
     enabled,
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryFn: async () =>
       switch await readOwnerRefs((pdsClient, did)) {
       | Missing => []

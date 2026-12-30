@@ -11,8 +11,6 @@ let preferencesQueryKey = StructuredQueryKey.createQueryKey(
 
 type response = PreferenceDefaults.response
 
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external fifteenSeconds: float = "FIFTEEN"
-@module("#/state/queries") @scope("GCTIME") external gcInfinity: float = "INFINITY"
 type structuralSharing = (option<response>, response) => response
 @module("#/lib/functions") external replaceEqualDeep: structuralSharing = "replaceEqualDeep"
 @module("#/lib/strings/time") external getAge: Date.t => float = "getAge"
@@ -112,11 +110,11 @@ let usePreferencesQuery = () => {
   let chatClient = ListQueryContext.useChatClient()
   let assurance = useAgeAssurance()
   let query = ReactQuery.usePersistedSelectedQuery({
-    persistedStaleTime: fifteenSeconds,
+    persistedStaleTime: QueryTiming.fifteenSeconds,
     persistedSharing: replaceEqualDeep,
     persistedFocus: true,
     persistedKey: preferencesQueryKey,
-    persistedGcTime: gcInfinity,
+    persistedGcTime: QueryTiming.gcForever,
     persistedQuery: async () => {
       if !JsValue.isTruthy(Client.did(client)) {
         PreferenceDefaults.loggedOut
