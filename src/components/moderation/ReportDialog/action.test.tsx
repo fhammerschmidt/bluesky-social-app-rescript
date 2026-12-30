@@ -5,8 +5,8 @@ import {act, renderHook, waitFor} from '@testing-library/react-native'
 
 import {MOD_PROXY_DID} from '#/env'
 import {com, tools} from '#/lexicons'
-import {useSubmitReportMutation} from './action'
 import {initialState, type ReportState} from './ReportState'
+import {useSubmitReportMutation} from './ReportSubmission'
 import {type ParsedReportSubject} from './types'
 
 const mockCall = jest.fn()
@@ -16,6 +16,9 @@ jest.mock('@lingui/react', () => ({
   useLingui: () => ({_: (value: {message: string}) => value.message}),
 }))
 jest.mock('#/logger', () => ({logger: {info: jest.fn()}}))
+jest.mock('#/state/session/SessionContexts', () =>
+  jest.requireMock('#/state/session'),
+)
 jest.mock('#/state/session', () => ({
   useFirstPartyProxyClient: () => ({call: mockFirstPartyCall}),
   useThirdPartyProxyClient: () => ({call: mockCall}),
