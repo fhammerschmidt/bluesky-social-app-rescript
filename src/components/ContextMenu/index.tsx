@@ -10,13 +10,10 @@ import {
   useState,
 } from 'react'
 import {
-  BackHandler,
-  Dimensions,
   Keyboard,
   type LayoutChangeEvent,
   type LayoutRectangle,
   Pressable,
-  type ScaledSize,
   type StyleProp,
   useWindowDimensions,
   View,
@@ -38,8 +35,6 @@ import Animated, {
   useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
-  withSpring,
-  type WithSpringConfig,
 } from 'react-native-reanimated'
 import {
   useSafeAreaFrame,
@@ -63,197 +58,35 @@ import {
   ItemContext,
   MenuContext,
   useContextMenuContext,
-  useContextMenuItemContext,
   useContextMenuMenuContext,
-} from '#/components/ContextMenu/context'
+} from '#/components/ContextMenu/ContextMenuContext'
 import {
   type AuxiliaryViewProps,
-  type ContextType,
-  type ItemIconProps,
   type ItemProps,
-  type ItemTextProps,
   type Measurement,
   type TriggerProps,
 } from '#/components/ContextMenu/types'
 import {useInteractionState} from '#/components/hooks/useInteractionState'
-import {createPortalGroup} from '#/components/Portal'
 import {Text} from '#/components/Typography'
-import {IS_ANDROID, IS_IOS, IS_IPAD} from '#/env'
-import {Backdrop} from './Backdrop'
+import {Backdrop} from './ContextMenuBackdrop'
+import {Divider} from './ContextMenuItems'
+import {Portal} from './ContextMenuPortal'
 
+export {
+  Divider,
+  ItemIcon,
+  ItemRadio,
+  ItemText,
+  LabelText,
+} from './ContextMenuItems'
+export {Provider} from './ContextMenuProvider'
+export {Root} from './ContextMenuRoot'
 export {
   type DialogControlProps as ContextMenuControlProps,
   useDialogControl as useContextMenuControl,
 } from '#/components/Dialog'
 
-const {Provider: PortalProvider, Outlet, Portal} = createPortalGroup()
-
-const SPRING_IN: WithSpringConfig = {
-  mass: 0.75,
-  damping: 300,
-  stiffness: 1200,
-}
-
-const SPRING_OUT: WithSpringConfig = {
-  mass: IS_IOS ? 1.25 : 0.75,
-  damping: 150,
-  stiffness: 1000,
-}
-
 const HOVER_ACTIVATION_DISTANCE = 10
-
-/**
- * Needs placing near the top of the provider stack, but BELOW the theme provider.
- */
-export function Provider({children}: {children: React.ReactNode}) {
-  return (
-    <PortalProvider>
-      {children}
-      <Outlet />
-    </PortalProvider>
-  )
-}
-
-export function Root({children}: {children: React.ReactNode}) {
-  const haptics = useHaptics()
-  const [mode, setMode] = useState<'full' | 'auxiliary-only'>('full')
-  const [measurement, setMeasurement] = useState<Measurement | null>(null)
-  const returnLocationSV = useSharedValue<{x: number; y: number} | null>(null)
-  const animationSV = useSharedValue(0)
-  const translationSV = useSharedValue(0)
-  const isFocused = useIsFocused()
-  const hoverables = useRef<
-    Map<string, {id: string; rect: Measurement; onTouchUp: () => void}>
-  >(new Map())
-  const hoverablesSV = useSharedValue<
-    Record<string, {id: string; rect: Measurement}>
-  >({})
-  const syncHoverablesThrottleRef =
-    useRef<ReturnType<typeof setTimeout>>(undefined)
-  const [hoveredMenuItem, setHoveredMenuItem] = useState<string | null>(null)
-
-  const onHoverableTouchUp = useCallback((id: string) => {
-    const hoverable = hoverables.current.get(id)
-    if (!hoverable) {
-      logger.warn(`No such hoverable`, {id})
-      return
-    }
-    hoverable.onTouchUp()
-  }, [])
-
-  const registerHoverable = useCallback(
-    (id: string, rect: Measurement, onTouchUp: () => void) => {
-      hoverables.current.set(id, {id, rect, onTouchUp})
-      // we need this data on the UI thread, but we want to limit cross-thread communication
-      // and this function will be called in quick succession, so we need to throttle it
-      if (syncHoverablesThrottleRef.current)
-        clearTimeout(syncHoverablesThrottleRef.current)
-      syncHoverablesThrottleRef.current = setTimeout(() => {
-        syncHoverablesThrottleRef.current = undefined
-        hoverablesSV.set(
-          Object.fromEntries(
-            [...hoverables.current.entries()].map(([id, {rect}]) => [
-              id,
-              {id, rect},
-            ]),
-          ),
-        )
-      }, 1)
-    },
-    [hoverablesSV],
-  )
-
-  const onCompletedClose = useCallback(() => {
-    hoverables.current.clear()
-    setMeasurement(null)
-  }, [])
-
-  const context = useMemo(
-    () =>
-      ({
-        isOpen: !!measurement && isFocused,
-        measurement,
-        returnLocationSV,
-        animationSV,
-        translationSV,
-        mode,
-        open: (evt: Measurement, mode: 'full' | 'auxiliary-only') => {
-          setMeasurement(evt)
-          setMode(mode)
-          animationSV.set(withSpring(1, SPRING_IN))
-          // reset return location
-          returnLocationSV.set(null)
-        },
-        close: () => {
-          animationSV.set(
-            withSpring(0, SPRING_OUT, finished => {
-              if (finished) {
-                hoverablesSV.set({})
-                translationSV.set(0)
-                // note: return location has to be reset on open,
-                // rather than on close, otherwise there's a flicker
-                // where the reanimated update is faster than the react render
-                scheduleOnRN(onCompletedClose)
-              }
-            }),
-          )
-        },
-        registerHoverable,
-        hoverablesSV,
-        onTouchUpMenuItem: onHoverableTouchUp,
-        hoveredMenuItem,
-        setHoveredMenuItem: item => {
-          if (item) haptics.selection()
-          setHoveredMenuItem(item)
-        },
-      }) satisfies ContextType,
-    [
-      measurement,
-      returnLocationSV,
-      setMeasurement,
-      onCompletedClose,
-      isFocused,
-      animationSV,
-      translationSV,
-      hoverablesSV,
-      registerHoverable,
-      onHoverableTouchUp,
-      hoveredMenuItem,
-      setHoveredMenuItem,
-      haptics,
-      mode,
-    ],
-  )
-
-  useEffect(() => {
-    if (IS_ANDROID && context.isOpen) {
-      const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-        context.close()
-        return true
-      })
-
-      return () => listener.remove()
-    }
-  }, [context])
-
-  useEffect(() => {
-    if (!IS_IPAD || !context.isOpen) return
-
-    // The captured preview and hit targets belong to the pre-resize layout.
-    const {width, height} = Dimensions.get('window')
-    const subscription = Dimensions.addEventListener(
-      'change',
-      ({window}: {window: ScaledSize}) => {
-        if (window.width !== width || window.height !== height) {
-          context.close()
-        }
-      },
-    )
-    return () => subscription.remove()
-  }, [context])
-
-  return <Context.Provider value={context}>{children}</Context.Provider>
-}
 
 export function Trigger({
   children,
@@ -912,95 +745,6 @@ export function Item({
           : children}
       </ItemContext.Provider>
     </Pressable>
-  )
-}
-
-export function ItemText({children, style}: ItemTextProps) {
-  const t = useTheme()
-  const {disabled, destructive} = useContextMenuItemContext()
-  return (
-    <Text
-      numberOfLines={2}
-      ellipsizeMode="middle"
-      style={[
-        a.flex_1,
-        a.text_md,
-        a.font_medium,
-        style,
-        destructive && {color: t.palette.negative_500},
-        disabled && t.atoms.text_contrast_low,
-      ]}>
-      {children}
-    </Text>
-  )
-}
-
-export function ItemIcon({icon: Comp}: ItemIconProps) {
-  const t = useTheme()
-  const {disabled, destructive} = useContextMenuItemContext()
-  return (
-    <Comp
-      size="md"
-      fill={
-        disabled
-          ? t.atoms.text_contrast_low.color
-          : destructive
-            ? t.palette.negative_500
-            : t.atoms.text.color
-      }
-    />
-  )
-}
-
-export function ItemRadio({selected}: {selected: boolean}) {
-  const t = useTheme()
-  return (
-    <View
-      style={[
-        a.justify_center,
-        a.align_center,
-        a.rounded_full,
-        t.atoms.border_contrast_high,
-        {
-          borderWidth: 1,
-          height: 20,
-          width: 20,
-        },
-      ]}>
-      {selected ? (
-        <View
-          style={[
-            a.absolute,
-            a.rounded_full,
-            {height: 14, width: 14},
-            selected ? {backgroundColor: t.palette.primary_500} : {},
-          ]}
-        />
-      ) : null}
-    </View>
-  )
-}
-
-export function LabelText({children}: {children: React.ReactNode}) {
-  const t = useTheme()
-  return (
-    <Text
-      style={[
-        a.font_semi_bold,
-        t.atoms.text_contrast_medium,
-        {marginBottom: -8},
-      ]}>
-      {children}
-    </Text>
-  )
-}
-
-export function Divider() {
-  const t = useTheme()
-  return (
-    <View
-      style={[t.atoms.border_contrast_low, a.flex_1, {borderTopWidth: 3}]}
-    />
   )
 }
 

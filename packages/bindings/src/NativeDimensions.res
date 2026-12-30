@@ -10,3 +10,9 @@ type subscription
 external addEventListener: (string, unit => unit) => subscription = "addEventListener"
 
 @send external remove: subscription => unit = "remove"
+
+type windowChange = {window: dimensions}
+
+@module("react-native") @scope("Dimensions")
+external addWindowChangeListener: (@as("change") _, windowChange => unit) => subscription =
+  "addEventListener"

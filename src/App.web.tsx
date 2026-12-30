@@ -51,7 +51,7 @@ import {Provider as HiddenRepliesProvider} from '#/state/threadgateHiddenReplies
 import {Shell} from '#/view/shell/AppShell'
 import {ThemeProvider as Alf} from '#/alf'
 import {useColorModeTheme} from '#/alf/util/useColorModeTheme'
-import {Provider as ContextMenuProvider} from '#/components/ContextMenu'
+import {Provider as ContextMenuProvider} from '#/components/ContextMenu/ContextMenuProvider'
 import {useLandingEntry} from '#/components/hooks/useLandingEntry'
 import {Provider as IntentDialogProvider} from '#/components/intents/IntentDialogs'
 import {Provider as LightboxStateProvider} from '#/components/Lightbox/lightboxState'

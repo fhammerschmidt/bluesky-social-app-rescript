@@ -276,11 +276,11 @@ module HoverDot = {
 
 module BackdropAction = {
   type props = {
-    accessibilityRole: [#button],
+    accessibilityRole?: [#button],
     accessibilityLabel: string,
     accessibilityHint: string,
     style: NativeStyle.t,
-    onPress: unit => unit,
+    onPress?: unit => unit,
   }
 
   @module("react-native") external make: React.component<props> = "Pressable"

@@ -383,3 +383,9 @@ external useEffect12: (
 @module("react") external useEffectEvent2: (('a, 'b) => unit) => ('a, 'b) => unit = "useEffectEvent"
 
 @module("react-dom") external flushSync: (unit => unit) => unit = "flushSync"
+
+@module("react")
+external useMemo14: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n),
+) => 'result = "useMemo"

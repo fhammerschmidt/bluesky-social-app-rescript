@@ -105,20 +105,7 @@
       "count": 2
     }
   },
-  "src/components/FocusScope/index.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
   "src/components/Menu/types.ts": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "src/components/Portal.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
     }

@@ -887,3 +887,6 @@ type timingEasingCallbackFn = (float, easingTimingConfig, ~callback: unit => uni
 
 @module("react-native-reanimated")
 external withTimingEasingCallbackValue: timingEasingCallbackFn = "withTiming"
+
+@module("react-native-reanimated")
+external withSpringFinished: (float, springConfig, option<bool> => unit) => float = "withSpring"
