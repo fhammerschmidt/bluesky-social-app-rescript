@@ -74,40 +74,10 @@ let reset = () =>
     Promise.resolve()
   }
 
-// These app-owned boundaries still share the original TS notification parser.
-type notificationPayload
-@get external reason: notificationPayload => string = "reason"
-@get external recipientDid: notificationPayload => string = "recipientDid"
-@get external convoId: notificationPayload => string = "convoId"
+module Payload = NotificationPayload
+module Log = NotificationLogger
 
-@module("#/lib/hooks/useNotificationHandler") @return(nullable)
-external getNotificationPayload: ExpoNotifications.notification => option<notificationPayload> =
-  "getNotificationPayload"
-
-@module("#/lib/hooks/useNotificationHandler")
-external isChatNotificationPayload: notificationPayload => bool = "isChatNotificationPayload"
-
-@module("#/lib/hooks/useNotificationHandler")
-external isModerationNotificationPayload: notificationPayload => bool =
-  "isModerationNotificationPayload"
-
-@module("#/lib/hooks/useNotificationHandler")
-external storePayloadForAccountSwitch: notificationPayload => unit = "storePayloadForAccountSwitch"
-
-@module("#/lib/hooks/useNotificationHandler")
-external takeStoredModerationPush: option<string> => option<ModerationPush.payload> =
-  "takeStoredModerationPush"
-
-@module("#/lib/hooks/useNotificationHandler") @return(nullable)
-external notificationToURL: notificationPayload => option<string> = "notificationToURL"
-
-// Only used after the notification parser and moderation discriminator validate the payload.
-external moderationPayload: notificationPayload => ModerationPush.payload = "%identity"
-
-let navigateModeration = payload => {
-  let {name, params} = ModerationPush.moderationPushDestination(payload)
-  navigate({name: (name :> string), params})->ignore
-}
+let navigateModeration = payload => navigate(Payload.moderationDestination(payload))->ignore
 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
@@ -131,13 +101,6 @@ type navigationMetadata = {previousScreen: option<string>, currentScreen: option
 @module("#/analytics/metadata")
 external setNavigationMetadata: navigationMetadata => unit = "setNavigationMetadata"
 
-type loggerContext
-@get external loggerContext: PostUi.logger => loggerContext = "Context"
-@get external notificationsContext: loggerContext => string = "Notifications"
-@send external useChild: (PostUi.logger, string) => PostUi.logger = "useChild"
-@send external debug: (PostUi.logger, string, 'data) => unit = "debug"
-@send external debugMessage: (PostUi.logger, string) => unit = "debug"
-@send external error: (PostUi.logger, string, 'data) => unit = "error"
 @send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 @get external aaTest: PostUi.features => string = "AATest"
 @module("#/lib/once") external useCallOnce: (unit => unit) => unit => unit = "useCallOnce"
@@ -149,8 +112,7 @@ type props = {children?: React.element, restricted?: bool}
 let make = ({?children, ?restricted}: props) => {
   let queryClient = ReactQuery.useQueryClient()
   let ax = PostUi.useAnalytics()
-  let logger = PostUi.logger(ax)
-  let notyLogger = useChild(logger, notificationsContext(loggerContext(logger)))
+  let notyLogger = Log.useNotificationsChild(ax)
   let theme = UseColorSchemeStyle.useColorSchemeStyle(
     ReactNavigation.defaultTheme,
     ReactNavigation.darkTheme,
@@ -165,25 +127,25 @@ let make = ({?children, ?restricted}: props) => {
   UseLogAppQrOpen.useLogAppQrOpen(linkingUrl)
 
   let prepareAccountSwitch = payload => {
-    storePayloadForAccountSwitch(payload)
+    Payload.storePayloadForAccountSwitch(Some(payload))
     closeAllActiveElements()
-    switch accounts->Array.find(account => account.did === recipientDid(payload)) {
+    switch accounts->Array.find(account => account.did === Payload.recipientDid(payload)) {
     | Some(account) => onPressSwitchAccount(account, #Notification)->ignore
     | None => setShowLoggedOut(true)
     }
   }
   let belongsToAccount = payload =>
-    Some(recipientDid(payload)) === currentAccount->Option.map(account => account.did)
+    Some(Payload.recipientDid(payload)) === currentAccount->Option.map(account => account.did)
 
   // Non-reactive because we need the latest hook state after async work.
   let handleChatNotification = useNonReactiveCallback(payload => {
-    debug(notyLogger, "handleChatNotification", {"payload": payload})
+    Log.debug(notyLogger, "handleChatNotification", {"payload": payload})
     if !belongsToAccount(payload) {
       prepareAccountSwitch(payload)
     } else {
-      let params: option<NavigationActionTypes.messagesParams> = switch reason(payload) {
+      let params: option<NavigationActionTypes.messagesParams> = switch Payload.reason(payload) {
       | "chat-message" | "chat-reaction" | "chat-added-to-group" =>
-        Some({pushToConversation: convoId(payload)})
+        Some({pushToConversation: Payload.convoId(payload)})
       // A removed/rejected group conversation is unavailable to the recipient.
       | _ => None
       }
@@ -203,36 +165,40 @@ let make = ({?children, ?restricted}: props) => {
         | None => ()
         | Some(response) =>
           NativeControl.tryCatchSync(ExpoNotifications.clearLastNotificationResponse, rawError =>
-            error(
+            Log.error(
               notyLogger,
               "handlePushNotificationEntry: error clearing notification response",
               {"error": rawError},
             )
           )
-          switch getNotificationPayload(response.notification) {
+          switch Payload.getNotificationPayload(response.notification)->Null.toOption {
           | None => ()
           | Some(payload) =>
-            if !isModerationNotificationPayload(payload) {
-              debug(notyLogger, "handlePushNotificationEntry: response", {"response": response})
+            if !Payload.isModerationNotificationPayload(payload) {
+              Log.debug(notyLogger, "handlePushNotificationEntry: response", {"response": response})
             }
-            metric(ax, "notifications:openApp", {"reason": reason(payload), "causedBoot": true})
-            if isModerationNotificationPayload(payload) {
+            metric(
+              ax,
+              "notifications:openApp",
+              {"reason": Payload.reason(payload), "causedBoot": true},
+            )
+            switch Payload.classify(payload) {
+            | Moderation(parsed) =>
               if belongsToAccount(payload) {
-                navigateModeration(moderationPayload(payload))
+                navigateModeration(parsed)
               } else {
                 prepareAccountSwitch(payload)
               }
-            } else if isChatNotificationPayload(payload) {
-              handleChatNotification(payload)
-            } else {
-              switch notificationToURL(payload) {
+            | Chat(payload) => handleChatNotification(payload)
+            | Ordinary(payload) =>
+              switch Payload.notificationToURL(Nullable.make(payload))->Null.toOption {
               | Some("/notifications") =>
                 resetToTab(#Notifications)
-                debugMessage(notyLogger, "handlePushNotificationEntry: default navigate")
+                Log.debugMessage(notyLogger, "handlePushNotificationEntry: default navigate")
               | Some(path) if path !== "" =>
                 let (screen, params) = Routes.router.matchPath(path)
                 navigateToPath(path)->ignore
-                debug(
+                Log.debug(
                   notyLogger,
                   "handlePushNotificationEntry: navigate",
                   {"screen": screen, "params": params},
@@ -250,7 +216,7 @@ let make = ({?children, ?restricted}: props) => {
     let currentScreen = getCurrentRouteName()
     setNavigationMetadata({previousScreen: currentScreen, currentScreen})
     previousScreen.current = currentScreen
-    switch takeStoredModerationPush(currentAccount->Option.map(account => account.did)) {
+    switch Payload.takeStoredModerationPush(currentAccount->Option.map(account => account.did)) {
     | Some(payload) =>
       ReactQuery.invalidateQueries(
         queryClient,

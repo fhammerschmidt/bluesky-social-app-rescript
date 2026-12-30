@@ -71,7 +71,7 @@ module Inner = {
     let {state: policy} = AppShellUi.usePolicyUpdateContext()
     let closeAny = AppShellUi.useCloseAnyActiveElement()
     AppShellUi.useNotificationsRegistration()
-    AppShellUi.useNotificationsHandler()
+    UseNotificationHandler.useNotificationsHandler()
     AppShellUi.useNotificationChannels()
     React.useEffect1(() =>
       if AppEnv.isAndroid {

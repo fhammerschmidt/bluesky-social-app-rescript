@@ -65,9 +65,6 @@ external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElem
 @module("#/lib/notifications/notifications")
 external useNotificationsRegistration: unit => unit = "useNotificationsRegistration"
 
-@module("#/lib/hooks/useNotificationHandler")
-external useNotificationsHandler: unit => unit = "useNotificationsHandler"
-
 @module("#/lib/notifications/channels")
 external useNotificationChannels: unit => unit = "useNotificationChannels"
 
