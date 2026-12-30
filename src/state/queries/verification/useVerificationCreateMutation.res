@@ -58,7 +58,7 @@ let useVerificationCreateMutation = () => {
       )->ignore
     },
     onSuccess: async (_, {profile}: input) => {
-      PostUi.metric(ax, "verification:create", dict{})
+      PostUi.metricEvent(ax, MetricEvent.verificationCreate, {})
       await updateCache({profile: profile})
     },
   })

@@ -22,15 +22,6 @@ external savedFeeds: ProfileListScreenUi.preferences => option<array<RescriptAtp
 type haptics = {confirm: unit => unit}
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 
-type moderationMetric = {listType: [#mute | #block]}
-
-@send
-external metric: (
-  PostUi.analytics,
-  [#"moderation:subscribedToList" | #"moderation:unsubscribedFromList"],
-  moderationMetric,
-) => unit = "metric"
-
 @module("#/components/Toast") external showToast: string => unit = "show"
 type errorToast = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showErrorToast: (string, errorToast) => unit = "show"
@@ -124,11 +115,5 @@ external useRemoveFeedMutation: unit => mutation<RescriptAtproto.SavedFeed.t> =
   "useRemoveFeedMutation"
 
 type optOutAction = [#optOut | #undo]
-type optOutMetric = {starterPack: string, action: optOutAction}
-
-@send
-external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMetric) => unit =
-  "metric"
-
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"

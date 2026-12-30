@@ -171,9 +171,8 @@ let useStaticNodes =
     let postUri = PostView.uri(post)
     let meta = ReactState.useMemo8(
       () =>
-        React.jsx(
-          PostMeta.make,
-          ThreadPostPresentation.metaProps(
+        <PostMeta
+          {...ThreadPostPresentation.metaProps(
             ~author,
             ~moderation,
             ~timestamp,
@@ -182,8 +181,8 @@ let useStaticNodes =
             ~postHref,
             ~postUri,
             ~style=metaStyle,
-          ),
-        ),
+          )}
+        />,
       (moderation, author, timestamp, postUri, postHref, editedAt, topic, metaStyle),
     )
     let (

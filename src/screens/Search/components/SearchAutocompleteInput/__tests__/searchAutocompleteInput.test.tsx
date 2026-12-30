@@ -103,12 +103,14 @@ jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
     return mockItems
   },
 }))
-jest.mock('#/components/Autocomplete', () => ({
-  Autocomplete: (props: Drop) => {
+jest.mock('#/components/Autocomplete', () => {
+  const Autocomplete = (props: Drop) => {
+    'use no memo'
     mockDropdown(props)
     return <MockText>autocomplete results</MockText>
-  },
-}))
+  }
+  return {Autocomplete, make: Autocomplete}
+})
 jest.mock('#/components/forms/SearchInput', () => ({
   SearchInput: (props: InputProps) => {
     mockInput(props)

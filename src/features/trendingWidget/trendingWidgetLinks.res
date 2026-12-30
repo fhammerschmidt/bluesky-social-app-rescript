@@ -10,7 +10,7 @@ let sizeParam = "ref_size"
 
 type topicInput = {rank: float, recId: Nullable.t<string>}
 type topicClick = {path: string, rank: float, recId: option<string>}
-type exploreClick = {size: option<string>}
+type exploreClick = DiscoveryMetricPayloads.trendingWidgetExploreClick
 
 @val external number: Null.t<string> => float = "Number"
 @val @scope("Number") external isInteger: float => bool = "isInteger"
@@ -53,7 +53,7 @@ let parseWidgetTopicClick = url => {
   }
 }
 
-let parseWidgetExploreClick = url => {
+let parseWidgetExploreClick = (url): option<exploreClick> => {
   let params = url->Url.searchParams
   if params->Url.get(src) != Null.make(refSrc) || params->Url.has(rankParam) {
     None

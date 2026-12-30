@@ -1,4 +1,4 @@
-import {readFeatureBootstrap} from './index.web'
+import {readFeatureBootstrap} from '../FeatureBootstrapWeb'
 
 const options = {apiHost: 'https://events.test/gb', clientKey: 'sdk-test'}
 const payload = {

@@ -136,8 +136,8 @@ let \"ChatListItem" = (props: U.props) => {
     | Null.Value(convo) =>
       let props = {U.convo, moderationOpts, showMenu, selected, children}
       switch convo.kind {
-      | #direct => React.jsx(DirectChatItem.make, props)
-      | #group => React.jsx(GroupChatItem.make, props)
+      | #direct => <DirectChatItem {...props} />
+      | #group => <GroupChatItem {...props} />
       }
     | Null.Null => React.null
     }

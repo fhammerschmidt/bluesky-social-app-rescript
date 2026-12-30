@@ -164,7 +164,7 @@ module SubmitButton = {
   let make = \"SubmitButton"
 }
 
-let withApi = (ref: React.ref<Nullable.t<C.composerApi>>, f) =>
+let withApi = (ref: React.ref<Nullable.t<ComposerEditor.internalApi>>, f) =>
   switch ref.current {
   | Nullable.Value(api) => f(api)
   | _ => ()
@@ -172,8 +172,8 @@ let withApi = (ref: React.ref<Nullable.t<C.composerApi>>, f) =>
 
 let withInput = (ref, f) =>
   withApi(ref, api =>
-    switch api.C.input {
-    | Nullable.Value(input) => f(input)
+    switch api.ComposerEditor.input {
+    | Some(input) => f(input)
     | _ => ()
     }
   )
@@ -187,7 +187,7 @@ let \"MessageComposer" = (props: props) => {
   let loading = props.loading->Option.getOr(false)
   let editable = !needsEmailVerification && !loading
   let {getDraft, clearDraft} = MessageDrafts.useMessageDraft()
-  let composerInternalApiRef = C.useComposerInternalApiRef()
+  let composerInternalApiRef = ComposerEditor.useComposerInternalApiRef()
   let replies = MessageReplies.useMessageReplies()
   let replyTo = replies->C.rawReply
   let clearReply = replies.clearReply
@@ -199,8 +199,8 @@ let \"MessageComposer" = (props: props) => {
   let stagePendingText = ReactState.useStringEffectEvent(pending =>
     withApi(composerInternalApiRef, composerApi => {
       let nextText = text != "" ? `${text}\n${pending}` : pending
-      composerApi->C.clear
-      composerApi->C.insert(nextText)
+      composerApi.clear()
+      composerApi.insert(nextText)
       setText(nextText)
       navigation->C.setParams({text: None})
     })
@@ -214,17 +214,19 @@ let \"MessageComposer" = (props: props) => {
   }, (pendingText, editable))
   React.useEffect2(() => {
     if JsValue.isTruthy(replyTo) {
-      withInput(composerInternalApiRef, C.focus)
+      withInput(composerInternalApiRef, input => input.Tapper.focus())
     }
     None
   }, (replyTo, composerInternalApiRef))
   React.useEffect2(() => {
     if C.isWeb && editable {
-      withInput(composerInternalApiRef, C.focus)
+      withInput(composerInternalApiRef, input => input.Tapper.focus())
     }
     None
   }, (editable, composerInternalApiRef))
-  let blur = C.useNonReactiveCallback(() => withInput(composerInternalApiRef, C.blur))
+  let blur = C.useNonReactiveCallback(() =>
+    withInput(composerInternalApiRef, input => input.Tapper.blur())
+  )
   let \"IS_ANDROID" = C.isAndroid
   NativeKeyboardController.useHandler({
     onEnd: @directive("'worklet'") evt => {
@@ -257,9 +259,9 @@ let \"MessageComposer" = (props: props) => {
         haptics->C.confirm
         setEmbed(None)
         clearReply()
-        withApi(composerInternalApiRef, C.clear)
+        withApi(composerInternalApiRef, api => api.clear())
         if C.isWeb {
-          withInput(composerInternalApiRef, C.focus)
+          withInput(composerInternalApiRef, input => input.Tapper.focus())
         }
         C.requestFrame(() => {
           isSubmittingRef.current = false
@@ -305,7 +307,7 @@ let \"MessageComposer" = (props: props) => {
     <C.AnchorView
       collapsable=false
       ref={C.nativeRef(node =>
-        withApi(composerInternalApiRef, api => api->C.setAutocompleteAnchor(node))
+        withApi(composerInternalApiRef, api => api.setAutocompleteAnchor(node))
       )}
     >
       <C.GlassContainer
@@ -327,12 +329,12 @@ let \"MessageComposer" = (props: props) => {
             {if C.isWeb && !loading {
               <C.EmojiRoot
                 onEmojiSelect={emoji =>
-                  withApi(composerInternalApiRef, api => api->C.insert(emoji.native_))}
+                  withApi(composerInternalApiRef, api => api.insert(emoji.native_))}
                 nextFocusRef={() =>
                   switch composerInternalApiRef.current {
                   | Nullable.Value(api) =>
                     switch api.input {
-                    | Nullable.Value(input) => input->C.element
+                    | Some(input) => input.Tapper.element
                     | _ => Nullable.undefined
                     }
                   | _ => Nullable.undefined
@@ -383,14 +385,14 @@ let \"MessageComposer" = (props: props) => {
             } else {
               React.null
             }}
-            <C.Composer
-              nativeID=textInputId
+            <ComposerEditor
+              nativeID=?textInputId
               label={l(Lingui.msg({message: "Message input field"}))}
               placeholder={loading
                 ? l(Lingui.msg({message: "Loading chat…", context: "placeholder"}))
                 : l(Lingui.msg({message: "Message", context: "description"}))}
               autocompletePlacement=#"top-start"
-              internalApiRef=composerInternalApiRef
+              internalApiRef={ReactRef.Object(composerInternalApiRef)}
               defaultValue=text
               editable
               maxRows=12.0
@@ -412,8 +414,13 @@ let \"MessageComposer" = (props: props) => {
                   setEmbed(Some(facet.value))
                 }}
               onRequestSubmit={req => {
-                if !(req.platform == "web" && JsValue.isTruthy(req.shiftKey)) {
-                  req.nativeEvent->BadgeUi.preventDefault
+                switch req {
+                | ComposerEditor.Web({shiftKey: true}) => ()
+                | Web({nativeEvent}) =>
+                  BrowserNavigation.preventKeyDefault(nativeEvent)
+                  handleSubmit()
+                | Native({nativeEvent}) =>
+                  NativeTextInput.Field.preventEditingDefault(nativeEvent)
                   handleSubmit()
                 }
               }}

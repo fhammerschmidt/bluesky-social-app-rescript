@@ -22,22 +22,6 @@ external knownLikersFeature: string = "PostThreadKnownLikersEnable"
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiveCallback"
 
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: [#PostThreadItem],
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
-
-module ProfileHoverCard = {
-  type props = {did: string, style: NativeStyle.t, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module StatLink = {
   type props = {to: string, label: string, children: React.element}
   @module("#/components/Link") external make: React.component<props> = "Link"
@@ -67,5 +51,5 @@ external embedProps: (
   ~viewContext: PostEmbed.viewContext,
   ~onOpen: unit => unit,
   ~post: PostView.t,
-  ~feedDescriptor: Nullable.t<string>,
+  ~feedDescriptor: option<string>,
 ) => PostEmbed.embedProps = ""

@@ -12,9 +12,9 @@ type breakpoints = {gtMobile: bool, gtTablet: bool}
 @module("#/alf") external useBreakpoints: unit => breakpoints = "useBreakpoints"
 @module("#/lib/strings/errors") external cleanError: string => string = "cleanError"
 type retry = unit => promise<unknown>
-type emptyStateIcon = TEMPLATE.icon
+type emptyStateIcon = EmptyState.icon
 
-type emptyStateButton = EmptyStateUi.button<unit => unit>
+type emptyStateButton = EmptyState.button<unit => unit>
 
 module RetryButton = {
   type props = {
@@ -26,23 +26,6 @@ module RetryButton = {
   }
 
   @module("#/components/Button") external make: React.component<props> = "Button"
-}
-
-module Error = {
-  type props = {
-    title: string,
-    message: string,
-    onRetry: option<retry>,
-    onGoBack: option<unit => unit>,
-    hideBackButton: option<bool>,
-  }
-
-  @module("#/components/Error") external make: React.component<props> = "Error"
-}
-
-module EmptyState = {
-  type props = {icon: option<emptyStateIcon>, message: string, button: option<emptyStateButton>}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
 }
 
 module ListFooterMaybeError = {
@@ -237,9 +220,9 @@ let \"ListMaybePlaceholder" = (
       | Nullable.Value(message) => message
       | _ => l(Lingui.msg({message: "Something went wrong!"}))
       }}
-      onRetry
-      onGoBack
-      hideBackButton
+      ?onRetry
+      ?onGoBack
+      ?hideBackButton
     />
   } else if useEmptyState->Option.getOr(false) {
     <Views.Centered
@@ -247,7 +230,7 @@ let \"ListMaybePlaceholder" = (
       sideBorders={sideBorders->Nullable.toOption->Option.getOr(gtMobile)}
     >
       <EmptyState
-        icon=emptyStateIcon
+        icon=?{emptyStateIcon->Option.map(Null.make)}
         message={switch emptyMessage {
         | Nullable.Value(message) => message
         | _ =>
@@ -255,7 +238,7 @@ let \"ListMaybePlaceholder" = (
             ? l(Lingui.msg({message: "No results found"}))
             : l(Lingui.msg({message: "Page not found"}))
         }}
-        button=emptyStateButton
+        button=?emptyStateButton
       />
     </Views.Centered>
   } else if !(noEmpty->Option.getOr(false)) {
@@ -271,9 +254,9 @@ let \"ListMaybePlaceholder" = (
       | Nullable.Value(message) => message
       | _ => l(Lingui.msg({message: "We're sorry! We can't find the page you were looking for."}))
       }}
-      onRetry
-      onGoBack
-      hideBackButton
+      ?onRetry
+      ?onGoBack
+      ?hideBackButton
     />
   } else {
     React.null

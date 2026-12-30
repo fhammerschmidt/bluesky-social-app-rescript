@@ -96,7 +96,7 @@ module InnerFlatListView = {
     let {?ref} = props
     let ref = ref->Option.getOr(ReactRef.Null)
     let {?label, style: ?listStyle, ?webInnerStyle, ?webInnerContentContainerStyle, ?footer} = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       ["ref", "label", "style", "webInnerStyle", "webInnerContentContainerStyle", "footer"],
     )

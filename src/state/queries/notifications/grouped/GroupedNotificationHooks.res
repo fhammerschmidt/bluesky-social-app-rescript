@@ -2,8 +2,6 @@ module Types = GroupedNotificationTypes
 module Queries = GroupedNotificationQueries
 module Select = GroupedNotificationSelect
 
-@module("#/state/queries") @scope("STALE") external infinity: float = "INFINITY"
-
 type groupInput = {notificationId: string, group: Types.actorGroup}
 
 type actorPages = ReactQuery.infiniteData<GroupActors.groupActorsPage>
@@ -34,7 +32,7 @@ let useGroupActorsQuery =
       ReactQuery.infiniteData<GroupActors.groupActorsPage>,
     > = ReactQuery.usePagedInfiniteQuery({
       enabled: false,
-      staleTime: infinity,
+      staleTime: QueryTiming.staleForever,
       queryKey: Queries.createGroupActorsQueryKey({notificationId: notificationId}),
       queryFn: async input => {
         let pageParam = input->ReactQuery.inputPageParam->Nullable.getUnsafe
@@ -129,7 +127,7 @@ let useGroupedNotificationsQuery =
     let key = React.useMemo1(() => Queries.createGroupedNotificationsQueryKey({feed: feed}), [feed])
     let options = ReactState.useMemo8(() => {
       ReactQuery.enabled: isEnabled,
-      staleTime: infinity,
+      staleTime: QueryTiming.staleForever,
       queryKey: key,
       queryFn: input => Queries.loadGroupedNotificationsPage(client, feed, viewerDid, input),
       initialPageParam: Nullable.undefined,

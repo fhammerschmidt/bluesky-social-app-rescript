@@ -3,11 +3,6 @@ module Style = NativeStyle
 
 @get external sourceKind: FeedQueries.savedFeedSourceInfo => string = "type"
 @get external sourceAvatar: FeedQueries.savedFeedSourceInfo => option<string> = "avatar"
-type feedMetric = {feedUri: string, feedDescriptor: string}
-
-@send
-external feedClick: (PostUi.analytics, @as("desktopFeeds:feed:click") _, feedMetric) => unit =
-  "metric"
 
 let rowStyle = (theme: Ui.theme, current) => Style.Array([
   Ui.flexRow,
@@ -167,7 +162,11 @@ let make = () => {
             feedInfo
             current
             onPress={() => {
-              feedClick(analytics, {feedUri: feedInfo.uri, feedDescriptor: feed})
+              PostUi.metricEvent(
+                analytics,
+                MetricEvent.desktopFeedsFeedClick,
+                {feedUri: feedInfo.uri, feedDescriptor: feed},
+              )
               setSelectedFeed(Nullable.make(feed))
               ReactNavigation.dispatch(
                 navigation,

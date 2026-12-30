@@ -154,7 +154,6 @@ let getAvatarTypeFromUri = uri => getFeedTypeFromUri(uri) == #feed ? #algo : #li
 @module("#/state/session")
 external useAppviewClient: unit => RescriptAtproto.Client.t = "useAppviewClient"
 
-@module("#/state/queries") @scope("STALE") external infinity: float = "INFINITY"
 type generatorParams = {feed: string}
 type generatorResult = {view: RescriptAtproto.FeedView.t}
 type listParams = {list: string, limit: int}
@@ -171,7 +170,7 @@ let useFeedSourceInfoQuery = ({uri} as props: queryProps) => {
   let kind = getFeedTypeFromUri(uri)
   let client = useAppviewClient()
   ReactQuery.useQueryWithError({
-    staleTime: infinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: feedSourceInfoQueryKey(props),
     queryFn: async () =>
       if kind == #feed {

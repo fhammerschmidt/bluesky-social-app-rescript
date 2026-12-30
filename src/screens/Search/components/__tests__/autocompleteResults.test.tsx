@@ -98,18 +98,20 @@ jest.mock('#/components/Autocomplete/TopicAutocomplete', () => ({
     return mockTopics
   },
 }))
-jest.mock('#/components/Autocomplete/AutocompleteItemTopic', () => ({
-  TopicSuggestion: ({
+jest.mock('#/components/Autocomplete/AutocompleteItemTopic', () => {
+  const TopicSuggestion = ({
     topic,
     children,
   }: {
     topic: typeof mockTopic
     children: (label: string, content: React.ReactNode) => React.ReactNode
   }) => {
+    'use no memo'
     mockTopicSuggestion(topic)
     return children('Topic: ' + topic.value, <MockText>{topic.value}</MockText>)
-  },
-}))
+  }
+  return {TopicSuggestion, Suggestion$make: TopicSuggestion}
+})
 jest.mock('#/components/Layout', () => ({
   Content: ({children}: PropsWithChildren) => children,
 }))

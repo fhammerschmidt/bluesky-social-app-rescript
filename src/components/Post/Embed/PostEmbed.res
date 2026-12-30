@@ -2,32 +2,9 @@ module Style = NativeStyle
 module Profile = ProfileModeration
 module Lex = LexiconBindings
 
-type viewContext = [#ThreadHighlighted | #Feed | #ChatMessage]
-
-type embedProps = {
-  embed?: unknown,
-  moderation?: Profile.decision,
-  onOpen?: unit => unit,
-  style?: Style.t,
-  viewContext?: viewContext,
-  isWithinQuote?: bool,
-  allowNestedQuotes?: bool,
-  post?: RescriptAtproto.PostView.t,
-  feedDescriptor?: string,
-}
-
-type quoteProps = {
-  embed: PostEmbedUi.quote,
-  moderation?: Profile.decision,
-  onOpen?: unit => unit,
-  style?: Style.t,
-  viewContext?: viewContext,
-  isWithinQuote?: bool,
-  allowNestedQuotes?: bool,
-  post?: RescriptAtproto.PostView.t,
-  feedDescriptor?: string,
-  linkDisabled?: bool,
-}
+type viewContext = PostEmbedTypes.viewContext
+type embedProps = PostEmbedTypes.embedProps
+type quoteProps = {embed: PostEmbedUi.quote, ...PostEmbedTypes.commonProps, linkDisabled?: bool}
 
 type detachedEmbed = {view: Post.postDetached}
 type detachedProps = {embed: detachedEmbed}
@@ -450,11 +427,6 @@ let \"Embed" = React.component(\"Embed")
 let \"QuoteEmbed" = React.component(\"QuoteEmbed")
 let make = \"Embed"
 
-type viewContexts = {
-  @as("ThreadHighlighted") highlighted: viewContext,
-  @as("Feed") feed: viewContext,
-  @as("ChatMessage") chatMessage: viewContext,
-}
+type viewContexts = PostEmbedTypes.viewContexts
 
-@module("./types") external viewContexts: viewContexts = "PostEmbedViewContext"
-let \"PostEmbedViewContext" = viewContexts
+let \"PostEmbedViewContext" = PostEmbedTypes.\"PostEmbedViewContext"

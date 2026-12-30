@@ -1,7 +1,6 @@
 module U = DraftUi
 module Ui = RescriptUi
 module Style = NativeStyle
-module V = JsValue
 type saveResult = {success: bool}
 
 type props = {
@@ -48,13 +47,9 @@ let \"DraftsButton" = (
     }
   }
   let handleDiscardAndOpen = () => {
-    ax->PostUi.metric(
-      "draft:discard",
-      dict{
-        "logContext": V.toUnknown("BeforeDraftsList"),
-        "hadContent": V.toUnknown(!isEmpty),
-        "textLength": V.toUnknown(textLength),
-      },
+    ax->PostUi.metricEvent(
+      MetricEvent.draftDiscard,
+      {logContext: #BeforeDraftsList, hadContent: !isEmpty, textLength},
     )
     onDiscard()
     draftsDialogControl->BadgeUi.openDialog
