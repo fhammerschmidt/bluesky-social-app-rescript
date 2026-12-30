@@ -25,6 +25,13 @@ module RenderChild: {
   external renderer: ('props => React.element) => t<'props> = "%identity"
   let render: (t<'props>, 'props) => React.element
   let isRenderer: t<'props> => bool
+
+  let fold: (
+    t<'props>,
+    ~node: React.element => 'result,
+    ~renderer: ('props => React.element) => 'result,
+  ) => 'result
+
   let wrap: (t<'props>, React.element => React.element) => t<'props>
 } = {
   type t<'props>
@@ -35,6 +42,13 @@ module RenderChild: {
   external asFunction: t<'props> => 'props => React.element = "%identity"
 
   let isRenderer = child => typeof(child) == #function
+
+  let fold = (child, ~node, ~renderer) =>
+    if isRenderer(child) {
+      renderer(asFunction(child))
+    } else {
+      node(asNode(child))
+    }
 
   let wrap = (child, wrapper) =>
     if isRenderer(child) {

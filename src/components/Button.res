@@ -44,7 +44,7 @@ type pressable = {
   tabIndex?: int,
   onAccessibilityAction?: Events.accessibilityActionEvent => unit,
   onAccessibilityEscape?: unit => unit,
-  role?: [#button | #link | #menuitem | #tab],
+  role?: [#button | #link | #menuitem | #tab | #listitem],
   href?: string,
   dataSet?: NativeView.dataSet,
   accessible?: bool,
