@@ -10,8 +10,8 @@ import {
 
 import * as Dialog from '#/components/Dialog'
 import * as InlineMenu from '#/components/InlineMenu'
-import {ItemPositionContext} from '#/components/InlineMenu/context'
-import * as Native from '#/components/InlineMenu/native'
+import {itemPositionContext as ItemPositionContext} from '#/components/InlineMenu/InlineMenuContext'
+import * as Native from '#/components/InlineMenu/InlineMenuNative'
 import {type ItemPosition} from '#/components/InlineMenu/types'
 import * as env from '#/env'
 
@@ -50,17 +50,29 @@ jest.mock('#/components/Dialog/DialogContent', () => {
   }
 })
 
-jest.mock('#/components/InlineMenu/native', () => {
+jest.mock('#/components/InlineMenu/InlineMenuNative', () => {
   const {View} = require('react-native')
-  return {
-    NativeRoot: jest.fn(({trigger, children}) => (
+  const NativeRoot = jest.fn(({trigger, children}) => {
+    'use no memo'
+    return (
       <View>
         {trigger}
         {children}
       </View>
-    )),
-    NativeSection: jest.fn(({children}) => <View>{children}</View>),
-    NativeItem: jest.fn(() => null),
+    )
+  })
+  const NativeSection = jest.fn(({children}) => {
+    'use no memo'
+    return <View>{children}</View>
+  })
+  const NativeItem = jest.fn(() => null)
+  return {
+    NativeRoot,
+    NativeSection,
+    NativeItem,
+    RootView$make: NativeRoot,
+    SectionView$make: NativeSection,
+    ItemView$make: NativeItem,
   }
 })
 jest.mock('#/components/Button', () => {
