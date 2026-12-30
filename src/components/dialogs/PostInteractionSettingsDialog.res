@@ -159,7 +159,7 @@ let controlledDialog =
       let rest =
         (
           AppEnv.isNative
-            ? JsObject.omitBabelRest(props, ["control"])
+            ? JsObject.restProps(props, ["control"])
             : JsObject.omitOwnEnumerable(props, ["control"])
         )->formPropsFromRest
       (control, rest)

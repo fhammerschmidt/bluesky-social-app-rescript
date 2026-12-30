@@ -40,7 +40,7 @@ let sentryTransport: LoggerTypes.transport = (level, context, message, metadata,
     let tags = tags(metadata)
     let fingerprint = fingerprint(metadata)
     let ambient = ambient(metadata)
-    let metadata = JsObject.omitBabelRest(metadata, ["type", "tags", "fingerprint", "__metadata__"])
+    let metadata = JsObject.restProps(metadata, ["type", "tags", "fingerprint", "__metadata__"])
     // Ambient metadata is included with attached data but not scanned for failures.
     let attached = switch ambient {
     | Nullable.Value(value) =>

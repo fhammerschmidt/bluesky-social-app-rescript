@@ -27,7 +27,7 @@ let borderStyle = (center, enabled, styles) =>
 /** Deprecated: use Layout components. */
 let centeredView = (props: centeredProps, ref: ReactRef.t<NativeView.node>) => {
   let {style: ?baseStyle, ?sideBorders, ?topBorder} = props
-  let rest = JsObject.omitBabelRest(props, ["style", "sideBorders", "topBorder"])
+  let rest = JsObject.restProps(props, ["style", "sideBorders", "topBorder"])
   let theme = RescriptUi.useTheme()
   let {gtMobile} = RescriptUi.useBreakpoints()
   let {isWithinDialog} = DialogContext.useDialogContext()

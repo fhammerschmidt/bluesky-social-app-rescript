@@ -187,7 +187,7 @@ module ChatScrollComponent = {
     let extraContentPadding = Reanimated.useDerivedValue(@directive("'worklet'") () =>
       inputHeight->Reanimated.get + offset
     )
-    let nativeProps = JsObject.omitBabelRest(props, ["ref", "inputHeight"])
+    let nativeProps = JsObject.restProps(props, ["ref", "inputHeight"])
     let defaults = dict{
       "ref": JsValue.toUnknown(ReactRefInterop.mergeRefs([scrollEdgeRef, props.ref])),
       "automaticallyAdjustContentInsets": JsValue.toUnknown(false),

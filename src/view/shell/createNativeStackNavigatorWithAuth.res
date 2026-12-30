@@ -147,7 +147,7 @@ let make = (props: Stack.navigatorProps) => {
     let finalDescriptors = AppEnv.isWeb
       ? mountDescriptors(recent, state, activeRoute, descriptors)
       : descriptors
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "id",

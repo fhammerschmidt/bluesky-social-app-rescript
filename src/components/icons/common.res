@@ -34,7 +34,7 @@ let useCommonSVGProps =
     let viewBox = viewBox(props)->Option.getOr(defaultViewBox->Option.getOr("0 0 24 24"))
     let width = width(props)
     let height = height(props)
-    let rest = JsObject.omitBabelRestDict(
+    let rest = JsObject.restPropsDict(
       props,
       ["fill", "size", "gradient", "viewBox", "width", "height"],
     )

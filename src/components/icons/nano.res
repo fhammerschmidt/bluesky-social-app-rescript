@@ -100,7 +100,7 @@ let withNanoGlyph = (svgIcon, {glyph, layered}) => {
       let height = height(props)
       let testID = testId(props)
       let gradient = gradient(props)
-      let rest = JsObject.omitBabelRestDict(
+      let rest = JsObject.restPropsDict(
         props,
         ["fill", "size", "style", "width", "height", "testID", "gradient", "aria-hidden"],
       )

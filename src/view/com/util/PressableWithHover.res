@@ -36,7 +36,7 @@ let hoverStyle = (base: NativePressable.styleInput, added) =>
 let make = (props: props) => {
   let {?ref, ?children, ?style, hoverStyle: added} = props
   let {state: hovered, onIn, onOut} = UseInteractionState.useInteractionState()
-  let rest = JsObject.omitBabelRest(props, ["ref", "children", "style", "hoverStyle"])
+  let rest = JsObject.restProps(props, ["ref", "children", "style", "hoverStyle"])
   let style = style->Option.getOr(NativePressable.Undefined)
   <NativePressable.Hover
     {...NativePressable.Hover.pressProps(

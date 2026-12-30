@@ -71,7 +71,7 @@ let openUnifiedPicker = async _options => {
     "type": JsValue.toUnknown("image"),
     "uri": JsValue.toUnknown(file.path),
     "mimeType": JsValue.toUnknown(file.mime),
-    ...JsObject.omitBabelRest(file, []),
+    ...JsObject.restProps(file, []),
   }
   ExpoImagePicker.fromSuccess({assets: [asset], canceled: false})
 }

@@ -67,7 +67,7 @@ let make = (props: props) => {
   let kind = kind->Option.getOr(#md)
   let theme = ThemeContext.useTheme()
   let {fonts} = RescriptUi.useAlf()
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["type", "children", "emoji", "lineHeight", "style", "title", "dataSet", "selectable"],
   )

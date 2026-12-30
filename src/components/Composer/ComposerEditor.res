@@ -153,7 +153,7 @@ let make = (
     ?disableEmojiFacets,
   } as props: props,
 ) => {
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     [
       "label",

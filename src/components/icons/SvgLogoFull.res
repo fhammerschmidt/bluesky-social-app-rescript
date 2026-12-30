@@ -18,7 +18,7 @@ let make = (props: props) => {
   let common = Common.useCommonSVGProps(nativeProps(props), Some("0 0 555 123"))
   let fill = common->Dict.getUnsafe("fill")
   let paint = value => value->Nullable.fromOption->Nullable.toOption->Option.getOr(fill)
-  let rest = JsObject.omitBabelRestDict(
+  let rest = JsObject.restPropsDict(
     common,
     ["fill", "width", "height", "viewBox", "style", "gradient"],
   )

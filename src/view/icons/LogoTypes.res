@@ -31,7 +31,7 @@ let paint = (fill, fallback) =>
   }
 
 let svgProps = (props: props, viewBox, size: float, ratio: float, children) => {
-  let rest = JsObject.omitBabelRest(props, ["fill"])
+  let rest = JsObject.restProps(props, ["fill"])
   dict{
     "fill": JsValue.toUnknown("none"),
     "viewBox": JsValue.toUnknown(viewBox),

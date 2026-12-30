@@ -14,7 +14,7 @@ type props = {
 @react.componentWithProps
 let make = (props: props) => {
   let {?children, ?style} = props
-  let rest = JsObject.omitBabelRest(props, ["children", "style"])
+  let rest = JsObject.restProps(props, ["children", "style"])
   <NativePressable.Raw
     {...ObjectSpread.copyUpdate(rest, () => {"style": style, "children": children})}
   />

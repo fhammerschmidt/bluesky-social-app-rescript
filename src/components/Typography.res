@@ -68,7 +68,7 @@ module TextView = {
       ?numberOfLines,
       ?allowFontScaling,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "children",
@@ -117,7 +117,7 @@ external textProps: (attributes, dict<unknown>, {style: option<Style.t>}) => pro
 let createHeadingElement = level =>
   React.component((props: props) => {
     let {?style} = props
-    let rest = JsObject.omitBabelRest(props, ["style"])
+    let rest = JsObject.restProps(props, ["style"])
     let attr = AppEnv.isWeb ? {role: #heading, ariaLevel: level} : {}
     <TextView {...textProps(attr, rest, {style: style})} />
   })
@@ -133,7 +133,7 @@ module Paragraph = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?style} = props
-    let rest = JsObject.omitBabelRest(props, ["style"])
+    let rest = JsObject.restProps(props, ["style"])
     let attr = AppEnv.isWeb ? {role: #paragraph} : {}
     <TextView
       {...textProps(

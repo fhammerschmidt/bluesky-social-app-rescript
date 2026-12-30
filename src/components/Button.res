@@ -113,7 +113,7 @@ let button = (props: props, ref: ReactRef.t<NativeView.node>) => {
     onFocus: ?outerFocus,
     onBlur: ?outerBlur,
   } = props
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     [
       "children",
@@ -288,7 +288,7 @@ module Text = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?children, ?style} = props
-    let rest = JsObject.omitBabelRest(props, ["children", "style"])
+    let rest = JsObject.restProps(props, ["children", "style"])
     let textStyles = useSharedButtonTextStyles()
     React.jsx(
       text,
@@ -433,7 +433,7 @@ module Stacked = {
   @react.componentWithProps
   let make = (props: props) => {
     let {children, icon, ?style} = props
-    let rest = JsObject.omitBabelRest(props, ["children"])
+    let rest = JsObject.restProps(props, ["children"])
     React.jsx(
       buttonComponent,
       renderProps(

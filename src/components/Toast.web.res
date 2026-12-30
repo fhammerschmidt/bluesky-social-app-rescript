@@ -26,7 +26,7 @@ let api = ToastSonner.api
 let show = (content, options: option<ToastTypes.options>) => {
   let options = options->Option.getOr({})
   let kind = options.kind->Option.getOr(#default)
-  let fields = JsObject.omitBabelRest(options, ["type"])
+  let fields = JsObject.restProps(options, ["type"])
   let id = Nanoid.nonSecure()
   let element = ToastContent.render(content, id, kind, OuterView.make)
   Sonner.webShow(element, ToastContent.options(fields, id, ~web=true))->ignore

@@ -16,7 +16,7 @@ let isGlassAvailable =
 module Inner = {
   @react.componentWithProps
   let make = (props: props) => {
-    let rest = JsObject.omitBabelRest(props, ["fallbackStyle"])
+    let rest = JsObject.restProps(props, ["fallbackStyle"])
     let theme = RescriptUi.useTheme()
     React.jsx(ExpoGlassEffect.raw, dict{"colorScheme": JsValue.toUnknown(theme.scheme), ...rest})
   }
@@ -26,7 +26,7 @@ module Fallback = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?fallbackStyle, ?style} = props
-    let rest = JsObject.omitBabelRest(props, ["fallbackStyle", "style"])
+    let rest = JsObject.restProps(props, ["fallbackStyle", "style"])
     React.jsx(
       NativeView.raw,
       dict{

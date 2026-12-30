@@ -141,7 +141,7 @@ module LegacyView = {
       ?onAccessibilityAction,
       ?dataSet,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "testID",
@@ -305,7 +305,7 @@ module InlineView = {
       ?anchorNoUnderline,
     } = props
     let kind = kind->Option.getOr(#md)
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "testID",
@@ -447,7 +447,7 @@ module WebOnlyView = {
       ?onBeforePress,
     } = props
     let kind = kind->Option.getOr(#md)
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "testID",

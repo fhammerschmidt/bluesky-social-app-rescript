@@ -161,7 +161,7 @@ module BackButtonView = {
   @react.componentWithProps
   let make = (props: backProps) => {
     let {?onPress, ?style} = props
-    let rest = JsObject.omitBabelRest(props, ["onPress", "style"])
+    let rest = JsObject.restProps(props, ["onPress", "style"])
     let {translate} = Lingui.useLingui()
     let navigation = ReactNavigation.useNavigation()
     let onPressBack = React.useCallback2(event => {

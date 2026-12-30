@@ -3,7 +3,7 @@ type props = {...LogoTypes.props, allowVariants?: bool}
 let \"LogoImpl" = (props: props, ref: ReactRef.t<NativeSvg.instance>) => {
   let {?allowVariants, ?fill, ?style, ?width} = props
   let theme = Common.useTheme()
-  let rest = JsObject.omitBabelRest(props, ["allowVariants", "fill", "ref"])
+  let rest = JsObject.restProps(props, ["allowVariants", "fill", "ref"])
   let gradient = fill->Option.mapOr(false, value => value === JsValue.toUnknown("sky"))
   let styles = Flatten.flatten(style->Option.getOr(NativeStyle.Undefined))
   let resolvedFill = if gradient {

@@ -48,9 +48,7 @@ type childProps = {children: React.element, style?: Style.t}
 let styleOrUndefined = style => style->Option.getOr(Style.Undefined)
 
 let rest = (props, excluded) =>
-  AppEnv.isWeb
-    ? JsObject.omitOwnEnumerable(props, excluded)
-    : JsObject.omitBabelRest(props, excluded)
+  AppEnv.isWeb ? JsObject.omitOwnEnumerable(props, excluded) : JsObject.restProps(props, excluded)
 
 module ContentView = {
   type props = childProps

@@ -27,14 +27,14 @@ let path = "M14.1 27.2l7.1 7.2 16.7-16.8"
 @react.componentWithProps
 let make = (props: props) => {
   let {?playOnMount, ?ref} = props
-  let props = JsObject.omitBabelRest(props, ["playOnMount", "ref"])
+  let props = JsObject.restProps(props, ["playOnMount", "ref"])
   let common = Common.useCommonSVGProps(props, Some("0 0 52 52"))
   let fill = JsObject.get(JsValue.toUnknown(common), "fill")
   let width = JsObject.get(JsValue.toUnknown(common), "width")
   let height = JsObject.get(JsValue.toUnknown(common), "height")
   let viewBox = JsObject.get(JsValue.toUnknown(common), "viewBox")
   let style = JsObject.get(JsValue.toUnknown(common), "style")
-  let rest = JsObject.omitBabelRestDict(common, ["fill", "width", "height", "viewBox", "style"])
+  let rest = JsObject.restPropsDict(common, ["fill", "width", "height", "viewBox", "style"])
   let circleAnim = Reanimated.useSharedValue(0.)
   let checkAnim = Reanimated.useSharedValue(0.)
 

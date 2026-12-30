@@ -34,7 +34,7 @@ let minHapticGapMs = 50.
 @react.componentWithProps
 let make = (props: props) => {
   let {?testID, icon, ?onPress, ?style} = props
-  let rest = JsObject.omitBabelRest(props, ["testID", "icon", "onPress", "style"])
+  let rest = JsObject.restProps(props, ["testID", "icon", "onPress", "style"])
   let insets = NativeSafeArea.useInsets()
   let {gtMobile} = Breakpoints.useBreakpoints()
   let theme = Ui.useTheme()
