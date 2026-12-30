@@ -30,6 +30,7 @@ type props = {
   onMouseLeave?: unit => unit,
   onFocus?: NativeEvents.targetedEvent => unit,
   onBlur?: NativeEvents.targetedEvent => unit,
+  onLayout?: NativeEvents.layoutEvent => unit,
 }
 
 type tooltip = {tooltip: option<string>}

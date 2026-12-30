@@ -56,3 +56,11 @@ external addScrollListener: (Dom.element, @as("scroll") _, unit => unit) => unit
 @send
 external removeScrollListener: (Dom.element, @as("scroll") _, unit => unit) => unit =
   "removeEventListener"
+
+type horizontalRect = {left: float, right: float, width: float}
+@send external horizontalRect: Dom.element => horizontalRect = "getBoundingClientRect"
+@get external offsetLeft: Dom.element => float = "offsetLeft"
+@set external setScrollLeft: (Dom.element, float) => unit = "scrollLeft"
+
+@send
+external scrollHorizontal: (Dom.element, {left: float, behavior: [#smooth]}) => unit = "scroll"

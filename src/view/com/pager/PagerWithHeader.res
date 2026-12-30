@@ -183,7 +183,7 @@ module PagerHeader = {
           },
         )}
       >
-        <PagerTabBarUi
+        <TabBar
           ?testID
           items
           selectedPage=currentPage

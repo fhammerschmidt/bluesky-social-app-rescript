@@ -834,3 +834,21 @@ module ModalSlideView = {
   @module("react-native-reanimated") @scope("default")
   external make: React.component<props> = "View"
 }
+
+@send external scrollToXY: (scrollView, {x: float, y: float, animated: bool}) => unit = "scrollTo"
+
+module TabScroll = {
+  type props = {
+    testID: string,
+    horizontal: bool,
+    showsHorizontalScrollIndicator: bool,
+    ref: React.ref<Nullable.t<scrollView>>,
+    contentContainerStyle: NativeStyle.t,
+    onLayout: NativeEvents.sizeEvent => unit,
+    onScrollBeginDrag: unit => unit,
+    onScroll: NativeEvents.scrollEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "ScrollView"
+}

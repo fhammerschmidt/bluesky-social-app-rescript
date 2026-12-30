@@ -72,9 +72,7 @@ let make = (
     key=tabShape
     onPageSelected
     initialPage=selectedPage
-    renderTabBar={(
-      {selectedPage, ?onSelect, ?tabBarAnchor, dragProgress, dragState}: Pager.tabBarInput,
-    ) =>
+    renderTabBar={({selectedPage, ?onSelect, dragProgress, dragState}: Pager.tabBarInput) =>
       <Layout.CenterView
         style={Style.Array([
           Ui.z10,
@@ -83,11 +81,10 @@ let make = (
           ),
         ])}
       >
-        <PagerTabBarUi
+        <TabBar
           items={sections->Array.map(section => section.title)}
           selectedPage
           ?onSelect
-          ?tabBarAnchor
           dragProgress
           dragState
         />

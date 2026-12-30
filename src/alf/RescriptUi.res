@@ -730,3 +730,5 @@ type sidebarGutters = ([#base], float, [#base], [#wide])
 @get external paddingLeft: Style.t => float = "paddingLeft"
 @module("#/alf") @scope("atoms") external slideInLeft: Style.t = "slide_in_left"
 @module("#/alf") @scope("atoms") external slideOutLeft: Style.t = "slide_out_left"
+
+@module("#/alf") @scope("atoms") external userSelectNone: Style.t = "user_select_none"
