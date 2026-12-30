@@ -9,11 +9,6 @@ module ErrorBoundary = {
   @module("#/view/com/util/ErrorBoundary") external make: React.component<props> = "ErrorBoundary"
 }
 
-module MutedWords = {
-  @module("#/components/dialogs/MutedWords")
-  external make: React.component<emptyProps> = "MutedWordsDialog"
-}
-
 module Signin = {
   @module("#/components/dialogs/Signin") external make: React.component<emptyProps> = "SigninDialog"
 }
