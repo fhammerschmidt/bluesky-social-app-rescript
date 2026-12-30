@@ -8,13 +8,6 @@ external useProfileBlockMutationQueue: Profile.view => (
 
 @module("#/env") external isIos: bool = "IS_IOS"
 
-module DebugFieldDisplay = {
-  type props = {subject: Profile.view}
-
-  @module("#/components/DebugFieldDisplay")
-  external make: React.component<props> = "DebugFieldDisplay"
-}
-
 module Description = {
   type props = {
     testID: string,
@@ -44,18 +37,6 @@ external useProfileFollowMutationQueue: (
   Profile.view,
   [#ProfileHeader | #PostThreadItem],
 ) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
-
-module SubscribeProfileButton = {
-  type props = {profile: Profile.view, moderationOpts: Profile.options, disableHint: option<bool>}
-
-  @module("#/components/activity-notifications/SubscribeProfileButton")
-  external make: React.component<props> = "SubscribeProfileButton"
-}
-
-module ProfileMenu = {
-  type props = {profile: Profile.view}
-  @module("#/view/com/profile/ProfileMenu") external make: React.component<props> = "ProfileMenu"
-}
 
 let germButton = (profile, viewerDid) => {
   let germ = switch profile->Profile.associated {

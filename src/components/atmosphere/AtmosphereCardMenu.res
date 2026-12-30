@@ -15,24 +15,6 @@ external useOpenLink: linkOptions => string => promise<unknown> = "useOpenLink"
 
 type profileParams = {name: string}
 
-type parsedSubject
-type reportTarget = {subject: PublicationUtils.strongRef, parsedSubject: parsedSubject}
-@get @return(nullable) external nsid: parsedSubject => option<string> = "nsid"
-
-@module("#/components/moderation/ReportDialog")
-external getAssociatedReportSubjects: Nullable.t<array<PublicationUtils.strongRef>> => array<
-  reportTarget,
-> = "getAssociatedReportSubjects"
-
-type reportCopy = {title: string, subtitle: string}
-
-@module("#/components/moderation/ReportDialog")
-external useGetCopyForSubject: unit => parsedSubject => reportCopy = "useGetCopyForSubject"
-
-type submitted = {reason?: string}
-type reportParams = {subject: PublicationUtils.strongRef, onAfterSubmit?: submitted => unit}
-@send external openReport: (LiveViewerUi.reportControl, reportParams) => unit = "open"
-
 type labels = {trigger: string, view: string, report: string}
 
 @inline(never)
@@ -151,14 +133,18 @@ let make = (
     AtmosphereMenuMetrics.logOptions(analytics, content, action, reportCollection)
   let menuControl = PostMenuAnchor.useMenuControl()
   let control = AtmosphereMenuMetrics.loggedControl(menuControl, analytics, content, #options)
-  let reportDialogControl = LiveViewerUi.useGlobalReportDialogControl()
-  let getReportCopy = useGetCopyForSubject()
+  let reportDialogControl = GlobalDialogControls.useGlobalDialogsControlContext().reportDialogControl
+  let getReportCopy = ReportCopy.useGetCopyForSubject()
   let (devModeEnabled, _) = LiveEventContextUi.useDevMode()
   let sharing = AtmosphereShareMenu.useAtmosphereShareMenu({uri: item.uri}, #options)
   let labels = labelsFor(l, kind, item)
   let reportTargets =
-    getAssociatedReportSubjects(item.associatedRefs)->Array.filter(({parsedSubject}) =>
-      nsid(parsedSubject)->Option.mapOr(false, id => Array.includes(reportableTypes, id))
+    ParseReportSubject.getAssociatedReportSubjects(item.associatedRefs)->Array.filter(({
+      parsedSubject,
+    }) =>
+      ReportSubject.nsid(parsedSubject)->Option.mapOr(false, id =>
+        Array.includes(reportableTypes, id)
+      )
     )
   let devRecords = devRecords(devModeEnabled, kind, item.associatedRefs)
   <NativeView>
@@ -282,19 +268,19 @@ let make = (
                   key=subject.uri
                   label=title
                   onPress={() => {
-                    logAction(#report, nsid(parsedSubject))
-                    let params = switch sendFeedback {
+                    logAction(#report, ReportSubject.nsid(parsedSubject))
+                    let params: GlobalDialogControls.report = switch sendFeedback {
                     | Some(feedback) => {
-                        subject,
-                        onAfterSubmit: ({?reason}) =>
+                        subject: ReportSubject.fromRef(subject),
+                        onAfterSubmit: ({reason}) =>
                           feedback(
                             "app.bsky.feed.defs#interactionUnspecced",
                             Some(FeedFeedback.Report({reason: ?reason})),
                           ),
                       }
-                    | None => {subject: subject}
+                    | None => {subject: ReportSubject.fromRef(subject)}
                     }
-                    openReport(reportDialogControl, params)
+                    reportDialogControl.open_(params)
                   }}
                 >
                   <Menu.ItemText>{React.string(title)}</Menu.ItemText>

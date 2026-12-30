@@ -1,6 +1,6 @@
-@module("#/screens/PostThread/const") external outerSpace: float = "OUTER_SPACE"
-@module("#/screens/PostThread/const") external linearAviWidth: float = "LINEAR_AVI_WIDTH"
-@module("#/screens/PostThread/const") external replyLineWidth: float = "REPLY_LINE_WIDTH"
+let outerSpace = ThreadLayoutConstants.outerSpace
+let linearAviWidth = ThreadLayoutConstants.linearAviWidth
+let replyLineWidth = ThreadLayoutConstants.replyLineWidth
 
 @send
 external showOtherRepliesMetric: (
@@ -30,8 +30,8 @@ module NavigationLink = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-@module("#/screens/PostThread/const") external treeIndent: float = "TREE_INDENT"
-@module("#/screens/PostThread/const") external treeAviWidth: float = "TREE_AVI_WIDTH"
+let treeIndent = ThreadLayoutConstants.treeIndent
+let treeAviWidth = ThreadLayoutConstants.treeAviWidth
 
 module RetryButton = {
   type props = {

@@ -1,5 +1,3 @@
-type scopes = {disableScope: [#global] => unit, enableScope: [#global] => unit}
-@module("#/lib/hotkeys") external useHotkeysContext: unit => scopes = "useHotkeysContext"
 let stateContext = React.createContext(false)
 ReactState.setContextDisplayName(stateContext, "DrawerOpenStateContext")
 let setContext = React.createContext((_: bool) => ())
@@ -18,12 +16,12 @@ type props = {children?: React.element}
 @react.componentWithProps
 let make = ({?children}: props) => {
   let (state, setState) = ReactState.useBoolState(false)
-  let {disableScope, enableScope} = useHotkeysContext()
+  let {disableScope, enableScope} = Hotkeys.useHotkeysContext()
   let setDrawerOpen = React.useCallback2(open_ => {
     if open_ {
-      disableScope(#global)
+      disableScope("global")
     } else {
-      enableScope(#global)
+      enableScope("global")
     }
     setState(open_)
   }, (disableScope, enableScope))

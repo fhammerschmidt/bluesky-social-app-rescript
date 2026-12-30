@@ -13,7 +13,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let {translate} = Lingui.useLingui()
   let navigation = ReactNavigation.useNavigation()
   let queryClient = ReactQuery.useQueryClient()
-  let openComposer = ProfileListScreenUi.useOpenComposer()->FeedPageUi.openComposerValue
+  let openComposer = UseOpenComposer.useOpenComposer().openComposer
   let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
   let headerOffset = FeedDefaultsUi.useHeaderOffset()
   let feedFeedback = CustomFeedUi.useFeedFeedback(feedInfo, hasSession, #feed)
@@ -76,7 +76,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let shouldPrefetch = AppEnv.isNative && isPageAdjacent
   let isDiscoverFeed = FeedSourceInfo.uri(feedInfo) == FeedPageUi.discoverFeedUri
   <NativeView.DataView testID dataSet={dict{"nosnippet": isDiscoverFeed ? Some("") : None}}>
-    <FeedPageUi.MainScrollProvider>
+    <MainScrollProvider>
       <CustomFeedUi.FeedbackProvider value=feedFeedback>
         <FeedPageUi.PostFeed
           testID={FeedPageUi.postTestID(testID)}
@@ -95,20 +95,20 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
           isVideoFeed
         />
       </CustomFeedUi.FeedbackProvider>
-    </FeedPageUi.MainScrollProvider>
+    </MainScrollProvider>
     {(isScrolledDown || hasNew) &&
     !Eligibility.isFollowingV2Eligible(ax) &&
     !(Eligibility.isFollowingV2HomeDotEnabled(ax) && !gtMobile)
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onPressLoadLatest
           label={translate(Lingui.msgTag`Load new posts`)}
           showIndicator=hasNew
         />
       : ReactElements.falseNode}
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress=onPressCompose
+          onPress={_ => onPressCompose()}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -116,7 +116,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
               "fill": JsValue.toUnknown(RescriptUi.white(theme.palette)),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={translate(Lingui.msg({message: "New post", context: "action"}))}
           accessibilityHint=""
         />

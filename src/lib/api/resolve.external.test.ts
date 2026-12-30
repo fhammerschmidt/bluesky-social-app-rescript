@@ -1,7 +1,7 @@
 import {afterEach, beforeEach, expect, jest, test} from '@jest/globals'
 
 import {type LinkResolvers, resolveLink} from '#/lib/api/resolve'
-import {type ComposerImage, type ImageMeta} from '#/state/gallery'
+import {type ComposerImage, type ImageMeta} from '#/state/ComposerImageState'
 
 const mockPreviewSpan = {setAttribute: jest.fn(), end: jest.fn()}
 const mockMetadataSpan = {setAttribute: jest.fn(), end: jest.fn()}
@@ -10,7 +10,7 @@ const mockCreateComposerImage =
   jest.fn<(...args: unknown[]) => Promise<ComposerImage>>()
 const mockDownloadAndResize =
   jest.fn<(...args: unknown[]) => Promise<ImageMeta | undefined>>()
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: jest.fn(({name}: {name: string}) => {
       switch (name) {
@@ -32,12 +32,14 @@ jest.mock('#/logger/sentry/lib', () => ({
 jest.mock('#/lib/media/manip', () => ({
   downloadAndResize: (...args: unknown[]) => mockDownloadAndResize(...args),
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: (...args: unknown[]) => mockCreateComposerImage(...args),
 }))
 
-const {Sentry}: {Sentry: typeof import('#/logger/sentry/lib').Sentry} =
-  jest.requireMock('#/logger/sentry/lib')
+const {
+  Sentry,
+}: {Sentry: typeof import('#/logger/sentry/SentryRuntime').Sentry} =
+  jest.requireMock('#/logger/sentry/SentryRuntime')
 
 const targetUrl = 'https://docs.example/article'
 const imageUrl = 'https://images.example/thumbnail.png'

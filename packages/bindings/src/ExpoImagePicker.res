@@ -57,3 +57,7 @@ external launchImageLibraryOpen: dict<unknown> => promise<result> = "launchImage
 
 @module("expo-image-picker")
 external launchCamera: dict<unknown> => promise<result> = "launchCameraAsync"
+
+// A successful native picker result constructed by an app test fixture.
+type successfulResult = {assets: array<asset>, canceled: bool}
+external fromSuccess: successfulResult => result = "%identity"

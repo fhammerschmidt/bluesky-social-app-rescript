@@ -95,7 +95,9 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
       },
     )}
     {showDropdown
-      ? <U.Dropdown sift data=items onSelect onDismiss={() => setDismissed(true)} fullWidth=true />
+      ? <Autocomplete
+          sift data=items onSelect onDismiss={() => setDismissed(true)} fullWidth=true
+        />
       : React.null}
   </Native.AnchorLayout>
 })

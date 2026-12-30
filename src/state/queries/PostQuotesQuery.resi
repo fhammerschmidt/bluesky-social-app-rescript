@@ -12,3 +12,7 @@ type fetchResult<'post> = {
 }
 
 let fetchNextNonEmptyPage: (unit => promise<fetchResult<'post>>) => promise<unit>
+
+let quotesNextPage: ReactQuery.infiniteQueryResult<QuoteQueryCache.page> => unit => promise<
+  fetchResult<RescriptAtproto.PostView.t>,
+>

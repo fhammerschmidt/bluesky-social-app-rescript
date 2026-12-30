@@ -95,7 +95,7 @@ let \"DetectedLanguagesAdmonition" = React.component((props: props) => {
   let {data} = SearchPostsV2.useSearchPostsV2Query({query: augmentedQuery, filters, ?sort, enabled})
   let languages = React.useMemo2(() => {
     let codes = data->getCodes->Option.getOr([])
-    codes->Array.map(code => {code, name: L.codeToLanguageName(code, appLanguage)})
+    codes->Array.map(code => {code, name: LocaleHelpers.codeToLanguageName(code, appLanguage)})
   }, (data, appLanguage))
   let lang = SearchParams.readFilter(filters, #lang)->Nullable.toOption
   if (

@@ -1,7 +1,7 @@
 import {XrpcResponseError} from '@atproto/lex'
 
 import {com} from '#/lexicons'
-import {classifyReportError} from './errors'
+import {classifyReportError} from './ReportErrors'
 
 /**
  * An error as the lex client builds one from a JSON error response body. The

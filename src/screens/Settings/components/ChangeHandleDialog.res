@@ -117,7 +117,7 @@ module ProvidedHandlePage = {
     let control = ComposerSettingsUi.useDialogContext()
     let account = BadgeUi.useSession()->BadgeUi.currentAccount
     let queryClient = Query.useQueryClient()
-    let profile = ChangeHandleUi.useCurrentAccountProfile()
+    let profile = UseCurrentAccountProfile.useCurrentAccountProfile()
     let verification = VerificationState.useSimpleVerificationState({profile: ?profile})
     let mutation = useChangeHandle(refreshSession, control, account, queryClient)
     let {mutate: changeHandle, isPending, isSuccess} = mutation
@@ -575,7 +575,7 @@ module Inner = {
     >
       <NativeView style={Style.Array([RescriptUi.flex1, RescriptUi.ptLg, RescriptUi.pxXl])}>
         {JsValue.isTruthy(serviceInfoError)
-          ? <ChangeHandleUi.ErrorScreen
+          ? <LegacyErrorScreen
               title={l(Lingui.msgTag`Oops!`)}
               message={l(Lingui.msgTag`There was an issue fetching your service info`)}
               details={SettingsUtilityUi.cleanError(serviceInfoError)}

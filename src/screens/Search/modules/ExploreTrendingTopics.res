@@ -232,10 +232,9 @@ module Inner = {
         <View style={Style.Array([Ui.pbMd])}>
           <Container bottomBorder=true>
             <Icon icon={SvgIconTrending.\"Trending3_Stroke2_Corner1_Rounded"} size=#md />
-            {React.jsx(
-              ModuleHeader.\"TitleText",
-              dict{"children": V.toUnknown(Lingui.trans(Lingui.msg({message: "Trending"})))},
-            )}
+            <ModuleHeader.Title>
+              {Lingui.trans(Lingui.msg({message: "Trending"}))}
+            </ModuleHeader.Title>
             <Ellipsis
               label={l(Lingui.msg({message: "Trending options"}))}
               onPress={Nullable.make(() => trendingPrompt->BadgeUi.openDialog)}
@@ -290,8 +289,13 @@ module Inner = {
   }
 }
 
-let \"ExploreTrendingTopics" = React.component(() => {
-  let {enabled} = TrendingPresentation.useTrendingConfig()
+type emptyProps = {}
+
+@react.componentWithProps
+let make = (_: emptyProps) => {
+  let {enabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
-})
+}
+
+let \"ExploreTrendingTopics" = make

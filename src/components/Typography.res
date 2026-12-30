@@ -18,6 +18,7 @@ type props = {
   role?: [#heading | #paragraph | #link],
   @as("aria-level") ariaLevel?: int,
   testID?: string,
+  nativeID?: string,
   accessible?: bool,
   accessibilityLabel?: string,
   accessibilityHint?: string,
@@ -31,6 +32,7 @@ type props = {
   onFocus?: NativeEvents.targetedEvent => unit,
   onBlur?: NativeEvents.targetedEvent => unit,
   onLayout?: NativeEvents.layoutEvent => unit,
+  onTextLayout?: NativeEvents.textLayoutEvent => unit,
 }
 
 type tooltip = {tooltip: option<string>}
@@ -150,3 +152,11 @@ module Paragraph = {
 }
 
 let \"P" = Paragraph.make
+
+module H1View = {
+  let make = \"H1"
+}
+
+module H3View = {
+  let make = \"H3"
+}

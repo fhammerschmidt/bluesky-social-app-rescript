@@ -75,6 +75,7 @@ jest.mock('#/alf', () => {
   return {
     Context,
     useAlf: () => useContext(Context),
+    themeForName: (themes: Themes, name: Alf['themeName']) => themes[name],
     atoms: new Proxy({}, {get: (_target, key) => ({[String(key)]: true})}),
     utils: jest.requireActual('#/alf/util/colorGeneration'),
   }

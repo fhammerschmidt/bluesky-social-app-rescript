@@ -6,7 +6,7 @@ let urls: urls = {
   kwsPrivacyPolicy: "https://www.kidswebservices.com/en-US/privacy-policy",
 }
 
-type language = {value: string, label: string}
+type language = LanguageSelect.item
 
 let \"KWS_SUPPORTED_LANGS": array<language> = [
   {value: "en", label: "English"},

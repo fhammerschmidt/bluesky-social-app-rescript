@@ -62,6 +62,7 @@ type knownFollowers
 @get external knownFollowers: viewer => Nullable.t<knownFollowers> = "knownFollowers"
 type blockingList
 @get external blockingByList: viewer => Nullable.t<blockingList> = "blockingByList"
+@get external mutedByList: viewer => Nullable.t<blockingList> = "mutedByList"
 
 type subscription
 
@@ -144,6 +145,9 @@ type verification = {
 
 @get external verification: view => Nullable.t<verification> = "verification"
 
+@get
+external verificationEntries: verification => Nullable.t<array<verificationEntry>> = "verifications"
+
 type chatPreferences = {allowIncoming: Nullable.t<string>, allowGroupInvites: Nullable.t<string>}
 @get external rawAssociated: view => Nullable.t<associated> = "associated"
 @get external associatedChat: associated => Nullable.t<chatPreferences> = "chat"
@@ -154,3 +158,12 @@ type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"
 
 @get external causes: decision => array<filterCause> = "causes"
 @set external setCauses: (decision, array<filterCause>) => unit = "causes"
+
+@get external labelerReasonTypes: labeler => Nullable.t<array<string>> = "reasonTypes"
+
+@get external labelerSubjectTypes: labeler => option<array<string>> = "subjectTypes"
+@get external labelerSubjectCollections: labeler => option<array<string>> = "subjectCollections"
+@get external inform: ui => bool = "inform"
+
+@get @return(nullable)
+external pinnedPost: view => option<BskyProfile.strongRef> = "pinnedPost"

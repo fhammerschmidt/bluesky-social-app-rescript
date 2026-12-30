@@ -41,7 +41,7 @@ let \"MessageProfileButton" = (props: props) => {
   let t = Ui.useTheme()
   let ax = PostUi.useAnalytics()
   let navigation = useNavigation()
-  let requireEmail = DmEmailVerification.useRequireEmailVerification()
+  let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
   let profile = props.profile
   let did = profile->Profile.did
   let convoAvailability = GetConvoAvailability.useGetConvoAvailabilityQuery(did, None).data
@@ -68,7 +68,7 @@ let \"MessageProfileButton" = (props: props) => {
   }, (ax, navigation, did, initiateConvo, convoAvailability))
   let wrappedOnPress = requireEmail(
     onPress,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

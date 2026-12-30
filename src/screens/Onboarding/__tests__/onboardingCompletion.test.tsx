@@ -216,7 +216,7 @@ jest.mock('#/screens/Onboarding/onboardingFollow', () => ({
       : Promise.resolve(new Map())
   },
 }))
-jest.mock('#/lib/api', () => ({
+jest.mock('#/lib/api/UploadBlob', () => ({
   uploadBlob: (client: unknown, uri: string, mime: string) => {
     mockEvents.push(['upload', client === mockPds, uri, mime])
     return Promise.resolve({

@@ -77,7 +77,7 @@ jest.mock('#/alf', () => ({
   useTheme: () => mockTheme,
   web: (style: unknown) => style,
 }))
-jest.mock('#/alf/themes', () => ({
+jest.mock('#/alf/alfThemes', () => ({
   lightPalette: {
     primary_200: '#abcdef',
     primary_400: '#123456',

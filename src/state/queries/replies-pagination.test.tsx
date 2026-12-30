@@ -6,7 +6,7 @@ import {
 import {act, renderHook, waitFor} from '@testing-library/react-native'
 
 import {usePostFeedQuery as useLegacyPostFeedQuery} from '#/state/queries/LegacyPostFeedQuery'
-import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
+import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/PreferenceDefaults'
 import {truncateAndInvalidate} from '#/state/queries/util'
 import {usePostFeedQuery as useV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
 import {type app} from '#/lexicons'
