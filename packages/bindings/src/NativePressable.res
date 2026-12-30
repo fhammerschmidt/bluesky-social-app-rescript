@@ -584,3 +584,8 @@ module HoverLink = {
 
   @module("react-native") external make: React.component<props> = "Pressable"
 }
+
+module FocusCapture = {
+  type props = {accessible: bool}
+  @module("react-native") external make: React.component<props> = "Pressable"
+}

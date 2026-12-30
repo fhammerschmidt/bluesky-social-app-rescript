@@ -116,7 +116,7 @@ module Inner = {
       <LinkWarning />
       <Lightbox />
       <AppShellUi.Nux />
-      <AppShellUi.Report />
+      <ReportDialog.GlobalView />
       <AtmosphereFirstActionWelcomeDialog.Global />
       {welcome.isOpen ? <AppShellUi.WelcomeModal control=welcome /> : ReactElements.falseNode}
       {policy.completed ? <AppShellUi.PortalOutlet /> : ReactElements.falseNode}

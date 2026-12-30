@@ -24,13 +24,6 @@ let livePhase = status =>
     }
   }
 
-module ReportDialog = {
-  type props = {control: PostMenuUi.reportControl, showSuccessToast: bool, subject: Profile.view}
-
-  @module("#/components/moderation/ReportDialog")
-  external make: React.component<props> = "ReportDialog"
-}
-
 type triggerPresentation = {
   testID: string,
   label: string,
@@ -100,7 +93,7 @@ let make = ({profile}: props) => {
   let analytics = PostUi.useAnalytics()
   let {translate} = Lingui.useLingui()
   let {currentAccount, hasSession} = SessionContexts.useSession()
-  let reportDialogControl = PostMenuUi.useReportDialogControl()
+  let reportDialogControl = ReportDialog.useReportDialogControl()
   let queryClient = ReactQuery.useQueryClient()
   let navigation = ReactNavigation.useNavigation()
   let did = Profile.did(profile)
@@ -252,7 +245,7 @@ let make = ({profile}: props) => {
   )
 
   let onPressReportAccount = React.useCallback1(
-    () => PostMenuUi.openReport(reportDialogControl),
+    () => DialogTypes.openControl(reportDialogControl),
     [reportDialogControl],
   )
   let onPressShareATUri = React.useCallback1(
@@ -487,9 +480,7 @@ let make = ({profile}: props) => {
     <ReportDialog
       control=reportDialogControl
       showSuccessToast=true
-      subject={ObjectSpread.copyUpdate(profile, () =>
-        {"$type": "app.bsky.actor.defs#profileViewDetailed"}
-      )}
+      subject={ReportSubject.profileDetailed(profile)}
     />
     {reportableLinks->Array.length > 0
       ? <ReportLinkDialog control=reportLinkDialogControl links=reportableLinks />

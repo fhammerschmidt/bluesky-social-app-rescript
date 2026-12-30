@@ -44,3 +44,31 @@ let nsid = (subject: parsed) =>
     Some(nsid)
   | Convo(_) | ConvoMessage(_) => None
   }
+
+type kind = [
+  | #post
+  | #status
+  | #list
+  | #feed
+  | #starterPack
+  | #profileLink
+  | #article
+  | #photo
+  | #publication
+  | #gallery
+  | #livestream
+  | #record
+  | #account
+  | #convoMessage
+  | #convo
+]
+
+@get external kind: parsed => kind = "type"
+
+// The profile menu tags its open SDK view before handing it to the report parser.
+external fromProfile: ProfileModeration.view => source = "%identity"
+
+let profileDetailed = profile =>
+  fromProfile(
+    ObjectSpread.copyUpdate(profile, () => {"$type": "app.bsky.actor.defs#profileViewDetailed"}),
+  )

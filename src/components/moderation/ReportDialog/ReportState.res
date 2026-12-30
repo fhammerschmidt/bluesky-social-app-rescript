@@ -127,3 +127,11 @@ let reducer = (state: state, action: action): state =>
   | ShowDetails(_) => {...state, detailsOpen: true}
   | SetIncludeVideoTimestamp({include_}) => {...state, includeVideoTimestamp: include_}
   }
+
+let stepNumber = (step: step) =>
+  switch step {
+  | Category => 1
+  | Reason => 2
+  | Labeler => 3
+  | Review => 4
+  }
