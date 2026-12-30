@@ -6,11 +6,6 @@ module WidthProvider = {
   external make: React.component<React.Context.props<option<float>>> = "Provider"
 }
 
-module TooltipProvider = {
-  type props = {children: React.element}
-  @module("#/components/Tooltip") external make: React.component<props> = "SheetCompatProvider"
-}
-
 module ComposerSafeArea = {
   @react.component
   let make = (~children) =>
@@ -56,7 +51,7 @@ let make = () => {
         style={Style.Array([Ui.flex1, Style.Object(theme.atoms.bg)])}
       >
         <WidthProvider value=width>
-          <TooltipProvider>
+          <Tooltip.SheetCompatProviderView>
             {switch editPost {
             | Some(post) => <EditPostComposer post cancelRef=Some(ref) />
             | None =>
@@ -74,7 +69,7 @@ let make = () => {
                 videoUri=?{state->Option.flatMap(state => state.videoUri)}
               />
             }}
-          </TooltipProvider>
+          </Tooltip.SheetCompatProviderView>
         </WidthProvider>
       </NativeView.DetailedStyledLayout>
     </ComposerSafeArea>

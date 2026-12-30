@@ -4,10 +4,10 @@ import * as Tooltip from '@radix-ui/react-tooltip'
 
 import {atoms as a, flattenToCSS, type Theme, useTheme} from '#/alf'
 import {
-  ARROW_SIZE,
+  arrowSize as ARROW_SIZE,
   getTooltipStyle,
-  MIN_EDGE_SPACE,
-} from '#/components/Tooltip/const'
+  minEdgeSpace as MIN_EDGE_SPACE,
+} from '#/components/Tooltip/TooltipStyle'
 import {Text} from '#/components/Typography'
 
 /**

@@ -35,9 +35,12 @@ jest.mock('#/alf', () => {
     useTheme: () => ({atoms: {bg: {backgroundColor: 'white'}}}),
   }
 })
-jest.mock('#/components/Tooltip', () => ({
-  SheetCompatProvider: ({children}: React.PropsWithChildren) => children,
-}))
+jest.mock('#/components/Tooltip', () => {
+  const mock = {
+    SheetCompatProvider: ({children}: React.PropsWithChildren) => children,
+  }
+  return {...mock, SheetCompatProviderView$make: mock.SheetCompatProvider}
+})
 
 afterEach(() => {
   jest.restoreAllMocks()

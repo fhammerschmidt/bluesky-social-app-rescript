@@ -759,3 +759,28 @@ module CollapsableLayoutMarker = {
 @module("react-native") external rawScroll: React.component<dict<unknown>> = "ScrollView"
 @send external scrollableDomNode: scrollView => Nullable.t<Dom.element> = "getScrollableNode"
 @send external horizontalRect: node => BrowserGeometry.horizontalRect = "getBoundingClientRect"
+
+module MeasuredRef = {
+  type props = {
+    ref: React.ref<Null.t<node>>,
+    collapsable: bool,
+    onLayout?: NativeEvents.sizeEvent => unit,
+    style?: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "View"
+}
+
+@send
+external measureLayoutOptional: (
+  node,
+  node,
+  (option<float>, option<float>, float, float) => unit,
+) => unit = "measureLayout"
+
+@send
+external measureOptionalPage: (
+  node,
+  (float, float, float, float, option<float>, option<float>) => unit,
+) => unit = "measure"

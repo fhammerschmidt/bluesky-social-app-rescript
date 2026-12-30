@@ -856,3 +856,21 @@ module TabScroll = {
 
   @module("react-native") external make: React.component<props> = "ScrollView"
 }
+
+module AlertView = {
+  type props = {
+    accessible: bool,
+    role: [#alert],
+    accessibilityHint: string,
+    accessibilityLabel: string,
+    onAccessibilityEscape: unit => unit,
+    importantForAccessibility: [#yes | #"no-hide-descendants"],
+    accessibilityViewIsModal: bool,
+    accessibilityElementsHidden: bool,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native-reanimated") @scope("default")
+  external make: React.component<props> = "View"
+}

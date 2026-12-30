@@ -179,15 +179,23 @@ jest.mock('#/components/forms/Toggle', () => ({
   PanelText: ({children}: PropsWithChildren) =>
     mockCreateElement(MockText, null, children),
 }))
-jest.mock('#/components/Tooltip', () => ({
-  Outer: (props: PropsWithChildren<Parameters<typeof mockTooltip>[0]>) => {
-    mockTooltip(props)
-    return mockCreateElement(MockView, null, props.children)
-  },
-  Target: ({children}: PropsWithChildren) => children,
-  BubbleText: ({children}: PropsWithChildren) =>
-    mockCreateElement(MockText, null, children),
-}))
+jest.mock('#/components/Tooltip', () => {
+  const mock = {
+    Outer: (props: PropsWithChildren<Parameters<typeof mockTooltip>[0]>) => {
+      mockTooltip(props)
+      return mockCreateElement(MockView, null, props.children)
+    },
+    Target: ({children}: PropsWithChildren) => children,
+    BubbleText: ({children}: PropsWithChildren) =>
+      mockCreateElement(MockText, null, children),
+  }
+  return {
+    ...mock,
+    OuterView$make: mock.Outer,
+    TargetView$make: mock.Target,
+    BubbleTextView$make: mock.BubbleText,
+  }
+})
 jest.mock('#/storage/hooks/threadgate-nudged', () => ({
   useThreadgateNudged: () => {
     const [nudged, set] = mockUseState(mockInitialNudged)

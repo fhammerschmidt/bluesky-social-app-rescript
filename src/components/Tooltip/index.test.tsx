@@ -3,7 +3,7 @@ import {withTiming} from 'react-native-reanimated'
 import {act, fireEvent, render} from '@testing-library/react-native'
 
 import * as Portal from '#/components/Portal'
-import * as Tooltip from '#/components/Tooltip/index'
+import * as Tooltip from '../Tooltip'
 
 const mockCompletions: Array<() => void> = []
 const mockOnVisibleChange = jest.fn()
@@ -31,15 +31,16 @@ jest.mock('#/alf', () => ({
   atoms: {rounded_2xs: {borderRadius: 2}},
   useTheme: () => ({atoms: {}}),
 }))
-jest.mock('#/components/Tooltip/const', () => ({
-  ARROW_HALF_SIZE: 6,
-  ARROW_SIZE: 12,
-  BUBBLE_MAX_WIDTH: 240,
-  MIN_EDGE_SPACE: 16,
+jest.mock('#/components/Tooltip/TooltipStyle', () => ({
+  arrowHalfSize: 6,
+  arrowSize: 12,
+  bubbleMaxWidth: 240,
+  minEdgeSpace: 16,
   getTooltipStyle: () => ({surface: 'white', border: {width: 0}}),
 }))
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
+  make: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/hooks/useOnGesture', () => ({useOnGesture: jest.fn()}))
 jest.mock('#/lib/hooks/useIsKeyboardVisible', () => ({
