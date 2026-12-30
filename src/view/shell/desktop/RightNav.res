@@ -1,11 +1,6 @@
 module Ui = RescriptUi
 module Style = NativeStyle
 
-module LanguageDropdown = {
-  @module("#/components/AppLanguageDropdown")
-  external make: React.component<SettingsScreenUi.emptyProps> = "AppLanguageDropdown"
-}
-
 let useWebQueryParams = () => {
   let navigation = ReactNavigation.useNavigation()
   let (params, setParams) = React.useState(() => Some(dict{}))
@@ -159,7 +154,7 @@ let make = (~routeName, ~routeParams: option<AppQrUrls.params>=?) => {
         ? <NativeView
             style={Style.Array([Ui.wFull, Style.Object(dict{"height": JsValue.toUnknown(32.)})])}
           >
-            <LanguageDropdown />
+            <AppLanguageDropdown />
           </NativeView>
         : ReactElements.falseNode}
       <PortalUi.Portal>

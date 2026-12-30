@@ -87,3 +87,6 @@ type constructionOptions = {cleanNewlines: bool}
 external makeTextWithOptions: (textProps, constructionOptions) => t = "RichText"
 
 @get external unicodeGraphemeLength: unicodeString => float = "graphemeLength"
+@send external segmentIsLink: segment => bool = "isLink"
+@send external segmentIsMention: segment => bool = "isMention"
+@send external segmentIsTag: segment => bool = "isTag"

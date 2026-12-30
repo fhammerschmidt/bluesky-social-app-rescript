@@ -139,14 +139,13 @@ jest.mock('./ComposerAttachments', () => ({
     return null
   },
 }))
-jest.mock('./select-language/SuggestedLanguage', () => ({
-  SuggestedLanguage: (
-    props: React.ComponentProps<typeof LanguageComponent>,
-  ) => {
+jest.mock('./select-language/SuggestedLanguage', () => {
+  const Component = (props: React.ComponentProps<typeof LanguageComponent>) => {
     mockLanguage(props)
     return null
-  },
-}))
+  }
+  return {SuggestedLanguage: Component, make: Component}
+})
 jest.mock('./ComposerReplyTo', () => ({
   ComposerReplyTo: (props: {replyTo: ComposerOptsPostRef}) => {
     mockReply(props)
