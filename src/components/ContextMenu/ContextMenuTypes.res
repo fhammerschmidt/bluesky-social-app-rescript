@@ -43,3 +43,38 @@ type triggerProps = {
   onTap?: unit => unit,
   swipeGesture?: GestureHandler.panGesture,
 }
+
+type auxiliaryProps = {
+  children?: React.element,
+  align?: ContextMenuContext.alignment,
+  style?: NativeStyle.t,
+}
+
+type outerProps = {
+  children: React.element,
+  label?: string,
+  align?: ContextMenuContext.alignment,
+  style?: NativeStyle.t,
+  onCloseAutoFocus?: NativeWeb.focusEvent => unit,
+}
+
+type itemProps = {
+  children?: ReactElements.RenderChild.t<bool>,
+  label: string,
+  unstyled?: bool,
+  style?: NativeStyle.t,
+  onPress: NativePressable.optionalPress,
+  position?: ContextMenuContext.measurement,
+  destructive?: bool,
+  disabled?: bool,
+  href?: string,
+  testID?: string,
+  onPressIn?: NativeEvents.gestureResponderEvent => unit,
+  onPressOut?: NativeEvents.gestureResponderEvent => unit,
+  onLongPress?: NativeEvents.gestureResponderEvent => unit,
+  accessibilityRole?: string,
+  accessibilityHint?: string,
+  accessibilityState?: NativeEvents.accessibilityState,
+  accessible?: bool,
+  hitSlop?: NativeEvents.hitSlopInput,
+}

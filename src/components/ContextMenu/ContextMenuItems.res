@@ -50,7 +50,7 @@ module IconView = {
 module RadioView = MenuTypes.RadioView
 
 module LabelView = {
-  type props = {children: React.element}
+  type props = MenuTypes.labelProps
 
   @react.componentWithProps
   let make = ({children}: props) => {
@@ -68,8 +68,10 @@ module LabelView = {
 }
 
 module DividerView = {
-  @react.component
-  let make = () => {
+  type props = Menu.DividerView.props
+
+  @react.componentWithProps
+  let make = (_: props) => {
     let theme = Ui.useTheme()
     <NativeView
       style={Style.Array([
