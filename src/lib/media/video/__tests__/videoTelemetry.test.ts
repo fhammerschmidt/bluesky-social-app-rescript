@@ -5,7 +5,7 @@ import {createVideoTelemetry} from '../videoTelemetry'
 const mockSpanTrace: unknown[][] = []
 let mockSpanIndex = 0
 jest.mock('nanoid/non-secure', () => ({nanoid: () => 'upload-test'}))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan(options: unknown) {
       const id = mockSpanIndex++

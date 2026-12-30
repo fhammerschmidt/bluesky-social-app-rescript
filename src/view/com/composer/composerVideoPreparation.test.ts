@@ -7,7 +7,7 @@ import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {type AnalyticsContextType} from '#/analytics'
 import * as Prep from './ComposerVideoPreparation'
-import {type RestoredVideo} from './drafts/state/api'
+import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {type ComposerAction} from './state/composer'
 
 let mockNative = true
@@ -25,7 +25,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: () => mockSpan,
     withActiveSpan: (_span: unknown, callback: () => unknown) => callback(),

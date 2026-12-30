@@ -600,7 +600,11 @@ module Content = {
       [pressTab],
     )
     let pressSecondary = React.useCallback3(tab => {
-      DrawerUi.navClick(analytics, {item: DrawerUi.secondaryItem(tab), surface: #drawer})
+      PostUi.metricEvent(
+        analytics,
+        MetricEvent.navClick,
+        {item: (DrawerUi.secondaryItem(tab) :> AppMetricPayloads.navItem), surface: #drawer},
+      )
       DrawerUi.navigateSecondary(~navigation, ~setDrawerOpen, tab)
     }, (navigation, setDrawerOpen, analytics))
     let onPressMyFeeds = React.useCallback1(
@@ -676,7 +680,7 @@ module Content = {
               <NavSignupCard />
             </NativeView>
           }}
-          <DrawerUi.OtaNotice style={Style.Array([Ui.mtLg])} />
+          <OTAChannelNotice style={Style.Array([Ui.mtLg])} />
           <Divider style={Style.Array([Ui.mtXl, Ui.mbSm])} />
         </NativeView>
         {if hasSession {

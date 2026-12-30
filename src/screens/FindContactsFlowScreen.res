@@ -34,7 +34,7 @@ let \"FindContactsFlowScreen" = React.component(({navigation}: props) => {
             />
           </OnboardingContactsUi.ScreenTransition>
         </Reanimated.LayoutConfig>
-      : <ContactDiscoveryUi.ErrorScreen
+      : <LegacyErrorScreen
           title={l(Lingui.msgTag`Not available on this platform.`)}
           message={l(Lingui.msgTag`Please use the native app to sync your contacts.`)}
           showHeader=true

@@ -5,7 +5,7 @@ type metrics = {width: float, height: float, size: float, quality: float}
 @send external debug: (logger, string, metrics) => unit = "debug"
 
 let compressToFit = async (
-  source: MediaImageTypes.imageMeta,
+  source: MediaImageTypes.imageGeometry,
   options: MediaImageTypes.compressionOptions,
 ): MediaImageTypes.pickerImage => {
   let maxDimension = options->MediaImageTypes.maxDimension

@@ -53,7 +53,11 @@ let make = (
   let isRelated = !exactMatch && String.startsWith(Navigation.routeName(currentRoute), pathName)
   let navigation = Navigation.useNavigation()
   let onPress = React.useCallback7(event => {
-    LeftNavUi.navClick(analytics, {item: navItem, surface: #leftNav})
+    PostUi.metricEvent(
+      analytics,
+      MetricEvent.navClick,
+      {item: (navItem :> AppMetricPayloads.navItem), surface: #leftNav},
+    )
     if !LeftNavUi.modifiedClick(event) {
       NativeEvents.preventGestureDefaultIfPresent(event)
       switch onNavigateTab {

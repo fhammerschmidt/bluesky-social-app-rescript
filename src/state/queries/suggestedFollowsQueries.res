@@ -16,7 +16,6 @@ type dismissQuery = {
 let suggestedFollowsQueryKeyRoot = "suggested-follows"
 let suggestedFollowsByActorQueryKeyRoot = "suggested-follows-by-actor"
 let suggestedFollowsByActorQueryKey = did => [suggestedFollowsByActorQueryKeyRoot, did]
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
 
 @module("#/lexicons") @scope(("app", "bsky", "graph"))
 external getSuggestedFollowsByActor: RescriptAtproto.Client.method<actorParams, actorResponse> =
@@ -25,7 +24,7 @@ external getSuggestedFollowsByActor: RescriptAtproto.Client.method<actorParams, 
 let useSuggestedFollowsByActorQuery = ({did, ?enabled, ?staleTime}: options) => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useOptionalEnabledStaleQuery({
-    staleTime: staleTime->Option.getOr(fiveMinutes),
+    staleTime: staleTime->Option.getOr(QueryTiming.fiveMinutes),
     queryKey: suggestedFollowsByActorQueryKey(did),
     queryFn: async () => {
       let response = await RescriptAtproto.Client.call(

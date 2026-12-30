@@ -41,7 +41,7 @@ let useBeginAgeAssurance = () => {
       AgeAssuranceApiUi.metricBegin(
         analytics,
         "ageAssurance:api:begin",
-        {platform: NativeApi.Platform.os, countryCode, regionCode},
+        {platform: (NativeApi.Platform.os :> string), countryCode, regionCode},
       )->ignore
       // Give the verification email time to arrive before presenting success.
       let data = await Wait.wait(

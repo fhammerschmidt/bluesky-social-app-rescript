@@ -12,7 +12,6 @@ external usePreferences: unit => preferenceQuery = "usePreferencesQuery"
 @module("#/state/preferences/LanguagePreferences")
 external getContentLanguages: unit => array<string> = "getContentLanguages"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external threeMinutes: float = "THREE"
 @module("#/logger") @scope("logger") external debug: string => unit = "debug"
 
 let headers = interests => {

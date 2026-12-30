@@ -3,7 +3,7 @@ import {type Client} from '@atproto/lex'
 import {type I18n} from '@lingui/core'
 
 import {type AnalyticsContextType} from '#/analytics'
-import {type RestoredVideo} from './drafts/state/api'
+import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {type ComposerAction} from './state/composer'
 
 export function needsProbe(asset: ImagePickerAsset): boolean

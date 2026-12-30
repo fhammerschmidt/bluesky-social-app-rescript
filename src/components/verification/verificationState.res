@@ -35,9 +35,6 @@ type preferencesQuery = {data: Nullable.t<preferences>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => preferencesQuery = "usePreferencesQuery"
 
-@module("#/state/queries/useCurrentAccountProfile")
-external useCurrentAccountProfile: unit => option<Profile.view> = "useCurrentAccountProfile"
-
 @get external profileInput: simpleProps => Nullable.t<Profile.view> = "profile"
 
 let useSimpleVerificationState = (props: simpleProps) => {
@@ -75,7 +72,7 @@ let useSimpleVerificationState = (props: simpleProps) => {
 let useFullVerificationState = (props: fullProps) => {
   let profile = props.profile
   let {?currentAccount} = BadgeUi.useSession()
-  let currentAccountProfile = useCurrentAccountProfile()
+  let currentAccountProfile = UseCurrentAccountProfile.useCurrentAccountProfile()
   let profileState = useSimpleVerificationState({profile: profile})
   let viewerState = useSimpleVerificationState({profile: ?currentAccountProfile})
   React.useMemo4(() => {

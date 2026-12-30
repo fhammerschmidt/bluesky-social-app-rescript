@@ -109,19 +109,6 @@ module Searchable = {
   let make = SearchablePeopleList.\"SearchablePeopleList"
 }
 
-module Fab = {
-  type props = {
-    testID: string,
-    onPress: unit => unit,
-    icon: React.element,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-  }
-
-  @module("#/view/com/util/fab/FAB") external make: React.component<props> = "FAB"
-}
-
 @unboxed type numberUpdate = Update(float => float)
 @module("react") external useFlowKey: float => (float, numberUpdate => unit) = "useState"
 

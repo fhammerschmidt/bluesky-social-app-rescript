@@ -5,11 +5,6 @@ module Stack = NavigationStack
 module Nav = ReactNavigation
 module Ui = RescriptUi
 
-module SignupQueued = {
-  @module("#/screens/SignupQueued")
-  external make: React.component<SettingsScreenUi.emptyProps> = "SignupQueued"
-}
-
 module Onboarding = {
   @module("#/screens/Onboarding")
   external make: React.component<SettingsScreenUi.emptyProps> = "Onboarding"
@@ -172,10 +167,12 @@ let make = (props: Stack.navigatorProps) => {
       {
         children: <>
           <NativeView role=#main style=Ui.flex1>
-            {React.jsx(
-              Stack.View.make,
-              Stack.viewProps(rest, {state, navigation, descriptors: finalDescriptors, describe}),
-            )}
+            {<Stack.View
+              {...Stack.viewProps(
+                rest,
+                {state, navigation, descriptors: finalDescriptors, describe},
+              )}
+            />}
           </NativeView>
           {AppEnv.isWeb
             ? <>

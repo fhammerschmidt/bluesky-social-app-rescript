@@ -22,3 +22,8 @@ let key = (item: t) =>
   switch item {
   | Profile({key}) | Tag({key}) | Emoji({key}) | Search({key}) | Topic({key}) => key
   }
+
+let value = item =>
+  switch item {
+  | Profile({value}) | Tag({value}) | Emoji({value}) | Search({value}) | Topic({value}) => value
+  }

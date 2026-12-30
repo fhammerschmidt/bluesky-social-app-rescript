@@ -35,7 +35,7 @@ let make = ({?onDismiss}: props) => {
         queryClient,
         {
           queryKey: LoggedOutUi.profilesQueryKey(actors),
-          staleTime: LoggedOutUi.fiveMinutes,
+          staleTime: QueryTiming.fiveMinutes,
           queryFn: async () =>
             await RescriptAtproto.Client.call(client, LoggedOutUi.getProfiles, {actors: actors}),
         },

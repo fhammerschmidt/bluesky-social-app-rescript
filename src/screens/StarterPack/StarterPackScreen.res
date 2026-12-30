@@ -222,7 +222,7 @@ module Inner = {
     let isValid = switch starterPack {
     | Nullable.Value(pack) =>
       (JsValue.isTruthy(Pack.list(pack)) || isOwn(pack)) &&
-      ScreenUi.isTrustedView(pack) &&
+      StarterPackSchema.isTrustedView(pack) &&
       LexiconBindings.matches(LexiconBindings.starterPack, Pack.record(pack))
     | _ => false
     }

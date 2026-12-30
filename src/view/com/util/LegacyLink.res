@@ -199,9 +199,8 @@ module LegacyView = {
         }
       let children = <NativeView.Linked style href=anchorHref>{children}</NativeView.Linked>
       <WebAuxClickWrapper>
-        {React.jsx(
-          NativePressable.LegacyLink.make,
-          NativePressable.LegacyLink.rippleProps(
+        {<NativePressable.LegacyLink
+          {...NativePressable.LegacyLink.rippleProps(
             {
               testID,
               onPress,
@@ -214,8 +213,8 @@ module LegacyView = {
             rest,
             {android_ripple: {color: RescriptUi.backgroundColor(theme.atoms.bg_contrast_25)}},
             {children: children},
-          ),
-        )}
+          )}
+        />}
       </WebAuxClickWrapper>
     } else {
       let defaults: NativePressable.LegacyLink.defaults = {
@@ -230,12 +229,11 @@ module LegacyView = {
         dataSet,
       }
       if props.hoverStyle->Option.mapOr(false, JsValue.isTruthy) {
-        React.jsx(PressableWithHover.make, hoverProps(defaults, rest, {children: children}))
+        <PressableWithHover {...hoverProps(defaults, rest, {children: children})} />
       } else {
-        React.jsx(
-          NativePressable.LegacyLink.make,
-          NativePressable.LegacyLink.renderProps(defaults, rest, {children: children}),
-        )
+        <NativePressable.LegacyLink
+          {...NativePressable.LegacyLink.renderProps(defaults, rest, {children: children})}
+        />
       }
     }
   }
@@ -375,9 +373,8 @@ module InlineView = {
       () => UrlHelpers.isExternalUrl(href) ? {target: "_blank"} : {},
       [href],
     )
-    React.jsx(
-      Text.make,
-      textProps(
+    <Text
+      {...textProps(
         {
           testID,
           kind,
@@ -393,8 +390,8 @@ module InlineView = {
         },
         rest,
         {children: text},
-      ),
-    )
+      )}
+    />
   }
 }
 
@@ -466,9 +463,8 @@ module WebOnlyView = {
       ],
     )
     if AppEnv.isWeb {
-      React.jsx(
-        Inline.make,
-        webProps(
+      <Inline
+        {...webProps(
           {
             testID,
             kind,
@@ -483,17 +479,16 @@ module WebOnlyView = {
             onBeforePress,
           },
           rest,
-        ),
-      )
+        )}
+      />
     } else {
-      React.jsx(
-        Text.make,
-        staticProps(
+      <Text
+        {...staticProps(
           {testID, kind, style, numberOfLines, lineHeight, title: props.title},
           rest,
           {children: text},
-        ),
-      )
+        )}
+      />
     }
   }
 }
