@@ -124,6 +124,9 @@ jest.mock('#/state/queries/profile', () => ({
     mockCalls.push(args)
   },
 }))
+jest.mock('#/features/liveNow/liveNowState', () =>
+  jest.requireMock<typeof import('#/features/liveNow')>('#/features/liveNow'),
+)
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: true}),
 }))

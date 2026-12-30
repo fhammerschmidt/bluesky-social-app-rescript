@@ -214,7 +214,7 @@ let \"ThreadItemAnchorInner" = React.component((
   let moderation = item.moderation
   let author = PostModeration.author(post)
   let authorShadow = ProfileShadow.useProfileShadow(author)
-  let {isActive: live} = ThreadAnchorUi.useActorStatus(author)
+  let live = LiveNowState.useActorStatus(Nullable.make(author))->LiveStatusTypes.isActive
   let richText = React.useMemo1(
     () => SdkRichText.make({text: record.text, facets: record.facets}),
     [record],

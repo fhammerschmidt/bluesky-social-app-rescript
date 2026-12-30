@@ -9,11 +9,6 @@ type item = {
 type rule = {@as("$type") kind: string}
 @get external rules: PostPresentationUi.threadgateRecord => Nullable.t<array<rule>> = "allow"
 
-type actorStatus = {isActive: bool}
-
-@module("#/features/liveNow")
-external useActorStatus: ProfileModeration.view => actorStatus = "useActorStatus"
-
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
 
 @module("#/analytics") @scope("Features")

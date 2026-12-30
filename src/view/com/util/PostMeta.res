@@ -24,10 +24,6 @@ external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, string) => string = "niceDate"
 let nonBreakingSpace = StringConstants.nonBreakingSpace
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
-type actorStatus = {isActive: bool}
-
-@module("#/features/liveNow")
-external useActorStatus: Profile.view => actorStatus = "useActorStatus"
 
 module PreviewableUserAvatar = {
   type props = {
@@ -104,7 +100,7 @@ let \"PostMeta" = React.component((opts: props) => {
     ()
   }, (queryClient, author))
   let timestampLabel = niceDate(i18n, opts.timestamp)
-  let {isActive: live} = useActorStatus(author)
+  let live = LiveNowState.useActorStatus(Nullable.make(author))->LiveStatusTypes.isActive
   let linkDisabled = opts.linkDisabled->Option.getOr(false)
   let maybeLinkText = linkDisabled ? plainText : webOnlyLink
   let bylineStyle = Style.Array([Ui.flexRow, Ui.alignEnd, Ui.flexShrink])

@@ -137,6 +137,9 @@ jest.doMock('#/features/feedFeedback/postSource', () => ({
     mockTrace.push(['stash', source])
   },
 }))
+jest.doMock('#/features/liveNow/liveNowState', () =>
+  jest.requireMock<typeof import('#/features/liveNow')>('#/features/liveNow'),
+)
 jest.doMock('#/features/liveNow', () => ({useActorStatus: () => mockLive}))
 jest.doMock('#/state/threadgateHiddenReplies', () => ({
   useMergedThreadgateHiddenReplies: (props: unknown) => {

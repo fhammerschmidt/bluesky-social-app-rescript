@@ -44,9 +44,6 @@ type themeSelection = {light: string, dim: string, dark: string}
 @module("#/analytics") @scope("Features")
 external knownLikersFeature: string = "PostFeedKnownLikersEnable"
 
-@module("#/features/liveNow")
-external useActorStatus: ProfileModeration.view => LiveStatusTypes.status = "useActorStatus"
-
 // Local typed projections preserve the complete SDK-owned post object in
 // existing app APIs without reconstructing the viewer or author records.
 external knownLikersPost: RescriptAtproto.PostView.t => KnownLikers.post = "%identity"

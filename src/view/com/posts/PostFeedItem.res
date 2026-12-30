@@ -357,7 +357,7 @@ module FeedItemInner = {
       Nullable.undefined
     }
     let live = LiveStatusTypes.isActive(
-      PostPresentationUi.useActorStatus(PostModeration.author(post)),
+      LiveNowState.useActorStatus(Nullable.make(PostModeration.author(post))),
     )
     let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({
       threadgateRecord: threadgateRecord,

@@ -176,10 +176,8 @@ let useActorStatus = actor => {
   }, (shadowed, config, tick, moderation))
 }
 
-type linkMeta = {url: string}
-
 @module("#/lib/link-meta/linkMeta")
-external getLinkMeta: string => promise<linkMeta> = "getLinkMeta"
+external getLinkMeta: string => promise<LinkMetaTypes.meta> = "getLinkMeta"
 
 let useLiveLinkMetaQuery = url => {
   let liveNowConfig = useLiveNowConfig()

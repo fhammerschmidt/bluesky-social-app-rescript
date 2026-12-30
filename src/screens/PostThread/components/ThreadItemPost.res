@@ -212,7 +212,7 @@ let \"ThreadItemPostInner" = React.component((
   )
   let {post, postHref} = presentation
   let live = LiveStatusTypes.isActive(
-    PostPresentationUi.useActorStatus(PostModeration.author(post)),
+    LiveNowState.useActorStatus(Nullable.make(PostModeration.author(post))),
   )
   let (
     hiderModui,

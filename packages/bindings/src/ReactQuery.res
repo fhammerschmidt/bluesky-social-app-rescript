@@ -153,6 +153,9 @@ type settledActionOptions<'result> = {
 }
 
 type fullMutationResult<'result>
+@get external fullMutationMutate: fullMutationResult<'result> => unit => unit = "mutate"
+@get external fullMutationPending: fullMutationResult<'result> => bool = "isPending"
+@get external fullMutationError: fullMutationResult<'result> => Nullable.t<unknown> = "error"
 
 @module("@tanstack/react-query")
 external useSettledAction: settledActionOptions<'result> => fullMutationResult<'result> =
@@ -412,6 +415,8 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
 @get external fullOptionalData: fullQueryResult<option<'result>> => Nullable.t<'result> = "data"
+// An optional query payload is represented by its raw undefined-only data field.
+@get external fullOptionalDataOption: fullQueryResult<option<'result>> => option<'result> = "data"
 @get @return(nullable) external fullData: fullQueryResult<'result> => option<'result> = "data"
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
 

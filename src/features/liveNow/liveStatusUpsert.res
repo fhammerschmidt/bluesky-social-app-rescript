@@ -3,7 +3,11 @@ module Client = RescriptAtproto.Client
 module Value = JsValue
 module Lingui = Bindings.Lingui
 
-let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, createdAt) => {
+let useUpsertLiveStatusMutation = (
+  duration,
+  linkMeta: Nullable.t<LinkMetaTypes.meta>,
+  createdAt,
+) => {
   let ax = PostUi.useAnalytics()
   let {?currentAccount} = BadgeUi.useSession()
   let pdsClient = Types.usePdsClient()
@@ -12,7 +16,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
   let l = Lingui.useLingui().translate
   let image = () =>
     switch linkMeta {
-    | Nullable.Value(meta) => meta.image
+    | Nullable.Value(meta) => LinkMetaTypes.rawImage(meta)
     | _ => Nullable.undefined
     }
   let url = () =>
@@ -31,7 +35,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
     () => Value.isTruthy(linkMeta) && Value.isTruthy(image()),
     () =>
       switch linkMeta {
-      | Nullable.Value(meta) => Types.imageToThumb(Types.image(meta))
+      | Nullable.Value(meta) => Types.imageToThumb(LinkMetaTypes.rawImage(meta)->Nullable.getUnsafe)
       | _ => Promise.resolve(None)
       },
     image =>
@@ -48,8 +52,8 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
           Types.tag: #"app.bsky.embed.external",
           data: {
             tag: #"app.bsky.embed.external#external",
-            title: meta.title->Nullable.toOption->Option.getOr(""),
-            description: meta.description->Nullable.toOption->Option.getOr(""),
+            title: LinkMetaTypes.rawTitle(meta)->Nullable.toOption->Option.getOr(""),
+            description: LinkMetaTypes.rawDescription(meta)->Nullable.toOption->Option.getOr(""),
             uri: meta.url,
             thumb,
           },
