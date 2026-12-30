@@ -273,7 +273,7 @@ module MessagesTab = {
 module TabsNavigatorView = {
   @react.component
   let make = (~layout) => {
-    let tabBar = React.useCallback0(props => React.jsx(NativeTabBar.make, props))
+    let tabBar = React.useCallback0(props => <NativeTabBar {...props} />)
     let screen = (name, component) =>
       React.jsx(Registry.screen(tab), {name, getComponent: () => Registry.component(component)})
     React.jsxs(

@@ -144,9 +144,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
     <ConvoUi.Trigger label>
       {trigger => {
         let triggerProps = trigger.props
-        React.jsx(
-          PostControlButton.make,
-          JsObject.assignTwo(
+        <PostControlButton
+          {...JsObject.assignTwo(
             PostMenuAnchor.buttonStart(
               ~testID="postShareBtn",
               ~big,
@@ -163,8 +162,8 @@ let \"ShareMenuButton" = React.component((props: props) => {
                 ),
               ),
             ),
-          ),
-        )
+          )}
+        />
       }}
     </ConvoUi.Trigger>
   , (label, big, hitSlop, onNativeLongPress))

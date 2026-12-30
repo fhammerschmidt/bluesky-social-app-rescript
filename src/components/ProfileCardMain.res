@@ -704,7 +704,7 @@ module FollowButtonView = {
       } else {
         JsObject.copy(props)
       }
-      React.jsx(FollowButtonInnerView.make, copied)
+      <FollowButtonInnerView {...copied} />
     } else {
       React.null
     }

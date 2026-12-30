@@ -398,9 +398,8 @@ let \"ThreadItemAnchorInner" = React.component((
                     additionalCauses=additionalPostAlerts
                   />,
                   JsValue.isTruthy(SdkRichText.text(richText))
-                    ? React.jsx(
-                        RichText.make,
-                        ThreadAnchorUi.richProps(
+                    ? <RichText
+                        {...ThreadAnchorUi.richProps(
                           ~enableTags=true,
                           ~selectable=true,
                           ~value=SdkRichText.valueOfRichText(richText),
@@ -411,8 +410,8 @@ let \"ThreadItemAnchorInner" = React.component((
                           ~suffix=showPostNumber
                             ? <ThreadItemPostNumber value=postNumbering />
                             : ReactElements.undefined,
-                        ),
-                      )
+                        )}
+                      />
                     : <ThreadItemPostNumber inline=false value=postNumbering />,
                   <Translated post postTextStyle={Style.Array([RescriptUi.textLg])} />,
                   JsValue.isTruthy(PostView.embed(post))
@@ -423,17 +422,16 @@ let \"ThreadItemAnchorInner" = React.component((
                             : Style.Array([]),
                         ])}
                       >
-                        {React.jsx(
-                          PostEmbed.make,
-                          ThreadAnchorUi.embedProps(
+                        {<PostEmbed
+                          {...ThreadAnchorUi.embedProps(
                             ~embed=PostView.embed(post),
                             ~moderation,
                             ~viewContext=#ThreadHighlighted,
                             ~onOpen=onOpenEmbed,
                             ~post,
                             ~feedDescriptor=feedItem.feedDescriptor,
-                          ),
-                        )}
+                          )}
+                        />}
                       </NativeView>
                     : ReactElements.FalsyChild.make(PostView.embed(post)),
                 ]),

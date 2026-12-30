@@ -134,16 +134,15 @@ module ButtonView = {
   let make = ({children} as props: itemProps<'result>) => {
     // Foreign accessibility props are passed through to the underlying pressable.
     let rest = JsObject.omitBabelRest(props, ["children"])
-    React.jsx(
-      ToggleItem.make,
-      itemWithChildren(
+    <ToggleItem
+      {...itemWithChildren(
         rest,
         {
           style: Style.Array([atom("flex_grow"), atom("flex_1")]),
           children: ReactElements.RenderChild.node(<ButtonInner>{children}</ButtonInner>),
         },
-      ),
-    )
+      )}
+    />
   }
 }
 

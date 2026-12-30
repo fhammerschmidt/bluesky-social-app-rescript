@@ -288,7 +288,7 @@ let \"PostImageStorybook" = React.component((_props: props) => {
   } else {
     <NativeView style={Style.Array([RescriptUi.gap2xl])} testID="postImageStorybook">
       <NativeView style={Style.Array([RescriptUi.gapSm])}>
-        {React.jsx(RescriptUi.Heading2.make, heading2Props(~children=React.string("Post image")))}
+        {<RescriptUi.Heading2 {...heading2Props(~children=React.string("Post image"))} />}
         <RescriptUi.Text style={Style.Array([RescriptUi.textMd, RescriptUi.leadingSnug])}>
           {React.string(
             "Every case in storybookPermutations.res, drawn on both skies and captured one at a time, the way the share screen does. Captures are saved with a manifest.json in:",

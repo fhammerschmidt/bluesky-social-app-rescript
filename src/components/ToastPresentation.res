@@ -269,10 +269,9 @@ module ActionView = {
       </>
     }
     <NativeView style={Style.Object(dict{"top": JsValue.toUnknown(compensation)})}>
-      {React.jsx(
-        Button.Render.make,
-        buttonProps(props, {onPress, children: ReactElements.RenderChild.renderer(render)}),
-      )}
+      {<Button.Render
+        {...buttonProps(props, {onPress, children: ReactElements.RenderChild.renderer(render)})}
+      />}
     </NativeView>
   }
 }

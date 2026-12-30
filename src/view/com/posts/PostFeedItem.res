@@ -542,16 +542,13 @@ module FeedItemInner = {
     React.jsx(
       ImageGallery.\"GalleryBleed",
       {
-        children: React.jsx(
-          PostHoverLink.make,
-          {
-            kind: PostHoverLink.Feed({testID, feedContext}),
-            style: outerStyles,
-            href,
-            onBeforePress,
-            children: [reasonRow, layout],
-          },
-        ),
+        children: <PostHoverLink
+          kind={PostHoverLink.Feed({testID, feedContext})}
+          style=outerStyles
+          href
+          onBeforePress
+          children={[reasonRow, layout]}
+        />,
       },
     )
   }

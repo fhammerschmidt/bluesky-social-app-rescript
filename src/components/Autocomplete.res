@@ -17,10 +17,10 @@ let atom = name => Alf.atoms->Dict.getUnsafe(name)
 
 let renderItem = (row: row) =>
   switch row.item {
-  | AutocompleteItemTypes.Profile(_) => React.jsx(AutocompleteItemProfile.make, row)
-  | Emoji(_) => React.jsx(AutocompleteItemEmoji.make, row)
-  | Search(_) => React.jsx(AutocompleteItemSearch.make, row)
-  | Topic(_) => React.jsx(AutocompleteItemTopic.make, row)
+  | AutocompleteItemTypes.Profile(_) => <AutocompleteItemProfile {...row} />
+  | Emoji(_) => <AutocompleteItemEmoji {...row} />
+  | Search(_) => <AutocompleteItemSearch {...row} />
+  | Topic(_) => <AutocompleteItemTopic {...row} />
   | Tag(_) => <></>
   }
 

@@ -212,9 +212,8 @@ module InstalledAppsShareRow = {
       | Some(message) if JsValue.isTruthy(message) => <PasteHint message overChats />
       | _ => ReactElements.FalsyChild.make(JsValue.toUnknown(pasteHint))
       }}
-      {React.jsx(
-        ShareRow.make,
-        rowProps(
+      {<ShareRow
+        {...rowProps(
           {
             platformIds: showApps && JsValue.isTruthy(installed)
               ? Nullable.getUnsafe(installed)
@@ -225,8 +224,8 @@ module InstalledAppsShareRow = {
             },
           },
           rest,
-        ),
-      )}
+        )}
+      />}
     </>
   })
 }
@@ -510,7 +509,7 @@ module Outer = {
 let \"ShareSheet" = React.component(@directive("'use memo'") (props: controlledProps) => {
   let control = props.control
   let rest = restSheetProps(props, sheetExcluded)
-  <MenuRoot control>{React.jsx(Outer.make, JsObject.copy(rest))}</MenuRoot>
+  <MenuRoot control>{<Outer {...JsObject.copy(rest)} />}</MenuRoot>
 })
 
 let make = \"ShareSheet"

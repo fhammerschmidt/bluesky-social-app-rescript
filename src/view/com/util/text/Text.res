@@ -97,10 +97,9 @@ let make = (props: props) => {
       NativeTextView.Legacy.textProps({uiTextView, selectable, style: normalized, dataSet}, rest),
     (normalized, rest, selectable, uiTextView, dataSet),
   )
-  React.jsx(
-    NativeTextView.Legacy.make,
-    NativeTextView.Legacy.renderProps(textProps, {children: children->Option.getUnsafe}),
-  )
+  <NativeTextView.Legacy
+    {...NativeTextView.Legacy.renderProps(textProps, {children: children->Option.getUnsafe})}
+  />
 }
 
 let \"Text" = make

@@ -52,16 +52,15 @@ module Sorted = {
           ])}
         >
           {header}
-          {React.jsx(
-            TabBar.make,
-            ObjectSpread.copyUpdate(
+          {<TabBar
+            {...ObjectSpread.copyUpdate(
               {
                 TabBar.items: sections->Array.map(section => section.title),
                 selectedPage: tab.selectedPage,
               },
               () => tab,
-            ),
-          )}
+            )}
+          />}
         </Layout.CenterView>}
     >
       {React.array(

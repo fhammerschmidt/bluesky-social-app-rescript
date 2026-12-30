@@ -98,10 +98,7 @@ let dialogInner =
       [translate],
     )
     let (style, header) = React.useMemo0(() => (dialogStyle(), <Header />))
-    let form = React.useMemo1(
-      () => React.jsx(PostInteractionForm.make, copyFormProps(props)),
-      [props],
-    )
+    let form = React.useMemo1(() => <PostInteractionForm {...copyFormProps(props)} />, [props])
     let close = React.useMemo0(() => <Close />)
     React.useMemo2(() =>
       <BadgeUi.DialogScrollableInner label style>

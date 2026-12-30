@@ -469,10 +469,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
                   style={Style.Array([hasImages ? RescriptUi.ptLg : RescriptUi.ptMd])}
                   pointerEvents=#none
                 >
-                  {React.jsx(
-                    PostEmbed.make,
-                    Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed)),
-                  )}
+                  {<PostEmbed {...Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed))} />}
                 </NativeView>
               : ReactElements.FalsyChild.make(JsValue.toUnknown(readOnlyEmbed))}
           </NativeView>

@@ -478,7 +478,7 @@ module WebOnlyText = {
     let {?children, to, ?onPress} = props
     let rest = JsObject.omitBabelRest(props, ["children", "to", "onPress"])
     if AppEnv.isWeb {
-      React.jsx(InlineText.make, webTextProps(rest, {to, onPress, children}))
+      <InlineText {...webTextProps(rest, {to, onPress, children})} />
     } else {
       React.jsx(Typography.\"Text", nativeTextProps(rest, {children: children}))
     }

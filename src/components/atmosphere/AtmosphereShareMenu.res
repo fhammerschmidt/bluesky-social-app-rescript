@@ -14,10 +14,9 @@ external mergeTrigger: (dict<unknown>, dict<unknown>, ActionButton.props) => Act
   "assign"
 
 let trigger = (props, label, testID, variant, children) =>
-  React.jsx(
-    ActionButton.RootView.make,
-    mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children}),
-  )
+  <ActionButton.RootView
+    {...mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children})}
+  />
 
 let useAtmosphereShareMenu = ({uri}: item, menu): result => {
   let {translate} = Lingui.useLingui()

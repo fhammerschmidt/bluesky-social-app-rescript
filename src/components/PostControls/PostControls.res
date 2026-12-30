@@ -394,19 +394,16 @@ let \"PostControls" = React.component((props: props) => {
                   ?big
                   hasBeenToggled=hasLikeIconBeenToggled
                 />,
-                React.jsx(
-                  CountWheel.make,
-                  {
-                    count: defaultCount(PostView.likeCount(post)),
-                    isToggled: JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like)),
-                    hasBeenToggled: hasLikeIconBeenToggled,
-                    renderCount: ({count}) =>
-                      React.jsx(
-                        PostControlButton.\"PostControlButtonText",
-                        {testID: "likeCount", children: React.string(formatPostStatCount(count))},
-                      ),
-                  },
-                ),
+                <CountWheel
+                  count={defaultCount(PostView.likeCount(post))}
+                  isToggled={JsValue.isTruthy(PostActionUtils.viewerValue(post, PostView.like))}
+                  hasBeenToggled=hasLikeIconBeenToggled
+                  renderCount={({count}) =>
+                    React.jsx(
+                      PostControlButton.\"PostControlButtonText",
+                      {testID: "likeCount", children: React.string(formatPostStatCount(count))},
+                    )}
+                />,
               ]),
             ),
           ),

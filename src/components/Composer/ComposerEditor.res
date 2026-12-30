@@ -119,8 +119,8 @@ module AutocompleteInner = {
         data=items
         render={row =>
           switch row.Sift.item {
-          | AutocompleteItemTypes.Profile(_) => React.jsx(AutocompleteItemProfile.make, row)
-          | Emoji(_) => React.jsx(AutocompleteItemEmoji.make, row)
+          | AutocompleteItemTypes.Profile(_) => <AutocompleteItemProfile {...row} />
+          | Emoji(_) => <AutocompleteItemEmoji {...row} />
           | _ => <NativeView />
           }}
         onSelect={item => {
@@ -334,9 +334,8 @@ let make = (
             </Reanimated.StyledView>
           </NativeView>
         : ReactElements.falseNode}
-      {React.jsx(
-        AutosizedTextarea.make,
-        textareaProps(
+      {<AutosizedTextarea
+        {...textareaProps(
           {
             // Composer formerly omitted this required prop. Keep the final native
             // placeholder absent unless the caller supplied one, as before.
@@ -391,8 +390,8 @@ let make = (
             onUpdateHeight: updateAutocompletePosition,
             children: AppEnv.isWeb ? React.null : textContent,
           },
-        ),
-      )}
+        )}
+      />}
     </NativeView>
     {switch activeFacet {
     | Null.Value(facet) if facet.kind != "url" =>

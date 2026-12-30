@@ -167,10 +167,12 @@ let make = (props: Stack.navigatorProps) => {
       {
         children: <>
           <NativeView role=#main style=Ui.flex1>
-            {React.jsx(
-              Stack.View.make,
-              Stack.viewProps(rest, {state, navigation, descriptors: finalDescriptors, describe}),
-            )}
+            {<Stack.View
+              {...Stack.viewProps(
+                rest,
+                {state, navigation, descriptors: finalDescriptors, describe},
+              )}
+            />}
           </NativeView>
           {AppEnv.isWeb
             ? <>

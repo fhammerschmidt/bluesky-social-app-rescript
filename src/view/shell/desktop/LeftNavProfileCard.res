@@ -274,10 +274,7 @@ let make = (~minimal) => {
                 </>
               : ReactElements.falseNode}
           </>
-        React.jsx(
-          Button.make,
-          LeftNavUi.buttonTriggerProps({label: label}, props, {style, children}),
-        )
+        <Button {...LeftNavUi.buttonTriggerProps({label: label}, props, {style, children})} />
       }
       <Menu.RootView>
         <Menu.TriggerView label={translate(Lingui.msgTag`Switch accounts`)}>

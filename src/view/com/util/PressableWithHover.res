@@ -38,9 +38,8 @@ let make = (props: props) => {
   let {state: hovered, onIn, onOut} = UseInteractionState.useInteractionState()
   let rest = JsObject.omitBabelRest(props, ["ref", "children", "style", "hoverStyle"])
   let style = style->Option.getOr(NativePressable.Undefined)
-  React.jsx(
-    NativePressable.Hover.make,
-    NativePressable.Hover.pressProps(
+  <NativePressable.Hover
+    {...NativePressable.Hover.pressProps(
       rest,
       {
         style: hovered ? hoverStyle(style, added) : style,
@@ -49,8 +48,8 @@ let make = (props: props) => {
         ref,
         children: children->Option.getUnsafe,
       },
-    ),
-  )
+    )}
+  />
 }
 
 let \"PressableWithHover" = make
