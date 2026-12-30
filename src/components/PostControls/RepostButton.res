@@ -3,11 +3,10 @@ type props = RepostButtonMenu.props
 
 let \"RepostButton" = React.component((props: props) =>
   isIpad
-    ? React.jsx(
-        RepostButtonMenu.make,
-        JsObject.copyWithOverrides(props, dict{"longPressToQuote": JsValue.toUnknown(true)}),
-      )
-    : React.jsx(RepostButtonDialog.make, JsObject.copy(props))
+    ? <RepostButtonMenu
+        {...JsObject.copyWithOverrides(props, dict{"longPressToQuote": JsValue.toUnknown(true)})}
+      />
+    : <RepostButtonDialog {...JsObject.copy(props)} />
 )
 
 let \"RepostButton" = React.memo(\"RepostButton")

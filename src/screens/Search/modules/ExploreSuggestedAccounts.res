@@ -100,7 +100,7 @@ let \"SuggestedAccountsTabBar" = React.component((props: tabProps) => {
 type cardProps = {
   profile: Profile.view,
   moderationOpts: Profile.options,
-  recId: Nullable.t<string>,
+  recId: option<string>,
   position: float,
 }
 
@@ -112,14 +112,14 @@ let \"SuggestedProfileCard" = React.component((props: cardProps) => {
     profile
     style={Style.Array([Ui.flex1])}
     onPress={() =>
-      ax->PostUi.metric(
-        "suggestedUser:press",
-        dict{
-          "logContext": V.toUnknown("Explore"),
-          "recId": V.toUnknown(recId),
-          "position": V.toUnknown(position),
-          "suggestedDid": V.toUnknown(Profile.did(profile)),
-          "category": V.toUnknown(Nullable.null),
+      ax->PostUi.metricEvent(
+        MetricEvent.suggestedUserPress,
+        {
+          logContext: #Explore,
+          ?recId,
+          position,
+          suggestedDid: Profile.did(profile),
+          category: Null.null,
         },
       )}
   >
@@ -145,15 +145,15 @@ let \"SuggestedProfileCard" = React.component((props: cardProps) => {
               withIcon=false
               logContext=#ExploreSuggestedAccounts
               onFollow={() =>
-                ax->PostUi.metric(
-                  "suggestedUser:follow",
-                  dict{
-                    "logContext": V.toUnknown("Explore"),
-                    "location": V.toUnknown("Card"),
-                    "recId": V.toUnknown(recId),
-                    "position": V.toUnknown(position),
-                    "suggestedDid": V.toUnknown(Profile.did(profile)),
-                    "category": V.toUnknown(Nullable.null),
+                ax->PostUi.metricEvent(
+                  MetricEvent.suggestedUserFollow,
+                  {
+                    logContext: #Explore,
+                    location: #Card,
+                    ?recId,
+                    position,
+                    suggestedDid: Profile.did(profile),
+                    category: Null.null,
                   },
                 )}
             />
@@ -166,3 +166,11 @@ let \"SuggestedProfileCard" = React.component((props: cardProps) => {
 })
 
 let \"SuggestedProfileCard" = React.memo(\"SuggestedProfileCard")
+
+module Tabs = {
+  let make = \"SuggestedAccountsTabBar"
+}
+
+module ProfileCard = {
+  let make = \"SuggestedProfileCard"
+}

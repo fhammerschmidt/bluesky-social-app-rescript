@@ -35,9 +35,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let analytics = PostUi.useAnalytics()
   let langPrefs = PostMenuUi.useLanguagePrefs()
   let deletePostMutate = PostMenuUi.useDelete().mutateAsync
-  let pinMutation = PostMenuUi.usePin()
-  let pinPostMutate = PostMenuUi.mutateAsync(pinMutation)
-  let isPinPending = PostMenuUi.isPending(pinMutation)
+  let {mutateAsync: pinPostMutate, isPending: isPinPending} = PinnedPost.usePinnedPostMutation()
   let requireSignIn = SessionAuth.useRequireAuth()
   let hiddenPosts = PostMenuUi.useHiddenPosts()
   let hidePost = PostMenuUi.useHiddenPostsApi().hidePost
@@ -100,7 +98,7 @@ let \"PostMenuItems" = React.component(@directive("'use no memo'") (props: props
   let isAuthor = Some(ProfileModeration.did(postAuthor)) === accountDid()
   let editPostState = UseEditPostState.useEditPostState(post)
   let editPostLabel = EditPostMenuItem.useEditPostMenuItemLabel(editPostState)
-  let openComposer = PostMenuUi.useOpenComposer().openComposer
+  let openComposer = UseOpenComposer.useOpenComposer().openComposer
   let isRootPostAuthor =
     Some(RescriptAtproto.AtUri.make(rootUri)->RescriptAtproto.AtUri.host) === accountDid()
   let threadgateHiddenReplies = ThreadgateHiddenReplies.useMergedThreadgateHiddenReplies({

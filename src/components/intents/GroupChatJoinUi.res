@@ -39,7 +39,7 @@ type method
 @module("#/lexicons") @scope(("chat", "bsky", "group"))
 external withdrawJoinRequest: method = "withdrawJoinRequest"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<string> = "matchXrpcError"
 
 @module("#/lib/strings/errors") external isNetworkError: unknown => bool = "isNetworkError"

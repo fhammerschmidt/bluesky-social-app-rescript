@@ -11,7 +11,9 @@ let \"StepFindContactsIntro" = React.component((_props: props) => {
   let ax = PostUi.useAnalytics()
   let {translate: l} = Lingui.useLingui()
   let {dispatch} = State.useOnboardingInternalState()
-  Once.useCallOnce(Some(() => PostUi.metric(ax, "onboarding:contacts:presented", dict{})))(None)
+  Once.useCallOnce(Some(() => PostUi.metricEvent(ax, MetricEvent.onboardingContactsPresented, {})))(
+    None,
+  )
   let {data, isSuccess} = ReactQuery.useQuery({
     queryKey: ["contacts-available"],
     queryFn: async () => await ExpoContacts.isAvailableAsync(),

@@ -139,9 +139,8 @@ let make = ({post, ?big, logContext, ?hitSlop}: props) => {
     logContext,
     entryPoint: #BookmarkButton,
   })
-  React.jsx(
-    PostControlButton.make,
-    buttonProps(
+  <PostControlButton
+    {...buttonProps(
       ~testID="postBookmarkBtn",
       ~big,
       ~active=isBookmarked,
@@ -161,8 +160,8 @@ let make = ({post, ?big, logContext, ?hitSlop}: props) => {
           },
         ),
       ),
-    ),
-  )
+    )}
+  />
 }
 
 let make = React.memo(make)

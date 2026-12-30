@@ -190,6 +190,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   EmailDialogScreenID: {Verify: 'Verify'},
   useEmailDialogControl: () => ({open: mockEmailOpen}),
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => ({open: mockEmailOpen}),
+}))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
 jest.mock('@react-navigation/native', () => ({
   StackActions: {pop: () => mockPop},

@@ -1,0 +1,588 @@
+type event<'payload> = string
+
+@inline let initialized: event<AppMetricPayloads.initialized> = "init"
+@inline let experimentViewed: event<AppMetricPayloads.experimentViewed> = "experiment:viewed"
+@inline let featureViewed: event<AppMetricPayloads.featureViewed> = "feature:viewed"
+@inline let stateBackground: event<AppMetricPayloads.empty> = "state:background"
+@inline let stateForeground: event<AppMetricPayloads.empty> = "state:foreground"
+@inline let routerNavigate: event<AppMetricPayloads.routerNavigate> = "router:navigate"
+
+@inline
+let deepLinkReferrerReceived: event<
+  AppMetricPayloads.deepLinkReferrerReceived,
+> = "deepLink:referrerReceived"
+
+@inline let navClick: event<AppMetricPayloads.navClick> = "nav:click"
+
+// View an existing metric callback with a payload-polymorphic field. It is
+// deliberately private to prevent callers manufacturing a partial context.
+type sink = {metric: 'payload. (event<'payload>, 'payload) => unit}
+
+@inline let accountLoggedIn: event<AccountMetricPayloads.loggedIn> = "account:loggedIn"
+@inline let accountLoggedOut: event<AccountMetricPayloads.loggedOut> = "account:loggedOut"
+@inline let accountCreateBegin: event<AppMetricPayloads.empty> = "account:create:begin"
+
+@inline
+let accountCreateSuccess: event<AccountMetricPayloads.signupMetrics> = "account:create:success"
+
+@inline
+let notificationsOpenApp: event<NotificationMetricPayloads.openApp> = "notifications:openApp"
+
+@inline
+let notificationsRequest: event<NotificationMetricPayloads.request> = "notifications:request"
+
+@inline
+let notificationsBundleExpand: event<
+  NotificationMetricPayloads.bundleExpand,
+> = "notifications:bundleExpand"
+
+@inline
+let notificationsTabDisplayed: event<
+  NotificationMetricPayloads.tabDisplayed,
+> = "notifications:tabDisplayed"
+
+@inline
+let notificationsRefresh: event<NotificationMetricPayloads.refresh> = "notifications:refresh"
+
+@inline
+let notificationsRefreshPillImpression: event<
+  NotificationMetricPayloads.impression,
+> = "notifications:refreshPill:impression"
+
+@inline
+let notificationsRefreshPillPress: event<
+  NotificationMetricPayloads.press,
+> = "notifications:refreshPill:press"
+
+@inline
+let notificationsRefreshPillHide: event<
+  NotificationMetricPayloads.hide,
+> = "notifications:refreshPill:hide"
+
+@inline let signupNextPressed: event<AuthMetricPayloads.nextPressed> = "signup:nextPressed"
+@inline let signupBackPressed: event<AuthMetricPayloads.backPressed> = "signup:backPressed"
+@inline let signupCaptchaSuccess: event<AppMetricPayloads.empty> = "signup:captchaSuccess"
+@inline let signupCaptchaFailure: event<AuthMetricPayloads.captchaFailure> = "signup:captchaFailure"
+@inline let signupCaptchaSlow: event<AppMetricPayloads.empty> = "signup:captchaSlow"
+
+@inline
+let signupCaptchaBlockedLoad: event<
+  AuthMetricPayloads.captchaBlockedLoad,
+> = "signup:captchaBlockedLoad"
+
+@inline
+let signupCaptchaBackPress: event<AuthMetricPayloads.captchaBackPress> = "signup:captchaBackPress"
+
+@inline let signupAttestTimeout: event<AppMetricPayloads.empty> = "signup:attestTimeout"
+
+@inline
+let signupCreateAccountFailure: event<
+  AuthMetricPayloads.createAccountFailure,
+> = "signup:createAccountFailure"
+
+@inline let signupFieldError: event<AuthMetricPayloads.fieldError> = "signup:fieldError"
+@inline let signupBackgrounded: event<AuthMetricPayloads.backgrounded> = "signup:backgrounded"
+@inline let signupHandleTaken: event<AuthMetricPayloads.handleAvailability> = "signup:handleTaken"
+
+@inline
+let signupHandleAvailable: event<AuthMetricPayloads.handleAvailability> = "signup:handleAvailable"
+
+@inline
+let signupHandleSuggestionSelected: event<
+  AuthMetricPayloads.handleSuggestionSelected,
+> = "signup:handleSuggestionSelected"
+
+@inline
+let signinHostingProviderPressed: event<
+  AuthMetricPayloads.hostingProviderPressed,
+> = "signin:hostingProviderPressed"
+
+@inline
+let signinHostingProviderFailedResolution: event<
+  AppMetricPayloads.empty,
+> = "signin:hostingProviderFailedResolution"
+
+@inline let signinSuccess: event<AuthMetricPayloads.signinSuccess> = "signin:success"
+@inline let signinBackPressed: event<AuthMetricPayloads.signinBackPressed> = "signin:backPressed"
+
+@inline
+let signinForgotPasswordPressed: event<AppMetricPayloads.empty> = "signin:forgotPasswordPressed"
+
+@inline let signinPasswordReset: event<AppMetricPayloads.empty> = "signin:passwordReset"
+
+@inline
+let signinPasswordResetSuccess: event<AppMetricPayloads.empty> = "signin:passwordResetSuccess"
+
+@inline
+let signinPasswordResetFailure: event<AppMetricPayloads.empty> = "signin:passwordResetFailure"
+
+@inline let splashSignInPressed: event<AppMetricPayloads.empty> = "splash:signInPressed"
+
+@inline
+let splashCreateAccountPressed: event<AppMetricPayloads.empty> = "splash:createAccountPressed"
+
+@inline let welcomeModalSignupClicked: event<AppMetricPayloads.empty> = "welcomeModal:signupClicked"
+
+@inline
+let welcomeModalExploreClicked: event<AppMetricPayloads.empty> = "welcomeModal:exploreClicked"
+
+@inline let welcomeModalSigninClicked: event<AppMetricPayloads.empty> = "welcomeModal:signinClicked"
+@inline let welcomeModalDismissed: event<AppMetricPayloads.empty> = "welcomeModal:dismissed"
+@inline let welcomeModalPresented: event<AppMetricPayloads.empty> = "welcomeModal:presented"
+
+@inline
+let onboardingInterestsNextPressed: event<
+  OnboardingMetricPayloads.interestsNextPressed,
+> = "onboarding:interests:nextPressed"
+
+@inline
+let onboardingInterestsDisabledNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:interests:disabledNextPressed"
+
+@inline
+let onboardingSuggestedAccountsTabPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsTabPressed,
+> = "onboarding:suggestedAccounts:tabPressed"
+
+@inline
+let onboardingSuggestedAccountsFollowAllPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsFollowAllPressed,
+> = "onboarding:suggestedAccounts:followAllPressed"
+
+@inline
+let onboardingSuggestedAccountsNextPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsNextPressed,
+> = "onboarding:suggestedAccounts:nextPressed"
+
+@inline
+let onboardingFollowingFeedNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:followingFeed:nextPressed"
+
+@inline
+let onboardingAlgoFeedsNextPressed: event<
+  OnboardingMetricPayloads.algoFeedsNextPressed,
+> = "onboarding:algoFeeds:nextPressed"
+
+@inline
+let onboardingTopicalFeedsNextPressed: event<
+  OnboardingMetricPayloads.topicalFeedsNextPressed,
+> = "onboarding:topicalFeeds:nextPressed"
+
+@inline
+let onboardingModerationNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:moderation:nextPressed"
+
+@inline
+let onboardingProfileNextPressed: event<AppMetricPayloads.empty> = "onboarding:profile:nextPressed"
+
+@inline
+let onboardingFinishedNextPressed: event<
+  OnboardingMetricPayloads.finishedNextPressed,
+> = "onboarding:finished:nextPressed"
+
+@inline
+let onboardingFinishedAvatarResult: event<
+  OnboardingMetricPayloads.finishedAvatarResult,
+> = "onboarding:finished:avatarResult"
+
+@inline
+let onboardingValuePropStepOneNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:stepOne:nextPressed"
+
+@inline
+let onboardingValuePropStepTwoNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:stepTwo:nextPressed"
+
+@inline
+let onboardingValuePropSkipPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:skipPressed"
+
+@inline
+let ageAssuranceNavigateToSettings: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:navigateToSettings"
+
+@inline
+let ageAssuranceDismissFeedBanner: event<AppMetricPayloads.empty> = "ageAssurance:dismissFeedBanner"
+
+@inline
+let ageAssuranceDismissSettingsNotice: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:dismissSettingsNotice"
+
+@inline
+let ageAssuranceInitDialogOpen: event<
+  AgeAssuranceMetricPayloads.initDialogOpen,
+> = "ageAssurance:initDialogOpen"
+
+@inline
+let ageAssuranceInitDialogSubmit: event<AppMetricPayloads.empty> = "ageAssurance:initDialogSubmit"
+
+@inline
+let ageAssuranceApiBegin: event<AgeAssuranceMetricPayloads.apiBegin> = "ageAssurance:api:begin"
+
+@inline
+let ageAssuranceInitDialogError: event<
+  AgeAssuranceMetricPayloads.initDialogError,
+> = "ageAssurance:initDialogError"
+
+@inline
+let ageAssuranceRedirectDialogOpen: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogOpen"
+
+@inline
+let ageAssuranceRedirectDialogSuccess: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogSuccess"
+
+@inline
+let ageAssuranceRedirectDialogFail: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogFail"
+
+@inline
+let ageAssuranceAppealDialogOpen: event<AppMetricPayloads.empty> = "ageAssurance:appealDialogOpen"
+
+@inline
+let ageAssuranceAppealDialogSubmit: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:appealDialogSubmit"
+
+@inline
+let ageAssuranceNoAccessScreenShown: event<
+  AgeAssuranceMetricPayloads.noAccessScreenShown,
+> = "ageAssurance:noAccessScreen:shown"
+
+@inline
+let ageAssuranceNoAccessScreenOpenBirthdateDialog: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:noAccessScreen:openBirthdateDialog"
+
+@inline
+let ageAssuranceNoAccessScreenOpenDeleteAccountDialog: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:noAccessScreen:openDeleteAccountDialog"
+
+@inline
+let onboardingContactsPresented: event<AppMetricPayloads.empty> = "onboarding:contacts:presented"
+
+@inline let onboardingContactsBegin: event<AppMetricPayloads.empty> = "onboarding:contacts:begin"
+
+@inline
+let onboardingContactsSkipPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:contacts:skipPressed"
+
+@inline
+let onboardingContactsContactsShared: event<
+  AppMetricPayloads.empty,
+> = "onboarding:contacts:contactsShared"
+
+@inline
+let onboardingContactsNextPressed: event<
+  OnboardingMetricPayloads.contactsNextPressed,
+> = "onboarding:contacts:nextPressed"
+
+@inline let chatCreate: event<ChatMetricPayloads.chatCreate> = "chat:create"
+@inline let chatOpen: event<ChatMetricPayloads.chatOpen> = "chat:open"
+
+@inline
+let chatMessageReplySend: event<ChatMetricPayloads.chatMessageReplySend> = "chat:message:reply:send"
+
+@inline let chatMessageReplyTap: event<ChatMetricPayloads.conversation> = "chat:message:reply:tap"
+@inline let groupchatCreate: event<ChatMetricPayloads.groupchatCreate> = "groupchat:create"
+
+@inline
+let groupchatLandingPageView: event<
+  ChatMetricPayloads.groupchatLandingPageView,
+> = "groupchat:landingPage:view"
+
+@inline
+let groupchatInviteLinkRedeem: event<AppMetricPayloads.empty> = "groupchat:inviteLink:redeem"
+
+@inline
+let groupchatMessageSend: event<ChatMetricPayloads.ownedConversation> = "groupchat:message:send"
+
+@inline let groupchatMute: event<ChatMetricPayloads.conversation> = "groupchat:mute"
+@inline let groupchatUnmute: event<ChatMetricPayloads.conversation> = "groupchat:unmute"
+@inline let groupchatLeave: event<ChatMetricPayloads.ownedConversation> = "groupchat:leave"
+
+@inline
+let groupchatSettingsView: event<ChatMetricPayloads.ownedConversation> = "groupchat:settings:view"
+
+@inline
+let groupchatInviteLinkShareButtonPress: event<
+  ChatMetricPayloads.groupchatInviteLinkShareButtonPress,
+> = "groupchat:inviteLink:shareButton:press"
+
+@inline
+let groupchatInviteLinkShared: event<
+  ChatMetricPayloads.groupchatInviteLinkShared,
+> = "groupchat:inviteLink:shared"
+
+@inline
+let groupchatOwnerEditName: event<ChatMetricPayloads.conversation> = "groupchat:owner:editName"
+
+@inline let groupchatOwnerLock: event<ChatMetricPayloads.conversation> = "groupchat:owner:lock"
+@inline let groupchatOwnerUnlock: event<ChatMetricPayloads.conversation> = "groupchat:owner:unlock"
+
+@inline
+let groupchatOwnerKickMember: event<ChatMetricPayloads.conversation> = "groupchat:owner:kickMember"
+
+@inline
+let groupchatOwnerInviteMember: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteMember"
+
+@inline
+let groupchatOwnerJoinRequestAccept: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:joinRequest:accept"
+
+@inline
+let groupchatOwnerJoinRequestReject: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:joinRequest:reject"
+
+@inline
+let groupchatOwnerInviteLinkCreate: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteLink:create"
+
+@inline
+let groupchatOwnerInviteLinkDisable: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:owner:inviteLink:disable"
+
+@inline
+let groupchatJoinMemberLimitReached: event<
+  ChatMetricPayloads.conversation,
+> = "groupchat:join:memberLimitReached"
+
+@inline let contactsNuxCtaPressed: event<AppMetricPayloads.empty> = "contacts:nux:ctaPressed"
+@inline let contactsNuxBannerPressed: event<AppMetricPayloads.empty> = "contacts:nux:bannerPressed"
+
+@inline
+let contactsNuxBannerDismissed: event<AppMetricPayloads.empty> = "contacts:nux:bannerDismissed"
+
+@inline
+let contactsPhonePhoneEntered: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:phone:phoneEntered"
+
+@inline
+let contactsPhonePhoneVerified: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:phone:phoneVerified"
+
+@inline
+let contactsPermissionRequest: event<
+  ContactMetricPayloads.permissionRequest,
+> = "contacts:permission:request"
+
+@inline
+let contactsImportSuccess: event<ContactMetricPayloads.importSuccess> = "contacts:import:success"
+
+@inline
+let contactsImportFailure: event<ContactMetricPayloads.importFailure> = "contacts:import:failure"
+
+@inline
+let contactsMatchesFollow: event<ContactMetricPayloads.entryPointMetric> = "contacts:matches:follow"
+
+@inline
+let contactsMatchesFollowAll: event<
+  ContactMetricPayloads.matchesFollowAll,
+> = "contacts:matches:followAll"
+
+@inline
+let contactsMatchesDismiss: event<
+  ContactMetricPayloads.entryPointMetric,
+> = "contacts:matches:dismiss"
+
+@inline
+let contactsMatchesInvite: event<ContactMetricPayloads.entryPointMetric> = "contacts:matches:invite"
+
+@inline
+let contactsSettingsPresented: event<
+  ContactMetricPayloads.settingsPresented,
+> = "contacts:settings:presented"
+
+@inline let contactsSettingsFollow: event<AppMetricPayloads.empty> = "contacts:settings:follow"
+
+@inline
+let contactsSettingsFollowAll: event<
+  ContactMetricPayloads.settingsFollowAll,
+> = "contacts:settings:followAll"
+
+@inline let contactsSettingsDismiss: event<AppMetricPayloads.empty> = "contacts:settings:dismiss"
+
+@inline
+let contactsSettingsResync: event<ContactMetricPayloads.settingsResync> = "contacts:settings:resync"
+
+@inline
+let contactsSettingsRemoveData: event<AppMetricPayloads.empty> = "contacts:settings:removeData"
+
+@inline let inviteNuxPresented: event<AppMetricPayloads.empty> = "invite:nux:presented"
+@inline let inviteNuxTryItPressed: event<AppMetricPayloads.empty> = "invite:nux:tryItPressed"
+@inline let inviteDialogOpen: event<InviteMetricPayloads.dialogOpen> = "invite:dialog:open"
+@inline let inviteActionCopy: event<AppMetricPayloads.empty> = "invite:action:copy"
+@inline let inviteActionShare: event<AppMetricPayloads.empty> = "invite:action:share"
+@inline let inviteActionDownload: event<AppMetricPayloads.empty> = "invite:action:download"
+@inline let inviteActionScan: event<AppMetricPayloads.empty> = "invite:action:scan"
+@inline let inviteThemeChange: event<InviteMetricPayloads.themeChange> = "invite:theme:change"
+
+@inline
+let inviteScannerScanned: event<InviteMetricPayloads.scannerScanned> = "invite:scanner:scanned"
+
+@inline let inviteFollowersPromoSeen: event<AppMetricPayloads.empty> = "invite:followersPromo:seen"
+
+@inline
+let inviteFollowersPromoPress: event<AppMetricPayloads.empty> = "invite:followersPromo:press"
+
+@inline
+let inviteFollowersPromoDismiss: event<AppMetricPayloads.empty> = "invite:followersPromo:dismiss"
+
+@inline let profileFollow: event<ProfileMetricPayloads.follow> = "profile:follow"
+
+@inline
+let profileFollowersView: event<ProfileMetricPayloads.followersView> = "profile:followers:view"
+
+@inline
+let profileFollowersPaginate: event<
+  ProfileMetricPayloads.followersPaginate,
+> = "profile:followers:paginate"
+
+@inline
+let profileFollowingView: event<ProfileMetricPayloads.followersView> = "profile:following:view"
+
+@inline
+let profileFollowingPaginate: event<
+  ProfileMetricPayloads.followersPaginate,
+> = "profile:following:paginate"
+
+@inline let profileMute: event<AppMetricPayloads.empty> = "profile:mute"
+@inline let profileUnmute: event<AppMetricPayloads.empty> = "profile:unmute"
+@inline let profileMuteReposts: event<AppMetricPayloads.empty> = "profile:muteReposts"
+@inline let profileUnmuteReposts: event<AppMetricPayloads.empty> = "profile:unmuteReposts"
+@inline let profileBlock: event<AppMetricPayloads.empty> = "profile:block"
+@inline let profileUnblock: event<AppMetricPayloads.empty> = "profile:unblock"
+@inline let suggestedUserFollow: event<SuggestedUserMetricPayloads.follow> = "suggestedUser:follow"
+@inline let suggestedUserPress: event<SuggestedUserMetricPayloads.press> = "suggestedUser:press"
+@inline let suggestedUserSeen: event<SuggestedUserMetricPayloads.seen> = "suggestedUser:seen"
+
+@inline
+let suggestedUserSeeMore: event<SuggestedUserMetricPayloads.seeMore> = "suggestedUser:seeMore"
+
+@inline
+let suggestedUserDismiss: event<SuggestedUserMetricPayloads.dismiss> = "suggestedUser:dismiss"
+
+@inline let profileUnfollow: event<ProfileMetricPayloads.unfollow> = "profile:unfollow"
+@inline let starterPackAddUser: event<StarterPackMetricPayloads.addUser> = "starterPack:addUser"
+
+@inline
+let starterPackRemoveUser: event<StarterPackMetricPayloads.removeUser> = "starterPack:removeUser"
+
+@inline let starterPackShare: event<StarterPackMetricPayloads.share> = "starterPack:share"
+
+@inline
+let starterPackFollowAll: event<StarterPackMetricPayloads.followAll> = "starterPack:followAll"
+
+@inline
+let starterPackSuggestionSeen: event<
+  StarterPackMetricPayloads.suggestionSeen,
+> = "starterPack:suggestion:seen"
+
+@inline
+let starterPackSuggestionPress: event<
+  StarterPackMetricPayloads.suggestionPress,
+> = "starterPack:suggestion:press"
+
+@inline let starterPackDelete: event<AppMetricPayloads.empty> = "starterPack:delete"
+@inline let starterPackOptOut: event<StarterPackMetricPayloads.optOut> = "starterPack:optOut"
+@inline let starterPackCreate: event<StarterPackMetricPayloads.create> = "starterPack:create"
+
+@inline
+let starterPackConvertToList: event<
+  StarterPackMetricPayloads.convertToList,
+> = "starterPack:convertToList"
+
+@inline
+let starterPackCtaPress: event<StarterPackMetricPayloads.starterPack> = "starterPack:ctaPress"
+
+@inline let starterPackOpened: event<StarterPackMetricPayloads.starterPack> = "starterPack:opened"
+
+@inline
+let profileHeaderSuggestedFollowsCardPress: event<
+  AppMetricPayloads.empty,
+> = "profile:header:suggestedFollowsCard:press"
+
+@inline let profileAddToStarterPack: event<AppMetricPayloads.empty> = "profile:addToStarterPack"
+@inline let reportDialogOpen: event<ReportMetricPayloads.dialogOpen> = "reportDialog:open"
+@inline let reportDialogClose: event<AppMetricPayloads.empty> = "reportDialog:close"
+@inline let reportDialogSuccess: event<ReportMetricPayloads.success> = "reportDialog:success"
+@inline let reportDialogFailure: event<AppMetricPayloads.empty> = "reportDialog:failure"
+@inline let verificationCreate: event<AppMetricPayloads.empty> = "verification:create"
+@inline let verificationRevoke: event<AppMetricPayloads.empty> = "verification:revoke"
+@inline let verificationBadgeClick: event<AppMetricPayloads.empty> = "verification:badge:click"
+
+@inline
+let verificationLearnMore: event<VerificationMetricPayloads.learnMore> = "verification:learn-more"
+
+@inline
+let verificationSettingsHideBadges: event<
+  AppMetricPayloads.empty,
+> = "verification:settings:hideBadges"
+
+@inline
+let verificationSettingsUnHideBadges: event<
+  AppMetricPayloads.empty,
+> = "verification:settings:unHideBadges"
+
+@inline
+let profileAssociatedGermClickToChat: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:click-to-chat"
+
+@inline
+let profileAssociatedGermClickSelfInfo: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:click-self-info"
+
+@inline
+let profileAssociatedGermSelfDisconnect: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:self-disconnect"
+
+@inline
+let profileAssociatedGermSelfReconnect: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:self-reconnect"
+
+@inline let profileLinksClick: event<ProfileMetricPayloads.linksClick> = "profile:links:click"
+
+@inline
+let profileLinksImpression: event<
+  ProfileMetricPayloads.linksImpression,
+> = "profile:links:impression"
+
+@inline let profileEditOpen: event<AppMetricPayloads.empty> = "profile:edit:open"
+@inline let profilePronounsSave: event<ProfileMetricPayloads.pronounsSave> = "profile:pronouns:save"
+
+@inline
+let profileLinksEditorOpen: event<
+  ProfileMetricPayloads.linksEditorOpen,
+> = "profile:links:editorOpen"
+
+@inline let profileLinksAdd: event<ProfileMetricPayloads.linksAdd> = "profile:links:add"
+@inline let profileLinksRemove: event<ProfileMetricPayloads.linksAdd> = "profile:links:remove"
+@inline let profileLinksPreview: event<ProfileMetricPayloads.linksClick> = "profile:links:preview"
+
+@inline
+let profileLinksRejected: event<ProfileMetricPayloads.linksRejected> = "profile:links:rejected"

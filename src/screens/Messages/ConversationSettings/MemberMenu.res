@@ -47,7 +47,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
   let theme = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let blockMemberPrompt = DmReactionUi.usePromptControl()
   let removeMemberPrompt = DmReactionUi.usePromptControl()
   let (menuDidOpen, setMenuDidOpen) = React.useState(() => false)
@@ -57,7 +57,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
   ).data
   let {mutate: initiateConvo} = GetConvoForMembers.useGetConvoForMembers({
     onSuccess: ({convo}) => {
-      ax->PostUi.metric("chat:open", dict{"logContext": JsValue.toUnknown("ConvoSettings")})
+      ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ConvoSettings})
       navigation->navigateConversation(#MessagesConversation, {conversation: convo.id})
     },
     onError: _ =>
@@ -71,10 +71,7 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
     Some(convoId),
     {
       onSuccess: _ =>
-        ax->PostUi.metric(
-          "groupchat:owner:kickMember",
-          dict{"convoId": JsValue.toUnknown(convoId)},
-        ),
+        ax->PostUi.metricEvent(MetricEvent.groupchatOwnerKickMember, {convoId: convoId}),
       onError: error => {
         logError("Failed to remove group chat member", {message: error})
         DmMessageActionUi.toastWithOptions(
@@ -90,17 +87,17 @@ let \"MemberMenu" = ({convo, profile, displayName, role, isOwner}: props) => {
     | Nullable.Value({canChat: true, ?convo}) =>
       switch convo {
       | Some(convo) =>
-        ax->PostUi.metric("chat:open", dict{"logContext": JsValue.toUnknown("ConvoSettings")})
+        ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ConvoSettings})
         navigation->navigateConversation(#MessagesConversation, {conversation: convo.id})
       | None =>
-        ax->PostUi.metric("chat:create", dict{"logContext": JsValue.toUnknown("ConvoSettings")})
+        ax->PostUi.metricEvent(MetricEvent.chatCreate, {logContext: #ConvoSettings})
         initiateConvo([ProfileModeration.did(profile)])
       }
     | _ => ()
     }
   let handleMessageMember = requireEmailVerification(
     messageMember,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

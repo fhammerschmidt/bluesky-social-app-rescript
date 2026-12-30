@@ -89,10 +89,10 @@ let \"Screen" = React.component((_props: screenProps) => {
                   to=VerificationUi.learnMoreUrl
                   label={l(Lingui.msg({message: "Learn more", context: "english-only-resource"}))}
                   onPress={() =>
-                    PostUi.metric(
+                    PostUi.metricEvent(
                       ax,
-                      "verification:learn-more",
-                      dict{"location": JsValue.toUnknown("verificationSettings")},
+                      MetricEvent.verificationLearnMore,
+                      {location: #verificationSettings},
                     )}
                 >
                   {React.null}

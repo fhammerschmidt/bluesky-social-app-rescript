@@ -49,7 +49,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   } = ListQueries.useReferenceListOptOutMutation({
     list,
     onSuccess: action => {
-      ax->ProfileListMenuUi.optOutMetric({starterPack: uri, action})
+      ax->PostUi.metricEvent(MetricEvent.starterPackOptOut, {starterPack: uri, action})
       ProfileListMenuUi.showToast(
         action == #optOut
           ? l(Lingui.msgTag`Opted out of Starter Pack`)

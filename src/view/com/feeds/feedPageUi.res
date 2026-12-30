@@ -46,13 +46,6 @@ let postTestID = testID =>
   | _ => Nullable.undefined
   }
 
-module MainScrollProvider = {
-  type props = {children: React.element}
-
-  @module("#/view/com/util/MainScrollProvider")
-  external make: React.component<props> = "MainScrollProvider"
-}
-
 module PostFeed = {
   type props = {
     testID: Nullable.t<string>,
@@ -73,8 +66,3 @@ module PostFeed = {
 
   @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
-
-// The original composer press callback discards any JavaScript return value.
-@get
-external openComposerValue: ProfileListScreenUi.composer => ProfileListScreenUi.composerParams => unknown =
-  "openComposer"

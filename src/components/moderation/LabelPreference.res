@@ -17,28 +17,6 @@ type buttonsProps = {
 type globalProps = {labelDefinition: UseLabelInfo.definition, disabled?: bool}
 type labelerProps = {labelDefinition: UseLabelInfo.definition, disabled?: bool, labelerDid?: string}
 
-module ToggleGroup = {
-  type props = {
-    disabled: option<bool>,
-    label: string,
-    values: array<string>,
-    onChange: array<string> => unit,
-    children: React.element,
-  }
-
-  @module("#/components/forms/ToggleButton") external make: React.component<props> = "Group"
-}
-
-module ToggleButton = {
-  type props = {name: preference, label: string, children: React.element}
-  @module("#/components/forms/ToggleButton") external make: React.component<props> = "Button"
-}
-
-module ToggleText = {
-  type props = {children: React.element}
-  @module("#/components/forms/ToggleButton") external make: React.component<props> = "ButtonText"
-}
-
 type labels = dict<Nullable.t<preference>>
 type labelerPreferences = {did: string, labels: labels}
 
@@ -128,12 +106,12 @@ module Content = {
 
 let \"Content" = Content.make
 
-let renderButton = (name, label) =>
+let renderButton = (name: preference, label) =>
   switch label {
   | Some(label) if JsValue.isTruthy(label) =>
-    <ToggleButton name label>
-      <ToggleText>{React.string(label)}</ToggleText>
-    </ToggleButton>
+    <ToggleButton.ButtonView name={name :> string} label>
+      <ToggleButton.TextView>{React.string(label)}</ToggleButton.TextView>
+    </ToggleButton.ButtonView>
   | Some(value) => React.string(value)
   | None => ReactElements.undefined
   }
@@ -149,8 +127,8 @@ module Buttons = {
         RescriptUi.wFull,
       ])}
     >
-      <ToggleGroup
-        disabled
+      <ToggleButton.GroupView
+        disabled=?disabled
         label={l(
           Lingui.msgTag`Configure content filtering setting for category: ${Lingui.Text(name)}`,
         )}
@@ -160,7 +138,7 @@ module Buttons = {
         {renderButton(#ignore, ignoreLabel)}
         {renderButton(#warn, warnLabel)}
         {renderButton(#hide, hideLabel)}
-      </ToggleGroup>
+      </ToggleButton.GroupView>
     </NativeView>
   })
 }

@@ -4,10 +4,6 @@ type query = {data: option<prefs>}
 @module("#/state/queries/preferences")
 external usePreferencesQuery: unit => query = "usePreferencesQuery"
 
-@module("#/state/queries/preferences/const")
-external loggedOutLabelPrefs: dict<SdkModerationTypes.labelPreference> =
-  "DEFAULT_LOGGED_OUT_LABEL_PREFERENCES"
-
 let moderationOptsContext = PreferenceBooleans.createContext(
   "ModerationOptsContext",
   (None: option<ProfileModeration.options>),
@@ -48,7 +44,7 @@ let make = ({?children}: props) => {
       } else {
         RescriptAtproto.Client.appLabelers->Array.map((did): SdkModerationTypes.prefsLabeler => {
           did,
-          labels: loggedOutLabelPrefs,
+          labels: PreferenceDefaults.loggedOutLabels,
         })
       }
       Some(

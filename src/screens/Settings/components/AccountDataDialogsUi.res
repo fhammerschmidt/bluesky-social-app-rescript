@@ -55,3 +55,12 @@ module ScrollableInner = {
 
   @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
 }
+
+@module("#/lexicons") @scope(("com", "atproto", "server"))
+external activateAccount: Client.method<unit, unit> = "activateAccount"
+
+type takedownSubject = {@as("$type") kind: [#"com.atproto.admin.defs#repoRef"], did: string}
+type takedownAppeal = {action: AccountActions.reference, subject: takedownSubject, reason: string}
+
+@module("#/lexicons") @scope(("tools", "ozone", "inbox"))
+external appealTakedown: Client.method<takedownAppeal, unknown> = "appealActionedSubject"

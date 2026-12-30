@@ -2,7 +2,7 @@ import {type PropsWithChildren} from 'react'
 import {Text as MockText} from 'react-native'
 import {fireEvent, render} from '@testing-library/react-native'
 
-import {themes} from '#/alf/themes'
+import {themes} from '#/alf/alfThemes'
 import {
   createSharedToggleStyles,
   Group,

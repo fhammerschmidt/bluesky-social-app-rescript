@@ -32,3 +32,5 @@ external notificationAsync: notification => promise<unit> = "notificationAsync"
 
 @module("expo-haptics")
 external performAndroidHapticsAsync: android => promise<unit> = "performAndroidHapticsAsync"
+
+@module("expo-haptics") external androidHaptics: dict<android> = "AndroidHaptics"

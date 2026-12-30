@@ -44,7 +44,8 @@ let \"HomeHeaderLayoutDesktopAndTablet" = React.component((props: HomeHeaderUi.r
               variant=#ghost
               color=#secondary
               shape=#square
-              onPress={() => ax->HomeHeaderUi.navClick({"item": #feeds, "surface": #topBar})}
+              onPress={() =>
+                ax->PostUi.metricEvent(MetricEvent.navClick, {item: #feeds, surface: #topBar})}
               style={Style.Array([RescriptUi.justifyCenter])}
             >
               <InterestTabsUi.ButtonIcon

@@ -6,7 +6,6 @@ let root = "feed-previews"
 let key = uris => (root, uris)
 let feedKey = feed => ("feed-preview", feed)
 let limit = 8. // Display at most six; overfetch for moderation.
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external staleThreeMinutes: float = "THREE"
 external interestsView: PreferenceQueries.response => FeedRequestHeaders.preferences = "%identity"
 @module("#/lib/strings/errors") external cleanError: unknown => string = "cleanError"
 
@@ -210,7 +209,7 @@ let useFeedPreviews = (feedsMaybeWithDuplicates, isEnabled) => {
   let processedPageCache = React.useRef(Map.make())
   let query = ReactQuery.useIndexedInfiniteQuery({
     enabled,
-    staleTime: staleThreeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: key(uris),
     queryFn: JsPromise.assimilatedAsync(async input => {
       let feed = feeds->Array.getUnsafe(input.ReactQuery.pageParam)
@@ -219,8 +218,8 @@ let useFeedPreviews = (feedsMaybeWithDuplicates, isEnabled) => {
         queryClient,
         {
           queryKey: feedKey(Feed.uri(feed)),
-          staleTime: staleThreeMinutes,
-          gcTime: staleThreeMinutes,
+          staleTime: QueryTiming.threeMinutes,
+          gcTime: QueryTiming.threeMinutes,
           queryFn: async () => {
             let api = CustomFeedApi.make({
               client,

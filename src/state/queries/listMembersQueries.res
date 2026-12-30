@@ -18,7 +18,7 @@ let useListMembersQuery = (uri, limit) => {
   let client = ListQueryContext.useAppviewClient()
   let limit = limit->Option.getOr(30.0)
   ReactQuery.useInfiniteQuery({
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryKey: \"RQKEY"(uri->Nullable.toOption->Option.getOr("")),
     queryFn: async ({pageParam}) =>
       await client->RescriptAtproto.Client.call(getList, {list: uri, limit, cursor: pageParam}),
@@ -62,7 +62,7 @@ let getAllListMembers = (client, uri) => fetchAllListMembers(client, Nullable.ma
 let useAllListMembersQuery = uri => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useEnabledStaleQuery({
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryKey: \"RQKEY_ALL"(uri->Nullable.toOption->Option.getOr("")),
     queryFn: JsPromise.assimilatedAsync(async () => fetchAllListMembers(client, uri)),
     enabled: JsValue.isTruthy(uri),

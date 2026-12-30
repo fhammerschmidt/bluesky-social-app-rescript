@@ -5,9 +5,6 @@ module Post = RescriptAtproto.PostView
 module Feed = RescriptAtproto.FeedView
 module Pack = RescriptAtproto.StarterPackView
 
-@module("#/lib/hooks/usePostViewTracking")
-external usePostViewTracking: [#SearchResults] => Post.t => unknown = "usePostViewTracking"
-
 let pageValues = (data, get) =>
   switch data->Nullable.toOption {
   | Some(data) => data.ReactQuery.pages->Array.flatMap(get)
@@ -82,7 +79,7 @@ module PostResults = {
     let {translate} = Lingui.useLingui()
     let {hasSession} = SessionContexts.useSession()
     let (refreshing, setRefreshing) = ReactState.useBoolState(false)
-    let trackPostView = usePostViewTracking(#SearchResults)
+    let trackPostView = UsePostViewTracking.usePostViewTracking(#SearchResults, None)
     let augmented = React.useMemo1(
       () => Helpers.augmentSearchQuery(JsValue.isTruthy(query) ? query : ""),
       [query],
@@ -167,7 +164,7 @@ module PostResults = {
           onEndReached
           onItemSeen={(item, _) =>
             switch item {
-            | Post({post}) => trackPostView(post)->ignore
+            | Post({post}) => trackPostView(post, None)->ignore
             | LoadingMore(_) => ()
             }}
           desktopFixedHeight={ViewsTypes.Fixed(true)}
