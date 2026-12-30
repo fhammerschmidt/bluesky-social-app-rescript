@@ -35,7 +35,7 @@ let usePolling = dependency => {
       None
     } else {
       polling.current = true
-      PostUi.metricRaw(analytics, "ageAssurance:redirectDialogOpen", dict{})->ignore
+      PostUi.metricEvent(analytics, MetricEvent.ageAssuranceRedirectDialogOpen, {})->ignore
       Wait.wait(
         3000.0,
         RetryInterop.retry(
@@ -65,7 +65,7 @@ let usePolling = dependency => {
           !unmounted.current
         ) {
           setPhase(_ => Succeeded)
-          PostUi.metricRaw(analytics, "ageAssurance:redirectDialogSuccess", dict{})->ignore
+          PostUi.metricEvent(analytics, MetricEvent.ageAssuranceRedirectDialogSuccess, {})->ignore
         }
       })
       ->JsPromise.catchRaw(_ => {
@@ -79,7 +79,7 @@ let usePolling = dependency => {
               | _ => ConnectionIssue
               },
           )
-          PostUi.metricRaw(analytics, "ageAssurance:redirectDialogFail", dict{})->ignore
+          PostUi.metricEvent(analytics, MetricEvent.ageAssuranceRedirectDialogFail, {})->ignore
         }
       })
       ->ignore

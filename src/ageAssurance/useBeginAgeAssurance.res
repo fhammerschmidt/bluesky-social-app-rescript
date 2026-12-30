@@ -38,10 +38,10 @@ let useBeginAgeAssurance = () => {
         }),
         Some({includeDeviceSessionHeaders: true, validateResponse: false}),
       )
-      AgeAssuranceApiUi.metricBegin(
+      PostUi.metricEvent(
         analytics,
-        "ageAssurance:api:begin",
-        {platform: (NativeApi.Platform.os :> string), countryCode, regionCode},
+        MetricEvent.ageAssuranceApiBegin,
+        {platform: (NativeApi.Platform.os :> string), countryCode, ?regionCode},
       )->ignore
       // Give the verification email time to arrive before presenting success.
       let data = await Wait.wait(

@@ -99,7 +99,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
     ),
     onSuccess: (result: upload, contacts) => {
       if context == #Onboarding {
-        PostUi.metric(ax, "onboarding:contacts:contactsShared", dict{})
+        PostUi.metricEvent(ax, MetricEvent.onboardingContactsContactsShared, {})
       }
       if Array.length(result.matches) > 0 {
         PostUi.metric(

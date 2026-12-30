@@ -34,12 +34,3 @@ type emptyProps = {}
 module BottomSheetOutlet = {
   @module("@bsky.app/bottom-sheet") external make: React.component<emptyProps> = "BottomSheetOutlet"
 }
-
-type shownMetric = {
-  accountCreatedAt: string,
-  isAARegion: bool,
-  hasDeclaredAge: bool,
-  canUpdateBirthday: bool,
-}
-
-@send external metricShown: (PostUi.analytics, string, shownMetric) => unknown = "metric"

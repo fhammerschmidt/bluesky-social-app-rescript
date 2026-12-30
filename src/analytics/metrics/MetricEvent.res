@@ -115,3 +115,177 @@ let signinPasswordResetSuccess: event<AppMetricPayloads.empty> = "signin:passwor
 
 @inline
 let signinPasswordResetFailure: event<AppMetricPayloads.empty> = "signin:passwordResetFailure"
+
+@inline let splashSignInPressed: event<AppMetricPayloads.empty> = "splash:signInPressed"
+
+@inline
+let splashCreateAccountPressed: event<AppMetricPayloads.empty> = "splash:createAccountPressed"
+
+@inline let welcomeModalSignupClicked: event<AppMetricPayloads.empty> = "welcomeModal:signupClicked"
+
+@inline
+let welcomeModalExploreClicked: event<AppMetricPayloads.empty> = "welcomeModal:exploreClicked"
+
+@inline let welcomeModalSigninClicked: event<AppMetricPayloads.empty> = "welcomeModal:signinClicked"
+@inline let welcomeModalDismissed: event<AppMetricPayloads.empty> = "welcomeModal:dismissed"
+@inline let welcomeModalPresented: event<AppMetricPayloads.empty> = "welcomeModal:presented"
+
+@inline
+let onboardingInterestsNextPressed: event<
+  OnboardingMetricPayloads.interestsNextPressed,
+> = "onboarding:interests:nextPressed"
+
+@inline
+let onboardingInterestsDisabledNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:interests:disabledNextPressed"
+
+@inline
+let onboardingSuggestedAccountsTabPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsTabPressed,
+> = "onboarding:suggestedAccounts:tabPressed"
+
+@inline
+let onboardingSuggestedAccountsFollowAllPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsFollowAllPressed,
+> = "onboarding:suggestedAccounts:followAllPressed"
+
+@inline
+let onboardingSuggestedAccountsNextPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsNextPressed,
+> = "onboarding:suggestedAccounts:nextPressed"
+
+@inline
+let onboardingFollowingFeedNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:followingFeed:nextPressed"
+
+@inline
+let onboardingAlgoFeedsNextPressed: event<
+  OnboardingMetricPayloads.algoFeedsNextPressed,
+> = "onboarding:algoFeeds:nextPressed"
+
+@inline
+let onboardingTopicalFeedsNextPressed: event<
+  OnboardingMetricPayloads.topicalFeedsNextPressed,
+> = "onboarding:topicalFeeds:nextPressed"
+
+@inline
+let onboardingModerationNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:moderation:nextPressed"
+
+@inline
+let onboardingProfileNextPressed: event<AppMetricPayloads.empty> = "onboarding:profile:nextPressed"
+
+@inline
+let onboardingFinishedNextPressed: event<
+  OnboardingMetricPayloads.finishedNextPressed,
+> = "onboarding:finished:nextPressed"
+
+@inline
+let onboardingFinishedAvatarResult: event<
+  OnboardingMetricPayloads.finishedAvatarResult,
+> = "onboarding:finished:avatarResult"
+
+@inline
+let onboardingValuePropStepOneNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:stepOne:nextPressed"
+
+@inline
+let onboardingValuePropStepTwoNextPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:stepTwo:nextPressed"
+
+@inline
+let onboardingValuePropSkipPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:valueProp:skipPressed"
+
+@inline
+let ageAssuranceNavigateToSettings: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:navigateToSettings"
+
+@inline
+let ageAssuranceDismissFeedBanner: event<AppMetricPayloads.empty> = "ageAssurance:dismissFeedBanner"
+
+@inline
+let ageAssuranceDismissSettingsNotice: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:dismissSettingsNotice"
+
+@inline
+let ageAssuranceInitDialogOpen: event<
+  AgeAssuranceMetricPayloads.initDialogOpen,
+> = "ageAssurance:initDialogOpen"
+
+@inline
+let ageAssuranceInitDialogSubmit: event<AppMetricPayloads.empty> = "ageAssurance:initDialogSubmit"
+
+@inline
+let ageAssuranceApiBegin: event<AgeAssuranceMetricPayloads.apiBegin> = "ageAssurance:api:begin"
+
+@inline
+let ageAssuranceInitDialogError: event<
+  AgeAssuranceMetricPayloads.initDialogError,
+> = "ageAssurance:initDialogError"
+
+@inline
+let ageAssuranceRedirectDialogOpen: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogOpen"
+
+@inline
+let ageAssuranceRedirectDialogSuccess: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogSuccess"
+
+@inline
+let ageAssuranceRedirectDialogFail: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:redirectDialogFail"
+
+@inline
+let ageAssuranceAppealDialogOpen: event<AppMetricPayloads.empty> = "ageAssurance:appealDialogOpen"
+
+@inline
+let ageAssuranceAppealDialogSubmit: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:appealDialogSubmit"
+
+@inline
+let ageAssuranceNoAccessScreenShown: event<
+  AgeAssuranceMetricPayloads.noAccessScreenShown,
+> = "ageAssurance:noAccessScreen:shown"
+
+@inline
+let ageAssuranceNoAccessScreenOpenBirthdateDialog: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:noAccessScreen:openBirthdateDialog"
+
+@inline
+let ageAssuranceNoAccessScreenOpenDeleteAccountDialog: event<
+  AppMetricPayloads.empty,
+> = "ageAssurance:noAccessScreen:openDeleteAccountDialog"
+
+@inline
+let onboardingContactsPresented: event<AppMetricPayloads.empty> = "onboarding:contacts:presented"
+
+@inline let onboardingContactsBegin: event<AppMetricPayloads.empty> = "onboarding:contacts:begin"
+
+@inline
+let onboardingContactsSkipPressed: event<
+  AppMetricPayloads.empty,
+> = "onboarding:contacts:skipPressed"
+
+@inline
+let onboardingContactsContactsShared: event<
+  AppMetricPayloads.empty,
+> = "onboarding:contacts:contactsShared"
+
+@inline
+let onboardingContactsNextPressed: event<
+  OnboardingMetricPayloads.contactsNextPressed,
+> = "onboarding:contacts:nextPressed"

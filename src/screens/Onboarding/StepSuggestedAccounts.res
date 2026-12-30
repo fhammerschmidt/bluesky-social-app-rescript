@@ -125,7 +125,7 @@ module TabBar = {
       | _ => hide ? interests->Array.getUnsafe(0) : "all"
       }}
       onSelectTab={tab => {
-        ax->PostUi.metric("onboarding:suggestedAccounts:tabPressed", dict{"tab": V.toUnknown(tab)})
+        ax->PostUi.metricEvent(MetricEvent.onboardingSuggestedAccountsTabPressed, {tab: tab})
         onSelectInterest(tab == "all" ? Null.null : Null.make(tab))
       }}
       interestsDisplayNames={hide
@@ -303,11 +303,11 @@ let make = React.component((_props: props) => {
   )
   let {mutate: followAll, isPending: isFollowingAll} = Query.useActionMutation({
     onMutate: () => {
-      ax->PostUi.metric(
-        "onboarding:suggestedAccounts:followAllPressed",
-        dict{
-          "tab": V.toUnknown(selectedInterest->Null.toOption->Option.getOr("all")),
-          "numAccounts": V.toUnknown(followableDids->Array.length),
+      ax->PostUi.metricEvent(
+        MetricEvent.onboardingSuggestedAccountsFollowAllPressed,
+        {
+          tab: selectedInterest->Null.toOption->Option.getOr("all"),
+          numAccounts: Int.toFloat(followableDids->Array.length),
         },
       )
       followableDids->Array.forEachWithIndex((did, i) =>

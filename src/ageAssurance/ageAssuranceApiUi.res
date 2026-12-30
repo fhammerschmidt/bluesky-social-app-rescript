@@ -16,16 +16,10 @@ external begin: Client.method<Age.beginParams, Age.serverState> = "begin"
 @module("#/ageAssurance")
 external usePatchState: unit => Age.serverState => unit = "usePatchAgeAssuranceServerState"
 
-type beginMetric = {platform: string, countryCode: string, regionCode: option<string>}
-@send external metricBegin: (PostUi.analytics, string, beginMetric) => unknown = "metric"
-
 @module("#/lexicons") @scope(("tools", "ozone", "inbox"))
 external appeal: Client.method<Age.appealParams, unknown> = "appealActionedSubject"
 
 @module("#/ageAssurance") external logger: AgeAssuranceLogger.t = "logger"
-
-type errorMetric = {code: string}
-@send external metricError: (PostUi.analytics, string, errorMetric) => unknown = "metric"
 
 @module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
