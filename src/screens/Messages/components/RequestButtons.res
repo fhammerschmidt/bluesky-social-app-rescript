@@ -170,7 +170,7 @@ let \"AcceptChatButton" = (raw: Request.rawProps) => {
   let l = Lingui.useLingui().translate
   let queryClient = ReactQuery.useQueryClient()
   let navigation = AfterReportUi.useNavigation()
-  let {needsEmailVerification} = Request.useEmail()
+  let {needsEmailVerification} = EmailVerification.useEmail()
   let emailDialogControl = Request.useEmailControl()
   let {mutate: acceptConvo, isPending} = AcceptConversation.useAcceptConversation(
     convo.id,

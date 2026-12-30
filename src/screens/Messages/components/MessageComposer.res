@@ -183,7 +183,7 @@ let \"MessageComposer" = (props: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let haptics = C.useHaptics()
-  let {needsEmailVerification} = RequestUi.useEmail()
+  let {needsEmailVerification} = EmailVerification.useEmail()
   let loading = props.loading->Option.getOr(false)
   let editable = !needsEmailVerification && !loading
   let {getDraft, clearDraft} = MessageDrafts.useMessageDraft()

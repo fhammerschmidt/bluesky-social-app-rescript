@@ -470,7 +470,7 @@ describe('through the persister', () => {
   }
 
   /*
-   * The persister as `#/lib/react-query` sets it up, before Following
+   * The persister as `#/lib/reactQueryProvider` sets it up, before Following
    * snapshots and with them.
    */
   const today: Setup = {

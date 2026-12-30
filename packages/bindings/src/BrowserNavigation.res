@@ -277,3 +277,14 @@ type scrollHistory
 let hasScrollRestoration = () => historyHas(scrollHistory, "scrollRestoration")
 let setManualScrollRestoration = () => setScrollRestoration(scrollHistory, #manual)
 @val @scope("window") external scrollWindowXY: (float, float) => unit = "scrollTo"
+
+type focusEvent = [#focus | #visibilitychange]
+@get external addEventListenerValue: windowObject => unknown = "addEventListener"
+
+@send
+external addFocusListener: (windowObject, focusEvent, unit => unit, bool) => unit =
+  "addEventListener"
+
+@send
+external removeFocusListener: (windowObject, focusEvent, unit => unit) => unit =
+  "removeEventListener"
