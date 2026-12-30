@@ -39,6 +39,12 @@ type requestFn = (input, option<init>) => promise<response>
 @instanceOf("Headers")
 type headers
 
+@get external responseHeaders: response => headers = "headers"
+@send external getHeader: (headers, string) => Null.t<string> = "get"
+
+type noStoreOptions = {signal: Abort.signal, cache: [#"no-store"]}
+@val external fetchNoStore: (string, noStoreOptions) => promise<response> = "fetch"
+
 @unboxed
 type headersInput =
   NativeHeaders(headers) | HeaderPairs(array<(string, string)>) | HeaderRecord(dict<string>)

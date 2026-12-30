@@ -29,6 +29,15 @@ type writeRef = {uri: AtUri.uriString, cid: Identifiers.cidString}
 @send external createDefault: (t, recordSchema<'a>, 'a) => promise<writeRef> = "create"
 type readResult<'a> = {value: 'a}
 @send external get: (t, recordSchema<'a>, deleteRecordParams) => promise<readResult<'a>> = "get"
+
+@send
+external getByRepo: (t, recordSchema<'a>, createRecordParams) => promise<readResult<'a>> = "get"
+
+type fullReadResult<'a> = {value: 'a, uri: AtUri.uriString, cid: Identifiers.cidString}
+
+@send
+external getRecord: (t, recordSchema<'a>, deleteRecordParams) => promise<fullReadResult<'a>> = "get"
+
 type listParams = {repo: string, cursor: option<string>, limit: int}
 type listedRecord<'a> = {uri: AtUri.uriString, value: 'a}
 type listResult<'a> = {cursor: option<string>, records: array<listedRecord<'a>>}

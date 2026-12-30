@@ -4,7 +4,7 @@ module Lingui = Bindings.Lingui
 let iconSize = 32.
 
 let useReportableProfileLinks = profile =>
-  ProfileLinkDialogUi.useProfileViewLinks(profile)->Array.filter(link =>
+  ProfileLinksState.useProfileViewLinks(profile)->Array.filter(link =>
     JsValue.isTruthy(link.uri) && JsValue.isTruthy(link.cid)
   )
 

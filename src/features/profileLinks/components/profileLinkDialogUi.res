@@ -30,10 +30,6 @@ module PickerButton = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-@module("#/features/profileLinks/state")
-external useProfileViewLinks: ProfileModeration.view => array<ProfileLinkTypes.profileLink> =
-  "useProfileViewLinks"
-
 @module("#/components/moderation/ReportDialog")
 external useReportDialogControl: unit => BadgeUi.dialogControl = "useReportDialogControl"
 

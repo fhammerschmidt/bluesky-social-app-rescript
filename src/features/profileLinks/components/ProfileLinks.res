@@ -327,7 +327,7 @@ let make = React.component(({profile, hidden, ?germButton}: props) => {
     ->Nullable.fromOption
     ->Nullable.toOption
     ->Option.mapOr(false, account => account.did == did)
-  let viewLinks = ProfileLinkDialogUi.useProfileViewLinks(profile)
+  let viewLinks = ProfileLinksState.useProfileViewLinks(profile)
   let links = hidden ? [] : viewLinks
   let supportLinkCount =
     links

@@ -81,7 +81,7 @@ jest.mock('#/components/moderation/ReportDialog', () => ({
     return null
   },
 }))
-jest.mock('#/features/profileLinks/state', () => ({
+jest.mock('#/features/profileLinks/profileLinksState', () => ({
   useProfileViewLinks: () => mockLinks,
 }))
 jest.mock('./components/LinkHoverPreview', () => {
