@@ -2,12 +2,6 @@ module Style = NativeStyle
 @get @return(nullable) external accountService: BadgeUi.account => option<string> = "service"
 @get @return(nullable) external accountHandle: BadgeUi.account => option<string> = "handle"
 
-@module("#/state/queries/useCurrentAccountProfile")
-external useCurrentAccountProfile: unit => option<ProfileModeration.view> =
-  "useCurrentAccountProfile"
-
-@module("#/state/queries/profile") external profileKey: string => array<string> = "RQKEY"
-
 @module("#/lib/constants") @scope(("urls", "website", "blog"))
 external verificationAnnouncement: string = "initialVerificationAnnouncement"
 
@@ -32,17 +26,6 @@ module ScrollableInner = {
   }
 
   @module("#/components/Dialog") external make: React.component<props> = "ScrollableInner"
-}
-
-module ErrorScreen = {
-  type props = {
-    title: string,
-    message: string,
-    details: string,
-    onPressTryAgain: unit => promise<unknown>,
-  }
-
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
 }
 
 module Button = {

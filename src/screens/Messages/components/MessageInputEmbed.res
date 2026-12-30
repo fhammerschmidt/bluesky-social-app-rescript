@@ -5,6 +5,7 @@ module View = NativeView
 module Lex = LexiconBindings
 module Profile = ProfileModeration
 module AtUri = RescriptAtproto.AtUri
+module PostView = RescriptAtproto.PostView
 
 @tag("type")
 type messageEmbedState =
@@ -149,19 +150,19 @@ type richRecord = {rt: option<SdkRichText.t>, record: option<Composer.record>}
 let \"MessageInputPostEmbed" = (props: postProps) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
-  let query = Composer.usePostQuery(props.uri)
-  let post = query.data
+  let query = PostQueries.usePostQuery(Some(props.uri))
+  let post = ReactQuery.fullDataOption(query)
   let moderationOpts = Composer.useModerationOpts()
   let moderation = React.useMemo2(() =>
     switch (moderationOpts, post) {
-    | (Some(options), Some(post)) => Some(Composer.moderatePost(post, options))
+    | (Some(options), Some(post)) => Some(PostModeration.moderatePost(post, options))
     | _ => None
     }
   , (moderationOpts, post))
   let {rt, record} = React.useMemo1(() =>
     switch post {
     | Some(post) =>
-      switch Lex.asType(Composer.postSchema, post.record) {
+      switch Lex.asType(Composer.postSchema, PostView.record(post)) {
       | Nullable.Value(record) => {
           rt: Some(SdkRichText.make({text: record.text, facets: record.facets})),
           record: Some(record),
@@ -171,7 +172,7 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
     | None => {rt: None, record: None}
     }
   , [post])
-  switch query.status {
+  switch ReactQuery.fullStatusObserved(query) {
   | #pending =>
     React.jsx(
       \"SimpleContainer",
@@ -194,19 +195,19 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
       },
     )
   | #success =>
-    let found = query->Composer.successPost
-    let itemUrip = AtUri.make(found.uri)
-    let itemHref = Composer.makePostLink(found.author, #post, itemUrip->AtUri.rkey)
+    let found = query->ReactQuery.fullDataOption->Option.getUnsafe
+    let itemUrip = AtUri.make(PostView.uri(found))
+    let itemHref = Composer.makePostLink(PostModeration.author(found), #post, itemUrip->AtUri.rkey)
     switch (post, moderation, rt, record) {
     | (Some(post), Some(moderation), Some(rt), Some(_)) =>
       <View style={borderStyle(t)}>
         <View style={Style.Array([Ui.flex1, Ui.flexRow, Ui.gapSm])}>
           <PostMeta
-            author=post.author
+            author={PostModeration.author(post)}
             moderation={Nullable.make(moderation)}
-            timestamp=post.indexedAt
+            timestamp={PostView.indexedAt(post)}
             postHref=itemHref
-            postUri=post.uri
+            postUri={PostView.uri(post)}
             showAvatar=true
             linkDisabled=true
           />
@@ -229,13 +230,13 @@ let \"MessageInputPostEmbed" = (props: postProps) => {
               testID="postText"
               value=rt
               style={Style.Array([Ui.textSm, Style.Object(t.atoms.text_contrast_high)])}
-              authorHandle={post.author->Composer.handle}
+              authorHandle={PostModeration.author(post)->Profile.handle}
               numberOfLines=3.0
             />
           } else {
             React.null
           }}
-          <Composer.MediaEmbed embed=post.embed style=Composer.mtSm />
+          <Composer.MediaEmbed embed={Lex.postEmbedOption(post)} style=Composer.mtSm />
         </Composer.ContentHider>
       </View>
     | _ => React.null

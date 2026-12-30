@@ -87,18 +87,10 @@ let make = () => {
             onSuccess: result =>
               switch result {
               | HandleAvailability.Available(_) =>
-                PostUi.metric(
-                  analytics,
-                  "signup:handleAvailable",
-                  dict{"typeahead": JsValue.toUnknown(false)},
-                )
+                PostUi.metricEvent(analytics, MetricEvent.signupHandleAvailable, {typeahead: false})
                 advance.contents = true
               | Unavailable(_) =>
-                PostUi.metric(
-                  analytics,
-                  "signup:handleTaken",
-                  dict{"typeahead": JsValue.toUnknown(false)},
-                )
+                PostUi.metricEvent(analytics, MetricEvent.signupHandleTaken, {typeahead: false})
                 dispatch(
                   SetError({
                     value: translate(Lingui.msgTag`That username is already taken`),
@@ -119,13 +111,10 @@ let make = () => {
                 dispatch(SetIsLoading({value: false}))
                 let phoneVerificationRequired =
                   state.serviceDescription->Option.flatMap(info => info.phoneVerificationRequired)
-                PostUi.metric(
+                PostUi.metricEvent(
                   analytics,
-                  "signup:nextPressed",
-                  dict{
-                    "activeStep": JsValue.toUnknown(state.activeStep),
-                    "phoneVerificationRequired": JsValue.toUnknown(phoneVerificationRequired),
-                  },
+                  MetricEvent.signupNextPressed,
+                  {activeStep: state.activeStep, ?phoneVerificationRequired},
                 )
                 if phoneVerificationRequired === Some(true) {
                   dispatch(Next({}))
@@ -141,11 +130,7 @@ let make = () => {
   let onBackPress = () => {
     dispatch(SetHandle({value: String.trim(draftValue)}))
     dispatch(Prev({}))
-    PostUi.metric(
-      analytics,
-      "signup:backPressed",
-      dict{"activeStep": JsValue.toUnknown(state.activeStep)},
-    )
+    PostUi.metricEvent(analytics, MetricEvent.signupBackPressed, {activeStep: state.activeStep})
   }
   let taken = if !isPending && queryEnabled {
     latest->Option.map(result =>
@@ -265,10 +250,10 @@ let make = () => {
                         ~end=-String.length(state.userDomain),
                       ),
                     )
-                    PostUi.metric(
+                    PostUi.metricEvent(
                       analytics,
-                      "signup:handleSuggestionSelected",
-                      dict{"method": JsValue.toUnknown(suggestion.method)},
+                      MetricEvent.signupHandleSuggestionSelected,
+                      {method: suggestion.method},
                     )
                   }}
                 />

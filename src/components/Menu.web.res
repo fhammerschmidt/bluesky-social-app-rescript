@@ -211,10 +211,7 @@ module ItemView = {
     let {?children, label, onPress, ?destructive} = props
     let destructive = destructive->Option.getOr(false)
     let style = styleOrUndefined(props.style)
-    let rest = JsObject.omitBabelRest(
-      props,
-      ["children", "label", "onPress", "style", "destructive"],
-    )
+    let rest = JsObject.restProps(props, ["children", "label", "onPress", "style", "destructive"])
     let theme = Ui.useTheme()
     let {control} = useMenuContext()
     let {

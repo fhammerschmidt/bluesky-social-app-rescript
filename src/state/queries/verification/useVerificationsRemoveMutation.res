@@ -50,7 +50,7 @@ let useVerificationsRemoveMutation = () => {
       )->ignore
     },
     onSuccess: async (_, {profile}: input) => {
-      PostUi.metric(ax, "verification:revoke", dict{})
+      PostUi.metricEvent(ax, MetricEvent.verificationRevoke, {})
       await updateCache({profile: profile})
     },
   })

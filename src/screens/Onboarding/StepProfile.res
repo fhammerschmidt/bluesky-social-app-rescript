@@ -161,7 +161,7 @@ let \"StepProfile" = React.component((_props: props) => {
     | _ => ()
     }
     dispatch(State.Next({}))
-    ax->PostUi.metric("onboarding:profile:nextPressed", dict{})
+    PostUi.metricEvent(ax, MetricEvent.onboardingProfileNextPressed, {})
   }, (ax, avatar, dispatch))
 
   let onDoneCreating = React.useCallback1(() => {

@@ -133,31 +133,24 @@ let \"AvatarStack" = React.component((props: props) => {
 
 let make = \"AvatarStack"
 
-type queryOptions = {handles: array<string>}
-type data = {profiles: Nullable.t<array<Profile.view>>}
-type queryError
-type query = {data: Nullable.t<data>, error: Nullable.t<queryError>}
-type logDetails = {safeMessage: queryError}
+type logDetails = {safeMessage: JsPromise.reason}
 type logger
-
-@module("#/state/queries/profile")
-external useProfilesQuery: queryOptions => query = "useProfilesQuery"
-
-@get external errorName: queryError => string = "name"
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, logDetails) => unit = "error"
 
 let \"AvatarStackWithFetch" = React.component((props: fetchProps) => {
-  let {data, error} = useProfilesQuery({handles: props.profiles})
+  let query = ProfileQueries.useProfilesQuery({handles: props.profiles})
+  let error = ReactQuery.fullNullableReasonObserved(query)
+  let data = ReactQuery.fullDataObserved(query)
   switch error {
   | Nullable.Value(error) =>
-    if errorName(error) != "AbortError" {
+    if JsPromise.rawName(error) !== Nullable.make("AbortError") {
       logger->logError("Error fetching profiles for AvatarStack", {safeMessage: error})
     }
     React.null
   | _ =>
     let profiles = switch data {
-    | Nullable.Value(data) => data.profiles->Nullable.toOption->Option.getOr([])
+    | Nullable.Value(data) => data.profiles->Nullable.make->Nullable.toOption->Option.getOr([])
     | _ => []
     }
     React.jsx(

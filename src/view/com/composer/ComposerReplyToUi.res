@@ -46,12 +46,7 @@ type atoms = {
 @get external white: Ui.palette => string = "white"
 @module("#/alf") @scope("utils") external alpha: (string, float) => string = "alpha"
 
-type replyTo = {
-  author: Profile.view,
-  embed: Nullable.t<Lex.viewEmbed>,
-  moderation: Nullable.t<Profile.decision>,
-  text: string,
-}
+type replyTo = ComposerDraftTypes.postRef
 
 @get external pronouns: Profile.view => Nullable.t<string> = "pronouns"
 @get external displayName: Profile.view => Nullable.t<string> = "displayName"

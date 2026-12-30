@@ -24,7 +24,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   let t = RescriptUi.useTheme()
   let l = Lingui.useLingui().translate
   let queryClient = ReactQuery.useQueryClient()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {currentAccount} = StarterPackCardUi.useSession()
   let {rkey} = route.params
   let feedSectionRef = React.useRef(Null.null)
@@ -52,7 +52,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   ProfileListScreenUi.useSetTitle(isHidden ? l(Lingui.msgTag`List Hidden`) : list->Graph.listName)
   let onChangeMembers = React.useCallback3((_, _) => {
     if isCurateList {
-      ProfileSectionUi.truncateAndInvalidate(
+      StructuredQueryKey.truncateAndInvalidate(
         queryClient,
         ProfileSectionUi.feedKey("list|" ++ Graph.listUri(list)),
       )->ignore
@@ -71,9 +71,9 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   )
   let onCompose = React.useCallback1(() => openComposer({logContext: #Fab}), [openComposer])
   let renderFab = () =>
-    <ProfileListScreenUi.Fab
+    <FAB
       testID="composeFAB"
-      onPress=onCompose
+      onPress={_ => onCompose()}
       icon={React.jsx(
         SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
         dict{
@@ -81,7 +81,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
           "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
         },
       )}
-      accessibilityRole=#button
+      accessibilityRole="button"
       accessibilityLabel={l(Lingui.msgTag`New post`)}
       accessibilityHint=""
     />

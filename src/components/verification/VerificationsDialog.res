@@ -4,12 +4,6 @@ module Profile = ProfileModeration
 module V = VerificationUi
 module View = NativeView
 
-type queryOptions = {did: string}
-type query = {data: Nullable.t<Profile.view>, error: Nullable.t<unknown>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: queryOptions => query = "useProfileQuery"
-
 type cardProps = {
   verification: V.verification,
   subject: Profile.view,
@@ -22,7 +16,9 @@ let \"VerifierCard" = React.component((props: cardProps) => {
   let {translate, i18n} = Lingui.useLingui()
   let {?currentAccount} = BadgeUi.useSession()
   let moderationOpts = PostUi.useModerationOpts()
-  let {data: profile, error} = useProfileQuery({did: verification.issuer})
+  let query = ProfileQueries.useProfileQuery({did: Some(verification.issuer)})
+  let error = query->ReactQuery.fullErrorObserved
+  let profile = query->ReactQuery.fullDataObserved
   let verificationRemovePromptControl = BadgeUi.useDialogControl()
   let canAdminister =
     currentAccount->Option.map(account => verification.issuer == account.did)->Option.getOr(false)
@@ -198,9 +194,9 @@ let \"Inner" = React.component((props: V.props) => {
         color=#secondary
         style={Style.Array([Ui.justifyCenter])}
         onPress={() =>
-          ax->PostUi.metric(
-            "verification:learn-more",
-            dict{"location": JsValue.toUnknown("verificationsDialog")},
+          ax->PostUi.metricEvent(
+            MetricEvent.verificationLearnMore,
+            {location: #verificationsDialog},
           )}
       >
         <BadgeUi.ButtonText>
@@ -208,13 +204,13 @@ let \"Inner" = React.component((props: V.props) => {
         </BadgeUi.ButtonText>
       </V.Link>
     </View>
-    {React.jsx(V.DialogClose.make, dict{})}
+    <Dialog.CloseView />
   </BadgeUi.DialogScrollableInner>
 })
 
 let \"VerificationsDialog" = React.component((props: V.props) =>
   <BadgeUi.DialogOuter control={props.control} nativeOptions={{preventExpansion: true}}>
-    {React.jsx(V.DialogHandle.make, dict{})}
+    <Dialog.HandleView />
     {React.jsx(\"Inner", props)}
   </BadgeUi.DialogOuter>
 )

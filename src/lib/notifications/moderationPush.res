@@ -1,30 +1,20 @@
 module AtUri = RescriptAtproto.AtUri
 module Identifier = RescriptAtproto.Identifiers
 
-type section = [#reports | #subjects | #accountStatus]
+@unboxed type version = | @as("1") V1
 
-type payload = {
+type common = {
   reason: [#"moderation-inbox"],
-  version: string,
+  version: version,
   recipientDid: string,
   serviceDid: string,
-  section: section,
-  reportId?: string,
-  subject?: string,
 }
 
-type params = {
-  moderationService?: string,
-  id?: string,
-  subject?: string,
-  tab?: [#account],
-  status?: [#"open"],
-}
-
-type destination = {
-  name: [#ModerationInboxReportDetails | #ModerationInboxNoticeDetails | #ModerationInbox],
-  params: params,
-}
+@tag("section")
+type payload =
+  | @as("reports") Reports({...common, reportId: string})
+  | @as("subjects") Subjects({...common, subject: string})
+  | @as("accountStatus") AccountStatus({...common})
 
 // Only inspect properties after the original non-null object guard. String
 // reads in the validation path are preceded by the same native typeof checks.
@@ -54,14 +44,15 @@ let parseModerationPush = value => {
       isString(value, "reportId") &&
       reportRegex->RegExp.test(string(value, "reportId"))
     ) {
-      Null.make({
-        reason: #"moderation-inbox",
-        version: "1",
-        recipientDid,
-        serviceDid,
-        section: #reports,
-        reportId: string(value, "reportId"),
-      })
+      Null.make(
+        Reports({
+          reason: #"moderation-inbox",
+          version: V1,
+          recipientDid,
+          serviceDid,
+          reportId: string(value, "reportId"),
+        }),
+      )
     } else {
       let subject = if matchesString(value, "section", "subjects") && isString(value, "subject") {
         if (
@@ -88,38 +79,45 @@ let parseModerationPush = value => {
       }
       switch subject {
       | Some(subject) =>
-        Null.make({
-          reason: #"moderation-inbox",
-          version: "1",
-          recipientDid,
-          serviceDid,
-          section: #subjects,
-          subject,
-        })
+        Null.make(
+          Subjects({
+            reason: #"moderation-inbox",
+            version: V1,
+            recipientDid,
+            serviceDid,
+            subject,
+          }),
+        )
       | None =>
         matchesString(value, "section", "accountStatus")
-          ? Null.make({
-              reason: #"moderation-inbox",
-              version: "1",
-              recipientDid,
-              serviceDid,
-              section: #accountStatus,
-            })
+          ? Null.make(
+              AccountStatus({
+                reason: #"moderation-inbox",
+                version: V1,
+                recipientDid,
+                serviceDid,
+              }),
+            )
           : Null.null
       }
     }
   }
 }
 
+let recipientDid = payload =>
+  switch payload {
+  | Reports({recipientDid})
+  | Subjects({recipientDid})
+  | AccountStatus({recipientDid}) => recipientDid
+  }
+
 let moderationPushDestination = payload =>
-  switch payload.section {
-  | #reports => {
-      name: #ModerationInboxReportDetails,
-      params: {moderationService: payload.serviceDid, id: ?payload.reportId},
-    }
-  | #subjects => {
-      name: #ModerationInboxNoticeDetails,
-      params: {moderationService: payload.serviceDid, subject: ?payload.subject},
-    }
-  | #accountStatus => {name: #ModerationInbox, params: {tab: #account, status: #"open"}}
+  switch payload {
+  | Reports({serviceDid, reportId}) =>
+    CommonRoute.ModerationInboxReportDetails({
+      params: {moderationService: serviceDid, id: reportId},
+    })
+  | Subjects({serviceDid, subject}) =>
+    CommonRoute.ModerationInboxNoticeDetails({params: {moderationService: serviceDid, subject}})
+  | AccountStatus(_) => CommonRoute.ModerationInbox({params: {tab: #account, status: #"open"}})
   }

@@ -1,31 +1,14 @@
-// The app's generated lexicons and the existing validators. A typed schema
-// controls the only narrowing boundary; a successful predicate is required.
-type schema<'a>
-@module("#/types/bsky") external isType: (schema<'a>, 'b) => bool = "isType"
-@module("#/types/bsky") external matches: (schema<'a>, 'b) => bool = "matches"
-type validationOptions = {strict: bool}
+// The generated app lexicons use reusable ATProto schema validation.
+module Schema = RescriptAtproto.LexiconSchema
+type schema<'a> = Schema.schema<'a, 'a>
+type validationOptions = Schema.options
 
-@module("#/types/bsky")
-external matchesWithOptions: (schema<'a>, 'b, validationOptions) => bool = "matches"
-
-external narrowed: 'a => 'b = "%identity"
-
-let asType = (schema: schema<'a>, value): Nullable.t<'a> =>
-  isType(schema, value) ? Nullable.make(narrowed(value)) : Nullable.undefined
-
-let asMatch = (schema: schema<'a>, value): Nullable.t<'a> =>
-  matches(schema, value) ? Nullable.make(narrowed(value)) : Nullable.undefined
-
-let asMatchWithOptions = (schema: schema<'a>, value, options): Nullable.t<'a> =>
-  matchesWithOptions(schema, value, options) ? Nullable.make(narrowed(value)) : Nullable.undefined
-
-@send external findRaw: (array<'b>, 'b => bool) => Nullable.t<'b> = "find"
-
-let findType = (schema: schema<'a>, values): Nullable.t<'a> =>
-  switch values->findRaw(value => isType(schema, value)) {
-  | Nullable.Value(value) => Nullable.make(narrowed(value))
-  | _ => Nullable.undefined
-  }
+let isType = Schema.isType
+let matches = (schema, value) => Schema.matches(schema, value, None)
+let asType = Schema.asType
+let asMatch = (schema, value) => Schema.asMatch(schema, value, None)
+let asMatchWithOptions = (schema, value, options) => Schema.asMatch(schema, value, Some(options))
+let findType = Schema.findType
 
 type facetLink = {uri: RescriptAtproto.Identifiers.uriString}
 type facetMention = {did: option<string>}
@@ -40,6 +23,7 @@ external mention: schema<facetMention> = "mention"
 // unknown fields with native record spread when transforming matched media.
 type recordEmbed
 type viewEmbed
+@get external postEmbedOption: RescriptAtproto.PostView.t => option<viewEmbed> = "embed"
 @get external viewThumbnail: viewEmbed => Nullable.t<string> = "thumbnail"
 type labelSet
 type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}
@@ -163,13 +147,8 @@ external tag: schema<SdkRichText.tag> = "tag"
 
 @get external quotedAuthor: quotedRecord => ProfileModeration.view = "author"
 
-@tag("success")
-type parseResult<'a> =
-  | @as(true) Valid({value: 'a})
-  | @as(false) Invalid({})
-
-@module("#/types/bsky")
-external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"
+type parseResult<'a> = Schema.parseResult<'a>
+let safeParse = (schema, value) => Schema.safeParse(schema, value, None)
 
 @module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
 external profileViewBasic: schema<ProfileModeration.view> = "profileViewBasic"
@@ -216,3 +195,7 @@ external articleExternalView: schema<externalViewWithRefs> = "viewArticle"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external galleryExternalView: schema<externalViewWithRefs> = "viewGallery"
+
+// The same SDK post schema validates the real RichText facet representation.
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecordWithFacets: schema<RescriptAtproto.PostRecord.t<SdkRichText.facet>> = "post"

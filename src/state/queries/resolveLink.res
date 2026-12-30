@@ -1,7 +1,7 @@
 module Query = ReactQuery
 type clients = {appviewClient: RescriptAtproto.Client.t, chatClient: RescriptAtproto.Client.t}
-type resolvedLink
-type resolvedExternalLink
+type resolvedLink = ResolveApiTypes.resolvedLink
+type resolvedExternalLink = ResolveApiTypes.externalLink
 
 @module("#/lib/api/resolve")
 external resolveLink: (clients, string) => promise<resolvedLink> = "resolveLink"
@@ -12,8 +12,6 @@ external resolveGif: GifPickerTypes.gif => promise<resolvedExternalLink> = "reso
 @module("#/state/session")
 external useChatClient: unit => RescriptAtproto.Client.t = "useChatClient"
 
-@module("#/state/queries/index") @scope(("STALE", "HOURS")) external oneHour: float = "ONE"
-
 let \"RQKEY_LINK_ROOT" = "resolve-link"
 let \"RQKEY_LINK" = url => [\"RQKEY_LINK_ROOT", url]
 let \"RQKEY_GIF_ROOT" = "resolve-gif"
@@ -21,10 +19,18 @@ let \"RQKEY_GIF" = url => [\"RQKEY_GIF_ROOT", url]
 
 let resolveLinkQueryOptions = (clients, url) =>
   Query.defineStaleQueryOptions({
-    staleTime: oneHour,
+    staleTime: QueryTiming.oneHour,
     queryKey: \"RQKEY_LINK"(url),
     queryFn: () => resolveLink(clients, url),
   })
+
+let enabledLinkQueryOptions = (clients, url, enabled): Query.enabledStaleQueryOptions<
+  array<string>,
+  resolvedLink,
+> => {
+  let {staleTime, queryKey, queryFn} = resolveLinkQueryOptions(clients, url)
+  {staleTime, queryKey, queryFn, enabled}
+}
 
 let useResolveLinkQuery = url => {
   let appviewClient = ListQueryContext.useAppviewClient()
@@ -43,7 +49,7 @@ let gifQueryOptions = (gif: GifPickerTypes.gif): Query.staleQueryOptions<
   array<string>,
   resolvedExternalLink,
 > => {
-  staleTime: oneHour,
+  staleTime: QueryTiming.oneHour,
   queryKey: \"RQKEY_GIF"(gif.url),
   queryFn: async () => await resolveGif(gif),
 }

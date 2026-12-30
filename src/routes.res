@@ -108,7 +108,7 @@ let router: router = {
     } else {
       let legacyTopic = params->Dict.get("legacyTopic")
       let topic = params->Dict.get("topic")
-      let topicParams = JsObject.omitBabelRestDict(params, ["legacyTopic", "topic"])
+      let topicParams = JsObject.restPropsDict(params, ["legacyTopic", "topic"])
       switch (legacyTopic, topic, topicParams->Dict.get("value")) {
       | (Some(legacy), _, _) =>
         try {

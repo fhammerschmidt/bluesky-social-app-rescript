@@ -66,14 +66,6 @@ module DialogOuter = {
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
 
-module DialogHandle = {
-  @module("#/components/Dialog") external make: React.component<dict<unknown>> = "Handle"
-}
-
-module DialogClose = {
-  @module("#/components/Dialog") external make: React.component<dict<unknown>> = "Close"
-}
-
 module ScrollableInner = {
   type props = {
     label: string,
@@ -391,7 +383,7 @@ let \"ReactionsDialog" = (props: props) => {
           onFilter: setSelected,
         },
       )}
-      {React.jsx(DialogClose.make, dict{})}
+      <Dialog.CloseView />
     </>
   filteredReactions->Array.sort((a, b) => {
     let did = Actions.accountDid(currentAccount)
@@ -415,7 +407,7 @@ let \"ReactionsDialog" = (props: props) => {
       maxHeight: screenHeight /. 2.0,
     }}
   >
-    {React.jsx(DialogHandle.make, dict{})}
+    <Dialog.HandleView />
     {AppEnv.isNative ? header : React.null}
     <ScrollableInner
       label={l(Lingui.msg({message: "Reactions"}))}

@@ -13,7 +13,7 @@ type innerProps = {
 let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerProps) => {
   let {translate: l} = Lingui.useLingui()
   let {hasSession} = StarterPackHeaderUi.useSession()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let isScreenFocused = ReactNavigation.useIsFocused()
   let t = RescriptUi.useTheme()
   ProfileListScreenUi.useSetTitle(FeedSourceInfo.displayName(feedInfo))
@@ -30,7 +30,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
       AddMembersFlowUi.scrollToOffset(list, options :> AddMembersFlowUi.scrollToOffset)
     | _ => ()
     }
-    ProfileSectionUi.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
+    StructuredQueryKey.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
     setHasNew(false)
   }, (scrollElRef, queryClient, feed, setHasNew))
   React.useEffect2(
@@ -39,8 +39,8 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
   )
   let renderPostsEmpty = React.useCallback1(
     () =>
-      <StarterPackMainUi.EmptyState
-        icon={EmptyStateUi.componentIcon(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         iconSize=#"2xl"
         message={l(Lingui.msgTag`This feed is empty.`)}
       />,
@@ -73,14 +73,14 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
       />
     </CustomFeedUi.FeedbackProvider>
     {isScrolledDown || hasNew
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Load new posts`)} showIndicator=hasNew
         />
       : ReactElements.falseNode}
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress={() => openComposer({logContext: #Fab})}
+          onPress={_ => openComposer({logContext: #Fab})}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -88,7 +88,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
               "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={l(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />
@@ -143,7 +143,7 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
   let isRefetching = ReactQuery.isRefetchingObserved(query)
   if JsValue.isTruthy(error) && !isRefetching {
     <LayoutHeaderUi.Screen testID="customFeedScreenError">
-      <CustomFeedUi.ErrorScreen
+      <LegacyErrorScreen
         showHeader=true
         title={l(Lingui.msgTag`Could not load feed`)}
         message={ProfileListUi.cleanError(error)}

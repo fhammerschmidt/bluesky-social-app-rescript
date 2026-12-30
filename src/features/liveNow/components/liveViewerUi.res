@@ -54,10 +54,6 @@ module Avatar = {
 @module("#/lib/hooks/useOpenLink")
 external useOpenLink: unit => (string, bool) => unit = "useOpenLink"
 
-@module("#/state/queries/profile")
-external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unit =
-  "unstableCacheProfileView"
-
 type staticClick = {to: string, onPress: RescriptUi.gestureEvent => bool}
 
 @module("#/components/Link")

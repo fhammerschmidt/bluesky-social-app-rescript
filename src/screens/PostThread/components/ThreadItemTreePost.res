@@ -224,9 +224,8 @@ let useHeaderNodes =
     let postUri = PostView.uri(post)
     let meta = React.useMemo7(
       () =>
-        React.jsx(
-          PostMeta.make,
-          ThreadPostPresentation.treeMetaProps(
+        <PostMeta
+          {...ThreadPostPresentation.treeMetaProps(
             ~author,
             ~moderation,
             ~timestamp,
@@ -237,8 +236,8 @@ let useHeaderNodes =
             ~avatarSize=ThreadNavigationUi.treeAviWidth,
             ~style=Style.Array([RescriptUi.pb0]),
             ~showAvatar=true,
-          ),
-        ),
+          )}
+        />,
       (moderation, author, timestamp, postUri, postHref, editedAt, topic),
     )
     (hiderModui, meta)

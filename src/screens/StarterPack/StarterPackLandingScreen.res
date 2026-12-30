@@ -101,7 +101,7 @@ module LandingScreenLoaded = {
     let {isTabletOrDesktop} = ProfileStarterPacksUi.useWebMediaQueries()
     let androidDialogControl = BadgeUi.useDialogControl()
     let description = record.description->Nullable.toOption->Option.getOr("")
-    let (descriptionRt, _) = StarterPackLandingUi.useRichText(description)
+    let (descriptionRt, _) = UseRichText.useRichText(description)
     let (appClipOverlayVisible, setAppClipOverlayVisible) = BadgeUi.useBoolState(false)
     let listItemsCount =
       Pack.list(starterPack)
@@ -119,11 +119,7 @@ module LandingScreenLoaded = {
       } else {
         onContinue()
       }
-      PostUi.metric(
-        ax,
-        "starterPack:ctaPress",
-        dict{"starterPack": JsValue.toUnknown(Pack.uri(starterPack))},
-      )
+      PostUi.metricEvent(ax, MetricEvent.starterPackCtaPress, {starterPack: Pack.uri(starterPack)})
     }
     let onJoinWithoutPress = () =>
       if isClip == Some(true) {

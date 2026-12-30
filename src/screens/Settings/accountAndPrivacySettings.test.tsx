@@ -115,6 +115,11 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => mockUseContext(mockSessionContext),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (params: {did: string | undefined}) => {
     mockProfileQuery(params)
@@ -144,6 +149,9 @@ jest.mock('#/components/Dialog', () => ({
 jest.mock('#/components/dialogs/EmailDialog', () => ({
   useEmailDialogControl: () => mockEmail,
   EmailDialogScreenID: {Verify: 'Verify', Update: 'Update'},
+}))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => mockEmail,
 }))
 jest.mock('#/components/dialogs/BirthDateSettings', () => ({
   BirthDateSettingsDialog: ({control}: {control: DialogControl}) => {

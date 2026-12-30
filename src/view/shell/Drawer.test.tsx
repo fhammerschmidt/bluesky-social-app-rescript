@@ -126,9 +126,10 @@ jest.mock('#/components/Divider', () => {
   const Component = () => null
   return {Divider: Component, make: Component}
 })
-jest.mock('#/components/OTAChannelNotice', () => ({
-  OTAChannelNotice: () => null,
-}))
+jest.mock('#/components/OTAChannelNotice', () => {
+  const Component = () => null
+  return {OTAChannelNotice: Component, make: Component}
+})
 jest.mock('#/components/ProfileBadges', () => {
   const Component = () => null
   return {ProfileBadges: Component, make: Component}
@@ -144,9 +145,6 @@ jest.mock('#/view/shell/NavSignupCard', () => {
   const Component = () => null
   return {NavSignupCard: Component, make: Component}
 })
-jest.mock('#/features/inviteFriends', () => ({
-  InviteFriendsDialog: () => null,
-}))
 jest.mock('#/features/liveNow', () => ({
   useActorStatus: () => ({isActive: false}),
 }))
@@ -167,12 +165,10 @@ jest.mock('#/features/liveNow/liveNowState', () =>
   jest.requireMock('#/features/liveNow'),
 )
 
-jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => ({
-  ...jest.requireMock('#/features/inviteFriends'),
-  make: jest.requireMock<typeof import('#/features/inviteFriends')>(
-    '#/features/inviteFriends',
-  ).InviteFriendsDialog,
-}))
+jest.mock('#/features/inviteFriends/InviteFriendsDialog', () => {
+  const mockComponent = () => null
+  return {InviteFriendsDialog: mockComponent, make: mockComponent}
+})
 
 i18n.loadAndActivate({locale: 'en', messages: {}})
 

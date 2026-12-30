@@ -91,7 +91,7 @@ module ChatSettingsMenu = {
           onPress={() =>
             switch action {
             | #navigate =>
-              ReactNavigation.navigate(navigation, "MessagesSettings")->JsValue.toUnknown
+              CommonRoute.navigate(navigation, MessagesSettings({params: ()}))->JsValue.toUnknown
             | #push => ReactNavigation.pushRoute(navigation, "MessagesSettings")->JsValue.toUnknown
             }}
         >
@@ -114,7 +114,7 @@ module HeaderView = {
   let make = ({newChatControl, chatStatus}: props) => {
     let {translate} = Lingui.useLingui()
     let {gtMobile} = Ui.useBreakpoints()
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let {isWithinSplitView} = ConvoHeaderUi.useSplitView()
     let action = isWithinSplitView ? #navigate : #push
     let requestCount =
@@ -129,7 +129,7 @@ module HeaderView = {
     )
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
 
     let settings = mobile =>
@@ -213,10 +213,10 @@ module ChatListView = {
       () => BadgeUi.openDialog(newChatControl),
       [newChatControl],
     )
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
     let initialNumToRender = Screen.useInitialNumToRender({minItemHeight: 80.0})
     let (isPTRing, setIsPTRing) = ReactState.useBoolState(false)
@@ -307,9 +307,9 @@ module ChatListView = {
         | Loading => <ChatListSkeleton />
         | LoadFailed => Screen.emptyError(~theme, ~translate, ~error, ~refetch)
         | Empty if isWithinSplitView =>
-          <Screen.EmptyState
+          <EmptyState
             message={translate(Lingui.msgTag`Inbox empty`)}
-            icon={EmptyStateUi.componentIcon(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
+            icon={EmptyState.componentProp(SvgIconInbox.\"Inbox_Stroke2_Corner2_Rounded_Large")}
             iconSize=#"4xl"
             textStyle={Style.Object(theme.atoms.text)}
             iconColor={theme.atoms.text->Ui.color}
@@ -322,9 +322,9 @@ module ChatListView = {
             )}
           />
         | Empty =>
-          <Screen.EmptyState
+          <EmptyState
             message={translate(Lingui.msgTag`Say hi to someone`)}
-            icon={EmptyStateUi.componentIcon(
+            icon={EmptyState.componentProp(
               SvgIconBubble.\"BubbleSmile_Stroke2_Corner2_Rounded_Large",
             )}
             iconSize=#"4xl"
@@ -411,10 +411,9 @@ module ScreenInner = {
     React.useEffect2(() => {
       switch pushToConversation {
       | Some(conversation) if conversation !== "" =>
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {Screen.conversation: conversation},
+          MessagesConversation({params: {conversation: conversation}}),
         )
         ReactNavigation.setParams(navigation, {Screen.pushToConversation: None})
       | _ => ()
@@ -424,10 +423,9 @@ module ScreenInner = {
     Screen.usePollOnFocus()
     let onNewChat = React.useCallback1(
       conversation =>
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {Screen.conversation: conversation},
+          MessagesConversation({params: {conversation: conversation}}),
         ),
       [navigation],
     )
@@ -435,10 +433,10 @@ module ScreenInner = {
       setStartNewChatInGroupChat(false)
       BadgeUi.openDialog(newChatControl)
     }, [newChatControl])
-    let requireEmail = DmEmailVerification.useRequireEmailVerification()
+    let requireEmail = UseRequireEmailVerification.useRequireEmailVerification()
     let wrappedOpenChatControl = requireEmail(
       openChatControl,
-      Screen.verificationInstructions("new-chat"),
+      ~config=Screen.verificationInstructions("new-chat"),
     )
     let openGroupChatControl = React.useCallback1(() => {
       setStartNewChatInGroupChat(true)
@@ -446,7 +444,7 @@ module ScreenInner = {
     }, [newChatControl])
     let wrappedOpenGroupChatControl = requireEmail(
       openGroupChatControl,
-      Screen.verificationInstructions("new-group-chat"),
+      ~config=Screen.verificationInstructions("new-group-chat"),
     )
     let openGroupChat = MessageComposerUi.useNonReactiveCallback(wrappedOpenGroupChatControl)
     React.useEffect3(() => {
@@ -479,9 +477,9 @@ module ScreenInner = {
       />
     if isWithinSplitView {
       <>
-        <Screen.EmptyState
+        <EmptyState
           message={translate(Lingui.msgTag`Say hi to someone`)}
-          icon={EmptyStateUi.componentIcon(
+          icon={EmptyState.componentProp(
             SvgIconBubble.\"BubbleSmile_Stroke2_Corner2_Rounded_Large",
           )}
           iconSize=#"4xl"

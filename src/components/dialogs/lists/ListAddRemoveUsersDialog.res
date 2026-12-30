@@ -15,11 +15,6 @@ type props = {control: BadgeUi.dialogControl, list: Graph.listView, onChange?: c
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toastWithOptions: (string, toastOptions) => unit = "show"
 
-module DialogHandle = {
-  type props = {difference?: bool, fill?: string}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}
-
 module Outer = {
   type options = {fullHeight: bool}
 
@@ -187,7 +182,7 @@ module DialogInner = {
 
 let \"ListAddRemoveUsersDialog" = ({control, list, ?onChange}: props) =>
   <Outer control testID="listAddRemoveUsersDialog" nativeOptions={{fullHeight: true}}>
-    <DialogHandle />
+    <Dialog.HandleView />
     <DialogInner list onChange />
   </Outer>
 

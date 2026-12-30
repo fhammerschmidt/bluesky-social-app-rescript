@@ -51,9 +51,9 @@ module VideoCards = {
               sourceInterstitial: #explore,
             })}
             onInteract={() =>
-              ax->PostUi.metric(
-                "videoCard:click",
-                dict{"context": V.toUnknown("interstitial:explore")},
+              ax->PostUi.metricEvent(
+                MetricEvent.videoCardClick,
+                {context: #"interstitial:explore"},
               )}
           />
         </View>
@@ -108,7 +108,10 @@ module VideoCards = {
   }
 }
 
-let \"ExploreTrendingVideos" = React.component(() => {
+type emptyProps = {}
+
+@react.componentWithProps
+let make = (_: emptyProps) => {
   let gutters = RescriptUi.useBaseGutters((0., #base))
   let {data, isLoading, error} = U.usePostFeedQuery(feedDesc, feedParams)
   let queryClient = Query.useQueryClient()
@@ -170,4 +173,6 @@ let \"ExploreTrendingVideos" = React.component(() => {
       </SearchHistoryUi.BlockDrawerGesture>
     </View>
   }
-})
+}
+
+let \"ExploreTrendingVideos" = make

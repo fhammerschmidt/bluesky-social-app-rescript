@@ -13,8 +13,6 @@ type page = {members: array<ProfileModeration.view>, cursor: option<string>}
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external getMembers: Client.method<params, page> = "getConvoMembers"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external thirtyMinutes: float = "THIRTY"
-
 type props = {convoId: string, placeholderData?: array<ProfileModeration.view>}
 
 let useListConvoMembersQuery = (props: props) => {
@@ -39,7 +37,7 @@ let useListConvoMembersQuery = (props: props) => {
       }
       members
     },
-    valuePlaceholderStaleTime: thirtyMinutes,
+    valuePlaceholderStaleTime: QueryTiming.thirtyMinutes,
     valuePlaceholder: props.placeholderData,
   })
 }

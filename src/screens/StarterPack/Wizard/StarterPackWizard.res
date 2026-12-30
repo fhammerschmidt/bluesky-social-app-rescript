@@ -70,10 +70,10 @@ module Inner = {
     let l = Lingui.useLingui().translate
     let (state, dispatch) = State.useWizardState()
     let {currentAccount} = ListQueryContext.useSession()
-    let {data: currentProfile} = WizardUi.useProfileQuery({
+    let currentProfile = ProfileQueries.useProfileQuery({
       did: currentAccount->Nullable.toOption->Option.map(account => account.did),
       staleTime: 0.,
-    })
+    })->ReactQuery.fullDataObserved
     let parsed = StarterPack.parseStarterPackUri(
       currentStarterPack->Nullable.toOption->Option.map(Pack.uri)->Nullable.fromOption,
     )
@@ -110,13 +110,13 @@ module Inner = {
         ->RescriptAtproto.AtUri.uriStringToString
         ->RescriptAtproto.AtUri.make
         ->RescriptAtproto.AtUri.rkey
-      ax->PostUi.metric(
-        "starterPack:create",
-        dict{
-          "setName": JsValue.toUnknown(stateName(state)->Option.isSome),
-          "setDescription": JsValue.toUnknown(stateDescription(state)->Option.isSome),
-          "profilesCount": JsValue.toUnknown(state.profiles->Array.length),
-          "feedsCount": JsValue.toUnknown(state.feeds->Array.length),
+      ax->PostUi.metricEvent(
+        MetricEvent.starterPackCreate,
+        {
+          setName: stateName(state)->Option.isSome,
+          setDescription: stateDescription(state)->Option.isSome,
+          profilesCount: Int.toFloat(state.profiles->Array.length),
+          feedsCount: Int.toFloat(state.feeds->Array.length),
         },
       )
       ExpoImage.prefetch([
@@ -289,8 +289,8 @@ let \"Wizard" = React.component(({route}: props) => {
     ->Nullable.fromOption
   let listResult = ListMembersQueries.useAllListMembersQuery(listUri)
   let listItems = listResult.data
-  let profileResult = WizardUi.useProfileQuery({did: Some(profileDid)})
-  let profile = profileResult.data
+  let profileResult = ProfileQueries.useProfileQuery({did: Some(profileDid)})
+  let profile = profileResult->ReactQuery.fullDataObserved
   let isEdit = JsValue.isTruthy(params.rkey)
   let isReady =
     (!isEdit || (JsValue.isTruthy(starterPack) && JsValue.isTruthy(listItems))) &&
@@ -301,8 +301,10 @@ let \"Wizard" = React.component(({route}: props) => {
       <Lists.Placeholder
         isLoading={Query.isLoadingObserved(starterPackResult) ||
         Query.isLoadingObserved(listResult) ||
-        profileResult.isLoading}
-        isError={starterPackResult.isError || listResult.isError || profileResult.isError}
+        profileResult->ReactQuery.fullLoadingObserved}
+        isError={starterPackResult.isError ||
+        listResult.isError ||
+        profileResult->ReactQuery.fullErrorFlagObserved}
         errorMessage={Nullable.make(l(Lingui.msgTag`That Starter Pack could not be found.`))}
       />
     </LayoutHeaderUi.Screen>

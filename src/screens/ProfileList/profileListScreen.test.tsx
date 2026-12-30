@@ -156,6 +156,17 @@ jest.mock('@bsky/sdk/moderation', () => ({
 jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => ['post-feed', feed, {}],
 }))
+jest.mock('#/state/queries/StructuredQueryKey', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/util')>(
+    '#/state/queries/util',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/StructuredQueryKey')>(
+      '#/state/queries/StructuredQueryKey',
+    ),
+    truncateAndInvalidate: original.truncateAndInvalidate,
+  }
+})
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (client: object, key: unknown) =>
     mockTruncate(client, key),
@@ -268,13 +279,14 @@ jest.mock('#/components/dialogs/lists/ListAddRemoveUsersDialog', () => {
 jest.mock('#/components/icons/SvgIconEditBig', () => ({
   EditBig_Stroke2_Corner2_Rounded: () => <MockText>edit</MockText>,
 }))
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: ({onPress}: {onPress: () => void}) => (
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = ({onPress}: {onPress: () => void}) => (
     <MockPressable testID="fab" onPress={onPress}>
       <MockText>fab</MockText>
     </MockPressable>
-  ),
-}))
+  )
+  return {FAB: mockComponent, make: mockComponent}
+})
 
 const props = {
   route: {params: {name: 'owner.test', rkey: 'list'}},

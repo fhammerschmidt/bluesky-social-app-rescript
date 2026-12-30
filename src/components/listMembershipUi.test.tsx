@@ -155,6 +155,12 @@ jest.mock('#/state/queries/listMembershipsQueries', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (text: string, options?: unknown) => mockToast(text, options),
 }))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   Outer: (props: PropsWithChildren) => {
     mockOuter(props)
@@ -206,18 +212,22 @@ jest.mock('#/components/Loader', () => ({
   Loader: ({size}: {size: string}) =>
     mockCreateElement(MockText, null, `loading ${size}`),
 }))
-jest.mock('#/components/Error', () => ({
-  Error: (props: Parameters<typeof mockError>[0]) => {
+jest.mock('#/components/Error', () => {
+  const mockComponentAlias = (props: Parameters<typeof mockError>[0]) => {
+    'use no memo'
     mockError(props)
     return mockCreateElement(MockText, null, props.title || props.message)
-  },
-}))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (props: Parameters<typeof mockEmptyState>[0]) => {
+  }
+  return {Error: mockComponentAlias, make: mockComponentAlias}
+})
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (props: Parameters<typeof mockEmptyState>[0]) => {
+    'use no memo'
     mockEmptyState(props)
     return mockCreateElement(MockText, null, props.message)
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/Views', () => {
   const centeredView = (props: Parameters<typeof mockCentered>[0]) => {
     mockCentered(props)

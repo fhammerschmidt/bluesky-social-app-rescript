@@ -18,13 +18,13 @@ type unsubscribeArgs = {
 @module("#/screens/ProfileList/components/listSubscriptionNativeActions")
 external unsubscribeHiddenList: unsubscribeArgs => promise<unit> = "unsubscribeHiddenList"
 
-@module("#/screens/ProfileList/components/listSubscriptionNativeActions")
-external removeHiddenList: (
-  unit => promise<unknown>,
-  unit => unit,
-  unknown => unit,
-  bool => unit,
-) => promise<unit> = "removeHiddenList"
+let removeHiddenList = (remove, success, failure, setProcessing) =>
+  NativeControl.createSelectedAwaitGuardAfter(() => Some({
+    start: () => remove(),
+    onSuccess: () => success(),
+    onFailure: reason => failure(JsValue.toUnknown(reason)),
+    after: () => setProcessing(false),
+  }))()
 
 module Button = {
   type props<'result> = {

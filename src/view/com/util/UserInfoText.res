@@ -10,16 +10,7 @@ type props = {
   style: Style.t,
 }
 
-type profile = {did: string, handle: string}
-type query = {data: Nullable.t<profile>, isError: bool}
-type queryOptions = {did: string, staleTime: float}
-
-@module("#/state/queries/profile")
-external useProfileQuery: queryOptions => query = "useProfileQuery"
-
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
-@module("#/lib/routes/links") external makeProfileLink: profile => string = "makeProfileLink"
-@get_index external attribute: (profile, string) => unknown = ""
+@get_index external attribute: (ProfileModeration.view, string) => unknown = ""
 @val external asString: unknown => string = "String"
 
 let \"UserInfoText" = React.component((props: props) => {
@@ -31,9 +22,13 @@ let \"UserInfoText" = React.component((props: props) => {
   | Some(failed) if JsValue.isTruthy(failed) => failed
   | _ => "user"
   }
-  let {data, isError} = useProfileQuery({did: props.did, staleTime: staleInfinity})
+  let query = ProfileQueries.useProfileQuery({
+    did: Some(props.did),
+    staleTime: QueryTiming.staleForever,
+  })
+  let data = query->ReactQuery.fullDataObserved
   let style = props.style
-  if isError {
+  if query->ReactQuery.fullErrorFlagObserved {
     <Ui.Text style numberOfLines=1.0>{React.string(failed)}</Ui.Text>
   } else {
     switch data {
@@ -42,13 +37,15 @@ let \"UserInfoText" = React.component((props: props) => {
       let name =
         typeof(value) == #string && JsValue.isTruthy(value)
           ? asString(value)
-          : Handles.sanitizeHandle(profile.handle, None, None)
+          : Handles.sanitizeHandle(ProfileModeration.handle(profile), None, None)
       let prefix = switch props.prefix {
       | Some(prefix) if JsValue.isTruthy(prefix) => prefix
       | _ => ""
       }
       let text = prefix ++ DisplayNames.sanitizeDisplayName(name, Nullable.undefined)
-      <Ui.InlineLinkText label=text style numberOfLines=1.0 to={makeProfileLink(profile)}>
+      <Ui.InlineLinkText
+        label=text style numberOfLines=1.0 to={PostUi.makeProfileLink(profile, [])}
+      >
         <Ui.Text emoji=true style>{React.string(text)}</Ui.Text>
       </Ui.InlineLinkText>
     | _ =>

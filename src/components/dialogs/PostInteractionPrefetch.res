@@ -1,12 +1,6 @@
 type props = {postUri: string, rootPostUri: string}
 @get external postUri: props => string = "postUri"
 @get external rootPostUri: props => string = "rootPostUri"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
-type getPostInput = {uri: string}
-
-@module("#/state/queries/post")
-external useGetPost: unit => getPostInput => promise<RescriptAtproto.PostView.t> = "useGetPost"
-
 type logger
 @get external analyticsLogger: PostUi.analytics => logger = "logger"
 @send external logError: (logger, string, dict<unknown>) => unknown = "error"
@@ -24,7 +18,7 @@ let usePrefetchPostInteractionSettings =
     let analytics = PostUi.useAnalytics()
     let queryClient = ReactQuery.useQueryClient()
     let pdsClient = ListQueryContext.usePdsClient()
-    let getPost = useGetPost()
+    let getPost = PostQueries.useGetPost()
     React.useMemo6(() =>
       NativeControl.createAwaitGuard(
         () =>
@@ -37,7 +31,7 @@ let usePrefetchPostInteractionSettings =
                   Postgate.getPostgateRecord({pdsClient, postUri})->JsPromise.thenMap(
                     nullWhenAbsent,
                   ),
-                ~staleTime=thirtySeconds,
+                ~staleTime=QueryTiming.thirtySeconds,
               ),
             ),
             ReactQuery.prefetchQuery(
@@ -48,7 +42,7 @@ let usePrefetchPostInteractionSettings =
                   let post = await getPost({uri: rootPostUri})
                   PostPresentationUi.threadgate(post)->nullWhenAbsent
                 },
-                ~staleTime=thirtySeconds,
+                ~staleTime=QueryTiming.thirtySeconds,
               ),
             ),
           ]),

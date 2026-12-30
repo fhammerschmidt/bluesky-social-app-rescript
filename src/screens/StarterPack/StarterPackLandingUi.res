@@ -8,9 +8,6 @@ external useSetActiveStarterPack: unit => option<activePack> => unit = "useSetAc
 
 let loginOrCreateAccount = LoggedOutScreenState.Splash
 
-@module("#/components/hooks/useRichText")
-external useRichText: string => (SdkRichText.t, bool) = "useRichText"
-
 @module("#/lib/constants") external joinedThisWeek: float = "JOINED_THIS_WEEK"
 @module("#/env") external isWebMobileAndroid: bool = "IS_WEB_MOBILE_ANDROID"
 @module("#/env") external isWeb: bool = "IS_WEB"

@@ -87,7 +87,7 @@ module Inner = {
                     analytics,
                     metricContext,
                     metric,
-                    #"atmosphere:appDialog:websitePressed",
+                    MetricEvent.atmosphereAppDialogWebsitePressed,
                   )
                   closeThen(event, () => openLink(url)->ignore)
                 }}
@@ -120,13 +120,12 @@ module Inner = {
                     analytics,
                     metricContext,
                     metric,
-                    #"atmosphere:appDialog:profilePressed",
+                    MetricEvent.atmosphereAppDialogProfilePressed,
                   )
                   closeThen(event, () =>
-                    ReactNavigation.navigateWithParams(
+                    CommonRoute.navigate(
                       navigation,
-                      "Profile",
-                      {name: ProfileModeration.did(profile)},
+                      Profile({params: {name: ProfileModeration.did(profile)}}),
                     )->ignore
                   )
                 }}

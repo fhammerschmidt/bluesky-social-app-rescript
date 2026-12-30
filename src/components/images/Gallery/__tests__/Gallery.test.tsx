@@ -10,7 +10,7 @@ import {
   GalleryBleed,
   useGalleryBleed,
 } from '#/components/images/Gallery/ImageGallery'
-import {PostEmbedViewContext} from '#/components/Post/Embed/types'
+import {PostEmbedViewContext} from '#/components/Post/Embed/PostEmbedTypes'
 
 /*
  * These tests cover the image adapter's contract: sizing, lightbox arguments,

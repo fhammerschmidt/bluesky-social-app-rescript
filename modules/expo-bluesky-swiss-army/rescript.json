@@ -1,0 +1,11 @@
+{
+  "name": "@bsky.app/expo-bluesky-swiss-army",
+  "namespace": "SwissArmyNative",
+  "dependencies": ["@rescript/react", "bindings"],
+  "sources": ["src"],
+  "jsx": {"version": 4},
+  "package-specs": {"module": "esmodule", "in-source": true},
+  "suffix": ".res.js",
+  "module-variants": ["android", "ios", "native", "web"],
+  "sourceMap": {"enabled": "always", "mode": "linked", "sourcesContent": true}
+}

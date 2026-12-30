@@ -20,11 +20,9 @@ let \"ThreadComposePrompt" = React.component((props: props) => {
   let onPressCompose = props.onPressCompose
   let style = rawStyle(props)
   let {currentAccount} = PostPresentationUi.useSession()
-  let profile = ThreadComposeUi.profileData(
-    ThreadComposeUi.useProfileQuery({
-      did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-    }),
-  )
+  let profile = ProfileQueries.useProfileQuery({
+    did: currentAccount->Nullable.toOption->Option.map(account => account.did),
+  })->ReactQuery.fullDataObserved
   let {translate} = Lingui.useLingui()
   let {gtMobile} = RescriptUi.useBreakpoints()
   let theme = RescriptUi.useTheme()

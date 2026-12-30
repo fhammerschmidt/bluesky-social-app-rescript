@@ -38,7 +38,7 @@ module FeatureRow = {
 
   let make = React.component(({name, featureKey, isRefreshing}: props) => {
     let t = RescriptUi.useTheme()
-    let {value} = FeatureBindings.evalFeature(FeatureBindings.features, featureKey)
+    let {value} = GrowthBook.evalFeature(Features.features, featureKey)
     <NativePressable
       accessibilityRole=#button
       accessibilityLabel="Copy feature flag key"
@@ -74,9 +74,9 @@ module CurrentProfile = {
     let t = RescriptUi.useTheme()
     let {currentAccount} = SettingsAccountUi.useSession()
     let moderationOpts = PostUi.useModerationOpts()
-    let {data: profile} = SettingsAccountUi.useProfileQuery({
+    let profile = ProfileQueries.useProfileQuery({
       did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-    })
+    })->ReactQuery.fullDataObserved
     switch currentAccount {
     | Nullable.Value(account) =>
       switch (profile, moderationOpts) {
@@ -169,7 +169,7 @@ module Inner = {
         <RefreshButton isRefreshing setIsRefreshing />
       </NativeView>
       <NativeView style={Style.Array([RescriptUi.gapMd])}>
-        {FeatureBindings.keys
+        {Features.\"Features"
         ->Dict.toArray
         ->Array.map(((name, featureKey)) =>
           <FeatureRow key=featureKey name featureKey isRefreshing />

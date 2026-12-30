@@ -3,11 +3,6 @@ module Profile = ProfileModeration
 
 let attieAccountDid = "did:plc:v7lt2fu7igydcjszoexxrvl2"
 
-type queryOptions = {did: option<string>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: queryOptions => AfterReportUi.query = "useProfileQuery"
-
 module Avatar = {
   type props = {avatar: Nullable.t<string>, size: float, @as("type") kind: [#user]}
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
@@ -47,11 +42,15 @@ let \"AtCard" = React.component((props: props) => {
   let l = Lingui.useLingui().translate
   let {gtPhone} = RescriptUi.useBreakpoints()
   let haptics = ProfileLinkDialogUi.useHaptics()
-  let {data: authorProfile, isError: authorLookupFailed} = useProfileQuery({did: authorDid})
+  let authorQuery = ProfileQueries.useProfileQuery({did: authorDid})
+  let authorLookupFailed = authorQuery->ReactQuery.fullErrorFlagObserved
+  let authorProfile = authorQuery->ReactQuery.fullDataObserved
   let showAttieAccount =
     !JsValue.isTruthy(authorDid) || (authorLookupFailed && !JsValue.isTruthy(authorProfile))
-  let {data: attieProfile} = useProfileQuery({did: showAttieAccount ? Some(attieAccountDid) : None})
-  let displayedProfile = showAttieAccount ? attieProfile : authorProfile
+  let attieQuery = ProfileQueries.useProfileQuery({
+    did: showAttieAccount ? Some(attieAccountDid) : None,
+  })
+  let displayedProfile = showAttieAccount ? attieQuery->ReactQuery.fullDataObserved : authorProfile
   let name = displayedProfile->Nullable.toOption->Option.flatMap(Profile.displayName)->nonempty
   let displayedName = showAttieAccount
     ? Some(name->Option.getOr("Attie"))

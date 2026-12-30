@@ -232,10 +232,9 @@ module Inner = {
         <View style={Style.Array([Ui.pbMd])}>
           <Container bottomBorder=true>
             <Icon icon={SvgIconTrending.\"Trending3_Stroke2_Corner1_Rounded"} size=#md />
-            {React.jsx(
-              ModuleHeader.\"TitleText",
-              dict{"children": V.toUnknown(Lingui.trans(Lingui.msg({message: "Trending"})))},
-            )}
+            <ModuleHeader.Title>
+              {Lingui.trans(Lingui.msg({message: "Trending"}))}
+            </ModuleHeader.Title>
             <Ellipsis
               label={l(Lingui.msg({message: "Trending options"}))}
               onPress={Nullable.make(() => trendingPrompt->BadgeUi.openDialog)}
@@ -256,17 +255,15 @@ module Inner = {
                     rank
                     recId=?data.recId
                     onPress={() =>
-                      ax->PostUi.metric(
-                        "trendingTopic:click",
-                        dict{
-                          "context": V.toUnknown("explore"),
-                          "feedUri": V.toUnknown(
-                            TrendingTopics.getTrendingTopicFeedUri(
-                              trend :> TrendingTopics.linkOnly,
-                            ),
+                      ax->PostUi.metricEvent(
+                        MetricEvent.trendingTopicClick,
+                        {
+                          context: #explore,
+                          feedUri: ?TrendingTopics.getTrendingTopicFeedUri(
+                            trend :> TrendingTopics.linkOnly,
                           ),
-                          "rank": V.toUnknown(rank),
-                          "recId": V.toUnknown(data.recId),
+                          rank,
+                          recId: ?data.recId,
                         },
                       )}
                   />
@@ -278,10 +275,7 @@ module Inner = {
         <TrendingPresentation.Prompt
           control=trendingPrompt
           onConfirm={() => {
-            ax->PostUi.metric(
-              "trendingTopics:hide",
-              dict{"context": V.toUnknown("explore:trending")},
-            )
+            ax->PostUi.metricEvent(MetricEvent.trendingTopicsHide, {context: #"explore:trending"})
             setTrendingDisabled(true)
           }}
         />
@@ -290,8 +284,13 @@ module Inner = {
   }
 }
 
-let \"ExploreTrendingTopics" = React.component(() => {
+type emptyProps = {}
+
+@react.componentWithProps
+let make = (_: emptyProps) => {
   let {enabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   enabled && !trendingDisabled ? <Inner /> : React.null
-})
+}
+
+let \"ExploreTrendingTopics" = make

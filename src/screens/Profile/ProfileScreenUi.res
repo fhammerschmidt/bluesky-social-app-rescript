@@ -9,11 +9,6 @@ type resolved = {data: option<string>, isLoading: bool, isError: bool, error: Nu
 @module("#/state/queries/resolveUri")
 external useResolveDidQuery: string => resolved = "useResolveDidQuery"
 
-type profileOptions = {did: option<string>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileOptions => PostUi.profileQuery = "useProfileQuery"
-
 let displayName = profile => {
   let name = switch profile->Profile.displayName {
   | Some(name) if JsValue.isTruthy(name) => name
