@@ -9,6 +9,7 @@
   "dependencies": {
     "@babel/runtime": "7.29.2",
     "@braintree/sanitize-url": "6.0.4",
+    "@bsky.app/expo-background-notification-handler": "link:../../modules/expo-background-notification-handler",
     "@bsky.app/expo-bluesky-image-compressor": "link:../../modules/expo-bluesky-image-compressor",
     "@bsky.app/expo-bluesky-swiss-army": "link:../../modules/expo-bluesky-swiss-army",
     "@bsky.app/expo-dynamic-app-icon": "1.8.5",

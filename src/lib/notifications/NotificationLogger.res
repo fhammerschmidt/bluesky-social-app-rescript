@@ -14,3 +14,5 @@ let useNotificationsChild = analytics => {
   let logger = PostUi.logger(analytics)
   useChild(logger, notificationsContext(context(logger)))
 }
+
+@send external warn: (PostUi.logger, string, 'data) => unit = "warn"

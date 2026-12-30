@@ -50,7 +50,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
   let selectedIndex = foundIndex < 0 ? 0 : foundIndex
   let maybeSelectedFeed = homeFeed(allFeeds, selectedIndex)
   let selectedFeedInfo = pinnedFeedInfos->JsArray.getNullable(selectedIndex)
-  let requestNotificationsPermission = HomePagerUi.useRequestNotificationsPermission()
+  let requestNotificationsPermission = Notifications.useRequestNotificationsPermission()
   let title = switch selectedFeedInfo {
   | Nullable.Value(info) =>
     Nullable.make(FeedNames.getLocalizedFeedName(info :> FeedNames.feedNameSource, i18n))

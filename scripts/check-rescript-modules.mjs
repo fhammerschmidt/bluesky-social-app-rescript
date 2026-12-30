@@ -13,7 +13,8 @@ const entry = path.join(temporary, 'entry.js')
 try {
   await writeFile(
     entry,
-    `import {isRTLText} from '#/lib/strings/textDirection'
+    `import '#/lib/notifications/notifications'
+import {isRTLText} from '#/lib/strings/textDirection'
 import {EmojiReactionPicker} from '#/components/dms/EmojiReactionPicker'
 import {ActionsWrapper} from '#/components/dms/ActionsWrapper'
 globalThis.emojiPicker = EmojiReactionPicker
@@ -140,6 +141,20 @@ globalThis.asyncSmoke = (async () => {
     const resolvedMenu = new Set()
     const resolvedSwipe = new Set()
     const resolved = new Set()
+    // Native notification registration must never be reached by E2E tests.
+    // Resolve the actual variant but do not evaluate either implementation in
+    // the Node VM, which has no native push or badge APIs.
+    const testExtensions = process.env.RN_SRC_EXT?.split(',') ?? []
+    const isE2e = testExtensions.some(extension =>
+      ['e2e.ts', 'e2e.tsx', 'e2e.res.js'].includes(extension),
+    )
+    assert.equal(config.resolver.sourceExts.includes('e2e.res.js'), isE2e)
+    const expectedRegistration = path.join(
+      root,
+      'src/lib/notifications',
+      isE2e ? 'notifications.e2e.res.js' : 'notifications.res.js',
+    )
+    const resolvedRegistration = new Set()
     const originalResolver = config.resolver.resolveRequest
     const bundle = await Metro.runBuild(
       {
@@ -151,6 +166,11 @@ globalThis.asyncSmoke = (async () => {
           useWatchman: false,
           resolveRequest(context, name, platform) {
             const result = originalResolver(context, name, platform)
+            if (name.endsWith('/lib/notifications/notifications')) {
+              assert.equal(result.type, 'sourceFile')
+              resolvedRegistration.add(result.filePath)
+              return {type: 'empty'}
+            }
             if (
               name.endsWith('/EmojiReactionPicker') ||
               name.endsWith('/ActionsWrapper') ||
@@ -205,6 +225,21 @@ globalThis.asyncSmoke = (async () => {
       },
     )
     assert.deepEqual([...resolved].sort(), expectedFiles.slice().sort())
+    assert.deepEqual([...resolvedRegistration], [expectedRegistration])
+    const registrationMap = JSON.parse(
+      await readFile(expectedRegistration + '.map', 'utf8'),
+    )
+    assert.ok(
+      registrationMap.sources.some(source =>
+        source.endsWith(path.basename(expectedRegistration, '.js')),
+      ),
+    )
+    if (isE2e) {
+      assert.doesNotMatch(
+        await readFile(expectedRegistration, 'utf8'),
+        /expo-notifications|expo-background-notification-handler/,
+      )
+    }
     const context = {
       console,
       setTimeout,

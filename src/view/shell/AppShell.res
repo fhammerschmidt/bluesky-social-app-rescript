@@ -70,9 +70,9 @@ module Inner = {
     let insets = NativeSafeArea.useInsets()
     let {state: policy} = AppShellUi.usePolicyUpdateContext()
     let closeAny = AppShellUi.useCloseAnyActiveElement()
-    AppShellUi.useNotificationsRegistration()
+    Notifications.useNotificationsRegistration()
     UseNotificationHandler.useNotificationsHandler()
-    AppShellUi.useNotificationChannels()
+    Channels.useNotificationChannels()
     React.useEffect1(() =>
       if AppEnv.isAndroid {
         let listener = NativeApi.BackHandler.addHardwareBackListener(closeAny)

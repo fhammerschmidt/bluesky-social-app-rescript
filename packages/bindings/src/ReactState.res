@@ -379,3 +379,5 @@ external useEffect12: (
   unit => option<unit => unit>,
   ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l),
 ) => unit = "useEffect"
+
+@module("react") external useEffectEvent2: (('a, 'b) => unit) => ('a, 'b) => unit = "useEffectEvent"

@@ -125,7 +125,7 @@ let \"StepFinished" = React.component((_props: props) => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let requestNotificationsPermission = NotificationPermissionUi.useRequestNotificationsPermission()
+  let requestNotificationsPermission = Notifications.useRequestNotificationsPermission()
   let activeStarterPack = StarterPackLandingUi.useActiveStarterPack()
   let setActiveStarterPack = StarterPackLandingUi.useSetActiveStarterPack()
   let setHasCheckedForStarterPack = UsedStarterPacks.useSetHasCheckedForStarterPack()

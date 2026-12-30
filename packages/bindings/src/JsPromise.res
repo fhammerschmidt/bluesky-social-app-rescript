@@ -115,3 +115,7 @@ external allSettledOptional: array<option<promise<'a>>> => promise<array<settlem
 @set external setErrorName: (JsError.t, string) => unit = "name"
 
 @send external thenMapWithRejection: (promise<'a>, 'a => 'b, reason => 'b) => promise<'b> = "then"
+
+@val @scope("Promise")
+external all4: ((promise<'a>, promise<'b>, promise<'c>, promise<'d>)) => promise<('a, 'b, 'c, 'd)> =
+  "all"

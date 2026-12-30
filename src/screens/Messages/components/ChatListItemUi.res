@@ -86,9 +86,6 @@ type longPressEvent = {currentTarget: unknown}
 @send external openLongPressMenu: (ConvoUi.menuControl, longPressEvent) => unit = "open"
 @send external preventDefault: Ui.gestureEvent => unit = "preventDefault"
 
-@module("#/lib/notifications/notifications")
-external decrementBadgeCount: float => promise<unknown> = "decrementBadgeCount"
-
 type haptics
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external longPress: haptics => unit = "longPress"

@@ -62,12 +62,6 @@ external usePolicyUpdateContext: unit => policyContext = "usePolicyUpdateContext
 @module("#/state/util")
 external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElement"
 
-@module("#/lib/notifications/notifications")
-external useNotificationsRegistration: unit => unit = "useNotificationsRegistration"
-
-@module("#/lib/notifications/channels")
-external useNotificationChannels: unit => unit = "useNotificationChannels"
-
 @module("#/alf/util/systemUI")
 external setSystemUITheme: ([#theme], Ui.theme) => unit = "setSystemUITheme"
 
