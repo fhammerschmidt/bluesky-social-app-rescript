@@ -275,8 +275,6 @@ let following = profile =>
   | _ => false
   }
 
-type threadParams = {name: string, rkey: string}
-
 type overlayProps = {
   player?: ExpoVideo.player,
   post: Post.t,
@@ -458,10 +456,9 @@ let make = ({?player, post, embed, active, scrollGesture, moderation}: overlayPr
                   logContext=#FeedItem
                   forceGoogleTranslate=true
                   onPressReply={() =>
-                    ReactNavigation.navigateWithParams(
+                    CommonRoute.navigate(
                       navigation,
-                      "PostThread",
-                      ({name: ProfileModeration.did(author), rkey}: threadParams),
+                      PostThread({params: {name: ProfileModeration.did(author), rkey}}),
                     )}
                   big=true
                 />

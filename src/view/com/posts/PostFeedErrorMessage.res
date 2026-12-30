@@ -64,7 +64,6 @@ external cleanError: JsPromise.reason => string = "cleanError"
 @get external rawMessageText: JsPromise.reason => string = "message"
 type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
-type profileRoute = {name: string}
 
 module LegacyButton = {
   type props<'result> = {
@@ -167,7 +166,7 @@ module FeedgenErrorMessage = {
     let mutation = ProfileListMenuUi.useRemoveFeedMutation()
     let removeFeed = ProfileListMenuUi.mutationAsync(mutation)
     let onViewProfile = React.useCallback2(
-      () => Navigation.navigateWithParams(navigation, "Profile", {name: ownerDid})->ignore,
+      () => CommonRoute.navigate(navigation, Profile({params: {name: ownerDid}}))->ignore,
       (navigation, ownerDid),
     )
     let onPressRemoveFeed = React.useCallback1(

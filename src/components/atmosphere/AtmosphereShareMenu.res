@@ -85,10 +85,9 @@ let useAtmosphereShareMenu = ({uri}: item, menu): result => {
       control=sendViaChatControl
       onSelectChat={conversation => {
         feedback(sendFeedback, "app.bsky.feed.defs#interactionShare")
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {conversation, text: uri},
+          MessagesConversation({params: {conversation, text: uri}}),
         )->ignore
       }}
     />,

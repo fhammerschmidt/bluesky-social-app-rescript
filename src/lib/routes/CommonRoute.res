@@ -56,7 +56,7 @@ type conversation = {
 
 type conversationRef = {conversation: string}
 type notificationsActivity = {posts: string}
-type starterPack = {...namedRecord, new?: bool}
+type starterPack = {rkey: string, name: string, new?: bool}
 type starterPackShort = {code: string}
 type starterPackWizard = {fromDialog?: bool, targetDid?: string, onSuccess?: unit => unit}
 type starterPackEdit = {rkey?: string}
@@ -147,4 +147,16 @@ type t =
 module Runtime = {
   @get external name: t => string = "name"
   @get external params: t => unknown = "params"
+}
+
+// Keep the native method's original one- or two-argument shape. The only
+// erased value is the parameter object at this foreign dispatch boundary.
+let navigate = (navigation, destination) => {
+  let name = Runtime.name(destination)
+  let params = Runtime.params(destination)
+  if typeof(params) === #undefined {
+    ReactNavigation.navigate(navigation, name)
+  } else {
+    ReactNavigation.navigateWithParams(navigation, name, params)
+  }
 }

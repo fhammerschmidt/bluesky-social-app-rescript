@@ -195,11 +195,7 @@ module SayHelloInner = {
     let profile = ProfileShadow.useProfileShadow(profile)
     let {mutate: getConvoForMembers, isPending} = GetConvoForMembers.useGetConvoForMembers({
       onSuccess: ({convo}) =>
-        ReactNavigation.navigateWithParams(
-          navigation,
-          "MessagesConversation",
-          {ConversationScreenUi.conversation: convo.id},
-        ),
+        CommonRoute.navigate(navigation, MessagesConversation({params: {conversation: convo.id}})),
       onError: _ =>
         RescriptUi.Toast.showText(
           translate(Lingui.msgTag`Failed to create conversation`),

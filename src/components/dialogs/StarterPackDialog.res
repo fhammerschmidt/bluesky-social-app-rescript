@@ -4,7 +4,6 @@ module Pack = RescriptAtproto.StarterPackView
 module Membership = ActorStarterPacksQueries
 
 type props = {control: DialogTypes.control, targetDid: string, enabled?: bool}
-type wizardParams = {fromDialog: bool, targetDid: string, onSuccess: unit => unit}
 type log = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, log) => unit = "error"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
@@ -363,11 +362,10 @@ let make = ({control, targetDid, ?enabled}: props) => {
   let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let navToWizard = React.useCallback3(() => {
     DialogTypes.closeControl(control)
-    ReactNavigation.navigateWithParams(
+    CommonRoute.navigate(
       navigation,
-      "StarterPackWizard",
-      (
-        {
+      StarterPackWizard({
+        params: {
           fromDialog: true,
           targetDid,
           onSuccess: () => {
@@ -377,8 +375,8 @@ let make = ({control, targetDid, ?enabled}: props) => {
               }
             }, 0.)->ignore
           },
-        }: wizardParams
-      ),
+        },
+      }),
     )
   }, (navigation, control, targetDid))
   let wrappedNavToWizard = requireEmailVerification(

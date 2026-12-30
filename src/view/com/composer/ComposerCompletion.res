@@ -99,7 +99,6 @@ let notifyPost = (postUri, postSuccessData, onPost, onPostSuccess) => {
 }
 
 type navigation = ReactNavigation.navigation
-type routeParams = {name: string, rkey: string}
 
 let showConfirmation = (
   postCount,
@@ -140,10 +139,7 @@ let showConfirmation = (
               }
             | _ => did
             }
-            navigation->ReactNavigation.navigateWithParams(
-              "PostThread",
-              ({name, rkey}: routeParams),
-            )
+            navigation->CommonRoute.navigate(PostThread({params: {name, rkey}}))
           }}
         >
           {Lingui.trans(

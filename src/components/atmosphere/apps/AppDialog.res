@@ -123,10 +123,9 @@ module Inner = {
                     MetricEvent.atmosphereAppDialogProfilePressed,
                   )
                   closeThen(event, () =>
-                    ReactNavigation.navigateWithParams(
+                    CommonRoute.navigate(
                       navigation,
-                      "Profile",
-                      {name: ProfileModeration.did(profile)},
+                      Profile({params: {name: ProfileModeration.did(profile)}}),
                     )->ignore
                   )
                 }}

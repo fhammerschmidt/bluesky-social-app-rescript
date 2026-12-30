@@ -134,7 +134,7 @@ let make = ({control}: props) => {
       {},
       None,
     )
-    BadgeUi.closeThen(control, () => ReactNavigation.navigate(navigation, "InviteScanner"))
+    BadgeUi.closeThen(control, () => CommonRoute.navigate(navigation, InviteScanner({params: ()})))
   }
   let onCopy = async () =>
     if canonicalShareUrl == "" {

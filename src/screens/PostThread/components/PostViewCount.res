@@ -75,7 +75,7 @@ let \"PostViewCount" = React.component(({post}: props) => {
   }
   let onOpenSettings = () =>
     BadgeUi.closeThen(control, () =>
-      ReactNavigation.navigate(navigation, "ContentAndMediaSettings")
+      CommonRoute.navigate(navigation, ContentAndMediaSettings({params: ()}))
     )
   if (
     currentAccount->Nullable.toOption->Option.map(account => account.did) !==

@@ -255,7 +255,7 @@ let make = ({profile}: props) => {
   let onPressShareDID = React.useCallback1(() => Sharing.simpleShareText(did)->ignore, [did])
   let handle = Profile.handle(profile)
   let onPressSearch = React.useCallback2(
-    () => ReactNavigation.navigateWithParams(navigation, "ProfileSearch", {"name": handle}),
+    () => CommonRoute.navigate(navigation, ProfileSearch({params: {name: handle}})),
     (navigation, handle),
   )
 

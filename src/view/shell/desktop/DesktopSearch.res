@@ -37,17 +37,13 @@ let make = () => {
     | AutocompleteItemTypes.Tag(_) | Emoji(_) => ()
     | Profile({profile}) =>
       clearAndBlur()
-      Navigation.navigateWithParams(
-        navigation,
-        "Profile",
-        {"name": ProfileModeration.handle(profile)},
-      )
+      CommonRoute.navigate(navigation, Profile({params: {name: ProfileModeration.handle(profile)}}))
     | Search({value}) =>
       clearAndBlur()
-      Navigation.navigateWithParams(navigation, "Search", {"q": value})
+      CommonRoute.navigate(navigation, Search({params: {q: value}}))
     | Topic({value}) =>
       clearAndBlur()
-      Navigation.navigateWithParams(navigation, "TopicFeed", {"value": value})
+      CommonRoute.navigate(navigation, TopicFeed({params: {value: value}}))
     }
   let {setAnchor} = Sift.refs(sift)
   let {ref, role, ariaControls, ariaExpanded, ariaAutocomplete} = Sift.inputTarget(sift)

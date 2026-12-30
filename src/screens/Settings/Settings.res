@@ -273,7 +273,7 @@ module DevOptions = {
       )
     <>
       <SettingsList.PressableItemComponent
-        onPress={() => ReactNavigation.navigate(navigation, "Log")}
+        onPress={() => CommonRoute.navigate(navigation, Log({params: ()}))}
         label={l(Lingui.msgTag`Open system log`)}
       >
         <SettingsList.ItemTextComponent>
@@ -290,7 +290,7 @@ module DevOptions = {
       </SettingsList.PressableItemComponent>
       <SettingsRootUi.GrowthbookDialog control=growthbookControl />
       <SettingsList.PressableItemComponent
-        onPress={() => ReactNavigation.navigate(navigation, "Debug")}
+        onPress={() => CommonRoute.navigate(navigation, Debug({params: None}))}
         label={l(Lingui.msgTag`Open storybook page`)}
       >
         <SettingsList.ItemTextComponent>
@@ -298,7 +298,7 @@ module DevOptions = {
         </SettingsList.ItemTextComponent>
       </SettingsList.PressableItemComponent>
       <SettingsList.PressableItemComponent
-        onPress={() => ReactNavigation.navigate(navigation, "DebugMod")}
+        onPress={() => CommonRoute.navigate(navigation, DebugMod({params: ()}))}
         label={l(Lingui.msgTag`Open moderation debug page`)}
       >
         <SettingsList.ItemTextComponent>

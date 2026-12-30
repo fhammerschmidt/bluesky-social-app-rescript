@@ -74,12 +74,13 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
   let addMembersAndNavigate = listUri => {
     let navigateToList = () => {
       let urip = RescriptAtproto.AtUri.make(listUri)
-      navigation->ReactNavigation.navigateWithParams(
-        "ProfileList",
-        {
-          ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,
-          rkey: urip->RescriptAtproto.AtUri.rkey,
-        },
+      navigation->CommonRoute.navigate(
+        ProfileList({
+          params: {
+            name: urip->RescriptAtproto.AtUri.hostname,
+            rkey: urip->RescriptAtproto.AtUri.rkey,
+          },
+        }),
       )
     }
     CreateListFromStarterPackUi.finishConversion({

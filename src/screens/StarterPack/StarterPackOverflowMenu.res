@@ -121,10 +121,9 @@ let make = (
                 label={l(Lingui.msgTag`Edit Starter Pack`)}
                 testID="editStarterPackLinkBtn"
                 onPress={() =>
-                  ReactNavigation.navigateWithParams(
+                  CommonRoute.navigate(
                     navigation,
-                    "StarterPackEdit",
-                    {"rkey": routeParams.rkey},
+                    StarterPackEdit({params: {rkey: routeParams.rkey}}),
                   )}
               >
                 <ConvoUi.ItemText>{Lingui.trans(Lingui.msgTag`Edit`)}</ConvoUi.ItemText>

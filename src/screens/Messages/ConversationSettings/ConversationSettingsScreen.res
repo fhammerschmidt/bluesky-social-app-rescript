@@ -620,10 +620,9 @@ let make = ({route}: props) => {
         onPress={event => {
           if AppEnv.isWeb && !ReactNavigation.canGoBack(navigation) {
             BadgeUi.preventDefault(event)
-            ReactNavigation.navigateWithParams(
+            CommonRoute.navigate(
               navigation,
-              "MessagesConversation",
-              {conversation: convoId},
+              MessagesConversation({params: {conversation: convoId}}),
             )
           }
         }}
