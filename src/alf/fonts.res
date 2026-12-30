@@ -90,11 +90,6 @@ let applyFonts = (style, family: StorageKeys.fontFamily) => {
   }
 }
 
-// Expo statically extracts the literal require calls in the existing
-// platform-specific font manifest modules; keep those actual function values.
-type fontManifestHook
-
-@module("#/alf/util/unusedUseFonts")
-external unusedFonts: fontManifestHook = "DO_NOT_USE"
-
-let \"DO_NOT_USE" = unusedFonts
+// Expo statically extracts the literal require calls in these platform manifests.
+type fontManifestHook = unit => (bool, Null.t<JsError.t>)
+let \"DO_NOT_USE" = UnusedUseFonts.\"DO_NOT_USE"

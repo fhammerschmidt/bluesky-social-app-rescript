@@ -14,7 +14,11 @@ let mimeType = blob => {
   JsValue.isTruthy(value) ? value : "video/mp4"
 }
 
-let doCompression = Web.createWebEncoder(Helpers.loadMediaBunny, (blob, originalUri, opts) => {
+let doCompression = Web.createWebEncoder(MediaBunnyLoader.loadMediaBunny, (
+  blob,
+  originalUri,
+  opts,
+) => {
   let onProgress = opts.onProgress
   let signal = opts.signal
   module_ => {
