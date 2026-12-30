@@ -14,7 +14,7 @@ let \"ComposerPrompt" = React.component((_props: props) => {
   let {translate} = Lingui.useLingui()
   let composer = UseOpenComposer.useOpenComposer()
   let openComposer = openComposerSpread(composer)
-  let profile = ProfileCardUi.useCurrentAccountProfile()
+  let profile = UseCurrentAccountProfile.useCurrentAccountProfile()
   let (hover, setHover) = ReactState.useBoolState(false)
   let onPress = React.useCallback2(() => {
     PostUi.metric(analytics, "composerPrompt:press", dict{})
