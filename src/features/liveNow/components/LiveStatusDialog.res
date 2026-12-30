@@ -230,7 +230,7 @@ let \"LiveStatus" = React.component((
                 MetricEvent.liveCardOpenProfile,
                 {subject: profile->ProfileModeration.did},
               )
-              LiveViewerUi.unstableCacheProfileView(queryClient, profile)
+              UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
               onPressOpenProfile()
             }}
           >

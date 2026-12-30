@@ -308,7 +308,10 @@ module FeedItemInner = {
     let onBeforePress = () => {
       send("app.bsky.feed.defs#clickthroughItem")
       metric(MetricEvent.postClickthroughItem)
-      PostPresentationUi.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
+      UnstableProfileCache.unstableCacheProfileView(
+        queryClient,
+        PostModeration.author(post),
+      )->ignore
       PostPresentationUi.stashPostSource({
         feedSourceInfo,
         post: {

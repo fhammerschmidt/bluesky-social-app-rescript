@@ -199,7 +199,7 @@ let \"StepFinished" = React.component((_props: props) => {
           ReactQuery.invalidateQueries(
             queryClient,
             {
-              queryKey: ChangeHandleUi.profileKey(
+              queryKey: ProfileQueryCache.\"RQKEY"(
                 Client.did(pdsClient)->Nullable.toOption->Option.getOr(""),
               ),
             },

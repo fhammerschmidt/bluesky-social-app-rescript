@@ -6,9 +6,6 @@ type actorsParams = {actors: array<string>}
 external getProfiles: RescriptAtproto.Client.method<actorsParams, AccountListUi.profilesResult> =
   "getProfiles"
 
-@module("#/state/queries/profile")
-external profilesQueryKey: array<string> => (string, array<string>) = "profilesQueryKey"
-
 type pressable
 
 @module("#/lib/custom-animations/PressableScale")

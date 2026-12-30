@@ -192,6 +192,17 @@ jest.mock('#/components/icons/SvgIconPaperPlane', () => ({
   PaperPlane_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockClient}))
+jest.mock('#/state/queries/PostQueries', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/PostQueries')>(
+      '#/state/queries/PostQueries',
+    ),
+    precachePost: original.precachePost,
+  }
+})
 jest.mock('#/state/queries/post', () => ({
   precachePost: (client: unknown, uri: unknown, post: unknown) => {
     mockTrace.push(['precache', client === mockClient, uri, post === mockPost])

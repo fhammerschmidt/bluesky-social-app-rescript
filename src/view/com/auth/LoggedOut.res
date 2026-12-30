@@ -34,7 +34,7 @@ let make = ({?onDismiss}: props) => {
       ReactQuery.prefetchQuery(
         queryClient,
         {
-          queryKey: LoggedOutUi.profilesQueryKey(actors),
+          queryKey: ProfileQueryCache.profilesQueryKey(actors),
           staleTime: QueryTiming.fiveMinutes,
           queryFn: async () =>
             await RescriptAtproto.Client.call(client, LoggedOutUi.getProfiles, {actors: actors}),

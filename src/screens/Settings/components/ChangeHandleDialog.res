@@ -32,7 +32,7 @@ let useChangeHandle = (refreshSession, control, account: option<BadgeUi.account>
         account->Option.forEach(account =>
           Query.invalidateQueries(
             queryClient,
-            {queryKey: ChangeHandleUi.profileKey(account.did)},
+            {queryKey: ProfileQueryCache.\"RQKEY"(account.did)},
           )->ignore
         )
         refreshSession()->JsPromise.thenDo(_ => BadgeUi.close(control))->ignore

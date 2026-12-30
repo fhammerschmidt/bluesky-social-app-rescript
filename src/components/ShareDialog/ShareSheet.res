@@ -5,7 +5,7 @@ type controlledProps = ShareSheetUi.controlledProps
 @get external rawActions: props => Nullable.t<array<ShareSheetUi.action>> = "actions"
 @get external rawTiles: props => Nullable.t<array<ShareSheetUi.appTile>> = "appTiles"
 @get external rawOnShare: props => Nullable.t<unit => unknown> = "onShare"
-@get external rawBeforeChat: props => Nullable.t<unit => unknown> = "onBeforeSendToChat"
+@get external rawBeforeChat: props => Nullable.t<unit => unit> = "onBeforeSendToChat"
 @get external rawChildren: props => React.element = "children"
 @get external chatEmbed: ShareSheetUi.subject => Nullable.t<string> = "chatEmbed"
 @get external notice: ShareSheetUi.subject => Nullable.t<string> = "loggedInOnlyNotice"

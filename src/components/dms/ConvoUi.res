@@ -10,9 +10,6 @@ type blockInfo = {
 type queryClient = ReactQuery.client
 
 @module("#/state/queries/profile")
-external cacheProfile: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
-
-@module("#/state/queries/profile")
 external useBlockMutationQueue: Profile.view => (
   unit => promise<unknown>,
   unit => promise<unknown>,

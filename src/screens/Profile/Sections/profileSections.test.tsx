@@ -74,6 +74,17 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: () => mockQueryKey,
 }))
+jest.mock('#/state/queries/StructuredQueryKey', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/util')>(
+    '#/state/queries/util',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/StructuredQueryKey')>(
+      '#/state/queries/StructuredQueryKey',
+    ),
+    truncateAndInvalidate: original.truncateAndInvalidate,
+  }
+})
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (q: unknown, k: unknown) => mockTruncate(q, k),
 }))

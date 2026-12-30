@@ -99,6 +99,17 @@ jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
     return ['post-feed', feed, {}]
   },
 }))
+jest.mock('#/state/queries/StructuredQueryKey', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/util')>(
+    '#/state/queries/util',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/StructuredQueryKey')>(
+      '#/state/queries/StructuredQueryKey',
+    ),
+    truncateAndInvalidate: original.truncateAndInvalidate,
+  }
+})
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (client: unknown, key: unknown) => {
     mockTrace.push(['truncate', client === mockQueryClient, key])

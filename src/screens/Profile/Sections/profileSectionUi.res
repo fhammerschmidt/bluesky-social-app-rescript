@@ -16,10 +16,6 @@ external useAdjustedInitialNumToRender: {"screenHeightOffset": float} => int =
 @module("#/state/queries/LegacyPostFeedQuery")
 external feedKey: string => ReactQuery.queryKey = "RQKEY"
 
-@module("#/state/queries/util")
-external truncateAndInvalidate: (ReactQuery.client, ReactQuery.queryKey) => promise<unit> =
-  "truncateAndInvalidate"
-
 let scrollToTop = (scrollElRef: listRef, headerHeight) =>
   switch scrollElRef.current {
   | Nullable.Value(list) =>

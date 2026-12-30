@@ -20,9 +20,6 @@ type imageParams = {
 
 @send external navigateImage: (navigation, [#PostImage], imageParams) => unit = "navigate"
 
-@module("#/state/queries/post")
-external precachePost: (ReactQuery.client, string, PostView.t) => unknown = "precachePost"
-
 let \"ShareSheetItems" = React.component((props: props) => {
   let post = props.post
   let postNumbering = rawNumbering(props)
@@ -166,7 +163,7 @@ let \"ShareSheetItems" = React.component((props: props) => {
     actions
     appTiles
     onShare
-    onBeforeSendToChat={() => precachePost(queryClient, postUri, post)}
+    onBeforeSendToChat={() => PostQueries.precachePost(queryClient, postUri, post)}
   >
     {if devModeEnabled {
       <ConvoUi.Group>

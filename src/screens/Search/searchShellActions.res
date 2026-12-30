@@ -3,9 +3,6 @@ module V = JsValue
 module Input = NativeTextInput
 module Profile = ProfileModeration
 
-@module("#/state/queries/profile")
-external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
-
 type source = [#typed | #autocomplete]
 
 type props = {
@@ -162,7 +159,7 @@ let useActions = (props: props): actions => {
 
   let handleProfileClick = React.useCallback3(profile => {
     updateSearchText("")
-    cacheProfile(queryClient, profile)
+    UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
     setTimeout(() => updateProfileHistory(profile), 400)->ignore
   }, (updateProfileHistory, queryClient, updateSearchText))
 

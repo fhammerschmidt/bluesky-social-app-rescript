@@ -150,7 +150,9 @@ let make = (props: U.baseProps) => {
     }
   })
   let onPress = React.useCallback5(e => {
-    convo.view.members->Array.forEach(member => ConvoUi.cacheProfile(queryClient, member))
+    convo.view.members->Array.forEach(member =>
+      UnstableProfileCache.unstableCacheProfileView(queryClient, member)
+    )
     ConversationQueries.precacheConvoQuery(queryClient, convo.view)
     Notifications.decrementBadgeCount(convo.view->U.unreadCount)->ignore
     if isDeletedAccount {

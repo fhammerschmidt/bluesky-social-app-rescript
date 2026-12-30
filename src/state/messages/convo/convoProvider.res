@@ -127,7 +127,7 @@ let \"ConvoProvider" = ({children, convoId}: props) => {
         for did of Array.asIterable(accountDids) {
           ReactQuery.invalidateQueries(
             queryClient,
-            {queryKey: ListQueryContext.profileKey(did)},
+            {queryKey: ProfileQueryCache.\"RQKEY"(did)},
           )->ignore
         }
         ReactQuery.invalidateQueries(

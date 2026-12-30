@@ -200,6 +200,17 @@ jest.mock('#/view/com/util/MainScrollProvider', () => {
 jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => mockKey(feed),
 }))
+jest.mock('#/state/queries/StructuredQueryKey', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/util')>(
+    '#/state/queries/util',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/StructuredQueryKey')>(
+      '#/state/queries/StructuredQueryKey',
+    ),
+    truncateAndInvalidate: original.truncateAndInvalidate,
+  }
+})
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (client: unknown, key: unknown) =>
     mockInvalidate(client, key),

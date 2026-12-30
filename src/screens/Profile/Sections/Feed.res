@@ -59,7 +59,7 @@ let \"ProfileFeedSection" = React.component((
   })
   let onScrollToTop = React.useCallback5(() => {
     ProfileSectionUi.scrollToTop(scrollElRef, headerHeight)
-    ProfileSectionUi.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
+    StructuredQueryKey.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
     setHasNew(false)
   }, (scrollElRef, headerHeight, queryClient, feed, setHasNew))
   ReactState.useImperativeHandleEveryRender(ref, () => {

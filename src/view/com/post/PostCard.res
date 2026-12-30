@@ -127,7 +127,7 @@ let \"PostInner" = React.component((props: innerProps) => {
   , (openComposer, post, record, moderation))
   let onPressShowMore = React.useCallback1(() => setLimitLines(false), [setLimitLines])
   let onBeforePress = React.useCallback3(() => {
-    PostPresentationUi.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
+    UnstableProfileCache.unstableCacheProfileView(queryClient, PostModeration.author(post))->ignore
     switch outerOnBeforePress {
     | Nullable.Value(callback) => callback()->ignore
     | _ => ()

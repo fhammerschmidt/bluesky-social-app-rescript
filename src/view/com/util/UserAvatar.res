@@ -210,7 +210,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
     | Nullable.Value(callback) => callback()->ignore
     | _ => ()
     }
-    AvatarPreviewUi.unstableCacheProfileView(queryClient, profile)->ignore
+    UnstableProfileCache.unstableCacheProfileView(queryClient, profile)->ignore
   }, (profile, queryClient, onBeforePress))
   let onOpenLiveStatus = () => {
     haptics.tap()

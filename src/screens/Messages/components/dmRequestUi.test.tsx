@@ -213,6 +213,17 @@ jest.mock('#/state/queries/messages/leaveConversation', () => ({
     return {mutate: mockLeave}
   },
 }))
+jest.mock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
 jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (...args: unknown[]) => mockProfileCache(...args),
   useProfileBlockMutationQueue: () => [mockBlock, jest.fn()],

@@ -78,10 +78,6 @@ type composer = {openComposer: replyParams => unknown}
 @module("#/lib/hooks/useOpenComposer")
 external useOpenComposer: unit => composer = "useOpenComposer"
 
-@module("#/state/queries/profile")
-external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unknown =
-  "unstableCacheProfileView"
-
 module PreviewableUserAvatar = {
   type props = {
     size: float,
