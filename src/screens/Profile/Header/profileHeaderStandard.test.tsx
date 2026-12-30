@@ -131,7 +131,10 @@ jest.mock('#/components/Toast', () => ({
 jest.mock('#/logger', () => ({
   logger: {error: (m: string, d: unknown) => mockLog(m, d)},
 }))
-jest.mock('#/view/com/profile/ProfileMenu', () => ({ProfileMenu: () => null}))
+jest.mock('#/view/com/profile/ProfileMenu', () => {
+  const ProfileMenu = () => null
+  return {ProfileMenu, make: ProfileMenu}
+})
 jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => ({
   SubscribeProfileButton: (p: P) => {
     'use no memo'

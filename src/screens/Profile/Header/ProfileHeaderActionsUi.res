@@ -52,11 +52,6 @@ module SubscribeProfileButton = {
   external make: React.component<props> = "SubscribeProfileButton"
 }
 
-module ProfileMenu = {
-  type props = {profile: Profile.view}
-  @module("#/view/com/profile/ProfileMenu") external make: React.component<props> = "ProfileMenu"
-}
-
 let germButton = (profile, viewerDid) => {
   let germ = switch profile->Profile.associated {
   | Some(associated) => associated->Profile.germ
