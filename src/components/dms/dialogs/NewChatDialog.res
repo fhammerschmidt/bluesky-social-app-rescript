@@ -15,7 +15,7 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let ax = PostUi.useAnalytics()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let chatStatus = GetChatStatus.useChatActorStatusQuery()->ReactQuery.fullData
   let chatDisabled = chatStatus->Option.map(status => status.chatDisabled)->Option.getOr(false)
   let features = ax->PostUi.features
@@ -43,7 +43,7 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   let onPress = React.useCallback1(() => control->BadgeUi.openDialog, [control])
   let wrappedOnPress = requireEmailVerification(
     onPress,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Bindings.Lingui.transComponent,
@@ -58,14 +58,14 @@ let \"NewChat" = ({control, onNewChat, ?startInGroupChat, ?onClose}: props) => {
   )
   <>
     {!chatDisabled
-      ? <U.Fab
+      ? <FAB
           testID="newChatFAB"
-          onPress=wrappedOnPress
+          onPress={_ => wrappedOnPress()}
           icon={React.jsx(
             SvgIconMessage.\"MessagePlus_Stroke2_Corner0_Rounded",
             dict{"size": JsValue.toUnknown("lg"), "fill": JsValue.toUnknown(t.palette->U.white)},
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={l(Lingui.msg({message: "New chat"}))}
           accessibilityHint=""
         />

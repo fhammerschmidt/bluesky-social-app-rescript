@@ -1,22 +1,21 @@
-type analytics
+type analytics = Analytics.baseContext
 
 let useDispatchPost: (
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
   string,
 ) => ComposerDraftTypes.postAction => unit
 
-let useClearVideo: (ComposerDraftTypes.action => unknown) => string => unit
-let useClose: (unit => unit, VideoComposerUi.queryClient) => unit => unit
-let useDiscard: (array<ComposerDraftTypes.post>, analytics, unit => unknown) => unit => unit
+let useClearVideo: (ComposerDraftTypes.action => unit) => string => unit
+let useClose: (unit => 'a, ReactQuery.client) => unit => unit
+let useDiscard: (array<ComposerDraftTypes.post>, analytics, unit => unit) => unit => unit
 let useIsComposerEmpty: array<ComposerDraftTypes.post> => bool
 
 let useClearComposer: (
-  ComposerDraftTypes.action => unknown,
+  ComposerDraftTypes.action => unit,
   Nullable.t<ComposerDraftTypes.interactionSettings>,
 ) => unit => unit
 
-type viewStyles = {paddingTop: float, paddingBottom: float}
-let useViewStyles: unit => viewStyles
+let useViewStyles: unit => NativeStyle.t
 
 let useCancel: (
   bool,

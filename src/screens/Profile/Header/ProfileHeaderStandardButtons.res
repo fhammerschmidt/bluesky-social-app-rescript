@@ -174,9 +174,7 @@ let useHeaderStandardButtonsCore = (
           {hasSession && (!minimalEnabled || following(profile))
             ? <>
                 {subscriptionsAllowed
-                  ? <ProfileHeaderActionsUi.SubscribeProfileButton
-                      profile moderationOpts disableHint=minimal
-                    />
+                  ? <SubscribeProfileButton profile moderationOpts disableHint=?minimal />
                   : ReactElements.falseNode}
                 <MessageProfileButton profile />
               </>

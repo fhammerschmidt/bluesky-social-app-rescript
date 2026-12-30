@@ -119,9 +119,6 @@ let fetchJoinLinkPreviews = async (client, {codes, hasSession}: keyArgs) =>
     {codes: codes},
   )
 
-@module("#/state/queries/index") @scope(("STALE", "SECONDS"))
-external fifteenSeconds: float = "FIFTEEN"
-
 type queryProps = {
   codes?: array<string>,
   hasSession: bool,
@@ -156,7 +153,7 @@ let useJoinLinkPreviewsQuery = (props: queryProps) => {
       )
     , (client, codes, hasSession)),
     initialValueEnabled: codes->Option.map(items => items->Array.length > 0)->Option.getOr(false),
-    initialValueStaleTime: staleTime->Option.getOr(ListQueryContext.oneMinute),
+    initialValueStaleTime: staleTime->Option.getOr(QueryTiming.oneMinute),
     initialValue: initialData,
   })
 }
@@ -170,7 +167,7 @@ let usePrefetchJoinLinkPreviews = () => {
       {
         queryKey: createJoinLinkPreviewQueryKey({codes, hasSession}),
         queryFn: () => fetchJoinLinkPreviews(client, {codes, hasSession}),
-        staleTime: fifteenSeconds,
+        staleTime: QueryTiming.fifteenSeconds,
       },
     )
 }
@@ -195,7 +192,7 @@ let useGetJoinLinkPreview = () => {
             }),
             queryFn: () =>
               fetchJoinLinkPreviews(client, {codes: [args.code], hasSession: args.hasSession}),
-            staleTime: fifteenSeconds,
+            staleTime: QueryTiming.fifteenSeconds,
           },
         ),
       (_, data) => {

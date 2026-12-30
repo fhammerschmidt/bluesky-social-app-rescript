@@ -1,28 +1,20 @@
-type name = [#light | #dark | #dim]
-type themes = {light: RescriptUi.theme, dark: RescriptUi.theme, dim: RescriptUi.theme}
-type alf = {...RescriptUi.alf, themeName: name, themes: themes}
-@module("#/alf") external useAlf: unit => alf = "useAlf"
-@module("#/alf") external context: React.Context.t<alf> = "Context"
+type themeUpdate = {themeName: AlfSdk.themeName, theme: AlfSdk.theme}
 
 module Provider = {
-  let make = React.Context.provider(context)
+  let make = React.Context.provider(Alf.\"Context")
 }
-
-type themeUpdate = {themeName: name, theme: RescriptUi.theme}
 
 @react.component
 let make = (~children) => {
-  let alf = useAlf()
+  let alf = Alf.useAlf()
   let themeName = UseColorModeTheme.useThemeName()
   if alf.themeName === themeName {
     children
   } else {
-    let theme = switch themeName {
-    | #light => alf.themes.light
-    | #dark => alf.themes.dark
-    | #dim => alf.themes.dim
-    }
-    let value = ObjectSpread.copyUpdate(alf, (): themeUpdate => {themeName, theme})
+    let value = ObjectSpread.copyUpdate(alf, (): themeUpdate => {
+      themeName,
+      theme: Alf.themeForName(alf.themes, themeName),
+    })
     <Provider value>{children}</Provider>
   }
 }

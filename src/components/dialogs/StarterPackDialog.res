@@ -353,7 +353,7 @@ module StarterPackList = {
 @react.componentWithProps
 let make = ({control, targetDid, ?enabled}: props) => {
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let navToWizard = React.useCallback3(() => {
     DialogTypes.closeControl(control)
     ReactNavigation.navigateWithParams(
@@ -376,7 +376,7 @@ let make = ({control, targetDid, ?enabled}: props) => {
   }, (navigation, control, targetDid))
   let wrappedNavToWizard = requireEmailVerification(
     navToWizard,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

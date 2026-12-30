@@ -31,7 +31,7 @@ let useThreadgateRecordQuery =
       ReactQuery.enabled,
       queryKey,
       placeholderData: initialData,
-      staleTime: ListQueryContext.oneMinute,
+      staleTime: QueryTiming.oneMinute,
       queryFn: JsPromise.assimilatedAsync(async () =>
         ThreadgateRecordApi.getThreadgateRecord({
           pdsClient,
@@ -68,7 +68,7 @@ let useThreadgateViewQuery =
       ReactQuery.enabled,
       queryKey,
       placeholderData: initialData,
-      staleTime: ListQueryContext.oneMinute,
+      staleTime: QueryTiming.oneMinute,
       queryFn: async () => {
         let post = await getPost({uri: postUri})
         switch PostPresentationUi.threadgate(post) {

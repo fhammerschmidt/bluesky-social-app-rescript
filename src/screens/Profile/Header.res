@@ -230,12 +230,12 @@ let make = (props: props) => {
     if JsValue.isTruthy(labeler) {
       let forwarded = dict{...childProps}
       forwarded->Dict.set("labeler", JsValue.toUnknown(labeler))
-      React.jsx(ProfileHeaderLabeler.make, forwarded->labelerProps)
+      <ProfileHeaderLabeler {...forwarded->labelerProps} />
     } else {
       <Loading />
     }
   } else {
-    React.jsx(ProfileHeaderStandard.make, childProps->standardProps)
+    <ProfileHeaderStandard {...childProps->standardProps} />
   }
   <>
     {AppEnv.isNative

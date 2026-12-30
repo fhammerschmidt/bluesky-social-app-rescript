@@ -290,7 +290,7 @@ module Content = {
 }
 
 let \"ImageItem" = React.component((props: props) =>
-  <ExpoScrollEdgeEffect.Provider>{React.jsx(Content.make, props)}</ExpoScrollEdgeEffect.Provider>
+  <ExpoScrollEdgeEffect.Provider>{<Content {...props} />}</ExpoScrollEdgeEffect.Provider>
 )
 
 let make = React.memo(\"ImageItem")

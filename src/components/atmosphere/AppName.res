@@ -1,6 +1,6 @@
 module Style = NativeStyle
 
-@module("#/components/icons/common") @scope("sizes") external iconSizeXs: float = "xs"
+let iconSizeXs = Common.sizes->Dict.getUnsafe("xs")
 let inlineIconOffset = 1.5
 
 module Inline = {

@@ -36,10 +36,6 @@ let copyThreadProps = (props: props) =>
     ? JsObject.copy(props)
     : threadPropsFromSpread(JsObject.omitOwnEnumerable(props, []))
 
-// The form forwards onSave directly to a void-returning React callback prop. Keep the
-// original native promise as its return value rather than wrapping or discarding it.
-external saveCallback: (unit => promise<unit>) => unit => unit = "%identity"
-
 module Handle = {
   type props = {difference?: bool, fill?: string}
   @module("#/components/Dialog") external make: React.component<props> = "Handle"
@@ -102,10 +98,7 @@ let dialogInner =
       [translate],
     )
     let (style, header) = React.useMemo0(() => (dialogStyle(), <Header />))
-    let form = React.useMemo1(
-      () => React.jsx(PostInteractionForm.make, copyFormProps(props)),
-      [props],
-    )
+    let form = React.useMemo1(() => <PostInteractionForm {...copyFormProps(props)} />, [props])
     let close = React.useMemo0(() => <Close />)
     React.useMemo2(() =>
       <BadgeUi.DialogScrollableInner label style>
@@ -166,7 +159,7 @@ let controlledDialog =
       let rest =
         (
           AppEnv.isNative
-            ? JsObject.omitBabelRest(props, ["control"])
+            ? JsObject.restProps(props, ["control"])
             : JsObject.omitOwnEnumerable(props, ["control"])
         )->formPropsFromRest
       (control, rest)
@@ -234,7 +227,7 @@ let controlledInner =
           <PostInteractionForm
             replySettingsDisabled={!state.isThreadgateOwnedByViewer}
             isSaving=state.isSaving
-            onSave={saveCallback(state.onSave)}
+            onSave={PostInteractionForm.saveCallback(state.onSave)}
             postgate=state.postgateValue
             onChangePostgate=state.setEditedPostgate
             threadgateAllowUISettings=state.allowUIValue
@@ -271,3 +264,5 @@ let \"PostInteractionSettingsDialog" = React.component(threadDialog)
 let \"PostInteractionSettingsDialogControlledInner" = React.component(controlledInner)
 let \"PostInteractionSettingsForm" = PostInteractionForm.make
 let usePrefetchPostInteractionSettings = PostInteractionPrefetch.usePrefetchPostInteractionSettings
+
+let make = \"PostInteractionSettingsDialog"

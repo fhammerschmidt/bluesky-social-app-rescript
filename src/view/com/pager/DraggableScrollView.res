@@ -20,7 +20,7 @@ type props = {
 let make = (props: props) => {
   let {?ref, ?style} = props
   let {refs} = UseDraggableScrollView.useDraggableScroll({outerRef: ?ref, cursor: "grab"})
-  let rest = JsObject.omitBabelRest(props, ["ref", "style"])
+  let rest = JsObject.restProps(props, ["ref", "style"])
   let target = dict{
     "ref": JsValue.toUnknown(refs),
     "style": JsValue.toUnknown(

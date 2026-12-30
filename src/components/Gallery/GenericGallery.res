@@ -526,7 +526,7 @@ let \"Item" = React.component((props: itemProps) => {
   }
   let {collapsable, role, ariaRoleDescription, ariaLabel, style, onLayout, children} = common
   if renderFocusTarget {
-    React.jsx(NativeView.GallerySlide.make, common)
+    <NativeView.GallerySlide {...common} />
   } else if isWeb {
     React.jsx(
       NativeView.GallerySlide.webFocusable,

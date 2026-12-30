@@ -469,10 +469,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
                   style={Style.Array([hasImages ? RescriptUi.ptLg : RescriptUi.ptMd])}
                   pointerEvents=#none
                 >
-                  {React.jsx(
-                    PostEmbed.make,
-                    Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed)),
-                  )}
+                  {<PostEmbed {...Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed))} />}
                 </NativeView>
               : ReactElements.FalsyChild.make(JsValue.toUnknown(readOnlyEmbed))}
           </NativeView>
@@ -510,7 +507,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
             <SelectMediaButton
               disabled=true allowedAssetTypes=None selectedAssetsCount=0.0 onSelectAssets={_ => ()}
             />
-            <ComposerFooter.Camera disabled=true onAdd={_ => ()} />
+            <OpenCameraBtn disabled=true onAdd={_ => ()} />
             <SelectGifBtn disabled=true onSelectGif={_ => ()} />
           </NativeView>
           <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>

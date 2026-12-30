@@ -215,7 +215,7 @@ module RootView = {
       </NativeView>
     | Some(_) =>
       let hitSlop = hitSlop->Option.getOr(NativeEvents.Pixels(8.0))
-      let rest = JsObject.omitBabelRest(
+      let rest = JsObject.restProps(
         props,
         ["ref", "variant", "active", "hitSlop", "colors", "style", "children"],
       )

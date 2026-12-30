@@ -1,0 +1,10 @@
+let fifteenSeconds: float
+let thirtySeconds: float
+let oneMinute: float
+let threeMinutes: float
+let fiveMinutes: float
+let fifteenMinutes: float
+let thirtyMinutes: float
+let oneHour: float
+let staleForever: float
+let gcForever: float

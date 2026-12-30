@@ -4,7 +4,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query'
 
-import {type ImageMeta} from '#/state/gallery'
+import {type ImageMeta} from '#/state/ComposerImageState'
 import {type app} from '#/lexicons'
 export const RQKEY_ROOT: 'list'
 export function RQKEY(uri: string): string[]

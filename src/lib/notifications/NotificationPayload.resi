@@ -1,5 +1,6 @@
 type payload
 @get external reason: payload => string = "reason"
+@get external metricReason: payload => NotificationMetricPayloads.reason = "reason"
 @get external recipientDid: payload => string = "recipientDid"
 @get external convoId: payload => string = "convoId"
 let isChatNotificationPayload: payload => bool

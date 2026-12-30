@@ -58,15 +58,13 @@ let useLabelersInfoQuery = ({dids}: detailedArgs) => {
   })
 }
 
-@module("#/state/queries") @scope("GCTIME") external gcInfinity: float = "INFINITY"
-
 let useLabelersDetailedInfoQuery = ({dids}: detailedArgs) => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useStoredQuery({
     enabled: dids->Array.length > 0,
     queryKey: createLabelersDetailedInfoQueryKey(dids),
-    gcTime: gcInfinity,
-    staleTime: ListQueryContext.oneMinute,
+    gcTime: QueryTiming.gcForever,
+    staleTime: QueryTiming.oneMinute,
     queryFn: async () => {
       let result = await client->Client.call(getServices, {dids, detailed: true})
       result.views

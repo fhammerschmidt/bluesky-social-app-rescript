@@ -21,6 +21,31 @@ external followerRule: LexiconBindings.schema<rule> = "followerRule"
 
 external presentSettings: array<option<setting>> => array<setting> = "%identity"
 
+let rulesToSettings = rules =>
+  rules
+  ->JsArray.map(rule =>
+    if LexiconBindings.isType(mentionRule, rule) {
+      Some(Mention({}))
+    } else if LexiconBindings.isType(followingRule, rule) {
+      Some(Following({}))
+    } else if LexiconBindings.isType(listRule, rule) {
+      Some(List({list: ruleList(rule)}))
+    } else if LexiconBindings.isType(followerRule, rule) {
+      Some(Followers({}))
+    } else {
+      None
+    }
+  )
+  ->JsArray.filter(JsValue.isTruthy)
+  ->presentSettings
+
+let allowRulesToSettings = allow =>
+  switch allow {
+  | None => [Everybody({})]
+  | Some(rules) if JsArray.rawLength(rules) === 0. => [Nobody({})]
+  | Some(rules) => rulesToSettings(rules)
+  }
+
 let threadgateRecordToAllowUISetting = threadgate => {
   // Undefined is unrestricted; an empty allow array means replies are disabled.
   // Keep the undefined-only check rather than treating an explicit null as absent.
@@ -31,22 +56,7 @@ let threadgateRecordToAllowUISetting = threadgate => {
     if JsArray.rawLength(Option.getUnsafe(recordAllow(record))) === 0.0 {
       [Nobody({})]
     } else {
-      Option.getUnsafe(recordAllow(record))
-      ->JsArray.map(rule =>
-        if LexiconBindings.isType(mentionRule, rule) {
-          Some(Mention({}))
-        } else if LexiconBindings.isType(followingRule, rule) {
-          Some(Following({}))
-        } else if LexiconBindings.isType(listRule, rule) {
-          Some(List({list: ruleList(rule)}))
-        } else if LexiconBindings.isType(followerRule, rule) {
-          Some(Followers({}))
-        } else {
-          None
-        }
-      )
-      ->JsArray.filter(JsValue.isTruthy)
-      ->presentSettings
+      rulesToSettings(Option.getUnsafe(recordAllow(record)))
     }
   }
 }

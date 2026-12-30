@@ -1,18 +1,8 @@
 module Menu = ConvoUi
 type item = {uri: string}
 type result = {items: React.element, dialog: React.element}
-type composeParams = {text: string, logContext: [#Other]}
-type composer = {openComposer: composeParams => unknown}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
 
 type chatParams = {conversation: string, text: string}
-
-module Tooltip = {
-  type props = {label: string, color: [#subtle], children: React.element}
-  @module("#/components/HoverTooltip") external make: React.component<props> = "HoverTooltip"
-}
 
 let feedback = (send, event) =>
   send->Option.forEach(cb => AtmosphereFeedback.sendEvent(cb, None, event))
@@ -24,10 +14,9 @@ external mergeTrigger: (dict<unknown>, dict<unknown>, ActionButton.props) => Act
   "assign"
 
 let trigger = (props, label, testID, variant, children) =>
-  React.jsx(
-    ActionButton.RootView.make,
-    mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children}),
-  )
+  <ActionButton.RootView
+    {...mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children})}
+  />
 
 let useAtmosphereShareMenu = ({uri}: item, menu): result => {
   let {translate} = Lingui.useLingui()
@@ -35,7 +24,7 @@ let useAtmosphereShareMenu = ({uri}: item, menu): result => {
   let {hasSession} = BadgeUi.useSession()
   let aa = ModerationScreenUi.useAgeAssurance()
   let requireAuth = SessionAuth.useRequireAuth()
-  let {openComposer} = useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let sendViaChatControl = BadgeUi.useDialogControl()
   let sendFeedback = AtmosphereFeedback.useAtmosphereFeedback()
   let analytics = PostUi.useAnalytics()
@@ -119,7 +108,7 @@ let make = (~item) => {
   <PostMenuAnchor.Root control>
     <Menu.Trigger label=triggerLabel>
       {({props}) =>
-        <Tooltip label color=#subtle>
+        <HoverTooltip label color=#subtle>
           {trigger(
             props,
             triggerLabel,
@@ -129,7 +118,7 @@ let make = (~item) => {
               icon={SvgIconArrowShareRight.\"ArrowShareRight_Stroke2_Corner2_Rounded"}
             />,
           )}
-        </Tooltip>}
+        </HoverTooltip>}
     </Menu.Trigger>
     <AppThemeProvider>
       <Menu.Outer>{items}</Menu.Outer>

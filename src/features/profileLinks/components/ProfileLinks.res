@@ -287,22 +287,17 @@ let profileLinksRow = React.component(({profile, links, germButton, isOwnProfile
   }
   <>
     {React.jsx(cappedPillRow, {items, expanded, onExpand: () => setExpanded(true)})}
-    {React.jsx(
-      LinkPreviewSheet.make,
-      {
-        control: previewControl,
-        link: activeLink,
-        onOpen: (link, event) => {
-          logClick(link)
-          followActiveLink(event)
-        },
-        onReport: ?(
-          !isOwnProfile && reportSubject->Option.isSome
-            ? Some(() => DialogTypes.openControl(reportControl))
-            : None
-        ),
-      },
-    )}
+    {<LinkPreviewSheet
+      control=previewControl
+      link=activeLink
+      onOpen={(link, event) => {
+        logClick(link)
+        followActiveLink(event)
+      }}
+      onReport=?{!isOwnProfile && reportSubject->Option.isSome
+        ? Some(() => DialogTypes.openControl(reportControl))
+        : None}
+    />}
     {switch reportSubject {
     | Some(subject) => <ReportDialog control=reportControl subject />
     | None => React.null
