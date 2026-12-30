@@ -293,3 +293,5 @@ let \"StarterPackCardSkeleton" = React.component(() => {
     </View>
   </View>
 })
+
+let make = \"StarterPackCard"

@@ -15,20 +15,6 @@ type props = {
   focusSearchInput: option<SearchQueryManager.tab> => unit,
 }
 
-module Results = {
-  type props = {
-    query: string,
-    filters: SearchParams.filters,
-    hasFilters: bool,
-    fromMe: bool,
-    activeTab: int,
-    headerHeight: float,
-    onPageSelected: int => unit,
-  }
-
-  @module("#/screens/Search/SearchResults") external make: React.component<props> = "SearchResults"
-}
-
 module Explore = {
   type props = {focusSearchInput: option<SearchQueryManager.tab> => unit, headerHeight: float}
   @module("#/screens/Search/Explore") external make: React.component<props> = "Explore"
@@ -66,7 +52,7 @@ let \"SearchScreenInner" = React.component((props: props) => {
   let {gtTablet} = JoinRequestUi.useBreakpoints()
 
   if query !== "" || hasFilters {
-    <Results
+    <SearchResults
       query
       filters
       hasFilters
