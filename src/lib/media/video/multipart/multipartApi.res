@@ -136,7 +136,7 @@ let abortUpload = (jobId, token, signal) =>
   })
 
 let completedStatus = (status: Types.status): option<Types.completed> =>
-  Types.state(status) == "completed" &&
+  Types.state(status) === Types.Completed &&
   Value.isTruthy(Types.completedJobIdNullable(status)) &&
   Value.isTruthy(Types.jobStatusNullable(status))
     ? Some({completedJobId: Types.completedJobId(status), jobStatus: Types.jobStatus(status)})

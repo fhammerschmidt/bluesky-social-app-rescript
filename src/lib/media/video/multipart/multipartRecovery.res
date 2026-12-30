@@ -56,7 +56,7 @@ let abortUploadWithRetry = (jobId, token) => {
 // Release a failed reservation, but preserve a race with service completion.
 let abortThenRethrowOrResolve = async (jobId, token, cause) => {
   let result = await abortUploadWithRetry(jobId, token)
-  if Api.state(result) == "aborted" {
+  if Api.state(result) === Api.Aborted {
     switch cause {
     | JsPromise.Error(_) => JsExn.throw(cause)
     | _ =>
@@ -70,7 +70,7 @@ let abortThenRethrowOrResolve = async (jobId, token, cause) => {
     }
   } else {
     let completed = if (
-      Api.state(result) == "completed" && Value.isTruthy(Api.completedJobIdNullable(result))
+      Api.state(result) === Completed && Value.isTruthy(Api.completedJobIdNullable(result))
     ) {
       let status = await MultipartApi.getUploadStatus(jobId, token, Nullable.undefined)
       MultipartApi.completedStatus(status)
@@ -82,9 +82,9 @@ let abortThenRethrowOrResolve = async (jobId, token, cause) => {
     | None =>
       let message = switch Api.failureReason(result) {
       | Nullable.Value(reason) if Value.isTruthy(reason) => reason
-      | _ => `Multipart upload ${Api.state(result)}`
+      | _ => `Multipart upload ${(Api.state(result) :> string)}`
       }
-      let code = Api.state(result) == "failed" ? Nullable.make("UploadFailed") : Nullable.undefined
+      let code = Api.state(result) === Failed ? Nullable.make("UploadFailed") : Nullable.undefined
       JsExn.throw(Api.multipartErrorOptional(message, code, Nullable.undefined))
     }
   }
