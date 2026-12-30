@@ -4,12 +4,6 @@ module Profile = ProfileModeration
 module V = VerificationUi
 module View = NativeView
 
-type queryOptions = {did: string}
-type query = {data: Nullable.t<Profile.view>, error: Nullable.t<unknown>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: queryOptions => query = "useProfileQuery"
-
 type cardProps = {
   verification: V.verification,
   subject: Profile.view,
@@ -22,7 +16,9 @@ let \"VerifierCard" = React.component((props: cardProps) => {
   let {translate, i18n} = Lingui.useLingui()
   let {?currentAccount} = BadgeUi.useSession()
   let moderationOpts = PostUi.useModerationOpts()
-  let {data: profile, error} = useProfileQuery({did: verification.issuer})
+  let query = ProfileQueries.useProfileQuery({did: Some(verification.issuer)})
+  let error = query->ReactQuery.fullErrorObserved
+  let profile = query->ReactQuery.fullDataObserved
   let verificationRemovePromptControl = BadgeUi.useDialogControl()
   let canAdminister =
     currentAccount->Option.map(account => verification.issuer == account.did)->Option.getOr(false)

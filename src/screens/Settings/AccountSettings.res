@@ -7,9 +7,9 @@ let \"AccountSettingsScreen" = React.component((_props: props) => {
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let {currentAccount} = SettingsAccountUi.useSession()
-  let {data: profile} = SettingsAccountUi.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-  })
+  })->ReactQuery.fullDataObserved
   let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let birthdayControl = BadgeUi.useDialogControl()
   let changeHandleControl = BadgeUi.useDialogControl()

@@ -14,6 +14,11 @@ let mockStatus: string | undefined
 const mockAvatar = jest.fn<void, [unknown]>()
 type LinkProps = {children: React.ReactNode; testID: string; to: unknown}
 const mockLink = jest.fn<void, [LinkProps]>()
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: mockProfile, isPending: mockPending}),
 }))

@@ -15,9 +15,9 @@ let \"PwiOptOut" = React.component((_props: SettingsScreenUi.emptyProps) => {
   let t = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
   let {currentAccount} = SettingsAccountUi.useSession()
-  let {data: profile} = SettingsAccountUi.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-  })
+  })->ReactQuery.fullDataObserved
   let updateProfile = SettingsPrivacyControlsUi.useProfileUpdateMutation()
   let isOptedOut = hasOptOut(profile)
   let canToggle = JsValue.isTruthy(profile) && !updateProfile.isPending

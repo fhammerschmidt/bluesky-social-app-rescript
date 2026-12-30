@@ -15,7 +15,7 @@ let \"ProfileSearchScreen" = React.component((props: props) => {
   let {translate: l} = Lingui.useLingui()
   let {currentAccount} = SearchShellUi.useSession()
   let {data: resolvedDid} = ProfileScreenUi.useResolveDidQuery(name)
-  let {data: profile} = ProfileScreenUi.useProfileQuery({did: resolvedDid})
+  let profile = ProfileQueries.useProfileQuery({did: resolvedDid})->ReactQuery.fullDataObserved
   let handle = profile->Nullable.toOption->Option.map(Profile.handle)
   let fixedParams = React.useMemo2(() => dict{"author": handle->Option.getOr(name)}, (handle, name))
   let inputPlaceholder = switch profile {

@@ -33,9 +33,9 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let queryClient = ReactQuery.useQueryClient()
   let {currentAccount} = SettingsAccountUi.useSession()
-  let {data: profile} = SettingsAccountUi.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-  })
+  })->ReactQuery.fullDataObserved
   let updateProfile = SettingsAutomationUi.useProfileUpdateMutation()
   let verification = VerificationState.useSimpleVerificationState({
     profile: ?(profile->Nullable.toOption),

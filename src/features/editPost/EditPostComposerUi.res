@@ -17,12 +17,6 @@ external postSchema: Lex.schema<record> = "post"
 @get external postRecord: PostView.t => Nullable.t<record> = "record"
 @get external postEmbed: PostView.t => Nullable.t<Lex.viewEmbed> = "embed"
 
-type profileQueryInput = {did: option<string>}
-type profileQueryResult = {data: Nullable.t<ProfileModeration.view>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryInput => profileQueryResult = "useProfileQuery"
-
 type composerControls = {closeComposer: unit => unit}
 
 @module("#/state/shell/ShellComposerState")

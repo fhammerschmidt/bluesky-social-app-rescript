@@ -9,9 +9,6 @@ type state =
 @module("#/env") external isDev: bool = "IS_DEV"
 @get external accountService: BadgeUi.account => option<string> = "service"
 @get external createdAt: ProfileModeration.view => option<string> = "createdAt"
-type queryInput = {did: option<string>}
-type query = {data: Nullable.t<ProfileModeration.view>}
-@module("#/state/queries/profile") external useProfileQuery: queryInput => query = "useProfileQuery"
 
 let isLocalDevEnv = service =>
   switch service {
@@ -58,9 +55,9 @@ let useEditPostState = post => {
   let isDevEnv = isLocalDevEnv(currentAccount->Option.flatMap(accountService))
   let isEditUnconfirmed = UnconfirmedEdits.useIsEditUnconfirmed(PostView.uri(post))
   let isEditable = isAuthor && !JsValue.isTruthy(PostView.editedAt(post)) && !isEditUnconfirmed
-  let {data: profile} = useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: isEditable ? currentAccount->Option.map(account => account.BadgeUi.did) : None,
-  })
+  })->ReactQuery.fullDataObserved
   let timeRemaining = useTimeRemaining(post, isEditable)
   if !isEditable || timeRemaining == 0.0 {
     Unavailable({})

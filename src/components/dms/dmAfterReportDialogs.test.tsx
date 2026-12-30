@@ -155,6 +155,11 @@ jest.mock('#/lib/routes/NavigationActions', () => ({
 jest.mock('#/state/cache/profileShadow', () => ({
   useProfileShadow: (profile: unknown) => mockShadowHook(profile),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => mockQuery,
   useProfileBlockMutationQueue: (shadow: unknown) => mockBlockHook(shadow),

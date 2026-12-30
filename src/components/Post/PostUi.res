@@ -41,12 +41,6 @@ let avatarKind = profile =>
   | _ => #user
   }
 
-type profileQueryOptions = {did: string}
-type profileQuery = {data: Nullable.t<Profile.view>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
-
 @get external followSortEnable: features => string = "FollowSortEnable"
 @get external importContactsSettingsDisable: features => string = "ImportContactsSettingsDisable"
 
@@ -54,9 +48,6 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 
 @get external debugFeedContext: features => string = "DebugFeedContext"
 @get external atmosphereFlag: features => string = "AtmosphereScreenEnable"
-
-@get external profileQueryData: profileQuery => Nullable.t<Profile.view> = "data"
-@get external profileQueryIsLoading: profileQuery => bool = "isLoading"
 
 type logger
 @get external logger: analytics => logger = "logger"

@@ -95,9 +95,9 @@ let \"PostSubjectPreview" = React.component((
     }
   | _ => None
   }
-  let {data: parentProfile} = UseSubjectPreviewProfile.useProfileQuery({
+  let parentProfile = ProfileQueries.useProfileQuery({
     did: parentUri->Option.map(AtUri.host),
-  })
+  })->ReactQuery.fullDataObserved
   let parentName = switch (parentProfile, moderationOpts) {
   | (Nullable.Value(profile), Nullable.Value(opts)) =>
     Some(

@@ -74,9 +74,9 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
   let analytics = PostUi.useAnalytics()
   let insets = NativeSafeArea.useInsets()
   let currentAccount = BadgeUi.currentAccount(BadgeUi.useSession())
-  let {data: profile} = Ui.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Option.map(account => account.BadgeUi.did),
-  })
+  })->ReactQuery.fullDataObserved
   let {closeComposer} = Ui.useComposerControls()
   let {closeAllDialogs} = Ui.useDialogStateControlContext()
   let textInputRef = React.useRef(Nullable.null)

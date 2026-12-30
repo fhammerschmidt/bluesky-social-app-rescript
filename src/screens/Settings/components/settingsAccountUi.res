@@ -10,12 +10,6 @@ type account = {
 type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
 
-type profileQueryOptions = {did: option<string>}
-type profileQuery = {data: Nullable.t<ProfileModeration.view>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
-
 type declaration = {allowSubscriptions: Nullable.t<string>}
 type declarationData = {value: Nullable.t<declaration>}
 type declarationQuery = {data: Nullable.t<declarationData>, isPending: bool, isError: bool}

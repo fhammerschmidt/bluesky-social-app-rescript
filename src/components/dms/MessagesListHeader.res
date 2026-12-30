@@ -61,7 +61,9 @@ let \"ProfileHeaderReady" = (props: readyProps) => {
   let l = Lingui.useLingui().translate
   let convo = props.convo
   let primaryMember = convo.primaryMember->Option.getOrThrow
-  let {data: profileDetails} = AfterReportUi.useProfileQuery({did: primaryMember->Profile.did})
+  let profileDetails = ProfileQueries.useProfileQuery({
+    did: Some(primaryMember->Profile.did),
+  })->ReactQuery.fullDataObserved
   let profile = Header.useProfileShadow(profileDetails->Nullable.getOr(primaryMember))
   let moderation = Profile.moderate(profile, props.moderationOpts)
   let blockInfo: ConvoUi.blockInfo = React.useMemo1(() => {

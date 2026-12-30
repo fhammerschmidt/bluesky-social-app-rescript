@@ -33,6 +33,11 @@ jest.mock('#/state/queries/post', () => ({
     isPending: false,
   }),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: undefined}),
 }))

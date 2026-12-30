@@ -31,7 +31,10 @@ let \"FeedSubjectPreview" = React.component((props: props) => {
   | _ => creatorModeration
   }
   let available = matches && JsValue.isTruthy(moderation)
-  let isLoading = query.isPending || creatorQuery.isPending || (matches && !JsValue.isTruthy(opts))
+  let isLoading =
+    query.isPending ||
+    creatorQuery->ReactQuery.fullPendingObserved ||
+    (matches && !JsValue.isTruthy(opts))
   let feedName = if available {
     switch record {
     | Nullable.Value(record) => Some(record.displayName)

@@ -45,6 +45,11 @@ const profile: bsky.profile.AnyProfileView = {
   avatar: 'https://example.test/a.png',
 }
 
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (options: unknown) => {
     mockCalls.push(options)
