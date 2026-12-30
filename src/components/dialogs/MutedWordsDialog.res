@@ -96,15 +96,9 @@ module RadioOption = {
       </TargetToggle>
     | None => <TargetToggle>{row}</TargetToggle>
     }
-    React.jsx(
-      ToggleItem.make,
-      {
-        label,
-        name,
-        style: Style.Array([Ui.flex1]),
-        children: ReactElements.RenderChild.node(children),
-      },
-    )
+    <ToggleItem
+      label name style={Style.Array([Ui.flex1])} children={ReactElements.RenderChild.node(children)}
+    />
   }
 }
 
@@ -112,7 +106,7 @@ let labelStyle = theme => Style.Array([
   Ui.pbXs,
   Ui.textSm,
   Ui.fontSemiBold,
-  Style.Object(theme.Ui.atoms.text_contrast_medium),
+  Style.Object(theme.AlfSdk.atoms.text_contrast_medium),
 ])
 
 let rowStyle = Style.Array([Ui.flex1, Ui.flexRow, Ui.justifyStart, Ui.alignCenter, Ui.gapSm])
@@ -120,7 +114,7 @@ let rowStyle = Style.Array([Ui.flex1, Ui.flexRow, Ui.justifyStart, Ui.alignCente
 let detailStyle = theme => Style.Array([
   Ui.textXs,
   Ui.leadingSnug,
-  Style.Object(theme.Ui.atoms.text_contrast_medium),
+  Style.Object(theme.AlfSdk.atoms.text_contrast_medium),
 ])
 
 // Native and web menu trigger render-props forward real platform host fields
@@ -133,18 +127,17 @@ let renewTrigger = (trigger, theme, text) => {
   | MenuTypes.Native({props}) => nativeText(props)
   | Web({props}) => webText(props)
   }
-  React.jsx(
-    Typography.make,
-    ObjectSpread.copyUpdate(props, (): Typography.props => {
+  <Typography
+    {...ObjectSpread.copyUpdate(props, (): Typography.props => {
       style: Style.Array([
         Ui.textXs,
         Ui.leadingSnug,
         Ui.fontSemiBold,
-        Style.Object(dict{"color": JsValue.toUnknown(theme.Ui.palette.primary_500)}),
+        Style.Object(dict{"color": JsValue.toUnknown(theme.AlfSdk.palette.primary_500)}),
       ]),
       children: React.string(text),
-    }),
-  )
+    })}
+  />
 }
 
 module MutedWordRow = {

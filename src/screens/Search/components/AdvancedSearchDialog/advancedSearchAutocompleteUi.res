@@ -1,22 +1,5 @@
 module Style = NativeStyle
 module Profile = ProfileModeration
-module Shared = AutocompleteInputShared
-module Sift = Bindings.Sift
-
-module Autocomplete = {
-  type props = {
-    sift: Sift.t,
-    data: array<Shared.item>,
-    render: dict<unknown> => React.element,
-    onSelect: Shared.item => unit,
-    onDismiss: unit => unit,
-  }
-
-  @module("#/components/Autocomplete") external make: React.component<props> = "Autocomplete"
-}
-
-@module("#/components/Autocomplete")
-external itemProfile: React.component<dict<unknown>> = "AutocompleteItemProfile"
 
 @module("#/state/preferences/ModerationOptions") @return(nullable)
 external useModerationOpts: unit => option<Profile.options> = "useModerationOpts"

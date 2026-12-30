@@ -151,9 +151,9 @@ let \"SearchScreenShell" = React.component((props: props) => {
     SearchParams.definedFilterParams(filters)
     ->Dict.toArray
     ->Array.forEach(((key, value)) => url->Url.searchParams->Url.set(key, value))
-    ax->PostUi.metric(
-      "search:shareLink:press",
-      dict{"filterCount": V.toUnknown(SearchParams.countActiveFilters(filters))},
+    ax->PostUi.metricEvent(
+      MetricEvent.searchShareLinkPress,
+      {filterCount: Int.toFloat(SearchParams.countActiveFilters(filters))},
     )
     ExpoClipboard.setStringAsync(url->Url.toString)
     ->BrowserMedia.thenWithRejection(

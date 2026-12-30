@@ -37,6 +37,12 @@ module Rejection = {
 
   external rejectionView: JsPromise.reason => rejectionView = "%identity"
 
+  let isNotAllowedError = reason =>
+    switch rejectionView(reason) {
+    | DomException(error) => domExceptionName(error) == "NotAllowedError"
+    | _ => false
+    }
+
   let isAbortError = reason =>
     switch rejectionView(reason) {
     | DomException(error) => domExceptionName(error) == "AbortError"
@@ -45,3 +51,8 @@ module Rejection = {
 }
 
 let isAbortError = Rejection.isAbortError
+let isNotAllowedError = Rejection.isNotAllowedError
+
+@val @scope("globalThis") external navigatorIfPresent: option<navigator> = "navigator"
+@get external sendBeaconValue: navigator => unknown = "sendBeacon"
+@send external sendBeacon: (navigator, string, BrowserMedia.blob) => bool = "sendBeacon"

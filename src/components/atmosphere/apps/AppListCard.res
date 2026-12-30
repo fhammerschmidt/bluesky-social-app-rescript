@@ -53,7 +53,7 @@ let make = (~app: UseAtmosphereAppsQuery.app, ~metric, ~rank=?) => {
             analytics,
             metricContext,
             metric,
-            #"atmosphere:appCard:detailsOpened",
+            MetricEvent.atmosphereAppCardDetailsOpened,
           )
           BadgeUi.openDialog(control)
         }}

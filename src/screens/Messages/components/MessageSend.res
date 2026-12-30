@@ -136,47 +136,38 @@ let send = async (context: context, text, embedState, reply: option<State.messag
   let isGroup = convo.kind === #group
   switch sharedPost.contents {
   | Some(post) =>
-    context.analytics->PostUi.metric(
-      "share:dm:send",
-      dict{
-        "uri": JsValue.toUnknown(post.uri),
-        "authorDid": JsValue.toUnknown(post.authorDid),
-        "source": JsValue.toUnknown(post.source),
-        "convoId": JsValue.toUnknown(convo.view.id),
-        "isGroup": JsValue.toUnknown(isGroup),
+    context.analytics->PostUi.metricEvent(
+      MetricEvent.shareDmSend,
+      {
+        uri: post.uri,
+        authorDid: post.authorDid,
+        source: ?post.source,
+        convoId: convo.view.id,
+        isGroup,
       },
     )
   | None => ()
   }
   if replyTo->Option.isSome {
-    context.analytics->PostUi.metric(
-      "chat:message:reply:send",
-      dict{
-        "convoId": JsValue.toUnknown(convo.view.id),
-        "isGroup": JsValue.toUnknown(isGroup),
-      },
+    context.analytics->PostUi.metricEvent(
+      MetricEvent.chatMessageReplySend,
+      {convoId: convo.view.id, isGroup},
     )
   }
   if isGroup {
     let ownerDid = convo.primaryMember->Option.map(ProfileModeration.did)
-    context.analytics->PostUi.metric(
-      "groupchat:message:send",
-      dict{
-        "convoId": JsValue.toUnknown(convo.view.id),
-        "isOwner": JsValue.toUnknown(ownerDid === context.accountDid),
-      },
+    context.analytics->PostUi.metricEvent(
+      MetricEvent.groupchatMessageSend,
+      {convoId: convo.view.id, isOwner: ownerDid === context.accountDid},
     )
   }
   switch embedView.contents {
   | Some(JoinLinkEmbed({joinLinkPreview})) =>
     switch LexiconBindings.asType(GroupChatQueryTypes.activePreviewSchema, joinLinkPreview) {
     | Nullable.Value(preview) =>
-      context.analytics->PostUi.metric(
-        "groupchat:inviteLink:shared",
-        dict{
-          "convoId": JsValue.toUnknown(preview.convoId),
-          "method": JsValue.toUnknown("dm"),
-        },
+      context.analytics->PostUi.metricEvent(
+        MetricEvent.groupchatInviteLinkShared,
+        {convoId: preview.convoId, method: #dm},
       )
     | _ => ()
     }

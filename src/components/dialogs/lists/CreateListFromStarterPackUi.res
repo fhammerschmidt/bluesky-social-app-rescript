@@ -43,8 +43,36 @@ type conversion = {
   close: unit => unit,
 }
 
-@module("./starterPackListNativeAction")
-external finishConversion: conversion => promise<unit> = "finishConversion"
+let finishConversion = ({skip, loadItems, onSuccess, errorMessage, close}: conversion) =>
+  NativeControl.createSelectedAwaitFinallyGuard(() =>
+    if skip() {
+      close()
+      None
+    } else {
+      // Unlike an unconditional finally, the original closes only after the
+      // success callback or the error notification itself completes.
+      let handled = ref(false)
+      Some({
+        start: () => Wait.wait(3000.0, loadItems()),
+        onSuccess: items => {
+          onSuccess(items)
+          handled := true
+        },
+        onFailure: reason => {
+          Logger.logger.error(
+            LoggerTypes.Text("Failed to add members to list"),
+            Some(dict{"safeMessage": JsValue.toUnknown(reason)}),
+          )
+          ProfileListMenuUi.showErrorToast(errorMessage(), {kind: #error})
+          handled := true
+        },
+        onFinally: () =>
+          if handled.contents {
+            close()
+          },
+      })
+    }
+  )()
 
 module Outer = {
   type nativeOptions = {preventExpansion?: bool, preventDismiss?: bool}

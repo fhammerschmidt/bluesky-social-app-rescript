@@ -11,7 +11,7 @@ jest.mock('#/analytics', () => ({
   useAnalytics: () => ({logger: {error: jest.fn()}}),
 }))
 jest.mock('#/state/session', () => ({usePdsClient: () => mockPdsClient}))
-jest.mock('#/state/queries', () => ({STALE: {SECONDS: {THIRTY: 30000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({thirtySeconds: 30000}))
 jest.mock('#/state/queries/post', () => ({useGetPost: () => mockGetPost}))
 jest.mock('#/state/queries/postgate', () => ({
   createPostgateQueryKey: (uri: string) => ['postgate-record', uri],

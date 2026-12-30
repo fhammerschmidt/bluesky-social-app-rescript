@@ -29,7 +29,7 @@ jest.mock('#/state/session', () => ({
   useAppviewClient: () => ({call: mockSdkCall}),
 }))
 jest.mock('#/analytics', () => ({useAnalytics: () => ({metric: jest.fn()})}))
-jest.mock('#/analytics/metrics', () => ({toClout: jest.fn()}))
+jest.mock('#/analytics/AnalyticsMetrics', () => ({toClout: jest.fn()}))
 jest.mock('#/state/shell/progressGuide', () => ({
   useProgressGuideControls: () => ({captureAction: jest.fn()}),
 }))

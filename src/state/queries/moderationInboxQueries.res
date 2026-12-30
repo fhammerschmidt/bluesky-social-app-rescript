@@ -16,8 +16,6 @@ let didOfAccount = account => account->Nullable.toOption->Option.map(account => 
 let accountDid = session => didOfAccount(session.currentAccount)
 let enabled = (session, did) => session.hasSession && JsValue.isTruthy(did)
 @module("#/lib/constants") external modProxyService: string = "MOD_PROXY_SERVICE"
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
-@module("#/state/queries") @scope(("STALE", "SECONDS")) external thirtySeconds: float = "THIRTY"
 type key = StructuredQueryKey.structured<dict<unknown>>
 
 let queryKey = (args: dict<unknown>): key =>
@@ -107,7 +105,7 @@ external updateSeen: Client.method<seenInput, seenData> = "updateSeen"
 @module("#/lib/strings/errors")
 external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"
 
@@ -137,7 +135,7 @@ let useModerationInboxReportsQuery = filter => {
       ),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did),
   })
 }
@@ -161,7 +159,7 @@ let useModerationInboxReportQuery = ({?moderationService, ?id}: reportQueryParam
         await Client.callWithService(client, getReport, {id: id}, service(moderationService))
       | _ => JsError.throwWithMessage("Missing moderation service or report ID")
       },
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did) && JsValue.isTruthy(moderationService) && Option.isSome(id),
   })
 }
@@ -187,7 +185,7 @@ let useModerationInboxActionedSubjectsQuery = filter => {
       ),
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did),
   })
 }
@@ -202,7 +200,7 @@ let useModerationInboxAccountStatusQuery = () => {
     ),
     queryFn: async () =>
       await Client.callWithService(client, getAccountStatus, {}, firstPartyService()),
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did),
   })
 }
@@ -234,7 +232,7 @@ let useModerationInboxSubjectQuery = ({?moderationService, ?subject}: subjectQue
       },
     initialPageParam: None,
     getNextPageParam: page => page.cursor,
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did) &&
     JsValue.isTruthy(moderationService) &&
     JsValue.isTruthy(subject),
@@ -343,7 +341,7 @@ let useModerationInboxUnreadCountQuery = () => {
     ),
     queryFn: async () =>
       await Client.callWithService(client, getUnreadCount, {}, firstPartyService()),
-    staleTime: thirtySeconds,
+    staleTime: QueryTiming.thirtySeconds,
     enabled: enabled(session, did),
   })
 }
@@ -358,7 +356,7 @@ let useModerationInboxNotificationPreferencesQuery = () => {
     ),
     queryFn: async () =>
       await Client.callWithService(client, getNotificationPreferences, {}, firstPartyService()),
-    staleTime: oneMinute,
+    staleTime: QueryTiming.oneMinute,
     enabled: enabled(session, did),
   })
 }
@@ -420,7 +418,7 @@ let useUpdateModerationInboxSeenMutation = options => {
   })
 }
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchUnknownError: (unknown, Client.method<'params, 'result>) => option<string> =
   "matchXrpcError"
 

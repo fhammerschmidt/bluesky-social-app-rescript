@@ -7,7 +7,7 @@ type input = {
   richtext: Nullable.t<SdkRichText.t>,
   langs: array<string>,
   alts: array<string>,
-  labels: array<EditPostUtil.selfLabel>,
+  labels: array<string>,
 }
 
 type result = {cid: RescriptAtproto.Identifiers.cidString, record: EditPostUtil.postRecord}

@@ -13,30 +13,6 @@ type logger
 @module("#/logger") external logger: logger = "logger"
 @send external warn: (logger, string, {"safeMessage": JsPromise.reason}) => unknown = "warn"
 
-type requestMetric = {
-  os: string,
-  possibleSourceLanguages: Nullable.t<array<string>>,
-  expectedTargetLanguage: string,
-  textLength: int,
-  googleTranslate: bool,
-}
-
-@send external requestMetric: (PostUi.analytics, [#translate], requestMetric) => unknown = "metric"
-
-type resultMetric = {
-  success: bool,
-  os: string,
-  possibleSourceLanguages: Nullable.t<array<string>>,
-  expectedSourceLanguage: Nullable.t<string>,
-  expectedTargetLanguage: string,
-  resultSourceLanguage: Nullable.t<string>,
-  resultTargetLanguage: Nullable.t<string>,
-  textLength: int,
-}
-
-@send
-external resultMetric: (PostUi.analytics, [#"translate:result"], resultMetric) => unknown = "metric"
-
 let configureLayout = () =>
   if !isAndroid {
     NativeApi.LayoutAnimation.configureNext(NativeApi.LayoutAnimation.easeInEaseOut)

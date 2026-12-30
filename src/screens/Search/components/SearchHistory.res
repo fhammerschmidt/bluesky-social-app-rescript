@@ -240,12 +240,9 @@ let \"SearchHistory" = React.component((props: props) => {
                       profile
                       moderationOpts
                       onPress={() => {
-                        ax->PostUi.metric(
-                          "search:recent:press",
-                          dict{
-                            "profileDid": V.toUnknown(Profile.did(profile)),
-                            "position": V.toUnknown(index),
-                          },
+                        ax->PostUi.metricEvent(
+                          MetricEvent.searchRecentPress,
+                          {profileDid: Profile.did(profile), position: Int.toFloat(index)},
                         )
                         onProfileClick(profile)
                       }}
@@ -271,9 +268,9 @@ let \"SearchHistory" = React.component((props: props) => {
                 q
                 filterCount
                 onPress={() => {
-                  ax->PostUi.metric(
-                    "search:query",
-                    dict{"source": V.toUnknown("history"), "filterCount": V.toUnknown(filterCount)},
+                  ax->PostUi.metricEvent(
+                    MetricEvent.searchQuery,
+                    {source: #history, filterCount: Int.toFloat(filterCount)},
                   )
                   onItemClick(historyItem)
                 }}

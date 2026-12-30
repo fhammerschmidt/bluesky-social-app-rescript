@@ -54,8 +54,9 @@ module VideoError = {
     React.useEffect5(() => {
       if !fired.current {
         fired.current = true
-        Shared.failureMetric(
+        PostUi.metricEvent(
           ax,
+          MetricEvent.videoPlaybackFailed,
           {
             surface: #feed,
             presentation,

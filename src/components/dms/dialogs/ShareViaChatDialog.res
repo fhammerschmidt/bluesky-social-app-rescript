@@ -14,7 +14,7 @@ module Inner = {
       ~l,
       ~ax,
       ~selectChat=onSelectChat,
-      ~logContext="SendViaChatDialog",
+      ~logContext=#SendViaChatDialog,
       ~directErrorLog="Failed to share post to chat",
       ~groupErrorLog="Failed to share post to group chat",
     )

@@ -21,7 +21,7 @@ let useServiceConfigQuery = () => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useFocusStaleQuery({
     refetchOnWindowFocus: true,
-    staleTime: HandleQueries.fiveMinutes,
+    staleTime: QueryTiming.fiveMinutes,
     queryKey: ["service-config"],
     queryFn: async () =>
       try {

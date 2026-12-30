@@ -23,7 +23,7 @@ module Inner = {
     let error = ReactQuery.fullErrorObserved(query)
     let isLoading = ReactQuery.fullLoadingObserved(query)
     let onConfirmHide = () => {
-      PostUi.metric(analytics, "trendingTopics:hide", dict{"context": JsValue.toUnknown("sidebar")})
+      PostUi.metricEvent(analytics, MetricEvent.trendingTopicsHide, {context: #sidebar})
       setTrendingDisabled(true)
     }
     switch TrendingPresentation.phase(~error, ~isLoading, trending) {
@@ -126,18 +126,16 @@ module Inner = {
                     rank
                     recId=?data.recId
                     onPress={() =>
-                      PostUi.metric(
+                      PostUi.metricEvent(
                         analytics,
-                        "trendingTopic:click",
-                        dict{
-                          "context": JsValue.toUnknown("sidebar"),
-                          "feedUri": JsValue.toUnknown(
-                            TrendingTopics.getTrendingTopicFeedUri(
-                              topic :> TrendingTopics.linkOnly,
-                            ),
+                        MetricEvent.trendingTopicClick,
+                        {
+                          context: #sidebar,
+                          feedUri: ?TrendingTopics.getTrendingTopicFeedUri(
+                            topic :> TrendingTopics.linkOnly,
                           ),
-                          "rank": JsValue.toUnknown(rank),
-                          "recId": JsValue.toUnknown(data.recId),
+                          rank,
+                          recId: ?data.recId,
                         },
                       )}
                   >

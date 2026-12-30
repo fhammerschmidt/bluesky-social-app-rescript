@@ -73,7 +73,7 @@ type iconProps = {icon: TEMPLATE.icon, size?: U.size}
 let \"Icon" = React.component((props: iconProps) => {
   let {icon, ?size} = props
   let t = Ui.useTheme()
-  let iconSize = U.iconSize(U.sizes, size->Option.getOr(#lg))
+  let iconSize = Common.sizes->Dict.getUnsafe(size->Option.getOr(#lg) :> string)
   <View
     style={Style.Array([
       Ui.z20,
@@ -94,8 +94,8 @@ let \"Icon" = React.component((props: iconProps) => {
 })
 
 // Preserve the open Typography props, including own enumerable symbol keys.
-let \"TitleText" = React.component((props: U.textProps) => {
-  let style = U.textStyle(props)
+let \"TitleText" = React.component((props: Ui.Text.props) => {
+  let style = props.style->Option.getOr(Style.Undefined)
   let rest = O.omitOwnEnumerable(props, ["style"])
   React.jsx(
     U.rawText,
@@ -107,8 +107,8 @@ let \"TitleText" = React.component((props: U.textProps) => {
   )
 })
 
-let \"SubtitleText" = React.component((props: U.textProps) => {
-  let style = U.textStyle(props)
+let \"SubtitleText" = React.component((props: Ui.Text.props) => {
+  let style = props.style->Option.getOr(Style.Undefined)
   let rest = O.omitOwnEnumerable(props, ["style"])
   let t = Ui.useTheme()
   React.jsx(
@@ -142,7 +142,7 @@ let \"SearchButton" = React.component((props: searchButtonProps) => {
     shape=#round
     pressableComponent={U.nativePressable(U.pressableScale)}
     onPress={Nullable.make(() => {
-      ax->PostUi.metric("explore:module:searchButtonPress", dict{"module": V.toUnknown(metricsTag)})
+      ax->PostUi.metricEvent(MetricEvent.exploreModuleSearchButtonPress, {\"module": metricsTag})
       onPress->Nullable.toOption->Option.forEach(invoke => invoke())
     })}
     style={Style.Array([Style.Object(dict{"right": V.toUnknown(-4)})])}
@@ -177,3 +177,35 @@ let \"PinButton" = React.component((props: feedProps) =>
     />
   </View>
 )
+
+module ContainerView = {
+  let make = \"Container"
+}
+
+module IconView = {
+  let make = \"Icon"
+}
+
+module Title = {
+  let make = \"TitleText"
+}
+
+module Subtitle = {
+  let make = \"SubtitleText"
+}
+
+module Search = {
+  let make = \"SearchButton"
+}
+
+module Link = {
+  let make = \"FeedLink"
+}
+
+module Avatar = {
+  let make = \"FeedAvatar"
+}
+
+module Pin = {
+  let make = \"PinButton"
+}

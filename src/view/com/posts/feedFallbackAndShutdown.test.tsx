@@ -129,12 +129,13 @@ jest.mock('#/view/com/util/text/Text', () => ({
   Text: ({children, style}: {children: ReactNode; style: object}) =>
     mockCreateElement(MockText, {style}, children),
 }))
-jest.mock('#/lib/icons', () => ({
-  InfoCircleIcon: (props: Record<string, unknown>) => {
+jest.mock('#/lib/LegacyIcons', () => {
+  const Component = (props: Record<string, unknown>) => {
     mockIcon(props)
     return mockCreateElement(MockView, {testID: 'info-circle'})
-  },
-}))
+  }
+  return {InfoCircleIcon: Component, InfoCircle$make: Component}
+})
 jest.mock('#/view/com/util/LegacyLink', () => ({
   TextLink: (props: Record<string, unknown>) => {
     mockLegacyLink(props)

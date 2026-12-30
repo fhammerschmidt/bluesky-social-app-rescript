@@ -95,7 +95,7 @@ jest.mock('#/state/shell/selectedFeed', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockSession}),
 }))
-jest.mock('#/storage/hooks/demo-mode', () => ({
+jest.mock('#/storage/hooks/demoMode', () => ({
   useDemoMode: () => [mockDemo, jest.fn()],
 }))
 jest.mock('#/view/com/pager/Pager', () => ({
@@ -111,12 +111,14 @@ jest.mock('#/view/com/home/HomeHeader', () => {
   return {HomeHeader: component, make: component}
 })
 jest.mock('#/view/com/feeds/FeedPage', () => ({FeedPage: () => null}))
-jest.mock('#/view/com/posts/FollowingEmptyState', () => ({
-  FollowingEmptyState: () => null,
-}))
-jest.mock('#/view/com/posts/CustomFeedEmptyState', () => ({
-  CustomFeedEmptyState: () => null,
-}))
+jest.mock('#/view/com/posts/FollowingEmptyState', () => {
+  const Component = () => null
+  return {FollowingEmptyState: Component, make: Component}
+})
+jest.mock('#/view/com/posts/CustomFeedEmptyState', () => {
+  const Component = () => null
+  return {CustomFeedEmptyState: Component, make: Component}
+})
 jest.mock('#/view/com/posts/FollowingEndOfFeed', () => ({
   FollowingEndOfFeed: () => null,
 }))

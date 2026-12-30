@@ -66,16 +66,18 @@ jest.mock('#/components/ScreenTransition', () => ({
     return <MockView>{children}</MockView>
   },
 }))
-jest.mock('#/view/com/util/error/ErrorScreen', () => ({
-  ErrorScreen: (props: {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
+  const mockComponentAlias = (props: {
     title: string
     message: string
     showHeader: boolean
   }) => {
+    'use no memo'
     mockError(props)
     return <MockText>{props.title}</MockText>
-  },
-}))
+  }
+  return {ErrorScreen: mockComponentAlias, make: mockComponentAlias}
+})
 const i18n = setupI18n({locale: 'en', messages: {en}})
 describe('standalone contacts flow', () => {
   beforeEach(() => {

@@ -40,40 +40,11 @@ let getAppTileIndex = (tile, platformIds) => {
     0
   } else {
     let order = id =>
-      ShareCatalogUi.platforms->Array.findIndex(platform => platform.ShareCatalogUi.id == id)
+      ShareCatalogUi.platforms->Array.findIndex(platform => platform.Catalog.id == id)
     let index = platformIds->Array.findIndex(id => order(id) >= order(Nullable.getUnsafe(before)))
     index == -1 ? platformIds->Array.length : index
   }
 }
-
-type metricData = {
-  uri: string,
-  authorDid: string,
-  subjectType: [#post | #profile | #feed | #list],
-  platform: ShareCatalogUi.id,
-  position: float,
-}
-
-type failedMetricData = {
-  uri: string,
-  authorDid: string,
-  subjectType: [#post | #profile | #feed | #list],
-  platform: ShareCatalogUi.id,
-  step: Share.step,
-  error: string,
-  appState: Nullable.t<NativeApi.AppState.status>,
-}
-
-@send
-external platformMetric: (PostUi.analytics, [#"share:press:platform"], metricData) => unknown =
-  "metric"
-
-@send
-external failedMetric: (
-  PostUi.analytics,
-  [#"share:platform:openFailed"],
-  failedMetricData,
-) => unknown = "metric"
 
 module TileRow = {
   type props = {children: React.element}
@@ -268,9 +239,9 @@ let \"ShareRow" = React.component((props: props) => {
   React.useEffect0(() => Some(() => Timer.clearNullableTimeout(pasteTimeout.current)))
   let onPressPlatform = (id, label, position) => {
     if !JsValue.isTruthy(pasteTimeout.current) {
-      platformMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:press:platform",
+        MetricEvent.sharePressPlatform,
         {
           uri: subject.uri,
           authorDid: subject.authorDid,
@@ -280,9 +251,9 @@ let \"ShareRow" = React.component((props: props) => {
         },
       )->ignore
       let onOpenFailed = error => {
-        failedMetric(
+        PostUi.metricEvent(
           analytics,
-          #"share:platform:openFailed",
+          MetricEvent.sharePlatformOpenFailed,
           {
             uri: subject.uri,
             authorDid: subject.authorDid,
@@ -290,10 +261,11 @@ let \"ShareRow" = React.component((props: props) => {
             platform: id,
             step: Share.errorStep(error),
             error: JsPromise.errorMessage(error),
-            appState: switch NativeApi.AppState.currentState {
-            | Nullable.Value(state) => Nullable.make(state)
-            | _ => Nullable.undefined
-            },
+            appState: ?(
+              NativeApi.AppState.currentState
+              ->Nullable.toOption
+              ->Option.map(state => (state :> string))
+            ),
           },
         )->ignore
         RescriptUi.Toast.showRaw(

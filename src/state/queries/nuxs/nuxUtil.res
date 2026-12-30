@@ -18,7 +18,7 @@ let omitData = source =>
   if isWeb {
     JsObject.omitOwnEnumerable(source, ["data"])
   } else {
-    JsObject.omitBabelRest(source, ["data"])
+    JsObject.restProps(source, ["data"])
   }
 
 let withData = (rest, data) =>

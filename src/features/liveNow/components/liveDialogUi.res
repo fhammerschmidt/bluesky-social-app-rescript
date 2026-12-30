@@ -178,9 +178,8 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
   <NativeView>
     <Label>{Lingui.trans(Lingui.msgTag`Live link`)}</Label>
     <FieldRoot isInvalid=isSourceInvalid>
-      {React.jsx(
-        Input.make,
-        inputProps(
+      {<Input
+        {...inputProps(
           ~label=l(Lingui.msgTag`Live link`),
           ~placeholder=l(Lingui.msgTag`www.mylivestream.tv`),
           ~value=liveLink,
@@ -197,8 +196,8 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
           ~autoCorrect=false,
           ~onSubmitEditing?,
           (),
-        ),
-      )}
+        )}
+      />}
     </FieldRoot>
   </NativeView>
 

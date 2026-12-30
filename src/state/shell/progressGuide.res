@@ -172,7 +172,7 @@ let make = ({?children}: props) => {
       endProgressGuide: () => {
         ReactState.dispatchValue(setLocalGuideState)(None)
         mutateAsync(None)->ignore
-        analytics->PostUi.metric("progressGuide:hide", dict{})
+        analytics->PostUi.metricEvent(MetricEvent.progressGuideHide, {})
       },
       captureAction: (action, count) => {
         switch activeProgressGuide {
