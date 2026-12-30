@@ -30,7 +30,7 @@ let useInternalState = () => {
       completed: true,
       data: None,
     })
-    PostUi.metric(ax, "contacts:nux:bannerDismissed", dict{})
+    PostUi.metricEvent(ax, MetricEvent.contactsNuxBannerDismissed, {})
   }
   (visible, close)
 }
@@ -55,7 +55,7 @@ let \"FindContactsBannerNUX" = React.component((_props: SettingsScreenUi.emptyPr
         <ContactDiscoveryUi.FlowLink
           to={{screen: #FindContactsFlow}}
           label={l(Lingui.msgTag`Import contacts to find your friends`)}
-          onPress={() => PostUi.metric(ax, "contacts:nux:bannerPressed", dict{})}
+          onPress={() => PostUi.metricEvent(ax, MetricEvent.contactsNuxBannerPressed, {})}
           style={Style.Array([
             RescriptUi.wFull,
             RescriptUi.roundedXl,

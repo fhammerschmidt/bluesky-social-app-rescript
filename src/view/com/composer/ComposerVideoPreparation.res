@@ -35,7 +35,7 @@ let mergeProbe = (asset, probed) =>
     "duration": V.toUnknown(probed->Picker.duration),
   }
 
-type metricSource = {metric: 'a. (VideoTelemetry.event, 'a) => unit}
+type metricSource = Analytics.baseContext
 type prepared = {abortController: Abort.controller, telemetry: VideoTelemetry.telemetry}
 
 let dispatchVideoAction = (composerDispatch, postId, videoAction) =>
@@ -48,7 +48,7 @@ let prepare = (asset, postId, ax: metricSource, composerDispatch, i18n) => {
   let telemetry = VideoTelemetry.createVideoTelemetry({
     asset,
     signal: abortController->Abort.signal,
-    metric: ax.metric,
+    metric: (event, payload) => ax->Analytics.metricWithoutMetadata(event :> string, payload),
   })
   telemetry.picked()
   composerDispatch(

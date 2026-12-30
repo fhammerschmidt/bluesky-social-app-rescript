@@ -5,7 +5,7 @@ let useDraggableScroll = ({?outerRef, ?cursor}: options) => {
   let cursor = cursor->Option.getOr("grab")
   let internalRef = React.useRef(Nullable.null)
   React.useEffect1(() => {
-    if NativeApi.Platform.os !== "web" {
+    if NativeApi.Platform.os !== #web {
       None
     } else {
       let? Some(scroll) = internalRef.current->Nullable.toOption

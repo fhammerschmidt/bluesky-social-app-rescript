@@ -1,3 +1,7 @@
+// The form forwards onSave directly to a void-returning React callback prop. Keep the
+// original native promise as its return value rather than wrapping or discarding it.
+external saveCallback: (unit => promise<unit>) => unit => unit = "%identity"
+
 module Style = NativeStyle
 module RenderChild = ReactElements.RenderChild
 

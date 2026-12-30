@@ -124,11 +124,5 @@ external useRemoveFeedMutation: unit => mutation<RescriptAtproto.SavedFeed.t> =
   "useRemoveFeedMutation"
 
 type optOutAction = [#optOut | #undo]
-type optOutMetric = {starterPack: string, action: optOutAction}
-
-@send
-external optOutMetric: (PostUi.analytics, @as("starterPack:optOut") _, optOutMetric) => unit =
-  "metric"
-
 type safeLog = {safeMessage: unknown}
 @module("#/logger") @scope("logger") external logSafeError: (string, safeLog) => unit = "error"

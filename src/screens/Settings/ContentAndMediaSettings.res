@@ -44,8 +44,6 @@ let toggleRow = (icon, title) =>
     <Toggle.Platform />
   </SettingsList.ItemComponent>
 
-let settingsContext = () => dict{"context": JsValue.toUnknown("settings")}
-
 type props = {key?: string}
 
 let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
@@ -59,7 +57,10 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
     isPending: isSavingViewCounts,
   } = useSetHidePostViewCountsMutation()
   let onHidePostViewCountsChange = show => {
-    ax->PostUi.metric(show ? "postViewCounts:show" : "postViewCounts:hide", settingsContext())
+    ax->PostUi.metricEvent(
+      show ? MetricEvent.postViewCountsShow : MetricEvent.postViewCountsHide,
+      {context: #settings},
+    )
     setHidePostViewCounts(
       !show,
       {
@@ -182,10 +183,11 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
                 value={!trendingDisabled}
                 onChange={value => {
                   let hide = !value
-                  ax->PostUi.metric(
-                    hide ? "trendingTopics:hide" : "trendingTopics:show",
-                    settingsContext(),
-                  )
+                  if hide {
+                    ax->PostUi.metricEvent(MetricEvent.trendingTopicsHide, {context: #settings})
+                  } else {
+                    ax->PostUi.metricEvent(MetricEvent.trendingTopicsShow, {context: #settings})
+                  }
                   setTrendingDisabled(hide)
                 }}
               >
@@ -200,10 +202,11 @@ let \"ContentAndMediaSettingsScreen" = React.component((_props: props) => {
                 value={!trendingVideoDisabled}
                 onChange={value => {
                   let hide = !value
-                  ax->PostUi.metric(
-                    hide ? "trendingVideos:hide" : "trendingVideos:show",
-                    settingsContext(),
-                  )
+                  if hide {
+                    ax->PostUi.metricEvent(MetricEvent.trendingVideosHide, {context: #settings})
+                  } else {
+                    ax->PostUi.metricEvent(MetricEvent.trendingVideosShow, {context: #settings})
+                  }
                   setTrendingVideoDisabled(hide)
                 }}
               >

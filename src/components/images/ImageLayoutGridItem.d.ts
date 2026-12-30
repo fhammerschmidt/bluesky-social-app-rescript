@@ -3,7 +3,7 @@ import {type AnimatedRef} from 'react-native-reanimated'
 import {type ImageStyle} from 'expo-image'
 
 import {type Dimensions} from '#/lib/media/types'
-import {type PostEmbedViewContext} from '#/components/Post/Embed/types'
+import {type PostEmbedViewContext} from '#/components/Post/Embed/PostEmbedTypes'
 import {type app} from '#/lexicons'
 
 type EventFunction = (index: number) => void

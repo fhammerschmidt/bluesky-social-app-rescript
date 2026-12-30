@@ -151,3 +151,8 @@ external callWithResponseOptions: (
   'params,
   responseOptions,
 ) => promise<'response> = "call"
+
+type uploadEncoding = {encoding: option<string>}
+type uploadBody = {blob: BlobRef.t}
+type uploadResponse = {body: uploadBody}
+@send external uploadBlob: (t, 'input, uploadEncoding) => promise<uploadResponse> = "uploadBlob"

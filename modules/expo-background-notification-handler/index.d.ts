@@ -1,0 +1,3 @@
+import {type ExpoBackgroundNotificationHandlerModule} from './src/ExpoBackgroundNotificationHandler.types'
+declare const BackgroundNotificationHandler: ExpoBackgroundNotificationHandlerModule
+export default BackgroundNotificationHandler

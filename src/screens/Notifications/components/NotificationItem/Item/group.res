@@ -35,15 +35,15 @@ module GroupProvider = {
   let make = React.Context.provider(groupContext)
 }
 
-let metricType = notification =>
+let metricType = (notification): NotificationQueryTypes.notificationType =>
   switch notification {
-  | Types.GroupLike(_) => "post-like"
-  | GroupRepost(_) => "repost"
-  | GroupLikeViaRepost(_) => "like-via-repost"
-  | GroupRepostViaRepost(_) => "repost-via-repost"
-  | GroupGeneratorLike(_) => "feedgen-like"
-  | GroupFollow(_) => "follow"
-  | GroupSubscribedPost(_) => "subscribed-post"
+  | Types.GroupLike(_) => #"post-like"
+  | GroupRepost(_) => #repost
+  | GroupLikeViaRepost(_) => #"like-via-repost"
+  | GroupRepostViaRepost(_) => #"repost-via-repost"
+  | GroupGeneratorLike(_) => #"feedgen-like"
+  | GroupFollow(_) => #follow
+  | GroupSubscribedPost(_) => #"subscribed-post"
   }
 
 let notificationId = notification =>
@@ -143,12 +143,12 @@ module ExpandableGroupRoot = {
       })
       HomeHeaderUi.tap(haptics)->ignore
       if !isExpanded {
-        PostUi.metric(
+        PostUi.metricEvent(
           analytics,
-          "notifications:bundleExpand",
-          dict{
-            "notificationType": JsValue.toUnknown(metricType(notification)),
-            "authorCount": JsValue.toUnknown(Array.length(Types.asArray(group.actors))),
+          MetricEvent.notificationsBundleExpand,
+          {
+            notificationType: metricType(notification),
+            authorCount: Int.toFloat(Array.length(Types.asArray(group.actors))),
           },
         )
       }

@@ -135,13 +135,14 @@ jest.mock('#/view/com/profile/ProfileMenu', () => {
   const ProfileMenu = () => null
   return {ProfileMenu, make: ProfileMenu}
 })
-jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => ({
-  SubscribeProfileButton: (p: P) => {
+jest.mock('#/components/activity-notifications/SubscribeProfileButton', () => {
+  const SubscribeProfileButton = (p: P) => {
     'use no memo'
     mockSubscribe(p)
     return null
-  },
-}))
+  }
+  return {SubscribeProfileButton, make: SubscribeProfileButton}
+})
 jest.mock('#/components/dms/MessageProfileButton', () => {
   const component = (p: P) => {
     'use no memo'

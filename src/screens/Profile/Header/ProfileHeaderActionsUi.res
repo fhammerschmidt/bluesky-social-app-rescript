@@ -38,13 +38,6 @@ external useProfileFollowMutationQueue: (
   [#ProfileHeader | #PostThreadItem],
 ) => (unit => promise<unknown>, unit => promise<unknown>) = "useProfileFollowMutationQueue"
 
-module SubscribeProfileButton = {
-  type props = {profile: Profile.view, moderationOpts: Profile.options, disableHint: option<bool>}
-
-  @module("#/components/activity-notifications/SubscribeProfileButton")
-  external make: React.component<props> = "SubscribeProfileButton"
-}
-
 let germButton = (profile, viewerDid) => {
   let germ = switch profile->Profile.associated {
   | Some(associated) => associated->Profile.germ

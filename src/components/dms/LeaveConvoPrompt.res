@@ -11,7 +11,7 @@ type method
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external leaveConvoMethod: method = "leaveConvo"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<[#InvalidConvo | #OwnerCannotLeave]> =
   "matchXrpcError"
 

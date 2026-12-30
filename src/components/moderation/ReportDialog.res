@@ -258,15 +258,15 @@ module Inner = {
         },
         (_, _) => {
           setSubmission(_ => Succeeded)
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "reportDialog:success",
-            dict{
-              "subjectType": JsValue.toUnknown(subjectType),
-              "reason": JsValue.toUnknown(selectedReason(state)->Option.getOr("")),
-              "labeler": JsValue.toUnknown(labelerHandle(state)->Option.getOr("")),
-              "details": JsValue.toUnknown(JsValue.isTruthy(state.details)),
-              "videoTimestamp": JsValue.toUnknown(state.includeVideoTimestamp),
+            MetricEvent.reportDialogSuccess,
+            {
+              subjectType: (subjectType :> string),
+              reason: selectedReason(state)->Option.getOr(""),
+              labeler: labelerHandle(state)->Option.getOr(""),
+              details: JsValue.isTruthy(state.details),
+              videoTimestamp: state.includeVideoTimestamp,
             },
           )
           Timer.setTimeout(() =>
@@ -298,7 +298,7 @@ module Inner = {
               report_reason: selectedReason(state),
             },
           )
-          PostUi.metric(analytics, "reportDialog:failure", dict{})
+          PostUi.metricEvent(analytics, MetricEvent.reportDialogFailure, {})
           if classification.shouldReport {
             logError(
               logger,
@@ -337,10 +337,10 @@ module Inner = {
     Once.useCallOnce(
       Some(
         () =>
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "reportDialog:open",
-            dict{"subjectType": JsValue.toUnknown(subjectType)},
+            MetricEvent.reportDialogOpen,
+            {subjectType: (subjectType :> string)},
           ),
       ),
     )(None)
@@ -672,7 +672,7 @@ module DialogView = {
       })
     }
     let onClose = React.useCallback2(() => {
-      PostUi.metric(analytics, "reportDialog:close", dict{})
+      PostUi.metricEvent(analytics, MetricEvent.reportDialogClose, {})
       propsOnClose->Option.forEach(callback => callback())
     }, (analytics, propsOnClose))
     <Dialog.OuterView control onOpen onClose>

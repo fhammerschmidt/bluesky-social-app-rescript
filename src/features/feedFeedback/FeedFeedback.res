@@ -63,7 +63,7 @@ type state = {
   onItemSeen: PostFeedRows.feedRow => unit,
   sendInteraction: Queue.interaction => unit,
   sendVideoWatch?: VideoFeedFeedback.interaction => unit,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   feedSourceInfo: Nullable.t<FeedSourceInfo.t>,
 }
 
@@ -71,24 +71,22 @@ let stateContext: React.Context.t<state> = React.createContext({
   enabled: false,
   onItemSeen: _ => (),
   sendInteraction: _ => (),
-  feedDescriptor: Nullable.undefined,
+  feedDescriptor: None,
   feedSourceInfo: Nullable.undefined,
 })
 
 ReactState.setContextDisplayName(stateContext, "FeedFeedbackContext")
 
-type analytics
+type analytics = PostUi.analytics
 type loggerParent
 type loggerContext
 type logger
-type metricData = {count: float, feed: string}
 @module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
 @get external logger: analytics => loggerParent = "logger"
 @get external loggerContext: loggerParent => loggerContext = "Context"
 @get external feedbackContext: loggerContext => string = "FeedFeedback"
 @send external useChild: (loggerParent, string) => logger = "useChild"
 @send external debug: (logger, string) => unknown = "debug"
-@send external metric: (analytics, string, metricData) => unknown = "metric"
 
 @module("#/state/session")
 external useFirstPartyProxyClient: unit => Client.t = "useFirstPartyProxyClient"
@@ -157,15 +155,19 @@ let useFeedFeedbackCore = (props: coreProps): core => {
 
   let flushStats = useNonReactiveCallback((stats: Queue.stats, feed) => {
     if stats.clickthroughCount > 0.0 {
-      analytics->metric("feed:clickthrough", {count: stats.clickthroughCount, feed})->ignore
+      analytics
+      ->PostUi.metricEvent(MetricEvent.feedClickthrough, {count: stats.clickthroughCount, feed})
+      ->ignore
       stats.clickthroughCount = 0.0
     }
     if stats.engagedCount > 0.0 {
-      analytics->metric("feed:engaged", {count: stats.engagedCount, feed})->ignore
+      analytics
+      ->PostUi.metricEvent(MetricEvent.feedEngaged, {count: stats.engagedCount, feed})
+      ->ignore
       stats.engagedCount = 0.0
     }
     if stats.seenCount > 0.0 {
-      analytics->metric("feed:seen", {count: stats.seenCount, feed})->ignore
+      analytics->PostUi.metricEvent(MetricEvent.feedSeen, {count: stats.seenCount, feed})->ignore
       stats.seenCount = 0.0
     }
   })
@@ -274,7 +276,7 @@ let useFeedFeedbackCore = (props: coreProps): core => {
   {enabled, sendInteraction, sendVideoWatch}
 }
 
-@get external feedDescriptorRaw: FeedSourceInfo.t => Nullable.t<string> = "feedDescriptor"
+@get external feedDescriptorRaw: FeedSourceInfo.t => option<string> = "feedDescriptor"
 @get external acceptsRaw: FeedSourceInfo.t => Nullable.t<bool> = "acceptsInteractions"
 @get external feedViewRaw: FeedSourceInfo.t => Nullable.t<RescriptAtproto.FeedView.t> = "view"
 @get external feedUriRaw: FeedSourceInfo.t => Nullable.t<string> = "uri"
@@ -289,7 +291,7 @@ let getItemsForFeedback = PostFeedRows.getItemsForFeedback
 let optionalDescriptor = feed =>
   switch feed {
   | Nullable.Value(feed) => feedDescriptorRaw(feed)
-  | _ => Nullable.undefined
+  | _ => None
   }
 
 let useFeedFeedback = (feedSourceInfo, hasSession, viewContext): state => {
@@ -298,7 +300,7 @@ let useFeedFeedback = (feedSourceInfo, hasSession, viewContext): state => {
     Nullable.make(info)
   | _ => Nullable.undefined
   }
-  let isDiscover = isDiscoverFeed(optionalDescriptor(feed))
+  let isDiscover = isDiscoverFeed(Nullable.fromOption(optionalDescriptor(feed)))
   let acceptsInteractions =
     isDiscover ||
     switch feed {
@@ -391,13 +393,13 @@ let \"FeedItemProvider" = React.Context.provider(feedItemContext)
 
 type itemFeedback = {
   item: Nullable.t<feedItem>,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   send: Nullable.t<string> => unit,
   sendUnspecced: unspeccedPayload => unit,
 }
 
 @get external rawSendInteraction: state => Queue.interaction => unknown = "sendInteraction"
-@get external rawStateDescriptor: state => Nullable.t<string> = "feedDescriptor"
+@get external rawStateDescriptor: state => option<string> = "feedDescriptor"
 
 let useFeedItemFeedback = (): itemFeedback => {
   let context = useFeedFeedbackContext()

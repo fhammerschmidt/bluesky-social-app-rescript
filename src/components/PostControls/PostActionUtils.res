@@ -7,7 +7,7 @@ type queue = unit => promise<unknown>
 external usePostRepostMutationQueue: (
   PostView.t,
   Nullable.t<FeedFeedback.via>,
-  Nullable.t<string>,
+  option<string>,
   BookmarkButton.logContext,
 ) => (queue, queue) = "usePostRepostMutationQueue"
 

@@ -95,10 +95,7 @@ let \"Inner" = React.component((props: V.props) => {
           color=#primary
           style={Style.Array([Ui.justifyCenter])}
           onPress={() =>
-            ax->PostUi.metric(
-              "verification:learn-more",
-              dict{"location": JsValue.toUnknown("verifierDialog")},
-            )}
+            ax->PostUi.metricEvent(MetricEvent.verificationLearnMore, {location: #verifierDialog})}
         >
           <BadgeUi.ButtonText>
             {Lingui.trans(Lingui.msg({message: "Learn more", context: "english-only-resource"}))}
