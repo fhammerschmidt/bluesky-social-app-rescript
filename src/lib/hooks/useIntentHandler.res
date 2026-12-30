@@ -129,11 +129,14 @@ let useIntentHandler = () => {
       let referrerInfo = await ExpoReferrer.getReferrerInfo()
       switch referrerInfo {
       | Null.Value(info) if info.hostname !== "bsky.app" =>
-        analytics->UseIntentUi.referrerReceived({
-          to: url,
-          referrer: info.referrer,
-          hostname: info.hostname,
-        })
+        analytics->PostUi.metricEvent(
+          MetricEvent.deepLinkReferrerReceived,
+          {
+            to: url,
+            referrer: info.referrer,
+            hostname: info.hostname,
+          },
+        )
       | _ => ()
       }
       let parsed = ParseLinkingUrl.parseLinkingUrl(url)

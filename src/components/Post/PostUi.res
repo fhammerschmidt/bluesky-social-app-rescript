@@ -65,3 +65,5 @@ type logger
 @send external loggerErrorRaw: (logger, string, dict<unknown>) => unknown = "error"
 
 @send external metricPayload: (analytics, string, 'payload) => unit = "metric"
+
+@send external metricEvent: (analytics, MetricEvent.event<'payload>, 'payload) => unit = "metric"

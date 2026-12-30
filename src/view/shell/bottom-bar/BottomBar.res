@@ -112,7 +112,11 @@ module MessagesTabMenu = {
 }
 
 let onPressTab = (~navigation, ~dedupe, ~analytics, tab: TabToNavItem.sharedNavTab) => {
-  Bar.navClick(analytics, {item: TabToNavItem.navItem(tab), surface: #bottomBar})
+  PostUi.metricEvent(
+    analytics,
+    MetricEvent.navClick,
+    {item: (TabToNavItem.navItem(tab) :> AppMetricPayloads.navItem), surface: #bottomBar},
+  )
   let state = Navigation.getState(navigation)
   let tabName = (tab :> string)
   switch NavigationRoutes.getTabState(Some(state), tabName) {

@@ -46,13 +46,6 @@ type gutters = (float, [#base])
 @module("#/alf") external useGutters: gutters => NativeStyle.t = "useGutters"
 @module("#/lib/constants") external hitSlop10: NativeEvents.hitSlop = "HITSLOP_10"
 
-@send
-external navClick: (
-  PostUi.analytics,
-  @as("nav:click") _,
-  {"item": [#feeds], "surface": [#topBar]},
-) => unit = "metric"
-
 module Logo = {
   type props = {width: float}
   @module("#/view/icons/Logo") external make: React.component<props> = "Logo"

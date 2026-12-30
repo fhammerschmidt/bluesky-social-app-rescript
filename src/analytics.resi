@@ -6,6 +6,16 @@ type baseContext = {
 
 @send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
 
+// Typed event keys preserve the original native metric call. Legacy raw
+// callers are migrated by event family.
+@send
+external metricEvent: (
+  baseContext,
+  MetricEvent.event<'payload>,
+  'payload,
+  option<'metadata>,
+) => unit = "metric"
+
 type featureAccess = {
   enabled: string => bool,
   getValue: 'a. (string, 'a) => 'a,

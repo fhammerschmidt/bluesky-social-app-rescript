@@ -6,6 +6,16 @@ type baseContext = {
 
 @send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
 
+// Typed event keys preserve the original native metric call. Legacy raw
+// callers are migrated by event family.
+@send
+external metricEvent: (
+  baseContext,
+  MetricEvent.event<'payload>,
+  'payload,
+  option<'metadata>,
+) => unit = "metric"
+
 type featureAccess = {
   enabled: string => bool,
   getValue: 'a. (string, 'a) => 'a,
@@ -182,15 +192,6 @@ let sessionMetadataForResult = (
   }
 }
 
-type experimentViewed = {experimentId: string, variationId: string}
-
-type featureViewed = {
-  featureId: string,
-  featureResultValue: unknown,
-  experimentId: option<string>,
-  variationId: option<string>,
-}
-
 module FeaturesView = {
   type props = {children: React.element}
 
@@ -200,28 +201,23 @@ module FeaturesView = {
     let feats = Features.features
     // Register before setAttributes, which can synchronously evaluate gates.
     GrowthBook.setTrackingCallback(feats, (experiment, result) => {
-      parentContext.metric(
-        "experiment:viewed",
-        (
-          {
-            experimentId: experiment.key,
-            variationId: result.key,
-          }: experimentViewed
-        ),
+      metricEvent(
+        parentContext :> baseContext,
+        MetricEvent.experimentViewed,
+        {experimentId: experiment.key, variationId: result.key},
         sessionMetadataForResult(parentContext, result),
       )
     })
     GrowthBook.setFeatureUsageCallback(feats, (feature, result) => {
-      parentContext.metric(
-        "feature:viewed",
-        (
-          {
-            featureId: feature,
-            featureResultValue: result.value,
-            experimentId: result.experiment->Option.map(experiment => experiment.key),
-            variationId: result.experimentResult->Option.map(experiment => experiment.key),
-          }: featureViewed
-        ),
+      metricEvent(
+        parentContext :> baseContext,
+        MetricEvent.featureViewed,
+        {
+          featureId: feature,
+          featureResultValue: result.value,
+          experimentId: ?(result.experiment->Option.map(experiment => experiment.key)),
+          variationId: ?(result.experimentResult->Option.map(experiment => experiment.key)),
+        },
         result.experimentResult->Option.flatMap(sessionMetadataForResult(parentContext, _)),
       )
       FeatureFlags.recordFeatureFlagEvaluation(feature, result.value)

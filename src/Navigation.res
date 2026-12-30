@@ -218,26 +218,30 @@ let make = ({?children, ?restricted}: props) => {
     | None => ()
     }
     handlePushNotificationEntry()
-    metric(ax, "router:navigate", dict{})
+    PostUi.metricEvent(ax, MetricEvent.routerNavigate, {from: ?None})
     switch currentAccount {
     | Some(account) if shouldRequestEmailConfirmation(account) =>
       emailDialogControl.open_(EmailDialogTypes.VerificationReminder({}))
       snoozeEmailConfirmationPrompt()
     | _ => ()
     }
-    metric(ax, "init", {"initMs": Math.round(Timer.performanceNow() - bundleStartTime)})
+    PostUi.metricEvent(
+      ax,
+      MetricEvent.initialized,
+      {initMs: Math.round(Timer.performanceNow() - bundleStartTime)},
+    )
     if AppEnv.isWeb {
       ExpoReferrer.getReferrerInfo()
       ->JsPromise.thenMap(referrerInfo => {
         switch referrerInfo {
         | Value(info) if info.hostname !== "bsky.app" =>
-          metric(
+          PostUi.metricEvent(
             ax,
-            "deepLink:referrerReceived",
+            MetricEvent.deepLinkReferrerReceived,
             {
-              "to": BrowserLocation.href(BrowserLocation.location),
-              "referrer": info.referrer,
-              "hostname": info.hostname,
+              to: BrowserLocation.href(BrowserLocation.location),
+              referrer: info.referrer,
+              hostname: info.hostname,
             },
           )
         | _ => ()
@@ -260,7 +264,7 @@ let make = ({?children, ?restricted}: props) => {
       Metadata.setNavigationMetadata(
         Some({previousScreen: ?previousScreen.current, ?currentScreen}),
       )
-      metric(ax, "router:navigate", {"from": previousScreen.current})
+      PostUi.metricEvent(ax, MetricEvent.routerNavigate, {from: ?previousScreen.current})
       previousScreen.current = currentScreen
     }}
     onReady=onNavigationReady

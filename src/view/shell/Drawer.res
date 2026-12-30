@@ -600,7 +600,11 @@ module Content = {
       [pressTab],
     )
     let pressSecondary = React.useCallback3(tab => {
-      DrawerUi.navClick(analytics, {item: DrawerUi.secondaryItem(tab), surface: #drawer})
+      PostUi.metricEvent(
+        analytics,
+        MetricEvent.navClick,
+        {item: (DrawerUi.secondaryItem(tab) :> AppMetricPayloads.navItem), surface: #drawer},
+      )
       DrawerUi.navigateSecondary(~navigation, ~setDrawerOpen, tab)
     }, (navigation, setDrawerOpen, analytics))
     let onPressMyFeeds = React.useCallback1(

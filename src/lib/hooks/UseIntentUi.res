@@ -1,12 +1,3 @@
-type metricData = {to: string, referrer: string, hostname: string}
-
-@send
-external referrerReceived: (
-  PostUi.analytics,
-  @as("deepLink:referrerReceived") _,
-  metricData,
-) => unit = "metric"
-
 type click = {context: [#widget], feedUri: option<string>, rank: float, recId: option<string>}
 
 @send

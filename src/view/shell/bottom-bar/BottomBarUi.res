@@ -62,8 +62,6 @@ let profileFrame = (theme: RescriptUi.theme, ~isLabeler, ~active, ~live: option<
 }
 
 type navItem = [#home | #search | #chat | #notifications | #profile]
-type navMetric = {item: navItem, surface: [#bottomBar]}
-@send external navClick: (PostUi.analytics, @as("nav:click") _, navMetric) => unit = "metric"
 
 let badgeBackground = (theme: RescriptUi.theme) => Style.Object(
   dict{"backgroundColor": JsValue.toUnknown(theme.palette.primary_500)},
