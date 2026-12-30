@@ -1,9 +1,9 @@
-type schema<'a>
+type schema<'a> = RescriptAtproto.LexiconSchema.schema<'a, 'a>
 let isType: (schema<'a>, 'b) => bool
 let matches: (schema<'a>, 'b) => bool
 let asType: (schema<'a>, 'b) => Nullable.t<'a>
 let asMatch: (schema<'a>, 'b) => Nullable.t<'a>
-type validationOptions = {strict: bool}
+type validationOptions = RescriptAtproto.LexiconSchema.options
 let asMatchWithOptions: (schema<'a>, 'b, validationOptions) => Nullable.t<'a>
 let findType: (schema<'a>, array<'b>) => Nullable.t<'a>
 type facetLink = {uri: RescriptAtproto.Identifiers.uriString}
@@ -94,13 +94,8 @@ external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileM
 
 let tag: schema<SdkRichText.tag>
 
-@tag("success")
-type parseResult<'a> =
-  | @as(true) Valid({value: 'a})
-  | @as(false) Invalid({})
-
-@module("#/types/bsky")
-external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"
+type parseResult<'a> = RescriptAtproto.LexiconSchema.parseResult<'a>
+let safeParse: (schema<'a>, 'b) => parseResult<'a>
 
 @module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
 external profileViewBasic: schema<ProfileModeration.view> = "profileViewBasic"
@@ -116,3 +111,34 @@ external notFoundPost: schema<RescriptAtproto.PostView.unavailable> = "notFoundP
 
 @module("#/lexicons") @scope(("app", "bsky", "feed"))
 external feedPostRecord: schema<RescriptAtproto.PostRecord.t<unknown>> = "post"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileView: schema<ProfileModeration.view> = "profileView"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileViewDetailed: schema<ProfileModeration.view> = "profileViewDetailed"
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external statusView: schema<SdkModeration.statusView> = "statusView"
+
+@module("#/lexicons") @scope(("app", "bsky", "graph", "defs"))
+external listView: schema<RescriptAtproto.Graph.listView> = "listView"
+
+type profileLinkRef = {uri: string, cid: string}
+
+@module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
+external profileLinkView: schema<profileLinkRef> = "profileLinkView"
+
+@module("#/lexicons") @scope(("com", "atproto", "repo", "strongRef"))
+external strongRef: schema<SdkModeration.strongRef> = "main"
+
+type externalViewWithRefs = {associatedRefs: Nullable.t<array<SdkModeration.strongRef>>}
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external articleExternalView: schema<externalViewWithRefs> = "viewArticle"
+
+@module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
+external galleryExternalView: schema<externalViewWithRefs> = "viewGallery"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecordWithFacets: schema<RescriptAtproto.PostRecord.t<SdkRichText.facet>> = "post"

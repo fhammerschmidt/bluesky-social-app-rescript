@@ -10,20 +10,23 @@ type props = {showIcon: option<bool>, value: string, onChange: string => unit}
 type row = {label: string, value: string, key: string}
 
 let sortedLanguages = (~appLanguage, ~contentLanguages, ~primaryLanguage) => {
-  let languages = U.languages
+  let languages = Languages.languages
   let rows =
     languages
     ->Array.filterWithIndex((lang, index) =>
-      lang.U.code2 !== "" && index === languages->Array.findIndex(t => t.U.code2 === lang.code2)
+      lang.Languages.code2 !== "" &&
+        index === languages->Array.findIndex(t => t.Languages.code2 === lang.code2)
     )
     ->Array.map(lang => {
-      label: U.languageName(lang, appLanguage),
+      label: LocaleHelpers.languageName(lang, appLanguage),
       value: lang.code2,
       key: lang.code2 ++ lang.code3,
     })
   // Skip "ast", whose three-letter code overlaps "as".
   let common = value =>
-    U.appLanguages->Array.some(lang => lang.code2 !== "ast" && lang.code2->String.startsWith(value))
+    Languages.appLanguages->Array.some(lang =>
+      lang.code2 !== #ast && (lang.code2 :> string)->String.startsWith(value)
+    )
   rows->Array.sort((a, b) => {
     let aIsUser = contentLanguages->Array.includes(a.value)
     let bIsUser = contentLanguages->Array.includes(b.value)

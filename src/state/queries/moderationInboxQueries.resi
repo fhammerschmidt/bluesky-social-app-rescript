@@ -85,3 +85,5 @@ let isReportNotFound: unknown => bool
 
 let isSubjectNotFound: unknown => bool
 let appealErrorCode: unknown => option<string>
+
+@module("#/lib/constants") external modProxyService: string = "MOD_PROXY_SERVICE"

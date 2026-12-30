@@ -9,7 +9,7 @@ import {
   getDefaultCountry,
   INTERNATIONAL_TELEPHONE_CODES,
 } from '#/lib/internationalTelephoneCodes'
-import {regionName} from '#/locale/helpers'
+import {regionName} from '#/locale/localeHelpers'
 import {messages as de} from '#/locale/locales/de/messages'
 import {messages as en} from '#/locale/locales/en/messages'
 import {

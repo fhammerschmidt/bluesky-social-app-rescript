@@ -196,12 +196,13 @@ jest.mock('#/components/Link', () => ({
     mockCreateElement(MockView, {}, children),
 }))
 jest.mock('#/components/Button', () => ({ButtonIcon: () => null}))
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: (p: {onPress: () => void}) => {
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = (p: {onPress: () => void}) => {
     mockFab = p.onPress
     return null
-  },
-}))
+  }
+  return {FAB: mockComponent, make: mockComponent}
+})
 jest.mock('#/view/com/util/error/ErrorMessage', () => ({
   ErrorMessage: () => null,
 }))

@@ -232,7 +232,7 @@ let \"PollEditor" = React.component((
           ),
         )}`,
       )
-  let {screenReaderEnabled} = PollEditorUi.useA11y()
+  let {screenReaderEnabled} = A11y.useA11y()
   let canRemoveOption = poll.options->Array.length > PollState.pollMinOptions
   let (knownOptionIds, setKnownOptionIds) = ReactState.useLazySetState(() =>
     poll.options->Array.map(option => option.id)->Set.fromArray

@@ -84,6 +84,33 @@ type prefsLabeler = SdkModerationTypes.prefsLabeler
 type fullPrefs = SdkModerationTypes.fullPrefs
 
 @module("@bsky/sdk/moderation")
+external defaultLabelSettings: dict<labelPreference> = "DEFAULT_LABEL_SETTINGS"
+
+@module("@bsky/sdk/moderation")
 external interpretLabelValueDefinitions: Profile.labeler => array<
   SdkModerationTypes.interpretedLabelDefinition,
 > = "interpretLabelValueDefinitions"
+
+type labelBlur = [#content | #media | #none]
+type labelSeverity = [#alert | #inform | #none]
+type labelLocale = {lang: string, name: string, description: string}
+
+type labelValueDefinition = {
+  identifier: string,
+  blurs: labelBlur,
+  severity: labelSeverity,
+  defaultSetting: labelPreference,
+  locales: array<labelLocale>,
+}
+
+@module("@bsky/sdk/moderation")
+external interpretLabelValueDefinition: (
+  labelValueDefinition,
+  string,
+) => SdkModerationTypes.interpretedLabelDefinition = "interpretLabelValueDefinition"
+
+@module("@bsky/sdk/moderation")
+external labels: dict<SdkModerationTypes.interpretedLabelDefinition> = "LABELS"
+
+@get external configurable: SdkModerationTypes.interpretedLabelDefinition => bool = "configurable"
+@get external flags: SdkModerationTypes.interpretedLabelDefinition => array<string> = "flags"

@@ -59,7 +59,7 @@ module Ready = {
     }, [selectedIndex])
 
     let {hasSession} = BadgeUi.useSession()
-    let headerMode = HomePagerUi.useHomeHeaderMode()
+    let headerMode = MainScrollProvider.useHomeHeaderMode()
     let withSpring = Animated.withSpringAnimatableValue
     let springDefaults = Animated.springDefaults
     let showHeader = React.useMemo1(() =>
@@ -141,8 +141,8 @@ module Ready = {
       )
     }, (onPressSelected, pinnedFeedInfos, demoMode))
 
-    let renderFollowingEmptyState = React.useCallback0(() => <HomePagerUi.FollowingEmpty />)
-    let renderCustomFeedEmptyState = React.useCallback0(() => <HomePagerUi.CustomEmpty />)
+    let renderFollowingEmptyState = React.useCallback0(() => <FollowingEmptyState />)
+    let renderCustomFeedEmptyState = React.useCallback0(() => <CustomFeedEmptyState />)
     let mode = demoMode ? Demo : hasSession ? SignedIn : SignedOut
     switch mode {
     | Demo =>
@@ -193,7 +193,7 @@ module Ready = {
                 isPageAdjacent
                 feed
                 renderEmptyState={renderFollowingEmptyState}
-                renderEndOfFeed={HomePagerUi.followingEnd}
+                renderEndOfFeed={FollowingEndOfFeed.render}
                 feedInfo={Nullable.make(feedInfo)}
               />
             } else {
@@ -312,7 +312,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
   switch readiness(preferences, pinnedFeedInfos, isLoading) {
   | Ready(preferences, pinnedFeedInfos) =>
     <LayoutHeaderUi.Screen testID="HomeScreen" noInsetTop={AppEnv.isNative}>
-      <HomeScreenUi.HeaderModeProvider>
+      <MainScrollProvider.HeaderModeProvider>
         {React.jsx(
           Ready.make,
           dict{
@@ -321,7 +321,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
             "pinnedFeedInfos": JsValue.toUnknown(pinnedFeedInfos),
           },
         )}
-      </HomeScreenUi.HeaderModeProvider>
+      </MainScrollProvider.HeaderModeProvider>
     </LayoutHeaderUi.Screen>
   | Waiting =>
     <LayoutHeaderUi.Screen>

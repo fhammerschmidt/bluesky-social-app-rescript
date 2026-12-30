@@ -13,3 +13,5 @@ external unmuteThread: RescriptAtproto.Client.method<threadParams, unit> = "unmu
 
 type props = {children?: React.element}
 let \"Provider": React.component<props>
+
+let make: React.component<props>

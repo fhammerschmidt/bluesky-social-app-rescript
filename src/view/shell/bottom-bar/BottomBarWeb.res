@@ -105,7 +105,7 @@ let make = () => {
     [accountControl],
   )
   <>
-    <SettingsRootUi.SwitchAccountDialog control=accountControl />
+    <SwitchAccount control=accountControl />
     <Reanimated.View
       role=#navigation
       style={Style.Array([

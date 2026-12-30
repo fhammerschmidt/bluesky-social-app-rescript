@@ -1,0 +1,11 @@
+{
+  "name": "@bsky.app/react-native-scroll-forwarder",
+  "namespace": "ScrollForwarder",
+  "dependencies": ["@rescript/react"],
+  "sources": ["src"],
+  "jsx": {"version": 4},
+  "package-specs": {"module": "esmodule", "in-source": true},
+  "suffix": ".res.js",
+  "module-variants": ["android", "ios"],
+  "sourceMap": {"enabled": "always", "mode": "linked", "sourcesContent": true}
+}

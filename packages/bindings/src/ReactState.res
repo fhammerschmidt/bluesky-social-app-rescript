@@ -381,3 +381,66 @@ external useEffect12: (
 ) => unit = "useEffect"
 
 @module("react") external useEffectEvent2: (('a, 'b) => unit) => ('a, 'b) => unit = "useEffectEvent"
+
+@module("react-dom") external flushSync: (unit => unit) => unit = "flushSync"
+
+@module("react")
+external useMemo14: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n),
+) => 'result = "useMemo"
+
+// Native useState setters accept the stored JS value directly. In an
+// optional-data state, do not box a raw undefined assignment as Some(undefined).
+external dispatchOptionalData: dispatcher<option<'value>> => 'value => unit = "%identity"
+
+@module("react")
+external useImperativeHandleRef4: (
+  option<ReactRef.t<'value>>,
+  unit => 'value,
+  ('a, 'b, 'c, 'd),
+) => unit = "useImperativeHandle"
+
+@module("react")
+external useCallback27: (
+  'fn,
+  (
+    'a,
+    'b,
+    'c,
+    'd,
+    'e,
+    'f,
+    'g,
+    'h,
+    'i,
+    'j,
+    'k,
+    'l,
+    'm,
+    'n,
+    'o,
+    'p,
+    'q,
+    'r,
+    's,
+    't,
+    'u,
+    'v,
+    'w,
+    'x,
+    'y,
+    'z,
+    'aa,
+  ),
+) => 'fn = "useCallback"
+
+@module("react")
+external useMemo13: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm),
+) => 'result = "useMemo"
+
+@module("react")
+external useCallback13: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm)) => 'fn =
+  "useCallback"

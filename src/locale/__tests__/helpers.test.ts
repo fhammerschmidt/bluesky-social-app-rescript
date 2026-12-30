@@ -1,7 +1,7 @@
 import {expect, test} from '@jest/globals'
 
-import {sanitizeAppLanguageSetting} from '#/locale/helpers'
 import {AppLanguage} from '#/locale/languages'
+import {sanitizeAppLanguageSetting} from '#/locale/localeHelpers'
 
 test('sanitizeAppLanguageSetting', () => {
   expect(sanitizeAppLanguageSetting('en')).toBe(AppLanguage.en)

@@ -313,7 +313,7 @@ module Inner = {
 
 @react.componentWithProps
 let \"FeedTrendingTopicsInterstitial" = ({feedSliceIndex}: props) => {
-  let {enabled} = TrendingPresentation.useTrendingConfig()
+  let {enabled} = ServiceConfigProvider.useTrendingConfig()
   let {trendingDisabled} = TrendingPreferences.useTrendingSettings()
   let {rightNavVisible} = RescriptUi.useLayoutBreakpoints()
   enabled && !trendingDisabled && !rightNavVisible ? <Inner feedSliceIndex /> : React.null
