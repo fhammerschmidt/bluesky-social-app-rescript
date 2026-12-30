@@ -1,7 +1,7 @@
 type profileInfo = {did: string, handle: string}
 // JS callers may additionally supply variadic path segments.
-@inline(never) let makeProfileLink: profileInfo => string
-@inline(never) let makeListLink: (string, string) => string
+let makeProfileLink: profileInfo => string
+let makeListLink: (string, string) => string
 type feedCacheKey = [#discover | #explore]
 let makeCustomFeedLink: (string, string, option<string>, option<feedCacheKey>) => string
 let makeTagLink: string => string
