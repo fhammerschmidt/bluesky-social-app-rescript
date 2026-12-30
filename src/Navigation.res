@@ -93,7 +93,6 @@ external snoozeEmailConfirmationPrompt: unit => unit = "snoozeEmailConfirmationP
 
 @val @scope("global") external bundleStartTime: float = "__BUNDLE_START_TIME__"
 
-@send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 @get external aaTest: PostUi.features => string = "AATest"
 @module("#/lib/once") external useCallOnce: (unit => unit) => unit => unit = "useCallOnce"
 
@@ -169,10 +168,10 @@ let make = ({?children, ?restricted}: props) => {
             if !Payload.isModerationNotificationPayload(payload) {
               Log.debug(notyLogger, "handlePushNotificationEntry: response", {"response": response})
             }
-            metric(
+            PostUi.metricEvent(
               ax,
-              "notifications:openApp",
-              {"reason": Payload.reason(payload), "causedBoot": true},
+              MetricEvent.notificationsOpenApp,
+              {reason: Payload.metricReason(payload), causedBoot: true},
             )
             switch Payload.classify(payload) {
             | Moderation(parsed) =>

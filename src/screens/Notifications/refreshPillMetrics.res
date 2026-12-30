@@ -1,6 +1,6 @@
 module Types = GroupedNotificationTypes
 
-type hideReason = [#left | #refreshed | #gone | #pressed]
+type hideReason = NotificationMetricPayloads.hideReason
 
 type hideInput = {
   isInView: bool,
@@ -35,12 +35,10 @@ type showing = {
   mutable timer: option<Timer.timeoutId>,
 }
 
-type metricProps = {tab: Types.feed, reason?: hideReason, shownMs?: float}
-type metric = (string, metricProps) => unit
 type top = {requestedAt: float}
 
 type input = {
-  metric: metric,
+  metric: 'payload. (MetricEvent.event<'payload>, 'payload) => unit,
   tab: Types.feed,
   isInView: bool,
   visible: bool,
@@ -61,7 +59,7 @@ let useRefreshPillMetrics = (
     | Pending =>
       Timer.clearOptionalTimeout(current.timer)
       current.impression = Counted
-      metric("notifications:refreshPill:impression", {tab: tab})
+      metric(MetricEvent.notificationsRefreshPillImpression, {tab: tab})
     | _ => ()
     }
   let end = (current, reason) => {
@@ -71,7 +69,7 @@ let useRefreshPillMetrics = (
     | Pending => ()
     | Counted | Pressed =>
       metric(
-        "notifications:refreshPill:hide",
+        MetricEvent.notificationsRefreshPillHide,
         {
           tab,
           reason: current.impression === Pressed ? #pressed : reason,
@@ -108,7 +106,10 @@ let useRefreshPillMetrics = (
     showing.current->Option.forEach(current => {
       count(current)
       current.impression = Pressed
-      metric("notifications:refreshPill:press", {tab, shownMs: Date.now() - current.shownAt})
+      metric(
+        MetricEvent.notificationsRefreshPillPress,
+        {tab, shownMs: Date.now() - current.shownAt},
+      )
     })
     onPress()
   }

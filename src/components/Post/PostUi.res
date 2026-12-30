@@ -14,7 +14,7 @@ external makeProfileLink: (Profile.view, array<string>) => string = "makeProfile
 @module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
-type analytics
+type analytics = MetricEvent.sink
 type features
 @module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
 @get external features: analytics => features = "features"
@@ -67,3 +67,11 @@ type logger
 @send external metricPayload: (analytics, string, 'payload) => unit = "metric"
 
 @send external metricEvent: (analytics, MetricEvent.event<'payload>, 'payload) => unit = "metric"
+
+@send
+external metricEventWithMetadata: (
+  analytics,
+  MetricEvent.event<'payload>,
+  'payload,
+  'metadata,
+) => unit = "metric"

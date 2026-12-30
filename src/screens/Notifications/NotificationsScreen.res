@@ -151,10 +151,10 @@ module NotificationsScreenInner = {
         | None => scrolledDownFeeds.current->Set.has(feed)
         }
         if !scrolledDown {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "notifications:refresh",
-            dict{"tab": JsValue.toUnknown(feed), "reason": JsValue.toUnknown(reason)},
+            MetricEvent.notificationsRefresh,
+            {tab: feed, reason: (reason :> NotificationMetricPayloads.refreshReason)},
           )
           refreshTab(feed, reach)->ignore
         } else {
@@ -188,14 +188,10 @@ module NotificationsScreenInner = {
       React.useCallback1(() => () => showHeader(), [showHeader]),
     )
     let logTabDisplayed = (page, reason) =>
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
-        "notifications:tabDisplayed",
-        dict{
-          "tab": JsValue.toUnknown((tabs[page]->Option.getOrThrow).feed),
-          "index": JsValue.toUnknown(page),
-          "reason": JsValue.toUnknown(reason),
-        },
+        MetricEvent.notificationsTabDisplayed,
+        {tab: (tabs[page]->Option.getOrThrow).feed, index: Int.toFloat(page), reason},
       )
     ReactNavigation.useFocusEffect(
       FeedRootUi.useNonReactiveCallback(() =>
