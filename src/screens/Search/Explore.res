@@ -4,14 +4,6 @@ let keyExtractor = (row: ExploreSections.item, _) => ExploreSections.key(row)
 let viewabilityConfig: AppList.viewabilityConfig = {itemVisiblePercentThreshold: 100}
 let popularInterests = Interests.popularInterests->Array.map(interest => (interest :> string))
 
-type userMetric = {
-  logContext: [#Explore],
-  recId: option<string>,
-  position: int,
-  suggestedDid: string,
-  category: Null.t<string>,
-}
-
 type moduleMetric = {\"module": string}
 
 @react.componentWithProps
@@ -325,14 +317,17 @@ let make = ({focusSearchInput}: props) => {
           | _ => false
           }
         )
-        let payload: userMetric = {
-          logContext: #Explore,
-          recId,
-          position: position == -1 ? 0 : position - 1,
-          suggestedDid: did,
-          category: Null.null,
-        }
-        PostUi.metricPayload(analytics, "suggestedUser:seen", payload)
+        PostUi.metricEvent(
+          analytics,
+          MetricEvent.suggestedUserSeen,
+          {
+            logContext: #Explore,
+            ?recId,
+            position: Int.toFloat(position == -1 ? 0 : position - 1),
+            suggestedDid: did,
+            category: Null.null,
+          },
+        )
       }
       Some("suggestedAccounts")
     | Feed({feed, ?recommendation}) =>
@@ -354,13 +349,20 @@ let make = ({focusSearchInput}: props) => {
         recommendation.recId->Option.getOr("legacy") ++
         ":" ++
         RescriptAtproto.StarterPackView.uri(view)
-      if JsValue.isTruthy(recommendation.recId) && !Set.has(seenStarterPacks.current, key) {
+      switch recommendation.recId {
+      | Some(recId) if JsValue.isTruthy(recId) && !Set.has(seenStarterPacks.current, key) =>
         seenStarterPacks.current->Set.add(key)
-        PostUi.metricPayload(
+        PostUi.metricEvent(
           analytics,
-          "starterPack:suggestion:seen",
-          ExploreRows.packMetric(view, recommendation),
+          MetricEvent.starterPackSuggestionSeen,
+          {
+            logContext: #Explore,
+            starterPack: RescriptAtproto.StarterPackView.uri(view),
+            recId,
+            position: Int.toFloat(recommendation.position),
+          },
         )
+      | _ => ()
       }
       Some("suggestedStarterPacks")
     | SliceItem({feed}) => Some("feed:feedgen|" ++ RescriptAtproto.FeedView.uri(feed))

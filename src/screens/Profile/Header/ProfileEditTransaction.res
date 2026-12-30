@@ -29,9 +29,6 @@ type saveArgs = {
 type log = {message: string}
 @module("#/logger") @scope("logger") external logError: (string, log) => unit = "error"
 
-@send
-external logPronounChange: (PostUi.analytics, string, PronounSuggestions.change) => unit = "metric"
-
 let saveProfile = (args: saveArgs) =>
   NativeControl.tryCatchSync(
     () => {
@@ -79,7 +76,7 @@ let saveProfile = (args: saveArgs) =>
             args.pronouns,
             suggestions,
           ) {
-          | Some(change) => logPronounChange(args.ax, "profile:pronouns:save", change)
+          | Some(change) => PostUi.metricEvent(args.ax, MetricEvent.profilePronounsSave, change)
           | None => ()
           }
           switch (nextLinks, written) {

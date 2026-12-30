@@ -63,23 +63,9 @@ type context = {
 
 type feedMetric = {feedUrl: string, logContext: [#Explore], recId: option<string>, position: int}
 
-type packMetric = {
-  starterPack: string,
-  logContext: [#Explore],
-  recId: option<string>,
-  position: int,
-}
-
 let feedMetric = (feed, recommendation: ExploreSections.recommendation): feedMetric => {
   feedUrl: RescriptAtproto.FeedView.uri(feed),
   logContext: #Explore,
-  recId: recommendation.recId,
-  position: recommendation.position,
-}
-
-let packMetric = (pack, recommendation: ExploreSections.recommendation): packMetric => {
-  logContext: #Explore,
-  starterPack: RescriptAtproto.StarterPackView.uri(pack),
   recId: recommendation.recId,
   position: recommendation.position,
 }
@@ -137,10 +123,7 @@ let render = (context: context, row: ExploreSections.item, index: int) => {
   | TrendingVideos(_) => <ExploreTrendingVideos />
   | Profile({profile, recId}) =>
     <ExploreSuggestedAccounts.ProfileCard
-      profile
-      moderationOpts={moderation->Option.getUnsafe}
-      recId={Nullable.fromOption(recId)}
-      position={Int.toFloat(index)}
+      profile moderationOpts={moderation->Option.getUnsafe} recId position={Int.toFloat(index)}
     />
   | ProfileEmpty(_) =>
     <NativeView style={Style.Array([Ui.pxLg, Ui.pbLg])}>
@@ -181,12 +164,19 @@ let render = (context: context, row: ExploreSections.item, index: int) => {
       <SearchStarterPackCard
         view
         onPress={Nullable.make(() =>
-          if JsValue.isTruthy(recommendation.recId) {
-            PostUi.metricPayload(
+          switch recommendation.recId {
+          | Some(recId) if JsValue.isTruthy(recId) =>
+            PostUi.metricEvent(
               analytics,
-              "starterPack:suggestion:press",
-              packMetric(view, recommendation),
+              MetricEvent.starterPackSuggestionPress,
+              {
+                logContext: #Explore,
+                starterPack: RescriptAtproto.StarterPackView.uri(view),
+                recId,
+                position: Int.toFloat(recommendation.position),
+              },
             )
+          | _ => ()
           }
         )}
       />

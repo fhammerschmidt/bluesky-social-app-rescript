@@ -168,12 +168,12 @@ let useSetVerificationPrefsMutation = () => {
   ReactQuery.useMutationWithVariables({
     mutationFn: async prefs => {
       await client->Client.call(Prefs.setVerificationPrefs, prefs)
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
         prefs.hideBadges
-          ? "verification:settings:hideBadges"
-          : "verification:settings:unHideBadges",
-        dict{},
+          ? MetricEvent.verificationSettingsHideBadges
+          : MetricEvent.verificationSettingsUnHideBadges,
+        {},
       )
       await invalidate(queryClient)
     },

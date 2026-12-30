@@ -250,12 +250,12 @@ let \"StepFinished" = React.component((_props: props) => {
         )
         switch (starterPack, listItems) {
         | (Some(pack), Some(items)) if JsValue.isTruthy(pack) && Array.length(items) > 0 =>
-          ax->PostUi.metric(
-            "starterPack:followAll",
-            dict{
-              "logContext": JsValue.toUnknown("Onboarding"),
-              "starterPack": JsValue.toUnknown(Pack.uri(pack)),
-              "count": JsValue.toUnknown(Array.length(items)),
+          ax->PostUi.metricEvent(
+            MetricEvent.starterPackFollowAll,
+            {
+              logContext: #Onboarding,
+              starterPack: Pack.uri(pack),
+              count: Int.toFloat(Array.length(items)),
             },
           )
         | _ => ()

@@ -153,7 +153,7 @@ let make = ({profile}: props) => {
     (queryClient, did),
   )
   let onPressAddToStarterPacks = React.useCallback2(() => {
-    PostUi.metric(analytics, "profile:addToStarterPack", dict{})
+    PostUi.metricEvent(analytics, MetricEvent.profileAddToStarterPack, {})
     openDialog(addToStarterPacksDialogControl)
   }, (addToStarterPacksDialogControl, analytics))
   let onPressShare = React.useCallback1(

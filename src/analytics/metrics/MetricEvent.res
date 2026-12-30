@@ -448,3 +448,141 @@ let inviteFollowersPromoPress: event<AppMetricPayloads.empty> = "invite:follower
 
 @inline
 let inviteFollowersPromoDismiss: event<AppMetricPayloads.empty> = "invite:followersPromo:dismiss"
+
+@inline let profileFollow: event<ProfileMetricPayloads.follow> = "profile:follow"
+
+@inline
+let profileFollowersView: event<ProfileMetricPayloads.followersView> = "profile:followers:view"
+
+@inline
+let profileFollowersPaginate: event<
+  ProfileMetricPayloads.followersPaginate,
+> = "profile:followers:paginate"
+
+@inline
+let profileFollowingView: event<ProfileMetricPayloads.followersView> = "profile:following:view"
+
+@inline
+let profileFollowingPaginate: event<
+  ProfileMetricPayloads.followersPaginate,
+> = "profile:following:paginate"
+
+@inline let profileMute: event<AppMetricPayloads.empty> = "profile:mute"
+@inline let profileUnmute: event<AppMetricPayloads.empty> = "profile:unmute"
+@inline let profileMuteReposts: event<AppMetricPayloads.empty> = "profile:muteReposts"
+@inline let profileUnmuteReposts: event<AppMetricPayloads.empty> = "profile:unmuteReposts"
+@inline let profileBlock: event<AppMetricPayloads.empty> = "profile:block"
+@inline let profileUnblock: event<AppMetricPayloads.empty> = "profile:unblock"
+@inline let suggestedUserFollow: event<SuggestedUserMetricPayloads.follow> = "suggestedUser:follow"
+@inline let suggestedUserPress: event<SuggestedUserMetricPayloads.press> = "suggestedUser:press"
+@inline let suggestedUserSeen: event<SuggestedUserMetricPayloads.seen> = "suggestedUser:seen"
+
+@inline
+let suggestedUserSeeMore: event<SuggestedUserMetricPayloads.seeMore> = "suggestedUser:seeMore"
+
+@inline
+let suggestedUserDismiss: event<SuggestedUserMetricPayloads.dismiss> = "suggestedUser:dismiss"
+
+@inline let profileUnfollow: event<ProfileMetricPayloads.unfollow> = "profile:unfollow"
+@inline let starterPackAddUser: event<StarterPackMetricPayloads.addUser> = "starterPack:addUser"
+
+@inline
+let starterPackRemoveUser: event<StarterPackMetricPayloads.removeUser> = "starterPack:removeUser"
+
+@inline let starterPackShare: event<StarterPackMetricPayloads.share> = "starterPack:share"
+
+@inline
+let starterPackFollowAll: event<StarterPackMetricPayloads.followAll> = "starterPack:followAll"
+
+@inline
+let starterPackSuggestionSeen: event<
+  StarterPackMetricPayloads.suggestionSeen,
+> = "starterPack:suggestion:seen"
+
+@inline
+let starterPackSuggestionPress: event<
+  StarterPackMetricPayloads.suggestionPress,
+> = "starterPack:suggestion:press"
+
+@inline let starterPackDelete: event<AppMetricPayloads.empty> = "starterPack:delete"
+@inline let starterPackOptOut: event<StarterPackMetricPayloads.optOut> = "starterPack:optOut"
+@inline let starterPackCreate: event<StarterPackMetricPayloads.create> = "starterPack:create"
+
+@inline
+let starterPackConvertToList: event<
+  StarterPackMetricPayloads.convertToList,
+> = "starterPack:convertToList"
+
+@inline
+let starterPackCtaPress: event<StarterPackMetricPayloads.starterPack> = "starterPack:ctaPress"
+
+@inline let starterPackOpened: event<StarterPackMetricPayloads.starterPack> = "starterPack:opened"
+
+@inline
+let profileHeaderSuggestedFollowsCardPress: event<
+  AppMetricPayloads.empty,
+> = "profile:header:suggestedFollowsCard:press"
+
+@inline let profileAddToStarterPack: event<AppMetricPayloads.empty> = "profile:addToStarterPack"
+@inline let reportDialogOpen: event<ReportMetricPayloads.dialogOpen> = "reportDialog:open"
+@inline let reportDialogClose: event<AppMetricPayloads.empty> = "reportDialog:close"
+@inline let reportDialogSuccess: event<ReportMetricPayloads.success> = "reportDialog:success"
+@inline let reportDialogFailure: event<AppMetricPayloads.empty> = "reportDialog:failure"
+@inline let verificationCreate: event<AppMetricPayloads.empty> = "verification:create"
+@inline let verificationRevoke: event<AppMetricPayloads.empty> = "verification:revoke"
+@inline let verificationBadgeClick: event<AppMetricPayloads.empty> = "verification:badge:click"
+
+@inline
+let verificationLearnMore: event<VerificationMetricPayloads.learnMore> = "verification:learn-more"
+
+@inline
+let verificationSettingsHideBadges: event<
+  AppMetricPayloads.empty,
+> = "verification:settings:hideBadges"
+
+@inline
+let verificationSettingsUnHideBadges: event<
+  AppMetricPayloads.empty,
+> = "verification:settings:unHideBadges"
+
+@inline
+let profileAssociatedGermClickToChat: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:click-to-chat"
+
+@inline
+let profileAssociatedGermClickSelfInfo: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:click-self-info"
+
+@inline
+let profileAssociatedGermSelfDisconnect: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:self-disconnect"
+
+@inline
+let profileAssociatedGermSelfReconnect: event<
+  AppMetricPayloads.empty,
+> = "profile:associated:germ:self-reconnect"
+
+@inline let profileLinksClick: event<ProfileMetricPayloads.linksClick> = "profile:links:click"
+
+@inline
+let profileLinksImpression: event<
+  ProfileMetricPayloads.linksImpression,
+> = "profile:links:impression"
+
+@inline let profileEditOpen: event<AppMetricPayloads.empty> = "profile:edit:open"
+@inline let profilePronounsSave: event<ProfileMetricPayloads.pronounsSave> = "profile:pronouns:save"
+
+@inline
+let profileLinksEditorOpen: event<
+  ProfileMetricPayloads.linksEditorOpen,
+> = "profile:links:editorOpen"
+
+@inline let profileLinksAdd: event<ProfileMetricPayloads.linksAdd> = "profile:links:add"
+@inline let profileLinksRemove: event<ProfileMetricPayloads.linksAdd> = "profile:links:remove"
+@inline let profileLinksPreview: event<ProfileMetricPayloads.linksClick> = "profile:links:preview"
+
+@inline
+let profileLinksRejected: event<ProfileMetricPayloads.linksRejected> = "profile:links:rejected"

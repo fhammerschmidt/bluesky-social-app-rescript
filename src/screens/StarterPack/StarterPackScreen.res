@@ -126,11 +126,7 @@ module Loaded = {
     let (link, setLink) = ReactState.useEmptyStringState()
     let (imageLoaded, setImageLoaded) = ReactState.useBoolState(false)
     React.useEffect2(() => {
-      PostUi.metric(
-        ax,
-        "starterPack:opened",
-        dict{"starterPack": JsValue.toUnknown(Pack.uri(starterPack))},
-      )
+      PostUi.metricEvent(ax, MetricEvent.starterPackOpened, {starterPack: Pack.uri(starterPack)})
       None
     }, (ax, Pack.uri(starterPack)))
     let onOpenShareDialog = React.useCallback3(() => {
