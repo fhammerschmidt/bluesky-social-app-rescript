@@ -17,7 +17,7 @@ const mockSet = jest.fn<void, [boolean]>()
 const mockNanoid = jest.fn(() => 'new-id')
 const mockShared = {set: mockSet}
 
-jest.mock('#/lib/hotkeys', () => ({
+jest.mock('#/lib/Hotkeys', () => ({
   useHotkeysContext: () => ({
     disableScope: mockDisableScope,
     enableScope: mockEnableScope,

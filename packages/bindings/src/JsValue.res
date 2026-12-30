@@ -36,3 +36,5 @@ external applyOne: ('arg => 'result, 'receiver, array<'arg>) => 'result = "apply
 // Capture the original console function as a first-class raw rejection callback.
 type consoleErrorReporter = JsPromise.reason => unknown
 @val @scope("console") external consoleErrorReporter: consoleErrorReporter = "error"
+
+@val @scope("console") external consoleDebug: (string, 'a) => unit = "debug"

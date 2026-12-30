@@ -199,3 +199,45 @@ external asComposableGroup: composedGesture => composableGesture = "%identity"
 
 @variadic @module("react-native-gesture-handler")
 external useCompetingGroup: array<composableGesture> => composedGesture = "useCompetingGestures"
+
+type panBeginEvent = {
+  handlerTag: float,
+  numberOfPointers: float,
+  pointerType: int,
+  x: float,
+  y: float,
+  absoluteX: float,
+  absoluteY: float,
+  stylusData: {
+    tiltX: float,
+    tiltY: float,
+    azimuthAngle: float,
+    altitudeAngle: float,
+    pressure: float,
+  },
+}
+
+type panActiveEvent = {
+  ...panBeginEvent,
+  changeX: float,
+  changeY: float,
+  translationX: float,
+  translationY: float,
+  velocityX: float,
+  velocityY: float,
+}
+
+type panDeactivateEvent = {...panActiveEvent, canceled: bool}
+type panFinalizeEvent = {...panBeginEvent, canceled: bool}
+
+type globalPanConfig = {
+  runOnJS: bool,
+  enabled: bool,
+  onBegin: panBeginEvent => unit,
+  onUpdate: panActiveEvent => unit,
+  onDeactivate: panDeactivateEvent => unit,
+  onFinalize: panFinalizeEvent => unit,
+}
+
+@module("react-native-gesture-handler")
+external useGlobalPan: globalPanConfig => panGesture = "usePanGesture"

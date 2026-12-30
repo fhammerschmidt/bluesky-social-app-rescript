@@ -6,3 +6,6 @@ type t
 @send external emitEmpty: (t, string) => bool = "emit"
 
 @send external off: (t, string, unit => unit) => unit = "off"
+
+@send external on: (t, string, 'payload => unit) => t = "on"
+@send external offPayload: (t, string, 'payload => unit) => t = "off"
