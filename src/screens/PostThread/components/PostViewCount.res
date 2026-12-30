@@ -50,10 +50,10 @@ let \"PostViewCount" = React.component(({post}: props) => {
     BadgeUi.openDialog(control)
   }
   let onShowViewCountsChange = show => {
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      show ? "postViewCounts:show" : "postViewCounts:hide",
-      dict{"context": JsValue.toUnknown("interstitial")},
+      show ? MetricEvent.postViewCountsShow : MetricEvent.postViewCountsHide,
+      {context: #interstitial},
     )
     setHidePostViewCounts(
       !show,
@@ -130,7 +130,7 @@ let \"PostViewCount" = React.component(({post}: props) => {
                     },
                   )}
                 </RescriptUi.Text>
-                {showHint ? <PostViewCountUi.Dot inline=true /> : ReactElements.falseNode}
+                {showHint ? <Dot inline=true /> : ReactElements.falseNode}
               </>
             }}
           </PostViewCountUi.Button>

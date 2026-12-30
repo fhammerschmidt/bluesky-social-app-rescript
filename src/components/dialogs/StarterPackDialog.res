@@ -7,7 +7,6 @@ type props = {control: DialogTypes.control, targetDid: string, enabled?: bool}
 type wizardParams = {fromDialog: bool, targetDid: string, onSuccess: unit => unit}
 type log = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, log) => unit = "error"
-@send external metric: (PostUi.analytics, string, {starterPack: string}) => unit = "metric"
 @module("#/components/Loader") external loaderIcon: TEMPLATE.icon = "Loader"
 
 module Loader = {
@@ -138,12 +137,20 @@ module StarterPackItem = {
         switch membership {
         | NotMember =>
           addMembership({listUri, actorDid: targetDid})
-          metric(analytics, "starterPack:addUser", {starterPack: starterPackUri})
+          PostUi.metricEvent(
+            analytics,
+            MetricEvent.starterPackAddUser,
+            {starterPack: starterPackUri},
+          )
         | Member(listItem) =>
           let membershipUri = RescriptAtproto.Graph.listItemUri(listItem)
           if JsValue.isTruthy(membershipUri) {
             removeMembership({listUri, actorDid: targetDid, membershipUri})
-            metric(analytics, "starterPack:removeUser", {starterPack: starterPackUri})
+            PostUi.metricEvent(
+              analytics,
+              MetricEvent.starterPackRemoveUser,
+              {starterPack: starterPackUri},
+            )
           } else {
             JsValue.consoleErrorMessage("Cannot remove: missing membership URI")
           }
@@ -353,7 +360,7 @@ module StarterPackList = {
 @react.componentWithProps
 let make = ({control, targetDid, ?enabled}: props) => {
   let navigation = ReactNavigation.useNavigation()
-  let requireEmailVerification = DmEmailVerification.useRequireEmailVerification()
+  let requireEmailVerification = UseRequireEmailVerification.useRequireEmailVerification()
   let navToWizard = React.useCallback3(() => {
     DialogTypes.closeControl(control)
     ReactNavigation.navigateWithParams(
@@ -376,7 +383,7 @@ let make = ({control, targetDid, ?enabled}: props) => {
   }, (navigation, control, targetDid))
   let wrappedNavToWizard = requireEmailVerification(
     navToWizard,
-    {
+    ~config={
       instructions: [
         React.jsxKeyed(
           Lingui.transComponent,

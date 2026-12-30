@@ -76,7 +76,7 @@ jest.mock('#/logger', () => ({
     error: (name: string, meta: unknown) => mockEvents.push([name, meta]),
   },
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     getClient: () => ({getOptions: () => ({enabled: mockEnabled})}),
     captureFeedback: (payload: unknown, options: unknown) => {

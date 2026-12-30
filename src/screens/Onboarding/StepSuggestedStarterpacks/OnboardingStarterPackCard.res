@@ -24,25 +24,26 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
   let recommendationKey =
     recId->Nullable.fromOption->Nullable.toOption->Option.getOr("legacy") ++ ":" ++ Pack.uri(view)
   let onVisible = React.useCallback5(() => {
-    if (
-      JsValue.isTruthy(recId) &&
+    switch recId {
+    | Some(recId)
+      if JsValue.isTruthy(recId) &&
       !(
         seenRecommendationRef.current->Option.mapOr(
           false,
           previous => previous == recommendationKey,
         )
-      )
-    ) {
+      ) =>
       seenRecommendationRef.current = Some(recommendationKey)
-      ax->PostUi.metric(
-        "starterPack:suggestion:seen",
-        dict{
-          "logContext": JsValue.toUnknown("Onboarding"),
-          "starterPack": JsValue.toUnknown(Pack.uri(view)),
-          "recId": JsValue.toUnknown(recId),
-          "position": JsValue.toUnknown(position),
+      ax->PostUi.metricEvent(
+        MetricEvent.starterPackSuggestionSeen,
+        {
+          logContext: #Onboarding,
+          starterPack: Pack.uri(view),
+          recId,
+          position: Int.toFloat(position),
         },
       )
+    | _ => ()
     }
   }, (ax, position, recId, recommendationKey, Pack.uri(view)))
   let onLayout = OnboardingLayout.useOnboardingScrollViewVisibility(visibilityRef, onVisible)
@@ -123,14 +124,14 @@ let \"StarterPackCard" = React.component(({view, recId, position}: props) => {
           l(Lingui.msgTag`All accounts have been followed!`),
           {kind: #success},
         )
-        ax->PostUi.metric(
-          "starterPack:followAll",
-          dict{
-            "logContext": JsValue.toUnknown("Onboarding"),
-            "starterPack": JsValue.toUnknown(Pack.uri(view)),
-            "count": JsValue.toUnknown(Array.length(dids)),
-            "recId": JsValue.toUnknown(recId),
-            "position": JsValue.toUnknown(position),
+        ax->PostUi.metricEvent(
+          MetricEvent.starterPackFollowAll,
+          {
+            logContext: #Onboarding,
+            starterPack: Pack.uri(view),
+            count: Int.toFloat(Array.length(dids)),
+            ?recId,
+            position: Int.toFloat(position),
           },
         )
       },

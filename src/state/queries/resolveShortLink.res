@@ -1,7 +1,6 @@
 @module("#/lib/link-meta/linkMetaShortLink")
 external resolveShortLink: string => promise<string> = "resolveShortLink"
 
-@module("#/state/queries/index") @scope(("STALE", "HOURS")) external oneHour: float = "ONE"
 let rootUri = "https://go.bsky.app/"
 let rqkeyRoot = "resolved-short-link"
 let \"RQKEY" = code => [rqkeyRoot, code]
@@ -17,5 +16,5 @@ let useResolvedStarterPackShortLink = ({code}: props) =>
     },
     retry: 1,
     enabled: JsValue.isTruthy(code),
-    staleTime: oneHour,
+    staleTime: QueryTiming.oneHour,
   })

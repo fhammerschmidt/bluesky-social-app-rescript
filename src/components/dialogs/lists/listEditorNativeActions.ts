@@ -2,7 +2,7 @@ import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
 
 import {shortenLinks, stripInvalidMentions} from '#/lib/strings/richTextManip'
 import {logger} from '#/logger'
-import {type ImageMeta} from '#/state/gallery'
+import {type ImageMeta} from '#/state/ComposerImageState'
 import {
   type useListCreateMutation,
   type useListMetadataMutation,

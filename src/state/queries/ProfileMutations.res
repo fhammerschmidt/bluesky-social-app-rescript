@@ -1,53 +1,7 @@
 module Client = RescriptAtproto.Client
 module Profile = ProfileModeration
 
-type followLogContext = [
-  | #RecommendedFollowsItem
-  | #PostThreadItem
-  | #ProfileCard
-  | #ProfileHeader
-  | #ProfileHeaderSuggestedFollows
-  | #ProfileMenu
-  | #ProfileHoverCard
-  | #AvatarButton
-  | #StarterPackProfilesList
-  | #FeedInterstitial
-  | #PostOnboardingFindFollows
-  | #ImmersiveVideo
-  | #ExploreSuggestedAccounts
-  | #OnboardingSuggestedAccounts
-  | #FindContacts
-  | #GroupChat
-  | #NotificationExpandedProfileCard
-  | #NotificationFollowRow
-  | #NotificationFollowersTabRow
-  | #NotificationContactMatchRow
-]
-
-type followMetric = {
-  logContext: followLogContext,
-  didBecomeMutual: option<bool>,
-  followeeClout: option<float>,
-  followeeDid: string,
-  followerClout: option<float>,
-  position: option<float>,
-  contextProfileDid: option<string>,
-}
-
-@send
-external profileFollowMetric: (PostUi.analytics, @as("profile:follow") _, followMetric) => unit =
-  "metric"
-
-type unfollowMetric = {logContext: followLogContext}
-
-@send
-external profileUnfollowMetric: (
-  PostUi.analytics,
-  @as("profile:unfollow") _,
-  unfollowMetric,
-) => unit = "metric"
-
-@module("#/analytics/metrics") external toClout: Nullable.t<float> => option<float> = "toClout"
+type followLogContext = ProfileMetricPayloads.followContext
 
 @module("#/state/userActionHistory") external recordFollow: array<string> => unit = "follow"
 @module("#/state/userActionHistory") external recordUnfollow: array<string> => unit = "unfollow"
@@ -79,22 +33,23 @@ let useProfileFollowMutation = (logContext, profile, position, contextProfileDid
           ProfileQueryCache.findProfileQueryData(queryClient, account.did)->Nullable.toOption
         )
       captureAction(#follow, None)
-      profileFollowMetric(
+      PostUi.metricEvent(
         ax,
+        MetricEvent.profileFollow,
         {
           logContext,
           didBecomeMutual: Profile.viewer(profile)
           ->Nullable.toOption
           ->Option.map(viewer => JsValue.isTruthy(Profile.followedBy(viewer))),
           followeeClout: JsObject.hasProperty(profile, "followersCount")
-            ? toClout(Profile.followersCount(profile))
+            ? AnalyticsMetrics.toClout(Profile.followersCount(profile))
             : None,
           followeeDid: did,
-          followerClout: toClout(
+          followerClout: AnalyticsMetrics.toClout(
             ownProfile->Option.mapOr(Nullable.Undefined, Profile.followersCount),
           ),
-          position,
-          contextProfileDid,
+          ?position,
+          ?contextProfileDid,
         },
       )
       await pdsClient->Client.call(GraphActions.follow, {did: did})
@@ -107,7 +62,11 @@ let useProfileUnfollowMutation = logContext => {
   let pdsClient = ListQueryContext.usePdsClient()
   ReactQuery.useMutationWithVariables({
     ReactQuery.mutationFn: async ({followUri}: unfollowParams) => {
-      profileUnfollowMetric(ax, {logContext: logContext})
+      PostUi.metricEvent(
+        ax,
+        MetricEvent.profileUnfollow,
+        {logContext: (logContext :> ProfileMetricPayloads.unfollowContext)},
+      )
       await pdsClient->Client.call(GraphActions.deleteFollow, followUri)
     },
   })
@@ -314,10 +273,10 @@ let mutePatch = (scope, muted): ProfileShadow.patch =>
 
 let muteMetric = (scope, mute) =>
   switch (scope, mute) {
-  | (EntireAccount, true) => "profile:mute"
-  | (EntireAccount, false) => "profile:unmute"
-  | (RepostsOnly, true) => "profile:muteReposts"
-  | (RepostsOnly, false) => "profile:unmuteReposts"
+  | (EntireAccount, true) => MetricEvent.profileMute
+  | (EntireAccount, false) => MetricEvent.profileUnmute
+  | (RepostsOnly, true) => MetricEvent.profileMuteReposts
+  | (RepostsOnly, false) => MetricEvent.profileUnmuteReposts
   }
 
 let useMuteQueue = (policy, profile) => {
@@ -336,7 +295,7 @@ let useMuteQueue = (policy, profile) => {
       } else {
         await unmuteMutation.mutateAsync({did: did})
       }
-      PostUi.metric(ax, muteMetric(scope, shouldMute), dict{})
+      PostUi.metricEvent(ax, muteMetric(scope, shouldMute), {})
       policy.confirmed(shouldMute)
     },
     onSuccess: finalMuted => {
@@ -417,13 +376,13 @@ let useProfileBlockMutationQueue = profile => {
     runMutation: async (previous, shouldBlock) =>
       if shouldBlock {
         let {uri} = await blockMutation.mutateAsync({did: did})
-        PostUi.metric(ax, "profile:block", dict{})
+        PostUi.metricEvent(ax, MetricEvent.profileBlock, {})
         Some(RescriptAtproto.AtUri.uriStringToString(uri))
       } else {
         switch previous {
         | Some(blockUri) if blockUri !== "" =>
           await unblockMutation.mutateAsync({did, blockUri})
-          PostUi.metric(ax, "profile:unblock", dict{})
+          PostUi.metricEvent(ax, MetricEvent.profileUnblock, {})
         | _ => ()
         }
         None

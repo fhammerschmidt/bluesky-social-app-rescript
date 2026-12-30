@@ -214,13 +214,10 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
   }, (profile, queryClient, onBeforePress))
   let onOpenLiveStatus = () => {
     haptics.tap()
-    PostUi.metric(
+    PostUi.metricEvent(
       ax,
-      "live:card:open",
-      dict{
-        "subject": JsValue.toUnknown(profile->ProfileModeration.did),
-        "from": JsValue.toUnknown("post"),
-      },
+      MetricEvent.liveCardOpen,
+      {subject: profile->ProfileModeration.did, from: #post},
     )
     liveControl->BadgeUi.openDialog
   }
@@ -239,7 +236,9 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
     Style.Object(dict{"borderRadius": JsValue.toUnknown(AvatarPreviewUi.size(props) > 32. ? 8 : 3)})
   | _ => RescriptUi.roundedFull
   }
-  <AvatarPreviewUi.ProfileHoverCard did={profile->ProfileModeration.did} disable=disableHoverCard>
+  <ProfileHoverCardUi
+    did={profile->ProfileModeration.did} disable=?{Nullable.toOption(disableHoverCard)}
+  >
     {if JsValue.isTruthy(disableNavigation) {
       avatarEl
     } else {
@@ -273,7 +272,7 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
         </AvatarPreviewUi.Link>
       }
     }}
-  </AvatarPreviewUi.ProfileHoverCard>
+  </ProfileHoverCardUi>
 }
 
 let \"PreviewableUserAvatar" = React.memo(React.component(\"PreviewableUserAvatar"))

@@ -38,7 +38,7 @@ let \"GifPickerItem" = ({gif, onSelectGif}: props) => {
   let t = Ui.useTheme()
   let aspectRatio = Types.aspectRatio(gif)
   let onPress = () => {
-    ax->PostUi.metric("composer:gif:select", dict{})
+    ax->PostUi.metricEvent(MetricEvent.composerGifSelect, {})
     onSelectGif(gif)
   }
   <TileButton

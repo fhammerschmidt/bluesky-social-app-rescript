@@ -13,7 +13,7 @@ type postRecord = {
 }
 
 type threadgateRecord
-type threadgateView = {record: unknown}
+type threadgateView = {record: unknown, lists?: array<RescriptAtproto.Graph.listView>}
 @get external threadgate: RescriptAtproto.PostView.t => Nullable.t<threadgateView> = "threadgate"
 @get external threadgatePresent: RescriptAtproto.PostView.t => threadgateView = "threadgate"
 
@@ -77,15 +77,6 @@ type composer = {openComposer: replyParams => unknown}
 
 @module("#/lib/hooks/useOpenComposer")
 external useOpenComposer: unit => composer = "useOpenComposer"
-
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: [#FeedItem],
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
 
 @module("#/state/queries/profile")
 external unstableCacheProfileView: (ReactQuery.client, ProfileModeration.view) => unknown =
@@ -166,7 +157,7 @@ type embedProps = {
   onOpen: unit => unit,
   viewContext: PostEmbed.viewContext,
   post: RescriptAtproto.PostView.t,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
 }
 
 @module("#/components/Post/Embed/PostEmbed") external embed: React.component<embedProps> = "Embed"
@@ -282,3 +273,5 @@ type replyAuthorProps = {parentAuthor: string}
 external replyAuthor: React.component<replyAuthorProps> = "PostRepliedTo"
 
 @set external setThreadgateRecord: (threadgateView, threadgateRecord) => unit = "record"
+
+@get external recordEmbed: postRecord => Nullable.t<unknown> = "embed"

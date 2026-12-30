@@ -61,7 +61,7 @@ let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions)
         {retry: true, wait: None}
       } else {
         createdFailures := createdFailures.contents + 1
-        if createdFailures.contents < Constants.\"MULTIPART_FINISH_ATTEMPTS" {
+        if createdFailures.contents < MultipartConstants.\"MULTIPART_FINISH_ATTEMPTS" {
           {
             retry: true,
             wait: Some(

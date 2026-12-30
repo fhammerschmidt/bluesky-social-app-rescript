@@ -24,8 +24,9 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/lib/constants', () => ({
   MOD_PROXY_SERVICE: 'did:plc:proxy#atproto_labeler',
 }))
-jest.mock('#/state/queries', () => ({
-  STALE: {MINUTES: {ONE: 60000}, SECONDS: {THIRTY: 30000}},
+jest.mock('#/state/queries/QueryTiming', () => ({
+  oneMinute: 60000,
+  thirtySeconds: 30000,
 }))
 jest.mock('#/state/queries/StructuredQueryKey', () => ({
   createQueryKey: (root: unknown, args: unknown, options = {}) => [

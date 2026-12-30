@@ -28,7 +28,7 @@ external unstableCacheProfileView: (queryClient, Profile.view) => unit = "unstab
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, string) => string = "niceDate"
-@module("#/lib/strings/constants") external nonBreakingSpace: string = "NON_BREAKING_SPACE"
+let nonBreakingSpace = StringConstants.nonBreakingSpace
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
 type actorStatus = {isActive: bool}
 
@@ -130,7 +130,7 @@ let \"PostMeta" = React.component((opts: props) => {
   let authorPress = linkDisabled ? None : Some(onBeforePressAuthor)
   let byline =
     <View style=bylineStyle>
-      <PostUi.ProfileHoverCard did={Profile.did(author)}>
+      <ProfileHoverCardUi did={Profile.did(author)}>
         <View style=bylineStyle>
           {React.jsx(
             maybeLinkText,
@@ -176,7 +176,7 @@ let \"PostMeta" = React.component((opts: props) => {
             },
           )}
         </View>
-      </PostUi.ProfileHoverCard>
+      </ProfileHoverCardUi>
       <TimeElapsed timestamp={opts.timestamp}>
         {({timeElapsed}: TimeElapsed.elapsed) =>
           React.jsx(

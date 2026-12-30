@@ -86,22 +86,16 @@ let \"ProfileHeaderShell" = React.component((
   let isActive = live->LiveStatusTypes.isActive
   React.useEffect3(() => {
     if isActive {
-      ax->PostUi.metric(
-        "live:view:profile",
-        dict{"subject": JsValue.toUnknown(profile->Profile.did)},
-      )
+      ax->PostUi.metricEvent(MetricEvent.liveViewProfile, {subject: profile->Profile.did})
     }
     None
   }, (ax, isActive, profile->Profile.did))
   let onPressAvi = ReactState.useCallback8(() => {
     if live->LiveStatusTypes.isActive {
       haptics.tap()
-      ax->PostUi.metric(
-        "live:card:open",
-        dict{
-          "subject": JsValue.toUnknown(profile->Profile.did),
-          "from": JsValue.toUnknown("profile"),
-        },
+      ax->PostUi.metricEvent(
+        MetricEvent.liveCardOpen,
+        {subject: profile->Profile.did, from: #profile},
       )
       liveStatusControl->BadgeUi.openDialog
     } else {

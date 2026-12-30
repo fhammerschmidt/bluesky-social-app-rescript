@@ -34,9 +34,10 @@ jest.unmock('multiformats/cid')
 jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
   useFeedFeedbackCore: jest.fn(),
 }))
-jest.mock('#/components/HoverTooltip', () => ({
-  HoverTooltip: ({children}: {children: React.ReactNode}) => children,
-}))
+jest.mock('#/components/HoverTooltip', () => {
+  const HoverTooltip = ({children}: {children: React.ReactNode}) => children
+  return {HoverTooltip, make: HoverTooltip}
+})
 jest.mock('#/analytics', () => ({
   useAnalytics: () => ({metric: mockMetric}),
 }))
@@ -64,7 +65,7 @@ jest.mock('#/lib/hooks/useOpenComposer', () => ({
 }))
 let mockDevMode = false
 const mockSetString = jest.fn()
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDevMode],
 }))
 jest.mock('expo-clipboard', () => ({

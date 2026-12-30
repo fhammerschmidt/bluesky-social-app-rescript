@@ -85,7 +85,11 @@ let make = (props: props) => {
               variant=#solid
               color=#primary
               onPress={() =>
-                PostUi.metricRaw(analytics, "ageAssurance:navigateToSettings", dict{})->ignore}
+                PostUi.metricEvent(
+                  analytics,
+                  MetricEvent.ageAssuranceNavigateToSettings,
+                  {},
+                )->ignore}
             >
               <BadgeUi.ButtonText>
                 {React.jsx(Lingui.transComponent, Lingui.msgTag`Go to account settings`)}

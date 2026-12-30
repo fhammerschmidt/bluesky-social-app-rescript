@@ -7,6 +7,7 @@ type payload
 external fromNative: unknown => payload = "%identity"
 @get external rawReason: unknown => unknown = "reason"
 @get external reason: payload => string = "reason"
+@get external metricReason: payload => NotificationMetricPayloads.reason = "reason"
 @get external recipientDid: payload => string = "recipientDid"
 @get external convoId: payload => string = "convoId"
 @get external uri: payload => string = "uri"

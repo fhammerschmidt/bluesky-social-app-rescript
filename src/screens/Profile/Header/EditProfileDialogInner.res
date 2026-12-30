@@ -18,7 +18,7 @@ let make = ({profile, onUpdate, setDirty, onPressCancel}: props) => {
   let ax = PostUi.useAnalytics()
   let control = Dialog.useDialogContext()
   // The dialog contents mount per open.
-  Once.useCallOnce(Some(() => PostUi.metric(ax, "profile:edit:open", dict{})))(None)
+  Once.useCallOnce(Some(() => PostUi.metricEvent(ax, MetricEvent.profileEditOpen, {})))(None)
   let verification = VerificationState.useSimpleVerificationState({
     VerificationState.profile: profile,
   })
@@ -62,10 +62,10 @@ let make = ({profile, onUpdate, setDirty, onPressCancel}: props) => {
   React.useEffect2(() => {
     switch storedLinks {
     | Nullable.Value(storedLinks) if linksEnabled =>
-      PostUi.metric(
+      PostUi.metricEvent(
         ax,
-        "profile:links:editorOpen",
-        dict{"linkCount": JsValue.toUnknown(storedLinks->Array.length)},
+        MetricEvent.profileLinksEditorOpen,
+        {linkCount: Int.toFloat(storedLinks->Array.length)},
       )
     | _ => ()
     }

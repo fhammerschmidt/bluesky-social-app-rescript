@@ -98,7 +98,7 @@ let make = (
             analytics,
             metricContext,
             metric,
-            #"atmosphere:appCard:detailsOpened",
+            MetricEvent.atmosphereAppCardDetailsOpened,
           )
           BadgeUi.openDialog(control)
         }}

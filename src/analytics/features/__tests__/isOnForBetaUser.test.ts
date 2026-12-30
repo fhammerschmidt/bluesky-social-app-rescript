@@ -3,7 +3,7 @@ import {beforeEach, describe, expect, it, jest} from '@jest/globals'
 
 import {Features, features, isOnForBetaUser} from '#/analytics/features'
 
-jest.mock('#/analytics/features/client', () => ({
+jest.mock('#/analytics/features/GrowthBookClient', () => ({
   createGrowthBook: () => {
     const {GrowthBook: MockGrowthBook} = jest.requireActual<
       typeof import('@growthbook/growthbook')
@@ -12,7 +12,7 @@ jest.mock('#/analytics/features/client', () => ({
   },
   refreshGrowthBook: jest.fn(),
 }))
-jest.mock('#/analytics/features/bootstrap', () => ({
+jest.mock('#/analytics/features/FeatureBootstrap', () => ({
   readFeatureBootstrap: () => Promise.resolve(),
 }))
 

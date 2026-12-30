@@ -30,24 +30,6 @@ type navigateParams = {conversation: string, accept: bool}
 external navigate: (AfterReportUi.navigation, [#MessagesConversation], navigateParams) => unit =
   "navigate"
 
-type emailControl
-
-@module("#/components/dialogs/EmailDialog")
-external useEmailControl: unit => emailControl = "useEmailDialogControl"
-
-type emailScreen
-
-@module("#/components/dialogs/EmailDialog") @scope("EmailDialogScreenID")
-external verify: emailScreen = "Verify"
-
-type emailConfig = {
-  id: emailScreen,
-  instructions: array<React.element>,
-  onCloseWithoutVerifying?: unit => unit,
-}
-
-@send external openEmail: (emailControl, emailConfig) => unit = "open"
-
 module Root = {
   type props = {children: React.element}
   @module("#/components/Menu") external make: React.component<props> = "Root"

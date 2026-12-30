@@ -19,9 +19,6 @@ external updateHandle: Client.method<handleInput, unit> = "updateHandle"
 @module("#/lexicons") @scope(("com", "atproto", "identity"))
 external resolveHandle: Client.method<handleInput, resolved> = "resolveHandle"
 
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external fiveMinutes: float = "FIVE"
-@module("#/state/queries") @scope("STALE") external infinity: float = "INFINITY"
-
 let useFetchHandle = () => {
   let queryClient = Query.useQueryClient()
   let client = ListQueryContext.useAppviewClient()
@@ -30,7 +27,7 @@ let useFetchHandle = () => {
       let data = await Query.fetchStaleQuery(
         queryClient,
         {
-          staleTime: fiveMinutes,
+          staleTime: QueryTiming.fiveMinutes,
           queryKey: fetchHandleQueryKey(handleOrDid),
           queryFn: () => Client.call(client, getProfile, {actor: handleOrDid}),
         },
@@ -71,7 +68,7 @@ let useFetchDid = () => {
       Query.fetchStaleQuery(
         queryClient,
         {
-          staleTime: infinity,
+          staleTime: QueryTiming.staleForever,
           queryKey: fetchDidQueryKey(handleOrDid),
           queryFn: async () =>
             if !String.startsWith(handleOrDid, "did:") {

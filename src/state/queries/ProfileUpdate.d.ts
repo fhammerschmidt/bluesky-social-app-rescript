@@ -1,7 +1,7 @@
 import {type Un$Typed} from '@atproto/lex'
 import {type UseMutationResult} from '@tanstack/react-query'
 
-import {type ImageMeta} from '#/state/gallery'
+import {type ImageMeta} from '#/state/ComposerImageState'
 import {type app} from '#/lexicons'
 
 interface ProfileUpdateParams {

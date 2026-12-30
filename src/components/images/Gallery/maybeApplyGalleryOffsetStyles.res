@@ -73,8 +73,10 @@ let maybeApplyGalleryOffsetStyles = (placement, props: props) => {
     Style.Undefined
   } else {
     // Legacy images require the gate; multi-item galleries always expand.
-    let enabled =
-      FeatureBindings.features->FeatureBindings.isOn(FeatureBindings.postGalleryEmbedEnable)
+    let enabled = GrowthBook.isOn(
+      Features.features,
+      Dict.getUnsafe(Features.\"Features", "PostGalleryEmbedEnable"),
+    )
     switch galleryOffsetRequired(post, enabled) {
     | None | Some(false) => Style.Undefined
     | Some(true) =>
