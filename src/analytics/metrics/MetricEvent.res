@@ -58,3 +58,60 @@ let notificationsRefreshPillPress: event<
 let notificationsRefreshPillHide: event<
   NotificationMetricPayloads.hide,
 > = "notifications:refreshPill:hide"
+
+@inline let signupNextPressed: event<AuthMetricPayloads.nextPressed> = "signup:nextPressed"
+@inline let signupBackPressed: event<AuthMetricPayloads.backPressed> = "signup:backPressed"
+@inline let signupCaptchaSuccess: event<AppMetricPayloads.empty> = "signup:captchaSuccess"
+@inline let signupCaptchaFailure: event<AuthMetricPayloads.captchaFailure> = "signup:captchaFailure"
+@inline let signupCaptchaSlow: event<AppMetricPayloads.empty> = "signup:captchaSlow"
+
+@inline
+let signupCaptchaBlockedLoad: event<
+  AuthMetricPayloads.captchaBlockedLoad,
+> = "signup:captchaBlockedLoad"
+
+@inline
+let signupCaptchaBackPress: event<AuthMetricPayloads.captchaBackPress> = "signup:captchaBackPress"
+
+@inline let signupAttestTimeout: event<AppMetricPayloads.empty> = "signup:attestTimeout"
+
+@inline
+let signupCreateAccountFailure: event<
+  AuthMetricPayloads.createAccountFailure,
+> = "signup:createAccountFailure"
+
+@inline let signupFieldError: event<AuthMetricPayloads.fieldError> = "signup:fieldError"
+@inline let signupBackgrounded: event<AuthMetricPayloads.backgrounded> = "signup:backgrounded"
+@inline let signupHandleTaken: event<AuthMetricPayloads.handleAvailability> = "signup:handleTaken"
+
+@inline
+let signupHandleAvailable: event<AuthMetricPayloads.handleAvailability> = "signup:handleAvailable"
+
+@inline
+let signupHandleSuggestionSelected: event<
+  AuthMetricPayloads.handleSuggestionSelected,
+> = "signup:handleSuggestionSelected"
+
+@inline
+let signinHostingProviderPressed: event<
+  AuthMetricPayloads.hostingProviderPressed,
+> = "signin:hostingProviderPressed"
+
+@inline
+let signinHostingProviderFailedResolution: event<
+  AppMetricPayloads.empty,
+> = "signin:hostingProviderFailedResolution"
+
+@inline let signinSuccess: event<AuthMetricPayloads.signinSuccess> = "signin:success"
+@inline let signinBackPressed: event<AuthMetricPayloads.signinBackPressed> = "signin:backPressed"
+
+@inline
+let signinForgotPasswordPressed: event<AppMetricPayloads.empty> = "signin:forgotPasswordPressed"
+
+@inline let signinPasswordReset: event<AppMetricPayloads.empty> = "signin:passwordReset"
+
+@inline
+let signinPasswordResetSuccess: event<AppMetricPayloads.empty> = "signin:passwordResetSuccess"
+
+@inline
+let signinPasswordResetFailure: event<AppMetricPayloads.empty> = "signin:passwordResetFailure"
