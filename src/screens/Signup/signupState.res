@@ -1,4 +1,4 @@
-type step = | @as(0) Info | @as(1) Handle | @as(2) Captcha
+type step = SignupStep.t = | @as(0) Info | @as(1) Handle | @as(2) Captcha
 // Keep the numeric representation used by the existing TS view and analytics.
 // (Exact constructor encoding verified before migration.)
 
@@ -146,14 +146,14 @@ let reducer = (state: state, action: action) => {
         Dict.get(state.fieldErrors, key)->Option.filter(JsValue.isTruthy)->Option.getOr(0.0) + 1.0
       Dict.set(state.fieldErrors, key, count)
       state.analytics->Option.forEach(analytics =>
-        PostUi.metric(
+        PostUi.metricEvent(
           analytics,
-          "signup:fieldError",
-          dict{
-            "field": JsValue.toUnknown(field),
-            "errorCount": JsValue.toUnknown(count),
-            "errorMessage": JsValue.toUnknown(value),
-            "activeStep": JsValue.toUnknown(state.activeStep),
+          MetricEvent.signupFieldError,
+          {
+            field: (field :> string),
+            errorCount: count,
+            errorMessage: value,
+            activeStep: state.activeStep,
           },
         )
       )
@@ -164,13 +164,10 @@ let reducer = (state: state, action: action) => {
   | IncrementBackgroundCount(_) =>
     let backgroundCount = state.backgroundCount + 1.0
     state.analytics->Option.forEach(analytics =>
-      PostUi.metric(
+      PostUi.metricEvent(
         analytics,
-        "signup:backgrounded",
-        dict{
-          "activeStep": JsValue.toUnknown(state.activeStep),
-          "backgroundCount": JsValue.toUnknown(backgroundCount),
-        },
+        MetricEvent.signupBackgrounded,
+        {activeStep: state.activeStep, backgroundCount},
       )
     )
     {...state, backgroundCount, hasPrev}
@@ -329,10 +326,10 @@ let useSubmitSignup = () => {
                       dispatch(SetStep({value: isHandleError ? Handle : Info}))
                       switch classifyExpectedSignupError(reason) {
                       | Some(expected) =>
-                        PostUi.metric(
+                        PostUi.metricEvent(
                           ax,
-                          "signup:createAccountFailure",
-                          dict{"reason": JsValue.toUnknown(expected)},
+                          MetricEvent.signupCreateAccountFailure,
+                          {reason: expected},
                         )
                       | None =>
                         PostUi.loggerErrorRaw(

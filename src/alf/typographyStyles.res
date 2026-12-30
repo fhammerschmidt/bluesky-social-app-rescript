@@ -5,10 +5,10 @@ module Style = NativeStyle
 @get external lineHeight: dict<unknown> => option<float> = "lineHeight"
 
 let normalizeTextStyles = (styles, {fontScale, fontFamily}: Ui.normalizeOptions) => {
-  let normalized = Ui.flattenStyleObject(styles)->JsObject.copy
+  let normalized = Alf.flatten(styles)->JsObject.copy
   let baseSize = switch normalized->fontSize {
   | Some(size) if JsValue.isTruthy(size) => size
-  | _ => Ui.atomFontSize(Ui.textMd)
+  | _ => Ui.atomFontSize(Alf.atoms->Dict.getUnsafe("text_md"))
   }
   let size = baseSize * fontScale
   normalized->Dict.set("fontSize", JsValue.toUnknown(size))
@@ -22,7 +22,7 @@ let normalizeTextStyles = (styles, {fontScale, fontFamily}: Ui.normalizeOptions)
       normalized->Dict.set("lineHeight", JsValue.toUnknown(size))
     }
   }
-  Ui.applyFonts(normalized, fontFamily)
+  Alf.applyFonts(normalized, fontFamily)
   normalized
 }
 

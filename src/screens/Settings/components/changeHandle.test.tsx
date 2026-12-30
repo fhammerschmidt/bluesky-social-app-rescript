@@ -224,21 +224,23 @@ jest.mock('#/components/Link', () => ({
     jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
-jest.mock('#/view/com/util/error/ErrorScreen', () => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
   const R = jest.requireActual<typeof import('react')>('react'),
     {Pressable, Text} =
       jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: {
+    message: string
+    details: string
+    onPressTryAgain: () => void
+  }) =>
+    R.createElement(
+      Pressable,
+      {testID: 'retry', onPress: p.onPressTryAgain},
+      R.createElement(Text, null, p.message, p.details),
+    )
   return {
-    ErrorScreen: (p: {
-      message: string
-      details: string
-      onPressTryAgain: () => void
-    }) =>
-      R.createElement(
-        Pressable,
-        {testID: 'retry', onPress: p.onPressTryAgain},
-        R.createElement(Text, null, p.message, p.details),
-      ),
+    ErrorScreen: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
 jest.mock('#/components/icons/SvgIconArrow', () => ({

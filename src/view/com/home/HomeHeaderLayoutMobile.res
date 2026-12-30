@@ -64,7 +64,7 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
   let ax = PostUi.useAnalytics()
   let {onLayout} = HomeHeaderUi.useShellHeaderLayout()
   let insets = NativeSafeArea.useInsets()
-  let headerTransform = HomeHeaderUi.useHomeHeaderTransform()
+  let headerTransform = MainScrollProvider.useHomeHeaderTransform()
   let {hasSession} = BadgeUi.useSession()
   let haptics = HomeHeaderUi.useHaptics()
   let navigate = ReactNavigation.useNavigation()->ReactNavigation.navigateFunction
@@ -133,7 +133,8 @@ let \"HomeHeaderLayoutMobile" = React.component((props: props) => {
                 variant=#ghost
                 color=#secondary
                 shape=#square
-                onPress={() => ax->HomeHeaderUi.navClick({"item": #feeds, "surface": #topBar})}
+                onPress={() =>
+                  ax->PostUi.metricEvent(MetricEvent.navClick, {item: #feeds, surface: #topBar})}
                 style={Style.Array([
                   RescriptUi.justifyCenter,
                   Style.Object(

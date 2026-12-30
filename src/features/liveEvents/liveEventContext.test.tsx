@@ -19,7 +19,7 @@ let mockHidden: string[] = []
 let mockHideAll = false
 let mockLoading = false
 const mockAppState = jest.fn((_cb: (state: string) => void) => {})
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDevMode, () => {}],
 }))
 jest.mock('#/lib/hooks/useIsBskyTeam', () => ({useIsBskyTeam: () => mockTeam}))

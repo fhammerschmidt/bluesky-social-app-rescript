@@ -18,11 +18,8 @@ external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiv
 
 @module("#/state/events") external emitSoftReset: unit => unit = "emitSoftReset"
 
-@module("#/storage/hooks/demo-mode")
+@module("#/storage/hooks/demoMode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
-
-@module("#/view/com/util/MainScrollProvider")
-external useHomeHeaderMode: unit => Reanimated.sharedValue<float> = "useHomeHeaderMode"
 
 @module("#/lib/constants") external prodDefaultFeed: string => string = "PROD_DEFAULT_FEED"
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
@@ -112,22 +109,3 @@ module CustomPage = {
 
   @module("#/view/com/feeds/FeedPage") external make: React.component<props> = "FeedPage"
 }
-
-module FollowingEmpty = {
-  type props = {}
-
-  @module("#/view/com/posts/FollowingEmptyState")
-  external make: React.component<props> = "FollowingEmptyState"
-}
-
-module CustomEmpty = {
-  type props = {}
-
-  @module("#/view/com/posts/CustomFeedEmptyState")
-  external make: React.component<props> = "CustomFeedEmptyState"
-}
-
-type endOfFeed = unit => React.element
-
-@module("#/view/com/posts/FollowingEndOfFeed")
-external followingEnd: endOfFeed = "FollowingEndOfFeed"

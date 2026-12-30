@@ -5,11 +5,6 @@ module LegacyText = {
   @module("#/view/com/util/text/Text") external make: React.component<props> = "Text"
 }
 
-module InfoCircle = {
-  type props = {size: float, style: Style.t}
-  @module("#/lib/icons") external make: React.component<props> = "InfoCircleIcon"
-}
-
 let errorContainer = NativeApi.StyleSheet.create({
   "errorContainer": Style.Object(
     dict{
@@ -37,7 +32,7 @@ let \"PostPlaceholder" = React.component(({children}: props) => {
       Style.Object(theme.atoms.border_contrast_low),
     ])}
   >
-    <InfoCircle size=18.0 style=palette.text />
+    <LegacyIcons.InfoCircle size={NativeSvg.Number(18.0)} style=palette.text />
     <LegacyText kind=#lg style=palette.text>{children}</LegacyText>
   </NativeView>
 })

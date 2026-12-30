@@ -2,8 +2,6 @@ module Style = NativeStyle
 module Navigation = ReactNavigation
 type navItem = [BottomBarUi.navItem | #feeds | #atmosphere | #lists | #saved | #settings]
 type surface = [#drawer | #drawerHeader]
-type metric = {item: navItem, surface: surface}
-@send external navClick: (PostUi.analytics, @as("nav:click") _, metric) => unit = "metric"
 
 let navigateInsideTab = (navigation, state, tab: TabToNavItem.sidebarTab) => {
   let tabName = (tab :> string)
@@ -33,10 +31,17 @@ let pressTab = (
   ~setDrawerOpen,
   ~currentAccount: option<SessionAccount.t>,
   ~analytics,
-  ~surface,
+  ~surface: surface,
   tab: TabToNavItem.sharedNavTab,
 ) => {
-  navClick(analytics, {item: (TabToNavItem.navItem(tab) :> navItem), surface})
+  PostUi.metricEvent(
+    analytics,
+    MetricEvent.navClick,
+    {
+      item: (TabToNavItem.navItem(tab) :> AppMetricPayloads.navItem),
+      surface: (surface :> AppMetricPayloads.navSurface),
+    },
+  )
   let state = Navigation.getState(navigation)
   setDrawerOpen(false)
   if AppEnv.isWeb {
@@ -79,13 +84,6 @@ type feedbackParams = {email: option<string>, handle: option<string>}
 
 @module("#/alf") @scope(("atoms", "pt_xl")) external paddingTopXl: float = "paddingTop"
 @module("#/alf") @scope(("atoms", "gap_sm")) external gapSmValue: float = "gap"
-
-module OtaNotice = {
-  type props = {style: Style.t}
-
-  @module("#/components/OTAChannelNotice")
-  external make: React.component<props> = "OTAChannelNotice"
-}
 
 let icon = (icon: TEMPLATE.icon, theme: RescriptUi.theme) =>
   React.jsx(

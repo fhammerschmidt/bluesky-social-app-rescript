@@ -1,0 +1,215 @@
+// A typed event key is represented by its original string. The private
+// constructor binds the key to its payload without allocating a wrapper.
+type event<'payload> = private string
+
+@inline("init") let initialized: event<AppMetricPayloads.initialized>
+@inline("experiment:viewed") let experimentViewed: event<AppMetricPayloads.experimentViewed>
+@inline("feature:viewed") let featureViewed: event<AppMetricPayloads.featureViewed>
+@inline("state:background") let stateBackground: event<AppMetricPayloads.empty>
+@inline("state:foreground") let stateForeground: event<AppMetricPayloads.empty>
+@inline("router:navigate") let routerNavigate: event<AppMetricPayloads.routerNavigate>
+
+@inline("deepLink:referrerReceived")
+let deepLinkReferrerReceived: event<AppMetricPayloads.deepLinkReferrerReceived>
+
+@inline("nav:click") let navClick: event<AppMetricPayloads.navClick>
+
+type sink = private {metric: 'payload. (event<'payload>, 'payload) => unit}
+
+@inline("account:loggedIn") let accountLoggedIn: event<AccountMetricPayloads.loggedIn>
+@inline("account:loggedOut") let accountLoggedOut: event<AccountMetricPayloads.loggedOut>
+@inline("account:create:begin") let accountCreateBegin: event<AppMetricPayloads.empty>
+
+@inline("account:create:success")
+let accountCreateSuccess: event<AccountMetricPayloads.signupMetrics>
+
+@inline("notifications:openApp") let notificationsOpenApp: event<NotificationMetricPayloads.openApp>
+@inline("notifications:request") let notificationsRequest: event<NotificationMetricPayloads.request>
+
+@inline("notifications:bundleExpand")
+let notificationsBundleExpand: event<NotificationMetricPayloads.bundleExpand>
+
+@inline("notifications:tabDisplayed")
+let notificationsTabDisplayed: event<NotificationMetricPayloads.tabDisplayed>
+
+@inline("notifications:refresh") let notificationsRefresh: event<NotificationMetricPayloads.refresh>
+
+@inline("notifications:refreshPill:impression")
+let notificationsRefreshPillImpression: event<NotificationMetricPayloads.impression>
+
+@inline("notifications:refreshPill:press")
+let notificationsRefreshPillPress: event<NotificationMetricPayloads.press>
+
+@inline("notifications:refreshPill:hide")
+let notificationsRefreshPillHide: event<NotificationMetricPayloads.hide>
+
+@inline("signup:nextPressed") let signupNextPressed: event<AuthMetricPayloads.nextPressed>
+@inline("signup:backPressed") let signupBackPressed: event<AuthMetricPayloads.backPressed>
+@inline("signup:captchaSuccess") let signupCaptchaSuccess: event<AppMetricPayloads.empty>
+@inline("signup:captchaFailure") let signupCaptchaFailure: event<AuthMetricPayloads.captchaFailure>
+@inline("signup:captchaSlow") let signupCaptchaSlow: event<AppMetricPayloads.empty>
+
+@inline("signup:captchaBlockedLoad")
+let signupCaptchaBlockedLoad: event<AuthMetricPayloads.captchaBlockedLoad>
+
+@inline("signup:captchaBackPress")
+let signupCaptchaBackPress: event<AuthMetricPayloads.captchaBackPress>
+
+@inline("signup:attestTimeout") let signupAttestTimeout: event<AppMetricPayloads.empty>
+
+@inline("signup:createAccountFailure")
+let signupCreateAccountFailure: event<AuthMetricPayloads.createAccountFailure>
+
+@inline("signup:fieldError") let signupFieldError: event<AuthMetricPayloads.fieldError>
+@inline("signup:backgrounded") let signupBackgrounded: event<AuthMetricPayloads.backgrounded>
+@inline("signup:handleTaken") let signupHandleTaken: event<AuthMetricPayloads.handleAvailability>
+
+@inline("signup:handleAvailable")
+let signupHandleAvailable: event<AuthMetricPayloads.handleAvailability>
+
+@inline("signup:handleSuggestionSelected")
+let signupHandleSuggestionSelected: event<AuthMetricPayloads.handleSuggestionSelected>
+
+@inline("signin:hostingProviderPressed")
+let signinHostingProviderPressed: event<AuthMetricPayloads.hostingProviderPressed>
+
+@inline("signin:hostingProviderFailedResolution")
+let signinHostingProviderFailedResolution: event<AppMetricPayloads.empty>
+
+@inline("signin:success") let signinSuccess: event<AuthMetricPayloads.signinSuccess>
+@inline("signin:backPressed") let signinBackPressed: event<AuthMetricPayloads.signinBackPressed>
+
+@inline("signin:forgotPasswordPressed")
+let signinForgotPasswordPressed: event<AppMetricPayloads.empty>
+
+@inline("signin:passwordReset") let signinPasswordReset: event<AppMetricPayloads.empty>
+
+@inline("signin:passwordResetSuccess")
+let signinPasswordResetSuccess: event<AppMetricPayloads.empty>
+
+@inline("signin:passwordResetFailure")
+let signinPasswordResetFailure: event<AppMetricPayloads.empty>
+
+@inline("splash:signInPressed") let splashSignInPressed: event<AppMetricPayloads.empty>
+
+@inline("splash:createAccountPressed")
+let splashCreateAccountPressed: event<AppMetricPayloads.empty>
+
+@inline("welcomeModal:signupClicked") let welcomeModalSignupClicked: event<AppMetricPayloads.empty>
+
+@inline("welcomeModal:exploreClicked")
+let welcomeModalExploreClicked: event<AppMetricPayloads.empty>
+
+@inline("welcomeModal:signinClicked") let welcomeModalSigninClicked: event<AppMetricPayloads.empty>
+@inline("welcomeModal:dismissed") let welcomeModalDismissed: event<AppMetricPayloads.empty>
+@inline("welcomeModal:presented") let welcomeModalPresented: event<AppMetricPayloads.empty>
+
+@inline("onboarding:interests:nextPressed")
+let onboardingInterestsNextPressed: event<OnboardingMetricPayloads.interestsNextPressed>
+
+@inline("onboarding:interests:disabledNextPressed")
+let onboardingInterestsDisabledNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:suggestedAccounts:tabPressed")
+let onboardingSuggestedAccountsTabPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsTabPressed,
+>
+
+@inline("onboarding:suggestedAccounts:followAllPressed")
+let onboardingSuggestedAccountsFollowAllPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsFollowAllPressed,
+>
+
+@inline("onboarding:suggestedAccounts:nextPressed")
+let onboardingSuggestedAccountsNextPressed: event<
+  OnboardingMetricPayloads.suggestedAccountsNextPressed,
+>
+
+@inline("onboarding:followingFeed:nextPressed")
+let onboardingFollowingFeedNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:algoFeeds:nextPressed")
+let onboardingAlgoFeedsNextPressed: event<OnboardingMetricPayloads.algoFeedsNextPressed>
+
+@inline("onboarding:topicalFeeds:nextPressed")
+let onboardingTopicalFeedsNextPressed: event<OnboardingMetricPayloads.topicalFeedsNextPressed>
+
+@inline("onboarding:moderation:nextPressed")
+let onboardingModerationNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:profile:nextPressed")
+let onboardingProfileNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:finished:nextPressed")
+let onboardingFinishedNextPressed: event<OnboardingMetricPayloads.finishedNextPressed>
+
+@inline("onboarding:finished:avatarResult")
+let onboardingFinishedAvatarResult: event<OnboardingMetricPayloads.finishedAvatarResult>
+
+@inline("onboarding:valueProp:stepOne:nextPressed")
+let onboardingValuePropStepOneNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:valueProp:stepTwo:nextPressed")
+let onboardingValuePropStepTwoNextPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:valueProp:skipPressed")
+let onboardingValuePropSkipPressed: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:navigateToSettings")
+let ageAssuranceNavigateToSettings: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:dismissFeedBanner")
+let ageAssuranceDismissFeedBanner: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:dismissSettingsNotice")
+let ageAssuranceDismissSettingsNotice: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:initDialogOpen")
+let ageAssuranceInitDialogOpen: event<AgeAssuranceMetricPayloads.initDialogOpen>
+
+@inline("ageAssurance:initDialogSubmit")
+let ageAssuranceInitDialogSubmit: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:api:begin")
+let ageAssuranceApiBegin: event<AgeAssuranceMetricPayloads.apiBegin>
+
+@inline("ageAssurance:initDialogError")
+let ageAssuranceInitDialogError: event<AgeAssuranceMetricPayloads.initDialogError>
+
+@inline("ageAssurance:redirectDialogOpen")
+let ageAssuranceRedirectDialogOpen: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:redirectDialogSuccess")
+let ageAssuranceRedirectDialogSuccess: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:redirectDialogFail")
+let ageAssuranceRedirectDialogFail: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:appealDialogOpen")
+let ageAssuranceAppealDialogOpen: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:appealDialogSubmit")
+let ageAssuranceAppealDialogSubmit: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:noAccessScreen:shown")
+let ageAssuranceNoAccessScreenShown: event<AgeAssuranceMetricPayloads.noAccessScreenShown>
+
+@inline("ageAssurance:noAccessScreen:openBirthdateDialog")
+let ageAssuranceNoAccessScreenOpenBirthdateDialog: event<AppMetricPayloads.empty>
+
+@inline("ageAssurance:noAccessScreen:openDeleteAccountDialog")
+let ageAssuranceNoAccessScreenOpenDeleteAccountDialog: event<AppMetricPayloads.empty>
+
+@inline("onboarding:contacts:presented")
+let onboardingContactsPresented: event<AppMetricPayloads.empty>
+
+@inline("onboarding:contacts:begin") let onboardingContactsBegin: event<AppMetricPayloads.empty>
+
+@inline("onboarding:contacts:skipPressed")
+let onboardingContactsSkipPressed: event<AppMetricPayloads.empty>
+
+@inline("onboarding:contacts:contactsShared")
+let onboardingContactsContactsShared: event<AppMetricPayloads.empty>
+
+@inline("onboarding:contacts:nextPressed")
+let onboardingContactsNextPressed: event<OnboardingMetricPayloads.contactsNextPressed>

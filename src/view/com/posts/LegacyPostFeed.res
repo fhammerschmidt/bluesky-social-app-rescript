@@ -180,7 +180,7 @@ let component = (props: props) => {
   React.useEffect4(() => {
     if enabled === Some(true) && disablePoll !== Some(true) {
       let timeSinceFirstLoad = Date.now() - lastFetchRef.current
-      if isEmpty || timeSinceFirstLoad > FeedRootUi.checkLatestAfter {
+      if isEmpty || timeSinceFirstLoad > QueryTiming.thirtySeconds {
         checkForNew()->ignore
       }
     }

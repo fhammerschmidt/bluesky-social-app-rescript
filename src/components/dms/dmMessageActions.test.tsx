@@ -192,51 +192,63 @@ jest.mock('#/components/dms/SwipeToReply', () => ({
     return <MockView>{props.children(mockPan)}</MockView>
   },
 }))
-jest.mock('#/components/ContextMenu', () => ({
-  Root: MockView,
-  AuxiliaryView: (
-    props: PropsWithChildren<{align: string; style: unknown}>,
-  ) => {
-    mockAux(props)
-    return <MockView>{props.children}</MockView>
-  },
-  Trigger: (props: triggerProps) => {
-    mockTrigger(props)
-    return (
-      <MockView>{props.children(mockTriggerChild(mockMenuProps))}</MockView>
-    )
-  },
-  Outer: (
-    props: PropsWithChildren<{
+jest.mock('#/components/ContextMenu', () => {
+  const components = {
+    Root: MockView,
+    AuxiliaryView: (
+      props: PropsWithChildren<{align: string; style: unknown}>,
+    ) => {
+      mockAux(props)
+      return <MockView>{props.children}</MockView>
+    },
+    Trigger: (props: triggerProps) => {
+      mockTrigger(props)
+      return (
+        <MockView>{props.children(mockTriggerChild(mockMenuProps))}</MockView>
+      )
+    },
+    Outer: (
+      props: PropsWithChildren<{
+        label: string
+        align: string
+        onCloseAutoFocus: (event: {preventDefault: () => void}) => void
+      }>,
+    ) => {
+      mockOuter(props)
+      return <MockView>{props.children}</MockView>
+    },
+    Item: ({
+      testID,
+      label,
+      onPress,
+      children,
+    }: PropsWithChildren<{
+      testID: string
       label: string
-      align: string
-      onCloseAutoFocus: (event: {preventDefault: () => void}) => void
-    }>,
-  ) => {
-    mockOuter(props)
-    return <MockView>{props.children}</MockView>
-  },
-  Item: ({
-    testID,
-    label,
-    onPress,
-    children,
-  }: PropsWithChildren<{
-    testID: string
-    label: string
-    onPress: () => void
-  }>) => (
-    <MockPressable
-      testID={testID}
-      accessibilityLabel={label}
-      accessibilityHint=""
-      onPress={onPress}>
-      {children}
-    </MockPressable>
-  ),
-  ItemIcon: () => null,
-  ItemText: MockText,
-}))
+      onPress: () => void
+    }>) => (
+      <MockPressable
+        testID={testID}
+        accessibilityLabel={label}
+        accessibilityHint=""
+        onPress={onPress}>
+        {children}
+      </MockPressable>
+    ),
+    ItemIcon: () => null,
+    ItemText: MockText,
+  }
+  return {
+    ...components,
+    RootView$make: components.Root,
+    Auxiliary$make: components.AuxiliaryView,
+    TriggerView$make: components.Trigger,
+    OuterView$make: components.Outer,
+    ItemView$make: components.Item,
+    ItemIconView$make: components.ItemIcon,
+    ItemTextView$make: components.ItemText,
+  }
+})
 jest.mock('./EmojiReactionPicker', () => ({
   EmojiReactionPicker: (props: {
     onEmojiSelect: (emoji: string) => void

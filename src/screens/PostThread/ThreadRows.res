@@ -56,15 +56,14 @@ let renderItem = (
   | "threadPost" =>
     let post = asPost(item)
     if post.depth < 0.0 {
-      React.jsx(
-        ThreadItemPost.make,
-        postProps(
+      <ThreadItemPost
+        {...postProps(
           ~item=post :> ThreadPostPresentation.item,
           ~threadgateRecord=threadgateRecord(thread),
           ~overrides={topBorder: index == 0.0},
           ~onPostSuccess=optimisticOnPostReply,
-        ),
-      )
+        )}
+      />
     } else if post.depth == 0.0 {
       // The marker key forces native layout to fire whenever view/sort changes.
       <NativeView.Collapsable collapsable=false>
@@ -77,15 +76,14 @@ let renderItem = (
           FeedFeedback.\"FeedItemProvider",
           {
             value: anchorFeedItem,
-            children: React.jsx(
-              ThreadItemAnchor.make,
-              anchorProps(
+            children: <ThreadItemAnchor
+              {...anchorProps(
                 ~item=post :> ThreadAnchorUi.item,
                 ~showViewCount,
                 ~threadgateRecord=threadgateRecord(thread),
                 ~onPostSuccess=optimisticOnPostReply,
-              ),
-            ),
+              )}
+            />,
           },
         )}
       </NativeView.Collapsable>
@@ -96,9 +94,7 @@ let renderItem = (
         ~overrides={moderation: thread.state.otherItemsVisible && post.depth > 0.0},
         ~onPostSuccess=optimisticOnPostReply,
       )
-      thread.state.view == #tree
-        ? React.jsx(ThreadItemTreePost.make, props)
-        : React.jsx(ThreadItemPost.make, props)
+      thread.state.view == #tree ? <ThreadItemTreePost {...props} /> : <ThreadItemPost {...props} />
     }
   | "threadPostNoUnauthenticated" =>
     if ThreadPaging.depth(item) < 0.0 {

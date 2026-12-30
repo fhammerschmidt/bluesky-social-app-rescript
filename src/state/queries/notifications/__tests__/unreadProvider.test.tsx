@@ -26,7 +26,7 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
 jest.mock('#/lib/notifications/notifications', () => ({
   resetBadgeCount: () => mockResetBadge(),
 }))
-jest.mock('#/lib/broadcast', () => ({
+jest.mock('#/lib/broadcast/BroadcastChannel', () => ({
   __esModule: true,
   default: class {
     postMessage(data: unknown) {

@@ -4,6 +4,8 @@ import '#/platform/polyfills'
 import {LogBox} from 'react-native'
 import {registerRootComponent} from 'expo'
 
+// Initialize Sentry before evaluating App.
+import '#/logger/sentry/SentrySetup'
 import App from '#/App'
 
 if (process.env.NODE_ENV === 'test') {

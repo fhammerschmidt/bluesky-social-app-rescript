@@ -163,3 +163,6 @@ module Registry = {
   @get external screen: navigator => React.component<screenProps<'params>> = "Screen"
   @get external group: navigator => React.component<groupProps> = "Group"
 }
+
+@module("@react-navigation/native-stack")
+external createNativeStackNavigator: unit => navigator = "createNativeStackNavigator"

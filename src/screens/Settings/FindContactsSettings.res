@@ -553,7 +553,7 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
           | _ => <Intro />
           }
         | _ if JsValue.isTruthy(error) =>
-          <FindContactsSettingsUi.ErrorScreen
+          <LegacyErrorScreen
             title={l(Lingui.msgTag`Error getting the latest data.`)}
             message={AccountSecurityUi.cleanError(error)}
             onPressTryAgain=refetch
@@ -569,7 +569,7 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
             <SettingsActivityUi.Loader size=#xl />
           </NativeView>
         }
-      : <FindContactsSettingsUi.ErrorScreen
+      : <LegacyErrorScreen
           title={l(Lingui.msgTag`Not available on this platform.`)}
           message={l(Lingui.msgTag`Please use the native app to import your contacts.`)}
         />}

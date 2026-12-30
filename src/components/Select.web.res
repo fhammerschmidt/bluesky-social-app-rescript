@@ -129,7 +129,7 @@ module ValueTextView = {
     | (Some(value), Some(render)) if JsValue.isTruthy(JsValue.toUnknown(value)) => render(value)
     | _ => ReactElements.undefined
     }
-    let rest = JsObject.omitBabelRest(props, ["children", "webOverrideValue", "style"])
+    let rest = JsObject.restProps(props, ["children", "webOverrideValue", "style"])
     <Typography ?style>
       <RadixSelect.Value
         {...valueProps(ObjectSpread.copyUpdate(rest, (): valueOverride => {children: content}))}

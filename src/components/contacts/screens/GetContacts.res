@@ -10,7 +10,7 @@ let createProfileRecord = async (pdsClient, onboardingContext: State.context) =>
   let {imageUri, imageMime} = onboardingContext.state.profileStepResults
   let blobPromise = switch (imageUri, imageMime) {
   | (Some(uri), Some(mime)) if JsValue.isTruthy(uri) && JsValue.isTruthy(mime) =>
-    Some(ContactImportUi.uploadBlob(pdsClient, uri, mime))
+    Some(UploadBlob.uploadBlob(pdsClient, Uri(uri), Some(mime)))
   | _ => None
   }
   let _ = await RescriptAtproto.Client.call(
@@ -24,7 +24,7 @@ let createProfileRecord = async (pdsClient, onboardingContext: State.context) =>
       switch blobPromise {
       | Some(pending) =>
         let res = await pending
-        switch res.blob {
+        switch Nullable.make(res.blob) {
         | Nullable.Value(blob) if JsValue.isTruthy(blob) => BskyProfile.setAvatar(next, blob)
         | _ => ()
         }
@@ -99,7 +99,7 @@ let \"GetContacts" = React.component(({state, dispatch, context, onCancel}: prop
     ),
     onSuccess: (result: upload, contacts) => {
       if context == #Onboarding {
-        PostUi.metric(ax, "onboarding:contacts:contactsShared", dict{})
+        PostUi.metricEvent(ax, MetricEvent.onboardingContactsContactsShared, {})
       }
       if Array.length(result.matches) > 0 {
         PostUi.metric(

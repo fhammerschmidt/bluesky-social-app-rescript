@@ -49,3 +49,23 @@ type inputProps = {...baseInputProps, secureTextEntry?: bool, children?: React.e
 
 let createInput: React.component<NativeTextInput.Field.props> => React.component<inputProps>
 let \"Input": React.component<inputProps>
+
+module InputView: {
+  type props = inputProps
+  let make: React.component<props>
+}
+
+module RootComponent: {
+  type props = rootProps
+  let make: React.component<props>
+}
+
+module LabelComponent: {
+  type props = labelProps
+  let make: React.component<props>
+}
+
+module IconComponent: {
+  type props = iconProps
+  let make: React.component<props>
+}

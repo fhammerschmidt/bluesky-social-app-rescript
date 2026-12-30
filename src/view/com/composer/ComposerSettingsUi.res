@@ -34,8 +34,8 @@ module ButtonText = {
   @module("#/components/Button") external make: React.component<props> = "ButtonText"
 }
 
-let descriptionStyle = t => Style.Array([
+let descriptionStyle = (theme: Ui.theme) => Style.Array([
   textMd,
   Ui.leadingSnug,
-  Style.Object(t.RescriptUi.atoms.text_contrast_medium),
+  Style.Object(theme.atoms.text_contrast_medium),
 ])

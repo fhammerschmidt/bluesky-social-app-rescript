@@ -391,12 +391,12 @@ let \"ViewMatches" = React.component(({state, dispatch, context, onNext}: props)
         label={context == #Onboarding ? l(Lingui.msgTag`Next`) : l(Lingui.msgTag`Done`)}
         onPress={() => {
           if context == #Onboarding {
-            ax->PostUi.metric(
-              "onboarding:contacts:nextPressed",
-              dict{
-                "matchCount": JsValue.toUnknown(Array.length(allMatches)),
-                "followCount": JsValue.toUnknown(cumulativeFollowCount.current),
-                "dismissedMatchCount": JsValue.toUnknown(Array.length(dismissedMatches(state))),
+            ax->PostUi.metricEvent(
+              MetricEvent.onboardingContactsNextPressed,
+              {
+                matchCount: Int.toFloat(Array.length(allMatches)),
+                followCount: cumulativeFollowCount.current,
+                dismissedMatchCount: Int.toFloat(Array.length(dismissedMatches(state))),
               },
             )
           }

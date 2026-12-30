@@ -329,7 +329,7 @@ let make = (
           </NativeView>
         </Link>
         <ActionButton.RowView style={Style.Array([RescriptUi.pxLg, RescriptUi.pbLg])}>
-          {React.jsx(LikeButton.make, LikeButton.Favorite({view, testID: "photoCardFavorite"}))}
+          {<LikeButton {...LikeButton.Favorite({view, testID: "photoCardFavorite"})} />}
           <AtmosphereShareMenu item={{uri: uri}} />
           <NativeView
             style={Style.Array([

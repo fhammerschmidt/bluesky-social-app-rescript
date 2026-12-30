@@ -7,7 +7,7 @@ type asset = ExpoImagePicker.asset
 type video = MediaVideoTypes.compressedVideo
 type previewProps = {asset: asset, video: video, isActivePost: bool, clear: unit => unit}
 type backdropProps = {uri: string}
-type queryClient
+type queryClient = ReactQuery.client
 
 let aspectRatio = asset => {
   let raw =

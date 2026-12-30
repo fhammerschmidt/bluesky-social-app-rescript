@@ -12,11 +12,6 @@ external niceDateWithStyle: (Lingui.i18n, Date.t, [#medium]) => string = "niceDa
 
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, Date.t) => string = "niceDate"
 
-module WhoCanReply = {
-  type props = {post: post, isThreadAuthor: bool, plain: bool}
-  @module("#/components/WhoCanReply") external make: React.component<props> = "WhoCanReply"
-}
-
 module EditedLabel = {
   type props = {post: post}
   @module("#/components/Post/Edited") external make: React.component<props> = "EditedLabel"

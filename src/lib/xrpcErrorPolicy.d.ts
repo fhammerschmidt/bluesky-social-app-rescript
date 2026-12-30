@@ -1,0 +1,69 @@
+import {
+  type InferMethodError,
+  type Main,
+  type Procedure,
+  type Query,
+  type XrpcError,
+} from '@atproto/lex'
+/**
+ * True for an XRPC error from a lex `Client` (`XrpcError` is the abstract base
+ * of `XrpcResponseError`/`XrpcInvalidResponseError`/`XrpcInternalError`).
+ */
+export declare function isXrpcError(e: unknown): e is XrpcError
+/**
+ * HTTP status, or undefined when `e` is not an XRPC error carrying a response.
+ * Only `XrpcResponseError` (a genuine server response) has a status; the
+ * internal/fetch lex errors do not.
+ */
+export declare function getErrorStatus(e: unknown): number | undefined
+/**
+ * The lexicon error code (`err.error`), or undefined when `e` carries none.
+ * Gated on `LexError` (the base of every `XrpcError`) rather than `XrpcError`,
+ * so the non-XRPC lex errors are covered too.
+ *
+ * Prefer {@link matchXrpcError} where the method that threw is known: it
+ * constrains the compared name to that method's declared errors. Use this only
+ * where the source method is genuinely ambiguous.
+ */
+export declare function getErrorName(e: unknown): string | undefined
+/**
+ * The lexicon error code carried by `e`, narrowed to the errors DECLARED by
+ * `method`, or `undefined` when `e` is not such an error.
+ *
+ * `XrpcResponseError.error` is the open `LexErrorCode` union, so comparing it
+ * as a plain string lets a typo silently never match. Narrowing the return type
+ * to `InferMethodError<M>` makes a `switch` over the result reject an
+ * undeclared or misspelled `case` at compile time:
+ *
+ * ```ts
+ * switch (matchXrpcError(e, com.atproto.server.createAccount)) {
+ *   case 'InvalidHandle':
+ *     ...
+ * }
+ * ```
+ *
+ * Matching is scoped to `method`: `XrpcError` records the method schema it was
+ * thrown for, so a declared code arriving from a DIFFERENT call does not match.
+ * Undeclared codes, non-XRPC errors, and the internal/fetch lex errors (which
+ * carry no server error code) all return `undefined`.
+ *
+ * `method` accepts the same value passed to `client.call` - either the
+ * generated method namespace (`com.atproto.server.createAccount`) or its
+ * `.main` schema - via lex's `Main<M>`.
+ */
+export declare function matchXrpcError<M extends Procedure | Query>(
+  e: unknown,
+  method: Main<M>,
+): InferMethodError<M> | undefined
+/**
+ * Whether `e` is a `com.atproto.repo.getRecord` failure meaning the record is
+ * absent, so the caller can treat the read as "no record" instead of an error.
+ *
+ * `getRecord` declares `RecordNotFound` and both the PDS and the appview throw
+ * it by that name, so the declared code is the primary check. The message
+ * substring is kept as a fallback because that is what the pre-SDK call sites
+ * matched on, and an older PDS in the network may still answer with an
+ * unnamed error whose message carries the text. Dropping it would silently
+ * turn a previously-handled absence into a thrown error.
+ */
+export declare function isRecordNotFoundError(e: unknown): boolean
