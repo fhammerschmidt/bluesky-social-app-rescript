@@ -907,3 +907,189 @@ let liveEventsHideAllFeedBanners: event<
 let liveEventsUnhideAllFeedBanners: event<
   LiveMetricPayloads.liveEventsHideAllFeedBanners,
 > = "liveEvents:unhideAllFeedBanners"
+
+@inline let tmdShare: event<AppMetricPayloads.empty> = "tmd:share"
+@inline let tmdDownload: event<AppMetricPayloads.empty> = "tmd:download"
+@inline let tmdPost: event<AppMetricPayloads.empty> = "tmd:post"
+@inline let translate: event<TranslationMetricPayloads.translate> = "translate"
+@inline let translateResult: event<TranslationMetricPayloads.translateResult> = "translate:result"
+
+@inline
+let translateOverride: event<TranslationMetricPayloads.translateOverride> = "translate:override"
+
+@inline
+let sharePressCopyLink: event<ShareMetricPayloads.sharePressCopyLink> = "share:press:copyLink"
+
+@inline
+let sharePressNativeShare: event<
+  ShareMetricPayloads.sharePressNativeShare,
+> = "share:press:nativeShare"
+
+@inline
+let shareNativeShareResult: event<
+  ShareMetricPayloads.shareNativeShareResult,
+> = "share:nativeShare:result"
+
+@inline
+let sharePressOpenDmSearch: event<
+  ShareMetricPayloads.sharePressOpenDmSearch,
+> = "share:press:openDmSearch"
+
+@inline
+let sharePressDmSelected: event<
+  ShareMetricPayloads.sharePressOpenDmSearch,
+> = "share:press:dmSelected"
+
+@inline
+let sharePressRecentDm: event<ShareMetricPayloads.sharePressRecentDm> = "share:press:recentDm"
+
+@inline let shareDmSend: event<ShareMetricPayloads.shareDmSend> = "share:dm:send"
+@inline let sharePressEmbed: event<ShareMetricPayloads.sharePressEmbed> = "share:press:embed"
+
+@inline
+let sharePressPlatform: event<ShareMetricPayloads.sharePressPlatform> = "share:press:platform"
+
+@inline
+let sharePlatformOpenFailed: event<
+  ShareMetricPayloads.sharePlatformOpenFailed,
+> = "share:platform:openFailed"
+
+@inline
+let sharePressPostImage: event<ShareMetricPayloads.sharePressPostImage> = "share:press:postImage"
+
+@inline
+let sharePostImageShare: event<ShareMetricPayloads.sharePostImageShare> = "share:postImage:share"
+
+@inline
+let sharePostImageSave: event<ShareMetricPayloads.sharePostImageShare> = "share:postImage:save"
+
+@inline
+let sharePostImageFailed: event<ShareMetricPayloads.sharePostImageFailed> = "share:postImage:failed"
+
+@inline
+let embedStandardSiteView: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:view"
+
+@inline
+let embedStandardSiteArticlePress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:article:press"
+
+@inline
+let embedStandardSiteArticleLongPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:article:longPress"
+
+@inline
+let embedStandardSitePublicationPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:publication:press"
+
+@inline
+let embedStandardSitePublicationLongPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:publication:longPress"
+
+@inline
+let embedStandardSitePublicationCtaPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:publicationCta:press"
+
+@inline
+let embedStandardSitePublicationCtaLongPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:publicationCta:longPress"
+
+@inline
+let embedStandardSiteSubscribePress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:subscribe:press"
+
+@inline
+let embedStandardSiteSubscribeLongPress: event<
+  EmbedMetricPayloads.embedStandardSiteView,
+> = "embed:standardSite:subscribe:longPress"
+
+@inline
+let embedStandardSiteAuthorHandlePress: event<
+  EmbedMetricPayloads.embedStandardSiteAuthorHandlePress,
+> = "embed:standardSite:authorHandle:press"
+
+@inline
+let videoPlaybackFailed: event<VideoMetricPayloads.videoPlaybackFailed> = "video:playback:failed"
+
+@inline let videoImpression: event<VideoMetricPayloads.videoImpression> = "video:impression"
+
+@inline
+let videoPlaybackStart: event<VideoMetricPayloads.videoPlaybackStart> = "video:playback:start"
+
+@inline
+let videoPlaybackDuration: event<
+  VideoMetricPayloads.videoPlaybackDuration,
+> = "video:playback:duration"
+
+@inline
+let externalEmbedPlayerActivated: event<
+  VideoMetricPayloads.externalEmbedPlayerActivated,
+> = "externalEmbed:playerActivated"
+
+@inline let videoUploadPicked: event<VideoMetricPayloads.videoUploadPicked> = "video:upload:picked"
+
+@inline
+let videoUploadCompressStarted: event<
+  VideoMetricPayloads.videoUploadCompressStarted,
+> = "video:upload:compressStarted"
+
+@inline let videoUploadProbed: event<VideoMetricPayloads.videoUploadProbed> = "video:upload:probed"
+
+@inline
+let videoUploadCompressCompleted: event<
+  VideoMetricPayloads.videoUploadCompressCompleted,
+> = "video:upload:compressCompleted"
+
+@inline
+let videoUploadCompressSkipped: event<
+  VideoMetricPayloads.videoUploadCompressSkipped,
+> = "video:upload:compressSkipped"
+
+@inline
+let videoUploadCompressFailed: event<
+  VideoMetricPayloads.videoUploadCompressFailed,
+> = "video:upload:compressFailed"
+
+@inline
+let videoUploadUploadStarted: event<
+  VideoMetricPayloads.videoUploadUploadStarted,
+> = "video:upload:uploadStarted"
+
+@inline
+let videoUploadUploadCompleted: event<
+  VideoMetricPayloads.videoUploadUploadCompleted,
+> = "video:upload:uploadCompleted"
+
+@inline
+let videoUploadUploadFailed: event<
+  VideoMetricPayloads.videoUploadUploadFailed,
+> = "video:upload:uploadFailed"
+
+@inline
+let videoUploadProcessingStarted: event<
+  VideoMetricPayloads.videoUploadProcessingStarted,
+> = "video:upload:processingStarted"
+
+@inline
+let videoUploadProcessingCompleted: event<
+  VideoMetricPayloads.videoUploadProcessingCompleted,
+> = "video:upload:processingCompleted"
+
+@inline
+let videoUploadProcessingFailed: event<
+  VideoMetricPayloads.videoUploadProcessingFailed,
+> = "video:upload:processingFailed"
+
+@inline
+let videoUploadPublished: event<VideoMetricPayloads.videoUploadPublished> = "video:upload:published"
+
+@inline
+let videoUploadAbandoned: event<VideoMetricPayloads.videoUploadAbandoned> = "video:upload:abandoned"

@@ -136,14 +136,14 @@ let send = async (context: context, text, embedState, reply: option<State.messag
   let isGroup = convo.kind === #group
   switch sharedPost.contents {
   | Some(post) =>
-    context.analytics->PostUi.metric(
-      "share:dm:send",
-      dict{
-        "uri": JsValue.toUnknown(post.uri),
-        "authorDid": JsValue.toUnknown(post.authorDid),
-        "source": JsValue.toUnknown(post.source),
-        "convoId": JsValue.toUnknown(convo.view.id),
-        "isGroup": JsValue.toUnknown(isGroup),
+    context.analytics->PostUi.metricEvent(
+      MetricEvent.shareDmSend,
+      {
+        uri: post.uri,
+        authorDid: post.authorDid,
+        source: ?post.source,
+        convoId: convo.view.id,
+        isGroup,
       },
     )
   | None => ()

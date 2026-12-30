@@ -6,15 +6,6 @@ type haptics
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
-type nativeShareMetricData = {uri: string, authorDid: string, entryPoint: [#PostMenu], os: string}
-
-@send
-external nativeShareMetric: (
-  PostUi.analytics,
-  [#"share:press:nativeShare"],
-  nativeShareMetricData,
-) => unknown = "metric"
-
 module Item = {
   type props = {
     testID: string,
@@ -129,20 +120,20 @@ let \"PostMenuControlItems" = React.component((props: props) => {
       },
     )->ignore
     if ShareMenuItemsUi.isWeb {
-      ShareMenuItemsUi.uriMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:press:copyLink",
+        MetricEvent.sharePressCopyLink,
         {uri: PostView.uri(post)},
       )->ignore
     } else {
-      nativeShareMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:press:nativeShare",
+        MetricEvent.sharePressNativeShare,
         {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),
           entryPoint: #PostMenu,
-          os: (NativeApi.Platform.os :> string),
+          os: NativeApi.Platform.os,
         },
       )->ignore
     }

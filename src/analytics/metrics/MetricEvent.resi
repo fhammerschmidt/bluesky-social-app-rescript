@@ -702,3 +702,137 @@ let liveEventsHideAllFeedBanners: event<LiveMetricPayloads.liveEventsHideAllFeed
 
 @inline("liveEvents:unhideAllFeedBanners")
 let liveEventsUnhideAllFeedBanners: event<LiveMetricPayloads.liveEventsHideAllFeedBanners>
+
+@inline("tmd:share") let tmdShare: event<AppMetricPayloads.empty>
+@inline("tmd:download") let tmdDownload: event<AppMetricPayloads.empty>
+@inline("tmd:post") let tmdPost: event<AppMetricPayloads.empty>
+@inline("translate") let translate: event<TranslationMetricPayloads.translate>
+@inline("translate:result") let translateResult: event<TranslationMetricPayloads.translateResult>
+
+@inline("translate:override")
+let translateOverride: event<TranslationMetricPayloads.translateOverride>
+
+@inline("share:press:copyLink")
+let sharePressCopyLink: event<ShareMetricPayloads.sharePressCopyLink>
+
+@inline("share:press:nativeShare")
+let sharePressNativeShare: event<ShareMetricPayloads.sharePressNativeShare>
+
+@inline("share:nativeShare:result")
+let shareNativeShareResult: event<ShareMetricPayloads.shareNativeShareResult>
+
+@inline("share:press:openDmSearch")
+let sharePressOpenDmSearch: event<ShareMetricPayloads.sharePressOpenDmSearch>
+
+@inline("share:press:dmSelected")
+let sharePressDmSelected: event<ShareMetricPayloads.sharePressOpenDmSearch>
+
+@inline("share:press:recentDm")
+let sharePressRecentDm: event<ShareMetricPayloads.sharePressRecentDm>
+
+@inline("share:dm:send") let shareDmSend: event<ShareMetricPayloads.shareDmSend>
+@inline("share:press:embed") let sharePressEmbed: event<ShareMetricPayloads.sharePressEmbed>
+
+@inline("share:press:platform")
+let sharePressPlatform: event<ShareMetricPayloads.sharePressPlatform>
+
+@inline("share:platform:openFailed")
+let sharePlatformOpenFailed: event<ShareMetricPayloads.sharePlatformOpenFailed>
+
+@inline("share:press:postImage")
+let sharePressPostImage: event<ShareMetricPayloads.sharePressPostImage>
+
+@inline("share:postImage:share")
+let sharePostImageShare: event<ShareMetricPayloads.sharePostImageShare>
+
+@inline("share:postImage:save")
+let sharePostImageSave: event<ShareMetricPayloads.sharePostImageShare>
+
+@inline("share:postImage:failed")
+let sharePostImageFailed: event<ShareMetricPayloads.sharePostImageFailed>
+
+@inline("embed:standardSite:view")
+let embedStandardSiteView: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:article:press")
+let embedStandardSiteArticlePress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:article:longPress")
+let embedStandardSiteArticleLongPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:publication:press")
+let embedStandardSitePublicationPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:publication:longPress")
+let embedStandardSitePublicationLongPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:publicationCta:press")
+let embedStandardSitePublicationCtaPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:publicationCta:longPress")
+let embedStandardSitePublicationCtaLongPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:subscribe:press")
+let embedStandardSiteSubscribePress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:subscribe:longPress")
+let embedStandardSiteSubscribeLongPress: event<EmbedMetricPayloads.embedStandardSiteView>
+
+@inline("embed:standardSite:authorHandle:press")
+let embedStandardSiteAuthorHandlePress: event<
+  EmbedMetricPayloads.embedStandardSiteAuthorHandlePress,
+>
+
+@inline("video:playback:failed")
+let videoPlaybackFailed: event<VideoMetricPayloads.videoPlaybackFailed>
+
+@inline("video:impression") let videoImpression: event<VideoMetricPayloads.videoImpression>
+
+@inline("video:playback:start")
+let videoPlaybackStart: event<VideoMetricPayloads.videoPlaybackStart>
+
+@inline("video:playback:duration")
+let videoPlaybackDuration: event<VideoMetricPayloads.videoPlaybackDuration>
+
+@inline("externalEmbed:playerActivated")
+let externalEmbedPlayerActivated: event<VideoMetricPayloads.externalEmbedPlayerActivated>
+
+@inline("video:upload:picked") let videoUploadPicked: event<VideoMetricPayloads.videoUploadPicked>
+
+@inline("video:upload:compressStarted")
+let videoUploadCompressStarted: event<VideoMetricPayloads.videoUploadCompressStarted>
+
+@inline("video:upload:probed") let videoUploadProbed: event<VideoMetricPayloads.videoUploadProbed>
+
+@inline("video:upload:compressCompleted")
+let videoUploadCompressCompleted: event<VideoMetricPayloads.videoUploadCompressCompleted>
+
+@inline("video:upload:compressSkipped")
+let videoUploadCompressSkipped: event<VideoMetricPayloads.videoUploadCompressSkipped>
+
+@inline("video:upload:compressFailed")
+let videoUploadCompressFailed: event<VideoMetricPayloads.videoUploadCompressFailed>
+
+@inline("video:upload:uploadStarted")
+let videoUploadUploadStarted: event<VideoMetricPayloads.videoUploadUploadStarted>
+
+@inline("video:upload:uploadCompleted")
+let videoUploadUploadCompleted: event<VideoMetricPayloads.videoUploadUploadCompleted>
+
+@inline("video:upload:uploadFailed")
+let videoUploadUploadFailed: event<VideoMetricPayloads.videoUploadUploadFailed>
+
+@inline("video:upload:processingStarted")
+let videoUploadProcessingStarted: event<VideoMetricPayloads.videoUploadProcessingStarted>
+
+@inline("video:upload:processingCompleted")
+let videoUploadProcessingCompleted: event<VideoMetricPayloads.videoUploadProcessingCompleted>
+
+@inline("video:upload:processingFailed")
+let videoUploadProcessingFailed: event<VideoMetricPayloads.videoUploadProcessingFailed>
+
+@inline("video:upload:published")
+let videoUploadPublished: event<VideoMetricPayloads.videoUploadPublished>
+
+@inline("video:upload:abandoned")
+let videoUploadAbandoned: event<VideoMetricPayloads.videoUploadAbandoned>

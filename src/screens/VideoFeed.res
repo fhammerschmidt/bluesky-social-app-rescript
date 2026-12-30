@@ -70,11 +70,12 @@ module VideoItem = {
       if active {
         if !hasTrackedVideoImpression.current {
           hasTrackedVideoImpression.current = true
-          VideoEmbedShared.impressionMetric(
+          PostUi.metricEvent(
             analytics,
+            MetricEvent.videoImpression,
             {
-              postUri: Some(uri),
-              postAuthorDid: Some(authorDid),
+              postUri: uri,
+              postAuthorDid: authorDid,
               context: #immersiveFeed,
               presentation: VideoEmbedShared.presentation(embed),
             },

@@ -17,15 +17,6 @@ type context = {
   seenPerPostUrisRef: React.ref<Set.t<string>>,
 }
 
-type standardSiteView = {url: string}
-
-@send
-external standardSiteMetric: (
-  PostUi.analytics,
-  [#"embed:standardSite:view"],
-  standardSiteView,
-) => unknown = "metric"
-
 // The original TS narrows the embed once, then reads the same SDK object
 // through its named fields. These read-only projections preserve those reads.
 type externalEnvelope = {@as("external") externalData: StandardSiteEmbedView.t}
@@ -60,7 +51,10 @@ let onPostSeen = (context, post) => {
       )
     ) {
       context.ax
-      ->standardSiteMetric(#"embed:standardSite:view", {url: externalEmbed(post).externalData.uri})
+      ->PostUi.metricEvent(
+        MetricEvent.embedStandardSiteView,
+        {url: externalEmbed(post).externalData.uri},
+      )
       ->ignore
     }
     if (

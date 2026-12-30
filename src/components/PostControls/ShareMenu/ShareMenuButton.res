@@ -22,25 +22,6 @@ external rawThreadgate: props => Nullable.t<PostPresentationUi.threadgateRecord>
 @get external rawOnShare: props => unit => unknown = "onShare"
 @get external rawHitSlop: props => Nullable.t<NativeEvents.insets> = "hitSlop"
 
-type pressMetricData = {uri: string, authorDid: string, entryPoint: [#LongPress], os: string}
-
-@send
-external pressMetric: (PostUi.analytics, [#"share:press:nativeShare"], pressMetricData) => unknown =
-  "metric"
-
-type resultMetricPrefix = {uri: string, authorDid: string, entryPoint: [#LongPress]}
-type resultMetricData
-
-@val @scope("Object")
-external mergeResult: (resultMetricPrefix, Sharing.shareResult) => resultMetricData = "assign"
-
-@send
-external resultMetric: (
-  PostUi.analytics,
-  [#"share:nativeShare:result"],
-  resultMetricData,
-) => unknown = "metric"
-
 let \"ShareMenuButton" = React.component((props: props) => {
   let testID = props.testID
   let post = props.post
@@ -89,14 +70,14 @@ let \"ShareMenuButton" = React.component((props: props) => {
     ProfileModeration.did(PostModeration.author(post)),
   ))
   let onNativeLongPress = () => {
-    pressMetric(
+    PostUi.metricEvent(
       analytics,
-      #"share:press:nativeShare",
+      MetricEvent.sharePressNativeShare,
       {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(PostModeration.author(post)),
         entryPoint: #LongPress,
-        os: (NativeApi.Platform.os :> string),
+        os: NativeApi.Platform.os,
       },
     )->ignore
     let uri = RescriptAtproto.AtUri.make(PostView.uri(post))
@@ -109,10 +90,10 @@ let \"ShareMenuButton" = React.component((props: props) => {
     ->JsPromise.thenDo(result => {
       switch result {
       | Some(result) if JsValue.isTruthy(result) =>
-        resultMetric(
+        PostUi.metricEvent(
           analytics,
-          #"share:nativeShare:result",
-          mergeResult(
+          MetricEvent.shareNativeShareResult,
+          ShareMetricPayloads.nativeResult(
             {
               uri: PostView.uri(post),
               authorDid: ProfileModeration.did(PostModeration.author(post)),
