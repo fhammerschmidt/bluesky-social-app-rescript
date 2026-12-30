@@ -2,9 +2,6 @@ module Style = NativeStyle
 module Profile = ProfileModeration
 module Ui = RescriptUi
 
-@module("#/state/queries/unstableProfileCache")
-external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
-
 module ProfileLink = {
   type props = {
     testID: string,
@@ -30,13 +27,6 @@ module Avatar = {
 }
 
 module NameAndHandle = AdvancedSearchAutocompleteUi.NameAndHandle
-
-module TopicSuggestion = {
-  type props = {topic: TopicAutocomplete.topic, children: (string, React.element) => React.element}
-
-  @module("#/components/Autocomplete/AutocompleteItemTopic")
-  external make: React.component<props> = "TopicSuggestion"
-}
 
 module TopicLink = {
   type props = {

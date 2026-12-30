@@ -9,6 +9,11 @@ const mockQueries: unknown[] = []
 let mockProfile: unknown
 let mockStarterPack: unknown
 let mockOpts: ModerationOpts | undefined
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (arg: {did?: string}) => {
     mockQueries.push(['profile', arg.did])

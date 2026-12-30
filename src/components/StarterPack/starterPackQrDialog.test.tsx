@@ -187,6 +187,12 @@ jest.mock('#/components/StarterPack/QrCode', () => {
   }
   return {QrCode, make: QrCode}
 })
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => {
   const {View} =
     jest.requireActual<typeof import('react-native')>('react-native')

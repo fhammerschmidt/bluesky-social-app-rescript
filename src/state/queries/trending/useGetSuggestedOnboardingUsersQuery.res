@@ -19,7 +19,7 @@ let useGetSuggestedOnboardingUsersQuery = (props: props) => {
   let {data: preferences} = RecommendationQueries.usePreferences()
   ReactQuery.useEnabledStaleQuery({
     enabled: JsValue.isTruthy(preferences) && props.enabled !== Some(false),
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createGetSuggestedOnboardingUsersQueryKey(props),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() => props.overrideInterests->Array.join(","))

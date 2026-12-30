@@ -97,15 +97,15 @@ let \"ImageEmbed" = React.component((props: props) => {
     let onPress: imagePress = (index, refs, fetchedDims, onIndexChange) => {
       switch postContext {
       | Some(context) =>
-        ax->PostUi.metric(
-          "post:photoEmbed:open",
-          dict{
-            "layout": JsValue.toUnknown(layout),
-            "fromImage": JsValue.toUnknown(Int.toFloat(index) + 1.),
-            "totalImages": JsValue.toUnknown(images->Array.length),
-            "postUri": JsValue.toUnknown(context.postUri),
-            "postAuthorDid": JsValue.toUnknown(context.postAuthorDid),
-            "feedDescriptor": JsValue.toUnknown(context.feedDescriptor),
+        ax->PostUi.metricEvent(
+          MetricEvent.postPhotoEmbedOpen,
+          {
+            layout,
+            fromImage: Int.toFloat(index) + 1.,
+            totalImages: Int.toFloat(images->Array.length),
+            postUri: context.postUri,
+            postAuthorDid: context.postAuthorDid,
+            feedDescriptor: ?context.feedDescriptor,
           },
         )
       | None => ()

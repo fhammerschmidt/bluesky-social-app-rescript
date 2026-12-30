@@ -237,7 +237,7 @@ let \"ConvoMenu" = (props: props) => {
         subject
         control=reportControl
         onAfterSubmit={_ => {
-          Menu.cacheProfile(queryClient, props.profile)
+          UnstableProfileCache.unstableCacheProfileView(queryClient, props.profile)
           afterReportControl->BadgeUi.openDialog
         }}
       />

@@ -20,11 +20,6 @@ type mutation<'input> = {mutateAsync: 'input => promise<unknown>, isPending: boo
 @module("#/state/queries/post")
 external useDelete: unit => mutation<PostMenuActions.deleteInput> = "usePostDeleteMutation"
 
-type pinInput = {postUri: string, postCid: string, action: [#pin | #unpin]}
-
-@module("#/state/queries/pinned-post")
-external usePin: unit => mutation<pinInput> = "usePinnedPostMutation"
-
 @module("#/state/queries/post")
 external useThreadMute: (
   PostView.t,
@@ -44,12 +39,6 @@ external useMute: ProfileModeration.view => (PostMenuActions.queue, PostMenuActi
 
 @module("#/lib/hooks/useOpenLink")
 external useOpenLink: unit => string => promise<unknown> = "useOpenLink"
-
-type composerParams = {editPost: PostView.t}
-type composer = {openComposer: composerParams => unknown}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
 
 type dialogs = {mutedWordsDialogControl: BadgeUi.dialogControl}
 

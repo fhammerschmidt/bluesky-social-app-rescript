@@ -92,7 +92,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDev, () => {}],
 }))
 jest.mock('#/ageAssurance', () => ({
@@ -156,12 +156,13 @@ jest.mock('#/components/Menu', () => {
     Divider: () => null,
   }
 })
-jest.mock('#/components/dialogs/Embed', () => ({
-  EmbedDialog: (p: Record<string, unknown>) => {
+jest.mock('#/components/dialogs/Embed', () => {
+  const component = (p: Record<string, unknown>) => {
     mockEmbedProps = p
     return null
-  },
-}))
+  }
+  return {EmbedDialog: component, make: component}
+})
 jest.mock('#/components/dms/dialogs/ShareViaChatDialog', () => ({
   SendViaChatDialog: (p: Record<string, unknown>) => {
     mockChatProps = p
@@ -191,6 +192,17 @@ jest.mock('#/components/icons/SvgIconPaperPlane', () => ({
   PaperPlane_Stroke2_Corner0_Rounded: () => null,
 }))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockClient}))
+jest.mock('#/state/queries/PostQueries', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/PostQueries')>(
+      '#/state/queries/PostQueries',
+    ),
+    precachePost: original.precachePost,
+  }
+})
 jest.mock('#/state/queries/post', () => ({
   precachePost: (client: unknown, uri: unknown, post: unknown) => {
     mockTrace.push(['precache', client === mockClient, uri, post === mockPost])

@@ -103,7 +103,7 @@ let impl = (
     stickyHeaderIndices={[0]}
     onEndReached
     onEndReachedThreshold=1.
-    keyboardDismissMode={NativeApi.Platform.os == "web" ? #none : #"on-drag"}
+    keyboardDismissMode={NativeApi.Platform.os === #web ? #none : #"on-drag"}
     listFooterComponent={hasData
       ? Some(
           React.jsx(

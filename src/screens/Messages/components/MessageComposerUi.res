@@ -26,22 +26,8 @@ type navigation
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external setParams: (navigation, routeParams) => unit = "setParams"
 
-// The composer exposes native JS method receivers and a mutable ref.
 type node = NativeView.node
-type inputElement
-type input
-type composerApi = {input: Nullable.t<input>}
-
-@module("#/components/Composer")
-external useComposerInternalApiRef: unit => React.ref<Nullable.t<composerApi>> =
-  "useComposerInternalApiRef"
-
-@send external clear: composerApi => unit = "clear"
-@send external insert: (composerApi, string) => unit = "insert"
-@send external setAutocompleteAnchor: (composerApi, Null.t<node>) => unit = "setAutocompleteAnchor"
-@send external focus: input => unit = "focus"
-@send external blur: input => unit = "blur"
-@get external element: input => Nullable.t<inputElement> = "element"
+type inputElement = NativeTextInput.target
 
 @get external rawReply: MessageReplies.context => Nullable.t<ConvoStateTypes.message> = "replyTo"
 @val external requestFrame: (unit => unit) => unknown = "requestAnimationFrame"
@@ -103,7 +89,7 @@ module EmojiRoot = {
     children: React.element,
   }
 
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Root"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Root"
 }
 
 type emojiControl = {isOpen: bool}
@@ -111,35 +97,11 @@ type trigger = {props: dict<unknown>, state: Ui.interaction, control: emojiContr
 
 module EmojiTrigger = {
   type props = {label: string, children: trigger => React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Trigger"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Trigger"
 }
 
-@module("#/components/EmojiPicker") external emojiPicker: React.component<dict<unknown>> = "Picker"
-
-type facet = {@as("type") kind: string, value: string}
-type submitRequest = {platform: string, shiftKey: option<bool>, nativeEvent: Ui.gestureEvent}
-type padding = {paddingLeft: float, paddingTop: float, paddingBottom: float, paddingRight: float}
-
-module Composer = {
-  type props = {
-    nativeID: option<string>,
-    label: string,
-    placeholder: string,
-    autocompletePlacement: [#"top-start"],
-    internalApiRef: React.ref<Nullable.t<composerApi>>,
-    defaultValue: string,
-    editable: bool,
-    maxRows: float,
-    outerStyle: Style.t,
-    contentTextStyle: Style.t,
-    contentPaddingStyle: padding,
-    onChange: string => unit,
-    onFacetCommitted: facet => unit,
-    onRequestSubmit: submitRequest => unit,
-  }
-
-  @module("#/components/Composer") external make: React.component<props> = "Composer"
-}
+@module("#/components/EmojiPicker/EmojiPicker")
+external emojiPicker: React.component<dict<unknown>> = "Picker"
 
 module PressableScale = {
   type props = {

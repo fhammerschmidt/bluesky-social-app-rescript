@@ -211,18 +211,16 @@ module FollowProfileCardInner = {
                 logContext=#PostOnboardingFindFollows
                 shape=#round
                 onPress={_ => {
-                  analytics->PostUi.metric(
-                    "suggestedUser:follow",
-                    dict{
-                      "logContext": JsValue.toUnknown(
-                        isGuide ? "ProgressGuide" : "SeeMoreSuggestedUsers",
-                      ),
-                      "location": JsValue.toUnknown("Card"),
-                      "recSource": JsValue.toUnknown(recSource),
-                      "recId": JsValue.toUnknown(recId),
-                      "position": JsValue.toUnknown(position),
-                      "suggestedDid": JsValue.toUnknown(ProfileModeration.did(profile)),
-                      "category": JsValue.toUnknown(Null.null),
+                  analytics->PostUi.metricEvent(
+                    MetricEvent.suggestedUserFollow,
+                    {
+                      logContext: isGuide ? #ProgressGuide : #SeeMoreSuggestedUsers,
+                      location: #Card,
+                      ?recSource,
+                      ?recId,
+                      position: Int.toFloat(position),
+                      suggestedDid: ProfileModeration.did(profile),
+                      category: Null.null,
                     },
                   )
                   onFollow->Option.forEach(callback => callback())

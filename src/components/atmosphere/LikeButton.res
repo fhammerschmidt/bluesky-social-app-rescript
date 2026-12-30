@@ -44,11 +44,6 @@ let recommend = {
   },
 }
 
-module Tooltip = {
-  type props = {label: string, color: [#subtle], children: React.element}
-  @module("#/components/HoverTooltip") external make: React.component<props> = "HoverTooltip"
-}
-
 let useKnownLikers = (view: Like.view, leadingProfiles) => {
   let moderationOpts = ListQueryContext.useModerationOptsOption()
   let currentAccount = BadgeUi.currentAccount(BadgeUi.useSession())
@@ -209,7 +204,7 @@ let make = (props: props) => {
   if !canLike {
     <ActionButton.RootView label=countLabel active=isLiked>{pill}</ActionButton.RootView>
   } else {
-    <Tooltip label=tooltip color=#subtle>
+    <HoverTooltip label=tooltip color=#subtle>
       <ActionButton.RootView
         testID=?testID
         label={translate(
@@ -224,7 +219,7 @@ let make = (props: props) => {
       >
         {pill}
       </ActionButton.RootView>
-    </Tooltip>
+    </HoverTooltip>
   }
 }
 

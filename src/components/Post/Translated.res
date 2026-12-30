@@ -27,9 +27,7 @@ let hoverStyle = theme => Style.Array([
       RescriptUi.underline,
       Style.Object(
         dict{
-          "textDecorationColor": JsValue.toUnknown(
-            RescriptUi.color(theme.RescriptUi.atoms.text_link),
-          ),
+          "textDecorationColor": JsValue.toUnknown(RescriptUi.color(theme.AlfSdk.atoms.text_link)),
         },
       ),
     ]),
@@ -42,16 +40,16 @@ let panelStyle = theme => Style.Array([
   RescriptUi.border,
   RescriptUi.roundedLg,
   RescriptUi.gapXs,
-  Style.Object(RescriptUi.borderContrastHigh(theme.RescriptUi.atoms)),
+  Style.Object(RescriptUi.borderContrastHigh(theme.AlfSdk.atoms)),
 ])
 
 let textStyle = theme => Style.Array([
   RescriptUi.textXs,
   RescriptUi.leadingSnug,
-  Style.Object(theme.RescriptUi.atoms.text_contrast_medium),
+  Style.Object(theme.AlfSdk.atoms.text_contrast_medium),
 ])
 
-let iconColor = theme => RescriptUi.color(theme.RescriptUi.atoms.text_contrast_medium)
+let iconColor = theme => RescriptUi.color(theme.AlfSdk.atoms.text_contrast_medium)
 
 let dismissStyle = () => Style.Array([
   RescriptUi.absolute,
@@ -257,9 +255,9 @@ module TranslationLanguageSelect = {
       )
     }, (langPrefs, resultSourceLanguage))
     let handleChangeTranslationLanguage = sourceLangCode => {
-      TranslatedUi.overrideMetric(
+      PostUi.metricEvent(
         analytics,
-        #"translate:override",
+        MetricEvent.translateOverride,
         {
           os: NativeApi.Platform.os,
           possibleSourceLanguages: Context.possibleSourceLanguages(initialTranslationParams),

@@ -72,7 +72,7 @@ let impl = (props: props<row>, ref: ReactRef.t<handle>) => {
     ?automaticallyAdjustsScrollIndicatorInsets,
     ?scrollIndicatorInsets,
   } = props
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     [
       "onScrolledDownChange",

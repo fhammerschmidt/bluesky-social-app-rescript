@@ -11,6 +11,8 @@ type props = {
   onPressOut?: NativeEvents.gestureResponderEvent => unit,
   onPress?: NativeEvents.gestureResponderEvent => unit,
   onLongPress?: NativeEvents.gestureResponderEvent => unit,
+  onPointerEnter?: unit => unit,
+  onPointerLeave?: unit => unit,
   accessible?: bool,
   accessibilityRole?: string,
   accessibilityLabel?: string,
@@ -28,7 +30,7 @@ type props = {
 let make = (props: props) => {
   let {?targetScale, ?children, ?style, ?onPressIn, ?onPressOut} = props
   let targetScale = targetScale->Option.getOr(defaultTargetScale)
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["targetScale", "children", "style", "onPressIn", "onPressOut"],
   )

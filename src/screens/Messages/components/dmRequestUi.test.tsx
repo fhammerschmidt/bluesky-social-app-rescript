@@ -190,6 +190,9 @@ jest.mock('#/components/dialogs/EmailDialog', () => ({
   EmailDialogScreenID: {Verify: 'Verify'},
   useEmailDialogControl: () => ({open: mockEmailOpen}),
 }))
+jest.mock('#/components/dialogs/GlobalDialogControls', () => ({
+  useEmailDialogControl: () => ({open: mockEmailOpen}),
+}))
 jest.mock('@tanstack/react-query', () => ({useQueryClient: () => mockQuery}))
 jest.mock('@react-navigation/native', () => ({
   StackActions: {pop: () => mockPop},
@@ -210,6 +213,17 @@ jest.mock('#/state/queries/messages/leaveConversation', () => ({
     return {mutate: mockLeave}
   },
 }))
+jest.mock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
 jest.mock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (...args: unknown[]) => mockProfileCache(...args),
   useProfileBlockMutationQueue: () => [mockBlock, jest.fn()],

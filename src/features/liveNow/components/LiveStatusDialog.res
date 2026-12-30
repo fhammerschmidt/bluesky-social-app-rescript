@@ -189,9 +189,9 @@ let \"LiveStatus" = React.component((
         color=#primary
         variant=#solid
         onPress={() => {
-          ax->PostUi.metric(
-            "live:card:watch",
-            dict{"subject": JsValue.toUnknown(profile->ProfileModeration.did)},
+          ax->PostUi.metricEvent(
+            MetricEvent.liveCardWatch,
+            {subject: profile->ProfileModeration.did},
           )
           openLink(uri, false)
         }}
@@ -226,13 +226,11 @@ let \"LiveStatus" = React.component((
             color=#secondary
             variant=#solid
             onPress={() => {
-              ax->PostUi.metric(
-                "live:card:openProfile",
-                dict{
-                  "subject": JsValue.toUnknown(profile->ProfileModeration.did),
-                },
+              ax->PostUi.metricEvent(
+                MetricEvent.liveCardOpenProfile,
+                {subject: profile->ProfileModeration.did},
               )
-              LiveViewerUi.unstableCacheProfileView(queryClient, profile)
+              UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
               onPressOpenProfile()
             }}
           >

@@ -246,7 +246,7 @@ let make = (
                   )
                   let did = ProfileModeration.did(author)
                   logProfilePress(did)
-                  ReactNavigation.navigateWithParams(navigation, "Profile", {name: did})->ignore
+                  CommonRoute.navigate(navigation, Profile({params: {name: did}}))->ignore
                 }}
               >
                 <Menu.ItemText>{React.string(l(Lingui.msgTag`View author profile`))}</Menu.ItemText>

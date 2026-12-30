@@ -54,7 +54,7 @@ let registerPushToken = NativeControl.createAwaitGuard(
   ({client, currentAccount, token, isAgeRestricted}: registration) => {
     let payload: registerInput = {
       serviceDid: appViewForService(accountService(currentAccount)),
-      platform: NativeApi.Platform.os,
+      platform: (NativeApi.Platform.os :> string),
       token: Expo.tokenData(token),
       appId,
       ageRestricted: isAgeRestricted,
@@ -197,8 +197,7 @@ let useNotificationsRegistration = () => {
 // Android may still report canAskAgain after an in-app denial; prompt only once
 // per JS runtime, including across login/home transitions.
 let hasRequestedPermissionsThisSession = ref(false)
-type context = [#StartOnboarding | #AfterOnboarding | #Login | #Home]
-@send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
+type context = NotificationMetricPayloads.requestContext
 
 let useRequestNotificationsPermission = () => {
   let ax = PostUi.useAnalytics()
@@ -208,8 +207,8 @@ let useRequestNotificationsPermission = () => {
     let permissions = await Expo.getPermissionsAsync()
     let blocked = switch Nullable.make(permissions) {
     | Value(permissions) =>
-      permissions.status === Some(#granted) ||
-        (permissions.status === Some(#denied) && !permissions.canAskAgain)
+      permissions.status === #granted ||
+        (permissions.status === #denied && !permissions.canAskAgain)
     | _ => false
     }
     if (
@@ -230,7 +229,7 @@ let useRequestNotificationsPermission = () => {
           provideAppNotificationSettings: true,
         },
       })
-      metric(ax, "notifications:request", {"context": context, "status": response.status})
+      PostUi.metricEvent(ax, MetricEvent.notificationsRequest, {context, status: response.status})
       if response.granted {
         switch currentAccount {
         | Some(_) => getAndRegisterPushToken(None)->ignore
@@ -264,7 +263,7 @@ let unregister = NativeControl.createAwaitGuard(
         let {client, service, handle} = client
         let payload: unregisterInput = {
           serviceDid: appViewForService(Some(service)),
-          platform: NativeApi.Platform.os,
+          platform: (NativeApi.Platform.os :> string),
           token: Expo.tokenData(token),
           appId,
         }

@@ -5,8 +5,7 @@ type samplesPage = {cursors: dict<Null.t<string>>, offset: int, feed: array<Feed
 type keyParams = {feeds: array<string>, generation: option<float>}
 type props = {enabled: bool, pages: option<array<V2PostFeedTypes.page>>}
 type sampleResult = {feed: string, cursor: Null.t<string>, samples: array<FeedApiTypes.item>}
-type sourceReason = {@as("$type") tag: [#reasonFeedSource], uri: string, href: string}
-type sourceOverride = {@as("__source") source: sourceReason}
+type sourceOverride = {@as("__source") source: FeedApiTypes.sourceReason}
 type itemKey = {@as("_reactKey") reactKey: string}
 type sliceKey = {@as("_reactKey") reactKeyForSlice: string, items: array<FeedPostSelection.item>}
 
@@ -54,7 +53,11 @@ let fetchSamples = async (client, feeds, userInterests, {cursors, ?offset}: page
       try {
         let api = CustomFeedApi.makeV2({client, feedParams: {feed: feed}, userInterests})
         let response = await api.fetch({cursor, limit: postsPerFeed})
-        let source = {tag: #reasonFeedSource, uri: feed, href: UrlHelpers.feedUriToHref(feed)}
+        let source: FeedApiTypes.sourceReason = {
+          tag: #reasonFeedSource,
+          uri: feed,
+          href: UrlHelpers.feedUriToHref(feed),
+        }
 
         (
           {
@@ -105,8 +108,6 @@ let keySample = (slice: FeedPostSelection.t) =>
 external usePreferencesQuery: unit => ReactQuery.fullQueryResult<PreferenceQueries.response> =
   "usePreferencesQuery"
 
-@module("#/state/queries") @scope("STALE") external staleInfinity: float = "INFINITY"
-
 type raw = {pages: array<samplesPage>, pageParams: array<pageParam>}
 
 let useSavedFeedSamples = ({enabled, pages}: props) => {
@@ -128,7 +129,7 @@ let useSavedFeedSamples = ({enabled, pages}: props) => {
   let isEnabled = enabled && isOn && generation !== None && moderationOpts !== None
   let query = ReactQuery.SelectedInfinite.useSelectedInfiniteQuery({
     enabled: isEnabled,
-    staleTime: staleInfinity,
+    staleTime: QueryTiming.staleForever,
     queryKey: \"RQKEY"({feeds, generation}),
     queryFn: ({pageParam}) =>
       fetchSamples(client, feeds, userInterests, pageParam->Option.getUnsafe),

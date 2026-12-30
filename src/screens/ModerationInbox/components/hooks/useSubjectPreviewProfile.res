@@ -1,11 +1,8 @@
 module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
-type query = {data: Nullable.t<Profile.view>, isPending: bool}
-type queryInput = {did: option<string>}
-@module("#/state/queries/profile") external useProfileQuery: queryInput => query = "useProfileQuery"
 
 type result = {
-  query: query,
+  query: ReactQuery.fullQueryResult<Profile.view>,
   profile: Nullable.t<Profile.view>,
   opts: Nullable.t<Profile.options>,
   moderation: Nullable.t<Profile.decision>,
@@ -16,8 +13,8 @@ type result = {
 let useSubjectPreviewProfile = did => {
   let {translate: l} = Lingui.useLingui()
   let opts = PostUi.useModerationOpts()
-  let query = useProfileQuery({did: did})
-  let profile = query.data
+  let query = ProfileQueries.useProfileQuery({did: did})
+  let profile = query->ReactQuery.fullDataObserved
   let moderation = switch (profile, opts) {
   | (Nullable.Value(profile), Nullable.Value(opts)) =>
     Nullable.make(Profile.moderate(profile, opts))

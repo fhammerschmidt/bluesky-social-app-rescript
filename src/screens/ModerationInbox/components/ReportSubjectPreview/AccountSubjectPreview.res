@@ -116,7 +116,8 @@ let \"AccountSubjectPreview" = React.component(({did, ?account}: props) => {
     testID="moderationInboxAccountPreview"
     title
     leading=?avatar
-    loading={Option.isNone(account) && (query.isPending || (hasProfile && !hasModeration))}
+    loading={Option.isNone(account) &&
+    (query->ReactQuery.fullPendingObserved || (hasProfile && !hasModeration))}
     moderation={moderation
     ->Nullable.toOption
     ->Option.map(value => Profile.ui(value, "contentView"))

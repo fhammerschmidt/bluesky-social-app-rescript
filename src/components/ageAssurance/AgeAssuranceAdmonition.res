@@ -98,10 +98,10 @@ module Inner = {
                       RescriptUi.fontSemiBold,
                     ])}
                     onPress={() =>
-                      PostUi.metricRaw(
+                      PostUi.metricEvent(
                         analytics,
-                        "ageAssurance:navigateToSettings",
-                        dict{},
+                        MetricEvent.ageAssuranceNavigateToSettings,
+                        {},
                       )->ignore}
                   />,
                 },

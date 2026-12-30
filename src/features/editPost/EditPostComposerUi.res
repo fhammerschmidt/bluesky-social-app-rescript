@@ -17,12 +17,6 @@ external postSchema: Lex.schema<record> = "post"
 @get external postRecord: PostView.t => Nullable.t<record> = "record"
 @get external postEmbed: PostView.t => Nullable.t<Lex.viewEmbed> = "embed"
 
-type profileQueryInput = {did: option<string>}
-type profileQueryResult = {data: Nullable.t<ProfileModeration.view>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryInput => profileQueryResult = "useProfileQuery"
-
 type composerControls = {closeComposer: unit => unit}
 
 @module("#/state/shell/ShellComposerState")
@@ -74,24 +68,6 @@ let errorKind = reason =>
   | NotConfirmed(_) => #NotConfirmed
   | _ => #Unknown
   }
-
-type sessionMetric = {
-  uri: string,
-  textChanged: bool,
-  langsChanged: bool,
-  altTextChanged: bool,
-  labelsAdded: bool,
-  timeRemainingMs: float,
-  durationMs: float,
-  reason?: [#PostChanged | #NotConfirmed | #Unknown],
-}
-
-@send
-external metric: (
-  PostUi.analytics,
-  [#"post:edit:cancel" | #"post:edit:timeUp" | #"post:edit:save" | #"post:edit:error"],
-  sessionMetric,
-) => unknown = "metric"
 
 type saveCallbacks = {onSuccess: unit => unit, onError: JsPromise.reason => unit}
 

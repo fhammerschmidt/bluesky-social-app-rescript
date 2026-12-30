@@ -37,14 +37,14 @@ let \"Provider" = React.component((props: props) => {
     let expectedTargetLanguage = Context.expectedTargetLanguage(params)
     let expectedSourceLanguage = Context.expectedSourceLanguage(params)
     let possibleSourceLanguages = Context.possibleSourceLanguages(params)
-    TranslationUi.requestMetric(
+    PostUi.metricEvent(
       analytics,
-      #translate,
+      MetricEvent.translate,
       {
-        os: "web",
+        os: #web,
         possibleSourceLanguages,
         expectedTargetLanguage,
-        textLength: String.length(text),
+        textLength: Int.toFloat(String.length(text)),
         googleTranslate: true,
       },
     )->ignore
