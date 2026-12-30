@@ -5,7 +5,7 @@ type props = {
   accessibilityLabel?: string,
   accessibilityHint?: string,
   hitSlop?: E.hitSlop,
-  style: NativeStyle.t,
+  style?: NativeStyle.t,
   onPress: unit => unit,
   onPointerEnter?: unit => unit,
   onPointerMove?: unit => unit,
@@ -93,7 +93,7 @@ module StyledAction = {
   type props = {
     style: NativeStyle.t,
     onPress: unit => unit,
-    accessibilityRole: [#button],
+    accessibilityRole?: [#button],
     accessibilityLabel: string,
     accessibilityHint: string,
     children: React.element,
@@ -276,11 +276,11 @@ module HoverDot = {
 
 module BackdropAction = {
   type props = {
-    accessibilityRole: [#button],
+    accessibilityRole?: [#button],
     accessibilityLabel: string,
     accessibilityHint: string,
     style: NativeStyle.t,
-    onPress: unit => unit,
+    onPress?: unit => unit,
   }
 
   @module("react-native") external make: React.component<props> = "Pressable"
@@ -326,8 +326,8 @@ module GestureButton = {
 module RoleAction = {
   type props = {
     accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     onPress: unit => unit,
     children: React.element,
   }
@@ -597,6 +597,44 @@ module FocusGuard = {
     accessibilityHint: string,
     accessibilityActions: array<E.accessibilityActionInfo>,
     onAccessibilityAction: E.accessibilityActionEvent => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
+}
+
+// A hover selection invokes the same native press callback without an event.
+// Reflect.apply preserves the original zero-argument call, not f(undefined).
+type optionalPress = option<E.gestureResponderEvent> => unit
+
+@val @scope("Reflect")
+external invokeWithoutEvent: (optionalPress, @as(json`undefined`) _, @as(json`[]`) _) => unit =
+  "apply"
+
+module TestAction = {
+  type props<'result> = {
+    testID: string,
+    onPress: unit => 'result,
+    accessibilityRole: [#button],
+    style: NativeStyle.t,
+  }
+
+  @module("react-native") external make: React.component<props<'result>> = "Pressable"
+}
+
+// A focus-managed Pressable with a static style and gallery-provided ref.
+module FocusableTarget = {
+  type props = {
+    ref: ReactRef.callback<unknown>,
+    tabIndex: option<int>,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    testID: string,
+    onPress: unit => unit,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    style: NativeStyle.t,
     children: React.element,
   }
 

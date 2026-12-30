@@ -10,17 +10,6 @@ type media = {isTabletOrDesktop: bool}
 @module("#/lib/hooks/useWebMediaQueries")
 external useWebMediaQueries: unit => media = "useWebMediaQueries"
 
-module EmptyState = {
-  type props = {
-    icon: option<EmptyStateUi.icon>,
-    iconSize: [#"3xl"],
-    message: string,
-    button: option<ProfileSectionUi.emptyStateButton>,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Button = {
   type props = {
     label: string,

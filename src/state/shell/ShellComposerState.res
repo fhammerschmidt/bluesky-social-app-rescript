@@ -1,17 +1,9 @@
 module Post = RescriptAtproto.PostView
 
-type postRef = {
-  uri: string,
-  cid: string,
-  text: string,
-  langs?: array<string>,
-  author: ProfileModeration.view,
-  embed?: LexiconBindings.viewEmbed,
-  moderation?: ProfileModeration.decision,
-}
+type postRef = ComposerDraftTypes.postRef
 
-type imageUri = {uri: string, width: float, height: float, altText?: string}
-type videoUri = {uri: string, width: float, height: float}
+type imageUri = ComposerDraftTypes.initialImage
+type videoUri = ComposerDraftTypes.initialVideo
 
 type options = {
   replyTo?: postRef,
@@ -56,9 +48,6 @@ let cancelPurge = id =>
   } else {
     NativeView.cancelAnimationFrame(id)
   }
-
-@module("#/state/gallery")
-external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"
 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
@@ -127,7 +116,7 @@ let make = (~children) => {
       pendingPurge.current = Some(
         schedulePurge(() => {
           pendingPurge.current = None
-          purgeTemporaryImageFiles()
+          ComposerImageState.purgeTemporaryImageFiles()
           // Cached media references become invalid when temporary images are removed.
           ReactQuery.removeQueries(queryClient, {queryKey: [ResolveLink.\"RQKEY_LINK_ROOT"]})
           ReactQuery.removeQueries(queryClient, {queryKey: [ResolveLink.\"RQKEY_GIF_ROOT"]})

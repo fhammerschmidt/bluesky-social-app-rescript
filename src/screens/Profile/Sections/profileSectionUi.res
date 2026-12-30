@@ -8,9 +8,6 @@ type tagSetter = Null.t<float> => unit
 external useAdjustedInitialNumToRender: {"screenHeightOffset": float} => int =
   "useInitialNumToRender"
 
-@module("#/view/com/util/listNativeTag")
-external findListNativeTag: AddMembersFlowUi.listMethods => Null.t<float> = "findListNativeTag"
-
 @module("#/alf") external iosNumber: float => option<float> = "ios"
 @module("#/alf") @scope("atoms") external py4xl: Style.t = "py_4xl"
 @module("#/alf") @scope("atoms") external py5xl: Style.t = "py_5xl"
@@ -37,7 +34,7 @@ let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter
   React.useEffect3(() => {
     if AppEnv.isNative && isFocused {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }
@@ -45,21 +42,16 @@ let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter
   }, (isFocused, scrollElRef, setScrollViewTag))
 
 // Keep the full app-owned empty-state button/icon and post-feed ref objects intact.
-type emptyStateButton = EmptyStateUi.button<RescriptUi.gestureEvent => unit>
+type emptyStateButton = EmptyState.button<RescriptUi.gestureEvent => unit>
 type postFeedHandle = {refreshFeed: unit => promise<unit>}
 type postFeedRef = ReactRef.t<postFeedHandle>
 
 type emptyStateProps = {
   style: Style.t,
-  icon: EmptyStateUi.icon,
+  icon: EmptyState.icon,
   iconSize: [#"3xl"],
   message: string,
   button: option<emptyStateButton>,
-}
-
-module EmptyState = {
-  @module("#/view/com/util/EmptyState")
-  external make: React.component<emptyStateProps> = "EmptyState"
 }
 
 type postFeedProps = {
@@ -82,13 +74,6 @@ type postFeedProps = {
 module PostFeed = {
   @module("#/view/com/posts/LegacyPostFeed")
   external make: React.component<postFeedProps> = "PostFeed"
-}
-
-module LoadLatestBtn = {
-  type props = {onPress: unit => unit, label: string, showIndicator: bool}
-
-  @module("#/view/com/util/load-latest/LoadLatestBtn")
-  external make: React.component<props> = "LoadLatestBtn"
 }
 
 // SDK-owned label objects retain the complete runtime object when forwarded to preferences.

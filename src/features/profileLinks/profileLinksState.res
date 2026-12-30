@@ -57,7 +57,7 @@ type writeResult = {refs: array<Record.recordRef>, deleteRemoved: unit => promis
 
 @module("#/lib/strings/errors") external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external isRecordNotFoundError: JsPromise.reason => bool = "isRecordNotFoundError"
 
 type safeLog = {safeMessage: JsPromise.reason}
@@ -228,10 +228,6 @@ let useOwnProfileLinksQuery = (did, options: option<queryOptions>) => {
 }
 
 @module("#/lib/constants") external linkFaviconProxy: unit => string = "LINK_FAVICON_PROXY"
-type uploadResult = {blob: RescriptAtproto.BlobRef.t}
-
-@module("#/lib/api")
-external uploadBlob: (Client.t, BrowserMedia.blob, string) => promise<uploadResult> = "uploadBlob"
 
 type uploadedIcon = {icon: RescriptAtproto.BlobRef.t, previewUrl: string}
 
@@ -240,7 +236,10 @@ let uploadIcon = NativeControl.createPreparedAwaitRecovery(
   _ => None,
   (_, _) => (),
   ((pdsClient, blob)) =>
-    Promise.all2((uploadBlob(pdsClient, blob, "image/png"), MediaUtil.blobToDataUri(blob))),
+    Promise.all2((
+      UploadBlob.uploadBlob(pdsClient, Blob(blob), Some("image/png")),
+      MediaUtil.blobToDataUri(blob),
+    )),
   (_, ({blob}, previewUrl)) => Some({icon: blob, previewUrl}),
   (_, reason) => {
     if !isNetworkError(reason) {

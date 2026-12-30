@@ -107,3 +107,6 @@ let optionalNullProp = value =>
 
 // Inspect an actual React element's open props at a foreign ref-cloning boundary.
 @get external props: React.element => dict<unknown> = "props"
+
+@module("react-keyed-flatten-children")
+external flattenRequiredChildren: React.element => array<React.element> = "default"

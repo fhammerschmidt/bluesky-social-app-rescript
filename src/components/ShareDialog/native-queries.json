@@ -1,0 +1,39 @@
+{
+  "iosSchemes": [
+    "sms",
+    "whatsapp",
+    "discord",
+    "tg",
+    "sgnl",
+    "mailto",
+    "googlegmail",
+    "fb",
+    "fb-messenger",
+    "line",
+    "snapchat",
+    "reddit",
+    "twitter",
+    "barcelona"
+  ],
+  "androidPackages": [
+    "com.whatsapp",
+    "com.whatsapp.w4b",
+    "com.discord",
+    "org.telegram.messenger",
+    "org.thunderdog.challegram",
+    "org.thoughtcrime.securesms",
+    "com.germnetwork.germdm",
+    "com.google.android.gm",
+    "com.facebook.katana",
+    "com.facebook.orca",
+    "jp.naver.line.android",
+    "com.snapchat.android",
+    "com.reddit.frontpage",
+    "com.twitter.android",
+    "com.instagram.barcelona"
+  ],
+  "androidSchemes": [
+    "sms",
+    "mailto"
+  ]
+}

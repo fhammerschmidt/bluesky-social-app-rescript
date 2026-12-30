@@ -4,7 +4,8 @@
   "private": true,
   "sideEffects": [
     "*.css",
-    "./src/logger/sentry/setup/*",
+    "./src/logger/sentry/SentrySetup.native.res.js",
+    "./src/logger/sentry/SentrySetup.web.res.js",
     "./src/platform/polyfills*",
     "./src/platform/markBundleStartTime.ts",
     "./index.ts",
@@ -113,11 +114,12 @@
     "icons:check": "node ./scripts/icons/generate.mts --check",
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
     "prettier": "prettier --check .",
-    "res:build": "rescript build && node scripts/check-widget-layouts.cjs",
+    "res:build": "rescript build && node scripts/check-widget-layouts.cjs && node src/components/ShareDialog/ShareCatalogBuild.res.js",
+    "share-catalog:generate": "rescript build && node src/components/ShareDialog/ShareCatalogBuild.res.js --write",
     "res:smoke": "pnpm res:build && node scripts/check-rescript-modules.mjs",
     "res:watch": "rescript watch",
     "res:build:bindings": "pnpm --filter rescript-atproto res:build && pnpm --filter bindings res:build",
-    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && pnpm --filter widgets res:format && rescript format modules/react-native-scroll-forwarder/src/ScrollForwarderProps.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.resi modules/react-native-scroll-forwarder/src/ScrollForwarderView.android.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.ios.res && rescript format",
+    "res:format": "pnpm --filter rescript-atproto res:format && pnpm --filter bindings res:format && pnpm --filter widgets res:format && rescript format modules/react-native-scroll-forwarder/src/ScrollForwarderProps.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.resi modules/react-native-scroll-forwarder/src/ScrollForwarderView.android.res modules/react-native-scroll-forwarder/src/ScrollForwarderView.ios.res modules/expo-bluesky-image-compressor/src/*.res modules/expo-bluesky-image-compressor/src/*.resi modules/expo-background-notification-handler/src/*.res modules/expo-background-notification-handler/src/*.resi modules/expo-bluesky-swiss-army/src/*.res modules/expo-bluesky-swiss-army/src/*.resi modules/expo-emoji-picker/src/*.res modules/expo-emoji-picker/src/*.resi modules/bottom-sheet/src/*.res modules/bottom-sheet/src/*.resi modules/bottom-sheet/src/lib/*.res modules/bottom-sheet/src/lib/*.resi modules/expo-bluesky-gif-view/src/*.res modules/expo-bluesky-gif-view/src/*.resi && rescript format",
     "res:check-widgets": "node scripts/check-widget-layouts.cjs"
   },
   "dependencies": {

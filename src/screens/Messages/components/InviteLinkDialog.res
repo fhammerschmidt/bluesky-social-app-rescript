@@ -51,7 +51,7 @@ let \"InviteLinkDialog" = (props: props) => {
     setWhoCanJoin(joinLinkRuleKey->Null.toOption->Option.getOr("anyone"))
     setPrevKey(joinLinkRuleKey)
   }
-  let {openComposer} = U.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let metric = name => ax->PostUi.metric(name, dict{"convoId": JsValue.toUnknown(convoId)})
   let shareMetric = method =>
     ax->PostUi.metric(
@@ -370,7 +370,7 @@ let \"InviteLinkDialog" = (props: props) => {
                 onPress={() => {
                   shareMetric("post")
                   control->BadgeUi.closeThen(() =>
-                    openComposer({text: joinLinkURI, logContext: "Other"})
+                    openComposer({text: joinLinkURI, logContext: #Other})
                   )
                 }}
               >
