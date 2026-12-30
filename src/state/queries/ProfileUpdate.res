@@ -14,12 +14,6 @@ type params = {
   checkCommitted?: checkCommitted,
 }
 
-type verificationInput = {profile: ProfileModeration.view}
-
-@module("#/state/queries/verification/useUpdateProfileVerificationCache")
-external useUpdateProfileVerificationCache: unit => verificationInput => promise<unit> =
-  "useUpdateProfileVerificationCache"
-
 type uploadResult = {blob: RescriptAtproto.BlobRef.t}
 
 @module("#/lib/api")
@@ -132,7 +126,7 @@ let useProfileUpdateMutation = () => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
   let appviewClient = ListQueryContext.useAppviewClient()
-  let updateProfileVerificationCache = useUpdateProfileVerificationCache()
+  let updateProfileVerificationCache = UseUpdateProfileVerificationCache.useUpdateProfileVerificationCache()
   ReactQuery.useAsyncSuccessMutation({
     ReactQuery.mutationFn: async (
       {profile, updates, newUserAvatar, newUserBanner, ?checkCommitted}: params,

@@ -235,6 +235,20 @@ let \"Button" = buttonComponent
 // Both typed views refer directly to the same native forwardRef component.
 @module("#/components/Button") external make: React.component<nodeProps> = "Button"
 
+module Async = {
+  type props = {
+    ...variants,
+    label: string,
+    onPress: unit => promise<unit>,
+    disabled?: bool,
+    style?: Style.t,
+    testID?: string,
+    children: React.element,
+  }
+
+  @module("#/components/Button") external make: React.component<props> = "Button"
+}
+
 module Render = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }

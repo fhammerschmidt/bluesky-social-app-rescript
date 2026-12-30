@@ -57,9 +57,11 @@ jest.mock('./DraftItem', () => {
   }
   return {DraftItem: component, make: component}
 })
-jest.mock('#/components/Typography', () => ({
-  Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
-}))
+jest.mock('#/components/Typography', () => {
+  const Text =
+    jest.requireActual<typeof import('react-native')>('react-native').Text
+  return {Text, make: Text}
+})
 jest.mock('#/components/Loader', () => ({
   Loader: () => {
     const {View} = require('react-native')

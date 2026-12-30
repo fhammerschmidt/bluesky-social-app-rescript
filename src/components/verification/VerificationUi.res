@@ -4,7 +4,7 @@ module Profile = ProfileModeration
 module Lingui = Bindings.Lingui
 module JsValue = Bindings.JsValue
 
-type verification = {uri: string, issuer: string, isValid: bool, createdAt: string}
+type verification = {...ProfileModeration.verificationEntry}
 type verificationData = {verifications: array<verification>}
 @get external verification: Profile.view => Nullable.t<verificationData> = "verification"
 
