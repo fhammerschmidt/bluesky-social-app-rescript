@@ -47,7 +47,4 @@ export interface FeedAPI {
   }): Promise<FeedAPIResponse>
 }
 
-export {
-  isReasonFeedSource,
-  type ReasonFeedSource,
-} from '#/lib/api/feed/FeedApiTypes'
+export type {ReasonFeedSource} from '#/lib/api/feed/FeedApiTypes'
