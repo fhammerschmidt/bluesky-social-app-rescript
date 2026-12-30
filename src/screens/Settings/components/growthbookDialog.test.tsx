@@ -63,6 +63,11 @@ jest.mock('#/analytics/features', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (params: {did?: string}) => {
     mockQuery(params)

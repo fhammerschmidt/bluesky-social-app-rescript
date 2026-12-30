@@ -33,19 +33,16 @@ let \"DialogInner" = React.component((
   let haptics = ProfileHeaderActionsUi.useHaptics()
   let control = AfterReportUi.useDialogContext()
   let reportDialogControl = ReportDialog.useReportDialogControl()
-  let {mutateAsync: likeFeed, isPending: isLikePending} = ProfileHeaderLabelerUi.useLikeMutation()
-  let {
-    mutateAsync: unlikeFeed,
-    isPending: isUnlikePending,
-  } = ProfileHeaderLabelerUi.useUnlikeMutation()
+  let {mutateAsync: likeFeed, isPending: isLikePending} = Like.useLikeMutation()
+  let {mutateAsync: unlikeFeed, isPending: isUnlikePending} = Like.useUnlikeMutation()
   let isLiked = JsValue.isTruthy(likeUri)
   let uri = FeedSourceInfo.uri(info)
   let feedRkey = React.useMemo1(
     () => RescriptAtproto.AtUri.make(uri)->RescriptAtproto.AtUri.rkey,
     [uri],
   )
-  let metric = event =>
-    ax->PostUi.metric(event, dict{"feedUrl": JsValue.toUnknown(FeedSourceInfo.uri(info))})
+  let metric = (event: MetricEvent.event<FeedMetricPayloads.plainChange>) =>
+    ax->PostUi.metricEvent(event, {feedUrl: FeedSourceInfo.uri(info)})
   let onLikeError = reason => {
     ProfileListMenuUi.showErrorToast(
       l(
@@ -67,7 +64,7 @@ let \"DialogInner" = React.component((
         () => (),
         _ => {
           setLikeUri("")
-          metric("feed:unlike")
+          metric(MetricEvent.feedUnlike)
         },
       )()->ignore
     } else {
@@ -81,14 +78,14 @@ let \"DialogInner" = React.component((
         () => (),
         res => {
           setLikeUri(res.uri)
-          metric("feed:like")
+          metric(MetricEvent.feedLike)
         },
       )()->ignore
     }
   }
   let onPressShare = React.useCallback5(() => {
     haptics.tap()
-    metric("feed:share")
+    metric(MetricEvent.feedShare)
     switch onOpenShareSheet {
     | Some(openShareSheet) if JsValue.isTruthy(openShareSheet) =>
       BadgeUi.closeThen(control, openShareSheet)

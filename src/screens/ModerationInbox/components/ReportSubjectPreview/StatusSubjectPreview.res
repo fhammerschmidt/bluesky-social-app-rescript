@@ -33,7 +33,7 @@ let \"StatusSubjectPreview" = React.component((props: props) => {
   | _ => creatorModeration
   }
   let available = matches && JsValue.isTruthy(moderation)
-  let isLoading = query.isPending || (matches && !JsValue.isTruthy(opts))
+  let isLoading = query->ReactQuery.fullPendingObserved || (matches && !JsValue.isTruthy(opts))
   let record = LexiconBindings.asMatch(LexiconBindings.liveStatusRecord, report.record)
   let metadataText = [l(Lingui.msgTag`Status by ${Lingui.Text(name)}`)]
   switch record {

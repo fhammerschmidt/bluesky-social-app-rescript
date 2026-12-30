@@ -28,27 +28,6 @@ type postQuery = {data: Nullable.t<RescriptAtproto.PostView.t>, isError: bool}
 external usePostQuery: RescriptAtproto.AtUri.uriString => postQuery = "usePostQuery"
 
 type subject = {uri: string, authorDid: string, mode: mode}
-type successMetric = {uri: string, authorDid: string, mode: mode, sky: sky}
-
-type failureMetric = {
-  uri: string,
-  authorDid: string,
-  mode: mode,
-  action: action,
-  reason: [#notInstalled | #noPermission | #error],
-}
-
-@send
-external failed: (PostUi.analytics, [#"share:postImage:failed"], failureMetric) => unknown =
-  "metric"
-
-@send
-external succeeded: (
-  PostUi.analytics,
-  [#"share:postImage:share" | #"share:postImage:save"],
-  successMetric,
-) => unknown = "metric"
-
 type errorPayload = {safeMessage: JsPromise.reason}
 
 @module("#/logger") @scope("logger")

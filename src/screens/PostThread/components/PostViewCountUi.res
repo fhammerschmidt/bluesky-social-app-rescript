@@ -14,11 +14,6 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module Dot = {
-  type props = {inline: bool}
-  @module("#/features/nuxs/components/Dot") external make: React.component<props> = "Dot"
-}
-
 module PromptOuter = {
   type props = {control: BadgeUi.dialogControl, testID: string, children: React.element}
   @module("#/components/Prompt") external make: React.component<props> = "Outer"

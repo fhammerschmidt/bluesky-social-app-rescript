@@ -23,7 +23,7 @@ let \"HomeHeader" = React.component((props: HomeHeaderUi.rawProps) => {
     }
   }, (i18n, translate, tabs, feeds))
   let onPressFeedsLink = React.useCallback1(
-    () => navigation->ReactNavigation.navigate("Feeds"),
+    () => navigation->CommonRoute.navigate(Feeds({params: ()})),
     [navigation],
   )
   let itemCount = Array.length(items)

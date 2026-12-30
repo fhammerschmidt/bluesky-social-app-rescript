@@ -1,20 +1,6 @@
-type signupMetrics = {
-  signupDuration: float,
-  fieldErrorsTotal: float,
-  backgroundCount: float,
-}
-
-type loginContext = [#LoginForm | #SwitchAccount | #ChooseAccountForm | #Settings | #Notification]
-
-type logoutContext = [
-  | #SwitchAccount
-  | #Settings
-  | #SignupQueued
-  | #Deactivated
-  | #Takendown
-  | #AgeAssuranceDataUnavailableScreen
-  | #AgeAssuranceNoAccessScreen
-]
+type signupMetrics = AccountMetricPayloads.signupMetrics
+type loginContext = AccountMetricPayloads.loginContext
+type logoutContext = AccountMetricPayloads.logoutContext
 
 type api = {
   createAccount: (CreateAccount.input, signupMetrics) => promise<unit>,

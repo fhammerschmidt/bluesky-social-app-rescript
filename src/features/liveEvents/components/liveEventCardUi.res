@@ -20,8 +20,12 @@ module Link = {
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
 
-let metric = (ax, event, feed: LiveEventTypes.feed, context: LiveEventTypes.metricContext) =>
-  PostUi.metric(ax, event, dict{"feed": V.toUnknown(feed.url), "context": V.toUnknown(context)})
+let metric = (
+  ax,
+  event: MetricEvent.event<LiveMetricPayloads.liveEventsFeedBannerSeen>,
+  feed: LiveEventTypes.feed,
+  context: LiveEventTypes.metricContext,
+) => PostUi.metricEvent(ax, event, {feed: feed.url, context})
 
 let useFeedUrl = (feed: LiveEventTypes.feed) => React.useMemo1(() =>
     // Validated in multiple places on the backend.
@@ -29,7 +33,9 @@ let useFeedUrl = (feed: LiveEventTypes.feed) => React.useMemo1(() =>
   , [feed.url])
 
 let useImpression = (ax, feed, metricContext) =>
-  Once.useCallOnce(Some(() => metric(ax, "liveEvents:feedBanner:seen", feed, metricContext)))(None)
+  Once.useCallOnce(
+    Some(() => metric(ax, MetricEvent.liveEventsFeedBannerSeen, feed, metricContext)),
+  )(None)
 
 let image = (layout: LiveEventTypes.layout) =>
   <ExpoImage.Blurhash

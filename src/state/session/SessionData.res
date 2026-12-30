@@ -1,12 +1,11 @@
 @module("#/lib/constants") external bskyService: string = "BSKY_SERVICE"
-@module("#/lib/type-guards") external hasProp: (unknown, string) => bool = "hasProp"
 
 // Whether this access token was issued for a queued signup.
 let isSignupQueued = (accessJwt: option<string>) =>
   switch accessJwt {
   | Some(token) if token !== "" =>
     let data = JwtDecode.decode(token)
-    hasProp(data, "scope") &&
+    JsObject.hasProperty(data, "scope") &&
     JwtDecode.scope(data) === JsValue.toUnknown("com.atproto.signupQueued")
   | _ => false
   }

@@ -45,7 +45,7 @@ let useLogContentPress = () => {
   let content = useAtmosphereContentContext()
   () =>
     content->Option.forEach(content =>
-      Types.contentMetric(analytics, #"atmosphere:content:press", content)
+      PostUi.metricEvent(analytics, MetricEvent.atmosphereContentPress, content)
     )
 }
 
@@ -54,8 +54,9 @@ let useLogProfilePress = source => {
   let context = useAtmosphereMetricContext()
   profileDid =>
     context->Option.forEach(context =>
-      Types.profilePressMetric(
+      PostUi.metricEvent(
         analytics,
+        MetricEvent.atmosphereProfilePress,
         {tab: ?context.tab, surface: context.surface, source, profileDid},
       )
     )
@@ -66,7 +67,11 @@ let useLogContentAction = () => {
   let content = useAtmosphereContentContext()
   action =>
     content->Option.forEach(content =>
-      Types.contentActionMetric(analytics, Types.withAction(content, action))
+      PostUi.metricEvent(
+        analytics,
+        MetricEvent.atmosphereContentAction,
+        Types.withAction(content, action),
+      )
     )
 }
 
@@ -176,9 +181,9 @@ let useLogContentImpression = (items, getItems) => {
       },
     (item: Types.item) => item.uri,
     (scope, item) =>
-      Types.contentMetric(
+      PostUi.metricEvent(
         analytics,
-        #"atmosphere:content:impression",
+        MetricEvent.atmosphereContentImpression,
         Types.withContext({tab: ?scope.tab, surface: scope.surface}, item),
       ),
   )
@@ -197,8 +202,9 @@ let useLogInterstitialSeen = (items, getSlot) => {
       ]),
     (slot: seenSlot) => slot.key,
     (scope, slot) =>
-      Types.interstitialMetric(
+      PostUi.metricEvent(
         analytics,
+        MetricEvent.atmosphereInterstitialSeen,
         {
           tab: ?scope.tab,
           surface: scope.surface,

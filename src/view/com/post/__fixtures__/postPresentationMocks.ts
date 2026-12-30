@@ -100,6 +100,17 @@ jest.doMock('#/lib/hooks/usePalette', () => ({usePalette: () => mockPalette}))
 jest.doMock('#/lib/hooks/useOpenComposer', () => ({
   useOpenComposer: () => mockComposer,
 }))
+jest.doMock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
 jest.doMock('#/state/queries/profile', () => ({
   unstableCacheProfileView: (client: unknown, profile: unknown) =>
     mockTrace.push(['cache', client === mockQueryClient, profile]),

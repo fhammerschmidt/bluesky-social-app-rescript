@@ -39,60 +39,6 @@ type tabDuration = {tab: tab, durationMs: float, endReason: [#switched | #blurre
 type load = {...context, state: [#error | #populated | #empty], itemCount: int}
 type pageLoaded = {...context, pageIndex: int, itemCount: int, totalItemCount: int}
 
-@send
-external contentMetric: (
-  PostUi.analytics,
-  [#"atmosphere:content:press" | #"atmosphere:content:impression"],
-  contentContext,
-) => unit = "metric"
-
-@send
-external contentActionMetric: (
-  PostUi.analytics,
-  @as("atmosphere:content:action") _,
-  contentAction,
-) => unit = "metric"
-
-@send
-external profilePressMetric: (
-  PostUi.analytics,
-  @as("atmosphere:profile:press") _,
-  profilePress,
-) => unit = "metric"
-
-@send
-external interstitialMetric: (
-  PostUi.analytics,
-  @as("atmosphere:interstitial:seen") _,
-  interstitialSeen,
-) => unit = "metric"
-
-@send
-external displayedMetric: (
-  PostUi.analytics,
-  @as("atmosphere:tab:displayed") _,
-  tabDisplayed,
-) => unit = "metric"
-
-@send
-external durationMetric: (PostUi.analytics, @as("atmosphere:tab:duration") _, tabDuration) => unit =
-  "metric"
-
-@send
-external loadedMetric: (PostUi.analytics, @as("atmosphere:content:loaded") _, load) => unit =
-  "metric"
-
-@send
-external pageLoadedMetric: (
-  PostUi.analytics,
-  @as("atmosphere:list:pageLoaded") _,
-  pageLoaded,
-) => unit = "metric"
-
-@send
-external refreshMetric: (PostUi.analytics, @as("atmosphere:content:refresh") _, context) => unit =
-  "metric"
-
 // Analytics payloads preserve their actual sparse JS field sets when combining
 // the typed portions. Object.assign here accepts only those concrete records.
 type identity = {uri: string, collection: string, authorDid: string}
@@ -114,25 +60,34 @@ type groupViewAll = {
   source: [#sentence | #moreRow],
 }
 
-@send
-external viewAllMetric: (
-  PostUi.analytics,
-  @as("atmosphere:activity:group:viewAll") _,
-  groupViewAll,
-) => unit = "metric"
-
-@send
-external featuredSeeMoreMetric: (
-  PostUi.analytics,
-  @as("atmosphere:interstitial:featuredApps:seeMore") _,
-  context,
-) => unit = "metric"
-
 type liveNowSeenContext = {...context, streamCount: int}
 
-@send
-external liveNowSeen: (
-  PostUi.analytics,
-  @as("atmosphere:interstitial:liveNow:seen") _,
-  liveNowSeenContext,
-) => unit = "metric"
+type feedbackOpen = {tab: tab}
+type menu = [#share | #options]
+
+type menuAction = [
+  | #copyLink
+  | #share
+  | #createPost
+  | #sendViaChat
+  | #showMore
+  | #showLess
+  | #viewExternal
+  | #viewProfile
+  | #report
+]
+
+type menuOpened = {...contentContext, menu: menu}
+type menuActionPayload = {...menuOpened, action: menuAction, reportCollection?: string}
+
+type appFields = {
+  appProfileDid: option<string>,
+  appUrl: option<string>,
+  appCategory: option<string>,
+  position: int,
+  hasSocialProof: bool,
+  selectedCategory: option<string>,
+}
+
+type appContext = {...context, ...appFields, interstitial?: interstitial}
+type categorySelected = {...context, category: string, previousCategory: string, resultCount: int}

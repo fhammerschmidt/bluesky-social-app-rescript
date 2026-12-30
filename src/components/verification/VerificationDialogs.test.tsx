@@ -114,6 +114,11 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => mockModerationOpts,
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: ({did}: {did: string}) => mockQueries[did] ?? {},
 }))
@@ -136,6 +141,12 @@ jest.mock('#/components/icons/nano', () => ({
 jest.mock('#/components/Typography', () => ({
   Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: (): DialogControlProps => {
     const id = String(mockControls++)

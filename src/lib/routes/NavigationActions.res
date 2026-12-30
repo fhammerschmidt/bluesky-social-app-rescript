@@ -36,10 +36,7 @@ let getMessagesNavigationAction = (params, state, mode) =>
   }
 
 /** Keep external common destinations in the active tab, with Home as the startup fallback. */
-let getCommonNavigationAction = (
-  destination: NavigationActionTypes.destination<'params>,
-  state,
-) => {
+let getCommonNavigationAction = (destination: CommonRoute.t, state) => {
   let tab =
     state
     ->Option.flatMap(state =>
@@ -48,5 +45,11 @@ let getCommonNavigationAction = (
       ->Option.map(Navigation.routeName)
     )
     ->Option.getOr("HomeTab")
-  Navigation.commonNavigate(tab, {"screen": destination.name, "params": destination.params})
+  Navigation.commonNavigate(
+    tab,
+    {
+      "screen": CommonRoute.Runtime.name(destination),
+      "params": CommonRoute.Runtime.params(destination),
+    },
+  )
 }

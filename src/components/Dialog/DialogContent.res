@@ -32,7 +32,7 @@ module ScrollableInnerView = {
   @react.componentWithProps
   let make = (props: innerProps) => {
     let {?ref, ?children, ?contentContainerStyle, ?header, ?footer, style: ?innerStyle} = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       ["ref", "children", "contentContainerStyle", "header", "footer", "style"],
     )
@@ -152,7 +152,7 @@ module InnerFlatListView = {
     let {?ref} = props
     let ref = ref->Option.getOr(ReactRef.Null)
     let {?headerOffset, ?footer, style: ?listStyle, ?contentContainerStyle} = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       ["ref", "headerOffset", "footer", "style", "contentContainerStyle"],
     )

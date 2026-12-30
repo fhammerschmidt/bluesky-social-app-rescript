@@ -33,9 +33,9 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
   let {translate: l} = Lingui.useLingui()
   let queryClient = ReactQuery.useQueryClient()
   let {currentAccount} = SettingsAccountUi.useSession()
-  let {data: profile} = SettingsAccountUi.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-  })
+  })->ReactQuery.fullDataObserved
   let updateProfile = SettingsAutomationUi.useProfileUpdateMutation()
   let verification = VerificationState.useSimpleVerificationState({
     profile: ?(profile->Nullable.toOption),
@@ -47,10 +47,7 @@ let \"AutomationLabelSettingsScreen" = React.component((_props: props) => {
     switch profile {
     | Nullable.Value(profile) =>
       let wasAdded = ref(false)
-      ax->PostUi.metric(
-        "bot:label:toggle",
-        dict{"state": JsValue.toUnknown(isBotLabeled ? "remove" : "add")},
-      )
+      ax->PostUi.metricEvent(MetricEvent.botLabelToggle, {state: isBotLabeled ? #remove : #add})
       updateProfile.mutate(
         {
           profile,

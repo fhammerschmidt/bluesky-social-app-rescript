@@ -114,10 +114,10 @@ module VideoCards = {
               sourceInterstitial: #discover,
             })}
             onInteract={() =>
-              PostUi.metric(
+              PostUi.metricEvent(
                 analytics,
-                "videoCard:click",
-                dict{"context": JsValue.toUnknown("interstitial:discover")},
+                MetricEvent.videoCardClick,
+                {context: #"interstitial:discover"},
               )}
           />
         </NativeView>
@@ -156,10 +156,10 @@ let make = () => {
   let trendingPrompt = DraftUi.usePromptControl()
   let onConfirmHide = React.useCallback2(() => {
     setTrendingVideoDisabled(true)
-    PostUi.metric(
+    PostUi.metricEvent(
       analytics,
-      "trendingVideos:hide",
-      dict{"context": JsValue.toUnknown("interstitial:discover")},
+      MetricEvent.trendingVideosHide,
+      {context: #"interstitial:discover"},
     )
   }, (analytics, setTrendingVideoDisabled))
   let phase = if JsValue.isTruthy(error) {

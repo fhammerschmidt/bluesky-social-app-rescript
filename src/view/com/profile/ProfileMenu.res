@@ -153,7 +153,7 @@ let make = ({profile}: props) => {
     (queryClient, did),
   )
   let onPressAddToStarterPacks = React.useCallback2(() => {
-    PostUi.metric(analytics, "profile:addToStarterPack", dict{})
+    PostUi.metricEvent(analytics, MetricEvent.profileAddToStarterPack, {})
     openDialog(addToStarterPacksDialogControl)
   }, (addToStarterPacksDialogControl, analytics))
   let onPressShare = React.useCallback1(
@@ -255,7 +255,7 @@ let make = ({profile}: props) => {
   let onPressShareDID = React.useCallback1(() => Sharing.simpleShareText(did)->ignore, [did])
   let handle = Profile.handle(profile)
   let onPressSearch = React.useCallback2(
-    () => ReactNavigation.navigateWithParams(navigation, "ProfileSearch", {"name": handle}),
+    () => CommonRoute.navigate(navigation, ProfileSearch({params: {name: handle}})),
     (navigation, handle),
   )
 
@@ -274,8 +274,8 @@ let make = ({profile}: props) => {
       <Menu.TriggerView label=menuLabel>
         {trigger =>
           switch trigger {
-          | MenuTypes.Native({props}) => React.jsx(Button.make, buttonProps(menuLabel, props))
-          | Web({props}) => React.jsx(Button.make, buttonProps(menuLabel, props))
+          | MenuTypes.Native({props}) => <Button {...buttonProps(menuLabel, props)} />
+          | Web({props}) => <Button {...buttonProps(menuLabel, props)} />
           }}
       </Menu.TriggerView>
       <Menu.OuterView style={NativeStyle.Object(dict{"minWidth": JsValue.toUnknown(170)})}>

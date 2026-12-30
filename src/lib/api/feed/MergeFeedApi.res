@@ -29,12 +29,10 @@ type api = {
   fetch: Types.fetchParams => promise<Types.page>,
 }
 
-type sourceReason = {@as("$type") tag: [#reasonFeedSource], uri: string, href: string}
-
 @module("#/lib/async/bundle")
 external bundle: ('a => promise<'b>) => 'a => promise<'b> = "bundleAsync"
 
-@set external setSource: (Types.item, sourceReason) => unit = "__source"
+@set external setSource: (Types.item, Types.sourceReason) => unit = "__source"
 
 let requestWaitMs = 500.0
 let postAgeCutoff = 60e3 * 60.0 * 24.0
@@ -85,7 +83,11 @@ let followingSource = (client, feedTuners) => {
 }
 
 let customSource = (client, feedUri, userInterests) => {
-  let sourceInfo = {tag: #reasonFeedSource, uri: feedUri, href: UrlHelpers.feedUriToHref(feedUri)}
+  let sourceInfo: Types.sourceReason = {
+    tag: #reasonFeedSource,
+    uri: feedUri,
+    href: UrlHelpers.feedUriToHref(feedUri),
+  }
   let minDate = Date.now() - postAgeCutoff
   makeSource(async (cursor, limit) => {
     try {

@@ -9,17 +9,17 @@ type emoji = {@as("native") native_: string}
 
 module Root = {
   type props = {onEmojiSelect: emoji => unit, children: React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Root"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Root"
 }
 
 module Trigger = {
   type props = {label: string, children: DmEmojiUi.triggerChild => React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Trigger"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Trigger"
 }
 
 module Picker = {
   type props = {keepOpenWhenShiftHeld: bool}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Picker"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Picker"
 }
 
 type webEvent

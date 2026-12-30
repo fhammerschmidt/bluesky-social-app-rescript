@@ -22,7 +22,7 @@ import {
   RQKEY as LEGACY_RQKEY,
   RQKEY_ROOT,
 } from '#/state/queries/LegacyPostFeedQuery'
-import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/const'
+import {DEFAULT_LOGGED_OUT_PREFERENCES} from '#/state/queries/preferences/PreferenceDefaults'
 import {FALLBACK_MARKER_POST} from '#/features/followingV2/home/api/V2HomeFeedApi'
 import {
   LIST_REST_QUIET_MS,

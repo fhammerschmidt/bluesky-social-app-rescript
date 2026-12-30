@@ -22,10 +22,3 @@ external preferencesData: ProfileListScreenUi.preferencesQuery => Nullable.t<
 > = "data"
 
 let useLoggedOutViewControls = LoggedOutState.useLoggedOutViewControls
-
-module HeaderModeProvider = {
-  type props = {children: React.element}
-
-  @module("#/view/com/util/MainScrollProvider")
-  external make: React.component<props> = "HomeHeaderModeProvider"
-}

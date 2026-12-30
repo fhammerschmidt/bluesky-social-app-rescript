@@ -288,3 +288,61 @@ external addFocusListener: (windowObject, focusEvent, unit => unit, bool) => uni
 @send
 external removeFocusListener: (windowObject, focusEvent, unit => unit) => unit =
   "removeEventListener"
+
+type activityEvent
+
+type activityEventType = [
+  | #keydown
+  | #pointerdown
+  | #click
+  | #beforeinput
+  | #input
+  | #scroll
+  | #popstate
+]
+
+type activityListenerType = [activityEventType | #focus | #visibilitychange | #pageshow]
+@get external activityType: activityEvent => activityEventType = "type"
+@get external isTrustedActivity: activityEvent => bool = "isTrusted"
+@get external activityTarget: activityEvent => unknown = "target"
+@val @scope("document") external visibilityState: [#visible | #hidden] = "visibilityState"
+@val @scope("document") external documentHasFocus: unit => bool = "hasFocus"
+
+@send
+external addActivityListener: (
+  windowObject,
+  activityListenerType,
+  activityEvent => unit,
+  capturePassive,
+) => unit = "addEventListener"
+
+@send
+external removeActivityListener: (
+  windowObject,
+  activityListenerType,
+  activityEvent => unit,
+  bool,
+) => unit = "removeEventListener"
+
+@val @scope("window")
+external addWindowScrollDefault: (@as("scroll") _, unit => unit) => unit = "addEventListener"
+
+// Capture Shift key transitions even while the Radix menu owns focus.
+type keyboardKind = [#keydown | #keyup]
+
+@val @scope("window")
+external addWindowKeyboardCapture: (
+  keyboardKind,
+  keyboardEvent => unit,
+  @as(json`true`) _,
+) => unit = "addEventListener"
+
+@val @scope("window")
+external removeWindowKeyboardCapture: (
+  keyboardKind,
+  keyboardEvent => unit,
+  @as(json`true`) _,
+) => unit = "removeEventListener"
+
+@val @scope("window") external alert: string => unit = "alert"
+@val @scope("window") external confirm: string => bool = "confirm"

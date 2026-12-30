@@ -61,12 +61,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
   | Some(item) => Nullable.make(ThreadRows.asPost(item).value.post)
   | None => Nullable.undefined
   }
-  PostThreadUi.useSetPostTitle(
-    switch anchorPost {
-    | Nullable.Value(post) => Nullable.make(PostModeration.author(post))
-    | _ => Nullable.undefined
-    },
-  )
+  UseSetPostTitle.useSetPostTitle(anchorPost->Nullable.toOption->Option.map(PostModeration.author))
   let seenPostUriRef = React.useRef(Nullable.null)
   React.useEffect3(() => {
     switch anchor {
@@ -75,14 +70,15 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
       let postUri = PostView.uri(post)
       if Nullable.make(postUri) !== seenPostUriRef.current {
         seenPostUriRef.current = Nullable.make(postUri)
-        PostThreadUi.viewMetric(
+        PostUi.metricEvent(
           analytics,
+          MetricEvent.postView,
           {
             uri: postUri,
             authorDid: PostView.authorDid(post),
             isReply: JsValue.isTruthy(PostPresentationUi.checkedRecord(post).reply),
             logContext: #Post,
-            feedDescriptor: feedFeedback.feedDescriptor,
+            feedDescriptor: ?feedFeedback.feedDescriptor,
           },
         )
       }
@@ -90,7 +86,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
     }
     None
   }, (analytics, anchor, feedFeedback.feedDescriptor))
-  let trackThreadItemView = PostThreadUi.usePostViewTracking(#PostThreadItem)
+  let trackThreadItemView = UsePostViewTracking.usePostViewTracking(#PostThreadItem, None)
   let openComposer = ThreadPostPresentation.composerValue(ThreadPostPresentation.useOpenComposer())
   let optimisticOnPostReply = PostThreadUi.useNonReactiveCallback((
     payload: option<ThreadPostPresentation.successData>,
@@ -271,25 +267,23 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
         </LayoutHeaderUi.TitleText>
       </LayoutHeaderUi.Content>
       <LayoutHeaderUi.Slot>
-        {React.jsx(
-          HeaderDropdown.make,
-          PostThreadUi.headerDropdownProps(
+        {<HeaderDropdown
+          {...PostThreadUi.headerDropdownProps(
             ~sort=thread.state.sort,
             ~setSort=setSortWrapped,
             ~view=thread.state.view,
             ~setView=setViewWrapped,
-          ),
-        )}
+          )}
+        />}
       </LayoutHeaderUi.Slot>
     </LayoutHeaderUi.Outer>
     {JsValue.isTruthy(thread.state.error)
-      ? React.jsx(
-          ThreadError.make,
-          PostThreadUi.threadErrorProps(
+      ? <ThreadError
+          {...PostThreadUi.threadErrorProps(
             ~error=Nullable.getUnsafe(thread.state.error),
             ~onRetry=thread.actions.refetch,
-          ),
-        )
+          )}
+        />
       : React.jsx(
           FeedFeedback.\"FeedFeedbackProvider",
           {
@@ -309,7 +303,7 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
               onStartReachedThreshold=1.0
               onItemSeen={item => {
                 if item.ThreadPaging.kind == "threadPost" && ThreadPaging.depth(item) != 0.0 {
-                  trackThreadItemView(ThreadRows.asPost(item).value.post)->ignore
+                  trackThreadItemView(ThreadRows.asPost(item).value.post, None)->ignore
                 }
               }}
               maintainVisibleContentPosition={{minIndexForVisible: 0.0}}

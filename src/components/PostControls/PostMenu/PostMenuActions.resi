@@ -62,4 +62,9 @@ let makeMute: (
   queue,
 ) => unit => promise<unit>
 
-let postMetric: (metricContext, string) => unit
+let postMetric: (metricContext, MetricEvent.event<PostMetricPayloads.postReference>) => unit
+
+let positionedMetric: (
+  metricContext,
+  MetricEvent.event<PostMetricPayloads.postWithPosition>,
+) => unit

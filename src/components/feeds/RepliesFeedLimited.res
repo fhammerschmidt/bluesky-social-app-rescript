@@ -1,15 +1,10 @@
-module EmptyState = {
-  type props = {testID: string, icon: TEMPLATE.icon, message: string}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 type props = {hasPosts?: bool}
 
 let \"RepliesFeedLimited" = React.component(({?hasPosts}: props) => {
   let {translate} = Lingui.useLingui()
   <EmptyState
     testID="repliesPageFillLimit"
-    icon=SvgIconMessage.\"Message_Stroke1_Corner0_Rounded_Filled"
+    icon={EmptyState.componentProp(SvgIconMessage.\"Message_Stroke1_Corner0_Rounded_Filled")}
     message={hasPosts->Option.getOr(false)
       ? translate(
           Lingui.msg({

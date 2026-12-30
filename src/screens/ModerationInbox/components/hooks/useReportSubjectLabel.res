@@ -38,7 +38,7 @@ let useReportSubjectLabel = subject => {
   | None if !isStarterPack => uri->Option.map(AtUri.host)
   | None => None
   }
-  let {data: profile} = UseSubjectPreviewProfile.useProfileQuery({did: profileDid})
+  let profile = ProfileQueries.useProfileQuery({did: profileDid})->ReactQuery.fullDataObserved
   let moderation = switch (profile, moderationOpts) {
   | (Nullable.Value(profile), Nullable.Value(opts)) =>
     Nullable.make(Profile.moderate(profile, opts))

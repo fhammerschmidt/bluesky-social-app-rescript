@@ -160,9 +160,9 @@ module Loaded = {
 
 let \"ThreadItemAnchorFollowButtonInner" = React.component(({did, ?enabled}: props) => {
   let enabled = enabled->Option.getOr(true)
-  let query = PostUi.useProfileQuery({did: did})
-  let profile = PostUi.profileQueryData(query)
-  let isLoading = PostUi.profileQueryIsLoading(query)
+  let query = ProfileQueries.useProfileQuery({did: Some(did)})
+  let profile = query->ReactQuery.fullDataObserved
+  let isLoading = query->ReactQuery.fullLoadingObserved
   if !enabled || isLoading {
     React.null
   } else {

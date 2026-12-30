@@ -23,7 +23,10 @@ jest.mock('#/components/Link', () => ({InlineLinkText: () => null}))
 jest.mock('#/components/ProfileHoverCard', () => ({
   ProfileHoverCard: () => null,
 }))
-jest.mock('#/components/RichTextTag', () => ({RichTextTag: () => null}))
+jest.mock('#/components/RichTextTag', () => {
+  const component = () => null
+  return {RichTextTag: component, make: component}
+})
 
 const lastText = () => mockText.mock.calls.at(-1)![0]
 

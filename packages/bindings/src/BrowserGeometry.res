@@ -87,3 +87,5 @@ external querySelector: (Dom.document, string) => option<Dom.element> = "querySe
 
 @get external className: Dom.element => string = "className"
 @set external setClassName: (Dom.element, string) => unit = "className"
+
+@val @scope("globalThis") external documentIfPresent: option<Dom.document> = "document"

@@ -35,10 +35,10 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
       | _ => Promise.resolve(None)
       },
     image =>
-      Types.upload(
+      UploadBlob.uploadBlob(
         pdsClient,
-        MediaImageTypes.source(image).path,
-        MediaImageTypes.source(image).mime,
+        Uri(MediaImageTypes.source(image).path),
+        MediaImageTypes.source(image).mime->Nullable.toOption,
       ),
     error => logError("Failed to upload thumbnail for live status", error),
     (account, thumb) => {
@@ -107,9 +107,9 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
     mutationFn,
     onError: Some(error => logError("Failed to upsert live status", error)),
     onSuccess: ({Types.record: record, image}, _) => {
-      ax->PostUi.metric(
-        Value.isTruthy(createdAt) ? "live:edit" : "live:create",
-        dict{"duration": Value.toUnknown(record.durationMinutes)},
+      ax->PostUi.metricEvent(
+        Value.isTruthy(createdAt) ? MetricEvent.liveEdit : MetricEvent.liveCreate,
+        {duration: record.durationMinutes},
       )
       DmMessageActionUi.toast(l(Lingui.msgTag`You are now live!`))
       control.close(() =>

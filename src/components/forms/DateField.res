@@ -51,7 +51,7 @@ let make = (
   <>
     <DateFieldButton label value ?placeholder onPress=openPicker ?isInvalid ?accessibilityHint />
     <DateFieldUi.DialogOuter control ?testID nativeOptions={{preventExpansion: true}}>
-      <DateFieldUi.DialogHandle />
+      <Dialog.HandleView />
       <DateFieldUi.DialogScrollableInner label>
         <NativeView style=RescriptUi.gapLg>
           <NativeView

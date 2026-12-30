@@ -50,6 +50,11 @@ jest.mock('#/components/Toast', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockCurrentAccount}),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (args: object) => mockProfileQuery(args),
 }))

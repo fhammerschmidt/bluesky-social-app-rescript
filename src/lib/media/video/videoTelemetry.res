@@ -1,6 +1,5 @@
-type phase = [#compress | #upload | #processing]
 type outcome = [#ok | #error | #cancelled]
-type skipReason = [#gif | #"below-byte-threshold" | #"no-webcodecs" | #"compress-error-fallback"]
+type skipReason = VideoMetricPayloads.skipReason
 
 // Catch values can be any JavaScript shape. Known Error instances get native
 // instanceof discrimination without representing foreign values as ReScript exn.
@@ -41,26 +40,7 @@ type metadata = {
 type skipped = {size: float, mimeType: string, skipReason: skipReason}
 type completed = {size: float, mimeType: string}
 
-type event = [
-  | #"video:upload:picked"
-  | #"video:upload:compressStarted"
-  | #"video:upload:probed"
-  | #"video:upload:compressSkipped"
-  | #"video:upload:compressCompleted"
-  | #"video:upload:compressFailed"
-  | #"video:upload:uploadStarted"
-  | #"video:upload:uploadCompleted"
-  | #"video:upload:uploadFailed"
-  | #"video:upload:processingStarted"
-  | #"video:upload:processingCompleted"
-  | #"video:upload:processingFailed"
-  | #"video:upload:published"
-  | #"video:upload:abandoned"
-]
-
-// The polymorphic callback supports the existing metric argument pairs
-// without casting each typed payload to unknown.
-type options = {asset: asset, signal: Abort.signal, metric: 'a. (event, 'a) => unit}
+type options = {asset: asset, signal: Abort.signal, metric: 'a. (MetricEvent.event<'a>, 'a) => unit}
 
 type telemetry = {
   uploadId: string,
@@ -80,111 +60,8 @@ type telemetry = {
   published: unit => unit,
 }
 
-type pickedPayload = {
-  uploadId: string,
-  engine: string,
-  sourceMimeType: Nullable.t<string>,
-  sourceBytes: Nullable.t<float>,
-  sourceDurationMs: option<float>,
-  sourceWidth: Nullable.t<float>,
-  sourceHeight: Nullable.t<float>,
-}
-
-type compressStartedPayload = {uploadId: string, engine: string, sourceBytes: Nullable.t<float>}
-
-type probedPayload = {
-  uploadId: string,
-  engine: string,
-  mimeType: string,
-  codec: string,
-  width: float,
-  height: float,
-  duration: float,
-  bitrate: float,
-  fileSize: float,
-  hasAudio: bool,
-  frameRate: float,
-  rotation: float,
-  isHDR: bool,
-}
-
-type skippedPayload = {
-  uploadId: string,
-  engine: string,
-  skipReason: skipReason,
-  bytes: float,
-  mimeType: string,
-  elapsedMs: float,
-}
-
-type completedPayload = {
-  uploadId: string,
-  engine: string,
-  bytesIn: Nullable.t<float>,
-  bytesOut: float,
-  outputMimeType: string,
-  elapsedMs: float,
-}
-
-type compressFailedPayload = {
-  uploadId: string,
-  engine: string,
-  errorClass: string,
-  errorMessage: string,
-  elapsedMs: float,
-}
-
-type uploadStartedPayload = {uploadId: string, engine: string, bytes: float}
-
-type uploadCompletedPayload = {
-  uploadId: string,
-  engine: string,
-  jobId: string,
-  bytes: float,
-  elapsedMs: float,
-  throughputBytesPerSec: float,
-}
-
-type uploadFailedPayload = {
-  uploadId: string,
-  engine: string,
-  bytes: float,
-  errorClass: string,
-  elapsedMs: float,
-}
-
-type processingStartedPayload = {uploadId: string, engine: string, jobId: string}
-
-type processingCompletedPayload = {
-  uploadId: string,
-  engine: string,
-  jobId: string,
-  elapsedMs: float,
-}
-
-type processingFailedPayload = {
-  uploadId: string,
-  engine: string,
-  jobId: string,
-  errorClass: string,
-  elapsedMs: float,
-}
-
-type publishedPayload = {uploadId: string, engine: string, jobId: string, totalElapsedMs: float}
-
-type abandonedPayload = {
-  uploadId: string,
-  engine: string,
-  phase: phase,
-  jobId: Nullable.t<string>,
-  elapsedInPhaseMs: float,
-}
-
 // Keep the app's native/web Sentry wrapper so the real resolver still selects
 // the existing curated platform SDK. Parent span is inactive.
-type span
-type spanOptions<'a> = {name: string, op: string, attributes: 'a}
-
 type parentAttributes = {
   uploadId: string,
   engine: string,
@@ -197,17 +74,8 @@ type parentAttributes = {
 
 type childAttributes = {uploadId: string, engine: string}
 
-@module("#/logger/sentry/lib") @scope("Sentry")
-external inactiveSpan: spanOptions<'a> => span = "startInactiveSpan"
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external withActiveSpan: (span, unit => span) => span = "withActiveSpan"
-
-@send external endSpan: span => unit = "end"
-@send external setOutcome: (span, string, outcome) => unit = "setAttribute"
-
 let compressEngine =
-  NativeApi.Platform.os === "web"
+  NativeApi.Platform.os === #web
     ? "web:mediabunny@1.66.5"
     : "native:@bsky.app/video-compressor@0.3.3"
 
@@ -220,11 +88,11 @@ let createVideoTelemetry = (options: options): telemetry => {
   let startedAt = Date.now()
   let phase = ref(None)
   let phaseStartedAt = ref(startedAt)
-  let jobId = ref(Nullable.undefined)
+  let jobId = ref(None)
   let uploadBytes = ref(Nullable.undefined)
   let txnEnded = ref(false)
   let abortBound = ref(true)
-  let txn = inactiveSpan({
+  let txn = SentrySpan.inactive({
     name: "video.upload",
     op: "video.upload",
     attributes: (
@@ -244,7 +112,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     if JsValue.isTruthy(phaseSpan.contents) {
       switch phaseSpan.contents {
       | Nullable.Value(span) =>
-        span->endSpan
+        span->SentryScope.endSpan
         phaseSpan := Nullable.undefined
       | _ => ()
       }
@@ -255,8 +123,8 @@ let createVideoTelemetry = (options: options): telemetry => {
     phase := Some(next)
     phaseStartedAt := Date.now()
     phaseSpan := Nullable.make(
-      withActiveSpan(txn, () =>
-        inactiveSpan({
+      SentryRuntime.\"Sentry".withActiveSpan(txn, () =>
+        SentrySpan.inactive({
           name: spanName,
           op: spanName,
           attributes: ({uploadId, engine}: childAttributes),
@@ -264,19 +132,19 @@ let createVideoTelemetry = (options: options): telemetry => {
       ),
     )
   }
-  let endTxn = outcome => {
+  let endTxn = (outcome: outcome) => {
     if !txnEnded.contents {
       txnEnded := true
       endPhaseSpan()
-      txn->setOutcome("outcome", outcome)
-      txn->endSpan
+      txn->SentryScope.setSpanAttribute("outcome", outcome)
+      txn->SentryScope.endSpan
     }
   }
   let onAbort = () => {
     switch phase.contents {
     | Some(phase) =>
       metric(
-        #"video:upload:abandoned",
+        MetricEvent.videoUploadAbandoned,
         (
           {
             uploadId,
@@ -284,7 +152,7 @@ let createVideoTelemetry = (options: options): telemetry => {
             phase,
             jobId: jobId.contents,
             elapsedInPhaseMs: Date.now() -. phaseStartedAt.contents,
-          }: abandonedPayload
+          }: VideoMetricPayloads.videoUploadAbandoned
         ),
       )
     | None => ()
@@ -304,7 +172,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     engine,
     picked: () => {
       let _ = metric(
-        #"video:upload:picked",
+        MetricEvent.videoUploadPicked,
         (
           {
             uploadId,
@@ -314,26 +182,26 @@ let createVideoTelemetry = (options: options): telemetry => {
             sourceDurationMs: asset->ExpoImagePicker.duration->Nullable.toOption,
             sourceWidth: asset->ExpoImagePicker.nullableWidth,
             sourceHeight: asset->ExpoImagePicker.nullableHeight,
-          }: pickedPayload
+          }: VideoMetricPayloads.videoUploadPicked
         ),
       )
     },
     compressStarted: () => {
       enterPhase(#compress, "video.compress")
       metric(
-        #"video:upload:compressStarted",
+        MetricEvent.videoUploadCompressStarted,
         (
           {
             uploadId,
             engine,
             sourceBytes: asset->ExpoImagePicker.fileSize,
-          }: compressStartedPayload
+          }: VideoMetricPayloads.videoUploadCompressStarted
         ),
       )
     },
     probed: metadata => {
       let _ = metric(
-        #"video:upload:probed",
+        MetricEvent.videoUploadProbed,
         (
           {
             uploadId,
@@ -349,13 +217,13 @@ let createVideoTelemetry = (options: options): telemetry => {
             frameRate: metadata.frameRate,
             rotation: metadata.rotation,
             isHDR: metadata.isHDR,
-          }: probedPayload
+          }: VideoMetricPayloads.videoUploadProbed
         ),
       )
     },
     compressSkipped: video => {
       metric(
-        #"video:upload:compressSkipped",
+        MetricEvent.videoUploadCompressSkipped,
         (
           {
             uploadId,
@@ -364,7 +232,7 @@ let createVideoTelemetry = (options: options): telemetry => {
             bytes: video.size,
             mimeType: video.mimeType,
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: skippedPayload
+          }: VideoMetricPayloads.videoUploadCompressSkipped
         ),
       )
       endPhaseSpan()
@@ -372,7 +240,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     },
     compressCompleted: video => {
       metric(
-        #"video:upload:compressCompleted",
+        MetricEvent.videoUploadCompressCompleted,
         (
           {
             uploadId,
@@ -381,7 +249,7 @@ let createVideoTelemetry = (options: options): telemetry => {
             bytesOut: video.size,
             outputMimeType: video.mimeType,
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: completedPayload
+          }: VideoMetricPayloads.videoUploadCompressCompleted
         ),
       )
       endPhaseSpan()
@@ -389,7 +257,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     },
     compressFailed: e => {
       metric(
-        #"video:upload:compressFailed",
+        MetricEvent.videoUploadCompressFailed,
         (
           {
             uploadId,
@@ -397,7 +265,7 @@ let createVideoTelemetry = (options: options): telemetry => {
             errorClass: errorClass(e),
             errorMessage: errorMessage(e),
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: compressFailedPayload
+          }: VideoMetricPayloads.videoUploadCompressFailed
         ),
       )
       endTxn(#error)
@@ -406,14 +274,17 @@ let createVideoTelemetry = (options: options): telemetry => {
     uploadStarted: bytes => {
       uploadBytes := Nullable.make(bytes)
       enterPhase(#upload, "video.upload.transfer")
-      metric(#"video:upload:uploadStarted", ({uploadId, engine, bytes}: uploadStartedPayload))
+      metric(
+        MetricEvent.videoUploadUploadStarted,
+        ({uploadId, engine, bytes}: VideoMetricPayloads.videoUploadUploadStarted),
+      )
     },
     uploadCompleted: id => {
-      jobId := Nullable.make(id)
+      jobId := Some(id)
       let elapsedMs = Date.now() -. phaseStartedAt.contents
       let bytes = uploadBytes.contents->Nullable.getOr(0.0)
       metric(
-        #"video:upload:uploadCompleted",
+        MetricEvent.videoUploadUploadCompleted,
         (
           {
             uploadId,
@@ -422,7 +293,7 @@ let createVideoTelemetry = (options: options): telemetry => {
             bytes,
             elapsedMs,
             throughputBytesPerSec: elapsedMs > 0.0 ? Math.round(bytes *. 1000.0 /. elapsedMs) : 0.0,
-          }: uploadCompletedPayload
+          }: VideoMetricPayloads.videoUploadUploadCompleted
         ),
       )
       endPhaseSpan()
@@ -430,7 +301,7 @@ let createVideoTelemetry = (options: options): telemetry => {
     },
     uploadFailed: e => {
       metric(
-        #"video:upload:uploadFailed",
+        MetricEvent.videoUploadUploadFailed,
         (
           {
             uploadId,
@@ -438,30 +309,30 @@ let createVideoTelemetry = (options: options): telemetry => {
             bytes: uploadBytes.contents->Nullable.getOr(0.0),
             errorClass: errorClass(e),
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: uploadFailedPayload
+          }: VideoMetricPayloads.videoUploadUploadFailed
         ),
       )
       endTxn(#error)
       detachAbort()
     },
     processingStarted: id => {
-      jobId := Nullable.make(id)
+      jobId := Some(id)
       enterPhase(#processing, "video.processing")
       metric(
-        #"video:upload:processingStarted",
-        ({uploadId, engine, jobId: id}: processingStartedPayload),
+        MetricEvent.videoUploadProcessingStarted,
+        ({uploadId, engine, jobId: id}: VideoMetricPayloads.videoUploadProcessingStarted),
       )
     },
     processingCompleted: () => {
       metric(
-        #"video:upload:processingCompleted",
+        MetricEvent.videoUploadProcessingCompleted,
         (
           {
             uploadId,
             engine,
-            jobId: jobId.contents->Nullable.getOr(""),
+            jobId: jobId.contents->Option.getOr(""),
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: processingCompletedPayload
+          }: VideoMetricPayloads.videoUploadProcessingCompleted
         ),
       )
       // Upload pipeline finished; publishing is a separate user action.
@@ -470,15 +341,15 @@ let createVideoTelemetry = (options: options): telemetry => {
     },
     processingFailed: e => {
       metric(
-        #"video:upload:processingFailed",
+        MetricEvent.videoUploadProcessingFailed,
         (
           {
             uploadId,
             engine,
-            jobId: jobId.contents->Nullable.getOr(""),
+            jobId: jobId.contents->Option.getOr(""),
             errorClass: errorClass(e),
             elapsedMs: Date.now() -. phaseStartedAt.contents,
-          }: processingFailedPayload
+          }: VideoMetricPayloads.videoUploadProcessingFailed
         ),
       )
       endTxn(#error)
@@ -486,14 +357,14 @@ let createVideoTelemetry = (options: options): telemetry => {
     },
     published: () =>
       metric(
-        #"video:upload:published",
+        MetricEvent.videoUploadPublished,
         (
           {
             uploadId,
             engine,
-            jobId: jobId.contents->Nullable.getOr(""),
+            jobId: jobId.contents->Option.getOr(""),
             totalElapsedMs: Date.now() -. startedAt,
-          }: publishedPayload
+          }: VideoMetricPayloads.videoUploadPublished
         ),
       ),
   }

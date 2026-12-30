@@ -44,6 +44,11 @@ jest.mock('#/state/queries/feedSourceInfo', () => ({
   getFeedTypeFromUri: (uri: string) =>
     uri.includes('/app.bsky.graph.list/') ? 'list' : 'feed',
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (params: {did: string}) => mockUseProfile(params),
 }))

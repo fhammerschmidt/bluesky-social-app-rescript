@@ -1,14 +1,3 @@
-type profileQueryOptions = {did: option<string>, staleTime?: float}
-
-type profileQuery = {
-  data: Nullable.t<ProfileModeration.view>,
-  isLoading: bool,
-  isError: bool,
-}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
-
 module Style = NativeStyle
 
 module ToggleItem = {

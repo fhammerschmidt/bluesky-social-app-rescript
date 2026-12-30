@@ -1,5 +1,3 @@
-@module("#/state/queries") @scope("STALE") external infinity: float = "INFINITY"
-
 type state = {needsEmailVerification: bool}
 let context: React.Context.t<option<state>> = React.createContext(None)
 ReactState.setContextDisplayName(context, "EmailVerificationContext")
@@ -15,7 +13,7 @@ let make = ({children}: props) => {
   let {currentAccount} = SessionAccount.useSession()
   let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Option.map(account => account.PersistedSchema.did),
-    staleTime: infinity,
+    staleTime: QueryTiming.staleForever,
   })->ReactQuery.fullData
   let checkEmailConfirmed = ServiceConfigProvider.useCheckEmailConfirmed()
   // Accounts created from 11 AM PST on November 18, 2024.
