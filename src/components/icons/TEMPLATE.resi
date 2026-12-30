@@ -1,5 +1,11 @@
 type iconProps = NativeSvg.props
 type icon = React.component<iconProps>
+
+// Generated icons accept open SVG props. A sized icon selects a typed subset
+// of that existing JS object contract without changing the component identity.
+type size = [#"2xs" | #xs | #sm | #md | #lg | #xl | #"2xl" | #"3xl" | #"4xl"]
+type sizedProps = {size: size, fill: string}
+external sized: icon => React.component<sizedProps> = "%identity"
 @get external glyph: icon => option<string> = "glyph"
 
 type dimensions = {width: float, height: float}

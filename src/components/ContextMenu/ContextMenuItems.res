@@ -43,7 +43,10 @@ module IconView = {
     } else {
       theme.atoms.text->Ui.color
     }
-    React.jsx(icon, dict{"size": JsValue.toUnknown("md"), "fill": JsValue.toUnknown(fill)})
+    module Icon = {
+      let make = TEMPLATE.sized(icon)
+    }
+    <Icon size=#md fill />
   }
 }
 

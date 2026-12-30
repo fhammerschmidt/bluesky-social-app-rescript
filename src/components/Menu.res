@@ -223,13 +223,10 @@ module ItemIconView = {
   let make = ({icon, ?fill}: itemIconProps) => {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
-    React.jsx(
-      icon,
-      dict{
-        "size": JsValue.toUnknown("lg"),
-        "fill": JsValue.toUnknown(iconColor(theme, context, fill)),
-      },
-    )
+    module Icon = {
+      let make = TEMPLATE.sized(icon)
+    }
+    <Icon size=#lg fill={iconColor(theme, context, fill)} />
   }
 }
 
