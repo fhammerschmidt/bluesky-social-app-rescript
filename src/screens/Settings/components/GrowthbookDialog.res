@@ -74,9 +74,9 @@ module CurrentProfile = {
     let t = RescriptUi.useTheme()
     let {currentAccount} = SettingsAccountUi.useSession()
     let moderationOpts = PostUi.useModerationOpts()
-    let {data: profile} = SettingsAccountUi.useProfileQuery({
+    let profile = ProfileQueries.useProfileQuery({
       did: currentAccount->Nullable.toOption->Option.map(account => account.did),
-    })
+    })->ReactQuery.fullDataObserved
     switch currentAccount {
     | Nullable.Value(account) =>
       switch (profile, moderationOpts) {

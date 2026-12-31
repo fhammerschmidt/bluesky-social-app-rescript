@@ -5,7 +5,7 @@ type props = {
   accessibilityLabel?: string,
   accessibilityHint?: string,
   hitSlop?: E.hitSlop,
-  style: NativeStyle.t,
+  style?: NativeStyle.t,
   onPress: unit => unit,
   onPointerEnter?: unit => unit,
   onPointerMove?: unit => unit,
@@ -89,11 +89,15 @@ module Accessible = {
 
 @module("react-native") external raw: React.component<dict<unknown>> = "Pressable"
 
+module Raw = {
+  @module("react-native") external make: React.component<dict<unknown>> = "Pressable"
+}
+
 module StyledAction = {
   type props = {
     style: NativeStyle.t,
     onPress: unit => unit,
-    accessibilityRole: [#button],
+    accessibilityRole?: [#button],
     accessibilityLabel: string,
     accessibilityHint: string,
     children: React.element,
@@ -326,8 +330,8 @@ module GestureButton = {
 module RoleAction = {
   type props = {
     accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     onPress: unit => unit,
     children: React.element,
   }
@@ -620,4 +624,23 @@ module TestAction = {
   }
 
   @module("react-native") external make: React.component<props<'result>> = "Pressable"
+}
+
+// A focus-managed Pressable with a static style and gallery-provided ref.
+module FocusableTarget = {
+  type props = {
+    ref: ReactRef.callback<unknown>,
+    tabIndex: option<int>,
+    accessibilityRole: [#button],
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    testID: string,
+    onPress: unit => unit,
+    onFocus: unit => unit,
+    onBlur: unit => unit,
+    style: NativeStyle.t,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Pressable"
 }

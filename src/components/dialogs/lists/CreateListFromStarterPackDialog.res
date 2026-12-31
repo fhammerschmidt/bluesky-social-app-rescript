@@ -74,12 +74,13 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
   let addMembersAndNavigate = listUri => {
     let navigateToList = () => {
       let urip = RescriptAtproto.AtUri.make(listUri)
-      navigation->ReactNavigation.navigateWithParams(
-        "ProfileList",
-        {
-          ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,
-          rkey: urip->RescriptAtproto.AtUri.rkey,
-        },
+      navigation->CommonRoute.navigate(
+        ProfileList({
+          params: {
+            name: urip->RescriptAtproto.AtUri.hostname,
+            rkey: urip->RescriptAtproto.AtUri.rkey,
+          },
+        }),
       )
     }
     CreateListFromStarterPackUi.finishConversion({
@@ -95,12 +96,9 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
         queryClient
         ->ReactQuery.invalidateQueries({queryKey: ["list-members", listUri]})
         ->ignore
-        ax->PostUi.metric(
-          "starterPack:convertToList",
-          dict{
-            "starterPack": JsValue.toUnknown(starterPack->Pack.uri),
-            "memberCount": JsValue.toUnknown(listItems->Array.length),
-          },
+        ax->PostUi.metricEvent(
+          MetricEvent.starterPackConvertToList,
+          {starterPack: starterPack->Pack.uri, memberCount: Int.toFloat(listItems->Array.length)},
         )
       },
       errorMessage: () => l(Lingui.msgTag`List created, but failed to add some members`),
@@ -117,7 +115,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     <CreateListFromStarterPackUi.Outer
       control testID="createListFromStarterPackDialog" nativeOptions={{preventExpansion: true}}
     >
-      <ListAddRemoveUsersDialog.DialogHandle />
+      <Dialog.HandleView />
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Create list from Starter Pack`)} style={webWidth()}
       >
@@ -188,7 +186,7 @@ let make = (~control, ~starterPack: StarterPackCardUi.pack) => {
     <CreateListFromStarterPackUi.Outer
       control=loadingDialogControl nativeOptions={{preventDismiss: true}}
     >
-      <ListAddRemoveUsersDialog.DialogHandle />
+      <Dialog.HandleView />
       <AfterReportUi.ScrollableInner
         label={l(Lingui.msgTag`Adding members to list...`)} style={webWidth()}
       >

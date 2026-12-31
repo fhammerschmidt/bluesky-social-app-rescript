@@ -207,6 +207,12 @@ jest.mock('#/view/com/util/List', () => {
     },
   }
 })
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => {
   const RN = jest.requireActual<typeof import('react-native')>('react-native')
   return {

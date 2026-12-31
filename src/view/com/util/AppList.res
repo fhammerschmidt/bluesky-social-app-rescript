@@ -3,7 +3,7 @@ type handle = ViewsTypes.flatHandle
 type insets = {top?: float, right?: float, bottom?: float, left?: float}
 type token = {item: row, index: option<int>, isViewable: bool}
 type viewabilityInfo = {viewableItems: array<token>, changed: array<token>}
-type viewabilityConfig = {itemVisiblePercentThreshold: int, minimumViewTime: float}
+type viewabilityConfig = {itemVisiblePercentThreshold: int, minimumViewTime?: float}
 type itemSeen<'a> = ('a, option<int>) => unit
 
 type separators = {
@@ -78,6 +78,7 @@ type props<'a> = {
   keyboardShouldPersistTaps?: [#always | #never | #handled],
   keyboardDismissMode?: [#none | #"on-drag" | #interactive],
   stickyHeaderIndices?: array<int>,
+  viewabilityConfig?: viewabilityConfig,
   bounces?: bool,
   removeClippedSubviews?: bool,
   windowSize?: float,

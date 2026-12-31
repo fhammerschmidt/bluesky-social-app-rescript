@@ -64,6 +64,12 @@ jest.mock('#/components/Toast', () => ({
 }))
 jest.mock('#/components/Typography', () => ({Text: MockText}))
 jest.mock('#/view/com/util/UserAvatar', () => ({UserAvatar: () => null}))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   Outer: (props: {onClose: () => void; children: React.ReactNode}) => {
     mockOuter(props)

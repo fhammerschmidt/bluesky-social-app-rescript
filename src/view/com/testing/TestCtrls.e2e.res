@@ -57,11 +57,11 @@ let make = (_: props) => {
     {control("e2eSignInBob", onPressSignInBob)}
     {control("e2eSignOut", () => logoutEveryAccount(#Settings))}
     {control("e2eGotoHome", () => Navigation.resetToTab(#Home))}
-    {control("e2eGotoSettings", () => Navigation.navigate({name: "Settings", params: None}))}
-    {control("e2eGotoModeration", () => Navigation.navigate({name: "Moderation", params: None}))}
-    {control("e2eGotoLists", () => Navigation.navigate({name: "Lists", params: None}))}
-    {control("e2eGotoFeeds", () => Navigation.navigate({name: "Feeds", params: None}))}
-    {control("storybookBtn", () => Navigation.navigate({name: "Debug", params: None}))}
+    {control("e2eGotoSettings", () => Navigation.navigate(CommonRoute.Settings({params: ()})))}
+    {control("e2eGotoModeration", () => Navigation.navigate(CommonRoute.Moderation({params: ()})))}
+    {control("e2eGotoLists", () => Navigation.navigate(CommonRoute.Lists({params: ()})))}
+    {control("e2eGotoFeeds", () => Navigation.navigate(CommonRoute.Feeds({params: ()})))}
+    {control("storybookBtn", () => Navigation.navigate(CommonRoute.Debug({params: None})))}
     {control("e2eRefreshHome", () =>
       ReactQuery.invalidateQueries(queryClient, {queryKey: ["post-feed"]})
     )}

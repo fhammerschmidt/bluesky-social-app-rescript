@@ -72,7 +72,7 @@ let \"StarterPackSubjectPreview" = React.component((props: props) => {
     ->Option.getOr(0.0)
   let isLoading =
     query.isPending ||
-    creatorQuery.isPending ||
+    creatorQuery->ReactQuery.fullPendingObserved ||
     (JsValue.isTruthy(starterPack) && !JsValue.isTruthy(moderationOpts))
   let metadataText = []
   if JsValue.isTruthy(record) {

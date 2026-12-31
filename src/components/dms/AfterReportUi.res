@@ -12,12 +12,6 @@ external useProfileShadow: Profile.view => shadow = "useProfileShadow"
 external useBlockMutationQueue: shadow => (unit => promise<unknown>, unit => promise<unknown>) =
   "useProfileBlockMutationQueue"
 
-type queryOptions = {did: string}
-type query = {data: Nullable.t<Profile.view>, isPending: bool, isError: bool}
-
-@module("#/state/queries/profile")
-external useProfileQuery: queryOptions => query = "useProfileQuery"
-
 type navigation = ReactNavigation.navigation
 type state = ReactNavigation.state
 type action = ReactNavigation.action

@@ -74,9 +74,9 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
   let analytics = PostUi.useAnalytics()
   let insets = NativeSafeArea.useInsets()
   let currentAccount = BadgeUi.currentAccount(BadgeUi.useSession())
-  let {data: profile} = Ui.useProfileQuery({
+  let profile = ProfileQueries.useProfileQuery({
     did: currentAccount->Option.map(account => account.BadgeUi.did),
-  })
+  })->ReactQuery.fullDataObserved
   let {closeComposer} = Ui.useComposerControls()
   let {closeAllDialogs} = Ui.useDialogStateControlContext()
   let textInputRef = React.useRef(Nullable.null)
@@ -140,7 +140,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
     JsValue.isTruthy(SdkRichText.text(richtext)->String.trim->String.length) ||
     JsValue.isTruthy(record.embed)
   // Match the original production React Compiler dependency keys.
-  let getSessionMetric = React.useCallback6((): Ui.sessionMetric => {
+  let getSessionMetric = React.useCallback6((): PostMetricPayloads.editSession => {
     uri: PostView.uri(post),
     textChanged,
     langsChanged,
@@ -158,7 +158,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
     closeComposer()
   }, [closeComposer])
   let cancel = React.useCallback3(() => {
-    Ui.metric(analytics, #"post:edit:cancel", getSessionMetric())->ignore
+    PostUi.metricEvent(analytics, MetricEvent.postEditCancel, getSessionMetric())->ignore
     close()
   }, (analytics, close, getSessionMetric))
   let onPressCancel = React.useCallback5(() => {
@@ -199,7 +199,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
   React.useEffect6(() => {
     if isTimeUp && !isPending && !hasHandledTimeUp.current {
       hasHandledTimeUp.current = true
-      Ui.metric(analytics, #"post:edit:timeUp", getSessionMetric())->ignore
+      PostUi.metricEvent(analytics, MetricEvent.postEditTimeUp, getSessionMetric())->ignore
       closeAllDialogs()->ignore
       NativeApi.Keyboard.dismiss()
       BadgeUi.openDialog(timeUpPromptControl)
@@ -221,16 +221,25 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
         },
         {
           onSuccess: () => {
-            Ui.metric(analytics, #"post:edit:save", sessionMetric)->ignore
+            PostUi.metricEvent(analytics, MetricEvent.postEditSave, sessionMetric)->ignore
             toast(translate(Lingui.msg({message: "Your post was edited"})), #success)
             close()
           },
           onError: error => {
             let kind = Ui.errorKind(error)
-            Ui.metric(
+            PostUi.metricEvent(
               analytics,
-              #"post:edit:error",
-              JsObject.copyWithOverrides(sessionMetric, {"reason": kind}),
+              MetricEvent.postEditError,
+              {
+                uri: sessionMetric.uri,
+                textChanged: sessionMetric.textChanged,
+                langsChanged: sessionMetric.langsChanged,
+                altTextChanged: sessionMetric.altTextChanged,
+                labelsAdded: sessionMetric.labelsAdded,
+                timeRemainingMs: sessionMetric.timeRemainingMs,
+                durationMs: sessionMetric.durationMs,
+                reason: kind,
+              },
             )->ignore
             switch Ui.errorKind(error) {
             | #PostChanged =>
@@ -469,10 +478,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
                   style={Style.Array([hasImages ? RescriptUi.ptLg : RescriptUi.ptMd])}
                   pointerEvents=#none
                 >
-                  {React.jsx(
-                    PostEmbed.make,
-                    Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed)),
-                  )}
+                  {<PostEmbed {...Ui.embedProps(~embed=Nullable.getUnsafe(readOnlyEmbed))} />}
                 </NativeView>
               : ReactElements.FalsyChild.make(JsValue.toUnknown(readOnlyEmbed))}
           </NativeView>
@@ -510,7 +516,7 @@ let \"Inner" = React.component(@directive("'use memo'") (props: innerProps) => {
             <SelectMediaButton
               disabled=true allowedAssetTypes=None selectedAssetsCount=0.0 onSelectAssets={_ => ()}
             />
-            <ComposerFooter.Camera disabled=true onAdd={_ => ()} />
+            <OpenCameraBtn disabled=true onAdd={_ => ()} />
             <SelectGifBtn disabled=true onSelectGif={_ => ()} />
           </NativeView>
           <NativeView style={Style.Array([RescriptUi.flexRow, RescriptUi.alignCenter])}>

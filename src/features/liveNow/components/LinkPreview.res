@@ -1,8 +1,7 @@
 module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-type linkMeta = {url: string, title?: string, image?: string}
-type props = {linkMeta?: linkMeta, loading: bool}
+type props = {linkMeta?: LinkMetaTypes.meta, loading: bool}
 
 let make = React.component(({?linkMeta, loading}: props) => {
   let t = RescriptUi.useTheme()

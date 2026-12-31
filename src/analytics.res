@@ -1,8 +1,21 @@
 type baseContext = {
   metadata: Metadata.metadata,
   logger: AnalyticsLogging.t,
-  metric: 'payload 'metadata. (string, 'payload, option<'metadata>) => unit,
+  metric: 'payload 'metadata. (MetricEvent.event<'payload>, 'payload, option<'metadata>) => unit,
 }
+
+@send
+external metricEventWithoutMetadata: (baseContext, MetricEvent.event<'payload>, 'payload) => unit =
+  "metric"
+
+// Preserve the original native metric receiver and optional third argument.
+@send
+external metricEvent: (
+  baseContext,
+  MetricEvent.event<'payload>,
+  'payload,
+  option<'metadata>,
+) => unit = "metric"
 
 type featureAccess = {
   enabled: string => bool,
@@ -10,9 +23,10 @@ type featureAccess = {
 }
 
 type context = {...baseContext, features?: featureAccess}
-type analyticsContext = {...baseContext, features: featureAccess}
+@get external topicsEnable: featureAccess => string = "TopicsEnable"
+@get external isBskyTeam: featureAccess => string = "IsBskyTeam"
 
-@module("react-native") @scope("Platform") external platform: string = "OS"
+type analyticsContext = {...baseContext, features: featureAccess}
 
 type subscription = {remove: unit => unit}
 
@@ -70,7 +84,7 @@ let context = {
   metadata: {
     base: {
       deviceId: deviceId(),
-      platform,
+      platform: (NativeApi.Platform.os :> string),
       appVersion: AppEnv.appVersion,
       bundleIdentifier: AppEnv.bundleIdentifier,
       bundleDate: AppEnv.bundleDate,
@@ -179,15 +193,6 @@ let sessionMetadataForResult = (
   }
 }
 
-type experimentViewed = {experimentId: string, variationId: string}
-
-type featureViewed = {
-  featureId: string,
-  featureResultValue: unknown,
-  experimentId: option<string>,
-  variationId: option<string>,
-}
-
 module FeaturesView = {
   type props = {children: React.element}
 
@@ -197,28 +202,23 @@ module FeaturesView = {
     let feats = Features.features
     // Register before setAttributes, which can synchronously evaluate gates.
     GrowthBook.setTrackingCallback(feats, (experiment, result) => {
-      parentContext.metric(
-        "experiment:viewed",
-        (
-          {
-            experimentId: experiment.key,
-            variationId: result.key,
-          }: experimentViewed
-        ),
+      metricEvent(
+        parentContext :> baseContext,
+        MetricEvent.experimentViewed,
+        {experimentId: experiment.key, variationId: result.key},
         sessionMetadataForResult(parentContext, result),
       )
     })
     GrowthBook.setFeatureUsageCallback(feats, (feature, result) => {
-      parentContext.metric(
-        "feature:viewed",
-        (
-          {
-            featureId: feature,
-            featureResultValue: result.value,
-            experimentId: result.experiment->Option.map(experiment => experiment.key),
-            variationId: result.experimentResult->Option.map(experiment => experiment.key),
-          }: featureViewed
-        ),
+      metricEvent(
+        parentContext :> baseContext,
+        MetricEvent.featureViewed,
+        {
+          featureId: feature,
+          featureResultValue: result.value,
+          experimentId: ?(result.experiment->Option.map(experiment => experiment.key)),
+          variationId: ?(result.experimentResult->Option.map(experiment => experiment.key)),
+        },
         result.experimentResult->Option.flatMap(sessionMetadataForResult(parentContext, _)),
       )
       FeatureFlags.recordFeatureFlagEvaluation(feature, result.value)

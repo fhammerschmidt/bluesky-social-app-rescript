@@ -4,7 +4,10 @@ module Lingui = Bindings.Lingui
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
   !NuxDialogUi.isE2e &&
   AppEnv.isNative &&
-  NuxUtils.isExistingUserAsOf("2025-12-16T00:00:00.000Z", props.currentProfile.createdAt) &&
+  NuxUtils.isExistingUserAsOf(
+    "2025-12-16T00:00:00.000Z",
+    ProfileModeration.createdAt(props.currentProfile),
+  ) &&
   CountryAllowlist.isFindContactsFeatureEnabled(props.geolocation.countryCode)
 )
 
@@ -89,7 +92,7 @@ let \"FindContactsAnnouncement" = React.component((_props: SettingsScreenUi.empt
           size=#large
           color=#primary
           onPress={() => {
-            PostUi.metric(ax, "contacts:nux:ctaPressed", dict{})
+            PostUi.metricEvent(ax, MetricEvent.contactsNuxCtaPressed, {})
             BadgeUi.closeThen(control, () =>
               NuxDialogUi.navigate({name: #FindContactsFlow, params: None})
             )

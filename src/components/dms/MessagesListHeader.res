@@ -61,7 +61,9 @@ let \"ProfileHeaderReady" = (props: readyProps) => {
   let l = Lingui.useLingui().translate
   let convo = props.convo
   let primaryMember = convo.primaryMember->Option.getOrThrow
-  let {data: profileDetails} = AfterReportUi.useProfileQuery({did: primaryMember->Profile.did})
+  let profileDetails = ProfileQueries.useProfileQuery({
+    did: Some(primaryMember->Profile.did),
+  })->ReactQuery.fullDataObserved
   let profile = Header.useProfileShadow(profileDetails->Nullable.getOr(primaryMember))
   let moderation = Profile.moderate(profile, props.moderationOpts)
   let blockInfo: ConvoUi.blockInfo = React.useMemo1(() => {
@@ -121,7 +123,7 @@ let \"ProfileHeaderReady" = (props: readyProps) => {
             >
               {React.string(displayName)}
             </Ui.Text>
-            {React.jsx(ProfileBadges.make, {profile, size: #md, style: Style.Array([Ui.plXs])})}
+            {<ProfileBadges profile size=#md style={Style.Array([Ui.plXs])} />}
             {React.jsx(\"MuteStatus", {muted: convo.view->ConvoUi.muted})}
           </View>
           {switch handle {
@@ -255,7 +257,7 @@ let \"MessagesListHeader" = (props: props) => {
               />
             </View>
           </View>
-          {React.jsx(Header.Slot.make, {})}
+          {<Header.Slot />}
         </>
       }}
     </View>

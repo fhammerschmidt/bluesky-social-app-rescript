@@ -3,7 +3,10 @@ module Lingui = Bindings.Lingui
 
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
   !NuxDialogUi.isE2e &&
-  NuxUtils.isExistingUserAsOf("2026-06-11T00:00:00.000Z", props.currentProfile.createdAt)
+  NuxUtils.isExistingUserAsOf(
+    "2026-06-11T00:00:00.000Z",
+    ProfileModeration.createdAt(props.currentProfile),
+  )
 )
 
 let getHero = theme =>

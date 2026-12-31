@@ -9,11 +9,6 @@ type item = {
 type rule = {@as("$type") kind: string}
 @get external rules: PostPresentationUi.threadgateRecord => Nullable.t<array<rule>> = "allow"
 
-type actorStatus = {isActive: bool}
-
-@module("#/features/liveNow")
-external useActorStatus: ProfileModeration.view => actorStatus = "useActorStatus"
-
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
 
 @module("#/analytics") @scope("Features")
@@ -21,22 +16,6 @@ external knownLikersFeature: string = "PostThreadKnownLikersEnable"
 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiveCallback"
-
-type metricData = {
-  uri: string,
-  authorDid: string,
-  logContext: [#PostThreadItem],
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send external metric: (PostUi.analytics, string, metricData) => unknown = "metric"
-
-module ProfileHoverCard = {
-  type props = {did: string, style: NativeStyle.t, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
 
 module StatLink = {
   type props = {to: string, label: string, children: React.element}
@@ -67,5 +46,5 @@ external embedProps: (
   ~viewContext: PostEmbed.viewContext,
   ~onOpen: unit => unit,
   ~post: PostView.t,
-  ~feedDescriptor: Nullable.t<string>,
+  ~feedDescriptor: option<string>,
 ) => PostEmbed.embedProps = ""

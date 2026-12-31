@@ -1,20 +1,6 @@
-type menu = [#share | #options]
+type menu = AtmosphereMetricTypes.menu
+type action = AtmosphereMetricTypes.menuAction
 
-type action = [
-  | #copyLink
-  | #share
-  | #createPost
-  | #sendViaChat
-  | #showMore
-  | #showLess
-  | #viewExternal
-  | #viewProfile
-  | #report
-]
-
-type opened = {...AtmosphereMetricTypes.contentContext, menu: menu}
-type actionPayload = {...opened, action: action}
-type optionsPayload = {...actionPayload, reportCollection: option<string>}
 type openedFields = {menu: menu}
 type actionFields = {...openedFields, action: action}
 type optionsFields = {...actionFields, reportCollection: option<string>}
@@ -24,40 +10,36 @@ external mergeOpened: (
   dict<unknown>,
   AtmosphereMetricTypes.contentContext,
   openedFields,
-) => opened = "assign"
+) => AtmosphereMetricTypes.menuOpened = "assign"
 
 @val @scope("Object")
 external mergeAction: (
   dict<unknown>,
   AtmosphereMetricTypes.contentContext,
   actionFields,
-) => actionPayload = "assign"
+) => AtmosphereMetricTypes.menuActionPayload = "assign"
 
 @val @scope("Object")
 external mergeOptions: (
   dict<unknown>,
   AtmosphereMetricTypes.contentContext,
   optionsFields,
-) => optionsPayload = "assign"
-
-@send
-external opened: (PostUi.analytics, @as("atmosphere:menu:opened") _, opened) => unit = "metric"
-
-@send
-external acted: (PostUi.analytics, @as("atmosphere:menu:action") _, actionPayload) => unit =
-  "metric"
-
-@send
-external actedOptions: (PostUi.analytics, @as("atmosphere:menu:action") _, optionsPayload) => unit =
-  "metric"
+) => AtmosphereMetricTypes.menuActionPayload = "assign"
 
 let logShare = (analytics, content, menu, action) =>
-  content->Option.forEach(content => acted(analytics, mergeAction(dict{}, content, {menu, action})))
+  content->Option.forEach(content =>
+    PostUi.metricEvent(
+      analytics,
+      MetricEvent.atmosphereMenuAction,
+      mergeAction(dict{}, content, {menu, action}),
+    )
+  )
 
 let logOptions = (analytics, content, action, reportCollection) =>
   content->Option.forEach(content =>
-    actedOptions(
+    PostUi.metricEvent(
       analytics,
+      MetricEvent.atmosphereMenuAction,
       mergeOptions(dict{}, content, {menu: #options, action, reportCollection}),
     )
   )
@@ -71,7 +53,11 @@ let loggedControl = (control, analytics, content, menu) =>
     {
       openMenu: options => {
         content->Option.forEach(content =>
-          opened(analytics, mergeOpened(dict{}, content, {menu: menu}))
+          PostUi.metricEvent(
+            analytics,
+            MetricEvent.atmosphereMenuOpened,
+            mergeOpened(dict{}, content, {menu: menu}),
+          )
         )
         if options === Nullable.undefined {
           openNoArgs(control)

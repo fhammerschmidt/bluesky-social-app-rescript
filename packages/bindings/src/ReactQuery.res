@@ -153,6 +153,9 @@ type settledActionOptions<'result> = {
 }
 
 type fullMutationResult<'result>
+@get external fullMutationMutate: fullMutationResult<'result> => unit => unit = "mutate"
+@get external fullMutationPending: fullMutationResult<'result> => bool = "isPending"
+@get external fullMutationError: fullMutationResult<'result> => Nullable.t<unknown> = "error"
 
 @module("@tanstack/react-query")
 external useSettledAction: settledActionOptions<'result> => fullMutationResult<'result> =
@@ -198,6 +201,9 @@ type infiniteQueryResult<'page> = {
   isError: bool,
   error: Nullable.t<unknown>,
   refetch: unit => promise<unknown>,
+  isRefetching: bool,
+  isRefetchError: bool,
+  isFetchNextPageError: bool,
 }
 
 @get @return(nullable)
@@ -328,6 +334,14 @@ external useEnabledStaleQuery: enabledStaleQueryOptions<'key, 'result> => observ
   'result,
 > = "useQuery"
 
+type multiQueryOptions<'key, 'result> = {queries: array<enabledStaleQueryOptions<'key, 'result>>}
+
+@module("@tanstack/react-query")
+external useQueries: multiQueryOptions<'key, 'result> => array<observedQueryResult<'result>> =
+  "useQueries"
+
+@get external observedReason: observedQueryResult<'result> => Nullable.t<JsPromise.reason> = "error"
+
 type optimisticMutationOptions<'variables, 'result, 'context> = {
   mutationFn: 'variables => promise<'result>,
   onMutate: 'variables => promise<'context>,
@@ -401,6 +415,8 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
 @get external fullOptionalData: fullQueryResult<option<'result>> => Nullable.t<'result> = "data"
+// An optional query payload is represented by its raw undefined-only data field.
+@get external fullOptionalDataOption: fullQueryResult<option<'result>> => option<'result> = "data"
 @get @return(nullable) external fullData: fullQueryResult<'result> => option<'result> = "data"
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
 
@@ -622,6 +638,8 @@ external useVariableLifecycleMutation: variableLifecycleOptions<
 // These getter projections preserve the original eager reads of TanStack tracked
 // query/mutation fields, and capture callback values rather than rebinding this.
 @get external fullDataObserved: fullQueryResult<'result> => Nullable.t<'result> = "data"
+// TanStack query data is undefined until available; do not normalize the raw option.
+@get external fullDataOption: fullQueryResult<'result> => option<'result> = "data"
 @get external fullPlaceholderObserved: fullQueryResult<'result> => bool = "isPlaceholderData"
 @get external fullErrorObserved: fullQueryResult<'result> => Nullable.t<unknown> = "error"
 @get external fullRefetchObserved: fullQueryResult<'result> => unit => promise<unknown> = "refetch"
@@ -720,6 +738,10 @@ external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => ful
 
 @get external fullFetchingObserved: fullQueryResult<'result> => bool = "isFetching"
 @get external fullErrorFlagObserved: fullQueryResult<'result> => bool = "isError"
+@get external fullSuccessObserved: fullQueryResult<'result> => bool = "isSuccess"
+
+@get
+external fullStatusObserved: fullQueryResult<'result> => [#pending | #error | #success] = "status"
 
 @get
 external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =
@@ -1411,3 +1433,33 @@ module Focus = {
   @module("@tanstack/react-query") @scope("focusManager")
   external setEventListener: ((unit => unit) => option<unit => unit>) => unit = "setEventListener"
 }
+
+type enabledFocusOptions<'key, 'result> = {
+  enabled: bool,
+  refetchOnWindowFocus: bool,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
+
+@get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
+
+@send external resetAllQueries: client => promise<unit> = "resetQueries"
+
+// Native TanStack Query waits for invalidation after a successful mutation;
+// optional observer callbacks retain their original undefined representation.
+type asyncSuccessOptionalCallbacks<'variables, 'result> = {
+  mutationFn: 'variables => promise<'result>,
+  onSuccess: unit => promise<unit>,
+  onError: option<JsPromise.reason => unit>,
+  onSettled: option<unit => unit>,
+}
+
+@module("@tanstack/react-query")
+external useAsyncSuccessOptionalCallbacksMutation: asyncSuccessOptionalCallbacks<
+  'variables,
+  'result,
+> => variableMutationResult<'variables, 'result> = "useMutation"

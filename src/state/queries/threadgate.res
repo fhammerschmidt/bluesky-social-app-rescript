@@ -31,7 +31,7 @@ let useThreadgateRecordQuery =
       ReactQuery.enabled,
       queryKey,
       placeholderData: initialData,
-      staleTime: ListQueryContext.oneMinute,
+      staleTime: QueryTiming.oneMinute,
       queryFn: JsPromise.assimilatedAsync(async () =>
         ThreadgateRecordApi.getThreadgateRecord({
           pdsClient,
@@ -45,11 +45,6 @@ let useThreadgateRecordQuery =
 let threadgateViewQueryKeyRoot = "threadgate-view"
 let createThreadgateViewQueryKey = uri => [threadgateViewQueryKeyRoot, uri]
 
-type getPostInput = {uri: Nullable.t<string>}
-
-@module("#/state/queries/post")
-external useGetPost: unit => getPostInput => promise<RescriptAtproto.PostView.t> = "useGetPost"
-
 let useThreadgateViewQuery =
   @directive("'use no memo'") (options: option<viewOptions>) => {
     let postUri = switch options {
@@ -60,7 +55,7 @@ let useThreadgateViewQuery =
     | Some(options) => viewInitialData(options)
     | None => Nullable.undefined
     }
-    let getPost = useGetPost()
+    let getPost = PostQueries.useGetPost()
     let enabled = JsValue.isTruthy(postUri)
     let keyUri = enabled ? Nullable.getUnsafe(postUri) : ""
     let queryKey = React.useMemo1(() => createThreadgateViewQueryKey(keyUri), [keyUri])
@@ -68,9 +63,9 @@ let useThreadgateViewQuery =
       ReactQuery.enabled,
       queryKey,
       placeholderData: initialData,
-      staleTime: ListQueryContext.oneMinute,
+      staleTime: QueryTiming.oneMinute,
       queryFn: async () => {
-        let post = await getPost({uri: postUri})
+        let post = await getPost({uri: Nullable.getUnsafe(postUri)})
         switch PostPresentationUi.threadgate(post) {
         | Nullable.Value(threadgate) => Null.Value(threadgate)
         | _ => Null.null
@@ -92,7 +87,7 @@ let useSetThreadgateAllowMutation =
   @directive("'use no memo'") () => {
     let pdsClient = ListQueryContext.usePdsClient()
     let queryClient = ReactQuery.useQueryClient()
-    let getPost = useGetPost()
+    let getPost = PostQueries.useGetPost()
     let updatePostThreadThreadgate = QueryCache.useUpdatePostThreadThreadgateQueryCache()
     let mutationFn = React.useCallback1(
       JsPromise.assimilatedAsync(async input => {
@@ -111,7 +106,7 @@ let useSetThreadgateAllowMutation =
           5,
           _ => true,
           async () => {
-            let post = await getPost({uri: Nullable.make(postUri)})
+            let post = await getPost({uri: postUri})
             let threadgate = PostPresentationUi.threadgate(post)
             if !JsValue.isTruthy(threadgate) {
               JsExn.throw(

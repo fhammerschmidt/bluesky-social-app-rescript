@@ -95,10 +95,7 @@ let \"Inner" = React.component((props: V.props) => {
           color=#primary
           style={Style.Array([Ui.justifyCenter])}
           onPress={() =>
-            ax->PostUi.metric(
-              "verification:learn-more",
-              dict{"location": JsValue.toUnknown("verifierDialog")},
-            )}
+            ax->PostUi.metricEvent(MetricEvent.verificationLearnMore, {location: #verifierDialog})}
         >
           <BadgeUi.ButtonText>
             {Lingui.trans(Lingui.msg({message: "Learn more", context: "english-only-resource"}))}
@@ -119,9 +116,9 @@ let \"Inner" = React.component((props: V.props) => {
 
 let \"VerifierDialog" = React.component((props: V.props) =>
   <BadgeUi.DialogOuter control={props.control} nativeOptions={{preventExpansion: true}}>
-    {React.jsx(V.DialogHandle.make, dict{})}
+    <Dialog.HandleView />
     {React.jsx(\"Inner", props)}
-    {React.jsx(V.DialogClose.make, dict{})}
+    <Dialog.CloseView />
   </BadgeUi.DialogOuter>
 )
 

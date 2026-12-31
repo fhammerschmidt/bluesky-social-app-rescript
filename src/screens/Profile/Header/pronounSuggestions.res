@@ -51,7 +51,7 @@ let togglePronoun = (value, index, suggestions) =>
   }
 
 // Never include the pronouns themselves in the save metric.
-type change = {action: [#remove | #add | #edit], source?: [#preset | #combined | #custom]}
+type change = ProfileMetricPayloads.pronounsSave
 
 let describePronounsChange = (previous, next, suggestions): option<change> => {
   let before = previous->String.trim
@@ -59,12 +59,12 @@ let describePronounsChange = (previous, next, suggestions): option<change> => {
   if before == after {
     None
   } else if after == "" {
-    Some({action: #remove})
+    Some(ProfileMetricPayloads.Remove({}))
   } else {
     let source = switch parsePronouns(after, suggestions) {
     | Null.Null => #custom
     | Value(picked) => picked->Array.length > 1 ? #combined : #preset
     }
-    Some({action: before == "" ? #add : #edit, source})
+    Some(before == "" ? Add({source: source}) : Edit({source: source}))
   }
 }

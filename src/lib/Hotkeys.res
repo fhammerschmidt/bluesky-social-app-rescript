@@ -1,13 +1,9 @@
 type props = {children: React.element}
 
-// Transitional typed boundary to the existing email-verification composer hook.
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => ShellComposerState.openControls = "useOpenComposer"
-
 let useHotkeysContext = ReactHotkeys.useHotkeysContext
 
 let useKeyboardShortcuts = () => {
-  let {openComposer} = useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {hasSession} = SessionContexts.useSession()
   let {translate} = Lingui.useLingui()
   ReactHotkeys.useHotkeysWithDeps(

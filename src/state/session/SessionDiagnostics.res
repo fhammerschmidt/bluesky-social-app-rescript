@@ -138,7 +138,7 @@ let reportSessionFailure = (identity, context: context) =>
                 dict{
                   "session_diagnostic": "true",
                   "session_phase": (extra.phase :> string),
-                  "platform": NativeApi.Platform.os,
+                  "platform": (NativeApi.Platform.os :> string),
                 },
               )
               SentryScope.setExtras(scope, extra)

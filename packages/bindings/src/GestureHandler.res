@@ -241,3 +241,15 @@ type globalPanConfig = {
 
 @module("react-native-gesture-handler")
 external useGlobalPan: globalPanConfig => panGesture = "usePanGesture"
+
+// Native swipe action detector receives the final translation on deactivation.
+type swipeActionPanConfig = {
+  activeOffsetX: array<float>,
+  failOffsetY: array<float>,
+  onActivate: unit => unit,
+  onUpdate: panEvent => unit,
+  onDeactivate: panEvent => unit,
+}
+
+@module("react-native-gesture-handler")
+external useSwipeActionPan: swipeActionPanConfig => panGesture = "usePanGesture"

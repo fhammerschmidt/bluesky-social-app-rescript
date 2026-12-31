@@ -29,11 +29,3 @@ module Avatar = {
   type props = {size: float, avatar: Nullable.t<string>, @as("type") kind: [#labeler | #user]}
   @module("#/view/com/util/UserAvatar") external make: React.component<props> = "UserAvatar"
 }
-
-type profileQueryOptions = {did: option<string>}
-type profileQuery
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
-
-@get external profileData: profileQuery => Nullable.t<ProfileModeration.view> = "data"

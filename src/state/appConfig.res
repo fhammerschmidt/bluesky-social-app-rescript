@@ -1,6 +1,5 @@
 let qc = ReactQuery.makeClient()
 let appConfigQueryKey = ["app-config"]
-@module("#/state/queries") @scope(("STALE", "MINUTES")) external oneMinute: float = "ONE"
 
 // The installed app-config worker returns this exact JSON shape; retain unknown
 // fields and object identity at the foreign response boundary.
@@ -57,10 +56,10 @@ let make = ({?children}: props) => {
   })
   let query = ReactQuery.useDedicatedPollingQuery(
     {
-      staleTime: HandleQueries.fiveMinutes,
+      staleTime: QueryTiming.fiveMinutes,
       queryKey: appConfigQueryKey,
       refetchInterval: query =>
-        query.state.status === #error ? oneMinute : HandleQueries.fiveMinutes,
+        query.state.status === #error ? QueryTiming.oneMinute : QueryTiming.fiveMinutes,
       queryFn: JsPromise.assimilatedAsync(async () => fetchAppConfig()),
     },
     qc,

@@ -44,6 +44,10 @@ type proxyBody = {
   data: unknown,
 }
 
+@get external rawImage: meta => Nullable.t<string> = "image"
+@get external rawTitle: meta => Nullable.t<string> = "title"
+@get external rawDescription: meta => Nullable.t<string> = "description"
+
 // Proxy results are open native records. Assignment always creates each key,
 // including explicitly undefined and null values just as in the original.
 @set external setError: (meta, string) => unit = "error"

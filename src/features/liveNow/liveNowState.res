@@ -176,10 +176,8 @@ let useActorStatus = actor => {
   }, (shadowed, config, tick, moderation))
 }
 
-type linkMeta = {url: string}
-
 @module("#/lib/link-meta/linkMeta")
-external getLinkMeta: string => promise<linkMeta> = "getLinkMeta"
+external getLinkMeta: string => promise<LinkMetaTypes.meta> = "getLinkMeta"
 
 let useLiveLinkMetaQuery = url => {
   let liveNowConfig = useLiveNowConfig()
@@ -247,7 +245,7 @@ let useRemoveLiveStatusMutation = () => {
     },
     onError: e => ax->logger->logError("Failed to remove live status", {safeMessage: e}),
     onSuccess: () => {
-      ax->PostUi.metric("live:remove", dict{})
+      ax->PostUi.metricEvent(MetricEvent.liveRemove, {})
       DmMessageActionUi.toast(l(Lingui.msgTag`You are no longer live`))
       control.close(() =>
         switch currentAccount {

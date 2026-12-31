@@ -11,6 +11,11 @@ const mockQuery = jest.fn()
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: mockAccount}),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (opts: unknown) => {
     mockQuery(opts)

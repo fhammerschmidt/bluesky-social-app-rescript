@@ -1,9 +1,5 @@
-type analytics
-type installMetric = {context: AppQrUrls.openType}
+type analytics = Analytics.baseContext
 @module("#/analytics") external useAnalyticsBase: unit => analytics = "useAnalyticsBase"
-
-@send
-external metricInstall: (analytics, @as("appQrCard:install") _, installMetric) => unit = "metric"
 
 @module("#/storage") @scope("device")
 external isInstallLogged: array<string> => option<bool> = "get"
@@ -36,7 +32,11 @@ let useLandingEntry = () => {
     switch AppQrUrls.getAppQrInstallType(referrer) {
     | Null.Value(context) if !(isInstallLogged(["appQrCardInstallLogged"])->Option.getOr(false)) =>
       setInstallLogged(["appQrCardInstallLogged"], true)
-      metricInstall(analytics, {context: context})
+      Analytics.metricEventWithoutMetadata(
+        analytics,
+        MetricEvent.appQrCardInstall,
+        {context: context},
+      )
     | _ => ()
     }
   })

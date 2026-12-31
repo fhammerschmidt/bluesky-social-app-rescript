@@ -1,7 +1,7 @@
 import {RichText} from '@bsky/sdk/richtext'
 import {setupI18n} from '@lingui/core'
 
-import {ReplyDeletedError} from '#/lib/api/index'
+import {ReplyDeletedError} from '#/lib/api/ReplyDeletedError'
 import {EmbeddingDisabledError, type ResolvedLink} from '#/lib/api/resolve'
 import {cleanError} from '#/lib/strings/errors'
 import {messages as de} from '#/locale/locales/de/messages'
@@ -24,7 +24,7 @@ jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {startInactiveSpan: jest.fn(), withActiveSpan: jest.fn()},
 }))
 jest.mock('#/lib/media/manip', () => ({downloadAndResize: jest.fn()}))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   createComposerImage: jest.fn(),
   compressImage: jest.fn(),
 }))

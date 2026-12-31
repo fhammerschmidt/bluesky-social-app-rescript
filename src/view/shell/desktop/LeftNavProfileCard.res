@@ -31,7 +31,7 @@ module SwitchMenuItems = {
   ) => {
     let {translate} = Lingui.useLingui()
     let {currentAccount} = SessionContexts.useSession()
-    let {onPressSwitchAccount, pendingDid} = LeftNavUi.useAccountSwitcher()
+    let {onPressSwitchAccount, pendingDid} = UseAccountSwitcher.useAccountSwitcher()
     let navigation = Navigation.useNavigation()
     let {control} = Menu.useMenuContext()
     let currentRoute = Navigation.useNavigationState(NavigationRoutes.getCurrentRoute)
@@ -274,10 +274,7 @@ let make = (~minimal) => {
                 </>
               : ReactElements.falseNode}
           </>
-        React.jsx(
-          Button.make,
-          LeftNavUi.buttonTriggerProps({label: label}, props, {style, children}),
-        )
+        <Button {...LeftNavUi.buttonTriggerProps({label: label}, props, {style, children})} />
       }
       <Menu.RootView>
         <Menu.TriggerView label={translate(Lingui.msgTag`Switch accounts`)}>

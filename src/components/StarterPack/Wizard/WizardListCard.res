@@ -138,10 +138,10 @@ let \"WizardProfileCard" = React.component((
       NativeApi.Keyboard.dismiss()
       if Some(Profile.did(profile)) !== targetProfileDid {
         if !included {
-          PostUi.metric(ax, "starterPack:addUser", dict{})
+          PostUi.metricEvent(ax, MetricEvent.starterPackAddUser, {})
           dispatch(AddProfile({profile: profile}))
         } else {
-          PostUi.metric(ax, "starterPack:removeUser", dict{})
+          PostUi.metricEvent(ax, MetricEvent.starterPackRemoveUser, {})
           dispatch(RemoveProfile({profileDid: Profile.did(profile)}))
         }
       }

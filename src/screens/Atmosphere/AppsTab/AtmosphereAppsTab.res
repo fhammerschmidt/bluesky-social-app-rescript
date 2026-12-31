@@ -132,15 +132,15 @@ let make = (~ref=?) => {
           onSelectTab={key => {
             if key !== activeKey {
               metricContext->Option.forEach(context =>
-                PostUi.metric(
+                PostUi.metricEvent(
                   analytics,
-                  "atmosphere:appsTab:categorySelected",
-                  dict{
-                    "tab": JsValue.toUnknown(context.tab),
-                    "surface": JsValue.toUnknown(context.surface),
-                    "category": JsValue.toUnknown(key),
-                    "previousCategory": JsValue.toUnknown(activeKey),
-                    "resultCount": JsValue.toUnknown(Array.length(filterByCategory(data, key))),
+                  MetricEvent.atmosphereAppsTabCategorySelected,
+                  {
+                    tab: ?context.tab,
+                    surface: context.surface,
+                    category: key,
+                    previousCategory: activeKey,
+                    resultCount: Array.length(filterByCategory(data, key)),
                   },
                 )
               )

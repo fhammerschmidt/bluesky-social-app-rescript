@@ -3,7 +3,11 @@ module Client = RescriptAtproto.Client
 module Value = JsValue
 module Lingui = Bindings.Lingui
 
-let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, createdAt) => {
+let useUpsertLiveStatusMutation = (
+  duration,
+  linkMeta: Nullable.t<LinkMetaTypes.meta>,
+  createdAt,
+) => {
   let ax = PostUi.useAnalytics()
   let {?currentAccount} = BadgeUi.useSession()
   let pdsClient = Types.usePdsClient()
@@ -12,7 +16,7 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
   let l = Lingui.useLingui().translate
   let image = () =>
     switch linkMeta {
-    | Nullable.Value(meta) => meta.image
+    | Nullable.Value(meta) => LinkMetaTypes.rawImage(meta)
     | _ => Nullable.undefined
     }
   let url = () =>
@@ -31,14 +35,14 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
     () => Value.isTruthy(linkMeta) && Value.isTruthy(image()),
     () =>
       switch linkMeta {
-      | Nullable.Value(meta) => Types.imageToThumb(Types.image(meta))
+      | Nullable.Value(meta) => Types.imageToThumb(LinkMetaTypes.rawImage(meta)->Nullable.getUnsafe)
       | _ => Promise.resolve(None)
       },
     image =>
-      Types.upload(
+      UploadBlob.uploadBlob(
         pdsClient,
-        MediaImageTypes.source(image).path,
-        MediaImageTypes.source(image).mime,
+        Uri(MediaImageTypes.source(image).path),
+        MediaImageTypes.source(image).mime->Nullable.toOption,
       ),
     error => logError("Failed to upload thumbnail for live status", error),
     (account, thumb) => {
@@ -48,8 +52,8 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
           Types.tag: #"app.bsky.embed.external",
           data: {
             tag: #"app.bsky.embed.external#external",
-            title: meta.title->Nullable.toOption->Option.getOr(""),
-            description: meta.description->Nullable.toOption->Option.getOr(""),
+            title: LinkMetaTypes.rawTitle(meta)->Nullable.toOption->Option.getOr(""),
+            description: LinkMetaTypes.rawDescription(meta)->Nullable.toOption->Option.getOr(""),
             uri: meta.url,
             thumb,
           },
@@ -107,9 +111,9 @@ let useUpsertLiveStatusMutation = (duration, linkMeta: Nullable.t<Types.meta>, c
     mutationFn,
     onError: Some(error => logError("Failed to upsert live status", error)),
     onSuccess: ({Types.record: record, image}, _) => {
-      ax->PostUi.metric(
-        Value.isTruthy(createdAt) ? "live:edit" : "live:create",
-        dict{"duration": Value.toUnknown(record.durationMinutes)},
+      ax->PostUi.metricEvent(
+        Value.isTruthy(createdAt) ? MetricEvent.liveEdit : MetricEvent.liveCreate,
+        {duration: record.durationMinutes},
       )
       DmMessageActionUi.toast(l(Lingui.msgTag`You are now live!`))
       control.close(() =>

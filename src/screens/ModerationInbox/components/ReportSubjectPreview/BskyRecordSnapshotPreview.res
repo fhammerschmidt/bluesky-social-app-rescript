@@ -42,7 +42,7 @@ let \"BskyRecordSnapshotPreview" = React.component((
   let did = RescriptAtproto.Identifiers.isValidDid(AtUri.host(uri)) ? Some(AtUri.host(uri)) : None
   switch (snapshot, reference, did) {
   | (Some(snapshot), Nullable.Value(reference), Some(did)) =>
-    let isLoading = query.isPending || !JsValue.isTruthy(opts)
+    let isLoading = query->ReactQuery.fullPendingObserved || !JsValue.isTruthy(opts)
     let title = switch snapshot {
     | Snapshot.Feed({name}) =>
       l(

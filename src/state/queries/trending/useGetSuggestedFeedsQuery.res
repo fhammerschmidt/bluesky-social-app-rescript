@@ -18,7 +18,7 @@ let useGetSuggestedFeedsQuery = ({?enabled}: props) => {
   let savedFeeds = preferences->Option.flatMap(FeedRequestHeaders.savedFeeds)
   ReactQuery.useEnabledStaleQuery({
     enabled: JsValue.isTruthy(preferences) && enabled !== Some(false),
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createGetSuggestedFeedsQueryKey(),
     queryFn: async () => {
       let headers = RecommendationQueries.headers(() =>

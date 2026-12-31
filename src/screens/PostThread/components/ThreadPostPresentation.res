@@ -324,9 +324,8 @@ let useContentNodes =
     let text = React.useMemo5(() =>
       JsValue.isTruthy(SdkRichText.text(richText))
         ? <NativeView style={Style.Array([PostPresentationUi.mb2xs])}>
-            {React.jsx(
-              RichText.make,
-              richProps(
+            {<RichText
+              {...richProps(
                 ~enableTags=true,
                 ~value=SdkRichText.valueOfRichText(richText),
                 ~style=Style.Array([RescriptUi.flex1, RescriptUi.textMd]),
@@ -339,8 +338,8 @@ let useContentNodes =
                 ~suffix=!limitLines && showPostNumber
                   ? <ThreadItemPostNumber value=numbering />
                   : ReactElements.undefined,
-              ),
-            )}
+              )}
+            />}
             {limitLines
               ? <NativeView
                   style={Style.Array([
@@ -384,10 +383,9 @@ let useContentNodes =
             | Tree => Style.Array([RescriptUi.pbXs])
             }}
           >
-            {React.jsx(
-              PostEmbed.make,
-              embedProps(~embed=PostView.embed(post), ~moderation, ~viewContext=#Feed, ~post),
-            )}
+            {<PostEmbed
+              {...embedProps(~embed=PostView.embed(post), ~moderation, ~viewContext=#Feed, ~post)}
+            />}
           </NativeView>
         : ReactElements.FalsyChild.make(embed)
     }, (layout, offsetDependency, moderation, post))

@@ -121,6 +121,8 @@ module Uri = {
     source: source,
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     onLoadEnd?: unit => unit,
     contentFit?: [#cover],
     cachePolicy?: [#none | #memory | #disk | #"memory-disk"],
@@ -439,6 +441,29 @@ module CapturePreview = {
     accessibilityHint: string,
     accessibilityIgnoresInvertColors: bool,
     cachePolicy: [#none],
+  }
+
+  @module("expo-image") external make: React.component<props> = "Image"
+}
+
+module AssetBackground = {
+  type props = {
+    source: asset,
+    style: NativeStyle.t,
+    contentFit: [#cover | #contain],
+    children: React.element,
+  }
+
+  @module("expo-image") external make: React.component<props> = "ImageBackground"
+}
+
+module LabeledAsset = {
+  type props = {
+    source: asset,
+    style: NativeStyle.t,
+    accessibilityLabel: string,
+    accessibilityHint: string,
+    accessibilityIgnoresInvertColors: bool,
   }
 
   @module("expo-image") external make: React.component<props> = "Image"

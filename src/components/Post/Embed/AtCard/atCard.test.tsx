@@ -45,6 +45,11 @@ jest.mock('#/env', () => ({
     return mockNative
   },
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => {
   const {createContext, useContext} =
     jest.requireActual<typeof import('react')>('react')

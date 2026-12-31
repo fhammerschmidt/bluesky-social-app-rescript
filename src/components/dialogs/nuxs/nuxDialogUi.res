@@ -1,6 +1,6 @@
 module Style = NativeStyle
 
-type profile = {createdAt: Nullable.t<string>}
+type profile = ProfileModeration.view
 type featureGates
 @get external liveNowBetaDisable: featureGates => string = "LiveNowBetaDisable"
 @send external featureEnabled: (featureGates, string) => bool = "enabled"
@@ -69,21 +69,16 @@ module Button = {
   @module("#/components/Button") external make: React.component<props> = "Button"
 }
 
-module InviteFriendsDialog = {
-  type props = {control: BadgeUi.dialogControl}
-  @module("#/features/inviteFriends") external make: React.component<props> = "InviteFriendsDialog"
-}
-
 type route = {name: [#FindContactsFlow], params: option<unknown>}
 @module("#/Navigation") external navigate: route => unit = "navigate"
 
 @module("#/state/queries/nuxs/nuxQueries") @scope("Nux")
 external inviteNux: string = "InviteFriendsAnnouncement"
 
-@module("#/alf/themes") @scope(("themes", "lightPalette"))
+@module("#/alf/alfThemes") @scope(("themes", "lightPalette"))
 external lightContrast200: string = "contrast_200"
 
-@module("#/alf/themes") @scope(("themes", "lightPalette"))
+@module("#/alf/alfThemes") @scope(("themes", "lightPalette"))
 external lightPrimary800: string = "primary_800"
 
 @get external borderRadius: Style.t => float = "borderRadius"

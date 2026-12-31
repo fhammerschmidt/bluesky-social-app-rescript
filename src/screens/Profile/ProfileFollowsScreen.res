@@ -3,7 +3,7 @@ module Lingui = Bindings.Lingui
 let \"ProfileFollowsScreen" = React.component(({route}: ProfileScreenUi.props) => {
   let name = route.params.name
   let {data: resolvedDid} = ProfileScreenUi.useResolveDidQuery(name)
-  let {data: profile} = ProfileScreenUi.useProfileQuery({did: resolvedDid})
+  let profile = ProfileQueries.useProfileQuery({did: resolvedDid})->ReactQuery.fullDataObserved
   <LayoutHeaderUi.Screen testID="profileFollowsScreen">
     <LayoutHeaderUi.Outer>
       <LayoutHeaderUi.BackButton />

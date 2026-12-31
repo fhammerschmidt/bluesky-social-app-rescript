@@ -4,16 +4,6 @@ type props = {control: BadgeUi.dialogControl, source: EmbedPlayer.source, onAcce
 @get external closeCallback: BadgeUi.dialogControl => unit => unit = "close"
 @get_index external sourceLabel: (EmbedPlayer.labels, EmbedPlayer.source) => string = ""
 
-module DialogHandle = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}
-
-module DialogClose = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Close"
-}
-
 module Info = {
   type props = {@as("type") kind: [#info], children: React.element}
   @module("#/components/Admonition") external make: React.component<props> = "Admonition"
@@ -40,7 +30,7 @@ let make = React.component(({control, source, onAccept}: props) => {
   }, (control, setExternalEmbedPref, source))
   let onAccessibilityEscape = closeCallback(control)
   <BadgeUi.DialogOuter control nativeOptions={{preventExpansion: true}}>
-    <DialogHandle />
+    <Dialog.HandleView />
     <BadgeUi.DialogScrollableInner
       label={l(Lingui.msgTag`External Media`)}
       style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
@@ -102,7 +92,7 @@ let make = React.component(({control, source, onAccept}: props) => {
           <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`No thanks`)}</BadgeUi.ButtonText>
         </BadgeUi.DialogButton>
       </NativeView>
-      <DialogClose />
+      <Dialog.CloseView />
     </BadgeUi.DialogScrollableInner>
   </BadgeUi.DialogOuter>
 })

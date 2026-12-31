@@ -1,4 +1,4 @@
-type analytics
+type analytics = PostUi.analytics
 @module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
 
 type diagnostics = {
@@ -9,8 +9,7 @@ type diagnostics = {
   heapLimitBytes?: float,
 }
 
-type sizeFields = {itemCount: int, milestone: int}
-type sizeMetric = {...sizeFields, ...diagnostics}
+type sizeFields = {itemCount: int, milestone: WebListMetricPayloads.milestone}
 
 type taskFields = {
   itemCount: int,
@@ -20,13 +19,13 @@ type taskFields = {
   intervalMs: float,
 }
 
-type taskMetric = {...taskFields, ...diagnostics}
-@val @scope("Object") external sizePayload: (sizeFields, diagnostics) => sizeMetric = "assign"
-@val @scope("Object") external taskPayload: (taskFields, diagnostics) => taskMetric = "assign"
-@send external reportSize: (analytics, @as("web:list:size") _, sizeMetric) => unit = "metric"
-@send external reportTasks: (analytics, @as("web:list:longTasks") _, taskMetric) => unit = "metric"
+@val @scope("Object")
+external sizePayload: (sizeFields, diagnostics) => WebListMetricPayloads.webListSize = "assign"
 
-let milestones = [100, 250, 500, 1000]
+@val @scope("Object")
+external taskPayload: (taskFields, diagnostics) => WebListMetricPayloads.webListLongTasks = "assign"
+
+let milestones = [WebListMetricPayloads.Hundred, TwoHundredFifty, FiveHundred, Thousand]
 let reportInterval = 60000.0
 
 type props = {
@@ -75,9 +74,10 @@ let create = (~startedAt, ~sampled) =>
     React.useEffect5(() => {
       if sampled && enabled {
         for milestone of Array.asIterable(milestones) {
-          if itemCount >= milestone && !(reportedMilestones.current->Set.has(milestone)) {
+          if itemCount >= (milestone :> int) && !(reportedMilestones.current->Set.has(milestone)) {
             reportedMilestones.current->Set.add(milestone)
-            analytics->reportSize(
+            analytics->PostUi.metricEvent(
+              MetricEvent.webListSize,
               sizePayload(
                 {itemCount, milestone},
                 diagnostics(startedAt, containerRef, rowNodesRef),
@@ -111,7 +111,8 @@ let create = (~startedAt, ~sampled) =>
         } else {
           let report = () => {
             if stats.taskCount !== 0 {
-              analytics->reportTasks(
+              analytics->PostUi.metricEvent(
+                MetricEvent.webListLongTasks,
                 taskPayload(
                   {
                     itemCount: itemCountRef.current,

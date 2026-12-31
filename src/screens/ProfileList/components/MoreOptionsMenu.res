@@ -49,7 +49,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
   } = ListQueries.useReferenceListOptOutMutation({
     list,
     onSuccess: action => {
-      ax->ProfileListMenuUi.optOutMetric({starterPack: uri, action})
+      ax->PostUi.metricEvent(MetricEvent.starterPackOptOut, {starterPack: uri, action})
       ProfileListMenuUi.showToast(
         action == #optOut
           ? l(Lingui.msgTag`Opted out of Starter Pack`)
@@ -137,7 +137,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       () => muteList({uri, mute: false}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List unmuted", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:unsubscribedFromList", {listType: #mute})
+        ax->PostUi.metricEvent(MetricEvent.moderationUnsubscribedFromList, {listType: #mute})
       },
       failure,
     )
@@ -147,7 +147,7 @@ let \"MoreOptionsMenu" = React.component(({list, ?savedFeedConfig}: props) => {
       () => blockList({uri, block: false}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List unblocked", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:unsubscribedFromList", {listType: #block})
+        ax->PostUi.metricEvent(MetricEvent.moderationUnsubscribedFromList, {listType: #block})
       },
       failure,
     )

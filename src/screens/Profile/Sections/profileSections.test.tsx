@@ -74,6 +74,17 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: () => mockQueryKey,
 }))
+jest.mock('#/state/queries/StructuredQueryKey', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/util')>(
+    '#/state/queries/util',
+  )
+  return {
+    ...jest.requireActual<typeof import('#/state/queries/StructuredQueryKey')>(
+      '#/state/queries/StructuredQueryKey',
+    ),
+    truncateAndInvalidate: original.truncateAndInvalidate,
+  }
+})
 jest.mock('#/state/queries/util', () => ({
   truncateAndInvalidate: (q: unknown, k: unknown) => mockTruncate(q, k),
 }))
@@ -90,20 +101,22 @@ jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
     return <MockText>post feed</MockText>
   },
 }))
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (p: P) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (p: P) => {
     'use no memo'
     mockLoadLatest(p)
     return <MockText>latest posts</MockText>
-  },
-}))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: (p: P) => {
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = (p: P) => {
     'use no memo'
     mockEmptyState(p)
     return <MockText>{String(p.message)}</MockText>
-  },
-}))
+  }
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/view/com/util/List', () => ({
   List: (p: P) => {
     'use no memo'

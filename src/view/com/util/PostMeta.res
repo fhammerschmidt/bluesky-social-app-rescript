@@ -18,22 +18,12 @@ type props = {
   style?: Style.t,
 }
 
-type queryClient
-@module("@tanstack/react-query") external useQueryClient: unit => queryClient = "useQueryClient"
-
-@module("#/state/queries/profile")
-external unstableCacheProfileView: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
-
 @module("#/state/cache/profileShadow")
 external useProfileShadow: Profile.view => Profile.view = "useProfileShadow"
 
 @module("#/lib/strings/time") external niceDate: (Lingui.i18n, string) => string = "niceDate"
-@module("#/lib/strings/constants") external nonBreakingSpace: string = "NON_BREAKING_SPACE"
+let nonBreakingSpace = StringConstants.nonBreakingSpace
 @module("#/analytics") @scope("Features") external topicsEnable: string = "TopicsEnable"
-type actorStatus = {isActive: bool}
-
-@module("#/features/liveNow")
-external useActorStatus: Profile.view => actorStatus = "useActorStatus"
 
 module PreviewableUserAvatar = {
   type props = {
@@ -98,19 +88,19 @@ let \"PostMeta" = React.component((opts: props) => {
   }
   let handle = author->PostUi.handle
   let profileLink = PostUi.makeProfileLink(author, [])
-  let queryClient = useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let onOpenAuthor = opts.onOpenAuthor
   let onBeforePressAuthor = React.useCallback3(() => {
-    unstableCacheProfileView(queryClient, author)
+    UnstableProfileCache.unstableCacheProfileView(queryClient, author)
     onOpenAuthor->Option.forEach(f => f())
     ()
   }, (queryClient, author, onOpenAuthor))
   let onBeforePressPost = React.useCallback2(() => {
-    unstableCacheProfileView(queryClient, author)
+    UnstableProfileCache.unstableCacheProfileView(queryClient, author)
     ()
   }, (queryClient, author))
   let timestampLabel = niceDate(i18n, opts.timestamp)
-  let {isActive: live} = useActorStatus(author)
+  let live = LiveNowState.useActorStatus(Nullable.make(author))->LiveStatusTypes.isActive
   let linkDisabled = opts.linkDisabled->Option.getOr(false)
   let maybeLinkText = linkDisabled ? plainText : webOnlyLink
   let bylineStyle = Style.Array([Ui.flexRow, Ui.alignEnd, Ui.flexShrink])
@@ -130,7 +120,7 @@ let \"PostMeta" = React.component((opts: props) => {
   let authorPress = linkDisabled ? None : Some(onBeforePressAuthor)
   let byline =
     <View style=bylineStyle>
-      <PostUi.ProfileHoverCard did={Profile.did(author)}>
+      <ProfileHoverCardUi did={Profile.did(author)}>
         <View style=bylineStyle>
           {React.jsx(
             maybeLinkText,
@@ -176,7 +166,7 @@ let \"PostMeta" = React.component((opts: props) => {
             },
           )}
         </View>
-      </PostUi.ProfileHoverCard>
+      </ProfileHoverCardUi>
       <TimeElapsed timestamp={opts.timestamp}>
         {({timeElapsed}: TimeElapsed.elapsed) =>
           React.jsx(

@@ -51,3 +51,5 @@ external consoleGroupCollapsed: (string, string, string) => unit = "groupCollaps
 @val @scope("console") external consoleLogStyled: (string, string, string) => unit = "log"
 @val @scope("console") external consoleLog: 'a => unit = "log"
 @val @scope("console") external consoleErrorValue: 'a => unit = "error"
+
+@val @scope("console") external consoleLog2: ('a, 'b) => unit = "log"

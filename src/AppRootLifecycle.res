@@ -1,13 +1,3 @@
-// The original Toast family's rendering is still TS; this app-local boundary
-// can disappear when that family is migrated.
-module ToastOutlet = {
-  type props = {}
-  @module("#/components/Toast") external make: React.component<props> = "ToastOutlet"
-}
-
-type toastOptions = {@as("type") kind: [#info]}
-@module("#/components/Toast") external showToast: (string, toastOptions) => unit = "show"
-
 let useResumeSession = (
   resumeSession: (SessionAccount.t, option<bool>) => promise<unit>,
   setReady: bool => unit,
@@ -34,7 +24,7 @@ let useSessionDroppedToast = (translate: Lingui.descriptor => string) =>
   React.useEffect1(
     () => Some(
       Events.listenSessionDropped(() =>
-        showToast(
+        Toast.showText(
           translate(Lingui.msgTag`Sorry! Your session expired. Please sign in again.`),
           {kind: #info},
         )

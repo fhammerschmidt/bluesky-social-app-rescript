@@ -14,6 +14,7 @@
 
 @module("#/env") external isIpad: bool = "IS_IPAD"
 @module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
+@module("#/env") external isWebMobile: bool = "IS_WEB_MOBILE"
 @module("#/env") external androidApiLevel: float = "ANDROID_API_LEVEL"
 
 @module("#/env") external appConfigUrl: string = "APP_CONFIG_URL"
@@ -24,3 +25,5 @@
 @module("#/env") external bundleDate: float = "BUNDLE_DATE"
 @module("#/env") external sentryDsn: option<string> = "SENTRY_DSN"
 @module("#/env") external sentryRelease: string = "SENTRY_RELEASE"
+
+@module("#/env") external isWebMobileIos: bool = "IS_WEB_MOBILE_IOS"

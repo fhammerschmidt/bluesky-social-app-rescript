@@ -1,9 +1,9 @@
-type schema<'a>
+type schema<'a> = RescriptAtproto.LexiconSchema.schema<'a, 'a>
 let isType: (schema<'a>, 'b) => bool
 let matches: (schema<'a>, 'b) => bool
 let asType: (schema<'a>, 'b) => Nullable.t<'a>
 let asMatch: (schema<'a>, 'b) => Nullable.t<'a>
-type validationOptions = {strict: bool}
+type validationOptions = RescriptAtproto.LexiconSchema.options
 let asMatchWithOptions: (schema<'a>, 'b, validationOptions) => Nullable.t<'a>
 let findType: (schema<'a>, array<'b>) => Nullable.t<'a>
 type facetLink = {uri: RescriptAtproto.Identifiers.uriString}
@@ -12,6 +12,7 @@ let link: schema<facetLink>
 let mention: schema<facetMention>
 type recordEmbed
 type viewEmbed
+@get external postEmbedOption: RescriptAtproto.PostView.t => option<viewEmbed> = "embed"
 @get external viewThumbnail: viewEmbed => Nullable.t<string> = "thumbnail"
 type labelSet
 type webAspectRatio = {width: Nullable.t<float>, height: Nullable.t<float>}
@@ -94,13 +95,8 @@ external starterPackViewBasic: schema<RescriptAtproto.StarterPackView.t<ProfileM
 
 let tag: schema<SdkRichText.tag>
 
-@tag("success")
-type parseResult<'a> =
-  | @as(true) Valid({value: 'a})
-  | @as(false) Invalid({})
-
-@module("#/types/bsky")
-external safeParse: (schema<'a>, 'b) => parseResult<'a> = "safeParse"
+type parseResult<'a> = RescriptAtproto.LexiconSchema.parseResult<'a>
+let safeParse: (schema<'a>, 'b) => parseResult<'a>
 
 @module("#/lexicons") @scope(("app", "bsky", "actor", "defs"))
 external profileViewBasic: schema<ProfileModeration.view> = "profileViewBasic"
@@ -144,3 +140,6 @@ external articleExternalView: schema<externalViewWithRefs> = "viewArticle"
 
 @module("#/lexicons") @scope(("app", "bsky", "embed", "external"))
 external galleryExternalView: schema<externalViewWithRefs> = "viewGallery"
+
+@module("#/lexicons") @scope(("app", "bsky", "feed"))
+external feedPostRecordWithFacets: schema<RescriptAtproto.PostRecord.t<SdkRichText.facet>> = "post"

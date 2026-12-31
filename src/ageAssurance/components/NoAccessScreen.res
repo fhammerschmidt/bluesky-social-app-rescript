@@ -46,7 +46,7 @@ module AccessSection = {
               let label = translate(Lingui.msgTag`Contact our moderation team`)
               let {to, onPress} = RescriptUi.createStaticClick(() => {
                 BadgeUi.openDialog(appealControl)
-                PostUi.metricRaw(analytics, "ageAssurance:appealDialogOpen", dict{})->ignore
+                PostUi.metricEvent(analytics, MetricEvent.ageAssuranceAppealDialogOpen, {})->ignore
               })
               Lingui.transWithComponents(
                 Lingui.msgTag`You are currently unable to access Bluesky's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error.`,
@@ -140,14 +140,14 @@ let make = () => {
     JsValue.isTruthy(geolocation.deviceGeolocation->Option.flatMap(device => device.countryCode)) &&
     AppEnv.isNative
   let onShown = React.useEffectEvent(() => {
-    PostUi.metricRaw(analytics, "blockedGeoOverlay:shown", dict{})->ignore
+    PostUi.metricEvent(analytics, MetricEvent.blockedGeoOverlayShown, {})->ignore
     let accountCreatedAt = switch metadata->Option.flatMap(metadata => metadata.accountCreatedAt) {
     | Some(value) if value !== "" => value
     | _ => "unknown"
     }
-    AgeAssuranceScreenUi.metricShown(
+    PostUi.metricEvent(
       analytics,
-      "ageAssurance:noAccessScreen:shown",
+      MetricEvent.ageAssuranceNoAccessScreenShown,
       {accountCreatedAt, isAARegion, hasDeclaredAge, canUpdateBirthday},
     )->ignore
   })
@@ -174,10 +174,10 @@ let make = () => {
           {
             let label = translate(Lingui.msgTag`Click here to update your birthdate`)
             let {to, onPress} = RescriptUi.createStaticClick(() => {
-              PostUi.metricRaw(
+              PostUi.metricEvent(
                 analytics,
-                "ageAssurance:noAccessScreen:openBirthdateDialog",
-                dict{},
+                MetricEvent.ageAssuranceNoAccessScreenOpenBirthdateDialog,
+                {},
               )->ignore
               BadgeUi.openDialog(birthdateControl)
             })
@@ -375,10 +375,10 @@ let make = () => {
                 let logout = RescriptUi.createStaticClick(onPressLogout)
                 let deleteLabel = translate(Lingui.msgTag`Click here to delete your account`)
                 let delete = RescriptUi.createStaticClick(() => {
-                  PostUi.metricRaw(
+                  PostUi.metricEvent(
                     analytics,
-                    "ageAssurance:noAccessScreen:openDeleteAccountDialog",
-                    dict{},
+                    MetricEvent.ageAssuranceNoAccessScreenOpenDeleteAccountDialog,
+                    {},
                   )->ignore
                   BadgeUi.openDialog(deleteAccountControl)
                 })

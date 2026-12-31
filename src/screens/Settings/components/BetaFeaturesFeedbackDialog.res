@@ -57,12 +57,12 @@ module DialogInner = {
         Promise.resolve()
       },
       onSuccess: (_data, betaFeatureKey) => {
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "betaFeatures:feedback:submit",
-          dict{
-            "betaFeatureKeys": JsValue.toUnknown([betaFeatureKey]),
-            "feedbackLength": JsValue.toUnknown(String.length(String.trim(feedback))),
+          MetricEvent.betaFeaturesFeedbackSubmit,
+          {
+            betaFeatureKeys: [betaFeatureKey],
+            feedbackLength: Int.toFloat(String.length(String.trim(feedback))),
           },
         )
         BadgeUi.closeThen(control, () => {

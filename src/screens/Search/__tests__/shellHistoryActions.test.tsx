@@ -39,6 +39,22 @@ jest.mock('#/storage', () => ({
       : [mockAccounts, mockSetAccount]
   },
 }))
+jest.mock('#/state/queries/unstableProfileCache', () => {
+  const original = jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  )
+  return {
+    ...jest.requireActual<
+      typeof import('#/state/queries/unstableProfileCache')
+    >('#/state/queries/unstableProfileCache'),
+    unstableCacheProfileView: original.unstableCacheProfileView,
+  }
+})
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfilesQuery: (params: unknown) => mockQuery(params),
   unstableCacheProfileView: (...args: unknown[]) => mockCache(...args),
