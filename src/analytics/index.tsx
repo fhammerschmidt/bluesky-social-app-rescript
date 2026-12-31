@@ -10,6 +10,7 @@ import {type Result, type WidenPrimitives} from '@growthbook/growthbook-react'
 
 import {Logger} from '#/logger'
 import {recordFeatureFlagEvaluation} from '#/logger/sentry/featureFlags'
+import {type Metrics, metrics} from '#/analytics/AnalyticsMetrics'
 import {
   Features,
   features as feats,
@@ -29,7 +30,6 @@ import {
   type Metadata,
   type MetricMetadata,
 } from '#/analytics/metadata'
-import {type Metrics, metrics} from '#/analytics/metrics'
 import * as refParams from '#/analytics/misc/refParams'
 import * as env from '#/env'
 import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
@@ -37,8 +37,8 @@ import {account, device} from '#/storage'
 
 export * as utils from '#/analytics/utils'
 export const features = {init, refresh}
+export {type Metrics} from '#/analytics/AnalyticsMetrics'
 export {Features} from '#/analytics/features'
-export {type Metrics} from '#/analytics/metrics'
 
 type LoggerType = {
   debug: Logger['debug']

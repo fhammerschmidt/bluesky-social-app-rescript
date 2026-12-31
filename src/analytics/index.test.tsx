@@ -11,6 +11,7 @@ import {
   useAnalytics,
   useAnalyticsBase,
 } from '#/analytics'
+import {type Metrics, metrics} from '#/analytics/AnalyticsMetrics'
 import {features, setAttributes} from '#/analytics/features'
 import {getDeviceId, getSessionId} from '#/analytics/identifiers'
 import {
@@ -18,8 +19,7 @@ import {
   type Metadata,
   type MetricMetadata,
 } from '#/analytics/metadata'
-import {type Metrics, metrics} from '#/analytics/metrics'
-import {MetricsClient} from '#/analytics/metrics/client'
+import {MetricsClient} from '#/analytics/metrics/MetricsClient'
 import {recordSessionActivity} from '#/analytics/SessionActivityWeb'
 import {useMeta} from '#/analytics/utils'
 import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
@@ -46,7 +46,7 @@ jest.mock('#/analytics/features/GrowthBookClient', () => {
     refreshGrowthBook: () => Promise.resolve(),
   }
 })
-jest.mock('#/analytics/metrics', () => ({metrics: {track: jest.fn()}}))
+jest.mock('#/analytics/AnalyticsMetrics', () => ({metrics: {track: jest.fn()}}))
 jest.mock('#/analytics/identifiers/AnalyticsDevice', () => ({
   getDeviceId: jest.fn(),
   getAndMigrateDeviceId: () => Promise.resolve('device-a'),

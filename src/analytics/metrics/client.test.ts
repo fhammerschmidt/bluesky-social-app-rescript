@@ -1,6 +1,6 @@
 import {onAppStateChange} from '#/lib/appState'
 import * as env from '#/env'
-import {MetricsClient} from './client'
+import {MetricsClient} from './MetricsClient'
 
 const mockAppStateListeners = new Set<(state: string) => void>()
 
