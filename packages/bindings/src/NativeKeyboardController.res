@@ -75,3 +75,10 @@ external addDidHideListener: (@as("keyboardDidHide") _, unit => unit) => hideSub
   "addListener"
 
 @send external removeHideListener: hideSubscription => unit = "remove"
+
+module Provider = {
+  type props = {children: React.element, preload?: bool}
+
+  @module("react-native-keyboard-controller")
+  external make: React.component<props> = "KeyboardProvider"
+}
