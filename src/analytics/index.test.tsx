@@ -47,7 +47,7 @@ jest.mock('#/analytics/features/client', () => {
   }
 })
 jest.mock('#/analytics/metrics', () => ({metrics: {track: jest.fn()}}))
-jest.mock('#/analytics/identifiers/device', () => ({
+jest.mock('#/analytics/identifiers/AnalyticsDevice', () => ({
   getDeviceId: jest.fn(),
   getAndMigrateDeviceId: () => Promise.resolve('device-a'),
 }))

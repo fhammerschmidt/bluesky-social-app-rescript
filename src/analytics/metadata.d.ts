@@ -62,28 +62,10 @@ export type NavigationMetadata = {
   previousScreen?: string
   currentScreen?: string
 }
-let navigationMetadata: NavigationMetadata | undefined
-export function getNavigationMetadata() {
-  return navigationMetadata
-}
-export function setNavigationMetadata(meta: NavigationMetadata | undefined) {
-  navigationMetadata = meta
-}
-
-/**
- * We don't want or need to send all data to the logger
- */
-export function getMetadataForLogger({
-  base,
-  geolocation,
-  session,
-}: Metadata): Record<string, unknown> {
-  return {
-    deviceId: base.deviceId,
-    platform: base.platform,
-    appVersion: base.appVersion,
-    countryCode: geolocation.countryCode,
-    regionCode: geolocation.regionCode,
-    isBskyPds: session?.isBskyPds || 'anonymous',
-  }
-}
+export function getNavigationMetadata(): NavigationMetadata | undefined
+export function setNavigationMetadata(
+  meta: NavigationMetadata | undefined,
+): void
+export function getMetadataForLogger(
+  metadata: Metadata,
+): Record<string, unknown>

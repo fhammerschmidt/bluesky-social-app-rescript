@@ -14,7 +14,7 @@ import {Provider as TranslateOnDeviceProvider} from '#/lib/translation'
 import {make as I18nProvider} from '#/locale/i18nProvider'
 import {logger} from '#/logger'
 import {Sentry} from '#/logger/sentry/lib'
-import {identifyDevice} from '#/logger/sentry/user'
+import {identifyDevice} from '#/logger/sentry/SentryUser'
 import {Provider as A11yProvider} from '#/state/a11y'
 import {
   prefetchAppConfig,

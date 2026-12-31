@@ -26,3 +26,8 @@ type detailedResult =
   | @as(true) Valid({data: unknown}) | @as(false) Invalid({error: option<validationError>})
 
 @send external safeParseDetailed: (t, unknown) => detailedResult = "safeParse"
+
+@module("zod") @scope("z") external number: unit => t = "number"
+@send external min: (t, float) => t = "min"
+@send external finite: t => t = "finite"
+@send external catchValue: (t, option<'a>) => t = "catch"

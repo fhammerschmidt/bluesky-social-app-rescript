@@ -7,7 +7,10 @@ import {Paragraph} from '@tiptap/extension-paragraph'
 import {Text} from '@tiptap/extension-text'
 import {JSDOM} from 'jsdom'
 
-import {getSessionId, readSessionRecord} from '#/analytics/identifiers/session'
+import {
+  getSessionId,
+  readSessionRecord,
+} from '#/analytics/identifiers/AnalyticsSession'
 import {useSessionActivity as useNativeSessionActivity} from '#/analytics/SessionActivity'
 import {
   observeSessionActivity,
@@ -30,8 +33,8 @@ jest.mock('#/storage', () => ({
     }),
   },
 }))
-jest.mock('#/analytics/identifiers/sessionStorage', () =>
-  jest.requireActual('#/analytics/identifiers/sessionStorage/index.web'),
+jest.mock('#/analytics/identifiers/AnalyticsSessionStorage', () =>
+  jest.requireActual('#/analytics/identifiers/AnalyticsSessionStorageWeb'),
 )
 
 const NOW = new Date('2026-09-22T12:00:00Z').getTime()

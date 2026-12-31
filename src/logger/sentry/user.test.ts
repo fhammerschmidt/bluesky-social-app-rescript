@@ -1,5 +1,5 @@
 import {Sentry} from '#/logger/sentry/lib'
-import {identifyDevice} from '#/logger/sentry/user'
+import {identifyDevice} from '#/logger/sentry/SentryUser'
 
 jest.mock('#/logger/sentry/lib', () => ({
   Sentry: {
