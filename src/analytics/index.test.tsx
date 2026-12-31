@@ -29,8 +29,12 @@ jest.mock('#/lib/appState', () => ({
   onAppStateChange: jest.fn(() => ({remove: jest.fn()})),
 }))
 jest.mock('#/env', () => ({ENV: 'test', IS_NATIVE: true}))
-jest.mock('#/logger/transports/sentry', () => ({sentryTransport: jest.fn()}))
-jest.mock('#/logger/transports/console', () => ({consoleTransport: jest.fn()}))
+jest.mock('#/logger/transports/LoggerSentryTransport', () => ({
+  sentryTransport: jest.fn(),
+}))
+jest.mock('#/logger/transports/LoggerConsoleTransport', () => ({
+  consoleTransport: jest.fn(),
+}))
 jest.mock('#/logger/sentry/featureFlags', () => ({
   recordFeatureFlagEvaluation: jest.fn(),
 }))

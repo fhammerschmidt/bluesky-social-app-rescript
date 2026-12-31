@@ -23,3 +23,24 @@ type event = {
 }
 
 @send external addEventProcessor: (t, event => 'projected) => unit = "addEventProcessor"
+
+type severity = [#debug | #info | #log | #warning | #error]
+
+type breadcrumb = {
+  category: option<string>,
+  message: string,
+  data: dict<unknown>,
+  @as("type") kind: string,
+  level: severity,
+  timestamp: float,
+}
+
+type captureContext = {
+  tags: dict<unknown>,
+  extra: dict<unknown>,
+  level?: severity,
+  fingerprint?: array<string>,
+}
+
+type attachment = {filename: string, data: string, contentType: string}
+@send external addAttachment: (t, attachment) => unit = "addAttachment"

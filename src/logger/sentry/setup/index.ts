@@ -1,7 +1,7 @@
 import {getGlobalScope, init} from '@sentry/react-native'
 
 import {featureFlagsIntegration} from '#/logger/sentry/featureFlags'
-import {dropExpectedNetworkErrors} from '#/logger/sentry/network-errors'
+import {dropExpectedNetworkErrors} from '#/logger/sentry/SentryNetworkErrors'
 import * as env from '#/env'
 
 init({

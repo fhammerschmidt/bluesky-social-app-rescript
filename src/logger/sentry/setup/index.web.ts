@@ -1,7 +1,7 @@
 import {init} from '@sentry/browser'
 
 import {featureFlagsIntegration} from '#/logger/sentry/featureFlags'
-import {dropExpectedNetworkErrors} from '#/logger/sentry/network-errors'
+import {dropExpectedNetworkErrors} from '#/logger/sentry/SentryNetworkErrors'
 import * as env from '#/env'
 
 /*
