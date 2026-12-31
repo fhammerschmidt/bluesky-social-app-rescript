@@ -192,11 +192,6 @@
       "count": 1
     }
   },
-  "src/logger/types.ts": {
-    "typescript/no-redundant-type-constituents": {
-      "count": 1
-    }
-  },
   "src/screens/Deactivated.tsx": {
     "typescript/no-explicit-any": {
       "count": 1

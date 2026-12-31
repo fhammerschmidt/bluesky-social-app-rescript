@@ -4,7 +4,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 
 import {logger} from '#/logger'
-import {type Metadata} from '#/logger/types'
+import {type Metadata} from '#/logger/LoggerTypes'
 import {ErrorScreen} from './error/ErrorScreen'
 import {CenteredView} from './Views'
 

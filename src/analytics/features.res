@@ -1,4 +1,4 @@
-let logger = FeatureLogger.create(FeatureLogger.context)
+let logger = Logger.create(Some(#growthbook), None)
 let cache = MmkvStorage.make({id: "bsky_features_cache"})
 let betaUserAttribute = "isBetaUser"
 
@@ -28,10 +28,12 @@ let init = switch bootstrap {
 | None =>
   GrowthBook.init(features, {timeout: 2000.0})->JsPromise.thenDo(result => {
     if !result.GrowthBook.success {
-      FeatureLogger.warn(
-        logger,
+      logger.warn(
         "GrowthBook initialization failed or timed out",
-        {source: result.source, safeMessage: result.error->Option.map(JsPromise.errorToString)},
+        Some({
+          source: result.source,
+          safeMessage: result.error->Option.map(JsPromise.errorToString),
+        }),
       )
     }
   })

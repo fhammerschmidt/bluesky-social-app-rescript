@@ -92,7 +92,7 @@ export type Metadata = {
    * Any additional data, passed through to Sentry as `extra` param on
    * exceptions, or the `data` param on breadcrumbs.
    */
-  [key: string]: Serializable | Error | unknown
+  [key: string]: unknown
 }
 
 export type Serializable =

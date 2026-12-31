@@ -1,7 +1,7 @@
+import {LogLevel, type Metadata, type Transport} from '#/logger/LoggerTypes'
+import {prepareMetadata} from '#/logger/LoggerUtil'
 import {Sentry} from '#/logger/sentry/lib'
 import {isExpectedSentryNetworkError} from '#/logger/sentry/network-errors'
-import {LogLevel, type Metadata, type Transport} from '#/logger/types'
-import {prepareMetadata} from '#/logger/util'
 
 /** Keys that have historically carried the underlying failure as a plain string. */
 const CHECKED_METADATA_KEYS = ['safeMessage', 'message', 'error']

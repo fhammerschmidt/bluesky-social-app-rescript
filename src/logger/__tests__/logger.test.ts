@@ -2,9 +2,9 @@ import {beforeAll, describe, expect, jest, test} from '@jest/globals'
 import * as Sentry from '@sentry/react-native'
 import {nanoid} from 'nanoid/non-secure'
 
-import {Logger} from '#/logger'
+import {LogLevel} from '#/logger/LoggerTypes'
 import {sentryTransport} from '#/logger/transports/sentry'
-import {LogLevel} from '#/logger/types'
+import {Logger} from '../../logger'
 
 jest.mock('@sentry/react-native', () => ({
   addBreadcrumb: jest.fn(),

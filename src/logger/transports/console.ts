@@ -1,7 +1,7 @@
 import {format} from 'date-fns/format'
 
-import {LogLevel, type Transport} from '#/logger/types'
-import {prepareMetadata} from '#/logger/util'
+import {LogLevel, type Transport} from '#/logger/LoggerTypes'
+import {prepareMetadata} from '#/logger/LoggerUtil'
 import {IS_WEB} from '#/env'
 
 /**

@@ -36,7 +36,7 @@ let bypassCache = (options: GrowthBook.refreshOptions) => {
   copiedRefreshOptions(fields)
 }
 
-let logger = FeatureLogger.create(FeatureLogger.context)
+let logger = Logger.create(Some(#growthbook), None)
 let lastLoggedPayload: WeakMap.t<GrowthBook.client, string> = WeakMap.make()
 type source = [#"html-fallback" | #sdk]
 
@@ -57,10 +57,9 @@ let logPayload = (client, source: source) => {
     | #"html-fallback" => "GrowthBook HTML fallback applied"
     | #sdk => "GrowthBook SDK configuration applied"
     }
-    FeatureLogger.info(
-      logger,
+    logger.info(
       message,
-      {
+      Some({
         source,
         dateUpdated,
         featureCount: GrowthBook.getFeatures(client)->Dict.keysToArray->Array.length,
@@ -69,7 +68,7 @@ let logPayload = (client, source: source) => {
         ->Option.getOr(dict{})
         ->Dict.keysToArray
         ->Array.length,
-      },
+      }),
     )
   }
 }

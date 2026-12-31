@@ -10,7 +10,7 @@ type t = {
 
 @module("#/env") external metricsApiHost: string = "METRICS_API_HOST"
 let trackingEndpoint = metricsApiHost ++ "/t"
-let logger = MetricsLogger.create(MetricsLogger.context, dict{})
+let logger = Logger.create(Some(#metric), Some(dict{}))
 let minBackoffMs = 30000.0
 let maxBackoffMs = 5.0 * 60.0 * 1000.0
 
@@ -45,10 +45,9 @@ let make = () => {
           trim(failedQueue, getMaxBatchSize())
         }
       } else {
-        MetricsLogger.error(
-          logger,
-          "Failed to send metrics",
-          {"safeMessage": JsValue.methodToStringNullable(JsValue.toUnknown(reason))},
+        logger.error(
+          LoggerTypes.Text("Failed to send metrics"),
+          Some(dict{"safeMessage": JsValue.methodToStringNullable(JsValue.toUnknown(reason))}),
         )
       }
     }
@@ -153,7 +152,7 @@ let make = () => {
         },
       }
       Array.push(queue, event)->ignore
-      MetricsLogger.debug(logger, `event: ${event.event}`, event)
+      logger.debug(`event: ${event.event}`, Some(event))
       if Array.length(queue) > client.maxBatchSize {
         client.flush()
       }
