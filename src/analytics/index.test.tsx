@@ -2,16 +2,8 @@ import {act, render} from '@testing-library/react-native'
 
 import {onAppStateChange} from '#/lib/appState'
 import {getEntries} from '#/logger/logDump'
-import {
-  type AnalyticsBaseContextType,
-  AnalyticsContext,
-  type AnalyticsContextType,
-  AnalyticsFeaturesContext,
-  type Features,
-  useAnalytics,
-  useAnalyticsBase,
-} from '#/analytics'
 import {type Metrics, metrics} from '#/analytics/AnalyticsMetrics'
+import {useMeta} from '#/analytics/AnalyticsUtils'
 import {features, setAttributes} from '#/analytics/features'
 import {getDeviceId, getSessionId} from '#/analytics/identifiers'
 import {
@@ -21,9 +13,17 @@ import {
 } from '#/analytics/metadata'
 import {MetricsClient} from '#/analytics/metrics/MetricsClient'
 import {recordSessionActivity} from '#/analytics/SessionActivityWeb'
-import {useMeta} from '#/analytics/utils'
 import {useGeolocationServiceResponse} from '#/geolocation/geolocationService'
 import {account, device} from '#/storage'
+import {
+  type AnalyticsBaseContextType,
+  AnalyticsContext,
+  type AnalyticsContextType,
+  AnalyticsFeaturesContext,
+  type Features,
+  useAnalytics,
+  useAnalyticsBase,
+} from '../analytics'
 
 jest.mock('#/lib/appState', () => ({
   onAppStateChange: jest.fn(() => ({remove: jest.fn()})),

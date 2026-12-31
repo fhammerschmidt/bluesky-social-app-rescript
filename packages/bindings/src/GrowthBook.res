@@ -28,3 +28,21 @@ type featureResult = {on: bool, ruleId?: string, value: unknown}
 type localStorage = {getItem: string => Null.t<string>, setItem: (string, string) => unit}
 type polyfills = {localStorage: localStorage}
 @module("@growthbook/growthbook") external setPolyfills: polyfills => unit = "setPolyfills"
+type evaluationExperiment = {key: string}
+type evaluationResult = {key: string, hashAttribute: string, hashValue: string}
+
+type usage = {
+  value: unknown,
+  experiment?: evaluationExperiment,
+  experimentResult?: evaluationResult,
+}
+
+@send
+external setTrackingCallback: (client, (evaluationExperiment, evaluationResult) => unit) => unit =
+  "setTrackingCallback"
+
+@send
+external setFeatureUsageCallback: (client, (string, usage) => unit) => unit =
+  "setFeatureUsageCallback"
+
+@send external getFeatureValue: (client, string, 'a) => 'a = "getFeatureValue"
