@@ -23,10 +23,10 @@ module DialogInner = {
     let (feedback, setFeedback) = ReactState.useStringState("")
     let (selectedKey, setSelectedKey) = ReactState.useStringState("")
     let selectedFeatureKey = if betaFeatures->Array.length == 1 {
-      betaFeatures->Array.get(0)->Option.map(feature => feature.BetaFeaturesUi.key)
+      betaFeatures->Array.get(0)->Option.map(feature => feature.Features.key)
     } else {
       betaFeatures
-      ->Array.find(feature => feature.BetaFeaturesUi.key == selectedKey)
+      ->Array.find(feature => feature.Features.key == selectedKey)
       ->Option.map(feature => feature.key)
     }
     let {mutate: onSubmit, isPending} = ReactQuery.useSuccessErrorMutation({

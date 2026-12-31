@@ -1,5 +1,5 @@
 module Style = NativeStyle
-type feature = {key: string, name: string, description?: string}
+type feature = Features.featureDescription
 type accountStorage
 @module("#/storage") external accountStorage: accountStorage = "account"
 @send external setBetaUser: (accountStorage, (string, string), bool) => unit = "set"
@@ -26,8 +26,7 @@ type logError = {safeMessage: JsPromise.reason}
 type errorToast = {@as("type") kind: [#error]}
 @module("#/components/Toast") external showError: (string, errorToast) => unit = "show"
 
-@module("#/analytics/features")
-external getTargetedFeatures: Lingui.i18n => array<feature> = "getTargetedFeatures"
+let getTargetedFeatures = Features.getTargetedFeatures
 
 type betaMutation = {mutateAsync: bool => promise<unit>}
 
