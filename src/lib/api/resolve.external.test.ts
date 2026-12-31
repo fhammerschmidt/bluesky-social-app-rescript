@@ -10,7 +10,7 @@ const mockCreateComposerImage =
   jest.fn<(...args: unknown[]) => Promise<ComposerImage>>()
 const mockDownloadAndResize =
   jest.fn<(...args: unknown[]) => Promise<ImageMeta | undefined>>()
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: jest.fn(({name}: {name: string}) => {
       switch (name) {
@@ -36,8 +36,10 @@ jest.mock('#/state/gallery', () => ({
   createComposerImage: (...args: unknown[]) => mockCreateComposerImage(...args),
 }))
 
-const {Sentry}: {Sentry: typeof import('#/logger/sentry/lib').Sentry} =
-  jest.requireMock('#/logger/sentry/lib')
+const {
+  Sentry,
+}: {Sentry: typeof import('#/logger/sentry/SentryRuntime').Sentry} =
+  jest.requireMock('#/logger/sentry/SentryRuntime')
 
 const targetUrl = 'https://docs.example/article'
 const imageUrl = 'https://images.example/thumbnail.png'

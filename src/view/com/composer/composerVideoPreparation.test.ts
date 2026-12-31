@@ -25,7 +25,7 @@ jest.mock('#/env', () => ({
     return mockWeb
   },
 }))
-jest.mock('#/logger/sentry/lib', () => ({
+jest.mock('#/logger/sentry/SentryRuntime', () => ({
   Sentry: {
     startInactiveSpan: () => mockSpan,
     withActiveSpan: (_span: unknown, callback: () => unknown) => callback(),

@@ -3,12 +3,6 @@ type context = {phase: phase, matchesCurrentSnapshot?: bool, matchesPersistedSna
 type state = {mutable status: option<float>, mutable reported: bool}
 type scopeIdentity
 
-@module("#/logger/sentry/lib") @scope("Sentry")
-external getClient: unit => option<SentryScope.client> = "getClient"
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external withScope: (SentryScope.t => unit) => unit = "withScope"
-
 type extras = {
   phase: phase,
   matchesCurrentSnapshot: option<bool>,
@@ -121,7 +115,7 @@ let reportSessionFailure = (identity, context: context) =>
   try {
     switch states->WeakMap.get(identity) {
     | Some(state) if !state.reported && reportsSent.contents < 5 =>
-      switch getClient() {
+      switch SentryRuntime.\"Sentry".getClient() {
       | Some(client) if (client->SentryScope.getOptions).enabled !== Some(false) =>
         state.reported = true
         reportsSent := reportsSent.contents + 1
@@ -131,7 +125,7 @@ let reportSessionFailure = (identity, context: context) =>
           matchesPersistedSnapshot: context.matchesPersistedSnapshot,
           status: state.status,
         }
-        withScope(scope =>
+        SentryRuntime.\"Sentry".withScope(scope =>
           Timer.queueMicrotask(() =>
             try {
               SentryScope.addEventProcessor(scope, sanitize)

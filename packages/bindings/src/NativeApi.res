@@ -196,3 +196,6 @@ module Accessibility = {
 
   @send external remove: subscription => unit = "remove"
 }
+
+// Match React Native's Fabric detection on the native global.
+@val @scope("global") external nativeFabricUIManager: Nullable.t<unknown> = "nativeFabricUIManager"

@@ -4,22 +4,12 @@ type accountStorage
 @module("#/storage") external accountStorage: accountStorage = "account"
 @send external setBetaUser: (accountStorage, (string, string), bool) => unit = "set"
 @get external handle: BadgeUi.account => string = "handle"
-type sentryClient
-type sentryOptions = {enabled: Nullable.t<bool>}
-
-@module("#/logger/sentry/lib") @scope("Sentry") @return(nullable)
-external getSentryClient: unit => option<sentryClient> = "getClient"
-
-@send external sentryOptions: sentryClient => sentryOptions = "getOptions"
 type feedback = {name: option<string>, message: string}
 type tags = {betaFeature: string}
 type keys = {keys: array<string>}
 type contexts = {betaFeatures: keys}
 type context = {tags: tags, contexts: contexts}
 type feedbackOptions = {captureContext: context}
-
-@module("#/logger/sentry/lib") @scope("Sentry")
-external captureFeedback: (feedback, feedbackOptions) => unknown = "captureFeedback"
 
 type logError = {safeMessage: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logError) => unit = "error"

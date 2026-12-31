@@ -12,13 +12,7 @@ type featureAccess = {
 type context = {...baseContext, features?: featureAccess}
 type analyticsContext = {...baseContext, features: featureAccess}
 
-@module("#/env") external appVersion: string = "APP_VERSION"
-@module("#/env") external bundleIdentifier: string = "BUNDLE_IDENTIFIER"
-@module("#/env") external bundleDate: float = "BUNDLE_DATE"
 @module("react-native") @scope("Platform") external platform: string = "OS"
-
-@module("#/logger/sentry/featureFlags")
-external recordFeatureFlagEvaluation: (string, unknown) => unit = "recordFeatureFlagEvaluation"
 
 type subscription = {remove: unit => unit}
 
@@ -77,9 +71,9 @@ let context = {
     base: {
       deviceId: deviceId(),
       platform,
-      appVersion,
-      bundleIdentifier,
-      bundleDate,
+      appVersion: AppEnv.appVersion,
+      bundleIdentifier: AppEnv.bundleIdentifier,
+      bundleDate: AppEnv.bundleDate,
       referrerSrc: RefParams.src,
       referrerUrl: RefParams.url,
     },
@@ -227,7 +221,7 @@ module FeaturesView = {
         ),
         result.experimentResult->Option.flatMap(sessionMetadataForResult(parentContext, _)),
       )
-      recordFeatureFlagEvaluation(feature, result.value)
+      FeatureFlags.recordFeatureFlagEvaluation(feature, result.value)
     })
     Features.setAttributes(parentContext.metadata)
     let childContext = React.useMemo1(() => {

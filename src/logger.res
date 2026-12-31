@@ -18,9 +18,7 @@ type t = {
   addTransport: LoggerTypes.transport => unit => unit,
 }
 
-@module("#/env") external env: string = "ENV"
-
-let defaultTransports = switch env {
+let defaultTransports = switch AppEnv.environment {
 | "production" => [LoggerSentryTransport.sentryTransport]->Array.filter(JsValue.isTruthy)
 | "test" => []
 | _ => [LoggerConsoleTransport.consoleTransport]
