@@ -179,27 +179,6 @@ module FlatList = {
   @module("#/components/Dialog") external make: React.component<props> = "InnerFlatList"
 }
 
-module EmptyState = {
-  type button = {
-    testID: string,
-    label: string,
-    text: string,
-    onPress: unit => unit,
-    color: [#primary],
-    size: [#small],
-  }
-
-  type props = {
-    testID?: string,
-    icon: TEMPLATE.icon,
-    message: string,
-    button?: button,
-    style: Style.t,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Loader = {
   type props = {size: [#lg]}
   @module("#/components/Loader") external make: React.component<props> = "Loader"

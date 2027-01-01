@@ -15,16 +15,6 @@ external formatDateTime: (Lingui.i18n, string, dateOptions) => string = "formatD
 
 @module("#/components/Toast") external showToast: string => unit = "show"
 
-module ErrorScreen = {
-  type props = {title: string, message: string, details: string}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
-module EmptyState = {
-  type props = {icon: TEMPLATE.icon, message: string}
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Button = {
   type props = {
     label: string,
@@ -77,13 +67,6 @@ external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"
 
 @module("#/lib/media/video/videoCleanup")
 external purgeCompressedVideos: unit => unit = "purgeCompressedVideos"
-
-module SendErrorReportDialog = {
-  type props = {control: BadgeUi.dialogControl}
-
-  @module("#/components/SendErrorReportDialog")
-  external make: React.component<props> = "SendErrorReportDialog"
-}
 
 module OTAInfo = {
   @module("#/screens/Settings/components/OTAInfo")

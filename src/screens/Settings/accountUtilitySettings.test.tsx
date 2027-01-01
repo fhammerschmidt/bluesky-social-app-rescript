@@ -218,20 +218,24 @@ jest.mock('#/screens/Settings/components/AddAppPasswordDialog', () => {
   }
   return {AddAppPasswordDialog, make: AddAppPasswordDialog}
 })
-jest.mock('#/components/SendErrorReportDialog', () => ({
-  SendErrorReportDialog: (props: {control: DialogControl}) => {
+jest.mock('#/components/SendErrorReportDialog', () => {
+  const mockComponentAlias = (props: {control: DialogControl}) => {
     mockReport(props)
     return null
-  },
-}))
+  }
+  return {SendErrorReportDialog: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('#/screens/Settings/components/OTAInfo', () => ({
   OTAInfo: () => <MockView testID="ota" />,
 }))
-jest.mock('#/view/com/util/EmptyState', () => ({
-  EmptyState: ({message}: {message: string}) => <MockText>{message}</MockText>,
-}))
-jest.mock('#/view/com/util/error/ErrorScreen', () => ({
-  ErrorScreen: ({
+jest.mock('#/view/com/util/EmptyState', () => {
+  const mockComponentAlias = ({message}: {message: string}) => (
+    <MockText>{message}</MockText>
+  )
+  return {EmptyState: mockComponentAlias, make: mockComponentAlias}
+})
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
+  const mockComponentAlias = ({
     title,
     message,
     details,
@@ -245,8 +249,9 @@ jest.mock('#/view/com/util/error/ErrorScreen', () => ({
       {message}
       {details}
     </MockText>
-  ),
-}))
+  )
+  return {ErrorScreen: mockComponentAlias, make: mockComponentAlias}
+})
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
   default: {

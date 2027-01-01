@@ -215,20 +215,25 @@ jest.mock('#/view/com/util/EmptyState', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: {message: string}) =>
+    R.createElement(Text, null, p.message)
   return {
-    EmptyState: (p: {message: string}) =>
-      R.createElement(Text, null, p.message),
+    EmptyState: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
-jest.mock('#/view/com/util/error/ErrorScreen', () => {
+jest.mock('#/view/com/util/error/LegacyErrorScreen', () => {
   const R = jest.requireActual<typeof import('react')>('react')
   const {Text} =
     jest.requireActual<typeof import('react-native')>('react-native')
+  const mockComponentAlias = (p: Record<string, unknown>) => {
+    'use no memo'
+    mockErrorProps = p
+    return R.createElement(Text, null, String(p.message))
+  }
   return {
-    ErrorScreen: (p: Record<string, unknown>) => {
-      mockErrorProps = p
-      return R.createElement(Text, null, String(p.message))
-    },
+    ErrorScreen: mockComponentAlias,
+    make: mockComponentAlias,
   }
 })
 jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {

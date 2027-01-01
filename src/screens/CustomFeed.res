@@ -39,8 +39,8 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
   )
   let renderPostsEmpty = React.useCallback1(
     () =>
-      <StarterPackMainUi.EmptyState
-        icon={EmptyStateUi.componentIcon(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         iconSize=#"2xl"
         message={l(Lingui.msgTag`This feed is empty.`)}
       />,
@@ -143,7 +143,7 @@ let \"CustomFeedScreen" = React.component(({route}: CustomFeedUi.screenProps) =>
   let isRefetching = ReactQuery.isRefetchingObserved(query)
   if JsValue.isTruthy(error) && !isRefetching {
     <LayoutHeaderUi.Screen testID="customFeedScreenError">
-      <CustomFeedUi.ErrorScreen
+      <LegacyErrorScreen
         showHeader=true
         title={l(Lingui.msgTag`Could not load feed`)}
         message={ProfileListUi.cleanError(error)}

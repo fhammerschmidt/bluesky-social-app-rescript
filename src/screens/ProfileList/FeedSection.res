@@ -35,8 +35,8 @@ let \"FeedSection" = React.component((
   )
   let renderPostsEmpty = React.useCallback3(() =>
     <NativeView style={Style.Array([RescriptUi.gapXl, RescriptUi.alignCenter])}>
-      <ProfileListSectionUi.EmptyState
-        icon=SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded"
+      <EmptyState
+        icon={EmptyState.componentProp(SvgIconHashtag.\"HashtagWide_Stroke1_Corner0_Rounded")}
         iconSize=#"2xl"
         message={l(Lingui.msgTag`This feed is empty.`)}
       />

@@ -54,3 +54,13 @@ module InputView: {
   type props = inputProps
   let make: React.component<props>
 }
+
+module RootComponent: {
+  type props = rootProps
+  let make: React.component<props>
+}
+
+module LabelComponent: {
+  type props = labelProps
+  let make: React.component<props>
+}

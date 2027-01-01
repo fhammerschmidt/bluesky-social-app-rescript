@@ -108,9 +108,9 @@ module EmptyView = {
     let theme = Alf.useTheme(None)
     let {translate} = Lingui.useLingui()
     let navigation = ReactNavigation.useNavigation()
-    <EmptyStateUi.View
+    <EmptyState
       icon={Null.make(
-        EmptyStateUi.componentIcon(SvgIconBookmark.\"BookmarkDelete_Stroke2_Corner0_Rounded_Large"),
+        EmptyState.componentIcon(SvgIconBookmark.\"BookmarkDelete_Stroke2_Corner0_Rounded_Large"),
       )}
       message={translate(Lingui.msgTag`Nothing saved yet`)}
       textStyle={Style.Array([Style.Object(theme.atoms.text_contrast_medium), atom("font_medium")])}

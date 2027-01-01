@@ -114,11 +114,6 @@ module ErrorBoundary = {
   @module("#/view/com/util/ErrorBoundary") external make: React.component<props> = "ErrorBoundary"
 }
 
-module ErrorScreen = {
-  type props = {title: string, message: string, details: option<string>}
-  @module("#/view/com/util/error/ErrorScreen") external make: React.component<props> = "ErrorScreen"
-}
-
 module SearchInput = {
   type props = {
     value: string,

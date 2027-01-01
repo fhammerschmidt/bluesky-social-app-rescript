@@ -178,7 +178,7 @@ module Inner = {
         >
           <MessagesListHeader convo />
         </LayoutHeaderUi.Center>
-        <ConversationScreenUi.ErrorView
+        <Error
           title={translate(Lingui.msgTag`Something went wrong`)}
           message={translate(Lingui.msgTag`We couldn't load this conversation`)}
           onRetry={() => error.retry()}

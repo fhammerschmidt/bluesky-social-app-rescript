@@ -11,7 +11,7 @@ type props = {
   setScrollViewTag: ProfileSectionUi.tagSetter,
   emptyStateMessage?: string,
   emptyStateButton?: ProfileSectionUi.emptyStateButton,
-  emptyStateIcon?: EmptyStateUi.icon,
+  emptyStateIcon?: EmptyState.icon,
   postFeedRef?: ProfileSectionUi.postFeedRef,
 }
 
@@ -69,18 +69,18 @@ let \"ProfileFeedSection" = React.component((
     <NativeView
       style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter, RescriptUi.alignCenter])}
     >
-      <ProfileSectionUi.EmptyState
+      <EmptyState
         style={Style.Object(dict{"width": JsValue.toUnknown("100%")})}
         icon={switch emptyStateIcon {
-        | Some(icon) if JsValue.isTruthy(icon) => icon
-        | _ => EmptyStateUi.componentIcon(SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded")
+        | Some(icon) if JsValue.isTruthy(icon) => Null.make(icon)
+        | _ => EmptyState.componentProp(SvgIconEditBig.\"EditBig_Stroke1_Corner0_Rounded")
         }}
         iconSize=#"3xl"
         message={switch emptyStateMessage {
         | Some(message) if JsValue.isTruthy(message) => message
         | _ => l(Lingui.msgTag`No posts yet`)
         }}
-        button=emptyStateButton
+        button=?emptyStateButton
       />
     </NativeView>
   , (l, emptyStateButton, emptyStateIcon, emptyStateMessage))

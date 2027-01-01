@@ -40,20 +40,6 @@ module List = {
   @module("#/view/com/util/List") external make: React.component<listProps<'item>> = "List"
 }
 
-module EmptyState = {
-  type props = {
-    icon: EmptyStateUi.icon,
-    iconSize: [#"4xl"],
-    textStyle: Style.t,
-    iconColor: string,
-    message: string,
-    style: Style.t,
-    button?: EmptyStateUi.button<unit => unit>,
-  }
-
-  @module("#/view/com/util/EmptyState") external make: React.component<props> = "EmptyState"
-}
-
 module Button = {
   type props = {
     label: string,
@@ -230,7 +216,7 @@ let verificationInstructions = (key): EmailDialogTypes.verifyConfig => {
   ],
 }
 
-let newChatButton = (translate, onPress): EmptyStateUi.button<unit => unit> => {
+let newChatButton = (translate, onPress): EmptyState.button<unit => unit> => {
   label: translate(Lingui.msgTag`New chat`),
   text: translate(Lingui.msgTag`New chat`),
   onPress,

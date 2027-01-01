@@ -222,7 +222,7 @@ type props = {
   isMe: bool,
   emptyStateMessage?: Nullable.t<string>,
   emptyStateButton?: ProfileSectionUi.emptyStateButton,
-  emptyStateIcon?: EmptyStateUi.icon,
+  emptyStateIcon?: EmptyState.icon,
 }
 
 let keyExtractor = RescriptAtproto.StarterPackView.uri
@@ -271,8 +271,8 @@ let \"ProfileStarterPacks" = React.component((
       <NativeView
         style={Style.Array([RescriptUi.pxLg, RescriptUi.alignCenter, RescriptUi.justifyCenter])}
       >
-        <ProfileStarterPacksUi.EmptyState
-          icon=emptyStateIcon
+        <EmptyState
+          icon=?{emptyStateIcon->Option.map(Null.make)}
           iconSize=#"3xl"
           message={switch emptyStateMessage {
           | Nullable.Value(message) => message
@@ -281,7 +281,7 @@ let \"ProfileStarterPacks" = React.component((
               Lingui.msgTag`Starter Packs let you share your favorite feeds and people with your friends.`,
             )
           }}
-          button=emptyStateButton
+          button=?emptyStateButton
         />
       </NativeView>
     } else {
