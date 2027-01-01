@@ -291,3 +291,9 @@ module AccessibleText = {
   type props = {accessible: bool, style: NativeStyle.t, children: React.element}
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+// React Native Web Text supplies a DOM host that can anchor Sift.
+module AnchorSpan = {
+  type props = {ref?: NativeView.anchorRef, style?: NativeStyle.t, children: React.element}
+  @module("react-native") external make: React.component<props> = "Text"
+}

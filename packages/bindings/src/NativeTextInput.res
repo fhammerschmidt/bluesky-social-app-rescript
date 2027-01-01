@@ -254,8 +254,9 @@ module Field = {
 
   type editingEvent = {nativeEvent: {text: string, eventCount: float, target: float}}
   type contentSizeEvent = {nativeEvent: {contentSize: {width: float, height: float}}}
+  @send external preventEditingDefault: editingEvent => unit = "preventDefault"
 
-  type baseOptions = {
+  type composableOptions = {
     accessibilityHint?: string,
     accessibilityLabel?: string,
     accessibilityRole?: [#none | #text | #search | #button],
@@ -285,8 +286,6 @@ module Field = {
     nativeID?: string,
     numberOfLines?: float,
     onBlur?: NativeEvents.focusEvent => unit,
-    onChange?: editingEvent => unit,
-    onChangeText?: string => unit,
     onContentSizeChange?: contentSizeEvent => unit,
     onEndEditing?: editingEvent => unit,
     onFocus?: NativeEvents.focusEvent => unit,
@@ -294,22 +293,28 @@ module Field = {
     onLayout?: NativeEvents.layoutEvent => unit,
     onPress?: NativeEvents.gestureResponderEvent => unit,
     onScroll?: NativeEvents.scrollEvent => unit,
-    onSelectionChange?: selectionEvent => unit,
-    onSubmitEditing?: editingEvent => unit,
     passwordRules?: string,
     placeholderTextColor?: string,
     readOnly?: bool,
     returnKeyType?: returnKeyType,
     scrollEnabled?: bool,
     selectTextOnFocus?: bool,
-    selection?: selection,
     selectionColor?: string,
     showSoftInputOnFocus?: bool,
     spellCheck?: bool,
-    style?: NativeStyle.t,
     submitBehavior?: submitBehavior,
     testID?: string,
     textContentType?: textContentType,
+  }
+
+  type baseOptions = {
+    ...composableOptions,
+    onChange?: editingEvent => unit,
+    onChangeText?: string => unit,
+    onSelectionChange?: selectionEvent => unit,
+    onSubmitEditing?: editingEvent => unit,
+    selection?: selection,
+    style?: NativeStyle.t,
     value?: string,
   }
 
@@ -329,6 +334,18 @@ module Field = {
 // RN Web TextInput supplies an actual textarea host. Used only on web.
 module Web = {
   type style
+
+  type keyEvent = {
+    key: string,
+    keyCode: int,
+    shiftKey: bool,
+    metaKey: bool,
+    nativeEvent: BrowserNavigation.keyboardEvent,
+  }
+
+  type scrollTarget
+  @get external scrollTarget: NativeEvents.scrollEvent => scrollTarget = "target"
+  @get external scrollTop: scrollTarget => float = "scrollTop"
   @get external scrollHeight: target => float = "scrollHeight"
   @get external style: target => style = "style"
   @set external setHeight: (style, string) => unit = "height"

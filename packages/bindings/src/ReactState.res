@@ -393,3 +393,10 @@ external useMemo14: (
 // Native useState setters accept the stored JS value directly. In an
 // optional-data state, do not box a raw undefined assignment as Some(undefined).
 external dispatchOptionalData: dispatcher<option<'value>> => 'value => unit = "%identity"
+
+@module("react")
+external useImperativeHandleRef4: (
+  option<ReactRef.t<'value>>,
+  unit => 'value,
+  ('a, 'b, 'c, 'd),
+) => unit = "useImperativeHandle"
