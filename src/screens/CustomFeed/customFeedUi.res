@@ -64,10 +64,3 @@ module PostFeed = {
 
   @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
-
-module PostLikedBy = {
-  type props = {uri: string}
-
-  @module("#/view/com/post-thread/PostLikedBy")
-  external make: React.component<props> = "PostLikedBy"
-}

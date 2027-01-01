@@ -271,3 +271,5 @@ let \"PostInteractionSettingsDialog" = React.component(threadDialog)
 let \"PostInteractionSettingsDialogControlledInner" = React.component(controlledInner)
 let \"PostInteractionSettingsForm" = PostInteractionForm.make
 let usePrefetchPostInteractionSettings = PostInteractionPrefetch.usePrefetchPostInteractionSettings
+
+let make = \"PostInteractionSettingsDialog"

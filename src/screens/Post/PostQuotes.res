@@ -85,7 +85,7 @@ let make = ({route}: props) => {
       rkey,
     )->RescriptAtproto.AtUri.uriStringToString
   let post = PostQueries.usePostQuery(Some(uri))->ReactQuery.fullData
-  PostThreadUi.useSetPostTitle(post->Option.map(PostModeration.author)->Nullable.fromOption)
+  UseSetPostTitle.useSetPostTitle(post->Option.map(PostModeration.author))
   let header =
     <LayoutHeader.OuterView noBottomBorder=true>
       <LayoutHeader.BackButtonView />
