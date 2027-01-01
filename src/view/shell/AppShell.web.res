@@ -111,7 +111,7 @@ module Inner = {
       <ShellComposer />
       <MutedWordsDialog />
       <AppShellUi.Signin />
-      <AppShellUi.Email />
+      <EmailDialog />
       <AgeAssuranceRedirectDialog />
       <LinkWarning />
       <Lightbox />

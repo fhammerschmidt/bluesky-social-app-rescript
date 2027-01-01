@@ -13,11 +13,6 @@ module Signin = {
   @module("#/components/dialogs/Signin") external make: React.component<emptyProps> = "SigninDialog"
 }
 
-module Email = {
-  @module("#/components/dialogs/EmailDialog")
-  external make: React.component<emptyProps> = "EmailDialog"
-}
-
 module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
 }

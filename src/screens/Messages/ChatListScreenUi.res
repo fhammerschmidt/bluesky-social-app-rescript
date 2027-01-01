@@ -219,8 +219,8 @@ module MenuItemIcon = {
 
 @module("#/components/Button") external triggerButton: React.component<dict<unknown>> = "Button"
 
-let verificationInstructions = key => {
-  DmEmailVerification.instructions: [
+let verificationInstructions = (key): EmailDialogTypes.verifyConfig => {
+  instructions: [
     React.jsxKeyed(
       Lingui.transComponent,
       Lingui.msgTag`Before you can message another user, you must first verify your email.`,
