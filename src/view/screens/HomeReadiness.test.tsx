@@ -115,7 +115,7 @@ jest.mock('#/state/shell/selectedFeed', () => ({
 }))
 jest.mock('#/state/events', () => ({emitSoftReset: jest.fn()}))
 jest.mock('#/analytics', () => ({useAnalytics: jest.fn()}))
-jest.mock('#/storage/hooks/demo-mode', () => ({useDemoMode: jest.fn()}))
+jest.mock('#/storage/hooks/demoMode', () => ({useDemoMode: jest.fn()}))
 jest.mock('#/lib/constants', () => ({
   DISCOVER_FEED_URI: 'discover',
   PROD_DEFAULT_FEED: () => 'hot',

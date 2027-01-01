@@ -158,7 +158,7 @@ jest.mock('#/components/Layout', () => ({
   Center: ({children}: PropsWithChildren) =>
     mockCreateElement(MockView, {testID: 'loading'}, children),
 }))
-jest.mock('#/storage/hooks/demo-mode', () => ({
+jest.mock('#/storage/hooks/demoMode', () => ({
   useDemoMode: () => [mockDemo, jest.fn()],
 }))
 jest.mock('#/view/com/pager/Pager', () => ({

@@ -168,7 +168,7 @@ jest.mock('#/storage', () => ({
   useStorage: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockOverride),
 }))
-jest.mock('#/storage/hooks/activity-subscriptions-nudged', () => ({
+jest.mock('#/storage/hooks/activitySubscriptionsNudged', () => ({
   useActivitySubscriptionsNudged: () =>
     jest.requireActual<typeof import('react')>('react').useState(mockNudged),
 }))

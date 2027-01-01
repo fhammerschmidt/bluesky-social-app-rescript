@@ -62,7 +62,7 @@ type ota = {
 @module("#/lib/hooks/useOTAUpdates")
 external useApplyPullRequestOTAUpdate: unit => ota = "useApplyPullRequestOTAUpdate"
 
-@module("#/storage/hooks/activity-subscriptions-nudged")
+@module("#/storage/hooks/activitySubscriptionsNudged")
 external useActivitySubscriptionsNudged: unit => (bool, bool => unit) =
   "useActivitySubscriptionsNudged"
 

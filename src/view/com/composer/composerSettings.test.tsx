@@ -196,7 +196,7 @@ jest.mock('#/components/Tooltip', () => {
     BubbleTextView$make: mock.BubbleText,
   }
 })
-jest.mock('#/storage/hooks/threadgate-nudged', () => ({
+jest.mock('#/storage/hooks/threadgateNudged', () => ({
   useThreadgateNudged: () => {
     const [nudged, set] = mockUseState(mockInitialNudged)
     return [

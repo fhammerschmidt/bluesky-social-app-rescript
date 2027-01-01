@@ -64,7 +64,7 @@ jest.mock('#/lib/hooks/useOpenComposer', () => ({
 }))
 let mockDevMode = false
 const mockSetString = jest.fn()
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => [mockDevMode],
 }))
 jest.mock('expo-clipboard', () => ({

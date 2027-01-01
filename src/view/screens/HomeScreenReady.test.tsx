@@ -95,7 +95,7 @@ jest.mock('#/state/shell/selectedFeed', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({hasSession: mockSession}),
 }))
-jest.mock('#/storage/hooks/demo-mode', () => ({
+jest.mock('#/storage/hooks/demoMode', () => ({
   useDemoMode: () => [mockDemo, jest.fn()],
 }))
 jest.mock('#/view/com/pager/Pager', () => ({

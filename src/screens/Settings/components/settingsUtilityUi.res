@@ -67,10 +67,10 @@ module DeletePrompt = {
 @module("#/lib/constants") external statusPageUrl: string = "STATUS_PAGE_URL"
 let getDeviceId = Identifiers.getDeviceId
 
-@module("#/storage/hooks/demo-mode")
+@module("#/storage/hooks/demoMode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 
-@module("#/storage/hooks/dev-mode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
+@module("#/storage/hooks/devMode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
 
 @module("#/state/gallery")
 external purgeTemporaryImageFiles: unit => unit = "purgeTemporaryImageFiles"

@@ -20,7 +20,7 @@ external useOnAppStateChange: (
 
 @module("#/env") external isDev: bool = "IS_DEV"
 @module("#/env") external liveEventsUrl: string = "LIVE_EVENTS_URL"
-@module("#/storage/hooks/dev-mode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
+@module("#/storage/hooks/devMode") external useDevMode: unit => (bool, bool => unit) = "useDevMode"
 
 // This is the wire shape asserted by the original TS JSON boundary; no
 // additional validation or reconstruction is introduced here.

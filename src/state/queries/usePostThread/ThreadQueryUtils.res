@@ -45,7 +45,7 @@ let getRootPostAtUri = post => {
   }
 }
 
-@module("#/storage/hooks/dev-mode") external isDevMode: unit => bool = "isDevMode"
+@module("#/storage/hooks/devMode") external isDevMode: unit => bool = "isDevMode"
 @set external setDevText: (postData, string) => unit = "text"
 @get external devText: postData => string = "text"
 type window

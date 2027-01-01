@@ -389,3 +389,7 @@ external useMemo14: (
   unit => 'result,
   ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm, 'n),
 ) => 'result = "useMemo"
+
+// Native useState setters accept the stored JS value directly. In an
+// optional-data state, do not box a raw undefined assignment as Some(undefined).
+external dispatchOptionalData: dispatcher<option<'value>> => 'value => unit = "%identity"

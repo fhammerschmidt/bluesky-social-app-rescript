@@ -18,7 +18,7 @@ external useNonReactiveCallback: (unit => unit) => unit => unit = "useNonReactiv
 
 @module("#/state/events") external emitSoftReset: unit => unit = "emitSoftReset"
 
-@module("#/storage/hooks/demo-mode")
+@module("#/storage/hooks/demoMode")
 external useDemoMode: unit => (bool, bool => unit) = "useDemoMode"
 
 @module("#/view/com/util/MainScrollProvider")

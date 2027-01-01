@@ -176,13 +176,13 @@ jest.mock('#/env', () => ({
     return mockNative === 'ios'
   },
 }))
-jest.mock('#/storage/hooks/dev-mode', () => ({
+jest.mock('#/storage/hooks/devMode', () => ({
   useDevMode: () => {
     mockUseContext(mockEpochContext)
     return [mockDev, mockSetDev]
   },
 }))
-jest.mock('#/storage/hooks/demo-mode', () => ({
+jest.mock('#/storage/hooks/demoMode', () => ({
   useDemoMode: () => {
     mockUseContext(mockEpochContext)
     return [mockDemo, mockSetDemo]

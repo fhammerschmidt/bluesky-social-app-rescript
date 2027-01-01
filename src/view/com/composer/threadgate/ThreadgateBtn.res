@@ -17,7 +17,7 @@ type props = {
   style?: Style.t,
 }
 
-@module("#/storage/hooks/threadgate-nudged")
+@module("#/storage/hooks/threadgateNudged")
 external useThreadgateNudged: unit => (bool, bool => unit) = "useThreadgateNudged"
 
 @module("react") external useBoolState: bool => (bool, bool => unit) = "useState"
