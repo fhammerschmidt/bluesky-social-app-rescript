@@ -2,30 +2,10 @@
 // and third-party bindings in the bindings workspace.
 module Style = NativeStyle
 
-type colorAtom = dict<unknown>
-
-type themeAtoms = {
-  text_contrast_medium: colorAtom,
-  text: colorAtom,
-  text_contrast_high: colorAtom,
-  text_link: colorAtom,
-  bg_contrast_25: colorAtom,
-  bg_contrast_100: colorAtom,
-  bg: colorAtom,
-  border_contrast_low: colorAtom,
-  border_contrast_medium: colorAtom,
-}
-
-type palette = {
-  primary_50: string,
-  primary_100: string,
-  primary_300: string,
-  primary_500: string,
-  primary_600: string,
-  contrast_50: string,
-}
-
-type theme = {atoms: themeAtoms, palette: palette, scheme: [#light | #dark]}
+type colorAtom = AlfSdk.colorAtom
+type themeAtoms = AlfSdk.themeAtoms
+type palette = AlfSdk.palette
+type theme = AlfSdk.theme
 @module("#/alf") external useTheme: unit => theme = "useTheme"
 @get external color: colorAtom => string = "color"
 @get external backgroundColor: colorAtom => string = "backgroundColor"

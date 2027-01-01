@@ -1,6 +1,7 @@
 import {createContext, useCallback, useContext, useMemo, useState} from 'react'
 import {type Theme, type ThemeName, utils as baseUtils} from '@bsky.app/alf'
 
+import {themes} from '#/alf/alfThemes'
 import {
   computeFontScaleMultiplier,
   getFontFamily,
@@ -8,7 +9,6 @@ import {
   setFontFamily as persistFontFamily,
   setFontScale as persistFontScale,
 } from '#/alf/fonts'
-import {themes} from '#/alf/themes'
 import {
   contrastRatio,
   darken,
