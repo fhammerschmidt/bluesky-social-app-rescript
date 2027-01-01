@@ -1,11 +1,11 @@
 module Style = NativeStyle
 
-type props = {onPress: unit => promise<unknown>, style?: Style.t}
+type props<'result> = {onPress: unit => promise<'result>, style?: Style.t}
 @unboxed type status = | @as(null) Idle | @as("sending") Sending | @as("success") Success
 let atom = name => Alf.atoms->Dict.getUnsafe(name)
 
 @react.componentWithProps
-let make = ({onPress, ?style}: props) => {
+let make = ({onPress, ?style}: props<'result>) => {
   let theme = Alf.useTheme(None)
   let {translate: l} = Lingui.useLingui()
   let (status, setStatus) = ReactState.useDataDispatchState(Idle)
