@@ -27,3 +27,5 @@ type padding = {
 
 external padding: padding => t = "%identity"
 @get @return(nullable) external colorValue: dict<unknown> => option<unknown> = "color"
+
+@get external borderRadius: t => float = "borderRadius"

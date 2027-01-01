@@ -17,11 +17,11 @@ import {
 } from '#/components/dialogs/EmailDialog/components/TokenField'
 import {useConfirmEmail} from '#/components/dialogs/EmailDialog/data/useConfirmEmail'
 import {useRequestEmailVerification} from '#/components/dialogs/EmailDialog/data/useRequestEmailVerification'
-import {useOnEmailVerified} from '#/components/dialogs/EmailDialog/events'
+import {useOnEmailVerified} from '#/components/dialogs/EmailDialog/EmailDialogEvents'
 import {
   ScreenID,
   type ScreenProps,
-} from '#/components/dialogs/EmailDialog/types'
+} from '#/components/dialogs/EmailDialog/EmailDialogTypes'
 import {Divider} from '#/components/Divider'
 import {CheckThick_Stroke2_Corner0_Rounded as Check} from '#/components/icons/SvgIconCheck'
 import {Envelope_Stroke2_Corner0_Rounded as Envelope} from '#/components/icons/SvgIconEnvelope'

@@ -1411,3 +1411,14 @@ module Focus = {
   @module("@tanstack/react-query") @scope("focusManager")
   external setEventListener: ((unit => unit) => option<unit => unit>) => unit = "setEventListener"
 }
+
+type enabledFocusOptions<'key, 'result> = {
+  enabled: bool,
+  refetchOnWindowFocus: bool,
+  queryKey: 'key,
+  queryFn: unit => promise<'result>,
+}
+
+@module("@tanstack/react-query")
+external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryResult<'result> =
+  "useQuery"
