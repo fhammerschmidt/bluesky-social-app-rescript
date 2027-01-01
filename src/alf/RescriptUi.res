@@ -426,7 +426,7 @@ type platformNumber = {web: float, @as("default") default_: float}
 
 @module("#/alf") @scope("atoms") external flexGrow: Style.t = "flex_grow"
 
-type fontFamily
+type fontFamily = StorageKeys.fontFamily
 type fonts = {scaleMultiplier: float, family: fontFamily}
 type alf = {theme: theme, fonts: fonts, flags: dict<unknown>}
 @module("#/alf") external useAlf: unit => alf = "useAlf"

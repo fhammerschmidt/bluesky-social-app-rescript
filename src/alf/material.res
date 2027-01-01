@@ -48,6 +48,6 @@ let getMaterialColors = (theme: AlfSdk.theme) => {
 type materialTheme = {colorScheme: [#light | #dark], colorOverrides: dict<string>}
 
 let useMaterialTheme = () => {
-  let theme = RescriptUi.useTheme()
+  let theme = Alf.useTheme(None)
   {colorScheme: theme.scheme, colorOverrides: getMaterialColors(theme)}
 }

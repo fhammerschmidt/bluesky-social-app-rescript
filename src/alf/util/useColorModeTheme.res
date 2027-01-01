@@ -1,14 +1,10 @@
 type themeName = [#light | #dark | #dim]
 
-@module("#/alf/alfThemes") external light: RescriptUi.theme = "light"
-@module("#/alf/alfThemes") external dark: RescriptUi.theme = "dark"
-@module("#/alf/alfThemes") external dim: RescriptUi.theme = "dim"
-
 let getBackgroundColor = (theme: themeName) => {
   let theme = switch theme {
-  | #light => light
-  | #dark => dark
-  | #dim => dim
+  | #light => AlfThemes.light
+  | #dark => AlfThemes.dark
+  | #dim => AlfThemes.dim
   }
   theme.atoms.bg->RescriptUi.backgroundColor
 }
