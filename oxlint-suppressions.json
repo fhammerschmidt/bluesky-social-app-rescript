@@ -122,11 +122,6 @@
       "count": 1
     }
   },
-  "src/components/forms/ToggleButton.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
   "src/components/hooks/useFollowMethods.ts": {
     "typescript/no-explicit-any": {
       "count": 2
