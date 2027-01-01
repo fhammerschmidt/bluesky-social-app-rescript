@@ -71,7 +71,7 @@ let \"FeedSection" = React.component((
       headerOffset=headerHeight
     />
     {isScrolledDown || hasNew
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Load new posts`)} showIndicator=hasNew
         />
       : ReactElements.falseNode}

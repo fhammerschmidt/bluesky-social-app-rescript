@@ -84,13 +84,6 @@ module PostFeed = {
   external make: React.component<postFeedProps> = "PostFeed"
 }
 
-module LoadLatestBtn = {
-  type props = {onPress: unit => unit, label: string, showIndicator: bool}
-
-  @module("#/view/com/util/load-latest/LoadLatestBtn")
-  external make: React.component<props> = "LoadLatestBtn"
-}
-
 // SDK-owned label objects retain the complete runtime object when forwarded to preferences.
 @get external labelValues: UseLabelInfo.labeler => {"labelValues": array<string>} = "policies"
 

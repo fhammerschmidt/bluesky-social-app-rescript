@@ -141,8 +141,8 @@ module Ready = {
       )
     }, (onPressSelected, pinnedFeedInfos, demoMode))
 
-    let renderFollowingEmptyState = React.useCallback0(() => <HomePagerUi.FollowingEmpty />)
-    let renderCustomFeedEmptyState = React.useCallback0(() => <HomePagerUi.CustomEmpty />)
+    let renderFollowingEmptyState = React.useCallback0(() => <FollowingEmptyState />)
+    let renderCustomFeedEmptyState = React.useCallback0(() => <CustomFeedEmptyState />)
     let mode = demoMode ? Demo : hasSession ? SignedIn : SignedOut
     switch mode {
     | Demo =>
@@ -193,7 +193,7 @@ module Ready = {
                 isPageAdjacent
                 feed
                 renderEmptyState={renderFollowingEmptyState}
-                renderEndOfFeed={HomePagerUi.followingEnd}
+                renderEndOfFeed={FollowingEndOfFeed.render}
                 feedInfo={Nullable.make(feedInfo)}
               />
             } else {

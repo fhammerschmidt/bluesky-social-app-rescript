@@ -112,22 +112,3 @@ module CustomPage = {
 
   @module("#/view/com/feeds/FeedPage") external make: React.component<props> = "FeedPage"
 }
-
-module FollowingEmpty = {
-  type props = {}
-
-  @module("#/view/com/posts/FollowingEmptyState")
-  external make: React.component<props> = "FollowingEmptyState"
-}
-
-module CustomEmpty = {
-  type props = {}
-
-  @module("#/view/com/posts/CustomFeedEmptyState")
-  external make: React.component<props> = "CustomFeedEmptyState"
-}
-
-type endOfFeed = unit => React.element
-
-@module("#/view/com/posts/FollowingEndOfFeed")
-external followingEnd: endOfFeed = "FollowingEndOfFeed"

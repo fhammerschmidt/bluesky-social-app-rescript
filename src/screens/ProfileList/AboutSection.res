@@ -91,7 +91,7 @@ let \"AboutSection" = React.component((
       onScrolledDownChange=setIsScrolledDown
     />
     {isScrolledDown
-      ? <ProfileSectionUi.LoadLatestBtn
+      ? <LoadLatestBtn
           onPress=onScrollToTop label={l(Lingui.msgTag`Scroll to top`)} showIndicator=false
         />
       : ReactElements.falseNode}

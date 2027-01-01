@@ -231,12 +231,13 @@ jest.mock('#/view/com/util/error/ErrorScreen', () => {
     },
   }
 })
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (p: Record<string, unknown>) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (p: Record<string, unknown>) => {
     mockLoadProps = p
     return null
-  },
-}))
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
 jest.mock('#/view/com/util/fab/FAB', () => ({
   FAB: (p: Record<string, unknown>) => {
     mockFabProps = p

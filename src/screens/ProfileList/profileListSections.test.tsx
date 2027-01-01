@@ -129,16 +129,18 @@ jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
     return <MockView>{props.renderEmptyState()}</MockView>
   },
 }))
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (props: LatestProps) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (props: LatestProps) => {
+    'use no memo'
     mockLatest(props)
     return (
       <MockPressable testID="latest" onPress={props.onPress}>
         <MockText>{props.label}</MockText>
       </MockPressable>
     )
-  },
-}))
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
 jest.mock('#/view/com/util/EmptyState', () => ({
   EmptyState: ({message}: {message: string}) => <MockText>{message}</MockText>,
 }))

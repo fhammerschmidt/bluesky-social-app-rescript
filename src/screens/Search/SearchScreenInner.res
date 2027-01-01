@@ -28,11 +28,6 @@ module Center = {
   @module("#/components/Layout") external make: React.component<props> = "Center"
 }
 
-module MagnifyingGlass = {
-  type props = {strokeWidth: float, size: float, style: Style.t}
-  @module("#/lib/icons") external make: React.component<props> = "MagnifyingGlassIcon"
-}
-
 @module("#/alf") @scope("atoms") external py4xl: Style.t = "py_4xl"
 @module("#/alf") @scope("atoms") external fontBold: Style.t = "font_bold"
 
@@ -82,8 +77,10 @@ let \"SearchScreenInner" = React.component((props: props) => {
             </View>
           : React.null}
         <View style={Style.Array([Ui.alignCenter, Ui.justifyCenter, py4xl, Ui.gapLg])}>
-          <MagnifyingGlass
-            strokeWidth=3. size=60. style={Style.Object(t.atoms.text_contrast_medium)}
+          <LegacyIcons.MagnifyingGlass
+            strokeWidth=3.
+            size={NativeSvg.Number(60.)}
+            style={Style.Object(t.atoms.text_contrast_medium)}
           />
           <Ui.Text style={Style.Array([Style.Object(t.atoms.text_contrast_medium), Ui.textMd])}>
             {Lingui.trans(Lingui.msg({message: "Find posts, users, and feeds on Bluesky"}))}

@@ -90,13 +90,14 @@ jest.mock('#/view/com/posts/LegacyPostFeed', () => ({
     return <MockText>post feed</MockText>
   },
 }))
-jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => ({
-  LoadLatestBtn: (p: P) => {
+jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
+  const Component = (p: P) => {
     'use no memo'
     mockLoadLatest(p)
     return <MockText>latest posts</MockText>
-  },
-}))
+  }
+  return {LoadLatestBtn: Component, make: Component}
+})
 jest.mock('#/view/com/util/EmptyState', () => ({
   EmptyState: (p: P) => {
     'use no memo'

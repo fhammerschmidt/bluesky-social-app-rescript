@@ -160,8 +160,8 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     )
   }, (onPressSelected, pinnedFeedInfos, demoMode))
 
-  let renderFollowingEmptyState = React.useCallback0(() => <HomePagerUi.FollowingEmpty />)
-  let renderCustomFeedEmptyState = React.useCallback0(() => <HomePagerUi.CustomEmpty />)
+  let renderFollowingEmptyState = React.useCallback0(() => <FollowingEmptyState />)
+  let renderCustomFeedEmptyState = React.useCallback0(() => <CustomFeedEmptyState />)
   let feedParams = useHomeFeedParams(preferences)
   let mode = demoMode ? Demo : hasSession ? SignedIn : SignedOut
   switch mode {
@@ -214,7 +214,7 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
               feed
               feedParams
               renderEmptyState={renderFollowingEmptyState}
-              renderEndOfFeed={HomePagerUi.followingEnd}
+              renderEndOfFeed={FollowingEndOfFeed.render}
               feedInfo={Nullable.make(feedInfo)}
             />
           } else {
