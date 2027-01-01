@@ -12,7 +12,7 @@ type props = {}
 let \"FeedsScreen" = React.component((_: props) => {
   let pal = ProfileSubpageHeaderUi.usePalette("default")
   let theme = RescriptUi.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let {isMobile} = ProfileSubpageHeaderUi.useWebMediaQueries()
   let (query, setQuery) = ReactState.useStringState("")
   let (isPTR, setIsPTR) = ReactState.useBoolState(false)

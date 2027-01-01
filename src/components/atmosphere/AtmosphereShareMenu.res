@@ -1,11 +1,6 @@
 module Menu = ConvoUi
 type item = {uri: string}
 type result = {items: React.element, dialog: React.element}
-type composeParams = {text: string, logContext: [#Other]}
-type composer = {openComposer: composeParams => unknown}
-
-@module("#/lib/hooks/useOpenComposer")
-external useOpenComposer: unit => composer = "useOpenComposer"
 
 type chatParams = {conversation: string, text: string}
 
@@ -30,7 +25,7 @@ let useAtmosphereShareMenu = ({uri}: item, menu): result => {
   let {hasSession} = BadgeUi.useSession()
   let aa = ModerationScreenUi.useAgeAssurance()
   let requireAuth = SessionAuth.useRequireAuth()
-  let {openComposer} = useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   let sendViaChatControl = BadgeUi.useDialogControl()
   let sendFeedback = AtmosphereFeedback.useAtmosphereFeedback()
   let analytics = PostUi.useAnalytics()

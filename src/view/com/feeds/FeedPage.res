@@ -13,7 +13,7 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let {translate} = Lingui.useLingui()
   let navigation = ReactNavigation.useNavigation()
   let queryClient = ReactQuery.useQueryClient()
-  let openComposer = ProfileListScreenUi.useOpenComposer()->FeedPageUi.openComposerValue
+  let openComposer = UseOpenComposer.useOpenComposer().openComposer
   let (isScrolledDown, setIsScrolledDown) = ReactState.useBoolState(false)
   let headerOffset = FeedDefaultsUi.useHeaderOffset()
   let feedFeedback = CustomFeedUi.useFeedFeedback(feedInfo, hasSession, #feed)

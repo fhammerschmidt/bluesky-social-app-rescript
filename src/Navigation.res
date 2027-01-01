@@ -113,7 +113,7 @@ let make = ({?children, ?restricted}: props) => {
   let {onPressSwitchAccount} = LeftNavUi.useAccountSwitcher()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
   let previousScreen = React.useRef(None)
-  let emailDialogControl = EmailDialog.useEmailDialogControl()
+  let emailDialogControl = GlobalDialogControls.useEmailDialogControl()
   let closeAllActiveElements = useCloseAllActiveElements()
   let linkingUrl = ExpoLinking.useLinkingUrl()
   UseLogAppQrOpen.useLogAppQrOpen(linkingUrl)

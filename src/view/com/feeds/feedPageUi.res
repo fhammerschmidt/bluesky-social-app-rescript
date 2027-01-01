@@ -73,8 +73,3 @@ module PostFeed = {
 
   @module("#/view/com/posts/LegacyPostFeed") external make: React.component<props> = "PostFeed"
 }
-
-// The original composer press callback discards any JavaScript return value.
-@get
-external openComposerValue: ProfileListScreenUi.composer => ProfileListScreenUi.composerParams => unknown =
-  "openComposer"

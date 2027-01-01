@@ -306,7 +306,7 @@ module NotificationsScreenInner = {
 let make = () => {
   let {translate} = Lingui.useLingui()
   let theme = Ui.useTheme()
-  let {openComposer} = ProfileListScreenUi.useOpenComposer()
+  let {openComposer} = UseOpenComposer.useOpenComposer()
   <LayoutHeaderUi.Screen testID="notificationsScreen" noInsetTop=AppEnv.isNative>
     <HomeScreenUi.HeaderModeProvider>
       <NotificationsScreenInner />

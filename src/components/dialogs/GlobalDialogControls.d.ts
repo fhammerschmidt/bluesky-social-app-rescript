@@ -30,6 +30,7 @@ type ControlsContext = {
   atmosphereFirstActionWelcomeDialogControl: StatefulControl<AtmosphereFirstActionSubject>
 }
 export function useGlobalDialogsControlContext(): ControlsContext
+export function useEmailDialogControl(): StatefulControl<Screen>
 export function Provider(props: React.PropsWithChildren): React.ReactNode
 export function useStatefulDialogControl<T>(
   initialValue?: T,
