@@ -22,13 +22,6 @@ external unstableCacheProfileView: (ReactQuery.client, Profile.view) => unknown 
 type profileLink = {did: string, handle: string}
 @module("#/lib/routes/links") external makeProfileLink: profileLink => string = "makeProfileLink"
 
-module ProfileHoverCard = {
-  type props = {did: string, disable: Nullable.t<bool>, children: React.element}
-
-  @module("#/components/ProfileHoverCard")
-  external make: React.component<props> = "ProfileHoverCard"
-}
-
 module Button = {
   type props = {
     label: string,
