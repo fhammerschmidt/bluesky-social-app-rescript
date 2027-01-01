@@ -52,3 +52,17 @@ module Link = {
 
   @module("#/components/Link") external make: React.component<props> = "Link"
 }
+
+// The memoized preview forwards open avatar props internally. Closed callers
+// can use this shared typed subset without reconstructing the foreign object.
+module Previewable = {
+  type props = {
+    size: float,
+    profile: ProfileModeration.view,
+    moderation?: ProfileModeration.ui,
+    @as("type") kind?: AvatarReadOnly.kind,
+  }
+
+  @module("#/view/com/util/UserAvatar")
+  external make: React.component<props> = "PreviewableUserAvatar"
+}
