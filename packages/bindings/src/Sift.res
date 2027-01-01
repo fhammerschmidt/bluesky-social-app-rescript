@@ -52,7 +52,9 @@ module Item = {
     role: string,
     @as("aria-selected") ariaSelected: bool,
     onPress: unit => unit,
-    @as("aria-label") ariaLabel: string,
+    @as("aria-label") ariaLabel?: string,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     style: interaction => NativeStyle.t,
     children: React.element,
   }
