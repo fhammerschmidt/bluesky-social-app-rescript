@@ -8,9 +8,6 @@ type tagSetter = Null.t<float> => unit
 external useAdjustedInitialNumToRender: {"screenHeightOffset": float} => int =
   "useInitialNumToRender"
 
-@module("#/view/com/util/listNativeTag")
-external findListNativeTag: AddMembersFlowUi.listMethods => Null.t<float> = "findListNativeTag"
-
 @module("#/alf") external iosNumber: float => option<float> = "ios"
 @module("#/alf") @scope("atoms") external py4xl: Style.t = "py_4xl"
 @module("#/alf") @scope("atoms") external py5xl: Style.t = "py_5xl"
@@ -37,7 +34,7 @@ let useScrollTag = (isFocused, scrollElRef: listRef, setScrollViewTag: tagSetter
   React.useEffect3(() => {
     if AppEnv.isNative && isFocused {
       switch scrollElRef.current {
-      | Nullable.Value(list) => setScrollViewTag(findListNativeTag(list))
+      | Nullable.Value(list) => setScrollViewTag(ListNativeTag.findListNativeTag(Null.make(list)))
       | _ => ()
       }
     }

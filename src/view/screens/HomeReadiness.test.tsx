@@ -75,15 +75,19 @@ jest.mock('#/components/Layout', () => ({
     )
   },
 }))
-jest.mock('#/view/com/util/MainScrollProvider', () => ({
-  HomeHeaderModeProvider: (props: {
+jest.mock('#/view/com/util/MainScrollProvider', () => {
+  const mockComponent = (props: {
     children: ReactElement<Record<string, unknown>>
   }) => {
     mockReadyElement = props.children
     return mockCreateElement(MockView, {testID: 'ready-provider'})
-  },
-  useHomeHeaderMode: jest.fn(),
-}))
+  }
+  return {
+    HomeHeaderModeProvider: mockComponent,
+    HeaderModeProvider$make: mockComponent,
+    useHomeHeaderMode: jest.fn(),
+  }
+})
 // These are direct imports of the not-yet-mounted ready component.
 jest.mock('#/view/com/feeds/FeedPage', () => ({FeedPage: jest.fn()}))
 jest.mock('#/view/com/home/HomeHeader', () => {

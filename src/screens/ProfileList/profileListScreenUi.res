@@ -55,16 +55,3 @@ type pagerProps = {
 
 @module("#/view/com/pager/PagerWithHeader")
 external pager: React.component<pagerProps> = "PagerWithHeader"
-
-module Fab = {
-  type props = {
-    testID: string,
-    onPress: unit => unit,
-    icon: React.element,
-    accessibilityRole: [#button],
-    accessibilityLabel: string,
-    accessibilityHint: string,
-  }
-
-  @module("#/view/com/util/fab/FAB") external make: React.component<props> = "FAB"
-}

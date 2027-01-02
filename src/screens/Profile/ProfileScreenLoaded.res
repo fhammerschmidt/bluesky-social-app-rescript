@@ -348,9 +348,9 @@ let make = (
       children={PagerWithHeader.Multiple(tabs->Array.map(tab => Null.make(renderTab(tab))))}
     />
     {hasSession
-      ? <ProfileListScreenUi.Fab
+      ? <FAB
           testID="composeFAB"
-          onPress=onPressCompose
+          onPress={_ => onPressCompose()}
           icon={React.jsx(
             SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
             dict{
@@ -358,7 +358,7 @@ let make = (
               "fill": JsValue.toUnknown(Ui.white(theme.palette)),
             },
           )}
-          accessibilityRole=#button
+          accessibilityRole="button"
           accessibilityLabel={translate(Lingui.msgTag`New post`)}
           accessibilityHint=""
         />

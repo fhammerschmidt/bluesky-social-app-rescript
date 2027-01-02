@@ -193,9 +193,10 @@ jest.mock('#/features/feedFeedback/FeedFeedback', () => ({
     return children
   },
 }))
-jest.mock('#/view/com/util/MainScrollProvider', () => ({
-  MainScrollProvider: ({children}: PropsWithChildren) => children,
-}))
+jest.mock('#/view/com/util/MainScrollProvider', () => {
+  const mockComponent = ({children}: PropsWithChildren) => children
+  return {MainScrollProvider: mockComponent, make: mockComponent}
+})
 jest.mock('#/state/queries/LegacyPostFeedQuery', () => ({
   RQKEY: (feed: string) => mockKey(feed),
 }))
@@ -227,12 +228,13 @@ jest.mock('#/view/com/util/load-latest/LoadLatestBtn', () => {
   }
   return {LoadLatestBtn: Component, make: Component}
 })
-jest.mock('#/view/com/util/fab/FAB', () => ({
-  FAB: (props: Record<string, unknown>) => {
+jest.mock('#/view/com/util/fab/FAB', () => {
+  const mockComponent = (props: Record<string, unknown>) => {
     mockFab = props
     return mockCreateElement(MockView, {testID: 'fab'})
-  },
-}))
+  }
+  return {FAB: mockComponent, make: mockComponent}
+})
 jest.mock('#/components/icons/SvgIconEditBig', () => ({
   EditBig_Stroke2_Corner2_Rounded: () => null,
 }))

@@ -215,11 +215,6 @@
       "count": 1
     }
   },
-  "src/view/com/util/MainScrollProvider.tsx": {
-    "typescript/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/view/screens/Storybook/ListContained.tsx": {
     "typescript/no-unsafe-call": {
       "count": 1

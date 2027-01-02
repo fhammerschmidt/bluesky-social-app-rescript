@@ -389,7 +389,7 @@ let make = (
     }
   , [trackPostView])
   <>
-    <FeedPageUi.MainScrollProvider>
+    <MainScrollProvider>
       <List
         ref=listRef
         testID={"notificationsList-" ++ (feed :> string)}
@@ -455,7 +455,7 @@ let make = (
         sideBorders=false
         removeClippedSubviews=true
       />
-    </FeedPageUi.MainScrollProvider>
+    </MainScrollProvider>
     <RefreshPill
       visible=showRefreshPill
       isScrolledDown

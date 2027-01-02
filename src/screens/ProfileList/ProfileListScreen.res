@@ -71,9 +71,9 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   )
   let onCompose = React.useCallback1(() => openComposer({logContext: #Fab}), [openComposer])
   let renderFab = () =>
-    <ProfileListScreenUi.Fab
+    <FAB
       testID="composeFAB"
-      onPress=onCompose
+      onPress={_ => onCompose()}
       icon={React.jsx(
         SvgIconEditBig.\"EditBig_Stroke2_Corner2_Rounded",
         dict{
@@ -81,7 +81,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
           "fill": JsValue.toUnknown(t.palette->RescriptUi.white),
         },
       )}
-      accessibilityRole=#button
+      accessibilityRole="button"
       accessibilityLabel={l(Lingui.msgTag`New post`)}
       accessibilityHint=""
     />
