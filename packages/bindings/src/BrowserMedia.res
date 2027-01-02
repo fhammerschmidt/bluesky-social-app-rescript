@@ -113,3 +113,5 @@ type anchorStyle
 
 // A File is natively a Blob; this safe foreign upcast preserves its identity.
 external blobOfFile: ExpoFileSystem.browserFile => blob = "%identity"
+
+@get external readerError: fileReader => JsPromise.reason = "error"

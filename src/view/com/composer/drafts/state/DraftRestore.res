@@ -20,7 +20,7 @@ type restoredEmbed = {
   media: Nullable.t<DraftState.media>,
 }
 
-type imageSource = {id: string, path: string, width: float, height: float, mime: string}
+type imageSource = MediaImageTypes.imageSource
 type imageLog = {localRefPath: string, loadedPath: string, width: float, height: float}
 type dimensionFailure = {path: string, error: JsPromise.reason}
 
@@ -51,13 +51,19 @@ let restoreImage = (image: Wire.image, loadedMedia) =>
         "restoring image with localRefPath",
         Some(({localRefPath: image.localRef.path, loadedPath: path, width, height}: imageLog)),
       )
-      let source: imageSource = {id: Nanoid.nonSecure(), path, width, height, mime: "image/jpeg"}
+      let source: imageSource = {
+        id: Nanoid.nonSecure(),
+        path,
+        width,
+        height,
+        mime: Nullable.make("image/jpeg"),
+      }
       Null.make(
         (
-          dict{
-            "alt": JsValue.toUnknown(altText(image.alt)),
-            "localRefPath": JsValue.toUnknown(image.localRef.path),
-            "source": JsValue.toUnknown(source),
+          {
+            alt: altText(image.alt),
+            localRefPath: image.localRef.path,
+            source,
           }: MediaImageTypes.composerImage
         ),
       )

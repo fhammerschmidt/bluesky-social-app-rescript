@@ -139,11 +139,6 @@
       "count": 1
     }
   },
-  "src/state/gallery.ts": {
-    "typescript/prefer-promise-reject-errors": {
-      "count": 1
-    }
-  },
   "src/state/queries/pinned-post.ts": {
     "typescript/no-explicit-any": {
       "count": 1

@@ -155,7 +155,7 @@ jest.mock('expo-file-system', () => ({
 jest.mock('expo-image', () => ({
   Image: {clearDiskCache: () => mockClearDiskCache()},
 }))
-jest.mock('#/state/gallery', () => ({
+jest.mock('#/state/ComposerImageState', () => ({
   purgeTemporaryImageFiles: () => mockPurgeImages(),
 }))
 jest.mock('#/lib/media/video/videoCleanup', () => ({

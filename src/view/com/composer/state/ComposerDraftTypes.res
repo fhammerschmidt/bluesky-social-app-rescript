@@ -3,7 +3,6 @@ module Video = ComposerVideoState
 
 // Keep the full original image/SDK object shape; the reducer only reads the ID.
 type image = MediaImageTypes.composerImage
-type imageSource = {id: string}
 type topic = RescriptAtproto.DraftWire.topic
 
 type postRef = {
@@ -65,7 +64,7 @@ type state = {
 }
 
 type initialVideo = {uri: string, width: float, height: float}
-type initialImage = {uri: string, width: float, height: float, altText?: string}
+type initialImage = MediaImageTypes.initialImage
 
 type interactionSettings = BskyPreferences.postInteractionSettings
 

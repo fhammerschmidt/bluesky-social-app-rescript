@@ -1,4 +1,4 @@
-import {type ComposerImage} from '#/state/gallery'
+import {type ComposerImage} from '#/state/ComposerImageState'
 
 export type OpenCameraBtnProps = {
   disabled?: boolean
