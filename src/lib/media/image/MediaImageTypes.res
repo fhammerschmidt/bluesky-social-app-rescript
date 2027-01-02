@@ -17,6 +17,10 @@ type composerImage = {
 type compressionOptions = {maxDimension: float, maxSize: float}
 type pickerImage = {path: string, width: float, height: float, mime: string, size: float}
 
+// An existing picker image has a non-null MIME string, a valid raw nullable
+// input. Preserve the full JS object; record coercion cannot widen this field.
+external pickerInput: pickerImage => imageInput = "%identity"
+
 // Foreign options may have accessors; preserve eager JS destructuring order.
 @get external maxDimension: compressionOptions => float = "maxDimension"
 @get external maxSize: compressionOptions => float = "maxSize"

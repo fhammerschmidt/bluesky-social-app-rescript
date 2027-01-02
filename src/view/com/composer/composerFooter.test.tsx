@@ -83,12 +83,13 @@ jest.mock('./SelectMediaButton', () => {
   }
   return {SelectMediaButton: component, make: component}
 })
-jest.mock('./photos/OpenCameraBtn', () => ({
-  OpenCameraBtn: (props: Parameters<typeof mockCamera>[0]) => {
+jest.mock('./photos/OpenCameraBtn', () => {
+  const component = (props: Parameters<typeof mockCamera>[0]) => {
     mockCamera(props)
     return null
-  },
-}))
+  }
+  return {OpenCameraBtn: component, make: component}
+})
 jest.mock('./photos/SelectGifBtn', () => ({
   SelectGifBtn: (props: Parameters<typeof mockGif>[0]) => {
     mockGif(props)

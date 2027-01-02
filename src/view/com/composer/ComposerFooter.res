@@ -47,13 +47,6 @@ type logger
 type toastOptions = {@as("type") kind: [#warning]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
-module Camera = {
-  type props = {disabled: bool, onAdd: array<T.image> => unit}
-
-  @module("#/view/com/composer/photos/OpenCameraBtn")
-  external make: React.component<props> = "OpenCameraBtn"
-}
-
 module GifButton = {
   let make = SelectGifBtn.\"SelectGifBtn"
 }
@@ -221,7 +214,7 @@ let \"ComposerFooter" = (
               onSelectAssets
               autoOpen=?openGallery
             />
-            <Camera disabled={isImages ? isMaxImages : V.isTruthy(media)} onAdd=onImageAdd />
+            <OpenCameraBtn disabled={isImages ? isMaxImages : V.isTruthy(media)} onAdd=onImageAdd />
             <GifButton onSelectGif disabled={V.isTruthy(media)} />
             {if isPollsEnabled && canAddPoll {
               <PollButton
