@@ -110,7 +110,7 @@ let make = ({?children, ?restricted}: props) => {
     ReactNavigation.darkTheme,
   )
   let {currentAccount, accounts} = SessionContexts.useSession()
-  let {onPressSwitchAccount} = LeftNavUi.useAccountSwitcher()
+  let {onPressSwitchAccount} = UseAccountSwitcher.useAccountSwitcher()
   let {setShowLoggedOut} = LoggedOutState.useLoggedOutViewControls()
   let previousScreen = React.useRef(None)
   let emailDialogControl = GlobalDialogControls.useEmailDialogControl()

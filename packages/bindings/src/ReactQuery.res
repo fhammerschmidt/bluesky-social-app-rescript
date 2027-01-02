@@ -1435,3 +1435,5 @@ external useEnabledFocusQuery: enabledFocusOptions<'key, 'result> => fullQueryRe
   "useQuery"
 
 @get external infiniteReason: infiniteQueryResult<'page> => Nullable.t<JsPromise.reason> = "error"
+
+@send external resetAllQueries: client => promise<unit> = "resetQueries"

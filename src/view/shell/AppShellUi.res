@@ -17,15 +17,6 @@ module Nux = {
   let make = NuxDialogs.\"NuxDialogs"
 }
 
-module TakenDown = {
-  @module("#/screens/TakendownNavigator")
-  external make: React.component<emptyProps> = "TakendownNavigator"
-}
-
-module Deactivated = {
-  @module("#/screens/Deactivated") external make: React.component<emptyProps> = "Deactivated"
-}
-
 @module("#/state/util")
 external useCloseAnyActiveElement: unit => unit => bool = "useCloseAnyActiveElement"
 

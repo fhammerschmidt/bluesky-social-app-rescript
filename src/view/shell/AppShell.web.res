@@ -132,8 +132,8 @@ let make = () => {
   let {currentAccount} = SessionContexts.useSession()
   <NativeView style={Style.Array([Ui.utilScreenOuter, Style.Object(theme.atoms.bg)])}>
     {switch AppShellUi.accountStatus(currentAccount) {
-    | Some("takendown") => <AppShellUi.TakenDown />
-    | Some("deactivated") => <AppShellUi.Deactivated />
+    | Some("takendown") => <TakendownNavigator />
+    | Some("deactivated") => <Deactivated />
     | _ =>
       <>
         {switch AppShellUi.phase(state) {
