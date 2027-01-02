@@ -95,7 +95,7 @@ external customFeedLikedByScreen: Registry.screenComponent = "CustomFeedLikedByS
 @module("#/screens/Profile/ProfileLabelerLikedBy")
 external profileLabelerLikedByScreen: Registry.screenComponent = "ProfileLabelerLikedByScreen"
 
-@module("#/view/screens/Storybook")
+@module("#/view/screens/Storybook/StorybookScreen")
 external storybookScreen: Registry.screenComponent = "StorybookScreen"
 
 @module("#/view/screens/DebugMod")
