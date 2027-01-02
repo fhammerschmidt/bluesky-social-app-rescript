@@ -394,3 +394,5 @@ let stickyHeaderIndices = (items: array<item>) => {
   }
   indices
 }
+
+@get external key: item => string = "key"

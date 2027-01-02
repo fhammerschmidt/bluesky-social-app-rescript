@@ -434,3 +434,13 @@ external useCallback27: (
     'aa,
   ),
 ) => 'fn = "useCallback"
+
+@module("react")
+external useMemo13: (
+  unit => 'result,
+  ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm),
+) => 'result = "useMemo"
+
+@module("react")
+external useCallback13: ('fn, ('a, 'b, 'c, 'd, 'e, 'f, 'g, 'h, 'i, 'j, 'k, 'l, 'm)) => 'fn =
+  "useCallback"
