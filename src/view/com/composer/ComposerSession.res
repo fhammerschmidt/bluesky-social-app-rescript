@@ -9,28 +9,12 @@ type loaded = {draftId: string, loadedMediaCount: int, originalLocalRefCount: in
 @send external logLoading: (logger, string, loading) => unit = "debug"
 @send external logLoaded: (logger, string, loaded) => unit = "debug"
 
-type restoredCaption = {lang: string, content: string}
-
-type restoredVideo = {
-  uri: string,
-  altText: string,
-  mimeType: string,
-  localRefPath: string,
-  captions: array<restoredCaption>,
-}
+type restoredVideo = DraftRestore.restoredVideo
 
 type loadedMedia = {loadedMedia: Map.t<string, string>}
-type restoredPosts = {posts: array<T.post>, restoredVideos: Map.t<int, restoredVideo>}
 
 @module("./drafts/state/queries")
 external loadDraftMedia: Draft.rawDraft => promise<loadedMedia> = "loadDraftMedia"
-
-@module("./drafts/state/api")
-external draftToComposerPosts: (Draft.rawDraft, Map.t<string, string>) => promise<restoredPosts> =
-  "draftToComposerPosts"
-
-@get external threadgateAllow: Draft.rawDraft => option<T.rules> = "threadgateAllow"
-@get external postgateEmbeddingRules: Draft.rawDraft => option<T.rules> = "postgateEmbeddingRules"
 
 type analytics = ComposerClose.analytics
 
@@ -59,13 +43,16 @@ let useLoadDraft = (composerDispatch, restoreVideo, ax, setLoadedDraftCreatedAt)
         originalLocalRefCount: originalLocalRefs->Set.size,
       },
     )
-    let {posts, restoredVideos} = await draftToComposerPosts(summary.draft, loadedMedia)
+    let {posts, restoredVideos} = await DraftRestore.draftToComposerPosts(
+      summary.draft,
+      loadedMedia,
+    )
     composerDispatch(
       T.RestoreFromDraft({
         draftId: summary.id,
         posts,
-        threadgateAllow: threadgateAllow(summary.draft),
-        postgateEmbeddingRules: postgateEmbeddingRules(summary.draft),
+        threadgateAllow: summary.draft.threadgateAllow,
+        postgateEmbeddingRules: summary.draft.postgateEmbeddingRules,
         loadedMedia,
         originalLocalRefs,
       }),

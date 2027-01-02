@@ -1,12 +1,4 @@
-type restoredCaption = {lang: string, content: string}
-
-type restoredVideo = {
-  uri: string,
-  altText: string,
-  mimeType: string,
-  localRefPath: string,
-  captions: array<restoredCaption>,
-}
+type restoredVideo = DraftRestore.restoredVideo
 
 type analytics = ComposerClose.analytics
 

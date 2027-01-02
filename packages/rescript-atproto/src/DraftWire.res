@@ -3,6 +3,7 @@
 type topic = {value: string}
 type label = {@as("val") value: string}
 type labelObject = {@as("$type") tag?: string, values?: array<label>}
+@get external labelValues: labelObject => array<label> = "values"
 type localRef = {@as("$type") tag?: string, path: string}
 type image = {@as("$type") tag?: string, localRef: localRef, alt?: string}
 type caption = {@as("$type") tag?: string, lang: string, content: string}

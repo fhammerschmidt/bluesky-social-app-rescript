@@ -21,7 +21,7 @@ type input = {
   richtext: Nullable.t<SdkRichText.t>,
   langs: array<string>,
   alts: array<string>,
-  labels: array<PostRecord.selfLabel>,
+  labels: array<string>,
 }
 
 type result = {cid: RescriptAtproto.Identifiers.cidString, record: PostRecord.postRecord}
