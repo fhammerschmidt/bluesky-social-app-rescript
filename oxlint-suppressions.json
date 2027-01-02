@@ -113,11 +113,6 @@
       "count": 6
     }
   },
-  "src/screens/Log.tsx": {
-    "typescript/no-unsafe-enum-comparison": {
-      "count": 2
-    }
-  },
   "src/state/cache/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1
