@@ -151,3 +151,11 @@ module Paragraph = {
 }
 
 let \"P" = Paragraph.make
+
+module H1View = {
+  let make = \"H1"
+}
+
+module H3View = {
+  let make = \"H3"
+}

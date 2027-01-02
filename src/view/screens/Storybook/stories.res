@@ -116,7 +116,7 @@ external tooltips: @as("#/view/screens/Storybook/Tooltips") _ => promise<
 > = "import"
 
 @val
-external dialogs: @as("#/view/screens/Storybook/Dialogs") _ => promise<
+external dialogs: @as("#/view/screens/Storybook/StorybookDialogs") _ => promise<
   {@as("Dialogs") component: React.component<emptyProps>},
 > = "import"
 

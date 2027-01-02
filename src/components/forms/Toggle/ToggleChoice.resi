@@ -32,3 +32,11 @@ module LabelTextView: {
   type props = labelProps
   let make: React.component<props>
 }
+
+module CheckboxView: {
+  let make: React.component<empty>
+}
+
+module RadioView: {
+  let make: React.component<empty>
+}

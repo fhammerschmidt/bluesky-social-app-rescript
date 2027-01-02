@@ -28,6 +28,7 @@ type props = {
 @send external focus: target => unit = "focus"
 
 @send external blur: target => unit = "blur"
+@send external clear: target => unit = "clear"
 @module("react-native") external raw: React.component<dict<unknown>> = "TextInput"
 type selection = {start: int, end: int}
 type selectionNativeEvent = {selection: Nullable.t<selection>}
