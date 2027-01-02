@@ -156,7 +156,7 @@ external postImage: @as("#/features/postImage/Storybook") _ => promise<
 > = "import"
 
 @val
-external settings: @as("#/view/screens/Storybook/Settings") _ => promise<
+external settings: @as("#/view/screens/Storybook/StorybookSettings") _ => promise<
   {@as("Settings") component: React.component<emptyProps>},
 > = "import"
 
