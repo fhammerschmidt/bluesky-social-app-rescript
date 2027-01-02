@@ -57,7 +57,7 @@ type writeResult = {refs: array<Record.recordRef>, deleteRemoved: unit => promis
 
 @module("#/lib/strings/errors") external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external isRecordNotFoundError: JsPromise.reason => bool = "isRecordNotFoundError"
 
 type safeLog = {safeMessage: JsPromise.reason}

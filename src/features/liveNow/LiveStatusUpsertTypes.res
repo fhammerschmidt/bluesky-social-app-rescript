@@ -66,7 +66,7 @@ type putParams = {
 @module("#/lexicons") @scope(("com", "atproto", "repo"))
 external putRecord: Client.method<putParams, unknown> = "putRecord"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, Client.method<putParams, unknown>) => option<[#InvalidSwap]> =
   "matchXrpcError"
 

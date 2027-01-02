@@ -21,7 +21,7 @@ type row = {
 type safeLog = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, safeLog) => unit = "error"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (
   JsPromise.reason,
   RescriptAtproto.Client.method<'a, 'b>,

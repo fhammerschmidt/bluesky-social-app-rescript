@@ -50,10 +50,10 @@ let \"KnownError": knownErrorConstants = {
 @get external errorValue: props => JsPromise.reason = "error"
 @get external savedFeedValue: props => Nullable.t<SavedFeed.t> = "savedFeedConfig"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorName: JsPromise.reason => option<string> = "getErrorName"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorStatus: JsPromise.reason => option<float> = "getErrorStatus"
 
 @module("#/lib/strings/errors")

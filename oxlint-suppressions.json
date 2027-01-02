@@ -108,11 +108,6 @@
       "count": 1
     }
   },
-  "src/screens/E2E/SharedPreferencesTesterScreen.tsx": {
-    "typescript/require-await": {
-      "count": 6
-    }
-  },
   "src/state/cache/types.ts": {
     "typescript/no-explicit-any": {
       "count": 1
@@ -145,14 +140,6 @@
     },
     "typescript/no-unsafe-member-access": {
       "count": 1
-    }
-  },
-  "src/view/screens/Storybook/ListContained.tsx": {
-    "typescript/no-unsafe-call": {
-      "count": 1
-    },
-    "typescript/no-unsafe-member-access": {
-      "count": 2
     }
   }
 }

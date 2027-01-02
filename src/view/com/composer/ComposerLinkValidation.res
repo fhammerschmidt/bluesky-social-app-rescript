@@ -130,7 +130,7 @@ let hasUnavailableChatInvite = (queries: array<queryResult>) =>
 type method
 @module("#/lexicons") @scope(("app", "bsky", "draft")) external createDraft: method = "createDraft"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, method) => option<[#DraftLimitReached]> = "matchXrpcError"
 
 let useDraftSaveError = () => {
