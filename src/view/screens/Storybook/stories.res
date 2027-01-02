@@ -55,7 +55,7 @@ external links: @as("#/view/screens/Storybook/Links") _ => promise<
 > = "import"
 
 @val
-external profileBadges: @as("#/view/screens/Storybook/ProfileBadges") _ => promise<
+external profileBadges: @as("#/view/screens/Storybook/StorybookProfileBadges") _ => promise<
   {@as("ProfileBadges") component: React.component<emptyProps>},
 > = "import"
 
