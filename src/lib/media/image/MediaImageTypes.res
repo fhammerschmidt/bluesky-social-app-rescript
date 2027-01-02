@@ -9,5 +9,8 @@ type pickerImage = {path: string, width: float, height: float, mime: string, siz
 @get external maxSize: compressionOptions => float = "maxSize"
 
 @get external source: composerImage => imageMeta = "source"
+@get external transformed: composerImage => Nullable.t<imageMeta> = "transformed"
+@get external alt: composerImage => Nullable.t<string> = "alt"
+@get external localRefPath: composerImage => Nullable.t<string> = "localRefPath"
 
 type downloadOptions = {uri: string, maxDimension: float, maxSize: float, timeout: float}

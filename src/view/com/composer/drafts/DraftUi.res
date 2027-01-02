@@ -300,9 +300,5 @@ module Media = {
   }
 }
 
-@module("#/lib/deviceName") external fallbackIos: string = "FALLBACK_IOS"
-@module("#/lib/deviceName") external fallbackAndroid: string = "FALLBACK_ANDROID"
-@module("#/lib/deviceName") external fallbackWeb: string = "FALLBACK_WEB"
-
 @val @scope("String")
 external optionalStringMacroTemplate: taggedTemplate<option<string>, string> = "raw"

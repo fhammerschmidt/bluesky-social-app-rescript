@@ -4,10 +4,11 @@ module Video = ComposerVideoState
 // Keep the full original image/SDK object shape; the reducer only reads the ID.
 type image = MediaImageTypes.composerImage
 type imageSource = {id: string}
-type topic = {value: string}
+type topic = RescriptAtproto.DraftWire.topic
 type link = {@as("type") kind: [#link], uri: string}
 type postgate = dict<unknown>
 type rules = array<dict<unknown>>
+@get external postgateEmbeddingRules: postgate => Nullable.t<rules> = "embeddingRules"
 
 type allowSetting = ThreadgateTypes.setting
 

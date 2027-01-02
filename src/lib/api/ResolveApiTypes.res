@@ -60,6 +60,7 @@ type previewExternalLink = {
 // The full SDK objects keep their native fields. This is a safe record
 // projection for the common discriminant, not a reconstruction of a view.
 type resolvedLink = {@as("type") tag: [#record | #"chat-invite" | #"external"]}
+@get external resolvedRecord: resolvedLink => strongRef = "record"
 
 @unboxed
 type returned = Immediate(resolvedLink) | Awaited(JsPromise.nativePromise<externalLink>)

@@ -1,5 +1,5 @@
 type localMedia = {localPath: string, altText: string, exists: bool}
-type gif = {url: string, alt: string}
+type gif = {url: string, width: float, height: float, alt: string}
 
 type post = {
   id: string,
@@ -9,14 +9,18 @@ type post = {
   gif?: gif,
 }
 
-type rawDraft
+type rawDraft = RescriptAtproto.DraftWire.t
 @get external deviceName: rawDraft => option<string> = "deviceName"
 
 type meta = {
   isOriginatingDevice: bool,
+  postCount: int,
   replyCount: float,
+  hasMedia: bool,
   hasMissingMedia?: bool,
+  mediaCount: int,
   hasQuotes: bool,
+  quoteCount: int,
 }
 
 type summary = {
