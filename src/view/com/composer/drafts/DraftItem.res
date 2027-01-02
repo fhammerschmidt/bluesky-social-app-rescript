@@ -5,13 +5,6 @@ module Style = NativeStyle
 module V = JsValue
 module View = U.View
 
-@module("./state/storage")
-external loadMediaFromLocal: string => promise<string> = "loadMediaFromLocal"
-
-type logger
-@module("./state/logger") external logger: logger = "logger"
-@send external debug: (logger, string, dict<unknown>) => unit = "debug"
-
 type loadedImage = {url: string, alt: string}
 
 @module("react")
@@ -37,7 +30,7 @@ module MediaPreview = {
             index.contents = index.contents + 1
             let alt = V.isTruthy(image.altText) ? image.altText : ""
             try {
-              let url = await loadMediaFromLocal(image.localPath)
+              let url = await DraftMediaStorage.loadMediaFromLocal(image.localPath)
               loaded->Array.push({url, alt})->ignore
             } catch {
             | _ => ()
@@ -49,13 +42,19 @@ module MediaPreview = {
         switch post.video {
         | Some(video) if video.exists && V.isTruthy(video.localPath) =>
           try {
-            let url = await loadMediaFromLocal(video.localPath)
+            let url = await DraftMediaStorage.loadMediaFromLocal(video.localPath)
             if U.isWeb {
               setVideoThumbnail("yep, there's a video")
             } else {
-              logger->debug("generating thumbnail of ", dict{"url": V.toUnknown(url)})
+              DraftLogger.logger.debug(
+                "generating thumbnail of ",
+                Some(dict{"url": V.toUnknown(url)}),
+              )
               let thumbnail = await U.getThumbnailAsync(url, {time: 0., quality: 0.2})
-              logger->debug("thumbnail generated", dict{"thumbnail": V.toUnknown(thumbnail)})
+              DraftLogger.logger.debug(
+                "thumbnail generated",
+                Some(dict{"thumbnail": V.toUnknown(thumbnail)}),
+              )
               setVideoThumbnail(thumbnail.uri)
             }
           } catch {

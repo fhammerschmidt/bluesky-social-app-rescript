@@ -9,8 +9,6 @@ module BackHandler = NativeApi.BackHandler
 @module("./videos/VideoTranscodeBackdrop")
 external clearThumbnailCache: VideoComposerUi.queryClient => unit = "clearThumbnailCache"
 
-@module("./drafts/state/storage") external revokeAllMediaUrls: unit => unit = "revokeAllMediaUrls"
-
 let useDispatchPost = (composerDispatch, activePostId) =>
   React.useCallback1(
     postAction => composerDispatch(T.UpdatePost({postId: activePostId, postAction}))->ignore,
@@ -29,7 +27,7 @@ let useClose = (closeComposer, queryClient) => React.useCallback2(() => {
     }
     closeComposer()
     clearThumbnailCache(queryClient)
-    revokeAllMediaUrls()
+    DraftMediaStorage.revokeAllMediaUrls()
   }, (closeComposer, queryClient))
 
 type analytics
