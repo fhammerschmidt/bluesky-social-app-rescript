@@ -1,7 +1,7 @@
 module Query = ReactQuery
 type clients = {appviewClient: RescriptAtproto.Client.t, chatClient: RescriptAtproto.Client.t}
-type resolvedLink
-type resolvedExternalLink
+type resolvedLink = ResolveApiTypes.resolvedLink
+type resolvedExternalLink = ResolveApiTypes.externalLink
 
 @module("#/lib/api/resolve")
 external resolveLink: (clients, string) => promise<resolvedLink> = "resolveLink"

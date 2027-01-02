@@ -37,8 +37,7 @@ let reportPublishedVideos = (posts: array<T.post>) =>
 type logger
 @module("#/logger") external logger: logger = "logger"
 
-@module("#/lib/api/index") @instanceOf("ReplyDeletedError")
-type replyDeletedError = private JsError.t
+type replyDeletedError = PostPublish.replyDeletedError
 
 type errorReason = JsPromise.reason
 

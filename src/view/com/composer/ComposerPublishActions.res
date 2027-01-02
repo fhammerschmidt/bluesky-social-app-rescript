@@ -80,23 +80,6 @@ let saveAndClose = async (params: closeSaveParams) => {
   }
 }
 
-// Existing application API until its actual implementation is ported.
-type postOptions = {
-  thread: State.thread,
-  includeTopics: bool,
-  replyTo: option<string>,
-  onStateChange: string => unit,
-  langs: array<string>,
-  appviewClient: Client.t,
-  chatClient: Client.t,
-  pdsClient: Client.t,
-}
-
-type posted = {uris: array<string>}
-
-@module("#/lib/api/index")
-external post: (ReactQuery.client, postOptions) => promise<posted> = "post"
-
 type publishParams = {
   analytics: ComposerClose.analytics,
   client: Client.t,
@@ -169,12 +152,12 @@ let observePublished = NativeControl.createPreparedAwaitRecovery(
 let submitPost = async (context: publishedContext) => {
   let params = context.params
   Logger.logger.info("composer: posting...", None)
-  let result = await post(
+  let result = await PostPublish.post(
     params.queryClient,
     {
       thread: context.filteredThread,
       includeTopics: params.topicsEnabled,
-      replyTo: params.replyTo->Option.map(post => post.uri),
+      replyTo: ?(params.replyTo->Option.map(post => post.uri)),
       onStateChange: params.setPublishingStage,
       langs: params.currentLanguages,
       appviewClient: params.client,
