@@ -60,7 +60,7 @@ external profileBadges: @as("#/view/screens/Storybook/StorybookProfileBadges") _
 > = "import"
 
 @val
-external gallery: @as("#/components/Gallery/Storybook") _ => promise<
+external gallery: @as("#/components/Gallery/GalleryStorybook") _ => promise<
   {@as("GalleryStorybook") component: React.component<emptyProps>},
 > = "import"
 

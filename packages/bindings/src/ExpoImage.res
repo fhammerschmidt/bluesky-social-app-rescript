@@ -121,6 +121,8 @@ module Uri = {
     source: source,
     style: NativeStyle.t,
     accessibilityIgnoresInvertColors: bool,
+    accessibilityLabel?: string,
+    accessibilityHint?: string,
     onLoadEnd?: unit => unit,
     contentFit?: [#cover],
     cachePolicy?: [#none | #memory | #disk | #"memory-disk"],
