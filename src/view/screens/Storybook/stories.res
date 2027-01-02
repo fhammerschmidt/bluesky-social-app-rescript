@@ -161,7 +161,7 @@ external settings: @as("#/view/screens/Storybook/Settings") _ => promise<
 > = "import"
 
 @val
-external haptics: @as("#/view/screens/Storybook/Haptics") _ => promise<
+external haptics: @as("#/view/screens/Storybook/StorybookHaptics") _ => promise<
   {@as("Haptics") component: React.component<emptyProps>},
 > = "import"
 

@@ -62,7 +62,6 @@ external cleanError: JsPromise.reason => string = "cleanError"
 @send external rawToString: JsPromise.reason => string = "toString"
 @get external rawMessage: JsPromise.reason => JsPromise.reason = "message"
 @get external rawMessageText: JsPromise.reason => string = "message"
-@module("#/view/com/util/Toast") external toast: (string, [#"exclamation-circle"]) => unit = "show"
 type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
 type profileRoute = {name: string}
@@ -183,11 +182,11 @@ module FeedgenErrorMessage = {
               start: () => removeFeed(config),
               onSuccess: () => (),
               onFailure: reason => {
-                toast(
+                LegacyToast.show(
                   translate(
                     Lingui.msgTag`There was an issue removing this feed. Please check your internet connection and try again.`,
                   ),
-                  #"exclamation-circle",
+                  Some(#"exclamation-circle"),
                 )
                 logError("Failed to remove feed", {message: reason})
               },

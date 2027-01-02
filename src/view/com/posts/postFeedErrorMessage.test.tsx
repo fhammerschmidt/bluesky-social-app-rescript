@@ -123,7 +123,7 @@ jest.mock('#/view/com/util/text/Text', () => ({
   Text: ({style, children}: {style: object; children: ReactNode}) =>
     mockCreateElement(MockText, {style}, children),
 }))
-jest.mock('#/view/com/util/Toast', () => ({
+jest.mock('#/view/com/util/LegacyToast', () => ({
   show: (message: string, icon: string) =>
     mockTrace.push(['toast', message, icon]),
 }))
