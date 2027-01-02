@@ -64,3 +64,8 @@ module LabelComponent: {
   type props = labelProps
   let make: React.component<props>
 }
+
+module IconComponent: {
+  type props = iconProps
+  let make: React.component<props>
+}

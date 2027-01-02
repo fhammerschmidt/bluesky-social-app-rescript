@@ -282,3 +282,5 @@ type replyAuthorProps = {parentAuthor: string}
 external replyAuthor: React.component<replyAuthorProps> = "PostRepliedTo"
 
 @set external setThreadgateRecord: (threadgateView, threadgateRecord) => unit = "record"
+
+@get external recordEmbed: postRecord => Nullable.t<unknown> = "embed"
