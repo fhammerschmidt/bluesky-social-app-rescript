@@ -486,3 +486,20 @@ module WebOnlyText = {
 }
 
 let \"WebOnlyInlineLinkText" = WebOnlyText.make
+
+type tagTriggerOverrides = {
+  onPress: Events.linkPress,
+  onLongPress: Events.linkPress,
+  accessibilityHint: string,
+  label: string,
+  style: Style.t,
+  emoji: bool,
+  children: React.element,
+}
+
+@val @scope("Object")
+external withTagTriggerProps: (
+  {to: destination},
+  'triggerHostProps,
+  tagTriggerOverrides,
+) => inlineProps = "assign"

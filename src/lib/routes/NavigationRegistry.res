@@ -39,7 +39,7 @@ external moderationMutedAccounts: Registry.screenComponent = "ModerationMutedAcc
 @module("#/view/screens/ModerationAccounts")
 external moderationBlockedAccounts: Registry.screenComponent = "ModerationBlockedAccounts"
 
-@module("#/screens/ModerationInteractionSettings")
+@module("#/screens/ModerationInteractionSettings/ModerationInteractionSettingsScreen")
 external moderationInteractionSettings: Registry.screenComponent = "Screen"
 
 @module("#/screens/Moderation/VerificationSettings")

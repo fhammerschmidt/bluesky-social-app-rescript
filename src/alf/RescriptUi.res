@@ -741,3 +741,5 @@ external flattenedMarginLeft: dict<unknown> => option<float> = "marginLeft"
 @module("#/alf") @scope("atoms") external p4xl: Style.t = "p_4xl"
 
 @module("#/alf") @scope("atoms") external my4xl: Style.t = "my_4xl"
+
+@module("#/alf") external useSingleBaseGutter: array<[#base]> => Style.t = "useGutters"

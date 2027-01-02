@@ -173,3 +173,14 @@ external addLabeler: RescriptAtproto.Client.method<string, unit> = "addLabeler"
 
 @module("@bsky/sdk")
 external removeLabeler: RescriptAtproto.Client.method<string, unit> = "removeLabeler"
+
+type postInteractionSettingsUpdate = {
+  threadgateAllowRules: option<array<dict<unknown>>>,
+  postgateEmbeddingRules: array<dict<unknown>>,
+}
+
+@module("@bsky/sdk")
+external setPostInteractionSettings: RescriptAtproto.Client.method<
+  postInteractionSettingsUpdate,
+  unit,
+> = "setPostInteractionSettings"
