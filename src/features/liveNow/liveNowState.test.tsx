@@ -107,7 +107,7 @@ jest.mock('#/components/Toast', () => ({
   },
 }))
 // Unused upsert dependencies are isolated from the real read/remove-hook tests.
-jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
+jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('#/lib/api/resolve', () => ({imageToThumb: jest.fn()}))
 jest.mock('#/lib/xrpc-error', () => ({matchXrpcError: jest.fn()}))
 

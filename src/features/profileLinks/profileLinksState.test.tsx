@@ -42,7 +42,7 @@ jest.mock('#/state/preferences/ModerationOptions', () => ({
 jest.mock('#/ageAssurance', () => ({
   useAgeAssurance: () => ({flags: {isAgeRestricted: mockRestricted}}),
 }))
-jest.mock('#/lib/api', () => ({uploadBlob: jest.fn()}))
+jest.mock('#/lib/api/UploadBlob', () => ({uploadBlob: jest.fn()}))
 jest.mock('#/lib/media/mediaUtil', () => ({blobToDataUri: jest.fn()}))
 jest.mock('#/lib/xrpc-error', () => ({
   isRecordNotFoundError: (e: unknown) => e === mockMissing,

@@ -33,7 +33,7 @@ import {app, chat, com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {createGIFDescription} from '../gifDescription'
 import {computeCid} from './computeCid'
-import {uploadBlob} from './upload-blob'
+import {uploadBlob} from './UploadBlob'
 
 export {uploadBlob}
 
