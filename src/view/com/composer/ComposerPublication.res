@@ -61,38 +61,9 @@ module ErrorClasses = {
     | @as(null) Null
     | @as(undefined) Undefined
 
-  @unboxed
-  type embeddingReason =
-    | EmbeddingDisabled(ComposerLinkValidation.embeddingDisabledError)
-    | Error(JsError.t)
-    | Object(dict<unknown>)
-    | String(string)
-    | Number(float)
-    | Boolean(bool)
-    | BigInt(bigint)
-    | Symbol(Symbol.t)
-    | Function(unit => unknown)
-    | @as(null) Null
-    | @as(undefined) Undefined
-
   let isReplyDeleted = (error: errorReason) =>
     switch (error :> deletedReason) {
     | ReplyDeleted(_) => true
-    | Error(_)
-    | Object(_)
-    | String(_)
-    | Number(_)
-    | Boolean(_)
-    | BigInt(_)
-    | Symbol(_)
-    | Function(_)
-    | Null
-    | Undefined => false
-    }
-
-  let isEmbeddingDisabled = (error: errorReason) =>
-    switch (error :> embeddingReason) {
-    | EmbeddingDisabled(_) => true
     | Error(_)
     | Object(_)
     | String(_)
@@ -138,7 +109,7 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
     i18n->Lingui.translate(
       Lingui.msg({message: "We're sorry! The post you are replying to has been deleted."}),
     )
-  } else if ErrorClasses.isEmbeddingDisabled(error) {
+  } else if ComposerLinkValidation.isEmbeddingDisabled(error) {
     i18n->Lingui.translate(Lingui.msg({message: "This post's author has disabled quote posts."}))
   } else {
     err
@@ -226,11 +197,8 @@ external draftPostMetric: (ComposerClose.analytics, @as("draft:post") _, draftPo
 
 type cleanupLog = {draftId: string, mediaFileCount: int}
 @send external logCleanup: (logger, string, cleanupLog) => unit = "debug"
-type cleanup = {draftId: string, originalLocalRefs: Set.t<string>}
-type languagePrefs
-
-@send
-external savePostLanguageToHistory: (languagePrefs, string) => unit = "savePostLanguageToHistory"
+type cleanup = DraftQueries.cleanupInput
+type languagePrefs = LanguagePreferences.api
 
 @module("#/state/events") external emitPostCreated: unit => unit = "emitPostCreated"
 
@@ -240,8 +208,8 @@ let finishPublishing = (
   replyTo,
   state: T.state,
   loadedDraftCreatedAt,
-  cleanupPublishedDraft,
-  languagePrefs,
+  cleanupPublishedDraft: cleanup => unit,
+  languagePrefs: languagePrefs,
   currentLanguages,
 ) => {
   if V.isTruthy(postUri) && !V.isTruthy(replyTo) {
@@ -266,5 +234,5 @@ let finishPublishing = (
     cleanupPublishedDraft({draftId, originalLocalRefs})->ignore
   | _ => ()
   }
-  languagePrefs->savePostLanguageToHistory(fromPostLanguages(currentLanguages))
+  languagePrefs.savePostLanguageToHistory(fromPostLanguages(currentLanguages))
 }

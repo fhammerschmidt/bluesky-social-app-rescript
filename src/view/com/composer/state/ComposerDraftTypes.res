@@ -5,6 +5,17 @@ module Video = ComposerVideoState
 type image = MediaImageTypes.composerImage
 type imageSource = {id: string}
 type topic = RescriptAtproto.DraftWire.topic
+
+type postRef = {
+  uri: string,
+  cid: string,
+  text: string,
+  langs?: array<string>,
+  author: ProfileModeration.view,
+  embed?: LexiconBindings.viewEmbed,
+  moderation?: ProfileModeration.decision,
+}
+
 type link = {@as("type") kind: [#link], uri: string}
 type postgate = dict<unknown>
 type rules = array<dict<unknown>>
@@ -53,12 +64,10 @@ type state = {
   thread: thread,
 }
 
+type initialVideo = {uri: string, width: float, height: float}
 type initialImage = {uri: string, width: float, height: float, altText?: string}
 
-type interactionSettings = {
-  threadgateAllowRules: option<rules>,
-  postgateEmbeddingRules: Nullable.t<rules>,
-}
+type interactionSettings = BskyPreferences.postInteractionSettings
 
 type initialOptions = {
   initText: Nullable.t<string>,

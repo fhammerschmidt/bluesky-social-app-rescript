@@ -1,4 +1,4 @@
-type dispatch = ComposerDraftTypes.action => unknown
+type dispatch = ComposerDraftTypes.action => unit
 type metricSource = ComposerVideoPreparation.metricSource
 type translate = Lingui.descriptor => string
 

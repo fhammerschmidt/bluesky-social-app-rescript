@@ -6,7 +6,7 @@ type props = {
   canAddPoll: bool,
   showAddButton: bool,
   onError: string => unit,
-  onSelectVideo: (string, ExpoImagePicker.asset) => unknown,
+  onSelectVideo: (string, ExpoImagePicker.asset) => promise<unit>,
   onAddPost: unit => unit,
   currentLanguages: array<string>,
   onSelectLanguage: string => unit,

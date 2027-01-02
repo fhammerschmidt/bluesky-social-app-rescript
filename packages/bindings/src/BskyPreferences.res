@@ -44,7 +44,11 @@ type appState = {
   hidePostViewCounts?: bool,
 }
 
-type postInteractionSettings
+type postInteractionSettings = {
+  threadgateAllowRules: option<array<dict<unknown>>>,
+  postgateEmbeddingRules: Nullable.t<array<dict<unknown>>>,
+}
+
 type verificationPrefs = {hideBadges: bool}
 
 type preferences = {

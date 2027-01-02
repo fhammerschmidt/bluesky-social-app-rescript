@@ -1,7 +1,7 @@
 module State = ComposerDraftTypes
 module Client = RescriptAtproto.Client
 
-type dispatch = State.action => unknown
+type dispatch = State.action => unit
 
 type saveParams = {
   composerState: State.state,
@@ -109,15 +109,15 @@ type publishParams = {
   isSavingDraft: bool,
   currentLanguages: array<string>,
   onClose: unit => unit,
-  onPost: Nullable.t<option<string> => unknown>,
-  onPostSuccess: Nullable.t<option<ComposerCompletion.successData> => unknown>,
+  onPost: Nullable.t<option<string> => unit>,
+  onPostSuccess: Nullable.t<option<ComposerCompletion.successData> => unit>,
   initQuote: Nullable.t<ComposerCompletion.quote>,
   replyTo: option<ShellComposerState.postRef>,
   languagePrefs: ComposerPublication.languagePrefs,
   navigation: ComposerCompletion.navigation,
   currentAccount: Nullable.t<ComposerCompletion.account>,
   composerState: State.state,
-  cleanupPublishedDraft: ComposerPublication.cleanup => unknown,
+  cleanupPublishedDraft: ComposerPublication.cleanup => unit,
   loadedDraftCreatedAt: Nullable.t<string>,
   emptyPostsPromptControl: BadgeUi.dialogControl,
   getFilteredThread: unit => ComposerValidation.filtered,
@@ -229,7 +229,7 @@ let publishWithMetrics = NativeControl.createPreparedAwaitRecoveryWithOptions(
         params.analytics,
         context.postUri.contents,
         context.filteredThread.posts,
-        params.replyTo->Option.map(JsValue.toUnknown),
+        params.replyTo,
         params.currentLanguages,
         params.linkQueries,
       )
@@ -258,7 +258,7 @@ let publish = async (params: publishParams) => {
         let context = {params, filteredThread, postUri: ref(None), successData: ref(None)}
         let success = await publishWithMetrics(context)
         if success {
-          let replyTo = params.replyTo->Option.map(JsValue.toUnknown)
+          let replyTo = params.replyTo
           let postUri = context.postUri.contents
           ComposerPublication.finishPublishing(
             params.analytics,
