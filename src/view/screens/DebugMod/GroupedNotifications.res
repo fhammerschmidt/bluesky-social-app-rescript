@@ -572,5 +572,3 @@ let make = ({profile, post, moderationOpts, labelTarget, label, isSelfLabel}: pr
     ->React.array}
   </NativeView>
 }
-
-let \"GroupedNotifications" = make

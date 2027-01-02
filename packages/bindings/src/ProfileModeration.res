@@ -163,3 +163,4 @@ type blockCause = {@as("type") kind: [#blocking | #"blocked-by" | #"block-other"
 
 @get external labelerSubjectTypes: labeler => option<array<string>> = "subjectTypes"
 @get external labelerSubjectCollections: labeler => option<array<string>> = "subjectCollections"
+@get external inform: ui => bool = "inform"
