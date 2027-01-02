@@ -733,3 +733,11 @@ external flattenedMarginLeft: dict<unknown> => option<float> = "marginLeft"
 @get external negative900: palette => string = "negative_900"
 @get external negative975: palette => string = "negative_975"
 @get external fontScaleName: fonts => string = "scale"
+
+@module("#/alf") @scope("atoms") external fadeOut: Style.t = "fade_out"
+
+@module("#/alf") @scope("atoms") external zoomIn: Style.t = "zoom_in"
+
+@module("#/alf") @scope("atoms") external p4xl: Style.t = "p_4xl"
+
+@module("#/alf") @scope("atoms") external my4xl: Style.t = "my_4xl"

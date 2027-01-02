@@ -443,3 +443,14 @@ module CapturePreview = {
 
   @module("expo-image") external make: React.component<props> = "Image"
 }
+
+module AssetBackground = {
+  type props = {
+    source: asset,
+    style: NativeStyle.t,
+    contentFit: [#cover | #contain],
+    children: React.element,
+  }
+
+  @module("expo-image") external make: React.component<props> = "ImageBackground"
+}
