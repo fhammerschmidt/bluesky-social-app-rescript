@@ -10,9 +10,8 @@ type triggerText = {style: Style.t, children: React.element}
 external withTrigger: (@as(json`{}`) _, 'host, triggerText) => Typography.props = "assign"
 
 let triggerText = (theme: Ui.theme, state: MenuTypes.state, host, text) =>
-  React.jsx(
-    Typography.TextView.make,
-    withTrigger(
+  <Typography.TextView
+    {...withTrigger(
       host,
       {
         style: Style.Array([
@@ -26,8 +25,8 @@ let triggerText = (theme: Ui.theme, state: MenuTypes.state, host, text) =>
         ]),
         children: React.string(text),
       },
-    ),
-  )
+    )}
+  />
 
 let triggerChild = (theme, label, trigger) =>
   switch trigger {

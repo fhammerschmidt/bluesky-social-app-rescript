@@ -50,10 +50,10 @@ let \"KnownError": knownErrorConstants = {
 @get external errorValue: props => JsPromise.reason = "error"
 @get external savedFeedValue: props => Nullable.t<SavedFeed.t> = "savedFeedConfig"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorName: JsPromise.reason => option<string> = "getErrorName"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external getErrorStatus: JsPromise.reason => option<float> = "getErrorStatus"
 
 @module("#/lib/strings/errors")
@@ -64,7 +64,6 @@ external cleanError: JsPromise.reason => string = "cleanError"
 @get external rawMessageText: JsPromise.reason => string = "message"
 type logDetails = {message: JsPromise.reason}
 @module("#/logger") @scope("logger") external logError: (string, logDetails) => unit = "error"
-type profileRoute = {name: string}
 
 module LegacyButton = {
   type props<'result> = {
@@ -73,7 +72,8 @@ module LegacyButton = {
     onPress: unit => 'result,
   }
 
-  @module("#/view/com/util/forms/Button") external make: React.component<props<'result>> = "Button"
+  @module("#/view/com/util/forms/LegacyFormButton")
+  external make: React.component<props<'result>> = "Button"
 }
 
 let safeParseFeedgenUri = uri =>
@@ -166,7 +166,7 @@ module FeedgenErrorMessage = {
     let mutation = ProfileListMenuUi.useRemoveFeedMutation()
     let removeFeed = ProfileListMenuUi.mutationAsync(mutation)
     let onViewProfile = React.useCallback2(
-      () => Navigation.navigateWithParams(navigation, "Profile", {name: ownerDid})->ignore,
+      () => CommonRoute.navigate(navigation, Profile({params: {name: ownerDid}}))->ignore,
       (navigation, ownerDid),
     )
     let onPressRemoveFeed = React.useCallback1(

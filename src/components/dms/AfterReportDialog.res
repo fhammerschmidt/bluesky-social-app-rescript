@@ -135,14 +135,15 @@ let \"DialogInner" = (props: innerProps) => {
   let t = Ui.useTheme()
   let l = Lingui.useLingui().translate
   let control = Report.useDialogContext()
-  let {data: profile, isPending, isError} = Report.useProfileQuery({did: props.params.did})
-  if isPending {
+  let query = ProfileQueries.useProfileQuery({did: Some(props.params.did)})
+  if query->ReactQuery.fullPendingObserved {
     <View style={Style.Array([Ui.wFull, Report.py5xl, Ui.alignCenter])}>
       <Report.Loader size=#lg />
     </View>
   } else {
-    switch profile {
-    | Nullable.Value(profile) if !isError && JsValue.isTruthy(profile) =>
+    switch query->ReactQuery.fullDataObserved {
+    | Nullable.Value(profile)
+      if !(query->ReactQuery.fullErrorFlagObserved) && JsValue.isTruthy(profile) =>
       React.jsx(
         \"DoneStep",
         {convoId: props.params.convoId, currentScreen: props.currentScreen, profile},

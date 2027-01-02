@@ -6,9 +6,6 @@ type resolvedShortLink = {data: Nullable.t<params>, isLoading: bool, isError: bo
 external useResolvedStarterPackShortLink: codeParams => resolvedShortLink =
   "useResolvedStarterPackShortLink"
 
-@module("#/types/bsky") @scope("starterPack")
-external isTrustedView: StarterPackQueryContext.pack => bool = "isTrustedView"
-
 type shortLink = {url: string}
 
 @module("#/state/queries/shortenLink")

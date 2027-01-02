@@ -1,6 +1,6 @@
 module Style = NativeStyle
 
-type profile = {createdAt: Nullable.t<string>}
+type profile = ProfileModeration.view
 type featureGates
 @get external liveNowBetaDisable: featureGates => string = "LiveNowBetaDisable"
 @send external featureEnabled: (featureGates, string) => bool = "enabled"

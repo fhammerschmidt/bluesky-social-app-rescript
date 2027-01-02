@@ -77,6 +77,11 @@ jest.mock('#/alf', () => ({
 jest.mock('#/state/session', () => ({
   useSession: () => ({currentAccount: {did: 'did:plc:a'}}),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: mockProfile}),
 }))

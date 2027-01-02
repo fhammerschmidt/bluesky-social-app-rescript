@@ -1,10 +1,21 @@
 type baseContext = {
   metadata: Metadata.metadata,
   logger: AnalyticsLogging.t,
-  metric: 'payload 'metadata. (string, 'payload, option<'metadata>) => unit,
+  metric: 'payload 'metadata. (MetricEvent.event<'payload>, 'payload, option<'metadata>) => unit,
 }
 
-@send external metricWithoutMetadata: (baseContext, string, 'payload) => unit = "metric"
+@send
+external metricEventWithoutMetadata: (baseContext, MetricEvent.event<'payload>, 'payload) => unit =
+  "metric"
+
+// Preserve the original native metric receiver and optional third argument.
+@send
+external metricEvent: (
+  baseContext,
+  MetricEvent.event<'payload>,
+  'payload,
+  option<'metadata>,
+) => unit = "metric"
 
 type featureAccess = {
   enabled: string => bool,
@@ -12,6 +23,7 @@ type featureAccess = {
 }
 
 @get external topicsEnable: featureAccess => string = "TopicsEnable"
+@get external isBskyTeam: featureAccess => string = "IsBskyTeam"
 
 type analyticsContext = {...baseContext, features: featureAccess}
 

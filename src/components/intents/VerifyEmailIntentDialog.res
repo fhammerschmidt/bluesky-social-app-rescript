@@ -140,7 +140,7 @@ module Inner = {
         | _ => React.null
         }}
       </NativeView.Styled>
-      <VerifyEmailIntentUi.DialogClose />
+      <Dialog.CloseView />
     </BadgeUi.DialogScrollableInner>
   }
 }
@@ -149,7 +149,7 @@ module Inner = {
 let make = () => {
   let {verifyEmailDialogControl: control} = IntentDialogState.useIntentDialogs()
   <VerifyEmailIntentUi.DialogOuter control>
-    <VerifyEmailIntentUi.DialogHandle />
+    <Dialog.HandleView />
     <Inner control />
   </VerifyEmailIntentUi.DialogOuter>
 }

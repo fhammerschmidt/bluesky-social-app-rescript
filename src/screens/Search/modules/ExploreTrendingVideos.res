@@ -51,9 +51,9 @@ module VideoCards = {
               sourceInterstitial: #explore,
             })}
             onInteract={() =>
-              ax->PostUi.metric(
-                "videoCard:click",
-                dict{"context": V.toUnknown("interstitial:explore")},
+              ax->PostUi.metricEvent(
+                MetricEvent.videoCardClick,
+                {context: #"interstitial:explore"},
               )}
           />
         </View>

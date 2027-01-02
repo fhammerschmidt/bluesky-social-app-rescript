@@ -14,8 +14,13 @@ const mockUpdate = jest.fn<
 jest.mock('#/state/session', () => ({
   usePdsClient: () => ({call: mockCall, assertDid: 'did:plc:a'}),
 }))
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({useGetPosts: () => jest.fn()}))
-jest.mock('#/state/queries', () => ({STALE: {SECONDS: {THIRTY: 30000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({thirtySeconds: 30000}))
 jest.mock('#/state/cache/postShadow', () => ({
   updatePostShadow: (...args: Parameters<typeof mockUpdate>) =>
     mockUpdate(...args),

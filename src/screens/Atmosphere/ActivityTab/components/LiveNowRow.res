@@ -322,8 +322,9 @@ let useLogLiveNowSeen = streamCount => {
     switch context {
     | Some(context) if !logged.current && isActive && streamCount !== 0 =>
       logged.current = true
-      AtmosphereMetricTypes.liveNowSeen(
+      PostUi.metricEvent(
         analytics,
+        MetricEvent.atmosphereInterstitialLiveNowSeen,
         {tab: ?context.tab, surface: context.surface, streamCount},
       )
     | _ => ()

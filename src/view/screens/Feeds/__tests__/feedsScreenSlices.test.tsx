@@ -216,12 +216,13 @@ jest.mock('#/components/FeedCardSkeleton', () => {
   const make = () => null
   return {FeedCardListSkeleton: make, List$make: make}
 })
-jest.mock('#/components/forms/SearchInput', () => ({
-  SearchInput: (p: SearchProps) => {
+jest.mock('#/components/forms/SearchInput', () => {
+  const SearchInput = (p: SearchProps) => {
     mockSearchInput = p
     return mockCreateElement(MockText, {}, p.value)
-  },
-}))
+  }
+  return {SearchInput, make: SearchInput}
+})
 jest.mock('#/components/IconCircle', () => ({IconCircle: () => null}))
 jest.mock('#/components/Divider', () => ({Divider: () => null}))
 jest.mock('#/screens/Feeds/NoFollowingFeed', () => {

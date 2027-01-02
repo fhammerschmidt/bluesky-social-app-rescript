@@ -48,7 +48,7 @@ let prepare = (asset, postId, ax: metricSource, composerDispatch, i18n) => {
   let telemetry = VideoTelemetry.createVideoTelemetry({
     asset,
     signal: abortController->Abort.signal,
-    metric: (event, payload) => ax->Analytics.metricWithoutMetadata(event :> string, payload),
+    metric: (event, payload) => ax->Analytics.metricEventWithoutMetadata(event, payload),
   })
   telemetry.picked()
   composerDispatch(

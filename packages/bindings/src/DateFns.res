@@ -15,3 +15,6 @@ external formatDistance: (Date.t, Date.t, formatDistanceOptions) => string = "fo
 
 // Match the existing date-fns/format direct subpath for numeric timestamps.
 @module("date-fns/format") external formatTimestamp: (float, string) => string = "format"
+
+@module("date-fns") external subMinutes: (Date.t, int) => Date.t = "subMinutes"
+@module("date-fns") external subDays: (Date.t, int) => Date.t = "subDays"

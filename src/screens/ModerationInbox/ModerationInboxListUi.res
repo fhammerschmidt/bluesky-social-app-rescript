@@ -1,6 +1,6 @@
 module Style = NativeStyle
 module Q = ModerationInboxQueries
-type routeParams = {status?: string, tab: Nullable.t<string>}
+type routeParams = {status?: string, tab: Nullable.t<[#reports | #account]>}
 type route = {params: Nullable.t<routeParams>}
 type tabParams = {tab: string}
 @module("@react-navigation/native") external useRoute: unit => route = "useRoute"

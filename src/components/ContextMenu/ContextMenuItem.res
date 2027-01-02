@@ -31,7 +31,7 @@ let make = (props: ContextMenuTypes.itemProps) => {
     onPressIn: ?outerOnPressIn,
     onPressOut: ?outerOnPressOut,
   } = props
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["children", "label", "unstyled", "style", "onPress", "position", "destructive"],
   )

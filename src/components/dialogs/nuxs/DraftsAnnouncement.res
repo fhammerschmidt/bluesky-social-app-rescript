@@ -4,7 +4,10 @@ module Lingui = Bindings.Lingui
 let enabled = NuxUtils.createIsEnabledCheck((props: NuxDialogUi.enabledProps) =>
   !NuxDialogUi.isE2e &&
   AppEnv.isNative &&
-  NuxUtils.isExistingUserAsOf("2026-02-05T00:00:00.000Z", props.currentProfile.createdAt)
+  NuxUtils.isExistingUserAsOf(
+    "2026-02-05T00:00:00.000Z",
+    ProfileModeration.createdAt(props.currentProfile),
+  )
 )
 
 let \"DraftsAnnouncement" = React.component((_props: SettingsScreenUi.emptyProps) => {

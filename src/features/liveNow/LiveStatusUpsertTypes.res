@@ -1,15 +1,6 @@
 module Client = RescriptAtproto.Client
 module Blob = RescriptAtproto.BlobRef
 
-type meta = {
-  url: string,
-  title: Nullable.t<string>,
-  description: Nullable.t<string>,
-  image: Nullable.t<string>,
-}
-
-@get external image: meta => string = "image"
-
 type externalData = {
   @as("$type") tag: [#"app.bsky.embed.external#external"],
   title: string,
@@ -66,7 +57,7 @@ type putParams = {
 @module("#/lexicons") @scope(("com", "atproto", "repo"))
 external putRecord: Client.method<putParams, unknown> = "putRecord"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (unknown, Client.method<putParams, unknown>) => option<[#InvalidSwap]> =
   "matchXrpcError"
 

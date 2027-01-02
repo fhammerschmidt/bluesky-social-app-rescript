@@ -211,10 +211,7 @@ module ItemView = {
     let {?children, label, onPress, ?destructive} = props
     let destructive = destructive->Option.getOr(false)
     let style = styleOrUndefined(props.style)
-    let rest = JsObject.omitBabelRest(
-      props,
-      ["children", "label", "onPress", "style", "destructive"],
-    )
+    let rest = JsObject.restProps(props, ["children", "label", "onPress", "style", "destructive"])
     let theme = Ui.useTheme()
     let {control} = useMenuContext()
     let {
@@ -304,6 +301,9 @@ module ItemIconView = {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
     let position = position->Option.getOr(#left)
+    module Icon = {
+      let make = TEMPLATE.sized(icon)
+    }
     <NativeView
       style={Style.Array([
         position === #left ? Style.Object(dict{"marginLeft": JsValue.toUnknown(-2.)}) : Style.False,
@@ -314,13 +314,7 @@ module ItemIconView = {
           : Style.False,
       ])}
     >
-      {React.jsx(
-        icon,
-        dict{
-          "size": JsValue.toUnknown("md"),
-          "fill": JsValue.toUnknown(iconColor(theme, context, fill)),
-        },
-      )}
+      <Icon size=#md fill={iconColor(theme, context, fill)} />
     </NativeView>
   }
 }

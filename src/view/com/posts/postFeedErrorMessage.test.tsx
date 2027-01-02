@@ -113,7 +113,7 @@ jest.mock('#/view/com/util/error/ErrorMessage', () => ({
     return mockCreateElement(MockText, {testID: 'error'}, props.message)
   },
 }))
-jest.mock('#/view/com/util/forms/Button', () => ({
+jest.mock('#/view/com/util/forms/LegacyFormButton', () => ({
   Button: (props: ButtonProps) => {
     mockButtons.set(props.label, props)
     return mockCreateElement(MockText, {testID: 'button'}, props.label)

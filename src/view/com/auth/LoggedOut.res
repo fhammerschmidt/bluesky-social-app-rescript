@@ -34,10 +34,10 @@ let make = ({?onDismiss}: props) => {
       ReactQuery.prefetchQuery(
         queryClient,
         {
-          queryKey: LoggedOutUi.profilesQueryKey(actors),
-          staleTime: LoggedOutUi.fiveMinutes,
+          queryKey: ProfileQueryCache.profilesQueryKey(actors),
+          staleTime: QueryTiming.fiveMinutes,
           queryFn: async () =>
-            await RescriptAtproto.Client.call(client, LoggedOutUi.getProfiles, {actors: actors}),
+            await RescriptAtproto.Client.call(client, ProfileQueries.getProfiles, {actors: actors}),
         },
       )->ignore
     }
@@ -110,11 +110,11 @@ let make = ({?onDismiss}: props) => {
         <SplashScreen
           onPressSignin={() => {
             setScreenState(LoggedOutScreenState.Login)
-            PostUi.metric(analytics, "splash:signInPressed", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.splashSignInPressed, {})
           }}
           onPressCreateAccount={() => {
             setScreenState(LoggedOutScreenState.CreateAccount)
-            PostUi.metric(analytics, "splash:createAccountPressed", dict{})
+            PostUi.metricEvent(analytics, MetricEvent.splashCreateAccountPressed, {})
           }}
         />
       | Login =>

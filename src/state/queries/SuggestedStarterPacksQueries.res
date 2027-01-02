@@ -36,7 +36,7 @@ let useStarterPacksQuery = (kind, {?enabled, ?overrideInterests}: options) => {
   let contentLangs = LanguagePreferences.getContentLanguages()->Array.join(",")
   ReactQuery.useEnabledStaleQuery({
     enabled: JsValue.isTruthy(preferences) && enabled !== Some(false),
-    staleTime: RecommendationQueries.threeMinutes,
+    staleTime: QueryTiming.threeMinutes,
     queryKey: createKey(kind, overrideInterests),
     queryFn: async () => {
       let interests = switch overrideInterests {

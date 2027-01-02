@@ -121,7 +121,7 @@ let \"ProfileFeedgens" = React.component((
           ? Some({
               EmptyState.label: l(Lingui.msgTag`Browse custom feeds`),
               text: l(Lingui.msgTag`Browse custom feeds`),
-              onPress: () => navigation->ReactNavigation.navigate("Feeds"),
+              onPress: () => navigation->CommonRoute.navigate(Feeds({params: ()})),
               size: #small,
               color: #secondary,
             })

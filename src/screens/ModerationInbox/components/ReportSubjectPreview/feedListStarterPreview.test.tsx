@@ -104,6 +104,11 @@ jest.mock('#/state/queries/starterPackQueries', () => ({
     return mockQuery
   },
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (arg: {did?: string}) => {
     mockQueryArgs.push(['profile', arg.did])

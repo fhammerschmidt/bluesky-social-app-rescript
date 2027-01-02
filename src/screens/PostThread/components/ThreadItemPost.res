@@ -171,9 +171,8 @@ let useStaticNodes =
     let postUri = PostView.uri(post)
     let meta = ReactState.useMemo8(
       () =>
-        React.jsx(
-          PostMeta.make,
-          ThreadPostPresentation.metaProps(
+        <PostMeta
+          {...ThreadPostPresentation.metaProps(
             ~author,
             ~moderation,
             ~timestamp,
@@ -182,8 +181,8 @@ let useStaticNodes =
             ~postHref,
             ~postUri,
             ~style=metaStyle,
-          ),
-        ),
+          )}
+        />,
       (moderation, author, timestamp, postUri, postHref, editedAt, topic, metaStyle),
     )
     let (
@@ -213,7 +212,7 @@ let \"ThreadItemPostInner" = React.component((
   )
   let {post, postHref} = presentation
   let live = LiveStatusTypes.isActive(
-    PostPresentationUi.useActorStatus(PostModeration.author(post)),
+    LiveNowState.useActorStatus(Nullable.make(PostModeration.author(post))),
   )
   let (
     hiderModui,

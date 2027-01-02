@@ -54,7 +54,7 @@ jest.mock('#/components/GlassView', () => ({
   GlassView:
     jest.requireActual<typeof import('react-native')>('react-native').View,
 }))
-jest.mock('#/components/EmojiPicker', () => ({}))
+jest.mock('#/components/EmojiPicker/EmojiPicker', () => ({}))
 jest.mock('#/components/Loader', () => ({Loader: () => null}))
 jest.mock('#/components/Toast', () => ({show: () => {}}))
 jest.mock('#/components/icons/SvgIconEmoji', () => ({

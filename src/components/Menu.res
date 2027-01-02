@@ -132,10 +132,7 @@ module ItemView = {
     let destructive = destructive->Option.getOr(false)
     let onPress = pressHandler(props)
     let style = styleOrUndefined(props.style)
-    let rest = JsObject.omitBabelRest(
-      props,
-      ["children", "label", "style", "onPress", "destructive"],
-    )
+    let rest = JsObject.restProps(props, ["children", "label", "style", "onPress", "destructive"])
     let theme = Ui.useTheme()
     let context = useMenuContext()
     let {state: focused, onIn: onFocus, onOut: onBlur} = UseInteractionState.useInteractionState()
@@ -226,13 +223,10 @@ module ItemIconView = {
   let make = ({icon, ?fill}: itemIconProps) => {
     let theme = Ui.useTheme()
     let context = MenuContext.useMenuItemContext()
-    React.jsx(
-      icon,
-      dict{
-        "size": JsValue.toUnknown("lg"),
-        "fill": JsValue.toUnknown(iconColor(theme, context, fill)),
-      },
-    )
+    module Icon = {
+      let make = TEMPLATE.sized(icon)
+    }
+    <Icon size=#lg fill={iconColor(theme, context, fill)} />
   }
 }
 

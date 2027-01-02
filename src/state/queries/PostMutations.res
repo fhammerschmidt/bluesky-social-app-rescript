@@ -15,27 +15,6 @@ type unlikeInput = {postUri: string, likeUri: string}
 type unrepostInput = {postUri: string, repostUri: string}
 type uriInput = {uri: string}
 
-type likeMetric = {
-  uri: string,
-  authorDid: string,
-  logContext: logContext,
-  doesPosterFollowLiker: option<bool>,
-  doesLikerFollowPoster: option<bool>,
-  likerClout: option<float>,
-  postClout: option<float>,
-  feedDescriptor: option<string>,
-}
-
-type reactionMetric = {
-  uri: string,
-  authorDid: string,
-  logContext: logContext,
-  feedDescriptor: option<string>,
-}
-
-@send external postLikeMetric: (PostUi.analytics, @as("post:like") _, likeMetric) => unit = "metric"
-@send external postReactionMetric: (PostUi.analytics, string, reactionMetric) => unit = "metric"
-
 let postClout = post =>
   switch (Post.likeCount(post), Post.repostCount(post), Post.replyCount(post)) {
   | (Nullable.Value(likes), Value(reposts), Value(replies)) =>
@@ -58,8 +37,9 @@ let usePostLikeMutation = (feedDescriptor, logContext, post) => {
           ProfileQueryCache.findProfileQueryData(queryClient, account.did)->Nullable.toOption
         )
       let viewer = Profile.viewer(author)->Nullable.toOption
-      postLikeMetric(
+      PostUi.metricEvent(
         ax,
+        MetricEvent.postLike,
         {
           uri,
           authorDid: Profile.did(author),
@@ -72,12 +52,12 @@ let usePostLikeMutation = (feedDescriptor, logContext, post) => {
             ownProfile->Option.mapOr(Nullable.Undefined, Profile.followersCount),
           ),
           postClout: postClout(post),
-          feedDescriptor,
+          ?feedDescriptor,
         },
       )
       client->Client.call(
         PostActions.like,
-        {uri, cid, via: via->Option.map(({uri, cid}: via): via => {uri, cid})},
+        {uri, cid, via: ?(via->Option.map(({uri, cid}: via): via => {uri, cid}))},
       )
     },
   })
@@ -88,14 +68,14 @@ let usePostRepostMutation = (feedDescriptor, logContext, post) => {
   let ax = PostUi.useAnalytics()
   ReactQuery.useMutationWithVariables({
     ReactQuery.mutationFn: ({uri, cid, via}: reactionInput) => {
-      postReactionMetric(
+      PostUi.metricEvent(
         ax,
-        "post:repost",
-        {uri, authorDid: Post.authorDid(post), logContext, feedDescriptor},
+        MetricEvent.postRepost,
+        {uri, authorDid: Post.authorDid(post), logContext, ?feedDescriptor},
       )
       client->Client.call(
         PostActions.repost,
-        {uri, cid, via: via->Option.map(({uri, cid}: via): via => {uri, cid})},
+        {uri, cid, via: ?(via->Option.map(({uri, cid}: via): via => {uri, cid}))},
       )
     },
   })
@@ -106,10 +86,10 @@ let usePostUnlikeMutation = (feedDescriptor, logContext, post) => {
   let ax = PostUi.useAnalytics()
   ReactQuery.useMutationWithVariables({
     ReactQuery.mutationFn: ({postUri, likeUri}: unlikeInput) => {
-      postReactionMetric(
+      PostUi.metricEvent(
         ax,
-        "post:unlike",
-        {uri: postUri, authorDid: Post.authorDid(post), logContext, feedDescriptor},
+        MetricEvent.postUnlike,
+        {uri: postUri, authorDid: Post.authorDid(post), logContext, ?feedDescriptor},
       )
       client->Client.call(PostActions.deleteLike, likeUri)
     },
@@ -121,10 +101,10 @@ let usePostUnrepostMutation = (feedDescriptor, logContext, post) => {
   let ax = PostUi.useAnalytics()
   ReactQuery.useMutationWithVariables({
     ReactQuery.mutationFn: ({postUri, repostUri}: unrepostInput) => {
-      postReactionMetric(
+      PostUi.metricEvent(
         ax,
-        "post:unrepost",
-        {uri: postUri, authorDid: Post.authorDid(post), logContext, feedDescriptor},
+        MetricEvent.postUnrepost,
+        {uri: postUri, authorDid: Post.authorDid(post), logContext, ?feedDescriptor},
       )
       client->Client.call(PostActions.deleteRepost, repostUri)
     },

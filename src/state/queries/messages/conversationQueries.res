@@ -13,7 +13,6 @@ type readResponse = {}
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external updateRead: Client.method<readParams, readResponse> = "updateRead"
 
-@module("#/state/queries") @scope("STALE") external forever: float = "INFINITY"
 let \"RQKEY_ROOT" = "convo"
 let \"RQKEY" = id => [\"RQKEY_ROOT", id]
 
@@ -23,7 +22,7 @@ let useConvoQuery = (props: Types.convoParams) => {
   ReactQuery.useStaleQuery({
     queryKey: \"RQKEY"(convoId),
     queryFn: async () => (await Client.call(client, getConvo, {convoId: convoId})).convo,
-    staleTime: forever,
+    staleTime: QueryTiming.staleForever,
   })
 }
 

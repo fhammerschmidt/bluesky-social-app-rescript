@@ -15,10 +15,6 @@ module Style = NativeStyle
 @module("./AvatarReadOnly") external rawAvatar: React.component<dict<unknown>> = "UserAvatar"
 @module("#/env") external isWebTouchDevice: bool = "IS_WEB_TOUCH_DEVICE"
 
-@module("#/state/queries/unstableProfileCache")
-external unstableCacheProfileView: (ReactQuery.client, Profile.view) => unknown =
-  "unstableCacheProfileView"
-
 type profileLink = {did: string, handle: string}
 @module("#/lib/routes/links") external makeProfileLink: profileLink => string = "makeProfileLink"
 

@@ -50,7 +50,7 @@ external forms: @as("#/view/screens/Storybook/Forms") _ => promise<
 > = "import"
 
 @val
-external links: @as("#/view/screens/Storybook/Links") _ => promise<
+external links: @as("#/view/screens/Storybook/StorybookLinks") _ => promise<
   {@as("Links") component: React.component<emptyProps>},
 > = "import"
 

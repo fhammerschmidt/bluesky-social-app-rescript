@@ -83,12 +83,15 @@ module Ready = {
       HomePagerUi.useNonReactiveCallback(() => {
         switch Nullable.toOption(maybeSelectedFeed) {
         | Some(feed) if JsValue.isTruthy(feed) =>
-          ax->HomePagerUi.displayMetric({
-            index: selectedIndex,
-            feedType: feedType(feed),
-            feedUrl: feed,
-            reason: #focus,
-          })
+          ax->PostUi.metricEvent(
+            MetricEvent.homeFeedDisplayed,
+            {
+              index: Int.toFloat(selectedIndex),
+              feedType: feedType(feed),
+              feedUrl: feed,
+              reason: "focus",
+            },
+          )
         | _ => ()
         }
       }),
@@ -104,7 +107,10 @@ module Ready = {
       setPressedIndex(None)
       switch Nullable.toOption(maybeFeed) {
       | Some(feed) if JsValue.isTruthy(feed) =>
-        ax->HomePagerUi.displayMetric({index, feedType: feedType(feed), feedUrl: feed})
+        ax->PostUi.metricEvent(
+          MetricEvent.homeFeedDisplayed,
+          {index: Int.toFloat(index), feedType: feedType(feed), feedUrl: feed},
+        )
       | _ => ()
       }
     }, (ax, setSelectedFeed, showHeader, allFeeds))
@@ -289,13 +295,7 @@ let \"HomeScreen" = React.component((props: HomeScreenUi.props) => {
           JsValue.isTruthy(HomeScreenUi.rkey(params)) =>
           props
           ->HomeScreenUi.navigation
-          ->ReactNavigation.navigateWithParams(
-            "StarterPack",
-            {
-              "rkey": HomeScreenUi.rkey(params),
-              "name": HomeScreenUi.packName(params),
-            },
-          )
+          ->CommonRoute.navigate(StarterPack({params: {rkey: params.rkey, name: params.name}}))
         | _ => ()
         }
       }

@@ -6,37 +6,6 @@ type haptics
 @module("#/lib/haptics/Haptics") external useHaptics: unit => haptics = "useHaptics"
 @send external confirm: haptics => unit = "confirm"
 
-type quoteMetricData = {
-  uri: string,
-  authorDid: string,
-  logContext: BookmarkButton.logContext,
-  feedDescriptor: Nullable.t<string>,
-}
-
-type shareMetricData = {
-  uri: string,
-  authorDid: string,
-  logContext: BookmarkButton.logContext,
-  feedDescriptor: Nullable.t<string>,
-  postContext: [#feed],
-}
-
-type nativeShareMetricData = {uri: string, authorDid: string, entryPoint: [#PostMenu], os: string}
-
-@send
-external quoteMetric: (PostUi.analytics, [#"post:clickQuotePost"], quoteMetricData) => unknown =
-  "metric"
-
-@send
-external shareMetric: (PostUi.analytics, [#"post:share"], shareMetricData) => unknown = "metric"
-
-@send
-external nativeShareMetric: (
-  PostUi.analytics,
-  [#"share:press:nativeShare"],
-  nativeShareMetricData,
-) => unknown = "metric"
-
 module Item = {
   type props = {
     testID: string,
@@ -124,14 +93,14 @@ let \"PostMenuControlItems" = React.component((props: props) => {
         feedItem,
         Nullable.make("app.bsky.feed.defs#interactionQuote"),
       )->ignore
-      quoteMetric(
+      PostUi.metricEvent(
         analytics,
-        #"post:clickQuotePost",
+        MetricEvent.postClickQuotePost,
         {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),
           logContext,
-          feedDescriptor,
+          ?feedDescriptor,
         },
       )->ignore
       openComposer({quote: post, logContext: #QuotePost})->ignore
@@ -139,27 +108,27 @@ let \"PostMenuControlItems" = React.component((props: props) => {
     JsValue.toUnknown()
   }
   let onShare = () => {
-    shareMetric(
+    PostUi.metricEvent(
       analytics,
-      #"post:share",
+      MetricEvent.postShare,
       {
         uri: PostView.uri(post),
         authorDid: ProfileModeration.did(PostModeration.author(post)),
         logContext,
-        feedDescriptor,
+        ?feedDescriptor,
         postContext: #feed,
       },
     )->ignore
     if ShareMenuItemsUi.isWeb {
-      ShareMenuItemsUi.uriMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:press:copyLink",
+        MetricEvent.sharePressCopyLink,
         {uri: PostView.uri(post)},
       )->ignore
     } else {
-      nativeShareMetric(
+      PostUi.metricEvent(
         analytics,
-        #"share:press:nativeShare",
+        MetricEvent.sharePressNativeShare,
         {
           uri: PostView.uri(post),
           authorDid: ProfileModeration.did(PostModeration.author(post)),

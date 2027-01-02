@@ -26,6 +26,11 @@ jest.mock('#/state/session', () => ({
 jest.mock('#/state/preferences/ModerationOptions', () => ({
   useModerationOpts: () => ({}),
 }))
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({
   usePostQuery: () => ({
     data: {cid: 'cid', record: mockRecord},
@@ -33,6 +38,11 @@ jest.mock('#/state/queries/post', () => ({
     isPending: false,
   }),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: undefined}),
 }))
@@ -40,8 +50,9 @@ jest.mock('@bsky/sdk/moderation', () => ({
   moderatePost: () => ({ui: () => undefined}),
   moderateProfile: () => ({ui: () => undefined}),
 }))
-jest.mock('#/types/bsky', () => ({
+jest.mock('rescript-atproto/src/LexiconSchema.res.js', () => ({
   matches: (_type: unknown, value: unknown) => !!value,
+  asMatch: (_type: unknown, value: unknown) => value || undefined,
 }))
 jest.mock('#/alf', () => ({
   atoms: new Proxy({}, {get: () => ({})}),

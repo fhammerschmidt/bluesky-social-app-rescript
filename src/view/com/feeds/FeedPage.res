@@ -43,13 +43,16 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   let onSoftReset = React.useCallback6(() => {
     if FeedPageUi.isAtHomeRoot(navigation) && isPageFocused {
       scrollToTop()
-      ProfileSectionUi.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
+      StructuredQueryKey.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
       setHasNew(false)
-      ax->FeedPageUi.refreshMetric({
-        feedType: FeedPageUi.feedType(feed),
-        feedUrl: feed,
-        reason: #"soft-reset",
-      })
+      ax->PostUi.metricEvent(
+        MetricEvent.feedRefresh,
+        {
+          feedType: FeedPageUi.feedType(feed),
+          feedUrl: feed,
+          reason: #"soft-reset",
+        },
+      )
     }
   }, (ax, navigation, isPageFocused, scrollToTop, queryClient, feed))
 
@@ -64,13 +67,16 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
   )
   let onPressLoadLatest = React.useCallback4(() => {
     scrollToTop()
-    ProfileSectionUi.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
+    StructuredQueryKey.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
     setHasNew(false)
-    ax->FeedPageUi.refreshMetric({
-      feedType: FeedPageUi.feedType(feed),
-      feedUrl: feed,
-      reason: #"load-latest",
-    })
+    ax->PostUi.metricEvent(
+      MetricEvent.feedRefresh,
+      {
+        feedType: FeedPageUi.feedType(feed),
+        feedUrl: feed,
+        reason: #"load-latest",
+      },
+    )
   }, (ax, scrollToTop, feed, queryClient))
 
   let shouldPrefetch = AppEnv.isNative && isPageAdjacent

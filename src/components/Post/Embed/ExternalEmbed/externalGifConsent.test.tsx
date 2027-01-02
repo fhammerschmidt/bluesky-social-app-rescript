@@ -113,6 +113,12 @@ function mockComponent(kind: string): ComponentType<Captured> {
     return createElement(View, {testID: kind}, props.children)
   }
 }
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   useDialogControl: () => mockControl,
   Outer: mockComponent('dialog'),

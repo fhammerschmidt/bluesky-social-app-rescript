@@ -89,7 +89,7 @@ module EmojiRoot = {
     children: React.element,
   }
 
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Root"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Root"
 }
 
 type emojiControl = {isOpen: bool}
@@ -97,10 +97,11 @@ type trigger = {props: dict<unknown>, state: Ui.interaction, control: emojiContr
 
 module EmojiTrigger = {
   type props = {label: string, children: trigger => React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Trigger"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Trigger"
 }
 
-@module("#/components/EmojiPicker") external emojiPicker: React.component<dict<unknown>> = "Picker"
+@module("#/components/EmojiPicker/EmojiPicker")
+external emojiPicker: React.component<dict<unknown>> = "Picker"
 
 module PressableScale = {
   type props = {

@@ -9,17 +9,10 @@ type key = [#searchTermHistory | #searchAccountHistory]
 external useStorage: (storage, (string, key)) => (option<array<string>>, array<string> => unit) =
   "useStorage"
 
-type profileQuery = {handles: array<string>, maintainData: bool}
-type profiles = {profiles: array<Profile.view>}
-type result = {data: option<profiles>}
-
-@module("#/state/queries/profile")
-external useProfilesQuery: profileQuery => result = "useProfilesQuery"
-
 type historyState = {
   termHistory: array<string>,
   accountHistory: array<string>,
-  accountHistoryProfiles: option<profiles>,
+  accountHistoryProfiles: option<ProfileQueries.profiles>,
   updateSearchHistory: (string, option<SearchParams.filters>) => unit,
   updateProfileHistory: Profile.view => unit,
   deleteSearchHistoryItem: string => unit,
@@ -33,10 +26,10 @@ let useHistory = (ax, did): historyState => {
   let termHistory = history->Option.getOr([])
   let (history, setAccountHistory) = useStorage(account, (scope, #searchAccountHistory))
   let accountHistory = history->Option.getOr([])
-  let {data: accountHistoryProfiles} = useProfilesQuery({
+  let accountHistoryProfiles = ProfileQueries.useProfilesQuery({
     handles: accountHistory,
     maintainData: true,
-  })
+  })->ReactQuery.fullDataOption
 
   let updateSearchHistory = React.useCallback2((q, searchFilters) =>
     if q !== "" {
@@ -70,11 +63,11 @@ let useHistory = (ax, did): historyState => {
   )
 
   let clearAllHistory = React.useCallback5(() => {
-    ax->PostUi.metric(
-      "search:recent:clearAll",
-      dict{
-        "termCount": V.toUnknown(termHistory->Array.length),
-        "profileCount": V.toUnknown(accountHistory->Array.length),
+    ax->PostUi.metricEvent(
+      MetricEvent.searchRecentClearAll,
+      {
+        termCount: Int.toFloat(termHistory->Array.length),
+        profileCount: Int.toFloat(accountHistory->Array.length),
       },
     )
     setTermHistory([])

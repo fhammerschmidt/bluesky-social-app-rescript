@@ -31,7 +31,7 @@ jest.mock('#/state/shell/ShellComposerState', () => ({
 jest.mock('#/state/emailVerification', () => ({
   useEmail: () => ({needsEmailVerification: mockNeedsEmailVerification}),
 }))
-jest.mock('#/state/util', () => ({
+jest.mock('#/state/ActiveElements', () => ({
   useCloseAllActiveElements: () => mockCloseAll,
 }))
 jest.mock('#/components/dialogs/EmailDialog', () => ({

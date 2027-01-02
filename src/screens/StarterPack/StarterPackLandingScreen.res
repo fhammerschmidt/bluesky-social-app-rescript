@@ -119,11 +119,7 @@ module LandingScreenLoaded = {
       } else {
         onContinue()
       }
-      PostUi.metric(
-        ax,
-        "starterPack:ctaPress",
-        dict{"starterPack": JsValue.toUnknown(Pack.uri(starterPack))},
-      )
+      PostUi.metricEvent(ax, MetricEvent.starterPackCtaPress, {starterPack: Pack.uri(starterPack)})
     }
     let onJoinWithoutPress = () =>
       if isClip == Some(true) {

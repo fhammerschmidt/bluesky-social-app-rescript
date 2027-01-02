@@ -1,25 +1,27 @@
-module U = SearchAutocompleteInputUi
 module Native = NativeView
-module Input = NativeTextInput
-module Ref = ReactRef
-module V = JsValue
-module O = JsObject
 module Item = AutocompleteItemTypes
 
-type props = U.props
+type props = SearchAutocompleteInputUi.props
 
 // Web: floating Sift results anchored to the search input.
-let \"SearchAutocompleteInput" = React.component((props: props) => {
-  let fixedParams = props->U.fixedParams->Option.getOr(false)
-  let onSelectProfile = props->U.onSelectProfile
-  let onSelectSearch = props->U.onSelectSearch
-  let value = props->U.value->Option.getOr("")
-  let onFocus = props->U.onFocus
-  let onBlur = props->U.onBlur
-  let onChangeText = props->U.onChangeText
-  let inputRefProp = props->U.inputRef
+@react.componentWithProps
+let make = (
+  {
+    ?fixedParams,
+    ?onSelectProfile,
+    ?onSelectSearch,
+    ?value,
+    ?onFocus,
+    ?onBlur,
+    ?onChangeText,
+    ref: ?inputRefProp,
+  } as props: props,
+) => {
+  let fixedParams = fixedParams->Option.getOr(false)
+  let value = value->Option.getOr("")
+  let inputRefProp = inputRefProp->Option.getOr(ReactRef.Undefined)
   let rest =
-    props->O.omitOwnEnumerable([
+    props->JsObject.omitOwnEnumerable([
       "fixedParams",
       "onSelectProfile",
       "onSelectSearch",
@@ -30,12 +32,15 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
       "ref",
     ])
 
-  let navigation = U.useNavigation()
+  let navigation = ReactNavigation.useNavigation()
   let (focused, setFocused) = ReactState.useBoolState(false)
   // Escape dismisses without blurring; a keystroke or refocus reopens.
   let (dismissed, setDismissed) = ReactState.useBoolState(false)
   let inputRef = React.useRef(Nullable.null)
-  let sift = Sift.useSift({offset: U.pSm->AdvancedSearchAutocompleteUi.padding, placement: #bottom})
+  let sift = Sift.useSift({
+    offset: RescriptUi.padding(RescriptUi.pSm),
+    placement: #bottom,
+  })
   let active = focused && !dismissed
   let items = TopicAutocomplete.useSearchAutocomplete(active && !fixedParams ? value : "")
   let showDropdown = active && !fixedParams && value->String.length > 0 && items->Array.length > 0
@@ -54,50 +59,53 @@ let \"SearchAutocompleteInput" = React.component((props: props) => {
         ->Array.indexOf(item)
       onSelectProfile->Option.forEach(f => f(profile, position))
     | Item.Search({value}) => onSelectSearch->Option.forEach(f => f(value))
-    | Item.Topic({value}) => navigation->U.navigateTopic(#TopicFeed, {value: value})
+    | Item.Topic({value}) => navigation->CommonRoute.navigate(TopicFeed({params: {value: value}}))
     | _ => ()
     }
     switch inputRef.current {
-    | Nullable.Value(target) => target->Input.blur
+    | Nullable.Value(target) => target->NativeTextInput.blur
     | _ => ()
     }
   }
 
   let {setAnchor} = sift->Sift.refs
   let targetProps = sift->Sift.targetProps
-  let inputAnchorRef = targetProps->U.anchorRef
-  let comboboxProps = targetProps->O.omitOwnEnumerable(["ref"])
+  let inputAnchorRef = targetProps->SearchAutocompleteInputUi.anchorRef
+  let comboboxProps = targetProps->JsObject.omitOwnEnumerable(["ref"])
   <Native.AnchorLayout
     collapsable=false ref=setAnchor onLayout={() => sift->Sift.updatePosition->ignore}
   >
-    {React.jsx(
-      U.searchInput,
-      dict{
-        ...rest,
-        ...comboboxProps,
-        "ref": V.toUnknown(
-          ReactRefInterop.mergeRefs([inputRefProp, inputAnchorRef, Ref.Object(inputRef)]),
-        ),
-        "value": V.toUnknown(value),
-        "onChangeText": V.toUnknown(text => {
-          setDismissed(false)
-          onChangeText->Option.forEach(f => f(text))
-        }),
-        "onFocus": V.toUnknown(e => {
-          setDismissed(false)
-          setFocused(true)
-          onFocus->Option.forEach(f => f(e))
-        }),
-        "onBlur": V.toUnknown(e => {
-          setFocused(false)
-          onBlur->Option.forEach(f => f(e))
-        }),
-      },
-    )}
+    <SearchInput
+      {...SearchAutocompleteInputUi.forwardedSearchProps(
+        dict{
+          ...rest,
+          ...comboboxProps,
+          "ref": JsValue.toUnknown(
+            ReactRefInterop.mergeRefs([inputRefProp, inputAnchorRef, ReactRef.Object(inputRef)]),
+          ),
+          "value": JsValue.toUnknown(value),
+          "onChangeText": JsValue.toUnknown(text => {
+            setDismissed(false)
+            onChangeText->Option.forEach(f => f(text))
+          }),
+          "onFocus": JsValue.toUnknown(e => {
+            setDismissed(false)
+            setFocused(true)
+            onFocus->Option.forEach(f => f(e))
+          }),
+          "onBlur": JsValue.toUnknown(e => {
+            setFocused(false)
+            onBlur->Option.forEach(f => f(e))
+          }),
+        },
+      )}
+    />
     {showDropdown
       ? <Autocomplete
           sift data=items onSelect onDismiss={() => setDismissed(true)} fullWidth=true
         />
       : React.null}
   </Native.AnchorLayout>
-})
+}
+
+let \"SearchAutocompleteInput" = make

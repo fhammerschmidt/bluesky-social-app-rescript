@@ -92,11 +92,7 @@ module Intro = {
         size=#large
         color=#secondary
         onPress={() => {
-          PostUi.metric(
-            ax,
-            "invite:dialog:open",
-            dict{"logContext": JsValue.toUnknown("FindContactsSettings")},
-          )
+          PostUi.metricEvent(ax, MetricEvent.inviteDialogOpen, {logContext: #FindContactsSettings})
           BadgeUi.openDialog(inviteFriendsControl)
         }}
         style={Style.Array([RescriptUi.flex1, RescriptUi.justifyCenter])}
@@ -155,7 +151,7 @@ module MatchItem = {
             profile
             moderationOpts
             logContext=#FindContacts
-            onFollow={() => PostUi.metric(ax, "contacts:settings:follow", dict{})}
+            onFollow={() => PostUi.metricEvent(ax, MetricEvent.contactsSettingsFollow, {})}
           />
           {!isFollowing(shadow)
             ? <FindContactsSettingsUi.Button
@@ -220,10 +216,10 @@ module StatusHeader = {
             break
           }
         }
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "contacts:settings:followAll",
-          dict{"followCount": JsValue.toUnknown(didsToFollow->Array.length)},
+          MetricEvent.contactsSettingsFollowAll,
+          {followCount: Int.toFloat(didsToFollow->Array.length)},
         )
         let uris = await Wait.wait(
           500.,
@@ -311,7 +307,7 @@ module StatusFooter = {
         await Client.call(client, FindContactsSettingsUi.removeDataMethod, dict{})
         ()
       },
-      onMutate: () => PostUi.metric(ax, "contacts:settings:removeData", dict{}),
+      onMutate: () => PostUi.metricEvent(ax, MetricEvent.contactsSettingsRemoveData, {}),
       onSuccess: _ => {
         FindContactsSettingsUi.showToast(l(Lingui.msgTag`Contacts removed`))
         Query.setQueryData(
@@ -376,10 +372,10 @@ module StatusFooter = {
             let daysSinceLastSync = Math.floor(
               (Date.now() - Date.getTime(Date.fromString(syncedAt))) / 86400000.,
             )
-            PostUi.metric(
+            PostUi.metricEvent(
               ax,
-              "contacts:settings:resync",
-              dict{"daysSinceLastSync": JsValue.toUnknown(daysSinceLastSync)},
+              MetricEvent.contactsSettingsResync,
+              {daysSinceLastSync: daysSinceLastSync},
             )
           }}
           size=#small
@@ -459,7 +455,7 @@ module SyncStatus = {
         ()
       },
       onMutate: async did => {
-        PostUi.metric(ax, "contacts:settings:dismiss", dict{})
+        PostUi.metricEvent(ax, MetricEvent.contactsSettingsDismiss, {})
         FindContactsQueries.optimisticRemoveMatch(queryClient, did)
       },
       onError: err => {
@@ -520,12 +516,12 @@ let \"FindContactsSettingsScreen" = React.component((_props: props) => {
   let isFocused = ReactNavigation.useIsFocused()
   let logPresented = React.useEffectEvent(() => {
     let status = data->Nullable.toOption->Option.flatMap(d => d.syncStatus->Nullable.toOption)
-    PostUi.metric(
+    PostUi.metricEvent(
       ax,
-      "contacts:settings:presented",
-      dict{
-        "hasPreviouslySynced": JsValue.toUnknown(JsValue.isTruthy(status)),
-        "matchCount": JsValue.toUnknown(status->Option.map(s => s.matchesCount)),
+      MetricEvent.contactsSettingsPresented,
+      {
+        hasPreviouslySynced: JsValue.isTruthy(status),
+        matchCount: ?(status->Option.map(s => Int.toFloat(s.matchesCount))),
       },
     )
   })

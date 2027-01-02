@@ -70,16 +70,17 @@ module PollButton = {
 
 module EmojiRoot = {
   type props = {nextFocusRef: inputRef, children: React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Root"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Root"
 }
 
 module EmojiTrigger = {
   type props = {label: string, children: {"props": dict<unknown>} => React.element}
-  @module("#/components/EmojiPicker") external make: React.component<props> = "Trigger"
+  @module("#/components/EmojiPicker/EmojiPicker") external make: React.component<props> = "Trigger"
 }
 
 module EmojiPicker = {
-  @module("#/components/EmojiPicker") external make: React.component<dict<unknown>> = "Picker"
+  @module("#/components/EmojiPicker/EmojiPicker")
+  external make: React.component<dict<unknown>> = "Picker"
 }
 
 module Button = {

@@ -26,6 +26,11 @@ const mockBack = jest.fn((_p: P) => {})
 jest.mock('#/state/queries/resolveUri', () => ({
   useResolveDidQuery: (name: string) => mockResolve(name),
 }))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (p: unknown) => mockQuery(p),
 }))

@@ -21,25 +21,13 @@ let footer = (hasNextPage, isFetchingNextPage) =>
   Null.make(AppList.Accessory.element(<Lists.Footer hasNextPage isFetchingNextPage />))
 
 let loaded = (ax, tab, count) =>
-  PostUi.metric(
-    ax,
-    "search:results:loaded",
-    dict{
-      "tab": JsValue.toUnknown(tab),
-      "initialCount": JsValue.toUnknown(count),
-    },
-  )
+  PostUi.metricEvent(ax, MetricEvent.searchResultsLoaded, {tab, initialCount: Int.toFloat(count)})
 
 let pressed = (ax, tab, resultType, position, uri) =>
-  PostUi.metric(
+  PostUi.metricEvent(
     ax,
-    "search:result:press",
-    dict{
-      "tab": JsValue.toUnknown(tab),
-      "resultType": JsValue.toUnknown(resultType),
-      "position": JsValue.toUnknown(position),
-      "uri": JsValue.toUnknown(uri),
-    },
+    MetricEvent.searchResultPress,
+    {?tab, resultType, position: Int.toFloat(position), uri},
   )
 
 module SearchPost = {
@@ -47,7 +35,14 @@ module SearchPost = {
   let make = (~from: option<SearchPostsV2.sort>, ~position, ~post) => {
     let ax = PostUi.useAnalytics()
     let onBeforePress = React.useCallback4(
-      () => pressed(ax, from, "post", position, Post.uri(post)),
+      () =>
+        pressed(
+          ax,
+          from :> option<[#top | #latest | #people | #feeds | #starterPacks]>,
+          #post,
+          position,
+          Post.uri(post),
+        ),
       (ax, from, position, post),
     )
     <PostCard post onBeforePress />
@@ -126,7 +121,12 @@ module PostResults = {
       Some(
         () =>
           switch sort {
-          | Some(sort) => loaded(ax, sort, items->Array.length)
+          | Some(sort) =>
+            loaded(
+              ax,
+              sort :> [#top | #latest | #people | #feeds | #starterPacks],
+              items->Array.length,
+            )
           | None => ()
           },
       ),
@@ -183,7 +183,7 @@ module SearchProfile = {
     let ax = PostUi.useAnalytics()
     <ProfileCard
       profile
-      onPress={_ => pressed(ax, "people", "profile", position, ProfileModeration.did(profile))}
+      onPress={_ => pressed(ax, Some(#people), #profile, position, ProfileModeration.did(profile))}
     />
   }
 }
@@ -219,7 +219,7 @@ module PeopleResults = {
       () => pageValues(data, (page: ActorSearchQueries.page) => page.actors),
       [data],
     )
-    let track = Once.useCallOnce(Some(() => loaded(ax, "people", profiles->Array.length)))
+    let track = Once.useCallOnce(Some(() => loaded(ax, #people, profiles->Array.length)))
     if isFetched {
       track(None)
     }
@@ -254,7 +254,7 @@ module SearchFeedCard = {
   @react.component
   let make = (~position, ~view) => {
     let ax = PostUi.useAnalytics()
-    <FeedCard view onPress={() => pressed(ax, "feeds", "feed", position, Feed.uri(view))} />
+    <FeedCard view onPress={() => pressed(ax, Some(#feeds), #feed, position, Feed.uri(view))} />
   }
 }
 
@@ -274,7 +274,7 @@ module FeedResults = {
     } = FeedQueries.usePopularFeedsSearch({query, enabled: active})
     let feeds = React.useMemo1(() => pageValues(data, FeedQueries.pageFeeds), [data])
     let onEndReached = useEndReached(isFetching, error, hasNextPage, fetchNextPage)
-    let track = Once.useCallOnce(Some(() => loaded(ax, "feeds", feeds->Array.length)))
+    let track = Once.useCallOnce(Some(() => loaded(ax, #feeds, feeds->Array.length)))
     if isFetched {
       track(None)
     }
@@ -315,7 +315,7 @@ module SearchPack = {
     <SearchStarterPackCard
       view
       onPress={Nullable.make(() =>
-        pressed(ax, "starterPacks", "starterPack", position, Pack.uri(view))
+        pressed(ax, Some(#starterPacks), #starterPack, position, Pack.uri(view))
       )}
     />
   }
@@ -347,7 +347,7 @@ module PackResults = {
       () => pageValues(data, (page: StarterPackSearch.page) => page.starterPacks),
       [data],
     )
-    let track = Once.useCallOnce(Some(() => loaded(ax, "starterPacks", packs->Array.length)))
+    let track = Once.useCallOnce(Some(() => loaded(ax, #starterPacks, packs->Array.length)))
     if isFetched {
       track(None)
     }

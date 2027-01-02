@@ -2,7 +2,7 @@ module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
 module Inner = {
-  type props = {status: LiveDialogUi.statusView, embed: LiveDialogUi.embedView}
+  type props = {status: LiveStatusTypes.status, embed: LiveStatusTypes.embedView}
 
   let make = React.component(({status, embed}: props) => {
     let control = LanguagePickerUi.useDialogContext()
@@ -14,28 +14,30 @@ module Inner = {
     let liveLinkUrl = UrlHelpers.definitelyUrl(liveLink)
     let debouncedUrl = LiveDialogUi.useDebouncedUrl(liveLinkUrl, 500.)
     let isDirty = liveLinkUrl != Null.make(embed.externalData.uri)
-    let {
-      data: linkMeta,
-      isSuccess: hasValidLinkMeta,
-      isLoading: linkMetaLoading,
-      error: linkMetaError,
-    } = LiveDialogUi.useLiveLinkMetaQuery(debouncedUrl)
+    let query = LiveNowState.useLiveLinkMetaQuery(debouncedUrl)
+    let linkMetaError = ReactQuery.fullErrorObserved(query)
+    let linkMetaLoading = ReactQuery.fullLoadingObserved(query)
+    let hasValidLinkMeta = ReactQuery.fullSuccessObserved(query)
+    let linkMeta = ReactQuery.fullOptionalDataOption(query)
     let record = React.useMemo1(
       () => LiveNowUtils.getValidLiveStatusRecord(status->LiveStatusTypes.record),
       [status],
     )
     let durationMinutes = record->Null.toOption->Option.flatMap(record => record.durationMinutes)
     let createdAt = record->Null.toOption->Option.map(record => record.createdAt)
-    let {mutate: goLive, isPending: isGoingLive, error: goLiveError} = LiveDialogUi.editLiveStatus(
+    let {
+      mutate: goLive,
+      isPending: isGoingLive,
+      error: goLiveError,
+    } = LiveStatusUpsert.useUpsertLiveStatusMutation(
       durationMinutes->Option.getOr(0.),
-      linkMeta,
+      Nullable.fromOption(linkMeta),
       createdAt,
     )
-    let {
-      mutate: removeLiveStatus,
-      isPending: isRemovingLiveStatus,
-      error: removeLiveStatusError,
-    } = LiveDialogUi.useRemoveLiveStatusMutation()
+    let removeMutation = LiveNowState.useRemoveLiveStatusMutation()
+    let removeLiveStatusError = ReactQuery.fullMutationError(removeMutation)
+    let isRemovingLiveStatus = ReactQuery.fullMutationPending(removeMutation)
+    let removeLiveStatus = ReactQuery.fullMutationMutate(removeMutation)
     let (minutesUntilExpiry, expiryDateTime) = React.useMemo2(() => {
       let expiry = switch status->LiveStatusTypes.expiresAtNullable {
       | Nullable.Value(expiresAt) => Date.fromString(expiresAt)
@@ -153,8 +155,8 @@ module Inner = {
 
 type props = {
   control: BadgeUi.dialogControl,
-  status: LiveDialogUi.statusView,
-  embed: LiveDialogUi.embedView,
+  status: LiveStatusTypes.status,
+  embed: LiveStatusTypes.embedView,
 }
 
 let \"EditLiveDialog" = React.component(({control, status, embed}: props) =>

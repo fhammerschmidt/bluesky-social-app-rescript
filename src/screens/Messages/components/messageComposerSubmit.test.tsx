@@ -128,7 +128,7 @@ jest.mock('#/alf', () => ({
   utils: {alpha: () => '#000'},
 }))
 jest.mock('#/components/GlassView', () => ({GlassView: MockView}))
-jest.mock('#/components/EmojiPicker', () => ({
+jest.mock('#/components/EmojiPicker/EmojiPicker', () => ({
   Root: ({children}: PropsWithChildren) => <MockView>{children}</MockView>,
   Trigger: () => null,
   Picker: () => null,

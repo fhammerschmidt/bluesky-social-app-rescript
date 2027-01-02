@@ -3,7 +3,7 @@ module Ui = RescriptUi
 
 let useFindAccounts = navigation => React.useCallback1(_ => {
     if AppEnv.isWeb {
-      ReactNavigation.navigateWithParams(navigation, "Search", dict{})
+      CommonRoute.navigate(navigation, Search({params: {q: ?None}}))
     } else {
       ReactNavigation.dispatch(navigation, NavigationActions.getTabNavigationAction(#Search, None))
       ReactNavigation.popToTop(navigation)
@@ -11,7 +11,7 @@ let useFindAccounts = navigation => React.useCallback1(_ => {
   }, [navigation])
 
 let useDiscoverFeeds = navigation =>
-  React.useCallback1(_ => ReactNavigation.navigate(navigation, "Feeds"), [navigation])
+  React.useCallback1(_ => CommonRoute.navigate(navigation, Feeds({params: ()})), [navigation])
 
 let textCenter = Styles.s->Dict.getUnsafe("textCenter")
 let mt20 = Styles.s->Dict.getUnsafe("mt20")

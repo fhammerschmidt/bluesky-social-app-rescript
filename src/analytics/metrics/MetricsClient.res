@@ -4,7 +4,7 @@ type batch = {events: array<event>}
 type t = {
   mutable maxBatchSize: int,
   start: unit => unit,
-  track: 'payload 'metadata. (string, 'payload, option<'metadata>) => unit,
+  track: 'payload 'metadata. (MetricEvent.event<'payload>, 'payload, option<'metadata>) => unit,
   flush: unit => unit,
 }
 
@@ -144,7 +144,7 @@ let make = () => {
       let event = {
         source: #app,
         time: Date.now(),
-        event,
+        event: (event :> string),
         payload: JsValue.toUnknown(payload),
         metadata: switch metadata {
         | Some(metadata) => JsValue.toUnknown(metadata)

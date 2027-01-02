@@ -30,10 +30,8 @@ let dismissOpenedPush = async (identifier, moderation) => {
   }
 }
 
-@module("#/state/util")
+@module("#/state/ActiveElements")
 external useCloseAllActiveElements: unit => unit => unit = "useCloseAllActiveElements"
-
-@send external metric: (PostUi.analytics, string, 'data) => unit = "metric"
 
 let navigateToChat = (navigation, payload) => {
   ReactNavigation.dispatchWithState(navigation, state => {
@@ -115,7 +113,7 @@ let useNotificationsHandler = () => {
       switch Payload.classify(payload) {
       | Moderation(parsed) =>
         if forCurrentAccount(payload) {
-          invalidateModeration(parsed.recipientDid)
+          invalidateModeration(ModerationPush.recipientDid(parsed))
           Navigation.navigate(Payload.moderationDestination(parsed))->ignore
         } else {
           prepareAccountSwitch(payload)
@@ -223,10 +221,10 @@ let useNotificationsHandler = () => {
             )
           | Value(payload) =>
             Log.debug(logger, "User pressed a notification, opening notifications tab", dict{})
-            metric(
+            PostUi.metricEvent(
               ax,
-              "notifications:openApp",
-              {"reason": Payload.reason(payload), "causedBoot": false},
+              MetricEvent.notificationsOpenApp,
+              {reason: Payload.metricReason(payload), causedBoot: false},
             )
 
             // The Notifications screen chooses which notifications have been seen.

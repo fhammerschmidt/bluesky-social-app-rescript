@@ -3,7 +3,6 @@
 module PostView = RescriptAtproto.PostView
 
 type feedback = FeedFeedback.state
-@get external feedDescriptor: feedback => Nullable.t<string> = "feedDescriptor"
 
 type rowKind = [#sliceItem | #videoGridRow]
 
@@ -17,46 +16,6 @@ type context = {
   seenPostUrisRef: React.ref<Set.t<string>>,
   seenPerPostUrisRef: React.ref<Set.t<string>>,
 }
-
-type layout = [#single | #carousel | #grid]
-
-type photoImpression = {
-  layout: layout,
-  totalImages: float,
-  postUri: string,
-  postAuthorDid: string,
-  feedDescriptor: string,
-}
-
-type postView = {
-  uri: string,
-  authorDid: string,
-  isReply: bool,
-  logContext: [#FeedItem],
-  feedDescriptor: string,
-  position: option<float>,
-}
-
-type standardSiteView = {url: string}
-type liveView = {subject: string, feed: string}
-
-@send
-external photoMetric: (
-  PostUi.analytics,
-  [#"post:photoEmbed:impression"],
-  photoImpression,
-) => unknown = "metric"
-
-@send external postViewMetric: (PostUi.analytics, [#"post:view"], postView) => unknown = "metric"
-
-@send
-external standardSiteMetric: (
-  PostUi.analytics,
-  [#"embed:standardSite:view"],
-  standardSiteView,
-) => unknown = "metric"
-
-@send external liveMetric: (PostUi.analytics, [#"live:view:post"], liveView) => unknown = "metric"
 
 // The original TS narrows the embed once, then reads the same SDK object
 // through its named fields. These read-only projections preserve those reads.
@@ -77,8 +36,8 @@ type record = {reply: Nullable.t<reply>}
 @get external length: array<'a> => float = "length"
 
 let descriptor = context =>
-  switch feedDescriptor(context.feedFeedback) {
-  | Nullable.Value(value) if JsValue.isTruthy(value) => value
+  switch context.feedFeedback.feedDescriptor {
+  | Some(value) if JsValue.isTruthy(value) => value
   | _ => context.feed
   }
 
@@ -92,7 +51,10 @@ let onPostSeen = (context, post) => {
       )
     ) {
       context.ax
-      ->standardSiteMetric(#"embed:standardSite:view", {url: externalEmbed(post).externalData.uri})
+      ->PostUi.metricEvent(
+        MetricEvent.embedStandardSiteView,
+        {url: externalEmbed(post).externalData.uri},
+      )
       ->ignore
     }
     if (
@@ -117,8 +79,8 @@ let onPostSeen = (context, post) => {
       }
       let layout = totalImages == 1.0 ? #single : expanded ? #carousel : #grid
       context.ax
-      ->photoMetric(
-        #"post:photoEmbed:impression",
+      ->PostUi.metricEvent(
+        MetricEvent.postPhotoEmbedImpression,
         {
           layout,
           totalImages,
@@ -134,15 +96,15 @@ let onPostSeen = (context, post) => {
 
 let logPostView = (context, postItem, post, position) => {
   context.ax
-  ->postViewMetric(
-    #"post:view",
+  ->PostUi.metricEvent(
+    MetricEvent.postView,
     {
       uri: PostView.uri(post),
       authorDid: PostView.author(post).did,
       isReply: JsValue.isTruthy(record(postItem).reply),
       logContext: #FeedItem,
       feedDescriptor: descriptor(context),
-      position,
+      ?position,
     },
   )
   ->ignore
@@ -177,7 +139,10 @@ let track = (context, row: PostFeedRows.row) => {
       if !Set.has(context.seenActorWithStatusRef.current, actorDid(actor)) {
         context.seenActorWithStatusRef.current->Set.add(actorDid(actor))
         context.ax
-        ->liveMetric(#"live:view:post", {subject: actorDid(actor), feed: context.feed})
+        ->PostUi.metricEvent(
+          MetricEvent.liveViewPost,
+          {subject: actorDid(actor), feed: context.feed},
+        )
         ->ignore
       }
     }

@@ -3,16 +3,6 @@ module DialogOuter = {
   @module("#/components/Dialog") external make: React.component<props> = "Outer"
 }
 
-module DialogHandle = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}
-
-module DialogClose = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Close"
-}
-
 module Divider = {
   type props = {}
   @module("#/components/Divider") external make: React.component<props> = "Divider"

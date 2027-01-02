@@ -12,7 +12,7 @@ jest.mock('#/state/events', () => ({}))
 jest.mock('#/state/messages/currentConvoId', () => ({}))
 jest.mock('#/state/session', () => ({}))
 jest.mock('#/state/shell/loggedOutState', () => ({}))
-jest.mock('#/state/util', () => ({}))
+jest.mock('#/state/ActiveElements', () => ({}))
 jest.mock('#/routes', () => ({}))
 
 it('keeps a push until its recipient account is ready, then consumes it once', () => {

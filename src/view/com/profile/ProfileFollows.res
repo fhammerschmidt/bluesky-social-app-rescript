@@ -24,7 +24,7 @@ let make = React.component(({name}: props) => {
   let isSortEnabled = ProfileFollowListUi.useSortEnabled(ax)
   let onPressFindAccounts = React.useCallback1(() =>
     if ProfileFollowListUi.isWeb {
-      navigation->Navigation.navigateWithParams("Search", dict{})
+      navigation->CommonRoute.navigate(Search({params: {q: ?None}}))
     } else {
       navigation->Navigation.dispatch(NavigationActions.getTabNavigationAction(#Search, None))
       navigation->Navigation.popToTop

@@ -99,3 +99,11 @@ let hasWebCodecs = () => typeof(videoEncoder) != #undefined && typeof(videoDecod
 @get external videoHeight: element => float = "videoHeight"
 @set external setOnLoadedMetadata: (element, unit => unit) => unit = "onloadedmetadata"
 @set external setOnError: (element, unit => unit) => unit = "onerror"
+
+@val @scope("document")
+external addVisibilityListener: (@as("visibilitychange") _, unit => unit) => unit =
+  "addEventListener"
+
+@val @scope("document")
+external removeVisibilityListener: (@as("visibilitychange") _, unit => unit) => unit =
+  "removeEventListener"

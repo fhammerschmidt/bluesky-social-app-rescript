@@ -106,7 +106,7 @@ let make = React.component(({name}: props) => {
   <>
     {showFollowersPromo
       ? <FollowersPromoBanner
-          onPress={() => navigation->Navigation.navigate("FindContactsSettings")}
+          onPress={() => navigation->CommonRoute.navigate(FindContactsSettings({params: ()}))}
           onDismiss={() => setFollowersPromoDismissed(Some(true))}
         />
       : ReactElements.falseNode}

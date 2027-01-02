@@ -49,7 +49,7 @@ external postSchema: LexiconBindings.schema<PostRecord.postRecord> = "post"
 @module("#/lexicons") @scope(("app", "bsky", "feed", "post"))
 external postCollection: string = "$type"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchXrpcError: (JsPromise.reason, Client.method<'a, 'b>) => option<string> =
   "matchXrpcError"
 

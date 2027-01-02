@@ -141,7 +141,12 @@ module Inner = {
               )
               switch fromSubscription(activitySubscription) {
               | Disabled =>
-                ax.metric("activitySubscription:disable", dict{}, None)
+                Analytics.metricEvent(
+                  ax :> Analytics.baseContext,
+                  MetricEvent.activitySubscriptionDisable,
+                  {},
+                  None,
+                )
                 Toast.showText(
                   l(
                     Lingui.msgTag`You will no longer receive notifications for ${Lingui.Text(
@@ -152,14 +157,13 @@ module Inner = {
                 )
                 removeSubscription(queryClient, ProfileModeration.did(profile))
               | preference =>
-                ax.metric(
-                  "activitySubscription:enable",
-                  dict{
-                    "setting": JsValue.toUnknown(
-                      preference === PostsAndReplies || preference === RepliesOnly
-                        ? "posts_and_replies"
-                        : "posts",
-                    ),
+                Analytics.metricEvent(
+                  ax :> Analytics.baseContext,
+                  MetricEvent.activitySubscriptionEnable,
+                  {
+                    setting: preference === PostsAndReplies || preference === RepliesOnly
+                      ? #posts_and_replies
+                      : #posts,
                   },
                   None,
                 )

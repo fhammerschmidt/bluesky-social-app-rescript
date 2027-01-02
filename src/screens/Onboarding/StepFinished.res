@@ -101,16 +101,16 @@ let saveProfile = async (pdsClient, ax, profileStepResults: State.profileResults
     }
     next
   })
-  ax->PostUi.metric(
-    "onboarding:finished:avatarResult",
-    dict{
-      "avatarResult": JsValue.toUnknown(
-        profileStepResults.isCreatedAvatar
-          ? "created"
-          : JsValue.isTruthy(profileStepResults.image)
-          ? "uploaded"
-          : "default",
-      ),
+  ax->PostUi.metricEvent(
+    MetricEvent.onboardingFinishedAvatarResult,
+    {
+      avatarResult: if profileStepResults.isCreatedAvatar {
+        #created
+      } else if JsValue.isTruthy(profileStepResults.image) {
+        #uploaded
+      } else {
+        #default
+      },
     },
   )
 }
@@ -199,7 +199,7 @@ let \"StepFinished" = React.component((_props: props) => {
           ReactQuery.invalidateQueries(
             queryClient,
             {
-              queryKey: ChangeHandleUi.profileKey(
+              queryKey: ProfileQueryCache.\"RQKEY"(
                 Client.did(pdsClient)->Nullable.toOption->Option.getOr(""),
               ),
             },
@@ -213,11 +213,11 @@ let \"StepFinished" = React.component((_props: props) => {
         startProgressGuide(#"follow-10")
         dispatch(State.Finish({}))
         onboardDispatch(OnboardingLayoutUi.Finish({}))
-        ax->PostUi.metric(
-          "onboarding:finished:nextPressed",
-          dict{
-            "usedStarterPack": JsValue.toUnknown(JsValue.isTruthy(starterPack)),
-            "starterPackName": JsValue.toUnknown(
+        ax->PostUi.metricEvent(
+          MetricEvent.onboardingFinishedNextPressed,
+          {
+            usedStarterPack: JsValue.isTruthy(starterPack),
+            starterPackName: ?(
               starterPack
               ->Option.filter(JsValue.isTruthy)
               ->Option.flatMap(
@@ -225,21 +225,21 @@ let \"StepFinished" = React.component((_props: props) => {
                   LexiconBindings.asType(LexiconBindings.starterPack, Pack.record(pack))
                   ->Nullable.toOption
                   ->Option.map(record => record.name),
-              ),
+              )
             ),
-            "starterPackCreator": JsValue.toUnknown(
+            starterPackCreator: ?(
               starterPack
               ->Nullable.fromOption
               ->Nullable.toOption
-              ->Option.map(pack => Profile.did(Pack.creator(pack))),
+              ->Option.map(pack => Profile.did(Pack.creator(pack)))
             ),
-            "starterPackUri": JsValue.toUnknown(
-              starterPack->Nullable.fromOption->Nullable.toOption->Option.map(Pack.uri),
+            starterPackUri: ?(
+              starterPack->Nullable.fromOption->Nullable.toOption->Option.map(Pack.uri)
             ),
-            "profilesFollowed": JsValue.toUnknown(
+            profilesFollowed: Int.toFloat(
               listItems->Nullable.fromOption->Nullable.toOption->Option.mapOr(0, Array.length),
             ),
-            "feedsPinned": JsValue.toUnknown(
+            feedsPinned: Int.toFloat(
               starterPack
               ->Nullable.fromOption
               ->Nullable.toOption
@@ -250,12 +250,12 @@ let \"StepFinished" = React.component((_props: props) => {
         )
         switch (starterPack, listItems) {
         | (Some(pack), Some(items)) if JsValue.isTruthy(pack) && Array.length(items) > 0 =>
-          ax->PostUi.metric(
-            "starterPack:followAll",
-            dict{
-              "logContext": JsValue.toUnknown("Onboarding"),
-              "starterPack": JsValue.toUnknown(Pack.uri(pack)),
-              "count": JsValue.toUnknown(Array.length(items)),
+          ax->PostUi.metricEvent(
+            MetricEvent.starterPackFollowAll,
+            {
+              logContext: #Onboarding,
+              starterPack: Pack.uri(pack),
+              count: Int.toFloat(Array.length(items)),
             },
           )
         | _ => ()

@@ -118,40 +118,6 @@ let publishErrorMessage = (error, posts: array<T.post>, i18n) => {
 @module("#/state/preferences/LanguagePreferences")
 external fromPostLanguages: array<string> => string = "fromPostLanguages"
 
-type postCreateMetric = {
-  imageCount: int,
-  isReply: bool,
-  isPartOfThread: bool,
-  hasLink: bool,
-  hasQuote: bool,
-  langs: string,
-  logContext: [#Composer],
-}
-
-type threadCreateMetric = {postCount: int, isReply: bool}
-type inviteMetric = {convoId: string, method: [#post]}
-
-@send
-external postCreateMetric: (
-  ComposerClose.analytics,
-  @as("post:create") _,
-  postCreateMetric,
-) => unit = "metric"
-
-@send
-external threadCreateMetric: (
-  ComposerClose.analytics,
-  @as("thread:create") _,
-  threadCreateMetric,
-) => unit = "metric"
-
-@send
-external inviteMetric: (
-  ComposerClose.analytics,
-  @as("groupchat:inviteLink:shared") _,
-  inviteMetric,
-) => unit = "metric"
-
 let reportPublishMetrics = (
   ax,
   postUri,
@@ -162,37 +128,42 @@ let reportPublishMetrics = (
 ) => {
   if V.isTruthy(postUri) {
     posts->Array.forEachWithIndex((post, index) =>
-      ax->postCreateMetric({
-        imageCount: switch post.embed.media {
-        | Nullable.Value(media)
-          if T.mediaKind(media) == "images" || T.mediaKind(media) == "gallery" =>
-          T.mediaImages(media)->Array.length
-        | _ => 0
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.postCreate,
+        {
+          imageCount: Int.toFloat(
+            switch post.embed.media {
+            | Nullable.Value(media)
+              if T.mediaKind(media) == "images" || T.mediaKind(media) == "gallery" =>
+              T.mediaImages(media)->Array.length
+            | _ => 0
+            },
+          ),
+          isReply: index > 0 || V.isTruthy(replyTo),
+          isPartOfThread: posts->Array.length > 1,
+          hasLink: V.isTruthy(post.embed.link),
+          hasQuote: V.isTruthy(post.embed.quote),
+          langs: fromPostLanguages(currentLanguages),
+          logContext: #Composer,
         },
-        isReply: index > 0 || V.isTruthy(replyTo),
-        isPartOfThread: posts->Array.length > 1,
-        hasLink: V.isTruthy(post.embed.link),
-        hasQuote: V.isTruthy(post.embed.quote),
-        langs: fromPostLanguages(currentLanguages),
-        logContext: #Composer,
-      })
+      )
     )
   }
   if posts->Array.length > 1 {
-    ax->threadCreateMetric({postCount: posts->Array.length, isReply: V.isTruthy(replyTo)})
+    ax->Analytics.metricEventWithoutMetadata(
+      MetricEvent.threadCreate,
+      {postCount: Int.toFloat(posts->Array.length), isReply: V.isTruthy(replyTo)},
+    )
   }
   if V.isTruthy(postUri) {
     queries->ComposerLinkValidation.forEachShareableInvite(convoId => {
-      ax->inviteMetric({convoId, method: #post})
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.groupchatInviteLinkShared,
+        {convoId, method: #post},
+      )
     })
   }
 }
-
-type draftPostMetric = {draftAgeMs: float, wasEdited: bool}
-
-@send
-external draftPostMetric: (ComposerClose.analytics, @as("draft:post") _, draftPostMetric) => unit =
-  "metric"
 
 type cleanupLog = {draftId: string, mediaFileCount: int}
 @send external logCleanup: (logger, string, cleanupLog) => unit = "debug"
@@ -220,7 +191,10 @@ let finishPublishing = (
     switch loadedDraftCreatedAt {
     | Nullable.Value(createdAt) if V.isTruthy(createdAt) =>
       let draftAgeMs = Date.now() -. createdAt->Date.fromString->Date.getTime
-      ax->draftPostMetric({draftAgeMs, wasEdited: state.isDirty})
+      ax->Analytics.metricEventWithoutMetadata(
+        MetricEvent.draftPost,
+        {draftAgeMs, wasEdited: state.isDirty},
+      )
     | _ => ()
     }
     logger->logCleanup(

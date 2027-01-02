@@ -16,7 +16,7 @@ module Inner = {
     let isInvalid = String.length(details) > 1000
     let {mutate, isPending} = ReactQuery.useActionWithSuccessAndError({
       mutationFn: async () => {
-        PostUi.metricRaw(analytics, "ageAssurance:appealDialogSubmit", dict{})->ignore
+        PostUi.metricEvent(analytics, MetricEvent.ageAssuranceAppealDialogSubmit, {})->ignore
         let did = switch currentAccount {
         | Some(account) => account.did
         | None => JsExn.throw(JsError.make("No current account, should be unreachable"))

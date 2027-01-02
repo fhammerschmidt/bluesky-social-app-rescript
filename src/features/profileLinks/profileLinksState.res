@@ -57,7 +57,7 @@ type writeResult = {refs: array<Record.recordRef>, deleteRemoved: unit => promis
 
 @module("#/lib/strings/errors") external isNetworkError: JsPromise.reason => bool = "isNetworkError"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external isRecordNotFoundError: JsPromise.reason => bool = "isRecordNotFoundError"
 
 type safeLog = {safeMessage: JsPromise.reason}
@@ -214,7 +214,7 @@ let useOwnProfileLinksQuery = (did, options: option<queryOptions>) => {
   ReactQuery.useEnabledStaleQuery({
     queryKey: ownProfileLinksQueryKey(did),
     enabled,
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryFn: async () =>
       switch await readOwnerRefs((pdsClient, did)) {
       | Missing => []

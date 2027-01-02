@@ -223,7 +223,7 @@ external buttonProps: (@as(json`{}`) _, ToastTypes.actionProps, actionOverrides)
 
 module ActionView = {
   @react.componentWithProps
-  let make = (props: ToastTypes.actionProps) => {
+  let make = ({children, onPress: ?outerOnPress} as props: ToastTypes.actionProps) => {
     let theme = Ui.useTheme()
     let compensation = useFontScaleCompensation()
     let {id, kind} = React.useContext(context)
@@ -231,7 +231,7 @@ module ActionView = {
     let onPress = event => {
       JsValue.consoleLog2("Toast Action pressed, dismissing toast", id)
       ToastSonner.dismiss(id)->ignore
-      props.onPress->Option.forEach(f => f(event))
+      outerOnPress->Option.forEach(f => f(event))
     }
     let render = (state: Button.context) => {
       let style = if state.pressed || state.hovered || state.focused {
@@ -264,15 +264,14 @@ module ActionView = {
             Style.Object(dict{"color": JsValue.toUnknown(style.textColor)}),
           ])}
         >
-          {props.children}
+          {children}
         </Typography>
       </>
     }
     <NativeView style={Style.Object(dict{"top": JsValue.toUnknown(compensation)})}>
-      {React.jsx(
-        Button.Render.make,
-        buttonProps(props, {onPress, children: ReactElements.RenderChild.renderer(render)}),
-      )}
+      {<Button.Render
+        {...buttonProps(props, {onPress, children: ReactElements.RenderChild.renderer(render)})}
+      />}
     </NativeView>
   }
 }

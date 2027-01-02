@@ -255,17 +255,15 @@ module Inner = {
                     rank
                     recId=?data.recId
                     onPress={() =>
-                      ax->PostUi.metric(
-                        "trendingTopic:click",
-                        dict{
-                          "context": V.toUnknown("explore"),
-                          "feedUri": V.toUnknown(
-                            TrendingTopics.getTrendingTopicFeedUri(
-                              trend :> TrendingTopics.linkOnly,
-                            ),
+                      ax->PostUi.metricEvent(
+                        MetricEvent.trendingTopicClick,
+                        {
+                          context: #explore,
+                          feedUri: ?TrendingTopics.getTrendingTopicFeedUri(
+                            trend :> TrendingTopics.linkOnly,
                           ),
-                          "rank": V.toUnknown(rank),
-                          "recId": V.toUnknown(data.recId),
+                          rank,
+                          recId: ?data.recId,
                         },
                       )}
                   />
@@ -277,10 +275,7 @@ module Inner = {
         <TrendingPresentation.Prompt
           control=trendingPrompt
           onConfirm={() => {
-            ax->PostUi.metric(
-              "trendingTopics:hide",
-              dict{"context": V.toUnknown("explore:trending")},
-            )
+            ax->PostUi.metricEvent(MetricEvent.trendingTopicsHide, {context: #"explore:trending"})
             setTrendingDisabled(true)
           }}
         />

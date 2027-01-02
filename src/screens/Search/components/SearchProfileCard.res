@@ -13,7 +13,7 @@ let \"SearchProfileCard" = React.component((props: props) => {
   let {translate: l} = Lingui.useLingui()
   let qc = ReactQuery.useQueryClient()
   let onPress = React.useCallback3(() => {
-    U.cacheProfile(qc, profile)
+    UnstableProfileCache.unstableCacheProfileView(qc, profile)
     onPressInner->Option.forEach(f => f())
   }, (qc, profile, onPressInner))
   <U.ProfileLink

@@ -46,7 +46,17 @@ const mockHider = jest.fn<
   void,
   [{children: React.ReactNode; modui?: ModerationUI}]
 >()
+jest.mock('#/state/queries/PostQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/post')>(
+    '#/state/queries/post',
+  ),
+)
 jest.mock('#/state/queries/post', () => ({usePostQuery: () => mockQuery}))
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: (arg: {did?: string}) => {
     mockProfileQueries.push(arg.did)

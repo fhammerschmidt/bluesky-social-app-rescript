@@ -157,7 +157,7 @@ let make = ({onSelectAccount, onSelectOther, ?otherLabel, pendingDid}: props) =>
   let {currentAccount, accounts} = SessionAccount.useSession()
   let theme = RescriptUi.useTheme()
   let {translate: l} = Lingui.useLingui()
-  let profiles = AccountListUi.useProfilesQuery({
+  let profiles = ProfileQueries.useProfilesQuery({
     handles: accounts->Array.map(account => account.did),
   })->ReactQuery.fullData
   let onPressAddAccount = React.useCallback1(() => onSelectOther(), [onSelectOther])
@@ -177,7 +177,7 @@ let make = ({onSelectAccount, onSelectOther, ?otherLabel, pendingDid}: props) =>
         <AccountItem
           profile=?{profiles->Option.flatMap(profiles =>
             JsArray.findRaw(
-              profiles.AccountListUi.profiles,
+              profiles.ProfileQueries.profiles,
               profile => ProfileModeration.did(profile) == account.did,
             )->Nullable.toOption
           )}

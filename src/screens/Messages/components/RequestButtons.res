@@ -127,7 +127,7 @@ let \"RejectMenu" = (raw: Request.rawProps) => {
         subject
         control=reportControl
         onAfterSubmit={_ => {
-          Menu.cacheProfile(queryClient, profile)
+          UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
           blockOrDeleteControl->BadgeUi.openDialog
         }}
       />

@@ -52,24 +52,8 @@ type navigation
 @module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
 @send external setParams: (navigation, routeParams) => unit = "setParams"
 
-type post = {
-  uri: string,
-  author: Profile.view,
-  indexedAt: string,
-  record: unknown,
-  embed: option<Lex.viewEmbed>,
-}
-
-type query = {data: option<post>, status: [#pending | #error | #success]}
-@module("#/state/queries/post") external usePostQuery: string => query = "usePostQuery"
-
 @module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => option<Profile.options> = "useModerationOpts"
-
-@module("@bsky/sdk/moderation")
-external moderatePost: (post, Profile.options) => Profile.decision = "moderatePost"
-
-@get external handle: Profile.view => string = "handle"
 
 type record = {text: string, facets: option<array<RichText.facet>>}
 
@@ -91,7 +75,7 @@ module ContentHider = {
 }
 
 module PostAlerts = {
-  type props = {post: post, modui: Profile.ui, style: Style.t}
+  type props = {post: RescriptAtproto.PostView.t, modui: Profile.ui, style: Style.t}
   @module("#/components/moderation/PostAlerts") external make: React.component<props> = "PostAlerts"
 }
 
@@ -112,5 +96,3 @@ module MediaEmbed = {
   type props = {embed: option<Lex.viewEmbed>, style: Style.t}
   @module("#/components/MediaPreview") external make: React.component<props> = "Embed"
 }
-
-@get external successPost: query => post = "data"

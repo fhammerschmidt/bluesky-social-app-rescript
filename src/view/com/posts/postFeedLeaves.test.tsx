@@ -121,7 +121,7 @@ jest.mock('#/view/com/util/EmptyState', () => {
   }
   return {EmptyState: mockComponentAlias, make: mockComponentAlias}
 })
-jest.mock('#/view/com/util/forms/Button', () => ({
+jest.mock('#/view/com/util/forms/LegacyFormButton', () => ({
   Button: (props: Record<string, unknown> & {children: ReactNode}) => {
     mockRetry(props)
     return mockCreateElement(MockView, {testID: 'retry-button'}, props.children)

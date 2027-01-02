@@ -13,11 +13,6 @@ type reportTarget = {message: DmLexicon.message, senderProfile: option<Profile.v
 type item = {@as("type") kind: string, message: DmLexicon.message}
 @get external items: Util.convoState => array<item> = "items"
 @get external messageSender: DmLexicon.message => DmLexicon.sender = "sender"
-type queryClient
-@module("@tanstack/react-query") external useQueryClient: unit => queryClient = "useQueryClient"
-
-@module("#/state/queries/unstableProfileCache")
-external cacheProfile: (queryClient, Profile.view) => unit = "unstableCacheProfileView"
 
 module DeletePrompt = {
   type props = {
@@ -43,7 +38,7 @@ let useMessageDialogs = () =>
 
 let \"MessageOverlays" = (props: props) => {
   let l = Lingui.useLingui().translate
-  let queryClient = useQueryClient()
+  let queryClient = ReactQuery.useQueryClient()
   let convo = Actions.useConvoActive()
   let deleteControl = ReactionUi.usePromptControl()
   let reportControl = ReactionUi.usePromptControl()
@@ -94,7 +89,9 @@ let \"MessageOverlays" = (props: props) => {
   let onAfterReportSubmit = React.useCallback2(() =>
     switch reportTarget {
     | Null.Value(target) =>
-      target.senderProfile->Option.forEach(profile => cacheProfile(queryClient, profile))
+      target.senderProfile->Option.forEach(profile =>
+        UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
+      )
       setAfterReportTarget(Null.make(target.message))
     | Null.Null => ()
     }

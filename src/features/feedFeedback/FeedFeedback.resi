@@ -35,7 +35,7 @@ type state = {
   onItemSeen: PostFeedRows.feedRow => unit,
   sendInteraction: FeedFeedbackQueue.interaction => unit,
   sendVideoWatch?: VideoFeedFeedback.interaction => unit,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   feedSourceInfo: Nullable.t<FeedSourceInfo.t>,
 }
 
@@ -64,7 +64,7 @@ type feedItem = {
 
 type itemFeedback = {
   item: Nullable.t<feedItem>,
-  feedDescriptor: Nullable.t<string>,
+  feedDescriptor: option<string>,
   send: Nullable.t<string> => unit,
   sendUnspecced: unspeccedPayload => unit,
 }

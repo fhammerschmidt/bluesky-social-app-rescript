@@ -94,7 +94,7 @@ let \"KnownLikers" = React.component((props: props) => {
         Ui.flexShrink,
         props.outerStyle,
       ])}
-      onPress={() => ax->PostUi.metric("post:likedBy:click", dict{})}
+      onPress={() => ax->PostUi.metricEvent(MetricEvent.postLikedByClick, {})}
     >
       <AvatarStack
         profiles=aviStackProfiles

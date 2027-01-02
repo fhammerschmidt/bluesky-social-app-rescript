@@ -131,6 +131,7 @@ module LinearGradient = {
     x2: string,
     y2: string,
     gradientUnits?: [#userSpaceOnUse | #objectBoundingBox],
+    gradientTransform?: string,
     children: React.element,
   }
 
@@ -247,4 +248,50 @@ module OutlineEllipse = {
 module OutlineLine = {
   type props = {x1: string, y1: string, x2: string, y2: string, strokeLinecap: string}
   @module("react-native-svg") external make: React.component<props> = "Line"
+}
+
+// Animated stroke props accepted by the native SVG component factories.
+type dashOffset = {strokeDashoffset: float}
+
+module AnimatedStrokeCircle = {
+  type props = {
+    animatedProps: dashOffset,
+    cx: string,
+    cy: string,
+    r: string,
+    fill: string,
+    stroke: unknown,
+    strokeWidth: float,
+    strokeDasharray: float,
+  }
+
+  @module("react-native-svg") external source: React.component<props> = "Circle"
+}
+
+module AnimatedStrokePath = {
+  type props = {
+    animatedProps: dashOffset,
+    stroke: unknown,
+    d: string,
+    strokeWidth: float,
+    strokeDasharray: float,
+  }
+
+  @module("react-native-svg") external source: React.component<props> = "Path"
+}
+
+// Native SVG paint may be a platform color value, not just a string.
+module PaintPath = {
+  type props = {d: string, fill: unknown}
+  @module("react-native-svg") external make: React.component<props> = "Path"
+}
+
+module StringStop = {
+  type props = {offset: string, stopColor: string, stopOpacity: string}
+  @module("react-native-svg") external make: React.component<props> = "Stop"
+}
+
+module FilledPaintPath = {
+  type props = {fill: unknown, fillRule: [#evenodd], clipRule: [#evenodd], d: string}
+  @module("react-native-svg") external make: React.component<props> = "Path"
 }

@@ -40,7 +40,7 @@ module Inner = {
       ->Nullable.toOption
       ->Option.flatMap(data => NotificationPreferencesUi.getPreference(data, name))
     <>
-      {React.jsx(VerificationUi.DialogHandle.make, dict{})}
+      <Dialog.HandleView />
       <BadgeUi.DialogScrollableInner
         label={l(Lingui.msgTag`Notification settings`)}
         style={RescriptUi.web(Style.Object(dict{"maxWidth": JsValue.toUnknown(400)}))}
@@ -72,7 +72,7 @@ module Inner = {
                 name syncOthers=?syncOthers preference=?preference allowDisableInApp
               />}
         </SettingsList.ContainerComponent>
-        {React.jsx(VerificationUi.DialogClose.make, dict{})}
+        <Dialog.CloseView />
         {AppEnv.isNative
           ? <DoneButton
               color=#primary

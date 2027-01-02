@@ -74,9 +74,9 @@ module Inner = {
     let analytics = PostUi.useAnalytics()
     let ageAssurance = InitiateChatFlowUi.useAgeAssurance()
     let currentAccount = ListQueryContext.useSession().currentAccount
-    let {data: profile} = SettingsAccountUi.useProfileQuery({
+    let profile = ProfileQueries.useProfileQuery({
       did: MessagesSettingsUi.did(currentAccount),
-    })
+    })->ReactQuery.fullDataObserved
     let chatSettings = NotificationSettingsQuery.useChatNotificationSettingsQuery(None)
     let data = chatSettings.data
     let chatSettingsError = chatSettings.isError

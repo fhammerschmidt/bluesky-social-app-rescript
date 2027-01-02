@@ -73,7 +73,7 @@ type iconProps = {icon: TEMPLATE.icon, size?: U.size}
 let \"Icon" = React.component((props: iconProps) => {
   let {icon, ?size} = props
   let t = Ui.useTheme()
-  let iconSize = U.iconSize(U.sizes, size->Option.getOr(#lg))
+  let iconSize = Common.sizes->Dict.getUnsafe(size->Option.getOr(#lg) :> string)
   <View
     style={Style.Array([
       Ui.z20,
@@ -142,7 +142,7 @@ let \"SearchButton" = React.component((props: searchButtonProps) => {
     shape=#round
     pressableComponent={U.nativePressable(U.pressableScale)}
     onPress={Nullable.make(() => {
-      ax->PostUi.metric("explore:module:searchButtonPress", dict{"module": V.toUnknown(metricsTag)})
+      ax->PostUi.metricEvent(MetricEvent.exploreModuleSearchButtonPress, {\"module": metricsTag})
       onPress->Nullable.toOption->Option.forEach(invoke => invoke())
     })}
     style={Style.Array([Style.Object(dict{"right": V.toUnknown(-4)})])}

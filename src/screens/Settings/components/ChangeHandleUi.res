@@ -2,12 +2,6 @@ module Style = NativeStyle
 @get @return(nullable) external accountService: BadgeUi.account => option<string> = "service"
 @get @return(nullable) external accountHandle: BadgeUi.account => option<string> = "handle"
 
-@module("#/state/queries/useCurrentAccountProfile")
-external useCurrentAccountProfile: unit => option<ProfileModeration.view> =
-  "useCurrentAccountProfile"
-
-@module("#/state/queries/profile") external profileKey: string => array<string> = "RQKEY"
-
 @module("#/lib/constants") @scope(("urls", "website", "blog"))
 external verificationAnnouncement: string = "initialVerificationAnnouncement"
 

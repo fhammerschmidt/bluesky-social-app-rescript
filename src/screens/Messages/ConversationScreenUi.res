@@ -84,5 +84,5 @@ external approve: method = "approveJoinRequest"
 @module("#/lexicons") @scope(("chat", "bsky", "group"))
 external reject: method = "rejectJoinRequest"
 
-@module("#/lib/xrpc-error")
+@module("#/lib/xrpcErrorPolicy")
 external matchError: (JsPromise.reason, method) => option<joinError> = "matchXrpcError"

@@ -141,7 +141,7 @@ let useActivityFeedQuery = () => {
     },
     initialPageParam: None,
     getNextPageParam: page => page.timeline.cursor,
-    staleTime: Context.fifteenSeconds,
+    staleTime: QueryTiming.fifteenSeconds,
     select: React.useCallback4((data: rawData): data =>
       switch selectArgs {
       | None => {pages: [], pageParams: [], recommendations: None, livestreams: []}

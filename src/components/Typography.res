@@ -68,7 +68,7 @@ module TextView = {
       ?numberOfLines,
       ?allowFontScaling,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "children",
@@ -95,14 +95,13 @@ module TextView = {
       {fontScale: allowFontScaling ? fonts.scaleMultiplier : 1., fontFamily: fonts.family, flags},
     )
     let dataSet = dataSetWithTooltip({tooltip: title}, dataSet->Option.getOr(dict{}))
-    React.jsx(
-      NativeTextView.make,
-      nativeProps(
+    <NativeTextView
+      {...nativeProps(
         {uiTextView: true, selectable, numberOfLines, style, dataSet, allowFontScaling},
         rest,
         {children: children->Option.getUnsafe},
-      ),
-    )
+      )}
+    />
   }
 }
 
@@ -118,9 +117,9 @@ external textProps: (attributes, dict<unknown>, {style: option<Style.t>}) => pro
 let createHeadingElement = level =>
   React.component((props: props) => {
     let {?style} = props
-    let rest = JsObject.omitBabelRest(props, ["style"])
+    let rest = JsObject.restProps(props, ["style"])
     let attr = AppEnv.isWeb ? {role: #heading, ariaLevel: level} : {}
-    React.jsx(TextView.make, textProps(attr, rest, {style: style}))
+    <TextView {...textProps(attr, rest, {style: style})} />
   })
 
 let \"H1" = createHeadingElement(1)
@@ -134,11 +133,10 @@ module Paragraph = {
   @react.componentWithProps
   let make = (props: props) => {
     let {?style} = props
-    let rest = JsObject.omitBabelRest(props, ["style"])
+    let rest = JsObject.restProps(props, ["style"])
     let attr = AppEnv.isWeb ? {role: #paragraph} : {}
-    React.jsx(
-      TextView.make,
-      textProps(
+    <TextView
+      {...textProps(
         attr,
         rest,
         {
@@ -146,8 +144,8 @@ module Paragraph = {
             Style.Array([Ui.textMd, Ui.leadingRelaxed, style->Option.getOr(Style.Undefined)]),
           ),
         },
-      ),
-    )
+      )}
+    />
   }
 }
 

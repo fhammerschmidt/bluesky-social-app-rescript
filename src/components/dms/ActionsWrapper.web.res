@@ -59,7 +59,7 @@ let contextIconTrigger = (trigger: ContextMenuTypes.triggerChild, showActions, t
   | ContextMenuTypes.Native(_) => React.null
   | Web({control, state, props}) =>
     renderIconTrigger(
-      JsObject.omitBabelRest(props, []),
+      JsObject.restProps(props, []),
       control.isOpen->Option.getOr(false),
       state.hovered || state.pressed,
       showActions,

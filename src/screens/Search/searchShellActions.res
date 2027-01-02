@@ -3,9 +3,6 @@ module V = JsValue
 module Input = NativeTextInput
 module Profile = ProfileModeration
 
-@module("#/state/queries/profile")
-external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
-
 type source = [#typed | #autocomplete]
 
 type props = {
@@ -107,14 +104,14 @@ let useActions = (props: props): actions => {
     }
   }, (setShowAutocomplete, updateSearchText, navigation, route.params, route.name))
 
-  let onSubmit = source =>
+  let onSubmit = (source: source) =>
     () => {
       let nextQuery = searchTextRef.current
-      ax->PostUi.metric(
-        "search:query",
-        dict{
-          "source": V.toUnknown(source),
-          "filterCount": V.toUnknown(SearchParams.countActiveFilters(filters)),
+      ax->PostUi.metricEvent(
+        MetricEvent.searchQuery,
+        {
+          source: (source :> [#typed | #history | #autocomplete]),
+          filterCount: Int.toFloat(SearchParams.countActiveFilters(filters)),
         },
       )
       navigateToItem(nextQuery, None)
@@ -125,12 +122,9 @@ let useActions = (props: props): actions => {
     setShowAutocomplete(false)
     updateSearchText(text)
     updateSearchHistory(text, Some(nextFilters))
-    ax->PostUi.metric(
-      "search:query",
-      dict{
-        "source": V.toUnknown("typed"),
-        "filterCount": V.toUnknown(SearchParams.countActiveFilters(nextFilters)),
-      },
+    ax->PostUi.metricEvent(
+      MetricEvent.searchQuery,
+      {source: #typed, filterCount: Int.toFloat(SearchParams.countActiveFilters(nextFilters))},
     )
     if Q.isWeb {
       navigation->Q.push(
@@ -165,26 +159,23 @@ let useActions = (props: props): actions => {
 
   let handleProfileClick = React.useCallback3(profile => {
     updateSearchText("")
-    cacheProfile(queryClient, profile)
+    UnstableProfileCache.unstableCacheProfileView(queryClient, profile)
     setTimeout(() => updateProfileHistory(profile), 400)->ignore
   }, (updateProfileHistory, queryClient, updateSearchText))
 
   let onSelectProfile = React.useCallback3((profile, position) => {
-    ax->PostUi.metric(
-      "search:autocomplete:press",
-      dict{"profileDid": V.toUnknown(Profile.did(profile)), "position": V.toUnknown(position)},
+    ax->PostUi.metricEvent(
+      MetricEvent.searchAutocompletePress,
+      {profileDid: Profile.did(profile), position: Int.toFloat(position)},
     )
     handleProfileClick(profile)
     navigation->Q.navigateProfile(#Profile, {name: Profile.handle(profile)})
   }, (ax, handleProfileClick, navigation))
 
   let onSelectSearch = React.useCallback4(value => {
-    ax->PostUi.metric(
-      "search:query",
-      dict{
-        "source": V.toUnknown("typed"),
-        "filterCount": V.toUnknown(SearchParams.countActiveFilters(filters)),
-      },
+    ax->PostUi.metricEvent(
+      MetricEvent.searchQuery,
+      {source: #typed, filterCount: Int.toFloat(SearchParams.countActiveFilters(filters))},
     )
     updateSearchText(value)
     navigateToItem(value, None)

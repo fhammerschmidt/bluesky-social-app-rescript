@@ -96,15 +96,9 @@ module RadioOption = {
       </TargetToggle>
     | None => <TargetToggle>{row}</TargetToggle>
     }
-    React.jsx(
-      ToggleItem.make,
-      {
-        label,
-        name,
-        style: Style.Array([Ui.flex1]),
-        children: ReactElements.RenderChild.node(children),
-      },
-    )
+    <ToggleItem
+      label name style={Style.Array([Ui.flex1])} children={ReactElements.RenderChild.node(children)}
+    />
   }
 }
 
@@ -133,9 +127,8 @@ let renewTrigger = (trigger, theme, text) => {
   | MenuTypes.Native({props}) => nativeText(props)
   | Web({props}) => webText(props)
   }
-  React.jsx(
-    Typography.make,
-    ObjectSpread.copyUpdate(props, (): Typography.props => {
+  <Typography
+    {...ObjectSpread.copyUpdate(props, (): Typography.props => {
       style: Style.Array([
         Ui.textXs,
         Ui.leadingSnug,
@@ -143,8 +136,8 @@ let renewTrigger = (trigger, theme, text) => {
         Style.Object(dict{"color": JsValue.toUnknown(theme.AlfSdk.palette.primary_500)}),
       ]),
       children: React.string(text),
-    }),
-  )
+    })}
+  />
 }
 
 module MutedWordRow = {

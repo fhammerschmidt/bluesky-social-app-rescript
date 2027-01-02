@@ -326,3 +326,23 @@ external removeActivityListener: (
 
 @val @scope("window")
 external addWindowScrollDefault: (@as("scroll") _, unit => unit) => unit = "addEventListener"
+
+// Capture Shift key transitions even while the Radix menu owns focus.
+type keyboardKind = [#keydown | #keyup]
+
+@val @scope("window")
+external addWindowKeyboardCapture: (
+  keyboardKind,
+  keyboardEvent => unit,
+  @as(json`true`) _,
+) => unit = "addEventListener"
+
+@val @scope("window")
+external removeWindowKeyboardCapture: (
+  keyboardKind,
+  keyboardEvent => unit,
+  @as(json`true`) _,
+) => unit = "removeEventListener"
+
+@val @scope("window") external alert: string => unit = "alert"
+@val @scope("window") external confirm: string => bool = "confirm"

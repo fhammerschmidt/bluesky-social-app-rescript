@@ -14,17 +14,6 @@ external feedItemFromPostSource: PostSource.postSource => FeedFeedback.feedItem 
 @module("#/lib/hooks/useNonReactiveCallback")
 external useNonReactiveCallback: 'fn => 'fn = "useNonReactiveCallback"
 
-type viewMetric = {
-  uri: string,
-  authorDid: string,
-  isReply: bool,
-  logContext: [#Post],
-  feedDescriptor: Nullable.t<string>,
-}
-
-@send
-external viewMetric: (PostUi.analytics, @as(json`"post:view"`) _, viewMetric) => unit = "metric"
-
 @module("#/alf") external webCallback: (unit => unit) => Nullable.t<unit => unit> = "web"
 @module("#/alf") external nativeCallback: (unit => unit) => Nullable.t<unit => unit> = "native"
 

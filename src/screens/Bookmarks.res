@@ -3,8 +3,6 @@ module Post = RescriptAtproto.PostView
 
 let atom = name => Alf.atoms->Dict.getUnsafe(name)
 
-type emptyMetric = {}
-
 type item =
   | Loading
   | Empty
@@ -97,7 +95,13 @@ module BookmarkItem = {
     <PostCard
       post
       hideTopBorder
-      onBeforePress={() => analytics.metric("bookmarks:post-clicked", ({}: emptyMetric), None)}
+      onBeforePress={() =>
+        Analytics.metricEvent(
+          analytics :> Analytics.baseContext,
+          MetricEvent.bookmarksPostClicked,
+          {},
+          None,
+        )}
     />
   }
 }
@@ -241,7 +245,13 @@ let make = () => {
   let analytics = Analytics.useAnalytics()
   ReactNavigation.useFocusEffect(
     React.useCallback1(
-      () => analytics.metric("bookmarks:view", ({}: emptyMetric), None),
+      () =>
+        Analytics.metricEvent(
+          analytics :> Analytics.baseContext,
+          MetricEvent.bookmarksView,
+          {},
+          None,
+        ),
       [analytics],
     ),
   )
