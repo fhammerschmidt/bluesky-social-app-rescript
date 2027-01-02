@@ -2,19 +2,12 @@ type props = {enabled: bool}
 type account = {did: string}
 type session = {currentAccount: Nullable.t<account>}
 @module("#/state/session") external useSession: unit => session = "useSession"
-type profileOptions = {did: Nullable.t<string>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileOptions => PostUi.profileQuery = "useProfileQuery"
 
 let useInstalledSharePlatforms = ({enabled}: props) => {
   let {currentAccount} = useSession()
-  let profile = useProfileQuery({
-    did: switch currentAccount {
-    | Nullable.Value(account) => Nullable.make(account.did)
-    | _ => Nullable.undefined
-    },
-  }).data
+  let profile = ProfileQueries.useProfileQuery({
+    did: currentAccount->Nullable.toOption->Option.map(account => account.did),
+  })->ReactQuery.fullDataObserved
   let associated = switch profile {
   | Nullable.Value(profile) => ShareCatalogUi.associated(profile)
   | _ => Nullable.undefined

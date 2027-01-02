@@ -14,10 +14,10 @@ let \"StepDetails" = React.component((_props: props) => {
   let t = Ui.useTheme()
   let (state, dispatch) = StarterPackWizardState.useWizardState()
   let {currentAccount} = ListQueryContext.useSession()
-  let {data: currentProfile} = StarterPackWizardUi.useProfileQuery({
+  let currentProfile = ProfileQueries.useProfileQuery({
     did: currentAccount->Nullable.toOption->Option.map(account => account.did),
     staleTime: infinity,
-  })
+  })->ReactQuery.fullDataObserved
   let name = switch currentProfile {
   | Nullable.Value(profile) =>
     switch ProfileModeration.displayName(profile) {

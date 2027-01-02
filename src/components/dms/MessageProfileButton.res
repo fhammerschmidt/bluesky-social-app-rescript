@@ -34,8 +34,6 @@ module ButtonIcon = {
   @module("#/components/Button") external make: React.component<props> = "ButtonIcon"
 }
 
-let logContext = () => dict{"logContext": JsValue.toUnknown("ProfileHeader")}
-
 let \"MessageProfileButton" = (props: props) => {
   let l = Lingui.useLingui().translate
   let t = Ui.useTheme()
@@ -47,7 +45,7 @@ let \"MessageProfileButton" = (props: props) => {
   let convoAvailability = GetConvoAvailability.useGetConvoAvailabilityQuery(did, None).data
   let {mutate: initiateConvo} = GetConvoForMembers.useGetConvoForMembers({
     onSuccess: ({convo}) => {
-      ax->PostUi.metric("chat:open", logContext())
+      ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ProfileHeader})
       navigation->navigate(#MessagesConversation, {conversation: convo.id})
     },
     onError: _ => showToast(l(Lingui.msg({message: "Failed to create conversation"}))),
@@ -57,10 +55,10 @@ let \"MessageProfileButton" = (props: props) => {
     | Nullable.Value(data) if data.canChat =>
       switch data.convo {
       | Some(convo) =>
-        ax->PostUi.metric("chat:open", logContext())
+        ax->PostUi.metricEvent(MetricEvent.chatOpen, {logContext: #ProfileHeader})
         navigation->navigate(#MessagesConversation, {conversation: convo.id})
       | _ =>
-        ax->PostUi.metric("chat:create", logContext())
+        ax->PostUi.metricEvent(MetricEvent.chatCreate, {logContext: #ProfileHeader})
         initiateConvo([did])
       }
     | _ => ()

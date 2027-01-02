@@ -58,12 +58,44 @@ external useInitialNumToRender: unit => int = "useInitialNumToRender"
 
 @module("#/lib/strings/errors") external cleanError: Nullable.t<unknown> => string = "cleanError"
 
-@module("#/components/listNativeActions")
-external refreshList: (unit => promise<unknown>, bool => unit, string) => promise<unit> =
-  "refreshList"
+let logListError = (message, errorKey, reason) => {
+  let reason = JsValue.toUnknown(reason)
+  let details = switch errorKey {
+  | #message => dict{"message": reason}
+  | #error => dict{"error": reason}
+  }
+  Logger.logger.error(LoggerTypes.Text(message), Some(details))
+}
 
-@module("#/components/listNativeActions")
-external loadNextPage: (unit => promise<unknown>, bool, string) => promise<unit> = "loadNextPage"
+let refreshListWithError = (refetch, setRefreshing, message, errorKey) =>
+  NativeControl.createSelectedAwaitGuardAfter(() => {
+    setRefreshing(true)
+    Some({
+      start: () => refetch(),
+      onSuccess: () => (),
+      onFailure: reason => logListError(message, errorKey, reason),
+      after: () => setRefreshing(false),
+    })
+  })()
+
+let loadNextPageWithError = (fetchNextPage, skip, message, errorKey) =>
+  NativeControl.createSelectedAwaitGuard(() =>
+    if skip {
+      None
+    } else {
+      Some({
+        start: () => fetchNextPage(),
+        onSuccess: () => (),
+        onFailure: reason => logListError(message, errorKey, reason),
+      })
+    }
+  )()
+
+let refreshList = (refetch, setRefreshing, message) =>
+  refreshListWithError(refetch, setRefreshing, message, #message)
+
+let loadNextPage = (fetchNextPage, skip, message) =>
+  loadNextPageWithError(fetchNextPage, skip, message, #message)
 
 let combinedError = (resolveError, error) => JsValue.isTruthy(resolveError) ? resolveError : error
 
@@ -76,19 +108,3 @@ let flattenPages = (data, items) =>
     }
   | _ => []
   }
-
-@module("#/components/listNativeActions")
-external refreshListWithError: (
-  unit => promise<unknown>,
-  bool => unit,
-  string,
-  [#error],
-) => promise<unit> = "refreshList"
-
-@module("#/components/listNativeActions")
-external loadNextPageWithError: (
-  unit => promise<unknown>,
-  bool,
-  string,
-  [#error],
-) => promise<unit> = "loadNextPage"

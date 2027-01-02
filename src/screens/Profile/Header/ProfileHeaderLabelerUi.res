@@ -1,22 +1,12 @@
 module Profile = ProfileModeration
 
-type likeProps = {uri: string, cid: string}
-type unlikeProps = {uri: string}
-type likeResult = {uri: string}
-type likeMutation = {mutateAsync: likeProps => promise<likeResult>, isPending: bool}
-type unlikeMutation = {mutateAsync: unlikeProps => promise<unit>, isPending: bool}
-@module("#/state/queries/like") external useLikeMutation: unit => likeMutation = "useLikeMutation"
-
-@module("#/state/queries/like")
-external useUnlikeMutation: unit => unlikeMutation = "useUnlikeMutation"
-
 type toggleLiked = (
   PostUi.analytics,
   Profile.labeler,
   ProfileHeaderActionsUi.haptics,
   string,
-  unlikeProps => promise<unit>,
-  likeProps => promise<likeResult>,
+  Like.unlikeInput => promise<unit>,
+  Like.input => promise<Like.result>,
   (float => float) => unit,
   string => unit,
   Lingui.descriptor => string,

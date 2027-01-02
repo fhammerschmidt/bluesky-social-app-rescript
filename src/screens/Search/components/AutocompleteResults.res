@@ -128,12 +128,9 @@ let \"AutocompleteResults" = React.component((props: props) => {
                 moderationOpts
                 onPress={Some(
                   () => {
-                    ax->PostUi.metric(
-                      "search:autocomplete:press",
-                      dict{
-                        "profileDid": V.toUnknown(Profile.did(profile)),
-                        "position": V.toUnknown(index),
-                      },
+                    ax->PostUi.metricEvent(
+                      MetricEvent.searchAutocompletePress,
+                      {profileDid: Profile.did(profile), position: Int.toFloat(index)},
                     )
                     onProfileClick(profile)
                     onResultPress()

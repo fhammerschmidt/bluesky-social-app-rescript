@@ -337,32 +337,3 @@ external asGenerator: generator => RescriptAtproto.FeedView.t = "%identity"
 
 external asStarterPack: starterPack => RescriptAtproto.StarterPackView.t<ProfileModeration.view> =
   "%identity"
-
-type mockBuilders = {
-  post: postArgs => postRecord,
-  postView: postViewArgs => postView,
-  embedRecordView: recordEmbedArgs => recordEmbed,
-  imagesView: unit => imageEmbed,
-  profileViewBasic: profileArgs => profile,
-  actorViewerState: actorViewerArgs => actorViewer,
-  replyNotification: replyArgs => legacyNotification<postRecord>,
-  followNotification: followArgs => legacyNotification<followRecord>,
-  generatorView: generatorArgs => generator,
-  starterPackViewBasic: starterPackArgs => starterPack,
-  label: labelArgs => label,
-}
-
-// Temporary compatibility for the two original TypeScript debug callers.
-let mock = {
-  post,
-  postView,
-  embedRecordView,
-  imagesView,
-  profileViewBasic,
-  actorViewerState,
-  replyNotification,
-  followNotification,
-  generatorView,
-  starterPackViewBasic,
-  label,
-}

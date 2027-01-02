@@ -7,8 +7,6 @@ type options = {enabled?: bool}
 @module("#/lexicons") @scope(("chat", "bsky", "convo"))
 external getConvoAvailability: Client.method<params, response> = "getConvoAvailability"
 
-@module("#/state/queries") @scope("STALE") external infinity: float = "INFINITY"
-
 let \"RQKEY" = did => ("convo-availability", did)
 
 let useGetConvoAvailabilityQuery = (did, options: option<options>) => {
@@ -20,7 +18,7 @@ let useGetConvoAvailabilityQuery = (did, options: option<options>) => {
     queryFn: JsPromise.assimilatedAsync(async () =>
       Client.call(client, getConvoAvailability, {members: [did]})
     ),
-    staleTime: infinity,
+    staleTime: QueryTiming.staleForever,
     enabled: enabled && hasSession,
   })
 }

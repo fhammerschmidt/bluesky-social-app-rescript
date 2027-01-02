@@ -40,7 +40,7 @@ let \"InviterHeader" = (props: inviterProps) => {
           }),
           dict{
             "0": inviterText(),
-            "1": React.jsx(ProfileBadges.make, {profile, size: #sm, style: Style.Array([Ui.plXs])}),
+            "1": <ProfileBadges profile size=#sm style={Style.Array([Ui.plXs])} />,
             "2": inviterText(),
           },
         )}

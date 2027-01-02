@@ -124,7 +124,8 @@ let \"ComposerPost" = (
   let currentDid = (BadgeUi.useSession()->requiredAccount).did
   let inputRef = React.useRef(Nullable.null)
   let l = Lingui.useLingui().translate
-  let {data: currentProfile} = PostUi.useProfileQuery({did: currentDid})
+  let currentProfile =
+    ProfileQueries.useProfileQuery({did: Some(currentDid)})->ReactQuery.fullDataObserved
   let richtext = post.richtext
   let isTextOnly =
     !V.isTruthy(post.embed.link) &&

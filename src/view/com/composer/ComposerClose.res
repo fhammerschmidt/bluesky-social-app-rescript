@@ -31,8 +31,6 @@ let useClose = (closeComposer, queryClient) => React.useCallback2(() => {
   }, (closeComposer, queryClient))
 
 type analytics = Analytics.baseContext
-type discardMetric = {logContext: [#ComposerClose], hadContent: bool, textLength: int}
-@send external discardMetric: (analytics, @as("draft:discard") _, discardMetric) => unit = "metric"
 
 let hasEmbedOrPollContent = (post: T.post) =>
   V.isTruthy(post.embed.media) ||
@@ -48,12 +46,15 @@ let useDiscard = (posts: array<T.post>, ax, onClose) => React.useCallback3(() =>
         post.richtext->SdkRichText.text->String.trim->String.length > 0 ||
           hasEmbedOrPollContent(post)
       )
-    discardMetric(
+    Analytics.metricEventWithoutMetadata(
       ax,
+      MetricEvent.draftDiscard,
       {
         logContext: #ComposerClose,
         hadContent: hasContent,
-        textLength: (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
+        textLength: Int.toFloat(
+          (posts->Array.getUnsafe(0)).richtext->SdkRichText.text->String.length,
+        ),
       },
     )
     onClose()->ignore

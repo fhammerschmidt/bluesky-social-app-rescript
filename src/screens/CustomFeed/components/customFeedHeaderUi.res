@@ -37,8 +37,3 @@ module MenuRoot = {
   type props = {children: React.element}
   @module("#/components/Menu") external make: React.component<props> = "Root"
 }
-
-module DialogHandle = {
-  type props = {}
-  @module("#/components/Dialog") external make: React.component<props> = "Handle"
-}

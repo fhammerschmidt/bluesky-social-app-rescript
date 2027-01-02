@@ -2,9 +2,6 @@ module Style = NativeStyle
 module Profile = ProfileModeration
 module Ui = RescriptUi
 
-@module("#/state/queries/unstableProfileCache")
-external cacheProfile: (ReactQuery.client, Profile.view) => unit = "unstableCacheProfileView"
-
 module ProfileLink = {
   type props = {
     testID: string,

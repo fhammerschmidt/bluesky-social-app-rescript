@@ -22,7 +22,7 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
       () => muteList({uri, mute: true}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List muted", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:subscribedToList", {listType: #mute})
+        ax->PostUi.metricEvent(MetricEvent.moderationSubscribedToList, {listType: #mute})
       },
       failure,
     )
@@ -32,7 +32,7 @@ let \"SubscribeMenu" = React.component(({list}: props) => {
       () => blockList({uri, block: true}),
       () => {
         ProfileListMenuUi.showToast(l(Lingui.msg({message: "List blocked", context: "toast"})))
-        ax->ProfileListMenuUi.metric(#"moderation:subscribedToList", {listType: #block})
+        ax->PostUi.metricEvent(MetricEvent.moderationSubscribedToList, {listType: #block})
       },
       failure,
     )

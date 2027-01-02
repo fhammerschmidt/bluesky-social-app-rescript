@@ -155,6 +155,12 @@ jest.mock('#/state/queries/listMembershipsQueries', () => ({
 jest.mock('#/components/Toast', () => ({
   show: (text: string, options?: unknown) => mockToast(text, options),
 }))
+jest.mock('#/components/Dialog/DialogContent', () => {
+  const dialog = jest.requireMock<typeof import('#/components/Dialog')>(
+    '#/components/Dialog',
+  )
+  return {HandleView$make: dialog.Handle, CloseView$make: dialog.Close}
+})
 jest.mock('#/components/Dialog', () => ({
   Outer: (props: PropsWithChildren) => {
     mockOuter(props)

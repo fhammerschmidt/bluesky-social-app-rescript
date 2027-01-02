@@ -1,10 +1,3 @@
-type profilesResult = {profiles: array<ProfileModeration.view>}
-type options = {handles: array<string>}
-
-@module("#/state/queries/profile")
-external useProfilesQuery: options => ReactQuery.fullQueryResult<profilesResult> =
-  "useProfilesQuery"
-
 module RenderButton = {
   type props = {
     testID: string,

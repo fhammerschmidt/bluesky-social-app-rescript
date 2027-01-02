@@ -4,16 +4,6 @@ let keyExtractor = (row: ExploreSections.item, _) => ExploreSections.key(row)
 let viewabilityConfig: AppList.viewabilityConfig = {itemVisiblePercentThreshold: 100}
 let popularInterests = Interests.popularInterests->Array.map(interest => (interest :> string))
 
-type userMetric = {
-  logContext: [#Explore],
-  recId: option<string>,
-  position: int,
-  suggestedDid: string,
-  category: Null.t<string>,
-}
-
-type moduleMetric = {\"module": string}
-
 @react.componentWithProps
 let make = ({focusSearchInput}: props) => {
   let analytics = PostUi.useAnalytics()
@@ -313,8 +303,8 @@ let make = ({focusSearchInput}: props) => {
   let seenStarterPacks = React.useRef(Set.make())
   let onItemSeen = React.useCallback2((row, _) => {
     let section = switch row {
-    | ExploreSections.TrendingTopics(_) => Some("trendingTopics")
-    | TrendingVideos(_) => Some("trendingVideos")
+    | ExploreSections.TrendingTopics(_) => Some(ExploreMetricModule.trendingTopics)
+    | TrendingVideos(_) => Some(ExploreMetricModule.trendingVideos)
     | Profile({profile, recId}) =>
       let did = ProfileModeration.did(profile)
       if !Set.has(seenProfiles.current, did) {
@@ -325,51 +315,61 @@ let make = ({focusSearchInput}: props) => {
           | _ => false
           }
         )
-        let payload: userMetric = {
-          logContext: #Explore,
-          recId,
-          position: position == -1 ? 0 : position - 1,
-          suggestedDid: did,
-          category: Null.null,
-        }
-        PostUi.metricPayload(analytics, "suggestedUser:seen", payload)
+        PostUi.metricEvent(
+          analytics,
+          MetricEvent.suggestedUserSeen,
+          {
+            logContext: #Explore,
+            ?recId,
+            position: Int.toFloat(position == -1 ? 0 : position - 1),
+            suggestedDid: did,
+            category: Null.null,
+          },
+        )
       }
-      Some("suggestedAccounts")
+      Some(ExploreMetricModule.suggestedAccounts)
     | Feed({feed, ?recommendation}) =>
       recommendation->Option.forEach(suggestion => {
         let key =
           suggestion.recId->Option.getOr("legacy") ++ ":" ++ RescriptAtproto.FeedView.uri(feed)
         if !Set.has(seenFeeds.current, key) {
           seenFeeds.current->Set.add(key)
-          PostUi.metricPayload(
+          PostUi.metricEvent(
             analytics,
-            "feed:suggestion:seen",
+            MetricEvent.feedSuggestionSeen,
             ExploreRows.feedMetric(feed, suggestion),
           )
         }
       })
-      Some("suggestedFeeds")
+      Some(ExploreMetricModule.suggestedFeeds)
     | StarterPack({view, recommendation}) =>
       let key =
         recommendation.recId->Option.getOr("legacy") ++
         ":" ++
         RescriptAtproto.StarterPackView.uri(view)
-      if JsValue.isTruthy(recommendation.recId) && !Set.has(seenStarterPacks.current, key) {
+      switch recommendation.recId {
+      | Some(recId) if JsValue.isTruthy(recId) && !Set.has(seenStarterPacks.current, key) =>
         seenStarterPacks.current->Set.add(key)
-        PostUi.metricPayload(
+        PostUi.metricEvent(
           analytics,
-          "starterPack:suggestion:seen",
-          ExploreRows.packMetric(view, recommendation),
+          MetricEvent.starterPackSuggestionSeen,
+          {
+            logContext: #Explore,
+            starterPack: RescriptAtproto.StarterPackView.uri(view),
+            recId,
+            position: Int.toFloat(recommendation.position),
+          },
         )
+      | _ => ()
       }
-      Some("suggestedStarterPacks")
-    | SliceItem({feed}) => Some("feed:feedgen|" ++ RescriptAtproto.FeedView.uri(feed))
+      Some(ExploreMetricModule.suggestedStarterPacks)
+    | SliceItem({feed}) => Some(ExploreMetricModule.feed(RescriptAtproto.FeedView.uri(feed)))
     | _ => None
     }
     section->Option.forEach(name =>
       if !Map.has(reported.current, name) {
         reported.current->Map.set(name, name)
-        PostUi.metricPayload(analytics, "explore:module:seen", ({\"module": name}: moduleMetric))
+        PostUi.metricEvent(analytics, MetricEvent.exploreModuleSeen, {\"module": name})
       }
     )
   }, (analytics, suggestedFollows))

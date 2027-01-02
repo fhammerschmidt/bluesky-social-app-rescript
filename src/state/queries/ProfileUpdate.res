@@ -9,8 +9,8 @@ type checkCommitted = (Nullable.t<ProfileModeration.view>, JsPromise.reason) => 
 type params = {
   profile: ProfileModeration.view,
   updates: updates,
-  newUserAvatar: Nullable.t<MediaImageTypes.imageMeta>,
-  newUserBanner: Nullable.t<MediaImageTypes.imageMeta>,
+  newUserAvatar?: Null.t<MediaImageTypes.imageMeta>,
+  newUserBanner?: Null.t<MediaImageTypes.imageMeta>,
   checkCommitted?: checkCommitted,
 }
 
@@ -119,6 +119,14 @@ let whenAppViewReady = async (client, actor, committed) => {
   )
 }
 
+// Undefined means no media change; explicit null removes the existing image.
+let nullableMedia = media =>
+  switch media {
+  | None => Nullable.undefined
+  | Some(Null.Null) => Nullable.null
+  | Some(Value(media)) => Nullable.make(media)
+  }
+
 let useProfileUpdateMutation = () => {
   let queryClient = ReactQuery.useQueryClient()
   let pdsClient = ListQueryContext.usePdsClient()
@@ -126,8 +134,10 @@ let useProfileUpdateMutation = () => {
   let updateProfileVerificationCache = UseUpdateProfileVerificationCache.useUpdateProfileVerificationCache()
   ReactQuery.useAsyncSuccessMutation({
     ReactQuery.mutationFn: async (
-      {profile, updates, newUserAvatar, newUserBanner, ?checkCommitted}: params,
+      {profile, updates, ?newUserAvatar, ?newUserBanner, ?checkCommitted}: params,
     ) => {
+      let newUserAvatar = nullableMedia(newUserAvatar)
+      let newUserBanner = nullableMedia(newUserBanner)
       let avatarUpload = uploadMedia(pdsClient, newUserAvatar)
       let bannerUpload = uploadMedia(pdsClient, newUserBanner)
 

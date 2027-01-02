@@ -32,7 +32,7 @@ let useChangeHandle = (refreshSession, control, account: option<BadgeUi.account>
         account->Option.forEach(account =>
           Query.invalidateQueries(
             queryClient,
-            {queryKey: ChangeHandleUi.profileKey(account.did)},
+            {queryKey: ProfileQueryCache.\"RQKEY"(account.did)},
           )->ignore
         )
         refreshSession()->JsPromise.thenDo(_ => BadgeUi.close(control))->ignore
@@ -117,7 +117,7 @@ module ProvidedHandlePage = {
     let control = ComposerSettingsUi.useDialogContext()
     let account = BadgeUi.useSession()->BadgeUi.currentAccount
     let queryClient = Query.useQueryClient()
-    let profile = ChangeHandleUi.useCurrentAccountProfile()
+    let profile = UseCurrentAccountProfile.useCurrentAccountProfile()
     let verification = VerificationState.useSimpleVerificationState({profile: ?profile})
     let mutation = useChangeHandle(refreshSession, control, account, queryClient)
     let {mutate: changeHandle, isPending, isSuccess} = mutation

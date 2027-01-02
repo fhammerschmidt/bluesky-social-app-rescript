@@ -20,7 +20,8 @@ module CreateAnother = {
         color=#secondary
         size=#small
         style={Style.Array([RescriptUi.selfCenter])}
-        onPress={() => navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
+        onPress={() =>
+          navigation->CommonRoute.navigate(StarterPackWizard({params: {fromDialog: ?None}}))}
       >
         <BadgeUi.ButtonText>{Lingui.trans(Lingui.msgTag`Create another`)}</BadgeUi.ButtonText>
         <ProfileStarterPacksUi.ButtonIcon
@@ -86,7 +87,7 @@ module Empty = {
       },
     )
     let navToWizard = React.useCallback1(
-      () => navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{}),
+      () => navigation->CommonRoute.navigate(StarterPackWizard({params: {fromDialog: ?None}})),
       [navigation],
     )
     let wrappedNavToWizard = requireEmailVerification(
@@ -184,7 +185,7 @@ module Empty = {
             color=#secondary
             cta={l(Lingui.msgTag`Let me choose`)}
             onPress={() =>
-              navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{})}
+              navigation->CommonRoute.navigate(StarterPackWizard({params: {fromDialog: ?None}}))}
           />
         </DraftUi.Prompt.Actions>
       </DraftUi.Prompt.Outer>

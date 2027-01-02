@@ -162,7 +162,7 @@ module Item = {
       }
     }
     let onImageEdit = () => {
-      ax->PostUi.metric("composer:image:edit", dict{"platform": V.toUnknown(NativeApi.Platform.os)})
+      ax->PostUi.metricEvent(MetricEvent.composerImageEdit, {platform: NativeApi.Platform.os})
       if AppEnv.isNative {
         ComposerImageState.cropImage(image)->thenSync(next => onChange(next))->ignore
       } else {

@@ -59,14 +59,14 @@ let \"MessageContextMenu" = (props: props) => {
   }, (l, message.text, message->facets))
   let onPressTranslateMessage = React.useCallback4(_ => {
     translate(message.text, langPrefs.primaryLanguage)->ignore
-    ax->PostUi.metric(
-      "translate",
-      dict{
-        "os": JsValue.toUnknown(NativeApi.Platform.os),
-        "possibleSourceLanguages": JsValue.toUnknown([]),
-        "expectedTargetLanguage": JsValue.toUnknown(langPrefs.primaryLanguage),
-        "textLength": JsValue.toUnknown(message.text->String.length),
-        "googleTranslate": JsValue.toUnknown(true),
+    ax->PostUi.metricEvent(
+      MetricEvent.translate,
+      {
+        os: NativeApi.Platform.os,
+        possibleSourceLanguages: Some([]),
+        expectedTargetLanguage: langPrefs.primaryLanguage,
+        textLength: Int.toFloat(message.text->String.length),
+        googleTranslate: true,
       },
     )
   }, (ax, langPrefs.primaryLanguage, message.text, translate))

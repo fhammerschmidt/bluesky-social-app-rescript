@@ -22,7 +22,7 @@ let \"RQKEY" = ListQueryKeys.key
 let useListQuery = uri => {
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useEnabledStaleQuery({
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryKey: \"RQKEY"(
       switch uri {
       | Some(uri) if JsValue.isTruthy(uri) => uri

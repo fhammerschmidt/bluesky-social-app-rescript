@@ -14,10 +14,9 @@ external mergeTrigger: (dict<unknown>, dict<unknown>, ActionButton.props) => Act
   "assign"
 
 let trigger = (props, label, testID, variant, children) =>
-  React.jsx(
-    ActionButton.RootView.make,
-    mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children}),
-  )
+  <ActionButton.RootView
+    {...mergeTrigger(dict{}, props, {label, testID: ?Some(testID), ?variant, children})}
+  />
 
 let useAtmosphereShareMenu = ({uri}: item, menu): result => {
   let {translate} = Lingui.useLingui()
@@ -86,10 +85,9 @@ let useAtmosphereShareMenu = ({uri}: item, menu): result => {
       control=sendViaChatControl
       onSelectChat={conversation => {
         feedback(sendFeedback, "app.bsky.feed.defs#interactionShare")
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {conversation, text: uri},
+          MessagesConversation({params: {conversation, text: uri}}),
         )->ignore
       }}
     />,

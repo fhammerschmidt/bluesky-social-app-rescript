@@ -218,7 +218,7 @@ let \"MessageItem" = (props: props) => {
       profile
       size=avatarSize
       kind
-      onBeforePress={() => Item.cacheProfile(queryClient, profile)}
+      onBeforePress={() => UnstableProfileCache.unstableCacheProfileView(queryClient, profile)}
       moderation={Profile.moderate(profile, moderationOpts)->Profile.ui("avatar")}
     />
   | _ => <Item.AvatarPlaceholder size=avatarSize />

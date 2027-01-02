@@ -23,9 +23,10 @@ let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions)
       | Some(completed) => Types.Completed({value: completed.jobStatus})
       | None =>
         switch Api.state(status) {
-        | "created" => Types.Created({resend: () => resendMissingParts(Api.receivedParts(status))})
-        | "finishing" => Types.Finishing({wait: () => MultipartUtils.delay(1000., signal)})
-        | "failed" =>
+        | Api.Created =>
+          Types.Created({resend: () => resendMissingParts(Api.receivedParts(status))})
+        | Finishing => Types.Finishing({wait: () => MultipartUtils.delay(1000., signal)})
+        | Failed =>
           let message = switch Api.failureReason(status) {
           | Nullable.Value(reason) if Value.isTruthy(reason) => reason
           | _ => "Multipart upload failed"
@@ -33,11 +34,11 @@ let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions)
           JsExn.throw(
             Api.multipartErrorOptional(message, Nullable.make("UploadFailed"), Nullable.undefined),
           )
-        | "aborted" | "expired" =>
-          let message = `Multipart upload ${Api.state(status)}`
-          let code = Api.state(status) == "aborted" ? "UploadAborted" : "UploadExpired"
+        | Aborted | Expired =>
+          let message = `Multipart upload ${(Api.state(status) :> string)}`
+          let code = Api.state(status) === Aborted ? "UploadAborted" : "UploadExpired"
           JsExn.throw(Api.multipartErrorOptional(message, Nullable.make(code), Nullable.undefined))
-        | "completed" =>
+        | Completed =>
           JsExn.throw(
             Api.multipartErrorOptional(
               "Multipart upload completed without a job status",
@@ -45,7 +46,7 @@ let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions)
               Nullable.undefined,
             ),
           )
-        | _ =>
+        | Unknown(_) =>
           JsExn.throw(
             Api.multipartErrorOptional(
               "Multipart upload returned an unknown status",
@@ -61,7 +62,7 @@ let finishAndRecover = Types.createFinishRecovery((options: Types.finishOptions)
         {retry: true, wait: None}
       } else {
         createdFailures := createdFailures.contents + 1
-        if createdFailures.contents < Constants.\"MULTIPART_FINISH_ATTEMPTS" {
+        if createdFailures.contents < MultipartConstants.\"MULTIPART_FINISH_ATTEMPTS" {
           {
             retry: true,
             wait: Some(

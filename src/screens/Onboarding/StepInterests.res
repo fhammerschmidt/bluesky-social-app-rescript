@@ -59,7 +59,7 @@ let \"StepInterests" = React.component((_props: props) => {
   )
   let missingRequiredInterest = interestRequired && Array.length(selectedInterests) == 0
   let showMissingInterestTooltip = () => {
-    ax->PostUi.metric("onboarding:interests:disabledNextPressed", dict{})
+    PostUi.metricEvent(ax, MetricEvent.onboardingInterestsDisabledNextPressed, {})
     setTooltipVisible(true)
   }
   let saveInterests = React.useCallback4(() => {
@@ -69,11 +69,11 @@ let \"StepInterests" = React.component((_props: props) => {
         setSaving(false)
         dispatch(State.SetInterestsStepResults({selectedInterests: selectedInterests}))
         dispatch(State.Next({}))
-        ax->PostUi.metric(
-          "onboarding:interests:nextPressed",
-          dict{
-            "selectedInterests": JsValue.toUnknown(selectedInterests),
-            "selectedInterestsLength": JsValue.toUnknown(Array.length(selectedInterests)),
+        ax->PostUi.metricEvent(
+          MetricEvent.onboardingInterestsNextPressed,
+          {
+            selectedInterests,
+            selectedInterestsLength: Int.toFloat(Array.length(selectedInterests)),
           },
         )
       },

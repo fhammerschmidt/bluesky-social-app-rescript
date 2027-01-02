@@ -52,7 +52,7 @@ const mockFadeIn = {
   mockLinear = {kind: 'linear'}
 const mockTheme = {atoms: {text_contrast_medium: {color: '#333'}}}
 jest.mock('#/state/session', () => ({usePdsClient: () => mockClient}))
-jest.mock('#/state/queries', () => ({STALE: {MINUTES: {FIVE: 300000}}}))
+jest.mock('#/state/queries/QueryTiming', () => ({fiveMinutes: 300000}))
 jest.mock('#/env', () => ({
   get IS_WEB() {
     return mockWeb

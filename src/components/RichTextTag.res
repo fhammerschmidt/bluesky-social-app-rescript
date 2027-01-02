@@ -58,9 +58,8 @@ let make = ({tag, display, ?authorHandle, textStyle}: props) => {
             menuProps.onPress(event)
             NativeEvents.Void
           }).onPress
-          React.jsx(
-            Link.InlineText.make,
-            Link.withTagTriggerProps(
+          <Link.InlineText
+            {...Link.withTagTriggerProps(
               {to: to},
               menuProps,
               {
@@ -72,8 +71,8 @@ let make = ({tag, display, ?authorHandle, textStyle}: props) => {
                 emoji: true,
                 children: React.string(display),
               },
-            ),
-          )
+            )}
+          />
         | Web({props: menuProps}) =>
           let onPress = event => {
             if AppEnv.isWeb {
@@ -91,9 +90,8 @@ let make = ({tag, display, ?authorHandle, textStyle}: props) => {
             menuProps.onPress()
             NativeEvents.Void
           }).onPress
-          React.jsx(
-            Link.InlineText.make,
-            Link.withTagTriggerProps(
+          <Link.InlineText
+            {...Link.withTagTriggerProps(
               {to: to},
               menuProps,
               {
@@ -107,8 +105,8 @@ let make = ({tag, display, ?authorHandle, textStyle}: props) => {
                   {React.string(display)}
                 </NativeControls.MenuAnchorText>,
               },
-            ),
-          )
+            )}
+          />
         }
       }}
     </Menu.TriggerView>

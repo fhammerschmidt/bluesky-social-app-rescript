@@ -26,12 +26,13 @@ let make = () => {
   let onCreateList = React.useCallback1(uri =>
     try {
       let urip = RescriptAtproto.AtUri.make(uri)
-      navigation->ReactNavigation.navigateWithParams(
-        "ProfileList",
-        {
-          ProfileListScreen.name: urip->RescriptAtproto.AtUri.hostname,
-          rkey: urip->RescriptAtproto.AtUri.rkey,
-        },
+      navigation->CommonRoute.navigate(
+        ProfileList({
+          params: {
+            name: urip->RescriptAtproto.AtUri.hostname,
+            rkey: urip->RescriptAtproto.AtUri.rkey,
+          },
+        }),
       )
     } catch {
     | _ => ()

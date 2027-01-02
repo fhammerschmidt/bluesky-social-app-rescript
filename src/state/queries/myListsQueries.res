@@ -24,7 +24,7 @@ let useMyListsQuery = filter => {
   let {currentAccount} = ListQueryContext.useSession()
   let client = ListQueryContext.useAppviewClient()
   ReactQuery.useEnabledStaleQuery({
-    staleTime: ListQueryContext.oneMinute,
+    staleTime: QueryTiming.oneMinute,
     queryKey: \"RQKEY"(filter),
     queryFn: async () => {
       let promises = [Accumulate.accumulate(cursor =>

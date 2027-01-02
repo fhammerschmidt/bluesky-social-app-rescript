@@ -24,7 +24,12 @@ module NavItem = {
     let currentRoute = Navigation.useNavigationState(NavigationRoutes.getCurrentRoute)
     let name = Navigation.routeName(currentRoute)
     let onBeforePress = React.useCallback2(
-      () => Bar.navClick(analytics, {item: navItem, surface: #bottomBar}),
+      () =>
+        PostUi.metricEvent(
+          analytics,
+          MetricEvent.navClick,
+          {item: (navItem :> AppMetricPayloads.navItem), surface: #bottomBar},
+        ),
       (analytics, navItem),
     )
     let currentHandle = currentAccount->Option.map(account => account.PersistedSchema.handle)

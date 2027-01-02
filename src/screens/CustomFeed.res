@@ -30,7 +30,7 @@ let \"CustomFeedScreenInner" = React.component(({feedInfo, feedParams}: innerPro
       AddMembersFlowUi.scrollToOffset(list, options :> AddMembersFlowUi.scrollToOffset)
     | _ => ()
     }
-    ProfileSectionUi.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
+    StructuredQueryKey.truncateAndInvalidate(queryClient, ProfileSectionUi.feedKey(feed))->ignore
     setHasNew(false)
   }, (scrollElRef, queryClient, feed, setHasNew))
   React.useEffect2(

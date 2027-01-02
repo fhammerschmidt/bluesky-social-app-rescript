@@ -3,6 +3,7 @@ module Post = RescriptAtproto.PostView
 
 type replyParent
 type reason
+type sourceReason = {@as("$type") tag: [#reasonFeedSource], uri: string, href: string}
 type reply = {parent: replyParent, root: replyParent, grandparentAuthor?: ProfileModeration.view}
 type item = {post: Post.t, reply?: reply, reason?: reason}
 type page = {cursor?: string, feed: array<item>}
@@ -90,6 +91,15 @@ let isReasonFeedSource = reason =>
   typeof(reason) === #object &&
   JsObject.hasProperty(reason, "$type") &&
   reasonTag(reason) === Some("reasonFeedSource")
+
+// The source tag is the existing app-specific guard; retain the raw object
+// after that check rather than reconstructing fields.
+let asReasonFeedSource = reason => {
+  module Guard = {
+    external narrow: reason => sourceReason = "%identity"
+  }
+  isReasonFeedSource(reason) ? Some(Guard.narrow(reason)) : None
+}
 
 // The merged-source request always has these fields in this order; preserve
 // the existing SDK query-string order rather than the open custom params view.

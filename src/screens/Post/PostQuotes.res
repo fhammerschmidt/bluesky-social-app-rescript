@@ -1,7 +1,6 @@
 module Style = NativeStyle
 
 let atom = name => Alf.atoms->Dict.getUnsafe(name)
-type viewMetric = {uri: string, quoteSort: QuoteQueryCache.sort}
 type section = {title: string, component: React.element}
 
 module Tab = {
@@ -23,7 +22,12 @@ module Sorted = {
     let setActiveTab = ReactState.dispatchValue(setActiveTab)
     let trackTabView = AppList.useVoidCallback(() => {
       let quoteSort = activeTab === 0 ? #top : #latest
-      analytics.metric("post:quotes:view", ({uri, quoteSort}: viewMetric), None)
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.postQuotesView,
+        {uri, quoteSort},
+        None,
+      )
     })
     React.useEffect3(() => {
       trackTabView()
@@ -52,16 +56,15 @@ module Sorted = {
           ])}
         >
           {header}
-          {React.jsx(
-            TabBar.make,
-            ObjectSpread.copyUpdate(
+          {<TabBar
+            {...ObjectSpread.copyUpdate(
               {
                 TabBar.items: sections->Array.map(section => section.title),
                 selectedPage: tab.selectedPage,
               },
               () => tab,
-            ),
-          )}
+            )}
+          />}
         </Layout.CenterView>}
     >
       {React.array(

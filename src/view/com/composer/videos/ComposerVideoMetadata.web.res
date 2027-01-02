@@ -50,7 +50,7 @@ let probe = NativeControl.createPreparedAwaitRecoveryWithOptions(
 )
 
 let getWithWebCodecs = JsPromise.assimilatedAsync(async (context: fileContext) => {
-  let module_ = await VideoCompressionWebHelpers.loadMediaBunny()
+  let module_ = await MediaBunnyLoader.loadMediaBunny()
   let input = MediaBunny.createInput(module_, BrowserMedia.blobOfFile(context.file))
   probe({file: context.file, blobUrl: context.blobUrl, input})
 })

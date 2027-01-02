@@ -55,9 +55,11 @@ module DialogInner = {
     let t = RescriptUi.useTheme()
     let l = Lingui.useLingui().translate
     let atUri = RescriptAtproto.AtUri.make(uri)
-    let {data: profile, isError: isProfileError} = AfterReportUi.useProfileQuery({
-      did: atUri->RescriptAtproto.AtUri.host,
+    let profileQuery = ProfileQueries.useProfileQuery({
+      did: Some(atUri->RescriptAtproto.AtUri.host),
     })
+    let isProfileError = profileQuery->ReactQuery.fullErrorFlagObserved
+    let profile = profileQuery->ReactQuery.fullDataObserved
     let moderationOpts = PostUi.useModerationOpts()
     <BadgeUi.DialogScrollableInner
       label={kind == #feed

@@ -51,11 +51,14 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
       | _ => ()
       }
       setHasNew(false)
-      ax->FeedPageUi.refreshMetric({
-        feedType: FeedPageUi.feedType(feed),
-        feedUrl: feed,
-        reason: #"soft-reset",
-      })
+      ax->PostUi.metricEvent(
+        MetricEvent.feedRefresh,
+        {
+          feedType: FeedPageUi.feedType(feed),
+          feedUrl: feed,
+          reason: #"soft-reset",
+        },
+      )
     }
   }, (ax, navigation, isPageFocused, scrollToTop, feed))
 
@@ -75,11 +78,14 @@ let \"FeedPageInner" = React.component((props: FeedPageUi.rawProps) => {
     | _ => ()
     }
     setHasNew(false)
-    ax->FeedPageUi.refreshMetric({
-      feedType: FeedPageUi.feedType(feed),
-      feedUrl: feed,
-      reason: #"load-latest",
-    })
+    ax->PostUi.metricEvent(
+      MetricEvent.feedRefresh,
+      {
+        feedType: FeedPageUi.feedType(feed),
+        feedUrl: feed,
+        reason: #"load-latest",
+      },
+    )
   }, (ax, scrollToTop, feed))
 
   let shouldPrefetch = AppEnv.isNative && isPageAdjacent

@@ -139,7 +139,7 @@ let useUpdateActorDeclaration = options => {
   ReactQuery.useSyncOptionalSuccessMutation({
     mutationFn: async update => {
       let account = requireAccount(currentAccount)
-      let current = ReactQuery.getQueryData(queryClient, ListQueryContext.profileKey(account.did))
+      let current = ReactQuery.getQueryData(queryClient, ProfileQueryCache.\"RQKEY"(account.did))
       let resolved = resolve(update, current)
       let result = await RescriptAtproto.Client.call(
         pdsClient,
@@ -160,7 +160,7 @@ let useUpdateActorDeclaration = options => {
     onMutate: update => {
       switch currentAccount {
       | Nullable.Value(account) if JsValue.isTruthy(account) =>
-        ReactQuery.updateQueryData(queryClient, ListQueryContext.profileKey(account.did), old =>
+        ReactQuery.updateQueryData(queryClient, ProfileQueryCache.\"RQKEY"(account.did), old =>
           switch old {
           | Nullable.Value(profile) if JsValue.isTruthy(profile) =>
             Nullable.make(merge(profile, resolve(update, old)))
@@ -177,7 +177,7 @@ let useUpdateActorDeclaration = options => {
       | Nullable.Value(account) if JsValue.isTruthy(account) =>
         ReactQuery.invalidateQueries(
           queryClient,
-          {queryKey: ListQueryContext.profileKey(account.did)},
+          {queryKey: ProfileQueryCache.\"RQKEY"(account.did)},
         )->ignore
       | _ => ()
       }

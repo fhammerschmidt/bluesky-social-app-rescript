@@ -30,7 +30,7 @@ type props = {
 let make = (props: props) => {
   let {?targetScale, ?children, ?style, ?onPressIn, ?onPressOut} = props
   let targetScale = targetScale->Option.getOr(defaultTargetScale)
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["targetScale", "children", "style", "onPressIn", "onPressOut"],
   )

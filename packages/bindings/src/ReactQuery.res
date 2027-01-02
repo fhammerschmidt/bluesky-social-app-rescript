@@ -153,6 +153,9 @@ type settledActionOptions<'result> = {
 }
 
 type fullMutationResult<'result>
+@get external fullMutationMutate: fullMutationResult<'result> => unit => unit = "mutate"
+@get external fullMutationPending: fullMutationResult<'result> => bool = "isPending"
+@get external fullMutationError: fullMutationResult<'result> => Nullable.t<unknown> = "error"
 
 @module("@tanstack/react-query")
 external useSettledAction: settledActionOptions<'result> => fullMutationResult<'result> =
@@ -412,6 +415,8 @@ external useAsyncSuccessErrorMutation: asyncSuccessErrorMutationOptions<
 > => variableMutationResult<'variables, 'result> = "useMutation"
 
 @get external fullOptionalData: fullQueryResult<option<'result>> => Nullable.t<'result> = "data"
+// An optional query payload is represented by its raw undefined-only data field.
+@get external fullOptionalDataOption: fullQueryResult<option<'result>> => option<'result> = "data"
 @get @return(nullable) external fullData: fullQueryResult<'result> => option<'result> = "data"
 @get external isFetchedAfterMount: fullQueryResult<'result> => bool = "isFetchedAfterMount"
 
@@ -633,6 +638,8 @@ external useVariableLifecycleMutation: variableLifecycleOptions<
 // These getter projections preserve the original eager reads of TanStack tracked
 // query/mutation fields, and capture callback values rather than rebinding this.
 @get external fullDataObserved: fullQueryResult<'result> => Nullable.t<'result> = "data"
+// TanStack query data is undefined until available; do not normalize the raw option.
+@get external fullDataOption: fullQueryResult<'result> => option<'result> = "data"
 @get external fullPlaceholderObserved: fullQueryResult<'result> => bool = "isPlaceholderData"
 @get external fullErrorObserved: fullQueryResult<'result> => Nullable.t<unknown> = "error"
 @get external fullRefetchObserved: fullQueryResult<'result> => unit => promise<unknown> = "refetch"
@@ -731,6 +738,10 @@ external useContextualQuery: contextualQueryOptions<'key, 'result, 'meta> => ful
 
 @get external fullFetchingObserved: fullQueryResult<'result> => bool = "isFetching"
 @get external fullErrorFlagObserved: fullQueryResult<'result> => bool = "isError"
+@get external fullSuccessObserved: fullQueryResult<'result> => bool = "isSuccess"
+
+@get
+external fullStatusObserved: fullQueryResult<'result> => [#pending | #error | #success] = "status"
 
 @get
 external fullNullableReasonObserved: fullQueryResult<'result> => Nullable.t<JsPromise.reason> =

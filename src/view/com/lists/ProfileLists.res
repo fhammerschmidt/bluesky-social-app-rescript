@@ -120,7 +120,7 @@ let \"ProfileLists" = React.component((
           ? Some({
               EmptyState.label: l(Lingui.msgTag`Create a list`),
               text: l(Lingui.msgTag`Create a list`),
-              onPress: () => navigation->ReactNavigation.navigate("Lists"),
+              onPress: () => navigation->CommonRoute.navigate(Lists({params: ()})),
               size: #small,
               color: #primary,
             })

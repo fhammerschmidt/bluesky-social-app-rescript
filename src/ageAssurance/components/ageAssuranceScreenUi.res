@@ -26,7 +26,7 @@ module BirthdateButton = {
 
 module Logo = {
   type props = {width: float, textFill: string}
-  @module("#/components/icons/Logo") external make: React.component<props> = "Full"
+  @module("#/components/icons/SvgLogoFull") external make: React.component<props> = "Full"
 }
 
 type emptyProps = {}
@@ -34,12 +34,3 @@ type emptyProps = {}
 module BottomSheetOutlet = {
   @module("@bsky.app/bottom-sheet") external make: React.component<emptyProps> = "BottomSheetOutlet"
 }
-
-type shownMetric = {
-  accountCreatedAt: string,
-  isAARegion: bool,
-  hasDeclaredAge: bool,
-  canUpdateBirthday: bool,
-}
-
-@send external metricShown: (PostUi.analytics, string, shownMetric) => unknown = "metric"

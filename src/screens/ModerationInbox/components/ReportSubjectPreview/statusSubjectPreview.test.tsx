@@ -30,6 +30,11 @@ const liveStatus = {
 let mockProfile: unknown
 let mockOpts: ModerationOpts | undefined
 let mockPending = false
+jest.mock('#/state/queries/ProfileQueries', () =>
+  jest.requireMock<typeof import('#/state/queries/profile')>(
+    '#/state/queries/profile',
+  ),
+)
 jest.mock('#/state/queries/profile', () => ({
   useProfileQuery: () => ({data: mockProfile, isPending: mockPending}),
 }))

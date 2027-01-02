@@ -1,41 +1,18 @@
 module Style = NativeStyle
 module Lingui = Bindings.Lingui
 
-type statusView = LiveStatusTypes.status
-type embedView = LiveStatusTypes.embedView
-type config = {currentAccountAllowedHosts: Set.t<string>}
-@module("#/features/liveNow") external useLiveNowConfig: unit => config = "useLiveNowConfig"
-
-@module("#/features/liveNow")
-external useActorStatus: ProfileModeration.view => statusView = "useActorStatus"
-
 @module("#/state/ShellState") external useTickEveryMinute: unit => float = "useTickEveryMinute"
 
 @module("#/lib/hooks/useDebouncedValue")
 external useDebouncedUrl: (Null.t<string>, float) => Null.t<string> = "useDebouncedValue"
 
-type metaQuery = {
-  data: option<LinkPreview.linkMeta>,
-  isSuccess: bool,
-  isLoading: bool,
-  error: Nullable.t<unknown>,
-}
-
+// The create flow omits the third argument; keep that actual two-argument ABI.
 @module("#/features/liveNow")
-external useLiveLinkMetaQuery: Null.t<string> => metaQuery = "useLiveLinkMetaQuery"
-
-type mutation = {mutate: unit => unit, isPending: bool, error: Nullable.t<unknown>}
-
-@module("#/features/liveNow")
-external upsertLiveStatus: (float, option<LinkPreview.linkMeta>) => mutation =
+external upsertLiveStatus: (
+  float,
+  option<LinkMetaTypes.meta>,
+) => ReactQuery.variableMutationResult<unit, LiveStatusUpsertTypes.result> =
   "useUpsertLiveStatusMutation"
-
-@module("#/features/liveNow")
-external editLiveStatus: (float, option<LinkPreview.linkMeta>, option<string>) => mutation =
-  "useUpsertLiveStatusMutation"
-
-@module("#/features/liveNow")
-external useRemoveLiveStatusMutation: unit => mutation = "useRemoveLiveStatusMutation"
 
 type timeFormat = {hour: [#numeric], minute: [#"2-digit"]}
 
@@ -178,9 +155,8 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
   <NativeView>
     <Label>{Lingui.trans(Lingui.msgTag`Live link`)}</Label>
     <FieldRoot isInvalid=isSourceInvalid>
-      {React.jsx(
-        Input.make,
-        inputProps(
+      {<Input
+        {...inputProps(
           ~label=l(Lingui.msgTag`Live link`),
           ~placeholder=l(Lingui.msgTag`www.mylivestream.tv`),
           ~value=liveLink,
@@ -197,8 +173,8 @@ let linkInput = (l, liveLink, setLiveLink, setLiveLinkError, isSourceInvalid, on
           ~autoCorrect=false,
           ~onSubmitEditing?,
           (),
-        ),
-      )}
+        )}
+      />}
     </FieldRoot>
   </NativeView>
 

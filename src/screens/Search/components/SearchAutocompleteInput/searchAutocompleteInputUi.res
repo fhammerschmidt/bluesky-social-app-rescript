@@ -1,36 +1,12 @@
-module Style = NativeStyle
-module Profile = ProfileModeration
-module NativeInput = NativeTextInput
+type props = {
+  ...SearchInputUi.props,
+  fixedParams?: bool,
+  onSelectProfile?: (ProfileModeration.view, int) => unit,
+  onSelectSearch?: string => unit,
+}
 
-type inputRef = ReactRef.t<NativeInput.target>
+@get external anchorRef: dict<unknown> => ReactRef.t<NativeTextInput.target> = "ref"
 
-// Keep the public open TextField props, including unrecognized enumerable keys.
-// Read only the keys this wrapper actually owns; the rest is forwarded unchanged.
-type props = dict<unknown>
-@get external fixedParams: props => option<bool> = "fixedParams"
-
-@get @return(nullable)
-external onSelectProfile: props => option<(Profile.view, int) => unit> = "onSelectProfile"
-
-@get @return(nullable) external onSelectSearch: props => option<string => unit> = "onSelectSearch"
-@get external value: props => option<string> = "value"
-
-@get @return(nullable)
-external onFocus: props => option<NativeEvents.focusEvent => unit> = "onFocus"
-
-@get @return(nullable)
-external onBlur: props => option<NativeEvents.focusEvent => unit> = "onBlur"
-
-@get @return(nullable) external onChangeText: props => option<string => unit> = "onChangeText"
-@get external inputRef: props => inputRef = "ref"
-@get external anchorRef: dict<unknown> => inputRef = "ref"
-
-@module("#/components/forms/SearchInput")
-external searchInput: React.component<props> = "SearchInput"
-
-type navigation
-type topic = {value: string}
-@module("@react-navigation/native") external useNavigation: unit => navigation = "useNavigation"
-@send external navigateTopic: (navigation, [#TopicFeed], topic) => unit = "navigate"
-
-@module("#/alf") @scope("atoms") external pSm: Style.t = "p_sm"
+// Object rest also retains foreign native/HTML input attributes and symbols
+// not enumerated in the app-owned public component contract.
+external forwardedSearchProps: dict<unknown> => SearchInputUi.props = "%identity"

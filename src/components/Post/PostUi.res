@@ -14,12 +14,11 @@ external makeProfileLink: (Profile.view, array<string>) => string = "makeProfile
 @module("#/state/preferences/ModerationOptions")
 external useModerationOpts: unit => Nullable.t<Profile.options> = "useModerationOpts"
 
-type analytics
+type analytics = MetricEvent.sink
 type features
 @module("#/analytics") external useAnalytics: unit => analytics = "useAnalytics"
 @get external features: analytics => features = "features"
 @send external enabled: (features, string) => bool = "enabled"
-@send external metric: (analytics, string, dict<unknown>) => unit = "metric"
 
 module Link = {
   type props = {
@@ -42,12 +41,6 @@ let avatarKind = profile =>
   | _ => #user
   }
 
-type profileQueryOptions = {did: string}
-type profileQuery = {data: Nullable.t<Profile.view>}
-
-@module("#/state/queries/profile")
-external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery"
-
 @get external followSortEnable: features => string = "FollowSortEnable"
 @get external importContactsSettingsDisable: features => string = "ImportContactsSettingsDisable"
 
@@ -56,12 +49,16 @@ external useProfileQuery: profileQueryOptions => profileQuery = "useProfileQuery
 @get external debugFeedContext: features => string = "DebugFeedContext"
 @get external atmosphereFlag: features => string = "AtmosphereScreenEnable"
 
-@get external profileQueryData: profileQuery => Nullable.t<Profile.view> = "data"
-@get external profileQueryIsLoading: profileQuery => bool = "isLoading"
-
-@send external metricRaw: (analytics, string, dict<unknown>) => unknown = "metric"
 type logger
 @get external logger: analytics => logger = "logger"
 @send external loggerErrorRaw: (logger, string, dict<unknown>) => unknown = "error"
 
-@send external metricPayload: (analytics, string, 'payload) => unit = "metric"
+@send external metricEvent: (analytics, MetricEvent.event<'payload>, 'payload) => unit = "metric"
+
+@send
+external metricEventWithMetadata: (
+  analytics,
+  MetricEvent.event<'payload>,
+  'payload,
+  'metadata,
+) => unit = "metric"

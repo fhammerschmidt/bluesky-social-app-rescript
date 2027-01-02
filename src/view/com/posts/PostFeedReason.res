@@ -5,8 +5,6 @@ type reason = FeedApiTypes.reason
 type repostReason
 type pinReason
 type props = {reason: reason, moderation?: Profile.decision, onOpenReposter?: unit => unit}
-@get external sourceHref: reason => string = "href"
-@get external sourceUri: reason => string = "uri"
 
 @module("#/lexicons") @scope(("app", "bsky", "feed", "defs"))
 external repostSchema: Lex.schema<repostReason> = "reasonRepost"
@@ -80,8 +78,9 @@ let \"PostFeedReason" = React.component((props: props) => {
   let theme = RescriptUi.useTheme()
   let {translate} = Lingui.useLingui()
   let {currentAccount} = useSession()
-  if FeedApiTypes.isReasonFeedSource(reason) {
-    <FeedLink label={translate(Lingui.msgTag`Go to feed`)} to={sourceHref(reason)}>
+  switch FeedApiTypes.asReasonFeedSource(reason) {
+  | Some(source) =>
+    <FeedLink label={translate(Lingui.msgTag`Go to feed`)} to={source.href}>
       <RescriptUi.Text
         style={Style.Array([
           Style.Object(theme.atoms.text_contrast_medium),
@@ -95,16 +94,13 @@ let \"PostFeedReason" = React.component((props: props) => {
           Lingui.msg({message: "From <0/>", context: "from-feed"}),
           dict{
             "0": <FeedInfoText
-              uri={sourceUri(reason)}
-              href={sourceHref(reason)}
-              style={reasonTextStyle(theme)}
-              numberOfLines=1.
+              uri={source.uri} href={source.href} style={reasonTextStyle(theme)} numberOfLines=1.
             />,
           },
         )}
       </RescriptUi.Text>
     </FeedLink>
-  } else {
+  | None =>
     switch Lex.asType(repostSchema, reason) {
     | Nullable.Value(repost) =>
       let isOwner =

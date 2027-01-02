@@ -1,5 +1,3 @@
-type loggedIn = {logContext: SessionContextTypes.loginContext, withPassword: bool}
-
 type result = {
   onPressSwitchAccount: (SessionAccount.t, SessionContextTypes.loginContext) => promise<unit>,
   pendingDid: Null.t<string>,
@@ -44,10 +42,10 @@ let useAccountSwitcher = (): result => {
             resumeSession(account, Some(true))
           },
           onSuccess: () => {
-            PostUi.metricPayload(
+            PostUi.metricEvent(
               analytics,
-              "account:loggedIn",
-              ({logContext, withPassword: false}: loggedIn),
+              MetricEvent.accountLoggedIn,
+              {logContext, withPassword: false},
             )
             Toast.show(
               React.string(translate(Lingui.msgTag`Signed in as @${Lingui.Text(account.handle)}`)),

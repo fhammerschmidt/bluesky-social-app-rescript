@@ -16,8 +16,8 @@ module Inner = {
     let (duration, setDuration) = ReactState.useFloatState(60.)
     let moderationOpts = PostUi.useModerationOpts()
     let tick = LiveDialogUi.useTickEveryMinute()
-    let liveNowConfig = LiveDialogUi.useLiveNowConfig()
-    let status = LiveDialogUi.useActorStatus(profile)
+    let liveNowConfig = LiveNowState.useLiveNowConfig()
+    let status = LiveNowState.useActorStatus(Nullable.make(profile))
     let {formatted: allowedServices} = LiveNowUtils.getLiveServiceNames(
       liveNowConfig.currentAccountAllowedHosts,
     )
@@ -34,12 +34,11 @@ module Inner = {
     )
     let liveLinkUrl = UrlHelpers.definitelyUrl(liveLink)
     let debouncedUrl = LiveDialogUi.useDebouncedUrl(liveLinkUrl, 500.)
-    let {
-      data: linkMeta,
-      isSuccess: hasValidLinkMeta,
-      isLoading: linkMetaLoading,
-      error: linkMetaError,
-    } = LiveDialogUi.useLiveLinkMetaQuery(debouncedUrl)
+    let query = LiveNowState.useLiveLinkMetaQuery(debouncedUrl)
+    let linkMetaError = ReactQuery.fullErrorObserved(query)
+    let linkMetaLoading = ReactQuery.fullLoadingObserved(query)
+    let hasValidLinkMeta = ReactQuery.fullSuccessObserved(query)
+    let linkMeta = ReactQuery.fullOptionalDataOption(query)
     let {
       mutate: goLive,
       isPending: isGoingLive,

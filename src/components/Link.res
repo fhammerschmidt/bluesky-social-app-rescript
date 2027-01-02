@@ -126,7 +126,7 @@ let link = (props: props) => {
     ?peek,
     ?rel,
   } = props
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     [
       "children",
@@ -306,7 +306,7 @@ module InlineText = {
       ?shouldProxy,
       ?preferNativeApp,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "children",
@@ -395,7 +395,7 @@ module SimpleInlineText = {
       ?shouldProxy,
       onPress: ?outerOnPress,
     } = props
-    let rest = JsObject.omitBabelRest(
+    let rest = JsObject.restProps(
       props,
       [
         "children",
@@ -476,9 +476,9 @@ module WebOnlyText = {
   @react.componentWithProps
   let make = (props: inlineProps) => {
     let {?children, to, ?onPress} = props
-    let rest = JsObject.omitBabelRest(props, ["children", "to", "onPress"])
+    let rest = JsObject.restProps(props, ["children", "to", "onPress"])
     if AppEnv.isWeb {
-      React.jsx(InlineText.make, webTextProps(rest, {to, onPress, children}))
+      <InlineText {...webTextProps(rest, {to, onPress, children})} />
     } else {
       React.jsx(Typography.\"Text", nativeTextProps(rest, {children: children}))
     }

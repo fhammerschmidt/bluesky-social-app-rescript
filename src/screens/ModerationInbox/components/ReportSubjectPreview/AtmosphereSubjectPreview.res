@@ -71,7 +71,8 @@ let \"AtmosphereSubjectPreview" = React.component(({report, uri, subjectLabel}: 
   <PreviewContent
     testID="moderationInboxAtmospherePreview"
     title=subjectLabel
-    loading={Option.isSome(record) && (query.isPending || !JsValue.isTruthy(opts))}
+    loading={Option.isSome(record) &&
+    (query->ReactQuery.fullPendingObserved || !JsValue.isTruthy(opts))}
     moderation={moderation
     ->Nullable.toOption
     ->Option.map(value => Profile.ui(value, "contentView"))

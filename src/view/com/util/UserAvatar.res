@@ -210,17 +210,14 @@ let \"PreviewableUserAvatar" = (raw: dict<unknown>) => {
     | Nullable.Value(callback) => callback()->ignore
     | _ => ()
     }
-    AvatarPreviewUi.unstableCacheProfileView(queryClient, profile)->ignore
+    UnstableProfileCache.unstableCacheProfileView(queryClient, profile)->ignore
   }, (profile, queryClient, onBeforePress))
   let onOpenLiveStatus = () => {
     haptics.tap()
-    PostUi.metric(
+    PostUi.metricEvent(
       ax,
-      "live:card:open",
-      dict{
-        "subject": JsValue.toUnknown(profile->ProfileModeration.did),
-        "from": JsValue.toUnknown("post"),
-      },
+      MetricEvent.liveCardOpen,
+      {subject: profile->ProfileModeration.did, from: #post},
     )
     liveControl->BadgeUi.openDialog
   }

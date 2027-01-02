@@ -171,10 +171,10 @@ module JoinRequestsList = {
       Some(convoId),
       {
         onSuccess: _ => {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "groupchat:owner:joinRequest:accept",
-            dict{"convoId": JsValue.toUnknown(convoId)},
+            MetricEvent.groupchatOwnerJoinRequestAccept,
+            {convoId: convoId},
           )
           DmMessageActionUi.toast(translate(Lingui.msgTag`Request approved.`))
           if getRemainingRequestCount() < 1.0 {
@@ -195,10 +195,10 @@ module JoinRequestsList = {
       Some(convoId),
       {
         onSuccess: _ => {
-          PostUi.metric(
+          PostUi.metricEvent(
             analytics,
-            "groupchat:owner:joinRequest:reject",
-            dict{"convoId": JsValue.toUnknown(convoId)},
+            MetricEvent.groupchatOwnerJoinRequestReject,
+            {convoId: convoId},
           )
           DmMessageActionUi.toast(translate(Lingui.msgTag`Request rejected.`))
           if getRemainingRequestCount() < 1.0 {

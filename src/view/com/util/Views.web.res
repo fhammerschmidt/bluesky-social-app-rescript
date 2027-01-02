@@ -31,7 +31,7 @@ let styles: styles = NativeApi.StyleSheet.create({
 
 let centeredView = (props: centeredProps, ref: ReactRef.t<NativeView.node>) => {
   let {style: ?baseStyle, ?topBorder} = props
-  let rest = JsObject.omitBabelRest(props, ["style", "topBorder"])
+  let rest = JsObject.restProps(props, ["style", "topBorder"])
   let palette = UsePalette.usePalette(#default)
   let {isMobile} = UseWebMediaQueries.useWebMediaQueries()
   let {centerColumnOffset} = RescriptUi.useLayoutBreakpoints()
@@ -77,7 +77,7 @@ let addStableGutters = rest => {
 
 let flatListImpl = (props: flatProps, ref: ReactRef.t<flatHandle>) => {
   let {?contentContainerStyle, style: ?baseStyle, ?contentOffset, ?desktopFixedHeight} = props
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     ["contentContainerStyle", "style", "contentOffset", "desktopFixedHeight"],
   )
@@ -144,7 +144,7 @@ let \"FlatList_INTERNAL" = ReactState.forwardRefWithRefs(flatListImpl)
 
 let scrollViewImpl = (props: scrollProps, ref: ReactRef.t<NativeView.scrollView>) => {
   let {?contentContainerStyle} = props
-  let rest = JsObject.omitBabelRest(props, ["contentContainerStyle"])
+  let rest = JsObject.restProps(props, ["contentContainerStyle"])
   let {isMobile} = UseWebMediaQueries.useWebMediaQueries()
   let {centerColumnOffset} = RescriptUi.useLayoutBreakpoints()
   let contentStyle = style(contentContainerStyle)

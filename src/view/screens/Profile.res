@@ -42,7 +42,7 @@ module Inner = {
     React.useEffect2(() => {
       if JsValue.isTruthy(resolveError) && name === Some("lulaoficial.bsky.social") {
         Console.log("Applying redirect to lula.com.br")
-        Navigation.navigate({name: "Profile", params: {name: "lula.com.br"}})->ignore
+        Navigation.navigate(CommonRoute.Profile({params: {name: "lula.com.br"}}))->ignore
       }
       None
     }, (name, resolveError))

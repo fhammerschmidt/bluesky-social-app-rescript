@@ -226,7 +226,6 @@ module InfoDialog = {
 }
 
 type props = {post: Post.t, isThreadAuthor: bool, style?: Style.t, plain?: bool}
-type emptyMetric = {}
 
 @react.componentWithProps
 let make = ({post, isThreadAuthor, ?style, ?plain}: props) => {
@@ -259,7 +258,12 @@ let make = ({post, isThreadAuthor, ?style, ?plain}: props) => {
       NativeApi.Keyboard.dismiss()
     }
     if isThreadAuthor {
-      analytics.metric("thread:click:editOwnThreadgate", ({}: emptyMetric), None)
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.threadClickEditOwnThreadgate,
+        {},
+        None,
+      )
       JsPromise.race([
         prefetchPromise.current,
         Promise.make((resolve, _) => Timer.setTimeout(resolve, 200.)->ignore),
@@ -267,7 +271,12 @@ let make = ({post, isThreadAuthor, ?style, ?plain}: props) => {
       ->JsPromise.finallyDo(() => DialogTypes.openControl(editDialogControl))
       ->ignore
     } else {
-      analytics.metric("thread:click:viewSomeoneElsesThreadgate", ({}: emptyMetric), None)
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.threadClickViewSomeoneElsesThreadgate,
+        {},
+        None,
+      )
       DialogTypes.openControl(infoDialogControl)
     }
   }

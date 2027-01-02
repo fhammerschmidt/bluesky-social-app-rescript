@@ -112,7 +112,11 @@ module MessagesTabMenu = {
 }
 
 let onPressTab = (~navigation, ~dedupe, ~analytics, tab: TabToNavItem.sharedNavTab) => {
-  Bar.navClick(analytics, {item: TabToNavItem.navItem(tab), surface: #bottomBar})
+  PostUi.metricEvent(
+    analytics,
+    MetricEvent.navClick,
+    {item: (TabToNavItem.navItem(tab) :> AppMetricPayloads.navItem), surface: #bottomBar},
+  )
   let state = Navigation.getState(navigation)
   let tabName = (tab :> string)
   switch NavigationRoutes.getTabState(Some(state), tabName) {
@@ -303,7 +307,7 @@ let make = (~navigation: Navigation.navigation) => {
               >
                 <UserAvatar
                   avatar=?{ReactElements.optionalNullProp(
-                    demoMode ? Nullable.make(Bar.demoAvatar) : Bar.avatar(profile),
+                    demoMode ? Nullable.make(Demo.\"BOTTOM_BAR_AVI") : Bar.avatar(profile),
                   )}
                   size={width - (isAtMyProfile ? 3. : 2.)}
                   usePlainRNImage=true

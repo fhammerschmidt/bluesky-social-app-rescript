@@ -91,7 +91,7 @@ module ChatSettingsMenu = {
           onPress={() =>
             switch action {
             | #navigate =>
-              ReactNavigation.navigate(navigation, "MessagesSettings")->JsValue.toUnknown
+              CommonRoute.navigate(navigation, MessagesSettings({params: ()}))->JsValue.toUnknown
             | #push => ReactNavigation.pushRoute(navigation, "MessagesSettings")->JsValue.toUnknown
             }}
         >
@@ -411,10 +411,9 @@ module ScreenInner = {
     React.useEffect2(() => {
       switch pushToConversation {
       | Some(conversation) if conversation !== "" =>
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {Screen.conversation: conversation},
+          MessagesConversation({params: {conversation: conversation}}),
         )
         ReactNavigation.setParams(navigation, {Screen.pushToConversation: None})
       | _ => ()
@@ -424,10 +423,9 @@ module ScreenInner = {
     Screen.usePollOnFocus()
     let onNewChat = React.useCallback1(
       conversation =>
-        ReactNavigation.navigateWithParams(
+        CommonRoute.navigate(
           navigation,
-          "MessagesConversation",
-          {Screen.conversation: conversation},
+          MessagesConversation({params: {conversation: conversation}}),
         ),
       [navigation],
     )

@@ -129,26 +129,32 @@ let useIntentHandler = () => {
       let referrerInfo = await ExpoReferrer.getReferrerInfo()
       switch referrerInfo {
       | Null.Value(info) if info.hostname !== "bsky.app" =>
-        analytics->UseIntentUi.referrerReceived({
-          to: url,
-          referrer: info.referrer,
-          hostname: info.hostname,
-        })
+        analytics->PostUi.metricEvent(
+          MetricEvent.deepLinkReferrerReceived,
+          {
+            to: url,
+            referrer: info.referrer,
+            hostname: info.hostname,
+          },
+        )
       | _ => ()
       }
       let parsed = ParseLinkingUrl.parseLinkingUrl(url)
       switch TrendingWidgetLinks.parseWidgetTopicClick(parsed) {
       | Some(click) =>
-        analytics->UseIntentUi.topicClick({
-          context: #widget,
-          feedUri: TrendingTopics.getTrendingTopicFeedUri({link: click.path}),
-          rank: click.rank,
-          recId: click.recId,
-        })
+        analytics->PostUi.metricEvent(
+          MetricEvent.trendingTopicClick,
+          {
+            context: #widget,
+            feedUri: ?TrendingTopics.getTrendingTopicFeedUri({link: click.path}),
+            rank: click.rank,
+            recId: ?click.recId,
+          },
+        )
       | None => ()
       }
       switch TrendingWidgetLinks.parseWidgetExploreClick(parsed) {
-      | Some(click) => analytics->UseIntentUi.exploreClick(click)
+      | Some(click) => analytics->PostUi.metricEvent(MetricEvent.trendingWidgetExploreClick, click)
       | None => ()
       }
       let pathname = Url.pathname(parsed)

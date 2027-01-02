@@ -125,7 +125,9 @@ let \"AboutSettingsScreen" = React.component((_props: props) => {
             ExpoClipboard.setStringAsync(
               `Build version: ${SettingsUtilityUi.appVersion}; Bundle info: ${SettingsUtilityUi.appMetadata}; Bundle date: ${Bindings.JsValue.toString(
                   SettingsUtilityUi.bundleDate,
-                )}; Platform: ${Bindings.NativeApi.Platform.os}; Platform version: ${Bindings.JsValue.toString(
+                )}; Platform: ${(
+                  Bindings.NativeApi.Platform.os :> string
+                )}; Platform version: ${Bindings.JsValue.toString(
                   Bindings.NativeApi.platformVersion,
                 )}; Device ID: ${SettingsUtilityUi.getDeviceId()
                 ->Nullable.toOption

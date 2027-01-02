@@ -20,7 +20,8 @@ let \"LikesStat" = React.component(({post}: props) => {
     <ThreadStatsUi.Link
       to=likesHref
       label={translate(Lingui.msgTag`Likes on this post`)}
-      onPress={() => ThreadStatsUi.likesMetric(analytics, dict{})}
+      onPress={() =>
+        PostUi.metricEvent(analytics, MetricEvent.postLikedByClick, {})->JsValue.toUnknown}
     >
       <RescriptUi.Text
         testID="likeCount-expanded"

@@ -139,7 +139,7 @@ let make = (
     openComposer({?mention, logContext: #ProfileFeed})
   }
   let navToWizard = React.useCallback1(
-    () => navigation->ReactNavigation.navigateWithParams("StarterPackWizard", dict{}),
+    () => navigation->CommonRoute.navigate(StarterPackWizard({params: {fromDialog: ?None}})),
     [navigation],
   )
   let wrappedNavToWizard = requireEmailVerification(

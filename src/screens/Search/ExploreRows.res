@@ -61,27 +61,14 @@ type context = {
   fetchNextPage: unit => promise<unknown>,
 }
 
-type feedMetric = {feedUrl: string, logContext: [#Explore], recId: option<string>, position: int}
-
-type packMetric = {
-  starterPack: string,
-  logContext: [#Explore],
-  recId: option<string>,
-  position: int,
-}
-
-let feedMetric = (feed, recommendation: ExploreSections.recommendation): feedMetric => {
+let feedMetric = (
+  feed,
+  recommendation: ExploreSections.recommendation,
+): FeedMetricPayloads.feedSuggestionSeen => {
   feedUrl: RescriptAtproto.FeedView.uri(feed),
   logContext: #Explore,
-  recId: recommendation.recId,
-  position: recommendation.position,
-}
-
-let packMetric = (pack, recommendation: ExploreSections.recommendation): packMetric => {
-  logContext: #Explore,
-  starterPack: RescriptAtproto.StarterPackView.uri(pack),
-  recId: recommendation.recId,
-  position: recommendation.position,
+  recId: ?recommendation.recId,
+  position: Int.toFloat(recommendation.position),
 }
 
 let search = (focusSearchInput, button: option<ExploreSections.searchButton>) =>
@@ -137,10 +124,7 @@ let render = (context: context, row: ExploreSections.item, index: int) => {
   | TrendingVideos(_) => <ExploreTrendingVideos />
   | Profile({profile, recId}) =>
     <ExploreSuggestedAccounts.ProfileCard
-      profile
-      moderationOpts={moderation->Option.getUnsafe}
-      recId={Nullable.fromOption(recId)}
-      position={Int.toFloat(index)}
+      profile moderationOpts={moderation->Option.getUnsafe} recId position={Int.toFloat(index)}
     />
   | ProfileEmpty(_) =>
     <NativeView style={Style.Array([Ui.pxLg, Ui.pbLg])}>
@@ -160,18 +144,31 @@ let render = (context: context, row: ExploreSections.item, index: int) => {
         view=feed
         onPress={() =>
           recommendation->Option.forEach(suggestion =>
-            PostUi.metricPayload(analytics, "feed:suggestion:press", feedMetric(feed, suggestion))
+            PostUi.metricEvent(
+              analytics,
+              MetricEvent.feedSuggestionPress,
+              feedMetric(feed, suggestion),
+            )
           )}
         onSavedFeedChange={action =>
           switch recommendation {
-          | Some(suggestion) if JsValue.isTruthy(suggestion.recId) =>
+          | Some({recId: Some(recId), position}) if JsValue.isTruthy(recId) =>
             let event = switch action {
-            | #save => "feed:save"
-            | #unsave => "feed:unsave"
-            | #pin => "feed:pin"
-            | #unpin => "feed:unpin"
+            | #save => MetricEvent.feedSaveFromExplore
+            | #unsave => MetricEvent.feedUnsaveFromExplore
+            | #pin => MetricEvent.feedPinFromExplore
+            | #unpin => MetricEvent.feedUnpinFromExplore
             }
-            PostUi.metricPayload(analytics, event, feedMetric(feed, suggestion))
+            PostUi.metricEvent(
+              analytics,
+              event,
+              {
+                feedUrl: RescriptAtproto.FeedView.uri(feed),
+                logContext: #Explore,
+                recId,
+                position: Int.toFloat(position),
+              },
+            )
           | _ => ()
           }}
       />
@@ -181,12 +178,19 @@ let render = (context: context, row: ExploreSections.item, index: int) => {
       <SearchStarterPackCard
         view
         onPress={Nullable.make(() =>
-          if JsValue.isTruthy(recommendation.recId) {
-            PostUi.metricPayload(
+          switch recommendation.recId {
+          | Some(recId) if JsValue.isTruthy(recId) =>
+            PostUi.metricEvent(
               analytics,
-              "starterPack:suggestion:press",
-              packMetric(view, recommendation),
+              MetricEvent.starterPackSuggestionPress,
+              {
+                logContext: #Explore,
+                starterPack: RescriptAtproto.StarterPackView.uri(view),
+                recId,
+                position: Int.toFloat(recommendation.position),
+              },
             )
+          | _ => ()
           }
         )}
       />

@@ -30,10 +30,7 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
   let logViewOnce = Join.useCallOnce()
   React.useEffect3(() => {
     logViewOnce(() =>
-      ax->PostUi.metric(
-        "groupchat:landingPage:view",
-        dict{"hasSession": JsValue.toUnknown(hasSession)},
-      )
+      ax->PostUi.metricEvent(MetricEvent.groupchatLandingPageView, {hasSession: hasSession})
     )
     None
   }, (ax, hasSession, logViewOnce))
@@ -48,7 +45,7 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
         switch data.status {
         | "pending" =>
           codeAction(code, code => Join.setRequested(queryClient, code, true))
-          ax->PostUi.metric("groupchat:inviteLink:redeem", dict{})
+          ax->PostUi.metricEvent(MetricEvent.groupchatInviteLinkRedeem, {})
           control->BadgeUi.closeThen(() =>
             Join.toast(
               l(
@@ -62,7 +59,7 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
           switch data.convo {
           | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
             codeAction(code, code => Join.invalidate(queryClient, code)->ignore)
-            ax->PostUi.metric("groupchat:inviteLink:redeem", dict{})
+            ax->PostUi.metricEvent(MetricEvent.groupchatInviteLinkRedeem, {})
             control->BadgeUi.closeThen(() => {
               Join.toast(l(Lingui.msg({message: "Successfully joined the group chat!"})))
               navigation->Join.navigate(
@@ -107,9 +104,9 @@ let \"GroupChatJoinDialogContent" = (props: contentProps) => {
             | Nullable.Value(preview) =>
               switch preview.convo {
               | Nullable.Value(convo) if JsValue.isTruthy(convo.id) =>
-                ax->PostUi.metric(
-                  "groupchat:join:memberLimitReached",
-                  dict{"convoId": JsValue.toUnknown(convo.id)},
+                ax->PostUi.metricEvent(
+                  MetricEvent.groupchatJoinMemberLimitReached,
+                  {convoId: convo.id},
                 )
               | _ => ()
               }

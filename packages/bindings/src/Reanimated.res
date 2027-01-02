@@ -344,6 +344,10 @@ external scheduleOnRNBool: (bool => unit, bool) => unit = "scheduleOnRN"
 external createAnimatedComponent: React.component<'a> => React.component<'a> =
   "createAnimatedComponent"
 
+@module("react-native-reanimated") @scope("default")
+external createAnimatedComponentDefault: React.component<'a> => React.component<'a> =
+  "createAnimatedComponent"
+
 module RefView = {
   type props = {
     ref: option<animatedRef>,

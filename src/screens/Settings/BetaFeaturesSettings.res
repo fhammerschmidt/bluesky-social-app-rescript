@@ -43,13 +43,10 @@ let make = () => {
           )
         | None => ()
         }
-        PostUi.metric(
+        PostUi.metricEvent(
           ax,
-          "betaFeatures:toggle",
-          dict{
-            "enabled": JsValue.toUnknown(next),
-            "betaFeatureKeys": JsValue.toUnknown(betaFeatures->Array.map(feature => feature.key)),
-          },
+          MetricEvent.betaFeaturesToggle,
+          {enabled: next, betaFeatureKeys: betaFeatures->Array.map(feature => feature.key)},
         )
         setIsPending(false)
         let refresh = async () =>
@@ -71,10 +68,10 @@ let make = () => {
       },
     )()
   let onPressShareFeedback = () => {
-    PostUi.metric(
+    PostUi.metricEvent(
       ax,
-      "betaFeatures:feedback:open",
-      dict{"betaFeatureKeys": JsValue.toUnknown(feedbackFeatureKeys)},
+      MetricEvent.betaFeaturesFeedbackOpen,
+      {betaFeatureKeys: feedbackFeatureKeys},
     )
     BadgeUi.openDialog(feedbackControl)
   }

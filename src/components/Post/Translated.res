@@ -255,9 +255,9 @@ module TranslationLanguageSelect = {
       )
     }, (langPrefs, resultSourceLanguage))
     let handleChangeTranslationLanguage = sourceLangCode => {
-      TranslatedUi.overrideMetric(
+      PostUi.metricEvent(
         analytics,
-        #"translate:override",
+        MetricEvent.translateOverride,
         {
           os: NativeApi.Platform.os,
           possibleSourceLanguages: Context.possibleSourceLanguages(initialTranslationParams),

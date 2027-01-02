@@ -8,9 +8,8 @@ type config = {
 }
 
 type status = LiveStatusTypes.status
-type linkMeta = {url: string}
 let useLiveNowConfig: unit => config
 let isStatusValidForViewers: (status, config) => bool
 let useActorStatus: Nullable.t<ProfileModeration.view> => status
-let useLiveLinkMetaQuery: Null.t<string> => ReactQuery.fullQueryResult<option<linkMeta>>
+let useLiveLinkMetaQuery: Null.t<string> => ReactQuery.fullQueryResult<option<LinkMetaTypes.meta>>
 let useRemoveLiveStatusMutation: unit => ReactQuery.fullMutationResult<unit>

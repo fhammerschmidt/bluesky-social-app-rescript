@@ -36,11 +36,6 @@ let removeDetachedUri = (prev, post) => {
   }
 }
 
-type getPostsInput = {uris: array<quoteUri>}
-
-@module("#/state/queries/post")
-external useGetPosts: unit => getPostsInput => promise<array<post>> = "useGetPosts"
-
 type logger
 @module("#/logger") external logger: logger = "logger"
 @send external logError: (logger, string, dict<unknown>) => unknown = "error"
@@ -62,7 +57,7 @@ let useToggleQuoteDetachmentMutation =
   @directive("'use no memo'") () => {
     let pdsClient = ListQueryContext.usePdsClient()
     let queryClient = ReactQuery.useQueryClient()
-    let getPosts = useGetPosts()
+    let getPosts = PostQueries.useGetPosts()
     let prevEmbed = React.useRef(Nullable.undefined)
     let mutationFn = React.useCallback2(async input => {
       let post = inputPost(input)
@@ -126,7 +121,7 @@ let useToggleQuoteDetachmentMutation =
             None
           } else {
             Some({
-              start: () => getPosts({uris: [quoteUri]}),
+              start: () => getPosts({uris: [RescriptAtproto.AtUri.uriStringToString(quoteUri)]}),
               onSuccess: posts => {
                 let quote = firstQuote(posts)
                 PostShadow.updatePostShadow(

@@ -118,10 +118,7 @@ let useHeaderStandardButtonsCore = (
               hitSlop={{top: 6., bottom: 6., left: 2., right: 2.}}
               onPress={() => {
                 haptics.tap()
-                ax->PostUi.metric(
-                  "invite:dialog:open",
-                  dict{"logContext": JsValue.toUnknown("ProfileHeader")},
-                )
+                ax->PostUi.metricEvent(MetricEvent.inviteDialogOpen, {logContext: #ProfileHeader})
                 inviteFriendsControl->BadgeUi.openDialog
               }}
               label={l(Lingui.msgTag`Invite friends`)}

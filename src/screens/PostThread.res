@@ -70,14 +70,15 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
       let postUri = PostView.uri(post)
       if Nullable.make(postUri) !== seenPostUriRef.current {
         seenPostUriRef.current = Nullable.make(postUri)
-        PostThreadUi.viewMetric(
+        PostUi.metricEvent(
           analytics,
+          MetricEvent.postView,
           {
             uri: postUri,
             authorDid: PostView.authorDid(post),
             isReply: JsValue.isTruthy(PostPresentationUi.checkedRecord(post).reply),
             logContext: #Post,
-            feedDescriptor: feedFeedback.feedDescriptor,
+            feedDescriptor: ?feedFeedback.feedDescriptor,
           },
         )
       }
@@ -266,25 +267,23 @@ let \"PostThread" = React.component(@directive("'use no memo'") ({uri}: props) =
         </LayoutHeaderUi.TitleText>
       </LayoutHeaderUi.Content>
       <LayoutHeaderUi.Slot>
-        {React.jsx(
-          HeaderDropdown.make,
-          PostThreadUi.headerDropdownProps(
+        {<HeaderDropdown
+          {...PostThreadUi.headerDropdownProps(
             ~sort=thread.state.sort,
             ~setSort=setSortWrapped,
             ~view=thread.state.view,
             ~setView=setViewWrapped,
-          ),
-        )}
+          )}
+        />}
       </LayoutHeaderUi.Slot>
     </LayoutHeaderUi.Outer>
     {JsValue.isTruthy(thread.state.error)
-      ? React.jsx(
-          ThreadError.make,
-          PostThreadUi.threadErrorProps(
+      ? <ThreadError
+          {...PostThreadUi.threadErrorProps(
             ~error=Nullable.getUnsafe(thread.state.error),
             ~onRetry=thread.actions.refetch,
-          ),
-        )
+          )}
+        />
       : React.jsx(
           FeedFeedback.\"FeedFeedbackProvider",
           {

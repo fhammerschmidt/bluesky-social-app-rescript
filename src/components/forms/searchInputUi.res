@@ -1,17 +1,24 @@
 module Style = NativeStyle
 module Ui = RescriptUi
-module NativeInput = NativeTextInput
-module Ref = ReactRef
-module Root = TextFieldUi.Root
 
-type props = dict<unknown>
-@get external value: props => Nullable.t<string> = "value"
-@get external label: props => Nullable.t<string> = "label"
-@get external onClearText: props => option<unit => unit> = "onClearText"
-@get external hotkey: props => option<bool> = "hotkey"
-@get external inputRef: props => Ref.t<NativeInput.target> = "ref"
-
-module Icon = TextFieldUi.Icon
+// Search owns the optional label, clear action and hotkey; the remaining
+// supported input fields and combobox attributes use their native types.
+type props = {
+  ...NativeTextInput.Field.options,
+  label?: string,
+  placeholder?: Null.t<string>,
+  isInvalid?: bool,
+  inputRef?: ReactRef.t<NativeTextInput.target>,
+  secureTextEntry?: bool,
+  children?: React.element,
+  onClearText?: unit => unit,
+  hotkey?: bool,
+  ref?: ReactRef.t<NativeTextInput.target>,
+  role?: [#combobox],
+  @as("aria-controls") ariaControls?: string,
+  @as("aria-expanded") ariaExpanded?: bool,
+  @as("aria-autocomplete") ariaAutocomplete?: [#list],
+}
 
 module ClearButton = {
   type props = {

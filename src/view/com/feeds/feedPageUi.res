@@ -16,12 +16,6 @@ external savedFeedConfig: rawProps => Nullable.t<RescriptAtproto.SavedFeed.t> = 
 
 @module("#/lib/constants") external discoverFeedUri: string = "DISCOVER_FEED_URI"
 
-type refreshReason = [#"soft-reset" | #"load-latest"]
-type refreshMetric = {feedType: string, feedUrl: string, reason: refreshReason}
-
-@send
-external refreshMetric: (PostUi.analytics, @as("feed:refresh") _, refreshMetric) => unit = "metric"
-
 type scrollOptions = {animated: bool, offset: float}
 
 let scrollToTop = (scrollElRef: ProfileSectionUi.listRef, headerOffset: float) =>

@@ -52,7 +52,7 @@ let loaded = React.component(({route, uri, list, moderationOpts, preferences}: l
   ProfileListScreenUi.useSetTitle(isHidden ? l(Lingui.msgTag`List Hidden`) : list->Graph.listName)
   let onChangeMembers = React.useCallback3((_, _) => {
     if isCurateList {
-      ProfileSectionUi.truncateAndInvalidate(
+      StructuredQueryKey.truncateAndInvalidate(
         queryClient,
         ProfileSectionUi.feedKey("list|" ++ Graph.listUri(list)),
       )->ignore

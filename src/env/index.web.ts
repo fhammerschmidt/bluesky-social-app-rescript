@@ -1,6 +1,6 @@
-import {BUNDLE_IDENTIFIER, RELEASE_VERSION} from '#/env/common'
+import {BUNDLE_IDENTIFIER, RELEASE_VERSION} from '#/env/EnvCommon'
 
-export * from '#/env/common'
+export * from '#/env/EnvCommon'
 
 /**
  * The semver version of the app, specified in our `package.json`.file. On

@@ -78,7 +78,7 @@ let renderSortButton = (
       ),
     ]),
   }
-  React.jsx(Button.make, ObjectSpread.copyUpdate(defaults, () => host))
+  <Button {...ObjectSpread.copyUpdate(defaults, () => host)} />
 }
 
 module Feed = {

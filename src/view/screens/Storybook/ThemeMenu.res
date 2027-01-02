@@ -21,9 +21,8 @@ type buttonPresentation = {
 external buttonProps: (@as(json`{}`) _, 'host, buttonPresentation) => Button.nodeProps = "assign"
 
 let triggerButton = (host, label) =>
-  React.jsx(
-    Button.make,
-    buttonProps(
+  <Button
+    {...buttonProps(
       host,
       {
         testID: "storybookThemeMenu",
@@ -33,8 +32,8 @@ let triggerButton = (host, label) =>
         shape: #round,
         children: <Button.Icon icon={SvgIconSettings.\"SettingsGear2_Stroke2_Corner0_Rounded"} />,
       },
-    ),
-  )
+    )}
+  />
 
 @react.component
 let make = () => {

@@ -20,14 +20,13 @@ external menuButtonProps: (
 ) => Button.nodeProps = "assign"
 
 let menuButton = host =>
-  React.jsx(
-    Button.make,
-    menuButtonProps(
+  <Button
+    {...menuButtonProps(
       {style: Ui.mt2xl, label: "Open menu", color: #primary, variant: #solid, size: #large},
       host,
       {children: <Button.Text>{React.string("Open Menu")}</Button.Text>},
-    ),
-  )
+    )}
+  />
 
 module ActionButton = {
   @react.component

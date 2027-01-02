@@ -34,8 +34,6 @@ let languages = record =>
   ->Option.mapOr([], record => Record.langs(record)->Nullable.toOption->Option.getOr([]))
   ->Array.join(",")
 
-type metric = {uri: string, authorDid: string, versionCount: int, isAuthor: bool}
-
 let useViewMetric = versions => {
   let analytics = Analytics.useAnalytics()
   let {currentAccount} = SessionContexts.useSession()
@@ -50,16 +48,15 @@ let useViewMetric = versions => {
     | (Some(uri), Some(authorDid))
       if !hasLogged.current && JsValue.isTruthy(uri) && JsValue.isTruthy(authorDid) =>
       hasLogged.current = true
-      analytics.metric(
-        "post:editHistory:view",
-        (
-          {
-            uri,
-            authorDid,
-            versionCount,
-            isAuthor: Some(authorDid) === accountDid,
-          }: metric
-        ),
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.postEditHistoryView,
+        {
+          uri,
+          authorDid,
+          versionCount: Int.toFloat(versionCount),
+          isAuthor: Some(authorDid) === accountDid,
+        },
         None,
       )
     | _ => ()

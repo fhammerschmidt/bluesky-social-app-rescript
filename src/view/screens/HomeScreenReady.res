@@ -102,12 +102,15 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     HomePagerUi.useNonReactiveCallback(() => {
       switch Nullable.toOption(maybeSelectedFeed) {
       | Some(feed) if JsValue.isTruthy(feed) =>
-        ax->HomePagerUi.displayMetric({
-          index: selectedIndex,
-          feedType: feedType(feed),
-          feedUrl: feed,
-          reason: #focus,
-        })
+        ax->PostUi.metricEvent(
+          MetricEvent.homeFeedDisplayed,
+          {
+            index: Int.toFloat(selectedIndex),
+            feedType: feedType(feed),
+            feedUrl: feed,
+            reason: "focus",
+          },
+        )
       | _ => ()
       }
     }),
@@ -123,7 +126,10 @@ let \"HomeScreenReady" = React.component((props: dict<unknown>) => {
     setPressedIndex(None)
     switch Nullable.toOption(maybeFeed) {
     | Some(feed) if JsValue.isTruthy(feed) =>
-      ax->HomePagerUi.displayMetric({index, feedType: feedType(feed), feedUrl: feed})
+      ax->PostUi.metricEvent(
+        MetricEvent.homeFeedDisplayed,
+        {index: Int.toFloat(index), feedType: feedType(feed), feedUrl: feed},
+      )
     | _ => ()
     }
   }, (ax, setSelectedFeed, showHeader, allFeeds))

@@ -2,8 +2,6 @@ module Style = NativeStyle
 module Ui = RescriptUi
 
 type props = {control: DialogTypes.control}
-type emptyMetric = {}
-type themeMetric = {themeKey: Themes.key}
 type logDetails = {safeMessage: JsPromise.reason}
 type phase = Loading | Failed | Ready(string)
 
@@ -58,7 +56,12 @@ let make = ({control}: props) => {
     if canonicalShareUrl == "" {
       Toast.showText(translate(Lingui.msgTag`Could not share – please try again`), {kind: #error})
     } else {
-      analytics.metric("invite:action:share", ({}: emptyMetric), None)
+      Analytics.metricEvent(
+        analytics :> Analytics.baseContext,
+        MetricEvent.inviteActionShare,
+        {},
+        None,
+      )
       await NativeControl.createAwaitGuard(
         () => Sharing.shareUrl(canonicalShareUrl),
         () => (),
@@ -92,7 +95,12 @@ let make = ({control}: props) => {
             await NativeControl.createAwaitGuard(
               () => MediaLibrary.\"Asset".create(`file://${uri}`, None),
               () => {
-                analytics.metric("invite:action:download", ({}: emptyMetric), None)
+                Analytics.metricEvent(
+                  analytics :> Analytics.baseContext,
+                  MetricEvent.inviteActionDownload,
+                  {},
+                  None,
+                )
                 Toast.show(
                   React.string(translate(Lingui.msgTag`QR code saved to your camera roll!`)),
                   None,
@@ -120,8 +128,13 @@ let make = ({control}: props) => {
     }
   }
   let onScan = () => {
-    analytics.metric("invite:action:scan", ({}: emptyMetric), None)
-    BadgeUi.closeThen(control, () => ReactNavigation.navigate(navigation, "InviteScanner"))
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.inviteActionScan,
+      {},
+      None,
+    )
+    BadgeUi.closeThen(control, () => CommonRoute.navigate(navigation, InviteScanner({params: ()})))
   }
   let onCopy = async () =>
     if canonicalShareUrl == "" {
@@ -130,7 +143,12 @@ let make = ({control}: props) => {
       await NativeControl.createAwaitGuard(
         () => ExpoClipboard.setStringAsync(canonicalShareUrl),
         () => {
-          analytics.metric("invite:action:copy", ({}: emptyMetric), None)
+          Analytics.metricEvent(
+            analytics :> Analytics.baseContext,
+            MetricEvent.inviteActionCopy,
+            {},
+            None,
+          )
           Toast.show(React.string(translate(Lingui.msgTag`Profile link copied`)), None)
         },
         reason => {
@@ -140,7 +158,12 @@ let make = ({control}: props) => {
       )()
     }
   let onThemeChange = (next: Themes.key) => {
-    analytics.metric("invite:theme:change", {themeKey: next}, None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.inviteThemeChange,
+      {themeKey: next},
+      None,
+    )
     setThemeKey(Some(next))
   }
 

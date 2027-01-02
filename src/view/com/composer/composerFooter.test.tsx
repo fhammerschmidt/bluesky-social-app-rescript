@@ -128,7 +128,7 @@ jest.mock('#/components/Button', () => ({
     return mockCreateElement(MockView, null, props.children as React.ReactNode)
   },
 }))
-jest.mock('#/components/EmojiPicker', () => ({
+jest.mock('#/components/EmojiPicker/EmojiPicker', () => ({
   Root: (props: PropsWithChildren<Record<string, unknown>>) => {
     mockEmojiRoot(props)
     return props.children

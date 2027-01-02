@@ -43,7 +43,7 @@ let \"BotBadgeButton" = React.component((props: buttonProps) => {
         hitSlop={props.hitSlop}
         onPress={evt => {
           evt->BadgeUi.preventDefault
-          ax->PostUi.metric("bot:badge:click", dict{})
+          ax->PostUi.metricEvent(MetricEvent.botBadgeClick, {})
           control->BadgeUi.openDialog
         }}
       >

@@ -39,7 +39,7 @@ module ForeignCopies: {
     if AppEnv.isWeb {
       JsObject.omitOwnEnumerable(options, ["includeDeviceSessionHeaders"])
     } else {
-      JsObject.omitBabelRest(options, ["includeDeviceSessionHeaders"])
+      JsObject.restProps(options, ["includeDeviceSessionHeaders"])
     }
 
   let clientOptions = rest => {

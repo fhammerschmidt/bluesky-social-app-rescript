@@ -47,7 +47,7 @@ let make = (
     style: ?outerStyle,
   } as props: props,
 ) => {
-  let rest = JsObject.omitBabelRest(
+  let rest = JsObject.restProps(
     props,
     [
       "ref",
@@ -204,10 +204,13 @@ let make = (
         : Style.False,
     ]),
   }
-  React.jsx(
-    NativeTextInput.Field.make,
-    inputProps(defaults, rest, {ref: ReactRef.Callback(merged), onChangeText, onContentSizeChange}),
-  )
+  <NativeTextInput.Field
+    {...inputProps(
+      defaults,
+      rest,
+      {ref: ReactRef.Callback(merged), onChangeText, onContentSizeChange},
+    )}
+  />
 }
 
 let \"AutosizedTextarea" = make

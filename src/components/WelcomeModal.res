@@ -1,7 +1,6 @@
 module Style = NativeStyle
 module Ui = RescriptUi
 
-type emptyMetric = {}
 type props = {control: UseWelcomeModal.control}
 
 @module("../../assets/images/welcome-modal-bg.jpg")
@@ -21,7 +20,12 @@ let make = ({control}: props) => {
     Timer.setTimeout(control.close, 150.)->ignore
   }
   let onPresented = React.useEffectEvent(() =>
-    analytics.metric("welcomeModal:presented", ({}: emptyMetric), None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.welcomeModalPresented,
+      {},
+      None,
+    )
   )
   React.useEffect1(() => {
     if control.isOpen {
@@ -31,16 +35,31 @@ let make = ({control}: props) => {
   }, [control.isOpen])
 
   let onPressCreateAccount = _ => {
-    analytics.metric("welcomeModal:signupClicked", ({}: emptyMetric), None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.welcomeModalSignupClicked,
+      {},
+      None,
+    )
     control.close()
     requestSwitchToAccount({requestedAccount: "new"})
   }
   let onPressExplore = _ => {
-    analytics.metric("welcomeModal:exploreClicked", ({}: emptyMetric), None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.welcomeModalExploreClicked,
+      {},
+      None,
+    )
     fadeOutAndClose()
   }
   let onPressSignIn = () => {
-    analytics.metric("welcomeModal:signinClicked", ({}: emptyMetric), None)
+    Analytics.metricEvent(
+      analytics :> Analytics.baseContext,
+      MetricEvent.welcomeModalSigninClicked,
+      {},
+      None,
+    )
     control.close()
     requestSwitchToAccount({requestedAccount: "existing"})
   }
@@ -240,7 +259,12 @@ let make = ({control}: props) => {
             ])}
             hoverStyle={Style.Array([Ui.bgTransparent])}
             onPress={_ => {
-              analytics.metric("welcomeModal:dismissed", ({}: emptyMetric), None)
+              Analytics.metricEvent(
+                analytics :> Analytics.baseContext,
+                MetricEvent.welcomeModalDismissed,
+                {},
+                None,
+              )
               fadeOutAndClose()
             }}
             color=#secondary

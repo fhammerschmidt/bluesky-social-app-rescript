@@ -1,7 +1,5 @@
 module Navigation = ReactNavigation
 type navItem = DrawerUi.navItem
-type metric = {item: navItem, surface: [#leftNav]}
-@send external navClick: (PostUi.analytics, @as("nav:click") _, metric) => unit = "metric"
 type icons = {inactive: TEMPLATE.icon, active: TEMPLATE.icon}
 
 let tab = (item: navItem): TabToNavItem.sidebarTab =>

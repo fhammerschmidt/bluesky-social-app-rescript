@@ -113,10 +113,9 @@ module InnerReady = {
           onDismiss={() => markJoinRequestsRead()}
           onPress={() => {
             markJoinRequestsRead()
-            ReactNavigation.navigateWithParams(
+            CommonRoute.navigate(
               navigation,
-              "MessagesJoinRequests",
-              {ConversationScreenUi.conversation: convo.view.id},
+              MessagesJoinRequests({params: {conversation: convo.view.id}}),
             )
           }}
         />
