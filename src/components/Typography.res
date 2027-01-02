@@ -32,6 +32,7 @@ type props = {
   onFocus?: NativeEvents.targetedEvent => unit,
   onBlur?: NativeEvents.targetedEvent => unit,
   onLayout?: NativeEvents.layoutEvent => unit,
+  onTextLayout?: NativeEvents.textLayoutEvent => unit,
 }
 
 type tooltip = {tooltip: option<string>}

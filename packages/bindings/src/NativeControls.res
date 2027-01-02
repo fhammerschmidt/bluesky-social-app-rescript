@@ -315,3 +315,16 @@ module MenuAnchorText = {
   type props = {ref: ReactRef.t<NativeView.node>, children: React.element}
   @module("react-native") external make: React.component<props> = "Text"
 }
+
+// Native Modal preview with the app's original orientation/fade options.
+module OrientedPreview = {
+  type props = {
+    visible: bool,
+    animationType: [#fade],
+    supportedOrientations: array<DismissibleModal.orientation>,
+    onRequestClose: unit => unit,
+    children: React.element,
+  }
+
+  @module("react-native") external make: React.component<props> = "Modal"
+}

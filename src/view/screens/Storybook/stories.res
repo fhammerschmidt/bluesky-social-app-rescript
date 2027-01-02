@@ -30,7 +30,7 @@ external shadows: @as("#/view/screens/Storybook/Shadows") _ => promise<
 > = "import"
 
 @val
-external icons: @as("#/view/screens/Storybook/Icons") _ => promise<
+external icons: @as("#/view/screens/Storybook/StorybookIcons") _ => promise<
   {@as("Icons") component: React.component<emptyProps>},
 > = "import"
 
@@ -101,7 +101,7 @@ external atmosphereFeaturedAppCards: @as(
 ) _ => promise<{@as("AppFeaturedCardStorybook") component: React.component<emptyProps>}> = "import"
 
 @val
-external newPostsPill: @as("#/view/screens/Storybook/NewPostsPill") _ => promise<
+external newPostsPill: @as("#/view/screens/Storybook/StorybookNewPostsPill") _ => promise<
   {@as("NewPostsPill") component: React.component<emptyProps>},
 > = "import"
 
@@ -136,12 +136,12 @@ external inviteFriends: @as("#/view/screens/Storybook/InviteFriendsStory") _ => 
 > = "import"
 
 @val
-external nativeSplash: @as("#/view/screens/Storybook/Splash") _ => promise<
+external nativeSplash: @as("#/view/screens/Storybook/StorybookSplash") _ => promise<
   {@as("Splash") component: React.component<emptyProps>},
 > = "import"
 
 @val
-external notifications: @as("#/view/screens/Storybook/Notifications") _ => promise<
+external notifications: @as("#/view/screens/Storybook/StorybookNotifications") _ => promise<
   {@as("Notifications") component: React.component<emptyProps>},
 > = "import"
 
