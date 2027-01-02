@@ -1,12 +1,9 @@
 import {useCallback, useReducer, useRef, useState} from 'react'
-import * as FileSystem from 'expo-file-system'
-import {type ImagePickerAsset} from 'expo-image-picker'
 import {useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueries, useQuery, useQueryClient} from '@tanstack/react-query'
 
 import * as apilib from '#/lib/api/index'
-import {mimeToExt} from '#/lib/media/video/videoUtil'
 import {type NavigationProp} from '#/lib/routes/types'
 import {logger} from '#/logger'
 import {useDialogStateControlContext} from '#/state/dialogs'
@@ -30,7 +27,6 @@ import {
 } from '#/state/shell/ShellComposerState'
 import * as Prompt from '#/components/Prompt'
 import {useAnalytics} from '#/analytics'
-import {IS_ANDROID, IS_WEB} from '#/env'
 import {useHasPollEndPassed} from '#/features/polls/useHasPollEndPassed'
 import * as Close from './ComposerClose'
 import * as Completion from './ComposerCompletion'
@@ -41,12 +37,11 @@ import * as LinkValidation from './ComposerLinkValidation'
 import * as Publication from './ComposerPublication'
 import * as Session from './ComposerSession'
 import * as Validation from './ComposerValidation'
-import * as VideoPreparation from './ComposerVideoPreparation'
+import {useRestoreVideo, useSelectVideo} from './ComposerVideoActions'
 import {
   useCleanupPublishedDraftMutation,
   useSaveDraftMutation,
 } from './drafts/state/DraftQueries'
-import {type RestoredVideo} from './drafts/state/DraftRestore'
 import {
   composerReducer,
   createComposerState,
@@ -55,7 +50,6 @@ import {
 import {NO_VIDEO, type NoVideoState, type VideoState} from './state/video'
 import {type TextInputRef} from './text-input/TextInput.types'
 import {rememberPublishedTopics} from './topics/recentTopics'
-import {getVideoMetadata} from './videos/metadata'
 
 export {type CancelRef, useComposerCancelRef} from './ComposerLifecycle'
 
@@ -181,36 +175,13 @@ export const ComposePost = ({
     thread.posts[composerState.activePostIndex + 1]
   const dispatch = Close.useDispatchPost(composerDispatch, activePost.id)
 
-  const selectVideo = useCallback(
-    async (postId: string, asset: ImagePickerAsset) => {
-      /*
-       * Share-extension deeplinks deliver a video URI without duration, so
-       * probe before we decide whether to compress. The picker and web paste
-       * paths already populate duration upstream. GIFs must skip the probe:
-       * they have no video track, so the iOS prober never resolves or rejects
-       * and the await below would hang forever.
-       */
-      // Keep native catch semantics for arbitrary JS throw/rejection values.
-      if (VideoPreparation.needsProbe(asset)) {
-        try {
-          const probed = await getVideoMetadata(asset.uri, asset.mimeType)
-          asset = VideoPreparation.mergeProbe(asset, probed)
-        } catch (e) {
-          logger.warn('selectVideo: duration probe failed', {safeMessage: e})
-        }
-      }
-
-      VideoPreparation.startSelected(
-        asset,
-        postId,
-        ax,
-        composerDispatch,
-        pdsClient,
-        currentDispatchUrl,
-        i18n,
-      )
-    },
-    [l, i18n, pdsClient, currentDispatchUrl, composerDispatch, ax.metric],
+  const selectVideo = useSelectVideo(
+    l,
+    i18n,
+    pdsClient,
+    currentDispatchUrl,
+    composerDispatch,
+    ax,
   )
 
   Session.useInitVideo(initVideoUri, activePost.id, selectVideo)
@@ -218,66 +189,13 @@ export const ComposePost = ({
 
   const clearVideo = Close.useClearVideo(composerDispatch)
 
-  const restoreVideo = useCallback(
-    async (postId: string, videoInfo: RestoredVideo) => {
-      try {
-        logger.debug('restoring video from draft', {
-          postId,
-          videoUri: videoInfo.uri,
-          altText: videoInfo.altText,
-          captionCount: videoInfo.captions.length,
-        })
-
-        let asset: ImagePickerAsset
-
-        if (IS_WEB) {
-          // Web: Convert blob URL to a File, then get video metadata (returns data URL)
-          const response = await fetch(videoInfo.uri)
-          const blob = await response.blob()
-          const file = new File([blob], 'restored-video', {
-            type: videoInfo.mimeType,
-          })
-          asset = await getVideoMetadata(file)
-        } else {
-          let uri = videoInfo.uri
-          if (IS_ANDROID) {
-            // Android: expo-file-system double-encodes filenames with special chars.
-            // The native metadata probe can't handle the double-encoded URI, so
-            // copy it to a temp file with a simple name.
-            const sourceFile = new FileSystem.File(videoInfo.uri)
-            const tempFileName = `draft-video-${Date.now()}.${mimeToExt(videoInfo.mimeType)}`
-            const tempFile = new FileSystem.File(
-              FileSystem.Paths.cache,
-              tempFileName,
-            )
-            await sourceFile.copy(tempFile)
-            logger.debug('restoreVideo: copied to temp file', {
-              source: videoInfo.uri,
-              temp: tempFile.uri,
-            })
-            uri = tempFile.uri
-          }
-          asset = await getVideoMetadata(uri, videoInfo.mimeType)
-        }
-
-        VideoPreparation.startRestored(
-          asset,
-          postId,
-          videoInfo,
-          ax,
-          composerDispatch,
-          pdsClient,
-          currentDispatchUrl,
-          i18n,
-        )
-      } catch (e) {
-        logger.error('Failed to restore video from draft', {
-          postId,
-          error: e,
-        })
-      }
-    },
-    [l, i18n, pdsClient, currentDispatchUrl, composerDispatch, ax.metric],
+  const restoreVideo = useRestoreVideo(
+    l,
+    i18n,
+    pdsClient,
+    currentDispatchUrl,
+    composerDispatch,
+    ax,
   )
 
   const handleSelectDraft = Session.useLoadDraft(

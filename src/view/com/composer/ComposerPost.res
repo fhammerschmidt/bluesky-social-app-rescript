@@ -53,9 +53,6 @@ type atoms = {
 @module("#/lib/media/video/videoUtil") external mimeToExt: string => string = "mimeToExt"
 @module("#/state/gallery") external pasteImage: string => promise<T.image> = "pasteImage"
 
-@module("./videos/metadata")
-external getVideoMetadata: ExpoFileSystem.browserFile => promise<Picker.asset> = "getVideoMetadata"
-
 type toastOptions = {@as("type") kind: [#error]}
 @module("#/components/Toast") external toast: (string, toastOptions) => unit = "show"
 
@@ -177,7 +174,7 @@ let \"ComposerPost" = (
           ->BrowserMedia.thenFile(blob =>
             BrowserMedia.fileFromBlobs([blob], name, {mime: mimeType})
           )
-          onSelectVideo(post.id, await getVideoMetadata(file))->ignore
+          onSelectVideo(post.id, await ComposerVideoMetadata.fromFile(file))->ignore
         } else {
           toast(l(Lingui.msgTag`Unsupported video type: ${Lingui.Text(mimeType)}`), {kind: #error})
         }
